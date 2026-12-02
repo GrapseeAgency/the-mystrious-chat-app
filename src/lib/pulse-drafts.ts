@@ -14,6 +14,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { getPulseUser } from '@/lib/pulse-store'
 import { DraftMirror } from '@/lib/draft-mirror'
+import { isRetiredDm } from '@/lib/retired-dm'
 
 interface PulseDraftsState {
   drafts: Record<string, string>
@@ -29,11 +30,11 @@ const syncTimers = new Map<string, ReturnType<typeof setTimeout>>()
 const mirrors = new Map<string, DraftMirror>()
 function mirrorFor(conversationId: string) {
   const user = getPulseUser()
-  if (!user) return null
+  if (!user || isRetiredDm(user.id,conversationId)) return null
   const key = user.id + '|' + conversationId
   let mirror = mirrors.get(key)
   if (!mirror) {
-    mirror = new DraftMirror(user.id, conversationId, () => getPulseUser()?.id === user.id,
+    mirror = new DraftMirror(user.id, conversationId, () => getPulseUser()?.id === user.id && !isRetiredDm(user.id,conversationId),
       (...args) => fetch(...args), () => crypto.randomUUID(), message => {
         window.dispatchEvent(new CustomEvent('pulse:draft-sync-error', { detail: { conversationId, message } }))
       })
@@ -70,6 +71,8 @@ export const pulseDraftsStore = create<PulseDraftsState>()(
       drafts: {},
       setDraft: (conversationId, text) =>
         set((state) => {
+          const owner=getPulseUser()?.id
+          if(owner&&isRetiredDm(owner,conversationId))return state
           const trimmed = text.slice(0, MAX_DRAFT)
           const drafts = { ...state.drafts }
           if (trimmed.length === 0) delete drafts[conversationId]
@@ -92,3 +95,16 @@ export const pulseDraftsStore = create<PulseDraftsState>()(
     },
   ),
 )
+
+
+export function retireRoomDraft(owner:string,room:string){
+ if(getPulseUser()?.id!==owner)return
+ const key=owner+'|'+room
+ const timer=syncTimers.get(key)
+ if(timer)clearTimeout(timer)
+ syncTimers.delete(key);mirrors.delete(key)
+ pulseDraftsStore.setState(state=>{
+  if(!(room in state.drafts))return state
+  const drafts={...state.drafts};delete drafts[room];return {drafts}
+ })
+}

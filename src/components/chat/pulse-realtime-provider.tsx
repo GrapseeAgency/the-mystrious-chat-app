@@ -2,7 +2,9 @@
 // Connects per logged-in user, maintains presence + typing state,
 // streams incoming events straight into the TanStack Query cache.
 'use client'
-import { confirmDmRetirement } from './dm-deletion-panel'
+import { confirmDmRetirement,reconcileDmReceiptPage } from './dm-deletion-panel'
+import { isRetiredDm } from '@/lib/retired-dm'
+import { ApiError } from '@/lib/pulse-utils'
 
 import {
   createContext,
@@ -292,6 +294,22 @@ export function PulseRealtimeProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
   const user = usePulseSession((s) => s.user)
   const myId = user?.id ?? null
+  useEffect(()=>{
+    if(!myId)return
+    const controller=new AbortController()
+    let after='',running=false,unavailable=false
+    const reconcile=async()=>{
+      if(running||unavailable||controller.signal.aborted||!navigator.onLine||document.visibilityState!=='visible')return
+      running=true
+      try{after=await reconcileDmReceiptPage(queryClient,myId,after,controller.signal)}catch(error){if(error instanceof ApiError&&error.status===404)unavailable=true}
+      finally{running=false}
+    }
+    void reconcile()
+    const timer=window.setInterval(()=>void reconcile(),30000)
+    const wake=()=>{unavailable=false;void reconcile()}
+    window.addEventListener('online',wake);document.addEventListener('visibilitychange',wake)
+    return()=>{controller.abort();window.clearInterval(timer);window.removeEventListener('online',wake);document.removeEventListener('visibilitychange',wake)}
+  },[myId,queryClient])
 
   const [onlineIds, setOnlineIds] = useState<ReadonlySet<string>>(new Set())
   const [isConnected, setIsConnected] = useState(false)
@@ -569,7 +587,7 @@ export function PulseRealtimeProvider({ children }: { children: ReactNode }) {
 
     const onMessageNew = (raw: unknown) => {
       const evt = asMessageEvent(raw)
-      if (!evt) return
+      if (!evt || isRetiredDm(myId,evt.message.conversationId)) return
       mergeIncomingMessage(evt.message)
       // R37 - live mention badges (Discord mobile pattern): when a NEW message
       // from someone else mentions my FULL display name, refresh the ['mentions']
@@ -617,6 +635,7 @@ export function PulseRealtimeProvider({ children }: { children: ReactNode }) {
       const evt = asMessageEvent(raw)
       if (!evt) return
       const fresh = evt.message
+      if(isRetiredDm(myId,fresh.conversationId))return
       queryClient.setQueryData<ChatMessage[]>(['messages', fresh.conversationId], (old) =>
         old ? old.map((m) => (m.id === fresh.id ? { ...m, reactions: fresh.reactions } : m)) : old,
       )
@@ -627,6 +646,7 @@ export function PulseRealtimeProvider({ children }: { children: ReactNode }) {
       const evt = asMessageEvent(raw)
       if (!evt) return
       const fresh = evt.message
+      if(isRetiredDm(myId,fresh.conversationId))return
       queryClient.setQueryData<ChatMessage[]>(['messages', fresh.conversationId], (old) => {
         if (!old) return old // room never loaded → fresh fetch covers it
         const exists = old.some((m) => m.id === fresh.id)

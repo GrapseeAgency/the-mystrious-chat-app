@@ -9,6 +9,8 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import type { QueryClient } from '@tanstack/react-query'
 import type { ChatMessage, MessageAuthor, ReplySnippet } from '@/lib/types'
 import { apiJson } from '@/lib/pulse-utils'
+import { getPulseUser } from '@/lib/pulse-store'
+import { isRetiredDm } from '@/lib/retired-dm'
 
 /** One held-for-later outgoing message. */
 export interface QueuedMessage {
@@ -37,7 +39,7 @@ export const pulseOutboxStore = create<PulseOutboxState>()(
       queue: [],
       enqueue: (entry) =>
         set((state) => {
-          if (state.queue.some((q) => q.clientId === entry.clientId)) return state
+          if (isRetiredDm(entry.sender.id,entry.conversationId)||state.queue.some((q) => q.clientId === entry.clientId)) return state
           const next = [...state.queue, { ...entry, attempts: 0 }]
           return { queue: next.length > MAX_QUEUE ? next.slice(next.length - MAX_QUEUE) : next }
         }),
@@ -88,6 +90,9 @@ export async function flushPulseOutbox(queryClient: QueryClient): Promise<number
   let sent = 0
   for (const entry of [...store.queue]) {
     if (!navigator.onLine) break
+    if(getPulseUser()?.id!==entry.sender.id)continue
+    if(isRetiredDm(entry.sender.id,entry.conversationId)){pulseOutboxStore.getState().remove(entry.clientId);continue}
+    if(!pulseOutboxStore.getState().queue.some(q=>q.clientId===entry.clientId))continue
     try {
       const res = await apiJson<SendResponse>(
         `/api/conversations/${encodeURIComponent(entry.conversationId)}/messages`,
@@ -102,6 +107,7 @@ export async function flushPulseOutbox(queryClient: QueryClient): Promise<number
         },
       )
       pulseOutboxStore.getState().remove(entry.clientId)
+      if(getPulseUser()?.id!==entry.sender.id||isRetiredDm(entry.sender.id,entry.conversationId))continue
       queryClient.setQueryData<ChatMessage[]>(['messages', entry.conversationId], (old) => {
         if (!old) return old // room never cached → fresh fetch covers it
         const real = res.message

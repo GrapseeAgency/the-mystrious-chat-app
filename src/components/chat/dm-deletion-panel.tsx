@@ -5,6 +5,9 @@ import {apiJson,ApiError} from '@/lib/pulse-utils'
 import {readStoredToken} from '@/lib/session-token-client'
 import {usePulseSession} from '@/lib/pulse-store'
 import {replaceHash} from '@/lib/hash-router'
+import {markRetiredDm} from '@/lib/retired-dm'
+import {pulseOutboxStore} from '@/lib/pulse-outbox'
+import {retireRoomDraft} from '@/lib/pulse-drafts'
 type Active={viewerId:string;conversationId:string;state:'active';updatedAt:string;metadataRev:number;eligible:boolean;reason:string|null}
 type Deleted={viewerId:string;conversationId:string;state:'deleted';deletedAt:string}
 type Receipt=Active|Deleted
@@ -24,6 +27,11 @@ async function request(owner:string,room:string,snapshot?:Active):Promise<Receip
 async function retire(qc:QueryClient,owner:string,room:string){
  if(usePulseSession.getState().user?.id!==owner)return
  const token=readStoredToken(owner)
+ if(!token)return
+ const fresh=markRetiredDm(owner,room)
+ retireRoomDraft(owner,room)
+ pulseOutboxStore.setState(state=>({queue:state.queue.filter(entry=>entry.sender.id!==owner||entry.conversationId!==room)}))
+ if(!fresh)return
  const roomQuery=(q:{queryKey:readonly unknown[]})=>q.queryKey[0]!=='dm-delete'&&q.queryKey.includes(room)
  // Stop active room reads before removing the projections. Full account query
  // invalidation also refreshes saved/library/search projections referencing it.
@@ -38,6 +46,21 @@ async function retire(qc:QueryClient,owner:string,room:string){
 }
 export async function confirmDmRetirement(qc:QueryClient,owner:string,room:string){
  try{const r=await request(owner,room);if(r.state==='deleted')await retire(qc,owner,room)}catch{/* absent preview/network is not proof */}
+}
+export async function reconcileDmReceiptPage(qc:QueryClient,owner:string,after:string,signal:AbortSignal):Promise<string>{
+ const token=readStoredToken(owner)
+ const current=()=>!!token&&!signal.aborted&&readStoredToken(owner)===token&&usePulseSession.getState().user?.id===owner
+ if(!current())return after
+ const page=await apiJson<{viewerId:string;receipts:Deleted[];nextCursor:string|null}>(
+  '/api/anuxeve/dm-deletion/receipts?after='+encodeURIComponent(after),{signal,cache:'no-store',headers:{Authorization:'Bearer '+token}})
+ if(!current())return after
+ const ids=page.receipts?.map(r=>r.conversationId)
+ if(page.viewerId!==owner||!Array.isArray(ids)||ids.length>100||
+  ids.some((id,i)=>typeof id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(id)||id<=(i?ids[i-1]:after))||
+  (page.nextCursor!==null&&(ids.length!==100||page.nextCursor!==ids[99]))||
+  page.receipts.some(r=>r.viewerId!==owner||r.state!=='deleted'||!Number.isFinite(Date.parse(r.deletedAt))))throw Error('Retirement receipts not confirmed.')
+ for(const row of page.receipts){if(!current())return after;await retire(qc,owner,row.conversationId)}
+ return page.nextCursor??''
 }
 export function DmDeletionPanel({owner,room}:{owner:string;room:string}){
  const qc=useQueryClient(),key=['dm-delete',owner,room]
