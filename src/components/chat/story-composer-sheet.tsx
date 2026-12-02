@@ -4,7 +4,9 @@
 // Posts to POST /api/stories and invalidates ['stories', me.id].
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { readStoredToken } from '@/lib/session-token-client'
+import { usePulseSession } from '@/lib/pulse-store'
 import { motion } from 'framer-motion'
 import { useQueryClient } from '@tanstack/react-query'
 import { ImagePlus, LoaderCircle, Type, X } from 'lucide-react'
@@ -14,6 +16,30 @@ import { apiJson, compressImageToDataUrl, gradientFor, PULSE_COLORS } from '@/li
 import { cn } from '@/lib/utils'
 import { storiesQueryKey } from '@/components/chat/stories-sheet'
 
+const PHOTO_FILTERS=['original','warm','cool','mono'] as const
+type PhotoFilter=typeof PHOTO_FILTERS[number]
+async function renderStoryFilter(source:string,filter:PhotoFilter){
+  if(filter==='original')return source
+  const image=await new Promise<HTMLImageElement>((resolve,reject)=>{
+    const el=new Image();el.onload=()=>resolve(el);el.onerror=()=>reject(Error('Could not read photo'));el.src=source
+  })
+  const canvas=document.createElement('canvas')
+  canvas.width=image.naturalWidth;canvas.height=image.naturalHeight
+  if(canvas.width<1||canvas.height<1||canvas.width>1280||canvas.height>1280)throw Error('Photo size exceeded preparation limit')
+  const ctx=canvas.getContext('2d')
+  if(!ctx)throw Error('Photo filter unavailable')
+  ctx.drawImage(image,0,0)
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height)
+  const p=pixels.data
+  for(let i=0;i<p.length;i+=4){
+    const r=p[i],g=p[i+1],b=p[i+2]
+    if(filter==='warm'){p[i]=r*1.06+5;p[i+1]=g*1.01+1;p[i+2]=b*.91}
+    else if(filter==='cool'){p[i]=r*.92;p[i+1]=g*1.01+1;p[i+2]=b*1.08+5}
+    else{const gray=r*.213+g*.715+b*.072;p[i]=gray;p[i+1]=gray;p[i+2]=gray}
+  }
+  ctx.putImageData(pixels,0,0)
+  return canvas.toDataURL('image/jpeg',.82)
+}
 export const STORY_COMPOSER_CAPTION_MAX = 280
 
 interface StoryComposerSheetProps {
@@ -30,6 +56,21 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
   const [uploading, setUploading] = useState(false)
   const [posting, setPosting] = useState(false)
   const fileRef = useRef<HTMLInputElement | null>(null)
+  const original=useRef<string|null>(null)
+  const [filter,setFilter]=useState<PhotoFilter>('original')
+  const pending=useRef<AbortController|null>(null)
+  const mounted=useRef(true)
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;pending.current?.abort()}},[])
+  const current=(token:string)=>mounted.current&&usePulseSession.getState().user?.id===me.id&&readStoredToken(me.id)===token
+  const uploadPhoto=async(dataUrl:string,token:string,signal:AbortSignal)=>{
+    if(!current(token)||signal.aborted)throw Error('Account changed')
+    const up=await apiJson<{imagePath:string}>('/api/uploads',{
+      method:'POST',headers:{Authorization:'Bearer '+token},body:JSON.stringify({dataUrl}),signal,
+    })
+    if(!current(token)||signal.aborted)throw Error('Account changed')
+    if(!up.imagePath)throw Error('Photo upload was not confirmed')
+    return up.imagePath
+  }
 
   const canPost =
     !posting &&
@@ -37,29 +78,48 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
     (mode === 'text' ? caption.trim().length > 0 : photo !== null)
 
   const pickPhoto = async (file: File | undefined) => {
-    if (!file) return
+    const token=readStoredToken(me.id)
+    if(!file||!token||!current(token)||posting)return
+    pending.current?.abort()
+    const controller=new AbortController();pending.current=controller
     setUploading(true)
     try {
-      const dataUrl = await compressImageToDataUrl(file)
-      const up = await apiJson<{ imagePath: string }>('/api/uploads', {
-        method: 'POST',
-        body: JSON.stringify({ dataUrl }),
-      })
-      setPhoto({ imagePath: up.imagePath, preview: dataUrl })
-    } catch {
-      toast.error('Could not attach that photo')
-    } finally {
-      setUploading(false)
-      if (fileRef.current) fileRef.current.value = ''
+      const dataUrl=await compressImageToDataUrl(file)
+      const path=await uploadPhoto(dataUrl,token,controller.signal)
+      original.current=dataUrl
+      setFilter('original')
+      setPhoto({imagePath:path,preview:dataUrl})
+    }catch{
+      if(!controller.signal.aborted&&current(token))toast.error('Could not attach that photo')
+    }finally{
+      if(pending.current===controller){pending.current=null;if(current(token))setUploading(false)}
+      if(fileRef.current)fileRef.current.value=''
+    }
+  }
+  const applyFilter=async(next:PhotoFilter)=>{
+    const source=original.current,token=readStoredToken(me.id)
+    if(!source||!token||!current(token)||posting||uploading||next===filter)return
+    pending.current?.abort()
+    const controller=new AbortController();pending.current=controller
+    setUploading(true)
+    try{
+      const rendered=await renderStoryFilter(source,next)
+      const path=await uploadPhoto(rendered,token,controller.signal)
+      setPhoto({imagePath:path,preview:rendered});setFilter(next)
+    }catch{
+      if(!controller.signal.aborted&&current(token))toast.error('Could not apply that filter. Your previous photo is kept.')
+    }finally{
+      if(pending.current===controller){pending.current=null;if(current(token))setUploading(false)}
     }
   }
 
   const post = async () => {
-    if (!canPost) return
+    const token=readStoredToken(me.id)
+    if(!canPost||!token||!current(token))return
     setPosting(true)
     try {
       await apiJson<{ story: unknown }>('/api/stories', {
-        method: 'POST',
+        method: 'POST',headers:{Authorization:'Bearer '+token},
         body: JSON.stringify({
           requesterId: me.id,
           caption: caption.trim(),
@@ -67,11 +127,13 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
           ...(mode === 'photo' && photo ? { imagePath: photo.imagePath } : {}),
         }),
       })
+      if(!current(token))return
       toast.success('Status posted')
       // ring row picks up the new story instantly
       void queryClient.invalidateQueries({ queryKey: storiesQueryKey(me.id) })
       onClose()
     } catch (error) {
+      if(!current(token))return
       toast.error(error instanceof Error ? error.message : 'Could not post the status')
       setPosting(false)
     }
@@ -190,6 +252,7 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
                 type="button"
                 role="tab"
                 aria-selected={active}
+                disabled={posting||uploading}
                 onClick={() => {
                   setMode(key)
                   if (key === 'photo' && !photo) fileRef.current?.click()
@@ -206,6 +269,9 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
           })}
         </div>
 
+        {mode==='photo'&&photo&&<div className="flex gap-2 overflow-x-auto px-3 pb-3" role="group" aria-label="Photo filter">
+          {PHOTO_FILTERS.map(f=><button key={f} type="button" disabled={posting||uploading} aria-pressed={filter===f} onClick={()=>void applyFilter(f)} className={cn('min-h-11 shrink-0 rounded-xl px-3 text-xs font-semibold capitalize disabled:opacity-50',filter===f?'bg-white text-zinc-900':'bg-white/10 text-white')}>{f}</button>)}
+        </div>}
         {mode === 'text' ? (
           <>
             {/* gradient swatches */}

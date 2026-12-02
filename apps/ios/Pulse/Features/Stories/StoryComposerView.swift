@@ -1,4 +1,8 @@
 import PhotosUI
+import CoreImage
+import CoreImage.CIFilterBuiltins
+import ImageIO
+import UIKit
 import SwiftUI
 
 /// Full-screen story composer (Wave 4): Text/Photo pill toggle, hard 280-char
@@ -14,6 +18,8 @@ struct StoryComposerView: View {
 
     @State private var cs = StoryComposerState()
     @State private var localPreview: UIImage?
+    @State private var originalPhoto: Data?
+    @State private var photoFilter: StoryPhotoFilter = .original
     @State private var photoItem: PhotosPickerItem?
     @State private var pickerPresent = false
     @State private var pickerOwner: UUID?
@@ -31,6 +37,7 @@ struct StoryComposerView: View {
                 stage.disabled(cs.posting)
                 captionRow.disabled(cs.posting)
                 if cs.mode == .text { swatches.disabled(cs.posting) }
+                else if originalPhoto != nil { filterPicker.disabled(cs.posting || cs.uploading) }
                 if let error = cs.error { errorBanner(error) }
                 Spacer(minLength: 0)
             }
@@ -48,7 +55,7 @@ struct StoryComposerView: View {
         .onChange(of: session.sessionGeneration) { _, _ in
             operations.stop()
             pickerOwner = nil; pickerPresent = false
-            cs = StoryComposerState(); localPreview = nil; photoItem = nil
+            cs = StoryComposerState(); localPreview = nil; photoItem = nil; originalPhoto = nil; photoFilter = .original
             onClose()
         }
     }
@@ -192,6 +199,7 @@ struct StoryComposerView: View {
                         cancelImageImport()
                         cs = cs.withImage(nil)
                         localPreview = nil
+                        originalPhoto = nil; photoFilter = .original
                     } label: {
                         Image(systemName: "arrow.counterclockwise")
                             .font(.system(size: 13, weight: .semibold))
@@ -229,6 +237,14 @@ struct StoryComposerView: View {
     }
 
     // swatches (text mode only - wire rule)
+
+    private var filterPicker: some View {
+        Picker("Photo filter",selection:Binding(get:{photoFilter},set:{applyFilter($0)})){
+            ForEach(StoryPhotoFilter.allCases,id:\.self){filter in
+                Text(filter.rawValue.capitalized).tag(filter)
+            }
+        }.pickerStyle(.segmented).accessibilityLabel("Photo filter")
+    }
 
     private var swatches: some View {
         HStack(spacing: 10) {
@@ -290,6 +306,31 @@ struct StoryComposerView: View {
 
     /// The presentation owns both preparation and upload; a new selection invalidates
     /// the old result. Keep the previous confirmed photo if its replacement fails.
+    private func applyFilter(_ next:StoryPhotoFilter){
+        guard let original=originalPhoto,next != photoFilter,!cs.posting,!cs.uploading else{return}
+        cancelImageImport()
+        let generation=session.sessionGeneration,api=session.api
+        cs=cs.withUploading(true)
+        operations.run(key:"photo",operation:{
+            do{
+                let rendered=try await Task.detached(priority:.userInitiated){try StoryPhotoFilter.render(original,next)}.value
+                try Task.checkCancellation()
+                guard session.sessionGeneration==generation else{return false}
+                let path=try await api.uploadMedia(dataUrl:PulseMediaSupport.dataUrl(mime:"image/jpeg",data:rendered))
+                try Task.checkCancellation()
+                guard session.sessionGeneration==generation else{return false}
+                localPreview=UIImage(data:rendered)
+                photoFilter=next
+                cs=cs.withImage(path).withUploading(false)
+                return true
+            }catch{
+                guard !Task.isCancelled,session.sessionGeneration==generation else{return false}
+                cs=cs.withUploading(false).withError("Couldn't apply that filter. Your previous photo is kept.")
+                return false
+            }
+        })
+    }
+
     private func pickAndUpload(_ item: PhotosPickerItem) {
         guard !cs.posting else { return }
         cancelImageImport()
@@ -306,6 +347,8 @@ struct StoryComposerView: View {
                 try Task.checkCancellation()
                 guard session.sessionGeneration == generation else { return false }
                 localPreview = UIImage(data: photo.jpeg)
+                originalPhoto = photo.jpeg
+                photoFilter = .original
                 cs = cs.withImage(path).withUploading(false)
                 return true
             } catch {
@@ -314,5 +357,36 @@ struct StoryComposerView: View {
                 return false
             }
         })
+    }
+}
+
+
+private enum StoryPhotoFilter:String,CaseIterable,Sendable {
+    case original,warm,cool,mono
+    nonisolated static func render(_ data:Data,_ filter:StoryPhotoFilter)throws->Data{
+        if filter == .original{return data}
+        guard let image=CIImage(data:data),image.extent.width>0,image.extent.height>0,
+              image.extent.width<=1280,image.extent.height<=1280 else{throw CocoaError(.fileReadCorruptFile)}
+        let matrix=CIFilter.colorMatrix()
+        matrix.inputImage=image
+        switch filter{
+        case .warm:
+            matrix.rVector=CIVector(x:1.06,y:0,z:0,w:0)
+            matrix.gVector=CIVector(x:0,y:1.01,z:0,w:0)
+            matrix.bVector=CIVector(x:0,y:0,z:0.91,w:0)
+            matrix.biasVector=CIVector(x:5.0/255,y:1.0/255,z:0,w:0)
+        case .cool:
+            matrix.rVector=CIVector(x:0.92,y:0,z:0,w:0)
+            matrix.gVector=CIVector(x:0,y:1.01,z:0,w:0)
+            matrix.bVector=CIVector(x:0,y:0,z:1.08,w:0)
+            matrix.biasVector=CIVector(x:0,y:1.0/255,z:5.0/255,w:0)
+        case .mono:
+            let gray=CIVector(x:0.213,y:0.715,z:0.072,w:0)
+            matrix.rVector=gray;matrix.gVector=gray;matrix.bVector=gray
+        case .original:break
+        }
+        guard let output=matrix.outputImage,let colorSpace=CGColorSpace(name:CGColorSpace.sRGB) else{throw CocoaError(.fileWriteUnknown)}
+        let context=CIContext(options:[.workingColorSpace:colorSpace,.outputColorSpace:colorSpace])
+        return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption:0.82])
     }
 }

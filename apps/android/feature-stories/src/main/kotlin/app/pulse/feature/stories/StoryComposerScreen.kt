@@ -3,6 +3,17 @@ package app.pulse.feature.stories
 import app.pulse.ui.PulseIcons
 import android.content.Context
 import android.net.Uri
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas as BitmapCanvas
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Paint
+import java.io.ByteArrayOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material3.FilterChip
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -61,6 +72,33 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.cancelChildren
 
+private enum class PhotoFilter(val label:String) {
+    ORIGINAL("Original"), WARM("Warm"), COOL("Cool"), MONO("Mono")
+}
+
+private suspend fun renderStoryFilter(source:String, filter:PhotoFilter):String = withContext(Dispatchers.Default) {
+    if(filter==PhotoFilter.ORIGINAL)return@withContext source
+    val bytes=android.util.Base64.decode(source.substringAfter(','),android.util.Base64.DEFAULT)
+    val original=BitmapFactory.decodeByteArray(bytes,0,bytes.size) ?: error("Could not decode photo")
+    try {
+        require(original.width in 1..1280 && original.height in 1..1280){"Photo size exceeded preparation limit"}
+        val result=Bitmap.createBitmap(original.width,original.height,Bitmap.Config.ARGB_8888)
+        try{
+            val matrix=when(filter){
+                PhotoFilter.WARM->ColorMatrix(floatArrayOf(1.06f,0f,0f,0f,5f, 0f,1.01f,0f,0f,1f, 0f,0f,.91f,0f,0f, 0f,0f,0f,1f,0f))
+                PhotoFilter.COOL->ColorMatrix(floatArrayOf(.92f,0f,0f,0f,0f, 0f,1.01f,0f,0f,1f, 0f,0f,1.08f,0f,5f, 0f,0f,0f,1f,0f))
+                PhotoFilter.MONO->ColorMatrix().apply{setSaturation(0f)}
+                else->ColorMatrix()
+            }
+            BitmapCanvas(result).drawBitmap(original,0f,0f,Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply{colorFilter=ColorMatrixColorFilter(matrix)})
+            currentCoroutineContext().ensureActive()
+            val output=ByteArrayOutputStream()
+            check(result.compress(Bitmap.CompressFormat.JPEG,82,output)){"Could not encode filtered photo"}
+            "data:image/jpeg;base64,"+android.util.Base64.encodeToString(output.toByteArray(),android.util.Base64.NO_WRAP)
+        }finally{result.recycle()}
+    }finally{original.recycle()}
+}
+
 private val Zinc700 = Color(0xFF3F3F46)
 private val Zinc800 = Color(0xFF27272A)
 private val Emerald600 = Color(0xFFC9762B) // EMB-B ember
@@ -99,6 +137,8 @@ fun StoryComposerScreen(
 private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Unit, storiesVm: StoriesViewModel) {
     var cs by remember { mutableStateOf(ComposerState()) }
     var localPreview by remember { mutableStateOf<ByteArray?>(null) }
+    var originalPhoto by remember { mutableStateOf<String?>(null) }
+    var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
     var photoJob by remember { mutableStateOf<Job?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -116,12 +156,36 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     currentCoroutineContext().ensureActive()
                     if (!storiesVm.acceptsComposer(session)) return@launch
                     localPreview = android.util.Base64.decode(dataUrl.substringAfter(','), android.util.Base64.DEFAULT)
+                    originalPhoto = dataUrl
+                    photoFilter = PhotoFilter.ORIGINAL
                     cs = cs.withImage(path).withUploading(false)
                 } catch (cancelled: CancellationException) { throw cancelled
                 } catch (failure: Exception) {
                     if (storiesVm.acceptsComposer(session)) cs = cs.withUploading(false)
                         .withError(failure.message ?: "Couldn't upload that photo. Any previous photo is kept.")
                 }
+            }
+        }
+    }
+
+    fun applyFilter(next:PhotoFilter){
+        val original=originalPhoto ?: return
+        if(session==null||cs.posting||cs.uploading||next==photoFilter)return
+        photoJob?.cancel()
+        cs=cs.withUploading(true)
+        photoJob=scope.launch {
+            try{
+                val rendered=renderStoryFilter(original,next)
+                currentCoroutineContext().ensureActive()
+                val path=storiesVm.uploadStoryImage(rendered,session).getOrThrow()
+                currentCoroutineContext().ensureActive()
+                if(!storiesVm.acceptsComposer(session))return@launch
+                localPreview=android.util.Base64.decode(rendered.substringAfter(','),android.util.Base64.DEFAULT)
+                photoFilter=next
+                cs=cs.withImage(path).withUploading(false)
+            }catch(cancelled:CancellationException){throw cancelled}
+            catch(failure:Exception){
+                if(storiesVm.acceptsComposer(session))cs=cs.withUploading(false).withError("Couldn't apply that filter. Your previous photo is kept.")
             }
         }
     }
@@ -286,6 +350,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
             }
 
             Spacer(Modifier.height(10.dp))
+
+            if(cs.mode==ComposerState.Mode.PHOTO && originalPhoto!=null){
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    PhotoFilter.entries.forEach{filter->
+                        FilterChip(selected=photoFilter==filter,onClick={applyFilter(filter)},enabled=!cs.uploading&&!cs.posting,label={Text(filter.label)})
+                    }
+                }
+            }
 
             // Caption (photo mode: optional) + live 280 counter.
             Row(verticalAlignment = Alignment.CenterVertically) {
