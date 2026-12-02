@@ -325,4 +325,29 @@ BEGIN
 END $anuxeve$;
 DROP TRIGGER IF EXISTS anuxeve_circle_events ON close_friends;
 CREATE TRIGGER anuxeve_circle_events AFTER INSERT OR DELETE ON close_friends FOR EACH ROW EXECUTE FUNCTION anuxeve_circle_event();
+CREATE TABLE IF NOT EXISTS direct_calls(
+ id text PRIMARY KEY,
+ room_id text NOT NULL REFERENCES rooms(id),
+ caller_id text NOT NULL REFERENCES accounts(id),
+ callee_id text NOT NULL REFERENCES accounts(id),
+ client_id text NOT NULL,
+ mode text NOT NULL CHECK(mode IN ('voice','video')),
+ state text NOT NULL CHECK(state IN ('ringing','active','ended','declined','expired')),
+ offer text,answer text,
+ revision bigint NOT NULL DEFAULT 0,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ expires_at timestamptz NOT NULL,
+ ended_at timestamptz,
+ CHECK(caller_id<>callee_id),
+ UNIQUE(caller_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS direct_calls_caller_idx ON direct_calls(caller_id,state,expires_at);
+CREATE INDEX IF NOT EXISTS direct_calls_callee_idx ON direct_calls(callee_id,state,expires_at);
+CREATE OR REPLACE FUNCTION anuxeve_call_event() RETURNS trigger LANGUAGE plpgsql AS $anuxeve$
+BEGIN
+ INSERT INTO account_events(account_id) VALUES(NEW.caller_id),(NEW.callee_id);
+ RETURN NULL;
+END $anuxeve$;
+DROP TRIGGER IF EXISTS anuxeve_call_events ON direct_calls;
+CREATE TRIGGER anuxeve_call_events AFTER INSERT OR UPDATE OF state ON direct_calls FOR EACH ROW EXECUTE FUNCTION anuxeve_call_event();
 COMMIT;
