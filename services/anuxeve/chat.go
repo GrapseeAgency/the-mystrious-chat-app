@@ -7,6 +7,7 @@ import (
  "net/http"
  "regexp"
  "strings"
+ "strconv"
  "time"
  "unicode/utf8"
 )
@@ -50,13 +51,15 @@ func (s *server) messages(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ limit:=50
+ if raw:=r.URL.Query().Get("limit");raw!=""{v,e:=strconv.Atoi(raw);if e!=nil||v<1||v>200{return fail(400,"Invalid page size.")};limit=v}
  before:=r.URL.Query().Get("before")
  var at time.Time;var key string
  if before!=""{parts:=strings.SplitN(before,"|",2);if len(parts)!=2||len(parts[1])!=32{return fail(400,"Invalid cursor.")};at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid cursor.")};key=parts[1]}
- rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND (expires_at IS NULL OR expires_at>now()) AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT 51",room,key,at)
+ rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND (expires_at IS NULL OR expires_at>now()) AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT $4",room,key,at,limit+1)
  if err!=nil{return err};items:=[]message{}
  for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
- var next any;if len(items)>50{items=items[:50];m:=items[49];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}
+ var next any;if len(items)>limit{items=items[:limit];m:=items[limit-1];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}
  // No read receipt merely for polling. Explicit viewport acknowledgement below.
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"messages":items,"nextCursor":next});return nil
 }
@@ -94,6 +97,7 @@ func (s *server) retireRoom(w http.ResponseWriter,r *http.Request)error{
  if err=lockRoom(ctx,tx,r,owner,room,true);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM messages WHERE room_id=$1",room);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM room_reads WHERE room_id=$1",room);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"DELETE FROM room_typing WHERE room_id=$1",room);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"UPDATE rooms SET retired_at=now() WHERE id=$1",room);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"retired":true});return nil
 }

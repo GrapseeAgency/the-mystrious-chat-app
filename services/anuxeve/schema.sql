@@ -201,4 +201,9 @@ CREATE TABLE IF NOT EXISTS chat_preferences(
  theme text NOT NULL DEFAULT 'standard' CHECK(theme IN ('standard','aurora','neon','ember')),
  revision bigint NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS room_typing(
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ expires_at timestamptz NOT NULL,PRIMARY KEY(room_id,account_id)
+);
 COMMIT;

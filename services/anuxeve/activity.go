@@ -1,0 +1,41 @@
+package main
+import(
+ "database/sql"
+ "net/http"
+ "time"
+)
+func (s *server) roomActivity(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ var peer string
+ if err=tx.QueryRowContext(ctx,"SELECT CASE WHEN low_id=$1 THEN high_id ELSE low_id END FROM rooms WHERE id=$2",owner,room).Scan(&peer);err!=nil{return err}
+ own,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return err};other,err:=readChatPrefs(ctx,tx,peer);if err!=nil{return err}
+ var seen *time.Time
+ if own.ReadReceipts&&other.ReadReceipts{
+  if err=tx.QueryRowContext(ctx,"SELECT (SELECT read_at FROM room_reads WHERE room_id=$1 AND account_id=$2)",room,peer).Scan(&seen);err!=nil{return err}
+ }
+ var typing bool
+ if other.TypingVisible{
+  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM room_typing WHERE room_id=$1 AND account_id=$2 AND expires_at>now()) AND EXISTS(SELECT 1 FROM accounts WHERE id=$2 AND presence<>'invisible')",room,peer).Scan(&typing);err!=nil{return err}
+ }
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerReadAt":seen,"peerTyping":typing});return nil
+}
+func (s *server) typing(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ var b struct{Active bool `json:"active"`}
+ if err=decode(w,r,&b);err!=nil{return err}
+ if err=s.throttle(ctx,"typing",owner,40,time.Minute);err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{});if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ p,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return err}
+ var visible bool
+ if err=tx.QueryRowContext(ctx,"SELECT presence<>'invisible' FROM accounts WHERE id=$1",owner).Scan(&visible);err!=nil{return err}
+ active:=b.Active&&p.TypingVisible&&visible
+ if active{
+  if _,err=tx.ExecContext(ctx,"INSERT INTO room_typing(room_id,account_id,expires_at) VALUES($1,$2,now()+interval '5 seconds') ON CONFLICT(room_id,account_id) DO UPDATE SET expires_at=excluded.expires_at",room,owner);err!=nil{return err}
+ }else{
+  if _,err=tx.ExecContext(ctx,"DELETE FROM room_typing WHERE room_id=$1 AND account_id=$2",room,owner);err!=nil{return err}
+ }
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"active":active});return nil
+}

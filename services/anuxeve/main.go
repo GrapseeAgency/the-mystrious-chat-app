@@ -99,6 +99,8 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/rooms/{room}/attachments/{message}",s.readAttachment)
  route(m,"GET /api/v2/upload-quota",s.uploadQuota)
  route(m,"POST /api/v2/rooms/{room}/read",s.readRoom)
+ route(m,"GET /api/v2/rooms/{room}/activity",s.roomActivity)
+ route(m,"POST /api/v2/rooms/{room}/typing",s.typing)
  route(m,"PATCH /api/v2/rooms/{room}/messages/{message}",s.editMessage)
  route(m,"DELETE /api/v2/rooms/{room}/messages/{message}",s.deleteMessage)
  route(m,"GET /api/v2/chat-preferences",s.chatPreferences)

@@ -4,6 +4,8 @@
  import Message from './Message.svelte'
  import Attachment from './Attachment.svelte'
  import UploadAllowance from './UploadAllowance.svelte'
+ import ChatPreferences from './ChatPreferences.svelte'
+ import MessageActions from './MessageActions.svelte'
  import GlobalChat from './GlobalChat.svelte'
  import Communities from './Communities.svelte'
  import LivingTree from './LivingTree.svelte'
@@ -14,20 +16,21 @@
  let session=null,epoch=0,tab='home',error='',busy=false,reading=false,loadSerial=0
  let profile=null,draft=null,rooms=[],connections=[],people=[],stories=[],room=null,messages=[],nextMessages=null
  let search='',scope='global',nextPeople=null,nextConnections=null
- let body='',effect='none',sendAttempt=null,file=null,fileAttempt=null
+ let body='',effect='none',sendAttempt=null,file=null,fileAttempt=null,chatPrefs=null,activity=null,typingAt=0
  let caption='',background='dawn',visibility='private',music='none',storyAttempt=null
  let security=null,armed=false,composer=false,retireArmed=false,scroller,globalOpen=false,tree=null,constellationRoot=null,expressionPeer=null,communitiesOpen=false
  const tabs=[['home','⌂','Home'],['explore','✧','Explore'],['plus','＋','Create'],['alerts','♧','Notifications'],['profile','◉','Profile']]
  function current(e){return session&&epoch===e}
  async function call(path,options={}){const e=epoch,token=session?.token;if(!token)throw Error('Sign in.');const r=await api(path,{...options,token});if(!current(e)||session.token!==token)throw Error('Account changed.');return r}
  function owner(r,key){return requireOwner(r,session.user.id,key)}
- function reset(){epoch++;loadSerial++;session=null;globalOpen=false;communitiesOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';file=null;fileAttempt=null;sendAttempt=null;storyAttempt=null;security=null;armed=false}
+ function reset(){epoch++;loadSerial++;session=null;globalOpen=false;communitiesOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';file=null;fileAttempt=null;chatPrefs=null;activity=null;typingAt=0;sendAttempt=null;storyAttempt=null;security=null;armed=false}
  function signIn(r){reset();session=r;void load()}
  async function action(fn){if(busy||!session)return;const e=epoch;busy=true;error='';try{await fn()}catch(err){if(current(e))error=err.message}finally{if(current(e))busy=false}}
  async function load(){
   if(!session||reading)return;reading=true;const e=epoch,serial=++loadSerial,active=tab,target=room?.id
   const owns=()=>current(e)&&serial===loadSerial&&tab===active
   try{
+   if(!chatPrefs||active==='profile'){const p=owner(await call('/api/v2/chat-preferences'));if(!owns())return;chatPrefs=p}
    if(active==='home'||active==='alerts'){
     const r=owner(await call('/api/v2/rooms'));if(!owns())return;rooms=r.rooms
     if(active==='home'){const r=owner(await call('/api/v2/stories'));if(!owns())return;stories=r.stories}
@@ -42,13 +45,13 @@
     if(active==='explore'&&profile.discovery!=='off'&&!people.length)await discover(false)
     if(active==='profile'){const q=owner(await call('/api/anuxeve/auth/security'));if(!owns())return;security=q;const t=owner(await call('/api/v2/tree'));if(!owns())return;tree=t}
    }
-   if(target&&room?.id===target)await refreshMessages()
+   if(target&&room?.id===target){if(!rooms.some(x=>x.id===target)){room=null;messages=[];activity=null;return}await refreshMessages()}
   }catch(err){if(owns())error=err.message}
   finally{if(serial===loadSerial)reading=false}
  }
  const timer=setInterval(()=>{if(session&&!busy&&document.visibilityState==='visible')void load()},10000)
  onDestroy(()=>clearInterval(timer))
- function navigate(next){if(busy)return;loadSerial++;reading=false;globalOpen=false;communitiesOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];file=null;fileAttempt=null;retireArmed=false;draft=null;connections=[];nextConnections=null
+ function navigate(next){if(busy)return;loadSerial++;reading=false;globalOpen=false;communitiesOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];activity=null;typingAt=0;file=null;fileAttempt=null;retireArmed=false;draft=null;connections=[];nextConnections=null
   if(next==='plus'){composer=true;return}
   composer=false;tab=next;void load()
  }
@@ -87,26 +90,45 @@
  }
  async function refreshMessages(older=false){
   const id=room?.id;if(!id)return
-  const boundary=older&&nextMessages?'?before='+encodeURIComponent(nextMessages):''
-  const r=owner(await call('/api/v2/rooms/'+id+'/messages'+boundary))
-  if(room?.id!==id||r.roomId!==id)return
-  if(older){messages=[...r.messages.reverse(),...messages];nextMessages=r.nextCursor}
-  else{const old=messages.filter(m=>!r.messages.some(x=>x.id===m.id));const page=[...r.messages].reverse();messages=[...old.filter(m=>page[0]&&Date.parse(m.createdAt)<Date.parse(page[0].createdAt)),...page];if(!old.length)nextMessages=r.nextCursor}
+  // Re-read the entire loaded recent window rather than retain stale deleted
+  // messages or expired attachment previews from an earlier poll.
+  const limit=Math.min(200,Math.max(50,messages.length+(older?50:0)))
+  try{
+   const r=owner(await call('/api/v2/rooms/'+id+'/messages?limit='+limit))
+   if(room?.id!==id||r.roomId!==id)return
+   messages=[...r.messages].reverse();nextMessages=limit<200?r.nextCursor:null
+   const a=owner(await call('/api/v2/rooms/'+id+'/activity'))
+   if(room?.id===id&&a.roomId===id)activity=a
+  }catch(e){if(room?.id===id){messages=[];activity=null;nextMessages=null;if(e.status===404||e.status===403)room=null}throw e}
+ }
+ async function signalTyping(active=true){
+  const id=room?.id;if(!id||!chatPrefs?.preferences?.typingVisible)return
+  if(active&&Date.now()-typingAt<3000)return
+  typingAt=Date.now()
+  try{await call('/api/v2/rooms/'+id+'/typing',{method:'POST',body:{active}})}catch{}
+ }
+ async function mutateMessage(item,text,remove){
+  const id=room?.id;if(!id)return
+  const r=owner(await call('/api/v2/rooms/'+id+'/messages/'+item.id,{method:remove?'DELETE':'PATCH',body:{revision:item.revision,...(remove?{}:{body:text})}}))
+  if(r.roomId!==id||r.message?.id!==item.id||r.message.senderId!==session.user.id||(remove?!r.message.deletedAt:r.message.body!==text))throw Error('Message change not confirmed.')
+  await refreshMessages()
  }
  async function send(){
   const id=room?.id,text=body.trim();if(!id||!text)return
-  const key=JSON.stringify([id,text,effect]);if(sendAttempt?.key!==key)sendAttempt={key,id:crypto.randomUUID()}
-  const r=await call('/api/v2/rooms/'+id+'/messages',{method:'POST',body:{body:text,effect,clientId:sendAttempt.id}})
+  const expirySeconds=chatPrefs?.preferences?.expirySeconds??0
+  const key=JSON.stringify([id,text,effect,expirySeconds]);if(sendAttempt?.key!==key)sendAttempt={key,id:crypto.randomUUID()}
+  const r=await call('/api/v2/rooms/'+id+'/messages',{method:'POST',body:{body:text,effect,clientId:sendAttempt.id,expirySeconds}})
   if(r.roomId!==id||r.message?.senderId!==session.user.id||r.message.clientId!==sendAttempt.id||r.message.body!==text)throw Error('Send not confirmed.')
   if(room?.id!==id)return
-  body='';effect='none';sendAttempt=null;await refreshMessages();await tick();if(scroller)scroller.scrollTop=scroller.scrollHeight
+  body='';effect='none';sendAttempt=null;void signalTyping(false);await refreshMessages();await tick();if(scroller)scroller.scrollTop=scroller.scrollHeight
  }
  async function sendFile(){
   const id=room?.id,selected=file,e=epoch,token=session?.token;if(!id||!selected||!token)return
   if(selected.size<1||selected.size>10485760)throw Error('Choose a file no larger than 10 MiB.')
-  if(fileAttempt?.file!==selected||fileAttempt.room!==id)fileAttempt={file:selected,room:id,id:crypto.randomUUID()}
+  const expiry=chatPrefs?.preferences?.expirySeconds??0
+  if(fileAttempt?.file!==selected||fileAttempt.room!==id||fileAttempt.expiry!==expiry)fileAttempt={file:selected,room:id,expiry,id:crypto.randomUUID()}
   const attempt=fileAttempt,form=new FormData();form.append('file',selected,selected.name)
-  const response=await fetch('/api/v2/rooms/'+encodeURIComponent(id)+'/attachments',{method:'POST',body:form,headers:{Authorization:'Bearer '+token,'X-Client-Id':attempt.id},cache:'no-store',credentials:'omit'})
+  const response=await fetch('/api/v2/rooms/'+encodeURIComponent(id)+'/attachments',{method:'POST',body:form,headers:{Authorization:'Bearer '+token,'X-Client-Id':attempt.id,'X-Expiry-Seconds':String(attempt.expiry)},cache:'no-store',credentials:'omit'})
   const r=await response.json().catch(()=>null)
   if(!current(e)||session.token!==token||room?.id!==id)return
   if(!response.ok)throw Error(r?.error??'Upload not confirmed.')
@@ -147,7 +169,7 @@
 </script>
 {#if !session}<Auth onSignIn={signIn}/>
 {:else}
- <div class="app-shell">
+ <div class={"app-shell theme-"+(chatPrefs?.preferences?.theme??"standard")} class:reduced={chatPrefs?.preferences?.reducedMotion===true}>
   <header class="app-header"><div><span class="eyebrow">Anuxeve</span><h1>{room?room.name:composer?'New story':tab==='home'?'Your world':tab==='explore'?'Explore':tab==='alerts'?'Notifications':'Your profile'}</h1></div><div class="avatar" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div></header>
   {#if error}<div class="notice" role="alert">{error}<button aria-label="Dismiss error" on:click={()=>error=''}>×</button></div>{/if}
   <main class="main-content">
@@ -160,8 +182,10 @@
    {:else if room}
     <div class="actions"><button on:click={()=>{room=null;messages=[];void load()}}>← All chats</button><button disabled={busy||!messages.length} on:click={()=>action(markRead)}>Mark read</button><button class="danger" disabled={busy} on:click={()=>retireArmed=!retireArmed}>Delete chat</button></div>
     {#if retireArmed}<section class="panel"><p>Delete this entire conversation for both people? This cannot be undone.</p><div class="actions"><button class="danger" disabled={busy} on:click={()=>action(retire)}>Confirm deletion</button><button on:click={()=>retireArmed=false}>Cancel</button></div></section>{/if}
-    <div class="message-list" bind:this={scroller}>{#if nextMessages}<button disabled={busy} on:click={()=>action(()=>refreshMessages(true))}>Load earlier messages</button>{/if}{#if !messages.length}<p class="muted">Start your conversation.</p>{/if}{#each messages as item (item.id)}{#if item.fileName}<Attachment {item} roomId={room.id} mine={item.senderId===session.user.id} download={downloadFile}/>{:else}<Message {item} mine={item.senderId===session.user.id}/>{/if}{/each}</div>
-    <form class="composer" on:submit|preventDefault={()=>action(send)}><label>Message<textarea rows="2" bind:value={body} maxlength="8000" required></textarea></label><div class="actions"><select aria-label="Message effect" bind:value={effect}><option value="none">Ordinary</option><option value="explosive">Explosive</option><option value="magic">Magic gesture</option></select><button class="primary" disabled={busy||!body.trim()}>Send</button></div></form>
+    <div class="message-list" bind:this={scroller}>{#if nextMessages}<button disabled={busy} on:click={()=>action(()=>refreshMessages(true))}>Load earlier messages</button>{/if}{#if !messages.length}<p class="muted">Start your conversation.</p>{/if}{#each messages as item (item.id)}<div class="message-unit" class:mine={item.senderId===session.user.id}>{#if item.fileName}{#key item.id+":"+item.revision}<Attachment {item} roomId={room.id} mine={item.senderId===session.user.id} download={downloadFile}/>{/key}{:else}<Message {item} mine={item.senderId===session.user.id}/>{/if}{#if item.senderId===session.user.id&&!item.deletedAt}<MessageActions {item} premium={chatPrefs?.premium===true} disabled={busy} change={mutateMessage}/>{#if activity?.peerReadAt&&Date.parse(activity.peerReadAt)>=Date.parse(item.createdAt)}<small class="read-receipt">Seen</small>{/if}{/if}</div>{/each}</div>
+    {#if activity?.peerTyping}<p class="muted" role="status">Typing…</p>{/if}
+    {#if chatPrefs?.preferences?.expirySeconds}<small>New messages expire after {chatPrefs.preferences.expirySeconds/3600} hours.</small>{/if}
+    <form class="composer" on:submit|preventDefault={()=>action(send)}><label>Message<textarea rows="2" bind:value={body} maxlength="8000" required on:input={()=>void signalTyping()} on:blur={()=>void signalTyping(false)}></textarea></label><div class="actions"><select aria-label="Message effect" bind:value={effect}><option value="none">Ordinary</option><option value="explosive">Explosive</option><option value="magic">Magic gesture</option></select><button class="primary" disabled={busy||!body.trim()}>Send</button></div></form>
     <section class="panel compact"><label>Attach photo, audio or document<input type="file" disabled={busy} on:change={e=>{file=e.currentTarget.files?.[0]??null;fileAttempt=null}}></label>{#if file}<p>{file.name} · {(file.size/1048576).toFixed(2)} MiB</p><div class="actions"><button class="primary" disabled={busy} on:click={()=>action(sendFile)}>Send attachment</button><button disabled={busy} on:click={()=>{file=null;fileAttempt=null}}>Cancel</button></div>{/if}<small>Private chat attachments · maximum 10 MiB each.</small></section>
    {:else if tab==='home'}
     <section><div class="section-title"><h2>Stories</h2><button on:click={()=>navigate('plus')}>+ Your story</button></div><div class="story-grid">{#each stories as story (story.id)}<article class={'story-preview '+story.background}><strong>{story.name}</strong><p>{story.caption}</p>{#if story.music!=='none'}<StoryMusic track={story.music}/>{/if}<button on:click={()=>constellationRoot=story.id}>Starlink</button>{#if story.authorId===session.user.id}<button disabled={busy} on:click={()=>action(()=>removeStory(story.id))}>Remove</button>{/if}</article>{:else}<p class="muted">No stories yet. Share your first moment.</p>{/each}</div></section>
@@ -181,6 +205,7 @@
     {#if draft}<section class="panel"><div class="profile-hero"><div class="avatar large" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div><h2>{session.user.name}</h2><small>@{session.user.username} · {session.user.treeStyle} tree</small></div><form on:submit|preventDefault={()=>action(saveProfile)}><label>Display name<input bind:value={draft.name} maxlength="60" required></label><label>Bio<textarea bind:value={draft.about} maxlength="280"></textarea></label><label>Availability<select bind:value={draft.presence}><option value="available">Available</option><option value="away">Away</option><option value="dnd">Do not disturb</option><option value="invisible">Invisible</option></select></label><label class="toggle"><input type="checkbox" bind:checked={draft.privateAccount}>Private account</label><label>Discovery<select bind:value={draft.discovery} disabled={draft.privateAccount}><option value="off">Off</option><option value="region">My region</option><option value="global">Global</option></select></label>{#if draft.discovery==='region'&&!draft.privateAccount}<label>Broad region<input bind:value={draft.region} maxlength="64" required></label>{/if}<button class="primary" disabled={busy}>Save profile</button></form></section>{:else}<p class="muted">Loading profile…</p>{/if}
     <Expression {call} owner={session.user.id}/>
     <UploadAllowance {call} owner={session.user.id}/>
+    <ChatPreferences {call} owner={session.user.id} onSaved={r=>chatPrefs=r}/>
     <section class="panel"><h2>Account security</h2><p>{security?security.otherSessions+' other active credentials':'Session count unavailable'}</p><div class="actions"><button disabled={busy} on:click={()=>action(async()=>{security=owner(await call('/api/anuxeve/auth/security'))})}>Refresh</button>{#if security?.otherSessions>0}<button class="danger" disabled={busy} on:click={()=>armed?action(revoke):armed=true}>{armed?'Confirm revocation':'Revoke other sessions'}</button>{/if}{#if armed}<button on:click={()=>armed=false}>Cancel</button>{/if}</div><button disabled={busy} on:click={()=>action(signOut)}>Sign out</button><button on:click={localSignOut}>Forget local credential</button></section>
    {/if}
   </main>
