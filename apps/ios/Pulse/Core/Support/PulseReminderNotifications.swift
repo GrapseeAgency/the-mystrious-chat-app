@@ -151,6 +151,8 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// Cold-start handoff: a tap delivered before RootView attached its
     /// closure is stored here and consumed on attach.
     @MainActor private var lastTappedLink: PulseDeepLink?
+    @MainActor private var lastTappedOwner: String?
+    @MainActor private var lastTappedOrigin: String?
 
     public func userNotificationCenter(
         _ center: UNUserNotificationCenter,
@@ -247,7 +249,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                       !PulsePushProvenance.isForeign(stamped: userInfo["origin"] as? String, configured: PulseEndpoints.gatewayBase) else { return }
                 if let recipient = userInfo["recipientUserId"] as? String, recipient != viewer.id { return }
                 if let owner = userInfo["ownerId"] as? String, owner != viewer.id { return }
-                self?.route(link)
+                self?.route(link, owner: viewer.id)
             }
             return
         }
@@ -257,18 +259,24 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// Cold-start replay - returns (and clears) a tap that arrived before the
     /// RootView closure was assigned. Nil when nothing is pending.
     @MainActor public func consumeLastTappedLink() -> PulseDeepLink? {
-        defer { lastTappedLink = nil }
+        defer { lastTappedLink = nil; lastTappedOwner = nil; lastTappedOrigin = nil }
+        guard lastTappedOwner == PulseKeychain.shared.loadViewer()?.id,
+              !PulsePushProvenance.isForeign(stamped: lastTappedOrigin, configured: PulseEndpoints.gatewayBase) else { return nil }
         return lastTappedLink
     }
 
     /// Buffer only before attachment. A warm tap must not remain queued and
     /// reopen itself on a later RootView appearance. All handoffs share main.
-    @MainActor func route(_ link: PulseDeepLink) {
+    @MainActor func route(_ link: PulseDeepLink, owner: String? = nil) {
         if let onDeepLink {
             lastTappedLink = nil
+            lastTappedOwner = nil
+            lastTappedOrigin = nil
             onDeepLink(link)
         } else {
             lastTappedLink = link
+            lastTappedOwner = owner ?? PulseKeychain.shared.loadViewer()?.id
+            lastTappedOrigin = PulseEndpoints.gatewayBase
         }
     }
 

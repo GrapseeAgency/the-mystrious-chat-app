@@ -75,7 +75,8 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     private var shellObscuresReading: Bool {
-        newChatOpen || settingsOpen || storiesOpen || callsOpen || savedLibraryOpen || pendingInvite != nil
+        newChatOpen || settingsOpen || storiesOpen || callsOpen || savedLibraryOpen || pendingInvite != nil ||
+            shareInEntry != nil || appLock.needsLock
     }
 
     private var colorScheme: ColorScheme? {
@@ -185,13 +186,17 @@ struct RootView: View {
         }
         .onChange(of: session.ready) { _, ready in
             guard ready else { return }
+            rescanShareInInbox()
             session.validateStoredIdentity { name in
                 prefs.setViewer(nil)
                 session.toasts.show("“\(name)” no longer exists on this Pulse.")
             }
         }
         .onChange(of: appLock.needsLock) { _, locked in
-            if !locked { Task { await session.markReadIfVisible(conversationId: session.activeRoomId) } }
+            if !locked {
+                rescanShareInInbox()
+                Task { await session.markReadIfVisible(conversationId: session.activeRoomId) }
+            }
         }
         .onChange(of: prefs.uiTheme) { _, theme in
             PulseTheme.activeUiTheme = theme
@@ -248,7 +253,9 @@ struct RootView: View {
             savedLibraryOpen = false
             pendingInvite = nil
             shareInEntry = nil
+            shareInConversations = []
             pendingLoginName = nil
+            tab = .chats
         }
         .onChange(of: shellObscuresReading, initial: true) { _, presented in
             session.setShellReadObscured(presented)
@@ -492,15 +499,25 @@ struct RootView: View {
             // R42 - the share extension's inbox: prepared external shares
             // deliver through the SAME durable outbox as in-app sends.
             .sheet(item: $shareInEntry) { entry in
+                let owner = session.viewer?.id
+                let epoch = session.sessionGeneration
                 ShareInSheet(
                     entry: entry,
                     conversations: shareInConversations,
                     viewerId: session.viewer?.id,
-                    deliver: { conversation, done in deliverShareIn(entry, to: conversation, done: done) },
+                    deliver: { conversation, done in
+                        guard owner == session.viewer?.id, epoch == session.sessionGeneration,
+                              !appLock.needsLock else {
+                            done("Your account changed or was locked. The share is still saved.")
+                            return
+                        }
+                        deliverShareIn(entry, to: conversation, done: done)
+                    },
                     onConsumed: { id in consumeShareIn(id) },
                     onRemoved: { id in
-                        ShareInInbox.remove(id: id)
-                        rescanShareInInbox()
+                        guard owner == session.viewer?.id, epoch == session.sessionGeneration,
+                              !appLock.needsLock else { return }
+                        consumeShareIn(id)
                     },
                     onDismiss: {
                         // "Later" keeps the entry; the next foreground rescan
@@ -735,9 +752,10 @@ struct RootView: View {
     /// Scan the App Group inbox (launch + every foreground). Presents the
     /// oldest pending share when the shell is up and nothing blocks reading.
     private func rescanShareInInbox() {
+        guard shareInEntry == nil, session.ready, !appLock.needsLock, pendingInvite == nil else { return }
         let entries = ShareInInbox.scan()
-        if shareInEntry == nil, let oldest = entries.first, session.ready,
-           appLock.needsLock == false, pendingInvite == nil {
+        if let oldest = entries.first {
+            shareInConversations = ((try? session.store?.cachedConversations()) ?? []).map { WireConversationSummary(cached: $0) }
             shareInEntry = oldest
         }
     }

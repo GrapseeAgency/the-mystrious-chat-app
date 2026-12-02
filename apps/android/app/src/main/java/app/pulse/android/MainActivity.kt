@@ -210,6 +210,13 @@ private val DOCK_TABS = listOf(
  */
 data class ShortcutRequest(val tab: String? = null, val action: String? = null)
 
+data class ExternalLinkRequest(
+    val link: app.pulse.core.link.PulseDeepLink,
+    val recipient: String?,
+    val origin: String?,
+    val ticket: String = java.util.UUID.randomUUID().toString(),
+)
+
 /** R10-a - extras + actions shared with res/xml/shortcuts.xml. */
 const val ACTION_SHORTCUT = "app.pulse.android.action.SHORTCUT"
 const val EXTRA_SHORTCUT_TAB = "pulse.shortcut.tab"
@@ -258,7 +265,7 @@ class MainActivity : FragmentActivity() {
     @Inject lateinit var appLock: app.pulse.android.security.PulseAppLock
 
     /** Wave 6 - pulse:// deep links (invite/user/room); consumed by the shell. */
-    private val deepLinks = MutableStateFlow<app.pulse.core.link.PulseDeepLink?>(null)
+    private val deepLinks = MutableStateFlow<ExternalLinkRequest?>(null)
 
     /** R10-a - the share-in payload forwarded by ShareInActivity (null = none). */
     private val shareIn = MutableStateFlow<ShareInPayload?>(null)
@@ -435,7 +442,7 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun handleIntent(intent: android.content.Intent?) {
-        deepLinks.value = app.pulse.core.link.PulseDeepLink.parse(intent?.dataString)
+        val link = app.pulse.core.link.PulseDeepLink.parse(intent?.dataString)
             ?: runCatching {
                 app.pulse.core.link.PulseDeepLink.notificationRoom(
                     intent?.getStringExtra("kind"),
@@ -443,6 +450,9 @@ class MainActivity : FragmentActivity() {
                     intent?.getStringExtra("messageId"),
                 )
             }.getOrNull()
+        if (link != null) deepLinks.value = ExternalLinkRequest(
+            link, intent?.getStringExtra("recipientUserId"), intent?.getStringExtra("origin"),
+        )
         when (intent?.action) {
             ShareInActivity.ACTION_SHARE_IN -> {
                 val text = intent.getStringExtra(ShareInActivity.EXTRA_SHARE_TEXT)
@@ -500,7 +510,7 @@ class MainActivity : FragmentActivity() {
 
 @Composable
 fun PulseRoot(
-    deepLink: app.pulse.core.link.PulseDeepLink? = null,
+    deepLink: ExternalLinkRequest? = null,
     onConsumeDeepLink: () -> Unit = {},
     // R8 Task 3-c - the repository rides down to the shell so the FCM
     // registration can sync the moment a viewer identity exists.
@@ -529,6 +539,10 @@ fun PulseRoot(
     val viewerName by session.viewerName.collectAsStateWithLifecycle()
     val viewerColor by session.viewerColor.collectAsStateWithLifecycle()
     val storedBase by session.serverBase.collectAsStateWithLifecycle()
+    val accountFlow = remember(repository) { repository.observeAccountRepository() }
+    val boundAccount by accountFlow.collectAsStateWithLifecycle(initialValue = repository.boundToCurrentAccount())
+    val accountEpoch = boundAccount.attachmentSessionKey()
+    val accountReady = !viewerId.isNullOrBlank() && boundAccount.viewerId == viewerId && accountEpoch != null
     // Cold-start race guard (R54): PulseApplication applies the stored gateway
     // asynchronously - if composition lands first, re-apply the persisted base
     // here so the native mirror mounts with the gateway on the very first launch.
@@ -544,14 +558,22 @@ fun PulseRoot(
     // the profile page, invite codes mount the join sheet, shortcut actions
     // open the composer or search, and share-in mounts the share sheet - all
     // over the mirror, all self-consuming.
-    var pendingRoomId by remember { mutableStateOf<String?>(null) }
-    var pendingJumpMessageId by remember { mutableStateOf<String?>(null) }
-    var pendingUserId by remember { mutableStateOf<String?>(null) }
-    var pendingInvite by remember { mutableStateOf<String?>(null) }
-    var pendingTab by remember { mutableStateOf<app.pulse.android.mirror.MirrorTab?>(null) }
-    var pendingAction by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(deepLink) {
-        val link = deepLink ?: return@LaunchedEffect
+    var pendingRoomId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
+    var pendingJumpMessageId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
+    var pendingUserId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
+    var pendingInvite by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
+    var pendingTab by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<app.pulse.android.mirror.MirrorTab?>(null) }
+    var pendingAction by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
+    LaunchedEffect(deepLink, hydrated, accountReady, viewerId, accountEpoch) {
+        val request = deepLink ?: return@LaunchedEffect
+        if (!hydrated) return@LaunchedEffect
+        if ((request.recipient != null && request.recipient != viewerId) ||
+            app.pulse.android.push.PushOriginGate.isForeign(request.origin, app.pulse.core.PulseEndpoints.gatewayHttpUrl)) {
+            onConsumeDeepLink()
+            return@LaunchedEffect
+        }
+        if (!accountReady) return@LaunchedEffect
+        val link = request.link
         when (link) {
             is app.pulse.core.link.PulseDeepLink.Room -> {
                 pendingRoomId = link.conversationId
@@ -564,8 +586,9 @@ fun PulseRoot(
         onConsumeDeepLink()
     }
     val shortcutRequest = shortcutFlow.collectAsStateWithLifecycle().value
-    LaunchedEffect(shortcutRequest) {
+    LaunchedEffect(shortcutRequest, accountReady, accountEpoch) {
         val request = shortcutRequest ?: return@LaunchedEffect
+        if (!accountReady) return@LaunchedEffect
         pendingTab = when (request.tab) {
             "chats" -> app.pulse.android.mirror.MirrorTab.Chats
             "hub" -> app.pulse.android.mirror.MirrorTab.Hub
@@ -653,6 +676,15 @@ fun PulseRoot(
                     // the session (PulseEndpoints + prefs persistence).
                     onApplyServerBase = { base -> session.setServerBase(base) },
                 )
+            } else if (!accountReady) {
+                Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (sessionNotice == null) {
+                        androidx.compose.material3.CircularProgressIndicator()
+                    } else {
+                        Text(sessionNotice.orEmpty())
+                        androidx.compose.material3.TextButton(onClick = session::forgetViewer) { Text("Sign in again") }
+                    }
+                }
             } else {
                 // R76 - the native mirror IS the app on EVERY build: the
                 // WebView artboard shell is deleted (user directive - the app
@@ -660,7 +692,7 @@ fun PulseRoot(
                 // is lifted 1:1 from the web source, every tap is wired to a
                 // real gateway action, and the room header video/phone icons
                 // dial real 1:1/group calls through the same call engines.
-                androidx.compose.runtime.key(viewerId, storedBase) {
+                androidx.compose.runtime.key(viewerId, storedBase, accountEpoch) {
                 val callVm: CallViewModel = hiltViewModel()
                 val groupCallVm: GroupCallViewModel = hiltViewModel()
                 val roomsVm: VoiceRoomsViewModel = hiltViewModel()
@@ -711,7 +743,7 @@ fun PulseRoot(
                 LaunchedEffect(groupCallVm) {
                     groupCallVm.notices.collect { android.widget.Toast.makeText(noteContext, it, android.widget.Toast.LENGTH_SHORT).show() }
                 }
-                androidx.compose.runtime.DisposableEffect(viewerId, storedBase) {
+                androidx.compose.runtime.DisposableEffect(viewerId, storedBase, accountEpoch) {
                     onDispose {
                         // Rotation destroys composition, not the retained session/foreground service.
                         if ((noteContext as? android.app.Activity)?.isChangingConfigurations != true) {

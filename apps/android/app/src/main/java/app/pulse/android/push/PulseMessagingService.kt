@@ -178,11 +178,13 @@ class PulseMessagingService : FirebaseMessagingService() {
             Intent(Intent.ACTION_VIEW, Uri.parse(uri)).apply {
                 setPackage(packageName)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                putExtra("recipientUserId", recipientUserId)
+                putExtra("origin", app.pulse.core.PulseEndpoints.gatewayHttpUrl)
             }
         } ?: packageManager.getLaunchIntentForPackage(packageName)
         val contentPi = PendingIntent.getActivity(
             this,
-            (conversationId ?: "pulse").hashCode().and(0x3FFFFFFF),
+            listOf(recipientUserId, conversationId, messageId).hashCode().and(0x3FFFFFFF),
             launch,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

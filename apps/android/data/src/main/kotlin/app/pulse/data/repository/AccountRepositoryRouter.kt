@@ -67,7 +67,12 @@ internal class AccountRepositoryRouter(
                                 "observeThreadDraft", "observeDraftSnapshot" -> emit(app.pulse.domain.model.ThreadDraftSnapshot(null, -1))
                                 "observeThreadReplyCounts", "observeDrafts", "getConvThemes" -> emit(emptyMap<String, Any>())
                                 "getPulsePrefs" -> emit(PulseWave8Logic.PRIVATE_DEFAULTS)
-                                else -> emit(emptyList<Any>())
+                                "observeConversations", "observeMessages", "observeThreadMessages",
+                                "observeOutbox", "observeFailedThreadReplies", "observeRiverMessages",
+                                "observeThreadWindow", "observeSavedPage", "observeSavedLibrary",
+                                "observeTopics", "observeCallLog" -> emit(emptyList<Any>())
+                                // Do not emit a fabricated list for an unknown Flow type.
+                                else -> Unit
                             }
                             initial = false
                             emitAll(invoke(target, method, args) as Flow<Any?>)
