@@ -1622,6 +1622,20 @@ class PulseApi(
             }
         }
 
+    private fun expressionPath(owner:String,subject:String)="/api/anuxeve/profile-style/"+anuxeveQuery(subject)+"?ownerId="+anuxeveQuery(owner)
+    suspend fun anuxeveExpression(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt> =
+        get(expressionPath(owner,subject)){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveExpressionReceipt.serializer(),it).confirmed(owner,subject)
+        }
+    suspend fun anuxeveExpressionSave(owner:String,style:app.pulse.protocol.AnuxeveProfileExpression):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt> =
+        post(expressionPath(owner,owner),buildJsonObject{
+            put("mood",style.mood);put("aura",style.aura);put("bioStyle",style.bioStyle);put("visibility",style.visibility);put("revision",style.revision)
+        }){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveExpressionReceipt.serializer(),it).confirmed(owner,owner).also{r->
+                require(r.style==style.copy(revision=style.revision+1))
+            }
+        }
+
     suspend fun anuxeveDiscoverySettings(owner:String):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
         get("/api/anuxeve/discovery"){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->require(r.ownerId==owner);r.preference.confirmed() }

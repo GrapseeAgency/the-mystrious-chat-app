@@ -461,6 +461,7 @@ internal fun MirrorUserPage(
                             }
                         }
                         if (!isSelf && blockKnown && !blocked) {
+                            AnuxeveExpressionPanel(repository,viewerId,userId)
                             AnuxevePeerControl(repository, viewerId, userId)
                         }
                         // block / unblock + report (web danger rows)

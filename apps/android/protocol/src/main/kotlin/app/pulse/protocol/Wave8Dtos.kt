@@ -267,3 +267,17 @@ data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:Str
         return this
     }
 }
+
+
+@Serializable
+data class AnuxeveProfileExpression(val mood:String,val aura:String,val bioStyle:String,val visibility:String,val revision:Long){
+    fun valid()=mood in setOf("none","calm","joyful","reflective","focused","dreamy") && aura in setOf("none","amber","jade","moon","rose") &&
+        bioStyle in setOf("plain","serif","mono") && visibility in setOf("private","connections") && revision>=0
+}
+@Serializable
+data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val style:AnuxeveProfileExpression,val bio:String){
+    fun confirmed(viewer:String,subject:String):AnuxeveExpressionReceipt{
+        require(viewerId==viewer && subjectId==subject && style.valid() && (viewer==subject || style.visibility=="connections"))
+        return this
+    }
+}

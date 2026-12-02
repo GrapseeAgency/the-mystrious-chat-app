@@ -6380,6 +6380,25 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Link not confirmed"))
         }
     }
+    override suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val r=api.anuxeveExpression(owner,subject)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
+        return anuxevePreview(r)
+    }
+    override suspend fun anuxeveExpressionSave(style:app.pulse.protocol.AnuxeveProfileExpression):Result<app.pulse.protocol.AnuxeveExpressionReceipt>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val r=api.anuxeveExpressionSave(owner,style)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
+        return when(r){
+            is PulseResult.Success->Result.success(r.value)
+            is PulseResult.Failure->Result.failure(IllegalStateException(r.message ?: "Expression not confirmed"))
+        }
+    }
     override suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> {
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         return anuxevePreview(api.anuxeveDiscoverySettings(owner))
