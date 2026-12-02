@@ -437,6 +437,8 @@ interface PulseRepository {
 
     /** POST /api/stories {requesterId, caption?, background?, imagePath?} → 201 fresh story (viewCount 0). */
     suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem>
+    suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> =
+        if (music == "none") createStory(caption, background, imagePath) else Result.failure(UnsupportedOperationException("Soundtrack publication unavailable"))
 
     /** POST /api/stories/{id}/view {requesterId} → fresh viewCount (idempotent; owner short-circuits). */
     suspend fun markStoryViewed(storyId: String): Result<Int>

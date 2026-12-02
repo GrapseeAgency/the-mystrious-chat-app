@@ -519,6 +519,7 @@ data class StoryItemDto(
     val expiresAt: String? = null,
     val viewCount: Int = 0,
     val viewedByMe: Boolean = false,
+    val music: String? = null,
 )
 
 @Serializable

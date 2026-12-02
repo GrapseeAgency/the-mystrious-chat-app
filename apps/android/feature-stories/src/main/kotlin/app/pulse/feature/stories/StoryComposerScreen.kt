@@ -164,6 +164,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     var originalPhoto by remember { mutableStateOf<String?>(null) }
     var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
     var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
+    var music by remember { mutableStateOf("none") }
     var placement by remember {mutableStateOf(StickerPlacement())}
     var placementDraft by remember {mutableStateOf(StickerPlacement())}
     var photoJob by remember { mutableStateOf<Job?>(null) }
@@ -224,12 +225,13 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     fun post() {
         if (!cs.canPost || session == null) return
         val submitted = cs
+        val selectedMusic = music
         cs = cs.withPosting(true)
         scope.launch {
             try {
                 storiesVm.publishStory(submitted.caption,
                     if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
-                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, session).getOrThrow()
+                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, session, selectedMusic).getOrThrow()
                 currentCoroutineContext().ensureActive()
                 if (storiesVm.acceptsComposer(session)) onPublished()
             } catch (cancelled: CancellationException) { throw cancelled
@@ -411,6 +413,12 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 }
             }
 
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                listOf("none", "dawn", "tide", "starlight").forEach { track ->
+                    FilterChip(selected = music == track, onClick = { music = track }, enabled = !cs.posting, label = { Text(track.replaceFirstChar { it.uppercase() }) })
+                }
+                if (!cs.posting) androidx.compose.runtime.key(music) { StoryMusicPreview(music) }
+            }
             // Caption (photo mode: optional) + live 280 counter.
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextField(

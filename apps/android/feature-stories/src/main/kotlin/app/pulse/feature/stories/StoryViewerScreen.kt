@@ -333,6 +333,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     },
                     onClose = onClose,
                 )
+                if (!blocked) androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music) }
             }
 
             if (state.paused) {

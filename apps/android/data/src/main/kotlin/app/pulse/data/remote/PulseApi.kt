@@ -1069,6 +1069,7 @@ class PulseApi(
         background: String? = null,
         imagePath: String? = null,
         clientId: String? = null,
+        music: String = "none",
     ): PulseResult<StoryCreatedDto> =
         post(
             "/api/stories",
@@ -1078,9 +1079,12 @@ class PulseApi(
                 if (background != null && imagePath == null) put("background", background)
                 if (imagePath != null) put("imagePath", imagePath)
                 if (clientId != null) put("clientId", clientId)
+                if (music != "none") put("music", music)
             },
         ) {
-            PulseJson.decodeFromString(StoryCreatedDto.serializer(), it)
+            PulseJson.decodeFromString(StoryCreatedDto.serializer(), it).also { receipt ->
+                require(receipt.story != null && (receipt.story.music ?: "none") == music) { "Story soundtrack not confirmed" }
+            }
         }
 
     /** POST /api/stories/{id}/view { requesterId } → { viewCount, owner? } (idempotent; owner short-circuits). */

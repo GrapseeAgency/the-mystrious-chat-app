@@ -261,6 +261,7 @@ data class StoryItem(
     /** Raw wire stamps kept for the owner viewers sheet / future surfaces. */
     val createdAtIso: String? = null,
     val expiresAtIso: String? = null,
+    val music: String? = null,
 ) {
     val isImage: Boolean get() = imagePath != null
 }

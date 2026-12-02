@@ -376,7 +376,7 @@ class PulseRepositoryImpl constructor(
                         (body["caption"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
                         (body["background"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
                         (body["imagePath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        intent.clientId)
+                        intent.clientId, (body["music"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none")
                 }
                 "story-view" -> api.markStoryViewed(intent.targetId, owner)
                 "story-delete" -> api.deleteStory(intent.targetId, owner)
@@ -4821,7 +4821,9 @@ class PulseRepositoryImpl constructor(
         } catch (failure: Exception) { Result.failure(failure) }
     }
 
-    override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> {
+    override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> = createStoryWithMusic(caption, background, imagePath, "none")
+
+    override suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         // Section 9 item 1: the publication identity is journaled BEFORE the
         // wire; every retry (lost ACK, process death between acceptance and
@@ -4833,9 +4835,11 @@ class PulseRepositoryImpl constructor(
                 put("caption", kotlinx.serialization.json.JsonPrimitive(caption))
                 if (background != null) put("background", kotlinx.serialization.json.JsonPrimitive(background))
                 if (imagePath != null) put("imagePath", kotlinx.serialization.json.JsonPrimitive(imagePath))
+                if (music != "none") put("music", kotlinx.serialization.json.JsonPrimitive(music))
             })
         }.getOrNull()
-        return when (val r = api.postStory(owner, caption, background, imagePath, intent?.clientId)) {
+        if (music != "none" && intent == null) return Result.failure(IllegalStateException("Could not save publication identity"))
+        return when (val r = api.postStory(owner, caption, background, imagePath, intent?.clientId, music)) {
             is PulseResult.Success -> {
                 val dto = r.value.story
                 val item = dto?.let { it.toStoryItem() }
@@ -4942,6 +4946,7 @@ class PulseRepositoryImpl constructor(
             viewedByMe = viewedByMe,
             createdAtIso = createdAt,
             expiresAtIso = expiresAt,
+            music = music?.takeIf { it in setOf("dawn", "tide", "starlight") },
         )
     }
 
