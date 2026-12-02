@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils'
 import { Skeleton } from '@/components/ui/skeleton'
 import { UserAvatar } from '@/components/chat/user-avatar'
 import { ContactsAddPage } from '@/components/chat/contacts-add-page'
+import { AnuxeveExplore } from './anuxeve-explore'
 
 interface UsersResponse {
   users: AppUser[]
@@ -245,6 +246,7 @@ export function ContactsTab({
                 onScroll={trackActiveLetter}
                 className="pulse-scroll absolute inset-0 overflow-y-auto overscroll-contain pb-6"
               >
+                <AnuxeveExplore key={me.id} owner={me.id} />
                 {/* my identity strip */}
                 {loading ? (
                   <div className="px-4 pt-3">
