@@ -1008,6 +1008,8 @@ class PulseRepositoryImpl constructor(
                             }
                         }
                         is PulseSocketClient.Signal.ConversationUpdated -> {
+                            // Every update is only a hint. Authenticate the deletion receipt before pruning.
+                            scope.launch { runCatching { anuxeveDmDeletion(signal.conversationId) } }
                             eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
                             conversationSnapshots.invalidate(signal.conversationId)
                             inboxRefreshVersion.incrementAndGet()
@@ -1224,6 +1226,7 @@ class PulseRepositoryImpl constructor(
         val message = messageCacheMutex.withLock {
             database.withTransaction {
                 requireConversationOwner(owner, epoch)
+                if(dmRetired(signal.conversationId))return@withTransaction null
                 val membership = conversationDao.byId(signal.conversationId)?.toDomain()?.members
                     ?.firstOrNull { it.id == owner }?.readMembershipId
                 val message = app.pulse.domain.sync.retainOwnSocketReadObservation(
@@ -1235,7 +1238,7 @@ class PulseRepositoryImpl constructor(
                 requireConversationOwner(owner, epoch)
                 checkNotNull(messageDao.byId(message.id)).toDomain()
             }.also { messageCacheChanges.value = messageEventClock.get() }
-        }
+        } ?: return
         requireConversationOwner(owner, epoch) // the commit/lock release can suspend before UI fanout
         app.pulse.domain.sync.messageEnvelopeEvent(signal.event, signal.conversationId, message)?.let {
             eventsBus.tryEmit(it)
@@ -1256,7 +1259,8 @@ class PulseRepositoryImpl constructor(
         database.withTransaction {
             kotlin.coroutines.coroutineContext.ensureActive()
             requireConversationOwner(watermark.owner, watermark.epoch)
-            val fresh = rows.filter { acceptsMessageSnapshot(it.id, watermark) }
+            val blockedRooms=rows.map{it.conversationId}.distinct().filter{dmRetired(it)}.toSet()
+            val fresh = rows.filter { it.conversationId !in blockedRooms && acceptsMessageSnapshot(it.id, watermark) }
             messageDao.upsertAll(fresh.map { MessageEntity.from(it, reactionsJsonOf(it)) })
             val stored = rows.map { it.id }.distinct().chunked(400).flatMap { messageDao.byIds(it) }.associateBy { it.id }
             requireConversationOwner(watermark.owner, watermark.epoch)
@@ -1375,6 +1379,7 @@ class PulseRepositoryImpl constructor(
         }
         val cached = database.withTransaction {
             requireSnapshot()
+            if(dmRetired(dto.id))throw SupersededConversationSnapshot()
             kotlin.coroutines.coroutineContext.ensureActive()
             if (read == null) conversationSnapshots.invalidate(dto.id)
             inboxRefreshVersion.incrementAndGet()
@@ -1459,7 +1464,7 @@ class PulseRepositoryImpl constructor(
                             requireConversationOwner(owner, epoch)
                             if (version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
                             if (request < inboxCommittedRequest) return@withTransaction false
-                            val rows = r.value.conversations.map { ConversationEntity.from(it.toDomain(owner)) }
+                            val rows = r.value.conversations.filterNot{dmRetired(it.id)}.map { ConversationEntity.from(it.toDomain(owner)) }
                             conversationDao.clearServerSnapshot(app.pulse.domain.model.PulseDemo.CONVERSATION_ID)
                             conversationDao.upsertAll(rows)
                             requireConversationOwner(owner, epoch)
@@ -6378,6 +6383,54 @@ class PulseRepositoryImpl constructor(
         return when(result){
             is PulseResult.Success->Result.success(result.value)
             is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Link not confirmed"))
+        }
+    }
+    private fun retiredDmKey(room:String)="anuxeve-retired-dm:v1|"+room
+    private suspend fun dmRetired(room:String)=wave7Dao.get(retiredDmKey(room))!=null
+    private suspend fun retireDm(receipt:app.pulse.protocol.AnuxeveDmDeletion,owner:String,epoch:String){
+        requireConversationOwner(owner,epoch)
+        require(receipt.state=="deleted"&&receipt.viewerId==owner)
+        val room=receipt.conversationId
+        conversationSnapshots.invalidate(room)
+        inboxRefreshVersion.incrementAndGet()
+        messageCacheMutex.withLock{
+            database.withTransaction{
+                requireConversationOwner(owner,epoch)
+                wave7Dao.upsert(app.pulse.data.local.Wave7CacheEntity(retiredDmKey(room),requireNotNull(receipt.deletedAt),System.currentTimeMillis()))
+                // Remove cached rows and pending sends from the retired room.
+                savedDao.deleteForRetiredDm(room)
+                outboxDao.deleteForRetiredDm(room)
+                messageDao.deleteForRetiredDm(room)
+                topicDao.deleteByConversation(room)
+                draftDao.delete(room)
+                conversationDao.delete(room)
+                requireConversationOwner(owner,epoch)
+            }
+            messageCacheChanges.value=messageEventClock.incrementAndGet()
+        }
+        eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+        scheduleConversationsRefresh()
+    }
+    override suspend fun anuxeveDmDeletion(room:String):Result<app.pulse.protocol.AnuxeveDmDeletion?>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=anuxevePreview(api.anuxeveDmDeletion(owner,room))
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner,epoch)
+        result.getOrNull()?.takeIf{it.state=="deleted"}?.let{retireDm(it,owner,epoch)}
+        return result
+    }
+    override suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        if(snapshot.viewerId!=owner||snapshot.state!="active"||snapshot.eligible!=true)return Result.failure(IllegalStateException("Refresh deletion status."))
+        return when(val response=api.anuxeveDeleteDm(owner,snapshot)){
+            is PulseResult.Success->{
+                requireConversationOwner(owner,epoch)
+                retireDm(response.value,owner,epoch)
+                Result.success(response.value)
+            }
+            is PulseResult.Failure->Result.failure(IllegalStateException(response.message?:"Deletion not confirmed."))
         }
     }
     override suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?>{

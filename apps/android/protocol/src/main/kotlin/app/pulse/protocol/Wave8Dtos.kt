@@ -281,3 +281,15 @@ data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val
         return this
     }
 }
+
+
+@Serializable
+data class AnuxeveDmDeletion(val viewerId:String,val conversationId:String,val state:String,
+    val updatedAt:String?=null,val metadataRev:Int?=null,val eligible:Boolean?=null,val reason:String?=null,val deletedAt:String?=null){
+    fun confirmed(owner:String,room:String):AnuxeveDmDeletion{
+        require(viewerId==owner&&conversationId==room)
+        if(state=="active")require(updatedAt!=null&&metadataRev!=null&&metadataRev>=0&&eligible!=null)
+        else require(state=="deleted"&&!deletedAt.isNullOrBlank())
+        return this
+    }
+}

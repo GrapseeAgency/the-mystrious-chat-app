@@ -1817,6 +1817,10 @@ internal fun MirrorRoomInfoPage(
                     onOpenEdit = { editTarget = it },
                 )
 
+                if (!isGroup && peerId != null && peerId != viewerId) {
+                    AnuxeveDmDeletionPanel(repository,viewerId,conversationId,onLeft)
+                }
+
                 // ENCRYPTION section (DMs only)
                 if (!isGroup && peerId != null) {
                     Spacer(Modifier.height(16.dp))

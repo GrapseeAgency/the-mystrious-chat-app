@@ -763,6 +763,8 @@ interface ConversationDao {
 
 @Dao
 interface MessageDao {
+    @Query("DELETE FROM messages WHERE conversationId = :room")
+    suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT * FROM messages WHERE conversationId = :conversationId AND pinnedAt IS NOT NULL ORDER BY pinnedAt ASC, id ASC")
     suspend fun pinned(conversationId: String): List<MessageEntity>
 
@@ -997,6 +999,8 @@ data class ThreadCountRow(val rootId: String, val cnt: Int)
 
 @Dao
 interface OutboxDao {
+    @Query("DELETE FROM outbox WHERE conversationId = :room")
+    suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT o.id, o.conversationId, o.clientId, o.content, o.kind, o.createdAt, o.attempts, o.failureReason, o.wirePayload, NULL AS uploadKey FROM outbox o JOIN messages m ON m.id = 'local_' || o.clientId " +
         "WHERE o.conversationId = :room AND m.conversationId = :room AND m.authorId = :owner AND m.threadRootId = :rootId AND o.failureReason IS NOT NULL ORDER BY o.id ASC")
     fun observeFailedThread(owner: String, room: String, rootId: String): Flow<List<OutboxEntity>>
@@ -1209,6 +1213,8 @@ data class SavedLibraryRow(
 /** Saved-library index; bounded online and offline keyset windows. */
 @Dao
 interface SavedDao {
+    @Query("DELETE FROM savedMessages WHERE conversationId = :room")
+    suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT * FROM savedMessages WHERE :beforeAt IS NULL OR savedAt < :beforeAt OR (savedAt = :beforeAt AND messageId < :beforeId) ORDER BY savedAt DESC, messageId DESC LIMIT 101")
     suspend fun offlinePage(beforeAt: String?, beforeId: String?): List<SavedMessageEntity>
 
@@ -1351,7 +1357,7 @@ interface Wave7Dao {
     suspend fun delete(key: String)
 
     // Access refusals are durable metadata, not disposable feature snapshots.
-    @Query("DELETE FROM wave7_cache WHERE substr(`key`, 1, 24) != 'thread-access-denied:v1|' AND substr(`key`, 1, 16) != 'read-journal:v1|' AND substr(`key`, 1, 14) != 'read-fence:v1|' AND `key` NOT LIKE 'saved-intent:v1|%' AND `key` NOT LIKE 'saved-version:v1|%' AND `key` NOT LIKE 'saved-canonical:v1|%' AND `key` NOT LIKE 'saved-head:v1|%' AND `key` NOT LIKE 'saved-sync-notice:v1|%' AND `key` NOT LIKE 'composer-%'")
+    @Query("DELETE FROM wave7_cache WHERE substr(`key`, 1, 24) != 'thread-access-denied:v1|' AND substr(`key`, 1, 16) != 'read-journal:v1|' AND substr(`key`, 1, 14) != 'read-fence:v1|' AND `key` NOT LIKE 'saved-intent:v1|%' AND `key` NOT LIKE 'saved-version:v1|%' AND `key` NOT LIKE 'saved-canonical:v1|%' AND `key` NOT LIKE 'saved-head:v1|%' AND `key` NOT LIKE 'saved-sync-notice:v1|%' AND `key` NOT LIKE 'composer-%' AND `key` NOT LIKE 'anuxeve-retired-dm:v1|%'")
     suspend fun clearAll()
 }
 
