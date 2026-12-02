@@ -25,6 +25,7 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
  val epoch=repository.attachmentSessionKey()
  val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
  var info by remember(bound,subject,epoch){mutableStateOf<AnuxeveMembership?>(null)}
+ var quota by remember(bound,subject,epoch){mutableStateOf<app.pulse.protocol.AnuxeveUploadQuota?>(null)}
  var error by remember(bound,subject,epoch){mutableStateOf(false)}
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
  val own=viewer==subject
@@ -35,6 +36,7 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
    currentCoroutineContext().ensureActive()
    if(!current())return@LaunchedEffect
    info=r.getOrNull();error=r.isFailure
+   if(own&&info!=null){val q=bound.anuxeveUploadQuota();currentCoroutineContext().ensureActive();if(!current())return@LaunchedEffect;quota=q.getOrNull()}
    delay(15000)
   }
  }
@@ -52,6 +54,12 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
    Text(when(value.badge){"premium"->"Premium Verified";"community"->"Community Verified";else->"Standard Verified"},color=MirrorArt.Text)
   }
   if(own){
+   Text("Daily upload allowance",color=MirrorArt.Text,style=MaterialTheme.typography.titleSmall)
+   quota?.let{q->
+    Text(String.format(java.util.Locale.US,"%.1f MB uploaded today",q.usedBytes/1000000.0)+if(q.limitBytes!=null)" of 100 MB" else " · Basic cap does not apply",color=MirrorArt.TextSoft)
+    if(q.limitBytes!=null)LinearProgressIndicator(progress={(q.usedBytes/100000000f).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth())
+    Text("Resets at midnight UTC. Per-file size limits still apply.",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
+   }?:TextButton(onClick={retry++}){Text("Upload allowance unavailable · Refresh")}
    Text("Verification status",style=MaterialTheme.typography.titleSmall,color=MirrorArt.Text)
    listOf("Premium subscription or Legacy invitation" to value.verification.premium,"Community recognition" to value.verification.community,"Identity confirmation" to value.verification.standard).forEach{(label,active)->
     Text(label+" · "+if(active)"Confirmed" else "Not verified",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)

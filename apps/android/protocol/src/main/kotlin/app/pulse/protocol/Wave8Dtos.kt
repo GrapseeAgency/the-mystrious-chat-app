@@ -397,3 +397,12 @@ data class AnuxeveSecurityReceipt(val ownerId:String,val currentSession:Boolean,
   return this
  }
 }
+
+@Serializable
+data class AnuxeveUploadQuota(val ownerId:String,val tier:String,val utcDay:String,val usedBytes:Long,val limitBytes:Long?=null,val remainingBytes:Long?=null,val resetsAt:String){
+ fun confirmed(owner:String):AnuxeveUploadQuota{
+  require(ownerId==owner&&usedBytes>=0&&tier in setOf("basic","pro","elite","legacy")&&runCatching{java.time.Instant.parse(resetsAt)}.isSuccess)
+  require(if(tier=="basic")limitBytes==100000000L&&remainingBytes==maxOf(0L,100000000L-usedBytes) else limitBytes==null&&remainingBytes==null)
+  return this
+ }
+}

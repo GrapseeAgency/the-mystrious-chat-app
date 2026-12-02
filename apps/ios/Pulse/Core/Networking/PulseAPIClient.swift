@@ -1068,6 +1068,11 @@ public struct PulseAPIClient: Sendable {
         guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
         return result
     }
+    public func anuxeveUploadQuota() async throws -> AnuxeveUploadQuota{
+        let q:AnuxeveUploadQuota=try await get("/api/anuxeve/membership/upload-quota")
+        guard q.ownerId==userId,q.usedBytes>=0,["basic","pro","elite","legacy"].contains(q.tier),PulseFormat.date(q.resetsAt) != nil,(q.tier=="basic" ? q.limitBytes==100000000 && q.remainingBytes==max(0,100000000-q.usedBytes) : q.limitBytes==nil && q.remainingBytes==nil) else{throw Failure(kind:.validation,message:"Upload allowance not confirmed.")}
+        return q
+    }
     public func anuxeveSecurity(revoke:Bool) async throws -> AnuxeveSecurityReceipt{
         let receipt:AnuxeveSecurityReceipt
         if revoke{let raw=try await postRaw("/api/anuxeve/auth/security",body:["action":"revoke-others"]);receipt=try decoder.decode(AnuxeveSecurityReceipt.self,from:raw)}else{receipt=try await get("/api/anuxeve/auth/security")}
@@ -3611,3 +3616,5 @@ public struct AnuxeveCircles:Decodable,Sendable{
 }
 
 public struct AnuxeveSecurityReceipt:Decodable,Sendable{let ownerId:String,currentSession:Bool,otherSessions:Int,revoked:Int}
+
+public struct AnuxeveUploadQuota:Decodable,Sendable{let ownerId:String,tier:String,utcDay:String,usedBytes:Int64,limitBytes:Int64?,remainingBytes:Int64?,resetsAt:String}

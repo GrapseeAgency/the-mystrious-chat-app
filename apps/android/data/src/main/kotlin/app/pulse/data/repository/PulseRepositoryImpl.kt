@@ -6529,6 +6529,13 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Profile world not confirmed"))}
     }
+    override suspend fun anuxeveUploadQuota():Result<app.pulse.protocol.AnuxeveUploadQuota>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveUploadQuota(owner)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
+        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Upload allowance unavailable"))}
+    }
     override suspend fun anuxeveSecurity(revoke:Boolean):Result<app.pulse.protocol.AnuxeveSecurityReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

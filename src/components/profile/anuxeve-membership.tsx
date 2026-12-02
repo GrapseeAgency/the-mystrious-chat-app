@@ -4,6 +4,7 @@ import {apiJson,ApiError} from '@/lib/pulse-utils'
 import {readStoredToken} from '@/lib/session-token-client'
 import {usePulseSession} from '@/lib/pulse-store'
 type Receipt={viewerId:string;subjectId:string;tier:'basic'|'pro'|'elite'|'legacy';verification:{premium:boolean;community:boolean;standard:boolean};badge:'premium'|'community'|'standard'|'none';collectibles:{kind:string;earnedAt:string}[];ownProgress:null|{connections:number;loyaltyTarget:string;communityAccountAge30Days:boolean}}
+type Quota={ownerId:string;tier:string;usedBytes:number;limitBytes:number|null;remainingBytes:number|null;resetsAt:string}
 const names={premium:'Premium Verified',community:'Community Verified',standard:'Standard Verified',none:'Not verified'}
 function confirmed(r:Receipt,viewer:string,subject:string){
  const v=r.verification,badge=v.premium?'premium':v.community?'community':v.standard?'standard':'none'
@@ -28,13 +29,20 @@ export function AnuxeveMembershipPanel({viewer,subject}:{viewer:string;subject:s
   if(!current())throw Error('Account changed.')
   return confirmed(r,viewer,subject)
  }})
+ const quota=useQuery({queryKey:['upload-quota',viewer],enabled:own&&!!q.data,retry:false,gcTime:0,refetchInterval:15000,queryFn:async({signal})=>{
+  const token=readStoredToken(viewer)
+  const r=await apiJson<Quota>('/api/anuxeve/membership/upload-quota',{signal,headers:{Authorization:'Bearer '+token}})
+  if(!token||readStoredToken(viewer)!==token||usePulseSession.getState().user?.id!==viewer||r.ownerId!==viewer||!Number.isSafeInteger(r.usedBytes)||r.usedBytes<0||!['basic','pro','elite','legacy'].includes(r.tier)||!Number.isFinite(Date.parse(r.resetsAt))||(r.tier==='basic'?(r.limitBytes!==100000000||r.remainingBytes!==Math.max(0,r.limitBytes-r.usedBytes)):(r.limitBytes!==null||r.remainingBytes!==null)))throw Error('Upload allowance not confirmed.')
+  return r
+ }})
  if(q.isError)return own&&!(q.error instanceof ApiError&&q.error.status===404)?<button onClick={()=>void q.refetch()} className="text-sm underline">Membership unavailable · Retry</button>:null
  const r=q.data
  if(!r||(!own&&r.badge==='none'))return null
  return <section className="space-y-3 rounded-2xl border border-current/10 p-3" aria-label="Membership and verification">
   {own&&<h3 className="font-semibold">Membership · <span className="capitalize">{r.tier}</span></h3>}
   {r.badge!=='none'&&<div className="flex items-center gap-2" title={names[r.badge]}><Badge kind={r.badge}/><span className="text-sm font-semibold">{names[r.badge]}</span></div>}
-  {own&&<><h4 className="text-sm font-medium">Verification status</h4>
+  {own&&<><h4 className="text-sm font-medium">Daily upload allowance</h4>{quota.isError||!quota.data?<button className="text-xs underline" onClick={()=>void quota.refetch()}>Upload allowance unavailable · Refresh</button>:<div className="space-y-1 text-xs"><p>{(quota.data.usedBytes/1e6).toFixed(1)} MB uploaded today{quota.data.limitBytes!==null?' of 100 MB':' · Basic cap does not apply'}</p>{quota.data.limitBytes!==null&&<progress className="block w-full" max={quota.data.limitBytes} value={Math.min(quota.data.usedBytes,quota.data.limitBytes)}/>}<p className="opacity-70">Resets at midnight UTC. Per-file size limits still apply.</p></div>}
+   <h4 className="text-sm font-medium">Verification status</h4>
    {([['Premium subscription or Legacy invitation',r.verification.premium],['Community recognition',r.verification.community],['Identity confirmation',r.verification.standard]] as const).map(([label,active])=><div key={label} className="flex justify-between gap-3 text-xs"><span>{label}</span><span className="shrink-0 opacity-70">{active?'Confirmed':'Not verified'}</span></div>)}
    <h4 className="text-sm font-medium">Collectibles</h4>
    {r.collectibles.length===0?<p className="text-xs opacity-70">No collectibles earned yet.</p>:r.collectibles.map(item=><p key={item.kind} className="text-sm">✦ {item.kind==='connections-100'?'100 Connections':'Six-month loyalty'}</p>)}

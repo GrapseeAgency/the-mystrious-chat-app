@@ -1008,6 +1008,7 @@ interface PulseRepository {
     suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
     suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings):Result<app.pulse.protocol.AnuxeveWorldReceipt> = Result.failure(UnsupportedOperationException("Profile world unavailable"))
+    suspend fun anuxeveUploadQuota():Result<app.pulse.protocol.AnuxeveUploadQuota> = Result.failure(UnsupportedOperationException("Upload allowance unavailable"))
     suspend fun anuxeveSecurity(revoke:Boolean):Result<app.pulse.protocol.AnuxeveSecurityReceipt> = Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?> = Result.success(null)
     suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?> = Result.success(null)

@@ -1399,6 +1399,7 @@ struct AnuxeveMembershipPanel:View{
  @ObservedObject var session:PulseSession
  let subject:String
  @State private var info:AnuxeveMembership?
+ @State private var quota:AnuxeveUploadQuota?
  @State private var error=false
  @State private var retry=0
  var body:some View{
@@ -1412,6 +1413,12 @@ struct AnuxeveMembershipPanel:View{
        .foregroundStyle(value.badge=="premium" ? Color.purple:value.badge=="community" ? Color.yellow:Color.blue)
     }
     if own{
+     Text("Daily upload allowance").font(.subheadline.weight(.semibold))
+     if let q=quota{
+      Text(String(format:"%.1f MB uploaded today",Double(q.usedBytes)/1000000)+(q.limitBytes==nil ? " · Basic cap does not apply":" of 100 MB")).font(.caption)
+      if let limit=q.limitBytes{ProgressView(value:min(1,Double(q.usedBytes)/Double(limit)))}
+      Text("Resets at midnight UTC. Per-file size limits still apply.").font(.caption).foregroundStyle(.secondary)
+     }else{Button("Upload allowance unavailable · Refresh"){retry+=1}}
      Text("Verification status").font(.subheadline.weight(.semibold))
      status("Premium subscription or Legacy invitation",value.verification.premium)
      status("Community recognition",value.verification.community)
@@ -1437,6 +1444,7 @@ struct AnuxeveMembershipPanel:View{
      let value=try await api.anuxeveMembership(subject:subject)
      guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==api.userId else{return}
      info=value;error=false
+     if api.userId==subject,value != nil{let q=try? await api.anuxeveUploadQuota();guard !Task.isCancelled,session.sessionGeneration==epoch else{return};quota=q}
     }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};info=nil;self.error=true}
     do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
    }
