@@ -121,6 +121,8 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/v2/rooms/{room}/typing",s.typing)
  route(m,"PATCH /api/v2/rooms/{room}/messages/{message}",s.editMessage)
  route(m,"DELETE /api/v2/rooms/{room}/messages/{message}",s.deleteMessage)
+ route(m,"GET /api/settings",s.nativeSettings)
+ route(m,"PATCH /api/settings",s.nativePatchSettings)
  route(m,"GET /api/v2/chat-preferences",s.chatPreferences)
  route(m,"PATCH /api/v2/chat-preferences",s.saveChatPreferences)
  route(m,"GET /api/stories",s.nativeStories)
@@ -174,7 +176,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

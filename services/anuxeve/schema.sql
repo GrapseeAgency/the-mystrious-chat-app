@@ -394,4 +394,19 @@ BEGIN
   INSERT INTO migration_markers(name) VALUES('exact-observations-v1');
  END IF;
 END $anuxeve$;
+CREATE TABLE IF NOT EXISTS native_settings (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ revision bigint NOT NULL DEFAULT 0,
+ extras jsonb NOT NULL DEFAULT '{}'::jsonb
+);
+CREATE TABLE IF NOT EXISTS native_settings_stamps (
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ field text NOT NULL, intent_at timestamptz NOT NULL, revision bigint NOT NULL, writer text NOT NULL,
+ PRIMARY KEY(account_id,field)
+);
+CREATE TABLE IF NOT EXISTS native_settings_operations (
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL, digest text NOT NULL, receipt jsonb NOT NULL,
+ PRIMARY KEY(account_id,client_id)
+);
 COMMIT;

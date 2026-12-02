@@ -47,6 +47,8 @@ func (s *server) saveChatPreferences(w http.ResponseWriter,r *http.Request)error
  old,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return err};if old.Revision!=p.Revision{return fail(409,"Preferences changed. Refresh and retry.")}
  p.Revision++
  if _,err=tx.ExecContext(ctx,"INSERT INTO chat_preferences(account_id,expiry_seconds,read_receipts,typing_visible,reduced_motion,theme,revision) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(account_id) DO UPDATE SET expiry_seconds=excluded.expiry_seconds,read_receipts=excluded.read_receipts,typing_visible=excluded.typing_visible,reduced_motion=excluded.reduced_motion,theme=excluded.theme,revision=excluded.revision",owner,p.ExpirySeconds,p.ReadReceipts,p.TypingVisible,p.ReducedMotion,p.Theme,p.Revision);err!=nil{return err}
+ fields:=[]string{};if old.ReadReceipts!=p.ReadReceipts{fields=append(fields,"readReceipts")};if old.TypingVisible!=p.TypingVisible{fields=append(fields,"typingVisible")};if old.ReducedMotion!=p.ReducedMotion{fields=append(fields,"reducedMotion")}
+ if err=stampWebSettings(ctx,tx,owner,fields);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"preferences":p,"premium":m.Premium});return nil
 }
 func (s *server) editMessage(w http.ResponseWriter,r *http.Request)error{return s.changeMessage(w,r,false)}

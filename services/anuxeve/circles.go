@@ -48,6 +48,7 @@ func (s *server) updateCircles(w http.ResponseWriter,r *http.Request,native bool
  for _,id:=range b.Selected{if _,err=tx.ExecContext(ctx,"INSERT INTO close_friends(owner_id,peer_id) VALUES($1,$2)",owner,id);err!=nil{return err}}
  if _,err=tx.ExecContext(ctx,"UPDATE accounts SET story_receipts=$2,story_default_visibility=$3 WHERE id=$1",owner,receipts,visibility);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO circle_revisions(owner_id,revision) VALUES($1,$2) ON CONFLICT(owner_id) DO UPDATE SET revision=excluded.revision",owner,b.Revision+1);err!=nil{return err}
+ if receipts!=old.Receipts{if err=stampWebSettings(ctx,tx,owner,[]string{"storyViewReceipts"});err!=nil{return err}}
  next,err:=readCircles(ctx,tx,owner);if err!=nil{return err};var payload any=next;if native{payload,err=nativeCirclePayload(ctx,tx,next,"","");if err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err};respond(w,200,payload);return nil
 }
