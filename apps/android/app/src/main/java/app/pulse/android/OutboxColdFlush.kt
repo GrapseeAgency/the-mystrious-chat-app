@@ -68,30 +68,36 @@ internal class OutboxColdFlush(
         if (deps.viewerId() != owner || deps.cachedToken() != token) return Verdict.Retry
         if (!deps.startBackgroundIfIdle(owner)) return Verdict.Retry
         if (deps.viewerId() != owner || deps.boundViewerId() != owner || deps.cachedToken() != token) return Verdict.Retry
+        suspend fun stillOwner(): Boolean =
+            deps.viewerId() == owner && deps.boundViewerId() == owner && deps.cachedToken() == token
         deps.readStateRoom()?.takeIf { it.isNotBlank() && it.length <= 128 }?.let(deps::invalidateReadProjections)
         val complete = app.pulse.domain.sync.flushBackgroundQueues(
             messages = {
                 coroutineScope {
-                    val bookmarks = async { deps.flushSavedIntents().getOrThrow() == 0 }
-                    val composer = async { deps.flushComposerIntents().getOrThrow() == 0 }
-                    val messages = async { deps.flushOutbox().pending == 0 }
-                    bookmarks.await() && messages.await() && composer.await()
+                    val bookmarks = async { stillOwner() && deps.flushSavedIntents().getOrThrow() == 0 }
+                    val composer = async { stillOwner() && deps.flushComposerIntents().getOrThrow() == 0 }
+                    val messages = async { stillOwner() && deps.flushOutbox().pending == 0 }
+                    // Await every lane even if the first is incomplete.
+                    val savedComplete = bookmarks.await()
+                    val messagesComplete = messages.await()
+                    val composerComplete = composer.await()
+                    savedComplete && messagesComplete && composerComplete
                 }
             },
             readState = {
-                val pendingReads = deps.flushReadReceipts().getOrThrow()
-                // No count from a push is trusted. Replay, then fetch the
-                // canonical inbox and exact alert proofs while media sends run.
-                deps.refreshConversations().getOrThrow()
-                if (deps.viewerId() != owner || deps.boundViewerId() != owner || deps.cachedToken() != token) false
-                else {
-                    val notifications = deps.reconcileNotifications {
-                        deps.viewerId() == owner && deps.cachedToken() == token && deps.boundViewerId() == owner
+                if (!stillOwner()) false else {
+                    val pendingReads = deps.flushReadReceipts().getOrThrow()
+                    // Never fetch or reconcile through a replacement account.
+                    if (!stillOwner()) false else {
+                        deps.refreshConversations().getOrThrow()
+                        if (!stillOwner()) false else {
+                            val notifications = deps.reconcileNotifications { stillOwner() }
+                            pendingReads == 0 && notifications
+                        }
                     }
-                    pendingReads == 0 && notifications
                 }
             },
         )
-        return if (complete) Verdict.Success else Verdict.Retry
+        return if (complete && stillOwner()) Verdict.Success else Verdict.Retry
     }
 }

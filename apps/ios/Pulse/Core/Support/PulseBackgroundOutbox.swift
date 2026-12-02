@@ -26,9 +26,7 @@ final class PulseBackgroundOutboxCoordinator: @unchecked Sendable {
         let flush: () async -> Bool
     }
 
-    private var work: Task<Void, Never>?
-
-    /// Handles one OS background task. Closures stand in for BGTask so the
+     /// Handles one OS background task. Closures stand in for BGTask so the
     /// contract is testable: `setCompleted` receives the final verdict and
     /// `installExpiration` installs the OS cancel hook.
     func handle(
@@ -45,11 +43,8 @@ final class PulseBackgroundOutboxCoordinator: @unchecked Sendable {
             let succeeded = await flush()
             setCompleted(succeeded && !Task.isCancelled)
         }
-        self.work = work
-        installExpiration { [weak self] in
-            guard let self else { return }
-            self.work?.cancel()
-            self.work = nil
-        }
+        // Capture this specific OS wake's handle. A late expiration from
+        // an older wake must never cancel a newer background refresh.
+        installExpiration { work.cancel() }
     }
 }

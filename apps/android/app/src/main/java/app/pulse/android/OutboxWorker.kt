@@ -36,6 +36,21 @@ class OutboxWorker(
         return try {
             val prefs = graph.prefs()
             val repo = graph.pulseRepository()
+            // Capture one account repository for this entire wake. An
+            // asynchronous lane must never bind to the replacement account.
+            var bound: PulseRepository? = null
+            var boundEpoch: String? = null
+            fun currentTarget(): PulseRepository? {
+                val target = bound ?: return null
+                val epoch = boundEpoch ?: return null
+                return target.takeIf {
+                    repo.boundToCurrentAccount() === target &&
+                        target.attachmentSessionKey() == epoch &&
+                        target.viewerId != null
+                }
+            }
+            fun requireTarget(): PulseRepository = currentTarget()
+                ?: throw CancellationException("Outbox account binding changed")
             // Section 14 item 5 - the cold-worker contract lives in
             // OutboxColdFlush (JVM-testable, fault-injectable); this shell
             // only adapts the @EntryPoint graph and maps the verdict.
@@ -48,19 +63,26 @@ class OutboxWorker(
                 override fun cachedToken(): String? = graph.tokens().cached
                 override suspend fun applyPersistedBase() { graph.endpoints().applyPersisted() }
                 override fun applyBase(base: String) = app.pulse.core.PulseEndpoints.applyBase(base)
-                override suspend fun startBackgroundIfIdle(owner: String): Boolean = repo.startBackgroundIfIdle(owner)
-                override fun boundViewerId(): String? = repo.boundToCurrentAccount().viewerId
+                override suspend fun startBackgroundIfIdle(owner: String): Boolean {
+                    if (!repo.startBackgroundIfIdle(owner)) return false
+                    val target = repo.boundToCurrentAccount()
+                    if (target.viewerId != owner) return false
+                    boundEpoch = target.attachmentSessionKey() ?: return false
+                    bound = target
+                    return currentTarget() != null
+                }
+                override fun boundViewerId(): String? = currentTarget()?.viewerId
                 override fun invalidateReadProjections(room: String) =
-                    repo.boundToCurrentAccount().invalidateReadProjections(room)
-                override suspend fun flushSavedIntents(): kotlin.Result<Int> = repo.boundToCurrentAccount().flushSavedIntents()
-                override suspend fun flushComposerIntents(): kotlin.Result<Int> = repo.boundToCurrentAccount().flushComposerIntents()
-                override suspend fun flushOutbox(): app.pulse.domain.model.FlushReport = repo.boundToCurrentAccount().flushOutbox()
-                override suspend fun flushReadReceipts(): kotlin.Result<Int> = repo.boundToCurrentAccount().flushReadReceipts()
-                override suspend fun refreshConversations(): kotlin.Result<Unit> = repo.boundToCurrentAccount().refreshConversations()
+                    requireTarget().invalidateReadProjections(room)
+                override suspend fun flushSavedIntents(): kotlin.Result<Int> = requireTarget().flushSavedIntents()
+                override suspend fun flushComposerIntents(): kotlin.Result<Int> = requireTarget().flushComposerIntents()
+                override suspend fun flushOutbox(): app.pulse.domain.model.FlushReport = requireTarget().flushOutbox()
+                override suspend fun flushReadReceipts(): kotlin.Result<Int> = requireTarget().flushReadReceipts()
+                override suspend fun refreshConversations(): kotlin.Result<Unit> = requireTarget().refreshConversations()
                 override suspend fun reconcileNotifications(stillOwner: suspend () -> Boolean): Boolean =
                     app.pulse.android.push.PulseMessageNotifications.reconcile(
-                        applicationContext, repo.boundToCurrentAccount(),
-                    ) { stillOwner() }
+                        applicationContext, requireTarget(),
+                    ) { currentTarget() != null && stillOwner() }
             }).run()
             when (verdict) {
                 OutboxColdFlush.Verdict.Success -> Result.success()
