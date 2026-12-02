@@ -185,4 +185,20 @@ CREATE TABLE IF NOT EXISTS upload_accounting(
  day_utc date NOT NULL,bytes bigint NOT NULL CHECK(bytes>=0),
  PRIMARY KEY(account_id,day_utc)
 );
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS revision bigint NOT NULL DEFAULT 0;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS edited_at timestamptz;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS expires_at timestamptz;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS expiry_seconds integer NOT NULL DEFAULT 0 CHECK(expiry_seconds IN (0,3600,86400,604800));
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS request_digest text;
+CREATE INDEX IF NOT EXISTS messages_expiry_idx ON messages(expires_at) WHERE expires_at IS NOT NULL AND deleted_at IS NULL;
+CREATE TABLE IF NOT EXISTS chat_preferences(
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ expiry_seconds integer NOT NULL DEFAULT 0 CHECK(expiry_seconds IN (0,3600,86400,604800)),
+ read_receipts boolean NOT NULL DEFAULT true,
+ typing_visible boolean NOT NULL DEFAULT true,
+ reduced_motion boolean NOT NULL DEFAULT false,
+ theme text NOT NULL DEFAULT 'standard' CHECK(theme IN ('standard','aurora','neon','ember')),
+ revision bigint NOT NULL DEFAULT 0
+);
 COMMIT;

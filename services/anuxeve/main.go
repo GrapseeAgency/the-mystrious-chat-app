@@ -99,6 +99,10 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/rooms/{room}/attachments/{message}",s.readAttachment)
  route(m,"GET /api/v2/upload-quota",s.uploadQuota)
  route(m,"POST /api/v2/rooms/{room}/read",s.readRoom)
+ route(m,"PATCH /api/v2/rooms/{room}/messages/{message}",s.editMessage)
+ route(m,"DELETE /api/v2/rooms/{room}/messages/{message}",s.deleteMessage)
+ route(m,"GET /api/v2/chat-preferences",s.chatPreferences)
+ route(m,"PATCH /api/v2/chat-preferences",s.saveChatPreferences)
  route(m,"GET /api/v2/stories",s.stories)
  route(m,"POST /api/v2/stories",s.publishStory)
  route(m,"DELETE /api/v2/stories/{story}",s.deleteStory)
@@ -154,6 +158,7 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_challenges WHERE expires_at<now()-interval '1 hour'")
    _,_ = s.db.ExecContext(c,"DELETE FROM sessions WHERE expires_at<now()-interval '1 day' OR revoked_at<now()-interval '1 day'")
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_throttle WHERE (bucket>10000000 AND bucket<extract(epoch from now())/60-2880) OR (bucket<=10000000 AND bucket<extract(epoch from now())/3600-48)")
+   _,_ = s.db.ExecContext(c,"WITH expired AS (UPDATE messages SET body=\x27Expired message\x27,deleted_at=now(),file_name=NULL,media_type=NULL,media_size=NULL WHERE expires_at<=now() AND deleted_at IS NULL RETURNING id) DELETE FROM message_media a USING expired e WHERE a.message_id=e.id")
    cancel()
   }
  }

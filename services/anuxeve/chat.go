@@ -13,12 +13,12 @@ import (
 
 var clientIDRE=regexp.MustCompile("^[a-zA-Z0-9_-]{16,128}$")
 type roomSummary struct{ID string `json:"id"`;PeerID string `json:"peerId"`;Name string `json:"name"`;Unread int64 `json:"unreadCount"`;CreatedAt time.Time `json:"createdAt"`}
-type message struct{ID string `json:"id"`;SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Body string `json:"body"`;Effect string `json:"effect"`;CreatedAt time.Time `json:"createdAt"`;FileName *string `json:"fileName,omitempty"`;MediaType *string `json:"mediaType,omitempty"`;MediaSize *int64 `json:"mediaSize,omitempty"`}
-func scanMessage(row scanner)(message,error){var m message;err:=row.Scan(&m.ID,&m.SenderID,&m.ClientID,&m.Body,&m.Effect,&m.CreatedAt,&m.FileName,&m.MediaType,&m.MediaSize);return m,err}
-const messageColumns="id,sender_id,client_id,body,effect,created_at,file_name,media_type,media_size"
+type message struct{ID string `json:"id"`;SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Body string `json:"body"`;Effect string `json:"effect"`;CreatedAt time.Time `json:"createdAt"`;FileName *string `json:"fileName,omitempty"`;MediaType *string `json:"mediaType,omitempty"`;MediaSize *int64 `json:"mediaSize,omitempty"`;Revision int64 `json:"revision"`;EditedAt *time.Time `json:"editedAt,omitempty"`;DeletedAt *time.Time `json:"deletedAt,omitempty"`;ExpiresAt *time.Time `json:"expiresAt,omitempty"`}
+func scanMessage(row scanner)(message,error){var m message;err:=row.Scan(&m.ID,&m.SenderID,&m.ClientID,&m.Body,&m.Effect,&m.CreatedAt,&m.FileName,&m.MediaType,&m.MediaSize,&m.Revision,&m.EditedAt,&m.DeletedAt,&m.ExpiresAt);return m,err}
+const messageColumns="id,sender_id,client_id,body,effect,created_at,file_name,media_type,media_size,revision,edited_at,deleted_at,expires_at"
 func (s *server) rooms(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err}
- rows,err:=s.db.QueryContext(r.Context(),"SELECT r.id,a.id,a.name,(SELECT count(*) FROM messages m WHERE m.room_id=r.id AND m.sender_id<>$1 AND m.created_at>coalesce((SELECT read_at FROM room_reads rr WHERE rr.room_id=r.id AND rr.account_id=$1),'-infinity'::timestamptz)),r.created_at FROM rooms r JOIN accounts a ON a.id=CASE WHEN r.low_id=$1 THEN r.high_id ELSE r.low_id END WHERE (r.low_id=$1 OR r.high_id=$1) AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
+ rows,err:=s.db.QueryContext(r.Context(),"SELECT r.id,a.id,a.name,(SELECT count(*) FROM messages m WHERE m.room_id=r.id AND m.sender_id<>$1 AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) AND m.created_at>coalesce((SELECT read_at FROM room_reads rr WHERE rr.room_id=r.id AND rr.account_id=$1),'-infinity'::timestamptz)),r.created_at FROM rooms r JOIN accounts a ON a.id=CASE WHEN r.low_id=$1 THEN r.high_id ELSE r.low_id END WHERE (r.low_id=$1 OR r.high_id=$1) AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
  if err!=nil{return err};defer rows.Close();items:=[]roomSummary{}
  for rows.Next(){var item roomSummary;if err=rows.Scan(&item.ID,&item.PeerID,&item.Name,&item.Unread,&item.CreatedAt);err!=nil{return err};items=append(items,item)}
  if err=rows.Err();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"rooms":items});return nil
@@ -53,7 +53,7 @@ func (s *server) messages(w http.ResponseWriter,r *http.Request)error{
  before:=r.URL.Query().Get("before")
  var at time.Time;var key string
  if before!=""{parts:=strings.SplitN(before,"|",2);if len(parts)!=2||len(parts[1])!=32{return fail(400,"Invalid cursor.")};at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid cursor.")};key=parts[1]}
- rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT 51",room,key,at)
+ rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND (expires_at IS NULL OR expires_at>now()) AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT 51",room,key,at)
  if err!=nil{return err};items:=[]message{}
  for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
  var next any;if len(items)>50{items=items[:50];m:=items[49];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}
@@ -72,16 +72,19 @@ func (s *server) readRoom(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) send(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
- var b struct{Body string `json:"body"`;Effect string `json:"effect"`;ClientID string `json:"clientId"`};if err=decode(w,r,&b);err!=nil{return err}
+ var b struct{Body string `json:"body"`;Effect string `json:"effect"`;ClientID string `json:"clientId"`;ExpirySeconds int `json:"expirySeconds,omitempty"`};if err=decode(w,r,&b);err!=nil{return err}
  b.Body=strings.TrimSpace(b.Body);if b.Effect==""{b.Effect="none"}
- if utf8.RuneCountInString(b.Body)<1||utf8.RuneCountInString(b.Body)>8000||!clientIDRE.MatchString(b.ClientID)||!oneOf(b.Effect,"none","explosive","magic"){return fail(400,"Invalid message.")}
+ if utf8.RuneCountInString(b.Body)<1||utf8.RuneCountInString(b.Body)>8000||!clientIDRE.MatchString(b.ClientID)||!oneOf(b.Effect,"none","explosive","magic")||!validExpiry(b.ExpirySeconds){return fail(400,"Invalid message.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,b.ClientID))
- if err==nil{if old.FileName!=nil||old.Body!=b.Body||old.Effect!=b.Effect{return fail(409,"Send identity already used.")};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil}
+ if err==nil{
+  if old.DeletedAt!=nil||(old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now())){return fail(410,"Message no longer available.")}
+  var stored *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT request_digest,expiry_seconds FROM messages WHERE id=$1",old.ID).Scan(&stored,&expiry);err!=nil{return err}
+  if old.FileName!=nil||expiry!=b.ExpirySeconds||(stored!=nil&&*stored!=messageDigest(b.Body,b.Effect,b.ExpirySeconds))||(stored==nil&&(old.Body!=b.Body||old.Effect!=b.Effect)){return fail(409,"Send identity already used.")};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil}
  if !errors.Is(err,sql.ErrNoRows){return err}
  id,err:=randomHex(16);if err!=nil{return err}
- m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect) VALUES($1,$2,$3,$4,$5,$6) RETURNING "+messageColumns,id,room,owner,b.ClientID,b.Body,b.Effect));if err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,request_digest) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8) RETURNING "+messageColumns,id,room,owner,b.ClientID,b.Body,b.Effect,b.ExpirySeconds,messageDigest(b.Body,b.Effect,b.ExpirySeconds)));if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,201,map[string]any{"roomId":room,"message":m});return nil
 }
 func (s *server) retireRoom(w http.ResponseWriter,r *http.Request)error{

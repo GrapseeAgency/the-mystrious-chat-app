@@ -10,6 +10,7 @@ import(
  "net/http"
  "path"
  "strings"
+ "strconv"
  "time"
  "unicode"
  "unicode/utf8"
@@ -59,6 +60,8 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  select{case s.uploads<-struct{}{}:defer func(){<-s.uploads}();case <-ctx.Done():return ctx.Err();default:return fail(429,"Upload capacity busy. Retry shortly.")}
  r.Body=http.MaxBytesReader(w,r.Body,perFileLimit+65536)
  reader,err:=r.MultipartReader();if err!=nil{return fail(400,"Multipart file required.")}
+ expiry:=0
+ if raw:=r.Header.Get("X-Expiry-Seconds");raw!=""{n,e:=strconv.Atoi(raw);if e!=nil||!validExpiry(n){return fail(400,"Invalid expiration.")};expiry=n}
  clientID:=r.Header.Get("X-Client-Id");if !clientIDRE.MatchString(clientID){return fail(400,"Upload identity required.")}
  part,err:=reader.NextPart();if err!=nil{return fail(400,"File required.")}
  name:=cleanFilename(part.FileName())
@@ -71,7 +74,9 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,clientID))
  if err==nil{
-  if old.FileName==nil||*old.FileName!=name{return fail(409,"Upload identity already used.")}
+  if old.DeletedAt!=nil||(old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now())){return fail(410,"Attachment no longer available.")}
+  var oldExpiry int;if err=tx.QueryRowContext(ctx,"SELECT expiry_seconds FROM messages WHERE id=$1",old.ID).Scan(&oldExpiry);err!=nil{return err}
+  if oldExpiry!=expiry||old.FileName==nil||*old.FileName!=name{return fail(409,"Upload identity already used.")}
   var stored string;if err=tx.QueryRowContext(ctx,"SELECT digest FROM message_media WHERE message_id=$1",old.ID).Scan(&stored);err!=nil{return err};if stored!=digest{return fail(409,"Upload identity already used for different bytes.")}
   if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil
  }
@@ -79,7 +84,7 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err}
  if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted. Resets at midnight UTC.")}
  id,err:=randomHex(16);if err!=nil{return err}
- m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,file_name,media_type,media_size) VALUES($1,$2,$3,$4,$5,'none',$5,$6,$7) RETURNING "+messageColumns,id,room,owner,clientID,name,kind,len(data)));if err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,file_name,media_type,media_size,expiry_seconds,expires_at) VALUES($1,$2,$3,$4,$5,'none',$5,$6,$7,$8,CASE WHEN $8=0 THEN NULL ELSE now()+make_interval(secs=>$8) END) RETURNING "+messageColumns,id,room,owner,clientID,name,kind,len(data),expiry));if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,data,digest);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3) ON CONFLICT(account_id,day_utc) DO UPDATE SET bytes=upload_accounting.bytes+excluded.bytes",owner,now.Format("2006-01-02"),len(data));err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
@@ -90,7 +95,7 @@ func (s *server) readAttachment(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  var name,kind string;var data []byte
- err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2",room,r.PathValue("message")).Scan(&name,&kind,&data)
+ err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2 AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())",room,r.PathValue("message")).Scan(&name,&kind,&data)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Attachment unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")

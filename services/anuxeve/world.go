@@ -13,7 +13,7 @@ func (s *server) tree(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  var style string;var messages,stories,friends int
  err=tx.QueryRowContext(ctx,`SELECT a.tree_style,
- (SELECT count(*) FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.sender_id=a.id AND m.created_at>now()-interval '7 days' AND r.retired_at IS NULL),
+ (SELECT count(*) FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.sender_id=a.id AND m.created_at>now()-interval '7 days' AND r.retired_at IS NULL AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())),
  (SELECT count(*) FROM stories s WHERE s.author_id=a.id AND s.expires_at>now()),
  (SELECT count(*) FROM connections c WHERE c.state='accepted' AND (c.low_id=a.id OR c.high_id=a.id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocker=c.high_id AND b.blocked=c.low_id)))
  FROM accounts a WHERE a.id=$1`,owner).Scan(&style,&messages,&stories,&friends)
