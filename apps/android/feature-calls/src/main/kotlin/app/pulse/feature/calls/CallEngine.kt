@@ -203,7 +203,7 @@ class CallEngine @Inject constructor(
             }
         }
         scope.launch {
-            repo.observeConnected().collect { ready ->
+            repo.observeCallConnected().collect { ready ->
                 ensureOwner()
                 relayReady = ready
                 if (!ready) {
@@ -523,7 +523,7 @@ class CallEngine @Inject constructor(
      * Invalid manifest JSON degrades to the defaults - never a crash.
      */
     private fun iceServers(): List<PeerConnection.IceServer> {
-        val raw = PulseEndpoints.iceServersJson
+        val raw = callRepository?.callIceServersJson() ?: PulseEndpoints.iceServersJson
         if (raw.isNotBlank()) {
             runCatching {
                 val arr = JSONArray(raw)

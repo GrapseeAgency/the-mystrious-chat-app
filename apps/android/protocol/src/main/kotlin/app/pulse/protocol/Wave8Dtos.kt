@@ -451,3 +451,35 @@ data class AnuxeveLiveSnapshot(val ownerId:String,val version:Int,val fingerprin
   return this
  }
 }
+
+@kotlinx.serialization.Serializable
+data class AnuxeveNativeIceServer(val urls:List<String>,val username:String,val credential:String){
+    fun valid()=urls.isNotEmpty()&&urls.size<=4&&urls.all{it.startsWith("turn:")||it.startsWith("turns:")}&&username.isNotBlank()&&credential.isNotBlank()
+}
+@kotlinx.serialization.Serializable
+data class AnuxeveNativeCallConfig(val ownerId:String,val available:Boolean,val iceServers:List<AnuxeveNativeIceServer>,val expiresAt:String?=null)
+@kotlinx.serialization.Serializable
+data class AnuxeveNativeCallPayload(
+    val callId:String,val conversationId:String,val from:String,val to:String,val kind:String,
+    val sdp:String?=null,val candidate:String?=null,val sdpMid:String?=null,val sdpMLineIndex:Int?=null,
+    val reason:String?=null,val durationSec:Long?=null,val callerName:String?=null,val callerColor:String?=null,val callerAvatar:String?=null
+){
+    fun valid(owner:String)=to==owner&&from.isNotBlank()&&from!=owner&&callId.matches(Regex("[A-Za-z0-9_-]{16,64}"))&&conversationId.isNotBlank()&&kind in setOf("voice","video")
+}
+@kotlinx.serialization.Serializable
+data class AnuxeveNativeCallSignal(val seq:Long,val event:String,val payload:AnuxeveNativeCallPayload)
+@kotlinx.serialization.Serializable
+data class AnuxeveNativeCallFeed(val ownerId:String,val version:Int,val nextCursor:Long,val signals:List<AnuxeveNativeCallSignal>,val active:List<AnuxeveNativeCallPayload>){
+    fun confirmed(owner:String,after:Long):AnuxeveNativeCallFeed{
+        require(ownerId==owner&&version==1&&signals.size<=100&&active.size<=10&&active.map{it.callId}.distinct().size==active.size&&active.all{it.valid(owner)})
+        var last=after
+        for(s in signals){
+            require(s.seq>last&&s.payload.valid(owner)&&s.event in setOf("call:offer","call:answer","call:ice","call:reject","call:cancel","call:hangup"))
+            if(s.event=="call:offer"||s.event=="call:answer")require(s.payload.sdp?.startsWith("v=0")==true)
+            if(s.event=="call:ice")require(s.payload.candidate?.isNotBlank()==true)
+            last=s.seq
+        }
+        require(nextCursor==last)
+        return this
+    }
+}

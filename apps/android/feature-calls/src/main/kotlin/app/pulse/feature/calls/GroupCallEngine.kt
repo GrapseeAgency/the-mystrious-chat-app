@@ -224,7 +224,7 @@ class GroupCallEngine @Inject constructor(
         // runs on socket disconnect) - tear down honestly, never fake a live
         // call. The same flow mirrors connection truth for the offline gate.
         scope.launch {
-            repo.observeConnected().collect { connected ->
+            repo.observeGroupCallConnected().collect { connected ->
                 relayConnected = connected
                 if (!connected) onTransportLost()
             }

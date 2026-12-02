@@ -330,6 +330,26 @@ class PulseApi(
             root["service"]==JsonPrimitive("anuxeve-go")
         }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){null}
     }
+    suspend fun anuxeveCallConfig(owner:String):PulseResult<String?> =
+        get("/api/v2/calls/config"){raw->
+            val r=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallConfig.serializer(),raw)
+            require(r.ownerId==owner)
+            if(!r.available){require(r.iceServers.isEmpty());null}else{
+                require(r.iceServers.isNotEmpty()&&r.iceServers.size<=4&&r.iceServers.all{it.valid()})
+                require(java.time.Instant.parse(r.expiresAt?:error("Missing ICE expiry")).isAfter(java.time.Instant.now()))
+                PulseJson.parseToJsonElement(raw).jsonObject["iceServers"].toString()
+            }
+        }
+    suspend fun anuxeveCallFeed(owner:String,after:Long):PulseResult<app.pulse.protocol.AnuxeveNativeCallFeed> =
+        get("/api/v2/native-calls/feed?after="+after){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(),it).confirmed(owner,after)}
+    suspend fun anuxeveCallSend(owner:String,s:app.pulse.domain.model.CallSignalOut):PulseResult<Unit> =
+        post("/api/v2/native-calls/signals",buildJsonObject{
+            put("event",s.event);put("payload",buildJsonObject{
+                put("callId",s.callId);put("conversationId",s.conversationId);put("from",s.from);put("to",s.to);put("kind",s.kind.wire)
+                s.sdp?.let{put("sdp",it)};s.candidate?.let{put("candidate",it)};s.sdpMid?.let{put("sdpMid",it)}
+                s.sdpMLineIndex?.let{put("sdpMLineIndex",it)};s.reason?.let{put("reason",it)};s.durationSec?.let{put("durationSec",it)}
+            })
+        }){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["callId"]==JsonPrimitive(s.callId)&&r["event"]==JsonPrimitive(s.event)&&r["accepted"]==JsonPrimitive(true))}
     suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =
         get("/api/v2/native-live"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
     suspend fun anuxevePresence(owner:String):PulseResult<Unit> =

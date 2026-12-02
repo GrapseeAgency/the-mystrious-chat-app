@@ -289,6 +289,12 @@ interface PulseRepository {
     /** Live relay connection truth - false = the offline banner tells the truth. */
     fun observeConnected(): Flow<Boolean>
 
+    /** Call readiness includes authenticated signaling and usable relay credentials. */
+    fun observeCallConnected(): Flow<Boolean> = observeConnected()
+    fun observeGroupCallConnected(): Flow<Boolean> = observeConnected()
+    /** Ephemeral account-owned ICE configuration; null preserves legacy manifest behavior. */
+    fun callIceServersJson(): String? = null
+
     // Wave 8 - session tokens + user preferences
 
     /**
