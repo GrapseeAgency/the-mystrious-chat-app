@@ -9,10 +9,11 @@ type circleState struct{
  Revision int64 `json:"revision"`
  Selected []string `json:"selected"`
  Receipts bool `json:"storyViewReceipts"`
+ DefaultVisibility string `json:"defaultVisibility"`
 }
 func readCircles(ctx context.Context,tx *sql.Tx,owner string)(circleState,error){
  c:=circleState{OwnerID:owner,Selected:[]string{}}
- err:=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT revision FROM circle_revisions WHERE owner_id=$1),0),story_receipts FROM accounts WHERE id=$1",owner).Scan(&c.Revision,&c.Receipts)
+ err:=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT revision FROM circle_revisions WHERE owner_id=$1),0),story_receipts,story_default_visibility FROM accounts WHERE id=$1",owner).Scan(&c.Revision,&c.Receipts,&c.DefaultVisibility)
  if err!=nil{return c,err}
  rows,err:=tx.QueryContext(ctx,"SELECT f.peer_id FROM close_friends f WHERE f.owner_id=$1 AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$1 AND c.high_id=f.peer_id) OR (c.high_id=$1 AND c.low_id=f.peer_id))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=f.peer_id) OR (b.blocked=$1 AND b.blocker=f.peer_id)) ORDER BY f.peer_id",owner)
  if err!=nil{return c,err};defer rows.Close()
@@ -24,14 +25,19 @@ func (s *server) circles(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  c,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,c);return nil
 }
-func (s *server) saveCircles(w http.ResponseWriter,r *http.Request)error{
+func (s *server) saveCircles(w http.ResponseWriter,r *http.Request)error{return s.updateCircles(w,r,false)}
+func (s *server) nativeSaveCircles(w http.ResponseWriter,r *http.Request)error{return s.updateCircles(w,r,true)}
+func (s *server) updateCircles(w http.ResponseWriter,r *http.Request,native bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
- var b struct{Revision int64 `json:"revision"`;Selected []string `json:"selected"`;Receipts bool `json:"storyViewReceipts"`}
+ var b struct{Revision int64 `json:"revision"`;Selected []string `json:"selected"`;Receipts *bool `json:"storyViewReceipts,omitempty"`;DefaultVisibility string `json:"defaultVisibility,omitempty"`;Mode string `json:"mode,omitempty"`;PeerIDs []string `json:"peerIds,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}
+ if native{if !oneOf(b.Mode,"peers","close","private"){return fail(400,"Invalid audience.")};b.Selected=b.PeerIDs;b.DefaultVisibility=b.Mode;if b.Mode=="peers"{b.DefaultVisibility="connections"}}
+ if b.DefaultVisibility!=""&&!oneOf(b.DefaultVisibility,"connections","close","private"){return fail(400,"Invalid default audience.")}
  if b.Revision<0||len(b.Selected)>100{return fail(400,"Choose up to 100 close friends.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  old,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if old.Revision!=b.Revision{return fail(409,"Circle changed. Refresh and retry.")}
+ receipts:=old.Receipts;if b.Receipts!=nil{receipts=*b.Receipts};visibility:=old.DefaultVisibility;if b.DefaultVisibility!=""{visibility=b.DefaultVisibility}
  seen:=map[string]bool{}
  for _,id:=range b.Selected{
   if seen[id]{return fail(400,"Duplicate friend.")};seen[id]=true
@@ -40,7 +46,26 @@ func (s *server) saveCircles(w http.ResponseWriter,r *http.Request)error{
  }
  if _,err=tx.ExecContext(ctx,"DELETE FROM close_friends WHERE owner_id=$1",owner);err!=nil{return err}
  for _,id:=range b.Selected{if _,err=tx.ExecContext(ctx,"INSERT INTO close_friends(owner_id,peer_id) VALUES($1,$2)",owner,id);err!=nil{return err}}
- if _,err=tx.ExecContext(ctx,"UPDATE accounts SET story_receipts=$2 WHERE id=$1",owner,b.Receipts);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"UPDATE accounts SET story_receipts=$2,story_default_visibility=$3 WHERE id=$1",owner,receipts,visibility);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO circle_revisions(owner_id,revision) VALUES($1,$2) ON CONFLICT(owner_id) DO UPDATE SET revision=excluded.revision",owner,b.Revision+1);err!=nil{return err}
- next,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,next);return nil
+ next,err:=readCircles(ctx,tx,owner);if err!=nil{return err};var payload any=next;if native{payload,err=nativeCirclePayload(ctx,tx,next,"","");if err!=nil{return err}}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,payload);return nil
+}
+
+func (s *server) nativeCircles(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ search,after:=r.URL.Query().Get("search"),r.URL.Query().Get("after");if len(search)>256||len(after)>128{return fail(400,"Invalid contact page.")}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ c,err:=readCircles(ctx,tx,owner);if err!=nil{return err}
+ p,err:=nativeCirclePayload(ctx,tx,c,search,after);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil
+}
+func nativeCirclePayload(ctx context.Context,tx *sql.Tx,c circleState,search,after string)(map[string]any,error){
+ selected:=[]map[string]string{}
+ for _,id:=range c.Selected{var name,username string;if err:=tx.QueryRowContext(ctx,"SELECT name,username FROM accounts WHERE id=$1",id).Scan(&name,&username);err!=nil{return nil,err};selected=append(selected,map[string]string{"id":id,"name":name,"username":username})}
+ rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state='accepted' AND a.id COLLATE \"C\">$2 AND ($3='' OR strpos(lower(a.name),lower($3))>0 OR strpos(a.username,lower($3))>0) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",c.OwnerID,after,search)
+ if err!=nil{return nil,err};defer rows.Close();candidates:=[]map[string]string{}
+ for rows.Next(){var id,name,username string;if err=rows.Scan(&id,&name,&username);err!=nil{return nil,err};candidates=append(candidates,map[string]string{"id":id,"name":name,"username":username})}
+ if err=rows.Err();err!=nil{return nil,err};var next any;if len(candidates)>50{candidates=candidates[:50];next=candidates[49]["id"]}
+ mode:=c.DefaultVisibility;if mode=="connections"{mode="peers"}
+ return map[string]any{"viewerId":c.OwnerID,"mode":mode,"revision":c.Revision,"selected":selected,"candidates":candidates,"nextCursor":next,"maxFriends":100},nil
 }
