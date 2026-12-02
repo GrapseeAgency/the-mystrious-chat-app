@@ -274,14 +274,51 @@ CREATE TRIGGER anuxeve_community_message_events AFTER INSERT ON community_messag
 CREATE OR REPLACE FUNCTION anuxeve_story_event() RETURNS trigger LANGUAGE plpgsql AS $
 BEGIN
  INSERT INTO account_events(account_id) VALUES(NEW.author_id);
- IF NEW.visibility='connections' THEN
+ IF NEW.visibility IN ('connections','close') THEN
   INSERT INTO account_events(account_id)
   SELECT CASE WHEN c.low_id=NEW.author_id THEN c.high_id ELSE c.low_id END
   FROM connections c WHERE c.state='accepted' AND NEW.author_id IN (c.low_id,c.high_id)
+  AND (NEW.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=NEW.author_id AND f.peer_id=CASE WHEN c.low_id=NEW.author_id THEN c.high_id ELSE c.low_id END))
   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocker=c.high_id AND b.blocked=c.low_id));
  END IF;
  RETURN NULL;
 END $;
 DROP TRIGGER IF EXISTS anuxeve_story_events ON stories;
 CREATE TRIGGER anuxeve_story_events AFTER INSERT OR UPDATE ON stories FOR EACH ROW EXECUTE FUNCTION anuxeve_story_event();
+ALTER TABLE stories DROP CONSTRAINT IF EXISTS stories_visibility_check;
+ALTER TABLE stories ADD CONSTRAINT stories_visibility_check CHECK(visibility IN ('private','connections','close'));
+CREATE TABLE IF NOT EXISTS close_friends(
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ peer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ PRIMARY KEY(owner_id,peer_id),CHECK(owner_id<>peer_id)
+);
+CREATE TABLE IF NOT EXISTS circle_revisions(
+ owner_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ revision bigint NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS story_media(
+ story_id text PRIMARY KEY REFERENCES stories(id) ON DELETE CASCADE,
+ media_type text NOT NULL CHECK(media_type IN ('image/jpeg','image/png','image/webp','video/mp4','video/webm')),
+ payload bytea NOT NULL CHECK(octet_length(payload) BETWEEN 1 AND 10485760),
+ digest text NOT NULL
+);
+ALTER TABLE stories ADD COLUMN IF NOT EXISTS media_type text;
+ALTER TABLE stories ADD COLUMN IF NOT EXISTS media_size bigint;
+ALTER TABLE stories ADD COLUMN IF NOT EXISTS visual_filter text NOT NULL DEFAULT 'original' CHECK(visual_filter IN ('original','warm','cool','mono'));
+ALTER TABLE stories ADD COLUMN IF NOT EXISTS sticker text NOT NULL DEFAULT 'none' CHECK(sticker IN ('none','star','heart','moon'));
+CREATE TABLE IF NOT EXISTS story_views(
+ story_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+ viewer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ viewed_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(story_id,viewer_id)
+);
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS story_receipts boolean NOT NULL DEFAULT true;
+-- Keep circle membership changes private; only the owner receives this event.
+CREATE OR REPLACE FUNCTION anuxeve_circle_event() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ IF TG_OP='DELETE' THEN INSERT INTO account_events(account_id) VALUES(OLD.owner_id);
+ ELSE INSERT INTO account_events(account_id) VALUES(NEW.owner_id); END IF;
+ RETURN NULL;
+END $;
+DROP TRIGGER IF EXISTS anuxeve_circle_events ON close_friends;
+CREATE TRIGGER anuxeve_circle_events AFTER INSERT OR DELETE ON close_friends FOR EACH ROW EXECUTE FUNCTION anuxeve_circle_event();
 COMMIT;

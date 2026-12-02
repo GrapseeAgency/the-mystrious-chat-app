@@ -23,7 +23,7 @@ func (s *server) tree(w http.ResponseWriter,r *http.Request)error{
 }
 type node struct{ID string `json:"id"`;Caption string `json:"caption"`;Background string `json:"background"`;ExpiresAt time.Time `json:"expiresAt"`}
 type edge struct{LowID string `json:"lowId"`;HighID string `json:"highId"`}
-const storyAllowed=`s.expires_at>now() AND (s.author_id=$1 OR (s.visibility='connections' AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$1 AND c.high_id=s.author_id) OR (c.high_id=$1 AND c.low_id=s.author_id))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=s.author_id) OR (b.blocked=$1 AND b.blocker=s.author_id))))`
+const storyAllowed=`s.expires_at>now() AND (s.author_id=$1 OR (s.visibility IN ('connections','close') AND (s.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=s.author_id AND f.peer_id=$1)) AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$1 AND c.high_id=s.author_id) OR (c.high_id=$1 AND c.low_id=s.author_id))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=s.author_id) OR (b.blocked=$1 AND b.blocker=s.author_id))))`
 func (s *server) storyLinks(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();root:=r.PathValue("story")
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
