@@ -13,7 +13,7 @@ type PrefsStore={
   hydrate:(userId:string)=>Promise<void>;refresh:(userId:string)=>Promise<void>
   save:(patch:Patch)=>void;flush:()=>Promise<void>
 }
-const privateDefaults=()=>({...DEFAULT_PREFERENCES,lastSeenVisible:false,typingVisible:false,readReceipts:false,storyViewReceipts:false,notifPreviews:false,presenceMode:'invisible' as const})
+const privateDefaults=()=>({...DEFAULT_PREFERENCES,lastSeenVisible:false,typingVisible:false,readReceipts:false,storyViewReceipts:false,privateAccount:true,notifPreviews:false,presenceMode:'invisible' as const})
 const journals=new Map<string,Journal>(),inFlight=new Set<string>()
 let saveTimer:ReturnType<typeof setTimeout>|null=null
 let retryTimer:ReturnType<typeof setTimeout>|null=null

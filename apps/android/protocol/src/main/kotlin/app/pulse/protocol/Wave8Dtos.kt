@@ -62,6 +62,7 @@ data class WirePulsePrefs(
     @kotlinx.serialization.SerialName("chat.convThemes")
     val convThemes: JsonObject? = null,
     val presenceMode: String? = null,
+    val privateAccount:Boolean?=null,
 )
 
 /**
@@ -124,6 +125,7 @@ fun WirePulsePrefs.toPatchJson(
     prefs.notifVibrate?.let { patch["notifVibrate"] = JsonPrimitive(it) }
     prefs.lastSeenVisible?.let { patch["lastSeenVisible"] = JsonPrimitive(it) }
     prefs.presenceMode?.let { patch["presenceMode"] = JsonPrimitive(it) }
+    prefs.privateAccount?.let {patch["privateAccount"]=JsonPrimitive(it)}
     prefs.readReceipts?.let { patch["readReceipts"] = JsonPrimitive(it) }
     prefs.storyViewReceipts?.let { patch["storyViewReceipts"] = JsonPrimitive(it) }
     prefs.typingVisible?.let { patch["typingVisible"] = JsonPrimitive(it) }
@@ -148,7 +150,7 @@ private fun isoInstant(epochMs: Long): String =
 fun JsonObject.toWirePrefsOrNull(): WirePulsePrefs? = runCatching {
     // kotlinx.serialization accepts quoted booleans. They are not boolean
     // acknowledgements under this API's contract; reject rather than opt in.
-    for (key in listOf("notifPreviews", "notifSound", "notifVibrate", "lastSeenVisible", "readReceipts", "storyViewReceipts", "typingVisible", "reducedMotion")) {
+    for (key in listOf("notifPreviews", "notifSound", "notifVibrate", "lastSeenVisible", "readReceipts", "storyViewReceipts", "typingVisible", "reducedMotion","privateAccount")) {
         val value = this[key]
         if (value != null && value != kotlinx.serialization.json.JsonNull) {
             require(value is JsonPrimitive && !value.isString && value.booleanOrNull != null) { "Invalid settings boolean" }

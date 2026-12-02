@@ -1346,6 +1346,7 @@ function PrivacySection({ ctx }: { ctx: SectionCtx }) {
           </select>
           <p className="text-xs opacity-70">{prefs.presenceMode==='dnd'?'Suppresses incoming message alerts across your devices.':prefs.presenceMode==='invisible'?'Hides last seen, online presence and typing while you use the app.':prefs.presenceMode==='away'?'Manually mark yourself away; messages still arrive.':'Your actual online state still depends on your connection and privacy settings.'}</p>
         </div>
+        <ToggleRow Icon={Eye} title="Private account" description="Hide bio, cover, status, activity statistics and discovery listing from people outside accepted connections. Your basic chat identity remains visible." checked={prefs.privateAccount} onCheckedChange={v=>save({privateAccount:v})}/>
         <ToggleRow
           Icon={Eye}
           title="Last seen & online"

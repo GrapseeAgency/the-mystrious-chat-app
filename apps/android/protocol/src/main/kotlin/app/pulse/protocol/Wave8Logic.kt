@@ -29,6 +29,8 @@ object PulseWave8Logic {
         notifVibrate = false,
         lastSeenVisible = true,
         presenceMode = "available",
+        privateAccount=false,
+        storyViewReceipts=true,
         readReceipts = true,
         typingVisible = true,
         reducedMotion = false,
@@ -37,7 +39,7 @@ object PulseWave8Logic {
 
     /** An unloaded account is not an opt-in to sharing privacy-sensitive data. */
     val PRIVATE_DEFAULTS = DEFAULTS.copy(notifPreviews = false, lastSeenVisible = false,
-        readReceipts = false, typingVisible = false, presenceMode = "invisible")
+        readReceipts = false, typingVisible = false, presenceMode = "invisible",privateAccount=true,storyViewReceipts=false)
 
     /** Local account cache: missing/corrupt privacy fields fail closed. Keep the
      * canonical server-default resolver separate from this disclosure policy. */
@@ -48,6 +50,8 @@ object PulseWave8Logic {
         return mergePrefs(objectValue).copy(notifPreviews = optedIn("notifPreviews"),
             lastSeenVisible = optedIn("lastSeenVisible"), readReceipts = optedIn("readReceipts"),
             typingVisible = optedIn("typingVisible"),
+            privateAccount=!((objectValue?.get("privateAccount") as? JsonPrimitive)?.takeIf{!it.isString}?.booleanOrNull==false),
+            storyViewReceipts=optedIn("storyViewReceipts"),
             presenceMode = if(objectValue==null) "invisible" else mergePrefs(objectValue).presenceMode)
     }
 
@@ -83,6 +87,8 @@ object PulseWave8Logic {
             lastSeenVisible = bool("lastSeenVisible") ?: DEFAULTS.lastSeenVisible,
             presenceMode = if(raw?.containsKey("presenceMode")==true) str("presenceMode",listOf("available","away","dnd","invisible")) ?: "invisible" else DEFAULTS.presenceMode,
             readReceipts = bool("readReceipts") ?: DEFAULTS.readReceipts,
+            storyViewReceipts=bool("storyViewReceipts") ?: DEFAULTS.storyViewReceipts,
+            privateAccount=if(raw.containsKey("privateAccount"))bool("privateAccount")!=false else DEFAULTS.privateAccount,
             typingVisible = bool("typingVisible") ?: DEFAULTS.typingVisible,
             reducedMotion = bool("reducedMotion") ?: DEFAULTS.reducedMotion,
             // fx.webglMode is optional on the wire (absent = native keeps its own local FX pref)
@@ -107,6 +113,8 @@ object PulseWave8Logic {
         lastSeenVisible = patch.lastSeenVisible ?: current.lastSeenVisible,
         presenceMode = patch.presenceMode?.takeIf{it in setOf("available","away","dnd","invisible")} ?: current.presenceMode,
         readReceipts = patch.readReceipts ?: current.readReceipts,
+        storyViewReceipts=patch.storyViewReceipts?:current.storyViewReceipts,
+        privateAccount=patch.privateAccount?:current.privateAccount,
         typingVisible = patch.typingVisible ?: current.typingVisible,
         reducedMotion = patch.reducedMotion ?: current.reducedMotion,
         fxWebglMode = patch.fxWebglMode ?: current.fxWebglMode,

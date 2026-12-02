@@ -114,6 +114,8 @@ private data class ResolvedPrefs(
     val notifVibrate: Boolean,
     val lastSeenVisible: Boolean,
     val presenceMode:String,
+    val privateAccount:Boolean,
+    val storyViewReceipts:Boolean,
     val readReceipts: Boolean,
     val typingVisible: Boolean,
     val reducedMotion: Boolean,
@@ -129,6 +131,8 @@ private fun WirePulsePrefs.resolvedOrDefaults(): ResolvedPrefs = ResolvedPrefs(
     notifVibrate = notifVibrate ?: false,
     lastSeenVisible = lastSeenVisible == true,
     presenceMode = presenceMode ?: "invisible",
+    privateAccount=privateAccount!=false,
+    storyViewReceipts=storyViewReceipts==true,
     readReceipts = readReceipts == true,
     typingVisible = typingVisible == true,
     reducedMotion = reducedMotion ?: false,
@@ -1676,6 +1680,8 @@ private fun PrivacySection(
             }
             Text(when(prefs.presenceMode){"dnd"->"Suppress incoming message alerts.";"invisible"->"Hide last seen, online presence and typing.";"away"->"Manually mark yourself away.";else->"Actual online presence depends on your connection and privacy."},color=MirrorArt.Text.copy(alpha=.7f),fontSize=12.sp)
         }
+        SettingsToggleRow(glyph="LEye",title="Private account",description="Hide profile details and discovery listing outside accepted connections. Basic chat identity remains visible.",checked=prefs.privateAccount,onCheckedChange={onPrefs(WirePulsePrefs(privateAccount=it))})
+        SettingsToggleRow(glyph="LEye",title="Story view receipts",description="Let story authors see when you view their stories.",checked=prefs.storyViewReceipts,onCheckedChange={onPrefs(WirePulsePrefs(storyViewReceipts=it))})
         SettingsToggleRow(
             glyph = "LEye",
             title = "Last seen & online",

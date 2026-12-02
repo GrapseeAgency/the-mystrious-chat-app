@@ -788,6 +788,7 @@ struct SettingsView: View {
             }.pickerStyle(.menu)
             Text(prefs.presenceMode=="dnd" ? "Suppress incoming message alerts." : prefs.presenceMode=="invisible" ? "Hide last seen, online presence and typing." : prefs.presenceMode=="away" ? "Manually mark yourself away." : "Actual online presence depends on your connection and privacy.")
                 .font(.caption).foregroundStyle(.secondary)
+            toggleRow(icon:"lock",title:"Private account",description:"Hide profile details and discovery listing outside accepted connections. Basic chat identity remains visible.",isOn:prefs.privateAccount){prefs.setPrivateAccount($0)}
             toggleRow(icon: "eye", title: "Last seen & online", description: "Let people see when you were last active or online.", isOn: prefs.lastSeenVisible) {
                 prefs.setLastSeenVisible($0)
             }
