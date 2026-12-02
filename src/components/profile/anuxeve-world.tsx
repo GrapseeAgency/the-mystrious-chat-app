@@ -4,6 +4,7 @@ import {useQuery,useMutation,useQueryClient} from '@tanstack/react-query'
 import {apiJson,ApiError} from '@/lib/pulse-utils'
 import {readStoredToken} from '@/lib/session-token-client'
 import {usePulseSession} from '@/lib/pulse-store'
+import {AnuxeveCirclesPanel} from './anuxeve-circles'
 type World={treeOverride:string|null;music:string;musicVisibility:string;revision:number;canCustomizeTree:boolean;signupTree:string}
 type Receipt={viewerId:string;subjectId:string;music:string;settings:World|null}
 const tracks=['none','dawn','tide','starlight'],trees=['oak','willow','pine']
@@ -24,6 +25,9 @@ function synth(context:AudioContext,track:string){
  return b
 }
 export function AnuxeveWorldPanel({viewer,subject}:{viewer:string;subject:string}){
+ return <><AnuxeveWorldContent viewer={viewer} subject={subject}/>{viewer===subject&&<AnuxeveCirclesPanel viewer={viewer}/>}</>
+}
+function AnuxeveWorldContent({viewer,subject}:{viewer:string;subject:string}){
  const own=viewer===subject,qc=useQueryClient(),key=['anuxeve-world',viewer,subject]
  const [draft,setDraft]=useState<World|null>(null),[playing,setPlaying]=useState(false),[audioError,setAudioError]=useState('')
  const audio=useRef<{context:AudioContext;source:AudioBufferSourceNode}|null>(null)

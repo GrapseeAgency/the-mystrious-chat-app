@@ -1639,6 +1639,12 @@ class PulseApi(
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalReceipt.serializer(),it).confirmed(owner,action)}
+    suspend fun anuxeveCircles(owner:String,search:String,after:String):PulseResult<app.pulse.protocol.AnuxeveCircles> =
+        get("/api/anuxeve/story-circles?search="+anuxeveQuery(search)+"&after="+anuxeveQuery(after)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner)}
+    suspend fun anuxeveCirclesSave(owner:String,mode:String,revision:Long,peerIds:List<String>):PulseResult<app.pulse.protocol.AnuxeveCircles> =
+        post("/api/anuxeve/story-circles",buildJsonObject{
+          put("mode",mode);put("revision",revision);put("peerIds",JsonArray(peerIds.map{JsonPrimitive(it)}))
+        }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet())}}
     suspend fun anuxeveWorld(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
         get("/api/anuxeve/profile-world/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,subject)}
     suspend fun anuxeveWorldSave(owner:String,settings:app.pulse.protocol.AnuxeveWorldSettings):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =

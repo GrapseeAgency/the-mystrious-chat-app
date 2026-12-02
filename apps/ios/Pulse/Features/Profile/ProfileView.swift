@@ -75,6 +75,7 @@ struct ProfileView: View {
                         if let owner=session.viewer?.id{
                             AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)
                             AnuxeveWorldPanel(session:session,subject:owner).id(session.sessionGeneration)
+                            AnuxeveCirclesPanel(session:session,owner:owner).id(session.sessionGeneration)
                         }
                         if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner).id(session.sessionGeneration)}
                         AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
@@ -1537,4 +1538,62 @@ struct AnuxeveWorldPanel:View{
   .onDisappear{playing=nil;player?.stop();player=nil}
  }
  private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{!Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId}
+}
+
+@MainActor
+private struct AnuxeveCirclesPanel:View{
+ @ObservedObject var session:PulseSession
+ let owner:String
+ @State private var data:AnuxeveCircles?
+ @State private var mode="peers"
+ @State private var selected:[AnuxeveCirclePeer]=[]
+ @State private var candidates:[AnuxeveCirclePeer]=[]
+ @State private var search="",after="",error=""
+ @State private var expanded=false,busy=false
+ @State private var request=0
+ var body:some View{
+  VStack(alignment:.leading,spacing:10){
+   Button{expanded.toggle()}label:{HStack{Text("Story audience & close friends").font(.headline);Spacer();Image(systemName:expanded ? "chevron.up":"chevron.down")}}.buttonStyle(.plain)
+   if expanded{
+    if let data{
+     Text("Applies to every active story. Close friends must also share a conversation.").font(.caption).foregroundStyle(.secondary)
+     Picker("Story audience",selection:$mode){Text("Conversation peers").tag("peers");Text("Close friends").tag("close");Text("Only me").tag("private")}.pickerStyle(.menu)
+     Text("Close friends · \(selected.count)/100").font(.subheadline.weight(.semibold))
+     ForEach(selected){p in HStack{Text(p.name);Spacer();Button("Remove"){selected.removeAll{$0.id==p.id}}.font(.caption)}}
+     TextField("Search accepted connections",text:$search).textFieldStyle(.roundedBorder)
+     Button("Search"){after="";request+=1}
+     ForEach(candidates.filter{p in !selected.contains(where:{$0.id==p.id})}){p in HStack{Text(p.name);Spacer();Button("Add"){if selected.count<100{selected.append(p)}}.disabled(selected.count>=100)}}
+     if let cursor=data.nextCursor{Button("More connections"){after=cursor;request+=1}}
+     Button("Save audience"){save()}.buttonStyle(.borderedProminent).disabled(busy)
+     Button("Reload saved settings"){after="";self.data=nil;request+=1}
+    }else if error.isEmpty{ProgressView()}
+    if !error.isEmpty{Text(error).font(.caption).foregroundStyle(.red);Button("Retry"){request+=1}}
+   }
+  }.padding(12)
+  .task(id:"\(expanded)-\(request)-\(session.sessionGeneration)"){
+   guard expanded else{return}
+   let epoch=session.sessionGeneration,api=session.api
+   do{
+    let value=try await api.anuxeveCircles(search:search,after:after)
+    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
+    guard let value else{error="Story circles unavailable.";return}
+    if data==nil{mode=value.mode;selected=value.selected}
+    else if data?.revision != value.revision{error="Settings changed elsewhere. Reload saved settings.";return}
+    data=value;candidates=value.candidates;error=""
+   }catch{if !Task.isCancelled && session.sessionGeneration==epoch{self.error="Could not load story circles."}}
+  }
+ }
+ private func save(){
+  guard let data,!busy else{return}
+  busy=true
+  let epoch=session.sessionGeneration,api=session.api,requestedMode=mode,ids=selected.map{$0.id}
+  Task{@MainActor in
+   defer{if session.sessionGeneration==epoch{busy=false}}
+   do{
+    let r=try await api.anuxeveCirclesSave(mode:requestedMode,revision:data.revision,peerIds:ids)
+    guard session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
+    self.data=r;mode=r.mode;selected=r.selected;candidates=r.candidates;after="";error=""
+   }catch{if session.sessionGeneration==epoch{self.error="Save not confirmed. Reload before retrying."}}
+  }
+ }
 }

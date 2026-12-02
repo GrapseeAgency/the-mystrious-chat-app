@@ -1028,6 +1028,19 @@ public struct PulseAPIClient: Sendable {
         guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
         return r
     }
+    public func anuxeveCircles(search:String,after:String) async throws -> AnuxeveCircles? {
+        do{
+            let r:AnuxeveCircles=try await get("/api/anuxeve/story-circles?search=\(q(search))&after=\(q(after))")
+            guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Circle not confirmed.")}
+            return r
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
+    public func anuxeveCirclesSave(mode:String,revision:Int,peerIds:[String]) async throws -> AnuxeveCircles{
+        let data=try await postRaw("/api/anuxeve/story-circles",body:["mode":mode,"revision":revision,"peerIds":peerIds])
+        let r=try decoder.decode(AnuxeveCircles.self,from:data)
+        guard r.confirmed(userId),r.mode==mode,r.revision==revision+1,Set(r.selected.map{$0.id})==Set(peerIds) else{throw Failure(kind:.validation,message:"Circle save not confirmed.")}
+        return r
+    }
     public func anuxeveWorld(subject:String) async throws -> AnuxeveWorldReceipt? {
         do{
             let result:AnuxeveWorldReceipt=try await get("/api/anuxeve/profile-world/\(q(subject))")
@@ -3557,5 +3570,18 @@ public struct AnuxeveWorldReceipt:Decodable,Sendable{
  func confirmed(viewer:String,subject:String)->Bool{
   viewerId==viewer && subjectId==subject && ["none","dawn","tide","starlight"].contains(music) &&
   (viewer==subject ? settings?.valid==true && settings?.music==music : settings==nil && music != "none")
+ }
+}
+
+public struct AnuxeveCirclePeer:Decodable,Sendable,Identifiable,Equatable{
+ public let id:String
+ let name:String,username:String?
+}
+public struct AnuxeveCircles:Decodable,Sendable{
+ let viewerId:String,mode:String,revision:Int,selected:[AnuxeveCirclePeer],candidates:[AnuxeveCirclePeer],nextCursor:String?,maxFriends:Int
+ func confirmed(_ owner:String)->Bool{
+  viewerId==owner && ["peers","close","private"].contains(mode) && revision>=0 && revision<Int.max && maxFriends==100 &&
+  selected.count<=maxFriends && candidates.count<=50 && Set(selected.map{$0.id}).count==selected.count &&
+  Set(candidates.map{$0.id}).count==candidates.count && (selected+candidates).allSatisfy{!$0.id.isEmpty && $0.id != owner}
  }
 }

@@ -371,3 +371,16 @@ data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val musi
   return this
  }
 }
+
+@Serializable
+data class AnuxeveCirclePeer(val id:String,val name:String,val username:String?=null)
+@Serializable
+data class AnuxeveCircles(val viewerId:String,val mode:String,val revision:Long,val selected:List<AnuxeveCirclePeer>,val candidates:List<AnuxeveCirclePeer>,val nextCursor:String?=null,val maxFriends:Int){
+ fun confirmed(owner:String):AnuxeveCircles{
+  require(viewerId==owner&&mode in setOf("peers","close","private")&&revision>=0&&maxFriends==100)
+  require(selected.size<=maxFriends&&candidates.size<=50)
+  require(selected.map{it.id}.distinct().size==selected.size&&candidates.map{it.id}.distinct().size==candidates.size)
+  require((selected+candidates).all{it.id.isNotBlank()&&it.id!=owner})
+  return this
+ }
+}
