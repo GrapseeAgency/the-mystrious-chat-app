@@ -20,7 +20,10 @@ const PHOTO_FILTERS=['original','warm','cool','mono'] as const
 type PhotoFilter=typeof PHOTO_FILTERS[number]
 const PHOTO_STICKERS=['none','star','heart','moon'] as const
 type PhotoSticker=typeof PHOTO_STICKERS[number]
-async function renderStoryFilter(source:string,filter:PhotoFilter,sticker:PhotoSticker){
+type StickerPlacement={x:number;y:number;size:number}
+const DEFAULT_STICKER_PLACEMENT:StickerPlacement={x:1,y:1,size:.09}
+function samePlacement(a:StickerPlacement,b:StickerPlacement){return a.x===b.x&&a.y===b.y&&a.size===b.size}
+async function renderStoryFilter(source:string,filter:PhotoFilter,sticker:PhotoSticker,placement:StickerPlacement){
   if(filter==='original'&&sticker==='none')return source
   const image=await new Promise<HTMLImageElement>((resolve,reject)=>{
     const el=new Image();el.onload=()=>resolve(el);el.onerror=()=>reject(Error('Could not read photo'));el.src=source
@@ -41,8 +44,8 @@ async function renderStoryFilter(source:string,filter:PhotoFilter,sticker:PhotoS
   }
   ctx.putImageData(pixels,0,0)
   if(sticker!=='none'){
-    const r=Math.min(canvas.width,canvas.height)*.09
-    ctx.save();ctx.translate(canvas.width-r*1.35,canvas.height-r*1.35);ctx.scale(r,r)
+    const r=Math.min(canvas.width,canvas.height)*Math.max(.04,Math.min(.18,placement.size)),margin=r*1.35
+    ctx.save();ctx.translate(margin+(canvas.width-2*margin)*Math.max(0,Math.min(1,placement.x)),margin+(canvas.height-2*margin)*Math.max(0,Math.min(1,placement.y)));ctx.scale(r,r)
     ctx.fillStyle='#172638dd';ctx.beginPath();ctx.arc(0,0,1,0,2*Math.PI);ctx.fill()
     ctx.fillStyle=sticker==='heart'?'#f0a0ae':sticker==='moon'?'#f0e8cb':'#ffd37e'
     ctx.beginPath()
@@ -72,6 +75,8 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
   const original=useRef<string|null>(null)
   const [filter,setFilter]=useState<PhotoFilter>('original')
   const [sticker,setSticker]=useState<PhotoSticker>('none')
+  const [placement,setPlacement]=useState(DEFAULT_STICKER_PLACEMENT)
+  const [placementDraft,setPlacementDraft]=useState(DEFAULT_STICKER_PLACEMENT)
   const pending=useRef<AbortController|null>(null)
   const mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;pending.current?.abort()}},[])
@@ -101,7 +106,7 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
       const dataUrl=await compressImageToDataUrl(file)
       const path=await uploadPhoto(dataUrl,token,controller.signal)
       original.current=dataUrl
-      setFilter('original');setSticker('none')
+      setFilter('original');setSticker('none');setPlacement(DEFAULT_STICKER_PLACEMENT);setPlacementDraft(DEFAULT_STICKER_PLACEMENT)
       setPhoto({imagePath:path,preview:dataUrl})
     }catch{
       if(!controller.signal.aborted&&current(token))toast.error('Could not attach that photo')
@@ -110,16 +115,16 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
       if(fileRef.current)fileRef.current.value=''
     }
   }
-  const applyFilter=async(next:PhotoFilter,chosen:PhotoSticker=sticker)=>{
+  const applyFilter=async(next:PhotoFilter,chosen:PhotoSticker=sticker,requested:StickerPlacement=placement)=>{
     const source=original.current,token=readStoredToken(me.id)
-    if(!source||!token||!current(token)||posting||uploading||(next===filter&&chosen===sticker))return
+    if(!source||!token||!current(token)||posting||uploading||(next===filter&&chosen===sticker&&samePlacement(requested,placement)))return
     pending.current?.abort()
     const controller=new AbortController();pending.current=controller
     setUploading(true)
     try{
-      const rendered=await renderStoryFilter(source,next,chosen)
+      const rendered=await renderStoryFilter(source,next,chosen,requested)
       const path=await uploadPhoto(rendered,token,controller.signal)
-      setPhoto({imagePath:path,preview:rendered});setFilter(next);setSticker(chosen)
+      setPhoto({imagePath:path,preview:rendered});setFilter(next);setSticker(chosen);setPlacement(requested);setPlacementDraft(requested)
     }catch{
       if(!controller.signal.aborted&&current(token))toast.error('Could not apply that filter. Your previous photo is kept.')
     }finally{
@@ -289,6 +294,12 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
         {mode==='photo'&&photo&&<div className="flex gap-2 overflow-x-auto px-3 pb-3" role="group" aria-label="Photo sticker">
           {PHOTO_STICKERS.map(s=><button key={s} type="button" disabled={posting||uploading} aria-pressed={sticker===s} onClick={()=>void applyFilter(filter,s)} className={cn('min-h-11 shrink-0 rounded-xl px-3 text-xs font-semibold capitalize disabled:opacity-50',sticker===s?'bg-white text-zinc-900':'bg-white/10 text-white')}>{s}</button>)}
         </div>}
+        {mode==='photo'&&photo&&sticker!=='none'&&<fieldset className="mx-3 mb-3 space-y-2 rounded-xl border border-white/15 p-3 text-xs text-white" disabled={posting||uploading}>
+          <legend className="px-1 font-semibold">Sticker placement</legend>
+          {([{key:'x',label:'Horizontal',min:0,max:1,step:.01},{key:'y',label:'Vertical',min:0,max:1,step:.01},{key:'size',label:'Size',min:.04,max:.18,step:.01}] as const).map(control=><label key={control.key} className="flex items-center gap-2"><span className="w-20">{control.label}</span><input aria-label={control.label} className="min-w-0 flex-1" type="range" min={control.min} max={control.max} step={control.step} value={placementDraft[control.key]} onChange={e=>setPlacementDraft({...placementDraft,[control.key]:Number(e.target.value)})}/></label>)}
+          <div className="flex items-center gap-3"><button type="button" className="min-h-11 flex-1 rounded-lg border border-white/20" onClick={()=>setPlacementDraft(DEFAULT_STICKER_PLACEMENT)}>Reset</button><button type="button" className="min-h-11 flex-1 rounded-lg bg-white/15 disabled:opacity-50" disabled={samePlacement(placement,placementDraft)} onClick={()=>void applyFilter(filter,sticker,placementDraft)}>Apply</button></div>
+          {!samePlacement(placement,placementDraft)&&<p>Apply to update the published photo.</p>}
+        </fieldset>}
         {mode === 'text' ? (
           <>
             {/* gradient swatches */}

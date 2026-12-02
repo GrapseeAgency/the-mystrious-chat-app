@@ -21,6 +21,8 @@ struct StoryComposerView: View {
     @State private var originalPhoto: Data?
     @State private var photoFilter: StoryPhotoFilter = .original
     @State private var photoSticker: StoryPhotoSticker = .none
+    @State private var placement=StoryStickerPlacement()
+    @State private var placementDraft=StoryStickerPlacement()
     @State private var photoItem: PhotosPickerItem?
     @State private var pickerPresent = false
     @State private var pickerOwner: UUID?
@@ -43,6 +45,16 @@ struct StoryComposerView: View {
                     Picker("Sticker",selection:Binding(get:{photoSticker},set:{applyFilter(photoFilter,sticker:$0)})){
                         ForEach(StoryPhotoSticker.allCases,id:\.self){Text($0.rawValue.capitalized).tag($0)}
                     }.pickerStyle(.segmented).disabled(cs.posting || cs.uploading).accessibilityLabel("Photo sticker")
+                    if photoSticker != .none{
+                        VStack(alignment:.leading,spacing:4){
+                            Text("Sticker placement").font(.caption.bold())
+                            HStack{Text("Horizontal").font(.caption);Slider(value:$placementDraft.x,in:0...1).accessibilityLabel("Horizontal")}
+                            HStack{Text("Vertical").font(.caption);Slider(value:$placementDraft.y,in:0...1).accessibilityLabel("Vertical")}
+                            HStack{Text("Size").font(.caption);Slider(value:$placementDraft.size,in:0.04...0.18).accessibilityLabel("Size")}
+                            HStack{Button("Reset"){placementDraft=StoryStickerPlacement()}.buttonStyle(.bordered);Button("Apply"){applyFilter(photoFilter,sticker:photoSticker,requested:placementDraft)}.buttonStyle(.borderedProminent).disabled(placementDraft==placement)}
+                            if placementDraft != placement{Text("Apply to update the published photo.").font(.caption)}
+                        }.disabled(cs.posting||cs.uploading)
+                    }
                 }
                 if let error = cs.error { errorBanner(error) }
                 Spacer(minLength: 0)
@@ -61,7 +73,7 @@ struct StoryComposerView: View {
         .onChange(of: session.sessionGeneration) { _, _ in
             operations.stop()
             pickerOwner = nil; pickerPresent = false
-            cs = StoryComposerState(); localPreview = nil; photoItem = nil; originalPhoto = nil; photoFilter = .original; photoSticker = .none
+            cs = StoryComposerState(); localPreview = nil; photoItem = nil; originalPhoto = nil; photoFilter = .original; photoSticker = .none; placement=StoryStickerPlacement();placementDraft=placement
             onClose()
         }
     }
@@ -205,7 +217,7 @@ struct StoryComposerView: View {
                         cancelImageImport()
                         cs = cs.withImage(nil)
                         localPreview = nil
-                        originalPhoto = nil; photoFilter = .original; photoSticker = .none
+                        originalPhoto = nil; photoFilter = .original; photoSticker = .none; placement=StoryStickerPlacement();placementDraft=placement
                     } label: {
                         Image(systemName: "arrow.counterclockwise")
                             .font(.system(size: 13, weight: .semibold))
@@ -312,22 +324,22 @@ struct StoryComposerView: View {
 
     /// The presentation owns both preparation and upload; a new selection invalidates
     /// the old result. Keep the previous confirmed photo if its replacement fails.
-    private func applyFilter(_ next:StoryPhotoFilter,sticker:StoryPhotoSticker?=nil){
-        let chosen=sticker ?? photoSticker
-        guard let original=originalPhoto,(next != photoFilter || chosen != photoSticker),!cs.posting,!cs.uploading else{return}
+    private func applyFilter(_ next:StoryPhotoFilter,sticker:StoryPhotoSticker?=nil,requested:StoryStickerPlacement?=nil){
+        let chosen=sticker ?? photoSticker,transform=requested ?? placement
+        guard let original=originalPhoto,(next != photoFilter || chosen != photoSticker || transform != placement),!cs.posting,!cs.uploading else{return}
         cancelImageImport()
         let generation=session.sessionGeneration,api=session.api
         cs=cs.withUploading(true)
         operations.run(key:"photo",operation:{
             do{
-                let rendered=try await Task.detached(priority:.userInitiated){try StoryPhotoFilter.render(original,next,chosen)}.value
+                let rendered=try await Task.detached(priority:.userInitiated){try StoryPhotoFilter.render(original,next,chosen,transform)}.value
                 try Task.checkCancellation()
                 guard session.sessionGeneration==generation else{return false}
                 let path=try await api.uploadMedia(dataUrl:PulseMediaSupport.dataUrl(mime:"image/jpeg",data:rendered))
                 try Task.checkCancellation()
                 guard session.sessionGeneration==generation else{return false}
                 localPreview=UIImage(data:rendered)
-                photoFilter=next;photoSticker=chosen
+                photoFilter=next;photoSticker=chosen;placement=transform;placementDraft=transform
                 cs=cs.withImage(path).withUploading(false)
                 return true
             }catch{
@@ -355,7 +367,7 @@ struct StoryComposerView: View {
                 guard session.sessionGeneration == generation else { return false }
                 localPreview = UIImage(data: photo.jpeg)
                 originalPhoto = photo.jpeg
-                photoFilter = .original; photoSticker = .none
+                photoFilter = .original; photoSticker = .none; placement=StoryStickerPlacement();placementDraft=placement
                 cs = cs.withImage(path).withUploading(false)
                 return true
             } catch {
@@ -368,10 +380,11 @@ struct StoryComposerView: View {
 }
 
 
+private struct StoryStickerPlacement:Equatable,Sendable{var x:Double=1,y:Double=1,size:Double=0.09}
 private enum StoryPhotoSticker:String,CaseIterable,Sendable{case none,star,heart,moon}
 private enum StoryPhotoFilter:String,CaseIterable,Sendable {
     case original,warm,cool,mono
-    nonisolated static func render(_ data:Data,_ filter:StoryPhotoFilter,_ sticker:StoryPhotoSticker)throws->Data{
+    nonisolated static func render(_ data:Data,_ filter:StoryPhotoFilter,_ sticker:StoryPhotoSticker,_ placement:StoryStickerPlacement)throws->Data{
         if filter == .original && sticker == .none{return data}
         guard let image=CIImage(data:data),image.extent.width>0,image.extent.height>0,
               image.extent.width<=1280,image.extent.height<=1280 else{throw CocoaError(.fileReadCorruptFile)}
@@ -397,9 +410,10 @@ private enum StoryPhotoFilter:String,CaseIterable,Sendable {
         let context=CIContext(options:[.workingColorSpace:colorSpace,.outputColorSpace:colorSpace])
         if sticker == .none{return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])}
         guard let cg=context.createCGImage(output,from:output.extent),let bitmap=CGContext(data:nil,width:cg.width,height:cg.height,bitsPerComponent:8,bytesPerRow:0,space:colorSpace,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue) else{throw CocoaError(.fileWriteUnknown)}
-        let w=CGFloat(cg.width),h=CGFloat(cg.height),r=min(w,h)*0.09
+        let w=CGFloat(cg.width),h=CGFloat(cg.height),r=min(w,h)*CGFloat(min(0.18,max(0.04,placement.size)))
+        let margin=r*1.35
         bitmap.draw(cg,in:CGRect(x:0,y:0,width:w,height:h))
-        bitmap.translateBy(x:w-r*1.35,y:r*1.35);bitmap.scaleBy(x:r,y:-r)
+        bitmap.translateBy(x:margin+(w-2*margin)*CGFloat(min(1,max(0,placement.x))),y:h-margin-(h-2*margin)*CGFloat(min(1,max(0,placement.y))));bitmap.scaleBy(x:r,y:-r)
         bitmap.setFillColor(red:0.09,green:0.15,blue:0.22,alpha:0.87)
         bitmap.fillEllipse(in:CGRect(x:-1,y:-1,width:2,height:2))
         let shape=CGMutablePath()

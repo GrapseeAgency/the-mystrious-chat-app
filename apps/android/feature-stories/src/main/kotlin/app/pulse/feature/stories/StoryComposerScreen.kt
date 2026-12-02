@@ -77,8 +77,9 @@ private enum class PhotoFilter(val label:String) {
 }
 
 private enum class PhotoSticker(val label:String){NONE("None"),STAR("Star"),HEART("Heart"),MOON("Moon")}
+private data class StickerPlacement(val x:Float=1f,val y:Float=1f,val size:Float=.09f)
 
-private suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker:PhotoSticker):String = withContext(Dispatchers.Default) {
+private suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker:PhotoSticker,placement:StickerPlacement):String = withContext(Dispatchers.Default) {
     if(filter==PhotoFilter.ORIGINAL&&sticker==PhotoSticker.NONE)return@withContext source
     val bytes=android.util.Base64.decode(source.substringAfter(','),android.util.Base64.DEFAULT)
     val original=BitmapFactory.decodeByteArray(bytes,0,bytes.size) ?: error("Could not decode photo")
@@ -95,9 +96,10 @@ private suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker
             BitmapCanvas(result).drawBitmap(original,0f,0f,Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply{colorFilter=ColorMatrixColorFilter(matrix)})
             if(sticker!=PhotoSticker.NONE){
                 val canvas=BitmapCanvas(result)
-                val radius=minOf(result.width,result.height)*.09f
+                val radius=minOf(result.width,result.height)*placement.size.coerceIn(.04f,.18f)
+                val margin=radius*1.35f
                 canvas.save()
-                canvas.translate(result.width-radius*1.35f,result.height-radius*1.35f)
+                canvas.translate(margin+(result.width-2*margin)*placement.x.coerceIn(0f,1f),margin+(result.height-2*margin)*placement.y.coerceIn(0f,1f))
                 canvas.scale(radius,radius)
                 val paint=Paint(Paint.ANTI_ALIAS_FLAG)
                 paint.color=0xDD172638.toInt();canvas.drawCircle(0f,0f,1f,paint)
@@ -162,6 +164,8 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     var originalPhoto by remember { mutableStateOf<String?>(null) }
     var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
     var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
+    var placement by remember {mutableStateOf(StickerPlacement())}
+    var placementDraft by remember {mutableStateOf(StickerPlacement())}
     var photoJob by remember { mutableStateOf<Job?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -182,6 +186,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     originalPhoto = dataUrl
                     photoFilter = PhotoFilter.ORIGINAL
                     photoSticker = PhotoSticker.NONE
+                    placement=StickerPlacement();placementDraft=placement
                     cs = cs.withImage(path).withUploading(false)
                 } catch (cancelled: CancellationException) { throw cancelled
                 } catch (failure: Exception) {
@@ -192,14 +197,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         }
     }
 
-    fun applyFilter(next:PhotoFilter,sticker:PhotoSticker=photoSticker){
+    fun applyFilter(next:PhotoFilter,sticker:PhotoSticker=photoSticker,requested:StickerPlacement=placement){
         val original=originalPhoto ?: return
-        if(session==null||cs.posting||cs.uploading||(next==photoFilter&&sticker==photoSticker))return
+        if(session==null||cs.posting||cs.uploading||(next==photoFilter&&sticker==photoSticker&&requested==placement))return
         photoJob?.cancel()
         cs=cs.withUploading(true)
         photoJob=scope.launch {
             try{
-                val rendered=renderStoryFilter(original,next,sticker)
+                val rendered=renderStoryFilter(original,next,sticker,requested)
                 currentCoroutineContext().ensureActive()
                 val path=storiesVm.uploadStoryImage(rendered,session).getOrThrow()
                 currentCoroutineContext().ensureActive()
@@ -207,6 +212,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 localPreview=android.util.Base64.decode(rendered.substringAfter(','),android.util.Base64.DEFAULT)
                 photoFilter=next
                 photoSticker=sticker
+                placement=requested;placementDraft=requested
                 cs=cs.withImage(path).withUploading(false)
             }catch(cancelled:CancellationException){throw cancelled}
             catch(failure:Exception){
@@ -388,6 +394,20 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 Text("Sticker",color=Color.White,fontSize=12.sp)
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     PhotoSticker.entries.forEach{sticker->FilterChip(selected=photoSticker==sticker,onClick={applyFilter(photoFilter,sticker)},enabled=!cs.uploading&&!cs.posting,label={Text(sticker.label)})}
+                }
+                if(photoSticker!=PhotoSticker.NONE){
+                    val enabled=!cs.uploading&&!cs.posting
+                    Column(Modifier.fillMaxWidth()){
+                        Text("Sticker placement")
+                        Text("Horizontal");androidx.compose.material3.Slider(value=placementDraft.x,onValueChange={placementDraft=placementDraft.copy(x=it)},enabled=enabled)
+                        Text("Vertical");androidx.compose.material3.Slider(value=placementDraft.y,onValueChange={placementDraft=placementDraft.copy(y=it)},enabled=enabled)
+                        Text("Size");androidx.compose.material3.Slider(value=placementDraft.size,onValueChange={placementDraft=placementDraft.copy(size=it)},valueRange=.04f.. .18f,enabled=enabled)
+                        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                            androidx.compose.material3.OutlinedButton(onClick={placementDraft=StickerPlacement()},enabled=enabled,modifier=Modifier.weight(1f)){Text("Reset")}
+                            androidx.compose.material3.Button(onClick={applyFilter(photoFilter,photoSticker,placementDraft)},enabled=enabled&&placementDraft!=placement,modifier=Modifier.weight(1f)){Text("Apply")}
+                        }
+                        if(placementDraft!=placement)Text("Apply to update the published photo.")
+                    }
                 }
             }
 
