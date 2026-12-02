@@ -41,18 +41,16 @@ enum ShareInInbox {
     /// never crash it.
     static func scan() -> [Entry] {
         guard let dir = inboxDirectory,
-              let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) else { return [] }
+              let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.isRegularFileKey, .fileSizeKey]) else { return [] }
         return files
             .filter { $0.pathExtension == "json" }
             .compactMap { url -> Entry? in
-                guard let data = try? Data(contentsOf: url),
-                      let decoded = try? JSONDecoder().decode(InboxFile.self, from: data) else { return nil }
-                guard decoded.kind == "text" || decoded.kind == "image" else { return nil }
-                if decoded.kind == "text", (decoded.text ?? "").isEmpty { return nil }
-                if decoded.kind == "image", (decoded.dataUrl ?? "").isEmpty { return nil }
-                return Entry(id: url.deletingPathExtension().lastPathComponent, kind: decoded.kind,
-                             text: decoded.text, dataUrl: decoded.dataUrl, fileName: decoded.fileName,
-                             fileSize: decoded.fileSize, receivedAt: decoded.receivedAt)
+                let id = url.deletingPathExtension().lastPathComponent
+                guard UUID(uuidString: id) != nil,
+                      let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
+                      values.isRegularFile == true, let size = values.fileSize, size > 0, size <= 5_000_000,
+                      let data = try? Data(contentsOf: url) else { return nil }
+                return entry(id: id, fileData: data)
             }
             .sorted { $0.receivedAt < $1.receivedAt }
     }
@@ -66,7 +64,9 @@ enum ShareInInbox {
 
     /// Test seam: decode entries from raw file data (same contract as scan).
     static func entry(id: String, fileData: Data) -> Entry? {
-        guard let decoded = try? JSONDecoder().decode(InboxFile.self, from: fileData) else { return nil }
+        guard fileData.count <= 5_000_000,
+              let decoded = try? JSONDecoder().decode(InboxFile.self, from: fileData),
+              decoded.receivedAt.isFinite else { return nil }
         guard decoded.kind == "text" || decoded.kind == "image" else { return nil }
         if decoded.kind == "text", (decoded.text ?? "").isEmpty { return nil }
         if decoded.kind == "image", (decoded.dataUrl ?? "").isEmpty { return nil }

@@ -27,7 +27,11 @@ object ShareInInbox {
     )
 
     private fun dir(context: Context): File = File(context.filesDir, DIR).apply { mkdirs() }
-    private fun file(context: Context, id: String) = File(dir(context), "$id.json")
+    private fun file(context: Context, id: String): File {
+        require(runCatching { java.util.UUID.fromString(id).toString() == id }.getOrDefault(false)) { "Invalid share reference" }
+        return File(dir(context), "$id.json")
+    }
+    private const val MAX_ENTRY_BYTES = 15L * 1024 * 1024
 
     fun store(context: Context, kind: String, text: String?, dataUrl: String?, fileName: String?, fileSize: Long?): Entry {
         val entry = Entry(
@@ -41,12 +45,19 @@ object ShareInInbox {
             .put("fileName", entry.fileName ?: JSONObject.NULL)
             .put("fileSize", entry.fileSize ?: JSONObject.NULL)
             .put("receivedAt", entry.receivedAt)
-        // Atomic publish: a process death mid-write never yields a half entry.
+        // A failed atomic publish must not create a partial final file or
+        // report success. Flush the prepared entry before publishing it.
         val tmp = File(dir(context), "${entry.id}.json.tmp")
-        tmp.writeText(json.toString())
-        if (!tmp.renameTo(file(context, entry.id))) {
+        val bytes = json.toString().toByteArray(Charsets.UTF_8)
+        require(bytes.size.toLong() <= MAX_ENTRY_BYTES) { "Shared content is too large" }
+        try {
+            java.io.FileOutputStream(tmp).use { output ->
+                output.write(bytes)
+                output.fd.sync()
+            }
+            check(tmp.renameTo(file(context, entry.id))) { "Could not save shared content" }
+        } finally {
             tmp.delete()
-            file(context, entry.id).writeText(json.toString())
         }
         return entry
     }
@@ -54,10 +65,17 @@ object ShareInInbox {
     fun load(context: Context): List<Entry> =
         dir(context).listFiles { f -> f.name.endsWith(".json") }?.mapNotNull { f ->
             try {
+                if (!f.isFile || f.length() !in 1L..MAX_ENTRY_BYTES) return@mapNotNull null
                 val json = JSONObject(f.readText())
+                val id = json.getString("id")
+                if (file(context, id).name != f.name) return@mapNotNull null
+                val kind = json.getString("kind")
+                if (kind !in setOf("text", "image", "file")) return@mapNotNull null
+                if (kind == "text" && json.optString("text").isBlank()) return@mapNotNull null
+                if (kind != "text" && (json.isNull("dataUrl") || json.optString("dataUrl").isBlank())) return@mapNotNull null
                 Entry(
-                    id = json.getString("id"),
-                    kind = json.getString("kind"),
+                    id = id,
+                    kind = kind,
                     text = if (json.isNull("text")) null else json.getString("text"),
                     dataUrl = if (json.isNull("dataUrl")) null else json.getString("dataUrl"),
                     fileName = if (json.isNull("fileName")) null else json.getString("fileName"),

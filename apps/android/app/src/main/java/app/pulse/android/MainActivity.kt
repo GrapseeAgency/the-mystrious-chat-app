@@ -419,6 +419,21 @@ class MainActivity : FragmentActivity() {
      * deep links (Wave 6), the share-in hand-off from ShareInActivity, and
      * the launcher-shortcut tab/action extras. Unknown shapes stay no-ops.
      */
+    private suspend fun persistSharedEntry(kind: String, text: String?, dataUrl: String?, fileName: String?, fileSize: Long?) {
+        try {
+            val entry = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                ShareInInbox.store(applicationContext, kind, text, dataUrl, fileName, fileSize)
+            }
+            // An arriving share must not replace the picker while another
+            // entry is being sent. It remains in the durable inbox instead.
+            shareIn.compareAndSet(null, ShareInPayload.from(entry))
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            android.widget.Toast.makeText(this, "Couldn't save shared content. Please share again.", android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun handleIntent(intent: android.content.Intent?) {
         deepLinks.value = app.pulse.core.link.PulseDeepLink.parse(intent?.dataString)
             ?: runCatching {
@@ -442,8 +457,9 @@ class MainActivity : FragmentActivity() {
                 } else if (stream == null) {
                     // R42 - text needs no preparation: store it straight into
                     // the durable share-in inbox and open the picker.
-                    val entry = ShareInInbox.store(this, "text", text?.takeIf { it.isNotBlank() }, null, null, null)
-                    shareIn.value = ShareInPayload.from(entry)
+                    lifecycleScope.launch {
+                        persistSharedEntry("text", text?.takeIf { it.isNotBlank() }, null, null, null)
+                    }
                 } else {
                     // R42 - eager pre-upload: copy the provider bytes app-private
                     // NOW, while the temporary URI grant is fresh; the sheet then
@@ -454,8 +470,7 @@ class MainActivity : FragmentActivity() {
                         if (mime != null && mime.startsWith("image/")) {
                             app.pulse.feature.chat.MediaSupport.imageToDataUrl(activity, stream).fold(
                                 onSuccess = { dataUrl ->
-                                    val entry = ShareInInbox.store(activity, "image", null, dataUrl, null, null)
-                                    shareIn.value = ShareInPayload.from(entry)
+                                    persistSharedEntry("image", null, dataUrl, null, null)
                                 },
                                 onFailure = {
                                     android.widget.Toast.makeText(activity, "Couldn't read the shared photo", android.widget.Toast.LENGTH_SHORT).show()
@@ -463,8 +478,7 @@ class MainActivity : FragmentActivity() {
                         } else {
                             app.pulse.feature.chat.MediaSupport.documentToDataUrl(activity, stream).fold(
                                 onSuccess = { doc ->
-                                    val entry = ShareInInbox.store(activity, "file", null, doc.dataUrl, doc.fileName, doc.sizeBytes)
-                                    shareIn.value = ShareInPayload.from(entry)
+                                    persistSharedEntry("file", null, doc.dataUrl, doc.fileName, doc.sizeBytes)
                                 },
                                 onFailure = {
                                     android.widget.Toast.makeText(activity, "Couldn't read the shared document", android.widget.Toast.LENGTH_SHORT).show()

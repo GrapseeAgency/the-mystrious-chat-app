@@ -26,6 +26,7 @@ struct ShareInSheet: View {
                 conversationSection
                 removeSection
             }
+            .interactiveDismissDisabled(sendingTo != nil)
             .navigationTitle("Share to Pulse")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

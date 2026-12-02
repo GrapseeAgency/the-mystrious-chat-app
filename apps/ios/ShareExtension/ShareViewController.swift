@@ -79,8 +79,9 @@ final class ShareViewController: UIViewController {
     /// The same ≤1280px JPEG q0.82 policy the main app applies.
     private static func preparedJPEG(_ image: UIImage) -> Data? {
         let maxSide = max(image.size.width, image.size.height)
+        guard maxSide.isFinite, maxSide > 0, image.size.width > 0, image.size.height > 0 else { return nil }
         let scale = maxSide > maxImageDimension ? maxImageDimension / maxSide : 1
-        let targetSize = CGSize(width: floor(image.size.width * scale), height: floor(image.size.height * scale))
+        let targetSize = CGSize(width: max(1, floor(image.size.width * scale)), height: max(1, floor(image.size.height * scale)))
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = 1
         let rendered = UIGraphicsImageRenderer(size: targetSize, format: format).image { _ in
@@ -106,11 +107,15 @@ final class ShareViewController: UIViewController {
 
     private func store(entry: Entry) {
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-            _ = Self.write(entry)
+            let saved = Self.write(entry)
             DispatchQueue.main.async {
-                // An inbox write failure completes quietly: the share is not
-                // silently claimed, and the system returns to the sender app.
-                self?.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
+                if saved {
+                    self?.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
+                } else {
+                    self?.extensionContext?.cancelRequest(withError: NSError(
+                        domain: "PulseShare", code: 1,
+                        userInfo: [NSLocalizedDescriptionKey: "Could not save the share. Please try again."]))
+                }
             }
         }
     }
@@ -127,6 +132,8 @@ final class ShareViewController: UIViewController {
             // Atomic publish: a process death mid-write never yields a half entry.
             let tmp = dir.appendingPathComponent("\(id).json.tmp")
             let final = dir.appendingPathComponent("\(id).json")
+            guard encoded.count <= 5_000_000 else { return false }
+            defer { try? FileManager.default.removeItem(at: tmp) }
             try encoded.write(to: tmp, options: .atomic)
             try FileManager.default.moveItem(at: tmp, to: final)
             return true

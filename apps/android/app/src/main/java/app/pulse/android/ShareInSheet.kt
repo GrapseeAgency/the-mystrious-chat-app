@@ -131,7 +131,14 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
     LaunchedEffect(current) { if (!current) onDismiss() }
     if (!current) return
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
+    ModalBottomSheet(
+        onDismissRequest = { if (progress !is ShareInViewModel.Progress.Sending) onDismiss() },
+        sheetState = rememberModalBottomSheetState(
+            confirmValueChange = { value ->
+                value != androidx.compose.material3.SheetValue.Hidden || progress !is ShareInViewModel.Progress.Sending
+            },
+        ),
+    ) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 30.dp)) {
             Text("Share to", fontWeight = FontWeight.Bold, fontSize = 17.sp)
             Spacer(Modifier.height(4.dp))
