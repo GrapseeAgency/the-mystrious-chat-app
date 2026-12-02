@@ -6,6 +6,7 @@ import (
  "errors"
  "net/http"
  "strings"
+ "strconv"
  "time"
  "unicode/utf8"
 )
@@ -22,15 +23,15 @@ func globalState(ctx context.Context,tx *sql.Tx,owner string)(bool,bool,error){
 func (s *server) globalRead(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  var at time.Time;var key string
- if before:=r.URL.Query().Get("before");before!=""{parts:=strings.SplitN(before,"|",2);if len(parts)!=2||len(parts[1])!=32{return fail(400,"Invalid cursor.")};at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid cursor.")};key=parts[1]}
+ if before:=r.URL.Query().Get("before");before!=""{parts:=strings.SplitN(before,".",2);if len(parts)!=2||!uuidRE.MatchString(parts[1]){return fail(400,"Invalid cursor.")};ms,e:=strconv.ParseInt(parts[0],10,64);if e!=nil||ms<0||ms>time.Now().AddDate(1,0,0).UnixMilli(){return fail(400,"Invalid cursor.")};at=time.UnixMilli(ms);key=parts[1]}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  joined,suspended,err:=globalState(ctx,tx,owner);if err!=nil{return err}
  items:=[]globalMessage{};var next any
  if joined&&!suspended{
-  rows,e:=tx.QueryContext(ctx,"SELECT "+globalColumns+" FROM global_messages m JOIN accounts a ON a.id=m.author_id WHERE "+globalVisible+" AND ($2='' OR (m.created_at,m.id)<($3,$2)) ORDER BY m.created_at DESC,m.id DESC LIMIT 41",owner,key,at);if e!=nil{return e}
+  rows,e:=tx.QueryContext(ctx,"SELECT "+globalColumns+" FROM global_messages m JOIN accounts a ON a.id=m.author_id WHERE "+globalVisible+" AND ($2='' OR (date_trunc('milliseconds',m.created_at),m.id)<($3,$2)) ORDER BY date_trunc('milliseconds',m.created_at) DESC,m.id DESC LIMIT 41",owner,key,at);if e!=nil{return e}
   for rows.Next(){m,e:=scanGlobal(rows);if e!=nil{rows.Close();return e};items=append(items,m)}
   err=rows.Err();rows.Close();if err!=nil{return err}
-  if len(items)>40{items=items[:40];m:=items[39];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}
+  if len(items)>40{items=items[:40];m:=items[39];next=strconv.FormatInt(m.CreatedAt.UnixMilli(),10)+"."+m.ID}
  }
  if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"viewerId":owner,"joined":joined,"suspended":suspended,"rulesVersion":globalRules,"messages":items,"nextCursor":next});return nil
@@ -65,12 +66,12 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
   var count int
   if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM global_messages WHERE author_id=$1 AND created_at>now()-interval '1 minute'",owner).Scan(&count);err!=nil{return err}
   if count>=8{return fail(429,"Slow down. Try again in a minute.")}
-  id,e:=randomHex(16);if e!=nil{return e}
+  id,e:=randomUUID();if e!=nil{return e}
   if _,err=tx.ExecContext(ctx,"INSERT INTO global_messages(id,author_id,client_id,body) VALUES($1,$2,$3,$4)",id,owner,b.ClientID,b.Content);err!=nil{return err}
   m,err:=scanGlobal(tx.QueryRowContext(ctx,"SELECT "+globalColumns+" FROM global_messages m JOIN accounts a ON a.id=m.author_id WHERE m.id=$1",id));if err!=nil{return err};reply["message"]=m;reply["clientId"]=b.ClientID;status=201
  case "report":
   if !joined||suspended{return fail(403,"Global Chat access required.")}
-  if !oneOf(b.Reason,"spam","harassment","unsafe","other")||len(b.MessageID)!=32{return fail(400,"Choose a report reason.")}
+  if !oneOf(b.Reason,"spam","harassment","unsafe","other")||!uuidRE.MatchString(b.MessageID){return fail(400,"Choose a report reason.")}
   var exists bool
   if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_messages m WHERE m.id=$2 AND m.author_id<>$1 AND "+globalVisible+")",owner,b.MessageID).Scan(&exists);err!=nil{return err}
   if !exists{return fail(404,"Message unavailable.")}

@@ -21,6 +21,7 @@ const basicDailyBytes int64=100000000
 type quota struct{
  OwnerID string `json:"ownerId"`
  Tier string `json:"tier"`
+ UTCDay string `json:"utcDay"`
  UsedBytes int64 `json:"usedBytes"`
  LimitBytes *int64 `json:"limitBytes"`
  RemainingBytes *int64 `json:"remainingBytes"`
@@ -29,7 +30,7 @@ type quota struct{
 func quotaAt(ctx context.Context,tx *sql.Tx,owner string,now time.Time)(quota,error){
  q:=quota{OwnerID:owner}
  m,err:=membershipAt(ctx,tx,owner);if err!=nil{return q,err};q.Tier=m.Tier
- day:=now.UTC().Format("2006-01-02")
+ day:=now.UTC().Format("2006-01-02");q.UTCDay=day
  start,_:=time.Parse("2006-01-02",day);q.ResetsAt=start.AddDate(0,0,1)
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT bytes FROM upload_accounting WHERE account_id=$1 AND day_utc=$2::date),0)",owner,day).Scan(&q.UsedBytes)
  if err!=nil{return q,err}

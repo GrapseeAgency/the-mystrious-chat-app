@@ -18,7 +18,7 @@ type profile struct{
  Revision int64 `json:"revision"`
 }
 func readProfile(row scanner)(profile,error){
- var p profile;err:=row.Scan(&p.ID,&p.Name,&p.Username,&p.Color,&p.About,&p.TreeStyle,&p.Private,&p.Presence,&p.Discovery,&p.Region,&p.Revision);return p,err
+ var p profile;err:=row.Scan(&p.ID,&p.Name,&p.Username,&p.Color,&p.About,&p.TreeStyle,&p.Private,&p.Presence,&p.Discovery,&p.Region,&p.Revision);p.Bio=p.About;return p,err
 }
 const profileColumns=userColumns+",private_account,presence,discovery,region,revision"
 func (s *server) profile(w http.ResponseWriter,r *http.Request)error{
@@ -33,11 +33,11 @@ func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
  if err=decode(w,r,&b);err!=nil{return err}
  b.Name=strings.TrimSpace(b.Name);b.About=strings.TrimSpace(b.About)
  if utf8.RuneCountInString(b.Name)<1||utf8.RuneCountInString(b.Name)>60||utf8.RuneCountInString(b.About)>280||!oneOf(b.Presence,"available","away","dnd","invisible")||!oneOf(b.Discovery,"off","region","global")||b.Revision<0{return fail(400,"Invalid profile settings.")}
- if b.Discovery=="region"{if b.Region==nil{return fail(400,"Choose a broad region.")};v:=strings.ToLower(strings.Join(strings.Fields(*b.Region)," "));if utf8.RuneCountInString(v)<2||utf8.RuneCountInString(v)>64{return fail(400,"Choose a broad region.")};b.Region=&v}else{b.Region=nil}
+ if b.Discovery=="region"{if b.Region==nil{return fail(400,"Choose a broad region.")};v:=strings.ToLower(strings.Join(strings.Fields(*b.Region)," "));if !validRegion(v){return fail(400,"Choose a broad region.")};b.Region=&v}else{b.Region=nil}
  if b.Private{b.Discovery="off";b.Region=nil}
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,id);err!=nil{return err};if err=validSession(ctx,tx,r,id);err!=nil{return err}
- p,err:=readProfile(tx.QueryRowContext(ctx,"UPDATE accounts SET name=$2,about=$3,private_account=$4,presence=$5,discovery=$6,region=$7,revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING "+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
+ p,err:=readProfile(tx.QueryRowContext(ctx,"UPDATE accounts SET name=$2,about=$3,private_account=$4,presence=$5,discovery=$6,region=$7,discovery_revision=discovery_revision+CASE WHEN discovery IS DISTINCT FROM $6 OR region IS DISTINCT FROM $7 THEN 1 ELSE 0 END,revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING "+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Profile changed. Refresh and retry.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil
 }

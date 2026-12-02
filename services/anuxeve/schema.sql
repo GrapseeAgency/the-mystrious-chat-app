@@ -206,4 +206,10 @@ CREATE TABLE IF NOT EXISTS room_typing(
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
  expires_at timestamptz NOT NULL,PRIMARY KEY(room_id,account_id)
 );
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS discovery_revision bigint NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS collectibles(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ kind text NOT NULL CHECK(kind IN ('connections-100','loyalty-6-months')),
+ earned_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(account_id,kind)
+);
 COMMIT;

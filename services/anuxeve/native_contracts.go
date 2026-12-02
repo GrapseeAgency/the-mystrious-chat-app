@@ -1,0 +1,90 @@
+package main
+import(
+ "context"
+ "database/sql"
+ "errors"
+ "net/http"
+ "regexp"
+ "strings"
+ "time"
+ "unicode"
+ "unicode/utf8"
+)
+var uuidRE=regexp.MustCompile("^[a-f0-9-]{36}$")
+func randomUUID()(string,error){
+ h,err:=randomHex(16);if err!=nil{return "",err}
+ // RFC 4122 version and variant bits.
+ h=h[:12]+"4"+h[13:16]+"8"+h[17:]
+ return h[:8]+"-"+h[8:12]+"-"+h[12:16]+"-"+h[16:20]+"-"+h[20:],nil
+}
+func (s *server) authStatus(w http.ResponseWriter,r *http.Request)error{
+ if err:=s.db.PingContext(r.Context());err!=nil{respond(w,503,map[string]bool{"enabled":true,"available":false});return nil}
+ respond(w,200,map[string]bool{"enabled":true,"available":true});return nil
+}
+func validRegion(v string)bool{
+ if utf8.RuneCountInString(v)<2||utf8.RuneCountInString(v)>64{return false}
+ for i,r:=range v{if i==0&&!unicode.IsLetter(r){return false};if !unicode.IsLetter(r)&&!unicode.IsMark(r)&&!strings.ContainsRune(" .,'-",r){return false}}
+ return true
+}
+type discoveryPreference struct{Visibility string `json:"visibility"`;Region *string `json:"region"`;Revision int64 `json:"revision"`}
+func scanDiscovery(row scanner)(discoveryPreference,error){
+ var p discoveryPreference;err:=row.Scan(&p.Visibility,&p.Region,&p.Revision);return p,err
+}
+func (s *server) discoveryRead(w http.ResponseWriter,r *http.Request)error{
+ if r.URL.Query().Has("scope"){return s.discover(w,r)}
+ owner,err:=s.actor(r);if err!=nil{return err}
+ p,err:=scanDiscovery(s.db.QueryRowContext(r.Context(),"SELECT discovery,region,discovery_revision FROM accounts WHERE id=$1",owner));if err!=nil{return err}
+ respond(w,200,map[string]any{"ownerId":owner,"preference":p});return nil
+}
+func (s *server) discoverySave(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ var p discoveryPreference;if err=decode(w,r,&p);err!=nil{return err}
+ if !oneOf(p.Visibility,"off","region","global")||p.Revision<0{return fail(400,"Invalid discovery preference.")}
+ if p.Visibility=="region"{if p.Region==nil{return fail(400,"Enter a broad region.")};v:=strings.ToLower(strings.Join(strings.Fields(*p.Region)," "));if !validRegion(v){return fail(400,"Enter a broad region.")};p.Region=&v}else{p.Region=nil}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var private bool;if err=tx.QueryRowContext(ctx,"SELECT private_account FROM accounts WHERE id=$1",owner).Scan(&private);err!=nil{return err}
+ if private&&p.Visibility!="off"{return fail(403,"Turn off private account before enabling discovery.")}
+ next,err:=scanDiscovery(tx.QueryRowContext(ctx,"UPDATE accounts SET discovery=$2,region=$3,discovery_revision=discovery_revision+1,revision=revision+1 WHERE id=$1 AND discovery_revision=$4 RETURNING discovery,region,discovery_revision",owner,p.Visibility,p.Region,p.Revision))
+ if errors.Is(err,sql.ErrNoRows){return fail(409,"Discovery changed. Refresh and retry.")};if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"preference":next});return nil
+}
+func (s *server) nativeMembership(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.PathValue("subject")
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ var joined time.Time
+ err=tx.QueryRowContext(ctx,"SELECT created_at FROM accounts WHERE id=$1",subject).Scan(&joined)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Membership unavailable.")};if err!=nil{return err}
+ if owner!=subject{
+  low,high,e:=pair(owner,subject);if e!=nil{return e}
+  b,e:=blocked(ctx,tx,owner,subject);if e!=nil{return e};c,e:=getConnection(ctx,tx,low,high);if e!=nil{return e}
+  if b||c.State!="accepted"{return fail(404,"Membership unavailable.")}
+ }
+ m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
+ list:=[]map[string]any{};var progress any
+ if owner==subject{
+  var friends int
+  if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM connections c WHERE c.state='accepted' AND (c.low_id=$1 OR c.high_id=$1) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocked=c.low_id AND b.blocker=c.high_id))",owner).Scan(&friends);err!=nil{return err}
+  target:=loyaltyTarget(joined)
+  for kind,earned:=range map[string]bool{"connections-100":friends>=100,"loyalty-6-months":!time.Now().Before(target)}{
+   if earned{if _,err=tx.ExecContext(ctx,"INSERT INTO collectibles(account_id,kind) VALUES($1,$2) ON CONFLICT DO NOTHING",owner,kind);err!=nil{return err}}
+  }
+  rows,err:=tx.QueryContext(ctx,"SELECT kind,earned_at FROM collectibles WHERE account_id=$1 ORDER BY kind",owner);if err!=nil{return err}
+  for rows.Next(){var kind string;var at time.Time;if err=rows.Scan(&kind,&at);err!=nil{rows.Close();return err};list=append(list,map[string]any{"kind":kind,"earnedAt":at})}
+  err=rows.Err();rows.Close();if err!=nil{return err}
+  progress=map[string]any{"connections":min(100,friends),"loyaltyTarget":target,"communityAccountAge30Days":time.Since(joined)>=30*24*time.Hour}
+ }
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"tier":m.Tier,"verification":map[string]bool{"premium":m.Premium,"community":m.Community,"standard":m.Standard},"badge":m.Badge,"collectibles":list,"ownProgress":progress});return nil
+}
+func loyaltyTarget(joined time.Time)time.Time{
+ j:=joined.UTC();start:=time.Date(j.Year(),j.Month(),1,j.Hour(),j.Minute(),j.Second(),j.Nanosecond(),time.UTC).AddDate(0,6,0)
+ last:=start.AddDate(0,1,-1).Day()
+ return start.AddDate(0,0,min(j.Day(),last)-1)
+}
+// Keep owner-query assertions on native routes rather than accept a caller's
+// requested account as authority.
+func requireNativeOwner(ctx context.Context,tx *sql.Tx,r *http.Request,owner string)error{
+ if named:=r.URL.Query().Get("ownerId");named!=""&&named!=owner{return fail(403,"Account mismatch.")}
+ return validSession(ctx,tx,r,owner)
+}
