@@ -964,6 +964,17 @@ public struct PulseAPIClient: Sendable {
             return page
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
+    public func anuxeveIncomingSparks(after:String) async throws -> AnuxeveConnections?{
+        do{
+            let page:AnuxeveConnections=try await get("/api/anuxeve/connections?filter=incoming&ownerId=\(q(userId))&after=\(q(after))")
+            let ids=page.connections.map(\.peerId)
+            guard page.ownerId==userId,ids.count<=50,Set(ids).count==ids.count,ids==ids.sorted(),
+                  ids.allSatisfy({!$0.isEmpty && $0 != userId && $0>after}),
+                  page.connections.allSatisfy({$0.state=="incoming" && $0.revision>0}),
+                  page.nextCursor==nil || (ids.count==50 && page.nextCursor==ids.last) else{throw Failure(kind:.validation,message:"Spark requests not confirmed.")}
+            return page
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
     public func anuxeveTree() async throws -> AnuxeveTree? {
         do {
             let tree: AnuxeveTree = try await get("/api/anuxeve/tree?ownerId=\(q(userId))")

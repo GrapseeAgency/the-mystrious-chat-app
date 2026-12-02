@@ -322,10 +322,9 @@ struct RootView: View {
                 })
                 .transition(panelTransition)
             case .hub:
-                // Keep the Updates destination and dock item; its content is intentionally empty.
-                Color.clear
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .transition(panelTransition)
+                AnuxeveNotificationsView(session:session,onOpenRoom:{room in
+                    switchTab(.chats);session.requestOpenRoom(room)
+                }).id(session.sessionGeneration).transition(panelTransition)
             case .contacts:
                 ContactsView(session: session, onOpenRoom: { conversation in
                     guard tab == .contacts else { return }
@@ -367,7 +366,7 @@ struct RootView: View {
                 guard !reduceMotion, !session.roomVisible, !appLock.needsLock else { return }
                 guard abs(value.translation.height) < 45,
                       abs(value.translation.width) > 60 else { return }
-                let order = PulseTab.allCases
+                let order:[PulseTab] = [.chats,.contacts,.hub,.profile]
                 guard let index = order.firstIndex(of: tab) else { return }
                 let next = value.translation.width < 0 ? index + 1 : index - 1
                 guard order.indices.contains(next) else { return }
@@ -880,16 +879,15 @@ private struct CapsuleDock: View {
             // Updates / Profile); compose lives on the FAB, More moved to the
             // chats header ellipsis.
             HStack(spacing: 4) {
-                dockTab(.chats, icon: "bubble.left.and.bubble.right", filled: "bubble.left.and.bubble.right.fill", label: "Chats", badge: session.dockUnreadCount)
-                dockTab(.calls, icon: "phone", filled: "phone.fill", label: "Call", badge: 0)
-                dockTab(.hub, icon: "arrow.triangle.2.circlepath", filled: "arrow.triangle.2.circlepath", label: "Updates", badge: 0)
-                dockTab(.profile, icon: "person.crop.circle", filled: "person.crop.circle.fill", label: "Profile", badge: 0)
+                dockTab(.chats,icon:"bubble.left.and.bubble.right",filled:"bubble.left.and.bubble.right.fill",label:"Home",badge:session.dockUnreadCount)
+                dockTab(.contacts,icon:"safari",filled:"safari.fill",label:"Explore",badge:0)
+                composeButton
+                dockTab(.hub,icon:"bell",filled:"bell.fill",label:"Alerts",badge:0)
+                dockTab(.profile,icon:"person.crop.circle",filled:"person.crop.circle.fill",label:"Profile",badge:0)
             }
             .padding(.horizontal, 10)
             .frame(height: 64)
             .background(dockPanel)
-
-            composeButton
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 14)
@@ -1118,4 +1116,99 @@ struct ContentUnavailableCompat: View {
 
 #Preview {
     RootView()
+}
+
+
+/// Live account attention center. A conversation is not marked read simply
+/// by visiting this screen; the existing chat viewport owns read receipts.
+@MainActor
+struct AnuxeveNotificationsView:View{
+    @ObservedObject var session:PulseSession
+    let onOpenRoom:(WireConversationSummary)->Void
+    @State private var rooms:[WireConversationSummary]=[]
+    @State private var sparks:AnuxeveConnections?
+    @State private var after=""
+    @State private var roomError:String?
+    @State private var sparkError:String?
+    @State private var actionError:String?
+    @State private var loading=true
+    @State private var retry=0
+    private struct Intent:Equatable{let peer:String;let action:String;let revision:Int}
+    @State private var intent:Intent?
+    var body:some View{
+        ScrollView{
+            VStack(alignment:.leading,spacing:16){
+                Text("Notifications").font(.largeTitle.bold())
+                Text("Unread conversations and pending requests").font(.subheadline).foregroundStyle(.secondary)
+                Text("Unread conversations").font(.headline)
+                if let roomError{Text(roomError).font(.caption);Button("Retry"){retry+=1}}
+                else if loading{ProgressView()}
+                else if rooms.isEmpty{Text("You’re caught up.").foregroundStyle(.secondary)}
+                ForEach(rooms,id:\.id){room in
+                    Button{
+                        if session.viewer?.id==session.api.userId{onOpenRoom(room)}
+                    }label:{
+                        HStack{
+                            VStack(alignment:.leading){
+                                Text(room.name ?? room.members.first(where:{$0.id != session.viewer?.id})?.name ?? "Conversation").font(.subheadline.bold())
+                                Text((room.unreadCount ?? 0)>0 ? "\(room.unreadCount ?? 0) unread":"Marked unread").font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer();Image(systemName:"chevron.right")
+                        }.padding(12).background(RoundedRectangle(cornerRadius:14).fill(PulseTheme.rowFill))
+                    }.buttonStyle(.plain)
+                }
+                Text("Spark requests").font(.headline)
+                if let sparkError{Text(sparkError).font(.caption);Button("Retry"){retry+=1}}
+                else if loading{ProgressView()}
+                else if sparks?.connections.isEmpty != false{Text(sparks==nil ? "Spark requests are unavailable on this server.":"No pending requests on this page.").foregroundStyle(.secondary)}
+                ForEach(sparks?.connections ?? []){entry in
+                    VStack(alignment:.leading,spacing:8){
+                        Text(entry.name).font(.subheadline.bold())
+                        if let username=entry.username{Text("@"+username).font(.caption)}
+                        HStack{
+                            Button("Accept Spark"){intent=Intent(peer:entry.peerId,action:"accept",revision:entry.revision)}.buttonStyle(.borderedProminent)
+                            Button("Decline"){intent=Intent(peer:entry.peerId,action:"decline",revision:entry.revision)}.buttonStyle(.bordered)
+                        }.disabled(intent != nil)
+                    }.padding(12).frame(maxWidth:.infinity,alignment:.leading).background(RoundedRectangle(cornerRadius:14).fill(PulseTheme.rowFill))
+                }
+                if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
+                HStack{
+                    if !after.isEmpty{Button("First page"){sparks=nil;after=""}.disabled(intent != nil)}
+                    if let next=sparks?.nextCursor{Button("Next page"){sparks=nil;after=next}.disabled(intent != nil)}
+                }
+            }.padding(20).padding(.bottom,90)
+        }
+        .task(id:"\(session.sessionGeneration):\(after):\(retry):\(intent != nil)"){
+            let epoch=session.sessionGeneration,api=session.api
+            guard intent==nil else{return}
+            while owns(epoch,api){
+                do{
+                    let result=try await api.conversations()
+                    guard owns(epoch,api) else{return}
+                    rooms=result.filter{$0.isSelf != true && $0.badgeUnreadCount>0};roomError=nil
+                }catch{guard owns(epoch,api) else{return};rooms=[];roomError="Could not load conversations."}
+                do{
+                    let result=try await api.anuxeveIncomingSparks(after:after)
+                    guard owns(epoch,api) else{return}
+                    sparks=result;sparkError=nil
+                }catch{guard owns(epoch,api) else{return};sparks=nil;sparkError="Could not load Spark requests."}
+                loading=false
+                do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+            }
+        }
+        .task(id:intent){
+            guard let pending=intent else{return}
+            let epoch=session.sessionGeneration,api=session.api
+            defer{if owns(epoch,api){intent=nil}}
+            actionError=nil
+            do{
+                _=try await api.anuxeveChange(pending.peer,action:pending.action,revision:pending.revision)
+                guard owns(epoch,api) else{return}
+                sparks=nil
+            }catch{if owns(epoch,api){actionError="Request change not confirmed. Refresh and retry."}}
+        }
+    }
+    private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
+        !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
+    }
 }

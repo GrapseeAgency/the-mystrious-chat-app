@@ -37,6 +37,7 @@ import {
   PulseGrip,
   PulseCommand,
   PulsePhone,
+  PulseBell,
   type PulseGlyph,
 } from '@/components/ui/icons'
 import type { AppUser, ConversationSummary } from '@/lib/types'
@@ -49,7 +50,7 @@ import { navigateHash } from '@/lib/hash-router'
 import { GlassMenu, GlassMenuItem, GlassMenuSeparator } from '@/components/ui/glass-menu'
 
 export type { NavStyleId }
-export type PulseTab = 'chats' | 'hub' | 'contacts' | 'profile'
+export type PulseTab = 'chats' | 'hub' | 'contacts' | 'notifications' | 'profile'
 
 /** Compat alias - pickers import NAV_STYLE_META. */
 export const NAV_STYLE_META = NAV_STYLES
@@ -66,9 +67,9 @@ export interface NavItemDef {
 }
 
 export const NAV_ITEMS: Array<NavItemDef> = [
-  { id: 'chats', label: 'Chats', Icon: PulseChats, badge: 'chats-unread' },
-  { id: 'hub', label: 'Hub', Icon: PulseHub },
-  { id: 'contacts', label: 'Contacts', Icon: PulseContacts },
+  { id: 'chats', label: 'Home', Icon: PulseChats, badge: 'chats-unread' },
+  { id: 'contacts', label: 'Explore', Icon: PulseContacts },
+  { id: 'notifications', label: 'Notifications', Icon: PulseBell },
   { id: 'profile', label: 'Profile', Icon: PulseProfile },
 ]
 
@@ -420,7 +421,7 @@ function DockTab({
       onClick={press}
       whileTap={reduced ? undefined : { scale: 0.88, y: 1 }}
       transition={reduced ? { duration: 0 } : spring.bouncy}
-      className="relative flex min-h-[54px] w-[64px] touch-manipulation select-none flex-col items-center justify-center gap-[2px] rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+      className="relative flex min-h-[54px] w-full min-w-0 touch-manipulation select-none flex-col items-center justify-center gap-[2px] rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/30"
     >
       <span className="relative">
         <Icon
@@ -441,76 +442,20 @@ function DockTab({
   )
 }
 
-function CapsuleNav({
-  active,
-  onChange,
-  unread,
-  onContextAction,
-}: TabProps & { onContextAction: (action: NavContextAction) => void }) {
-  const reduced = useReducedMotion()
-  return (
-    <div className="pointer-events-none absolute inset-x-3 bottom-0 z-[45] mb-[calc(env(safe-area-inset-bottom,0px)_+_12px)] flex items-center justify-center gap-2.5">
-      <motion.nav
-        role="tablist"
-        aria-label="Main navigation (floating capsule)"
-        initial={reduced ? false : { y: 64, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={reduced ? undefined : { y: 64, opacity: 0 }}
-        transition={reduced ? { duration: 0 } : spring.soft}
-        className="art-panel pointer-events-auto flex items-stretch gap-0.5 rounded-full px-1.5 py-1"
-      >
-        <DockTab
-          label="Chats"
-          Icon={PulseChats}
-          active={active === 'chats'}
-          unread={unread}
-          showBadge
-          onSelect={() => onChange('chats')}
-        />
-        <DockTab
-          label="Calls"
-          Icon={PulsePhone}
-          active={false}
-          unread={0}
-          showBadge={false}
-          onSelect={() => {
-            navigateHash('/calls')
-            onChange('chats')
-          }}
-        />
-        <DockTab
-          label="Updates"
-          Icon={PulseHub}
-          active={active === 'hub'}
-          unread={0}
-          showBadge={false}
-          onSelect={() => onChange('hub')}
-        />
-        <DockTab
-          label="Profile"
-          Icon={PulseProfile}
-          active={active === 'profile'}
-          unread={0}
-          showBadge={false}
-          onSelect={() => onChange('profile')}
-        />
-      </motion.nav>
-      <motion.button
-        type="button"
-        aria-label="New chat"
-        onClick={() => {
-          haptic(14)
-          onContextAction('new-chat')
-        }}
-        whileTap={reduced ? undefined : pressTap}
-        transition={pressSpring}
-        className="art-fab pointer-events-auto flex size-[52px] shrink-0 touch-manipulation select-none items-center justify-center self-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-        style={{ willChange: 'transform' }}
-      >
-        <PulsePlus className="size-6" aria-hidden />
-      </motion.button>
-    </div>
-  )
+function CapsuleNav({active,onChange,unread,onContextAction}:TabProps & {onContextAction:(action:NavContextAction)=>void}){
+ const reduced=useReducedMotion()
+ return <div className="pointer-events-none absolute inset-x-2 bottom-0 z-[45] mb-[calc(env(safe-area-inset-bottom,0px)_+_12px)] flex justify-center">
+  <motion.nav aria-label="Main navigation" role="tablist"
+   initial={reduced?false:{y:64,opacity:0}} animate={{y:0,opacity:1}} exit={reduced?undefined:{y:64,opacity:0}}
+   className="art-panel pointer-events-auto grid w-full max-w-[460px] grid-cols-5 items-center rounded-full p-1">
+    <DockTab label="Home" Icon={PulseChats} active={active==='chats'} unread={unread} showBadge onSelect={()=>onChange('chats')}/>
+    <DockTab label="Explore" Icon={PulseContacts} active={active==='contacts'} unread={0} showBadge={false} onSelect={()=>onChange('contacts')}/>
+    <motion.button type="button" aria-label="New chat" onClick={()=>{haptic(14);onContextAction('new-chat')}} whileTap={reduced?undefined:pressTap}
+      className="art-fab mx-auto flex size-12 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-white/30"><PulsePlus className="size-6" aria-hidden/></motion.button>
+    <DockTab label="Alerts" Icon={PulseBell} active={active==='notifications'} unread={0} showBadge={false} onSelect={()=>onChange('notifications')}/>
+    <DockTab label="Profile" Icon={PulseProfile} active={active==='profile'} unread={0} showBadge={false} onSelect={()=>onChange('profile')}/>
+  </motion.nav>
+ </div>
 }
 
 // 2 · floating-top - Floating Top Nav 
@@ -1246,6 +1191,7 @@ const CONTEXT_ACTION: Record<PulseTab, { label: string; Icon: PulseGlyph }> = {
   chats: { label: 'New chat', Icon: PulsePlus },
   hub: { label: 'Search', Icon: PulseSearch },
   contacts: { label: 'New group', Icon: PulseContacts },
+  notifications: { label: 'Search', Icon: PulseSearch },
   profile: { label: 'Settings', Icon: PulseSettings },
 }
 
@@ -1291,7 +1237,7 @@ function ContextualDock({
             onClick={() => {
               haptic(14)
               onContextAction(
-                active === 'chats' ? 'new-chat' : active === 'hub' ? 'search' : active === 'contacts' ? 'new-group' : 'settings',
+                active === 'chats' ? 'new-chat' : active === 'hub' || active === 'notifications' ? 'search' : active === 'contacts' ? 'new-group' : 'settings',
               )
             }}
             className="ml-0.5 flex h-[52px] shrink-0 items-center gap-1.5 rounded-[20px] bg-gradient-to-br from-amber-500 to-orange-600 px-3 text-[11px] font-bold text-white shadow-[0_8px_22px_-6px_rgba(245,158,11,0.7)]"

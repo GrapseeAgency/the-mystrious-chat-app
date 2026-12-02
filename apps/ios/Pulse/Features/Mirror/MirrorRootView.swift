@@ -351,8 +351,15 @@ struct MirrorRootView: View {
                     switch tab {
                     case 0: MirrorHomeView(model: model, session: session, activeSheet: $homeSheet, onOpen: { openRow = $0 })
                     case 3: MirrorProfileView(model: model, session: session, prefs: prefs)
-                    case 2: Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
-                    default: MirrorLaterView(title: "Calls")
+                    case 1: ContactsView(session:session,onOpenRoom:{room in
+                        guard let owner=session.viewer?.id else{return}
+                        openRow=MirrorViewModel.buildRow(summary:room,viewerId:owner)
+                    })
+                    case 2: AnuxeveNotificationsView(session:session,onOpenRoom:{room in
+                        guard let owner=session.viewer?.id else{return}
+                        openRow=MirrorViewModel.buildRow(summary:room,viewerId:owner)
+                    })
+                    default: MirrorHomeView(model:model,session:session,activeSheet:$homeSheet,onOpen:{openRow=$0})
                     }
                     Spacer(minLength: 0)
                 }
@@ -1533,22 +1540,20 @@ struct MirrorDock: View {
     var body: some View {
         HStack(spacing: 10) {
             HStack(spacing: 0) {
-                MirrorDockItem(icon: "ellipsis.bubble", label: "Chats", active: tab == 0, badge: unread) { tab = 0 }
-                MirrorDockItem(icon: "phone", label: "Calls", active: tab == 1, badge: 0) { tab = 1 }
-                MirrorDockItem(icon: "sphere", label: "Updates", active: tab == 2, badge: 0) { tab = 2 }
+                MirrorDockItem(icon:"ellipsis.bubble",label:"Home",active:tab==0,badge:unread){tab=0}
+                MirrorDockItem(icon:"safari",label:"Explore",active:tab==1,badge:0){tab=1}
+                Button(action:onFab){
+                    Image(systemName:"plus").font(.system(size:22,weight:.semibold)).foregroundColor(MirrorArt.text)
+                        .frame(width:48,height:48).background(MirrorArt.glass7).clipShape(Circle())
+                }.accessibilityLabel("New chat")
+                MirrorDockItem(icon:"bell",label:"Alerts",active:tab==2,badge:0){tab=2}
                 MirrorDockItem(icon: "person.crop.circle", label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
             }
             .frame(height: 64)
             .background(MirrorArt.panel)
             .clipShape(Capsule())
 
-            Button(action: onFab) {
-                Image(systemName: "plus").font(.system(size: 22, weight: .semibold)).foregroundColor(MirrorArt.text)
-                    .frame(width: 52, height: 52)
-                    .background(MirrorArt.glass7)
-                    .overlay(Capsule().strokeBorder(MirrorArt.hairline, lineWidth: 1))
-                    .clipShape(Circle())
-            }
+
         }
         .padding(.horizontal, 10).padding(.bottom, 10)
     }

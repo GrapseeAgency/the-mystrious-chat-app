@@ -25,6 +25,7 @@ import {
   type NavContextAction,
 } from '@/components/chat/nav-router'
 import { ChatsTab } from '@/components/chat/chats-tab'
+import { AnuxeveNotifications } from './anuxeve-notifications'
 import { ContactsTab } from '@/components/chat/contacts-tab'
 import { ProfileTab } from '@/components/chat/profile-tab'
 import { HubTab } from '@/components/hub/hub-tab'
@@ -40,14 +41,15 @@ import { SpotlightOverlay } from '@/components/chat/spotlight'
 import { useReminderDueLoop } from '@/components/chat/reminders-sheet'
 
 const TAB_LABEL: Record<PulseTab, string> = {
-  chats: 'Chats',
+  chats: 'Home',
   hub: 'Hub',
-  contacts: 'Contacts',
+  contacts: 'Explore',
+  notifications: 'Notifications',
   profile: 'Profile',
 }
 
 /** Canonical tab order - drives auto direction for slide/fade transitions. */
-const TAB_ORDER: Array<PulseTab> = ['chats', 'hub', 'contacts', 'profile']
+const TAB_ORDER: Array<PulseTab> = ['chats', 'contacts', 'notifications', 'profile', 'hub']
 
 /** Deep links that live INSIDE a tab → owning tab (R27 lead).
  *  R34-a: #/calls is a chats-tab sub-page like #/chats/archived.
@@ -471,6 +473,9 @@ export function MainShell({ me }: { me: AppUser }) {
                 onRequestNewGroup={() => openNewChat('group')}
               />
             ) : null}
+            {tab === 'notifications' ? <AnuxeveNotifications key={me.id} me={me} onOpenConversation={conversationId=>{
+              setOpenConversationAnchorMs(null);setJumpMessageId(null);setOpenConversationId(conversationId)
+            }}/> : null}
             {tab === 'profile' ? (
               <ProfileTab
                 me={me}

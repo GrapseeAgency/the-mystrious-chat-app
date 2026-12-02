@@ -6383,6 +6383,14 @@ class PulseRepositoryImpl constructor(
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         return anuxevePreview(api.anuxeveConnections(owner,after))
     }
+    override suspend fun anuxeveIncomingSparks(after:String):Result<app.pulse.protocol.AnuxeveConnectionsDto?>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val response=anuxevePreview(api.anuxeveIncomingSparks(owner,after))
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
+        return response
+    }
     override suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         return anuxevePreview(api.anuxeveTree(owner))

@@ -69,12 +69,13 @@ export async function connectionPair(actor: string, peer: string, action?: Conne
   },{isolationLevel:'Serializable'})
 }
 
-export async function connectionList(actor: string, after: string) {
+export async function connectionList(actor: string, after: string, incomingOnly = false) {
   const rows = await db.$queryRaw<Array<RawConnectionRow & {peerId:string;name:string;username:string|null}>>`
     SELECT c.state,c.requesterId,c.revision,u.id AS peerId,u.name,u.username
     FROM AnuxeveConnection c JOIN User u ON u.id=CASE WHEN c.lowId=${actor} THEN c.highId ELSE c.lowId END
     WHERE (c.lowId=${actor} OR c.highId=${actor}) AND c.state!='none' AND u.id>${after}
       AND u.serviceKey IS NULL AND ${unblocked(actor,Prisma.sql`u.id`)}
+      AND (${incomingOnly ? 1 : 0}=0 OR (c.state='pending' AND c.requesterId<>${actor}))
     ORDER BY u.id ASC LIMIT 51`
   return socialJson({ownerId:actor,connections:rows.slice(0,50).map(r=>({peerId:r.peerId,name:r.name,username:r.username,state:viewConnection(normalizeRow(r),actor),revision:normalizeRow(r).revision})),
     nextCursor:rows.length>50?rows[49].peerId:null})

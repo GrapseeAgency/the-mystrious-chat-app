@@ -1605,6 +1605,10 @@ class PulseApi(
         get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
             app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after)
         }
+    suspend fun anuxeveIncomingSparks(owner:String,after:String):PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
+        get("/api/anuxeve/connections?filter=incoming&ownerId="+anuxeveQuery(owner)+"&after="+anuxeveQuery(after)){
+            app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after).also{page->require(page.connections.all{it.state=="incoming"})}
+        }
     suspend fun anuxeveTree(owner: String): PulseResult<app.pulse.protocol.AnuxeveTreeDto> =
         get("/api/anuxeve/tree?ownerId=" + anuxeveQuery(owner)) {
             app.pulse.protocol.AnuxeveSocialWire.tree(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveTreeDto.serializer(),it),owner)

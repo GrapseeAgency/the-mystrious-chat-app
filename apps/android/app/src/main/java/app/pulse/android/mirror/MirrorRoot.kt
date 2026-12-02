@@ -624,8 +624,7 @@ internal fun MirrorRoot(
                         )
                     }
                     MirrorTab.Hub -> {
-                        // Keep the Updates destination and dock item; its content is intentionally empty.
-                        Box(Modifier.fillMaxSize())
+                        MirrorNotifications(repository,viewerId.orEmpty(),conversations,onOpenRoom={openById(it)},onOpenProfile={userPageFor=it})
                     }
                     MirrorTab.Contacts -> {
                         MirrorContacts(

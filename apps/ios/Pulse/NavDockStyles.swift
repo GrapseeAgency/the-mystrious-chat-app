@@ -48,9 +48,9 @@ struct PulseNavDestination: Identifiable, Equatable {
 
 enum PulseNavDestinations {
     static let all: [PulseNavDestination] = [
-        PulseNavDestination(tab: .chats, label: "Chats", icon: "bubble.left.and.bubble.right", filled: "bubble.left.and.bubble.right.fill"),
-        PulseNavDestination(tab: .calls, label: "Call", icon: "phone", filled: "phone.fill"),
-        PulseNavDestination(tab: .hub, label: "Updates", icon: "arrow.triangle.2.circlepath", filled: "arrow.triangle.2.circlepath"),
+        PulseNavDestination(tab: .chats, label: "Home", icon: "bubble.left.and.bubble.right", filled: "bubble.left.and.bubble.right.fill"),
+        PulseNavDestination(tab: .contacts, label: "Explore", icon: "safari", filled: "safari.fill"),
+        PulseNavDestination(tab: .hub, label: "Notifications", icon: "bell", filled: "bell.fill"),
         PulseNavDestination(tab: .profile, label: "Profile", icon: "person.crop.circle", filled: "person.crop.circle.fill"),
     ]
 

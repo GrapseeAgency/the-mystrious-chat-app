@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -56,67 +57,21 @@ internal fun MirrorDock(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier
-            .navigationBarsPadding()
-            // web: inset-x-3 + mb-[safe+12px], centered with gap-2.5
-            .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // art-panel pill: px-1.5 py-1, gap-0.5, rounded-full, hairline ring.
-        // R88 - the capsule carries the REAL art-panel glass now (the web
-        // CapsuleNav nav element) - before this round the glass had no
-        // background at all and the active slot hid behind a white pill the
-        // web default never draws.
-        Box(
-            Modifier
-                .clip(CircleShape)
-                .background(MirrorArt.Panel)
-                .border(1.dp, MirrorArt.Hairline, CircleShape),
-        ) {
-            Row(
-                Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                MirrorDockItem(MirrorTab.Chats, "PChats", "Chats", activeTab == MirrorTab.Chats, badge = unread, onTab = onTab)
-                // web: the Calls slot NEVER activates - it opens the calls sub-page
-                Box(
-                    Modifier
-                        .width(64.dp)
-                        .heightIn(min = 54.dp)
-                        .mirrorPressClick(onClick = onCalls),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        MirrorPhosphorIcon("PPhone", tint = MirrorArt.Dim, modifier = Modifier.size(22.dp))
-                        Spacer(Modifier.height(2.dp))
-                        Text("Calls", color = MirrorArt.Dim, fontSize = 10.sp, fontWeight = FontWeight.Medium)
-                    }
-                }
-                MirrorDockItem(MirrorTab.Hub, "PHub", "Updates", activeTab == MirrorTab.Hub, badge = 0, onTab = onTab)
-                MirrorDockItem(MirrorTab.Profile, "PProfile", "Profile", activeTab == MirrorTab.Profile, badge = 0, onTab = onTab)
+        modifier.navigationBarsPadding().padding(horizontal=8.dp,vertical=8.dp)
+            .widthIn(max=480.dp).fillMaxWidth().clip(CircleShape).background(MirrorArt.Panel)
+            .border(1.dp,MirrorArt.Hairline,CircleShape).padding(4.dp),
+        verticalAlignment=Alignment.CenterVertically,
+    ){
+        MirrorDockItem(MirrorTab.Chats,"PChats","Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f))
+        MirrorDockItem(MirrorTab.Contacts,"PContacts","Explore",activeTab==MirrorTab.Contacts,0,onTab,Modifier.weight(1f))
+        Box(Modifier.weight(1f),contentAlignment=Alignment.Center){
+            Box(Modifier.size(48.dp).clip(CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFF0A35C),Color(0xFFD95F22))))
+                .mirrorPressClick(onClick=onFab),contentAlignment=Alignment.Center){
+                MirrorLucideIcon("LPlus",tint=Color.White,modifier=Modifier.size(24.dp))
             }
         }
-        // art-fab: 52dp EMBER gradient circle (globals.css art-fab: 160deg
-        // #f0a35c -> #ff7a3d 58% -> #d95f22, ember shadow) + white Plus 24dp
-        Box(
-            Modifier
-                .size(52.dp)
-                .shadow(elevation = 18.dp, shape = CircleShape, spotColor = Color(0x8CFF7A3D))
-                .clip(CircleShape)
-                .background(
-                    androidx.compose.ui.graphics.Brush.linearGradient(
-                        0f to Color(0xFFF0A35C),
-                        0.58f to Color(0xFFFF7A3D),
-                        1f to Color(0xFFD95F22),
-                    ),
-                )
-                .mirrorPressClick(onClick = onFab),
-            contentAlignment = Alignment.Center,
-        ) {
-            MirrorLucideIcon("LPlus", tint = Color.White, modifier = Modifier.size(24.dp))
-        }
+        MirrorDockItem(MirrorTab.Hub,"PBellRinging","Alerts",activeTab==MirrorTab.Hub,0,onTab,Modifier.weight(1f))
+        MirrorDockItem(MirrorTab.Profile,"PProfile","Profile",activeTab==MirrorTab.Profile,0,onTab,Modifier.weight(1f))
     }
 }
 
@@ -129,6 +84,7 @@ private fun MirrorDockItem(
     active: Boolean,
     badge: Int,
     onTab: (MirrorTab) -> Unit,
+    modifier:Modifier=Modifier,
 ) {
     val tint by animateColorAsState(
         // R94 - web DockTab truth (nav-router.tsx:426/429): active =
@@ -155,8 +111,7 @@ private fun MirrorDockItem(
         label = "dockIconLift",
     )
     Box(
-        Modifier
-            .width(64.dp)
+        modifier
             .heightIn(min = 54.dp)
             .mirrorPressClick(onClick = { onTab(tab) }),
         contentAlignment = Alignment.Center,
@@ -207,7 +162,7 @@ private fun MirrorDockItem(
                 }
             }
             Spacer(Modifier.height(2.dp))
-            Text(label, color = tint, fontSize = 10.sp, fontWeight = FontWeight.Medium)
+            Text(label, color = tint, fontSize = 10.sp, fontWeight = FontWeight.Medium,maxLines=1)
         }
     }
 }

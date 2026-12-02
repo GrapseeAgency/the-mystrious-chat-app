@@ -15,7 +15,10 @@ type Tree = {ownerId:string;stage:number;blossoms:number;birds:number;friends:nu
 function ownerRequest<T>(owner:string,path:string,init?:RequestInit) {
   const token = readStoredToken(owner)
   if (!token || usePulseSession.getState().user?.id!==owner) throw new Error('Account session changed.')
-  return apiJson<T>(`${path}${path.includes('?')?'&':'?'}ownerId=${encodeURIComponent(owner)}`,{...init,headers:{Authorization:`Bearer ${token}`}})
+  return apiJson<T>(`${path}${path.includes('?')?'&':'?'}ownerId=${encodeURIComponent(owner)}`,{...init,headers:{Authorization:`Bearer ${token}`}}).then(result=>{
+    if(readStoredToken(owner)!==token||usePulseSession.getState().user?.id!==owner)throw Error('Account session changed.')
+    return result
+  })
 }
 function pairPath(peer:string){return '/api/anuxeve/connections/'+encodeURIComponent(peer)}
 function hidden(error:unknown){return error instanceof ApiError && error.status===404}
@@ -35,6 +38,7 @@ function PairActions({owner,peer,state,revision}:{owner:string;peer:string;state
     onSettled:()=>{
       void qc.invalidateQueries({queryKey:['anuxeve-pair',owner,peer]})
       void qc.invalidateQueries({queryKey:['anuxeve-connections',owner]})
+      void qc.invalidateQueries({queryKey:['anuxeve-incoming',owner]})
       void qc.invalidateQueries({queryKey:['anuxeve-tree',owner]})
     },
   })
@@ -124,4 +128,31 @@ export function AnuxeveSocialProfile({owner}:{owner:string}){
       </div>
     </div>
   </section>
+}
+
+
+/** Live pending requests, not a synthetic notification history. Filtering is
+ * server-side BEFORE pagination, so a large friend list cannot hide Sparks. */
+export function AnuxeveIncomingSparks({owner}:{owner:string}){
+ const [after,setAfter]=useState('')
+ const list=useQuery({queryKey:['anuxeve-incoming',owner,after],queryFn:async({signal})=>{
+   const page=await ownerRequest<Page>(owner,'/api/anuxeve/connections?filter=incoming&after='+encodeURIComponent(after),{signal})
+   const ids=page.connections.map(p=>p.peerId)
+   if(page.ownerId!==owner||ids.length>50||ids.some((id,i)=>!id||id===owner||id<=(i?ids[i-1]:after))||
+      page.connections.some(p=>p.state!=='incoming'||!Number.isSafeInteger(p.revision)||p.revision<1)||
+      (page.nextCursor!==null&&(ids.length!==50||page.nextCursor!==ids[49])))throw Error('Incoming requests not confirmed.')
+   return page
+ },refetchInterval:15000,retry:false,gcTime:0})
+ return <section aria-label="Spark requests" className="rounded-2xl border border-current/10 p-4 space-y-3">
+  <h2 className="font-semibold">Spark requests</h2>
+  {list.isPending?<p role="status" className="text-sm opacity-70">Loading requests…</p>:list.isError?
+   <p className="text-sm opacity-70">{hidden(list.error)?'Spark requests are unavailable on this server.':<>Could not load requests. <button onClick={()=>void list.refetch()} className="underline">Retry</button></>}</p>:
+   list.data.connections.length===0?<p className="text-sm opacity-70">No pending requests on this page.</p>:list.data.connections.map(p=>
+    <article key={p.peerId} className="space-y-2 border-t border-current/10 pt-3">
+     <p className="font-medium break-words">{p.name}</p>{p.username&&<p className="text-xs opacity-70">@{p.username}</p>}
+     <PairActions key={p.peerId+':'+p.revision} owner={owner} peer={p.peerId} state={p.state} revision={p.revision}/>
+    </article>)}
+  <div className="flex gap-4 text-sm">{after&&<button onClick={()=>setAfter('')} className="underline">First page</button>}
+   {list.data?.nextCursor&&<button onClick={()=>setAfter(list.data!.nextCursor!)} className="underline">Next page</button>}</div>
+ </section>
 }
