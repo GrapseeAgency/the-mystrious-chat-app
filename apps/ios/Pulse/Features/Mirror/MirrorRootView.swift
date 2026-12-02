@@ -1271,6 +1271,7 @@ private struct MirrorProfileIdentity: View {
                 onEdit: { editOpen = true })
 
             MirrorStatsCardView(model: model)
+            AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
 
             MirrorSectionLabel(text: "SAVED")
             MirrorCard {

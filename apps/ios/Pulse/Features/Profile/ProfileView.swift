@@ -71,6 +71,7 @@ struct ProfileView: View {
                         identityBlock
                         statusBioBlock
                         statsRow
+                        AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
                         actionCapsules
                         savedCard
                         accountCard
@@ -1032,5 +1033,200 @@ struct AnuxeveProfileScene: View {
         }
         .accessibilityHidden(true)
         .allowsHitTesting(false)
+    }
+}
+
+
+private func anuxeveActions(_ state:String) -> [(String,String)] {
+    switch state {
+    case "none": return [("spark","Spark")]
+    case "incoming": return [("accept","Accept Spark"),("decline","Decline")]
+    case "outgoing": return [("cancel","Cancel request")]
+    case "connected": return [("remove","Remove connection")]
+    default: return []
+    }
+}
+private func anuxeveStateLabel(_ state:String) -> String {
+    switch state {
+    case "incoming": return "Spark received"
+    case "outgoing": return "Sparking"
+    case "connected": return "Ignited"
+    default: return "Not connected"
+    }
+}
+private struct AnuxeveActions: View {
+    let state: String
+    let busy: Bool
+    let run: (String)->Void
+    var body: some View {
+        VStack(alignment:.leading,spacing:6) {
+            Text(anuxeveStateLabel(state)).font(.caption).foregroundStyle(.secondary)
+            ForEach(anuxeveActions(state).map { $0.0 },id:\.self) { action in
+                Button(anuxeveActions(state).first { $0.0 == action }?.1 ?? action) { run(action) }.buttonStyle(.bordered).disabled(busy)
+                    .frame(minHeight:44)
+            }
+        }
+        .frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
+
+struct AnuxevePeerPanel: View {
+    @ObservedObject var session: PulseSession
+    let peer: String
+    @State private var pair: AnuxevePair?
+    @State private var error: String?
+    @State private var action: String?
+    var body: some View {
+        VStack(alignment:.leading,spacing:8) {
+            if let pair {
+                AnuxeveActions(state:pair.state,busy:action != nil) { action=$0 }
+            }
+            if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
+        }
+        .task(id:session.sessionGeneration) {
+            let generation=session.sessionGeneration, client=session.api
+            guard client.userId == session.viewer?.id else {return}
+            while !Task.isCancelled && session.sessionGeneration == generation {
+                if action == nil { await refresh(client,generation) }
+                try? await Task.sleep(nanoseconds:15_000_000_000)
+            }
+        }
+        .task(id:action) {
+            guard let action, let pair else { return }
+            let generation=session.sessionGeneration,client=session.api
+            guard client.userId == session.viewer?.id else {return}
+            do {
+                _ = try await client.anuxeveChange(peer,action:action,revision:pair.revision)
+                guard !Task.isCancelled,session.sessionGeneration == generation else { return }
+                await refresh(client,generation)
+            } catch {
+                guard !Task.isCancelled,session.sessionGeneration == generation else { return }
+                await refresh(client,generation)
+                guard !Task.isCancelled,session.sessionGeneration == generation else { return }
+                self.error="Connection changed or unavailable. Refresh before retrying."
+            }
+            if !Task.isCancelled && session.sessionGeneration == generation {self.action=nil}
+        }
+    }
+    @MainActor private func refresh(_ client:PulseAPIClient,_ generation:UUID) async {
+        do {
+            let value=try await client.anuxevePair(peer)
+            guard !Task.isCancelled,session.sessionGeneration == generation else {return}
+            pair=value;error=nil
+        } catch {
+            guard !Task.isCancelled,session.sessionGeneration == generation else {return}
+            pair=nil;self.error="Connections unavailable."
+        }
+    }
+}
+
+private struct AnuxeveTreeCanvas: View {
+    let tree: AnuxeveTree
+    var body: some View {
+        Canvas { context,size in
+            let w=size.width,h=size.height,s=min(w/360,h/168)
+            func pt(_ x:CGFloat,_ y:CGFloat)->CGPoint {CGPoint(x:x*w/360,y:y*h/168)}
+            func oval(_ p:CGPoint,_ rx:CGFloat,_ ry:CGFloat)->Path {
+                Path(ellipseIn:CGRect(x:p.x-rx*s,y:p.y-ry*s,width:2*rx*s,height:2*ry*s))
+            }
+            context.fill(Path(CGRect(origin:.zero,size:size)),with:.color(Color(red:0.094,green:0.173,blue:0.173)))
+            context.fill(oval(pt(294,31),14,14),with:.color(Color(red:0.949,green:0.867,blue:0.671)))
+            var ground=Path()
+            ground.move(to:pt(0,142));ground.addQuadCurve(to:pt(180,143),control:pt(90,128));ground.addQuadCurve(to:pt(360,141),control:pt(270,158));ground.addLine(to:pt(360,168));ground.addLine(to:pt(0,168));ground.closeSubpath()
+            context.fill(ground,with:.color(Color(red:0.16,green:0.29,blue:0.24)))
+            var trunk=Path()
+            trunk.move(to:pt(180,148));trunk.addQuadCurve(to:pt(180,57),control:pt(174,106))
+            trunk.move(to:pt(180,115));trunk.addQuadCurve(to:pt(113,64),control:pt(145,89))
+            trunk.move(to:pt(180,107));trunk.addQuadCurve(to:pt(245,68),control:pt(217,84))
+            trunk.move(to:pt(180,78));trunk.addLine(to:pt(148,49));trunk.move(to:pt(180,78));trunk.addLine(to:pt(212,50))
+            context.stroke(trunk,with:.color(Color(red:0.69,green:0.57,blue:0.45)),style:StrokeStyle(lineWidth:CGFloat(7+tree.stage)*s,lineCap:.round))
+            let leaves:[CGPoint]=[(88,87),(113,64),(148,49),(180,34),(212,50),(245,68),(268,91),(151,92),(207,89),(179,72),(112,106),(245,110)].map {pt(CGFloat($0.0),CGFloat($0.1))}
+            for (i,p) in leaves.prefix(2+tree.stage*2).enumerated() {
+                context.fill(oval(p,CGFloat(18+tree.stage),CGFloat(13+tree.stage)),with:.color(i%2==0 ? Color(red:0.53,green:0.67,blue:0.47):Color(red:0.39,green:0.56,blue:0.42)))
+            }
+            for p in leaves.prefix(tree.blossoms) {context.fill(oval(CGPoint(x:p.x+4*s,y:p.y-4*s),5,5),with:.color(Color(red:0.945,green:0.76,blue:0.65)))}
+            for i in 0..<tree.birds {
+                let p=pt(CGFloat(26+i*45),CGFloat(25+(i%3)*10));var bird=Path()
+                bird.move(to:p);bird.addQuadCurve(to:CGPoint(x:p.x+10*s,y:p.y),control:CGPoint(x:p.x+5*s,y:p.y-5*s));bird.addQuadCurve(to:CGPoint(x:p.x+20*s,y:p.y),control:CGPoint(x:p.x+15*s,y:p.y-5*s))
+                context.stroke(bird,with:.color(.white.opacity(0.85)),style:StrokeStyle(lineWidth:1.5*s,lineCap:.round))
+            }
+        }.frame(height:168).clipShape(RoundedRectangle(cornerRadius:14)).accessibilityHidden(true)
+    }
+}
+
+struct AnuxeveSocialPanel: View {
+    @ObservedObject var session: PulseSession
+    @State private var page: AnuxeveConnections?
+    @State private var tree: AnuxeveTree?
+    @State private var after=""
+    @State private var error:String?
+    private struct Intent: Equatable {let peer:String;let action:String;let revision:Int}
+    @State private var intent:Intent?
+    var body: some View {
+        VStack(alignment:.leading,spacing:10) {
+            if let tree {
+                Text("Your living tree").font(.headline)
+                AnuxeveTreeCanvas(tree:tree)
+                Text("Growth stage \(tree.stage+1) of 6 · \(tree.friends) connections · \(tree.stories) active stories").font(.subheadline)
+                Text("\(tree.recentMessages) messages this week. Only visible to you.").font(.caption).foregroundStyle(.secondary)
+            }
+            if let page {
+                Text("Connections").font(.headline)
+                if page.connections.isEmpty {Text("Send a Spark from someone's profile.").font(.caption).foregroundStyle(.secondary)}
+                ForEach(page.connections) { entry in
+                    VStack(alignment:.leading,spacing:6) {
+                        Text(entry.name).font(.subheadline.bold())
+                        if let username=entry.username {Text("@"+username).font(.caption).foregroundStyle(.secondary)}
+                        AnuxeveActions(state:entry.state,busy:intent != nil) {
+                            intent=Intent(peer:entry.peerId,action:$0,revision:entry.revision)
+                        }
+                    }.padding(10).frame(maxWidth:.infinity,alignment:.leading)
+                        .background(RoundedRectangle(cornerRadius:14).fill(PulseTheme.rowFill))
+                }
+                HStack {
+                    if !after.isEmpty {Button("First page"){after=""}.disabled(intent != nil)}
+                    if let next=page.nextCursor {Button("Next page"){after=next}.disabled(intent != nil)}
+                }.font(.caption)
+            }
+            if let error {Text(error).font(.caption).foregroundStyle(.secondary)}
+        }
+        .frame(maxWidth:.infinity,alignment:.leading)
+        .task(id:after) {
+            let generation=session.sessionGeneration, client=session.api
+            guard client.userId == session.viewer?.id else {return}
+            page=nil
+            while !Task.isCancelled && session.sessionGeneration == generation {
+                if intent == nil {await refresh(client,generation,cursor:after)}
+                try? await Task.sleep(nanoseconds:15_000_000_000)
+            }
+        }
+        .task(id:intent) {
+            guard let intent else {return}
+            let generation=session.sessionGeneration,client=session.api
+            guard client.userId == session.viewer?.id else {return}
+            do {
+                _=try await client.anuxeveChange(intent.peer,action:intent.action,revision:intent.revision)
+                guard !Task.isCancelled,session.sessionGeneration == generation else {return}
+                await refresh(client,generation,cursor:after)
+            } catch {
+                guard !Task.isCancelled,session.sessionGeneration == generation else {return}
+                await refresh(client,generation,cursor:after)
+                guard !Task.isCancelled,session.sessionGeneration == generation else {return}
+                self.error="Connection changed or unavailable. Refresh before retrying."
+            }
+            if !Task.isCancelled && session.sessionGeneration == generation {self.intent=nil}
+        }
+    }
+    @MainActor private func refresh(_ client:PulseAPIClient,_ generation:UUID,cursor:String) async {
+        do {
+            async let p=client.anuxeveConnections(after:cursor)
+            async let t=client.anuxeveTree()
+            let (loaded,growth)=try await (p,t)
+            guard !Task.isCancelled,session.sessionGeneration == generation,after==cursor else {return}
+            page=loaded;tree=growth;error=nil
+        } catch {
+            guard !Task.isCancelled,session.sessionGeneration == generation,after==cursor else {return}
+            page=nil;tree=nil;self.error="Social preview unavailable."
+        }
     }
 }

@@ -452,6 +452,9 @@ internal fun MirrorUserPage(
                                 MirrorLucideIcon("LCopy", tint = MirrorArt.TextSoft, modifier = Modifier.size(16.dp))
                             }
                         }
+                        if (!isSelf && blockKnown && !blocked) {
+                            AnuxevePeerControl(repository, viewerId, userId)
+                        }
                         // block / unblock + report (web danger rows)
                         if (!isSelf) {
                             val blockLabel = if (blockBusy) "Checking…" else if (!blockKnown) "Retry block status" else if (blocked) "Unblock $firstName" else "Block $firstName"

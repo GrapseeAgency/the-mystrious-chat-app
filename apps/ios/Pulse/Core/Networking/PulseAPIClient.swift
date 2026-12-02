@@ -914,6 +914,38 @@ public struct PulseAPIClient: Sendable {
         return page.stats
     }
 
+    public func anuxevePair(_ peer: String) async throws -> AnuxevePair? {
+        do {
+            let pair: AnuxevePair = try await get("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))")
+            return try pair.confirm(owner: userId, peer: peer)
+        } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
+    public func anuxeveChange(_ peer: String, action: String, revision: Int) async throws -> AnuxevePair {
+        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))", body: ["action":action,"revision":revision])
+        return try decoder.decode(AnuxevePair.self,from:data).confirm(owner:userId,peer:peer,action:action,prior:revision)
+    }
+    public func anuxeveConnections(after: String) async throws -> AnuxeveConnections? {
+        do {
+            let page: AnuxeveConnections = try await get("/api/anuxeve/connections?ownerId=\(q(userId))&after=\(q(after))")
+            let ids = page.connections.map(\.peerId)
+            guard page.ownerId == userId, ids.count <= 50, Set(ids).count == ids.count,
+                  ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
+                  ids == ids.sorted(), page.connections.allSatisfy({ ["incoming","outgoing","connected"].contains($0.state) && $0.revision > 0 }),
+                  page.nextCursor == nil || (ids.count == 50 && page.nextCursor == ids.last)
+            else { throw Failure(kind:.validation,message:"Connection page was not confirmed.") }
+            return page
+        } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
+    public func anuxeveTree() async throws -> AnuxeveTree? {
+        do {
+            let tree: AnuxeveTree = try await get("/api/anuxeve/tree?ownerId=\(q(userId))")
+            guard tree.ownerId == userId, (0...5).contains(tree.stage), min(tree.friends,tree.stories,tree.recentMessages) >= 0,
+                  tree.blossoms == min(8,tree.stories), tree.birds == min(6,tree.friends)
+            else { throw Failure(kind:.validation,message:"Living tree was not confirmed.") }
+            return tree
+        } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
+
     private func confirmedSafety(_ data: Data, peer: String, desired: Bool? = nil) throws -> WireSafetyState {
         struct Receipt: Decodable {
             let ok: Bool; let safetyReceiptVersion: Int; let ownerId: String; let peerId: String
@@ -3201,4 +3233,32 @@ public struct PulseAPIClient: Sendable {
         default: return .unknown
         }
     }
+}
+
+
+public struct AnuxevePair: Decodable, Sendable {
+    let ownerId: String, peerId: String, state: String, revision: Int
+    func confirm(owner:String,peer:String,action:String? = nil,prior:Int? = nil) throws -> Self {
+        let next = ["spark":"outgoing","accept":"connected","decline":"none","cancel":"none","remove":"none"]
+        guard ownerId == owner, peerId == peer, owner != peer, !owner.isEmpty, !peer.isEmpty,
+              ["none","incoming","outgoing","connected"].contains(state), revision >= 0 else {
+            throw PulseAPIClient.Failure(kind:.validation,message:"Connection receipt was not confirmed.")
+        }
+        if let action {
+            guard let prior, prior < Int.max, revision == prior+1, next[action] == state else {
+                throw PulseAPIClient.Failure(kind:.validation,message:"Connection change was not confirmed.")
+            }
+        }
+        return self
+    }
+}
+public struct AnuxeveConnection: Decodable, Identifiable, Sendable {
+    let peerId: String, name: String, username: String?, state: String, revision: Int
+    public var id: String { peerId }
+}
+public struct AnuxeveConnections: Decodable, Sendable {
+    let ownerId: String, connections: [AnuxeveConnection], nextCursor: String?
+}
+public struct AnuxeveTree: Decodable, Sendable {
+    let ownerId: String, stage: Int, blossoms: Int, birds: Int, friends: Int, stories: Int, recentMessages: Int
 }

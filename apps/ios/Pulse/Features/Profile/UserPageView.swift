@@ -67,6 +67,10 @@ struct UserPageView: View {
                 roomsInCommon
                 stampsFooter(user)
                 actions(user)
+                if session.viewer?.id != nil && session.viewer?.id != userId {
+                    AnuxevePeerPanel(session: session, peer: userId)
+                        .id("\(session.sessionGeneration)-\(userId)")
+                }
                 if model.reportOpen {
                     ReportPanelView(reported: user, session: session) {
                         model.reportOpen = false

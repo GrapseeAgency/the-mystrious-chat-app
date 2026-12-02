@@ -184,3 +184,40 @@ fun WirePulsePrefs.settingsFields(): JsonObject = toPatchJson("")["preferences"]
 fun WirePulsePrefs.selectSettingsFields(keys: Set<String>): WirePulsePrefs =
     JsonObject(settingsFields().filterKeys { it in keys }).toWirePrefsOrNull()
         ?: error("Invalid settings fields")
+
+
+/** Anuxeve preview receipts are strict, never default missing server fields. */
+@Serializable
+data class AnuxevePairDto(val ownerId: String, val peerId: String, val state: String, val revision: Long)
+@Serializable
+data class AnuxeveConnectionDto(val peerId: String, val name: String, val username: String?, val state: String, val revision: Long)
+@Serializable
+data class AnuxeveConnectionsDto(val ownerId: String, val connections: List<AnuxeveConnectionDto>, val nextCursor: String?)
+@Serializable
+data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int, val birds: Int, val friends: Int, val stories: Int, val recentMessages: Int)
+
+object AnuxeveSocialWire {
+    private val states = setOf("none", "incoming", "outgoing", "connected")
+    private val actions = mapOf("spark" to "outgoing", "accept" to "connected", "decline" to "none", "cancel" to "none", "remove" to "none")
+    fun pair(value: AnuxevePairDto, owner: String, peer: String, action: String? = null, revision: Long? = null): AnuxevePairDto {
+        if (owner.isBlank() || peer.isBlank() || owner == peer || value.ownerId != owner || value.peerId != peer ||
+            value.state !in states || value.revision < 0 || (action != null && (actions[action] != value.state || revision == null || value.revision != revision + 1)))
+            throw kotlinx.serialization.SerializationException("Connection receipt was not confirmed")
+        return value
+    }
+    fun page(value: AnuxeveConnectionsDto, owner: String, after: String): AnuxeveConnectionsDto {
+        val ids = value.connections.map { it.peerId }
+        if (value.ownerId != owner || ids.size > 50 || ids.toSet().size != ids.size || ids.any { it.isBlank() || it == owner || it <= after } ||
+            ids.zipWithNext().any { (a,b) -> a >= b } || value.connections.any { it.state !in states || it.state == "none" || it.revision < 1 } ||
+            (value.nextCursor != null && (ids.size != 50 || value.nextCursor != ids.lastOrNull())))
+            throw kotlinx.serialization.SerializationException("Connection page was not confirmed")
+        return value
+    }
+    fun tree(value: AnuxeveTreeDto, owner: String): AnuxeveTreeDto {
+        if (value.ownerId != owner || value.stage !in 0..5 || value.blossoms !in 0..8 || value.birds !in 0..6 ||
+            minOf(value.friends, value.stories, value.recentMessages) < 0 ||
+            value.blossoms != minOf(8,value.stories) || value.birds != minOf(6,value.friends))
+            throw kotlinx.serialization.SerializationException("Living tree was not confirmed")
+        return value
+    }
+}

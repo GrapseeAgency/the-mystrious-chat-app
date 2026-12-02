@@ -1572,6 +1572,27 @@ class PulseApi(
             PulseJson.decodeFromString(StatsEnvelopeDto.serializer(), it).stats ?: UserStatsDto()
         }
 
+    private fun anuxeveQuery(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
+    private fun anuxevePairPath(owner: String, peer: String) =
+        "/api/anuxeve/connections/" + anuxeveQuery(peer) + "?ownerId=" + anuxeveQuery(owner)
+
+    suspend fun anuxevePair(owner: String, peer: String): PulseResult<app.pulse.protocol.AnuxevePairDto> =
+        get(anuxevePairPath(owner,peer)) {
+            app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
+        }
+    suspend fun anuxeveChange(owner: String, peer: String, action: String, revision: Long): PulseResult<app.pulse.protocol.AnuxevePairDto> =
+        post(anuxevePairPath(owner,peer),buildJsonObject { put("action",action); put("revision",revision) }) {
+            app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer,action,revision)
+        }
+    suspend fun anuxeveConnections(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
+        get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
+            app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after)
+        }
+    suspend fun anuxeveTree(owner: String): PulseResult<app.pulse.protocol.AnuxeveTreeDto> =
+        get("/api/anuxeve/tree?ownerId=" + anuxeveQuery(owner)) {
+            app.pulse.protocol.AnuxeveSocialWire.tree(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveTreeDto.serializer(),it),owner)
+        }
+
     private fun safetyReceipt(text: String, owner: String, peer: String, desired: Boolean? = null): SafetyStateDto {
         val raw = PulseJson.parseToJsonElement(text) as? JsonObject
             ?: throw kotlinx.serialization.SerializationException("Comparison receipt is missing")

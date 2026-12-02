@@ -988,6 +988,12 @@ interface PulseRepository {
     /** GET /api/users/{id}/stats - messages/reactions/photos/voiceNotes/chats/groups. */
     suspend fun userStats(userId: String): Result<UserStats>
 
+    // Anuxeve preview is absent (null) on servers with the flag disabled.
+    suspend fun anuxevePair(peerId: String): Result<app.pulse.protocol.AnuxevePairDto?> = Result.success(null)
+    suspend fun anuxeveChange(peerId: String, action: String, revision: Long): Result<app.pulse.protocol.AnuxevePairDto> = Result.failure(UnsupportedOperationException("Connections unavailable"))
+    suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
+    suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> = Result.success(null)
+
     /** GET /api/users/{id}/safety?userId= - 12×5 digits + this viewer's verify stamp. */
     suspend fun safetyState(peerId: String): Result<SafetyState>
 

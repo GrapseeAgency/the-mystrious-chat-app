@@ -498,7 +498,7 @@ export function UserProfileSheet({
             ) : null}
           </motion.div>
 
-          {open && me && user.id !== me.id && !blockQ.data && <AnuxeveConnectionControl key={me.id+':'+user.id} owner={me.id} peer={user.id} />}
+          {open && me && user.id !== me.id && blockQ.data === false && <AnuxeveConnectionControl key={me.id+':'+user.id} owner={me.id} peer={user.id} />}
 
           {/*  R47 - block / unblock (danger quiet row; toggles in place) + R48 report  */}
           {!isSelfView ? (

@@ -6290,6 +6290,31 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    private fun <T> anuxevePreview(result: PulseResult<T>): Result<T?> = when (result) {
+        is PulseResult.Success -> Result.success(result.value)
+        is PulseResult.Failure -> if (result.status == 404) Result.success(null)
+            else Result.failure(IllegalStateException(result.message ?: "Social preview unavailable"))
+    }
+    override suspend fun anuxevePair(peerId: String): Result<app.pulse.protocol.AnuxevePairDto?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        return anuxevePreview(api.anuxevePair(owner,peerId))
+    }
+    override suspend fun anuxeveChange(peerId: String, action: String, revision: Long): Result<app.pulse.protocol.AnuxevePairDto> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        return when (val result = api.anuxeveChange(owner,peerId,action,revision)) {
+            is PulseResult.Success -> Result.success(result.value)
+            is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Connection changed. Refresh and retry."))
+        }
+    }
+    override suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        return anuxevePreview(api.anuxeveConnections(owner,after))
+    }
+    override suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        return anuxevePreview(api.anuxeveTree(owner))
+    }
+
     override suspend fun userStats(userId: String): Result<UserStats> =
         when (val r = api.userStats(userId)) {
             is PulseResult.Success -> Result.success(

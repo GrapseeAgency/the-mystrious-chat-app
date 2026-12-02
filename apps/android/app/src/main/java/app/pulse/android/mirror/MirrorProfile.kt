@@ -371,6 +371,7 @@ internal fun MirrorProfile(
                     }
                 }
 
+                AnuxeveSocialPanel(repository, viewerId, Modifier.padding(horizontal = 20.dp))
                 MirrorSectionLabel("SAVED")
                 Column(Modifier.padding(horizontal = 12.dp)) {
                     MirrorAccountCard {
@@ -735,5 +736,178 @@ private fun AnuxeveProfileScene() {
             lineTo(w,h); lineTo(0f,h); close()
         }
         drawPath(land,scene[3])
+    }
+}
+
+
+private fun anuxeveActions(state: String): List<Pair<String,String>> = when (state) {
+    "none" -> listOf("spark" to "Spark")
+    "incoming" -> listOf("accept" to "Accept Spark","decline" to "Decline")
+    "outgoing" -> listOf("cancel" to "Cancel request")
+    "connected" -> listOf("remove" to "Remove connection")
+    else -> emptyList()
+}
+private fun anuxeveLabel(state: String) = when (state) {
+    "incoming" -> "Spark received"
+    "outgoing" -> "Sparking"
+    "connected" -> "Ignited"
+    else -> "Not connected"
+}
+
+@Composable
+private fun AnuxeveActionRows(state: String, busy: Boolean, onAction: (String) -> Unit) {
+    Text(anuxeveLabel(state), color = MirrorArt.TextSoft, fontSize = 12.sp)
+    anuxeveActions(state).forEach { (action,label) ->
+        androidx.compose.material3.OutlinedButton(onClick = { onAction(action) }, enabled = !busy,
+            modifier = Modifier.fillMaxWidth()) { Text(label, color = MirrorArt.Text) }
+    }
+}
+
+@Composable
+internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer: String) {
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository,owner,epoch) { repository.boundToCurrentAccount() }
+    var pair by remember(bound,owner,peer,epoch) { mutableStateOf<app.pulse.protocol.AnuxevePairDto?>(null) }
+    var error by remember(bound,owner,peer,epoch) { mutableStateOf<String?>(null) }
+    var busy by remember(bound,owner,peer,epoch) { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
+    suspend fun refresh() {
+        if (!current()) return
+        val result = bound.anuxevePair(peer)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!current()) return
+        result.fold({ pair = it; error = null }, { pair = null; error = it.message ?: "Connection unavailable" })
+    }
+    LaunchedEffect(bound,owner,peer,epoch) {
+        while (true) {
+            if (!busy) refresh()
+            kotlinx.coroutines.delay(15_000)
+        }
+    }
+    val value = pair
+    if (!current()) return
+    if (value != null || error != null) Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        if (value != null) AnuxeveActionRows(value.state,busy) { action ->
+            if (!busy && current()) {
+                busy = true
+                scope.launch {
+                    try {
+                        val result = bound.anuxeveChange(peer,action,value.revision)
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        if (!current()) return@launch
+                        refresh()
+                        result.exceptionOrNull()?.let { error = it.message ?: "Connection changed. Refresh and try again." }
+                    } finally { if (current()) busy = false }
+                }
+            }
+        }
+        error?.let { Text(it, color = MirrorArt.TextSoft, fontSize = 12.sp) }
+    }
+}
+
+@Composable
+private fun AnuxeveLivingTree(tree: app.pulse.protocol.AnuxeveTreeDto) {
+    Canvas(Modifier.fillMaxWidth().height(168.dp).clip(RoundedCornerShape(14.dp))) {
+        val w = size.width; val h = size.height; val unit = minOf(w/360f,h/168f)
+        fun at(x:Float,y:Float)=Offset(x*w/360f,y*h/168f)
+        drawRect(Color(0xFF182C2C))
+        drawCircle(Color(0xFFF2DDAB),14*unit,at(294f,31f))
+        val ground=androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f,h*.85f); quadraticBezierTo(w*.25f,h*.76f,w*.5f,h*.85f)
+            quadraticBezierTo(w*.75f,h*.92f,w,h*.84f); lineTo(w,h);lineTo(0f,h);close()
+        }
+        drawPath(ground,Color(0xFF29493E))
+        val branches=androidx.compose.ui.graphics.Path().apply {
+            moveTo(w*.5f,h*.88f);quadraticBezierTo(w*.48f,h*.63f,w*.5f,h*.34f)
+            moveTo(w*.5f,h*.68f);quadraticBezierTo(w*.40f,h*.53f,w*.314f,h*.38f)
+            moveTo(w*.5f,h*.64f);quadraticBezierTo(w*.60f,h*.50f,w*.68f,h*.40f)
+            moveTo(w*.5f,h*.46f);lineTo(w*.41f,h*.29f)
+            moveTo(w*.5f,h*.46f);lineTo(w*.59f,h*.30f)
+        }
+        drawPath(branches,Color(0xFFAF9273),style=androidx.compose.ui.graphics.drawscope.Stroke((7+tree.stage)*unit,cap=androidx.compose.ui.graphics.StrokeCap.Round))
+        val leaves=listOf(88f to 87f,113f to 64f,148f to 49f,180f to 34f,212f to 50f,245f to 68f,268f to 91f,151f to 92f,207f to 89f,179f to 72f,112f to 106f,245f to 110f)
+        leaves.take(2+tree.stage*2).forEachIndexed { i,(x,y) ->
+            val p=at(x,y); val rx=(18+tree.stage)*unit; val ry=(13+tree.stage)*unit
+            drawOval(if(i%2==0)Color(0xFF87AA79) else Color(0xFF638E6A),
+                topLeft=Offset(p.x-rx,p.y-ry),size=androidx.compose.ui.geometry.Size(2*rx,2*ry))
+        }
+        leaves.take(tree.blossoms).forEach { (x,y) -> drawCircle(Color(0xFFF1C1A5),5*unit,at(x+4,y-4)) }
+        repeat(tree.birds) { i ->
+            val p=at(26f+i*45,25f+(i%3)*10)
+            val bird=androidx.compose.ui.graphics.Path().apply {
+                moveTo(p.x,p.y);quadraticBezierTo(p.x+5*unit,p.y-5*unit,p.x+10*unit,p.y)
+                quadraticBezierTo(p.x+15*unit,p.y-5*unit,p.x+20*unit,p.y)
+            }
+            drawPath(bird,Color(0xFFF6E4C3),style=androidx.compose.ui.graphics.drawscope.Stroke(1.5f*unit,cap=androidx.compose.ui.graphics.StrokeCap.Round))
+        }
+    }
+    Text("Growth stage ${tree.stage+1} of 6 · ${tree.friends} connections · ${tree.stories} active stories",
+        color=MirrorArt.Text, fontSize=13.sp)
+    Text("${tree.recentMessages} messages this week. Only visible to you.", color=MirrorArt.TextSoft,fontSize=12.sp)
+}
+
+@Composable
+private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modifier: Modifier = Modifier) {
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository,owner,epoch) { repository.boundToCurrentAccount() }
+    var page by remember(bound,owner,epoch) { mutableStateOf<app.pulse.protocol.AnuxeveConnectionsDto?>(null) }
+    var tree by remember(bound,owner,epoch) { mutableStateOf<app.pulse.protocol.AnuxeveTreeDto?>(null) }
+    var after by remember(bound,owner,epoch) { mutableStateOf("") }
+    var error by remember(bound,owner,epoch) { mutableStateOf<String?>(null) }
+    var busy by remember(bound,owner,epoch) { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
+    suspend fun refresh(cursor: String) {
+        if (!current()) return
+        val result = bound.anuxeveConnections(cursor)
+        val growth = bound.anuxeveTree()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!current() || after != cursor) return
+        page = result.getOrNull(); tree = growth.getOrNull()
+        error = result.exceptionOrNull()?.message ?: growth.exceptionOrNull()?.message
+    }
+    LaunchedEffect(bound,owner,epoch,after) {
+        page = null
+        while (true) {
+            if (!busy) refresh(after)
+            kotlinx.coroutines.delay(15_000)
+        }
+    }
+    if (!current() || (page == null && tree == null && error == null)) return
+    Column(modifier.fillMaxWidth().padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        tree?.let {
+            Text("Your living tree",color=MirrorArt.Text,fontWeight=FontWeight.Bold,fontSize=16.sp)
+            AnuxeveLivingTree(it)
+        }
+        page?.let { loaded ->
+            Text("Connections",color=MirrorArt.Text,fontWeight=FontWeight.Bold,fontSize=16.sp)
+            if (loaded.connections.isEmpty()) Text("Send a Spark from someone's profile.",color=MirrorArt.TextSoft,fontSize=12.sp)
+            loaded.connections.forEach { entry ->
+                androidx.compose.runtime.key(entry.peerId,entry.revision) {
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MirrorArt.Panel).padding(12.dp)) {
+                        Text(entry.name,color=MirrorArt.Text,fontWeight=FontWeight.SemiBold)
+                        entry.username?.let { Text("@"+it,color=MirrorArt.TextSoft,fontSize=12.sp) }
+                        AnuxeveActionRows(entry.state,busy) { action ->
+                            if (!busy && current()) {
+                                busy=true
+                                scope.launch {
+                                    try {
+                                        val result=bound.anuxeveChange(entry.peerId,action,entry.revision)
+                                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                                        if (!current()) return@launch
+                                        refresh(after)
+                                        result.exceptionOrNull()?.let { error=it.message ?: "Connection changed" }
+                                    } finally { if(current()) busy=false }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if(after.isNotEmpty()) androidx.compose.material3.TextButton(onClick={after=""},enabled=!busy){Text("First page")}
+            loaded.nextCursor?.let { next -> androidx.compose.material3.TextButton(onClick={after=next},enabled=!busy){Text("Next page")} }
+        }
+        error?.let { Text(it,color=MirrorArt.TextSoft,fontSize=12.sp) }
     }
 }
