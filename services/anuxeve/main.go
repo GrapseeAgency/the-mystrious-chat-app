@@ -122,6 +122,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/messages/{message}/pin-state",s.pinMessageState)
  route(m,"DELETE /api/messages/{message}/pin",s.pinMessageState)
  route(m,"GET /api/v2/analytics",s.analytics)
+ route(m,"GET /api/anuxeve/membership/analytics",s.analytics)
  route(m,"GET /api/v2/rooms",s.rooms)
  route(m,"POST /api/v2/rooms",s.openRoom)
  route(m,"DELETE /api/v2/rooms/{room}",s.retireRoom)

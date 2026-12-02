@@ -406,3 +406,16 @@ data class AnuxeveUploadQuota(val ownerId:String,val tier:String,val utcDay:Stri
   return this
  }
 }
+
+@kotlinx.serialization.Serializable
+data class AnuxeveAnalyticsMetrics(val sent:Long,val received:Long,val confirmedReads:Long,val activeStories:Long,val visibleStoryReceipts:Long,val connections:Long){
+ fun valid()=listOf(sent,received,confirmedReads,activeStories,visibleStoryReceipts,connections).all{it>=0}&&confirmedReads<=sent
+}
+@kotlinx.serialization.Serializable
+data class AnuxeveAnalyticsReceipt(val ownerId:String,val days:Int,val tier:String,val metrics:AnuxeveAnalyticsMetrics,val asOf:String){
+ fun confirmed(owner:String,period:Int):AnuxeveAnalyticsReceipt{
+  require(ownerId==owner&&days==period&&days in listOf(7,30)&&tier in listOf("elite","legacy")&&metrics.valid())
+  java.time.Instant.parse(asOf)
+  return this
+ }
+}

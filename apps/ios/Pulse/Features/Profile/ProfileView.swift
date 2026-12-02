@@ -1419,6 +1419,7 @@ struct AnuxeveMembershipPanel:View{
       if let limit=q.limitBytes{ProgressView(value:min(1,Double(q.usedBytes)/Double(limit)))}
       Text("Resets at midnight UTC. Per-file size limits still apply.").font(.caption).foregroundStyle(.secondary)
      }else{Button("Upload allowance unavailable · Refresh"){retry+=1}}
+     if ["elite","legacy"].contains(value.tier){AnuxeveAnalyticsPanel(session:session).id(session.sessionGeneration)}
      Text("Verification status").font(.subheadline.weight(.semibold))
      status("Premium subscription or Legacy invitation",value.verification.premium)
      status("Community recognition",value.verification.community)
@@ -1623,6 +1624,39 @@ private struct AnuxeveCirclesPanel:View{
     guard session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
     self.data=r;mode=r.mode;selected=r.selected;candidates=r.candidates;after="";error=""
    }catch{if session.sessionGeneration==epoch{self.error="Save not confirmed. Reload before retrying."}}
+  }
+ }
+}
+
+@MainActor
+private struct AnuxeveAnalyticsPanel:View{
+ @ObservedObject var session:PulseSession
+ @State private var days=7
+ @State private var retry=0
+ @State private var data:AnuxeveAnalyticsReceipt?
+ @State private var failed=false
+ var body:some View{
+  VStack(alignment:.leading,spacing:8){
+   Text("Personal analytics").font(.subheadline.weight(.semibold))
+   Picker("Period",selection:$days){Text("7 days").tag(7);Text("30 days").tag(30)}.pickerStyle(.segmented)
+   if let r=data,r.days==days,r.ownerId==session.viewer?.id{
+    let m=r.metrics
+    ForEach(Array([("Messages sent",m.sent),("Messages received",m.received),("Messages with confirmed reads",m.confirmedReads),("Active stories",m.activeStories),("Visible story receipts",m.visibleStoryReceipts),("Current connections",m.connections)].enumerated()),id:\.offset){entry in
+     HStack{Text(entry.element.0);Spacer();Text(String(entry.element.1)).monospacedDigit()}.font(.caption)
+    }
+    Text("Retained messages and current privacy permissions only. Stories and connections reflect current activity.").font(.caption).foregroundStyle(.secondary)
+   }else if failed{Button("Analytics unavailable · Retry"){retry+=1}}else{ProgressView()}
+  }.task(id:"\(session.sessionGeneration):\(days):\(retry)"){
+   let epoch=session.sessionGeneration,api=session.api,period=days
+   data=nil;failed=false
+   while !Task.isCancelled && epoch==session.sessionGeneration{
+    do{
+     let r=try await api.anuxeveAnalytics(days:period)
+     guard !Task.isCancelled,epoch==session.sessionGeneration,period==days,session.viewer?.id==api.userId else{return}
+     data=r
+    }catch{guard !Task.isCancelled,epoch==session.sessionGeneration,period==days else{return};data=nil;failed=true;return}
+    do{try await Task.sleep(nanoseconds:30_000_000_000)}catch{return}
+   }
   }
  }
 }

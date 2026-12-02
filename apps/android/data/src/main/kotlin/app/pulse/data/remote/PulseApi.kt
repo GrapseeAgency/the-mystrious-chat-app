@@ -1663,6 +1663,7 @@ class PulseApi(
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,owner).also{r->
             val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride&&(settings.scene==null||next.scene==settings.scene))
         }}
+    suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
     suspend fun anuxeveUploadQuota(owner:String):PulseResult<app.pulse.protocol.AnuxeveUploadQuota> = get("/api/anuxeve/membership/upload-quota"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveUploadQuota.serializer(),it).confirmed(owner)}
     suspend fun anuxeveSecurity(owner:String,revoke:Boolean):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{
         val decode:(String)->app.pulse.protocol.AnuxeveSecurityReceipt={PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSecurityReceipt.serializer(),it).confirmed(owner,revoke)}

@@ -1068,6 +1068,11 @@ public struct PulseAPIClient: Sendable {
         guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
         return result
     }
+    public func anuxeveAnalytics(days:Int) async throws -> AnuxeveAnalyticsReceipt{
+        let r:AnuxeveAnalyticsReceipt=try await get("/api/anuxeve/membership/analytics?days=\(days)")
+        guard r.ownerId==userId,r.days==days,[7,30].contains(days),["elite","legacy"].contains(r.tier),r.metrics.valid,PulseFormat.date(r.asOf) != nil else{throw Failure(kind:.validation,message:"Analytics not confirmed.")}
+        return r
+    }
     public func anuxeveUploadQuota() async throws -> AnuxeveUploadQuota{
         let q:AnuxeveUploadQuota=try await get("/api/anuxeve/membership/upload-quota")
         guard q.ownerId==userId,q.usedBytes>=0,["basic","pro","elite","legacy"].contains(q.tier),PulseFormat.date(q.resetsAt) != nil,(q.tier=="basic" ? q.limitBytes==100000000 && q.remainingBytes==max(0,100000000-q.usedBytes) : q.limitBytes==nil && q.remainingBytes==nil) else{throw Failure(kind:.validation,message:"Upload allowance not confirmed.")}
@@ -3618,3 +3623,15 @@ public struct AnuxeveCircles:Decodable,Sendable{
 public struct AnuxeveSecurityReceipt:Decodable,Sendable{let ownerId:String,currentSession:Bool,otherSessions:Int,revoked:Int}
 
 public struct AnuxeveUploadQuota:Decodable,Sendable{let ownerId:String,tier:String,utcDay:String,usedBytes:Int64,limitBytes:Int64?,remainingBytes:Int64?,resetsAt:String}
+
+public struct AnuxeveAnalyticsMetrics:Decodable,Sendable{
+ public let sent:Int64,received:Int64,confirmedReads:Int64,activeStories:Int64,visibleStoryReceipts:Int64,connections:Int64
+ var valid:Bool{[sent,received,confirmedReads,activeStories,visibleStoryReceipts,connections].allSatisfy{$0>=0}&&confirmedReads<=sent}
+}
+public struct AnuxeveAnalyticsReceipt:Decodable,Sendable{
+ public let ownerId:String
+ public let days:Int
+ public let tier:String
+ public let metrics:AnuxeveAnalyticsMetrics
+ public let asOf:String
+}

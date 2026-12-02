@@ -60,6 +60,7 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
     if(q.limitBytes!=null)LinearProgressIndicator(progress={(q.usedBytes/100000000f).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth())
     Text("Resets at midnight UTC. Per-file size limits still apply.",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
    }?:TextButton(onClick={retry++}){Text("Upload allowance unavailable · Refresh")}
+   if(value.tier=="elite"||value.tier=="legacy")key(viewer,epoch){AnuxeveAnalyticsPanel(bound,viewer)}
    Text("Verification status",style=MaterialTheme.typography.titleSmall,color=MirrorArt.Text)
    listOf("Premium subscription or Legacy invitation" to value.verification.premium,"Community recognition" to value.verification.community,"Identity confirmation" to value.verification.standard).forEach{(label,active)->
     Text(label+" · "+if(active)"Confirmed" else "Not verified",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
@@ -93,4 +94,35 @@ private fun MembershipGlyph(kind:String){
    path.close();drawPath(path,tint)
   }
  }
+}
+
+@Composable
+private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String){
+ var days by remember{mutableStateOf(7)}
+ var retry by remember{mutableStateOf(0)}
+ var data by remember{mutableStateOf<app.pulse.protocol.AnuxeveAnalyticsReceipt?>(null)}
+ var failed by remember{mutableStateOf(false)}
+ LaunchedEffect(repository,owner,days,retry){
+  data=null;failed=false
+  while(repository.viewerId==owner){
+   val result=repository.anuxeveAnalytics(days)
+   currentCoroutineContext().ensureActive()
+   if(repository.viewerId!=owner)return@LaunchedEffect
+   data=result.getOrNull();failed=result.isFailure
+   if(failed)return@LaunchedEffect
+   delay(30000)
+  }
+ }
+ Text("Personal analytics",style=MaterialTheme.typography.titleSmall,color=MirrorArt.Text)
+ Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+  listOf(7,30).forEach{period->FilterChip(selected=days==period,onClick={data=null;days=period},label={Text("$period days")})}
+ }
+ val receipt=data
+ if(receipt!=null&&receipt.days==days&&receipt.ownerId==owner){
+  val m=receipt.metrics
+  listOf("Messages sent" to m.sent,"Messages received" to m.received,"Messages with confirmed reads" to m.confirmedReads,"Active stories" to m.activeStories,"Visible story receipts" to m.visibleStoryReceipts,"Current connections" to m.connections).forEach{(label,count)->
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label,color=MirrorArt.TextSoft,modifier=Modifier.weight(1f));Text(count.toString(),color=MirrorArt.Text)}
+  }
+  Text("Retained messages and current privacy permissions only. Stories and connections reflect current activity.",style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)
+ }else if(failed)TextButton(onClick={retry++}){Text("Analytics unavailable · Retry")}else CircularProgressIndicator(Modifier.size(20.dp))
 }
