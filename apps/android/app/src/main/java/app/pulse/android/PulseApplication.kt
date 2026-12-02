@@ -24,6 +24,9 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
     @Inject
     lateinit var repository: app.pulse.domain.repository.PulseRepository
 
+    @Inject
+    lateinit var appLock: app.pulse.android.security.PulseAppLock
+
     // R44 section-5 - the app-wide Coil loader attaches the session bearer to
     // every /api/uploads/ fetch so the server's membership/lifetime checks can
     // revoke previously reachable media URLs. Header-less Coil requests (no
@@ -166,7 +169,7 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
                     // account. Recheck the source after the owned cache read.
                     kotlinx.coroutines.withContext(Dispatchers.Main) {
                         if (target.viewerId == owner && target.attachmentSessionKey() == epoch &&
-                            repository.attachmentSessionKey() == epoch) {
+                            repository.attachmentSessionKey() == epoch && !appLock.locked.value) {
                             app.pulse.android.notify.IncomingAttention.onMessageReceived(
                                 this@PulseApplication, event.conversationId, event.message, owner, alerts,
                             )

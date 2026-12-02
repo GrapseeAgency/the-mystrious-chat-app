@@ -61,3 +61,24 @@ extension WireChatMessage {
     }
     var integrationLabel: String? { PulseMessageOrigin.label(payload: payload, automated: viaAutomation == true, deleted: deletedAt != nil) }
 }
+
+/// Bounded per-session history. Only admitted foreground alerts are recorded.
+struct PulseIncomingAlertHistory {
+    private struct Key: Hashable { let roomId: String; let messageId: String }
+    private let capacity: Int
+    private var recent: Set<Key> = []
+    private var order: [Key] = []
+
+    init(capacity: Int = 512) {
+        precondition(capacity > 0)
+        self.capacity = capacity
+    }
+
+    mutating func admit(roomId: String, messageId: String) -> Bool {
+        let key = Key(roomId: roomId, messageId: messageId)
+        guard recent.insert(key).inserted else { return false }
+        order.append(key)
+        if order.count > capacity { recent.remove(order.removeFirst()) }
+        return true
+    }
+}

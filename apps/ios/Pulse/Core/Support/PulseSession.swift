@@ -281,8 +281,7 @@ public final class PulseSession: ObservableObject {
     public private(set) var savedRevision: UInt64 = 0
     public func noteSavedMutation() { savedRevision &+= 1 }
     private var messageRevisions: [String: UInt64] = [:]
-    private var recentIncomingAlerts: Set<String> = []
-    private var recentIncomingAlertOrder: [String] = []
+    private var recentIncomingAlerts = PulseIncomingAlertHistory()
 
     public func acceptsSyncMessage(_ id: String, startedAt revision: UInt64) -> Bool {
         (messageRevisions[id] ?? 0) <= revision
@@ -1384,8 +1383,7 @@ public final class PulseSession: ObservableObject {
         viewer = nil
         store = nil
         messageRevisions.removeAll()
-        recentIncomingAlerts.removeAll()
-        recentIncomingAlertOrder.removeAll()
+        recentIncomingAlerts = PulseIncomingAlertHistory()
         reactionActions.removeAll()
         pollActions.removeAll()
         messageActions.removeAll()
@@ -2101,9 +2099,11 @@ public final class PulseSession: ObservableObject {
         case .typing(let conversationId, let userId, let userName, let isTyping):
             registerTyping(conversationId: conversationId, userId: userId, userName: userName, isTyping: isTyping)
         case .messageNew(let conversationId, let raw):
-            cacheMessage(from: raw, conversationId: conversationId)
+            let committed = cacheMessage(from: raw, conversationId: conversationId)
             noteInboxChanged()
-            noteIncomingAttention(conversationId: conversationId, raw: raw)
+            if let committed {
+                noteIncomingAttention(conversationId: conversationId, message: committed)
+            }
         case .messageDeleted(let room, let raw), .messageReact(let room, let raw):
             cacheMessage(from: raw, conversationId: room)
             noteInboxChanged()
@@ -2203,19 +2203,25 @@ public final class PulseSession: ObservableObject {
 
     /// Wave 0 offline hardening - every relayed message row lands in the
     /// cache so relaunch reads it back even when the surface is closed.
-    private func cacheMessage(from raw: [String: Any], conversationId: String) {
-        guard let store, let message = Self.decodeMessage(from: raw), message.conversationId == conversationId else { return }
+    @discardableResult
+    private func cacheMessage(from raw: [String: Any], conversationId: String) -> WireChatMessage? {
+        guard let store, let message = Self.decodeMessage(from: raw), message.conversationId == conversationId else { return nil }
         noteMessageRevision(message.id)
-        try? store.upsert(messages: [message])
+        do {
+            return try store.mergeMessages([message]).first
+        } catch {
+            // Do not preview uncommitted data. Open rooms can recover through REST.
+            realtimeRefreshTick += 1
+            return nil
+        }
     }
 
     /// Wave 8 - incoming attention (web pulse-realtime-provider parity):
     /// a message from SOMEONE ELSE, not a thread reply, in a room you are
     /// NOT reading → soft ping + buzz + preview toast, each behind its own
     /// toggle, all behind the LOCAL quiet-hours window.
-    private func noteIncomingAttention(conversationId: String, raw: [String: Any]) {
-        guard ready, isForeground, let store, let viewer,
-              let message = Self.decodeMessage(from: raw),
+    private func noteIncomingAttention(conversationId: String, message: WireChatMessage) {
+        guard ready, isForeground, !PulseAppLock.shared.needsLock, let store, let viewer,
               let preview = message.incomingPreview(viewerId: viewer.id, roomId: conversationId),
               activeRoomId != conversationId else { return }
         do {
@@ -2224,11 +2230,7 @@ public final class PulseSession: ObservableObject {
         guard !(prefs?.isQuietHoursNow ?? false) else { return } // quiet - stay silent
         // Replay must not repeat the sound, haptic or preview. Storage and
         // signal fanout remain independent of this bounded alert history.
-        guard recentIncomingAlerts.insert(message.id).inserted else { return }
-        recentIncomingAlertOrder.append(message.id)
-        if recentIncomingAlertOrder.count > 512 {
-            recentIncomingAlerts.remove(recentIncomingAlertOrder.removeFirst())
-        }
+        guard recentIncomingAlerts.admit(roomId: conversationId, messageId: message.id) else { return }
         // R14 5-b - the web gate chain (pulse-realtime-provider.tsx :602-605):
         // device soundOn AND quiet hours AND the per-account notifSound all
         // pass before the pop plays.

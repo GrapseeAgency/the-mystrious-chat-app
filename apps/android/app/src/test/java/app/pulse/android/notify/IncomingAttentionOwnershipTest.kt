@@ -4,6 +4,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class IncomingAttentionOwnershipTest {
+    @Test fun replayedAlertsAreBoundedAndScopedToAccountAndRoom() {
+        val history = IncomingAlertHistory(capacity = 3)
+        assertTrue(history.admit("a", "room", "message"))
+        assertFalse(history.admit("a", "room", "message"))
+        assertTrue(history.admit("b", "room", "message"))
+        assertTrue(history.admit("a", "other", "message"))
+        assertFalse(history.admit("a", "room", "message"))
+        assertTrue(history.admit("a", "room", "next"))
+        assertTrue(history.admit("a", "room", "message")) // oldest entry evicted
+        assertFalse(history.admit("a", "room", "message"))
+    }
+
     @Test fun closingObscuredRoomCannotClearThreadOrReplacementRoom() {
         val room = IncomingAttention.beginReading("room")
         val thread = IncomingAttention.beginReading("room")

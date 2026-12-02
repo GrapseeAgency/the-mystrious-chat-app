@@ -2,6 +2,31 @@ import XCTest
 @testable import Pulse
 
 final class IncomingMessagePreviewTests: XCTestCase {
+    func testAlertHistoryIsBoundedAndRoomScoped() {
+        var history = PulseIncomingAlertHistory(capacity: 2)
+        XCTAssertTrue(history.admit(roomId: "room", messageId: "m"))
+        XCTAssertFalse(history.admit(roomId: "room", messageId: "m"))
+        XCTAssertTrue(history.admit(roomId: "other", messageId: "m"))
+        XCTAssertTrue(history.admit(roomId: "room", messageId: "next"))
+        XCTAssertTrue(history.admit(roomId: "room", messageId: "m"))
+        XCTAssertFalse(history.admit(roomId: "room", messageId: "m"))
+        XCTAssertTrue(PulseIncomingAlertHistoryForNewSession())
+    }
+
+    private func PulseIncomingAlertHistoryForNewSession() -> Bool {
+        var history = PulseIncomingAlertHistory()
+        return history.admit(roomId: "room", messageId: "m")
+    }
+
+    func testCommittedTombstoneCannotProducePreviewFromLateNewEnvelope() throws {
+        let store = try PulseStore()
+        let live = try row()
+        try store.upsert(messages: [live, live.deletedCopy()])
+        let committed = try XCTUnwrap(store.mergeMessages([live]).first)
+        XCTAssertNotNil(committed.deletedAt)
+        XCTAssertNil(committed.incomingPreview(viewerId: "me", roomId: "room"))
+    }
+
     private func row(_ extra: [String: Any] = [:]) throws -> WireChatMessage {
         var json: [String: Any] = ["id":"message", "conversationId":"room", "senderId":"peer", "content":"secret",
             "kind":"text", "createdAt":"2026-10-23T00:00:00Z", "sender":["id":"peer", "name":"Real Name"]]
