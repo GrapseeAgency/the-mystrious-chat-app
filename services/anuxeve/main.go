@@ -28,6 +28,7 @@ type server struct {
  mailURL, mailKey string
  mail *http.Client
  kdf chan struct{}
+ uploads chan struct{}
 }
 
 type apiError struct { Status int; Message string }
@@ -134,7 +135,7 @@ func main(){
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
  if len(secret)<32||len(key)<32||err!=nil||parsed.Scheme!="https"||parsed.Host==""||parsed.User!=nil||parsed.Fragment!=""{log.Fatal("OTP delivery configuration required")}
- s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
+ s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),uploads:make(chan struct{},4),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()

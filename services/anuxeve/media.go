@@ -56,6 +56,7 @@ func mediaKind(data []byte)string{
 func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  if err=s.throttle(ctx,"attachment",owner,20,time.Minute);err!=nil{return err}
+ select{case s.uploads<-struct{}{}:defer func(){<-s.uploads}();case <-ctx.Done():return ctx.Err();default:return fail(429,"Upload capacity busy. Retry shortly.")}
  r.Body=http.MaxBytesReader(w,r.Body,perFileLimit+65536)
  reader,err:=r.MultipartReader();if err!=nil{return fail(400,"Multipart file required.")}
  clientID:=r.Header.Get("X-Client-Id");if !clientIDRE.MatchString(clientID){return fail(400,"Upload identity required.")}
