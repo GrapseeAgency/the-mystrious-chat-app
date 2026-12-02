@@ -18,7 +18,7 @@ function confirmed(r:Receipt,viewer:string,subject:string){
   (viewer===subject?(!w||w.music!==r.music||!['private','connections'].includes(w.musicVisibility)||!Number.isSafeInteger(w.revision)||w.revision<0||typeof w.canCustomizeTree!=='boolean'||!trees.includes(w.signupTree)||(w.treeOverride!==null&&!trees.includes(w.treeOverride))):w!==null||(r.music==='none'&&(!r.scene||r.scene==='classic'))))throw Error('Profile world not confirmed.')
  return r
 }
-function synth(context:AudioContext,track:string){
+export function synth(context:AudioContext,track:string){
  const frequencies=track==='dawn'?[130.8128,164.8138,195.9977,261.6256]:track==='tide'?[110,146.8324,164.8138,220]:[146.8324,185,220,293.6648]
  const rate=24000,b=context.createBuffer(1,rate*15,rate),samples=b.getChannelData(0)
  for(let i=0;i<samples.length;i++){

@@ -3,6 +3,7 @@
 // preview) and Photo (upload via /api/uploads + optional caption).
 // Posts to POST /api/stories and invalidates ['stories', me.id].
 'use client'
+import { StoryMusicButton } from './story-music-button'
 
 import { useEffect, useRef, useState } from 'react'
 import { readStoredToken } from '@/lib/session-token-client'
@@ -67,6 +68,8 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
   const queryClient = useQueryClient()
   const [mode, setMode] = useState<'text' | 'photo'>('text')
   const [caption, setCaption] = useState('')
+  const [music,setMusic]=useState('none')
+  const publication=useRef<{key:string;id:string}|null>(null)
   const [background, setBackground] = useState<string>('emerald')
   const [photo, setPhoto] = useState<{ imagePath: string; preview: string } | null>(null)
   const [uploading, setUploading] = useState(false)
@@ -137,16 +140,21 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
     if(!canPost||!token||!current(token))return
     setPosting(true)
     try {
-      await apiJson<{ story: unknown }>('/api/stories', {
+      const key=JSON.stringify([me.id,caption.trim(),mode,mode==='text'?background:photo?.imagePath,music])
+      const attempt=publication.current?.key===key?publication.current:{key,id:crypto.randomUUID()}
+      publication.current=attempt
+      const receipt=await apiJson<{ story:{id:string;music?:string} }>('/api/stories', {
         method: 'POST',headers:{Authorization:'Bearer '+token},
         body: JSON.stringify({
           requesterId: me.id,
           caption: caption.trim(),
+          music,clientId:attempt.id,
           ...(mode === 'text' ? { background } : {}),
           ...(mode === 'photo' && photo ? { imagePath: photo.imagePath } : {}),
         }),
       })
       if(!current(token))return
+      if(!receipt.story?.id||(receipt.story.music??'none')!==music)throw Error('Publication not confirmed.')
       toast.success('Status posted')
       // ring row picks up the new story instantly
       void queryClient.invalidateQueries({ queryKey: storiesQueryKey(me.id) })
@@ -300,6 +308,7 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
           <div className="flex items-center gap-3"><button type="button" className="min-h-11 flex-1 rounded-lg border border-white/20" onClick={()=>setPlacementDraft(DEFAULT_STICKER_PLACEMENT)}>Reset</button><button type="button" className="min-h-11 flex-1 rounded-lg bg-white/15 disabled:opacity-50" disabled={samePlacement(placement,placementDraft)} onClick={()=>void applyFilter(filter,sticker,placementDraft)}>Apply</button></div>
           {!samePlacement(placement,placementDraft)&&<p>Apply to update the published photo.</p>}
         </fieldset>}
+        <div className="flex items-center gap-2 px-4 pb-3"><label className="text-xs text-white/70" htmlFor="story-music">Soundtrack</label><select id="story-music" disabled={posting} value={music} onChange={e=>setMusic(e.target.value)} className="min-w-0 flex-1 rounded-xl bg-black/40 px-3 py-2 text-sm text-white"><option value="none">None</option><option value="dawn">Dawn</option><option value="tide">Tide</option><option value="starlight">Starlight</option></select><StoryMusicButton key={music} track={music}/></div>
         {mode === 'text' ? (
           <>
             {/* gradient swatches */}

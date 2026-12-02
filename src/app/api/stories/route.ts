@@ -42,6 +42,7 @@ interface StoryRow {
   background: string
   createdAt: number | bigint
   expiresAt: number | bigint
+  music?: string | null
 }
 
 interface StoryItem {
@@ -54,8 +55,14 @@ interface StoryItem {
   expiresAt: string
   viewCount: number
   viewedByMe: boolean
+  music: string
 }
 
+const STORY_MUSIC = ['none','dawn','tide','starlight'] as const
+async function musicReady(tx: Prisma.TransactionClient){
+  const rows=await tx.$queryRaw<Array<{name:string}>>`SELECT name FROM sqlite_master WHERE type='table' AND name='AnuxeveStoryMusic'`
+  return rows.length===1
+}
 function iso(value: number | bigint): string {
   return new Date(Number(value)).toISOString()
 }
@@ -100,6 +107,7 @@ function mapStory(story: StoryRow, views: { count: number; mine: boolean }): Sto
     expiresAt: iso(story.expiresAt),
     viewCount: views.count,
     viewedByMe: views.mine,
+    music: story.music ?? 'none',
   }
 }
 
@@ -174,18 +182,21 @@ export async function GET(req: Request) {
   const payload = await db.$transaction(async tx => {
     const nowMs = Date.now()
     const circles=await storyCirclesReady(tx)
+    const ready=await musicReady(tx)
+    const musicProjection=ready?Prisma.sql`m.track AS music`:Prisma.sql`'none' AS music`
+    const musicJoin=ready?Prisma.sql`LEFT JOIN AnuxeveStoryMusic m ON m.storyId=s.id`:Prisma.empty
     const rows = await tx.$queryRaw<Array<StoryRow & { name: string; username: string | null; color: string }>>(
       cursor
         ? Prisma.sql`SELECT s.id, s.userId, s.imagePath, s.caption, s.background, s.createdAt, s.expiresAt,
-                        u.name, u.username, u.color
-                 FROM StatusStory s JOIN User u ON u.id = s.userId
+                        u.name, u.username, u.color, ${musicProjection}
+                 FROM StatusStory s JOIN User u ON u.id = s.userId ${musicJoin}
                  WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`,circles)}
                    AND (s.createdAt < ${cursor.atMs} OR (s.createdAt = ${cursor.atMs} AND s.id < ${cursor.id}))
                  ORDER BY s.createdAt DESC, s.id DESC
                  ${limit ? Prisma.sql`LIMIT ${limit + 1}` : Prisma.empty}`
         : Prisma.sql`SELECT s.id, s.userId, s.imagePath, s.caption, s.background, s.createdAt, s.expiresAt,
-                        u.name, u.username, u.color
-                 FROM StatusStory s JOIN User u ON u.id = s.userId
+                        u.name, u.username, u.color, ${musicProjection}
+                 FROM StatusStory s JOIN User u ON u.id = s.userId ${musicJoin}
                  WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`,circles)}
                  ORDER BY s.createdAt DESC, s.id DESC
                  ${limit ? Prisma.sql`LIMIT ${limit + 1}` : Prisma.empty}`,
@@ -275,6 +286,10 @@ export async function POST(req: Request) {
     clientId = body.clientId
   }
 
+  const music=body.music===undefined?'none':body.music
+  if(typeof music!=='string'||!STORY_MUSIC.some(t=>t===music))return storyJson({error:'Unknown soundtrack.'},{status:400})
+  if(music!=='none'&&!clientId)return storyJson({error:'Music publication requires a client identity.'},{status:400})
+  if(music!=='none'&&!await musicReady(db))return storyJson({error:'Story soundtrack migration is not installed.'},{status:503})
   const nowMs = Date.now()
   const id = randomUUID()
   // The (userId, clientId) unique index arbitrates racing replays: the loser
@@ -287,10 +302,13 @@ export async function POST(req: Request) {
     return message.includes('UNIQUE constraint failed: StatusStory.userId, StatusStory.clientId')
   }
   try {
-    await db.$executeRaw(
+    await db.$transaction(async tx=>{
+      await tx.$executeRaw(
       Prisma.sql`INSERT INTO StatusStory (id, userId, imagePath, caption, background, createdAt, expiresAt, clientId)
                  VALUES (${id}, ${requesterId}, ${hasImage ? rawImage : null}, ${caption}, ${background}, ${nowMs}, ${nowMs + STORY_TTL_MS}, ${clientId})`,
-    )
+      )
+      if(music!=='none')await tx.$executeRaw`INSERT INTO AnuxeveStoryMusic(storyId,track) VALUES (${id},${music})`
+    })
   } catch (error) {
     if (!isIdentityConflict(error) || !clientId) throw error
     const existing = await db.$queryRaw<Array<StoryRow>>(
@@ -299,7 +317,11 @@ export async function POST(req: Request) {
     )
     const prior = existing[0]
     if (!prior) return storyJson({ error: 'Publication identity is busy. Retry with a fresh identity.' }, { status: 409 })
-    const same = prior.caption === caption &&
+    if(await musicReady(db)){
+      const tracks=await db.$queryRaw<Array<{track:string}>>`SELECT track FROM AnuxeveStoryMusic WHERE storyId=${prior.id}`
+      prior.music=tracks[0]?.track??'none'
+    }
+    const same = (prior.music??'none')===music && prior.caption === caption &&
       (prior.imagePath ?? '') === (hasImage ? rawImage : '') &&
       prior.background === background
     if (!same) {
@@ -323,6 +345,7 @@ export async function POST(req: Request) {
         expiresAt: new Date(nowMs + STORY_TTL_MS).toISOString(),
         viewCount: 0,
         viewedByMe: false,
+        music,
       },
       replayed: false,
     },

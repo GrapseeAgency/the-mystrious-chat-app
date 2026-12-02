@@ -3,6 +3,7 @@
 // navigate, vertical drag-to-dismiss, auto-advance, view marking
 // for others' stories, owner delete + live viewers list.
 'use client'
+import { StoryMusicButton } from './story-music-button'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue } from 'framer-motion'
@@ -29,6 +30,7 @@ export interface StoryItem {
   expiresAt: string
   viewCount: number
   viewedByMe: boolean
+  music?: string
 }
 
 export interface StoryGroup {
@@ -359,6 +361,7 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
             </p>
             <p className="text-[11px] text-white/60">{story ? storyRelativeTime(story.createdAt) : ''}</p>
           </div>
+          {story&&!confirmDelete&&!viewersOpen&&!starlinkId&&<StoryMusicButton key={story.id+':'+story.music} track={story.music}/>}
           {story&&!confirmDelete&&<button type="button" aria-label="Starlink constellation" onClick={()=>setStarlinkId(story.id)} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-xl text-amber-200">✧</button>}
           {isMine && story ? (
             <>
