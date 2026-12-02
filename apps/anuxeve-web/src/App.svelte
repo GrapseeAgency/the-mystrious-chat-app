@@ -8,6 +8,7 @@
  import BlockedAccounts from './BlockedAccounts.svelte'
  import PersonalStatus from './PersonalStatus.svelte'
  import Analytics from './Analytics.svelte'
+ import Support from './Support.svelte'
  import RoomPins from './RoomPins.svelte'
  import MessageActions from './MessageActions.svelte'
  import GlobalChat from './GlobalChat.svelte'
@@ -220,6 +221,7 @@
     <BlockedAccounts {call} owner={session.user.id}/>
     <PersonalStatus {call} owner={session.user.id}/>
     <Analytics {call} owner={session.user.id}/>
+    <Support {call} owner={session.user.id}/>
     <Circles {call} owner={session.user.id}/>
     <section class="panel"><h2>Account security</h2><p>{security?security.otherSessions+' other active credentials':'Session count unavailable'}</p><div class="actions"><button disabled={busy} on:click={()=>action(async()=>{security=owner(await call('/api/anuxeve/auth/security'))})}>Refresh</button>{#if security?.otherSessions>0}<button class="danger" disabled={busy} on:click={()=>armed?action(revoke):armed=true}>{armed?'Confirm revocation':'Revoke other sessions'}</button>{/if}{#if armed}<button on:click={()=>armed=false}>Cancel</button>{/if}</div><button disabled={busy} on:click={()=>action(signOut)}>Sign out</button><button on:click={localSignOut}>Forget local credential</button></section>
    {/if}

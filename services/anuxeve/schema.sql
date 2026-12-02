@@ -446,4 +446,26 @@ CREATE TABLE IF NOT EXISTS room_pins(
  pinned_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(account_id,room_id)
 );
 CREATE INDEX IF NOT EXISTS pinned_messages_idx ON messages(room_id,pinned_at) WHERE pinned_at IS NOT NULL;
+CREATE TABLE IF NOT EXISTS support_staff(
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ enabled boolean NOT NULL DEFAULT true
+);
+CREATE TABLE IF NOT EXISTS support_tickets(
+ id text PRIMARY KEY, owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL, subject text NOT NULL CHECK(char_length(subject) BETWEEN 1 AND 120),
+ category text NOT NULL CHECK(category IN ('help','issue','account','billing')),
+ priority int NOT NULL CHECK(priority BETWEEN 0 AND 2),
+ state text NOT NULL DEFAULT 'open' CHECK(state IN ('open','closed')),
+ created_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now(),
+ UNIQUE(owner_id,client_id)
+);
+CREATE TABLE IF NOT EXISTS support_messages(
+ id text PRIMARY KEY,ticket_id text NOT NULL REFERENCES support_tickets(id) ON DELETE CASCADE,
+ author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ author_role text NOT NULL CHECK(author_role IN ('user','staff')),
+ client_id text NOT NULL,body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 2000),
+ created_at timestamptz NOT NULL DEFAULT now(),UNIQUE(ticket_id,author_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS support_owner_idx ON support_tickets(owner_id,updated_at DESC);
+CREATE INDEX IF NOT EXISTS support_queue_idx ON support_tickets(state,priority DESC,updated_at);
 COMMIT;
