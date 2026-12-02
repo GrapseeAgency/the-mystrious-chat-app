@@ -40,8 +40,9 @@ func groupSpark(ctx context.Context,tx *sql.Tx,owner,peer string)error{
 func groupPairCheck(ctx context.Context,tx *sql.Tx,ids []string)error{
  // Check the entire proposed roster in one bounded query. No blocked pair
  // is silently put into a new group together.
- for i,a:=range ids{for _,b:=range ids[i+1:]{denied,e:=blocked(ctx,tx,a,b);if e!=nil{return e};if denied{return fail(409,"Group members have incompatible privacy settings.")}}}
- return nil
+ var denied bool
+ if err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM blocks WHERE blocker=ANY($1::text[]) AND blocked=ANY($1::text[]))",ids).Scan(&denied);err!=nil{return err}
+ if denied{return fail(409,"Group members have incompatible privacy settings.")};return nil
 }
 type nativeRoomCreate struct{CreatorID string `json:"creatorId"`;MemberIDs []string `json:"memberIds"`;IsGroup bool `json:"isGroup"`;Name *string `json:"name,omitempty"`;ClientID string `json:"clientId,omitempty"`}
 func(s *server) nativeCreateGroup(w http.ResponseWriter,r *http.Request,owner string,b nativeRoomCreate)error{

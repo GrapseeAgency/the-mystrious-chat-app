@@ -540,4 +540,19 @@ BEGIN
 END $member$;
 DROP TRIGGER IF EXISTS native_group_member_events ON native_group_members;
 CREATE TRIGGER native_group_member_events AFTER INSERT OR UPDATE ON native_group_members FOR EACH ROW EXECUTE FUNCTION native_group_member_event();
+ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS native_caller_session text;
+ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS native_callee_session text;
+CREATE TABLE IF NOT EXISTS native_call_signals(
+ seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ call_id text NOT NULL REFERENCES direct_calls(id) ON DELETE CASCADE,
+ sender_id text NOT NULL REFERENCES accounts(id),
+ recipient_id text NOT NULL REFERENCES accounts(id),
+ event text NOT NULL CHECK(event IN ('call:offer','call:answer','call:ice','call:reject','call:cancel','call:hangup')),
+ digest text NOT NULL,
+ payload jsonb NOT NULL,
+ expires_at timestamptz NOT NULL DEFAULT now()+interval '10 minutes',
+ UNIQUE(call_id,sender_id,digest)
+);
+CREATE INDEX IF NOT EXISTS native_call_signal_feed ON native_call_signals(recipient_id,seq);
+CREATE INDEX IF NOT EXISTS native_call_signal_expiry ON native_call_signals(expires_at);
 COMMIT;

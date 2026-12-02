@@ -69,6 +69,8 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/events",s.events)
  route(m,"GET /api/v2/native-live",s.nativeLive)
  route(m,"GET /api/v2/calls/config",s.callConfig)
+ route(m,"POST /api/v2/native-calls/signals",s.nativeCallSend)
+ route(m,"GET /api/v2/native-calls/feed",s.nativeCallFeed)
  route(m,"GET /api/v2/calls",s.callList)
  route(m,"POST /api/v2/rooms/{room}/calls",s.startCall)
  route(m,"GET /api/v2/calls/{call}",s.getCall)
@@ -209,7 +211,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
@@ -238,6 +240,7 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"UPDATE native_story_uploads SET payload=NULL WHERE story_id IS NULL AND expires_at<=now() AND payload IS NOT NULL")
    _,_ = s.db.ExecContext(c,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM story_views v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
+   _,_ = s.db.ExecContext(c,"DELETE FROM native_call_signals WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM account_events WHERE created_at<now()-interval '1 day'")
    _,_ = s.db.ExecContext(c,"DELETE FROM room_typing WHERE expires_at<now()-interval '1 minute'")
    cancel()

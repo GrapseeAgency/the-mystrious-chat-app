@@ -97,7 +97,7 @@ func (s *server) startCall(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) callList(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err}
- rows,err:=s.db.QueryContext(r.Context(),"SELECT c.id,c.room_id,c.caller_id,c.callee_id,c.mode,c.state,c.revision,c.expires_at,a.name FROM direct_calls c JOIN accounts a ON a.id=CASE WHEN c.caller_id=$1 THEN c.callee_id ELSE c.caller_id END JOIN rooms r ON r.id=c.room_id WHERE (c.caller_id=$1 OR c.callee_id=$1) AND c.state IN ('ringing','active') AND c.expires_at>now() AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.caller_id AND b.blocked=c.callee_id) OR (b.blocker=c.callee_id AND b.blocked=c.caller_id)) ORDER BY c.created_at DESC LIMIT 10",owner)
+ rows,err:=s.db.QueryContext(r.Context(),"SELECT c.id,c.room_id,c.caller_id,c.callee_id,c.mode,c.state,c.revision,c.expires_at,a.name FROM direct_calls c JOIN accounts a ON a.id=CASE WHEN c.caller_id=$1 THEN c.callee_id ELSE c.caller_id END JOIN rooms r ON r.id=c.room_id WHERE (c.caller_id=$1 OR c.callee_id=$1) AND c.native_caller_session IS NULL AND c.state IN ('ringing','active') AND c.expires_at>now() AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.caller_id AND b.blocked=c.callee_id) OR (b.blocker=c.callee_id AND b.blocked=c.caller_id)) ORDER BY c.created_at DESC LIMIT 10",owner)
  if err!=nil{return err};defer rows.Close();items:=[]map[string]any{}
  for rows.Next(){var c directCall;var name string;if err=rows.Scan(&c.ID,&c.RoomID,&c.CallerID,&c.CalleeID,&c.Mode,&c.State,&c.Revision,&c.ExpiresAt,&name);err!=nil{return err};items=append(items,map[string]any{"id":c.ID,"roomId":c.RoomID,"callerId":c.CallerID,"calleeId":c.CalleeID,"mode":c.Mode,"state":c.State,"revision":c.Revision,"expiresAt":c.ExpiresAt,"peerName":name})}
  if err=rows.Err();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"calls":items});return nil
@@ -110,7 +110,7 @@ func (s *server) callAction(w http.ResponseWriter,r *http.Request,change bool)er
  if change{if err=decode(w,r,&b);err!=nil{return err};if !oneOf(b.Action,"accept","decline","end")||b.Revision<0{return fail(400,"Invalid call action.")}}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var room string
- err=tx.QueryRowContext(ctx,"SELECT room_id FROM direct_calls WHERE id=$1 AND (caller_id=$2 OR callee_id=$2)",id,owner).Scan(&room)
+ err=tx.QueryRowContext(ctx,"SELECT room_id FROM direct_calls WHERE id=$1 AND native_caller_session IS NULL AND (caller_id=$2 OR callee_id=$2)",id,owner).Scan(&room)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Call unavailable.")};if err!=nil{return err}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  c,err:=scanCall(tx.QueryRowContext(ctx,"SELECT "+callProjection+" FROM direct_calls WHERE id=$1 FOR UPDATE",id));if err!=nil{return err}
