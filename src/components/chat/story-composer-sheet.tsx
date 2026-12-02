@@ -18,8 +18,10 @@ import { storiesQueryKey } from '@/components/chat/stories-sheet'
 
 const PHOTO_FILTERS=['original','warm','cool','mono'] as const
 type PhotoFilter=typeof PHOTO_FILTERS[number]
-async function renderStoryFilter(source:string,filter:PhotoFilter){
-  if(filter==='original')return source
+const PHOTO_STICKERS=['none','star','heart','moon'] as const
+type PhotoSticker=typeof PHOTO_STICKERS[number]
+async function renderStoryFilter(source:string,filter:PhotoFilter,sticker:PhotoSticker){
+  if(filter==='original'&&sticker==='none')return source
   const image=await new Promise<HTMLImageElement>((resolve,reject)=>{
     const el=new Image();el.onload=()=>resolve(el);el.onerror=()=>reject(Error('Could not read photo'));el.src=source
   })
@@ -35,9 +37,20 @@ async function renderStoryFilter(source:string,filter:PhotoFilter){
     const r=p[i],g=p[i+1],b=p[i+2]
     if(filter==='warm'){p[i]=r*1.06+5;p[i+1]=g*1.01+1;p[i+2]=b*.91}
     else if(filter==='cool'){p[i]=r*.92;p[i+1]=g*1.01+1;p[i+2]=b*1.08+5}
-    else{const gray=r*.213+g*.715+b*.072;p[i]=gray;p[i+1]=gray;p[i+2]=gray}
+    else if(filter==='mono'){const gray=r*.213+g*.715+b*.072;p[i]=gray;p[i+1]=gray;p[i+2]=gray}
   }
   ctx.putImageData(pixels,0,0)
+  if(sticker!=='none'){
+    const r=Math.min(canvas.width,canvas.height)*.09
+    ctx.save();ctx.translate(canvas.width-r*1.35,canvas.height-r*1.35);ctx.scale(r,r)
+    ctx.fillStyle='#172638dd';ctx.beginPath();ctx.arc(0,0,1,0,2*Math.PI);ctx.fill()
+    ctx.fillStyle=sticker==='heart'?'#f0a0ae':sticker==='moon'?'#f0e8cb':'#ffd37e'
+    ctx.beginPath()
+    if(sticker==='star'){for(let i=0;i<10;i++){const a=2*Math.PI*i/10-Math.PI/2,rr=i%2===0?.73:.32;const x=Math.cos(a)*rr,y=Math.sin(a)*rr;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}}
+    else if(sticker==='heart'){ctx.moveTo(0,.65);ctx.bezierCurveTo(-.9,-.05,-.87,-.75,-.34,-.58);ctx.bezierCurveTo(-.18,-.56,-.08,-.4,0,-.28);ctx.bezierCurveTo(.08,-.4,.18,-.56,.34,-.58);ctx.bezierCurveTo(.87,-.75,.9,-.05,0,.65)}
+    else{ctx.moveTo(.25,-.74);ctx.bezierCurveTo(-.77,-.83,-.95,.48,-.12,.72);ctx.bezierCurveTo(.28,.83,.59,.57,.7,.26);ctx.bezierCurveTo(-.04,.53,-.4,-.24,.25,-.74)}
+    ctx.closePath();ctx.fill();ctx.restore()
+  }
   return canvas.toDataURL('image/jpeg',.82)
 }
 export const STORY_COMPOSER_CAPTION_MAX = 280
@@ -58,6 +71,7 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
   const fileRef = useRef<HTMLInputElement | null>(null)
   const original=useRef<string|null>(null)
   const [filter,setFilter]=useState<PhotoFilter>('original')
+  const [sticker,setSticker]=useState<PhotoSticker>('none')
   const pending=useRef<AbortController|null>(null)
   const mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;pending.current?.abort()}},[])
@@ -87,7 +101,7 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
       const dataUrl=await compressImageToDataUrl(file)
       const path=await uploadPhoto(dataUrl,token,controller.signal)
       original.current=dataUrl
-      setFilter('original')
+      setFilter('original');setSticker('none')
       setPhoto({imagePath:path,preview:dataUrl})
     }catch{
       if(!controller.signal.aborted&&current(token))toast.error('Could not attach that photo')
@@ -96,16 +110,16 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
       if(fileRef.current)fileRef.current.value=''
     }
   }
-  const applyFilter=async(next:PhotoFilter)=>{
+  const applyFilter=async(next:PhotoFilter,chosen:PhotoSticker=sticker)=>{
     const source=original.current,token=readStoredToken(me.id)
-    if(!source||!token||!current(token)||posting||uploading||next===filter)return
+    if(!source||!token||!current(token)||posting||uploading||(next===filter&&chosen===sticker))return
     pending.current?.abort()
     const controller=new AbortController();pending.current=controller
     setUploading(true)
     try{
-      const rendered=await renderStoryFilter(source,next)
+      const rendered=await renderStoryFilter(source,next,chosen)
       const path=await uploadPhoto(rendered,token,controller.signal)
-      setPhoto({imagePath:path,preview:rendered});setFilter(next)
+      setPhoto({imagePath:path,preview:rendered});setFilter(next);setSticker(chosen)
     }catch{
       if(!controller.signal.aborted&&current(token))toast.error('Could not apply that filter. Your previous photo is kept.')
     }finally{
@@ -271,6 +285,9 @@ export function StoryComposerSheet({ me, onClose }: StoryComposerSheetProps) {
 
         {mode==='photo'&&photo&&<div className="flex gap-2 overflow-x-auto px-3 pb-3" role="group" aria-label="Photo filter">
           {PHOTO_FILTERS.map(f=><button key={f} type="button" disabled={posting||uploading} aria-pressed={filter===f} onClick={()=>void applyFilter(f)} className={cn('min-h-11 shrink-0 rounded-xl px-3 text-xs font-semibold capitalize disabled:opacity-50',filter===f?'bg-white text-zinc-900':'bg-white/10 text-white')}>{f}</button>)}
+        </div>}
+        {mode==='photo'&&photo&&<div className="flex gap-2 overflow-x-auto px-3 pb-3" role="group" aria-label="Photo sticker">
+          {PHOTO_STICKERS.map(s=><button key={s} type="button" disabled={posting||uploading} aria-pressed={sticker===s} onClick={()=>void applyFilter(filter,s)} className={cn('min-h-11 shrink-0 rounded-xl px-3 text-xs font-semibold capitalize disabled:opacity-50',sticker===s?'bg-white text-zinc-900':'bg-white/10 text-white')}>{s}</button>)}
         </div>}
         {mode === 'text' ? (
           <>

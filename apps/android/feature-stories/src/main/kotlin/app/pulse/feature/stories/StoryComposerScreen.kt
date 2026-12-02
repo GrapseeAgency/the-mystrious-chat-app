@@ -76,8 +76,10 @@ private enum class PhotoFilter(val label:String) {
     ORIGINAL("Original"), WARM("Warm"), COOL("Cool"), MONO("Mono")
 }
 
-private suspend fun renderStoryFilter(source:String, filter:PhotoFilter):String = withContext(Dispatchers.Default) {
-    if(filter==PhotoFilter.ORIGINAL)return@withContext source
+private enum class PhotoSticker(val label:String){NONE("None"),STAR("Star"),HEART("Heart"),MOON("Moon")}
+
+private suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker:PhotoSticker):String = withContext(Dispatchers.Default) {
+    if(filter==PhotoFilter.ORIGINAL&&sticker==PhotoSticker.NONE)return@withContext source
     val bytes=android.util.Base64.decode(source.substringAfter(','),android.util.Base64.DEFAULT)
     val original=BitmapFactory.decodeByteArray(bytes,0,bytes.size) ?: error("Could not decode photo")
     try {
@@ -91,6 +93,26 @@ private suspend fun renderStoryFilter(source:String, filter:PhotoFilter):String 
                 else->ColorMatrix()
             }
             BitmapCanvas(result).drawBitmap(original,0f,0f,Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply{colorFilter=ColorMatrixColorFilter(matrix)})
+            if(sticker!=PhotoSticker.NONE){
+                val canvas=BitmapCanvas(result)
+                val radius=minOf(result.width,result.height)*.09f
+                canvas.save()
+                canvas.translate(result.width-radius*1.35f,result.height-radius*1.35f)
+                canvas.scale(radius,radius)
+                val paint=Paint(Paint.ANTI_ALIAS_FLAG)
+                paint.color=0xDD172638.toInt();canvas.drawCircle(0f,0f,1f,paint)
+                paint.color=when(sticker){PhotoSticker.HEART->0xFFF0A0AE.toInt();PhotoSticker.MOON->0xFFF0E8CB.toInt();else->0xFFFFD37E.toInt()}
+                val shape=android.graphics.Path()
+                when(sticker){
+                    PhotoSticker.STAR->{
+                        for(i in 0 until 10){val a=2*Math.PI*i/10-Math.PI/2;val r=if(i%2==0).73f else .32f;val x=(kotlin.math.cos(a)*r).toFloat();val y=(kotlin.math.sin(a)*r).toFloat();if(i==0)shape.moveTo(x,y)else shape.lineTo(x,y)}
+                    }
+                    PhotoSticker.HEART->{shape.moveTo(0f,.65f);shape.cubicTo(-.9f,-.05f,-.87f,-.75f,-.34f,-.58f);shape.cubicTo(-.18f,-.56f,-.08f,-.4f,0f,-.28f);shape.cubicTo(.08f,-.4f,.18f,-.56f,.34f,-.58f);shape.cubicTo(.87f,-.75f,.9f,-.05f,0f,.65f)}
+                    PhotoSticker.MOON->{shape.moveTo(.25f,-.74f);shape.cubicTo(-.77f,-.83f,-.95f,.48f,-.12f,.72f);shape.cubicTo(.28f,.83f,.59f,.57f,.7f,.26f);shape.cubicTo(-.04f,.53f,-.4f,-.24f,.25f,-.74f)}
+                    else->Unit
+                }
+                shape.close();canvas.drawPath(shape,paint);canvas.restore()
+            }
             currentCoroutineContext().ensureActive()
             val output=ByteArrayOutputStream()
             check(result.compress(Bitmap.CompressFormat.JPEG,82,output)){"Could not encode filtered photo"}
@@ -139,6 +161,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     var localPreview by remember { mutableStateOf<ByteArray?>(null) }
     var originalPhoto by remember { mutableStateOf<String?>(null) }
     var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
+    var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
     var photoJob by remember { mutableStateOf<Job?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -158,6 +181,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     localPreview = android.util.Base64.decode(dataUrl.substringAfter(','), android.util.Base64.DEFAULT)
                     originalPhoto = dataUrl
                     photoFilter = PhotoFilter.ORIGINAL
+                    photoSticker = PhotoSticker.NONE
                     cs = cs.withImage(path).withUploading(false)
                 } catch (cancelled: CancellationException) { throw cancelled
                 } catch (failure: Exception) {
@@ -168,20 +192,21 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         }
     }
 
-    fun applyFilter(next:PhotoFilter){
+    fun applyFilter(next:PhotoFilter,sticker:PhotoSticker=photoSticker){
         val original=originalPhoto ?: return
-        if(session==null||cs.posting||cs.uploading||next==photoFilter)return
+        if(session==null||cs.posting||cs.uploading||(next==photoFilter&&sticker==photoSticker))return
         photoJob?.cancel()
         cs=cs.withUploading(true)
         photoJob=scope.launch {
             try{
-                val rendered=renderStoryFilter(original,next)
+                val rendered=renderStoryFilter(original,next,sticker)
                 currentCoroutineContext().ensureActive()
                 val path=storiesVm.uploadStoryImage(rendered,session).getOrThrow()
                 currentCoroutineContext().ensureActive()
                 if(!storiesVm.acceptsComposer(session))return@launch
                 localPreview=android.util.Base64.decode(rendered.substringAfter(','),android.util.Base64.DEFAULT)
                 photoFilter=next
+                photoSticker=sticker
                 cs=cs.withImage(path).withUploading(false)
             }catch(cancelled:CancellationException){throw cancelled}
             catch(failure:Exception){
@@ -356,6 +381,13 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     PhotoFilter.entries.forEach{filter->
                         FilterChip(selected=photoFilter==filter,onClick={applyFilter(filter)},enabled=!cs.uploading&&!cs.posting,label={Text(filter.label)})
                     }
+                }
+            }
+
+            if(cs.mode==ComposerState.Mode.PHOTO&&cs.imagePath!=null&&originalPhoto!=null){
+                Text("Sticker",color=Color.White,fontSize=12.sp)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    PhotoSticker.entries.forEach{sticker->FilterChip(selected=photoSticker==sticker,onClick={applyFilter(photoFilter,sticker)},enabled=!cs.uploading&&!cs.posting,label={Text(sticker.label)})}
                 }
             }
 

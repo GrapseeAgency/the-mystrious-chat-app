@@ -20,6 +20,7 @@ struct StoryComposerView: View {
     @State private var localPreview: UIImage?
     @State private var originalPhoto: Data?
     @State private var photoFilter: StoryPhotoFilter = .original
+    @State private var photoSticker: StoryPhotoSticker = .none
     @State private var photoItem: PhotosPickerItem?
     @State private var pickerPresent = false
     @State private var pickerOwner: UUID?
@@ -37,7 +38,12 @@ struct StoryComposerView: View {
                 stage.disabled(cs.posting)
                 captionRow.disabled(cs.posting)
                 if cs.mode == .text { swatches.disabled(cs.posting) }
-                else if originalPhoto != nil { filterPicker.disabled(cs.posting || cs.uploading) }
+                else if originalPhoto != nil {
+                    filterPicker.disabled(cs.posting || cs.uploading)
+                    Picker("Sticker",selection:Binding(get:{photoSticker},set:{applyFilter(photoFilter,sticker:$0)})){
+                        ForEach(StoryPhotoSticker.allCases,id:\.self){Text($0.rawValue.capitalized).tag($0)}
+                    }.pickerStyle(.segmented).disabled(cs.posting || cs.uploading).accessibilityLabel("Photo sticker")
+                }
                 if let error = cs.error { errorBanner(error) }
                 Spacer(minLength: 0)
             }
@@ -55,7 +61,7 @@ struct StoryComposerView: View {
         .onChange(of: session.sessionGeneration) { _, _ in
             operations.stop()
             pickerOwner = nil; pickerPresent = false
-            cs = StoryComposerState(); localPreview = nil; photoItem = nil; originalPhoto = nil; photoFilter = .original
+            cs = StoryComposerState(); localPreview = nil; photoItem = nil; originalPhoto = nil; photoFilter = .original; photoSticker = .none
             onClose()
         }
     }
@@ -199,7 +205,7 @@ struct StoryComposerView: View {
                         cancelImageImport()
                         cs = cs.withImage(nil)
                         localPreview = nil
-                        originalPhoto = nil; photoFilter = .original
+                        originalPhoto = nil; photoFilter = .original; photoSticker = .none
                     } label: {
                         Image(systemName: "arrow.counterclockwise")
                             .font(.system(size: 13, weight: .semibold))
@@ -306,21 +312,22 @@ struct StoryComposerView: View {
 
     /// The presentation owns both preparation and upload; a new selection invalidates
     /// the old result. Keep the previous confirmed photo if its replacement fails.
-    private func applyFilter(_ next:StoryPhotoFilter){
-        guard let original=originalPhoto,next != photoFilter,!cs.posting,!cs.uploading else{return}
+    private func applyFilter(_ next:StoryPhotoFilter,sticker:StoryPhotoSticker?=nil){
+        let chosen=sticker ?? photoSticker
+        guard let original=originalPhoto,(next != photoFilter || chosen != photoSticker),!cs.posting,!cs.uploading else{return}
         cancelImageImport()
         let generation=session.sessionGeneration,api=session.api
         cs=cs.withUploading(true)
         operations.run(key:"photo",operation:{
             do{
-                let rendered=try await Task.detached(priority:.userInitiated){try StoryPhotoFilter.render(original,next)}.value
+                let rendered=try await Task.detached(priority:.userInitiated){try StoryPhotoFilter.render(original,next,chosen)}.value
                 try Task.checkCancellation()
                 guard session.sessionGeneration==generation else{return false}
                 let path=try await api.uploadMedia(dataUrl:PulseMediaSupport.dataUrl(mime:"image/jpeg",data:rendered))
                 try Task.checkCancellation()
                 guard session.sessionGeneration==generation else{return false}
                 localPreview=UIImage(data:rendered)
-                photoFilter=next
+                photoFilter=next;photoSticker=chosen
                 cs=cs.withImage(path).withUploading(false)
                 return true
             }catch{
@@ -348,7 +355,7 @@ struct StoryComposerView: View {
                 guard session.sessionGeneration == generation else { return false }
                 localPreview = UIImage(data: photo.jpeg)
                 originalPhoto = photo.jpeg
-                photoFilter = .original
+                photoFilter = .original; photoSticker = .none
                 cs = cs.withImage(path).withUploading(false)
                 return true
             } catch {
@@ -361,10 +368,11 @@ struct StoryComposerView: View {
 }
 
 
+private enum StoryPhotoSticker:String,CaseIterable,Sendable{case none,star,heart,moon}
 private enum StoryPhotoFilter:String,CaseIterable,Sendable {
     case original,warm,cool,mono
-    nonisolated static func render(_ data:Data,_ filter:StoryPhotoFilter)throws->Data{
-        if filter == .original{return data}
+    nonisolated static func render(_ data:Data,_ filter:StoryPhotoFilter,_ sticker:StoryPhotoSticker)throws->Data{
+        if filter == .original && sticker == .none{return data}
         guard let image=CIImage(data:data),image.extent.width>0,image.extent.height>0,
               image.extent.width<=1280,image.extent.height<=1280 else{throw CocoaError(.fileReadCorruptFile)}
         let matrix=CIFilter.colorMatrix()
@@ -387,6 +395,28 @@ private enum StoryPhotoFilter:String,CaseIterable,Sendable {
         }
         guard let output=matrix.outputImage,let colorSpace=CGColorSpace(name:CGColorSpace.sRGB) else{throw CocoaError(.fileWriteUnknown)}
         let context=CIContext(options:[.workingColorSpace:colorSpace,.outputColorSpace:colorSpace])
-        return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])
+        if sticker == .none{return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])}
+        guard let cg=context.createCGImage(output,from:output.extent),let bitmap=CGContext(data:nil,width:cg.width,height:cg.height,bitsPerComponent:8,bytesPerRow:0,space:colorSpace,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue) else{throw CocoaError(.fileWriteUnknown)}
+        let w=CGFloat(cg.width),h=CGFloat(cg.height),r=min(w,h)*0.09
+        bitmap.draw(cg,in:CGRect(x:0,y:0,width:w,height:h))
+        bitmap.translateBy(x:w-r*1.35,y:r*1.35);bitmap.scaleBy(x:r,y:-r)
+        bitmap.setFillColor(red:0.09,green:0.15,blue:0.22,alpha:0.87)
+        bitmap.fillEllipse(in:CGRect(x:-1,y:-1,width:2,height:2))
+        let shape=CGMutablePath()
+        switch sticker{
+        case .star:
+            bitmap.setFillColor(red:1,green:0.83,blue:0.49,alpha:1)
+            for i in 0..<10{let a=2*Double.pi*Double(i)/10-Double.pi/2;let rr=i%2==0 ? 0.73:0.32;let p=CGPoint(x:cos(a)*rr,y:sin(a)*rr);if i==0{shape.move(to:p)}else{shape.addLine(to:p)}}
+        case .heart:
+            bitmap.setFillColor(red:0.94,green:0.63,blue:0.68,alpha:1)
+            shape.move(to:CGPoint(x:0,y:0.65));shape.addCurve(to:CGPoint(x:-0.34,y:-0.58),control1:CGPoint(x:-0.9,y:-0.05),control2:CGPoint(x:-0.87,y:-0.75));shape.addCurve(to:CGPoint(x:0,y:-0.28),control1:CGPoint(x:-0.18,y:-0.56),control2:CGPoint(x:-0.08,y:-0.4));shape.addCurve(to:CGPoint(x:0.34,y:-0.58),control1:CGPoint(x:0.08,y:-0.4),control2:CGPoint(x:0.18,y:-0.56));shape.addCurve(to:CGPoint(x:0,y:0.65),control1:CGPoint(x:0.87,y:-0.75),control2:CGPoint(x:0.9,y:-0.05))
+        case .moon:
+            bitmap.setFillColor(red:0.94,green:0.91,blue:0.80,alpha:1)
+            shape.move(to:CGPoint(x:0.25,y:-0.74));shape.addCurve(to:CGPoint(x:-0.12,y:0.72),control1:CGPoint(x:-0.77,y:-0.83),control2:CGPoint(x:-0.95,y:0.48));shape.addCurve(to:CGPoint(x:0.7,y:0.26),control1:CGPoint(x:0.28,y:0.83),control2:CGPoint(x:0.59,y:0.57));shape.addCurve(to:CGPoint(x:0.25,y:-0.74),control1:CGPoint(x:-0.04,y:0.53),control2:CGPoint(x:-0.4,y:-0.24))
+        case .none:break
+        }
+        shape.closeSubpath();bitmap.addPath(shape);bitmap.fillPath()
+        guard let finished=bitmap.makeImage() else{throw CocoaError(.fileWriteUnknown)}
+        return try context.jpegRepresentation(of:CIImage(cgImage:finished),colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])
     }
 }
