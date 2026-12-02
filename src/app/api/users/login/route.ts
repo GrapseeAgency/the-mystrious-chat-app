@@ -15,6 +15,7 @@ import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { mapUser, safeJson, strField } from '@/lib/serializers'
 import { generateSessionToken, hashSessionToken, pushLegacyTokenHash } from '@/lib/session-token'
+import { protectedAccount } from '@/lib/anuxeve/auth-guard'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,15 +42,24 @@ export async function POST(req: Request) {
   // instead of being destroyed, so the phone that logged in this morning
   // is NOT 401-torn-down the moment another device reclaims the same
   // identity. Last login wins the primary; earlier sessions keep working.
-  const token = generateSessionToken()
-  await db.user.update({
-    where: { id: user.id },
-    data: {
-      sessionTokenHash: hashSessionToken(token),
-      legacyTokenHashes: pushLegacyTokenHash(user.sessionTokenHash, user.legacyTokenHashes),
-      lastSeenAt: new Date(),
-    },
-  })
-
-  return NextResponse.json({ user: mapUser(user), token })
+  // Protected Anuxeve accounts must never be reclaimable by display name.
+  // Check inside the same write transaction as rotation; an auth flag change
+  // or concurrent signup cannot turn a protected account into a legacy one.
+  return db.$transaction(async tx => {
+    const current = await tx.user.findUnique({where:{id:user.id}})
+    if (!current || current.serviceKey || await protectedAccount(tx,current.id) ||
+        process.env.ANUXEVE_AUTH_PREVIEW === '1') {
+      return NextResponse.json({error:'Use your email and password to sign in.'},{status:403})
+    }
+    const token = generateSessionToken()
+    await tx.user.update({
+      where: { id: current.id },
+      data: {
+        sessionTokenHash: hashSessionToken(token),
+        legacyTokenHashes: pushLegacyTokenHash(current.sessionTokenHash, current.legacyTokenHashes),
+        lastSeenAt: new Date(),
+      },
+    })
+    return NextResponse.json({ user: mapUser(current), token },{headers:{'Cache-Control':'no-store'}})
+  },{isolationLevel:'Serializable'})
 }

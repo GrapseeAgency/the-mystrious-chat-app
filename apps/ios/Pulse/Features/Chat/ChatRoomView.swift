@@ -4251,7 +4251,7 @@ final class RoomViewModel: ObservableObject {
                 guard let self, session.sessionGeneration == self.readSessionGeneration else { return }
                 // The session commits before fanout. Read the latest stored
                 // row rather than writing an older queued UI callback back.
-                func committed(_ raw: [String: Any], room: String) -> WireChatMessage? {
+                @MainActor func committed(_ raw: [String: Any], room: String) -> WireChatMessage? {
                     guard let incoming = PulseSession.decodeMessage(from: raw), incoming.conversationId == room,
                           let current = try? session.store?.message(id: incoming.id, now: .distantPast),
                           current.conversationId == room else { return nil }

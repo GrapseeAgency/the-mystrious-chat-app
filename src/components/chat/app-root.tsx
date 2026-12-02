@@ -15,6 +15,7 @@ import { ApiError, apiJson } from '@/lib/pulse-utils'
 import { Providers } from '@/components/chat/providers'
 import { UiThemeAttr } from '@/components/chat/ui-theme-attr'
 import { OnboardingScreen } from '@/components/chat/onboarding-screen'
+import { AnuxeveOnboarding } from '@/components/chat/anuxeve-onboarding'
 import { MainShell } from '@/components/chat/main-shell'
 import UserRoutePage from '@/components/chat/user-route-page'
 import { ParticleLayer } from '@/components/fx/particle-layer'
@@ -141,14 +142,14 @@ function useDemoAutoSignIn(enabled: boolean) {
   return enabled ? demoPending || !demoDone : false
 }
 
-function BootGate() {
+function BootGate({protectedMode=false}:{protectedMode?:boolean}) {
   const hydrated = usePulseSession((s) => s._hasHydrated)
   const user = usePulseSession((s) => s.user)
   const clear = usePulseSession((s) => s.clear)
 
   // R54: no stored identity -> the silent demo sign-in decides whether we
   // still owe the user an onboarding (true = keep showing the splash).
-  const demoResolving = useDemoAutoSignIn(hydrated && !user)
+  const demoResolving = useDemoAutoSignIn(!protectedMode && hydrated && !user)
 
   // minimum splash duration so the brand moment reads on fast devices
   const [minDelayDone, setMinDelayDone] = useState(false)
@@ -159,15 +160,16 @@ function BootGate() {
 
   // validate a stored session against the API (404 → wipe)
   const validation = useQuery({
-    queryKey: ['me', user?.id ?? '-'],
+    queryKey: ['me', user?.id ?? '-',protectedMode],
     queryFn: async ({ queryKey }): Promise<AppUser> => {
-      const [, id] = queryKey as [string, string]
-      const res = await apiJson<UsersResponse>(`/api/users/${encodeURIComponent(id)}`)
+      const id = String(queryKey[1])
+      const res = await apiJson<UsersResponse>(protectedMode ? '/api/anuxeve/auth/session' : `/api/users/${encodeURIComponent(id)}`)
       const me = res.user
+      if (me.id !== id) throw new ApiError(401,'Account session changed.')
       // Section 16: a rehydrated session that predates web token adoption (or
       // whose browser storage was cleared) mints exactly once here, before the
       // shell mounts. Failure is honest - the 401s speak on hardened routes.
-      await ensureSessionCredential(me)
+      if (!protectedMode) await ensureSessionCredential(me)
       return me
     },
     enabled: hydrated && !!user,
@@ -175,7 +177,7 @@ function BootGate() {
     staleTime: Infinity,
   })
 
-  const storedUserMissing = validation.isError && validation.error instanceof ApiError && validation.error.status === 404
+  const storedUserMissing = validation.isError && validation.error instanceof ApiError && (protectedMode ? [401,403,404].includes(validation.error.status) : validation.error.status === 404)
 
   useEffect(() => {
     if (storedUserMissing) clear()
@@ -184,22 +186,40 @@ function BootGate() {
   let status: BootStatus = 'checking'
   if (minDelayDone && hydrated && !demoResolving) {
     if (!user) status = 'onboarding'
+    else if (protectedMode) { if (validation.isSuccess) status = 'ready' }
     else if (!validation.isPending && !storedUserMissing) status = 'ready'
-    else if (validation.isError) status = 'ready' // network flake - proceed optimistically
+    else if (validation.isError) status = 'ready' // legacy offline behavior
   }
 
+  if (protectedMode && user && validation.isError && !storedUserMissing) return <PhoneFrame><div role="alert" className="m-auto space-y-4 p-6 text-center"><p>Could not verify your session.</p><button type="button" className="underline" onClick={()=>void validation.refetch()}>Retry</button><button type="button" className="block mx-auto underline" onClick={clear}>Sign out</button></div></PhoneFrame>
   return (
     <>
       <Splash visible={status === 'checking'} />
       {status !== 'checking' ? (
         <PhoneFrame>
-          {status === 'onboarding' ? <OnboardingScreen /> : user ? <MainShell me={user} /> : null}
+          {status === 'onboarding' ? (protectedMode ? <AnuxeveOnboarding /> : <OnboardingScreen />) : user ? <MainShell me={user} /> : null}
           {/* hash-routed user pages (#/u/…) mount beside the shell */}
-          <UserRoutePage />
+          {(!protectedMode || status === 'ready') && <UserRoutePage />}
         </PhoneFrame>
       ) : null}
     </>
   )
+}
+
+function AccountModeGate(){
+  const mode=useQuery({
+    queryKey:['anuxeve-auth-mode'],
+    queryFn:async()=>{
+      const r=await fetch('/api/anuxeve/auth/status',{cache:'no-store'})
+      const value=await r.json() as {enabled?:boolean;available?:boolean}
+      if(value.enabled===true && value.available!==true)throw new Error('Protected account service is unavailable.')
+      if(!r.ok || typeof value.enabled!=='boolean')throw new Error('Account service is unavailable.')
+      return value.enabled
+    },retry:false,staleTime:Infinity,refetchOnWindowFocus:false,
+  })
+  if(mode.isPending)return <Splash visible/>
+  if(mode.isError)return <PhoneFrame><div className="m-auto p-6 text-center space-y-3" role="alert"><p>{mode.error.message}</p><button className="underline" onClick={()=>void mode.refetch()}>Retry</button></div></PhoneFrame>
+  return <BootGate protectedMode={mode.data}/>
 }
 
 export function AppRoot() {
@@ -213,7 +233,7 @@ export function AppRoot() {
           ParticleLayer suppresses itself while a WebGL mode is active (R26-e contract). */}
       <WebGLAmbient layered />
       <ParticleLayer />
-      <BootGate />
+      <AccountModeGate />
     </Providers>
   )
 }

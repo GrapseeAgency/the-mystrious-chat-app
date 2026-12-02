@@ -26,6 +26,7 @@ export const dynamic = 'force-dynamic'
  * Keystore/Keychain and attach `Authorization: Bearer` + socket join token.
  */
 export async function POST(req: Request) {
+  if (process.env.ANUXEVE_AUTH_PREVIEW === '1') return NextResponse.json({error:'Use verified Anuxeve registration.'},{status:403})
   const body = await safeJson(req)
   const name = strField(body.name)
   if (!name || name.length > USER_NAME_MAX) {

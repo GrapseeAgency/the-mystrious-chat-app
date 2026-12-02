@@ -1,0 +1,11 @@
+# Protected account preview
+
+The current Notion specification requires four-stage signup (identity and DOB, email/password, avatar/tree, email code), password login and recovery. The server now supports these operations behind an isolated preview flag; no production deployment is authorized.
+
+Apply `prisma/patches/20261202_anuxeve_auth.sql` to a backed-up test DB. Set `ANUXEVE_AUTH_PREVIEW=1`, a random secret `ANUXEVE_OTP_SECRET` (32+ characters), `ANUXEVE_OTP_DELIVERY_URL` (operator-owned HTTPS mail adapter), and a strong `ANUXEVE_OTP_DELIVERY_KEY`. The adapter must accept authenticated JSON `{to,purpose,code,expiresInSeconds}` and send a verification email; return 2xx only on accepted delivery. Do not log the request or code. Never put credentials in client builds or source control.
+
+API: POST /api/anuxeve/auth/signup-start (name,username,birthDate,email,password,color,treeStyle), signup-verify (challengeId,code), login (email,password), reset-start (email), reset-verify (challengeId,code,password). Signup and login return the existing user/token envelope. Reset invalidates stored primary and grace token hashes. OTP expiry is ten minutes, five wrong guesses per challenge; challenge consumption and user creation/reset commit together. Passwords use salted scrypt; OTPs use a keyed digest, no raw codes persisted. DOB, email and credentials are never included in the public profile serializer. Adult-only preview is a conservative interim policy, not a finalized age policy.
+
+Legacy name-only login is refused for protected accounts independently of flags, and globally while auth preview is enabled. Existing legacy accounts cannot safely self-upgrade using name-only credentials. They require a separately authorized migration or new signup. Legacy clients must not be pointed at this isolated test deployment until they implement the new flow.
+
+This is not a release security certification. Existing broader API access control, relay admission, bearer expiration, server-side session revocation/logout and active-socket teardown, delivery integration, anti-abuse controls, account migration, native onboarding and end-to-end security tests remain required. The mail adapter is a contract, not a provisioned provider.
