@@ -97,4 +97,27 @@ CREATE TABLE IF NOT EXISTS stories(
  UNIQUE(author_id,client_id)
 );
 CREATE INDEX IF NOT EXISTS stories_author_idx ON stories(author_id,expires_at);
+CREATE TABLE IF NOT EXISTS global_members(
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ joined_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS global_messages(
+ id text PRIMARY KEY,author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 1000),
+ created_at timestamptz NOT NULL DEFAULT now(),hidden_at timestamptz,
+ UNIQUE(author_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS global_messages_page_idx ON global_messages(created_at DESC,id DESC);
+CREATE INDEX IF NOT EXISTS global_messages_rate_idx ON global_messages(author_id,created_at);
+CREATE TABLE IF NOT EXISTS global_reports(
+ message_id text NOT NULL REFERENCES global_messages(id) ON DELETE CASCADE,
+ reporter_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ reason text NOT NULL CHECK(reason IN ('spam','harassment','unsafe','other')),
+ created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(message_id,reporter_id)
+);
+CREATE INDEX IF NOT EXISTS global_reports_rate_idx ON global_reports(reporter_id,created_at);
+CREATE TABLE IF NOT EXISTS global_suspensions(
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ until_at timestamptz NOT NULL
+);
 COMMIT;

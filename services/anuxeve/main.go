@@ -76,6 +76,8 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/profile",s.profile)
  route(m,"PATCH /api/v2/profile",s.updateProfile)
  route(m,"GET /api/anuxeve/discovery",s.discover)
+ route(m,"GET /api/anuxeve/global-chat",s.globalRead)
+ route(m,"POST /api/anuxeve/global-chat",s.globalAction)
  route(m,"GET /api/anuxeve/connections",s.connections)
  route(m,"GET /api/anuxeve/connections/{peer}",s.connection)
  route(m,"POST /api/anuxeve/connections/{peer}",s.changeConnection)
