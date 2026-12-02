@@ -604,7 +604,8 @@ export function PulseRealtimeProvider({ children }: { children: ReactNode }) {
         const until = summaries?.find((c) => c.id === evt.message.conversationId)?.mutedUntil
         const muted = typeof until === 'string' && Date.parse(until) > Date.now()
         const quiet = isQuietHoursNow(pulseSettingsStore.getState())
-        if (!muted && !quiet) {
+        const currentPrefs = usePrefs.getState()
+        if (!muted && !quiet && currentPrefs.userId === myId && currentPrefs.prefs.presenceMode !== 'dnd') {
           playIncomingPing()
           haptic(20)
         }

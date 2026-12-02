@@ -139,8 +139,8 @@ struct UserPageView: View {
 
     private func presencePill(_ user: WireUser) -> some View {
         let label: String
-        if online {
-            label = "Online now"
+        if online && user.lastSeenAt != nil {
+            label = user.availability == "dnd" ? "Do not disturb" : user.availability == "away" ? "Away" : "Online now"
         } else if let lastSeen = user.lastSeenAt {
             label = PulseFormat.rowTime(lastSeen)
         } else {
@@ -291,7 +291,7 @@ struct UserPageView: View {
         let joined = model.stats?.joinedAt ?? user.createdAt
         let joinedText = joined.flatMap { PulseFormat.dayLabel($0) } ?? ""
         let lastSeen: String
-        if online {
+        if online && user.lastSeenAt != nil {
             lastSeen = "Online now"
         } else if let stamp = model.stats?.lastSeenAt {
             lastSeen = "Last active \(PulseFormat.rowTime(stamp))"

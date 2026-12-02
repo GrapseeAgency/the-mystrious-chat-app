@@ -61,6 +61,7 @@ data class WirePulsePrefs(
      */
     @kotlinx.serialization.SerialName("chat.convThemes")
     val convThemes: JsonObject? = null,
+    val presenceMode: String? = null,
 )
 
 /**
@@ -122,6 +123,7 @@ fun WirePulsePrefs.toPatchJson(
     prefs.notifSound?.let { patch["notifSound"] = JsonPrimitive(it) }
     prefs.notifVibrate?.let { patch["notifVibrate"] = JsonPrimitive(it) }
     prefs.lastSeenVisible?.let { patch["lastSeenVisible"] = JsonPrimitive(it) }
+    prefs.presenceMode?.let { patch["presenceMode"] = JsonPrimitive(it) }
     prefs.readReceipts?.let { patch["readReceipts"] = JsonPrimitive(it) }
     prefs.storyViewReceipts?.let { patch["storyViewReceipts"] = JsonPrimitive(it) }
     prefs.typingVisible?.let { patch["typingVisible"] = JsonPrimitive(it) }
@@ -152,6 +154,8 @@ fun JsonObject.toWirePrefsOrNull(): WirePulsePrefs? = runCatching {
             require(value is JsonPrimitive && !value.isString && value.booleanOrNull != null) { "Invalid settings boolean" }
         }
     }
+    val mode=this["presenceMode"]
+    if(mode!=null && mode!=kotlinx.serialization.json.JsonNull)require(mode is JsonPrimitive && mode.isString && mode.content in setOf("available","away","dnd","invisible")){"Invalid availability mode"}
     PulseJson.decodeFromJsonElement(WirePulsePrefs.serializer(), this)
 }.getOrNull()
 

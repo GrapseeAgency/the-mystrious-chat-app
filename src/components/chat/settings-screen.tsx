@@ -1333,6 +1333,17 @@ function PrivacySection({ ctx }: { ctx: SectionCtx }) {
   return (
     <>
       <Group label="Visibility">
+        <div className="space-y-2 px-4 py-3">
+          <label htmlFor="availability-mode" className="text-sm font-semibold">Availability</label>
+          <select id="availability-mode" className="min-h-11 w-full rounded-xl border border-current/20 bg-transparent px-3 text-sm" value={prefs.presenceMode}
+            onChange={e=>{const v=e.target.value;if(v==='available'||v==='away'||v==='dnd'||v==='invisible')save({presenceMode:v})}}>
+            <option value="available">Available</option>
+            <option value="away">Away</option>
+            <option value="dnd">Do not disturb</option>
+            <option value="invisible">Invisible</option>
+          </select>
+          <p className="text-xs opacity-70">{prefs.presenceMode==='dnd'?'Suppresses incoming message alerts across your devices.':prefs.presenceMode==='invisible'?'Hides last seen, online presence and typing while you use the app.':prefs.presenceMode==='away'?'Manually mark yourself away; messages still arrive.':'Your actual online state still depends on your connection and privacy settings.'}</p>
+        </div>
         <ToggleRow
           Icon={Eye}
           title="Last seen & online"

@@ -23,6 +23,9 @@ export type PulsePrefs = {
   notifVibrate: boolean
   /** Broadcast last-seen to other users (privacy). */
   lastSeenVisible: boolean
+  /** Manual availability is distinct from actual connection state. */
+  presenceMode: 'available' | 'away' | 'dnd' | 'invisible'
+  storyViewReceipts: boolean
   /** Send read receipts (privacy). */
   readReceipts: boolean
   /** Broadcast typing indicators (privacy, R47). */
@@ -43,6 +46,8 @@ export const DEFAULT_PREFERENCES: PulsePrefs = {
   notifSound: true,
   notifVibrate: false,
   lastSeenVisible: true,
+  presenceMode: 'available',
+  storyViewReceipts: true,
   readReceipts: true,
   typingVisible: true,
   reducedMotion: false,
@@ -66,6 +71,9 @@ export function mergePrefs(raw: unknown): PulsePrefs {
   const out: PulsePrefs = { ...DEFAULT_PREFERENCES }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
   const p = raw as Record<string, unknown>
+  if (p.presenceMode !== undefined) {
+    out.presenceMode = p.presenceMode === 'available' || p.presenceMode === 'away' || p.presenceMode === 'dnd' || p.presenceMode === 'invisible' ? p.presenceMode : 'invisible'
+  }
   if (typeof p.bubbleRadius === 'string' && RADIUS.includes(p.bubbleRadius)) {
     out.bubbleRadius = p.bubbleRadius as PulsePrefs['bubbleRadius']
   }
@@ -92,6 +100,7 @@ export function mergePrefs(raw: unknown): PulsePrefs {
     'notifVibrate',
     'lastSeenVisible',
     'readReceipts',
+    'storyViewReceipts',
     'typingVisible',
     'reducedMotion',
   ] as const) {

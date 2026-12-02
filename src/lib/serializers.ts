@@ -167,6 +167,14 @@ function mapAuthor(user: UserRow): MessageAuthor {
   return { id: user.id, name: user.name, username: user.username ?? null, color: user.color, avatar: user.avatar ?? null }
 }
 
+function publicAvailability(raw: string | null | undefined): 'available'|'away'|'dnd'|null {
+  if (raw === null) return 'available'
+  if (typeof raw !== 'string') return null
+  try {
+    const mode = JSON.parse(raw)?.presenceMode
+    return mode === undefined ? 'available' : mode === 'available'||mode === 'away'||mode === 'dnd' ? mode : null
+  } catch { return null }
+}
 export function mapUser(user: UserRow): AppUser {
   // R46 - privacy enforcement: a user with lastSeenVisible=false has their
   // last-seen stamp scrubbed at the SERIALIZATION layer (the payload never
@@ -184,6 +192,7 @@ export function mapUser(user: UserRow): AppUser {
     statusText: user.statusText ?? null,
     createdAt: user.createdAt.toISOString(),
     lastSeenAt: hideStamp ? null : user.lastSeenAt.toISOString(),
+    availability: hideStamp ? null : publicAvailability(user.preferences),
   }
 }
 

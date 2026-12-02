@@ -208,6 +208,7 @@ public struct PulsePrefsValues: Equatable, Sendable {
     public var notifSound = true
     public var notifVibrate = false
     public var lastSeenVisible = true
+    public var presenceMode = "available"
     public var readReceipts = true
     /// Section 9 item 3: story-view receipt disclosure (default on).
     public var storyViewReceipts = true
@@ -222,6 +223,7 @@ public struct PulsePrefsValues: Equatable, Sendable {
         notifSound: Bool = true,
         notifVibrate: Bool = false,
         lastSeenVisible: Bool = true,
+        presenceMode: String = "available",
         readReceipts: Bool = true,
         storyViewReceipts: Bool = true,
         typingVisible: Bool = true,
@@ -234,6 +236,7 @@ public struct PulsePrefsValues: Equatable, Sendable {
         self.notifSound = notifSound
         self.notifVibrate = notifVibrate
         self.lastSeenVisible = lastSeenVisible
+        self.presenceMode = presenceMode
         self.readReceipts = readReceipts
         self.storyViewReceipts = storyViewReceipts
         self.typingVisible = typingVisible
@@ -270,6 +273,7 @@ public final class PulsePrefs: ObservableObject {
     public static let notifSoundKey = "prefs.notifSound"
     public static let notifVibrateKey = "prefs.notifVibrate"
     public static let lastSeenVisibleKey = "prefs.lastSeenVisible"
+    public static let presenceModeKey = "prefs.presenceMode"
     public static let readReceiptsKey = "prefs.readReceipts"
     /// Section 9 item 3 - story-view receipt disclosure.
     public static let storyViewReceiptsKey = "prefs.storyViewReceipts"
@@ -373,6 +377,8 @@ public final class PulsePrefs: ObservableObject {
         notifSound = Self.bool(defaults, Self.notifSoundKey, default: true)
         notifVibrate = Self.bool(defaults, Self.notifVibrateKey, default: false)
         lastSeenVisible = Self.bool(defaults, Self.lastSeenVisibleKey, default: true)
+        let restoredMode = defaults.string(forKey: Self.presenceModeKey) ?? "invisible"
+        presenceMode = ["available","away","dnd","invisible"].contains(restoredMode) ? restoredMode : "invisible"
         readReceipts = Self.bool(defaults, Self.readReceiptsKey, default: true)
         storyViewReceipts = Self.bool(defaults, Self.storyViewReceiptsKey, default: true)
         typingVisible = Self.bool(defaults, Self.typingVisibleKey, default: true)
@@ -417,6 +423,7 @@ public final class PulsePrefs: ObservableObject {
     @Published public private(set) var notifSound: Bool
     @Published public private(set) var notifVibrate: Bool
     @Published public private(set) var lastSeenVisible: Bool
+    @Published public private(set) var presenceMode: String
     @Published public private(set) var readReceipts: Bool
     @Published public private(set) var storyViewReceipts: Bool
     @Published public private(set) var typingVisible: Bool
@@ -453,6 +460,7 @@ public final class PulsePrefs: ObservableObject {
             notifSound: notifSound,
             notifVibrate: notifVibrate,
             lastSeenVisible: lastSeenVisible,
+            presenceMode: presenceMode,
             readReceipts: readReceipts,
             storyViewReceipts: storyViewReceipts,
             typingVisible: typingVisible,
@@ -756,6 +764,14 @@ public final class PulsePrefs: ObservableObject {
         patch { $0.notifVibrate = enabled }
     }
 
+    public func setPresenceMode(_ value: String) {
+        guard ["available","away","dnd","invisible"].contains(value) else {return}
+        refreshSettingsOwner()
+        presenceMode = value
+        defaults.set(value,forKey:Self.presenceModeKey)
+        patch { $0.presenceMode = value }
+    }
+
     public func setLastSeenVisible(_ enabled: Bool) {
         refreshSettingsOwner()
         lastSeenVisible = enabled
@@ -891,6 +907,8 @@ public final class PulsePrefs: ObservableObject {
         defaults.set(merged.notifVibrate, forKey: Self.notifVibrateKey)
         lastSeenVisible = merged.lastSeenVisible
         defaults.set(merged.lastSeenVisible, forKey: Self.lastSeenVisibleKey)
+        presenceMode = merged.presenceMode
+        defaults.set(merged.presenceMode,forKey:Self.presenceModeKey)
         readReceipts = merged.readReceipts
         defaults.set(merged.readReceipts, forKey: Self.readReceiptsKey)
         storyViewReceipts = merged.storyViewReceipts
@@ -938,7 +956,7 @@ public final class PulsePrefs: ObservableObject {
         // adopt their opt-ins, room wallpaper maps, or personal screen veils.
         applyServer(WirePulsePrefs(bubbleRadius: "lg", density: "cozy", wallpaper: "none",
             notifPreviews: false, notifSound: true, notifVibrate: false,
-            lastSeenVisible: false, readReceipts: false, typingVisible: false,
+            lastSeenVisible: false, presenceMode: "invisible", readReceipts: false, typingVisible: false,
             reducedMotion: false, convThemes: [:]))
         screenPrivacy = [:]
         screenPrivacyPending = []
@@ -958,7 +976,7 @@ public final class PulsePrefs: ObservableObject {
         catch {
             // An unreadable journal may contain a privacy refusal. Never let a
             // cached opt-in outrank that unknown pending intent.
-            applyServer(WirePulsePrefs(notifPreviews: false, lastSeenVisible: false, readReceipts: false,
+            applyServer(WirePulsePrefs(notifPreviews: false, lastSeenVisible: false, presenceMode: "invisible", readReceipts: false,
                 storyViewReceipts: false, typingVisible: false))
         }
     }
@@ -966,7 +984,7 @@ public final class PulsePrefs: ObservableObject {
         guard !restoringSettings, let owner = settingsOwnerKey, owner == loadedSettingsOwner else { return }
         let snapshot = WirePulsePrefs(bubbleRadius: bubbleRadius.rawValue, density: density.rawValue,
             wallpaper: wallpaper.rawValue, notifPreviews: notifPreviews, notifSound: notifSound,
-            notifVibrate: notifVibrate, lastSeenVisible: lastSeenVisible, readReceipts: readReceipts,
+            notifVibrate: notifVibrate, lastSeenVisible: lastSeenVisible, presenceMode: presenceMode, readReceipts: readReceipts,
             storyViewReceipts: storyViewReceipts, typingVisible: typingVisible,
             reducedMotion: reducedMotion, convThemes: convThemes)
         if let data = try? JSONEncoder().encode(snapshot) { defaults.set(data, forKey: "pulse.settings.values.v1." + owner) }

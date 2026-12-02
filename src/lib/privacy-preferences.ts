@@ -1,31 +1,47 @@
-/** Privacy disclosure is separate from forgiving UI preference defaults.
- * A known SQL NULL is an unset preference (the product default is on).
- * Undefined means the column/owner was not loaded; malformed JSON, shapes or
- * explicitly non-boolean values must not become permission to disclose. */
-export function privacyPreferenceEnabled(raw: string | null | undefined,
-  key: 'readReceipts' | 'lastSeenVisible' | 'typingVisible' | 'notifPreviews' | 'storyViewReceipts'): boolean {
-  if (raw === null) return true
-  if (typeof raw !== 'string') return false
-  try {
-    const value: unknown = JSON.parse(raw)
-    if (value === null || typeof value !== 'object' || Array.isArray(value)) return false
-    const row = value as Record<string, unknown>
-    return !Object.prototype.hasOwnProperty.call(row, key) || row[key] === true
-  } catch { return false }
+/** Keep the actual persisted privacy choice separate from its derived
+ * disclosure gates. Invisible mode must never overwrite a prior last-seen
+ * preference; returning to available respects that original choice. */
+type PrivacyKey='readReceipts'|'lastSeenVisible'|'typingVisible'|'notifPreviews'|'storyViewReceipts'
+type PresenceMode='available'|'away'|'dnd'|'invisible'
+function rawPreference(raw:string|null|undefined,key:PrivacyKey):boolean{
+  if(raw===null)return true
+  if(typeof raw!=='string')return false
+  try{
+    const value:unknown=JSON.parse(raw)
+    if(!value||typeof value!=='object'||Array.isArray(value))return false
+    const row=value as Record<string,unknown>
+    return !Object.prototype.hasOwnProperty.call(row,key)||row[key]===true
+  }catch{return false}
 }
-
-/** Use strict disclosure values when loading/repairing settings too. An
- * unrelated appearance change must not turn a malformed privacy field on. */
-export function privacyPreferenceSnapshot(raw: string | null | undefined) {
+export function presencePreference(raw:string|null|undefined):PresenceMode{
+  if(raw===null)return 'available'
+  if(typeof raw!=='string')return 'invisible'
+  try{
+    const value:unknown=JSON.parse(raw)
+    if(!value||typeof value!=='object'||Array.isArray(value))return 'invisible'
+    const mode=(value as Record<string,unknown>).presenceMode
+    if(mode===undefined)return 'available'
+    return mode==='available'||mode==='away'||mode==='dnd'||mode==='invisible'?mode:'invisible'
+  }catch{return 'invisible'}
+}
+export function privacyPreferenceEnabled(raw:string|null|undefined,key:PrivacyKey|'messageAlerts'):boolean{
+  const mode=presencePreference(raw)
+  if(key==='messageAlerts'){
+    // Missing/corrupt settings are not consent to deliver an alert.
+    if(raw===undefined)return false
+    if(raw!==null){try{const value:unknown=JSON.parse(raw);if(!value||typeof value!=='object'||Array.isArray(value))return false}catch{return false}}
+    return mode!=='dnd'
+  }
+  if((key==='lastSeenVisible'||key==='typingVisible')&&mode==='invisible')return false
+  return rawPreference(raw,key)
+}
+export function privacyPreferenceSnapshot(raw:string|null|undefined){
   return {
-    notifPreviews: privacyPreferenceEnabled(raw, 'notifPreviews'),
-    readReceipts: privacyPreferenceEnabled(raw, 'readReceipts'),
-    lastSeenVisible: privacyPreferenceEnabled(raw, 'lastSeenVisible'),
-    typingVisible: privacyPreferenceEnabled(raw, 'typingVisible'),
-    // Section 9 item 3: story views disclose to authors only while this is on.
-    // The authoritative disclosure value is the User.storyViewReceipts column
-    // (mirrored by PATCH /api/settings); the JSON snapshot keeps the UI prefs
-    // merged shape. Malformed JSON stays conservative (hidden).
-    storyViewReceipts: privacyPreferenceEnabled(raw, 'storyViewReceipts'),
+    notifPreviews:rawPreference(raw,'notifPreviews'),
+    readReceipts:rawPreference(raw,'readReceipts'),
+    lastSeenVisible:rawPreference(raw,'lastSeenVisible'),
+    typingVisible:rawPreference(raw,'typingVisible'),
+    storyViewReceipts:rawPreference(raw,'storyViewReceipts'),
+    presenceMode:presencePreference(raw),
   }
 }

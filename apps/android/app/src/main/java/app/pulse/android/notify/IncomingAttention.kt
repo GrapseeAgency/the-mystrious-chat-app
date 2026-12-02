@@ -75,7 +75,7 @@ object IncomingAttention {
     fun onMessageReceived(context: Context, conversationId: String, message: Message, viewerId: String?, alertPrefs: app.pulse.protocol.WirePulsePrefs) {
         if (!foreground || activeReadingRoom == conversationId) return
         val preview = message.incomingPreview(viewerId, conversationId) ?: return
-        if (ReminderAlertPolicy.quietNow()) return
+        if (ReminderAlertPolicy.quietNow() || alertPrefs.presenceMode == "dnd") return
         if ((mutedUntilMs[conversationId] ?: 0L) > System.currentTimeMillis()) return
         if (viewerId == null || !recentAlerts.admit(viewerId, conversationId, message.id)) return
         // R7 item 7 - the preview line the settings row promises ("Message

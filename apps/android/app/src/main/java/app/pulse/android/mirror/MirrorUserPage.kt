@@ -124,6 +124,14 @@ internal fun MirrorUserPage(
         } finally {
             if (repository.attachmentSessionKey() == epoch) blockBusy = false
         }
+        while (repository.attachmentSessionKey()==epoch) {
+            delay(15_000)
+            val fresh=owned.userProfile(userId).getOrNull()
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if(repository.attachmentSessionKey()!=epoch) return@LaunchedEffect
+            if(fresh!=null) profile=fresh
+            else profile=profile?.copy(lastSeenIso=null,availability=null)
+        }
     }
 
     fun changeBlock(desired: Boolean?) {
@@ -153,7 +161,7 @@ internal fun MirrorUserPage(
     }
 
     val user = profile
-    val online = presence.contains(userId)
+    val online = user?.lastSeenIso != null && presence.contains(userId)
     // groups where BOTH the viewer and this person are members (real overlap)
     val sharedGroups = conversations
         .filter { it.isGroupish && it.members.any { m -> m.id == userId } }
@@ -258,7 +266,7 @@ internal fun MirrorUserPage(
                                     text = run {
                                         val seenIso = user.lastSeenIso
                                         when {
-                                            online -> "Online now"
+                                            online -> when(user.availability){"dnd"->"Do not disturb";"away"->"Away";else->"Online now"}
                                             !seenIso.isNullOrBlank() -> userActiveAgoLabel(seenIso, nowTick)
                                             else -> "Last seen hidden"
                                         }

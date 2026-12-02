@@ -38,6 +38,7 @@ extension WirePulsePrefs {
             notifSound: keys.contains("notifSound") ? notifSound : nil,
             notifVibrate: keys.contains("notifVibrate") ? notifVibrate : nil,
             lastSeenVisible: keys.contains("lastSeenVisible") ? lastSeenVisible : nil,
+            presenceMode: keys.contains("presenceMode") ? presenceMode : nil,
             readReceipts: keys.contains("readReceipts") ? readReceipts : nil,
             typingVisible: keys.contains("typingVisible") ? typingVisible : nil,
             reducedMotion: keys.contains("reducedMotion") ? reducedMotion : nil,

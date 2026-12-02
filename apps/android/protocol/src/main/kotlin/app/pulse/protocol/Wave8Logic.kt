@@ -28,6 +28,7 @@ object PulseWave8Logic {
         notifSound = true,
         notifVibrate = false,
         lastSeenVisible = true,
+        presenceMode = "available",
         readReceipts = true,
         typingVisible = true,
         reducedMotion = false,
@@ -36,7 +37,7 @@ object PulseWave8Logic {
 
     /** An unloaded account is not an opt-in to sharing privacy-sensitive data. */
     val PRIVATE_DEFAULTS = DEFAULTS.copy(notifPreviews = false, lastSeenVisible = false,
-        readReceipts = false, typingVisible = false)
+        readReceipts = false, typingVisible = false, presenceMode = "invisible")
 
     /** Local account cache: missing/corrupt privacy fields fail closed. Keep the
      * canonical server-default resolver separate from this disclosure policy. */
@@ -46,7 +47,8 @@ object PulseWave8Logic {
             ?.takeIf { !it.isString }?.booleanOrNull == true
         return mergePrefs(objectValue).copy(notifPreviews = optedIn("notifPreviews"),
             lastSeenVisible = optedIn("lastSeenVisible"), readReceipts = optedIn("readReceipts"),
-            typingVisible = optedIn("typingVisible"))
+            typingVisible = optedIn("typingVisible"),
+            presenceMode = if(objectValue==null) "invisible" else mergePrefs(objectValue).presenceMode)
     }
 
     /**
@@ -79,6 +81,7 @@ object PulseWave8Logic {
             notifSound = bool("notifSound") ?: DEFAULTS.notifSound,
             notifVibrate = bool("notifVibrate") ?: DEFAULTS.notifVibrate,
             lastSeenVisible = bool("lastSeenVisible") ?: DEFAULTS.lastSeenVisible,
+            presenceMode = if(raw?.containsKey("presenceMode")==true) str("presenceMode",listOf("available","away","dnd","invisible")) ?: "invisible" else DEFAULTS.presenceMode,
             readReceipts = bool("readReceipts") ?: DEFAULTS.readReceipts,
             typingVisible = bool("typingVisible") ?: DEFAULTS.typingVisible,
             reducedMotion = bool("reducedMotion") ?: DEFAULTS.reducedMotion,
@@ -102,6 +105,7 @@ object PulseWave8Logic {
         notifSound = patch.notifSound ?: current.notifSound,
         notifVibrate = patch.notifVibrate ?: current.notifVibrate,
         lastSeenVisible = patch.lastSeenVisible ?: current.lastSeenVisible,
+        presenceMode = patch.presenceMode?.takeIf{it in setOf("available","away","dnd","invisible")} ?: current.presenceMode,
         readReceipts = patch.readReceipts ?: current.readReceipts,
         typingVisible = patch.typingVisible ?: current.typingVisible,
         reducedMotion = patch.reducedMotion ?: current.reducedMotion,

@@ -1,149 +1,130 @@
 'use client'
-
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import {
-  DEFAULT_PREFERENCES,
-  mergePrefs,
-  type PulsePrefs,
-} from '@/lib/prefs-defaults'
+import { DEFAULT_PREFERENCES,mergePrefs,type PulsePrefs } from '@/lib/prefs-defaults'
+import { getPulseUser } from '@/lib/pulse-store'
+import { readStoredToken } from '@/lib/session-token-client'
 
-/**
- * Client prefs store - optimistic local state synced to the REAL
- * /api/settings endpoint (User.preferences JSON blob in SQLite).
- * - hydrate(userId): pull server truth once per login
- * - save(patch): optimistic update + debounced PATCH carrying a durable
- *   clientId + per-field intent times (Section 13 items 1/2)
- * - flush(): the queued intent, retried automatically with backoff on
- *   failure (Section 13 item 3) - a user change is never dropped because a
- *   request failed; it stays queued until the server confirms it.
- * Persisted locally under 'pulse.prefs.v1' so the UI is instant on reload.
- */
-
-type PrefsStore = {
-  userId: string | null
-  prefs: PulsePrefs
-  settingsRevision: number
-  hydratedFor: string | null
-  hydrate: (userId: string) => Promise<void>
-  refresh: (userId: string) => Promise<void>
-  save: (patch: Partial<PulsePrefs>) => void
-  flush: () => Promise<void>
+type Patch=Partial<PulsePrefs>
+type Intent={clientId:string;intentAt:string;fields:Patch;fieldTimes:Record<string,string>}
+type Journal={active:Intent|null;pending:Patch;times:Record<string,string>}
+type PrefsStore={
+  userId:string|null;prefs:PulsePrefs;settingsRevision:number;hydratedFor:string|null
+  hydrate:(userId:string)=>Promise<void>;refresh:(userId:string)=>Promise<void>
+  save:(patch:Patch)=>void;flush:()=>Promise<void>
 }
-
-let saveTimer: ReturnType<typeof setTimeout> | null = null
-let retryTimer: ReturnType<typeof setTimeout> | null = null
-let pendingPatch: Partial<PulsePrefs> = {}
-let retryDelayMs = 0
-const RETRY_BASE_MS = 4_000
-const RETRY_MAX_MS = 30_000
-
-function freshClientId(): string {
-  // 32 hex chars - inside the server's 16-128 url-safe contract.
-  return (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
-    ? crypto.randomUUID().replace(/-/g, '')
-    : `${Date.now().toString(16)}${Math.random().toString(16).slice(2, 12)}${Math.random().toString(16).slice(2, 12)}`.slice(0, 32)
+const privateDefaults=()=>({...DEFAULT_PREFERENCES,lastSeenVisible:false,typingVisible:false,readReceipts:false,storyViewReceipts:false,notifPreviews:false,presenceMode:'invisible' as const})
+const journals=new Map<string,Journal>(),inFlight=new Set<string>()
+let saveTimer:ReturnType<typeof setTimeout>|null=null
+let retryTimer:ReturnType<typeof setTimeout>|null=null
+let retryDelay=0
+const journalKey=(owner:string)=>'pulse.settings.journal.v2.'+owner
+function journal(owner:string):Journal{
+  const cached=journals.get(owner)
+  if(cached)return cached
+  let result:Journal={active:null,pending:{},times:{}}
+  try{
+    const raw=window.localStorage.getItem(journalKey(owner))
+    if(raw){
+      const p=JSON.parse(raw)
+      if(p&&typeof p==='object'&&p.pending&&p.times)result={active:p.active??null,pending:p.pending,times:p.times}
+    }
+  }catch{}
+  journals.set(owner,result)
+  return result
 }
-
-export const usePrefs = create<PrefsStore>()(
-  persist(
-    (set, get) => ({
-      userId: null,
-      prefs: { ...DEFAULT_PREFERENCES },
-      settingsRevision: 0,
-      hydratedFor: null,
-
-      hydrate: async (userId: string) => {
-        if (get().hydratedFor === userId) return
-        set({ userId, hydratedFor: userId })
-        await get().refresh(userId)
-        // Section 13 item 3: intent queued before the last reload still
-        // deserves its automatic retry - the queue survives restarts.
-        if (Object.keys(pendingPatch).length > 0) {
-          setTimeout(() => { void get().flush() }, 0)
-        }
-      },
-
-      refresh: async (userId: string) => {
-        // Forced re-pull (realtime settings:changed handler); the hydratedFor
-        // guard only protects hydrate().
-        try {
-          const res = await fetch(`/api/settings?userId=${encodeURIComponent(userId)}`)
-          if (!res.ok) return
-          const data = (await res.json()) as { preferences?: PulsePrefs; revision?: number }
-          if (data.preferences) {
-            set({
-              prefs: mergePrefs(data.preferences),
-              userId,
-              settingsRevision: typeof data.revision === 'number' ? data.revision : get().settingsRevision,
-            })
-          }
-        } catch {
-          // offline → keep local persisted prefs; the queued intent retries
-          // on its backoff timer and server truth wins on next refresh
-        }
-      },
-
-      save: (patch: Partial<PulsePrefs>) => {
-        const { userId } = get()
-        const next = mergePrefs({ ...get().prefs, ...patch })
-        set({ prefs: next })
-        if (!userId) return
-        pendingPatch = { ...pendingPatch, ...patch }
-        retryDelayMs = 0 // a fresh user intent restarts the backoff curve
-        if (saveTimer) clearTimeout(saveTimer)
-        saveTimer = setTimeout(() => { void get().flush() }, 450)
-      },
-
-      flush: async () => {
-        if (saveTimer) { clearTimeout(saveTimer); saveTimer = null }
-        const { userId } = get()
-        if (!userId || Object.keys(pendingPatch).length === 0) return
-        const batch = pendingPatch
-        const intentAt = new Date().toISOString()
-        const fieldTimes: Record<string, string> = {}
-        for (const field of Object.keys(batch)) fieldTimes[field] = intentAt
-        const body = JSON.stringify({ userId, preferences: batch, clientId: freshClientId(), intentAt, fieldTimes })
-        const send = () => fetch('/api/settings', {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body,
-        })
-        try {
-          let res = await send()
-          if (res.status === 409) {
-            // Contention (or a probe verdict worth re-asking): ONE honest
-            // retry of the SAME durable instructions, then give up to backoff.
-            res = await send()
-          }
-          if (!res.ok) throw new Error(`settings write failed: ${res.status}`)
-          const data = (await res.json()) as { preferences?: PulsePrefs; revision?: number; superseded?: string[] }
-          // The response is authoritative: superseded fields arrive with the
-          // value that actually won, so adopting it resolves the conflict.
-          if (data.preferences) {
-            set({ prefs: mergePrefs(data.preferences) })
-          }
-          if (typeof data.revision === 'number') set({ settingsRevision: data.revision })
-          pendingPatch = {}
-          retryDelayMs = 0
-        } catch {
-          // Section 13 item 3: durable automatic retry - keep the intent,
-          // back off, never fabricate a receipt.
-          if (saveTimer) clearTimeout(saveTimer)
-          retryDelayMs = retryDelayMs === 0 ? RETRY_BASE_MS : Math.min(retryDelayMs * 2, RETRY_MAX_MS)
-          if (retryTimer) clearTimeout(retryTimer)
-          retryTimer = setTimeout(() => { void get().flush() }, retryDelayMs)
-        }
-      },
-    }),
-    {
-      name: 'pulse.prefs.v1',
-      partialize: (s) => ({ userId: s.userId, prefs: s.prefs, settingsRevision: s.settingsRevision }),
-    },
-  ),
-)
-
-/** Convenience selector hooks used across screens. */
-export function usePrefsValues(): PulsePrefs {
-  return usePrefs((s) => s.prefs)
+function persistJournal(owner:string,j:Journal){
+  try{window.localStorage.setItem(journalKey(owner),JSON.stringify(j))}catch{}
+}
+function freshClientId(){
+  return typeof crypto!=='undefined'&&'randomUUID' in crypto?crypto.randomUUID().replace(/-/g,''):`${Date.now().toString(16)}${Math.random().toString(16).slice(2)}${Math.random().toString(16).slice(2)}`.slice(0,32)
+}
+function current(owner:string,token?:string|null){
+  return getPulseUser()?.id===owner&&(token===undefined||readStoredToken(owner)===token)
+}
+function merged(server:unknown,j:Journal){
+  return mergePrefs({...mergePrefs(server),...j.active?.fields,...j.pending})
+}
+export const usePrefs=create<PrefsStore>()(persist((set,get)=>({
+  userId:null,prefs:privateDefaults(),settingsRevision:0,hydratedFor:null,
+  hydrate:async owner=>{
+    if(!current(owner))return
+    if(get().hydratedFor===owner)return
+    if(saveTimer){clearTimeout(saveTimer);saveTimer=null}
+    if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
+    retryDelay=0
+    const j=journal(owner)
+    set({userId:owner,hydratedFor:owner,prefs:merged(get().userId===owner?get().prefs:privateDefaults(),j),settingsRevision:get().userId===owner?get().settingsRevision:0})
+    await get().refresh(owner)
+    if(current(owner)&&(j.active||Object.keys(j.pending).length))void get().flush()
+  },
+  refresh:async owner=>{
+    if(!current(owner)||get().userId!==owner)return
+    const token=readStoredToken(owner)
+    if(!token)return
+    try{
+      const res=await fetch('/api/settings?userId='+encodeURIComponent(owner),{headers:{Authorization:'Bearer '+token},cache:'no-store'})
+      if(!res.ok)return
+      const data=await res.json() as {preferences?:PulsePrefs;revision?:number}
+      if(!current(owner,token)||get().userId!==owner||!data.preferences||typeof data.revision!=='number'||data.revision<get().settingsRevision)return
+      set({prefs:merged(data.preferences,journal(owner)),settingsRevision:data.revision})
+    }catch{}
+  },
+  save:patch=>{
+    const owner=get().userId
+    if(!owner||!current(owner))return
+    const j=journal(owner),now=new Date().toISOString()
+    j.pending={...j.pending,...patch}
+    for(const key of Object.keys(patch))j.times[key]=now
+    persistJournal(owner,j)
+    set({prefs:mergePrefs({...get().prefs,...patch})})
+    retryDelay=0
+    if(saveTimer)clearTimeout(saveTimer)
+    saveTimer=setTimeout(()=>void get().flush(),450)
+  },
+  flush:async()=>{
+    if(saveTimer){clearTimeout(saveTimer);saveTimer=null}
+    const owner=get().userId
+    if(!owner||!current(owner)||inFlight.has(owner))return
+    const token=readStoredToken(owner)
+    if(!token)return
+    const j=journal(owner)
+    if(!j.active){
+      if(!Object.keys(j.pending).length)return
+      j.active={clientId:freshClientId(),intentAt:new Date().toISOString(),fields:j.pending,fieldTimes:j.times}
+      j.pending={};j.times={};persistJournal(owner,j)
+    }
+    const active=j.active
+    inFlight.add(owner)
+    let retry=false
+    try{
+      const body=JSON.stringify({userId:owner,preferences:active.fields,clientId:active.clientId,intentAt:active.intentAt,fieldTimes:active.fieldTimes})
+      const res=await fetch('/api/settings',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body,cache:'no-store'})
+      if(!res.ok)throw Error('Settings not confirmed')
+      const data=await res.json() as {preferences?:PulsePrefs;revision?:number;applied?:string[];superseded?:string[]}
+      if(!data.preferences||typeof data.revision!=='number'||!Array.isArray(data.applied)||!Array.isArray(data.superseded)||
+        !Object.keys(active.fields).every(key=>data.applied!.includes(key)||data.superseded!.includes(key)))throw Error('Invalid settings receipt')
+      if(j.active?.clientId!==active.clientId)return
+      j.active=null;persistJournal(owner,j)
+      if(current(owner,token)&&get().userId===owner){
+        if(data.revision>=get().settingsRevision)set({prefs:merged(data.preferences,j),settingsRevision:data.revision})
+        else await get().refresh(owner)
+      }
+      retryDelay=0
+    }catch{retry=true}
+    finally{
+      inFlight.delete(owner)
+      if(current(owner)&&get().userId===owner&&(j.active||Object.keys(j.pending).length)){
+        if(retryTimer)clearTimeout(retryTimer)
+        retryDelay=retry?Math.min(retryDelay?retryDelay*2:4000,30000):0
+        retryTimer=setTimeout(()=>void get().flush(),retryDelay)
+      }
+    }
+  },
+}),{
+  name:'pulse.prefs.v1',
+  partialize:s=>({userId:s.userId,prefs:s.prefs,settingsRevision:s.settingsRevision}),
+}))
+export function usePrefsValues():PulsePrefs{
+  return usePrefs(s=>s.prefs)
 }

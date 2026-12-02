@@ -161,6 +161,7 @@ public struct WireUser: Codable, Hashable, Sendable, Identifiable {
     public let createdAt: String?
     public let lastSeenAt: String?
     public let verified: Bool?
+    public var availability: String? = nil
 }
 
 public struct WireUsersPage: Codable, Sendable {

@@ -38,6 +38,7 @@ data class FullUserDto(
     val statusText: String? = null,
     val createdAt: String? = null,
     val lastSeenAt: String? = null,
+    val availability: String? = null,
 )
 
 @Serializable

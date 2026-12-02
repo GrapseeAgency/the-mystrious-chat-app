@@ -39,7 +39,7 @@ export async function deliverMessageNotification(
     const blockedIds = new Set(blocked.flatMap(row => [row.blockerId, row.blockedId]).filter(id => id !== message.senderId))
     const targets = message.conversation.participants.filter(row =>
       (row.userId !== message.senderId || message.viaAutomation) && !blockedIds.has(row.userId) &&
-      (!row.mutedUntil || row.mutedUntil <= now))
+      (!row.mutedUntil || row.mutedUntil <= now) && privacyPreferenceEnabled(row.user.preferences,'messageAlerts'))
     if (!targets.length) return null
     const sender = messageDisplayName(message)
     // No rich-payload text is copied into notifications. Single-use captions

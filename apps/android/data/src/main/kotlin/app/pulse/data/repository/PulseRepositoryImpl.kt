@@ -6715,6 +6715,7 @@ fun FullUserDto.toUserProfile(): UserProfile = UserProfile(
     statusText = statusText,
     createdAtIso = createdAt,
     lastSeenIso = lastSeenAt,
+    availability = availability?.takeIf{it in setOf("available","away","dnd")},
 )
 
 /** One directory row (GET /api/channels) → the channels-page model. */

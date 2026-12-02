@@ -131,6 +131,9 @@ export async function PATCH(req: Request) {
   const denied = await requireActionOwner(req, userId, 'settings')
   if (denied) return denied
   const patch = body.preferences as Record<string, unknown>
+  if (Object.prototype.hasOwnProperty.call(patch,'presenceMode') && !['available','away','dnd','invisible'].includes(patch.presenceMode as string)) {
+    return NextResponse.json({error:'Unknown availability mode.'},{status:400})
+  }
   for (const key of ['readReceipts', 'lastSeenVisible', 'typingVisible', 'notifPreviews', 'storyViewReceipts']) {
     if (Object.prototype.hasOwnProperty.call(patch, key) && typeof patch[key] !== 'boolean') {
       return NextResponse.json({ error: `${key} must be a boolean.` }, { status: 400 })

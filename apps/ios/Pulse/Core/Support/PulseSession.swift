@@ -2255,7 +2255,7 @@ public final class PulseSession: ObservableObject {
         do {
             if try store.cachedConversation(id: conversationId)?.isMuted == true { return }
         } catch { return } // A cache failure is not permission to ignore mute policy.
-        guard !(prefs?.isQuietHoursNow ?? false) else { return } // quiet - stay silent
+        guard !(prefs?.isQuietHoursNow ?? false), prefs?.presenceMode != "dnd" else { return } // quiet or DND
         // Replay must not repeat the sound, haptic or preview. Storage and
         // signal fanout remain independent of this bounded alert history.
         guard recentIncomingAlerts.admit(roomId: conversationId, messageId: message.id) else { return }

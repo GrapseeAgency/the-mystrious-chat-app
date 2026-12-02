@@ -327,6 +327,7 @@ data class UserProfile(
     val statusText: String? = null,
     val createdAtIso: String? = null,
     val lastSeenIso: String? = null,
+    val availability: String? = null,
 ) {
     val firstName: String get() = name.trim().split(Regex("\\s+")).firstOrNull().orEmpty().ifBlank { name }
 }

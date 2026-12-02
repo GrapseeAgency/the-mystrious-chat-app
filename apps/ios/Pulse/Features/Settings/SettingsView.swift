@@ -779,6 +779,14 @@ struct SettingsView: View {
 
     private var privacyCard: some View {
         settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
+            Picker("Availability",selection:Binding(get:{prefs.presenceMode},set:{prefs.setPresenceMode($0)})){
+                Text("Available").tag("available")
+                Text("Away").tag("away")
+                Text("Do not disturb").tag("dnd")
+                Text("Invisible").tag("invisible")
+            }.pickerStyle(.menu)
+            Text(prefs.presenceMode=="dnd" ? "Suppress incoming message alerts." : prefs.presenceMode=="invisible" ? "Hide last seen, online presence and typing." : prefs.presenceMode=="away" ? "Manually mark yourself away." : "Actual online presence depends on your connection and privacy.")
+                .font(.caption).foregroundStyle(.secondary)
             toggleRow(icon: "eye", title: "Last seen & online", description: "Let people see when you were last active or online.", isOn: prefs.lastSeenVisible) {
                 prefs.setLastSeenVisible($0)
             }

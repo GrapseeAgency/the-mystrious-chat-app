@@ -169,7 +169,7 @@ function UserPageBody({
   })
 
   const user = userQuery.data
-  const online = user !== undefined ? onlineIds.has(user.id) : false
+  const online = user !== undefined && user.lastSeenAt !== null ? onlineIds.has(user.id) : false
 
   /** groups where BOTH the viewer and this person are members (real overlap) */
   const sharedGroups = useMemo(() => {
@@ -412,7 +412,7 @@ function UserPageBody({
                 )}
               />
               <span className="truncate text-[11px] font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                {online ? 'Online now' : user.lastSeenAt ? activeAgoLabel(user.lastSeenAt, nowTick) : 'Last seen hidden'}
+                {online ? user.availability === 'dnd' ? 'Do not disturb' : user.availability === 'away' ? 'Away' : 'Online now' : user.lastSeenAt ? activeAgoLabel(user.lastSeenAt, nowTick) : 'Last seen hidden'}
               </span>
             </div>
           </motion.div>

@@ -15,6 +15,7 @@ export interface AppUser {
   /** ISO - "profile last active". R46: null when the user hides last seen
    *  (server scrubs the stamp; realtime presence is a separate signal). */
   lastSeenAt: string | null
+  availability?: 'available' | 'away' | 'dnd' | null
 }
 
 /** Minimal sender embedded in messages */

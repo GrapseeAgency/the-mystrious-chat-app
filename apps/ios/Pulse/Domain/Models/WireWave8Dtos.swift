@@ -52,6 +52,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
     public var notifSound: Bool?
     public var notifVibrate: Bool?
     public var lastSeenVisible: Bool?
+    public var presenceMode: String?
     public var readReceipts: Bool?
     /// Section 9 item 3: disclose STORY view receipts to story authors
     /// (server-enforced; off = never appear in their viewer lists or counts).
@@ -66,6 +67,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
     enum CodingKeys: String, CodingKey {
         case bubbleRadius, density, wallpaper, notifPreviews, notifSound
         case notifVibrate, lastSeenVisible, readReceipts, storyViewReceipts, typingVisible, reducedMotion
+        case presenceMode
         case convThemes = "chat.convThemes"
     }
 
@@ -77,6 +79,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
         notifSound: Bool? = nil,
         notifVibrate: Bool? = nil,
         lastSeenVisible: Bool? = nil,
+        presenceMode: String? = nil,
         readReceipts: Bool? = nil,
         storyViewReceipts: Bool? = nil,
         typingVisible: Bool? = nil,
@@ -90,6 +93,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
         self.notifSound = notifSound
         self.notifVibrate = notifVibrate
         self.lastSeenVisible = lastSeenVisible
+        self.presenceMode = presenceMode
         self.readReceipts = readReceipts
         self.storyViewReceipts = storyViewReceipts
         self.typingVisible = typingVisible
@@ -108,6 +112,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
         if let notifSound { body["notifSound"] = notifSound }
         if let notifVibrate { body["notifVibrate"] = notifVibrate }
         if let lastSeenVisible { body["lastSeenVisible"] = lastSeenVisible }
+        if let presenceMode { body["presenceMode"] = presenceMode }
         if let readReceipts { body["readReceipts"] = readReceipts }
         if let storyViewReceipts { body["storyViewReceipts"] = storyViewReceipts }
         if let typingVisible { body["typingVisible"] = typingVisible }

@@ -113,6 +113,7 @@ private data class ResolvedPrefs(
     val notifSound: Boolean,
     val notifVibrate: Boolean,
     val lastSeenVisible: Boolean,
+    val presenceMode:String,
     val readReceipts: Boolean,
     val typingVisible: Boolean,
     val reducedMotion: Boolean,
@@ -127,6 +128,7 @@ private fun WirePulsePrefs.resolvedOrDefaults(): ResolvedPrefs = ResolvedPrefs(
     notifSound = notifSound ?: true,
     notifVibrate = notifVibrate ?: false,
     lastSeenVisible = lastSeenVisible == true,
+    presenceMode = presenceMode ?: "invisible",
     readReceipts = readReceipts == true,
     typingVisible = typingVisible == true,
     reducedMotion = reducedMotion ?: false,
@@ -1663,6 +1665,16 @@ private fun PrivacySection(
     LaunchedEffect(repository, ownerEpoch, showBlocked) { if (showBlocked) reloadBlocks() }
 
     SettingsGroup("Visibility") {
+        Column(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+            Text("Availability",color=MirrorArt.Text,fontWeight=FontWeight.SemiBold,fontSize=14.sp)
+            listOf("available" to "Available","away" to "Away","dnd" to "Do not disturb","invisible" to "Invisible").forEach{(mode,label)->
+                Row(Modifier.fillMaxWidth().heightIn(min=48.dp).clickable{onPrefs(WirePulsePrefs(presenceMode=mode))},verticalAlignment=Alignment.CenterVertically){
+                    androidx.compose.material3.RadioButton(selected=prefs.presenceMode==mode,onClick={onPrefs(WirePulsePrefs(presenceMode=mode))})
+                    Text(label,color=MirrorArt.Text,fontSize=14.sp)
+                }
+            }
+            Text(when(prefs.presenceMode){"dnd"->"Suppress incoming message alerts.";"invisible"->"Hide last seen, online presence and typing.";"away"->"Manually mark yourself away.";else->"Actual online presence depends on your connection and privacy."},color=MirrorArt.Text.copy(alpha=.7f),fontSize=12.sp)
+        }
         SettingsToggleRow(
             glyph = "LEye",
             title = "Last seen & online",
