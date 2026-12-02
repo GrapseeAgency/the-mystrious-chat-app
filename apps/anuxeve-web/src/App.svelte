@@ -3,6 +3,7 @@
  import Auth from './Auth.svelte'
  import Message from './Message.svelte'
  import GlobalChat from './GlobalChat.svelte'
+ import Communities from './Communities.svelte'
  import LivingTree from './LivingTree.svelte'
  import StoryMusic from './StoryMusic.svelte'
  import Constellation from './Constellation.svelte'
@@ -13,12 +14,12 @@
  let search='',scope='global',nextPeople=null,nextConnections=null
  let body='',effect='none',sendAttempt=null
  let caption='',background='dawn',visibility='private',music='none',storyAttempt=null
- let security=null,armed=false,composer=false,retireArmed=false,scroller,globalOpen=false,tree=null,constellationRoot=null,expressionPeer=null
+ let security=null,armed=false,composer=false,retireArmed=false,scroller,globalOpen=false,tree=null,constellationRoot=null,expressionPeer=null,communitiesOpen=false
  const tabs=[['home','⌂','Home'],['explore','✧','Explore'],['plus','＋','Create'],['alerts','♧','Notifications'],['profile','◉','Profile']]
  function current(e){return session&&epoch===e}
  async function call(path,options={}){const e=epoch,token=session?.token;if(!token)throw Error('Sign in.');const r=await api(path,{...options,token});if(!current(e)||session.token!==token)throw Error('Account changed.');return r}
  function owner(r,key){return requireOwner(r,session.user.id,key)}
- function reset(){epoch++;loadSerial++;session=null;globalOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';sendAttempt=null;storyAttempt=null;security=null;armed=false}
+ function reset(){epoch++;loadSerial++;session=null;globalOpen=false;communitiesOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';sendAttempt=null;storyAttempt=null;security=null;armed=false}
  function signIn(r){reset();session=r;void load()}
  async function action(fn){if(busy||!session)return;const e=epoch;busy=true;error='';try{await fn()}catch(err){if(current(e))error=err.message}finally{if(current(e))busy=false}}
  async function load(){
@@ -45,7 +46,7 @@
  }
  const timer=setInterval(()=>{if(session&&!busy&&document.visibilityState==='visible')void load()},10000)
  onDestroy(()=>clearInterval(timer))
- function navigate(next){if(busy)return;loadSerial++;reading=false;globalOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];retireArmed=false;draft=null;connections=[];nextConnections=null
+ function navigate(next){if(busy)return;loadSerial++;reading=false;globalOpen=false;communitiesOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];retireArmed=false;draft=null;connections=[];nextConnections=null
   if(next==='plus'){composer=true;return}
   composer=false;tab=next;void load()
  }
@@ -127,7 +128,8 @@
   <header class="app-header"><div><span class="eyebrow">Anuxeve</span><h1>{room?room.name:composer?'New story':tab==='home'?'Your world':tab==='explore'?'Explore':tab==='alerts'?'Notifications':'Your profile'}</h1></div><div class="avatar" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div></header>
   {#if error}<div class="notice" role="alert">{error}<button aria-label="Dismiss error" on:click={()=>error=''}>×</button></div>{/if}
   <main class="main-content">
-   {#if expressionPeer}{#key expressionPeer}<Expression {call} owner={session.user.id} subject={expressionPeer} onClose={()=>expressionPeer=null}/>{/key}
+   {#if communitiesOpen}<Communities {call} owner={session.user.id} onClose={()=>communitiesOpen=false}/>
+   {:else if expressionPeer}{#key expressionPeer}<Expression {call} owner={session.user.id} subject={expressionPeer} onClose={()=>expressionPeer=null}/>{/key}
    {:else if constellationRoot}{#key constellationRoot}<Constellation root={constellationRoot} owner={session.user.id} {call} onClose={()=>constellationRoot=null}/>{/key}
    {:else if globalOpen}<GlobalChat {call} owner={session.user.id} onClose={()=>globalOpen=false}/>
    {:else if composer}
@@ -140,9 +142,11 @@
    {:else if tab==='home'}
     <section><div class="section-title"><h2>Stories</h2><button on:click={()=>navigate('plus')}>+ Your story</button></div><div class="story-grid">{#each stories as story (story.id)}<article class={'story-preview '+story.background}><strong>{story.name}</strong><p>{story.caption}</p>{#if story.music!=='none'}<StoryMusic track={story.music}/>{/if}<button on:click={()=>constellationRoot=story.id}>Starlink</button>{#if story.authorId===session.user.id}<button disabled={busy} on:click={()=>action(()=>removeStory(story.id))}>Remove</button>{/if}</article>{:else}<p class="muted">No stories yet. Share your first moment.</p>{/each}</div></section>
     <button class="list-row" on:click={()=>globalOpen=true}><span class="avatar">◎</span><div class="grow"><strong>Global Chat</strong><small>Meet people worldwide</small></div>→</button>
+    <button class="list-row" on:click={()=>communitiesOpen=true}><span class="avatar">♧</span><div class="grow"><strong>Communities</strong><small>Private groups and premium communities</small></div>→</button>
     <section><h2>Conversations</h2>{#each rooms as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{room=r;messages=[];nextMessages=null;await refreshMessages()})}><span class="avatar">{r.name.slice(0,1)}</span><strong>{r.name}</strong>{#if r.unreadCount}<span class="count">{r.unreadCount}</span>{/if}</button>{:else}<p class="muted">Your chats will appear here. Find a connection in Explore.</p>{/each}</section>
    {:else if tab==='explore'}
     <button class="list-row" on:click={()=>globalOpen=true}><span class="avatar">◎</span><strong>Global Chat</strong>→</button>
+    <button class="list-row" on:click={()=>communitiesOpen=true}><span class="avatar">♧</span><strong>Communities</strong>→</button>
     <section class="panel"><h2>Find people</h2>{#if !profile||profile.discovery==='off'}<p class="muted">Discovery is opt-in. Enable it in your profile.</p><button on:click={()=>navigate('profile')}>Discovery settings</button>{:else}<form class="actions" on:submit|preventDefault={()=>action(()=>discover(false))}><input aria-label="Search name or username" bind:value={search} placeholder="Name or @username"><select aria-label="Discovery scope" bind:value={scope}><option value="global">Global</option><option value="region">My region</option></select><button class="primary" disabled={busy}>Search</button></form>{#each people as p (p.id)}<div class="list-row"><span class="avatar" style={'--avatar:'+p.color}>{p.name.slice(0,1)}</span><div class="grow"><strong>{p.name}</strong><small>@{p.username}</small></div><button disabled={busy} on:click={()=>action(()=>spark(p.id))}>Spark / chat</button></div>{:else}<p class="muted">No matching people.</p>{/each}{#if nextPeople}<button disabled={busy} on:click={()=>action(()=>discover(true))}>More people</button>{/if}{/if}</section>
     <section><h2>Connections</h2>{#each connections as c (c.peerId)}<article class="panel compact"><strong>{c.name}</strong><small>@{c.username} · {c.state}</small><div class="actions">{#if c.state==='connected'}<button disabled={busy} on:click={()=>action(()=>openPeer(c.peerId))}>Chat</button><button on:click={()=>expressionPeer=c.peerId}>Profile world</button>{/if}{#each actions(c.state) as a}<button disabled={busy} on:click={()=>action(()=>change(c.peerId,a[0],c.revision))}>{a[1]}</button>{/each}<button disabled={busy} on:click={()=>action(async()=>{await call('/api/v2/blocks/'+c.peerId,{method:'POST'});await load()})}>Block</button></div></article>{:else}<p class="muted">No connections yet.</p>{/each}{#if nextConnections}<button disabled={busy} on:click={()=>action(moreConnections)}>More connections</button>{/if}</section>
    {:else if tab==='alerts'}

@@ -105,6 +105,7 @@ func (s *server) communityMembership(w http.ResponseWriter,r *http.Request)error
    var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM community_members WHERE community_id=$1 AND state IN ('joined','invited')",id).Scan(&n);err!=nil{return err};if n>=250{return fail(409,"Community member limit reached.")}
    if _,err=tx.ExecContext(ctx,"INSERT INTO community_members(community_id,account_id,role,state) VALUES($1,$2,'member','invited') ON CONFLICT(community_id,account_id) DO UPDATE SET state='invited',revision=community_members.revision+1,joined_at=NULL WHERE community_members.state='left'",id,b.PeerID);err!=nil{return err}
   }else{if _,err=tx.ExecContext(ctx,"UPDATE community_members SET state='left',revision=revision+1,joined_at=NULL WHERE community_id=$1 AND account_id=$2 AND role='member' AND state<>'left'",id,b.PeerID);err!=nil{return err}}
+  if _,err=tx.ExecContext(ctx,"UPDATE community_members SET revision=revision+1 WHERE community_id=$1 AND account_id=$2",id,owner);err!=nil{return err}
  case "accept","decline","leave":
   if c.Role=="owner"{return fail(403,"The owner must close the community.")}
   if (b.Action=="leave"&&c.State!="joined")||(b.Action!="leave"&&c.State!="invited"){return fail(409,"Action unavailable.")}
