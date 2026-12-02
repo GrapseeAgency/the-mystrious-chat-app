@@ -38,8 +38,28 @@ internal class ComposerJournal(private val db: PulseDatabase) {
             (key(it.owner,it.kind,it.targetId,it.rootId) == row.key || held(key(it.owner,it.kind,it.targetId,it.rootId)) == row.key) && UUID.fromString(it.desiredId).toString() == it.desiredId) { "Unreadable composer intent" }
         it.flight?.let { f -> check(f.clientId.isNotBlank() && f.expectedRevision.isNotBlank()) }
     }
-    private suspend fun put(key: String, value: ComposerIntentDto) = dao.upsert(Wave7CacheEntity(key,
-        PulseJson.encodeToString(ComposerIntentDto.serializer(),value), dao.nextSavedOrder(prefix(value.owner))))
+    private suspend fun put(key: String, value: ComposerIntentDto) = db.withTransaction {
+        if(dao.get("anuxeve-retired-dm:v1|"+value.conversationId)!=null)throw CancellationException("Conversation retired")
+        dao.upsert(Wave7CacheEntity(key,PulseJson.encodeToString(ComposerIntentDto.serializer(),value),dao.nextSavedOrder(prefix(value.owner))))
+    }
+    suspend fun purgeRetiredRoom(owner:String,room:String)=db.withTransaction {
+        for(p in listOf(prefix(owner),held(prefix(owner)))){
+            var cursor=""
+            while(true){
+                val keys=dao.savedVersionKeys(p,cursor)
+                for(k in keys){
+                    val row=dao.get(k)?:continue
+                    val value=runCatching{decode(row)}.getOrNull()?:continue
+                    if(value.owner==owner&&value.conversationId==room){
+                        dao.delete(k)
+                        dao.delete(head(key(owner,value.kind,value.targetId,value.rootId)))
+                    }
+                }
+                if(keys.size<100)break
+                cursor=keys.last()
+            }
+        }
+    }
 
     /** Caller may include this nested Room transaction in draft/send atomic handoff. */
     suspend fun stage(owner: String, kind: String, target: String, room: String, root: String?, text: String,
@@ -113,6 +133,7 @@ internal class ComposerJournal(private val db: PulseDatabase) {
                 try { pending = decode(row) } catch (_: Exception) {
                     db.withTransaction { dao.upsert(row.copy(key=held(row.key))); dao.acknowledgeReadIntent(row.key,row.json) }; continue
                 }
+                if(dao.get("anuxeve-retired-dm:v1|"+pending.conversationId)!=null){dao.acknowledgeReadIntent(row.key,row.json);continue}
                 if ((!pending.ready && pending.flight == null) || pending.blocked != null) { dao.deferReadIntent(row.key,row.json,prefix(owner)); continue }
                 try {
                     if (pending.flight == null) {

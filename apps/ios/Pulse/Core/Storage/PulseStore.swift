@@ -608,6 +608,24 @@ public final class PulseStore: Sendable {
             for table in ["savedMessages","outbox","message","topics","draft","stagedAttachment","attachmentReceipt"]{
                 try db.execute(sql:"DELETE FROM "+table+" WHERE conversationId=?",arguments:[room])
             }
+            let draftRows=try String.fetchAll(db,sql:"SELECT conversationId FROM draft")
+            for scope in draftRows where (try? PulseThreadDraft.scope(scope).room)==room{
+                try db.execute(sql:"DELETE FROM draft WHERE conversationId=?",arguments:[scope])
+            }
+            try db.execute(sql:"UPDATE recordingJournal SET cancelledAt=? WHERE conversationId=? AND cancelledAt IS NULL",arguments:[Date().timeIntervalSince1970,room])
+            for prefix in [Self.composerPrefix(receipt.viewerId),Self.heldComposer(Self.composerPrefix(receipt.viewerId))]{
+                var cursor=""
+                while true{
+                    let entries=try Row.fetchAll(db,sql:"SELECT key,json FROM wave7Cache WHERE substr(key,1,length(?))=? AND key>? ORDER BY key LIMIT 100",arguments:[prefix,prefix,cursor])
+                    for entry in entries{
+                        let key:String=entry["key"],json:String=entry["json"]
+                        cursor=key
+                        guard let value=try? Self.decodeComposer(json,key:key),value.owner==receipt.viewerId,value.conversationId==room else{continue}
+                        try db.execute(sql:"DELETE FROM wave7Cache WHERE key IN (?,?)",arguments:[key,Self.composerHead(Self.composerKey(value))])
+                    }
+                    if entries.count<100{break}
+                }
+            }
             try db.execute(sql:"DELETE FROM conversation WHERE id=?",arguments:[room])
         }
     }
@@ -1685,6 +1703,7 @@ public final class PulseStore: Sendable {
     /// metadata (the older selection was never sent; the replacement wins).
     public func stageAttachment(_ staged: StagedAttachmentRow) throws {
         try dbQueue.write { db in
+            guard try !Self.dmRetired(db,staged.conversationId) else{throw CocoaError(.userCancelled)}
             try db.execute(sql: """
                 INSERT INTO stagedAttachment (\(Self.stagedColumns), createdAt)
                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -1867,6 +1886,10 @@ public final class PulseStore: Sendable {
     /// nil means never edited locally; an empty string means explicitly cleared.
     private func recoverableDraftCheckpoint(_ db: Database, room: String) throws -> PulseDraftCheckpointJournal.Snapshot? {
         guard let snapshot = try draftCheckpoints.read(room) else { return nil }
+        if let scope=try? PulseThreadDraft.scope(room),try Self.dmRetired(db,scope.room){
+            try? draftCheckpoints.remove(room,id:snapshot.id)
+            return nil
+        }
         let accepted = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key=?", arguments: [draftCheckpoints.receiptKey(room)])
         if accepted == snapshot.id.uuidString {
             try? draftCheckpoints.remove(room, id: snapshot.id)
@@ -2454,6 +2477,7 @@ extension PulseStore {
         return try decodeComposer(json,key: key)
     }
     private static func putComposer(_ db: Database, key: String, value: PulseComposerIntent) throws {
+        guard try !Self.dmRetired(db,value.conversationId) else{throw CocoaError(.userCancelled)}
         let prefix = composerPrefix(value.owner)
         let order = try Double.fetchOne(db,sql: "SELECT COALESCE(MAX(updatedAt),0)+1 FROM wave7Cache WHERE substr(key,1,length(?))=?",arguments: [prefix,prefix]) ?? 1
         let json = String(decoding: try JSONEncoder().encode(value),as: UTF8.self)
@@ -2603,6 +2627,7 @@ extension PulseStore {
         try db.execute(sql: "INSERT INTO wave7Cache(key,json,updatedAt) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET json=excluded.json,updatedAt=excluded.updatedAt",arguments: [localEditKey(owner: owner,id: id),json,Date().timeIntervalSince1970])
     }
     func saveComposerEdit(_ message: WireChatMessage, text: String, owner: String) throws {
+        guard try !isDmRetired(message.conversationId) else{throw CocoaError(.userCancelled)}
         guard composerOwner == nil || composerOwner == owner, message.senderId == owner else { throw CocoaError(.coderInvalidValue) }
         try draftFence.withEditSnapshot(Self.localEditKey(owner: owner,id: message.id)) { memory in
             let previous = try memory ?? dbQueue.read { try self.recoveryLocalEdit($0,owner: owner,id: message.id) }

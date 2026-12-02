@@ -726,6 +726,8 @@ interface AttachmentConsumptionDao {
 
 @Dao
 interface RecordingJournalDao {
+    @Query("UPDATE recording_journal SET cancelledAt = :now WHERE conversationId = :room AND cancelledAt IS NULL")
+    suspend fun cancelForRetiredDm(room:String,now:Long)
     @Query("SELECT * FROM recording_journal ORDER BY startedAt ASC")
     suspend fun all(): List<RecordingJournalEntity>
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -1095,6 +1097,8 @@ interface OutboxDao {
 
 @Dao
 interface DraftDao {
+    @Query("DELETE FROM draft WHERE conversationId = :room OR substr(conversationId,1,length(:threadPrefix)) = :threadPrefix")
+    suspend fun deleteForRetiredDm(room:String,threadPrefix:String)
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(draft: DraftEntity)
 

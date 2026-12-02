@@ -2138,6 +2138,7 @@ class PulseRepositoryImpl constructor(
         val key = withContext(Dispatchers.IO) { attachmentFiles().put(draft.selectionId, validated.dataUrl) }
         database.withTransaction {
             requireAttachmentSession(sessionKey)
+            check(!dmRetired(draft.conversationId)){"Conversation retired"}
             database.attachmentDraftDao().upsert(app.pulse.data.local.AttachmentDraftEntity.from(validated, key))
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             requireAttachmentSession(sessionKey)
@@ -2147,7 +2148,7 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun loadAttachmentDraft(conversationId: String, sessionKey: String): Result<app.pulse.domain.model.AttachmentDraft?> = try {
         requireAttachmentSession(sessionKey)
-        val saved = database.attachmentDraftDao().get(conversationId)
+        val saved = if(dmRetired(conversationId))null else database.attachmentDraftDao().get(conversationId)
         val draft = saved?.let { withContext(Dispatchers.IO) { it.toDomain(attachmentFiles().read(it.fileKey)) } }
         requireAttachmentSession(sessionKey)
         Result.success(draft)
@@ -4184,8 +4185,10 @@ class PulseRepositoryImpl constructor(
         }
         return snapshot
     }
-    private suspend fun persistedDraftOrCheckpoint(key: String): String? =
-        recoverableDraftCheckpoint(key)?.text ?: draftDao.get(key)?.text
+    private suspend fun persistedDraftOrCheckpoint(key: String): String? {
+        if(dmRetired(app.pulse.domain.model.composerDraftScope(key).first))return null
+        return recoverableDraftCheckpoint(key)?.text ?: draftDao.get(key)?.text
+    }
 
     private val draftWrites = DraftWriteCoordinator.forDatabase(database)
     private val draftVersions = draftWrites.versions
@@ -6442,7 +6445,9 @@ class PulseRepositoryImpl constructor(
                 outboxDao.deleteForRetiredDm(room)
                 messageDao.deleteForRetiredDm(room)
                 topicDao.deleteByConversation(room)
-                draftDao.delete(room)
+                draftDao.deleteForRetiredDm(room,"thread-draft:v1|"+room.length+":"+room+"|")
+                recordingJournalDao.cancelForRetiredDm(room,System.currentTimeMillis())
+                composerJournal.purgeRetiredRoom(owner,room)
                 conversationDao.delete(room)
                 requireConversationOwner(owner,epoch)
             }
