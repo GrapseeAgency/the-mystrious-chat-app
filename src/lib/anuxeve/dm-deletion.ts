@@ -90,3 +90,19 @@ export async function deleteDM(req:Request,id:string){
   }
   return outcome.response
 }
+
+/** Account-only, immutable retirement feed. A bounded lexicographic scan can
+ * restart from the beginning; a newly inserted ID behind a cursor is picked
+ * up on the next sweep. Never use wall-clock time as a lossless watermark. */
+export async function deletionReceipts(req:Request){
+  const owner=await actor(req)
+  if(typeof owner!=='string')return owner
+  const after=new URL(req.url).searchParams.get('after')??''
+  if(after&&!/^[A-Za-z0-9_-]{1,128}$/.test(after))return invalid('Invalid retirement cursor.',400)
+  const rows=await db.$queryRaw<Retired[]>`SELECT conversationId,lowId,highId,actorId,deletedAtMs FROM AnuxeveDeletedDM
+    WHERE (lowId=${owner} OR highId=${owner}) AND conversationId>${after}
+    ORDER BY conversationId LIMIT 101`
+  const page=rows.slice(0,100)
+  return socialJson({viewerId:owner,receipts:page.map(row=>({viewerId:owner,conversationId:row.conversationId,state:'deleted',
+    deletedAt:new Date(Number(row.deletedAtMs)).toISOString()})),nextCursor:rows.length>100?page[page.length-1].conversationId:null})
+}
