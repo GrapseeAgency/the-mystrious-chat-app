@@ -1,0 +1,143 @@
+<script>
+ import {onDestroy,tick} from 'svelte'
+ import Auth from './Auth.svelte'
+ import Message from './Message.svelte'
+ import {api,requireOwner} from './api.js'
+ let session=null,epoch=0,tab='home',error='',busy=false,reading=false
+ let profile=null,draft=null,rooms=[],connections=[],people=[],stories=[],room=null,messages=[],nextMessages=null
+ let search='',scope='global',nextPeople=null,nextConnections=null
+ let body='',effect='none',sendAttempt=null
+ let caption='',background='dawn',visibility='private',music='none',storyAttempt=null
+ let security=null,armed=false,composer=false,retireArmed=false,scroller
+ const tabs=[['home','⌂','Home'],['explore','✧','Explore'],['plus','＋','Create'],['alerts','♧','Notifications'],['profile','◉','Profile']]
+ function current(e){return session&&epoch===e}
+ async function call(path,options={}){const e=epoch,token=session?.token;if(!token)throw Error('Sign in.');const r=await api(path,{...options,token});if(!current(e)||session.token!==token)throw Error('Account changed.');return r}
+ function owner(r,key){return requireOwner(r,session.user.id,key)}
+ function reset(){epoch++;session=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';sendAttempt=null;storyAttempt=null;security=null;armed=false}
+ function signIn(r){reset();session=r;void load()}
+ async function action(fn){if(busy||!session)return;const e=epoch;busy=true;error='';try{await fn()}catch(err){if(current(e))error=err.message}finally{if(current(e))busy=false}}
+ async function load(){
+  if(!session||reading)return;reading=true;const e=epoch,active=tab,target=room?.id
+  try{
+   if(active==='home'||active==='alerts'){
+    const r=owner(await call('/api/v2/rooms'));rooms=r.rooms
+    if(active==='home'){stories=owner(await call('/api/v2/stories')).stories}
+   }
+   if(active==='explore'||active==='alerts'){
+    const r=owner(await call('/api/anuxeve/connections?filter='+(active==='alerts'?'incoming':'all')))
+    connections=r.connections;nextConnections=r.nextCursor
+   }
+   if(active==='profile'||active==='explore'){
+    profile=await call('/api/v2/profile');if(profile.id!==session.user.id)throw Error('Profile identity mismatch.')
+    if(active==='profile'&&!draft)draft={...profile}
+    if(active==='explore'&&profile.discovery!=='off')await discover(false)
+    if(active==='profile')security=owner(await call('/api/anuxeve/auth/security'))
+   }
+   if(target&&room?.id===target)await refreshMessages()
+  }catch(err){if(current(e))error=err.message}
+  finally{reading=false}
+ }
+ const timer=setInterval(()=>{if(session&&!busy&&document.visibilityState==='visible')void load()},10000)
+ onDestroy(()=>clearInterval(timer))
+ function navigate(next){if(busy)return;error='';room=null;messages=[];retireArmed=false;draft=null;connections=[];nextConnections=null
+  if(next==='plus'){composer=true;return}
+  composer=false;tab=next;void load()
+ }
+ async function discover(more){
+  const suffix=more&&nextPeople?'&after='+encodeURIComponent(nextPeople):''
+  const r=owner(await call('/api/anuxeve/discovery?scope='+scope+'&q='+encodeURIComponent(search)+suffix))
+  if(r.scope!==scope)throw Error('Discovery scope mismatch.')
+  people=more?[...people,...r.people]:r.people;nextPeople=r.nextCursor
+ }
+ async function moreConnections(){
+  if(!nextConnections)return
+  const r=owner(await call('/api/anuxeve/connections?filter='+(tab==='alerts'?'incoming':'all')+'&after='+encodeURIComponent(nextConnections)))
+  connections=[...connections,...r.connections];nextConnections=r.nextCursor
+ }
+ function actions(state){return state==='incoming'?[['accept','Ignite'],['decline','Decline']]:state==='outgoing'?[['cancel','Cancel Spark']]:state==='connected'?[['remove','Disconnect']]:[['spark','Spark']]}
+ async function change(peer,act,revision){
+  const r=owner(await call('/api/anuxeve/connections/'+encodeURIComponent(peer),{method:'POST',body:{action:act,revision}}))
+  if(r.peerId!==peer||r.revision!==revision+1)throw Error('Connection change not confirmed.')
+  await load()
+ }
+ async function spark(peer){
+  const r=owner(await call('/api/anuxeve/connections/'+encodeURIComponent(peer)))
+  if(r.peerId!==peer)throw Error('Connection mismatch.')
+  if(r.state==='none')await change(peer,'spark',r.revision)
+  else if(r.state==='connected')await openPeer(peer)
+  else error='This connection already has a pending Spark.'
+ }
+ async function openPeer(peer){
+  const r=owner(await call('/api/v2/rooms',{method:'POST',body:{peerId:peer}}));if(!r.roomId)throw Error('Room not confirmed.')
+  const item=connections.find(c=>c.peerId===peer)||people.find(p=>p.id===peer)
+  tab='home';room={id:r.roomId,peerId:peer,name:item?.name??'Conversation'};messages=[];await refreshMessages()
+ }
+ async function refreshMessages(older=false){
+  const id=room?.id;if(!id)return
+  const boundary=older&&nextMessages?'?before='+encodeURIComponent(nextMessages):''
+  const r=owner(await call('/api/v2/rooms/'+id+'/messages'+boundary))
+  if(room?.id!==id||r.roomId!==id)return
+  if(older){messages=[...r.messages.reverse(),...messages];nextMessages=r.nextCursor}
+  else{const old=messages.filter(m=>!r.messages.some(x=>x.id===m.id));const page=[...r.messages].reverse();messages=[...old.filter(m=>page[0]&&Date.parse(m.createdAt)<Date.parse(page[0].createdAt)),...page];if(!old.length)nextMessages=r.nextCursor}
+ }
+ async function send(){
+  const id=room?.id,text=body.trim();if(!id||!text)return
+  const key=JSON.stringify([id,text,effect]);if(sendAttempt?.key!==key)sendAttempt={key,id:crypto.randomUUID()}
+  const r=await call('/api/v2/rooms/'+id+'/messages',{method:'POST',body:{body:text,effect,clientId:sendAttempt.id}})
+  if(r.roomId!==id||r.message?.senderId!==session.user.id||r.message.clientId!==sendAttempt.id||r.message.body!==text)throw Error('Send not confirmed.')
+  if(room?.id!==id)return
+  body='';effect='none';sendAttempt=null;await refreshMessages();await tick();if(scroller)scroller.scrollTop=scroller.scrollHeight
+ }
+ async function markRead(){const id=room?.id,last=messages.at(-1);if(!id||!last)return
+  const r=owner(await call('/api/v2/rooms/'+id+'/read',{method:'POST',body:{messageId:last.id}}));if(r.roomId!==id||r.messageId!==last.id)throw Error('Read state not confirmed.');await load()
+ }
+ async function retire(){const id=room?.id;if(!id)return
+  const r=owner(await call('/api/v2/rooms/'+id,{method:'DELETE',body:{confirmBoth:true}}));if(r.roomId!==id||!r.retired)throw Error('Deletion not confirmed.');room=null;messages=[];retireArmed=false;await load()
+ }
+ async function publish(){
+  const key=JSON.stringify([caption.trim(),background,music,visibility]);if(storyAttempt?.key!==key)storyAttempt={key,id:crypto.randomUUID()}
+  const r=owner(await call('/api/v2/stories',{method:'POST',body:{caption:caption.trim(),background,music,visibility,clientId:storyAttempt.id}}))
+  if(r.story?.authorId!==session.user.id||r.story.caption!==caption.trim()||r.story.music!==music)throw Error('Story not confirmed.')
+  caption='';storyAttempt=null;composer=false;tab='home';await load()
+ }
+ async function removeStory(id){const r=owner(await call('/api/v2/stories/'+id,{method:'DELETE'}));if(r.storyId!==id||!r.deleted)throw Error('Story deletion not confirmed.');await load()}
+ async function saveProfile(){
+  const {name,about,privateAccount,presence,discovery,region,revision}=draft
+  const r=await call('/api/v2/profile',{method:'PATCH',body:{name,about,privateAccount,presence,discovery,region:discovery==='region'?region:null,revision}})
+  if(r.id!==session.user.id||r.revision!==revision+1)throw Error('Profile save not confirmed.')
+  profile=r;draft={...r};session={...session,user:{...session.user,...r}}
+ }
+ async function signOut(){try{const r=await call('/api/anuxeve/auth/session',{method:'DELETE'});if(!r.ok)throw Error('Sign-out not confirmed.');reset()}catch(err){error=err.message+' Local sign-out is available below.'}}
+ function localSignOut(){reset()}
+ async function revoke(){const r=owner(await call('/api/anuxeve/auth/security',{method:'POST',body:{action:'revoke-others'}}));if(r.otherSessions!==0)throw Error('Revocation not confirmed.');security=r;armed=false}
+</script>
+{#if !session}<Auth onSignIn={signIn}/>
+{:else}
+ <div class="app-shell">
+  <header class="app-header"><div><span class="eyebrow">Anuxeve</span><h1>{room?room.name:composer?'New story':tab==='home'?'Your world':tab==='explore'?'Explore':tab==='alerts'?'Notifications':'Your profile'}</h1></div><div class="avatar" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div></header>
+  {#if error}<div class="notice" role="alert">{error}<button aria-label="Dismiss error" on:click={()=>error=''}>×</button></div>{/if}
+  <main class="main-content">
+   {#if composer}
+    <section class="panel"><h2>Share a moment</h2><div class={'story-preview '+background}>{caption||'Your words, your world'}</div><form on:submit|preventDefault={()=>action(publish)}><label>Story<textarea bind:value={caption} required maxlength="280" rows="4"></textarea></label><label>Background<select bind:value={background}>{#each ['dawn','forest','ocean','night'] as v}<option value={v}>{v}</option>{/each}</select></label><label>Soundtrack<select bind:value={music}>{#each ['none','dawn','tide','starlight'] as v}<option value={v}>{v}</option>{/each}</select></label><label>Audience<select bind:value={visibility}><option value="private">Only me</option><option value="connections">Connections</option></select></label><button class="primary" disabled={busy}>Publish story</button></form><button on:click={()=>composer=false}>Cancel</button></section>
+   {:else if room}
+    <div class="actions"><button on:click={()=>{room=null;messages=[];void load()}}>← All chats</button><button disabled={busy||!messages.length} on:click={()=>action(markRead)}>Mark read</button><button class="danger" disabled={busy} on:click={()=>retireArmed=!retireArmed}>Delete chat</button></div>
+    {#if retireArmed}<section class="panel"><p>Delete this entire conversation for both people? This cannot be undone.</p><div class="actions"><button class="danger" disabled={busy} on:click={()=>action(retire)}>Confirm deletion</button><button on:click={()=>retireArmed=false}>Cancel</button></div></section>{/if}
+    <div class="message-list" bind:this={scroller}>{#if nextMessages}<button disabled={busy} on:click={()=>action(()=>refreshMessages(true))}>Load earlier messages</button>{/if}{#if !messages.length}<p class="muted">Start your conversation.</p>{/if}{#each messages as item (item.id)}<Message {item} mine={item.senderId===session.user.id}/>{/each}</div>
+    <form class="composer" on:submit|preventDefault={()=>action(send)}><label>Message<textarea rows="2" bind:value={body} maxlength="8000" required></textarea></label><div class="actions"><select aria-label="Message effect" bind:value={effect}><option value="none">Ordinary</option><option value="explosive">Explosive</option><option value="magic">Magic gesture</option></select><button class="primary" disabled={busy||!body.trim()}>Send</button></div></form>
+   {:else if tab==='home'}
+    <section><div class="section-title"><h2>Stories</h2><button on:click={()=>navigate('plus')}>+ Your story</button></div><div class="story-grid">{#each stories as story (story.id)}<article class={'story-preview '+story.background}><strong>{story.name}</strong><p>{story.caption}</p>{#if story.music!=='none'}<small>♪ {story.music} · soundtrack selected</small>{/if}{#if story.authorId===session.user.id}<button disabled={busy} on:click={()=>action(()=>removeStory(story.id))}>Remove</button>{/if}</article>{:else}<p class="muted">No stories yet. Share your first moment.</p>{/each}</div></section>
+    <section><h2>Conversations</h2>{#each rooms as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{room=r;messages=[];nextMessages=null;await refreshMessages()})}><span class="avatar">{r.name.slice(0,1)}</span><strong>{r.name}</strong>{#if r.unreadCount}<span class="count">{r.unreadCount}</span>{/if}</button>{:else}<p class="muted">Your chats will appear here. Find a connection in Explore.</p>{/each}</section>
+   {:else if tab==='explore'}
+    <section class="panel"><h2>Find people</h2>{#if !profile||profile.discovery==='off'}<p class="muted">Discovery is opt-in. Enable it in your profile.</p><button on:click={()=>navigate('profile')}>Discovery settings</button>{:else}<form class="actions" on:submit|preventDefault={()=>action(()=>discover(false))}><input aria-label="Search name or username" bind:value={search} placeholder="Name or @username"><select aria-label="Discovery scope" bind:value={scope}><option value="global">Global</option><option value="region">My region</option></select><button class="primary" disabled={busy}>Search</button></form>{#each people as p (p.id)}<div class="list-row"><span class="avatar" style={'--avatar:'+p.color}>{p.name.slice(0,1)}</span><div class="grow"><strong>{p.name}</strong><small>@{p.username}</small></div><button disabled={busy} on:click={()=>action(()=>spark(p.id))}>Spark / chat</button></div>{:else}<p class="muted">No matching people.</p>{/each}{#if nextPeople}<button disabled={busy} on:click={()=>action(()=>discover(true))}>More people</button>{/if}{/if}</section>
+    <section><h2>Connections</h2>{#each connections as c (c.peerId)}<article class="panel compact"><strong>{c.name}</strong><small>@{c.username} · {c.state}</small><div class="actions">{#if c.state==='connected'}<button disabled={busy} on:click={()=>action(()=>openPeer(c.peerId))}>Chat</button>{/if}{#each actions(c.state) as a}<button disabled={busy} on:click={()=>action(()=>change(c.peerId,a[0],c.revision))}>{a[1]}</button>{/each}<button disabled={busy} on:click={()=>action(async()=>{await call('/api/v2/blocks/'+c.peerId,{method:'POST'});await load()})}>Block</button></div></article>{:else}<p class="muted">No connections yet.</p>{/each}{#if nextConnections}<button disabled={busy} on:click={()=>action(moreConnections)}>More connections</button>{/if}</section>
+   {:else if tab==='alerts'}
+    <section><h2>Unread conversations</h2>{#each rooms.filter(r=>r.unreadCount>0) as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{tab='home';room=r;messages=[];await refreshMessages()})}><strong>{r.name}</strong><span class="count">{r.unreadCount}</span></button>{:else}<p class="muted">You're caught up.</p>{/each}</section>
+    <section><h2>Incoming Sparks</h2>{#each connections as c (c.peerId)}<article class="panel compact"><strong>{c.name}</strong><small>@{c.username}</small><div class="actions">{#each actions(c.state) as a}<button disabled={busy} on:click={()=>action(()=>change(c.peerId,a[0],c.revision))}>{a[1]}</button>{/each}</div></article>{:else}<p class="muted">No pending requests.</p>{/each}{#if nextConnections}<button disabled={busy} on:click={()=>action(moreConnections)}>More requests</button>{/if}</section>
+   {:else if tab==='profile'}
+    {#if draft}<section class="panel"><div class="profile-hero"><div class="avatar large" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div><h2>{session.user.name}</h2><small>@{session.user.username} · {session.user.treeStyle} tree</small></div><form on:submit|preventDefault={()=>action(saveProfile)}><label>Display name<input bind:value={draft.name} maxlength="60" required></label><label>Bio<textarea bind:value={draft.about} maxlength="280"></textarea></label><label>Availability<select bind:value={draft.presence}><option value="available">Available</option><option value="away">Away</option><option value="dnd">Do not disturb</option><option value="invisible">Invisible</option></select></label><label class="toggle"><input type="checkbox" bind:checked={draft.privateAccount}>Private account</label><label>Discovery<select bind:value={draft.discovery} disabled={draft.privateAccount}><option value="off">Off</option><option value="region">My region</option><option value="global">Global</option></select></label>{#if draft.discovery==='region'&&!draft.privateAccount}<label>Broad region<input bind:value={draft.region} maxlength="64" required></label>{/if}<button class="primary" disabled={busy}>Save profile</button></form></section>{:else}<p class="muted">Loading profile…</p>{/if}
+    <section class="panel"><h2>Account security</h2><p>{security?security.otherSessions+' other active credentials':'Session count unavailable'}</p><div class="actions"><button disabled={busy} on:click={()=>action(async()=>{security=owner(await call('/api/anuxeve/auth/security'))})}>Refresh</button>{#if security?.otherSessions>0}<button class="danger" disabled={busy} on:click={()=>armed?action(revoke):armed=true}>{armed?'Confirm revocation':'Revoke other sessions'}</button>{/if}{#if armed}<button on:click={()=>armed=false}>Cancel</button>{/if}</div><button disabled={busy} on:click={()=>action(signOut)}>Sign out</button><button on:click={localSignOut}>Forget local credential</button></section>
+   {/if}
+  </main>
+  <nav class="dock" aria-label="Main navigation">{#each tabs as t}<button class:active={tab===t[0]&&!composer} class:plus={t[0]==='plus'} aria-label={t[2]} on:click={()=>navigate(t[0])}><span aria-hidden="true">{t[1]}</span><small>{t[2]}</small></button>{/each}</nav>
+ </div>
+{/if}
