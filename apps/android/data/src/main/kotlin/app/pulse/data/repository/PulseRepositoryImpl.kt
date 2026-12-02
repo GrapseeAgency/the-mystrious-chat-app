@@ -1883,6 +1883,7 @@ class PulseRepositoryImpl constructor(
                 "The notification account changed; nothing was queued"
             }
             check(parentId == null || !threadIsDenied(parentId)) { "This thread is unavailable. Your draft is still saved." }
+            check(!dmRetired(temp.conversationId)){"Conversation retired"}
             messageDao.upsertAll(listOf(MessageEntity.from(temp)))
             outboxDao.insert(OutboxEntity(
                 conversationId = conversationId, clientId = clientId, content = body, createdAt = nowIso,
@@ -1957,6 +1958,7 @@ class PulseRepositoryImpl constructor(
         )
         persistComposerSend(draftToken) {
             check(parentId == null || !threadIsDenied(parentId)) { "This thread is unavailable. Your draft is still saved." }
+            check(!dmRetired(temp.conversationId)){"Conversation retired"}
             messageDao.upsertAll(listOf(MessageEntity.from(temp.copy(payload = payload)).copy(kind = if (kind == "audio") "VOICE" else kind.uppercase(java.util.Locale.ROOT))))
             outboxDao.insert(OutboxEntity(
                 conversationId = conversationId, clientId = clientId, content = body, createdAt = nowIso,
@@ -2213,6 +2215,7 @@ class PulseRepositoryImpl constructor(
                 fileName = draft.fileName.takeIf { draft.kind == "file" }, fileSize = draft.fileSize.takeIf { draft.kind == "file" },
                 viewOnce = viewOnce, topicId = topicId, replyToId = draft.replyToId,
                 anon = draft.anon, anonAlias = if (draft.anon) app.pulse.protocol.IncognitoAlias.aliasFor(owner, conversationId) else null)
+            check(!dmRetired(temp.conversationId)){"Conversation retired"}
             messageDao.upsertAll(listOf(MessageEntity.from(temp)))
             outboxDao.insert(OutboxEntity(conversationId = conversationId, clientId = selectionId,
                 content = caption, kind = draft.kind, createdAt = temp.createdAt, uploadKey = record.fileKey))
@@ -2435,6 +2438,7 @@ class PulseRepositoryImpl constructor(
                 fileSize = validated.fileSize.takeIf { validated.kind == "file" }, durationMs = validated.durationMs,
                 topicId = validated.topicId, replyToId = validated.replyToId, viewOnce = validated.viewOnce,
                 anon = validated.anon, anonAlias = if (validated.anon) app.pulse.protocol.IncognitoAlias.aliasFor(owner, conversationId) else null)
+            check(!dmRetired(temp.conversationId)){"Conversation retired"}
             messageDao.upsertAll(listOf(MessageEntity.from(temp)))
             outboxDao.insert(OutboxEntity(conversationId = conversationId, clientId = clientId,
                 content = validated.caption, kind = validated.kind, createdAt = temp.createdAt, uploadKey = key))
@@ -2494,7 +2498,8 @@ class PulseRepositoryImpl constructor(
         )
         try {
             database.withTransaction {
-                messageDao.upsertAll(listOf(MessageEntity.from(temp)))
+                check(!dmRetired(temp.conversationId)){"Conversation retired"}
+            messageDao.upsertAll(listOf(MessageEntity.from(temp)))
                 outboxDao.insert(OutboxEntity(conversationId = conversationId, clientId = operationId,
                     content = body, kind = wireKind, createdAt = temp.createdAt))
             }
@@ -3934,7 +3939,10 @@ class PulseRepositoryImpl constructor(
     // offline outbox engine (Wave 0 - web pulse-outbox parity)
 
     override suspend fun enqueueOutbox(entry: OutboxEntry): Result<Unit> = try {
-        outboxDao.insert(OutboxEntity.from(entry))
+        database.withTransaction {
+            check(!dmRetired(entry.conversationId)){"Conversation retired"}
+            outboxDao.insert(OutboxEntity.from(entry))
+        }
         Result.success(Unit)
     } catch (e: Exception) {
         Result.failure(e)
@@ -3966,6 +3974,7 @@ class PulseRepositoryImpl constructor(
 
     /** ONE POST attempt - classification rides on OutboxDeliveryException. */
     override suspend fun attemptOutboxSend(entry: OutboxEntry): Result<Message> {
+        if(dmRetired(entry.conversationId))return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,"Conversation retired"))
         val current = outboxDao.pendingByClientId(entry.clientId)
             ?: return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Operation is no longer pending"))
         val owner = viewerId
@@ -4059,6 +4068,7 @@ class PulseRepositoryImpl constructor(
             val committed = database.withTransaction {
                 kotlin.coroutines.coroutineContext.ensureActive()
                 requireConversationOwner(owner, epoch)
+                if(dmRetired(room))throw kotlinx.coroutines.CancellationException("Conversation retired before acknowledgement")
                 val accepted = app.pulse.domain.sync.retainAcknowledgedReadState(messageDao.byId(real.id)?.toDomain(), real)
                 messageDao.upsertAll(listOf(MessageEntity.from(accepted, reactionsJsonOf(accepted))))
                 messageDao.deleteById(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
@@ -4163,6 +4173,10 @@ class PulseRepositoryImpl constructor(
         wave7Dao.upsert(Wave7CacheEntity(cursorKey,page.next,0))
     }
     private suspend fun recoverableDraftCheckpoint(key: String): DraftCheckpointJournal.Snapshot? {
+        if(dmRetired(app.pulse.domain.model.composerDraftScope(key).first)){
+            kotlinx.coroutines.withContext(Dispatchers.IO){draftCheckpoints.read(key)?.let{runCatching{draftCheckpoints.remove(key,it.id)}}}
+            return null
+        }
         val snapshot = kotlinx.coroutines.withContext(Dispatchers.IO) { draftCheckpoints.read(key) } ?: return null
         if (wave7Dao.get(draftCheckpoints.receiptKey(key))?.json == snapshot.id) {
             kotlinx.coroutines.withContext(Dispatchers.IO) { runCatching { draftCheckpoints.remove(key, snapshot.id) } }
@@ -4249,6 +4263,7 @@ class PulseRepositoryImpl constructor(
 
     private suspend fun writeLocalDraft(id: String, text: String, version: Long) = draftMutex.withLock {
         if (draftVersions[id]?.get() != version) return@withLock false
+        if(dmRetired(app.pulse.domain.model.composerDraftScope(id).first))return@withLock false
         val value = DraftWriteCoordinator.localSnapshot(text)
         // Checkpoint before SQLite. Either durable medium may fail independently;
         // if SQLite fails, the successful checkpoint remains for the next process.

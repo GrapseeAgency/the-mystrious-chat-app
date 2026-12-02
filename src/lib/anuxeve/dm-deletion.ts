@@ -9,9 +9,14 @@ type Tx=Prisma.TransactionClient
 type Retired={conversationId:string;lowId:string;highId:string;actorId:string;deletedAtMs:bigint|number}
 type Eligibility={eligible:boolean;reason:string|null}
 const invalid=(error:string,status:number)=>socialJson({error},status)
-async function actor(req:Request):Promise<string|Response>{
-  if(process.env.ANUXEVE_AUTH_PREVIEW!=='1'||process.env.ANUXEVE_DM_DELETE_PREVIEW!=='1')
-    return invalid('Bilateral deletion preview is disabled.',404)
+const deletionEnabled=()=>process.env.ANUXEVE_AUTH_PREVIEW==='1'&&process.env.ANUXEVE_DM_DELETE_PREVIEW==='1'
+async function actor(req:Request,write=false):Promise<string|Response>{
+  if(write&&!deletionEnabled())return invalid('Bilateral deletion preview is disabled.',404)
+  // Turning off new deletions must not hide already committed revocations.
+  if(!deletionEnabled()){
+    const tables=await db.$queryRaw<Array<{n:bigint}>>`SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name='AnuxeveDeletedDM'`
+    if(Number(tables[0]?.n)!==1)return invalid('Bilateral deletion preview is disabled.',404)
+  }
   const owner=await requireActionActor(req,'bilateral deletion')
   if(owner instanceof Response)return invalid('Account session required.',owner.status)
   if(!await protectedAccount(db,owner.userId))return invalid('A protected account is required.',403)
@@ -53,6 +58,7 @@ export async function deletionStatus(req:Request,id:string){
   return db.$transaction(async tx=>{
     const prior=await retired(tx,id)
     if(prior)return retirementView(prior,owner)
+    if(!deletionEnabled())return invalid('Bilateral deletion preview is disabled.',404)
     const current=await room(tx,id,owner)
     if(!current)return invalid('Conversation not found.',404)
     return socialJson({viewerId:owner,conversationId:id,state:'active',updatedAt:current.updatedAt.toISOString(),
@@ -60,7 +66,7 @@ export async function deletionStatus(req:Request,id:string){
   },{isolationLevel:'Serializable'})
 }
 export async function deleteDM(req:Request,id:string){
-  const owner=await actor(req)
+  const owner=await actor(req,true)
   if(typeof owner!=='string')return owner
   const body=await safeJson(req)
   if(body.confirm!=='delete-for-both'||typeof body.updatedAt!=='string'||!Number.isFinite(Date.parse(body.updatedAt))||

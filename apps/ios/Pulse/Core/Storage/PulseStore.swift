@@ -1832,6 +1832,8 @@ public final class PulseStore: Sendable {
 
     func saveDraftSnapshot(conversationId: String, text: String, expectedRevision: UInt64? = nil) throws {
         try draftFence.write(conversationId, expected: expectedRevision) {
+            let scope=try PulseThreadDraft.scope(conversationId)
+            guard try !isDmRetired(scope.room) else{throw CocoaError(.userCancelled)}
             // Try both persistent write paths: a checkpoint error must not prevent a
             // healthy SQLite commit, and a SQLite error keeps the checkpoint.
             let checkpoint = try? draftCheckpoints.write(conversationId, text: text)
@@ -1874,6 +1876,8 @@ public final class PulseStore: Sendable {
     }
     func draftSnapshot(conversationId: String) -> String? {
         try? dbQueue.read { db in
+            let scope=try PulseThreadDraft.scope(conversationId)
+            guard try !Self.dmRetired(db,scope.room) else{return nil}
             if let snapshot = try recoverableDraftCheckpoint(db, room: conversationId) { return snapshot.text }
             return try String.fetchOne(db, sql: "SELECT text FROM draft WHERE conversationId = :cid",
                 arguments: ["cid": conversationId])
