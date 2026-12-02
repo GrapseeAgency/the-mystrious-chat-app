@@ -244,6 +244,10 @@ struct ProfileView: View {
                 .padding(10)
             }
         } else {
+            VStack(spacing: 8) {
+                AnuxeveProfileScene()
+                    .frame(height: 116)
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             PhotosPicker(selection: $coverItem, matching: .images) {
                 HStack(spacing: 6) {
                     Image(systemName: "photo")
@@ -264,6 +268,7 @@ struct ProfileView: View {
                 )
             }
             .disabled(coverBusy)
+            }
         }
     }
 
@@ -955,5 +960,77 @@ struct ProfileView: View {
             text += "\n\(PulseDeepLink.scheme)://user/\(userId)"
         }
         return text
+    }
+}
+
+
+/// Local-clock cover for Anuxeve. Decorative only: no location permission or
+/// server-side timezone disclosure. TimelineView handles resume and day changes.
+struct AnuxeveProfileScene: View {
+    private func color(_ hex: UInt32) -> Color {
+        Color(red: Double((hex >> 16) & 255)/255, green: Double((hex >> 8) & 255)/255, blue: Double(hex & 255)/255)
+    }
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 30)) { timeline in
+            let hour = Calendar.autoupdatingCurrent.component(.hour, from: timeline.date)
+            let palette: [UInt32] = {
+                switch hour {
+                case 5..<10: return [0x688A9E, 0xF5C58A, 0x577868, 0x294C49, 0xFFF1BA]
+                case 10..<17: return [0x5593BF, 0xC6E2DC, 0x729C89, 0x416C60, 0xFFF8D4]
+                case 17..<21: return [0x594E79, 0xED9D68, 0x825965, 0x393D52, 0xFFDDAA]
+                default: return [0x101B36, 0x344765, 0x34465A, 0x192C3E, 0xE8ECDC]
+                }
+            }()
+            let night = !(5..<21).contains(hour)
+            ZStack {
+                LinearGradient(colors: [color(palette[0]), color(palette[1])], startPoint: .top, endPoint: .bottom)
+                Canvas { context, size in
+                    let w = size.width, h = size.height, scale = min(w/360, h/132)
+                    func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
+                    let center: CGPoint = {
+                        switch hour {
+                        case 5..<10: return pt(0.306,0.447)
+                        case 10..<17: return pt(0.5,0.182)
+                        case 17..<21: return pt(0.667,0.568)
+                        default: return pt(0.675,0.235)
+                        }
+                    }()
+                    func circle(_ center: CGPoint, _ radius: CGFloat) -> Path {
+                        Path(ellipseIn: CGRect(x: center.x-radius*scale, y: center.y-radius*scale, width: radius*2*scale, height: radius*2*scale))
+                    }
+                    let light = color(palette[4])
+                    if night {
+                        for (x,y) in [(0.067,0.14),(0.15,0.30),(0.24,0.11),(0.35,0.25),(0.43,0.10),(0.52,0.36),(0.77,0.15),(0.87,0.32),(0.94,0.09)] {
+                            context.fill(circle(pt(CGFloat(x),CGFloat(y)),1.15), with: .color(light.opacity(0.8)))
+                        }
+                        var moon = Path()
+                        moon.move(to: CGPoint(x:center.x+8*scale,y:center.y-17*scale))
+                        moon.addCurve(to: CGPoint(x:center.x+17*scale,y:center.y+11*scale), control1: CGPoint(x:center.x-15*scale,y:center.y-20*scale), control2: CGPoint(x:center.x-23*scale,y:center.y+20*scale))
+                        moon.addCurve(to: CGPoint(x:center.x+8*scale,y:center.y-17*scale), control1: CGPoint(x:center.x+scale,y:center.y+10*scale), control2: CGPoint(x:center.x-scale,y:center.y-7*scale))
+                        moon.closeSubpath()
+                        context.fill(moon, with: .color(light))
+                    } else {
+                        context.fill(circle(center,29), with: .color(light.opacity(0.14)))
+                        context.fill(circle(center,17), with: .color(light))
+                        var birds = Path()
+                        birds.move(to:pt(0.05,0.26)); birds.addQuadCurve(to:pt(0.106,0.26),control:pt(0.078,0.197)); birds.addQuadCurve(to:pt(0.161,0.26),control:pt(0.133,0.197))
+                        birds.move(to:pt(0.222,0.364)); birds.addQuadCurve(to:pt(0.272,0.364),control:pt(0.247,0.31)); birds.addQuadCurve(to:pt(0.322,0.364),control:pt(0.297,0.31))
+                        context.stroke(birds, with:.color(color(palette[3]).opacity(0.7)), style:StrokeStyle(lineWidth:1.4*scale,lineCap:.round))
+                        var clouds = Path()
+                        clouds.move(to:pt(0.76,0.38)); clouds.addLine(to:pt(0.92,0.38))
+                        clouds.move(to:pt(0.80,0.42)); clouds.addLine(to:pt(0.96,0.42))
+                        context.stroke(clouds,with:.color(.white.opacity(0.26)),style:StrokeStyle(lineWidth:3*scale,lineCap:.round))
+                    }
+                    var hills = Path()
+                    hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
+                    context.fill(hills, with:.color(color(palette[2])))
+                    var land = Path()
+                    land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
+                    context.fill(land, with:.color(color(palette[3])))
+                }
+            }
+        }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
     }
 }

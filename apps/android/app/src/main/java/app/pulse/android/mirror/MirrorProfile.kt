@@ -463,6 +463,7 @@ private fun MirrorCoverHeader(
                 y += 6f
             }
         }
+        if (!hasCover || coverPath.isNullOrBlank()) AnuxeveProfileScene()
         // R72 - the uploaded cover picture renders over the palette wash
         // (web profile-tab.tsx 609-615 renders me.coverImage the same way)
         if (hasCover && !coverPath.isNullOrBlank()) {
@@ -668,4 +669,71 @@ private fun MirrorMonthYear(iso: String?): String {
     val month = DateTimeFormatter.ofPattern("MMM").withZone(ZoneId.systemDefault()).format(parsed)
     val year = DateTimeFormatter.ofPattern("yyyy").withZone(ZoneId.systemDefault()).format(parsed)
     return "$month $year"
+}
+
+/** Automatic local-time profile cover. No GPS, no network, no perpetual animation. */
+@Composable
+private fun AnuxeveProfileScene() {
+    var hour by remember { mutableStateOf(java.time.LocalTime.now().hour) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            hour = java.time.LocalTime.now().hour
+            kotlinx.coroutines.delay(30_000)
+        }
+    }
+    val scene = when (hour) {
+        in 5..9 -> listOf(Color(0xFF688A9E), Color(0xFFF5C58A), Color(0xFF577868), Color(0xFF294C49), Color(0xFFFFF1BA))
+        in 10..16 -> listOf(Color(0xFF5593BF), Color(0xFFC6E2DC), Color(0xFF729C89), Color(0xFF416C60), Color(0xFFFFF8D4))
+        in 17..20 -> listOf(Color(0xFF594E79), Color(0xFFED9D68), Color(0xFF825965), Color(0xFF393D52), Color(0xFFFFDDAA))
+        else -> listOf(Color(0xFF101B36), Color(0xFF344765), Color(0xFF34465A), Color(0xFF192C3E), Color(0xFFE8ECDC))
+    }
+    val night = hour !in 5..20
+    Canvas(Modifier.fillMaxSize()) {
+        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(scene.take(2)))
+        val w = size.width
+        val h = size.height
+        val scale = minOf(w / 360f, h / 132f)
+        val center = when (hour) {
+            in 5..9 -> Offset(w * .306f, h * .447f)
+            in 10..16 -> Offset(w * .5f, h * .182f)
+            in 17..20 -> Offset(w * .667f, h * .568f)
+            else -> Offset(w * .675f, h * .235f)
+        }
+        if (night) {
+            listOf(.067f to .14f, .15f to .30f, .24f to .11f, .35f to .25f, .43f to .10f, .52f to .36f, .77f to .15f, .87f to .32f, .94f to .09f).forEach { (x, y) ->
+                drawCircle(scene[4].copy(alpha = .8f), 1.15f * scale, Offset(x * w, y * h))
+            }
+            val moon = androidx.compose.ui.graphics.Path().apply {
+                moveTo(center.x + 8f * scale, center.y - 17f * scale)
+                cubicTo(center.x - 15f * scale, center.y - 20f * scale, center.x - 23f * scale, center.y + 20f * scale, center.x + 17f * scale, center.y + 11f * scale)
+                cubicTo(center.x + 1f * scale, center.y + 10f * scale, center.x - 1f * scale, center.y - 7f * scale, center.x + 8f * scale, center.y - 17f * scale)
+                close()
+            }
+            drawPath(moon, scene[4])
+        } else {
+            drawCircle(scene[4].copy(alpha = .14f), 29f * scale, center)
+            drawCircle(scene[4], 17f * scale, center)
+            val birds = androidx.compose.ui.graphics.Path().apply {
+                moveTo(w*.05f,h*.26f); quadraticBezierTo(w*.078f,h*.197f,w*.106f,h*.26f); quadraticBezierTo(w*.133f,h*.197f,w*.161f,h*.26f)
+                moveTo(w*.222f,h*.364f); quadraticBezierTo(w*.247f,h*.31f,w*.272f,h*.364f); quadraticBezierTo(w*.297f,h*.31f,w*.322f,h*.364f)
+            }
+            drawPath(birds, scene[3].copy(alpha=.7f), style=androidx.compose.ui.graphics.drawscope.Stroke(width=1.4f*scale, cap=androidx.compose.ui.graphics.StrokeCap.Round))
+            drawLine(Color.White.copy(alpha=.26f), Offset(w*.76f,h*.38f),Offset(w*.92f,h*.38f),3f*scale,androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(Color.White.copy(alpha=.26f), Offset(w*.80f,h*.42f),Offset(w*.96f,h*.42f),3f*scale,androidx.compose.ui.graphics.StrokeCap.Round)
+        }
+        val hills = androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f,h*.795f); quadraticBezierTo(w*.13f,h*.50f,w*.283f,h*.697f)
+            quadraticBezierTo(w*.43f,h*.88f,w*.583f,h*.659f)
+            quadraticBezierTo(w*.78f,h*.49f,w,h*.674f)
+            lineTo(w,h); lineTo(0f,h); close()
+        }
+        drawPath(hills,scene[2])
+        val land = androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f,h*.879f); quadraticBezierTo(w*.18f,h*.67f,w*.347f,h*.833f)
+            quadraticBezierTo(w*.51f,h*.98f,w*.678f,h*.795f)
+            quadraticBezierTo(w*.84f,h*.65f,w,h*.818f)
+            lineTo(w,h); lineTo(0f,h); close()
+        }
+        drawPath(land,scene[3])
+    }
 }

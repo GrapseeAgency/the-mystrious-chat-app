@@ -1139,7 +1139,7 @@ struct MirrorProfileView: View {
         ZStack(alignment: .topTrailing) {
             ScrollView {
                 VStack(spacing: 0) {
-                    MirrorProfileCover(onKebab: { coverKebabOpen = true })
+                    MirrorProfileCover(coverPath: model.profile?.coverImage, onKebab: { coverKebabOpen = true })
                     MirrorProfileIdentity(model: model, session: session, prefs: prefs)
                 }
                 .frame(maxWidth: 560)
@@ -1206,10 +1206,18 @@ private struct MirrorProfileKebab: View {
 
 /// Cover band with ridges + corner kebab (reference 1 top).
 private struct MirrorProfileCover: View {
+    let coverPath: String?
     let onKebab: () -> Void
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            MirrorRidges().frame(height: 132).frame(maxWidth: .infinity)
+            Group {
+                if let coverPath, !coverPath.isEmpty {
+                    PulseMediaImage(url: PulseTheme.photoURL(coverPath)) { image in
+                        Image(uiImage: image).resizable().scaledToFill()
+                    } placeholder: { AnuxeveProfileScene() }
+                } else { AnuxeveProfileScene() }
+            }
+            .frame(height: 132).frame(maxWidth: .infinity).clipped()
             Button(action: onKebab) {
                 Image(systemName: "ellipsis")
                     .font(.system(size: 18)).foregroundColor(MirrorArt.text)

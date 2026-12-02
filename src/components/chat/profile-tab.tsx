@@ -77,6 +77,7 @@ import { ChevronRow, ProfileSection, PROFILE_CARD } from '@/components/profile/p
 import { GlassMenu, GlassMenuItem, GlassMenuSeparator } from '@/components/ui/glass-menu'
 import { STATUS_GLYPH_CHOICES, StatusGlyph } from '@/components/profile/status-glyph'
 import { HandleEditorDialog } from '@/components/profile/handle-editor'
+import { AnuxeveProfileScene } from '@/components/profile/anuxeve-profile-scene'
 
 const NAME_MAX = 32
 const ABOUT_MAX = 140
@@ -616,12 +617,12 @@ function ProfileEditor({
                 alt="Your cover picture"
                 className="absolute inset-0 size-full object-cover"
               />
-            ) : null}
+            ) : <AnuxeveProfileScene />}
             <span
               aria-hidden
               className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.16),transparent_60%),radial-gradient(130%_150%_at_88%_-12%,rgba(255,255,255,0.2),transparent_55%)]"
             />
-            {me.cover ? (
+            {me.coverImage ? (
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
             ) : null}
             {/* the signal line - hairline bright edge grounding the cover */}
