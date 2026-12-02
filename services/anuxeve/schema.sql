@@ -341,6 +341,8 @@ CREATE TABLE IF NOT EXISTS direct_calls(
  CHECK(caller_id<>callee_id),
  UNIQUE(caller_id,client_id)
 );
+ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS caller_seen_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS callee_seen_at timestamptz NOT NULL DEFAULT now();
 CREATE INDEX IF NOT EXISTS direct_calls_caller_idx ON direct_calls(caller_id,state,expires_at);
 CREATE INDEX IF NOT EXISTS direct_calls_callee_idx ON direct_calls(callee_id,state,expires_at);
 CREATE OR REPLACE FUNCTION anuxeve_call_event() RETURNS trigger LANGUAGE plpgsql AS $anuxeve$

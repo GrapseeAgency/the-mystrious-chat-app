@@ -8,6 +8,7 @@
  import MessageActions from './MessageActions.svelte'
  import GlobalChat from './GlobalChat.svelte'
  import Communities from './Communities.svelte'
+ import Calls from './Calls.svelte'
  import LivingTree from './LivingTree.svelte'
  import StoryMusic from './StoryMusic.svelte'
  import StoryComposer from './StoryComposer.svelte'
@@ -176,6 +177,7 @@
  <div class={"app-shell theme-"+(chatPrefs?.preferences?.theme??"standard")} class:reduced={chatPrefs?.preferences?.reducedMotion===true}>
   <header class="app-header"><div><span class="eyebrow">Anuxeve</span><h1>{room?room.name:composer?'New story':tab==='home'?'Your world':tab==='explore'?'Explore':tab==='alerts'?'Notifications':'Your profile'}</h1></div><div class="avatar" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div></header>
   {#if error}<div class="notice" role="alert">{error}<button aria-label="Dismiss error" on:click={()=>error=''}>×</button></div>{/if}
+  <Calls {call} owner={session.user.id} room={room} token={session.token}/>
   <main class="main-content">
    {#if communitiesOpen}<Communities {call} owner={session.user.id} onClose={()=>communitiesOpen=false}/>
    {:else if expressionPeer}{#key expressionPeer}<Expression {call} owner={session.user.id} subject={expressionPeer} onClose={()=>expressionPeer=null}/>{/key}

@@ -57,7 +57,7 @@ func validSDP(value string)bool{
  return len(value)>=16&&len(value)<=16000&&strings.HasPrefix(value,"v=0")&&!strings.ContainsRune(value,0)
 }
 func expireCalls(ctx context.Context,tx *sql.Tx,a,b string)error{
- _,err:=tx.ExecContext(ctx,"UPDATE direct_calls SET state='expired',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE state IN ('ringing','active') AND expires_at<=now() AND (caller_id IN ($1,$2) OR callee_id IN ($1,$2))",a,b);return err
+ _,err:=tx.ExecContext(ctx,"UPDATE direct_calls SET state='expired',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE state IN ('ringing','active') AND (expires_at<=now() OR (state='active' AND (caller_seen_at<now()-interval '90 seconds' OR callee_seen_at<now()-interval '90 seconds'))) AND (caller_id IN ($1,$2) OR callee_id IN ($1,$2))",a,b);return err
 }
 func callPublic(c directCall,owner string)directCall{
  // The caller never needs a copy of its own offer; the callee receives
@@ -113,7 +113,9 @@ func (s *server) callAction(w http.ResponseWriter,r *http.Request,change bool)er
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Call unavailable.")};if err!=nil{return err}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  c,err:=scanCall(tx.QueryRowContext(ctx,"SELECT "+callProjection+" FROM direct_calls WHERE id=$1 FOR UPDATE",id));if err!=nil{return err}
- if (c.State=="ringing"||c.State=="active")&&!c.ExpiresAt.After(time.Now()){
+ var stale bool
+ if err=tx.QueryRowContext(ctx,"SELECT expires_at<=now() OR (state='active' AND (caller_seen_at<now()-interval '90 seconds' OR callee_seen_at<now()-interval '90 seconds')) FROM direct_calls WHERE id=$1",id).Scan(&stale);err!=nil{return err}
+ if (c.State=="ringing"||c.State=="active")&&stale{
   c,err=scanCall(tx.QueryRowContext(ctx,"UPDATE direct_calls SET state='expired',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+callProjection,id));if err!=nil{return err}
  }
  if change{
@@ -122,7 +124,7 @@ func (s *server) callAction(w http.ResponseWriter,r *http.Request,change bool)er
    switch b.Action{
    case "accept":
     if c.CalleeID!=owner||c.State!="ringing"||!validSDP(b.Answer){return fail(403,"Cannot accept this call.")}
-    c,err=scanCall(tx.QueryRowContext(ctx,"UPDATE direct_calls SET state='active',answer=$2,expires_at=now()+interval '4 hours',revision=revision+1 WHERE id=$1 RETURNING "+callProjection,id,b.Answer))
+    c,err=scanCall(tx.QueryRowContext(ctx,"UPDATE direct_calls SET state='active',answer=$2,expires_at=now()+interval '4 hours',caller_seen_at=now(),callee_seen_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+callProjection,id,b.Answer))
    case "decline":
     if c.CalleeID!=owner||c.State!="ringing"{return fail(403,"Cannot decline this call.")}
     c,err=scanCall(tx.QueryRowContext(ctx,"UPDATE direct_calls SET state='declined',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+callProjection,id))
@@ -132,5 +134,6 @@ func (s *server) callAction(w http.ResponseWriter,r *http.Request,change bool)er
    if err!=nil{return err}
   }
  }
+ if c.State=="active"{if _,err=tx.ExecContext(ctx,"UPDATE direct_calls SET caller_seen_at=CASE WHEN caller_id=$2 THEN now() ELSE caller_seen_at END,callee_seen_at=CASE WHEN callee_id=$2 THEN now() ELSE callee_seen_at END WHERE id=$1",id,owner);err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"call":callPublic(c,owner)});return nil
 }
