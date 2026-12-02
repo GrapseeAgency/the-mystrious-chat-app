@@ -4000,6 +4000,7 @@ final class RoomViewModel: ObservableObject {
     private weak var session: PulseSession?
     private var cancellables: Set<AnyCancellable> = []
     private var typingStopTask: Task<Void, Never>?
+    private var lastTypingSentAt: TimeInterval?
     private var draftSaveTask: Task<Void, Never>?
     private let draftJournal: PulseDraftJournal?
     private var flashClearTask: Task<Void, Never>?
@@ -4162,6 +4163,11 @@ final class RoomViewModel: ObservableObject {
         journalDraft(draftBeforeEdit ?? draft)
         draftSaveTask?.cancel()
         typingStopTask?.cancel()
+        typingStopTask = nil
+        lastTypingSentAt = nil
+        if let session, session.sessionGeneration == readSessionGeneration {
+            session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
+        }
         refreshTask?.cancel()
         refreshGeneration = UUID()
         cancelHistory()
@@ -4958,18 +4964,29 @@ final class RoomViewModel: ObservableObject {
         // Wave 0 - 600ms debounced draft persistence (web pulse-drafts parity).
         scheduleDraftSave(session: session)
 
-        let text = draft
-        if !text.isEmpty && typingStopTask == nil {
-            session.emitTyping(conversationId: conversationId, recipients: [], isTyping: true)
-        }
+        guard session.sessionGeneration == readSessionGeneration else { return }
+        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         typingStopTask?.cancel()
-        typingStopTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 1_200_000_000)
-            guard let self, !Task.isCancelled else { return }
-            self.typingStopTask = nil
-            if self.draft.isEmpty {
-                session.emitTyping(conversationId: self.conversationId, recipients: [], isTyping: false)
+        if text.isEmpty {
+            typingStopTask = nil
+            if lastTypingSentAt != nil {
+                session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
             }
+            lastTypingSentAt = nil
+            return
+        }
+        let now = ProcessInfo.processInfo.systemUptime
+        if lastTypingSentAt.map({ now - $0 >= 1.5 }) ?? true {
+            session.emitTyping(conversationId: conversationId, recipients: [], isTyping: true)
+            lastTypingSentAt = now
+        }
+        let epoch = session.sessionGeneration
+        typingStopTask = Task { [weak self, weak session] in
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard let self, let session, !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            self.typingStopTask = nil
+            self.lastTypingSentAt = nil
+            session.emitTyping(conversationId: self.conversationId, recipients: [], isTyping: false)
         }
     }
 
@@ -5011,7 +5028,7 @@ final class RoomViewModel: ObservableObject {
             draft = ""
             replyTarget = nil
             if isGroupRoom { anonOn = false }
-            typingStopTask?.cancel(); typingStopTask = nil
+            typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
             scheduleDraftSave(session: session)
             session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
             session.outbox?.reloadPending()
@@ -5135,7 +5152,7 @@ final class RoomViewModel: ObservableObject {
             upsert(message)
             draft = ""; replyTarget = nil
             if isGroupRoom { anonOn = false }
-            typingStopTask?.cancel(); typingStopTask = nil
+            typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
             scheduleDraftSave(session: session)
             session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
             session.outbox?.reloadPending()

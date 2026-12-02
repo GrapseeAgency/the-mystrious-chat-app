@@ -1893,9 +1893,20 @@ public final class PulseSession: ObservableObject {
 
     // outbound
     public func emitTyping(conversationId: String, recipients: [String], isTyping: Bool) {
-        guard let viewer else { return }
+        guard connected, let viewer, !conversationId.isEmpty else { return }
+        // The relay requires explicit recipients. Room composers pass an
+        // empty list; resolve it from the account-owned conversation cache.
+        let targets: [String]
+        if recipients.isEmpty {
+            guard let cached = try? store?.cachedConversation(id: conversationId) else { return }
+            targets = WireConversationSummary(cached: cached).members.map(\.id)
+        } else {
+            targets = recipients
+        }
+        let peers = Array(Set(targets.filter { !$0.isEmpty && $0 != viewer.id })).sorted()
+        guard !peers.isEmpty else { return }
         socket?.emitTyping(
-            recipients: recipients,
+            recipients: peers,
             conversationId: conversationId,
             userId: viewer.id,
             userName: viewer.name,
@@ -2087,6 +2098,8 @@ public final class PulseSession: ObservableObject {
                 // W3-b - same trigger for the queued single-writer call rows.
                 callEngine?.flushCallLogQueueOnReconnect()
             } else {
+                onlineUserIds = []
+                typers = [:]
                 // 3-d - a live mesh is dead once the relay drops us (media
                 // flowing to a socket that stopped routing). Honest teardown
                 // instead of ghosting audio after a suspension.
@@ -2246,6 +2259,7 @@ public final class PulseSession: ObservableObject {
     }
 
     private func registerTyping(conversationId: String, userId: String, userName: String, isTyping: Bool) {
+        guard connected, !conversationId.isEmpty, !userId.isEmpty, userId != viewer?.id else { return }
         var bucket = typers[conversationId] ?? []
         bucket.removeAll { $0.userId == userId }
         if isTyping {

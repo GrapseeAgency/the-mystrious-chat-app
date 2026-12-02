@@ -314,6 +314,7 @@ public final class PulseSocketClient {
     }
 
     public func emitTyping(recipients: [String], conversationId: String, userId: String, userName: String, isTyping: Bool) {
+        guard isJoined, socket.status == .connected, lastUserId == userId, !recipients.isEmpty else { return }
         socket.emit("typing", [
             "recipients": recipients,
             "conversationId": conversationId,

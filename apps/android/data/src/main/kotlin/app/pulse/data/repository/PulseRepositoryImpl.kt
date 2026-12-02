@@ -500,6 +500,7 @@ class PulseRepositoryImpl constructor(
     private fun JsonObject.textField(name: String): String = (this[name] as JsonPrimitive).content
     private var selfHealJob: Job? = null
 
+    @Synchronized
     override fun stop() {
         attachmentSession = java.util.UUID.randomUUID().toString()
         viewerId = null
@@ -516,16 +517,24 @@ class PulseRepositoryImpl constructor(
         connectedFlow.value = false
     }
 
+    @Synchronized
     override fun start(userId: String) {
-        if (viewerId == userId && socket.isJoined) return
-        if (viewerId != userId) stop()
+        // The relay owns reconnects. Repeated UI/worker bootstrap calls must
+        // not create a second set of reconciliation and outbox loops.
+        if (viewerId == userId) return
+        stop()
         viewerId = userId
         queueOwner.value = userId
+        val startupEpoch = attachmentSession
         scope.launch {
             // One ordering barrier, shared by UI and cold-process workers.
             sessionTokenStore.load()
-            if (viewerId != userId || sessionTokenStore.invalidated.value) return@launch
-            startPump()
+            synchronized(this@PulseRepositoryImpl) {
+                if (viewerId != userId || attachmentSession != startupEpoch ||
+                    sessionTokenStore.invalidated.value) return@launch
+                startPump()
+                socket.connect(userId)
+            }
             launch {
                 if (reminderOwner != null) runCatching {
                     val references = database.attachmentDraftDao().references().toSet()
@@ -546,7 +555,6 @@ class PulseRepositoryImpl constructor(
                 runCatching { sweepExportCopies() }
                     .onFailure { Log.w(TAG, "Export copy sweep deferred", it) }
             }
-            socket.connect(userId)
             launch { runCatching { ensureDemoSeeded(userId) } }
             launch {
                 runCatching { fetchSettings() }
@@ -4468,10 +4476,15 @@ class PulseRepositoryImpl constructor(
         // empty recipient lists (pulse-socket/index.ts: recipients.length===0 →
         // no relay). The web room computes members-minus-me (chat-room.tsx:1238)
         // for this same payload; the cached conversation row supplies the ids.
+        val owner = viewerId ?: return
+        val epoch = attachmentSession
+        if (!socket.isJoined || conversationId.isBlank()) return
         val recipients = conversationDao.byId(conversationId)?.toDomain()?.memberIds
             .orEmpty()
-            .filter { it != viewerId }
-        socket.emitTyping(recipients = recipients, conversationId, viewerId ?: "", userName = userName, isTyping = typing)
+            .filter { it.isNotBlank() && it != owner }
+            .distinct()
+        if (viewerId != owner || attachmentSession != epoch || recipients.isEmpty()) return
+        socket.emitTyping(recipients = recipients, conversationId, owner, userName = userName, isTyping = typing)
     }
 
     private val reactionActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()

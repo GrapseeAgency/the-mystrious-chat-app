@@ -426,7 +426,16 @@ class PulseSocketClient(
             .put("userId", userId)
             .put("userName", userName)
             .put("isTyping", isTyping)
-        socket?.emit(SocketEvents.TYPING, payload)
+        val sock = socket ?: return
+        // Typing is ephemeral: never buffer an old indicator across a disconnect.
+        io.socket.thread.EventThread.exec {
+            activeSocketEvent(sock) {
+                if (isJoined && joinedUserId == userId && recipients.isNotEmpty()) {
+                    runCatching { sock.emit(SocketEvents.TYPING, payload) }
+                        .onFailure { Log.w(TAG, "emit typing failed", it) }
+                }
+            }
+        }
     }
 
     // Wave-3 call signaling emission (wire-perfect payloads)
