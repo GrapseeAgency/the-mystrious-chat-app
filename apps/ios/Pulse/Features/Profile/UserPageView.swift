@@ -68,6 +68,9 @@ struct UserPageView: View {
                 stampsFooter(user)
                 actions(user)
                 if session.viewer?.id != nil && session.viewer?.id != userId {
+                    if model.blockKnown && !model.blocked {
+                        AnuxeveExpressionPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-expression")
+                    }
                     AnuxevePeerPanel(session: session, peer: userId)
                         .id("\(session.sessionGeneration)-\(userId)")
                 }

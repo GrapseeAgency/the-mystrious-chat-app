@@ -71,6 +71,7 @@ struct ProfileView: View {
                         identityBlock
                         statusBioBlock
                         statsRow
+                        if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner).id(session.sessionGeneration)}
                         AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
                         actionCapsules
                         savedCard
@@ -1260,5 +1261,117 @@ struct AnuxeveSocialPanel: View {
             guard !Task.isCancelled,session.sessionGeneration == generation,after==cursor else {return}
             page=nil;tree=nil;self.error="Social preview unavailable."
         }
+    }
+}
+
+
+@MainActor
+struct AnuxeveExpressionPanel:View{
+    @ObservedObject var session:PulseSession
+    let subject:String
+    @State private var receipt:AnuxeveExpressionReceipt?
+    @State private var draft:AnuxeveProfileExpression?
+    @State private var error:String?
+    @State private var actionError:String?
+    @State private var retry=0
+    @State private var intent:AnuxeveProfileExpression?
+    private var own:Bool{session.viewer?.id==subject}
+    var body:some View{
+        VStack(alignment:.leading,spacing:12){
+            if let loaded=receipt{
+                let style=draft ?? loaded.style
+                HStack{
+                    Text("Profile expression").font(.headline)
+                    Spacer()
+                    if own{Button(draft==nil ? "Customize":"Cancel"){draft=draft==nil ? loaded.style:nil;actionError=nil}.disabled(intent != nil)}
+                }
+                AnuxeveExpressionArt(style:style,bio:loaded.bio)
+                if own && draft != nil{
+                    choice("Mood",values:["none","calm","joyful","reflective","focused","dreamy"],value:style.mood){v in var next=style;next.mood=v;draft=next}
+                    choice("Aura",values:["none","amber","jade","moon","rose"],value:style.aura){v in var next=style;next.aura=v;draft=next}
+                    choice("Bio typography",values:["plain","serif","mono"],value:style.bioStyle){v in var next=style;next.bioStyle=v;draft=next}
+                    choice("Visibility",values:["private","connections"],value:style.visibility){v in var next=style;next.visibility=v;draft=next}
+                    Text("Private by default. Connections can see your expression only if you choose Connections. Your existing bio has its own visibility rules.").font(.caption).foregroundStyle(.secondary)
+                    Button(intent==nil ? "Save expression":"Saving…"){intent=draft}.buttonStyle(.borderedProminent).disabled(intent != nil)
+                }
+                if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
+            }else if own,let error{
+                Text(error).font(.caption).foregroundStyle(.secondary)
+                Button("Retry"){retry+=1}
+            }
+        }
+        .padding(receipt==nil && error==nil ? 0:12)
+        .background{
+            if receipt != nil{RoundedRectangle(cornerRadius:18).strokeBorder(Color.primary.opacity(0.12),lineWidth:1)}
+        }
+        .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil)"){
+            let epoch=session.sessionGeneration,api=session.api
+            guard intent==nil else{return}
+            while !Task.isCancelled && session.sessionGeneration==epoch{
+                do{
+                    let r=try await api.anuxeveExpression(subject:subject)
+                    guard current(epoch,api) else{return}
+                    receipt=r;error=nil
+                }catch{guard current(epoch,api) else{return};receipt=nil;self.error="Profile expression unavailable."}
+                do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+            }
+        }
+        .task(id:intent){await save()}
+    }
+    private func current(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
+        !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
+    }
+    private func save() async{
+        guard let requested=intent,own else{return}
+        let epoch=session.sessionGeneration,api=session.api
+        actionError=nil
+        defer{if current(epoch,api){intent=nil}}
+        do{
+            let r=try await api.anuxeveExpressionSave(requested)
+            guard current(epoch,api) else{return}
+            receipt=r;draft=nil;error=nil
+        }catch{if current(epoch,api){actionError="Expression not confirmed. Cancel and refresh before retrying."}}
+    }
+    private func choice(_ label:String,values:[String],value:String,onSelect:@escaping(String)->Void)->some View{
+        Picker(label,selection:Binding(get:{value},set:onSelect)){
+            ForEach(values,id:\.self){option in Text(option.capitalized).tag(option)}
+        }.pickerStyle(.menu).disabled(intent != nil)
+    }
+}
+private struct AnuxeveExpressionArt:View{
+    let style:AnuxeveProfileExpression,bio:String
+    private var tint:Color{
+        switch style.aura{
+        case "amber":Color(red:0.84,green:0.68,blue:0.40)
+        case "jade":Color(red:0.45,green:0.71,blue:0.63)
+        case "moon":Color(red:0.66,green:0.73,blue:0.93)
+        case "rose":Color(red:0.85,green:0.64,blue:0.70)
+        default:Color(red:0.53,green:0.56,blue:0.61)
+        }
+    }
+    var body:some View{
+        VStack(spacing:8){
+            Canvas{ctx,size in
+                let scale=min(size.width/200,size.height/96)
+                let center=CGPoint(x:size.width/2,y:size.height/2)
+                func point(_ x:CGFloat,_ y:CGFloat)->CGPoint{CGPoint(x:center.x+(x-100)*scale,y:center.y+(y-48)*scale)}
+                func oval(_ rx:CGFloat,_ ry:CGFloat)->Path{Path(ellipseIn:CGRect(x:center.x-rx*scale,y:center.y-ry*scale,width:2*rx*scale,height:2*ry*scale))}
+                ctx.stroke(oval(62,34),with:.color(tint.opacity(0.2)),lineWidth:1)
+                ctx.stroke(oval(48,30),with:.color(tint.opacity(0.45)),lineWidth:1)
+                ctx.stroke(oval(23,23),with:.color(tint),lineWidth:1.6)
+                var star=Path()
+                star.move(to:point(100,30));star.addQuadCurve(to:point(118,48),control:point(104,45))
+                star.addQuadCurve(to:point(100,66),control:point(104,52));star.addQuadCurve(to:point(82,48),control:point(96,52))
+                star.addQuadCurve(to:point(100,30),control:point(96,45));star.closeSubpath()
+                ctx.fill(star,with:.color(tint))
+                let dots:[(CGFloat,CGFloat)]=[(51,25),(148,69),(159,29),(43,64)]
+                for (x,y) in dots{let p=point(x,y);ctx.fill(Path(ellipseIn:CGRect(x:p.x-1.7*scale,y:p.y-1.7*scale,width:3.4*scale,height:3.4*scale)),with:.color(tint.opacity(0.65)))}
+            }.frame(height:96).accessibilityHidden(true)
+            if style.mood != "none"{Text(style.mood.capitalized).font(.subheadline.weight(.semibold)).foregroundStyle(tint)}
+            if !bio.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty{
+                Text(bio).font(.system(.subheadline,design:style.bioStyle=="serif" ? .serif : style.bioStyle=="mono" ? .monospaced : .default)).multilineTextAlignment(.center)
+            }
+        }.frame(maxWidth:.infinity).padding(12)
+        .background(RadialGradient(colors:[tint.opacity(0.15),.clear],center:.center,startRadius:0,endRadius:140),in:RoundedRectangle(cornerRadius:14))
     }
 }

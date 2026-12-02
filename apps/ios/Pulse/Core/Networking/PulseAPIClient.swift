@@ -990,6 +990,21 @@ public struct PulseAPIClient: Sendable {
         return result
     }
 
+    public func anuxeveExpression(subject:String) async throws -> AnuxeveExpressionReceipt? {
+        do {
+            let r:AnuxeveExpressionReceipt=try await get("/api/anuxeve/profile-style/\(q(subject))?ownerId=\(q(userId))")
+            guard r.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Profile expression not confirmed.")}
+            return r
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
+    public func anuxeveExpressionSave(_ style:AnuxeveProfileExpression) async throws -> AnuxeveExpressionReceipt{
+        let data=try await postRaw("/api/anuxeve/profile-style/\(q(userId))?ownerId=\(q(userId))",
+            body:["mood":style.mood,"aura":style.aura,"bioStyle":style.bioStyle,"visibility":style.visibility,"revision":style.revision])
+        let r=try decoder.decode(AnuxeveExpressionReceipt.self,from:data)
+        var expected=style;expected.revision+=1
+        guard r.confirmed(viewer:userId,subject:userId),r.style==expected else{throw Failure(kind:.validation,message:"Expression not confirmed.")}
+        return r
+    }
     public func anuxeveDiscoverySettings() async throws -> AnuxeveDiscoverySettings? {
         do{
             let result:AnuxeveDiscoverySettings=try await get("/api/anuxeve/discovery")
@@ -3369,5 +3384,23 @@ public struct StarlinkGraph:Decodable,Sendable{
             edges.count<=36 && Set(edges).count==edges.count &&
             edges.allSatisfy{$0.lowId<$0.highId && ids.contains($0.lowId) && ids.contains($0.highId)} &&
             ids.allSatisfy{id in edges.filter{$0.lowId==id || $0.highId==id}.count<=3}
+    }
+}
+
+
+public struct AnuxeveProfileExpression:Decodable,Sendable,Equatable{
+    var mood:String,aura:String,bioStyle:String,visibility:String
+    var revision:Int
+    var valid:Bool{
+        ["none","calm","joyful","reflective","focused","dreamy"].contains(mood) &&
+        ["none","amber","jade","moon","rose"].contains(aura) &&
+        ["plain","serif","mono"].contains(bioStyle) &&
+        ["private","connections"].contains(visibility) && revision>=0 && revision<Int.max
+    }
+}
+public struct AnuxeveExpressionReceipt:Decodable,Sendable{
+    let viewerId:String,subjectId:String,style:AnuxeveProfileExpression,bio:String
+    func confirmed(viewer:String,subject:String)->Bool{
+        viewerId==viewer && subjectId==subject && style.valid && (viewer==subject || style.visibility=="connections")
     }
 }
