@@ -42,6 +42,7 @@ import {
 } from 'lucide-react'
 import type { AppUser, ChatMessage, ConversationDetail, GroupRole } from '@/lib/types'
 import { navigateHash } from '@/lib/hash-router'
+import { DmDeletionPanel } from './dm-deletion-panel'
 import { apiJson, gradientFor, groupGradientFor, jsonBody, formatListStamp } from '@/lib/pulse-utils'
 import { ease, spring, stagger } from '@/lib/motion'
 import { haptic } from '@/lib/pulse-settings'
@@ -1327,6 +1328,8 @@ export function RoomInfoPage({
             </button>
           ) : null}
         </motion.div>
+
+        {detail&&!detail.isGroup&&!detail.isSelf&&detail.members.length===2&&<DmDeletionPanel key={me.id+':'+conversationId} owner={me.id} room={conversationId}/>}
 
         {/* R39 - Automations: keyword-triggered auto-replies. One glass section
             (rows + optimistic switch + honest delete + create sheet live in

@@ -215,6 +215,7 @@ import { useNavStyle } from '@/components/chat/nav-router'
 import { useHashRoute, navigateHash, replaceHash, backHash } from '@/lib/hash-router'
 // R27-c: chat-room hash sub-pages + compact glass pins sheet 
 import { RoomInfoPage } from '@/components/chat/room-info-page'
+import { confirmDmRetirement } from './dm-deletion-panel'
 import { RoomSearchPage } from '@/components/chat/room-search-page'
 import { RoomPinsSheet } from '@/components/chat/room-pins-sheet'
 //  R37: DM header ShieldCheck badge - the shared safety-number sheet lives
@@ -861,6 +862,7 @@ export function ChatRoom({
     // safety net: keeps read-ticks/membership fresh even if the socket path degrades
     refetchInterval: 6_000,
   })
+  useEffect(()=>{if(detail.isError)void confirmDmRetirement(queryClient,me.id,conversationId)},[detail.isError,detail.errorUpdatedAt,queryClient,me.id,conversationId])
 
   // R45: server-synced draft restore (cross-device) 
   // The local (localStorage) draft always wins when present. When this device

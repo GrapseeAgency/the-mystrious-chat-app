@@ -2,6 +2,7 @@
 // Connects per logged-in user, maintains presence + typing state,
 // streams incoming events straight into the TanStack Query cache.
 'use client'
+import { confirmDmRetirement } from './dm-deletion-panel'
 
 import {
   createContext,
@@ -669,7 +670,13 @@ export function PulseRealtimeProvider({ children }: { children: ReactNode }) {
       if (raw === null || typeof raw !== 'object') return
       const r = raw as Record<string, unknown>
       if (typeof r.conversationId !== 'string') return
-      queryClient.invalidateQueries({ queryKey: ['conversation', r.conversationId] })
+      const room=r.conversationId
+      if(r.removed===true){
+        // A relay hint is not itself a deletion proof. The receipt endpoint
+        // authenticates the participant and distinguishes absence from retirement.
+        void confirmDmRetirement(queryClient,myId,room)
+      }
+      queryClient.invalidateQueries({ queryKey: ['conversation', room] })
       queryClient.invalidateQueries({ queryKey: ['conversations', myId] })
     }
 
