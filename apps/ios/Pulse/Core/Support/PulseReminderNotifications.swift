@@ -164,7 +164,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
             completionHandler([])
             return
         }
-        if let expiry = info["expiresAt"] {
+        if info["kind"] as? String != "retract", let expiry = info["expiresAt"] {
             guard let raw = expiry as? String, PulseRemediationLogic.isAlive(raw) else {
                 completionHandler([])
                 return
@@ -178,9 +178,13 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
             if let recipient = info["recipientUserId"] as? String,
                let conversationId = info["conversationId"] as? String,
                let messageId = info["messageId"] as? String,
-               let identifier = PulsePushProvenance.messageAlertIdentifier(
-                   recipient: recipient, conversationId: conversationId, messageId: messageId) {
-                UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
+               PulsePushProvenance.messageAlertIdentifier(
+                   recipient: recipient, conversationId: conversationId, messageId: messageId) != nil {
+                Task { @MainActor in
+                    await PulsePushNotifications.retractMessage(owner: recipient, room: conversationId, message: messageId)
+                    completionHandler([])
+                }
+                return
             }
             completionHandler([])
             return
@@ -199,6 +203,10 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                 // Socket attention already honors the receiver's quiet/mute
                 // policy - for calls the in-app ring UI owns the foreground,
                 // so the OS banner would be duplicate attention on one device.
+                if kind == "message", PulseAppLock.shared.needsLock {
+                    completionHandler([])
+                    return
+                }
                 completionHandler(self.handlesForegroundMessage?(recipient) == true ? [] : [.banner, .list, .sound])
             }
             return
@@ -234,8 +242,12 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
         let userInfo = response.notification.request.content.userInfo
         if let link = Self.deepLink(from: userInfo) {
             Task { @MainActor [weak self] in
+                defer { completionHandler() }
+                guard let viewer = PulseKeychain.shared.loadViewer(), !viewer.id.isEmpty,
+                      !PulsePushProvenance.isForeign(stamped: userInfo["origin"] as? String, configured: PulseEndpoints.gatewayBase) else { return }
+                if let recipient = userInfo["recipientUserId"] as? String, recipient != viewer.id { return }
+                if let owner = userInfo["ownerId"] as? String, owner != viewer.id { return }
                 self?.route(link)
-                completionHandler()
             }
             return
         }

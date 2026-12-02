@@ -11,9 +11,29 @@ import kotlinx.coroutines.ensureActive
 /** Reconcile only positively identified message alerts. Never infer read from
  * an empty cache, watermark, manual reminder, or an unrelated notification. */
 object PulseMessageNotifications {
-    /** R77 - must stay byte-identical to PulseMessagingService.SUMMARY_TAG_PREFIX
-     * (private there; duplicated here so the sweep can address summaries). */
     private const val SUMMARY_TAG_PREFIX = "pulse-group-"
+    fun summaryTag(owner: String, room: String): String =
+        "pulse-group-v2/" + android.net.Uri.encode(owner) + "/" + android.net.Uri.encode(room)
+
+    /** A failed tray query is not proof that the last child disappeared. */
+    @Synchronized
+    fun clearEmptySummary(manager: NotificationManager, owner: String, room: String): Boolean {
+        if (Build.VERSION.SDK_INT < 23) return true
+        val remaining = runCatching { manager.activeNotifications.toList() }.getOrElse { return false }
+        val children = remaining.mapNotNull { MessageNotificationIdentity.parse(it.tag) }
+        if (children.none { it.ownerId == owner && it.conversationId == room }) {
+            manager.cancel(summaryTag(owner, room), 0)
+        }
+        // Older releases grouped by conversation only. Do not remove a legacy
+        // summary if any account still has a child for that conversation.
+        if (children.none { it.conversationId == room }) {
+            manager.cancel(SUMMARY_TAG_PREFIX + room, 0)
+        }
+        return true
+    }
+
+    @Synchronized
+    fun postGrouped(action: () -> Unit) = action()
 
     suspend fun reconcile(context: Context, repository: PulseRepository, isCurrent: suspend () -> Boolean): Boolean {
         if (Build.VERSION.SDK_INT < 23) return true // No supported active-notification query on API 21/22.
@@ -43,17 +63,10 @@ object PulseMessageNotifications {
         // R77 - the per-conversation group summaries die once their LAST unread
         // member is cancelled - never before (an orphan summary that still hides
         // unread children would be a silent attention loss).
-        if (clearedConversations.isNotEmpty()) {
-            val remaining = runCatching { manager.activeNotifications.toList() }.getOrDefault(emptyList())
-                .mapNotNull { MessageNotificationIdentity.parse(it.tag) }
-                .filter { it.ownerId == owner }
-                .map { it.conversationId }
-                .toSet()
-            for (conversationId in clearedConversations) {
-                if (conversationId !in remaining) {
-                    runCatching { manager.cancel(SUMMARY_TAG_PREFIX + conversationId, 0) }
-                }
-            }
+        for (conversationId in clearedConversations) {
+            currentCoroutineContext().ensureActive()
+            if (!isCurrent() || repository.viewerId != owner || repository.attachmentSessionKey() != epoch) return false
+            if (!runCatching { clearEmptySummary(manager, owner, conversationId) }.getOrDefault(false)) complete = false
         }
         return complete
     }

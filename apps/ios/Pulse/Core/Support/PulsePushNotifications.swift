@@ -86,13 +86,34 @@ public enum PulsePushNotifications {
         }
     }
 
+    /// APNs collapse IDs are not guaranteed to be the delivered request IDs.
+    /// Match the actual notification payload before removing an exact alert.
+    @MainActor
+    static func retractMessage(owner: String, room: String, message: String) async {
+        let gateway = PulseEndpoints.gatewayBase
+        guard PulseKeychain.shared.loadViewer()?.id == owner else { return }
+        let center = UNUserNotificationCenter.current()
+        let delivered = await center.deliveredNotifications()
+        guard PulseKeychain.shared.loadViewer()?.id == owner, PulseEndpoints.gatewayBase == gateway else { return }
+        let identifiers = delivered.compactMap { notification -> String? in
+            let info = notification.request.content.userInfo
+            guard !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: gateway),
+                  let alert = PulseDeliveredMessageAlert(identifier: notification.request.identifier, userInfo: info, owner: owner),
+                  alert.room == room, alert.message == message else { return nil }
+            return alert.identifier
+        }
+        if !identifiers.isEmpty { center.removeDeliveredNotifications(withIdentifiers: identifiers) }
+    }
+
     @MainActor
     static func reconcileDeliveredMessages(using client: PulseAPIClient, isCurrent: () -> Bool,
                                             failures: Int = 1) async -> PulseMessageAlertReconciliation {
         let center = UNUserNotificationCenter.current()
-        let alerts = await center.deliveredNotifications().compactMap {
-            PulseDeliveredMessageAlert(identifier: $0.request.identifier,
-                userInfo: $0.request.content.userInfo, owner: client.userId)
+        let alerts = await center.deliveredNotifications().compactMap { notification -> PulseDeliveredMessageAlert? in
+            let info = notification.request.content.userInfo
+            guard !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: client.baseURL.absoluteString) else { return nil }
+            return PulseDeliveredMessageAlert(identifier: notification.request.identifier,
+                userInfo: info, owner: client.userId)
         }
         return await reconcileDeliveredMessageAlerts(alerts, isCurrent: isCurrent, failures: failures,
             unread: { room, message in
@@ -189,10 +210,10 @@ public final class PulseAppDelegate: NSObject, UIApplicationDelegate {
                   let conversationId = userInfo["conversationId"] as? String,
                   let messageId = userInfo["messageId"] as? String,
                   PulseKeychain.shared.loadViewer()?.id == recipient,
-                  let identifier = PulsePushProvenance.messageAlertIdentifier(
-                      recipient: recipient, conversationId: conversationId, messageId: messageId)
+                  PulsePushProvenance.messageAlertIdentifier(
+                      recipient: recipient, conversationId: conversationId, messageId: messageId) != nil
             else { return .noData }
-            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
+            await PulsePushNotifications.retractMessage(owner: recipient, room: conversationId, message: messageId)
             return .newData
         }
         guard kind == "read-state" || kind == "message",

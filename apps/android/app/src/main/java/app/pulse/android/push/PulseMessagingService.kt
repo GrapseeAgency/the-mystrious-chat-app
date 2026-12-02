@@ -75,11 +75,12 @@ class PulseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         val data = message.data
         if (foreignGateway(data["origin"])) return
-        data["expiresAt"]?.let { expiry ->
-            if ((app.pulse.domain.sync.messageExpiryEpochMs(expiry) ?: Long.MIN_VALUE) <= System.currentTimeMillis()) return
-        }
         val recipient = data["recipientUserId"]
         val kind = data["kind"] ?: "message"
+        // Retraction and read-state are invalidations, not expiring content.
+        if (kind != "retract" && kind != "read-state") data["expiresAt"]?.let { expiry ->
+            if ((app.pulse.domain.sync.messageExpiryEpochMs(expiry) ?: Long.MIN_VALUE) <= System.currentTimeMillis()) return
+        }
         if (kind == "read-state") {
             // Cold FCM delivery can precede repository startup. The durable worker
             // checks the persisted owner; this hint never creates a notification or Seen.
@@ -97,7 +98,7 @@ class PulseMessagingService : FirebaseMessagingService() {
         val owner = repository.viewerId ?: runCatching { kotlinx.coroutines.runBlocking {
             kotlinx.coroutines.withTimeoutOrNull(2_000) { prefs.viewerId.first() }
         } }.getOrNull()
-        if (recipient != null && recipient != owner) return
+        if (owner.isNullOrBlank() || (recipient != null && recipient != owner)) return
         val conversationId = data["conversationId"]
         // Provider TTL cannot erase a tray entry that already rendered; the
         // server's retract push is the recall path. Cancel by the per-message
@@ -109,6 +110,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                 runCatching {
                     val nm = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
                     nm.cancel(identity.tag, 0)
+                    PulseMessageNotifications.clearEmptySummary(nm, recipient, conversationId)
                 }
             }
             return
@@ -149,15 +151,16 @@ class PulseMessagingService : FirebaseMessagingService() {
                 )
             }
 
-            else -> {
+            "message" -> {
                 val handledInApp = app.pulse.android.notify.IncomingAttention.foreground && runCatching {
                     kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(500) {
                         repository.observeConnected().first()
                     } == true }
                 }.getOrDefault(false)
                 // The socket path already applies mute/quiet-hours/toast/sound policy.
-                if (!handledInApp) showMessageNotification(title, body, conversationId, data["messageId"], recipient)
+                if (!handledInApp) showMessageNotification(title, body, conversationId, data["messageId"], recipient ?: owner)
             }
+            else -> Unit // An unknown control event is not an inbound message.
         }
     }
 
@@ -190,7 +193,7 @@ class PulseMessagingService : FirebaseMessagingService() {
         // + read-reconcile still address the exact row) but joins a
         // pulse-<conversationId> group with a per-conversation summary, so a
         // busy room stacks under ONE tray entry instead of N.
-        val groupKey = conversationId?.takeIf { it.isNotBlank() }?.let { "pulse-$it" }
+        val groupKey = if (identity != null) PulseMessageNotifications.summaryTag(identity.ownerId, identity.conversationId) else null
         val notification = NotificationCompat.Builder(this, PulsePush.MESSAGES_CHANNEL_ID)
             .setSmallIcon(app.pulse.android.R.drawable.ic_stat_pulse_message)
             .setContentTitle(title)
@@ -235,9 +238,10 @@ class PulseMessagingService : FirebaseMessagingService() {
         val built = notification.build()
         runCatching {
             val nm = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
-            if (identity != null) nm.notify(identity.tag, 0, built)
-            else nm.notify((conversationId ?: "pulse").hashCode().and(0x3FFFFFFF), built)
-            if (groupKey != null) {
+            PulseMessageNotifications.postGrouped {
+                if (identity != null) nm.notify(identity.tag, 0, built)
+                else nm.notify((conversationId ?: "pulse").hashCode().and(0x3FFFFFFF), built)
+                if (groupKey != null) {
                 // R77 - the per-conversation summary the children collapse
                 // under. Same channel, same deep link, GROUP_ALERT_CHILDREN so
                 // only the newest child dings (web renotify cadence).
@@ -252,7 +256,8 @@ class PulseMessagingService : FirebaseMessagingService() {
                     .setGroupSummary(true)
                     .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
                     .build()
-                nm.notify(SUMMARY_TAG_PREFIX + conversationId, 0, summary)
+                    nm.notify(groupKey, 0, summary)
+                }
             }
             if (identity != null) app.pulse.android.OutboxWorker.enqueue(this, identity.ownerId, identity.conversationId)
         }.onFailure { Log.w(TAG, "message notification failed", it) }
@@ -261,7 +266,6 @@ class PulseMessagingService : FirebaseMessagingService() {
     private companion object {
         const val TAG = "PulseMessaging"
         const val CALL_NOTIFICATION_BASE = 700
-        /** R77 - tray group summary tag prefix (cancel-side: PulseMessageNotifications). */
-        const val SUMMARY_TAG_PREFIX = "pulse-group-"
+        // Group identity is shared with PulseMessageNotifications.
     }
 }
