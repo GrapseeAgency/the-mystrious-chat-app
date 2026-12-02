@@ -10,6 +10,9 @@
  import Communities from './Communities.svelte'
  import LivingTree from './LivingTree.svelte'
  import StoryMusic from './StoryMusic.svelte'
+ import StoryComposer from './StoryComposer.svelte'
+ import StoryCard from './StoryCard.svelte'
+ import Circles from './Circles.svelte'
  import Constellation from './Constellation.svelte'
  import Expression from './Expression.svelte'
  import {api,requireOwner} from './api.js'
@@ -179,7 +182,7 @@
    {:else if constellationRoot}{#key constellationRoot}<Constellation root={constellationRoot} owner={session.user.id} {call} onClose={()=>constellationRoot=null}/>{/key}
    {:else if globalOpen}<GlobalChat {call} owner={session.user.id} onClose={()=>globalOpen=false}/>
    {:else if composer}
-    <section class="panel"><h2>Share a moment</h2><div class={'story-preview '+background}>{caption||'Your words, your world'}</div><form on:submit|preventDefault={()=>action(publish)}><label>Story<textarea bind:value={caption} required maxlength="280" rows="4"></textarea></label><label>Background<select bind:value={background}>{#each ['dawn','forest','ocean','night'] as v}<option value={v}>{v}</option>{/each}</select></label><label>Soundtrack<select bind:value={music}>{#each ['none','dawn','tide','starlight'] as v}<option value={v}>{v}</option>{/each}</select></label>{#key music}<StoryMusic track={music}/>{/key}<label>Audience<select bind:value={visibility}><option value="private">Only me</option><option value="connections">Connections</option></select></label><button class="primary" disabled={busy}>Publish story</button></form><button on:click={()=>composer=false}>Cancel</button></section>
+    <StoryComposer {call} owner={session.user.id} token={session.token} onClose={()=>composer=false} onPublished={()=>{composer=false;tab='home';void load()}}/>
    {:else if room}
     <div class="actions"><button on:click={()=>{room=null;messages=[];void load()}}>← All chats</button><button disabled={busy||!messages.length} on:click={()=>action(markRead)}>Mark read</button><button class="danger" disabled={busy} on:click={()=>retireArmed=!retireArmed}>Delete chat</button></div>
     {#if retireArmed}<section class="panel"><p>Delete this entire conversation for both people? This cannot be undone.</p><div class="actions"><button class="danger" disabled={busy} on:click={()=>action(retire)}>Confirm deletion</button><button on:click={()=>retireArmed=false}>Cancel</button></div></section>{/if}
@@ -189,7 +192,7 @@
     <form class="composer" on:submit|preventDefault={()=>action(send)}><label>Message<textarea rows="2" bind:value={body} maxlength="8000" required on:input={()=>void signalTyping()} on:blur={()=>void signalTyping(false)}></textarea></label><div class="actions"><select aria-label="Message effect" bind:value={effect}><option value="none">Ordinary</option><option value="explosive">Explosive</option><option value="magic">Magic gesture</option></select><button class="primary" disabled={busy||!body.trim()}>Send</button></div></form>
     <section class="panel compact"><label>Attach photo, audio or document<input type="file" disabled={busy} on:change={e=>{file=e.currentTarget.files?.[0]??null;fileAttempt=null}}></label>{#if file}<p>{file.name} · {(file.size/1048576).toFixed(2)} MiB</p><div class="actions"><button class="primary" disabled={busy} on:click={()=>action(sendFile)}>Send attachment</button><button disabled={busy} on:click={()=>{file=null;fileAttempt=null}}>Cancel</button></div>{/if}<small>Private chat attachments · maximum 10 MiB each.</small></section>
    {:else if tab==='home'}
-    <section><div class="section-title"><h2>Stories</h2><button on:click={()=>navigate('plus')}>+ Your story</button></div><div class="story-grid">{#each stories as story (story.id)}<article class={'story-preview '+story.background}><strong>{story.name}</strong><p>{story.caption}</p>{#if story.music!=='none'}<StoryMusic track={story.music}/>{/if}<button on:click={()=>constellationRoot=story.id}>Starlink</button>{#if story.authorId===session.user.id}<button disabled={busy} on:click={()=>action(()=>removeStory(story.id))}>Remove</button>{/if}</article>{:else}<p class="muted">No stories yet. Share your first moment.</p>{/each}</div></section>
+    <section><div class="section-title"><h2>Stories</h2><button on:click={()=>navigate('plus')}>+ Your story</button></div><div class="story-grid">{#each stories as story (story.id)}<StoryCard {story} {call} owner={session.user.id} token={session.token} onLink={()=>constellationRoot=story.id} onRemove={()=>action(()=>removeStory(story.id))}/>{:else}<p class="muted">No stories yet. Share your first moment.</p>{/each}</div></section>
     <button class="list-row" on:click={()=>globalOpen=true}><span class="avatar">◎</span><div class="grow"><strong>Global Chat</strong><small>Meet people worldwide</small></div>→</button>
     <button class="list-row" on:click={()=>communitiesOpen=true}><span class="avatar">♧</span><div class="grow"><strong>Communities</strong><small>Private groups and premium communities</small></div>→</button>
     <section><h2>Conversations</h2>{#each rooms as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{room=r;messages=[];nextMessages=null;await refreshMessages()})}><span class="avatar">{r.name.slice(0,1)}</span><strong>{r.name}</strong>{#if r.unreadCount}<span class="count">{r.unreadCount}</span>{/if}</button>{:else}<p class="muted">Your chats will appear here. Find a connection in Explore.</p>{/each}</section>
@@ -207,6 +210,7 @@
     <Expression {call} owner={session.user.id}/>
     <UploadAllowance {call} owner={session.user.id}/>
     <ChatPreferences {call} owner={session.user.id} onSaved={r=>chatPrefs=r}/>
+    <Circles {call} owner={session.user.id}/>
     <section class="panel"><h2>Account security</h2><p>{security?security.otherSessions+' other active credentials':'Session count unavailable'}</p><div class="actions"><button disabled={busy} on:click={()=>action(async()=>{security=owner(await call('/api/anuxeve/auth/security'))})}>Refresh</button>{#if security?.otherSessions>0}<button class="danger" disabled={busy} on:click={()=>armed?action(revoke):armed=true}>{armed?'Confirm revocation':'Revoke other sessions'}</button>{/if}{#if armed}<button on:click={()=>armed=false}>Cancel</button>{/if}</div><button disabled={busy} on:click={()=>action(signOut)}>Sign out</button><button on:click={localSignOut}>Forget local credential</button></section>
    {/if}
   </main>

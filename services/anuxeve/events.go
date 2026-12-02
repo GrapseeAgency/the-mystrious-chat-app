@@ -3,6 +3,7 @@ package main
 import(
  "context"
  "encoding/json"
+ "errors"
  "fmt"
  "net/http"
  "time"
@@ -38,7 +39,7 @@ func (s *server) events(w http.ResponseWriter,r *http.Request)error{
   select{
   case <-ctx.Done():return nil
   case <-ticker.C:
-   id,e:=s.actor(r.WithContext(ctx));if e!=nil||id!=owner{emit("closed");return nil}
+   id,e:=s.actor(r.WithContext(ctx));if e!=nil{var denied apiError;if errors.As(e,&denied)&&denied.Status==401{emit("closed")};return nil};if id!=owner{emit("closed");return nil}
    rows,e:=s.db.QueryContext(ctx,"SELECT seq FROM account_events WHERE account_id=$1 AND created_at>now()-interval '30 seconds' ORDER BY seq DESC LIMIT 256",owner)
    if e!=nil{return nil}
    next:=map[int64]bool{};changed:=false
