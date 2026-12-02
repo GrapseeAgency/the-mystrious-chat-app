@@ -93,6 +93,33 @@ public struct PulseAPIClient: Sendable {
             return root["service"] as? String=="anuxeve-go"
         }catch{return nil}
     }
+    func anuxeveCallConfig()async throws->[PulseIceServer]?{
+        let r:AnuxeveNativeCallConfig=try await get("/api/v2/calls/config")
+        guard r.ownerId==userId else{throw Failure(kind:.validation,message:"Call configuration owner mismatch.")}
+        if !r.available{
+            guard r.iceServers.isEmpty else{throw Failure(kind:.validation,message:"Invalid call availability.")}
+            return nil
+        }
+        guard !r.iceServers.isEmpty,r.iceServers.count<=4,r.iceServers.allSatisfy({ ice in
+            !ice.urls.isEmpty && ice.urls.count<=4 && ice.urls.allSatisfy{$0.hasPrefix("turn:") || $0.hasPrefix("turns:")} &&
+            ice.username?.isEmpty==false && ice.credential?.isEmpty==false
+        }),let expiry=r.expiresAt,let date=ISO8601DateFormatter().date(from:expiry),date>Date() else{
+            throw Failure(kind:.validation,message:"Call relay credentials are invalid or expired.")
+        }
+        return r.iceServers
+    }
+    func anuxeveCallFeed(after:Int64)async throws->AnuxeveNativeCallFeed{
+        let r:AnuxeveNativeCallFeed=try await get("/api/v2/native-calls/feed?after="+String(after))
+        guard r.confirmed(userId,after:after) else{throw Failure(kind:.validation,message:"Call feed not confirmed.")}
+        return r
+    }
+    func anuxeveCallSend(event:String,payload:[String:Any])async throws{
+        let data=try await postRaw("/api/v2/native-calls/signals",body:["event":event,"payload":payload])
+        let r=try JSONDecoder().decode(AnuxeveNativeCallAck.self,from:data)
+        guard r.ownerId==userId,r.event==event,r.callId==payload["callId"] as? String,r.accepted else{
+            throw Failure(kind:.validation,message:"Call signal not acknowledged.")
+        }
+    }
     func anuxeveLive()async throws->AnuxeveLiveSnapshot{
         let r:AnuxeveLiveSnapshot=try await get("/api/v2/native-live")
         guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Live session not confirmed.")}
@@ -3713,4 +3740,45 @@ struct AnuxeveLiveSnapshot:Decodable,Sendable{
   typers.count<=200 && Set(typers.map{$0.roomId+"|"+$0.userId}).count==typers.count &&
   typers.allSatisfy{!$0.roomId.isEmpty && !$0.userId.isEmpty && $0.userId != owner}
  }
+}
+
+struct AnuxeveNativeCallConfig:Decodable,Sendable{
+    let ownerId:String,available:Bool,iceServers:[PulseIceServer],expiresAt:String?
+}
+struct AnuxeveNativeCallAck:Decodable{
+    let ownerId:String,callId:String,event:String,accepted:Bool
+}
+struct AnuxeveNativeCallPayload:Decodable,Sendable{
+    let callId:String,conversationId:String,from:String,to:String,kind:String
+    let sdp:String?,candidate:String?,sdpMid:String?,reason:String?
+    let sdpMLineIndex:Int?,durationSec:Int64?
+    let callerName:String?,callerColor:String?,callerAvatar:String?
+    func valid(_ owner:String)->Bool{
+        to==owner && !from.isEmpty && from != owner && !conversationId.isEmpty &&
+        callId.range(of:"^[A-Za-z0-9_-]{16,64}$",options:.regularExpression) != nil && ["voice","video"].contains(kind)
+    }
+    var raw:[String:Any]{
+        var r:[String:Any]=["callId":callId,"conversationId":conversationId,"from":from,"to":to,"kind":kind]
+        r["sdp"]=sdp;r["candidate"]=candidate;r["sdpMid"]=sdpMid;r["sdpMLineIndex"]=sdpMLineIndex
+        r["reason"]=reason;r["durationSec"]=durationSec;r["callerName"]=callerName;r["callerColor"]=callerColor;r["callerAvatar"]=callerAvatar
+        return r
+    }
+}
+struct AnuxeveNativeCallSignal:Decodable,Sendable{
+    let seq:Int64,event:String,payload:AnuxeveNativeCallPayload
+}
+struct AnuxeveNativeCallFeed:Decodable,Sendable{
+    let ownerId:String,version:Int,nextCursor:Int64,signals:[AnuxeveNativeCallSignal],active:[AnuxeveNativeCallPayload]
+    func confirmed(_ owner:String,after:Int64)->Bool{
+        guard ownerId==owner,version==1,signals.count<=100,active.count<=10,
+              Set(active.map{$0.callId}).count==active.count,active.allSatisfy({$0.valid(owner)}) else{return false}
+        var last=after
+        for s in signals{
+            guard s.seq>last,s.payload.valid(owner),["call:offer","call:answer","call:ice","call:reject","call:cancel","call:hangup"].contains(s.event) else{return false}
+            if ["call:offer","call:answer"].contains(s.event),s.payload.sdp?.hasPrefix("v=0") != true{return false}
+            if s.event=="call:ice",s.payload.candidate?.isEmpty != false{return false}
+            last=s.seq
+        }
+        return nextCursor==last
+    }
 }

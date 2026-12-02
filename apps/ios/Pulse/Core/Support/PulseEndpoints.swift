@@ -2,7 +2,7 @@ import Foundation
 
 /// One TURN/STUN relay from the deployment manifest `ice` array (Wave 3-HW).
 /// `urls` accepts a single string or an array (both wire forms decode).
-public struct PulseIceServer: Codable, Equatable {
+public struct PulseIceServer: Codable, Equatable, Sendable {
     public var urls: [String]
     public var username: String?
     public var credential: String?

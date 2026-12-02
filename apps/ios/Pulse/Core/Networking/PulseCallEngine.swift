@@ -368,6 +368,11 @@ public final class PulseCallEngine: ObservableObject {
     }
 
     /// Offers are ephemeral; a disconnected call must not secretly resume on reconnect.
+    func handleNativeSignalFailure(callId:String){
+        guard machine.owns(callId:callId),!machine.isTerminal else{return}
+        handleSocketDisconnected()
+    }
+
     public func handleSocketDisconnected() {
         outgoingIntent = UUID()
         outgoingPreparationTask?.cancel()

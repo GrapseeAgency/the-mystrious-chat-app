@@ -184,8 +184,10 @@ public final class PulseRTCMediaProvider: PulseCallMediaProviding, PulseGroupCal
         return !RTCCameraVideoCapturer.captureDevices().isEmpty
     }
 
+    var nativeIceServers:[PulseIceServer]?
+
     public func makePeerConnection(delegate: (any PulseCallPeerDelegate)?) -> (any PulseCallPeerConnecting)? {
-        PulseRTCPeerAdapter(factory: factory, delegate: delegate)
+        PulseRTCPeerAdapter(factory: factory, delegate: delegate, attachLocalAudio:true, iceOverride:nativeIceServers)
     }
 
     // 3-d - PulseGroupCallMediaProviding
@@ -351,14 +353,16 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
     /// Full initializer. `attachLocalAudio: false` produces the BARE mesh
     /// adapter (3-d): no local tracks at construction - the group engine
     /// attaches the ONE shared audio/video track pair instead.
-    init?(factory: RTCPeerConnectionFactory, delegate: (any PulseCallPeerDelegate)?, attachLocalAudio: Bool) {
+    init?(factory: RTCPeerConnectionFactory, delegate: (any PulseCallPeerDelegate)?, attachLocalAudio: Bool, iceOverride:[PulseIceServer]?=nil) {
         box = PulseRTCDelegateBox(delegate)
         self.factory = factory
 
         let config = RTCConfiguration()
         // ICE: deployment-manifest TURN override (Wave 3-HW) when adopted;
         // otherwise Web STUN parity (call-overlay.tsx STUN_SERVERS).
-        if let raw = PulseEndpoints.manifestIceJSON,
+        if let iceOverride, !iceOverride.isEmpty {
+            config.iceServers=iceOverride.map{RTCIceServer(urlStrings:$0.urls,username:$0.username ?? "",credential:$0.credential ?? "")}
+        } else if let raw = PulseEndpoints.manifestIceJSON,
            let data = raw.data(using: .utf8),
            let parsed = try? JSONDecoder().decode([PulseIceServer].self, from: data),
            !parsed.isEmpty {
