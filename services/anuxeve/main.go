@@ -1,0 +1,124 @@
+package main
+
+import (
+ "context"
+ "database/sql"
+ "embed"
+ "encoding/json"
+ "errors"
+ "io"
+ "log"
+ "net/http"
+ "net/url"
+ "os"
+ "os/signal"
+ "strings"
+ "syscall"
+ "time"
+
+ _ "github.com/jackc/pgx/v5/stdlib"
+)
+
+//go:embed schema.sql
+var migrations embed.FS
+
+type server struct {
+ db *sql.DB
+ secret []byte
+ mailURL, mailKey string
+ mail *http.Client
+ kdf chan struct{}
+}
+
+type apiError struct { Status int; Message string }
+func (e apiError) Error() string { return e.Message }
+func fail(status int, message string) error { return apiError{status,message} }
+func respond(w http.ResponseWriter,status int,data any){
+ w.Header().Set("Content-Type","application/json; charset=utf-8")
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Vary","Authorization")
+ w.Header().Set("X-Content-Type-Options","nosniff")
+ w.WriteHeader(status)
+ _ = json.NewEncoder(w).Encode(data)
+}
+func errorResponse(w http.ResponseWriter,err error){
+ var e apiError
+ if errors.As(err,&e){respond(w,e.Status,map[string]string{"error":e.Message});return}
+ // Do not log SQL details or request bodies containing credentials.
+ log.Print("request failed")
+ respond(w,503,map[string]string{"error":"Service unavailable. Retry shortly."})
+}
+func decode(w http.ResponseWriter,r *http.Request,dst any) error{
+ r.Body=http.MaxBytesReader(w,r.Body,32<<10)
+ d:=json.NewDecoder(r.Body);d.DisallowUnknownFields()
+ if err:=d.Decode(dst);err!=nil{return fail(400,"Invalid request.")}
+ if err:=d.Decode(new(any));err!=io.EOF{return fail(400,"Invalid request.")}
+ return nil
+}
+type endpoint func(http.ResponseWriter,*http.Request) error
+func route(m *http.ServeMux,pattern string,h endpoint){
+ m.HandleFunc(pattern,func(w http.ResponseWriter,r *http.Request){
+  if err:=h(w,r);err!=nil{errorResponse(w,err)}
+ })
+}
+func (s *server) routes() http.Handler{
+ m:=http.NewServeMux()
+ route(m,"GET /api/health",s.health)
+ route(m,"POST /api/anuxeve/auth/signup-start",s.signupStart)
+ route(m,"POST /api/anuxeve/auth/signup-verify",s.signupVerify)
+ route(m,"POST /api/anuxeve/auth/login",s.login)
+ route(m,"POST /api/anuxeve/auth/reset-start",s.resetStart)
+ route(m,"POST /api/anuxeve/auth/reset-verify",s.resetVerify)
+ route(m,"GET /api/anuxeve/auth/session",s.session)
+ route(m,"DELETE /api/anuxeve/auth/session",s.logout)
+ route(m,"GET /api/anuxeve/auth/security",s.security)
+ route(m,"POST /api/anuxeve/auth/security",s.revokeOthers)
+ route(m,"GET /api/v2/profile",s.profile)
+ route(m,"PATCH /api/v2/profile",s.updateProfile)
+ route(m,"GET /api/anuxeve/discovery",s.discover)
+ route(m,"GET /api/anuxeve/connections",s.connections)
+ route(m,"GET /api/anuxeve/connections/{peer}",s.connection)
+ route(m,"POST /api/anuxeve/connections/{peer}",s.changeConnection)
+ route(m,"POST /api/v2/blocks/{peer}",s.block)
+ route(m,"DELETE /api/v2/blocks/{peer}",s.unblock)
+ route(m,"GET /api/v2/rooms",s.rooms)
+ route(m,"POST /api/v2/rooms",s.openRoom)
+ route(m,"DELETE /api/v2/rooms/{room}",s.retireRoom)
+ route(m,"GET /api/v2/rooms/{room}/messages",s.messages)
+ route(m,"POST /api/v2/rooms/{room}/messages",s.send)
+ route(m,"GET /api/v2/stories",s.stories)
+ route(m,"POST /api/v2/stories",s.publishStory)
+ route(m,"DELETE /api/v2/stories/{story}",s.deleteStory)
+ return m
+}
+func (s *server) health(w http.ResponseWriter,r *http.Request)error{
+ ctx,cancel:=context.WithTimeout(r.Context(),2*time.Second);defer cancel()
+ if err:=s.db.PingContext(ctx);err!=nil{return err}
+ respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up"});return nil
+}
+func main(){
+ dsn:=os.Getenv("DATABASE_URL")
+ if dsn==""{log.Fatal("DATABASE_URL required")}
+ db,err:=sql.Open("pgx",dsn);if err!=nil{log.Fatal("database configuration invalid")};defer db.Close()
+ db.SetMaxOpenConns(16);db.SetMaxIdleConns(4);db.SetConnMaxLifetime(15*time.Minute)
+ ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second)
+ if err=db.PingContext(ctx);err!=nil{cancel();log.Fatal("database unavailable")}
+ if len(os.Args)==2&&os.Args[1]=="migrate"{
+  schema,err:=migrations.ReadFile("schema.sql");if err!=nil{cancel();log.Fatal("migration unavailable")}
+  // pgx's simple protocol supports the explicit transactional SQL batch.
+  if _,err=db.ExecContext(ctx,string(schema));err!=nil{cancel();log.Fatal("migration failed")}
+  cancel();return
+ }
+ cancel()
+ secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
+ mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
+ parsed,err:=url.Parse(mailURL)
+ if len(secret)<32||len(key)<32||err!=nil||parsed.Scheme!="https"||parsed.Host==""||parsed.User!=nil||parsed.Fragment!=""{log.Fatal("OTP delivery configuration required")}
+ s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
+ address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
+ httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
+ stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()
+ go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
+ log.Print("Anuxeve migration target listening")
+ if err=httpServer.ListenAndServe();!errors.Is(err,http.ErrServerClosed){log.Fatal("HTTP server failed")}
+}
