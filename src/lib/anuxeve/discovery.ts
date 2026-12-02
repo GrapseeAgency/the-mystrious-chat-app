@@ -1,6 +1,7 @@
 import { db } from '@/lib/db'
 import { requireActionActor } from '@/lib/wallet-authorization'
 import { protectedAccount } from './auth-guard'
+import {privateProfileSql} from './private-profile'
 import { Prisma } from '../../../prisma/generated-client'
 
 type Visibility='off'|'region'|'global'
@@ -66,6 +67,7 @@ export async function discover(owner:string,url:URL){
       SELECT u.id,u.name,u.username,u.color,u.avatar,u.about FROM AnuxeveDiscovery d
       JOIN AnuxeveCredential c ON c.userId=d.userId JOIN User u ON u.id=d.userId
       WHERE ${filter} AND u.id!=${owner} AND u.serviceKey IS NULL AND u.id>${after}
+      AND NOT (${privateProfileSql(Prisma.sql`u.preferences`)})
       AND NOT EXISTS(SELECT 1 FROM UserBlock b WHERE (b.blockerId=${owner} AND b.blockedId=u.id) OR (b.blockerId=u.id AND b.blockedId=${owner}))
       AND (${search}='' OR instr(lower(u.name),${search})>0 OR instr(lower(coalesce(u.username,'')),${search})>0)
       ORDER BY u.id ASC LIMIT 31`

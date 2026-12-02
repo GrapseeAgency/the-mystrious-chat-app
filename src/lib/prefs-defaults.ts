@@ -26,6 +26,7 @@ export type PulsePrefs = {
   /** Manual availability is distinct from actual connection state. */
   presenceMode: 'available' | 'away' | 'dnd' | 'invisible'
   storyViewReceipts: boolean
+  privateAccount:boolean
   /** Send read receipts (privacy). */
   readReceipts: boolean
   /** Broadcast typing indicators (privacy, R47). */
@@ -48,6 +49,7 @@ export const DEFAULT_PREFERENCES: PulsePrefs = {
   lastSeenVisible: true,
   presenceMode: 'available',
   storyViewReceipts: true,
+  privateAccount:false,
   readReceipts: true,
   typingVisible: true,
   reducedMotion: false,
@@ -71,6 +73,7 @@ export function mergePrefs(raw: unknown): PulsePrefs {
   const out: PulsePrefs = { ...DEFAULT_PREFERENCES }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
   const p = raw as Record<string, unknown>
+  if(Object.prototype.hasOwnProperty.call(p,'privateAccount'))out.privateAccount=p.privateAccount!==false
   if (p.presenceMode !== undefined) {
     out.presenceMode = p.presenceMode === 'available' || p.presenceMode === 'away' || p.presenceMode === 'dnd' || p.presenceMode === 'invisible' ? p.presenceMode : 'invisible'
   }

@@ -43,5 +43,13 @@ export function privacyPreferenceSnapshot(raw:string|null|undefined){
     typingVisible:rawPreference(raw,'typingVisible'),
     storyViewReceipts:rawPreference(raw,'storyViewReceipts'),
     presenceMode:presencePreference(raw),
+    privateAccount:privateAccountEnabled(raw),
   }
+}
+
+
+export function privateAccountEnabled(raw:string|null|undefined):boolean{
+ if(raw==null)return false
+ try{const p=JSON.parse(raw);return !p||typeof p!=='object'||Array.isArray(p)||('privateAccount' in p&&p.privateAccount!==false)}
+ catch{return true}
 }

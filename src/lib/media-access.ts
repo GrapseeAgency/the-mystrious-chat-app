@@ -13,6 +13,7 @@ import { db } from '@/lib/db'
 import { Prisma } from '../../prisma/generated-client'
 import { storyAudience,storyCirclesReady } from './story-access'
 import { isRetiredMedia } from '@/lib/anuxeve/retired-media'
+import {canReadPrivateProfile,privateCoverProtected} from '@/lib/anuxeve/private-profile'
 import { bearerToken, tokenAccepted, hashSessionToken } from '@/lib/session-token'
 
 export type MediaAccessDecision =
@@ -53,7 +54,9 @@ export async function mediaAccessDecision(req: Request, file: string, clock: () 
   if(await isRetiredMedia(file))return {kind:'denied',status:403,reason:'This attachment has been retired.'}
   const token = bearerToken(req)
   const circles=await storyCirclesReady(db)
+  const protectedCover=await privateCoverProtected(file)
   if (!token) {
+    if(protectedCover)return {kind:'denied',status:401,reason:'Sign in to view this profile cover.'}
     if(circles && (await db.$queryRaw<Array<{name:string}>>`SELECT name FROM AnuxeveProtectedStoryMedia WHERE name=${file}`).length)
       return {kind:'denied',status:401,reason:'Sign in to view this story.'}
     return { kind: 'open' }
@@ -72,9 +75,10 @@ export async function mediaAccessDecision(req: Request, file: string, clock: () 
   }, select: { id: true, expiresAt: true } })
   if (liveMessage && !(liveMessage.expiresAt && liveMessage.expiresAt <= now)) return { kind: 'granted' }
 
+  const canonical='/api/uploads/'+file
   // Own profile assets (avatar/cover) stay reachable for the owner.
   const ownAsset = await db.user.findFirst({ where: {
-    id: actor.id, OR: [{ avatar: file }, { coverImage: file }],
+    id: actor.id, OR: [{ avatar: {in:[file,canonical]} }, { coverImage: {in:[file,canonical]} }],
   }, select: { id: true } })
   if (ownAsset) return { kind: 'granted' }
 
@@ -86,11 +90,12 @@ export async function mediaAccessDecision(req: Request, file: string, clock: () 
   // Audience rule: same social graph as the stories feed — a member's
   // avatar/cover is reachable while the actor shares any conversation with
   // them, and revoked when the last shared room is gone.
-  const peerAsset = await db.user.findFirst({ where: {
-    OR: [{ avatar: file }, { coverImage: file }],
-    participations: { some: { conversation: { participants: { some: { userId: actor.id } } } } },
-  }, select: { id: true } })
-  if (peerAsset) return { kind: 'granted' }
+  const peerAssets=await db.user.findMany({where:{OR:[{avatar:{in:[file,canonical]}},{coverImage:{in:[file,canonical]}}]},select:{id:true,avatar:true,coverImage:true,preferences:true,participations:{where:{conversation:{participants:{some:{userId:actor.id}}}},take:1,select:{userId:true}}}})
+  for(const peer of peerAssets){
+    const sameRoom=peer.participations.length>0
+    if(sameRoom&&[file,canonical].includes(peer.avatar??'')&&!protectedCover)return {kind:'granted'}
+    if([file,canonical].includes(peer.coverImage??'')&&await canReadPrivateProfile(actor.id,peer.id,peer.preferences)&&(sameRoom||protectedCover))return {kind:'granted'}
+  }
 
   // Match the story feed's live audience, including blocks and circle restrictions.
   const liveStory=await db.$queryRaw<Array<{id:string}>>`SELECT s.id FROM StatusStory s WHERE s.imagePath=${file} AND s.expiresAt>${now.getTime()} AND ${storyAudience(actor.id,Prisma.sql`s.userId`,circles)} LIMIT 1`

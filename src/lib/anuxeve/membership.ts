@@ -3,6 +3,7 @@ import { Prisma } from '../../../prisma/generated-client'
 import { requireActionActor } from '@/lib/wallet-authorization'
 import { protectedAccount } from './auth-guard'
 import { socialJson } from './connections'
+import {canReadPrivateProfile} from './private-profile'
 
 type Tx=Prisma.TransactionClient
 type GrantKind='pro'|'elite'|'legacy'|'identity'|'community'
@@ -45,8 +46,8 @@ async function peerAllowed(tx:Tx,owner:string,subject:string){
 }
 export async function readMembership(owner:string,subject:string){
  return db.$transaction(async tx=>{
-  const user=await tx.user.findUnique({where:{id:subject},select:{createdAt:true,serviceKey:true}})
-  if(!user||user.serviceKey||!await protectedAccount(tx,subject)||!await peerAllowed(tx,owner,subject))return socialJson({error:'Membership unavailable.'},404)
+  const user=await tx.user.findUnique({where:{id:subject},select:{createdAt:true,serviceKey:true,preferences:true}})
+  if(!user||user.serviceKey||!await protectedAccount(tx,subject)||!await peerAllowed(tx,owner,subject)||!await canReadPrivateProfile(owner,subject,user.preferences,tx))return socialJson({error:'Membership unavailable.'},404)
   const now=Date.now(),view=await activeMembership(tx,subject,now)
   // Do not expose evidence references, review status, account age or raw social counts to visitors.
   if(owner!==subject)return socialJson({viewerId:owner,subjectId:subject,...view,collectibles:[],ownProgress:null})

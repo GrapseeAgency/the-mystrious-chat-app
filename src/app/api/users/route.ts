@@ -1,8 +1,11 @@
 // /api/users - create a user, list all users (contacts)
 import { NextResponse } from 'next/server'
+import {Prisma} from '../../../../prisma/generated-client'
+import {profileViewer,directoryVisibility,canReadPrivateProfile} from '@/lib/anuxeve/private-profile'
 import { db } from '@/lib/db'
 import {
   mapUser,
+  mapFullUser,
   normalizeColor,
   normalizeUsername,
   safeJson,
@@ -98,6 +101,8 @@ export async function GET(req: Request) {
   const url = new URL(req.url)
   const name = url.searchParams.get('name')?.trim() ?? ''
   const username = url.searchParams.get('username')?.trim() ?? ''
+  const viewer=await profileViewer(req)
+  const headers={'Cache-Control':'private,no-store',Vary:'Authorization'}
 
   if (username.length > 0) {
     const handle = username.toLowerCase().replace(/^@/, '')
@@ -105,7 +110,7 @@ export async function GET(req: Request) {
     if (!user) {
       return NextResponse.json({ error: 'No Pulse account with that handle.' }, { status: 404 })
     }
-    return NextResponse.json({ user: mapUser(user) })
+    return NextResponse.json({user:await canReadPrivateProfile(viewer,user.id,user.preferences)?mapFullUser(user):mapUser(user)},{headers})
   }
 
   if (name.length > 0) {
@@ -123,7 +128,7 @@ export async function GET(req: Request) {
     if (!user) {
       return NextResponse.json({ error: 'No Pulse account with that name.' }, { status: 404 })
     }
-    return NextResponse.json({ user: mapUser(user) })
+    return NextResponse.json({user:await canReadPrivateProfile(viewer,user.id,user.preferences)?mapFullUser(user):mapUser(user)},{headers})
   }
 
   // Section 8 item 5: keyset pagination over (name, id) - the only stable total
@@ -140,12 +145,13 @@ export async function GET(req: Request) {
   }
   // ensure the AI companion exists so it is addable like any user
   if (!after) await ensurePulseBot()
-  const rows = await db.user.findMany({
-    where: after
-      ? { OR: [{ name: { gt: after.name } }, { name: after.name, id: { gt: after.id } }] }
-      : undefined,
-    orderBy: [{ name: 'asc' }, { id: 'asc' }],
-    take: limit + 1,
+  const rows=await db.$transaction(async tx=>{
+    const visible=await directoryVisibility(viewer,tx)
+    const cursor=after?Prisma.sql`AND (u.name>${after.name} OR (u.name=${after.name} AND u.id>${after.id}))`:Prisma.empty
+    const ids=await tx.$queryRaw<Array<{id:string}>>`SELECT u.id FROM User u WHERE ${visible} ${cursor} ORDER BY u.name,u.id LIMIT ${limit+1}`
+    const users=await tx.user.findMany({where:{id:{in:ids.map(r=>r.id)}}})
+    const byId=new Map(users.map(u=>[u.id,u]))
+    return ids.flatMap(r=>{const u=byId.get(r.id);return u?[u]:[]})
   })
   const hasMore = rows.length > limit
   const page = rows.slice(0, limit)
@@ -155,5 +161,5 @@ export async function GET(req: Request) {
     hasMore,
     // Legacy full-list callers keep working: the first page is simply the
     // head of the same total order, and hasMore tells them to continue.
-  })
+  },{headers})
 }

@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { Prisma } from '../../../../../prisma/generated-client'
 import {
   mapUser,
+  mapFullUser,
   notifySocket,
   normalizeColor,
   normalizeUsername,
@@ -14,6 +15,7 @@ import {
   USER_NAME_MAX,
 } from '@/lib/serializers'
 import { privacyPreferenceEnabled } from '@/lib/privacy-preferences'
+import {profileViewer,canReadPrivateProfile} from '@/lib/anuxeve/private-profile'
 import { STATUS_ICON_IDS } from '@/lib/icon-ids'
 import { requireActionOwner } from '@/lib/wallet-authorization'
 import { clientIdFrom } from '@/lib/section10-contracts'
@@ -30,7 +32,7 @@ interface RouteCtx {
 }
 
 /** GET /api/users/[id] → { user: AppUser } | 404 */
-export async function GET(_req: Request, { params }: RouteCtx) {
+export async function GET(req: Request, { params }: RouteCtx) {
   const { id } = await params
   const user = await db.user.findUnique({ where: { id } })
   if (!user) {
@@ -38,7 +40,9 @@ export async function GET(_req: Request, { params }: RouteCtx) {
   }
   // Section 13 item 9: devices diff their cached profile against this
   // monotonic revision instead of field-by-field guessing.
-  return NextResponse.json({ user: mapUser(user), revision: user.profileRev })
+  const viewer=await profileViewer(req)
+  const full=await canReadPrivateProfile(viewer,id,user.preferences)
+  return NextResponse.json({user:full?mapFullUser(user):mapUser(user),revision:user.profileRev},{headers:{'Cache-Control':'private,no-store',Vary:'Authorization'}})
 }
 
 /** PATCH /api/users/[id] { name?, about?, color?, clientId?, intentAt? } → { user, revision } | 400 | 404
@@ -219,7 +223,7 @@ export async function PATCH(req: Request, { params }: RouteCtx) {
     const revision = user.profileRev
     if (clientId) {
       const settled = await settleSettingsOp(client, { kind: 'profile.patch', clientId, userId: id, identity: profileIdentity },
-        { user: mapUser(user), revision })
+        { user: mapFullUser(user), revision })
       if (settled.replayed) return { user, revision, replayed: true as const }
       return { user, revision, replayed: false as const }
     }
@@ -235,7 +239,7 @@ export async function PATCH(req: Request, { params }: RouteCtx) {
     if (Object.keys(data).some(k => k !== 'profileRev' && k !== 'lastSeenAt')) {
       await notifySocket('private-feeds:changed', [id], { userId: id })
     }
-    return NextResponse.json({ user: mapUser(outcome.user), revision: outcome.revision, ...(outcome.replayed ? { replayed: true } : {}) })
+    return NextResponse.json({ user: mapFullUser(outcome.user), revision: outcome.revision, ...(outcome.replayed ? { replayed: true } : {}) })
   } catch (error) {
     // Availability checks are advisory. Two owners can pass the check before
     // either write commits; the unique index is the final authority. The

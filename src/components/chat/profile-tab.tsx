@@ -309,8 +309,6 @@ export function ProfileTab({
   onOpenHub?: () => void
   onOpenSettings?: () => void
 }) {
-  const [worldScene,setWorldScene]=useState('classic')
-  useEffect(()=>{setWorldScene('classic')},[me.id])
   // remount the editor whenever the underlying identity changes,
   // which re-initializes all local field state (no sync effects)
   const identityKey = `${me.id}|${me.name}|${me.about}|${me.color}|${me.username}`
@@ -336,6 +334,7 @@ function ProfileEditor({
   onOpenHub?: () => void
   onOpenSettings?: () => void
 }) {
+  const [worldScene,setWorldScene]=useState('classic')
   const queryClient = useQueryClient()
   const setUser = usePulseSession((s) => s.setUser)
   const reducedMotion = useReducedMotion()

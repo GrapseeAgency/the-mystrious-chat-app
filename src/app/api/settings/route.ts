@@ -134,10 +134,14 @@ export async function PATCH(req: Request) {
   if (Object.prototype.hasOwnProperty.call(patch,'presenceMode') && !['available','away','dnd','invisible'].includes(patch.presenceMode as string)) {
     return NextResponse.json({error:'Unknown availability mode.'},{status:400})
   }
-  for (const key of ['readReceipts', 'lastSeenVisible', 'typingVisible', 'notifPreviews', 'storyViewReceipts']) {
+  for (const key of ['readReceipts', 'lastSeenVisible', 'typingVisible', 'notifPreviews', 'storyViewReceipts','privateAccount']) {
     if (Object.prototype.hasOwnProperty.call(patch, key) && typeof patch[key] !== 'boolean') {
       return NextResponse.json({ error: `${key} must be a boolean.` }, { status: 400 })
     }
+  }
+  if(patch.privateAccount===true){
+    const ready=await db.$queryRaw<Array<{n:bigint}>>`SELECT COUNT(*) AS n FROM sqlite_master WHERE (type='table' AND name='AnuxevePrivateCover') OR (type='trigger' AND name IN ('anuxeve_private_cover_update','anuxeve_private_cover_insert'))`
+    if(Number(ready[0]?.n)!==3)return NextResponse.json({error:'Private profile migration required.'},{status:503,headers:settingsHeaders})
   }
   // Section 9 item 3: the story receipt disclosure lives in a real column so
   // owner-side viewer lists and view counts can filter it in SQL (live at

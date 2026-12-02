@@ -9,7 +9,7 @@ import { redactDeletedMessage, quoteSnippet } from '@/lib/message-disclosure'
 import type { Prisma } from '../../prisma/generated-client'
 import { db } from '@/lib/db'
 import { unreadSnapshot, inboxMessagesWhere, visibleInboxPreview } from '@/lib/message-visibility'
-import { privacyPreferenceEnabled } from './privacy-preferences.ts'
+import { privacyPreferenceEnabled,privateAccountEnabled } from './privacy-preferences.ts'
 import type {
   AppUser,
   AutomationSummary,
@@ -176,6 +176,11 @@ function publicAvailability(raw: string | null | undefined): 'available'|'away'|
   } catch { return null }
 }
 export function mapUser(user: UserRow): AppUser {
+  const full=mapFullUser(user)
+  if(!privateAccountEnabled(user.preferences))return full
+  return {...full,about:'',coverImage:null,statusEmoji:null,statusText:null,lastSeenAt:null,availability:null}
+}
+export function mapFullUser(user: UserRow): AppUser {
   // R46 - privacy enforcement: a user with lastSeenVisible=false has their
   // last-seen stamp scrubbed at the SERIALIZATION layer (the payload never
   // leaves the server). Own profile is scrubbed too - the owner chose to hide.

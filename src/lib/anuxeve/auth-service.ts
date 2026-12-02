@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto'
 import { db } from '@/lib/db'
-import { mapUser, normalizeColor, normalizeUsername, USER_NAME_MAX } from '@/lib/serializers'
+import { mapFullUser, normalizeColor, normalizeUsername, USER_NAME_MAX } from '@/lib/serializers'
 import { generateSessionToken, hashSessionToken, pushLegacyTokenHash } from '@/lib/session-token'
 import { adultBirthDate, normalizeEmail, validPassword, hashPassword, verifyPassword, createOtp, createChallengeId, validOtp, otpDigest, validChallengeId, validTreeStyle, OTP_TTL_MS, OTP_ATTEMPTS } from './auth-crypto'
 import type { Prisma } from '../../../prisma/generated-client'
@@ -138,7 +138,7 @@ export async function signupVerify(config:Config,body:Record<string,unknown>){
     await tx.$executeRaw`INSERT INTO AnuxeveCredential(userId,email,passwordHash,birthDate,treeStyle,verifiedAtMs)
       VALUES(${user.id},${row.email},${data.passwordHash},${data.birthDate},${data.treeStyle},${BigInt(Date.now())})`
     await tx.$executeRaw`DELETE FROM AnuxeveAuthChallenge WHERE email=${row.email} AND purpose='signup'`
-    return authJson({user:mapUser(user),token},201)
+    return authJson({user:mapFullUser(user),token},201)
   },{isolationLevel:'Serializable'})
 }
 export async function login(config:Config,body:Record<string,unknown>){
@@ -155,7 +155,7 @@ export async function login(config:Config,body:Record<string,unknown>){
     if(!user||user.serviceKey)return authJson({error:'Email or password is incorrect.'},401)
     const token=generateSessionToken()
     await tx.user.update({where:{id:user.id},data:{sessionTokenHash:hashSessionToken(token),legacyTokenHashes:pushLegacyTokenHash(user.sessionTokenHash,user.legacyTokenHashes),lastSeenAt:new Date()}})
-    return authJson({user:mapUser(user),token})
+    return authJson({user:mapFullUser(user),token})
   },{isolationLevel:'Serializable'})
 }
 export async function resetStart(config:Config,body:Record<string,unknown>){
