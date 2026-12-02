@@ -847,168 +847,186 @@ class PulseRepositoryImpl constructor(
     private fun startPump() {
         if (pumpStarted) return
         pumpStarted = true
-        scope.launch {
+        // Subscribe before the transport can deliver its first join or message.
+        scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             socket.signals.collect { signal ->
-                when (signal) {
-                    is PulseSocketClient.Signal.Connection -> {
-                        connectedFlow.value = signal.connected
-                        if (signal.connected) {
-                            // Rejoining cannot replay missed read/unread events.
-                            // Repair projections even when both journals are empty.
-                            readStateRevisions.reconnected()
-                            // Section-5 "Privacy propagation delay": own privacy
-                            // preferences are fetched once per session bind; a
-                            // toggle made on another device must land here on
-                            // reconnect too, not only on cold start.
-                            scope.launch { runCatching { fetchSettings() } }
-                            // Section 13 item 3 - the relay came back: pending
-                            // settings intents replay automatically.
-                            scheduleSettingsRetry()
-                            val savedOwner = viewerId
-                            val savedEpoch = attachmentSession
-                            if (savedOwner != null) scope.launch { flushSavedIntents(); synchronizeSavedCache(savedOwner, savedEpoch) }
-                            scheduleConversationsRefresh()
-                            // Flush trigger: the relay came back - drain the outbox first
-                            // so queued sends overtake anything new.
-                            scope.launch {
-                                runCatching { flushOutbox() }
-                                    .onFailure { Log.w(TAG, "reconnect flush failed", it) }
-                            }
-                            scope.launch {
-                                runCatching { if (callLogDao.queueCount() > 0) flushCallLogQueue() }
-                                    .onFailure { Log.w(TAG, "reconnect call-log flush failed", it) }
-                            }
-                        }
-                    }
-                    is PulseSocketClient.Signal.SessionRejected -> {
-                        eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                        // Wave 8 - the relay verified our PRESENTED token and
-                        // refused it (rotated/invalid). Clear the credential;
-                        // the app layer routes to the honest re-login flow.
-                        scope.launch { runCatching { sessionTokenStore.markInvalid(signal.error) } }
-                    }
-                    is PulseSocketClient.Signal.Joined -> onlineIds.value = signal.onlineUserIds.toSet()
-                    is PulseSocketClient.Signal.PresenceSnapshot -> onlineIds.value = signal.onlineUserIds.toSet()
-                    is PulseSocketClient.Signal.MessageEnvelope -> onMessageEnvelope(signal)
-                    is PulseSocketClient.Signal.Read -> {
-                        signal.readerMembershipId?.takeIf { it.isNotBlank() }?.let { membership ->
-                            messageCacheMutex.withLock {
-                                signal.messageIds.distinct().forEach { id ->
-                                    val old = messageDao.byId(id)?.toDomain() ?: return@forEach
-                                    if (old.conversationId != signal.conversationId) return@forEach
-                                    val updated = old.copy(readByMembershipIds = (old.readByMembershipIds + membership).distinct())
-                                    messageEventRevisions[id] = messageEventClock.incrementAndGet()
-                                    messageDao.upsertAll(listOf(MessageEntity.from(updated, reactionsJsonOf(updated))))
+                try {
+                    when (signal) {
+                        is PulseSocketClient.Signal.Connection -> {
+                            connectedFlow.value = signal.connected
+                            if (signal.connected) {
+                                // Rejoining cannot replay missed read/unread events.
+                                // Repair projections even when both journals are empty.
+                                readStateRevisions.reconnected()
+                                // Section-5 "Privacy propagation delay": own privacy
+                                // preferences are fetched once per session bind; a
+                                // toggle made on another device must land here on
+                                // reconnect too, not only on cold start.
+                                scope.launch { runCatching { fetchSettings() } }
+                                // Section 13 item 3 - the relay came back: pending
+                                // settings intents replay automatically.
+                                scheduleSettingsRetry()
+                                val savedOwner = viewerId
+                                val savedEpoch = attachmentSession
+                                if (savedOwner != null) scope.launch { flushSavedIntents(); synchronizeSavedCache(savedOwner, savedEpoch) }
+                                scheduleConversationsRefresh()
+                                // Flush trigger: the relay came back - drain the outbox first
+                                // so queued sends overtake anything new.
+                                scope.launch {
+                                    runCatching { flushOutbox() }
+                                        .onFailure { Log.w(TAG, "reconnect flush failed", it) }
                                 }
-                                messageCacheChanges.value = messageEventClock.get()
+                                scope.launch {
+                                    runCatching { if (callLogDao.queueCount() > 0) flushCallLogQueue() }
+                                        .onFailure { Log.w(TAG, "reconnect call-log flush failed", it) }
+                                }
                             }
                         }
-                        scope.launch { refreshTopics(signal.conversationId) }
-                        if (signal.all) scope.launch { refreshMessages(signal.conversationId, limit = 200) }
+                        is PulseSocketClient.Signal.SessionRejected -> {
+                            eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                            // Wave 8 - the relay verified our PRESENTED token and
+                            // refused it (rotated/invalid). Clear the credential;
+                            // the app layer routes to the honest re-login flow.
+                            scope.launch { runCatching { sessionTokenStore.markInvalid(signal.error) } }
+                        }
+                        is PulseSocketClient.Signal.Joined -> onlineIds.value = signal.onlineUserIds.toSet()
+                        is PulseSocketClient.Signal.PresenceSnapshot -> onlineIds.value = signal.onlineUserIds.toSet()
+                        is PulseSocketClient.Signal.MessageEnvelope -> onMessageEnvelope(signal)
+                        is PulseSocketClient.Signal.Read -> {
+                            signal.readerMembershipId?.takeIf { it.isNotBlank() }?.let { membership ->
+                                messageCacheMutex.withLock {
+                                    signal.messageIds.distinct().forEach { id ->
+                                        val old = messageDao.byId(id)?.toDomain() ?: return@forEach
+                                        if (old.conversationId != signal.conversationId) return@forEach
+                                        val updated = old.copy(readByMembershipIds = (old.readByMembershipIds + membership).distinct())
+                                        messageEventRevisions[id] = messageEventClock.incrementAndGet()
+                                        messageDao.upsertAll(listOf(MessageEntity.from(updated, reactionsJsonOf(updated))))
+                                    }
+                                    messageCacheChanges.value = messageEventClock.get()
+                                }
+                            }
+                            scope.launch { refreshTopics(signal.conversationId) }
+                            if (signal.all) scope.launch { refreshMessages(signal.conversationId, limit = 200) }
 
-                        conversationSnapshots.invalidate(signal.conversationId)
-                        inboxRefreshVersion.incrementAndGet()
-                        eventsBus.tryEmit(PulseEvent.MessageRead(signal.conversationId, signal.userId, signal.lastReadAt))
-                        scheduleConversationsRefresh()
-                    }
-                    is PulseSocketClient.Signal.Typing -> eventsBus.tryEmit(
-                        PulseEvent.Typing(signal.conversationId, signal.userId, signal.userName, signal.isTyping),
-                    )
-                    is PulseSocketClient.Signal.PrivateFeedsChanged -> {
-                        if (signal.userId == viewerId) eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                    }
-                    is PulseSocketClient.Signal.SettingsChanged -> {
-                        if (signal.userId == viewerId) {
-                            eventsBus.tryEmit(PulseEvent.SettingsChanged(signal.revision))
-                            // Section 13 item 7 - re-pull the snapshot through the
-                            // existing read-ticket path (replaceFromServer never
-                            // erases a pending intent, so queued local writes survive
-                            // the refresh and their own receipt settles them).
-                            scope.launch { runCatching { fetchSettings() } }
+                            conversationSnapshots.invalidate(signal.conversationId)
+                            inboxRefreshVersion.incrementAndGet()
+                            eventsBus.tryEmit(PulseEvent.MessageRead(signal.conversationId, signal.userId, signal.lastReadAt))
+                            scheduleConversationsRefresh()
                         }
-                    }
-                    is PulseSocketClient.Signal.SavedChanged -> {
-                        if (signal.userId == viewerId) {
-                            eventsBus.tryEmit(PulseEvent.SavedChanged(signal.messageId))
-                            scope.launch { refreshSavedStates(listOf(signal.messageId)) }
+                        is PulseSocketClient.Signal.Typing -> eventsBus.tryEmit(
+                            PulseEvent.Typing(signal.conversationId, signal.userId, signal.userName, signal.isTyping),
+                        )
+                        is PulseSocketClient.Signal.PrivateFeedsChanged -> {
+                            if (signal.userId == viewerId) eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
                         }
-                    }
-                    is PulseSocketClient.Signal.ConversationUpdated -> {
-                        eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                        conversationSnapshots.invalidate(signal.conversationId)
-                        inboxRefreshVersion.incrementAndGet()
-                        scheduleConversationsRefresh()
-                    }
-                    is PulseSocketClient.Signal.VoiceRoster -> eventsBus.tryEmit(
-                        PulseEvent.VoiceRoster(
-                            VoiceRosterPayload(conversationId = signal.conversationId, roster = signal.roster),
-                        ),
-                    )
-                    is PulseSocketClient.Signal.VoicePtt -> eventsBus.tryEmit(
-                        PulseEvent.VoicePtt(
-                            VoicePttPayload(signal.conversationId, signal.userId, signal.active),
-                        ),
-                    )
-                    is PulseSocketClient.Signal.VoiceChunk -> eventsBus.tryEmit(
-                        PulseEvent.VoiceChunk(
-                            VoiceChunkPayload(signal.conversationId, signal.userId, signal.seq, signal.data),
-                        ),
-                    )
-                    is PulseSocketClient.Signal.VoiceTranscript -> eventsBus.tryEmit(
-                        PulseEvent.VoiceTranscript(
-                            VoiceTranscriptPayload(signal.conversationId, signal.speakerId, signal.text),
-                        ),
-                    )
-                    is PulseSocketClient.Signal.StageState -> eventsBus.tryEmit(
-                        PulseEvent.StageState(StageStatePayload(signal.conversationId, signal.state)),
-                    )
-                    is PulseSocketClient.Signal.StageEnded -> eventsBus.tryEmit(
-                        PulseEvent.StageEnded(StageEndedPayload(signal.conversationId)),
-                    )
-                    is PulseSocketClient.Signal.SpaceState -> eventsBus.tryEmit(
-                        PulseEvent.SpaceState(SpaceStatePayload(signal.conversationId, signal.state)),
-                    )
-                    is PulseSocketClient.Signal.CallSignal -> eventsBus.tryEmit(
-                        PulseEvent.CallSignal(callSignalToDomain(signal.signal)),
-                    )
-                    // R8 Task 3-c - group call (mesh) signals → domain events
-                    is PulseSocketClient.Signal.GroupCallState -> eventsBus.tryEmit(
-                        PulseEvent.GroupCallSignal(signal.payload.toDomainSignal(app.pulse.protocol.GroupCallEvents.STATE)),
-                    )
-                    is PulseSocketClient.Signal.GroupCallOffer -> eventsBus.tryEmit(
-                        PulseEvent.GroupCallSignal(signal.dto.toDomainSignal(app.pulse.protocol.GroupCallEvents.OFFER)),
-                    )
-                    is PulseSocketClient.Signal.GroupCallAnswer -> eventsBus.tryEmit(
-                        PulseEvent.GroupCallSignal(signal.dto.toDomainSignal(app.pulse.protocol.GroupCallEvents.ANSWER)),
-                    )
-                    is PulseSocketClient.Signal.GroupCallIce -> eventsBus.tryEmit(
-                        PulseEvent.GroupCallSignal(signal.dto.toDomainSignal(app.pulse.protocol.GroupCallEvents.ICE)),
-                    )
-                    is PulseSocketClient.Signal.GroupCallRing -> eventsBus.tryEmit(
-                        PulseEvent.GroupCallSignal(signal.payload.toDomainRingSignal()),
-                    )
-                    is PulseSocketClient.Signal.GroupCallEnded -> eventsBus.tryEmit(
-                        PulseEvent.GroupCallSignal(
-                            app.pulse.domain.model.GroupCallSignalData(
-                                event = app.pulse.protocol.GroupCallEvents.ENDED,
-                                joinAttemptId = signal.payload.joinAttemptId,
-                                conversationId = signal.payload.conversationId,
-                                callId = signal.payload.callId,
-                                reason = signal.payload.reason,
+                        is PulseSocketClient.Signal.SettingsChanged -> {
+                            if (signal.userId == viewerId) {
+                                eventsBus.tryEmit(PulseEvent.SettingsChanged(signal.revision))
+                                // Section 13 item 7 - re-pull the snapshot through the
+                                // existing read-ticket path (replaceFromServer never
+                                // erases a pending intent, so queued local writes survive
+                                // the refresh and their own receipt settles them).
+                                scope.launch { runCatching { fetchSettings() } }
+                            }
+                        }
+                        is PulseSocketClient.Signal.SavedChanged -> {
+                            if (signal.userId == viewerId) {
+                                eventsBus.tryEmit(PulseEvent.SavedChanged(signal.messageId))
+                                scope.launch { refreshSavedStates(listOf(signal.messageId)) }
+                            }
+                        }
+                        is PulseSocketClient.Signal.ConversationUpdated -> {
+                            eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                            conversationSnapshots.invalidate(signal.conversationId)
+                            inboxRefreshVersion.incrementAndGet()
+                            scheduleConversationsRefresh()
+                        }
+                        is PulseSocketClient.Signal.VoiceRoster -> eventsBus.tryEmit(
+                            PulseEvent.VoiceRoster(
+                                VoiceRosterPayload(conversationId = signal.conversationId, roster = signal.roster),
                             ),
-                        ),
-                    )
-                    is PulseSocketClient.Signal.GroupCallFull -> eventsBus.tryEmit(
-                        PulseEvent.GroupCallSignal(
-                            app.pulse.domain.model.GroupCallSignalData(
-                                event = app.pulse.protocol.GroupCallEvents.FULL,
-                                joinAttemptId = signal.payload.joinAttemptId,
-                                conversationId = signal.payload.conversationId,
-                                callId = signal.payload.callId,
-                                max = signal.payload.max,
+                        )
+                        is PulseSocketClient.Signal.VoicePtt -> eventsBus.tryEmit(
+                            PulseEvent.VoicePtt(
+                                VoicePttPayload(signal.conversationId, signal.userId, signal.active),
                             ),
-                        ),
-                    )
+                        )
+                        is PulseSocketClient.Signal.VoiceChunk -> eventsBus.tryEmit(
+                            PulseEvent.VoiceChunk(
+                                VoiceChunkPayload(signal.conversationId, signal.userId, signal.seq, signal.data),
+                            ),
+                        )
+                        is PulseSocketClient.Signal.VoiceTranscript -> eventsBus.tryEmit(
+                            PulseEvent.VoiceTranscript(
+                                VoiceTranscriptPayload(signal.conversationId, signal.speakerId, signal.text),
+                            ),
+                        )
+                        is PulseSocketClient.Signal.StageState -> eventsBus.tryEmit(
+                            PulseEvent.StageState(StageStatePayload(signal.conversationId, signal.state)),
+                        )
+                        is PulseSocketClient.Signal.StageEnded -> eventsBus.tryEmit(
+                            PulseEvent.StageEnded(StageEndedPayload(signal.conversationId)),
+                        )
+                        is PulseSocketClient.Signal.SpaceState -> eventsBus.tryEmit(
+                            PulseEvent.SpaceState(SpaceStatePayload(signal.conversationId, signal.state)),
+                        )
+                        is PulseSocketClient.Signal.CallSignal -> eventsBus.tryEmit(
+                            PulseEvent.CallSignal(callSignalToDomain(signal.signal)),
+                        )
+                        // R8 Task 3-c - group call (mesh) signals → domain events
+                        is PulseSocketClient.Signal.GroupCallState -> eventsBus.tryEmit(
+                            PulseEvent.GroupCallSignal(signal.payload.toDomainSignal(app.pulse.protocol.GroupCallEvents.STATE)),
+                        )
+                        is PulseSocketClient.Signal.GroupCallOffer -> eventsBus.tryEmit(
+                            PulseEvent.GroupCallSignal(signal.dto.toDomainSignal(app.pulse.protocol.GroupCallEvents.OFFER)),
+                        )
+                        is PulseSocketClient.Signal.GroupCallAnswer -> eventsBus.tryEmit(
+                            PulseEvent.GroupCallSignal(signal.dto.toDomainSignal(app.pulse.protocol.GroupCallEvents.ANSWER)),
+                        )
+                        is PulseSocketClient.Signal.GroupCallIce -> eventsBus.tryEmit(
+                            PulseEvent.GroupCallSignal(signal.dto.toDomainSignal(app.pulse.protocol.GroupCallEvents.ICE)),
+                        )
+                        is PulseSocketClient.Signal.GroupCallRing -> eventsBus.tryEmit(
+                            PulseEvent.GroupCallSignal(signal.payload.toDomainRingSignal()),
+                        )
+                        is PulseSocketClient.Signal.GroupCallEnded -> eventsBus.tryEmit(
+                            PulseEvent.GroupCallSignal(
+                                app.pulse.domain.model.GroupCallSignalData(
+                                    event = app.pulse.protocol.GroupCallEvents.ENDED,
+                                    joinAttemptId = signal.payload.joinAttemptId,
+                                    conversationId = signal.payload.conversationId,
+                                    callId = signal.payload.callId,
+                                    reason = signal.payload.reason,
+                                ),
+                            ),
+                        )
+                        is PulseSocketClient.Signal.GroupCallFull -> eventsBus.tryEmit(
+                            PulseEvent.GroupCallSignal(
+                                app.pulse.domain.model.GroupCallSignalData(
+                                    event = app.pulse.protocol.GroupCallEvents.FULL,
+                                    joinAttemptId = signal.payload.joinAttemptId,
+                                    conversationId = signal.payload.conversationId,
+                                    callId = signal.payload.callId,
+                                    max = signal.payload.max,
+                                ),
+                            ),
+                        )
+                    }
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    // A single failed local write must not permanently kill inbound delivery.
+                    Log.w(TAG, "Realtime event processing failed; scheduling reconciliation", error)
+                    val room = when (signal) {
+                        is PulseSocketClient.Signal.MessageEnvelope -> signal.conversationId
+                        is PulseSocketClient.Signal.Read -> signal.conversationId
+                        else -> null
+                    }
+                    if (!room.isNullOrBlank()) scope.launch {
+                        runCatching { refreshMessages(room, limit = 200) }
+                            .onFailure { Log.w(TAG, "Realtime room reconciliation deferred", it) }
+                    }
+                    scheduleConversationsRefresh()
                 }
             }
         }

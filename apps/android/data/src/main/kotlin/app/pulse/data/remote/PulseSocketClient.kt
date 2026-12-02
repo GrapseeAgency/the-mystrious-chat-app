@@ -269,11 +269,16 @@ class PulseSocketClient(
                 onAuthInvalid(message)
             }
         }
-        sock.on(SocketEvents.PRESENCE_SNAPSHOT) { args ->
+        // Fence payload callbacks as well as lifecycle callbacks. A queued event
+        // from a retired connection must not enter the current account's stream.
+        fun onCurrent(event: String, listener: (Array<out Any?>) -> Unit) {
+            sock.on(event) { args -> activeSocketEvent(sock) { listener(args) } }
+        }
+        onCurrent(SocketEvents.PRESENCE_SNAPSHOT) { args ->
             decode<PresenceSnapshotPayload>(args)?.let { _signals.tryEmit(Signal.PresenceSnapshot(it.onlineUserIds)) }
         }
         for (event in SocketEvents.MESSAGE_ENVELOPE_EVENTS) {
-            sock.on(event) { args ->
+            onCurrent(event) { args ->
                 decode<SocketMessageEnvelope>(args)?.let { envelope ->
                     _signals.tryEmit(
                         Signal.MessageEnvelope(
@@ -285,61 +290,61 @@ class PulseSocketClient(
                 }
             }
         }
-        sock.on(SocketEvents.MESSAGE_READ) { args ->
+        onCurrent(SocketEvents.MESSAGE_READ) { args ->
             decode<ReadEventPayload>(args)?.let {
                 _signals.tryEmit(Signal.Read(it.conversationId, it.userId, it.lastReadAt, it.messageIds, it.readerMembershipId, it.all))
             }
         }
-        sock.on(SocketEvents.PRIVATE_FEEDS_CHANGED) { args ->
+        onCurrent(SocketEvents.PRIVATE_FEEDS_CHANGED) { args ->
             decode<app.pulse.protocol.PrivateFeedsChangedDto>(args)?.let { _signals.tryEmit(Signal.PrivateFeedsChanged(it.userId)) }
         }
         // Section 13 item 7 - live settings delivery: every accepted settings
         // patch (own or another device's) re-pulls the owner's snapshot.
-        sock.on(SocketEvents.SETTINGS_CHANGED) { args ->
+        onCurrent(SocketEvents.SETTINGS_CHANGED) { args ->
             decode<app.pulse.protocol.SettingsChangedDto>(args)?.let {
                 if (it.userId.isNotBlank()) _signals.tryEmit(Signal.SettingsChanged(it.userId, it.revision))
             }
         }
-        sock.on(SocketEvents.SAVED_CHANGED) { args ->
+        onCurrent(SocketEvents.SAVED_CHANGED) { args ->
             decode<app.pulse.protocol.SavedChangedDto>(args)?.let {
                 if (it.messageId.isNotBlank()) _signals.tryEmit(Signal.SavedChanged(it.userId, it.messageId))
             }
         }
-        sock.on(SocketEvents.CONVERSATION_UPDATED) { args ->
+        onCurrent(SocketEvents.CONVERSATION_UPDATED) { args ->
             decode<ConversationUpdatedPayload>(args)?.let {
                 _signals.tryEmit(Signal.ConversationUpdated(it.conversationId))
             }
         }
-        sock.on(SocketEvents.TYPING) { args ->
+        onCurrent(SocketEvents.TYPING) { args ->
             decode<TypingPayload>(args)?.let {
                 _signals.tryEmit(Signal.Typing(it.conversationId, it.userId, it.userName, it.isTyping))
             }
         }
-        sock.on(SocketEvents.VOICE_ROSTER) { args ->
+        onCurrent(SocketEvents.VOICE_ROSTER) { args ->
             decode<VoiceRosterPayload>(args)?.let { _signals.tryEmit(Signal.VoiceRoster(it.conversationId, it.roster)) }
         }
-        sock.on(SocketEvents.VOICE_PTT) { args ->
+        onCurrent(SocketEvents.VOICE_PTT) { args ->
             decode<VoicePttPayload>(args)?.let { _signals.tryEmit(Signal.VoicePtt(it.conversationId, it.userId, it.active)) }
         }
-        sock.on(SocketEvents.VOICE_CHUNK) { args ->
+        onCurrent(SocketEvents.VOICE_CHUNK) { args ->
             decode<VoiceChunkPayload>(args)?.let { _signals.tryEmit(Signal.VoiceChunk(it.conversationId, it.userId, it.seq, it.data)) }
         }
-        sock.on(SocketEvents.VOICE_TRANSCRIPT) { args ->
+        onCurrent(SocketEvents.VOICE_TRANSCRIPT) { args ->
             decode<VoiceTranscriptPayload>(args)?.let { _signals.tryEmit(Signal.VoiceTranscript(it.conversationId, it.userId, it.text)) }
         }
         // Wave 5: stage:state / space:state carry the room object at TOP level
         // (verified against the relay), so the passthrough `state` field of the
         // DTO always decodes null. The Signal therefore carries the WHOLE raw
         // element - parseStageRoomState/parseSpaceBoardState handle both shapes.
-        sock.on(SocketEvents.STAGE_STATE) { args ->
+        onCurrent(SocketEvents.STAGE_STATE) { args ->
             decode<StageStatePayload>(args)?.let {
                 _signals.tryEmit(Signal.StageState(it.conversationId, rawElement(args)))
             }
         }
-        sock.on(SocketEvents.STAGE_ENDED) { args ->
+        onCurrent(SocketEvents.STAGE_ENDED) { args ->
             decode<StageEndedPayload>(args)?.let { _signals.tryEmit(Signal.StageEnded(it.conversationId)) }
         }
-        sock.on(SocketEvents.SPACE_STATE) { args ->
+        onCurrent(SocketEvents.SPACE_STATE) { args ->
             decode<SpaceStatePayload>(args)?.let {
                 _signals.tryEmit(Signal.SpaceState(it.conversationId, rawElement(args)))
             }
@@ -351,51 +356,51 @@ class PulseSocketClient(
         // journaled replay contract, call-journal.ts) - the transport ack is
         // sent only after a successful decode, and a repeated offer for the
         // call already ringing is deduped in CallStateMachine (no-op).
-        sock.on(SocketEvents.CALL_OFFER) { args ->
+        onCurrent(SocketEvents.CALL_OFFER) { args ->
             val ack = args.lastOrNull() as? io.socket.client.Ack
             val decoded = decode<CallOfferDto>(args)
             decoded?.let { _signals.tryEmit(Signal.CallSignal(CallSignal.Offer(it))) }
             if (decoded != null) ack?.call(0)
         }
-        sock.on(SocketEvents.CALL_ANSWER) { args ->
+        onCurrent(SocketEvents.CALL_ANSWER) { args ->
             val ack = args.lastOrNull() as? io.socket.client.Ack
             val decoded = decode<CallAnswerDto>(args)
             decoded?.let { _signals.tryEmit(Signal.CallSignal(CallSignal.Answer(it))) }
             if (decoded != null) ack?.call(0)
         }
-        sock.on(SocketEvents.CALL_ICE) { args ->
+        onCurrent(SocketEvents.CALL_ICE) { args ->
             decode<CallIceDto>(args)?.let { _signals.tryEmit(Signal.CallSignal(CallSignal.Ice(it))) }
         }
-        sock.on(SocketEvents.CALL_REJECT) { args ->
+        onCurrent(SocketEvents.CALL_REJECT) { args ->
             decode<CallRejectDto>(args)?.let { _signals.tryEmit(Signal.CallSignal(CallSignal.Reject(it))) }
         }
-        sock.on(SocketEvents.CALL_CANCEL) { args ->
+        onCurrent(SocketEvents.CALL_CANCEL) { args ->
             decode<CallCancelDto>(args)?.let { _signals.tryEmit(Signal.CallSignal(CallSignal.Cancel(it))) }
         }
-        sock.on(SocketEvents.CALL_HANGUP) { args ->
+        onCurrent(SocketEvents.CALL_HANGUP) { args ->
             decode<CallHangupDto>(args)?.let { _signals.tryEmit(Signal.CallSignal(CallSignal.Hangup(it))) }
         }
 
         // R8 Task 3-c - group call (mesh) S→C handlers
-        sock.on(GroupCallEvents.STATE) { args ->
+        onCurrent(GroupCallEvents.STATE) { args ->
             decode<GroupCallStatePayload>(args)?.let { _signals.tryEmit(Signal.GroupCallState(it)) }
         }
-        sock.on(GroupCallEvents.OFFER) { args ->
+        onCurrent(GroupCallEvents.OFFER) { args ->
             decode<GroupCallOfferDto>(args)?.let { _signals.tryEmit(Signal.GroupCallOffer(it)) }
         }
-        sock.on(GroupCallEvents.ANSWER) { args ->
+        onCurrent(GroupCallEvents.ANSWER) { args ->
             decode<GroupCallAnswerDto>(args)?.let { _signals.tryEmit(Signal.GroupCallAnswer(it)) }
         }
-        sock.on(GroupCallEvents.ICE) { args ->
+        onCurrent(GroupCallEvents.ICE) { args ->
             decode<GroupCallIceDto>(args)?.let { _signals.tryEmit(Signal.GroupCallIce(it)) }
         }
-        sock.on(GroupCallEvents.RING) { args ->
+        onCurrent(GroupCallEvents.RING) { args ->
             decode<GroupCallRingPayload>(args)?.let { _signals.tryEmit(Signal.GroupCallRing(it)) }
         }
-        sock.on(GroupCallEvents.ENDED) { args ->
+        onCurrent(GroupCallEvents.ENDED) { args ->
             decode<GroupCallEndedPayload>(args)?.let { _signals.tryEmit(Signal.GroupCallEnded(it)) }
         }
-        sock.on(GroupCallEvents.FULL) { args ->
+        onCurrent(GroupCallEvents.FULL) { args ->
             decode<GroupCallFullPayload>(args)?.let { _signals.tryEmit(Signal.GroupCallFull(it)) }
         }
 

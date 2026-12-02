@@ -281,6 +281,8 @@ public final class PulseSession: ObservableObject {
     public private(set) var savedRevision: UInt64 = 0
     public func noteSavedMutation() { savedRevision &+= 1 }
     private var messageRevisions: [String: UInt64] = [:]
+    private var recentIncomingAlerts: Set<String> = []
+    private var recentIncomingAlertOrder: [String] = []
 
     public func acceptsSyncMessage(_ id: String, startedAt revision: UInt64) -> Bool {
         (messageRevisions[id] ?? 0) <= revision
@@ -1382,6 +1384,8 @@ public final class PulseSession: ObservableObject {
         viewer = nil
         store = nil
         messageRevisions.removeAll()
+        recentIncomingAlerts.removeAll()
+        recentIncomingAlertOrder.removeAll()
         reactionActions.removeAll()
         pollActions.removeAll()
         messageActions.removeAll()
@@ -2218,6 +2222,13 @@ public final class PulseSession: ObservableObject {
             if try store.cachedConversation(id: conversationId)?.isMuted == true { return }
         } catch { return } // A cache failure is not permission to ignore mute policy.
         guard !(prefs?.isQuietHoursNow ?? false) else { return } // quiet - stay silent
+        // Replay must not repeat the sound, haptic or preview. Storage and
+        // signal fanout remain independent of this bounded alert history.
+        guard recentIncomingAlerts.insert(message.id).inserted else { return }
+        recentIncomingAlertOrder.append(message.id)
+        if recentIncomingAlertOrder.count > 512 {
+            recentIncomingAlerts.remove(recentIncomingAlertOrder.removeFirst())
+        }
         // R14 5-b - the web gate chain (pulse-realtime-provider.tsx :602-605):
         // device soundOn AND quiet hours AND the per-account notifSound all
         // pass before the pop plays.

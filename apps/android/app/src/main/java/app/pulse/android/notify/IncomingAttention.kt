@@ -68,12 +68,23 @@ object IncomingAttention {
         }
     }
 
+    // Limit replayed alerts without suppressing message storage or UI updates.
+    private val recentAlerts = LinkedHashSet<Triple<String, String, String>>()
+
+    @Synchronized
+    private fun admitAlert(viewerId: String, roomId: String, messageId: String): Boolean {
+        if (!recentAlerts.add(Triple(viewerId, roomId, messageId))) return false
+        if (recentAlerts.size > 512) recentAlerts.remove(recentAlerts.first())
+        return true
+    }
+
     /** One PulseEvent.MessageReceived - evaluates the gate chain live. */
     fun onMessageReceived(context: Context, conversationId: String, message: Message, viewerId: String?, alertPrefs: app.pulse.protocol.WirePulsePrefs) {
         if (!foreground || activeReadingRoom == conversationId) return
         val preview = message.incomingPreview(viewerId, conversationId) ?: return
         if (ReminderAlertPolicy.quietNow()) return
         if ((mutedUntilMs[conversationId] ?: 0L) > System.currentTimeMillis()) return
+        if (viewerId == null || !admitAlert(viewerId, conversationId, message.id)) return
         // R7 item 7 - the preview line the settings row promises ("Message
         // text in notification-style toasts."): notification-banner semantics
         // with the notifPreviews gate - body preview when ON, generic "New
