@@ -150,50 +150,57 @@ if (!PRIVACY_KEY) console.warn('[pulse-socket] CRON_SECRET missing: internal rel
 const PRIVACY_TTL_MS = 30_000
 
 // ---------------------------------------------------------------------------
-// Wave 8 (spec §3.11 A-2) — session-token verification for joins that CARRY a
-// token. Sourced from Next's /api/internal/verify (shared key, NO db access
-// here). Migration semantics mirror the API middleware exactly:
-//   • join WITHOUT token            → accepted (web + pre-token natives)
-//   • join WITH a valid token       → accepted
-//   • join WITH an invalid/rotated  → refused: join:error + disconnect
-//                                     (a presented credential must be real)
-// Results cache per (userId, sha256-of-token) for 60s — matches the privacy
-// cache pattern; the API itself is a single indexed lookup.
-// ---------------------------------------------------------------------------
-const VERIFY_TTL_MS = 60_000
-const verifyCache = new Map<string, { valid: boolean; fetchedAt: number }>()
-const verifyInflight = new Map<string, Promise<boolean>>()
-
-async function verifySessionToken(userId: string, token: string): Promise<boolean> {
-  if (userId.length > 64 || token.length === 0 || token.length > 256) return false
-  const key = `${userId}:${token}`
-  const hit = verifyCache.get(key)
-  const now = Date.now()
-  if (hit && now - hit.fetchedAt < VERIFY_TTL_MS) return hit.valid
-  const inflight = verifyInflight.get(key)
-  if (inflight) return inflight
-  const promise = (async () => {
-    try {
-      const res = await fetch(
-        `${NEXT_API_BASE}/api/internal/verify?userId=${encodeURIComponent(userId)}&token=${encodeURIComponent(token)}`,
-        { headers: PRIVACY_KEY ? { 'x-pulse-key': PRIVACY_KEY } : {}, signal: AbortSignal.timeout(4000) },
-      )
-      const json = (await res.json()) as { valid?: unknown }
-      const valid = res.status === 200 && json.valid === true
-      verifyCache.set(key, { valid, fetchedAt: now })
-      return valid
-    } catch {
-      // FAIL OPEN on transport errors (same honesty as privacy flags):
-      // an API hiccup must not disconnect the whole mesh. A definitive
-      // invalid verdict from the API is cached; a transport failure is not.
-      return true
-    }
-  })()
-  verifyInflight.set(key, promise)
-  const verdict = await promise
-  verifyInflight.delete(key)
-  return verdict
+// Realtime authentication: strict preview admission uses an authenticated
+// server-to-server POST, never raw bearer credentials in a URL or cache key.
+// Existing isolated legacy deployments may still accept tokenless joins.
+// The verified-account service refuses to start unless strict relay mode
+// is confirmed over the shared-key control plane.
+const STRICT_ACCOUNT_AUTH = process.env.ANUXEVE_AUTH_PREVIEW === '1'
+type SessionVerdict = 'allowed' | 'denied' | 'unavailable'
+async function verifySessionToken(userId:string,token:string):Promise<SessionVerdict>{
+  if(userId.length>64||!userId||token.length>256)return 'denied'
+  if(!PRIVACY_KEY)return 'unavailable'
+  try{
+    const res=await fetch(`${NEXT_API_BASE}/api/internal/verify`,{
+      method:'POST',headers:{'x-pulse-key':PRIVACY_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({userId,token}),signal:AbortSignal.timeout(4000),
+      redirect:'error',cache:'no-store'
+    })
+    if(!res.ok)return 'unavailable'
+    const json=await res.json() as {valid?:unknown;strict?:unknown}
+    if(typeof json.valid!=='boolean'||typeof json.strict!=='boolean')return 'unavailable'
+    if(STRICT_ACCOUNT_AUTH&&!json.strict)return 'unavailable'
+    return json.valid?'allowed':'denied'
+  }catch{return 'unavailable'}
 }
+
+// Every admitted protected session is revalidated with a short lease.
+// A password reset stops relay access even when a client keeps its socket open.
+type SocketCredential={userId:string;token:string;validUntil:number;checking:boolean}
+const socketCredentials=new Map<string,SocketCredential>()
+const SESSION_LEASE_MS=30_000
+async function refreshSocketCredential(socket:Socket,credential:SocketCredential){
+  if(credential.checking)return
+  credential.checking=true
+  try{
+    const verdict=await verifySessionToken(credential.userId,credential.token)
+    if(!socket.connected||socketCredentials.get(socket.id)!==credential)return
+    if(verdict==='allowed'){credential.validUntil=Date.now()+SESSION_LEASE_MS;return}
+    socket.emit('join:error',{error:verdict==='denied'?'Session expired. Sign in again.':'Account verification unavailable.'})
+    socket.disconnect(true)
+  }finally{credential.checking=false}
+}
+setInterval(()=>{
+  for(const [id,credential] of socketCredentials){
+    const socket=io.sockets.sockets.get(id)
+    if(!socket){socketCredentials.delete(id);continue}
+    if(credential.validUntil<=Date.now()){
+      socket.disconnect(true)
+    }else if(credential.validUntil-Date.now()<=10_000){
+      void refreshSocketCredential(socket,credential)
+    }
+  }
+},5000).unref()
 
 type GroupCallAccessVerdict = 'allowed' | 'denied' | 'unavailable'
 
@@ -1226,6 +1233,12 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
 
   // Shared-key boundary applies before any body parsing, privacy lookup or fanout.
   // Socket.IO and health traffic above/below remain available without this server secret.
+  if (pathname === '/auth-policy') {
+    res.setHeader('Cache-Control','no-store')
+    if(req.method!=='GET'||!PRIVACY_KEY||req.headers['x-pulse-key']!==PRIVACY_KEY){sendJson(res,401,{error:'Unauthorized'});return}
+    sendJson(res,200,{version:1,strict:STRICT_ACCOUNT_AUTH})
+    return
+  }
   if (['/notify', '/typing', '/online', '/gcall'].includes(pathname)) {
     res.setHeader('Cache-Control', 'no-store')
     if (!PRIVACY_KEY || req.headers['x-pulse-key'] !== PRIVACY_KEY) {
@@ -1316,6 +1329,15 @@ io.on('connection', (socket: Socket) => {
   }
   console.log(`[ws] connect sock=${socket.id} clients=${io.engine.clientsCount}`)
 
+  // Prevent an expired or unadmitted session from dispatching privileged
+  // events while the server is waiting for a verification response.
+  let joinGeneration=0
+  socket.use(([event],next)=>{
+    if(event==='join'||!STRICT_ACCOUNT_AUTH){next();return}
+    const credential=socketCredentials.get(socket.id)
+    if(!credential||credential.validUntil<=Date.now()){next(new Error('Session required'));return}
+    next()
+  })
   /** join { userId } — register presence, enter personal room, ack + snapshot broadcast */
   socket.on('join', async (raw: unknown) => {
     const userId = asTrimmedString((raw as { userId?: unknown })?.userId ?? null)
@@ -1324,18 +1346,21 @@ io.on('connection', (socket: Socket) => {
       return
     }
 
-    // Wave 8 A-2 — optional token gate: a join that PRESENTS a token must
-    // verify (invalid → join:error + disconnect); token-less joins stay
-    // accepted during the migration window.
-    const joinToken = asTrimmedString((raw as { token?: unknown })?.token ?? null)
-    if (joinToken) {
-      const ok = await verifySessionToken(userId, joinToken)
-      if (!ok) {
-        console.warn(`[ws] join rejected user=${userId} sock=${socket.id} (invalid session token)`)
-        socket.emit('join:error', { error: 'Session token is invalid or has been rotated. Log in again.' })
-        socket.disconnect(true)
-        return
+    const ticket=++joinGeneration
+    const joinToken=asTrimmedString((raw as {token?:unknown})?.token ?? null)
+    const previous=socketUser.get(socket.id)
+    // A socket is bound to its original identity. Reconnect to change accounts.
+    if(previous&&previous!==userId){
+      socket.emit('join:error',{error:'Reconnect to change accounts.'});socket.disconnect(true);return
+    }
+    if(STRICT_ACCOUNT_AUTH||joinToken){
+      const verdict=await verifySessionToken(userId,joinToken)
+      if(!socket.connected||ticket!==joinGeneration)return
+      if(verdict!=='allowed'){
+        socket.emit('join:error',{error:verdict==='denied'?'Session expired. Sign in again.':'Account verification unavailable.'})
+        socket.disconnect(true);return
       }
+      socketCredentials.set(socket.id,{userId,token:joinToken,validUntil:Date.now()+SESSION_LEASE_MS,checking:false})
     }
 
     if (socketUser.get(socket.id) && socketUser.get(socket.id) !== userId) {
@@ -2247,6 +2272,8 @@ io.on('connection', (socket: Socket) => {
   })
 
   socket.on('disconnect', (reason: string) => {
+    joinGeneration++
+    socketCredentials.delete(socket.id)
     cancelPendingGroupJoin()
     // Voice rooms clean up FIRST: the departed mic must never keep the stage.
     leaveVoiceRoom(socket.id, `disconnect:${reason}`)

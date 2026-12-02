@@ -14,6 +14,7 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { tokenAccepted } from '@/lib/session-token'
+import { protectedAccount } from '@/lib/anuxeve/auth-guard'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,6 +45,24 @@ export async function GET(req: Request) {
   // R52 - the presented token may match the primary hash OR any
   // grace-listed previous hash (concurrent-device reclaim support).
   // No stored hash at all (pre-token identity) → invalid.
-  const valid = tokenAccepted(user, token)
+  const valid = process.env.ANUXEVE_AUTH_PREVIEW !== '1' && tokenAccepted(user, token)
   return NextResponse.json({ valid })
+}
+
+
+/** Strict admission uses a body rather than putting credentials in access logs.
+ * No tokenless joins in protected mode, even for pre-existing legacy users. */
+export async function POST(req:Request){
+  if(!authorized(req))return NextResponse.json({error:'Unauthorized.'},{status:401})
+  const headers={'Cache-Control':'no-store'}
+  const strict=process.env.ANUXEVE_AUTH_PREVIEW==='1'
+  let body:unknown
+  try{body=await req.json()}catch{return NextResponse.json({valid:false,strict},{status:400,headers})}
+  if(!body||typeof body!=='object'||Array.isArray(body))return NextResponse.json({valid:false,strict},{status:400,headers})
+  const {userId,token}=body as Record<string,unknown>
+  if(typeof userId!=='string'||!userId||userId.length>64||typeof token!=='string'||!token||token.length>256)
+    return NextResponse.json({valid:false,strict},{headers})
+  const user=await db.user.findUnique({where:{id:userId},select:{sessionTokenHash:true,legacyTokenHashes:true,serviceKey:true}})
+  const valid=!!user&&!user.serviceKey&&tokenAccepted(user,token)&&(!strict||await protectedAccount(db,userId))
+  return NextResponse.json({valid,strict},{headers})
 }

@@ -37,6 +37,12 @@ services:
       # Relay -> Next internal base.
       PULSE_ORIGIN: http://web:3000
       HOSTNAME: 0.0.0.0
+      ANUXEVE_AUTH_PREVIEW: ${ANUXEVE_AUTH_PREVIEW:-0}
+      ANUXEVE_SOCIAL_PREVIEW: ${ANUXEVE_SOCIAL_PREVIEW:-0}
+      ANUXEVE_DISCOVERY_PREVIEW: ${ANUXEVE_DISCOVERY_PREVIEW:-0}
+      ANUXEVE_OTP_SECRET: ${ANUXEVE_OTP_SECRET:-}
+      ANUXEVE_OTP_DELIVERY_URL: ${ANUXEVE_OTP_DELIVERY_URL:-}
+      ANUXEVE_OTP_DELIVERY_KEY: ${ANUXEVE_OTP_DELIVERY_KEY:-}
     volumes:
       - pulse-data:/data
     expose:
@@ -51,6 +57,7 @@ services:
     command: ["relay"]
     environment:
       PULSE_SOCKET_PORT: "3003"
+      ANUXEVE_AUTH_PREVIEW: ${ANUXEVE_AUTH_PREVIEW:-0}
       PULSE_ORIGIN: http://web:3000
       CRON_SECRET: ${PULSE_CRON_SECRET:-change-me}
     expose:

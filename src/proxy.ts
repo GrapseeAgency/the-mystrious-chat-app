@@ -15,6 +15,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { bearerToken, hashSessionToken } from '@/lib/session-token'
+import { protectedAccount } from '@/lib/anuxeve/auth-guard'
 
 export const config = {
   matcher: ['/api/:path*'],
@@ -27,7 +28,18 @@ export default async function proxy(req: NextRequest) {
   }
 
   const token = bearerToken(req as unknown as Request)
+  const strict = process.env.ANUXEVE_AUTH_PREVIEW === '1'
+  const publicAuth = path === '/api/anuxeve/auth/status' ||
+    ['/api/anuxeve/auth/signup-start','/api/anuxeve/auth/signup-verify','/api/anuxeve/auth/login','/api/anuxeve/auth/reset-start','/api/anuxeve/auth/reset-verify'].includes(path)
+  // Authentication entry points must not inherit a stale browser credential.
+  if (publicAuth) return NextResponse.next()
   if (!token) {
+    if (strict && path !== '/api/health' && path !== '/api/push/vapid-public' &&
+      !path.startsWith('/api/uploads/')) {
+      return NextResponse.json({error:'Sign in to continue.'},{status:401})
+    }
+    // Existing media clients use image/video URLs without Authorization.
+    // This migration exception is NOT private-media authorization.
     return NextResponse.next()
   }
 
@@ -43,7 +55,7 @@ export default async function proxy(req: NextRequest) {
     },
     select: { id: true },
   })
-  if (!user) {
+  if (!user || (strict && !await protectedAccount(db,user.id))) {
     return NextResponse.json({ error: 'Session token is invalid or has been rotated. Log in again.' }, { status: 401 })
   }
   return NextResponse.next()

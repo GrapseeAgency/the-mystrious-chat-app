@@ -27,6 +27,12 @@ export async function authConfig():Promise<Config>{
     throw new AuthError(503,'Account verification service is not configured.')
   const schema=await db.$queryRaw<Array<{n:bigint}>>`SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('AnuxeveCredential','AnuxeveAuthChallenge','AnuxeveAuthThrottle')`
   if(Number(schema[0]?.n)!==3)throw new AuthError(503,'Account migration is required.')
+  const relayKey=process.env.CRON_SECRET??''
+  if(relayKey.length<24||relayKey==='change-me')throw new AuthError(503,'Protected relay key is not configured.')
+  const relayBase=(process.env.PULSE_RELAY_BASE??'http://localhost:3003').replace(/\/+$/,'')
+  const policy=await fetch(relayBase+'/auth-policy',{headers:{'x-pulse-key':relayKey},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(2500)})
+    .then(async r=>r.ok?await r.json() as {version?:unknown;strict?:unknown}:null).catch(()=>null)
+  if(policy?.version!==1||policy.strict!==true)throw new AuthError(503,'Protected realtime admission is unavailable.')
   return {secret,url:url.href,deliveryKey}
 }
 
