@@ -155,7 +155,7 @@ struct SettingsView: View {
 
     private var accountCard: some View {
         settingsCard(title: "Account", icon: "person.crop.circle.fill") {
-            if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration);AnuxeveSecurityPanel(session:session).id(session.sessionGeneration)}
+            if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration);AnuxeveSecurityPanel(session:session).id(session.sessionGeneration);AnuxeveSupportPanel(session:session).id(session.sessionGeneration)}
             HStack(spacing: 12) {
                 PulseAvatar(
                     name: prefs.viewer?.name ?? "You",
@@ -1557,5 +1557,61 @@ private struct AnuxeveSecurityPanel:View{
     if action{notice="Other credentials revoked."}
    }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};data=nil;armed=false;revoke=false;notice="Session state not confirmed. Refresh to retry."}
   }
+ }
+}
+
+@MainActor
+private struct AnuxeveSupportPanel:View{
+ @ObservedObject var session:PulseSession
+ @State private var data:AnuxeveSupportReceipt?
+ @State private var subject="",message="",category="help"
+ @State private var pending:AnuxeveSupportWrite?
+ @State private var busy=false
+ @State private var error:String?
+ @State private var confirmClose=false
+ var body:some View{
+  VStack(alignment:.leading,spacing:10){
+   Text("Support").font(.headline)
+   Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.").font(.caption).foregroundStyle(.secondary)
+   if let error{Text(error).font(.caption).foregroundStyle(.red)}
+   if let ticket=data?.ticket{
+    Button("Back to requests"){Task{await load(nil)}}.disabled(busy)
+    Text(ticket.subject).font(.subheadline.weight(.semibold))
+    Text(ticket.state.capitalized+" · "+["Standard","Elite priority","Legacy priority"][ticket.priority]).font(.caption)
+    ForEach(data?.messages ?? []){m in VStack(alignment:.leading,spacing:3){Text(m.role=="staff" ? "Support team":"You").font(.caption).foregroundStyle(.secondary);Text(m.body).font(.subheadline)}}
+    if ticket.state=="open"{
+     TextField("Reply",text:$message,axis:.vertical).lineLimit(2...5).textFieldStyle(.roundedBorder).disabled(busy)
+     Button("Send reply"){Task{await write("reply")}}.disabled(busy||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.count>2000)
+     Button("Close request",role:.destructive){confirmClose=true}.disabled(busy)
+    }
+   }else{
+    ForEach(data?.tickets ?? []){t in Button(t.subject+" · "+t.state){Task{await load(t.id)}}.disabled(busy)}
+    if data != nil{
+     Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy)
+     TextField("Subject",text:$subject).textFieldStyle(.roundedBorder).disabled(busy)
+     TextField("Details",text:$message,axis:.vertical).lineLimit(3...6).textFieldStyle(.roundedBorder).disabled(busy)
+     Button("Submit request"){Task{await write("create")}}.disabled(busy||subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.count>120||message.count>2000)
+    }
+   }
+   if busy{ProgressView()}else{Button("Refresh support"){Task{await load(data?.ticket?.id)}}}
+  }
+  .frame(maxWidth:.infinity,alignment:.leading)
+  .task(id:session.sessionGeneration){await load(nil)}
+  .confirmationDialog("Close this support request?",isPresented:$confirmClose,titleVisibility:.visible){Button("Close request",role:.destructive){Task{await write("close")}}}
+ }
+ private func load(_ id:String?)async{
+  guard !busy,let owner=session.viewer?.id else{return}
+  busy=true;error=nil;let epoch=session.sessionGeneration,api=session.api
+  defer{busy=false}
+  do{let r=try await api.anuxeveSupport(ticketId:id);guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return};data=r;message="";pending=nil}catch{if !Task.isCancelled,session.sessionGeneration==epoch{self.error="Support unavailable. Retry."}}
+ }
+ private func write(_ action:String)async{
+  guard !busy,let owner=session.viewer?.id else{return}
+  var draft=AnuxeveSupportWrite(action:action,ticketId:data?.ticket?.id ?? "",subject:action=="create" ? subject.trimmingCharacters(in:.whitespacesAndNewlines):"",category:category,body:action=="close" ? "":message.trimmingCharacters(in:.whitespacesAndNewlines))
+  if var p=pending{let id=p.clientId;p.clientId="";if p==draft{draft.clientId=id}}
+  if draft.clientId.isEmpty{draft.clientId=UUID().uuidString}
+  pending=draft;busy=true;error=nil;let epoch=session.sessionGeneration,api=session.api
+  defer{busy=false}
+  do{let r=try await api.anuxeveSupportWrite(draft);guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return};data=r;pending=nil;subject="";message=""}catch{if !Task.isCancelled,session.sessionGeneration==epoch{self.error="Request not confirmed. Retry the same request."}}
  }
 }

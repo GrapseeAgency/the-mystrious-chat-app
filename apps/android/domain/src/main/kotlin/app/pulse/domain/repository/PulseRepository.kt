@@ -1008,6 +1008,8 @@ interface PulseRepository {
     suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
     suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings):Result<app.pulse.protocol.AnuxeveWorldReceipt> = Result.failure(UnsupportedOperationException("Profile world unavailable"))
+    suspend fun anuxeveSupport(ticketId:String?=null):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))
+    suspend fun anuxeveSupportWrite(input:app.pulse.protocol.AnuxeveSupportWrite):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))
     suspend fun anuxeveAnalytics(days:Int):Result<app.pulse.protocol.AnuxeveAnalyticsReceipt> = Result.failure(UnsupportedOperationException("Analytics unavailable"))
     suspend fun anuxeveUploadQuota():Result<app.pulse.protocol.AnuxeveUploadQuota> = Result.failure(UnsupportedOperationException("Upload allowance unavailable"))
     suspend fun anuxeveSecurity(revoke:Boolean):Result<app.pulse.protocol.AnuxeveSecurityReceipt> = Result.failure(UnsupportedOperationException("Account security unavailable"))

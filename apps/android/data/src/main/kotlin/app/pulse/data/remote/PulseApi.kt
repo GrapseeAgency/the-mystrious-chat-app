@@ -1663,6 +1663,17 @@ class PulseApi(
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,owner).also{r->
             val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride&&(settings.scene==null||next.scene==settings.scene))
         }}
+    suspend fun anuxeveSupport(owner:String,ticketId:String?):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
+        get("/api/anuxeve/support"+(ticketId?.let{"?ticketId="+anuxeveQuery(it)}?:"")){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,ticketId)}
+    suspend fun anuxeveSupportWrite(owner:String,input:app.pulse.protocol.AnuxeveSupportWrite):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
+        post("/api/anuxeve/support",buildJsonObject{
+            put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId);put("subject",input.subject);put("category",input.category);put("body",input.body)
+        }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,input.ticketId.ifBlank{null}).also{r->
+            require(r.ticket!=null)
+            if(input.action=="close")require(r.ticket.state=="closed")
+            if(input.action=="create")require(r.ticket.subject==input.subject&&r.ticket.category==input.category)
+            if(input.action!="close")require(r.messages.any{m->m.role=="user"&&m.body==input.body})
+        }}
     suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
     suspend fun anuxeveUploadQuota(owner:String):PulseResult<app.pulse.protocol.AnuxeveUploadQuota> = get("/api/anuxeve/membership/upload-quota"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveUploadQuota.serializer(),it).confirmed(owner)}
     suspend fun anuxeveSecurity(owner:String,revoke:Boolean):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{

@@ -419,3 +419,20 @@ data class AnuxeveAnalyticsReceipt(val ownerId:String,val days:Int,val tier:Stri
   return this
  }
 }
+
+@kotlinx.serialization.Serializable
+data class AnuxeveSupportTicket(val id:String,val ownerId:String,val subject:String,val category:String,val state:String,val priority:Int,val updatedAt:String)
+@kotlinx.serialization.Serializable
+data class AnuxeveSupportMessage(val id:String,val role:String,val body:String,val createdAt:String)
+@kotlinx.serialization.Serializable
+data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val staff:Boolean,val tickets:List<AnuxeveSupportTicket>,val ticket:AnuxeveSupportTicket?,val messages:List<AnuxeveSupportMessage>){
+ fun confirmed(owner:String,expectedTicket:String?=null):AnuxeveSupportReceipt{
+  require(ownerId==owner&&!staff&&tickets.size<=30&&messages.size<=100)
+  require((tickets+listOfNotNull(ticket)).all{it.ownerId==owner&&it.id.isNotBlank()&&it.state in listOf("open","closed")&&it.priority in 0..2})
+  require(expectedTicket==null||ticket?.id==expectedTicket)
+  require(messages.all{it.id.isNotBlank()&&it.role in listOf("staff","user")&&it.body.isNotBlank()})
+  return this
+ }
+}
+@kotlinx.serialization.Serializable
+data class AnuxeveSupportWrite(val action:String,val ticketId:String="",val clientId:String="",val subject:String="",val category:String="help",val body:String="",val staff:Boolean=false)

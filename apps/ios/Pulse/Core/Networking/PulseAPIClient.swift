@@ -1068,6 +1068,18 @@ public struct PulseAPIClient: Sendable {
         guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
         return result
     }
+    public func anuxeveSupport(ticketId:String?=nil) async throws -> AnuxeveSupportReceipt{
+        let r:AnuxeveSupportReceipt=try await get("/api/anuxeve/support"+(ticketId.map{"?ticketId="+q($0)} ?? ""))
+        guard r.confirmed(owner:userId,expected:ticketId) else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
+        return r
+    }
+    public func anuxeveSupportWrite(_ input:AnuxeveSupportWrite) async throws -> AnuxeveSupportReceipt{
+        let raw=try await postRaw("/api/anuxeve/support",body:["action":input.action,"ticketId":input.ticketId,"clientId":input.clientId,"subject":input.subject,"category":input.category,"body":input.body])
+        let r=try decoder.decode(AnuxeveSupportReceipt.self,from:raw)
+        guard r.confirmed(owner:userId,expected:input.ticketId.isEmpty ? nil:input.ticketId),let ticket=r.ticket else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
+        guard input.action != "close" || ticket.state=="closed",input.action != "create" || (ticket.subject==input.subject&&ticket.category==input.category),input.action=="close" || r.messages.contains(where:{$0.role=="user"&&$0.body==input.body}) else{throw Failure(kind:.validation,message:"Support change not confirmed.")}
+        return r
+    }
     public func anuxeveAnalytics(days:Int) async throws -> AnuxeveAnalyticsReceipt{
         let r:AnuxeveAnalyticsReceipt=try await get("/api/anuxeve/membership/analytics?days=\(days)")
         guard r.ownerId==userId,r.days==days,[7,30].contains(days),["elite","legacy"].contains(r.tier),r.metrics.valid,PulseFormat.date(r.asOf) != nil else{throw Failure(kind:.validation,message:"Analytics not confirmed.")}
@@ -3634,4 +3646,26 @@ public struct AnuxeveAnalyticsReceipt:Decodable,Sendable{
  public let tier:String
  public let metrics:AnuxeveAnalyticsMetrics
  public let asOf:String
+}
+
+public struct AnuxeveSupportTicket:Decodable,Sendable,Identifiable{
+ public let id:String,ownerId:String,subject:String,category:String,state:String,updatedAt:String
+ public let priority:Int
+}
+public struct AnuxeveSupportMessage:Decodable,Sendable,Identifiable{
+ public let id:String,role:String,body:String,createdAt:String
+}
+public struct AnuxeveSupportReceipt:Decodable,Sendable{
+ public let ownerId:String
+ public let canStaff:Bool,staff:Bool
+ public let tickets:[AnuxeveSupportTicket],messages:[AnuxeveSupportMessage]
+ public let ticket:AnuxeveSupportTicket?
+ func confirmed(owner:String,expected:String?)->Bool{
+  ownerId==owner && !staff && tickets.count<=30 && messages.count<=100 && (expected==nil || ticket?.id==expected) &&
+  (tickets+(ticket.map{[$0]} ?? [])).allSatisfy{$0.ownerId==owner && !$0.id.isEmpty && ["open","closed"].contains($0.state) && (0...2).contains($0.priority)} &&
+  messages.allSatisfy{!$0.id.isEmpty && ["user","staff"].contains($0.role) && !$0.body.isEmpty}
+ }
+}
+public struct AnuxeveSupportWrite:Equatable,Sendable{
+ public var action:String,ticketId:String="",clientId:String="",subject:String="",category:String="help",body:String=""
 }

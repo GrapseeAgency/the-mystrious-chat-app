@@ -6529,6 +6529,20 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Profile world not confirmed"))}
     }
+    override suspend fun anuxeveSupport(ticketId:String?):Result<app.pulse.protocol.AnuxeveSupportReceipt>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveSupport(owner,ticketId)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
+        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Support unavailable"))}
+    }
+    override suspend fun anuxeveSupportWrite(input:app.pulse.protocol.AnuxeveSupportWrite):Result<app.pulse.protocol.AnuxeveSupportReceipt>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveSupportWrite(owner,input)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
+        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Support unavailable"))}
+    }
     override suspend fun anuxeveAnalytics(days:Int):Result<app.pulse.protocol.AnuxeveAnalyticsReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

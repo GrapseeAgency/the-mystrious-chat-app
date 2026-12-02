@@ -1026,6 +1026,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
 
     AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=12.dp))
     AnuxeveSecurityPanel(repository,viewerId,Modifier.padding(horizontal=12.dp))
+    AnuxeveSupportPanel(repository,viewerId,Modifier.padding(horizontal=12.dp))
     SettingsGroup("Profile") {
         Row(
             Modifier
