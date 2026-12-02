@@ -336,7 +336,7 @@ export async function POST(req: Request, { params }: RouteCtx) {
   // Rich message kinds - sticker packs, live location cards, documents and
   // full-screen effects all ride the kind+payload pair (kind defaults to "text").
   const MESSAGE_KINDS = ['text', 'image', 'audio', 'sticker', 'location', 'file', 'poll'] as const
-  const EFFECTS = ['confetti', 'lasers', 'echo', 'sparkles'] as const
+  const EFFECTS = ['confetti', 'lasers', 'echo', 'sparkles', 'explosive', 'magic'] as const
   const kind = strField(body.kind) || 'text'
   if (!(MESSAGE_KINDS as readonly string[]).includes(kind)) {
     return NextResponse.json(
@@ -351,6 +351,11 @@ export async function POST(req: Request, { params }: RouteCtx) {
       return NextResponse.json({ error: 'payload must be an object.' }, { status: 400 })
     }
     const p = body.payload as Record<string, unknown>
+    if (p.effect === 'explosive' || p.effect === 'magic') {
+      if (kind !== 'text' || !strField(body.content) || body.viewOnce === true || Object.keys(p).some(key=>key !== 'effect')) {
+        return NextResponse.json({error:'Interactive effects require an ordinary text message.'},{status:400})
+      }
+    }
     if (['bot', 'webhook', 'webhookName', 'webhookColor'].some(key => Object.hasOwn(p, key))) {
       return NextResponse.json({ error: 'Integration origin metadata is reserved for server-generated messages.' }, { status: 400 })
     }

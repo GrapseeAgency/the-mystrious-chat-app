@@ -115,6 +115,8 @@ export const PULSE_SLASH_COMMANDS: readonly SlashCommandDef[] = [
   { cmd: '/effects lasers', args: '[text]', help: 'Send with sweeping laser beams', icon: Zap, tone: 'text-amber-500' },
   { cmd: '/effects echo', args: '[text]', help: 'Send with expanding echo rings', icon: Radio, tone: 'text-amber-600' },
   { cmd: '/effects sparkles', args: '[text]', help: 'Send with twinkling sparkles', icon: Sparkles, tone: 'text-violet-500' },
+  { cmd: '/effects explosive', args: '[text]', help: 'Send interactive movable letters', icon: Zap, tone: 'text-amber-600' },
+  { cmd: '/effects magic', args: '[text]', help: 'Send a visual-only reveal', icon: Sparkles, tone: 'text-violet-500' },
   { cmd: '/help', args: '', help: 'Show every command', icon: CircleHelp, tone: 'text-zinc-400' },
 ]
 

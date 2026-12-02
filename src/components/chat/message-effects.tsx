@@ -7,13 +7,15 @@
 
 import { useEffect, useRef } from 'react'
 
-export type MessageEffectName = 'confetti' | 'lasers' | 'echo' | 'sparkles'
+export type MessageEffectName = 'confetti' | 'lasers' | 'echo' | 'sparkles' | 'explosive' | 'magic'
 
 export const MESSAGE_EFFECT_NAMES: readonly MessageEffectName[] = [
   'confetti',
   'lasers',
   'echo',
   'sparkles',
+  'explosive',
+  'magic',
 ]
 
 export function isMessageEffect(value: unknown): value is MessageEffectName {
@@ -38,6 +40,8 @@ const EFFECT_DURATION_MS: Record<MessageEffectName, number> = {
   lasers: 1900,
   echo: 1700,
   sparkles: 2200,
+  explosive: 0,
+  magic: 0,
 }
 
 /** Tasteful Pulse palette - emerald/teal/amber/rose/violet, no blues. */

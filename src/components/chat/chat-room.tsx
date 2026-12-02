@@ -304,6 +304,8 @@ const EFFECT_ICON: Record<MessageEffectName, LucideIcon> = {
   lasers: Zap,
   echo: Radio,
   sparkles: Sparkles,
+  explosive: Zap,
+  magic: Sparkles,
 }
 
 /** Parse one rolled die - returns null on malformed input. */
@@ -499,7 +501,7 @@ function applySlash(
     case 'effects': {
       const effectWord = arg.split(/\s+/)[0]?.toLowerCase() ?? ''
       if (!isMessageEffect(effectWord)) {
-        return { kind: 'error', message: 'Usage: /effects confetti|lasers|echo|sparkles [text]' }
+        return { kind: 'error', message: 'Usage: /effects confetti|lasers|echo|sparkles|explosive|magic [text]' }
       }
       const text = arg.slice(effectWord.length).trim()
       return { kind: 'effect', effect: effectWord, content: text }
@@ -527,6 +529,8 @@ const EFFECT_PARTICLES: Record<MessageEffectName, ParticleKind> = {
   lasers: 'burst',
   echo: 'burst',
   sparkles: 'stars',
+  explosive: 'burst',
+  magic: 'stars',
 }
 
 /** R30-b: quick remind presets - dates are computed per open, never cached. */
@@ -1478,7 +1482,7 @@ export function ChatRoom({
 
   const triggerEffectFor = useCallback(
     (messageId: string, effect: MessageEffectName) => {
-      if (prefs.reducedMotion) return // reduced motion → zero effects
+      if (prefs.reducedMotion || effect === 'explosive' || effect === 'magic') return // interactive effects are deliberately recipient-controlled
       // R22: full-screen particle companion (confetti→confetti · sparkles→stars ·
       // lasers/echo→burst) fired from the composer position, layered UNDER the
       // existing per-message effect canvas.
@@ -3020,6 +3024,7 @@ export function ChatRoom({
   const submit = useCallback(() => {
     const raw = input.trim()
     if (raw.length === 0) return
+    if (!editing && pendingEffect && (isOffline || (typeof navigator !== 'undefined' && !navigator.onLine))) { toast.error('Effects need a connection. Your draft is kept.'); return }
     setTray(false)
 
     // Telegram-style edit mode → PATCH instead of send
@@ -3121,6 +3126,7 @@ export function ChatRoom({
         return
       }
       if (outcome.kind === 'effect') {
+        if (outcome.content && (sendMessage.isPending || isOffline || (typeof navigator !== 'undefined' && !navigator.onLine))) { toast.error('Effects need a connection. Your draft is kept.'); return }
         setInput('')
         pulseDraftsStore.getState().clearDraft(conversationId)
         requestAnimationFrame(autosize)
@@ -5009,7 +5015,7 @@ export function ChatRoom({
               <div className="mb-2 flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-[color:var(--art-text-soft)] ring-1 ring-inset ring-[color:var(--art-hairline)]">
                 <Sparkles className="size-3.5 shrink-0 text-[color:var(--art-accent-2)]" aria-hidden />
                 <span className="min-w-0 flex-1 truncate">
-                  {pendingEffect} effect armed - next message pops
+                  {pendingEffect === 'magic' ? 'Magic reveal · visual only' : pendingEffect === 'explosive' ? 'Explosive letters · drag and restore' : pendingEffect + ' effect armed - next message pops'}
                 </span>
                 <button
                   type="button"
@@ -5222,7 +5228,7 @@ export function ChatRoom({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={spring.soft}
-                  className="mb-2 flex gap-1.5"
+                  className="mb-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3"
                   role="group"
                   aria-label="Arm a message effect"
                 >
@@ -7805,6 +7811,8 @@ const MessageRow = memo(function MessageRow({
                 <div data-card-interactive className="w-full max-w-[300px]">
                   <TournamentCard tournamentId={tournamentInfo.tournamentId} meId={myId} />
                 </div>
+              ) : message.kind === 'text' && (parseMessagePayload(message.payload).effect === 'magic' || parseMessagePayload(message.payload).effect === 'explosive') ? (
+                <AnuxeveInteractiveText key={message.id + ':' + (message.editedAt ?? '')} content={message.content} mode={parseMessagePayload(message.payload).effect as 'magic'|'explosive'} mine={mine} memberNames={memberNames} />
               ) : jumbo ? (
                 <p className="text-[34px] leading-[1.2] break-words">{message.content}</p>
               ) : (
@@ -9130,4 +9138,30 @@ function ThreadSheet({
       </DrawerContent>
     </Drawer>
   )
+}
+
+
+/** Visual play, not an encryption or access-control boundary. All text remains
+ * normal message data for synchronization, accessibility and older clients. */
+function AnuxeveInteractiveText({content,mode,mine,memberNames}:{content:string;mode:'magic'|'explosive';mine:boolean;memberNames:string[]}){
+  const reduced = useReducedMotion()
+  const preference = usePrefs(s=>s.prefs.reducedMotion)
+  const [revealed,setRevealed]=useState(mode==='explosive')
+  const [scattered,setScattered]=useState(false)
+  const [revision,setRevision]=useState(0)
+  const touchStart=useRef<number|null>(null)
+  const pieces=Array.from(content).filter(c=>c.trim()).slice(0,36)
+  return <div className="space-y-2" onPointerDown={e=>e.stopPropagation()}>
+    {mode==='magic'&&!revealed?<button type="button" className="relative min-h-14 w-full rounded-xl border border-current/20 px-3 py-2 text-left" onClick={e=>{e.stopPropagation();setRevealed(true)}} onTouchStart={e=>{touchStart.current=e.touches[0]?.clientX??null}} onTouchEnd={e=>{if(touchStart.current!==null&&Math.abs((e.changedTouches[0]?.clientX??touchStart.current)-touchStart.current)>35)setRevealed(true);touchStart.current=null}}>
+      <span className="block select-none text-sm font-semibold">✧ Magic reveal</span><span className="block text-xs opacity-80">Swipe or tap to reveal · visual only</span>
+    </button>:<>
+      <BubbleText content={content} mine={mine} memberNames={memberNames}/>
+      {mode==='magic'?<button type="button" className="min-h-9 text-xs underline" onClick={e=>{e.stopPropagation();setRevealed(false)}}>Cover again</button>:<div>
+        {scattered&&<div key={revision} className="mb-2 flex min-h-16 max-w-full flex-wrap items-center gap-1 overflow-hidden rounded-xl border border-current/15 p-2" aria-label="Decorative movable letters">
+          {pieces.map((letter,index)=><motion.span key={index} aria-hidden className="inline-flex size-6 cursor-grab touch-none items-center justify-center rounded-md border border-current/20 text-sm font-semibold" drag={!reduced&&!preference} dragElastic={0} dragMomentum={false} dragConstraints={{left:-12,right:12,top:-10,bottom:10}} initial={reduced||preference?false:{x:0,y:0,rotate:0}} animate={{x:0,y:0,rotate:reduced||preference?0:((index*11)%25)-12}} transition={{duration:.22,delay:Math.min(index*.009,.16)}}>{letter}</motion.span>)}
+        </div>}
+        <button type="button" className="min-h-9 text-xs underline" onClick={e=>{e.stopPropagation();setScattered(v=>!v);setRevision(v=>v+1)}}>{scattered?'Restore letters':'Scatter letters'}</button>
+      </div>}
+    </>}
+  </div>
 }

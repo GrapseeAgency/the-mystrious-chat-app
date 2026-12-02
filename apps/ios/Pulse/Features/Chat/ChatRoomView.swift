@@ -500,6 +500,8 @@ private struct RoomContent: View {
         ("lasers", "bolt"),
         ("echo", "dot.radiowaves.left.and.right"),
         ("sparkles", "sparkles"),
+        ("explosive", "bolt.circle"),
+        ("magic", "wand.and.stars"),
     ]
 
     private var wallpaperWash: some View {
@@ -3170,7 +3172,10 @@ struct BubbleView: View {
                 // R3-A items 6/7 - the web BubbleText outcome natively: jumbo
                 // solo-emoji rows render oversized plain text; everything else
                 // flows through the ported FORMAT_RE formatter + mention chips.
-                if PulseRemediationLogic.isJumboEmoji(message.content) {
+                if let effect=PulseRemediationLogic.effectOfPayload(message.payload),["explosive","magic"].contains(effect) {
+                    AnuxeveInteractiveMessage(content:message.content,magic:effect=="magic",mine:mine)
+                        .id(message.id+":"+(message.editedAt ?? ""))
+                } else if PulseRemediationLogic.isJumboEmoji(message.content) {
                     Text(message.content)
                         .font(.system(size: 34))
                         .lineSpacing(2)
@@ -6429,6 +6434,55 @@ extension PulseWallpaper {
                     : [Color(hex: "E4E4E7"), Color(hex: "A1A1AA")],                         // zinc-200 → zinc-400
                 startPoint: .topLeading, endPoint: .bottomTrailing,
             )
+        }
+    }
+}
+
+
+/// Visual-only reveal and recipient-controlled letter play. Plain message
+/// data remains readable on old clients and through normal copy/search.
+private struct AnuxeveInteractiveMessage: View {
+    let content:String
+    let magic:Bool
+    let mine:Bool
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var revealed=false
+    @State private var scattered=false
+    @State private var positions:[Int:CGSize]=[:]
+    var body:some View{
+        VStack(alignment:.leading,spacing:8){
+            if magic && !revealed{
+                Button{revealed=true}label:{
+                    VStack(alignment:.leading,spacing:4){
+                        Label("Magic reveal",systemImage:"wand.and.stars").font(.subheadline.weight(.semibold))
+                        Text("Swipe or tap · visual only").font(.caption)
+                    }.frame(maxWidth:.infinity,alignment:.leading).padding(8)
+                }.buttonStyle(.plain)
+                .simultaneousGesture(DragGesture(minimumDistance:24).onEnded{if abs($0.translation.width)>24{revealed=true}})
+            }else{
+                Text(content).textSelection(.enabled)
+                if magic{
+                    Button("Cover again"){revealed=false}.font(.caption).buttonStyle(.plain)
+                }else{
+                    if scattered{
+                        LazyVGrid(columns:[GridItem(.adaptive(minimum:24),spacing:4)],spacing:4){
+                            ForEach(Array(Array(content.filter{!$0.isWhitespace}.prefix(36)).enumerated()),id:\.offset){index,letter in
+                                Text(String(letter)).font(.subheadline.weight(.semibold))
+                                    .frame(width:24,height:24)
+                                    .background(RoundedRectangle(cornerRadius:6).strokeBorder(.primary.opacity(0.25)))
+                                    .rotationEffect(.degrees(reduced ? 0:Double((index*11)%25-12)))
+                                    .offset(positions[index] ?? .zero)
+                                    .gesture(DragGesture().onChanged{v in if !reduced{positions[index]=CGSize(width:max(-12,min(12,v.translation.width)),height:max(-10,min(10,v.translation.height)))}})
+                                    .accessibilityHidden(true)
+                            }
+                        }.padding(8).clipped()
+                    }
+                    Button(scattered ? "Restore letters":"Scatter letters"){
+                        positions=[:]
+                        if reduced{scattered.toggle()}else{withAnimation(.easeOut(duration:0.2)){scattered.toggle()}}
+                    }.font(.caption).buttonStyle(.plain)
+                }
+            }
         }
     }
 }

@@ -43,7 +43,9 @@ enum class MirrorMessageEffect(val wire: String) {
     CONFETTI("confetti"),
     LASERS("lasers"),
     ECHO("echo"),
-    SPARKLES("sparkles");
+    SPARKLES("sparkles"),
+    EXPLOSIVE("explosive"),
+    MAGIC("magic");
 
     companion object {
         /** Web isMessageEffect - never throws, null on unknown names. */
@@ -58,6 +60,8 @@ private val EFFECT_DURATION_MS = mapOf(
     MirrorMessageEffect.LASERS to 1900L,
     MirrorMessageEffect.ECHO to 1700L,
     MirrorMessageEffect.SPARKLES to 2200L,
+    MirrorMessageEffect.EXPLOSIVE to 1L,
+    MirrorMessageEffect.MAGIC to 1L,
 )
 
 /**
@@ -167,6 +171,7 @@ fun MirrorMessageEffectsLayer(
             MirrorMessageEffect.LASERS -> drawLasers(t, duration, w, h, world.nonce)
             MirrorMessageEffect.ECHO -> drawEcho(t, w, h, world.origin)
             MirrorMessageEffect.SPARKLES -> drawSparkles(t, w, h, world.origin, starPath, world.nonce)
+            MirrorMessageEffect.EXPLOSIVE, MirrorMessageEffect.MAGIC -> Unit
         }
     }
 }

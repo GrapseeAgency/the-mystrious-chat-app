@@ -945,7 +945,7 @@ internal fun MirrorRoom(
     // companion from the composer position + the per-message canvas layer
     // anchored at the bubble, queue capped at 3, nonce per run.
     fun triggerEffectFor(messageId: String, effect: MirrorMessageEffect) {
-        if (reducedMotion) return
+        if (reducedMotion || effect==MirrorMessageEffect.EXPLOSIVE || effect==MirrorMessageEffect.MAGIC) return
         when (effect) {
             MirrorMessageEffect.CONFETTI -> PulseFx.fire(PulseFx.BurstKind.CONFETTI, 90)
             MirrorMessageEffect.SPARKLES -> PulseFx.fire(PulseFx.BurstKind.STARS, 90)
@@ -1246,7 +1246,7 @@ internal fun MirrorRoom(
                 val effectWord = cmd.split(Regex("\\s+")).getOrNull(1)?.lowercase() ?: ""
                 val effect = MirrorMessageEffect.parse(effectWord)
                 if (effect == null) {
-                    sendError = "Usage: /effects confetti|lasers|echo|sparkles [text]"
+                    sendError = "Usage: /effects confetti|lasers|echo|sparkles|explosive|magic [text]"
                 } else {
                     val rest = draftValue.text.replace(Regex("^/\\S*\\s*"), "").trim()
                     draftValue = TextFieldValue("")
@@ -4224,6 +4224,10 @@ private fun MirrorBubbleRow(
                                         modifier = Modifier.padding(top = 2.dp, start = 2.dp, end = 2.dp, bottom = 2.dp),
                                     )
                                 }
+                            }
+                            message.kind == Message.Kind.TEXT && message.payload?.let { raw -> runCatching { Json.decodeFromString(EffectPayloadDto.serializer(),raw).effect }.getOrNull() } in setOf("explosive","magic") -> {
+                                val effect=message.payload?.let { raw -> runCatching { Json.decodeFromString(EffectPayloadDto.serializer(),raw).effect }.getOrNull() }
+                                AnuxeveInteractiveMessage(message.id,message.body,effect=="magic",if(mine)MirrorArt.Ink else MirrorArt.Text)
                             }
                             else -> {
                                 Text(

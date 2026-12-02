@@ -13,7 +13,7 @@ enum PulseTextDelivery {
         }
         var payload: String?
         if let effect {
-            guard ["confetti", "lasers", "echo", "sparkles"].contains(effect) else {
+            guard PulseRemediationLogic.effectNames.contains(effect) else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "This effect is not supported.")
             }
             payload = String(data: try JSONSerialization.data(withJSONObject: ["effect": effect]), encoding: .utf8)

@@ -40,6 +40,8 @@ object PulseSlash {
         SlashCommand("/effects lasers", "[text]", "Send with sweeping laser beams"),
         SlashCommand("/effects echo", "[text]", "Send with expanding echo rings"),
         SlashCommand("/effects sparkles", "[text]", "Send with twinkling sparkles"),
+        SlashCommand("/effects explosive", "[text]", "Send movable letters"),
+        SlashCommand("/effects magic", "[text]", "Send a visual-only reveal"),
         SlashCommand("/help", "", "Show every command"),
     )
 
@@ -84,7 +86,7 @@ object PulseSlash {
         object Help : Outcome
     }
 
-    val EFFECT_NAMES: Set<String> = setOf("confetti", "lasers", "echo", "sparkles")
+    val EFFECT_NAMES: Set<String> = setOf("confetti", "lasers", "echo", "sparkles", "explosive", "magic")
 
     /** R21-a bot commands pass through as plain messages (server answers). */
     private val BOT_COMMANDS: Set<String> = setOf("math", "flip", "8ball", "rps", "dice", "time", "wallet")
@@ -136,7 +138,7 @@ object PulseSlash {
                 val parts = arg.split(" ", limit = 2)
                 val effectWord = parts.firstOrNull()?.lowercase().orEmpty()
                 if (effectWord !in EFFECT_NAMES) {
-                    Outcome.Error("Usage: /effects confetti|lasers|echo|sparkles [text]")
+                    Outcome.Error("Usage: /effects confetti|lasers|echo|sparkles|explosive|magic [text]")
                 } else {
                     Outcome.Effect(effectWord, parts.getOrNull(1)?.trim().orEmpty())
                 }

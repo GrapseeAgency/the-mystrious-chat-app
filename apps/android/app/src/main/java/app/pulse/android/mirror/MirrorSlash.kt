@@ -70,6 +70,8 @@ val MIRROR_SLASH_COMMANDS: List<MirrorSlashCommand> = listOf(
     MirrorSlashCommand("/effects lasers", "[text]", "Send with sweeping laser beams", "LZap", tone(0xFFF59E0B)),
     MirrorSlashCommand("/effects echo", "[text]", "Send with expanding echo rings", "LRadio", tone(0xFFD97706)),
     MirrorSlashCommand("/effects sparkles", "[text]", "Send with twinkling sparkles", "LSparkles", tone(0xFF8B5CF6)),
+    MirrorSlashCommand("/effects explosive", "[text]", "Send movable letters", "LZap", tone(0xFFD97706)),
+    MirrorSlashCommand("/effects magic", "[text]", "Send a visual-only reveal", "LSparkles", tone(0xFF8B5CF6)),
     MirrorSlashCommand("/help", "", "Show every command", "LCircleHelp", tone(0xFFA1A1AA)),
 )
 

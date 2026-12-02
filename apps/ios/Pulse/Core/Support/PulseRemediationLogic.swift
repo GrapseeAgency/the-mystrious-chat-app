@@ -188,6 +188,8 @@ public enum PulseRemediationLogic {
         .init(cmd: "/effects lasers", args: "[text]", help: "Send with sweeping laser beams"),
         .init(cmd: "/effects echo", args: "[text]", help: "Send with expanding echo rings"),
         .init(cmd: "/effects sparkles", args: "[text]", help: "Send with twinkling sparkles"),
+        .init(cmd: "/effects explosive", args: "[text]", help: "Send movable letters"),
+        .init(cmd: "/effects magic", args: "[text]", help: "Send a visual-only reveal"),
         .init(cmd: "/help", args: "", help: "Show every command"),
     ]
 
@@ -234,7 +236,7 @@ public enum PulseRemediationLogic {
         case help
     }
 
-    static let effectNames: Set<String> = ["confetti", "lasers", "echo", "sparkles"]
+    static let effectNames: Set<String> = ["confetti", "lasers", "echo", "sparkles", "explosive", "magic"]
     /// R21-a bot commands pass through as plain messages (server answers).
     static let botCommands: Set<String> = ["math", "flip", "8ball", "rps", "dice", "time", "wallet"]
 
@@ -289,7 +291,7 @@ public enum PulseRemediationLogic {
             let wordParts = arg.split(separator: " ", maxSplits: 1)
             let effectWord = wordParts.first.map { $0.lowercased() } ?? ""
             guard effectNames.contains(effectWord) else {
-                return .error("Usage: /effects confetti|lasers|echo|sparkles [text]")
+                return .error("Usage: /effects confetti|lasers|echo|sparkles|explosive|magic [text]")
             }
             let text = wordParts.count > 1 ? String(wordParts[1]).trimmingCharacters(in: .whitespaces) : ""
             return .effect(name: effectWord, content: text)
