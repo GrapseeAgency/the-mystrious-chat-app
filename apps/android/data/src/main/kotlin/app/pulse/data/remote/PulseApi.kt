@@ -318,6 +318,24 @@ class PulseApi(
         return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement)
     }
 
+    // Only an explicit service marker selects the new transport. An
+    // unreachable gateway is unknown, not proof that it is the old relay.
+    suspend fun anuxeveGoBackend():Boolean? {
+        if(gateway().isBlank())return null
+        return try {
+            val response=http.get(url("/api/health"))
+            if(response.status.value==404)return false
+            if(!response.status.isSuccess())return null
+            val root=PulseJson.parseToJsonElement(response.bodyAsText()) as? JsonObject ?: return null
+            root["service"]==JsonPrimitive("anuxeve-go")
+        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){null}
+    }
+    suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =
+        get("/api/v2/native-live"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
+    suspend fun anuxevePresence(owner:String):PulseResult<Unit> =
+        post("/api/v2/presence",null){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["ok"]==JsonPrimitive(true))}
+    suspend fun anuxeveTyping(owner:String,room:String,active:Boolean):PulseResult<Unit> =
+        post("/api/v2/rooms/"+anuxeveQuery(room)+"/typing",buildJsonObject{put("active",active)}){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["roomId"]==JsonPrimitive(room))}
     // conversations
     suspend fun conversations(userId: String): PulseResult<ConversationsPageDto> =
         get("/api/conversations?userId=$userId") {

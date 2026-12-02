@@ -81,6 +81,35 @@ public struct PulseAPIClient: Sendable {
         self.init(baseURL: baseURL, userId: "", authToken: nil, session: session)
     }
 
+    // Service detection is intentionally unauthenticated. Credentials
+    // are used only on the account-owned API once a Go origin is confirmed.
+    func anuxeveGoBackend() async -> Bool? {
+        var request=URLRequest(url:url("/api/health"));request.timeoutInterval=5
+        do{
+            let (data,response)=try await session.data(for:request)
+            guard let http=response as? HTTPURLResponse else{return nil}
+            if http.statusCode==404{return false}
+            guard (200..<300).contains(http.statusCode),let root=try JSONSerialization.jsonObject(with:data) as? [String:Any] else{return nil}
+            return root["service"] as? String=="anuxeve-go"
+        }catch{return nil}
+    }
+    func anuxeveLive()async throws->AnuxeveLiveSnapshot{
+        let r:AnuxeveLiveSnapshot=try await get("/api/v2/native-live")
+        guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Live session not confirmed.")}
+        return r
+    }
+    func anuxevePresence()async throws{
+        struct Receipt:Decodable{let ownerId:String;let ok:Bool}
+        let raw=try await postRaw("/api/v2/presence",body:[:])
+        let r=try decoder.decode(Receipt.self,from:raw)
+        guard r.ownerId==userId,r.ok else{throw Failure(kind:.validation,message:"Presence not confirmed.")}
+    }
+    func anuxeveTyping(room:String,active:Bool)async throws{
+        struct Receipt:Decodable{let ownerId:String,roomId:String;let active:Bool}
+        let raw=try await postRaw("/api/v2/rooms/\(q(room))/typing",body:["active":active])
+        let r=try decoder.decode(Receipt.self,from:raw)
+        guard r.ownerId==userId,r.roomId==room else{throw Failure(kind:.validation,message:"Typing not confirmed.")}
+    }
     // reads
     public func conversations() async throws -> [WireConversationSummary] {
         let page: WireConversationsPage = try await get("/api/conversations?userId=\(userId)")
@@ -3673,4 +3702,15 @@ public struct AnuxeveSupportWrite:Equatable,Sendable{
 
 public struct AnuxeveExpressionOptions:Decodable,Sendable{
  let moods:[String],auras:[String],bios:[String]
+}
+
+struct AnuxeveLiveTyper:Decodable,Sendable,Equatable{let roomId:String,userId:String,name:String}
+struct AnuxeveLiveSnapshot:Decodable,Sendable{
+ let ownerId:String,version:Int,fingerprint:String,onlineIds:[String],typers:[AnuxeveLiveTyper]
+ func confirmed(_ owner:String)->Bool{
+  ownerId==owner && version==1 && fingerprint.range(of:"^[a-f0-9]{64}$",options:.regularExpression) != nil &&
+  onlineIds.count<=500 && Set(onlineIds).count==onlineIds.count && onlineIds.allSatisfy{!$0.isEmpty && $0 != owner} &&
+  typers.count<=200 && Set(typers.map{$0.roomId+"|"+$0.userId}).count==typers.count &&
+  typers.allSatisfy{!$0.roomId.isEmpty && !$0.userId.isEmpty && $0.userId != owner}
+ }
 }

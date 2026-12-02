@@ -499,6 +499,96 @@ class PulseRepositoryImpl constructor(
 
     private fun JsonObject.textField(name: String): String = (this[name] as JsonPrimitive).content
     private var selfHealJob: Job? = null
+    @Volatile private var goLiveMode=false
+    private val observedLiveRooms=java.util.concurrent.ConcurrentHashMap<String,Int>()
+    private fun <T> trackLiveRoom(room:String,source:Flow<T>):Flow<T> = kotlinx.coroutines.flow.flow{
+        val epoch=attachmentSession
+        observedLiveRooms.compute(room){_,n->(n?:0)+1}
+        try{emitAll(source)}finally{
+            if(attachmentSession==epoch)observedLiveRooms.computeIfPresent(room){_,n->if(n<=1)null else n-1}
+        }
+    }
+    private fun foregroundProcess():Boolean{
+        val info=android.app.ActivityManager.RunningAppProcessInfo()
+        android.app.ActivityManager.getMyMemoryState(info)
+        return info.importance==android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+    }
+    private suspend fun runNativeTransport(owner:String,epoch:String){
+        fun current()=viewerId==owner&&attachmentSession==epoch&&!sessionTokenStore.invalidated.value
+        var legacyStarted=false
+        while(current()){
+            val go=api.anuxeveGoBackend()
+            if(!current())return
+            if(go==true){
+                synchronized(this@PulseRepositoryImpl){
+                    if(!current())return
+                    goLiveMode=true;socket.disconnect();connectedFlow.value=false;onlineIds.value=emptySet()
+                }
+                break
+            }
+            if(!legacyStarted){
+                synchronized(this@PulseRepositoryImpl){if(!current())return;socket.connect(owner);legacyStarted=true}
+            }
+            if(go==false)return
+            delay(20_000)
+        }
+        if(!current()||!goLiveMode)return
+        var fingerprint:String?=null
+        var deletionCursor=""
+        var nextFull=0L
+        var nextHeartbeat=0L
+        var failures=0
+        var oldTypers=emptyList<app.pulse.protocol.AnuxeveLiveTyper>()
+        while(current()){
+            if(!foregroundProcess()){
+                connectedFlow.value=false;onlineIds.value=emptySet()
+                oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
+                oldTypers=emptyList();fingerprint=null
+                delay(3_000);continue
+            }
+            val result=api.anuxeveLive(owner)
+            if(!current())return
+            if(result is PulseResult.Failure){
+                connectedFlow.value=false;onlineIds.value=emptySet();fingerprint=null
+                oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
+                oldTypers=emptyList()
+                if(result.kind==PulseResult.Failure.Kind.AUTH)return
+                failures=(failures+1).coerceAtMost(5)
+                delay(maxOf((1_000L shl failures).coerceAtMost(30_000L),(result.retryAfter?:0).toLong()*1000));continue
+            }
+            val snapshot=(result as PulseResult.Success).value
+            val reconnected=!connectedFlow.value
+            connectedFlow.value=true;onlineIds.value=snapshot.onlineIds.toSet();failures=0
+            val now=android.os.SystemClock.elapsedRealtime()
+            if(now>=nextHeartbeat){api.anuxevePresence(owner);nextHeartbeat=now+15_000}
+            if(!current())return
+            oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
+            snapshot.typers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,true))}
+            oldTypers=snapshot.typers
+            if(reconnected){readStateRevisions.reconnected();scheduleSettingsRetry()}
+            if(reconnected||snapshot.fingerprint!=fingerprint||now>=nextFull){
+                try{
+                    // Retirement proof precedes inbox/history merging. Never
+                    // infer deletion from a missing inbox item or failed GET.
+                    deletionCursor=reconcileDmReceiptPage(owner,epoch,deletionCursor)
+                    requireConversationOwner(owner,epoch)
+                    inboxRefreshVersion.incrementAndGet()
+                    val inbox=refreshConversations()
+                    var roomsOK=true
+                    for(room in observedLiveRooms.keys.toList().sorted().take(12)){
+                        requireConversationOwner(owner,epoch)
+                        if(!dmRetired(room)&&refreshMessages(room,limit=200).isFailure)roomsOK=false
+                    }
+                    requireConversationOwner(owner,epoch)
+                    fetchSettings()
+                    eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                    if(inbox.isSuccess&&roomsOK){fingerprint=snapshot.fingerprint;nextFull=now+30_000}
+                    if(reconnected)flushOutbox()
+                }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){Log.w(TAG,"Go reconciliation deferred",e)}
+            }
+            delay(2_000)
+        }
+    }
 
     @Synchronized
     override fun stop() {
@@ -509,6 +599,7 @@ class PulseRepositoryImpl constructor(
         conversationSnapshots.clear()
         readStateRevisions.clear()
         socket.disconnect()
+        goLiveMode=false;observedLiveRooms.clear()
         scope.coroutineContext.cancelChildren()
         pumpStarted = false
         selfHealJob = null
@@ -533,8 +624,8 @@ class PulseRepositoryImpl constructor(
                 if (viewerId != userId || attachmentSession != startupEpoch ||
                     sessionTokenStore.invalidated.value) return@launch
                 startPump()
-                socket.connect(userId)
             }
+            launch { runNativeTransport(userId,startupEpoch) }
             launch {
                 if (reminderOwner != null) runCatching {
                     val references = database.attachmentDraftDao().references().toSet()
@@ -913,6 +1004,7 @@ class PulseRepositoryImpl constructor(
         // Subscribe before the transport can deliver its first join or message.
         scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             socket.signals.collect { signal ->
+                if(goLiveMode)return@collect
                 try {
                     when (signal) {
                         is PulseSocketClient.Signal.Connection -> {
@@ -1308,10 +1400,10 @@ class PulseRepositoryImpl constructor(
         }.withConversationExpiry()
 
     override fun observeMessages(conversationId: String): Flow<List<Message>> =
-        messageDao.observeFor(conversationId).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry()
+        trackLiveRoom(conversationId,messageDao.observeFor(conversationId).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry())
 
     override fun observeRiverMessages(conversationId: String, selectedIds: List<String>): Flow<List<Message>> =
-        messageDao.observeRiver(conversationId, selectedIds).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry()
+        trackLiveRoom(conversationId,messageDao.observeRiver(conversationId, selectedIds).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry())
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     override fun observeThreadReplyCounts(conversationId: String): Flow<Map<String, Int>> =
@@ -4575,7 +4667,12 @@ class PulseRepositoryImpl constructor(
         // for this same payload; the cached conversation row supplies the ids.
         val owner = viewerId ?: return
         val epoch = attachmentSession
-        if (!socket.isJoined || conversationId.isBlank()) return
+        if(conversationId.isBlank())return
+        if(goLiveMode){
+            if(connectedFlow.value&&viewerId==owner&&attachmentSession==epoch)api.anuxeveTyping(owner,conversationId,typing)
+            return
+        }
+        if (!socket.isJoined) return
         val recipients = conversationDao.byId(conversationId)?.toDomain()?.memberIds
             .orEmpty()
             .filter { it.isNotBlank() && it != owner }

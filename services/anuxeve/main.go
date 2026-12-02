@@ -67,6 +67,7 @@ func (s *server) routes() http.Handler{
  m:=http.NewServeMux()
  route(m,"GET /api/health",s.health)
  route(m,"GET /api/v2/events",s.events)
+ route(m,"GET /api/v2/native-live",s.nativeLive)
  route(m,"GET /api/v2/calls/config",s.callConfig)
  route(m,"GET /api/v2/calls",s.callList)
  route(m,"POST /api/v2/rooms/{room}/calls",s.startCall)

@@ -1080,6 +1080,8 @@ public final class PulseSession: ObservableObject {
     }
 
     private var socket: PulseSocketClient?
+    private var goLiveMode=false
+    private var nativeLiveTask:Task<Void,Never>?
     private var cancellables: Set<AnyCancellable> = []
     private var sessionCancellables: Set<AnyCancellable> = []
 
@@ -1364,6 +1366,7 @@ public final class PulseSession: ObservableObject {
         // Keep the rejected credential on the bound client (fail closed).
         // Clearing it and retrying header-less bypasses legacy server auth.
         socket?.disconnect()
+        nativeLiveTask?.cancel();nativeLiveTask=nil
         outbox?.stop()
         connected = false
         toasts.show(message ?? "Session expired. Pending messages are kept until you sign in again.")
@@ -1390,6 +1393,7 @@ public final class PulseSession: ObservableObject {
         voiceRooms?.leaveSpace()
         PulsePushNotifications.deactivate()
         generation = UUID()
+        nativeLiveTask?.cancel();nativeLiveTask=nil;goLiveMode=false
         sessionCancellables.removeAll()
         savedRefresh.cancel(); savedSyncTimer?.cancel(); savedSyncTimer = nil
         composerSyncTicket = UUID(); composerSyncTask?.cancel(); composerSyncTask = nil
@@ -1602,16 +1606,83 @@ public final class PulseSession: ObservableObject {
         // 5. Realtime only when a relay base is configured (nil → offline-first,
         //    no reconnect spam against a dead address). The join payload
         //    carries the session token when one exists (verified server-side).
-        guard let socketBase = PulseEndpoints.socketURL else { return }
-        let client = PulseSocketClient(socketURL: socketBase)
-        client.signals = { [weak self] signal in
-            Task { @MainActor in
-                guard let self, self.generation == epoch else { return }
+        nativeLiveTask=Task{[weak self] in await self?.runNativeTransport(owner:viewer.id,epoch:epoch)}
+    }
+
+    private func startLegacyRelay(owner:String,epoch:UUID){
+        guard socket==nil,!goLiveMode,generation==epoch,let socketBase=PulseEndpoints.socketURL else{return}
+        let client=PulseSocketClient(socketURL:socketBase)
+        client.signals={[weak self] signal in
+            Task{@MainActor in
+                guard let self,self.generation==epoch,!self.goLiveMode else{return}
                 self.handle(signal)
             }
         }
-        socket = client
-        client.connect(userId: viewer.id, token: PulseKeychain.shared.loadSessionToken())
+        socket=client;client.connect(userId:owner,token:api.authToken)
+    }
+
+    private func runNativeTransport(owner:String,epoch:UUID)async{
+        let client=api
+        func current()->Bool{!Task.isCancelled && generation==epoch && viewer?.id==owner}
+        while current(){
+            let go=await client.anuxeveGoBackend()
+            guard current() else{return}
+            if go==true{
+                goLiveMode=true;socket?.disconnect();socket=nil;connected=false;onlineUserIds=[];typers=[:];break
+            }
+            startLegacyRelay(owner:owner,epoch:epoch)
+            if go==false{return}
+            do{try await Task.sleep(nanoseconds:20_000_000_000)}catch{return}
+        }
+        var fingerprint:String?,deletionCursor=""
+        var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
+        var failures=0
+        while current() && goLiveMode{
+            if !isForeground{
+                connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
+                do{try await Task.sleep(nanoseconds:2_000_000_000)}catch{return};continue
+            }
+            do{
+                let live=try await client.anuxeveLive()
+                guard current(),isForeground else{continue}
+                let reconnected = !connected
+                connected=true;failures=0;onlineUserIds=Set(live.onlineIds)
+                typers=[:]
+                for t in live.typers{registerTyping(conversationId:t.roomId,userId:t.userId,userName:t.name,isTyping:true)}
+                let now=ProcessInfo.processInfo.systemUptime
+                if now>=nextHeartbeat{try await client.anuxevePresence();nextHeartbeat=now+15}
+                guard current(),isForeground else{continue}
+                if reconnected{
+                    readGate.restartDwell(now:now);readFailureCount=0;scheduleVisibleRead(after:PulseReadReceiptGate.dwell)
+                    flushPendingSettings();flushPendingProfilePatches();requestSavedSync();flushOutbox()
+                }
+                if reconnected || live.fingerprint != fingerprint || now>=nextFull{
+                    if let page=try await client.anuxeveDmReceipts(after:deletionCursor){
+                        guard current(),isForeground else{continue}
+                        for receipt in page.receipts{try acceptDmRetirement(receipt,epoch:epoch)}
+                        deletionCursor=page.nextCursor ?? ""
+                    }
+                    guard current(),isForeground else{continue}
+                    // Existing mounted surfaces consume the refresh tick. The
+                    // headless merge also repairs durable cached edits/deletions.
+                    if let room=activeRoomId{await revalidateRoomHeadless(room)}
+                    guard current(),isForeground else{continue}
+                    await prefs?.syncFromServer(api:client,isCurrent:{[weak self] in self?.generation==epoch})
+                    guard current(),isForeground else{continue}
+                    realtimeRefreshTick+=1;noteInboxChanged();refreshOwnProfile()
+                    signals.send(.privateFeedsChanged(owner))
+                    fingerprint=live.fingerprint;nextFull=now+30
+                }
+                try await Task.sleep(nanoseconds:2_000_000_000)
+            }catch{
+                guard current() else{return}
+                connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
+                if let failure=error as? PulseAPIClient.Failure,failure.kind == .auth{noteAuthFailure(failure.message);return}
+                failures=min(failures+1,5)
+                let delay=max(min(30,1<<failures),(error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
+                do{try await Task.sleep(nanoseconds:UInt64(delay)*1_000_000_000)}catch{return}
+            }
+        }
     }
 
     // calls (W3-b - Wave 3 native calls)
@@ -1932,6 +2003,14 @@ public final class PulseSession: ObservableObject {
     // outbound
     public func emitTyping(conversationId: String, recipients: [String], isTyping: Bool) {
         guard connected, let viewer, !conversationId.isEmpty else { return }
+        if goLiveMode{
+            let epoch=generation,client=api
+            Task{[weak self] in
+                guard let self,self.generation==epoch,self.isForeground else{return}
+                try? await client.anuxeveTyping(room:conversationId,active:isTyping)
+            }
+            return
+        }
         // The relay requires explicit recipients. Room composers pass an
         // empty list; resolve it from the account-owned conversation cache.
         let targets: [String]

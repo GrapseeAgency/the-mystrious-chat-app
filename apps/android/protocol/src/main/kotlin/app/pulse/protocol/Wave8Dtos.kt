@@ -439,3 +439,15 @@ data class AnuxeveSupportWrite(val action:String,val ticketId:String="",val clie
 
 @Serializable
 data class AnuxeveExpressionOptions(val moods:List<String>,val auras:List<String>,val bios:List<String>)
+
+@kotlinx.serialization.Serializable
+data class AnuxeveLiveTyper(val roomId:String,val userId:String,val name:String)
+@kotlinx.serialization.Serializable
+data class AnuxeveLiveSnapshot(val ownerId:String,val version:Int,val fingerprint:String,val onlineIds:List<String>,val typers:List<AnuxeveLiveTyper>){
+ fun confirmed(owner:String):AnuxeveLiveSnapshot{
+  require(ownerId==owner&&version==1&&fingerprint.matches(Regex("[a-f0-9]{64}")))
+  require(onlineIds.size<=500&&onlineIds.distinct().size==onlineIds.size&&onlineIds.all{it.isNotBlank()&&it!=owner})
+  require(typers.size<=200&&typers.distinctBy{it.roomId to it.userId}.size==typers.size&&typers.all{it.roomId.isNotBlank()&&it.userId.isNotBlank()&&it.userId!=owner})
+  return this
+ }
+}
