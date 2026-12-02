@@ -93,6 +93,9 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/v2/stories",s.publishStory)
  route(m,"DELETE /api/v2/stories/{story}",s.deleteStory)
  route(m,"GET /api/v2/tree",s.tree)
+ route(m,"GET /api/v2/membership",s.membership)
+ route(m,"GET /api/v2/expression",s.expression)
+ route(m,"PATCH /api/v2/expression",s.saveExpression)
  route(m,"GET /api/v2/stories/{story}/links",s.storyLinks)
  route(m,"POST /api/v2/stories/{story}/links",s.changeStoryLink)
  return m

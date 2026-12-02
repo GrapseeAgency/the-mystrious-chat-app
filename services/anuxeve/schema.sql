@@ -125,4 +125,28 @@ CREATE TABLE IF NOT EXISTS story_links(
  high_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
  PRIMARY KEY(low_id,high_id),CHECK(low_id COLLATE "C" < high_id COLLATE "C")
 );
+CREATE TABLE IF NOT EXISTS membership_grants(
+ id text PRIMARY KEY,account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ kind text NOT NULL CHECK(kind IN ('pro','elite','legacy','identity','community')),
+ source text NOT NULL,evidence_ref text NOT NULL,
+ issued_at timestamptz NOT NULL DEFAULT now(),expires_at timestamptz,revoked_at timestamptz,
+ UNIQUE(source,evidence_ref,kind),
+ CHECK(expires_at IS NULL OR expires_at>issued_at),
+ CHECK((kind IN ('pro','elite') AND source='billing' AND expires_at IS NOT NULL)
+ OR (kind='legacy' AND source='invitation' AND expires_at IS NULL)
+ OR (kind='identity' AND source='identity-review')
+ OR (kind='community' AND source='community-review'))
+);
+CREATE INDEX IF NOT EXISTS membership_grants_owner_idx ON membership_grants(account_id,kind);
+CREATE TABLE IF NOT EXISTS profile_expression(
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ theme text NOT NULL DEFAULT 'classic' CHECK(theme IN ('classic','forest','ocean','city')),
+ aura text NOT NULL DEFAULT 'amber' CHECK(aura IN ('amber','jade','moon','pulse','diamond')),
+ mood text NOT NULL DEFAULT 'calm' CHECK(mood IN ('calm','vibrant','dark','dreamcore')),
+ bio_style text NOT NULL DEFAULT 'plain' CHECK(bio_style IN ('plain','serif','mono','gradient')),
+ layout text NOT NULL DEFAULT 'classic' CHECK(layout IN ('classic','dynamic','immersive')),
+ music text NOT NULL DEFAULT 'none' CHECK(music IN ('none','dawn','tide','starlight')),
+ visibility text NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','connections')),
+ revision bigint NOT NULL DEFAULT 0
+);
 COMMIT;
