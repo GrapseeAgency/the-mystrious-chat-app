@@ -1,0 +1,102 @@
+package main
+import(
+ "context"
+ "crypto/sha256"
+ "database/sql"
+ "encoding/hex"
+ "errors"
+ "io"
+ "mime"
+ "net/http"
+ "path"
+ "strings"
+ "time"
+ "unicode"
+ "unicode/utf8"
+)
+
+const perFileLimit=10*1024*1024
+const basicDailyBytes int64=100000000
+type quota struct{
+ OwnerID string `json:"ownerId"`
+ Tier string `json:"tier"`
+ UsedBytes int64 `json:"usedBytes"`
+ LimitBytes *int64 `json:"limitBytes"`
+ RemainingBytes *int64 `json:"remainingBytes"`
+ ResetsAt time.Time `json:"resetsAt"`
+}
+func quotaAt(ctx context.Context,tx *sql.Tx,owner string,now time.Time)(quota,error){
+ q:=quota{OwnerID:owner}
+ m,err:=membershipAt(ctx,tx,owner);if err!=nil{return q,err};q.Tier=m.Tier
+ day:=now.UTC().Format("2006-01-02")
+ start,_:=time.Parse("2006-01-02",day);q.ResetsAt=start.AddDate(0,0,1)
+ err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT bytes FROM upload_accounting WHERE account_id=$1 AND day_utc=$2::date),0)",owner,day).Scan(&q.UsedBytes)
+ if err!=nil{return q,err}
+ if !m.Premium{limit:=basicDailyBytes;remaining:=max(int64(0),limit-q.UsedBytes);q.LimitBytes=&limit;q.RemainingBytes=&remaining}
+ return q,nil
+}
+func (s *server) uploadQuota(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ q,err:=quotaAt(ctx,tx,owner,time.Now());if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,q);return nil
+}
+func cleanFilename(raw string)string{
+ name:=strings.TrimSpace(path.Base(strings.ReplaceAll(raw,"\\","/")))
+ if name=="."||name=="/"||name==""||!utf8.ValidString(name)||utf8.RuneCountInString(name)>160{return ""}
+ for _,r:=range name{if unicode.IsControl(r)||r=='\u202e'||r=='\u202d'||r=='\u2066'||r=='\u2067'||r=='\u2068'||r=='\u2069'{return ""}}
+ return name
+}
+func mediaKind(data []byte)string{
+ detected:=http.DetectContentType(data)
+ // Only recognized raster image types may be previewed. Everything else
+ // is downloaded as an attachment; no executable SVG/HTML is served inline.
+ switch detected{case "image/png","image/jpeg","image/gif","image/webp","application/pdf":return detected}
+ return "application/octet-stream"
+}
+func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ if err=s.throttle(ctx,"attachment",owner,20,time.Minute);err!=nil{return err}
+ r.Body=http.MaxBytesReader(w,r.Body,perFileLimit+65536)
+ reader,err:=r.MultipartReader();if err!=nil{return fail(400,"Multipart file required.")}
+ clientID:=r.Header.Get("X-Client-Id");if !clientIDRE.MatchString(clientID){return fail(400,"Upload identity required.")}
+ part,err:=reader.NextPart();if err!=nil{return fail(400,"File required.")}
+ name:=cleanFilename(part.FileName())
+ if part.FormName()!="file"||name==""{part.Close();return fail(400,"Choose a valid filename.")}
+ data,err:=io.ReadAll(io.LimitReader(part,perFileLimit+1));part.Close()
+ if err!=nil||len(data)==0||len(data)>perFileLimit{return fail(413,"File must be between 1 byte and 10 MiB.")}
+ extra,err:=reader.NextPart();if extra!=nil{extra.Close()};if err!=io.EOF{return fail(400,"Exactly one file is required.")}
+ hash:=sha256.Sum256(data);digest:=hex.EncodeToString(hash[:]);kind:=mediaKind(data)
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,clientID))
+ if err==nil{
+  if old.FileName==nil||*old.FileName!=name{return fail(409,"Upload identity already used.")}
+  var stored string;if err=tx.QueryRowContext(ctx,"SELECT digest FROM message_media WHERE message_id=$1",old.ID).Scan(&stored);err!=nil{return err};if stored!=digest{return fail(409,"Upload identity already used for different bytes.")}
+  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil
+ }
+ if !errors.Is(err,sql.ErrNoRows){return err}
+ now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err}
+ if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted. Resets at midnight UTC.")}
+ id,err:=randomHex(16);if err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,file_name,media_type,media_size) VALUES($1,$2,$3,$4,$5,'none',$5,$6,$7) RETURNING "+messageColumns,id,room,owner,clientID,name,kind,len(data)));if err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,data,digest);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3) ON CONFLICT(account_id,day_utc) DO UPDATE SET bytes=upload_accounting.bytes+excluded.bytes",owner,now.Format("2006-01-02"),len(data));err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,201,map[string]any{"roomId":room,"message":m});return nil
+}
+func (s *server) readAttachment(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ var name,kind string;var data []byte
+ err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2",room,r.PathValue("message")).Scan(&name,&kind,&data)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Attachment unavailable.")};if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Vary","Authorization")
+ w.Header().Set("X-Content-Type-Options","nosniff")
+ w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
+ w.Header().Set("Content-Type",kind)
+ w.Header().Set("Content-Disposition",mime.FormatMediaType("attachment",map[string]string{"filename":name}))
+ w.WriteHeader(200);_,_=w.Write(data);return nil
+}

@@ -172,4 +172,17 @@ CREATE TABLE IF NOT EXISTS community_messages(
  UNIQUE(community_id,sender_id,client_id)
 );
 CREATE INDEX IF NOT EXISTS community_messages_page_idx ON community_messages(community_id,created_at DESC,id DESC);
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS file_name text;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS media_type text;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS media_size bigint;
+CREATE TABLE IF NOT EXISTS message_media(
+ message_id text PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE,
+ payload bytea NOT NULL CHECK(octet_length(payload) BETWEEN 1 AND 10485760),
+ digest text NOT NULL
+);
+CREATE TABLE IF NOT EXISTS upload_accounting(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ day_utc date NOT NULL,bytes bigint NOT NULL CHECK(bytes>=0),
+ PRIMARY KEY(account_id,day_utc)
+);
 COMMIT;
