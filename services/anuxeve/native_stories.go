@@ -83,37 +83,38 @@ func (s *server) nativeStoryUpload(w http.ResponseWriter,r *http.Request)error{
  var b struct{DataURL string `json:"dataUrl"`;ClientKey string `json:"clientKey,omitempty"`}
  d:=json.NewDecoder(r.Body);d.DisallowUnknownFields()
  if err=d.Decode(&b);err!=nil||d.Decode(new(any))!=io.EOF{return fail(400,"Invalid upload request.")}
- parts:=strings.SplitN(b.DataURL,",",2);if len(parts)!=2||!oneOf(parts[0],"data:image/jpeg;base64","data:image/png;base64","data:image/webp;base64"){return fail(415,"Migration preview supports JPEG, PNG and WebP photo uploads.")}
+ parts:=strings.SplitN(b.DataURL,",",2);if len(parts)!=2||!strings.HasPrefix(parts[0],"data:")||!strings.HasSuffix(parts[0],";base64"){return fail(415,"Supported base64 attachment required.")}
  data,err:=base64.StdEncoding.DecodeString(parts[1]);if err!=nil||len(data)==0||len(data)>perFileLimit{return fail(413,"Photo must be at most 10 MiB.")}
- kind:=storyMediaKind(data);if !oneOf(kind,"image/jpeg","image/png","image/webp")||parts[0]!="data:"+kind+";base64"{return fail(415,"Invalid photo format.")}
+ kind:=strings.TrimSuffix(strings.TrimPrefix(parts[0],"data:"),";base64");if !validNativeMedia(kind,data){return fail(415,"Unsupported or invalid attachment format.")}
  if b.ClientKey==""{b.ClientKey,err=randomHex(16);if err!=nil{return err}}
  if !clientIDRE.MatchString(b.ClientKey){return fail(400,"Invalid upload identity.")}
- hash:=sha256.Sum256(data);digest:=hex.EncodeToString(hash[:]);ext:=map[string]string{"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[kind]
+ hash:=sha256.Sum256(data);digest:=hex.EncodeToString(hash[:]);ext:=nativeMediaExt(kind)
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var prior,oldDigest,oldKind string;var usable bool
- err=tx.QueryRowContext(ctx,"SELECT id,digest,media_type,((expires_at>now() AND (payload IS NOT NULL OR story_id IS NOT NULL)) OR EXISTS(SELECT 1 FROM profile_media p WHERE p.id=native_story_uploads.id AND p.owner_id=$1)) FROM native_story_uploads WHERE owner_id=$1 AND client_key=$2",owner,b.ClientKey).Scan(&prior,&oldDigest,&oldKind,&usable)
- if err==nil{if oldDigest!=digest||oldKind!=kind{return fail(409,"Upload identity already used.")};if !usable{return fail(410,"Photo expired.")};if err=tx.Commit();err!=nil{return err};p:="/api/uploads/"+prior+"."+ext;respond(w,200,map[string]any{"filePath":p,"imagePath":p});return nil}
+ err=tx.QueryRowContext(ctx,"SELECT id,digest,media_type,((expires_at>now() AND (payload IS NOT NULL OR story_id IS NOT NULL)) OR EXISTS(SELECT 1 FROM profile_media p WHERE p.id=native_story_uploads.id AND p.owner_id=$1) OR EXISTS(SELECT 1 FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.id=native_story_uploads.message_id AND r.retired_at IS NULL AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()))) FROM native_story_uploads WHERE owner_id=$1 AND client_key=$2",owner,b.ClientKey).Scan(&prior,&oldDigest,&oldKind,&usable)
+ if err==nil{if oldDigest!=digest||oldKind!=kind{return fail(409,"Upload identity already used.")};if !usable{return fail(410,"Photo expired.")};if err=tx.Commit();err!=nil{return err};p:=prior+"."+ext;respond(w,200,map[string]any{"filePath":p,"imagePath":p});return nil}
  if !errors.Is(err,sql.ErrNoRows){return err}
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err};if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted.")}
  id,err:=randomHex(16);if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO native_story_uploads(id,owner_id,client_key,digest,media_type,payload,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7)",id,owner,b.ClientKey,digest,kind,data,len(data));err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3) ON CONFLICT(account_id,day_utc) DO UPDATE SET bytes=upload_accounting.bytes+excluded.bytes",owner,now.Format("2006-01-02"),len(data));err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};p:="/api/uploads/"+id+"."+ext;respond(w,201,map[string]any{"filePath":p,"imagePath":p});return nil
+ if err=tx.Commit();err!=nil{return err};p:=id+"."+ext;respond(w,201,map[string]any{"filePath":p,"imagePath":p});return nil
 }
 func nativeUploadID(path string)(string,bool){
- raw:=strings.TrimPrefix(path,"/api/uploads/");if raw==path||!nativePhotoRE.MatchString(raw){return "",false};return strings.SplitN(raw,".",2)[0],true
+ raw:=strings.TrimPrefix(path,"/api/uploads/");if !nativePhotoRE.MatchString(raw){return "",false};return strings.SplitN(raw,".",2)[0],true
 }
 func (s *server) nativeStoryUploadRead(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
- raw:=r.PathValue("file");if !nativePhotoRE.MatchString(raw){return fail(404,"Photo unavailable.")}
+ raw:=r.PathValue("file");if !nativeMediaRE.MatchString(raw){return fail(404,"Attachment unavailable.")}
  id:=strings.SplitN(raw,".",2)[0]
  var kind string;var data []byte
  err=s.db.QueryRowContext(ctx,"SELECT media_type,payload FROM native_story_uploads WHERE id=$2 AND owner_id=$1 AND story_id IS NULL AND expires_at>now() AND payload IS NOT NULL",owner,id).Scan(&kind,&data)
  if errors.Is(err,sql.ErrNoRows){err=s.db.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM native_story_uploads n JOIN stories s ON s.id=n.story_id JOIN story_media m ON m.story_id=s.id WHERE n.id=$2 AND "+storyAllowed,owner,id).Scan(&kind,&data)}
  if errors.Is(err,sql.ErrNoRows){kind,data,err=s.profileMediaRead(ctx,owner,id,raw)}
+ if errors.Is(err,sql.ErrNoRows){err=s.db.QueryRowContext(ctx,"SELECT m.media_type,a.payload FROM native_story_uploads n JOIN messages m ON m.id=n.message_id JOIN message_media a ON a.message_id=m.id JOIN rooms r ON r.id=m.room_id WHERE n.id=$2 AND $1 IN(r.low_id,r.high_id) AND r.retired_at IS NULL AND "+liveMessage+" AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))",owner,id).Scan(&kind,&data)}
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");if raw!=id+"."+nativeMediaExt(kind){return fail(404,"Attachment unavailable.")};w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox");if strings.HasPrefix(kind,"application/")||strings.HasPrefix(kind,"text/"){w.Header().Set("Content-Disposition","attachment")};w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
 }
 func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
@@ -141,7 +142,7 @@ func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
  var kind *string;var bytes []byte;var digest string;var size *int64
  if uploadID!=""{
   err=tx.QueryRowContext(ctx,"SELECT media_type,payload,digest,size_bytes FROM native_story_uploads WHERE id=$1 AND owner_id=$2 AND story_id IS NULL AND expires_at>now() AND payload IS NOT NULL FOR UPDATE",uploadID,owner).Scan(&kind,&bytes,&digest,&size)
-  if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
+  if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err};if kind==nil||!oneOf(*kind,"image/jpeg","image/png","image/webp"){return fail(415,"Choose a photo.")}
  }
  id,err:=randomHex(16);if err!=nil{return err};caption:=b.Caption;if caption==""{caption=" "}
  if _,err=tx.ExecContext(ctx,"INSERT INTO stories(id,author_id,client_id,caption,background,music,visibility,media_type,media_size) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)",id,owner,b.ClientID,caption,b.Background,b.Music,visibility,kind,size);err!=nil{return err}

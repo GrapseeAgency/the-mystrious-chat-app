@@ -915,7 +915,8 @@ class PulseApi(
     suspend fun downloadMedia(filePath: String): PulseResult<ByteArray> {
         if (gateway().isBlank()) return offlineFailure
         return try {
-            val res = http.get(url("/api/uploads/$filePath")) { authHeader() }
+            val path = if (filePath.startsWith("/api/uploads/") || filePath.startsWith("/api/v2/rooms/")) filePath else "/api/uploads/$filePath"
+            val res = http.get(url(path)) { authHeader() }
             if (res.status.isSuccess()) {
                 PulseResult.Success(res.readBytes())
             } else {

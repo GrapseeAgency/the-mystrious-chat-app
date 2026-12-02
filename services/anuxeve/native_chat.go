@@ -30,15 +30,21 @@ func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error
 }
 func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
  sender,err:=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}
- body:=m.Body;kind:="text";var payload,image,file any;var name,size any
+ body:=m.Body;kind:="text";var payload,image,file,audio,reply any;var name,size,duration any
  deleted:=m.DeletedAt
  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now())&&deleted==nil{deleted=m.ExpiresAt}
  if deleted!=nil{body="Deleted message";m.PinnedAt=nil;m.PinnedBy=nil}else{
   if m.Effect!="none"{payload=map[string]string{"effect":m.Effect}}
+  var nativeKind,upload,replyID *string;var ms *int64
+  if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1) FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload);err!=nil{return nil,err}
+  if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID);if err!=nil{return nil,err}}
+  if nativeKind!=nil{kind=*nativeKind};duration=ms
   if m.FileName!=nil&&m.MediaType!=nil{
    p:="/api/v2/rooms/"+room+"/attachments/"+m.ID
-   name=m.FileName;size=m.MediaSize;kind="file";file=p
-   if strings.HasPrefix(*m.MediaType,"image/"){kind="image";image=p}
+   if upload!=nil{p=*upload+"."+nativeMediaExt(*m.MediaType)}
+   if nativeKind==nil{kind="file";if strings.HasPrefix(*m.MediaType,"image/"){kind="image"}}
+   switch kind{case "image":image=p;case "audio":audio=p;default:file=p;name=m.FileName;size=m.MediaSize}
+   if body==" "{body=""}
   }
  }
  receipts:=[]string{}
@@ -47,7 +53,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
   if e!=nil{return nil,e};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};receipts=append(receipts,membershipID(room,id))};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  }
  updated:=m.CreatedAt;if m.EditedAt!=nil{updated=*m.EditedAt};if deleted!=nil{updated=*deleted}
- return map[string]any{"id":m.ID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
+ return map[string]any{"id":m.ID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
 }
 type unreadProjection struct{Count int64;First *string;Expirations []map[string]any;Manual bool}
 func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjection,error){
@@ -151,23 +157,4 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
  }
  out:=[]map[string]any{};for _,m:=range items{v,e:=nativeMessage(ctx,tx,room,owner,m);if e!=nil{return e};out=append(out,v)}
  result["messages"]=out;result["total"]=total;if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
-}
-func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
- owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
- var b struct{SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Content string `json:"content"`;Kind string `json:"kind,omitempty"`;Payload map[string]any `json:"payload,omitempty"`;ReplyToID *string `json:"replyToId,omitempty"`;ParentID *string `json:"parentId,omitempty"`;TopicID *string `json:"topicId,omitempty"`;ImagePath *string `json:"imagePath,omitempty"`;AudioPath *string `json:"audioPath,omitempty"`;FilePath *string `json:"filePath,omitempty"`;FileName *string `json:"fileName,omitempty"`;FileSize *int64 `json:"fileSize,omitempty"`;ViewOnce bool `json:"viewOnce,omitempty"`;Anon bool `json:"anon,omitempty"`}
- if err=decode(w,r,&b);err!=nil{return err};if b.SenderID!=owner{return fail(403,"Account mismatch.")}
- if b.Kind!=""&&b.Kind!="text"||b.ReplyToID!=nil||b.ParentID!=nil||b.TopicID!=nil||b.ImagePath!=nil||b.AudioPath!=nil||b.FilePath!=nil||b.FileName!=nil||b.FileSize!=nil||b.ViewOnce||b.Anon{return fail(409,"This native message type is not yet available on the migration target.")}
- effect:="none";if len(b.Payload)>0{v,ok:=b.Payload["effect"].(string);if len(b.Payload)!=1||!ok||!oneOf(v,"explosive","magic"){return fail(400,"Unsupported message effect.")};effect=v}
- body:=strings.TrimSpace(b.Content);if utf8.RuneCountInString(body)<1||utf8.RuneCountInString(body)>8000||!clientIDRE.MatchString(b.ClientID){return fail(400,"Invalid message.")}
- tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback();if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
- old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,b.ClientID));status:=200
- if err==nil{
-  if old.DeletedAt!=nil||old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now()){return fail(410,"Message no longer available.")}
-  var digest *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT request_digest,expiry_seconds FROM messages WHERE id=$1",old.ID).Scan(&digest,&expiry);err!=nil{return err}
-  if old.FileName!=nil||(digest!=nil&&*digest!=messageDigest(body,effect,expiry))||(digest==nil&&(old.Body!=body||old.Effect!=effect)){return fail(409,"Send identity already used.")}
- }else if errors.Is(err,sql.ErrNoRows){
-  p,e:=readChatPrefs(ctx,tx,owner);if e!=nil{return e};id,e:=randomHex(16);if e!=nil{return e}
-  old,err=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,request_digest) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8) RETURNING "+messageColumns,id,room,owner,b.ClientID,body,effect,p.ExpirySeconds,messageDigest(body,effect,p.ExpirySeconds)));if err!=nil{return err};status=201
- }else{return err}
- v,err:=nativeMessage(ctx,tx,room,owner,old);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,status,map[string]any{"message":v});return nil
 }

@@ -89,7 +89,7 @@ func (s *server) nativeProfilePatch(w http.ResponseWriter,r *http.Request)error{
   case "username":v=strings.ToLower(strings.TrimPrefix(v,"@"));if !usernameRE.MatchString(v){return fail(400,"Invalid username.")};value=v;column="username"
   case "about":if !ok||utf8.RuneCountInString(v)>280{return fail(400,"Invalid bio.")};column="about"
   case "color":v=profileColor(v);if v==""{return fail(400,"Invalid avatar color.")};value=v;column="color"
-  case "avatar","coverImage":column="avatar_path";if k=="coverImage"{column="cover_path"};if v==""{value=nil}else{if err=claimProfilePhoto(ctx,tx,owner,v);err!=nil{return err}}
+  case "avatar","coverImage":column="avatar_path";if k=="coverImage"{column="cover_path"};if v==""{value=nil}else{if !strings.HasPrefix(v,"/api/uploads/"){v="/api/uploads/"+v};if err=claimProfilePhoto(ctx,tx,owner,v);err!=nil{return err};value=v}
   case "statusEmoji":column="status_icon";if v==""{value=nil}else if !oneOf(v,"flame","sparkles","target","coffee","headphones","moon","bulb","rocket","sleep","food","vacation"){return fail(400,"Invalid status icon.")}
   case "statusText":column="status_text";if utf8.RuneCountInString(v)>48{return fail(400,"Status is limited to 48 characters.")};if v==""{value=nil}
   default:return fail(400,"Unsupported profile field.")
