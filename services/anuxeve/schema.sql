@@ -149,4 +149,27 @@ CREATE TABLE IF NOT EXISTS profile_expression(
  visibility text NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','connections')),
  revision bigint NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS communities(
+ id text PRIMARY KEY,creator_id text NOT NULL REFERENCES accounts(id),
+ client_id text NOT NULL,name text NOT NULL CHECK(char_length(name) BETWEEN 1 AND 60),
+ premium boolean NOT NULL DEFAULT false,created_at timestamptz NOT NULL DEFAULT now(),closed_at timestamptz,
+ UNIQUE(creator_id,client_id)
+);
+CREATE TABLE IF NOT EXISTS community_members(
+ community_id text NOT NULL REFERENCES communities(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ role text NOT NULL CHECK(role IN ('owner','member')),
+ state text NOT NULL CHECK(state IN ('invited','joined','left')),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ joined_at timestamptz,PRIMARY KEY(community_id,account_id)
+);
+CREATE INDEX IF NOT EXISTS community_member_account_idx ON community_members(account_id,state);
+CREATE TABLE IF NOT EXISTS community_messages(
+ id text PRIMARY KEY,community_id text NOT NULL REFERENCES communities(id),
+ sender_id text NOT NULL REFERENCES accounts(id),client_id text NOT NULL,
+ body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 8000),
+ created_at timestamptz NOT NULL DEFAULT now(),
+ UNIQUE(community_id,sender_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS community_messages_page_idx ON community_messages(community_id,created_at DESC,id DESC);
 COMMIT;
