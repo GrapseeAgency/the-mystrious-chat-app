@@ -169,9 +169,11 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
                 live?.reportedConnecting = true
                 ensureProvider().reportOutgoingCall(with: info.uuid, startedConnectingAt: Date())
             }
-            if info.outgoing, !info.reportedConnected {
+            if !info.reportedConnected {
                 live?.reportedConnected = true
-                ensureProvider().reportOutgoingCall(with: info.uuid, connectedAt: Date())
+                if info.outgoing {
+                    ensureProvider().reportOutgoingCall(with: info.uuid, connectedAt: Date())
+                }
             }
             ownsIncomingPresentation = false
         case .ended:
@@ -215,14 +217,20 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         guard let info = live, info.isGroup else { return }
         switch state {
         case .joining, .active:
+            guard ownsEngineCall(info) else { return }
             // Answered (CallKit or banner) - the system call continues; the
             // in-app group UI is the presenter from here on.
             ownsIncomingPresentation = false
             if state == .active, !info.reportedConnected {
                 live?.reportedConnected = true
             }
-        case .ended, .idle:
-            endLiveCall(reason: (live?.reportedConnected ?? false) ? .remoteEnded : .unanswered)
+        case .idle:
+            // Attaching to an idle engine can deliver its initial state after
+            // a valid ring has already been reported.
+            guard !ownsEngineCall(info) else { return }
+            endLiveCall(reason: info.reportedConnected ? .remoteEnded : .unanswered)
+        case .ended:
+            endLiveCall(reason: info.reportedConnected ? .remoteEnded : .unanswered)
         }
     }
 
@@ -339,8 +347,11 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         guard let room = info.conversationId, let callId = info.callId, !callId.isEmpty else { return false }
         if info.isGroup { return groupEngine?.ownsSystemCall(room: room, callId: callId) == true }
         guard let engine else { return false }
-        return engine.activeCallId == callId && engine.activeCallConversationId == room &&
-            engine.state != .idle && engine.state != .ended
+        guard engine.activeCallId == callId, engine.activeCallConversationId == room else { return false }
+        switch engine.state {
+        case .incomingRinging, .outgoingRinging, .connecting, .connected: return true
+        case .idle, .ended: return false
+        }
     }
 
     func performAnswerAction(uuid: UUID) -> Bool {
@@ -350,13 +361,14 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         } else {
             guard engine?.state == .incomingRinging else { return false }
         }
-        ownsIncomingPresentation = false
         if info.isGroup {
             groupEngine?.joinCall()
         } else {
             engine?.acceptIncoming()
         }
-        return info.isGroup ? groupEngine?.isInCall == true : engine?.state == .connecting
+        let accepted = info.isGroup ? groupEngine?.isInCall == true : engine?.state == .connecting
+        if accepted { ownsIncomingPresentation = false }
+        return accepted
     }
 
     func performEndAction(uuid: UUID) -> Bool {
@@ -432,7 +444,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
 
 /// Nonisolated bridge (PulseRTCDelegateBox / reminder-delegate pattern):
 /// CallKit invokes these on ITS queue; the engine effects hop to the main
-/// actor, the CXActions fulfill synchronously so CallKit never stalls.
+/// actor, and CXActions acknowledge only a current engine action.
 private final class PulseCallKitProviderDelegate: NSObject, CXProviderDelegate {
     weak var coordinator: PulseCallKitCoordinator?
 
