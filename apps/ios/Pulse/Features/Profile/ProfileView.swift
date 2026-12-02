@@ -1304,9 +1304,9 @@ struct AnuxeveExpressionPanel:View{
                 }
                 AnuxeveExpressionArt(style:style,bio:loaded.bio)
                 if own && draft != nil{
-                    choice("Mood",values:["none","calm","joyful","reflective","focused","dreamy"],value:style.mood){v in var next=style;next.mood=v;draft=next}
-                    choice("Aura",values:["none","amber","jade","moon","rose"],value:style.aura){v in var next=style;next.aura=v;draft=next}
-                    choice("Bio typography",values:["plain","serif","mono"],value:style.bioStyle){v in var next=style;next.bioStyle=v;draft=next}
+                    choice("Mood",values:loaded.options?.moods ?? ["none","calm","joyful","reflective","focused","dreamy"],value:style.mood){v in var next=style;next.mood=v;draft=next}
+                    choice("Aura",values:loaded.options?.auras ?? ["none","amber","jade","moon","rose"],value:style.aura){v in var next=style;next.aura=v;draft=next}
+                    choice("Bio typography",values:loaded.options?.bios ?? ["plain","serif","mono"],value:style.bioStyle){v in var next=style;next.bioStyle=v;draft=next}
                     choice("Visibility",values:["private","connections"],value:style.visibility){v in var next=style;next.visibility=v;draft=next}
                     Text("Private by default. Connections can see your expression only if you choose Connections. Your existing bio has its own visibility rules.").font(.caption).foregroundStyle(.secondary)
                     Button(intent==nil ? "Save expression":"Saving…"){intent=draft}.buttonStyle(.borderedProminent).disabled(intent != nil)
@@ -1363,6 +1363,8 @@ private struct AnuxeveExpressionArt:View{
         case "jade":Color(red:0.45,green:0.71,blue:0.63)
         case "moon":Color(red:0.66,green:0.73,blue:0.93)
         case "rose":Color(red:0.85,green:0.64,blue:0.70)
+        case "pulse":Color(red:0.59,green:0.45,blue:0.91)
+        case "diamond":Color(red:0.52,green:0.86,blue:0.93)
         default:Color(red:0.53,green:0.56,blue:0.61)
         }
     }
@@ -1386,7 +1388,7 @@ private struct AnuxeveExpressionArt:View{
             }.frame(height:96).accessibilityHidden(true)
             if style.mood != "none"{Text(style.mood.capitalized).font(.subheadline.weight(.semibold)).foregroundStyle(tint)}
             if !bio.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty{
-                Text(bio).font(.system(.subheadline,design:style.bioStyle=="serif" ? .serif : style.bioStyle=="mono" ? .monospaced : .default)).multilineTextAlignment(.center)
+                Text(bio).font(.system(.subheadline,design:style.bioStyle=="serif" ? .serif : style.bioStyle=="mono" ? .monospaced : .default)).foregroundStyle(style.bioStyle=="gradient" ? AnyShapeStyle(LinearGradient(colors:[tint,.white,tint],startPoint:.leading,endPoint:.trailing)) : AnyShapeStyle(Color.primary)).multilineTextAlignment(.center)
             }
         }.frame(maxWidth:.infinity).padding(12)
         .background(RadialGradient(colors:[tint.opacity(0.15),.clear],center:.center,startRadius:0,endRadius:140),in:RoundedRectangle(cornerRadius:14))

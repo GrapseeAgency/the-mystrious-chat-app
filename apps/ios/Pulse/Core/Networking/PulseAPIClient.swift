@@ -3506,14 +3506,15 @@ public struct AnuxeveProfileExpression:Decodable,Sendable,Equatable{
     var mood:String,aura:String,bioStyle:String,visibility:String
     var revision:Int
     var valid:Bool{
-        ["none","calm","joyful","reflective","focused","dreamy"].contains(mood) &&
-        ["none","amber","jade","moon","rose"].contains(aura) &&
-        ["plain","serif","mono"].contains(bioStyle) &&
+        ["none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore"].contains(mood) &&
+        ["none","amber","jade","moon","rose","pulse","diamond"].contains(aura) &&
+        ["plain","serif","mono","gradient"].contains(bioStyle) &&
         ["private","connections"].contains(visibility) && revision>=0 && revision<Int.max
     }
 }
 public struct AnuxeveExpressionReceipt:Decodable,Sendable{
     let viewerId:String,subjectId:String,style:AnuxeveProfileExpression,bio:String
+    let options:AnuxeveExpressionOptions?
     func confirmed(viewer:String,subject:String)->Bool{
         viewerId==viewer && subjectId==subject && style.valid && (viewer==subject || style.visibility=="connections")
     }
@@ -3668,4 +3669,8 @@ public struct AnuxeveSupportReceipt:Decodable,Sendable{
 }
 public struct AnuxeveSupportWrite:Equatable,Sendable{
  public var action:String,ticketId:String="",clientId:String="",subject:String="",category:String="help",body:String=""
+}
+
+public struct AnuxeveExpressionOptions:Decodable,Sendable{
+ let moods:[String],auras:[String],bios:[String]
 }

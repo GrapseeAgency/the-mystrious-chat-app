@@ -20,7 +20,9 @@ func (s *server) tree(w http.ResponseWriter,r *http.Request)error{
  (SELECT count(*) FROM stories s WHERE s.author_id=a.id AND s.expires_at>now()),
  (SELECT count(*) FROM connections c WHERE c.state='accepted' AND (c.low_id=a.id OR c.high_id=a.id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocker=c.high_id AND b.blocked=c.low_id)))
  FROM accounts a WHERE a.id=$1`,owner).Scan(&style,&messages,&stories,&friends)
- if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ if err!=nil{return err}
+ m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};if m.Premium{var override *string;err=tx.QueryRowContext(ctx,"SELECT (SELECT tree_override FROM profile_expression WHERE account_id=$1)",owner).Scan(&override);if err!=nil{return err};if override!=nil{style=*override}}
+ if err=tx.Commit();err!=nil{return err}
  stage:=min(5,int(math.Log2(float64(1+min(100,messages)+min(10,stories)*3+min(20,friends)*2))))
  respond(w,200,map[string]any{"ownerId":owner,"treeStyle":style,"stage":stage,"blossoms":min(8,stories),"birds":min(6,friends),"recentMessages":messages,"stories":stories,"friends":friends});return nil
 }

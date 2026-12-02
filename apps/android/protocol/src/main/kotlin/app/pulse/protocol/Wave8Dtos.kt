@@ -273,11 +273,11 @@ data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:Str
 
 @Serializable
 data class AnuxeveProfileExpression(val mood:String,val aura:String,val bioStyle:String,val visibility:String,val revision:Long){
-    fun valid()=mood in setOf("none","calm","joyful","reflective","focused","dreamy") && aura in setOf("none","amber","jade","moon","rose") &&
-        bioStyle in setOf("plain","serif","mono") && visibility in setOf("private","connections") && revision>=0
+    fun valid()=mood in setOf("none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore") && aura in setOf("none","amber","jade","moon","rose","pulse","diamond") &&
+        bioStyle in setOf("plain","serif","mono","gradient") && visibility in setOf("private","connections") && revision>=0
 }
 @Serializable
-data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val style:AnuxeveProfileExpression,val bio:String){
+data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val style:AnuxeveProfileExpression,val bio:String,val options:AnuxeveExpressionOptions?=null){
     fun confirmed(viewer:String,subject:String):AnuxeveExpressionReceipt{
         require(viewerId==viewer && subjectId==subject && style.valid() && (viewer==subject || style.visibility=="connections"))
         return this
@@ -436,3 +436,6 @@ data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val sta
 }
 @kotlinx.serialization.Serializable
 data class AnuxeveSupportWrite(val action:String,val ticketId:String="",val clientId:String="",val subject:String="",val category:String="help",val body:String="",val staff:Boolean=false)
+
+@Serializable
+data class AnuxeveExpressionOptions(val moods:List<String>,val auras:List<String>,val bios:List<String>)

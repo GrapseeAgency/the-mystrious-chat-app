@@ -26,8 +26,8 @@
  {#if own}<p>Membership · {value.membership.tier}</p><div class="verification-status"><small>Identity: {value.membership.standard?'confirmed':'not verified'}</small><small>Community: {value.membership.community?'confirmed':'not verified'}</small><small>Premium: {premium?'active':'inactive'}</small></div>
  <form on:submit|preventDefault={save}>
   <label>Environment<select bind:value={draft.theme}>{#each ['classic','forest','ocean','city'] as v}<option value={v} disabled={v!=='classic'&&!premium}>{v}</option>{/each}</select></label>
-  <label>Mood<select bind:value={draft.mood}>{#each ['calm','vibrant','dark','dreamcore'] as v}<option value={v}>{v}</option>{/each}</select></label>
-  <label>Aura<select bind:value={draft.aura}>{#each ['amber','jade','moon','pulse','diamond'] as v}<option value={v} disabled={v==='pulse'&&!premium||v==='diamond'&&!elite}>{v}</option>{/each}</select></label>
+  <label>Mood<select bind:value={draft.mood}>{#each ['none','calm','joyful','reflective','focused','dreamy','vibrant','dark','dreamcore'] as v}<option value={v}>{v}</option>{/each}</select></label>
+  <label>Aura<select bind:value={draft.aura}>{#each ['none','amber','jade','moon','rose','pulse','diamond'] as v}<option value={v} disabled={v==='pulse'&&!premium||v==='diamond'&&!elite}>{v}</option>{/each}</select></label>
   <label>Bio style<select bind:value={draft.bioStyle}>{#each ['plain','serif','mono','gradient'] as v}<option value={v} disabled={v==='gradient'&&!premium}>{v}</option>{/each}</select></label>
   <label>Layout<select bind:value={draft.layout}>{#each ['classic','dynamic','immersive'] as v}<option value={v} disabled={v==='dynamic'&&!premium||v==='immersive'&&!elite}>{v}</option>{/each}</select></label>
   <label>Profile music<select bind:value={draft.music}>{#each ['none','dawn','tide','starlight'] as v}<option value={v}>{v}</option>{/each}</select></label>

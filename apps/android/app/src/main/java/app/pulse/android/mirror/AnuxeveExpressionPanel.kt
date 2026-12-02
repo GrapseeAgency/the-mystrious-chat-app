@@ -31,7 +31,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
 
 private fun auraColor(aura:String)=when(aura){
-    "amber"->Color(0xFFD6AD66);"jade"->Color(0xFF72B5A1);"moon"->Color(0xFFA8B9EC);"rose"->Color(0xFFD8A2B3);else->Color(0xFF87909B)
+    "amber"->Color(0xFFD6AD66);"jade"->Color(0xFF72B5A1);"moon"->Color(0xFFA8B9EC);"rose"->Color(0xFFD8A2B3);"pulse"->Color(0xFF9772E8);"diamond"->Color(0xFF85DCEC);else->Color(0xFF87909B)
 }
 private fun human(value:String)=value.replaceFirstChar{it.uppercase()}
 
@@ -74,9 +74,9 @@ internal fun AnuxeveExpressionPanel(repository:PulseRepository,viewer:String,sub
             }
             ExpressionArt(style,loaded.bio)
             if(own&&draft!=null){
-                ExpressionChoices("Mood",listOf("none","calm","joyful","reflective","focused","dreamy"),style.mood,!busy){draft=style.copy(mood=it)}
-                ExpressionChoices("Aura",listOf("none","amber","jade","moon","rose"),style.aura,!busy){draft=style.copy(aura=it)}
-                ExpressionChoices("Bio typography",listOf("plain","serif","mono"),style.bioStyle,!busy){draft=style.copy(bioStyle=it)}
+                ExpressionChoices("Mood",loaded.options?.moods?:listOf("none","calm","joyful","reflective","focused","dreamy"),style.mood,!busy){draft=style.copy(mood=it)}
+                ExpressionChoices("Aura",loaded.options?.auras?:listOf("none","amber","jade","moon","rose"),style.aura,!busy){draft=style.copy(aura=it)}
+                ExpressionChoices("Bio typography",loaded.options?.bios?:listOf("plain","serif","mono"),style.bioStyle,!busy){draft=style.copy(bioStyle=it)}
                 ExpressionChoices("Visibility",listOf("private","connections"),style.visibility,!busy){draft=style.copy(visibility=it)}
                 Text("Private by default. Connections can see your expression only if you choose Connections. Your existing bio has its own visibility rules.",color=MirrorArt.TextSoft,fontSize=12.sp)
                 Button(enabled=!busy,onClick={
@@ -125,6 +125,6 @@ private fun ExpressionArt(style:AnuxeveProfileExpression,bio:String){
             listOf(51f to 25f,148f to 69f,159f to 29f,43f to 64f).forEach{(x,y)->drawCircle(tint.copy(alpha=.65f),1.7f*scale,point(x,y))}
         }
         if(style.mood!="none")Text(human(style.mood),color=tint,fontWeight=FontWeight.SemiBold)
-        if(bio.isNotBlank())Text(bio,color=MirrorArt.Text,fontFamily=when(style.bioStyle){"serif"->FontFamily.Serif;"mono"->FontFamily.Monospace;else->FontFamily.Default},textAlign=TextAlign.Center,fontSize=14.sp)
+        if(bio.isNotBlank())Text(bio,color=if(style.bioStyle=="gradient")tint else MirrorArt.Text,fontFamily=when(style.bioStyle){"serif"->FontFamily.Serif;"mono"->FontFamily.Monospace;else->FontFamily.Default},textAlign=TextAlign.Center,fontSize=14.sp)
     }
 }

@@ -26,7 +26,7 @@ func (s *server) membership(w http.ResponseWriter,r *http.Request)error{
 type expression struct{
  Theme string `json:"theme"`;Aura string `json:"aura"`;Mood string `json:"mood"`;BioStyle string `json:"bioStyle"`;Layout string `json:"layout"`;Music string `json:"music"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`
 }
-func (e expression) valid()bool{return oneOf(e.Theme,"classic","forest","ocean","city")&&oneOf(e.Aura,"amber","jade","moon","pulse","diamond")&&oneOf(e.Mood,"calm","vibrant","dark","dreamcore")&&oneOf(e.BioStyle,"plain","serif","mono","gradient")&&oneOf(e.Layout,"classic","dynamic","immersive")&&oneOf(e.Music,"none","dawn","tide","starlight")&&oneOf(e.Visibility,"private","connections")&&e.Revision>=0}
+func (e expression) valid()bool{return oneOf(e.Theme,"classic","forest","ocean","city")&&oneOf(e.Aura,"none","amber","jade","moon","rose","pulse","diamond")&&oneOf(e.Mood,"none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore")&&oneOf(e.BioStyle,"plain","serif","mono","gradient")&&oneOf(e.Layout,"classic","dynamic","immersive")&&oneOf(e.Music,"none","dawn","tide","starlight")&&oneOf(e.Visibility,"private","connections")&&e.Revision>=0}
 func (e expression) allowed(m membershipView)bool{
  elite:=m.Tier=="elite"||m.Tier=="legacy"
  if !m.Premium&&(e.Theme!="classic"||e.Aura=="pulse"||e.Aura=="diamond"||e.BioStyle=="gradient"||e.Layout!="classic"){return false}
@@ -56,6 +56,8 @@ func (s *server) expression(w http.ResponseWriter,r *http.Request)error{
   b,e2:=blocked(ctx,tx,owner,subject);if e2!=nil{return e2}
   if b||c.State!="accepted"||e.Visibility!="connections"{return fail(404,"Profile expression unavailable.")}
  }
+ extra,err:=readWorldExtras(ctx,tx,subject,e.Visibility);if err!=nil{return err}
+ if subject!=owner{if extra.MusicVisibility!="connections"{e.Music="none"};if extra.SceneVisibility!="connections"{e.Theme="classic"}}
  if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"ownerId":owner,"subjectId":subject,"profile":u,"membership":m,"expression":effectiveExpression(e,m)});return nil
 }
@@ -68,5 +70,9 @@ func (s *server) saveExpression(w http.ResponseWriter,r *http.Request)error{
  old,err:=readExpression(ctx,tx,owner);if err!=nil{return err};if old.Revision!=e.Revision{return fail(409,"Profile changed. Refresh and retry.")}
  e.Revision++
  if _,err=tx.ExecContext(ctx,"INSERT INTO profile_expression(account_id,theme,aura,mood,bio_style,layout,music,visibility,revision) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT(account_id) DO UPDATE SET theme=excluded.theme,aura=excluded.aura,mood=excluded.mood,bio_style=excluded.bio_style,layout=excluded.layout,music=excluded.music,visibility=excluded.visibility,revision=excluded.revision",owner,e.Theme,e.Aura,e.Mood,e.BioStyle,e.Layout,e.Music,e.Visibility,e.Revision);err!=nil{return err}
+ // Svelte's original visibility selector explicitly governs the whole
+ // expression. Preserve native independent choices unless visibility changes.
+ if old.Visibility!=e.Visibility{if _,err=tx.ExecContext(ctx,"UPDATE profile_expression SET music_visibility=$2,scene_visibility=$2 WHERE account_id=$1",owner,e.Visibility);err!=nil{return err}}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"subjectId":owner,"membership":m,"expression":e});return nil
 }
