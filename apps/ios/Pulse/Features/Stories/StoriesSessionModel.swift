@@ -32,11 +32,21 @@ public final class StoriesSessionModel: ObservableObject {
     private var refreshGeneration = UUID()
     private unowned let session: PulseSession
     private let ownerEpoch: UUID
-    private var cacheKey: String { "stories:\(session.viewer?.id ?? "")" }
+    private let ownerId: String
+    private let ownerGateway: URL
+    private var storyReplayBusy = false
+    private var integrationReplayBusy = false
+    private var ownsSession: Bool {
+        session.sessionGeneration == ownerEpoch && session.viewer?.id == ownerId &&
+            session.api.baseURL == ownerGateway && session.api.userId == ownerId
+    }
+    private var cacheKey: String { "stories:\(ownerId)" }
 
     public init(session: PulseSession) {
         self.session = session
         self.ownerEpoch = session.sessionGeneration
+        self.ownerId = session.viewer?.id ?? ""
+        self.ownerGateway = session.api.baseURL
         // Cold-start rehydrate - instant tray from the last good snapshot.
         if let store = session.store,
            let cached = try? store.loadStoryCache(key: cacheKey),
@@ -63,121 +73,150 @@ public final class StoriesSessionModel: ObservableObject {
     /// start = hub start): market-create replays the SAME listing identity,
     /// app-connect/disconnect the SAME connection identity.
     public func flushStoryIntents() async {
-        guard session.viewer != nil, session.sessionGeneration == ownerEpoch else { return }
+        guard ownsSession, !Task.isCancelled, !storyReplayBusy else { return }
+        storyReplayBusy = true
+        defer { storyReplayBusy = false }
         let journal = PulseSection8Journal.shared
-        let owner = session.api.userId
+        let api = session.api
+        let owner = api.userId
         for intent in journal.pending(owner: owner)
         where intent.kind.hasPrefix("story-") || intent.kind.hasSuffix("-create") || intent.kind.hasPrefix("app-") {
+            guard ownsSession, !Task.isCancelled else { return }
             switch intent.kind {
             case "story-publish":
                 do {
-                    _ = try await session.api.postStory(
+                    _ = try await api.postStory(
                         caption: intent.payload["caption"] ?? "",
                         background: intent.payload["background"],
                         imagePath: intent.payload["imagePath"],
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .validation {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break } // transport-class: keep for the next flush
             case "story-view":
                 do {
-                    _ = try await session.api.markStoryViewed(id: intent.targetId)
+                    _ = try await api.markStoryViewed(id: intent.targetId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .notFound || failure.kind == .forbidden || failure.kind == .validation {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // story gone: retire honestly
                 } catch { break }
             case "story-delete":
                 do {
-                    try await session.api.deleteStory(id: intent.targetId)
+                    try await api.deleteStory(id: intent.targetId)
+                    guard ownsSession, !Task.isCancelled else { return }
+                    refreshGeneration = UUID(); flags.loading = false
                     removeLocal(intent.targetId)
                     if persistCache(WireStoriesPage(groups: groups)) {
+                        guard ownsSession, !Task.isCancelled else { return }
                         journal.confirm(owner: owner, clientId: intent.clientId)
                     }
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .notFound {
                     // Already gone server-side: the purge is the remaining duty.
+                    guard ownsSession, !Task.isCancelled else { return }
+                    refreshGeneration = UUID(); flags.loading = false
                     removeLocal(intent.targetId)
                     if persistCache(WireStoriesPage(groups: groups)) {
+                        guard ownsSession, !Task.isCancelled else { return }
                         journal.confirm(owner: owner, clientId: intent.clientId)
                     }
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .forbidden || failure.kind == .validation {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "event-create":
                 do {
-                    _ = try await session.api.createEventCore(conversationId: intent.targetId,
+                    _ = try await api.createEventCore(conversationId: intent.targetId,
                         title: intent.payload["title"] ?? "",
                         startsAtIso: intent.payload["startsAtIso"] ?? "",
                         description: intent.payload["description"],
                         location: intent.payload["location"],
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .validation {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break } // transport-class: keep for the next flush
             case "task-create":
                 do {
-                    _ = try await session.api.createHubTaskCore(title: intent.payload["title"] ?? "",
+                    _ = try await api.createHubTaskCore(title: intent.payload["title"] ?? "",
                         status: intent.payload["status"], clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .validation {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "kanban-create":
                 do {
-                    _ = try await session.api.createKanbanCardCore(conversationId: intent.targetId,
+                    _ = try await api.createKanbanCardCore(conversationId: intent.targetId,
                         title: intent.payload["title"].flatMap { $0.isEmpty ? nil : $0 },
                         column: intent.payload["column"].flatMap { $0.isEmpty ? nil : $0 },
                         assigneeId: intent.payload["assigneeId"].flatMap { $0.isEmpty ? nil : $0 },
                         messageId: intent.payload["messageId"].flatMap { $0.isEmpty ? nil : $0 },
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .validation || failure.kind == .notFound {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "reminder-create":
                 do {
-                    _ = try await session.api.createReminderCore(conversationId: intent.targetId,
+                    _ = try await api.createReminderCore(conversationId: intent.targetId,
                         messageId: intent.payload["messageId"].flatMap { $0.isEmpty ? nil : $0 },
                         note: intent.payload["note"].flatMap { $0.isEmpty ? nil : $0 },
                         remindAtIso: intent.payload["remindAtIso"] ?? "",
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .validation || failure.kind == .notFound {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "redpacket-create":
                 do {
-                    _ = try await session.api.createRedPacketCore(conversationId: intent.targetId,
+                    _ = try await api.createRedPacketCore(conversationId: intent.targetId,
                         total: Int(intent.payload["total"] ?? "") ?? 0,
                         count: Int(intent.payload["count"] ?? "") ?? 0,
                         note: intent.payload["note"], clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .validation || failure.kind == .notFound {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "market-create":
                 do {
-                    _ = try await session.api.createListing(title: intent.payload["title"] ?? "",
+                    _ = try await api.createListing(title: intent.payload["title"] ?? "",
                         description: intent.payload["description"].flatMap { $0.isEmpty ? nil : $0 },
                         price: Int(intent.payload["price"] ?? "") ?? 0,
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .validation || failure.kind == .notFound || failure.kind == .forbidden {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break } // transport-class: keep for the next flush
             case "app-connect", "app-disconnect":
                 do {
                     if intent.kind == "app-connect" {
-                        _ = try await session.api.installApp(appId: intent.targetId, clientId: intent.clientId)
+                        _ = try await api.installApp(appId: intent.targetId, clientId: intent.clientId)
                     } else {
-                        _ = try await session.api.uninstallApp(appId: intent.targetId, clientId: intent.clientId)
+                        _ = try await api.uninstallApp(appId: intent.targetId, clientId: intent.clientId)
                     }
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .validation || failure.kind == .notFound || failure.kind == .forbidden {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break } // transport-class: keep for the next flush
             default: break
@@ -192,57 +231,71 @@ public final class StoriesSessionModel: ObservableObject {
     /// failures keep the row for the next flush; permanent refusals retire
     /// honestly.
     public func flushIntegrationIntents() async {
-        guard session.viewer != nil, session.sessionGeneration == ownerEpoch else { return }
+        guard ownsSession, !Task.isCancelled, !integrationReplayBusy else { return }
+        integrationReplayBusy = true
+        defer { integrationReplayBusy = false }
         let journal = PulseSection12Journal.shared
-        let owner = session.api.userId
+        let api = session.api
+        let owner = api.userId
         for intent in journal.pending(owner: owner) {
+            guard ownsSession, !Task.isCancelled else { return }
             switch intent.kind {
             case "automation-create":
                 do {
-                    _ = try await session.api.createAutomation(conversationId: intent.targetId,
+                    _ = try await api.createAutomation(conversationId: intent.targetId,
                         trigger: intent.payload["trigger"] ?? "",
                         reply: intent.payload["reply"] ?? "",
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .validation || failure.kind == .notFound || failure.kind == .forbidden {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break } // transport-class: keep for the next flush
             case "automation-delete":
                 do {
-                    try await session.api.deleteAutomation(intent.targetId, clientId: intent.clientId)
+                    try await api.deleteAutomation(intent.targetId, clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .validation || failure.kind == .notFound || failure.kind == .forbidden {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "webhook-create":
                 do {
-                    _ = try await session.api.createWebhook(conversationId: intent.targetId,
+                    _ = try await api.createWebhook(conversationId: intent.targetId,
                         name: intent.payload["name"] ?? "",
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .validation || failure.kind == .notFound || failure.kind == .forbidden {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break }
             case "webhook-delete":
                 do {
-                    try await session.api.deleteWebhook(token: intent.targetId, clientId: intent.clientId)
+                    try await api.deleteWebhook(token: intent.targetId, clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .validation || failure.kind == .notFound || failure.kind == .forbidden {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // already gone: retire honestly
                 } catch { break }
             case "webhook-rotate":
                 do {
                     // The replay rides the OLD token (intentAt targetId) - the
                     // server answers the SAME fresh capability.
-                    _ = try await session.api.rotateWebhook(token: intent.targetId, requesterId: owner,
+                    _ = try await api.rotateWebhook(token: intent.targetId, requesterId: owner,
                         clientId: intent.clientId)
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .validation || failure.kind == .notFound || failure.kind == .forbidden {
+                    guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             default: break
@@ -266,6 +319,7 @@ public final class StoriesSessionModel: ObservableObject {
             var cursor: String? = nil
             var pages = 0
             while pages < 5 {
+                guard ownsSession, !Task.isCancelled, refreshGeneration == ticket else { return }
                 let page = try await api.storiesPage(limit: 60, cursor: cursor)
                 collected += page.groups ?? []
                 pages += 1
@@ -275,7 +329,6 @@ public final class StoriesSessionModel: ObservableObject {
             // The same identity guards the legacy snapshot enforced.
             let rows = collected.flatMap { $0.stories ?? [] }
             guard collected.allSatisfy({ !($0.user?.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.stories != nil }),
-                  Set(collected.compactMap { $0.user?.id }).count == collected.count,
                   rows.allSatisfy({ !($0.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
                   Set(rows.compactMap(\.id)).count == rows.count else {
                 throw PulseAPIClient.Failure(kind: .server, message: "The gateway did not return a valid story feed.")
@@ -398,7 +451,13 @@ public final class StoriesSessionModel: ObservableObject {
             return true
         } catch let failure as PulseAPIClient.Failure
               where failure.kind == .notFound || failure.kind == .forbidden {
-            // Already gone / permanently refused: the deletion is the truth.
+            guard ownsSession, !Task.isCancelled else { return false }
+            if failure.kind == .forbidden {
+                journal.confirm(owner: api.userId, clientId: intent.clientId)
+                return false
+            }
+            refreshGeneration = UUID()
+            flags.loading = false
             removeLocal(id)
             if persistCache(WireStoriesPage(groups: groups)) {
                 journal.confirm(owner: api.userId, clientId: intent.clientId)
@@ -426,6 +485,7 @@ public final class StoriesSessionModel: ObservableObject {
             var cursor: String? = nil
             var pages = 0
             while pages < 20 {
+                guard ownsSession, !Task.isCancelled, viewersGeneration == ticket else { return }
                 let page = try await api.storyViewersPage(id: storyId, limit: 100, cursor: cursor)
                 collected += page.viewers ?? []
                 pages += 1
@@ -473,7 +533,7 @@ public final class StoriesSessionModel: ObservableObject {
     /// caller keeps its durable journal row so the restore flush retries.
     @discardableResult
     private func persistCache(_ page: WireStoriesPage) -> Bool {
-        guard let store = session.store,
+        guard ownsSession, !Task.isCancelled, let store = session.store,
               let data = try? JSONEncoder().encode(page),
               let json = String(data: data, encoding: .utf8) else { return false }
         do { try store.saveStoryCache(key: cacheKey, groupsJson: json, updatedAt: nowMs()); return true }

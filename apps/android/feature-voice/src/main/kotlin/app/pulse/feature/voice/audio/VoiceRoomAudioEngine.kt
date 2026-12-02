@@ -52,8 +52,9 @@ class VoiceRoomAudioEngine(context: Context) {
 
     fun onPeerChunk(userId: String, seq: Long, data: String) {
         // Bound decode allocation even if a malformed relay/client sends a huge chunk.
-        if (data.length > 44_000) return
+        if (userId.isBlank() || seq <= 0 || data.length > ((VoicePcm.BLOCK_SAMPLES * 2 + 2) / 3) * 4) return
         val samples = runCatching { VoicePcm.decodeBase64(data) }.getOrNull() ?: return
+        if (samples.isEmpty() || samples.size > VoicePcm.BLOCK_SAMPLES) return
         val error = onPlaybackError
         runtime.receive(userId, seq, samples) { error?.invoke(it) }
     }

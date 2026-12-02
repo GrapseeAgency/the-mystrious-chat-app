@@ -396,7 +396,8 @@ final class VoiceRoomAudioEngine: VoiceRoomAudioDriving {
     /// silent prime + start; future playheads schedule at the exact host
     /// time; the rest chain immediately behind the node's queue.
     func play(userId: String, base64: String, atMs: Double, nowMs: Double) {
-        guard engine.isRunning, let wireFormat else { return }
+        guard engine.isRunning, !userId.isEmpty, atMs.isFinite, nowMs.isFinite,
+              atMs - nowMs <= 1_000, let wireFormat else { return }
         guard let samples = Self.decode(base64: base64), !samples.isEmpty else { return } // corrupt → drop silently
         guard let buffer = Self.buffer(samples: samples, format: wireFormat) else { return }
 
@@ -404,6 +405,7 @@ final class VoiceRoomAudioEngine: VoiceRoomAudioDriving {
         var node = peerNodes[userId]
         let fresh = (node == nil)
         if node == nil {
+            guard peerNodes.count < 64 else { playbackLock.unlock(); return }
             let created = AVAudioPlayerNode()
             engine.attach(created)
             engine.connect(created, to: engine.mainMixerNode, format: wireFormat)
@@ -461,8 +463,9 @@ final class VoiceRoomAudioEngine: VoiceRoomAudioDriving {
     /// base64(Int16LE PCM) → samples; nil for corrupt payloads (dropped
     /// silently, never crashing on wire data).
     static func decode(base64: String) -> [Int16]? {
-        guard !base64.isEmpty, let data = Data(base64Encoded: base64), !data.isEmpty else { return nil }
-        guard data.count % 2 == 0 else { return nil }
+        guard !base64.isEmpty, base64.utf8.count <= 10_668,
+              let data = Data(base64Encoded: base64), !data.isEmpty else { return nil }
+        guard data.count % 2 == 0, data.count <= 8_000 else { return nil }
         return data.withUnsafeBytes { raw in
             let count = raw.count / 2
             let buffer = raw.bindMemory(to: Int16.self)

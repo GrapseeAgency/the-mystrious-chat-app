@@ -30,9 +30,13 @@ class PlaybackScheduler(private val preRollMs: Long = PRE_ROLL_MS) {
 
     /** Decides AND advances - a Schedule verdict has already moved the playhead. */
     fun decide(userId: String, seq: Long, durationMs: Long, nowMs: Long): Decision {
+        if (userId.isBlank() || seq <= 0L || durationMs !in 0L..250L) return Decision.Drop
+        if (userId !in peers && peers.size >= 64) return Decision.Drop
         val peer = peers.getOrPut(userId) { PeerState() }
         if (seq <= peer.lastSeq) return Decision.Drop
         val at = maxOf(nowMs + preRollMs, peer.nextAtMs)
+        // Do not let a fast or replaying peer grow playback latency without bound.
+        if (at - nowMs > 1_000L) { peer.lastSeq = seq; return Decision.Drop }
         peer.lastSeq = seq
         peer.nextAtMs = at + durationMs
         return Decision.Schedule(at)

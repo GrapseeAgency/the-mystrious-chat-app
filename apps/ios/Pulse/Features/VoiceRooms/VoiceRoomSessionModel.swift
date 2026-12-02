@@ -51,6 +51,13 @@ public final class VoiceRoomSessionModel: ObservableObject {
     public static let transcriptSpacingMs: Double = 700
 
     private unowned let session: PulseSession
+    private let ownerEpoch: UUID
+    private let ownerId: String
+    private let ownerGateway: URL
+    private var ownsSession: Bool {
+        session.sessionGeneration == ownerEpoch && session.viewer?.id == ownerId &&
+            session.api.baseURL == ownerGateway && !ownerId.isEmpty
+    }
     private var cancellables: Set<AnyCancellable> = []
     private let engine: any VoiceRoomAudioDriving
     private var audioGeneration = UUID()
@@ -72,6 +79,9 @@ public final class VoiceRoomSessionModel: ObservableObject {
         self.session = session
         self.defaults = defaults
         let myId = session.viewer?.id ?? ""
+        ownerId = myId
+        ownerEpoch = session.sessionGeneration
+        ownerGateway = session.api.baseURL
         stage = StageModel(myId: myId)
         space = SpaceModel(myId: myId)
         captionsEnabled = defaults.bool(forKey: PulsePrefs.voiceCaptionsKey)
@@ -96,7 +106,8 @@ public final class VoiceRoomSessionModel: ObservableObject {
         // session while a room is joined, and that flag gates the handler.
         engine.onInterruption = { [weak self] in
             DispatchQueue.main.async {
-                guard let self, self.engine.isSessionActive else { return }
+                guard let self, self.ownsSession, self.audioGeneration == generation,
+                      self.engine.isSessionActive else { return }
                 self.leaveVoice()
                 self.audioIssue = "Audio was interrupted by another app. Rejoin when ready."
             }
@@ -105,19 +116,19 @@ public final class VoiceRoomSessionModel: ObservableObject {
         // queue (strict FIFO keeps chunk ORDER intact; Task would not).
         engine.onChunk = { [weak self] chunk in
             DispatchQueue.main.async {
-                guard let self, self.audioGeneration == generation else { return }
+                guard let self, self.ownsSession, self.audioGeneration == generation else { return }
                 self.handleLocalChunk(chunk)
             }
         }
         engine.onSamples = { [weak self] samples in
             DispatchQueue.main.async {
-                guard let self, self.audioGeneration == generation else { return }
+                guard let self, self.ownsSession, self.audioGeneration == generation else { return }
                 self.handleCapturedSamples(samples)
             }
         }
         engine.onError = { [weak self] text in
             DispatchQueue.main.async {
-                guard let self, self.audioGeneration == generation else { return }
+                guard let self, self.ownsSession, self.audioGeneration == generation else { return }
                 self.micIssue = text
             }
         }
@@ -153,6 +164,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     /// Routed from PulseSession.handle - the 7 rooms signals AND
     /// connectionState land here exactly once.
     func handle(_ signal: PulseSocketClient.Signal) {
+        guard ownsSession else { return }
         switch signal {
         case .voiceRoster(let conversationId, let rawPeers):
             handleVoiceRoster(conversationId: conversationId, rawPeers: rawPeers)
@@ -215,6 +227,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     // voice room (VR-1…VR-11)
 
     public func joinVoice(conversationId: String) {
+        guard ownsSession, !conversationId.isEmpty else { return }
         if voice.status == .joined, voice.conversationId == conversationId {
             voice.userJoinedVoice = true
             open(.voice)
@@ -273,7 +286,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     /// VR-3 - PTT hold/latch share this gate: disabled when muted,
     /// not joined, disconnected or mic-denied (honest, never fake).
     public var mayUseMicrophone: Bool {
-        guard voice.status == .joined else { return false }
+        guard ownsSession, voice.status == .joined else { return false }
         if stage.joined, stage.conversationId == voice.conversationId { return stage.canSpeak }
         return voice.userJoinedVoice
     }
@@ -384,7 +397,8 @@ public final class VoiceRoomSessionModel: ObservableObject {
     }
 
     private func handleVoiceChunk(conversationId: String, userId: String, seq: Int, data: String) {
-        guard conversationId == voice.conversationId, userId != viewerId else { return }
+        guard ownsSession, voice.connected, conversationId == voice.conversationId, userId != viewerId,
+              voice.roster.contains(where: { $0.id == userId }) else { return }
         guard let samples = VoiceRoomAudioEngine.decode(base64: data), !samples.isEmpty else {
             return // corrupt chunk dropped silently (VR-5)
         }
@@ -400,7 +414,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     }
 
     private func handleLocalChunk(_ chunk: VoicePcmChunkOut) {
-        guard voice.connected, mayUseMicrophone, microphoneReady, let conversationId = voice.conversationId else { return }
+        guard ownsSession, voice.connected, mayUseMicrophone, microphoneReady, let conversationId = voice.conversationId else { return }
         emitRoom(.voiceChunk, VoiceRoomWire.voiceChunk(
             conversationId: conversationId,
             userId: viewerId,
@@ -479,7 +493,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     // stage (ST-1…ST-8)
 
     public func joinStage(conversationId: String) {
-        guard !stage.joined else { return }
+        guard ownsSession, !conversationId.isEmpty, !stage.joined else { return }
         guard voice.conversationId == nil || voice.conversationId == conversationId else {
             session.toasts.show("Leave your other voice room before joining this stage.")
             return
@@ -612,6 +626,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     // space (SP-1…SP-5)
 
     public func joinSpace(conversationId: String) {
+        guard ownsSession, !conversationId.isEmpty else { return }
         if space.joined, spaceConversationId == conversationId { open(.space); return }
         if space.joined { leaveSpace() }
         spaceGeneration = UUID()
@@ -651,7 +666,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     /// SP-3 - tap-to-move AND drag share this: clamp + optimistic target
     /// + 80 ms throttle; the emit fires only when the throttle allows.
     public func moveSpace(x: Double, y: Double) {
-        guard space.joined, let conversationId = spaceConversationId else { return }
+        guard ownsSession, x.isFinite, y.isFinite, space.joined, let conversationId = spaceConversationId else { return }
         if case .emit(let cx, let cy) = space.localMove(x: x, y: y, nowMs: nowMs()) {
             emitSpaceMove(conversationId, x: cx, y: cy)
         }
@@ -659,7 +674,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
         let ticket = spaceGeneration
         spaceMoveTask = Task { [weak self] in
             do { try await Task.sleep(nanoseconds: 80_000_000) } catch { return }
-            guard let self, self.spaceGeneration == ticket, self.space.joined,
+            guard let self, self.ownsSession, self.spaceGeneration == ticket, self.space.joined,
                   self.spaceConversationId == conversationId else { return }
             if case .emit(let cx, let cy) = self.space.flushMove(nowMs: self.nowMs()) {
                 self.emitSpaceMove(conversationId, x: cx, y: cy)
@@ -678,13 +693,19 @@ public final class VoiceRoomSessionModel: ObservableObject {
     // the rooms feature).
 
     private func loadLastPosition(roomId: String) -> SpaceLastPosition? {
-        guard let data = defaults.data(forKey: PulsePrefs.spaceLastPositionKey(roomId)) else { return nil }
+        guard ownsSession, let data = defaults.data(forKey: scopedPositionKey(roomId)) else { return nil }
         return try? JSONDecoder().decode(SpaceLastPosition.self, from: data)
     }
 
     private func storeLastPosition(roomId: String, x: Double, y: Double) {
-        guard let data = try? JSONEncoder().encode(SpaceLastPosition(x: x, y: y)) else { return }
-        defaults.set(data, forKey: PulsePrefs.spaceLastPositionKey(roomId))
+        guard ownsSession, x.isFinite, y.isFinite,
+              let data = try? JSONEncoder().encode(SpaceLastPosition(x: x, y: y)) else { return }
+        defaults.set(data, forKey: scopedPositionKey(roomId))
+    }
+
+    private func scopedPositionKey(_ roomId: String) -> String {
+        let origin = ownerGateway.absoluteString
+        return PulsePrefs.spaceLastPositionKey("\(origin.utf8.count):\(origin):\(ownerId.utf8.count):\(ownerId):\(roomId)")
     }
 
     /// The space conversation id - SpaceModel is pure (no wire ids), so
@@ -773,6 +794,9 @@ public final class VoiceRoomSessionModel: ObservableObject {
             if voice.transmitting {
                 stopTransmitting(emitPttOff: true)
             }
+            for peer in voice.roster { engine.resetPeer(peer.id) }
+            voice.playback = [:]
+            captions = []
             space.noteDisconnected() // FIX #5 - attempts → honest error
         }
     }
@@ -780,6 +804,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     // emit funnels
 
     private func emitRoom(_ event: PulseSocketEvents, _ payload: [String: Any]) {
+        guard ownsSession else { return }
         session.emitRoomSignal(event: event.rawValue, payload: payload)
     }
 

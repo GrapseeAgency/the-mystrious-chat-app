@@ -169,9 +169,17 @@ public struct VoiceRoomModel: Equatable, Sendable {
     /// The jitter playhead: drop `seq <= lastSeq`; otherwise schedule at
     /// `max(now + 85 ms, nextAt)` and chain `nextAt = at + duration`.
     public mutating func decide(seq: Int, userId: String, nowMs: Double, chunkDurationMs: Double = 250) -> ChunkVerdict {
+        guard !userId.isEmpty, seq > 0, nowMs.isFinite, chunkDurationMs.isFinite,
+              chunkDurationMs > 0, chunkDurationMs <= 250,
+              playback[userId] != nil || playback.count < 64 else { return .drop }
         var state = playback[userId] ?? PeerPlayback()
         guard seq > state.lastSeq else { return .drop }
         let at = max(nowMs + Self.jitterMs, state.nextAtMs)
+        if at - nowMs > 1_000 {
+            state.lastSeq = seq
+            playback[userId] = state
+            return .drop
+        }
         state.lastSeq = seq
         state.nextAtMs = at + chunkDurationMs
         playback[userId] = state

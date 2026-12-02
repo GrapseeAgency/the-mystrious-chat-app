@@ -228,6 +228,25 @@ class StoriesViewModel @Inject constructor(
     val viewersError: StateFlow<String?> = _viewersError.asStateFlow()
     private var viewersStoryId: String? = null
 
+    init {
+        // The activity-scoped ViewModel outlives navigation and re-login.
+        // Clear cached private feed/viewers immediately on account retirement.
+        viewModelScope.launch {
+            repo.observeAccountRepository().collect { account ->
+                val epoch = account.attachmentSessionKey()
+                if (epoch != feedOwner) {
+                    refreshGeneration++
+                    refreshJob?.cancel()
+                    feedOwner = epoch
+                    _groups.value = emptyList()
+                    _flags.value = Flags()
+                    resetViewers()
+                    if (epoch != null) refresh()
+                }
+            }
+        }
+    }
+
     /** The sheet owns polling and cancellation. An unavailable list is not an empty-success list. */
     suspend fun loadViewers(storyId: String, session: ComposerSession) {
         requireComposer(session)

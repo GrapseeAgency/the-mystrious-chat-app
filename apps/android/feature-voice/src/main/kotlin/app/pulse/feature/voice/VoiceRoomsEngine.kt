@@ -30,6 +30,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -71,6 +72,16 @@ class VoiceRoomsEngine @Inject constructor(
     val needsMicrophoneService get() = _microphoneEnabled.value
     val hasAudioRoom get() = seats.roomId != null
     private var sessionRepo = repo.boundToCurrentAccount()
+    private var sessionEpoch = sessionRepo.attachmentSessionKey()
+    private var spaceGeneration = 0L
+    private fun ownsAccount(api: PulseRepository = sessionRepo, epoch: String? = sessionEpoch): Boolean =
+        epoch != null && api === sessionRepo && repo.boundToCurrentAccount() === api &&
+            api.attachmentSessionKey() == epoch && api.viewerId == identity.id && identity.id.isNotBlank()
+    private fun ownsStage(api: PulseRepository, epoch: String?, ticket: Long, room: String): Boolean =
+        ownsAccount(api, epoch) && ticket == audioGeneration && seats.stageJoined && seats.roomId == room
+    private fun ownsSpace(api: PulseRepository, epoch: String?, ticket: Long, room: String): Boolean =
+        ownsAccount(api, epoch) && ticket == spaceGeneration && spaceMachine.state.value.conversationId == room &&
+            spaceMachine.state.value.status != SpaceBoardStateMachine.Status.IDLE
     private val ptt = PushToTalkPolicy()
 
     private val voiceMachine = VoiceRoomStateMachine()
@@ -116,14 +127,28 @@ class VoiceRoomsEngine @Inject constructor(
                 if (!on) captions.clear()
             }
         }
+        // A process-scoped engine must also retire on a credential/gateway
+        // switch when no room surface is mounted to call setIdentity.
+        scope.launch {
+            repo.observeAccountRepository().collect { next ->
+                if (next !== sessionRepo || next.attachmentSessionKey() != sessionEpoch) {
+                    leaveAll()
+                    _connected.value = false
+                    sessionRepo = next
+                    sessionEpoch = next.attachmentSessionKey()
+                }
+            }
+        }
         // The 7 S→C voice/stage/space signals → the machines + audio.
         scope.launch {
             repo.events().collect { event ->
+                if (!ownsAccount()) return@collect
                 when (event) {
                     is PulseEvent.VoiceRoster -> onVoiceRoster(event.payload)
                     is PulseEvent.VoicePtt -> onVoicePtt(event.payload)
                     is PulseEvent.VoiceChunk -> {
-                        if (acceptsRoomAudio(activeAudioRoom(), event.payload.conversationId, identity.id, event.payload.userId)) {
+                        if (_connected.value && voiceMachine.state.value.roster.any { it.id == event.payload.userId } &&
+                            acceptsRoomAudio(activeAudioRoom(), event.payload.conversationId, identity.id, event.payload.userId)) {
                             audio.onPeerChunk(event.payload.userId, event.payload.seq, event.payload.data)
                         }
                     }
@@ -139,7 +164,7 @@ class VoiceRoomsEngine @Inject constructor(
         }
         // Relay connection truth → all three machines (VR-8 / ST-8 / SP-5).
         scope.launch {
-            repo.observeConnected().collect { onConnection(it) }
+            repo.observeConnected().collect { onConnection(it && ownsAccount()) }
         }
         // Caption TTL sweep - 1s cadence, 7s TTL (VR-7).
         scope.launch {
@@ -156,7 +181,9 @@ class VoiceRoomsEngine @Inject constructor(
         val ticket = audioGeneration
         val userId = identity.id
         val api = sessionRepo
-        fun ownsSession() = ticket == audioGeneration && activeAudioRoom() == conversationId && identity.id == userId
+        val epoch = sessionEpoch
+        fun ownsSession() = ownsAccount(api, epoch) && ticket == audioGeneration &&
+            activeAudioRoom() == conversationId && identity.id == userId
         audio.onChunk = { seq, base64 ->
             scope.launch {
                 if (ownsSession() && _connected.value && _microphoneEnabled.value) runCatching {
@@ -195,14 +222,26 @@ class VoiceRoomsEngine @Inject constructor(
 
     fun setIdentity(id: String?, name: String?, color: String?) {
         val cleanId = id.orEmpty()
-        val changed = cleanId != identity.id
+        val next = repo.boundToCurrentAccount()
+        val epoch = next.attachmentSessionKey()
+        val changed = cleanId != identity.id || next !== sessionRepo || epoch != sessionEpoch
         if (changed) leaveAll()
-        sessionRepo = repo.boundToCurrentAccount()
+        sessionRepo = next
+        sessionEpoch = epoch
         identity = PulseVoiceUser(id = cleanId, name = name.orEmpty(), username = null, color = color.orEmpty())
         stageMachine.setSelfId(cleanId)
         if (changed) {
             audioGeneration++
+            captionGeneration++
             captions.clear()
+            _captionList.value = emptyList()
+            _connected.value = false
+            if (ownsAccount()) scope.launch {
+                val api = sessionRepo
+                val boundEpoch = sessionEpoch
+                val connectedNow = api.observeConnected().first()
+                if (ownsAccount(api, boundEpoch)) onConnection(connectedNow)
+            }
             lastVoiceResyncMs = 0
         }
     }
@@ -211,6 +250,7 @@ class VoiceRoomsEngine @Inject constructor(
 
     /** Opens the voice room surface - membership itself needs an explicit Join (VR-1). */
     private fun canOpenAudioRoom(cid: String): Boolean {
+        if (!ownsAccount() || cid.isBlank()) return false
         val owned = seats.roomId
         if (owned == null || owned == cid) return true
         _audioIssue.value = "Leave your current live room first."
@@ -237,6 +277,7 @@ class VoiceRoomsEngine @Inject constructor(
 
     /** Opening the space joins on connect (SP-1) - the machine gates the emit. */
     fun openSpace(conversationId: String) {
+        if (!ownsAccount() || conversationId.isBlank()) return
         val old = spaceMachine.state.value
         if (old.status != SpaceBoardStateMachine.Status.IDLE && old.conversationId != conversationId) leaveSpace(old.conversationId)
         if (old.status != SpaceBoardStateMachine.Status.IDLE && old.conversationId == conversationId) {
@@ -248,6 +289,7 @@ class VoiceRoomsEngine @Inject constructor(
         cancelPtt()
         seats.cancelPermission()
         spaceMoveJob?.cancel()
+        spaceGeneration++
         _surface.value = OpenSurface(conversationId, RoomKind.SPACE)
         spaceMachine.dispatch(SpaceBoardStateMachine.Event.JoinRequested(conversationId, identity.id))
         if (_connected.value) dispatchSpaceConnected(conversationId)
@@ -269,7 +311,7 @@ class VoiceRoomsEngine @Inject constructor(
     private fun activeAudioRoom(): String? = seats.roomId
 
     private fun prepareAudio(conversationId: String): Boolean {
-        if (conversationId.isBlank() || identity.id.isBlank()) return false
+        if (conversationId.isBlank() || !ownsAccount()) return false
         if (seats.roomId != null) {
             if (seats.roomId == conversationId) return true
             _audioIssue.value = "Leave your current live room first."
@@ -323,6 +365,8 @@ class VoiceRoomsEngine @Inject constructor(
         val stage = stageMachine.state.value
         if (stage.joined) leaveStage(stage.conversationId)
         leaveVoice()
+        spaceGeneration++
+        spaceMoveJob?.cancel()
         val space = spaceMachine.state.value
         if (space.status != SpaceBoardStateMachine.Status.IDLE) leaveSpace(space.conversationId)
         seats.clear()
@@ -348,7 +392,7 @@ class VoiceRoomsEngine @Inject constructor(
         return seats.requestMicrophone()
     }
     fun resolveMicrophone(ticket: Long, granted: Boolean) {
-        if (!seats.acceptsPermission(ticket)) return
+        if (!ownsAccount() || !seats.acceptsPermission(ticket)) return
         if (seats.resolveMicrophone(ticket, granted)) {
             _microphoneEnabled.value = true
             _audioIssue.value = null
@@ -384,7 +428,7 @@ class VoiceRoomsEngine @Inject constructor(
     }
     fun cancelPtt() { ptt.cancel(); stopTransmit(emit = true) }
     fun togglePtt() { if (voiceMachine.state.value.transmitting) cancelPtt() else setTransmitting(true) }
-    private fun mayTransmit(): Boolean = seats.mayTransmit && _connected.value &&
+    private fun mayTransmit(): Boolean = ownsAccount() && seats.mayTransmit && _connected.value &&
         !voiceMachine.state.value.micMuted && _surface.value?.kind != RoomKind.SPACE &&
         _surface.value?.conversationId == seats.roomId
 
@@ -396,7 +440,12 @@ class VoiceRoomsEngine @Inject constructor(
         voiceMachine.dispatch(VoiceRoomStateMachine.Event.TransmitChanged(true))
         val me = identity.id
         val api = sessionRepo
-        scope.launch { runCatching { api.emitVoicePtt(cid, me, true) } }
+        val epoch = sessionEpoch
+        val ticket = audioGeneration
+        scope.launch {
+            if (ownsAccount(api, epoch) && ticket == audioGeneration && seats.roomId == cid &&
+                voiceMachine.state.value.transmitting) runCatching { api.emitVoicePtt(cid, me, true) }
+        }
     }
 
     private fun stopTransmit(emit: Boolean) {
@@ -422,9 +471,11 @@ class VoiceRoomsEngine @Inject constructor(
         val api = sessionRepo
         val me = identity
         val ticket = audioGeneration
+        val epoch = sessionEpoch
         scope.launch {
+            if (!ownsStage(api, epoch, ticket, conversationId)) return@launch
             runCatching { api.emitStageJoin(conversationId, me, asHost = false) }
-            if (ticket == audioGeneration && seats.stageJoined) runCatching { api.emitVoiceJoin(conversationId, me) }
+            if (ownsStage(api, epoch, ticket, conversationId)) runCatching { api.emitVoiceJoin(conversationId, me) }
         }
         startRoomService()
     }
@@ -434,12 +485,10 @@ class VoiceRoomsEngine @Inject constructor(
         val s = stageMachine.state.value
         if (!s.canClaimHost) return
         val cid = s.conversationId
+        val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration; val me = identity
         scope.launch {
-            // R56 (item 7): seat-ownership recheck inside the coroutine - a
-            // stale claim fired after leaving the room must never hit the wire
-            // (the relay stays authoritative either way).
-            if (!seats.stageJoined || seats.roomId != cid) return@launch
-            runCatching { repo.emitStageJoin(cid, identity, asHost = true) }
+            if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.canClaimHost) return@launch
+            runCatching { api.emitStageJoin(cid, me, asHost = true) }
         }
     }
 
@@ -447,9 +496,10 @@ class VoiceRoomsEngine @Inject constructor(
         for (effect in stageMachine.toggleHand()) {
             if (effect is StageRoomStateMachine.Effect.EmitHand) {
                 val cid = stageMachine.state.value.conversationId
+                val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration; val me = identity.id
                 scope.launch {
-                    if (!seats.stageJoined || seats.roomId != cid) return@launch
-                    runCatching { repo.emitStageHand(cid, identity.id, effect.raised) }
+                    if (!ownsStage(api, epoch, ticket, cid)) return@launch
+                    runCatching { api.emitStageHand(cid, me, effect.raised) }
                 }
             }
         }
@@ -459,12 +509,10 @@ class VoiceRoomsEngine @Inject constructor(
     fun approveHand(targetUserId: String) {
         if (!stageMachine.state.value.isHost) return
         val cid = stageMachine.state.value.conversationId
+        val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration; val me = identity.id
         scope.launch {
-            // R56 (item 7): an in-flight stage:approve can no longer fire
-            // after leaving the room (relay authority unchanged; this fences
-            // THIS device's stale emits, parity with the call engines).
-            if (!seats.stageJoined || seats.roomId != cid) return@launch
-            runCatching { repo.emitStageApprove(cid, identity.id, targetUserId) }
+            if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.isHost) return@launch
+            runCatching { api.emitStageApprove(cid, me, targetUserId) }
         }
     }
 
@@ -472,9 +520,10 @@ class VoiceRoomsEngine @Inject constructor(
     fun demote(targetUserId: String) {
         if (!stageMachine.state.value.isHost) return
         val cid = stageMachine.state.value.conversationId
+        val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration; val me = identity.id
         scope.launch {
-            if (!seats.stageJoined || seats.roomId != cid) return@launch
-            runCatching { repo.emitStageMute(cid, identity.id, targetUserId) }
+            if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.isHost) return@launch
+            runCatching { api.emitStageMute(cid, me, targetUserId) }
         }
     }
 
@@ -488,9 +537,10 @@ class VoiceRoomsEngine @Inject constructor(
         if (stageMachine.armEndConfirm()) {
             val cid = s.conversationId
             val byId = identity.id
+            val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration
             scope.launch {
-                if (!seats.stageJoined || seats.roomId != cid) return@launch
-                runCatching { repo.emitStageEnd(cid, byId) }
+                if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.isHost) return@launch
+                runCatching { api.emitStageEnd(cid, byId) }
             }
             return true
         }
@@ -522,12 +572,14 @@ class VoiceRoomsEngine @Inject constructor(
     }
 
     fun moveSpace(x: Double, y: Double) {
+        if (!ownsAccount() || !x.isFinite() || !y.isFinite()) return
         emitSpaceMoves(spaceMachine.dispatch(SpaceBoardStateMachine.Event.LocalMove(x, y)))
         spaceMoveJob?.cancel()
         val cid = spaceMachine.state.value.conversationId
+        val api = sessionRepo; val epoch = sessionEpoch; val ticket = spaceGeneration
         spaceMoveJob = scope.launch {
             delay(SpaceBoardStateMachine.MOVE_THROTTLE_MS)
-            if (spaceMachine.state.value.conversationId == cid) {
+            if (ownsSpace(api, epoch, ticket, cid)) {
                 emitSpaceMoves(spaceMachine.dispatch(SpaceBoardStateMachine.Event.FlushMove))
             }
         }
@@ -537,7 +589,10 @@ class VoiceRoomsEngine @Inject constructor(
         for (effect in effects) {
             if (effect is SpaceBoardStateMachine.Effect.EmitMove) {
                 val cid = spaceMachine.state.value.conversationId
-                scope.launch { runCatching { repo.emitSpaceMove(cid, effect.x, effect.y) } }
+                val api = sessionRepo; val epoch = sessionEpoch; val ticket = spaceGeneration
+                scope.launch {
+                    if (ownsSpace(api, epoch, ticket, cid) && _connected.value) runCatching { api.emitSpaceMove(cid, effect.x, effect.y) }
+                }
             }
         }
     }
@@ -551,6 +606,7 @@ class VoiceRoomsEngine @Inject constructor(
 
     fun leaveSpace(conversationId: String) {
         if (spaceMachine.state.value.conversationId != conversationId) return
+        spaceGeneration++
         spaceMoveJob?.cancel()
         val joined = spaceMachine.state.value.status != SpaceBoardStateMachine.Status.IDLE
         val api = sessionRepo
@@ -607,9 +663,11 @@ class VoiceRoomsEngine @Inject constructor(
                     val me = identity
                     val api = sessionRepo
                     val ticket = audioGeneration
+                    val epoch = sessionEpoch
                     scope.launch {
+                        if (!ownsStage(api, epoch, ticket, effect.conversationId)) return@launch
                         runCatching { api.emitStageJoin(effect.conversationId, me, asHost = effect.asHost) }
-                        if (ticket == audioGeneration && seats.stageJoined) runCatching { api.emitVoiceJoin(effect.conversationId, me) }
+                        if (ownsStage(api, epoch, ticket, effect.conversationId)) runCatching { api.emitVoiceJoin(effect.conversationId, me) }
                     }
                 }
                 is StageRoomStateMachine.Effect.EmitVoiceRejoin -> emitVoiceJoin(effect.conversationId)
@@ -636,7 +694,12 @@ class VoiceRoomsEngine @Inject constructor(
 
     private fun onConnection(connected: Boolean) {
         _connected.value = connected
-        if (!connected) { cancelPtt(); captionGeneration++; captions.clear() }
+        if (!connected) {
+            cancelPtt(); captionGeneration++; captions.clear()
+            voiceMachine.state.value.roster.forEach { audio.dropPeer(it.id) }
+            _captionList.value = emptyList()
+            lastVoiceResyncMs = 0L
+        }
         // Voice machine: honest offline transmit + ptt gate.
         for (effect in voiceMachine.dispatch(VoiceRoomStateMachine.Event.ConnectionChanged(connected))) {
             if (effect is VoiceRoomStateMachine.Effect.StopTransmission) stopTransmit(emit = true)
@@ -656,9 +719,11 @@ class VoiceRoomsEngine @Inject constructor(
             val api = sessionRepo
             val me = identity
             val ticket = audioGeneration
+            val epoch = sessionEpoch
             scope.launch {
+                if (!ownsStage(api, epoch, ticket, stage.conversationId)) return@launch
                 runCatching { api.emitStageJoin(stage.conversationId, me, asHost = stage.wasHost) }
-                if (ticket == audioGeneration && seats.stageJoined) runCatching { api.emitVoiceJoin(stage.conversationId, me) }
+                if (ownsStage(api, epoch, ticket, stage.conversationId)) runCatching { api.emitVoiceJoin(stage.conversationId, me) }
             }
         }
         // SP-5: reconnect attempts counted; the ERROR terminal state is the
@@ -680,7 +745,10 @@ class VoiceRoomsEngine @Inject constructor(
         for (effect in spaceMachine.dispatch(SpaceBoardStateMachine.Event.Connected(conversationId))) {
             if (effect is SpaceBoardStateMachine.Effect.EmitJoin) {
                 val cid = spaceMachine.state.value.conversationId
-                scope.launch { runCatching { repo.emitSpaceJoin(cid, identity) } }
+                val api = sessionRepo; val epoch = sessionEpoch; val ticket = spaceGeneration; val me = identity
+                scope.launch {
+                    if (ownsSpace(api, epoch, ticket, cid)) runCatching { api.emitSpaceJoin(cid, me) }
+                }
             }
         }
     }
@@ -689,7 +757,11 @@ class VoiceRoomsEngine @Inject constructor(
         if (conversationId.isBlank() || identity.id.isBlank()) return
         val api = sessionRepo
         val me = identity
-        scope.launch { runCatching { api.emitVoiceJoin(conversationId, me) } }
+        val epoch = sessionEpoch; val ticket = audioGeneration
+        scope.launch {
+            if (ownsAccount(api, epoch) && ticket == audioGeneration && seats.roomId == conversationId)
+                runCatching { api.emitVoiceJoin(conversationId, me) }
+        }
     }
 
     // captions pipeline (VR-7)

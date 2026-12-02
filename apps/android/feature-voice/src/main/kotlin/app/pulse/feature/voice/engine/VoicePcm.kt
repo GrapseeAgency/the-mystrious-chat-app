@@ -100,7 +100,13 @@ internal object VoicePcm {
 
     fun encodeBase64(samples: ShortArray): String = Base64Codec.encode(toBytesLE(samples))
 
-    fun decodeBase64(data: String): ShortArray = fromBytesLE(Base64Codec.decode(data))
+    fun decodeBase64(data: String): ShortArray {
+        require(data.isNotEmpty() && data.length % 4 == 0)
+        require(data.matches(Regex("[A-Za-z0-9+/]+={0,2}"))) { "Malformed PCM block" }
+        val bytes = Base64Codec.decode(data)
+        require(bytes.isNotEmpty() && bytes.size % 2 == 0 && Base64Codec.encode(bytes) == data) { "Malformed PCM block" }
+        return fromBytesLE(bytes)
+    }
 
     /** Block duration in ms for a given sample count at 16kHz (integer, floor). */
     fun durationMs(samples: Int): Long = samples * 1_000L / SAMPLE_RATE.toLong()
