@@ -862,6 +862,7 @@ class PulseRepositoryImpl constructor(
                     when (signal) {
                         is PulseSocketClient.Signal.Connection -> {
                             connectedFlow.value = signal.connected
+                            if (!signal.connected) onlineIds.value = emptySet()
                             if (signal.connected) {
                                 // Rejoining cannot replay missed read/unread events.
                                 // Repair projections even when both journals are empty.
@@ -921,9 +922,12 @@ class PulseRepositoryImpl constructor(
                             eventsBus.tryEmit(PulseEvent.MessageRead(signal.conversationId, signal.userId, signal.lastReadAt))
                             scheduleConversationsRefresh()
                         }
-                        is PulseSocketClient.Signal.Typing -> eventsBus.tryEmit(
-                            PulseEvent.Typing(signal.conversationId, signal.userId, signal.userName, signal.isTyping),
-                        )
+                        is PulseSocketClient.Signal.Typing -> {
+                            if (connectedFlow.value && signal.conversationId.isNotBlank() &&
+                                signal.userId.isNotBlank() && signal.userId != viewerId) {
+                                eventsBus.tryEmit(PulseEvent.Typing(signal.conversationId, signal.userId, signal.userName, signal.isTyping))
+                            }
+                        }
                         is PulseSocketClient.Signal.PrivateFeedsChanged -> {
                             if (signal.userId == viewerId) eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
                         }

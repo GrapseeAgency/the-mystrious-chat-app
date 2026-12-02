@@ -4001,6 +4001,7 @@ final class RoomViewModel: ObservableObject {
     private var cancellables: Set<AnyCancellable> = []
     private var typingStopTask: Task<Void, Never>?
     private var lastTypingSentAt: TimeInterval?
+    private var incomingEffectHistory = PulseIncomingAlertHistory()
     private var draftSaveTask: Task<Void, Never>?
     private let draftJournal: PulseDraftJournal?
     private var flashClearTask: Task<Void, Never>?
@@ -4247,12 +4248,19 @@ final class RoomViewModel: ObservableObject {
         session.signals
             .receive(on: DispatchQueue.main)
             .sink { [weak self] signal in
-                guard let self else { return }
+                guard let self, session.sessionGeneration == self.readSessionGeneration else { return }
+                // The session commits before fanout. Read the latest stored
+                // row rather than writing an older queued UI callback back.
+                func committed(_ raw: [String: Any], room: String) -> WireChatMessage? {
+                    guard let incoming = PulseSession.decodeMessage(from: raw), incoming.conversationId == room,
+                          let current = try? session.store?.message(id: incoming.id, now: .distantPast),
+                          current.conversationId == room else { return nil }
+                    return current
+                }
                 switch signal {
                 case .messageNew(let convId, let raw):
                     guard convId == self.conversationId,
-                          let message = PulseSession.decodeMessage(from: raw) else { return }
-                    try? session.store?.upsert(messages: [message])
+                          let message = committed(raw, room: convId) else { return }
                     if message.parentId != nil {
                         // Counts come from storage, so duplicate relay deliveries
                         // and later deletion/expiry cannot inflate the reply chip.
@@ -4260,14 +4268,17 @@ final class RoomViewModel: ObservableObject {
                     }
                     upsert(message, countsAsArrival: true)
                     // REM-B F-MS-23 - effect-flagged rows burst full-screen.
-                    fireIncomingEffectIfAny(message, viewerId: session.viewer?.id, session: session)
-                    if message.senderId != session.viewer?.id {
+                    if message.incomingPreview(viewerId: session.viewer?.id, roomId: convId) != nil,
+                       incomingEffectHistory.admit(roomId: convId, messageId: message.id) {
+                        fireIncomingEffectIfAny(message, viewerId: session.viewer?.id, session: session)
+                    }
+                    if !message.isOutgoingFor(session.viewer?.id) {
                         Task { await session.markReadIfVisible(conversationId: self.conversationId) }
                     }
                 case .messageDeleted(let convId, let raw):
                     guard convId == self.conversationId else { return }
-                    if let message = PulseSession.decodeMessage(from: raw) {
-                        let tombstone = message.deletedCopy()
+                    if let message = committed(raw, room: convId), message.deletedAt != nil {
+                        let tombstone = message
                         pins.removeAll { $0.id == message.id }
                         searchResults.removeAll { $0.id == message.id }
                         // Section-5 "Copies outside message storage": the
@@ -4277,13 +4288,11 @@ final class RoomViewModel: ObservableObject {
                             try? FileManager.default.removeItem(at: stale)
                         }
                         upsert(tombstone)
-                        try? session.store?.upsert(messages: [tombstone])
                     }
                 case .messageReact(let convId, let raw):
                     guard convId == self.conversationId,
-                          let message = PulseSession.decodeMessage(from: raw) else { return }
+                          let message = committed(raw, room: convId) else { return }
                     upsert(message)
-                    try? session.store?.upsert(messages: [message])
                 case .conversationUpdated(let convId, _):
                     guard convId == self.conversationId else { return }
                     privacyReads.invalidateReads()
@@ -4312,8 +4321,7 @@ final class RoomViewModel: ObservableObject {
                     // the AUTHORITATIVE row (spec §0): upsert whole → the
                     // burn stamp, live tally and preview card paint instantly.
                     guard convId == self.conversationId,
-                          let message = PulseSession.decodeMessage(from: raw) else { return }
-                    try? session.store?.upsert(messages: [message])
+                          let message = committed(raw, room: convId) else { return }
                     upsert(message)
                 default:
                     break
@@ -4324,8 +4332,9 @@ final class RoomViewModel: ObservableObject {
         session.$connected.combineLatest(session.$isForeground)
             .removeDuplicates { $0.0 == $1.0 && $0.1 == $1.1 }
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] _, foreground in
-                guard let self else { return }
+            .sink { [weak self] connected, foreground in
+                guard let self, session.sessionGeneration == self.readSessionGeneration else { return }
+                if !connected || !foreground { self.typers = [] }
                 if foreground && session.activeRoomId == self.conversationId {
                     self.requestRefresh(session: session)
                     self.scheduleReceiptMembersRefresh(session: session)
@@ -4944,11 +4953,11 @@ final class RoomViewModel: ObservableObject {
     }
 
     func upsert(_ message: WireChatMessage, countsAsArrival: Bool = false) {
-        if countsAsArrival, let session, session.sessionGeneration == readSessionGeneration {
-            missedMessages.receive([message], roomId: conversationId, viewerId: session.viewer?.id, topicId: activeTopicId)
-        }
         let cached = try? session?.store?.message(id: message.id, now: .distantPast)
         let canonical = PulseMessageMerge.merge(cached, incoming: message)
+        if countsAsArrival, let session, session.sessionGeneration == readSessionGeneration {
+            missedMessages.receive([canonical], roomId: conversationId, viewerId: session.viewer?.id, topicId: activeTopicId)
+        }
         let river = PulseTimelineMerge.merge(messages, incoming: [canonical], topicId: activeTopicId)
         func project(_ rows: [WireChatMessage]) -> [WireChatMessage] {
             let local = PulseQuotePrivacy.project(rows, known: [canonical])

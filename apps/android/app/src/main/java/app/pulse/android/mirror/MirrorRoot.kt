@@ -313,10 +313,16 @@ internal fun MirrorRoot(
     }
 
     // R64 - typing state: relay events - per-conversation typer list (4s TTL).
-    var typers by remember { mutableStateOf<List<MirrorTyper>>(emptyList()) }
-    LaunchedEffect(viewerId, lifecycleOwner) {
+    var typers by remember(viewerId, repository.attachmentSessionKey()) { mutableStateOf<List<MirrorTyper>>(emptyList()) }
+    LaunchedEffect(viewerId, repository.attachmentSessionKey(), lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            typers = emptyList()
             if (viewerId == null) return@repeatOnLifecycle
+            launch {
+                repository.observeConnected().collect { connected ->
+                    if (!connected) typers = emptyList()
+                }
+            }
             launch {
                 repository.events().collect { event ->
                     if (event is PulseEvent.Typing && event.userId != viewerId) {
@@ -327,10 +333,9 @@ internal fun MirrorRoot(
                         } else {
                             typers.filter { !(it.userId == event.userId && it.conversationId == event.conversationId) }
                         }
-                    } else if (event is PulseEvent.MessageReceived || event is PulseEvent.MessageUpdated) {
-                        // Realtime snappiness: refetch the list when a message lands.
-                        runCatching { repository.refreshConversations() }
                     }
+                    // The repository already coalesces inbox refreshes. Do not
+                    // block ephemeral typing events on a second network request.
                 }
             }
             // Expire stale typers on a 1s beat (web ~4s auto-expiry parity).

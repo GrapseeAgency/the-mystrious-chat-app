@@ -2117,7 +2117,10 @@ public final class PulseSession: ObservableObject {
             if let committed {
                 noteIncomingAttention(conversationId: conversationId, message: committed)
             }
-        case .messageDeleted(let room, let raw), .messageReact(let room, let raw):
+        case .messageDeleted(let room, let raw):
+            cacheMessage(from: raw, conversationId: room, deleted: true)
+            noteInboxChanged()
+        case .messageReact(let room, let raw):
             cacheMessage(from: raw, conversationId: room)
             noteInboxChanged()
         case .messageEnvelope(_, let room, let raw):
@@ -2217,8 +2220,11 @@ public final class PulseSession: ObservableObject {
     /// Wave 0 offline hardening - every relayed message row lands in the
     /// cache so relaunch reads it back even when the surface is closed.
     @discardableResult
-    private func cacheMessage(from raw: [String: Any], conversationId: String) -> WireChatMessage? {
-        guard let store, let message = Self.decodeMessage(from: raw), message.conversationId == conversationId else { return nil }
+    private func cacheMessage(from raw: [String: Any], conversationId: String, deleted: Bool = false) -> WireChatMessage? {
+        guard let store, let decoded = Self.decodeMessage(from: raw), decoded.conversationId == conversationId else { return nil }
+        // A deletion event is authoritative even when a legacy relay omits
+        // deletedAt. Persist the tombstone before any room subscriber runs.
+        let message = deleted ? decoded.deletedCopy() : decoded
         noteMessageRevision(message.id)
         do {
             return try store.mergeMessages([message]).first
