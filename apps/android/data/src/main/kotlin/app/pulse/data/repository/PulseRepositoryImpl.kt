@@ -6361,6 +6361,25 @@ class PulseRepositoryImpl constructor(
         return anuxevePreview(api.anuxeveTree(owner))
     }
 
+    override suspend fun starlinkGraph(storyId:String):Result<app.pulse.protocol.StarlinkGraph?>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.starlinkGraph(owner,storyId)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
+        return anuxevePreview(result)
+    }
+    override suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean):Result<app.pulse.protocol.StarlinkGraph>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.starlinkChange(owner,storyId,targetId,linked,expected)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
+        return when(result){
+            is PulseResult.Success->Result.success(result.value)
+            is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Link not confirmed"))
+        }
+    }
     override suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> {
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         return anuxevePreview(api.anuxeveDiscoverySettings(owner))

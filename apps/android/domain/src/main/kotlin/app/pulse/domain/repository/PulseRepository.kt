@@ -997,6 +997,8 @@ interface PulseRepository {
     suspend fun anuxeveChange(peerId: String, action: String, revision: Long): Result<app.pulse.protocol.AnuxevePairDto> = Result.failure(UnsupportedOperationException("Connections unavailable"))
     suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
     suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> = Result.success(null)
+    suspend fun starlinkGraph(storyId:String):Result<app.pulse.protocol.StarlinkGraph?> = Result.success(null)
+    suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean):Result<app.pulse.protocol.StarlinkGraph> = Result.failure(UnsupportedOperationException("Starlink unavailable"))
     suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> = Result.success(null)
     suspend fun anuxeveDiscoverySave(pref:app.pulse.protocol.AnuxeveDiscoveryPreference):Result<app.pulse.protocol.AnuxeveDiscoverySettings> = Result.failure(UnsupportedOperationException("Discovery unavailable"))
     suspend fun anuxeveDiscover(scope:String,query:String,after:String):Result<app.pulse.protocol.AnuxeveDiscoveryPage> = Result.failure(UnsupportedOperationException("Discovery unavailable"))

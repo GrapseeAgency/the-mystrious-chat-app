@@ -36,6 +36,7 @@ sealed interface StoryViewerInput {
     data class Tick(val nowMs: Long) : StoryViewerInput
     data object TapNext : StoryViewerInput
     data object TapPrev : StoryViewerInput
+    data class JumpTo(val storyId:String):StoryViewerInput
     data class HoldStart(val nowMs: Long) : StoryViewerInput
     data class HoldEnd(val nowMs: Long) : StoryViewerInput
     data class PlaybackBlocked(val blocked: Boolean, val nowMs: Long) : StoryViewerInput
@@ -107,6 +108,7 @@ class StoryViewerStateMachine(
             is StoryViewerInput.Tick -> onTick(base, input.nowMs)
             is StoryViewerInput.TapNext -> goTo(base, base.index + 1)
             is StoryViewerInput.TapPrev -> if (base.index > 0) goTo(base, base.index - 1) else base
+            is StoryViewerInput.JumpTo -> base.flat.indexOfFirst{it.story.id==input.storyId && it.userId==base.current?.userId}.let{if(it>=0 && !base.dismissed) goTo(base,it) else base}
             is StoryViewerInput.HoldStart -> {
                 held = true
                 base.copy(paused = true).also { lastTickAt = input.nowMs }

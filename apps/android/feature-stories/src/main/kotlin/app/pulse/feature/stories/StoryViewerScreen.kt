@@ -47,6 +47,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -109,12 +111,14 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     var deleting by remember { mutableStateOf(false) }
     var deleteError by remember { mutableStateOf<String?>(null) }
     var viewersOpen by remember { mutableStateOf(false) }
+    var constellationTarget by remember { mutableStateOf<String?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<String?>(null) }
     var viewersTarget by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(state.current?.story?.id) {
         if (viewersTarget != state.current?.story?.id) { viewersOpen = false; viewersTarget = null; storiesVm.resetViewers() }
         if (deleteTarget != state.current?.story?.id) { confirmDelete = false; deleteTarget = null }
+        if (constellationTarget != state.current?.story?.id) constellationTarget=null
     }
 
     // Feed → machine: start-position pick, expiry re-filter (D2) and
@@ -127,7 +131,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }
     }
 
-    val blocked = viewersOpen || confirmDelete || deleting || deleteError != null
+    val blocked = viewersOpen || constellationTarget != null || confirmDelete || deleting || deleteError != null
     LaunchedEffect(machine, lifecycle, groups, flags.loadedOnce) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (isActive) {
@@ -203,7 +207,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                             holdJob.cancel()
                             if (holding) {
                                 machine.on(StoryViewerInput.HoldEnd(SystemClock.elapsedRealtime()))
-                            } else if (!released || viewersOpen || confirmDelete || dragY.value > 0.5f) {
+                            } else if (!released || viewersOpen || constellationTarget!=null || confirmDelete || dragY.value > 0.5f) {
                                 // drag release - never a zone tap
                             } else if (offset.x < size.width * 0.32f) {
                                 machine.on(StoryViewerInput.TapPrev)
@@ -300,6 +304,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     mine = current.mine,
                     viewCount = current.story.viewCount,
                     confirmDelete = confirmDelete,
+                    onOpenStarlink = {constellationTarget=current.story.id},
                     onOpenViewers = {
                         confirmDelete = false
                         viewersTarget = current.story.id
@@ -346,6 +351,11 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }
     }
 
+    if(constellationTarget!=null && session!=null && current!=null){
+        StarlinkSheet(storyId=constellationTarget!!,authorId=current.userId,session=session,storiesVm=storiesVm,
+            available=state.flat.filter{it.userId==current.userId}.map{it.story.id}.toSet(),
+            onClose={constellationTarget=null},onOpen={id->constellationTarget=null;machine.on(StoryViewerInput.JumpTo(id))})
+    }
     if (deleteError != null) ModalBottomSheet(onDismissRequest = { deleteError = null }, containerColor = EmberPalette.BubbleOut) {
         Text(deleteError.orEmpty(), color = Color.White, modifier = Modifier.padding(20.dp))
     }
@@ -427,6 +437,7 @@ private fun ViewerHeader(
     viewCount: Int,
     confirmDelete: Boolean,
     onOpenViewers: () -> Unit,
+    onOpenStarlink: () -> Unit,
     onAskDelete: () -> Unit,
     onCancelDelete: () -> Unit,
     onConfirmDelete: () -> Unit,
@@ -478,6 +489,9 @@ private fun ViewerHeader(
                 HeaderIconButton(onClick = onAskDelete) {
                     Icon(PulseIcons.Trash, contentDescription = "Delete status", tint = Color.White, modifier = Modifier.size(20.dp))
                 }
+            }
+            HeaderIconButton(onClick = onOpenStarlink) {
+                Text("✧",color=Color(0xFFF2DBA0),fontSize=24.sp,modifier=Modifier.semantics{contentDescription="Starlink constellation"})
             }
             HeaderIconButton(onClick = onClose) {
                 Icon(PulseIcons.X, contentDescription = "Close stories", tint = Color.White, modifier = Modifier.size(22.dp))

@@ -13,6 +13,7 @@ import type { AppUser } from '@/lib/types'
 import { apiJson, gradientFor } from '@/lib/pulse-utils'
 import { cn } from '@/lib/utils'
 import { UserAvatar } from '@/components/chat/user-avatar'
+import { StarlinkPanel } from './starlink-panel'
 
 // Shared stories contract (single source of truth for the wave) 
 
@@ -160,13 +161,15 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [viewersOpen, setViewersOpen] = useState(false)
+  const [starlinkId,setStarlinkId]=useState<string|null>(null)
 
   useEffect(() => {
     elapsedRef.current = 0
+    setStarlinkId(null)
   }, [position.storyId])
 
   useEffect(() => {
-    if (paused || dragging || viewersOpen || confirmDelete || !current) return
+    if (paused || dragging || viewersOpen || starlinkId || confirmDelete || !current) return
     let raf = 0
     startRef.current = performance.now() - elapsedRef.current
     const tick = (now: number) => {
@@ -181,7 +184,7 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [paused, dragging, viewersOpen, confirmDelete, current])
+  }, [paused, dragging, viewersOpen, starlinkId, confirmDelete, current])
 
   // mark others' stories as viewed (never my own) 
   const story = current?.flatItem.story ?? null
@@ -282,7 +285,7 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
       exit={{ opacity: 0, scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 380, damping: 34 }}
       style={{ y }}
-      drag="y"
+      drag={starlinkId?false:'y'}
       dragConstraints={{ top: 0, bottom: 0 }}
       dragElastic={{ top: 0.02, bottom: 0.65 }}
       onDragStart={() => {
@@ -360,6 +363,7 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
             </p>
             <p className="text-[11px] text-white/60">{story ? storyRelativeTime(story.createdAt) : ''}</p>
           </div>
+          {story&&!confirmDelete&&<button type="button" aria-label="Starlink constellation" onClick={()=>setStarlinkId(story.id)} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-xl text-amber-200">✧</button>}
           {isMine && story ? (
             <>
               <button
@@ -438,6 +442,9 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
         ) : null}
       </AnimatePresence>
 
+      {starlinkId&&story&&starlinkId===story.id&&current&&<StarlinkPanel key={starlinkId} viewer={me.id} author={current.flatItem.userId} story={starlinkId}
+        available={new Set(flat.filter(f=>f.userId===current.flatItem.userId).map(f=>f.story.id))}
+        onClose={()=>setStarlinkId(null)} onOpen={id=>{const target=flat.find(f=>f.userId===current.flatItem.userId&&f.story.id===id);setStarlinkId(null);if(target)goTo(target)}}/>}
       {/* viewers sheet (mine only) */}
       <AnimatePresence>
         {viewersOpen && isMine ? (

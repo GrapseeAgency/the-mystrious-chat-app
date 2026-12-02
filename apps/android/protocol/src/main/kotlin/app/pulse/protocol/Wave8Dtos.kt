@@ -249,3 +249,21 @@ data class AnuxeveDiscoverySettings(val ownerId:String,val preference:AnuxeveDis
 data class AnuxeveDiscoveryPerson(val id:String,val name:String,val username:String?,val color:String,val avatar:String?,val about:String)
 @Serializable
 data class AnuxeveDiscoveryPage(val ownerId:String,val scope:String,val people:List<AnuxeveDiscoveryPerson>,val nextCursor:String?)
+
+
+@Serializable
+data class StarlinkNode(val id:String,val label:String,val createdAt:String)
+@Serializable
+data class StarlinkEdge(val lowId:String,val highId:String)
+@Serializable
+data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:String,val canEdit:Boolean,val nodes:List<StarlinkNode>,val edges:List<StarlinkEdge>,val hasMore:Boolean) {
+    fun linked(a:String,b:String):Boolean=edges.any{(it.lowId==a&&it.highId==b)||(it.lowId==b&&it.highId==a)}
+    fun confirmed(viewer:String,anchor:String):StarlinkGraph{
+        val ids=nodes.map{it.id}
+        require(viewerId==viewer && storyId==anchor && authorId.isNotBlank() && canEdit==(viewerId==authorId))
+        require(ids.size in 1..24 && ids.toSet().size==ids.size && anchor in ids && nodes.all{it.id.isNotBlank()&&it.label.length<=80})
+        require(edges.size<=36 && edges.toSet().size==edges.size && edges.all{it.lowId<it.highId&&it.lowId in ids&&it.highId in ids})
+        require(ids.all{id->edges.count{it.lowId==id||it.highId==id}<=3})
+        return this
+    }
+}

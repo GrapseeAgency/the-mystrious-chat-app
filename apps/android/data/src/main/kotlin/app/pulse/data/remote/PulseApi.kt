@@ -1610,6 +1610,18 @@ class PulseApi(
             app.pulse.protocol.AnuxeveSocialWire.tree(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveTreeDto.serializer(),it),owner)
         }
 
+    private fun starlinkPath(owner:String,story:String)="/api/anuxeve/starlink/"+anuxeveQuery(story)+"?requesterId="+anuxeveQuery(owner)
+    suspend fun starlinkGraph(owner:String,story:String):PulseResult<app.pulse.protocol.StarlinkGraph> =
+        get(starlinkPath(owner,story)){
+            PulseJson.decodeFromString(app.pulse.protocol.StarlinkGraph.serializer(),it).confirmed(owner,story)
+        }
+    suspend fun starlinkChange(owner:String,story:String,target:String,linked:Boolean,expected:Boolean):PulseResult<app.pulse.protocol.StarlinkGraph> =
+        post(starlinkPath(owner,story),buildJsonObject{put("targetId",target);put("linked",linked);put("expectedLinked",expected)}){
+            PulseJson.decodeFromString(app.pulse.protocol.StarlinkGraph.serializer(),it).confirmed(owner,story).also{graph->
+                require(graph.canEdit && graph.nodes.any{n->n.id==target} && graph.linked(story,target)==linked)
+            }
+        }
+
     suspend fun anuxeveDiscoverySettings(owner:String):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
         get("/api/anuxeve/discovery"){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->require(r.ownerId==owner);r.preference.confirmed() }
