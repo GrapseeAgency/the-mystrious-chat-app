@@ -491,4 +491,53 @@ ALTER TABLE profile_expression ADD CONSTRAINT profile_expression_mood_check CHEC
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS music_visibility text CHECK(music_visibility IN ('private','connections'));
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS scene_visibility text CHECK(scene_visibility IN ('private','connections'));
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS tree_override text CHECK(tree_override IN ('oak','willow','pine'));
+-- Native conversation groups share the existing message/history/outbox
+-- contract. DMs retain their ordered pair, groups have no synthetic peer.
+ALTER TABLE rooms ALTER COLUMN low_id DROP NOT NULL;
+ALTER TABLE rooms ALTER COLUMN high_id DROP NOT NULL;
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_name text;
+ALTER TABLE rooms DROP CONSTRAINT IF EXISTS native_room_shape;
+ALTER TABLE rooms ADD CONSTRAINT native_room_shape CHECK(
+ (group_name IS NULL AND low_id IS NOT NULL AND high_id IS NOT NULL) OR
+ (group_name IS NOT NULL AND char_length(group_name) BETWEEN 1 AND 60 AND low_id IS NULL AND high_id IS NULL));
+CREATE TABLE IF NOT EXISTS native_group_members(
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id),
+ role text NOT NULL CHECK(role IN ('admin','member')),
+ joined_at timestamptz NOT NULL DEFAULT now(),
+ left_at timestamptz,
+ PRIMARY KEY(room_id,account_id)
+);
+CREATE INDEX IF NOT EXISTS native_group_member_account ON native_group_members(account_id,room_id) WHERE left_at IS NULL;
+CREATE TABLE IF NOT EXISTS native_group_creations(
+ owner_id text NOT NULL REFERENCES accounts(id),client_id text NOT NULL,
+ room_id text NOT NULL UNIQUE REFERENCES rooms(id),digest text NOT NULL,
+ PRIMARY KEY(owner_id,client_id)
+);
+CREATE OR REPLACE FUNCTION anuxeve_room_event() RETURNS trigger LANGUAGE plpgsql AS $anuxeve$
+DECLARE room_key text;
+BEGIN
+ IF TG_TABLE_NAME='rooms' THEN
+  IF TG_OP='DELETE' THEN room_key=OLD.id; ELSE room_key=NEW.id; END IF;
+ ELSE
+  IF TG_OP='DELETE' THEN room_key=OLD.room_id; ELSE room_key=NEW.room_id; END IF;
+ END IF;
+ IF TG_TABLE_NAME='room_reads' THEN
+  IF NOT coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=NEW.account_id),true) THEN RETURN NULL; END IF;
+ END IF;
+ INSERT INTO account_events(account_id)
+ SELECT low_id FROM rooms WHERE id=room_key AND low_id IS NOT NULL
+ UNION SELECT high_id FROM rooms WHERE id=room_key AND high_id IS NOT NULL
+ UNION SELECT account_id FROM native_group_members WHERE room_id=room_key AND left_at IS NULL;
+ RETURN NULL;
+END $anuxeve$;
+CREATE OR REPLACE FUNCTION native_group_member_event() RETURNS trigger LANGUAGE plpgsql AS $member$
+BEGIN
+ INSERT INTO account_events(account_id)
+ SELECT account_id FROM native_group_members WHERE room_id=NEW.room_id AND left_at IS NULL
+ UNION SELECT NEW.account_id;
+ RETURN NULL;
+END $member$;
+DROP TRIGGER IF EXISTS native_group_member_events ON native_group_members;
+CREATE TRIGGER native_group_member_events AFTER INSERT OR UPDATE ON native_group_members FOR EACH ROW EXECUTE FUNCTION native_group_member_event();
 COMMIT;

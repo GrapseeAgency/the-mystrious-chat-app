@@ -556,7 +556,7 @@ class PulseRepositoryImpl constructor(
                 failures=(failures+1).coerceAtMost(5)
                 delay(maxOf((1_000L shl failures).coerceAtMost(30_000L),(result.retryAfter?:0).toLong()*1000));continue
             }
-            val snapshot=(result as PulseResult.Success).value
+            val snapshot=when(result){is PulseResult.Success->result.value;is PulseResult.Failure->continue}
             val reconnected=!connectedFlow.value
             connectedFlow.value=true;onlineIds.value=snapshot.onlineIds.toSet();failures=0
             val now=android.os.SystemClock.elapsedRealtime()

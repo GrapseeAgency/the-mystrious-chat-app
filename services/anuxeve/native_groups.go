@@ -1,0 +1,126 @@
+package main
+
+import(
+ "context"
+ "database/sql"
+ "errors"
+ "net/http"
+ "sort"
+ "strings"
+ "unicode/utf8"
+ "fmt"
+)
+func nativeGroupID(id string)bool{return strings.HasPrefix(id,"g_")}
+func nativeRoomVisible(p string)string{
+ return "r.retired_at IS NULL AND ((r.group_name IS NULL AND "+p+" IN(r.low_id,r.high_id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))) OR (r.group_name IS NOT NULL AND EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=r.id AND g.account_id="+p+" AND g.left_at IS NULL) AND NOT EXISTS(SELECT 1 FROM native_group_members g JOIN blocks b ON (b.blocker="+p+" AND b.blocked=g.account_id) OR (b.blocked="+p+" AND b.blocker=g.account_id) WHERE g.room_id=r.id)))"
+}
+func lockNativeGroup(ctx context.Context,tx *sql.Tx,r *http.Request,owner,room string,allowBlocked bool)error{
+ if err:=lockAccounts(ctx,tx,owner);err!=nil{return err}
+ if err:=validSession(ctx,tx,r,owner);err!=nil{return err}
+ return lockNativeGroupRow(ctx,tx,owner,room,allowBlocked)
+}
+func lockNativeGroupRow(ctx context.Context,tx *sql.Tx,owner,room string,allowBlocked bool)error{
+ var id string
+ err:=tx.QueryRowContext(ctx,"SELECT r.id FROM rooms r JOIN native_group_members g ON g.room_id=r.id AND g.account_id=$2 AND g.left_at IS NULL WHERE r.id=$1 AND r.group_name IS NOT NULL AND r.retired_at IS NULL FOR UPDATE OF r,g",room,owner).Scan(&id)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Group unavailable.")};if err!=nil{return err}
+ if !allowBlocked{var ok bool;if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM rooms r WHERE r.id=$1 AND "+nativeRoomVisible("$2")+")",room,owner).Scan(&ok);err!=nil{return err};if !ok{return fail(404,"Group unavailable because of current privacy restrictions.")}}
+ return nil
+}
+func groupIDs(owner string,input []string)([]string,error){
+ seen:=map[string]bool{owner:true};ids:=[]string{owner}
+ if len(input)>250{return nil,fail(400,"Group member limit exceeded.")}
+ for _,id:=range input{if id==""||len(id)>128{return nil,fail(400,"Invalid member.")};if !seen[id]{ids=append(ids,id);seen[id]=true}}
+ sort.Strings(ids);if len(ids)>250{return nil,fail(400,"Group member limit exceeded.")};return ids,nil
+}
+func groupSpark(ctx context.Context,tx *sql.Tx,owner,peer string)error{
+ if owner==peer{return nil};lo,hi,err:=pair(owner,peer);if err!=nil{return err}
+ c,err:=getConnection(ctx,tx,lo,hi);if err!=nil{return err};denied,err:=blocked(ctx,tx,owner,peer);if err!=nil{return err}
+ if c.State!="accepted"||denied{return fail(403,"Only accepted connections can be added.")};return nil
+}
+func groupPairCheck(ctx context.Context,tx *sql.Tx,ids []string)error{
+ // Check the entire proposed roster in one bounded query. No blocked pair
+ // is silently put into a new group together.
+ for i,a:=range ids{for _,b:=range ids[i+1:]{denied,e:=blocked(ctx,tx,a,b);if e!=nil{return e};if denied{return fail(409,"Group members have incompatible privacy settings.")}}}
+ return nil
+}
+type nativeRoomCreate struct{CreatorID string `json:"creatorId"`;MemberIDs []string `json:"memberIds"`;IsGroup bool `json:"isGroup"`;Name *string `json:"name,omitempty"`;ClientID string `json:"clientId,omitempty"`}
+func(s *server) nativeCreateGroup(w http.ResponseWriter,r *http.Request,owner string,b nativeRoomCreate)error{
+ ctx:=r.Context();ids,err:=groupIDs(owner,b.MemberIDs);if err!=nil{return err};if len(ids)<3{return fail(400,"Choose at least two connections.")}
+ if !clientIDRE.MatchString(b.ClientID){return fail(400,"Durable group creation identity required.")}
+ name:="";if b.Name!=nil{name=strings.TrimSpace(*b.Name)};if name==""{name=fmt.Sprintf("Group of %d",len(ids))}
+ if utf8.RuneCountInString(name)>60{return fail(400,"Group name is too long.")}
+ digest:=s.digest(append([]string{"native-group-v1",name},ids...)...)
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,ids...);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var id,old string
+ err=tx.QueryRowContext(ctx,"SELECT room_id,digest FROM native_group_creations WHERE owner_id=$1 AND client_id=$2",owner,b.ClientID).Scan(&id,&old)
+ replay:=err==nil
+ if replay{if old!=digest{return fail(409,"Creation identity already used.")}}else{
+  if !errors.Is(err,sql.ErrNoRows){return err}
+  for _,peer:=range ids{if err=groupSpark(ctx,tx,owner,peer);err!=nil{return err}}
+  if err=groupPairCheck(ctx,tx,ids);err!=nil{return err}
+  key,e:=randomHex(16);if e!=nil{return e};id="g_"+key
+  if _,err=tx.ExecContext(ctx,"INSERT INTO rooms(id,group_name) VALUES($1,$2)",id,name);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,"INSERT INTO native_group_creations(owner_id,client_id,room_id,digest) VALUES($1,$2,$3,$4)",owner,b.ClientID,id,digest);err!=nil{return err}
+  for _,peer:=range ids{role:="member";if peer==owner{role="admin"};if _,err=tx.ExecContext(ctx,"INSERT INTO native_group_members(room_id,account_id,role) VALUES($1,$2,$3)",id,peer,role);err!=nil{return err}}
+ }
+ v,err:=nativeSummary(ctx,tx,id,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};status:=201;if replay{status=200}
+ respond(w,status,map[string]any{"conversation":v,"clientId":b.ClientID,"replayed":replay});return nil
+}
+func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room");peer:=r.PathValue("peer")
+ if !nativeGroupID(room){return fail(404,"Group unavailable.")}
+ var b struct{RequesterID string `json:"requesterId"`;UserIDs []string `json:"userIds,omitempty"`;UserID string `json:"userId,omitempty"`;Role string `json:"role,omitempty"`;Action string `json:"action,omitempty"`}
+ if err=decode(w,r,&b);err!=nil{return err};if b.RequesterID!=owner{return fail(403,"Account mismatch.")}
+ if peer==""{peer=b.UserID}
+ lockIDs:=[]string{owner};if r.Method=="POST"{lockIDs,err=groupIDs(owner,b.UserIDs)}else if peer!=""&&peer!=owner{lockIDs,err=groupIDs(owner,[]string{peer})}
+ if err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,lockIDs...);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ // Leaving and removing a member remain possible under a block restriction.
+ if err=lockNativeGroupRow(ctx,tx,owner,room,r.Method=="DELETE");err!=nil{return err}
+ var role string;if err=tx.QueryRowContext(ctx,"SELECT role FROM native_group_members WHERE room_id=$1 AND account_id=$2",room,owner).Scan(&role);err!=nil{return err}
+ var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_group_members WHERE room_id=$1 AND left_at IS NULL",room).Scan(&count);err!=nil{return err}
+ added:=[]string{};var promoted *string
+ switch r.Method{
+ case "POST":
+  if role!="admin"{return fail(403,"Group admin required.")}
+  for _,id:=range lockIDs{if id==owner{continue};if err=groupSpark(ctx,tx,owner,id);err!=nil{return err}
+   var existing *bool
+   err=tx.QueryRowContext(ctx,"SELECT left_at IS NOT NULL FROM native_group_members WHERE room_id=$1 AND account_id=$2",room,id).Scan(&existing)
+   if err==nil{if existing!=nil&&*existing{return fail(409,"A departed member cannot be re-added to this group.")};continue}
+   if !errors.Is(err,sql.ErrNoRows){return err};if count>=250{return fail(409,"Group member limit reached.")}
+   var denied bool
+   if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM native_group_members g JOIN blocks b ON (b.blocker=$2 AND b.blocked=g.account_id) OR (b.blocked=$2 AND b.blocker=g.account_id) WHERE g.room_id=$1)",room,id).Scan(&denied);err!=nil{return err}
+   if denied{return fail(409,"Group members have incompatible privacy settings.")}
+   if _,err=tx.ExecContext(ctx,"INSERT INTO native_group_members(room_id,account_id,role) VALUES($1,$2,'member')",room,id);err!=nil{return err};added=append(added,id);count++
+  }
+ case "PATCH":
+  if role!="admin"||peer==""{return fail(403,"Group admin required.")}
+  next:=b.Role;if b.Action=="promote"{next="admin"}else if b.Action=="demote"{next="member"}
+  if !oneOf(next,"admin","member"){return fail(400,"Invalid role.")}
+  var old string;if err=tx.QueryRowContext(ctx,"SELECT role FROM native_group_members WHERE room_id=$1 AND account_id=$2 AND left_at IS NULL",room,peer).Scan(&old);errors.Is(err,sql.ErrNoRows){return fail(404,"Member unavailable.")};if err!=nil{return err}
+  if old=="admin"&&next=="member"{var admins int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_group_members WHERE room_id=$1 AND role='admin' AND left_at IS NULL",room).Scan(&admins);err!=nil{return err};if admins<=1{return fail(409,"Keep at least one admin.")}}
+  if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET role=$3 WHERE room_id=$1 AND account_id=$2",room,peer,next);err!=nil{return err}
+ case "DELETE":
+  leave:=peer==""
+  if leave{peer=owner}else if peer==owner||role!="admin"{return fail(403,"Use Leave group or request an admin.")}
+  var targetRole string;var gone bool
+  err=tx.QueryRowContext(ctx,"SELECT role,left_at IS NOT NULL FROM native_group_members WHERE room_id=$1 AND account_id=$2",room,peer).Scan(&targetRole,&gone)
+  if errors.Is(err,sql.ErrNoRows){return fail(404,"Member unavailable.")};if err!=nil{return err}
+  if !gone{
+   if !leave&&targetRole=="admin"{return fail(403,"Demote the member first.")}
+   if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET left_at=now() WHERE room_id=$1 AND account_id=$2",room,peer);err!=nil{return err};count--
+   for _,q:=range []string{"DELETE FROM room_reads WHERE room_id=$1 AND account_id=$2","DELETE FROM room_typing WHERE room_id=$1 AND account_id=$2","DELETE FROM room_attention WHERE room_id=$1 AND account_id=$2","DELETE FROM room_pins WHERE room_id=$1 AND account_id=$2"}{if _,err=tx.ExecContext(ctx,q,room,peer);err!=nil{return err}}
+   if count==0{if _,err=tx.ExecContext(ctx,"UPDATE rooms SET retired_at=now() WHERE id=$1",room);err!=nil{return err}}else if targetRole=="admin"{
+    var admins int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_group_members WHERE room_id=$1 AND role='admin' AND left_at IS NULL",room).Scan(&admins);err!=nil{return err}
+    if admins==0{var chosen string;if err=tx.QueryRowContext(ctx,"SELECT account_id FROM native_group_members WHERE room_id=$1 AND left_at IS NULL ORDER BY joined_at,account_id LIMIT 1",room).Scan(&chosen);err!=nil{return err};if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET role='admin' WHERE room_id=$1 AND account_id=$2",room,chosen);err!=nil{return err};promoted=&chosen}
+   }
+  }
+ default:return fail(405,"Unsupported membership action.")
+ }
+ if _,err=tx.ExecContext(ctx,"UPDATE rooms SET changed_at=now(),retirement_revision=retirement_revision+1 WHERE id=$1",room);err!=nil{return err}
+ result:=map[string]any{"ok":true,"added":added,"remainingMembers":count,"promotedUserId":promoted}
+ if r.Method!="DELETE"{v,e:=nativeSummary(ctx,tx,room,owner);if e!=nil{return e};result["conversation"]=v}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
+}

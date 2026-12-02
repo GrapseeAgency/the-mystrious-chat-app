@@ -76,7 +76,7 @@ func(s *server) nativeRetirementWrite(w http.ResponseWriter,r *http.Request)erro
 }
 func(s *server) nativeRetirementReceipts(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");if after!=""&&!nativeCursorID.MatchString(after){return fail(400,"Invalid retirement cursor.")}
- rows,err:=s.db.QueryContext(r.Context(),"SELECT id,retired_at FROM rooms WHERE $1 IN (low_id,high_id) AND retired_at IS NOT NULL AND id COLLATE \"C\">$2 ORDER BY id COLLATE \"C\" LIMIT 101",owner,after);if err!=nil{return err};defer rows.Close()
+ rows,err:=s.db.QueryContext(r.Context(),"SELECT id,retired_at FROM (SELECT id,retired_at FROM rooms WHERE $1 IN (low_id,high_id) AND retired_at IS NOT NULL UNION ALL SELECT room_id,left_at FROM native_group_members WHERE account_id=$1 AND left_at IS NOT NULL) retired WHERE id COLLATE \"C\">$2 ORDER BY id COLLATE \"C\" LIMIT 101",owner,after);if err!=nil{return err};defer rows.Close()
  items:=[]map[string]any{};var cursor any
  for rows.Next(){var id string;var at time.Time;if err=rows.Scan(&id,&at);err!=nil{return err};if len(items)==100{cursor=items[99]["conversationId"];break};items=append(items,map[string]any{"viewerId":owner,"conversationId":id,"state":"deleted","deletedAt":nativeStamp(at)})};if err=rows.Err();err!=nil{return err}
  respond(w,200,map[string]any{"viewerId":owner,"receipts":items,"nextCursor":cursor});return nil

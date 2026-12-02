@@ -1670,7 +1670,7 @@ public final class PulseSession: ObservableObject {
                     await prefs?.syncFromServer(api:client,isCurrent:{[weak self] in self?.generation==epoch})
                     guard current(),isForeground else{continue}
                     realtimeRefreshTick+=1;noteInboxChanged();refreshOwnProfile()
-                    signals.send(.privateFeedsChanged(owner))
+                    signals.send(.privateFeedsChanged(userId:owner))
                     fingerprint=live.fingerprint;nextFull=now+30
                 }
                 try await Task.sleep(nanoseconds:2_000_000_000)
@@ -1722,7 +1722,7 @@ public final class PulseSession: ObservableObject {
             signaling: signaling,
             media: media,
             apiProvider: currentClient,
-            connectedProvider: { [weak self] in self?.generation == epoch && self?.connected == true },
+            connectedProvider: { [weak self] in self?.generation == epoch && self?.callSignalingReady == true },
             voiceCallBusy: { [weak self] in self?.generation == epoch && self?.callEngine?.isBusy == true },
             toasts: toasts,
         )

@@ -23,7 +23,7 @@ func recordReadBoundary(ctx context.Context,tx *sql.Tx,room,owner string,at time
 }
 func emitAttention(ctx context.Context,tx *sql.Tx,room,owner string,receipt bool)error{
  if _,err:=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
- if receipt{_,err:=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) SELECT CASE WHEN low_id=$2 THEN high_id ELSE low_id END FROM rooms WHERE id=$1 AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)",room,owner);return err};return nil
+ if receipt{_,err:=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) SELECT account_id FROM (SELECT low_id AS account_id FROM rooms WHERE id=$1 UNION SELECT high_id FROM rooms WHERE id=$1 UNION SELECT account_id FROM native_group_members WHERE room_id=$1 AND left_at IS NULL) peers WHERE account_id IS NOT NULL AND account_id<>$2 AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)",room,owner);return err};return nil
 }
 func(s *server) nativeReadIntent(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")

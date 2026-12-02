@@ -20,7 +20,7 @@ func(s *server) pinConversation(w http.ResponseWriter,r *http.Request)error{
  if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE account_id=$1 AND room_id=$2)",owner,room).Scan(&pinned);err!=nil{return err}
  if *b.Pinned&&pinned==nil{
   m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};limit,_:=pinLimits(m)
-  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM room_pins p JOIN rooms r ON r.id=p.room_id WHERE p.account_id=$1 AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))",owner).Scan(&count);err!=nil{return err}
+  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM room_pins p JOIN rooms r ON r.id=p.room_id WHERE p.account_id=$1 AND "+nativeRoomVisible("$1"),owner).Scan(&count);err!=nil{return err}
   if count>=limit{return fail(409,"Conversation pin limit reached.")}
   var at time.Time;if err=tx.QueryRowContext(ctx,"INSERT INTO room_pins(account_id,room_id) VALUES($1,$2) RETURNING pinned_at",owner,room).Scan(&at);err!=nil{return err};pinned=&at
  }else if !*b.Pinned&&pinned!=nil{

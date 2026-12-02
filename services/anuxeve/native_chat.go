@@ -49,7 +49,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  }
  receipts:=[]string{}
  if deleted==nil{
-  rows,e:=tx.QueryContext(ctx,"SELECT o.account_id FROM message_observations o WHERE o.message_id=$1 AND o.source<>'migrated' AND (o.account_id=$2 OR (coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true))) ORDER BY o.account_id",m.ID,owner)
+  rows,e:=tx.QueryContext(ctx,"SELECT o.account_id FROM message_observations o WHERE o.message_id=$1 AND o.source<>'migrated' AND (NOT EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=(SELECT room_id FROM messages WHERE id=$1) AND g.account_id=o.account_id AND g.left_at IS NOT NULL)) AND (o.account_id=$2 OR (coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true))) ORDER BY o.account_id",m.ID,owner)
   if e!=nil{return nil,e};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};receipts=append(receipts,membershipID(room,id))};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  }
  updated:=m.CreatedAt;if m.EditedAt!=nil{updated=*m.EditedAt};if deleted!=nil{updated=*deleted}
@@ -64,12 +64,17 @@ func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjectio
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
 }
 func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){
- var low,high string;var created,updated time.Time
- err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,created_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at) FROM rooms r WHERE id=$1 AND retired_at IS NULL AND $2 IN (low_id,high_id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))",room,owner).Scan(&low,&high,&created,&updated)
+ var low,high,groupName *string;var created,updated time.Time
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r WHERE id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&created,&updated)
  if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Conversation unavailable.")};if err!=nil{return nil,err}
  members:=[]map[string]any{}
- for _,id:=range []string{low,high}{
-  u,e:=nativeSender(ctx,tx,id);if e!=nil{return nil,e};u["readMembershipId"]=membershipID(room,id)
+ roles:=map[string]string{};ids:=[]string{}
+ if groupName!=nil{
+  rows,e:=tx.QueryContext(ctx,"SELECT account_id,role FROM native_group_members WHERE room_id=$1 AND left_at IS NULL ORDER BY joined_at,account_id",room);if e!=nil{return nil,e}
+  for rows.Next(){var id,role string;if e=rows.Scan(&id,&role);e!=nil{rows.Close();return nil,e};ids=append(ids,id);roles[id]=role};e=rows.Err();rows.Close();if e!=nil{return nil,e}
+ }else{if low==nil||high==nil{return nil,fail(404,"Conversation unavailable.")};ids=[]string{*low,*high}}
+ for _,id:=range ids{
+  u,e:=nativeSender(ctx,tx,id);if e!=nil{return nil,e};u["readMembershipId"]=membershipID(room,id);if groupName!=nil{u["role"]=roles[id]}
   var at *time.Time;var rev *string
   if e=tx.QueryRowContext(ctx,"SELECT (SELECT read_at FROM room_reads WHERE room_id=$1 AND account_id=$2),(SELECT revision FROM room_attention WHERE room_id=$1 AND account_id=$2)",room,id).Scan(&at,&rev);e!=nil{return nil,e}
   if id==owner{u["lastReadAt"]=at;if rev!=nil{u["readIntent"]=*rev+"."+membershipID(room,id)}}else{u["lastReadAt"]=nil}
@@ -81,12 +86,12 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  if err==nil{last,err=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return nil,err}}else if !errors.Is(err,sql.ErrNoRows){return nil,err}
  var pinned *time.Time
  if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2)",room,owner).Scan(&pinned);err!=nil{return nil,err}
- return map[string]any{"pinnedAt":pinned,"id":room,"isGroup":false,"isSelf":false,"broadcastMode":false,"name":nil,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":false,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- rows,err:=tx.QueryContext(ctx,"SELECT r.id FROM rooms r WHERE $1 IN (r.low_id,r.high_id) AND retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id)) ORDER BY (SELECT pinned_at FROM room_pins p WHERE p.room_id=r.id AND p.account_id=$1) DESC NULLS LAST,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
+ rows,err:=tx.QueryContext(ctx,"SELECT r.id FROM rooms r WHERE "+nativeRoomVisible("$1")+" ORDER BY (SELECT pinned_at FROM room_pins p WHERE p.room_id=r.id AND p.account_id=$1) DESC NULLS LAST,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
  if err!=nil{return err};ids:=[]string{};for rows.Next(){var id string;if err=rows.Scan(&id);err!=nil{rows.Close();return err};ids=append(ids,id)};err=rows.Err();rows.Close();if err!=nil{return err}
  items:=[]map[string]any{};for _,id:=range ids{v,e:=nativeSummary(ctx,tx,id,owner);if e!=nil{return e};items=append(items,v)}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversations":items});return nil
@@ -98,8 +103,8 @@ func (s *server) nativeRoom(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) nativeCreateRoom(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
- var b struct{CreatorID string `json:"creatorId"`;MemberIDs []string `json:"memberIds"`;IsGroup bool `json:"isGroup"`;Name *string `json:"name,omitempty"`}
- if err=decode(w,r,&b);err!=nil{return err};if b.CreatorID!=owner{return fail(403,"Account mismatch.")};if b.IsGroup{return fail(409,"Native group creation is not yet available on this migration target.")}
+ var b nativeRoomCreate
+ if err=decode(w,r,&b);err!=nil{return err};if b.CreatorID!=owner{return fail(403,"Account mismatch.")};if b.IsGroup{return s.nativeCreateGroup(w,r,owner,b)};if strings.HasSuffix(r.URL.Path,"/create-v2"){return fail(400,"Group creation required.")}
  peer:="";for _,id:=range b.MemberIDs{if id==owner{continue};if peer!=""&&peer!=id{return fail(400,"Select one contact.")};peer=id}
  low,high,err:=pair(owner,peer);if err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
@@ -129,7 +134,7 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
  if q.Get("topicId")!=""||q.Get("threadId")!=""{return fail(409,"Native scoped history is not yet available.")}
  limit:=50;if v:=q.Get("limit");v!=""{limit,err=strconv.Atoi(v);if err!=nil||limit<1||limit>200{return fail(400,"Invalid page size.")}}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- var allowed bool;err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM rooms r WHERE id=$1 AND retired_at IS NULL AND $2 IN(low_id,high_id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id)))",room,owner).Scan(&allowed);if err!=nil{return err};if !allowed{return fail(404,"Conversation unavailable.")}
+ var allowed bool;err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM rooms r WHERE id=$1 AND "+nativeRoomVisible("$2")+")",room,owner).Scan(&allowed);if err!=nil{return err};if !allowed{return fail(404,"Conversation unavailable.")}
  var rows *sql.Rows;var cursor nativeSyncCursor;syncMode:=q.Has("syncFrom")||q.Has("syncCursor");search:=strings.TrimSpace(q.Get("q"))
  if syncMode{
   if q.Has("before")||q.Has("after")||q.Has("since")||search!=""||q.Has("syncFrom")&&q.Has("syncCursor"){return fail(400,"Invalid sync request.")}

@@ -38,6 +38,7 @@ func (s *server) openRoom(w http.ResponseWriter,r *http.Request)error{
 }
 // Lock account pair before room row to serialize send, block and retirement.
 func lockRoom(ctx context.Context,tx *sql.Tx,r *http.Request,owner,room string,allowBlocked bool)error{
+ if nativeGroupID(room){return lockNativeGroup(ctx,tx,r,owner,room,allowBlocked)}
  var low,high string
  err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id FROM rooms WHERE id=$1 AND retired_at IS NULL AND ($2=low_id OR $2=high_id)",room,owner).Scan(&low,&high)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Conversation unavailable.")};if err!=nil{return err}
@@ -96,6 +97,7 @@ func (s *server) send(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) retireRoom(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
+ if nativeGroupID(room){return fail(400,"Groups cannot be deleted for both participants.")}
  var b struct{Confirm bool `json:"confirmBoth"`};if err=decode(w,r,&b);err!=nil{return err};if !b.Confirm{return fail(400,"Confirm deletion for both participants.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,true);err!=nil{return err}
