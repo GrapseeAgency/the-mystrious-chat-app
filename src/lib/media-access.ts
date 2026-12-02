@@ -13,6 +13,7 @@ import { db } from '@/lib/db'
 import { Prisma } from '../../prisma/generated-client'
 import { storyAudience,storyCirclesReady } from './story-access'
 import { isRetiredMedia } from '@/lib/anuxeve/retired-media'
+import { protectedUploadExists } from '@/lib/anuxeve/upload-quota'
 import {canReadPrivateProfile,privateCoverProtected} from '@/lib/anuxeve/private-profile'
 import { bearerToken, tokenAccepted, hashSessionToken } from '@/lib/session-token'
 
@@ -56,6 +57,7 @@ export async function mediaAccessDecision(req: Request, file: string, clock: () 
   const circles=await storyCirclesReady(db)
   const protectedCover=await privateCoverProtected(file)
   if (!token) {
+    if(await protectedUploadExists(db,file))return {kind:'denied',status:401,reason:'Sign in to view this attachment.'}
     if(protectedCover)return {kind:'denied',status:401,reason:'Sign in to view this profile cover.'}
     if(circles && (await db.$queryRaw<Array<{name:string}>>`SELECT name FROM AnuxeveProtectedStoryMedia WHERE name=${file}`).length)
       return {kind:'denied',status:401,reason:'Sign in to view this story.'}

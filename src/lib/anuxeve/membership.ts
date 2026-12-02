@@ -22,7 +22,7 @@ export async function activeMembership(tx:Tx,userId:string,now=Date.now()){
   AND NOT EXISTS(SELECT 1 FROM AnuxeveMembershipRevocation r WHERE r.grantId=g.id AND r.revokedAtMs<=${BigInt(now)})`
  return membershipView(grants)
 }
-async function schemaReady(tx:Tx){
+export async function membershipSchemaReady(tx:Tx){
  const rows=await tx.$queryRaw<Array<{n:bigint}>>`SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table'
  AND name IN ('AnuxeveMembershipGrant','AnuxeveMembershipRevocation','AnuxeveCollectible')`
  return Number(rows[0]?.n)===3
@@ -32,7 +32,7 @@ export async function membershipOwner(req:Request):Promise<string|Response>{
  const actor=await requireActionActor(req,'membership')
  if(actor instanceof Response)return actor
  if(!await protectedAccount(db,actor.userId))return socialJson({error:'Protected account required.'},403)
- if(!await schemaReady(db))return socialJson({error:'Membership migration required.'},503)
+ if(!await membershipSchemaReady(db))return socialJson({error:'Membership migration required.'},503)
  return actor.userId
 }
 async function peerAllowed(tx:Tx,owner:string,subject:string){

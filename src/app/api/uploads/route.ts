@@ -5,8 +5,11 @@ import { mkdir, writeFile, rename, unlink } from 'node:fs/promises'
 import path from 'node:path'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import type {Prisma} from '../../../../prisma/generated-client'
 import { DOC_MAX_BYTES, UPLOADS_DIR, UPLOAD_MIME, strField } from '@/lib/serializers'
 import { requireActionActor } from '@/lib/wallet-authorization'
+import { protectedAccount } from '@/lib/anuxeve/auth-guard'
+import { commitProtectedUpload } from '@/lib/anuxeve/upload-quota'
 
 import { readUploadBody, decodeUploadBase64, UploadInputError } from '@/lib/upload-input'
 import { uploadOperation, replayUploadOperation, commitUploadOperation, UploadOperationError } from '@/lib/upload-operation'
@@ -68,7 +71,7 @@ export async function POST(req: Request) {
     { status: 429, headers: { ...privateHeaders, 'Retry-After': '2' } })
   activeUploads++
   try {
-    const response = await upload(req)
+    const response = await upload(req,actor.userId)
     for (const [name, value] of Object.entries(privateHeaders)) response.headers.set(name, value)
     return response
   } catch (error) {
@@ -78,7 +81,7 @@ export async function POST(req: Request) {
   } finally { activeUploads-- }
 }
 
-async function upload(req: Request) {
+async function upload(req: Request,owner:string) {
   const body = await readUploadBody(req)
   const dataUrl = strField(body.dataUrl)
 
@@ -138,10 +141,11 @@ async function upload(req: Request) {
   // R42 - a stable client key turns a lost-ack retry into a replay of the
   // SAME stored file instead of a second orphan copy. Legacy callers
   // (web, old builds) keep the receipt-less path.
+  const isProtected=await protectedAccount(db,owner)
   let operation: ReturnType<typeof uploadOperation> = null
   try {
     operation = uploadOperation(body, mime, match[2])
-    if (operation) {
+    if (operation&&!isProtected) {
       const replayed = await replayUploadOperation(db, operation)
       if (replayed) return NextResponse.json({ filePath: replayed, imagePath: replayed }, { status: 201 })
     }
@@ -155,7 +159,7 @@ async function upload(req: Request) {
   // The durable store is authoritative. Never acknowledge an ephemeral-only
   // upload: both native outboxes would discard their upload bytes on that ack.
   const storedBytes = new Uint8Array(buffer)
-  const store = async (tx: typeof db) => {
+  const store = async (tx: Prisma.TransactionClient) => {
     await tx.uploadedFile.upsert({
       where: { name: filePath },
       create: { name: filePath, mime, bytes: storedBytes, size: buffer.length },
@@ -163,7 +167,10 @@ async function upload(req: Request) {
     })
   }
   try {
-    await commitUploadOperation(db, operation, filePath, store)
+    if(isProtected){
+      const saved=await commitProtectedUpload(db,owner,operation,filePath,buffer.length,store)
+      if(saved!==filePath)return NextResponse.json({filePath:saved,imagePath:saved},{status:201})
+    }else await commitUploadOperation(db, operation, filePath, store)
   } catch (error) {
     const mapped = operationErrorResponse(error)
     if (mapped) return mapped
