@@ -86,6 +86,7 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/v2/rooms/{room}",s.retireRoom)
  route(m,"GET /api/v2/rooms/{room}/messages",s.messages)
  route(m,"POST /api/v2/rooms/{room}/messages",s.send)
+ route(m,"POST /api/v2/rooms/{room}/read",s.readRoom)
  route(m,"GET /api/v2/stories",s.stories)
  route(m,"POST /api/v2/stories",s.publishStory)
  route(m,"DELETE /api/v2/stories/{story}",s.deleteStory)

@@ -1,0 +1,125 @@
+package main
+
+import (
+ "context"
+ "database/sql"
+ "errors"
+ "net/http"
+ "strings"
+ "unicode/utf8"
+)
+
+type profile struct{
+ user
+ Private bool `json:"privateAccount"`
+ Presence string `json:"presence"`
+ Discovery string `json:"discovery"`
+ Region *string `json:"region"`
+ Revision int64 `json:"revision"`
+}
+func readProfile(row scanner)(profile,error){
+ var p profile;err:=row.Scan(&p.ID,&p.Name,&p.Username,&p.Color,&p.About,&p.TreeStyle,&p.Private,&p.Presence,&p.Discovery,&p.Region,&p.Revision);return p,err
+}
+const profileColumns=userColumns+",private_account,presence,discovery,region,revision"
+func (s *server) profile(w http.ResponseWriter,r *http.Request)error{
+ id,err:=s.actor(r);if err!=nil{return err}
+ p,err:=readProfile(s.db.QueryRowContext(r.Context(),"SELECT "+profileColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
+ respond(w,200,p);return nil
+}
+func oneOf(s string,values ...string)bool{for _,v:=range values{if s==v{return true}};return false}
+func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
+ id,err:=s.actor(r);if err!=nil{return err}
+ var b struct{Name string `json:"name"`;About string `json:"about"`;Private bool `json:"privateAccount"`;Presence string `json:"presence"`;Discovery string `json:"discovery"`;Region *string `json:"region"`;Revision int64 `json:"revision"`}
+ if err=decode(w,r,&b);err!=nil{return err}
+ b.Name=strings.TrimSpace(b.Name);b.About=strings.TrimSpace(b.About)
+ if utf8.RuneCountInString(b.Name)<1||utf8.RuneCountInString(b.Name)>60||utf8.RuneCountInString(b.About)>280||!oneOf(b.Presence,"available","away","dnd","invisible")||!oneOf(b.Discovery,"off","region","global")||b.Revision<0{return fail(400,"Invalid profile settings.")}
+ if b.Discovery=="region"{if b.Region==nil{return fail(400,"Choose a broad region.")};v:=strings.ToLower(strings.Join(strings.Fields(*b.Region)," "));if utf8.RuneCountInString(v)<2||utf8.RuneCountInString(v)>64{return fail(400,"Choose a broad region.")};b.Region=&v}else{b.Region=nil}
+ if b.Private{b.Discovery="off";b.Region=nil}
+ ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,id);err!=nil{return err};if err=validSession(ctx,tx,r,id);err!=nil{return err}
+ p,err:=readProfile(tx.QueryRowContext(ctx,"UPDATE accounts SET name=$2,about=$3,private_account=$4,presence=$5,discovery=$6,region=$7,revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING "+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
+ if errors.Is(err,sql.ErrNoRows){return fail(409,"Profile changed. Refresh and retry.")};if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil
+}
+func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
+ id,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ scope:=r.URL.Query().Get("scope");if scope==""{scope="global"}
+ after:=r.URL.Query().Get("after");q:=strings.ToLower(strings.TrimPrefix(strings.TrimSpace(r.URL.Query().Get("q")),"@"))
+ if !oneOf(scope,"global","region")||len(after)>128||len(q)>128{return fail(400,"Invalid discovery query.")}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ var mode string;var region *string
+ if err=tx.QueryRowContext(ctx,"SELECT discovery,region FROM accounts WHERE id=$1",id).Scan(&mode,&region);err!=nil{return err}
+ if mode=="off"||(scope=="region"&&mode!="region"){return fail(403,"Enable the matching discovery setting.")}
+ rows,err:=tx.QueryContext(ctx,"SELECT id,name,username,color,about,tree_style FROM accounts a WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3) AND id COLLATE \"C\">$4 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY id COLLATE \"C\" LIMIT 31",id,scope,region,after,q)
+ if err!=nil{return err};defer rows.Close();people:=[]user{}
+ for rows.Next(){u,e:=scanUser(rows);if e!=nil{return e};people=append(people,u)}
+ if err=rows.Err();err!=nil{return err}
+ var next *string;if len(people)>30{v:=people[29].ID;next=&v;people=people[:30]}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":people,"nextCursor":next});return nil
+}
+func pair(a,b string)(string,string,error){if a==b||a==""||b==""||len(b)>128{return "","",fail(400,"Choose another account.")};if a>b{return b,a,nil};return a,b,nil}
+func lockAccounts(ctx context.Context,tx *sql.Tx,ids ...string)error{
+ if len(ids)==2&&ids[0]>ids[1]{ids[0],ids[1]=ids[1],ids[0]}
+ for _,id:=range ids{var actual string;err:=tx.QueryRowContext(ctx,"SELECT id FROM accounts WHERE id=$1 FOR UPDATE",id).Scan(&actual);if errors.Is(err,sql.ErrNoRows){return fail(404,"Account unavailable.")};if err!=nil{return err}}
+ return nil
+}
+func validSession(ctx context.Context,tx *sql.Tx,r *http.Request,owner string)error{
+ var ok bool;err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM sessions WHERE token_hash=$1 AND account_id=$2 AND revoked_at IS NULL AND expires_at>now())",hashToken(bearer(r)),owner).Scan(&ok);if err!=nil{return err};if !ok{return fail(401,"Sign in again.")};return nil
+}
+func blocked(ctx context.Context,tx *sql.Tx,a,b string)(bool,error){
+ var yes bool;err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM blocks WHERE (blocker=$1 AND blocked=$2) OR (blocked=$1 AND blocker=$2))",a,b).Scan(&yes);return yes,err
+}
+type connectionRow struct{State string;Requester *string;Revision int64}
+func getConnection(ctx context.Context,tx *sql.Tx,low,high string)(connectionRow,error){
+ var c connectionRow;err:=tx.QueryRowContext(ctx,"SELECT state,requester,revision FROM connections WHERE low_id=$1 AND high_id=$2",low,high).Scan(&c.State,&c.Requester,&c.Revision)
+ if errors.Is(err,sql.ErrNoRows){return connectionRow{State:"none"},nil};return c,err
+}
+func (c connectionRow) view(owner string)string{
+ if c.State=="accepted"{return "connected"};if c.State=="none"{return "none"};if c.Requester!=nil&&*c.Requester==owner{return "outgoing"};return "incoming"
+}
+func connectionReceipt(owner,peer string,c connectionRow)map[string]any{return map[string]any{"ownerId":owner,"peerId":peer,"state":c.view(owner),"revision":c.Revision}}
+func (s *server) connection(w http.ResponseWriter,r *http.Request)error{return s.connectionAction(w,r,false)}
+func (s *server) changeConnection(w http.ResponseWriter,r *http.Request)error{return s.connectionAction(w,r,true)}
+func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change bool)error{
+ owner,err:=s.actor(r);if err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
+ var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`}
+ if change{if err=decode(w,r,&b);err!=nil{return err}}
+ ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,low,high);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ yes,err:=blocked(ctx,tx,owner,peer);if err!=nil{return err};if yes{return fail(404,"Connection unavailable.")}
+ c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err}
+ if change{
+  if b.Revision!=c.Revision{return fail(409,"Connection changed. Refresh and retry.")}
+  view:=c.view(owner)
+  switch{
+  case b.Action=="spark"&&view=="none":c.State="pending";c.Requester=&owner
+  case b.Action=="accept"&&view=="incoming":c.State="accepted"
+  case b.Action=="decline"&&view=="incoming",b.Action=="cancel"&&view=="outgoing",b.Action=="remove"&&view=="connected":c.State="none";c.Requester=nil
+  default:return fail(409,"Action unavailable.")
+  }
+  c.Revision++
+  if _,err=tx.ExecContext(ctx,"INSERT INTO connections(low_id,high_id,state,requester,revision) VALUES($1,$2,$3,$4,$5) ON CONFLICT(low_id,high_id) DO UPDATE SET state=excluded.state,requester=excluded.requester,revision=excluded.revision",low,high,c.State,c.Requester,c.Revision);err!=nil{return err}
+ }
+ if err=tx.Commit();err!=nil{return err};respond(w,200,connectionReceipt(owner,peer,c));return nil
+}
+func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming"){return fail(400,"Invalid page.")}
+ rows,err:=s.db.QueryContext(r.Context(),"SELECT a.id,a.name,a.username,c.state,c.requester,c.revision FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state<>'none' AND a.id COLLATE \"C\">$2 AND ($3='all' OR (c.state='pending' AND c.requester<>$1)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",owner,after,filter)
+ if err!=nil{return err};defer rows.Close()
+ items:=[]map[string]any{}
+ for rows.Next(){var id,name,username string;var c connectionRow;if err=rows.Scan(&id,&name,&username,&c.State,&c.Requester,&c.Revision);err!=nil{return err};items=append(items,map[string]any{"peerId":id,"name":name,"username":username,"state":c.view(owner),"revision":c.Revision})}
+ if err=rows.Err();err!=nil{return err};var next any;if len(items)>50{items=items[:50];next=items[49]["peerId"]}
+ respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next});return nil
+}
+func (s *server) block(w http.ResponseWriter,r *http.Request)error{return s.setBlock(w,r,true)}
+func (s *server) unblock(w http.ResponseWriter,r *http.Request)error{return s.setBlock(w,r,false)}
+func (s *server) setBlock(w http.ResponseWriter,r *http.Request,value bool)error{
+ owner,err:=s.actor(r);if err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
+ ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,low,high);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ if value{
+  if _,err=tx.ExecContext(ctx,"INSERT INTO blocks(blocker,blocked) VALUES($1,$2) ON CONFLICT DO NOTHING",owner,peer);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,"UPDATE connections SET state='none',requester=NULL,revision=revision+1 WHERE low_id=$1 AND high_id=$2 AND state<>'none'",low,high);err!=nil{return err}
+ }else{if _,err=tx.ExecContext(ctx,"DELETE FROM blocks WHERE blocker=$1 AND blocked=$2",owner,peer);err!=nil{return err}}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"peerId":peer,"blocked":value});return nil
+}

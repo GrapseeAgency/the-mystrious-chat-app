@@ -1,0 +1,96 @@
+package main
+
+import (
+ "context"
+ "database/sql"
+ "errors"
+ "net/http"
+ "regexp"
+ "strings"
+ "time"
+ "unicode/utf8"
+)
+
+var clientIDRE=regexp.MustCompile("^[a-zA-Z0-9_-]{16,128}$")
+type roomSummary struct{ID string `json:"id"`;PeerID string `json:"peerId"`;Name string `json:"name"`;Unread int64 `json:"unreadCount"`;CreatedAt time.Time `json:"createdAt"`}
+type message struct{ID string `json:"id"`;SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Body string `json:"body"`;Effect string `json:"effect"`;CreatedAt time.Time `json:"createdAt"`}
+func scanMessage(row scanner)(message,error){var m message;err:=row.Scan(&m.ID,&m.SenderID,&m.ClientID,&m.Body,&m.Effect,&m.CreatedAt);return m,err}
+const messageColumns="id,sender_id,client_id,body,effect,created_at"
+func (s *server) rooms(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err}
+ rows,err:=s.db.QueryContext(r.Context(),"SELECT r.id,a.id,a.name,(SELECT count(*) FROM messages m WHERE m.room_id=r.id AND m.sender_id<>$1 AND m.created_at>coalesce((SELECT read_at FROM room_reads rr WHERE rr.room_id=r.id AND rr.account_id=$1),'-infinity'::timestamptz)),r.created_at FROM rooms r JOIN accounts a ON a.id=CASE WHEN r.low_id=$1 THEN r.high_id ELSE r.low_id END WHERE (r.low_id=$1 OR r.high_id=$1) AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
+ if err!=nil{return err};defer rows.Close();items:=[]roomSummary{}
+ for rows.Next(){var item roomSummary;if err=rows.Scan(&item.ID,&item.PeerID,&item.Name,&item.Unread,&item.CreatedAt);err!=nil{return err};items=append(items,item)}
+ if err=rows.Err();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"rooms":items});return nil
+}
+func (s *server) openRoom(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err}
+ var b struct{PeerID string `json:"peerId"`};if err=decode(w,r,&b);err!=nil{return err};low,high,err:=pair(owner,b.PeerID);if err!=nil{return err}
+ ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,low,high);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ yes,err:=blocked(ctx,tx,low,high);if err!=nil{return err};if yes{return fail(404,"Conversation unavailable.")}
+ c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err};if c.State!="accepted"{return fail(403,"An accepted Spark is required.")}
+ id,err:=randomHex(16);if err!=nil{return err}
+ err=tx.QueryRowContext(ctx,"INSERT INTO rooms(id,low_id,high_id) VALUES($1,$2,$3) ON CONFLICT(low_id,high_id) WHERE retired_at IS NULL DO NOTHING RETURNING id",id,low,high).Scan(&id)
+ if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT id FROM rooms WHERE low_id=$1 AND high_id=$2 AND retired_at IS NULL",low,high).Scan(&id)};if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":id});return nil
+}
+// Lock account pair before room row to serialize send, block and retirement.
+func lockRoom(ctx context.Context,tx *sql.Tx,r *http.Request,owner,room string,allowBlocked bool)error{
+ var low,high string
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id FROM rooms WHERE id=$1 AND retired_at IS NULL AND ($2=low_id OR $2=high_id)",room,owner).Scan(&low,&high)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Conversation unavailable.")};if err!=nil{return err}
+ if err=lockAccounts(ctx,tx,low,high);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var id string;err=tx.QueryRowContext(ctx,"SELECT id FROM rooms WHERE id=$1 AND retired_at IS NULL FOR UPDATE",room).Scan(&id)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Conversation unavailable.")};if err!=nil{return err}
+ if !allowBlocked{yes,e:=blocked(ctx,tx,low,high);if e!=nil{return e};if yes{return fail(404,"Conversation unavailable.")}}
+ return nil
+}
+func (s *server) messages(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ before:=r.URL.Query().Get("before")
+ var at time.Time;var key string
+ if before!=""{parts:=strings.SplitN(before,"|",2);if len(parts)!=2||len(parts[1])!=32{return fail(400,"Invalid cursor.")};at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid cursor.")};key=parts[1]}
+ rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT 51",room,key,at)
+ if err!=nil{return err};items:=[]message{}
+ for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
+ var next any;if len(items)>50{items=items[:50];m:=items[49];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}
+ // No read receipt merely for polling. Explicit viewport acknowledgement below.
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"messages":items,"nextCursor":next});return nil
+}
+func (s *server) readRoom(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
+ var b struct{MessageID string `json:"messageId"`};if err=decode(w,r,&b);err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ var at time.Time;err=tx.QueryRowContext(ctx,"SELECT created_at FROM messages WHERE room_id=$1 AND id=$2",room,b.MessageID).Scan(&at)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO room_reads(room_id,account_id,read_at) VALUES($1,$2,$3) ON CONFLICT(room_id,account_id) DO UPDATE SET read_at=greatest(room_reads.read_at,excluded.read_at)",room,owner,at);err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"messageId":b.MessageID});return nil
+}
+func (s *server) send(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
+ var b struct{Body string `json:"body"`;Effect string `json:"effect"`;ClientID string `json:"clientId"`};if err=decode(w,r,&b);err!=nil{return err}
+ b.Body=strings.TrimSpace(b.Body);if b.Effect==""{b.Effect="none"}
+ if utf8.RuneCountInString(b.Body)<1||utf8.RuneCountInString(b.Body)>8000||!clientIDRE.MatchString(b.ClientID)||!oneOf(b.Effect,"none","explosive","magic"){return fail(400,"Invalid message.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,b.ClientID))
+ if err==nil{if old.Body!=b.Body||old.Effect!=b.Effect{return fail(409,"Send identity already used.")};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil}
+ if !errors.Is(err,sql.ErrNoRows){return err}
+ id,err:=randomHex(16);if err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect) VALUES($1,$2,$3,$4,$5,$6) RETURNING "+messageColumns,id,room,owner,b.ClientID,b.Body,b.Effect));if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,201,map[string]any{"roomId":room,"message":m});return nil
+}
+func (s *server) retireRoom(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
+ var b struct{Confirm bool `json:"confirmBoth"`};if err=decode(w,r,&b);err!=nil{return err};if !b.Confirm{return fail(400,"Confirm deletion for both participants.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,true);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"DELETE FROM messages WHERE room_id=$1",room);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"DELETE FROM room_reads WHERE room_id=$1",room);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"UPDATE rooms SET retired_at=now() WHERE id=$1",room);err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"retired":true});return nil
+}

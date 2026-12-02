@@ -21,7 +21,7 @@ import (
  "golang.org/x/crypto/scrypt"
 )
 
-var emailRE=regexp.MustCompile("^[a-z0-9.!#$%&'*+/=?^_\\x60{|}~-]{1,64}@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
+var emailRE=regexp.MustCompile("^[a-z0-9.!#$%&'*+/=?^_\\x60{|}~-]{1,64}@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 var usernameRE=regexp.MustCompile("^[a-z0-9_]{3,32}$")
 var tokenRE=regexp.MustCompile("^[0-9a-f]{64}$")
 var challengeRE=regexp.MustCompile("^[0-9a-f]{48}$")
