@@ -47,6 +47,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { GroupAvatar, UserAvatar } from '@/components/chat/user-avatar'
 import { StatusGlyph } from '@/components/profile/status-glyph'
 import { ReportPanel } from '@/components/chat/report-panel'
+import { AnuxeveConnectionControl } from '@/components/profile/anuxeve-connections'
 
 const itemVariants = {
   hidden: { opacity: 0, y: 14 },
@@ -496,6 +497,8 @@ export function UserProfileSheet({
               </motion.button>
             ) : null}
           </motion.div>
+
+          {open && me && user.id !== me.id && !blockQ.data && <AnuxeveConnectionControl key={me.id+':'+user.id} owner={me.id} peer={user.id} />}
 
           {/*  R47 - block / unblock (danger quiet row; toggles in place) + R48 report  */}
           {!isSelfView ? (
