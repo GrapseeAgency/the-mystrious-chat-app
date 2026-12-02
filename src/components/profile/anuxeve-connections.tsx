@@ -10,7 +10,7 @@ import type { ConnectionAction, ConnectionView } from '@/lib/anuxeve/connection-
 type Pair = {ownerId:string;peerId:string;state:ConnectionView;revision:number}
 type Connection = Omit<Pair,'ownerId'> & {name:string;username:string|null}
 type Page = {ownerId:string;connections:Connection[];nextCursor:string|null}
-type Tree = {ownerId:string;stage:number;blossoms:number;birds:number;friends:number;stories:number;recentMessages:number}
+type Tree = {ownerId:string;stage:number;blossoms:number;birds:number;friends:number;stories:number;recentMessages:number;treeStyle?:'oak'|'willow'|'pine'}
 
 function ownerRequest<T>(owner:string,path:string,init?:RequestInit) {
   const token = readStoredToken(owner)
@@ -67,14 +67,22 @@ export function AnuxeveConnectionControl({owner,peer}:{owner:string;peer:string}
 }
 
 function TreeIllustration({tree}:{tree:Tree}){
-  const leaves=[[88,87],[113,64],[148,49],[180,34],[212,50],[245,68],[268,91],[151,92],[207,89],[179,72],[112,106],[245,110]]
+  const style=tree.treeStyle??'oak'
+  const leaves=style==='willow'?[[180,34],[143,39],[217,39],[113,53],[247,53],[90,74],[270,74],[84,96],[276,96],[105,112],[255,112],[180,63]]
+    :style==='pine'?[[180,24],[180,41],[162,58],[198,58],[145,78],[215,78],[180,72],[127,100],[233,100],[151,112],[209,112],[180,100]]
+    :[[88,87],[113,64],[148,49],[180,34],[212,50],[245,68],[268,91],[151,92],[207,89],[179,72],[112,106],[245,110]]
+  const branches=style==='willow'?'M180 148 Q174 105 180 38 M180 53 Q113 17 90 110 M180 53 Q247 17 270 110 M180 74 Q125 48 112 119 M180 74 Q235 48 248 119'
+    :style==='pine'?'M180 148 L180 24 M180 63 L150 72 M180 63 L210 72 M180 91 L120 107 M180 91 L240 107'
+    :'M180 148 Q174 106 180 57 M180 115 Q145 89 113 64 M180 107 Q217 84 245 68 M180 78 L148 49 M180 78 L212 50'
   const n=Math.min(leaves.length,2+tree.stage*2)
-  return <svg viewBox="0 0 360 168" className="h-auto w-full" role="img" aria-label={`Living tree, growth stage ${tree.stage+1} of 6`}>
+  return <svg viewBox="0 0 360 168" className="h-auto w-full" role="img" aria-label={`Living ${style} tree, growth stage ${tree.stage+1} of 6`}>
     <rect width="360" height="168" rx="14" fill="#182c2c"/>
     <circle cx="294" cy="31" r="14" fill="#f2ddab" opacity=".8"/>
     <path d="M0 142 Q90 128 180 143 T360 141 V168 H0Z" fill="#29493e"/>
-    <path d="M180 148 Q174 106 180 57 M180 115 Q145 89 113 64 M180 107 Q217 84 245 68 M180 78 L148 49 M180 78 L212 50" stroke="#af9273" strokeWidth={7+tree.stage} strokeLinecap="round" fill="none"/>
-    {leaves.slice(0,n).map(([x,y],i)=><ellipse key={i} cx={x} cy={y} rx={18+tree.stage} ry={13+tree.stage} fill={i%2?'#638e6a':'#87aa79'} opacity=".94"/>)}
+    <path d={branches} stroke="#af9273" strokeWidth={7+tree.stage} strokeLinecap="round" fill="none"/>
+    {leaves.slice(0,n).map(([x,y],i)=>style==='pine'
+      ?<path key={i} d={`M${x} ${y-17-tree.stage} l${17+tree.stage} ${27+tree.stage} h-${2*(17+tree.stage)} Z`} fill={i%2?'#426c64':'#679789'}/>
+      :<ellipse key={i} cx={x} cy={y} rx={style==='willow'?10+tree.stage:18+tree.stage} ry={style==='willow'?22+tree.stage:13+tree.stage} fill={style==='willow'?(i%2?'#799764':'#abc28a'):(i%2?'#638e6a':'#87aa79')} opacity=".94"/>)} 
     {leaves.slice(0,tree.blossoms).map(([x,y],i)=><circle key={'flower'+i} cx={x+4} cy={y-4} r="5" fill="#f1c1a5" stroke="#f7e3bd" strokeWidth="1.5"/>)}
     {Array.from({length:tree.birds},(_,i)=><path key={'bird'+i} d={`M${26+i*45} ${25+(i%3)*10} q5 -5 10 0 q5 -5 10 0`} stroke="#f6e4c3" strokeWidth="1.5" fill="none" strokeLinecap="round"/>)}
   </svg>
@@ -89,13 +97,13 @@ export function AnuxeveSocialProfile({owner}:{owner:string}){
   },retry:false,refetchInterval:15_000})
   const tree=useQuery({queryKey:['anuxeve-tree',owner],queryFn:async({signal})=>{
     const t=await ownerRequest<Tree>(owner,'/api/anuxeve/tree',{signal})
-    if(t.ownerId!==owner)throw new Error('Account session changed.')
+    if(t.ownerId!==owner || (t.treeStyle!==undefined && !['oak','willow','pine'].includes(t.treeStyle)))throw new Error('Living tree was not confirmed.')
     return t
   },retry:false,refetchInterval:30_000})
   if(hidden(list.error)&&hidden(tree.error))return null
   return <section aria-label="Living profile and connections" className="mx-5 mt-6 space-y-4">
     {tree.data?<div className="rounded-2xl border border-current/10 p-3">
-      <h3 className="mb-2 text-sm font-semibold">Your living tree</h3>
+      <h3 className="mb-2 text-sm font-semibold">Your living tree · <span className="capitalize">{tree.data.treeStyle??'oak'}</span></h3>
       <TreeIllustration tree={tree.data}/>
       <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">{tree.data.friends} connections · {tree.data.stories} active stories · {tree.data.recentMessages} messages this week</p>
       <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Visible only to you in this preview.</p>

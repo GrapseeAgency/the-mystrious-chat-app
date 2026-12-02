@@ -1134,15 +1134,47 @@ private struct AnuxeveTreeCanvas: View {
             var ground=Path()
             ground.move(to:pt(0,142));ground.addQuadCurve(to:pt(180,143),control:pt(90,128));ground.addQuadCurve(to:pt(360,141),control:pt(270,158));ground.addLine(to:pt(360,168));ground.addLine(to:pt(0,168));ground.closeSubpath()
             context.fill(ground,with:.color(Color(red:0.16,green:0.29,blue:0.24)))
+            let style=tree.treeStyle ?? "oak"
             var trunk=Path()
-            trunk.move(to:pt(180,148));trunk.addQuadCurve(to:pt(180,57),control:pt(174,106))
-            trunk.move(to:pt(180,115));trunk.addQuadCurve(to:pt(113,64),control:pt(145,89))
-            trunk.move(to:pt(180,107));trunk.addQuadCurve(to:pt(245,68),control:pt(217,84))
-            trunk.move(to:pt(180,78));trunk.addLine(to:pt(148,49));trunk.move(to:pt(180,78));trunk.addLine(to:pt(212,50))
+            switch style{
+            case "willow":
+                trunk.move(to:pt(180,148));trunk.addQuadCurve(to:pt(180,38),control:pt(174,105))
+                trunk.move(to:pt(180,53));trunk.addQuadCurve(to:pt(90,110),control:pt(113,17))
+                trunk.move(to:pt(180,53));trunk.addQuadCurve(to:pt(270,110),control:pt(247,17))
+                trunk.move(to:pt(180,74));trunk.addQuadCurve(to:pt(112,119),control:pt(125,48))
+                trunk.move(to:pt(180,74));trunk.addQuadCurve(to:pt(248,119),control:pt(235,48))
+            case "pine":
+                trunk.move(to:pt(180,148));trunk.addLine(to:pt(180,24))
+                trunk.move(to:pt(180,63));trunk.addLine(to:pt(150,72))
+                trunk.move(to:pt(180,63));trunk.addLine(to:pt(210,72))
+                trunk.move(to:pt(180,91));trunk.addLine(to:pt(120,107))
+                trunk.move(to:pt(180,91));trunk.addLine(to:pt(240,107))
+            default:
+                trunk.move(to:pt(180,148));trunk.addQuadCurve(to:pt(180,57),control:pt(174,106))
+                trunk.move(to:pt(180,115));trunk.addQuadCurve(to:pt(113,64),control:pt(145,89))
+                trunk.move(to:pt(180,107));trunk.addQuadCurve(to:pt(245,68),control:pt(217,84))
+                trunk.move(to:pt(180,78));trunk.addLine(to:pt(148,49))
+                trunk.move(to:pt(180,78));trunk.addLine(to:pt(212,50))
+            }
             context.stroke(trunk,with:.color(Color(red:0.69,green:0.57,blue:0.45)),style:StrokeStyle(lineWidth:CGFloat(7+tree.stage)*s,lineCap:.round))
-            let leaves:[CGPoint]=[(88,87),(113,64),(148,49),(180,34),(212,50),(245,68),(268,91),(151,92),(207,89),(179,72),(112,106),(245,110)].map {pt(CGFloat($0.0),CGFloat($0.1))}
+            let positions:[(CGFloat,CGFloat)]
+            switch style{
+            case "willow":positions=[(180,34),(143,39),(217,39),(113,53),(247,53),(90,74),(270,74),(84,96),(276,96),(105,112),(255,112),(180,63)]
+            case "pine":positions=[(180,24),(180,41),(162,58),(198,58),(145,78),(215,78),(180,72),(127,100),(233,100),(151,112),(209,112),(180,100)]
+            default:positions=[(88,87),(113,64),(148,49),(180,34),(212,50),(245,68),(268,91),(151,92),(207,89),(179,72),(112,106),(245,110)]
+            }
+            let leaves=positions.map{pt($0.0,$0.1)}
             for (i,p) in leaves.prefix(2+tree.stage*2).enumerated() {
-                context.fill(oval(p,CGFloat(18+tree.stage),CGFloat(13+tree.stage)),with:.color(i%2==0 ? Color(red:0.53,green:0.67,blue:0.47):Color(red:0.39,green:0.56,blue:0.42)))
+                if style=="pine"{
+                    let r=CGFloat(17+tree.stage)*s
+                    var triangle=Path();triangle.move(to:CGPoint(x:p.x,y:p.y-r))
+                    triangle.addLine(to:CGPoint(x:p.x+r,y:p.y+10*s));triangle.addLine(to:CGPoint(x:p.x-r,y:p.y+10*s));triangle.closeSubpath()
+                    context.fill(triangle,with:.color(i%2==0 ? Color(red:0.40,green:0.59,blue:0.54):Color(red:0.26,green:0.42,blue:0.39)))
+                }else{
+                    let willow=style=="willow"
+                    let tint:Color=willow ? (i%2==0 ? Color(red:0.67,green:0.76,blue:0.54):Color(red:0.47,green:0.59,blue:0.39)) : (i%2==0 ? Color(red:0.53,green:0.67,blue:0.47):Color(red:0.39,green:0.56,blue:0.42))
+                    context.fill(oval(p,CGFloat((willow ? 10:18)+tree.stage),CGFloat((willow ? 22:13)+tree.stage)),with:.color(tint))
+                }
             }
             for p in leaves.prefix(tree.blossoms) {context.fill(oval(CGPoint(x:p.x+4*s,y:p.y-4*s),5,5),with:.color(Color(red:0.945,green:0.76,blue:0.65)))}
             for i in 0..<tree.birds {
@@ -1165,7 +1197,7 @@ struct AnuxeveSocialPanel: View {
     var body: some View {
         VStack(alignment:.leading,spacing:10) {
             if let tree {
-                Text("Your living tree").font(.headline)
+                Text("Your living tree · \((tree.treeStyle ?? "oak").capitalized)").font(.headline)
                 AnuxeveTreeCanvas(tree:tree)
                 Text("Growth stage \(tree.stage+1) of 6 · \(tree.friends) connections · \(tree.stories) active stories").font(.subheadline)
                 Text("\(tree.recentMessages) messages this week. Only visible to you.").font(.caption).foregroundStyle(.secondary)

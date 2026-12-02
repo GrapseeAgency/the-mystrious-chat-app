@@ -198,7 +198,7 @@ data class AnuxeveConnectionDto(val peerId: String, val name: String, val userna
 @Serializable
 data class AnuxeveConnectionsDto(val ownerId: String, val connections: List<AnuxeveConnectionDto>, val nextCursor: String?)
 @Serializable
-data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int, val birds: Int, val friends: Int, val stories: Int, val recentMessages: Int)
+data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int, val birds: Int, val friends: Int, val stories: Int, val recentMessages: Int, val treeStyle:String = "oak")
 
 object AnuxeveSocialWire {
     private val states = setOf("none", "incoming", "outgoing", "connected")
@@ -218,7 +218,7 @@ object AnuxeveSocialWire {
         return value
     }
     fun tree(value: AnuxeveTreeDto, owner: String): AnuxeveTreeDto {
-        if (value.ownerId != owner || value.stage !in 0..5 || value.blossoms !in 0..8 || value.birds !in 0..6 ||
+        if (value.ownerId != owner || value.treeStyle !in setOf("oak","willow","pine") || value.stage !in 0..5 || value.blossoms !in 0..8 || value.birds !in 0..6 ||
             minOf(value.friends, value.stories, value.recentMessages) < 0 ||
             value.blossoms != minOf(8,value.stories) || value.birds != minOf(6,value.friends))
             throw kotlinx.serialization.SerializationException("Living tree was not confirmed")

@@ -819,18 +819,35 @@ private fun AnuxeveLivingTree(tree: app.pulse.protocol.AnuxeveTreeDto) {
         }
         drawPath(ground,Color(0xFF29493E))
         val branches=androidx.compose.ui.graphics.Path().apply {
-            moveTo(w*.5f,h*.88f);quadraticBezierTo(w*.48f,h*.63f,w*.5f,h*.34f)
-            moveTo(w*.5f,h*.68f);quadraticBezierTo(w*.40f,h*.53f,w*.314f,h*.38f)
-            moveTo(w*.5f,h*.64f);quadraticBezierTo(w*.60f,h*.50f,w*.68f,h*.40f)
-            moveTo(w*.5f,h*.46f);lineTo(w*.41f,h*.29f)
-            moveTo(w*.5f,h*.46f);lineTo(w*.59f,h*.30f)
+            fun move(x:Float,y:Float){val p=at(x,y);moveTo(p.x,p.y)}
+            fun line(x:Float,y:Float){val p=at(x,y);lineTo(p.x,p.y)}
+            fun curve(cx:Float,cy:Float,x:Float,y:Float){val c=at(cx,cy);val p=at(x,y);quadraticBezierTo(c.x,c.y,p.x,p.y)}
+            when(tree.treeStyle){
+                "willow"->{move(180f,148f);curve(174f,105f,180f,38f);move(180f,53f);curve(113f,17f,90f,110f);move(180f,53f);curve(247f,17f,270f,110f);move(180f,74f);curve(125f,48f,112f,119f);move(180f,74f);curve(235f,48f,248f,119f)}
+                "pine"->{move(180f,148f);line(180f,24f);move(180f,63f);line(150f,72f);move(180f,63f);line(210f,72f);move(180f,91f);line(120f,107f);move(180f,91f);line(240f,107f)}
+                else->{move(180f,148f);curve(174f,106f,180f,57f);move(180f,115f);curve(145f,89f,113f,64f);move(180f,107f);curve(217f,84f,245f,68f);move(180f,78f);line(148f,49f);move(180f,78f);line(212f,50f)}
+            }
         }
         drawPath(branches,Color(0xFFAF9273),style=androidx.compose.ui.graphics.drawscope.Stroke((7+tree.stage)*unit,cap=androidx.compose.ui.graphics.StrokeCap.Round))
-        val leaves=listOf(88f to 87f,113f to 64f,148f to 49f,180f to 34f,212f to 50f,245f to 68f,268f to 91f,151f to 92f,207f to 89f,179f to 72f,112f to 106f,245f to 110f)
+        val leaves=when(tree.treeStyle){
+            "willow"->listOf(180f to 34f,143f to 39f,217f to 39f,113f to 53f,247f to 53f,90f to 74f,270f to 74f,84f to 96f,276f to 96f,105f to 112f,255f to 112f,180f to 63f)
+            "pine"->listOf(180f to 24f,180f to 41f,162f to 58f,198f to 58f,145f to 78f,215f to 78f,180f to 72f,127f to 100f,233f to 100f,151f to 112f,209f to 112f,180f to 100f)
+            else->listOf(88f to 87f,113f to 64f,148f to 49f,180f to 34f,212f to 50f,245f to 68f,268f to 91f,151f to 92f,207f to 89f,179f to 72f,112f to 106f,245f to 110f)
+        }
         leaves.take(2+tree.stage*2).forEachIndexed { i,(x,y) ->
-            val p=at(x,y); val rx=(18+tree.stage)*unit; val ry=(13+tree.stage)*unit
-            drawOval(if(i%2==0)Color(0xFF87AA79) else Color(0xFF638E6A),
-                topLeft=Offset(p.x-rx,p.y-ry),size=androidx.compose.ui.geometry.Size(2*rx,2*ry))
+            val p=at(x,y)
+            if(tree.treeStyle=="pine"){
+                val r=(17+tree.stage)*unit
+                val triangle=androidx.compose.ui.graphics.Path().apply {
+                    moveTo(p.x,p.y-r);lineTo(p.x+r,p.y+10*unit);lineTo(p.x-r,p.y+10*unit);close()
+                }
+                drawPath(triangle,if(i%2==0)Color(0xFF679789) else Color(0xFF426C64))
+            }else{
+                val willow=tree.treeStyle=="willow"
+                val rx=((if(willow)10 else 18)+tree.stage)*unit;val ry=((if(willow)22 else 13)+tree.stage)*unit
+                val tint=if(willow){if(i%2==0)Color(0xFFABC28A) else Color(0xFF799764)}else{if(i%2==0)Color(0xFF87AA79) else Color(0xFF638E6A)}
+                drawOval(tint,topLeft=Offset(p.x-rx,p.y-ry),size=androidx.compose.ui.geometry.Size(2*rx,2*ry))
+            }
         }
         leaves.take(tree.blossoms).forEach { (x,y) -> drawCircle(Color(0xFFF1C1A5),5*unit,at(x+4,y-4)) }
         repeat(tree.birds) { i ->
@@ -842,7 +859,7 @@ private fun AnuxeveLivingTree(tree: app.pulse.protocol.AnuxeveTreeDto) {
             drawPath(bird,Color(0xFFF6E4C3),style=androidx.compose.ui.graphics.drawscope.Stroke(1.5f*unit,cap=androidx.compose.ui.graphics.StrokeCap.Round))
         }
     }
-    Text("Growth stage ${tree.stage+1} of 6 · ${tree.friends} connections · ${tree.stories} active stories",
+    Text("${tree.treeStyle.replaceFirstChar { it.uppercase() }} · Growth stage ${tree.stage+1} of 6 · ${tree.friends} connections · ${tree.stories} active stories",
         color=MirrorArt.Text, fontSize=13.sp)
     Text("${tree.recentMessages} messages this week. Only visible to you.", color=MirrorArt.TextSoft,fontSize=12.sp)
 }

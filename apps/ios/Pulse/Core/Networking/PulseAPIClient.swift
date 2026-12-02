@@ -967,7 +967,7 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveTree() async throws -> AnuxeveTree? {
         do {
             let tree: AnuxeveTree = try await get("/api/anuxeve/tree?ownerId=\(q(userId))")
-            guard tree.ownerId == userId, (0...5).contains(tree.stage), min(tree.friends,tree.stories,tree.recentMessages) >= 0,
+            guard tree.ownerId == userId, ["oak","willow","pine"].contains(tree.treeStyle ?? "oak"), (0...5).contains(tree.stage), min(tree.friends,tree.stories,tree.recentMessages) >= 0,
                   tree.blossoms == min(8,tree.stories), tree.birds == min(6,tree.friends)
             else { throw Failure(kind:.validation,message:"Living tree was not confirmed.") }
             return tree
@@ -3309,6 +3309,7 @@ public struct AnuxeveConnections: Decodable, Sendable {
 }
 public struct AnuxeveTree: Decodable, Sendable {
     let ownerId: String, stage: Int, blossoms: Int, birds: Int, friends: Int, stories: Int, recentMessages: Int
+    let treeStyle:String?
 }
 
 public struct AnuxeveDiscoveryPreference:Decodable,Sendable,Equatable {
