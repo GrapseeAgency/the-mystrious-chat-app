@@ -468,4 +468,13 @@ CREATE TABLE IF NOT EXISTS support_messages(
 );
 CREATE INDEX IF NOT EXISTS support_owner_idx ON support_tickets(owner_id,updated_at DESC);
 CREATE INDEX IF NOT EXISTS support_queue_idx ON support_tickets(state,priority DESC,updated_at);
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS retirement_revision bigint NOT NULL DEFAULT 0;
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS changed_at timestamptz NOT NULL DEFAULT now();
+CREATE OR REPLACE FUNCTION anuxeve_retirement_version() RETURNS trigger LANGUAGE plpgsql AS $version$
+BEGIN
+ UPDATE rooms SET retirement_revision=retirement_revision+1,changed_at=now() WHERE id=CASE WHEN TG_OP='DELETE' THEN OLD.room_id ELSE NEW.room_id END;
+ RETURN NULL;
+END $version$;
+DROP TRIGGER IF EXISTS anuxeve_retirement_version_trigger ON messages;
+CREATE TRIGGER anuxeve_retirement_version_trigger AFTER INSERT OR UPDATE OR DELETE ON messages FOR EACH ROW EXECUTE FUNCTION anuxeve_retirement_version();
 COMMIT;

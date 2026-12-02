@@ -99,10 +99,6 @@ func (s *server) retireRoom(w http.ResponseWriter,r *http.Request)error{
  var b struct{Confirm bool `json:"confirmBoth"`};if err=decode(w,r,&b);err!=nil{return err};if !b.Confirm{return fail(400,"Confirm deletion for both participants.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,true);err!=nil{return err}
- if _,err=tx.ExecContext(ctx,"DELETE FROM messages WHERE room_id=$1",room);err!=nil{return err}
- if _,err=tx.ExecContext(ctx,"DELETE FROM room_reads WHERE room_id=$1",room);err!=nil{return err}
- if _,err=tx.ExecContext(ctx,"DELETE FROM room_typing WHERE room_id=$1",room);err!=nil{return err}
- if _,err=tx.ExecContext(ctx,"DELETE FROM room_attention WHERE room_id=$1",room);err!=nil{return err}
- if _,err=tx.ExecContext(ctx,"UPDATE rooms SET retired_at=now() WHERE id=$1",room);err!=nil{return err}
+ if err=retireLockedRoom(ctx,tx,room);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"retired":true});return nil
 }

@@ -1,0 +1,83 @@
+package main
+
+import(
+ "context"
+ "database/sql"
+ "errors"
+ "net/http"
+ "strings"
+ "time"
+ "unicode/utf8"
+)
+
+func(s *server) nativeEdit(w http.ResponseWriter,r *http.Request)error{return s.nativeMutation(w,r,false)}
+func(s *server) nativeDelete(w http.ResponseWriter,r *http.Request)error{return s.nativeMutation(w,r,true)}
+func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("message")
+ var b struct{UserID string `json:"userId,omitempty"`;RequesterID string `json:"requesterId,omitempty"`;Content string `json:"content,omitempty"`}
+ if err=decode(w,r,&b);err!=nil{return err};named:=b.UserID;if remove{named=b.RequesterID;if named==""{named=b.UserID}};if named!=owner{return fail(403,"Account mismatch.")}
+ b.Content=strings.TrimSpace(b.Content);if !remove&&(b.Content==""||utf8.RuneCountInString(b.Content)>8000){return fail(400,"Invalid message.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ var room string;err=tx.QueryRowContext(ctx,"SELECT room_id FROM messages WHERE id=$1 AND sender_id=$2",id,owner).Scan(&room);if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE id=$1 AND sender_id=$2",id,owner));if err!=nil{return err}
+ if m.DeletedAt!=nil{if !remove{return fail(410,"Message deleted.")}}else{
+  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now()){return fail(410,"Message expired.")}
+  if remove||m.Body!=b.Content{
+   tier,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};window:=15*time.Minute;if tier.Premium{window=24*time.Hour};if time.Since(m.CreatedAt)>window{return fail(403,"The edit/delete window has ended.")}
+   if remove{
+    m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body='Deleted message',effect='none',file_name=NULL,media_type=NULL,media_size=NULL,pinned_at=NULL,pinned_by=NULL,deleted_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id));if err!=nil{return err}
+    if _,err=tx.ExecContext(ctx,"DELETE FROM message_media WHERE message_id=$1",id);err!=nil{return err}
+   }else{
+    if m.FileName!=nil{return fail(400,"Attachments cannot be edited.")}
+    m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body=$2,edited_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,b.Content));if err!=nil{return err}
+   }
+  }
+ }
+ v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"message":v});return nil
+}
+
+func retireLockedRoom(ctx context.Context,tx *sql.Tx,room string)error{
+ for _,q:=range []string{"DELETE FROM messages WHERE room_id=$1","DELETE FROM room_reads WHERE room_id=$1","DELETE FROM room_typing WHERE room_id=$1","DELETE FROM room_attention WHERE room_id=$1","DELETE FROM room_pins WHERE room_id=$1","UPDATE direct_calls SET state='ended',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE room_id=$1 AND state IN ('ringing','active')","UPDATE rooms SET retired_at=now(),retirement_revision=retirement_revision+1 WHERE id=$1"}{
+  if _,err:=tx.ExecContext(ctx,q,room);err!=nil{return err}
+ }
+ return nil
+}
+type nativeRetirement struct{Low,High string;Updated time.Time;Revision int64;Retired *time.Time}
+func retirementSnapshot(ctx context.Context,tx *sql.Tx,owner,room string)(nativeRetirement,error){
+ var v nativeRetirement
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,changed_at,retirement_revision,retired_at FROM rooms WHERE id=$1 AND $2 IN (low_id,high_id)",room,owner).Scan(&v.Low,&v.High,&v.Updated,&v.Revision,&v.Retired)
+ if errors.Is(err,sql.ErrNoRows){return v,fail(404,"Conversation unavailable.")};return v,err
+}
+func retirementReceipt(v nativeRetirement,owner,room string)map[string]any{
+ if v.Retired!=nil{return map[string]any{"viewerId":owner,"conversationId":room,"state":"deleted","deletedAt":nativeStamp(*v.Retired)}}
+ return map[string]any{"viewerId":owner,"conversationId":room,"state":"active","updatedAt":nativeStamp(v.Updated),"metadataRev":v.Revision,"eligible":true,"reason":nil}
+}
+func(s *server) nativeRetirementRead(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ v,err:=retirementSnapshot(ctx,tx,owner,room);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,retirementReceipt(v,owner,room));return nil
+}
+func(s *server) nativeRetirementWrite(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ var b struct{Confirm string `json:"confirm"`;UpdatedAt string `json:"updatedAt"`;MetadataRev *int64 `json:"metadataRev"`}
+ if err=decode(w,r,&b);err!=nil{return err};at,e:=time.Parse(time.RFC3339Nano,b.UpdatedAt);if b.Confirm!="delete-for-both"||b.MetadataRev==nil||*b.MetadataRev<0||e!=nil{return fail(400,"Explicit confirmation and current snapshot required.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ v,err:=retirementSnapshot(ctx,tx,owner,room);if err!=nil{return err}
+ if err=lockAccounts(ctx,tx,v.Low,v.High);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var locked string;if err=tx.QueryRowContext(ctx,"SELECT id FROM rooms WHERE id=$1 FOR UPDATE",room).Scan(&locked);err!=nil{return err}
+ v,err=retirementSnapshot(ctx,tx,owner,room);if err!=nil{return err}
+ if v.Retired==nil{
+  if !v.Updated.Equal(at)||v.Revision!=*b.MetadataRev{return fail(409,"Conversation changed. Review again before deleting.")}
+  if err=retireLockedRoom(ctx,tx,room);err!=nil{return err}
+  v,err=retirementSnapshot(ctx,tx,owner,room);if err!=nil{return err}
+ }
+ if err=tx.Commit();err!=nil{return err};respond(w,200,retirementReceipt(v,owner,room));return nil
+}
+func(s *server) nativeRetirementReceipts(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");if after!=""&&!nativeCursorID.MatchString(after){return fail(400,"Invalid retirement cursor.")}
+ rows,err:=s.db.QueryContext(r.Context(),"SELECT id,retired_at FROM rooms WHERE $1 IN (low_id,high_id) AND retired_at IS NOT NULL AND id COLLATE \"C\">$2 ORDER BY id COLLATE \"C\" LIMIT 101",owner,after);if err!=nil{return err};defer rows.Close()
+ items:=[]map[string]any{};var cursor any
+ for rows.Next(){var id string;var at time.Time;if err=rows.Scan(&id,&at);err!=nil{return err};if len(items)==100{cursor=items[99]["conversationId"];break};items=append(items,map[string]any{"viewerId":owner,"conversationId":id,"state":"deleted","deletedAt":nativeStamp(at)})};if err=rows.Err();err!=nil{return err}
+ respond(w,200,map[string]any{"viewerId":owner,"receipts":items,"nextCursor":cursor});return nil
+}

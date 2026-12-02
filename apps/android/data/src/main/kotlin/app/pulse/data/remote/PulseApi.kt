@@ -1155,6 +1155,7 @@ class PulseApi(
         if (gateway().isBlank()) return offlineFailure
         return try {
             val res = http.delete(url("/api/messages/$messageId")) {
+                authHeader()
                 contentType(ContentType.Application.Json)
                 setBody(jsonOf("requesterId" to requesterId).toString())
             }
