@@ -71,6 +71,7 @@ struct ProfileView: View {
                         identityBlock
                         statusBioBlock
                         statsRow
+                        if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)}
                         if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner).id(session.sessionGeneration)}
                         AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
                         actionCapsules
@@ -1374,4 +1375,58 @@ private struct AnuxeveExpressionArt:View{
         }.frame(maxWidth:.infinity).padding(12)
         .background(RadialGradient(colors:[tint.opacity(0.15),.clear],center:.center,startRadius:0,endRadius:140),in:RoundedRectangle(cornerRadius:14))
     }
+}
+
+
+@MainActor
+struct AnuxeveMembershipPanel:View{
+ @ObservedObject var session:PulseSession
+ let subject:String
+ @State private var info:AnuxeveMembership?
+ @State private var error=false
+ @State private var retry=0
+ var body:some View{
+  VStack(alignment:.leading,spacing:10){
+   if let value=info{
+    let own=value.viewerId==subject
+    if own{Text("Membership · "+value.tier.capitalized).font(.headline)}
+    if value.badge != "none"{
+     Label(value.badge=="premium" ? "Premium Verified" : value.badge=="community" ? "Community Verified":"Standard Verified",
+       systemImage:value.badge=="premium" ? "diamond.fill":value.badge=="community" ? "star.fill":"checkmark.seal.fill")
+       .foregroundStyle(value.badge=="premium" ? Color.purple:value.badge=="community" ? Color.yellow:Color.blue)
+    }
+    if own{
+     Text("Verification status").font(.subheadline.weight(.semibold))
+     status("Premium subscription or Legacy invitation",value.verification.premium)
+     status("Community recognition",value.verification.community)
+     status("Identity confirmation",value.verification.standard)
+     Text("Collectibles").font(.subheadline.weight(.semibold))
+     if value.collectibles.isEmpty{Text("No collectibles earned yet.").font(.caption).foregroundStyle(.secondary)}
+     ForEach(value.collectibles){item in Label(item.kind=="connections-100" ? "100 Connections":"Six-month loyalty",systemImage:"sparkle")}
+     if let p=value.ownProgress{
+      ProgressView("Connections: \(p.connections)/100",value:Double(p.connections),total:100)
+      Text("Loyalty milestone: "+String(p.loyaltyTarget.prefix(10))).font(.caption)
+      Text(p.communityAccountAge30Days ? "30-day account milestone reached; community approval is separate.":"Community verification requires a separate review.").font(.caption).foregroundStyle(.secondary)
+     }
+    }
+   }else if error && session.viewer?.id==subject{
+    Button("Membership unavailable · Retry"){retry+=1}
+   }
+  }
+  .frame(maxWidth:.infinity,alignment:.leading)
+  .task(id:"\(session.sessionGeneration):\(subject):\(retry)"){
+   let epoch=session.sessionGeneration,api=session.api
+   while !Task.isCancelled && session.sessionGeneration==epoch{
+    do{
+     let value=try await api.anuxeveMembership(subject:subject)
+     guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==api.userId else{return}
+     info=value;error=false
+    }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};info=nil;self.error=true}
+    do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+   }
+  }
+ }
+ private func status(_ title:String,_ active:Bool)->some View{
+  HStack{Text(title);Spacer();Text(active ? "Confirmed":"Not verified").foregroundStyle(.secondary)}.font(.caption)
+ }
 }

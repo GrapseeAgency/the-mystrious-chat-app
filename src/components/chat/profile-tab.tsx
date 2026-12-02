@@ -23,6 +23,7 @@
 // were REMOVED from the profile on purpose - Settings owns them.
 // Zero emojis - Lucide icons + framer-motion microinteractions.
 'use client'
+import { AnuxeveMembershipPanel } from '@/components/profile/anuxeve-membership'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -816,6 +817,7 @@ function ProfileEditor({
           </div>
         </section>
 
+        <div className="px-5"><AnuxeveMembershipPanel key={me.id} viewer={me.id} subject={me.id}/></div>
         <div className="px-5"><AnuxeveProfileStyle key={me.id} viewer={me.id} subject={me.id}/></div>
         <AnuxeveSocialProfile key={me.id} owner={me.id} />
 

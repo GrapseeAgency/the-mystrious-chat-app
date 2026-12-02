@@ -371,6 +371,7 @@ internal fun MirrorProfile(
                     }
                 }
 
+                AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveSocialPanel(repository, viewerId, Modifier.padding(horizontal = 20.dp))
                 MirrorSectionLabel("SAVED")

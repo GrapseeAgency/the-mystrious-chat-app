@@ -999,6 +999,7 @@ interface PulseRepository {
     suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> = Result.success(null)
     suspend fun anuxeveDmDeletion(room:String):Result<app.pulse.protocol.AnuxeveDmDeletion?> = Result.success(null)
     suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion> = Result.failure(UnsupportedOperationException("Bilateral deletion unavailable"))
+    suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?> = Result.success(null)
     suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?> = Result.success(null)
     suspend fun anuxeveExpressionSave(style:app.pulse.protocol.AnuxeveProfileExpression):Result<app.pulse.protocol.AnuxeveExpressionReceipt> = Result.failure(UnsupportedOperationException("Profile expression unavailable"))
     suspend fun starlinkGraph(storyId:String):Result<app.pulse.protocol.StarlinkGraph?> = Result.success(null)

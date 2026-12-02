@@ -306,3 +306,24 @@ data class AnuxeveDmReceiptPage(val viewerId:String,val receipts:List<AnuxeveDmD
         return this
     }
 }
+
+
+@Serializable
+data class AnuxeveVerification(val premium:Boolean,val community:Boolean,val standard:Boolean){
+ fun badge()=if(premium)"premium" else if(community)"community" else if(standard)"standard" else "none"
+}
+@Serializable
+data class AnuxeveCollectible(val kind:String,val earnedAt:String)
+@Serializable
+data class AnuxeveMembershipProgress(val connections:Int,val loyaltyTarget:String,val communityAccountAge30Days:Boolean)
+@Serializable
+data class AnuxeveMembership(val viewerId:String,val subjectId:String,val tier:String,val verification:AnuxeveVerification,val badge:String,
+ val collectibles:List<AnuxeveCollectible>,val ownProgress:AnuxeveMembershipProgress?=null){
+ fun confirmed(viewer:String,subject:String):AnuxeveMembership{
+  require(viewerId==viewer&&subjectId==subject&&tier in setOf("basic","pro","elite","legacy"))
+  require(verification.premium==(tier!="basic")&&badge==verification.badge())
+  require(collectibles.size<=2&&collectibles.map{it.kind}.distinct().size==collectibles.size&&collectibles.all{it.kind in setOf("connections-100","loyalty-6-months")})
+  require(if(viewer==subject)ownProgress!=null&&ownProgress.connections in 0..100 else ownProgress==null&&collectibles.isEmpty())
+  return this
+ }
+}

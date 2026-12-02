@@ -1012,6 +1012,13 @@ public struct PulseAPIClient: Sendable {
         guard result.confirmed(owner:userId,room:snapshot.conversationId),result.state=="deleted" else{throw Failure(kind:.validation,message:"Deletion not confirmed.")}
         return result
     }
+    public func anuxeveMembership(subject:String) async throws -> AnuxeveMembership? {
+        do{
+            let value:AnuxeveMembership=try await get("/api/anuxeve/membership/\(q(subject))")
+            guard value.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Membership not confirmed.")}
+            return value
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
     public func anuxeveExpression(subject:String) async throws -> AnuxeveExpressionReceipt? {
         do {
             let r:AnuxeveExpressionReceipt=try await get("/api/anuxeve/profile-style/\(q(subject))?ownerId=\(q(userId))")
@@ -3448,4 +3455,28 @@ public struct AnuxeveDmReceiptPage:Decodable,Sendable{
             (nextCursor==nil || (ids.count==100 && nextCursor==ids.last)) &&
             receipts.allSatisfy{$0.confirmed(owner:owner,room:$0.conversationId) && $0.state=="deleted"}
     }
+}
+
+
+struct AnuxeveVerification:Decodable,Sendable{
+ let premium:Bool,community:Bool,standard:Bool
+ var badge:String{premium ? "premium" : community ? "community" : standard ? "standard":"none"}
+}
+struct AnuxeveCollectible:Decodable,Sendable,Identifiable{
+ let kind:String,earnedAt:String
+ var id:String{kind}
+}
+struct AnuxeveMembershipProgress:Decodable,Sendable{
+ let connections:Int,loyaltyTarget:String,communityAccountAge30Days:Bool
+}
+public struct AnuxeveMembership:Decodable,Sendable{
+ let viewerId:String,subjectId:String,tier:String,verification:AnuxeveVerification,badge:String,collectibles:[AnuxeveCollectible],ownProgress:AnuxeveMembershipProgress?
+ func confirmed(viewer:String,subject:String)->Bool{
+  guard viewerId==viewer,subjectId==subject,["basic","pro","elite","legacy"].contains(tier),
+        verification.premium==(tier != "basic"),badge==verification.badge,collectibles.count<=2,
+        Set(collectibles.map(\.kind)).count==collectibles.count,
+        collectibles.allSatisfy({["connections-100","loyalty-6-months"].contains($0.kind)}) else{return false}
+  if viewer==subject{return ownProgress.map{(0...100).contains($0.connections)} ?? false}
+  return ownProgress==nil && collectibles.isEmpty
+ }
 }

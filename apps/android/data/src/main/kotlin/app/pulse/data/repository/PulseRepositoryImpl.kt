@@ -6478,6 +6478,14 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(IllegalStateException(response.message?:"Deletion not confirmed."))
         }
     }
+    override suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveMembership(owner,subject)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner,epoch)
+        return anuxevePreview(result)
+    }
     override suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

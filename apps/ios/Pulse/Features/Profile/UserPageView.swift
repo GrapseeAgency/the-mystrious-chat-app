@@ -69,6 +69,7 @@ struct UserPageView: View {
                 actions(user)
                 if session.viewer?.id != nil && session.viewer?.id != userId {
                     if model.blockKnown && !model.blocked {
+                        AnuxeveMembershipPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-membership")
                         AnuxeveExpressionPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-expression")
                     }
                     AnuxevePeerPanel(session: session, peer: userId)

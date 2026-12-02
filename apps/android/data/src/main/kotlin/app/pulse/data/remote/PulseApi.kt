@@ -1633,6 +1633,8 @@ class PulseApi(
         post(dmDeletionPath(snapshot.conversationId),buildJsonObject{
             put("confirm","delete-for-both");put("updatedAt",requireNotNull(snapshot.updatedAt));put("metadataRev",requireNotNull(snapshot.metadataRev))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmDeletion.serializer(),it).confirmed(owner,snapshot.conversationId).also{r->require(r.state=="deleted")}}
+    suspend fun anuxeveMembership(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveMembership> =
+        get("/api/anuxeve/membership/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveMembership.serializer(),it).confirmed(owner,subject)}
     private fun expressionPath(owner:String,subject:String)="/api/anuxeve/profile-style/"+anuxeveQuery(subject)+"?ownerId="+anuxeveQuery(owner)
     suspend fun anuxeveExpression(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt> =
         get(expressionPath(owner,subject)){

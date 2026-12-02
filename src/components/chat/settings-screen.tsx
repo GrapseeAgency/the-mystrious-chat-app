@@ -20,6 +20,7 @@
 // shells, .glass-pill segmented pickers, .glass-row-hover rows,
 // GlassMenu popups. Zero emojis - Lucide icons only.
 'use client'
+import { AnuxeveMembershipPanel } from '@/components/profile/anuxeve-membership'
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
@@ -792,6 +793,7 @@ function AccountSection({ ctx }: { ctx: SectionCtx }) {
 
   return (
     <>
+      {user&&<AnuxeveMembershipPanel key={user.id} viewer={user.id} subject={user.id}/>}
       <Group label="Profile">
         <div className="p-3.5">
           <div className="flex items-center gap-3.5">

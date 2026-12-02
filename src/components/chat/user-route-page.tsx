@@ -15,6 +15,7 @@
 //   • mount with no props - the page hosts <ChatRoom> itself.
 // Zero mocks - every value comes from Prisma-backed REST APIs.
 'use client'
+import { AnuxeveMembershipPanel } from '@/components/profile/anuxeve-membership'
 
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -594,6 +595,7 @@ function UserPageBody({
             </motion.button>
           </motion.div>
 
+          {me && user.id !== me.id && blockQ.data === false && <AnuxeveMembershipPanel key={me.id+':'+user.id} viewer={me.id} subject={user.id}/>}
           {me && user.id !== me.id && blockQ.data === false && <AnuxeveProfileStyle key={me.id+':'+user.id} viewer={me.id} subject={user.id}/>}
           {me && user.id !== me.id && blockQ.data === false && <AnuxeveConnectionControl key={me.id+':'+user.id} owner={me.id} peer={user.id} />}
 
