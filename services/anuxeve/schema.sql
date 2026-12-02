@@ -367,4 +367,31 @@ CREATE TABLE IF NOT EXISTS native_story_uploads(
  UNIQUE(owner_id,client_key)
 );
 CREATE INDEX IF NOT EXISTS native_story_uploads_expiry_idx ON native_story_uploads(expires_at);
+CREATE TABLE IF NOT EXISTS room_attention(
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ revision text NOT NULL,
+ manual_unread boolean NOT NULL DEFAULT false,
+ PRIMARY KEY(room_id,account_id)
+);
+CREATE TABLE IF NOT EXISTS message_observations(
+ message_id text NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ observed_at timestamptz NOT NULL DEFAULT now(),
+ source text NOT NULL CHECK(source IN ('visible','all','migrated')),
+ PRIMARY KEY(message_id,account_id)
+);
+CREATE INDEX IF NOT EXISTS message_observations_owner_idx ON message_observations(account_id,message_id);
+CREATE TABLE IF NOT EXISTS migration_markers(name text PRIMARY KEY);
+-- Preserve existing unread exclusions once; historical timestamps are not
+-- evidence that the recipient actually saw a particular message.
+DO $anuxeve$
+BEGIN
+ IF NOT EXISTS(SELECT 1 FROM migration_markers WHERE name='exact-observations-v1') THEN
+  INSERT INTO message_observations(message_id,account_id,source)
+  SELECT m.id,r.account_id,'migrated' FROM messages m JOIN room_reads r ON r.room_id=m.room_id AND m.created_at<=r.read_at
+  ON CONFLICT DO NOTHING;
+  INSERT INTO migration_markers(name) VALUES('exact-observations-v1');
+ END IF;
+END $anuxeve$;
 COMMIT;

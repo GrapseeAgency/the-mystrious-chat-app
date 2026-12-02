@@ -1,0 +1,171 @@
+package main
+
+import (
+ "context"
+ "crypto/hmac"
+ "crypto/sha256"
+ "database/sql"
+ "encoding/base64"
+ "encoding/json"
+ "errors"
+ "net/http"
+ "strconv"
+ "strings"
+ "time"
+ "unicode/utf8"
+)
+
+const liveMessage = "m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())"
+const unreadMessage = liveMessage+" AND m.sender_id<>$2 AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=$2)"
+
+func nativeUser(r *http.Request,owner string)error{
+ if u:=r.URL.Query().Get("userId");u!=""&&u!=owner{return fail(403,"Account mismatch.")};return nil
+}
+func membershipID(room,owner string)string{return room+"_"+owner}
+func nativeStamp(t time.Time)string{return t.UTC().Format(time.RFC3339Nano)}
+func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error){
+ var name,username,color string
+ err:=tx.QueryRowContext(ctx,"SELECT name,username,color FROM accounts WHERE id=$1",id).Scan(&name,&username,&color)
+ return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":nil},err
+}
+func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
+ sender,err:=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}
+ body:=m.Body;kind:="text";var payload,image,file any;var name,size any
+ deleted:=m.DeletedAt
+ if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now())&&deleted==nil{deleted=m.ExpiresAt}
+ if deleted!=nil{body="Deleted message"}else{
+  if m.Effect!="none"{payload=map[string]string{"effect":m.Effect}}
+  if m.FileName!=nil&&m.MediaType!=nil{
+   p:="/api/v2/rooms/"+room+"/attachments/"+m.ID
+   name=m.FileName;size=m.MediaSize;kind="file";file=p
+   if strings.HasPrefix(*m.MediaType,"image/"){kind="image";image=p}
+  }
+ }
+ receipts:=[]string{}
+ if deleted==nil{
+  rows,e:=tx.QueryContext(ctx,"SELECT o.account_id FROM message_observations o WHERE o.message_id=$1 AND o.source<>'migrated' AND (o.account_id=$2 OR (coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true))) ORDER BY o.account_id",m.ID,owner)
+  if e!=nil{return nil,e};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};receipts=append(receipts,membershipID(room,id))};e=rows.Err();rows.Close();if e!=nil{return nil,e}
+ }
+ updated:=m.CreatedAt;if m.EditedAt!=nil{updated=*m.EditedAt};if deleted!=nil{updated=*deleted}
+ return map[string]any{"id":m.ID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"readByMembershipIds":receipts},nil
+}
+type unreadProjection struct{Count int64;First *string;Expirations []map[string]any;Manual bool}
+func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjection,error){
+ p:=unreadProjection{Expirations:[]map[string]any{}}
+ err:=tx.QueryRowContext(ctx,"SELECT count(*),(array_agg(m.id ORDER BY m.created_at,m.id))[1] FROM messages m WHERE m.room_id=$1 AND "+unreadMessage,room,owner).Scan(&p.Count,&p.First);if err!=nil{return p,err}
+ rows,err:=tx.QueryContext(ctx,"SELECT m.expires_at,count(*) FROM messages m WHERE m.room_id=$1 AND "+unreadMessage+" AND m.expires_at IS NOT NULL GROUP BY m.expires_at ORDER BY m.expires_at",room,owner);if err!=nil{return p,err}
+ for rows.Next(){var at time.Time;var count int64;if err=rows.Scan(&at,&count);err!=nil{rows.Close();return p,err};p.Expirations=append(p.Expirations,map[string]any{"expiresAt":nativeStamp(at),"count":count})};err=rows.Err();rows.Close();if err!=nil{return p,err}
+ err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
+}
+func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){
+ var low,high string;var created,updated time.Time
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,created_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at) FROM rooms r WHERE id=$1 AND retired_at IS NULL AND $2 IN (low_id,high_id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))",room,owner).Scan(&low,&high,&created,&updated)
+ if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Conversation unavailable.")};if err!=nil{return nil,err}
+ members:=[]map[string]any{}
+ for _,id:=range []string{low,high}{
+  u,e:=nativeSender(ctx,tx,id);if e!=nil{return nil,e};u["readMembershipId"]=membershipID(room,id)
+  var at *time.Time;var rev *string
+  if e=tx.QueryRowContext(ctx,"SELECT (SELECT read_at FROM room_reads WHERE room_id=$1 AND account_id=$2),(SELECT revision FROM room_attention WHERE room_id=$1 AND account_id=$2)",room,id).Scan(&at,&rev);e!=nil{return nil,e}
+  if id==owner{u["lastReadAt"]=at;if rev!=nil{u["readIntent"]=*rev+"."+membershipID(room,id)}}else{u["lastReadAt"]=nil}
+  members=append(members,u)
+ }
+ p,err:=unreadFor(ctx,tx,room,owner);if err!=nil{return nil,err}
+ var last any
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND "+liveMessage+" ORDER BY created_at DESC,id DESC LIMIT 1",room))
+ if err==nil{last,err=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return nil,err}}else if !errors.Is(err,sql.ErrNoRows){return nil,err}
+ return map[string]any{"id":room,"isGroup":false,"isSelf":false,"broadcastMode":false,"name":nil,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+}
+func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ rows,err:=tx.QueryContext(ctx,"SELECT r.id FROM rooms r WHERE $1 IN (r.low_id,r.high_id) AND retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id)) ORDER BY coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
+ if err!=nil{return err};ids:=[]string{};for rows.Next(){var id string;if err=rows.Scan(&id);err!=nil{rows.Close();return err};ids=append(ids,id)};err=rows.Err();rows.Close();if err!=nil{return err}
+ items:=[]map[string]any{};for _,id:=range ids{v,e:=nativeSummary(ctx,tx,id,owner);if e!=nil{return e};items=append(items,v)}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversations":items});return nil
+}
+func (s *server) nativeRoom(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ v,err:=nativeSummary(ctx,tx,r.PathValue("room"),owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversation":v});return nil
+}
+func (s *server) nativeCreateRoom(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ var b struct{CreatorID string `json:"creatorId"`;MemberIDs []string `json:"memberIds"`;IsGroup bool `json:"isGroup"`;Name *string `json:"name,omitempty"`}
+ if err=decode(w,r,&b);err!=nil{return err};if b.CreatorID!=owner{return fail(403,"Account mismatch.")};if b.IsGroup{return fail(409,"Native group creation is not yet available on this migration target.")}
+ peer:="";for _,id:=range b.MemberIDs{if id==owner{continue};if peer!=""&&peer!=id{return fail(400,"Select one contact.")};peer=id}
+ low,high,err:=pair(owner,peer);if err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,low,high);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ denied,err:=blocked(ctx,tx,low,high);if err!=nil{return err};if denied{return fail(404,"Conversation unavailable.")}
+ c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err};if c.State!="accepted"{return fail(403,"An accepted Spark is required.")}
+ id,err:=randomHex(16);if err!=nil{return err}
+ err=tx.QueryRowContext(ctx,"INSERT INTO rooms(id,low_id,high_id) VALUES($1,$2,$3) ON CONFLICT(low_id,high_id) WHERE retired_at IS NULL DO NOTHING RETURNING id",id,low,high).Scan(&id)
+ if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT id FROM rooms WHERE low_id=$1 AND high_id=$2 AND retired_at IS NULL",low,high).Scan(&id)};if err!=nil{return err}
+ v,err:=nativeSummary(ctx,tx,id,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversation":v});return nil
+}
+type nativeSyncCursor struct{Room,Owner string;From,UpperAt,AfterAt time.Time;UpperID,AfterID string}
+func(s *server) encodeNativeSync(c nativeSyncCursor)string{
+ b,_:=json.Marshal(c);mac:=hmac.New(sha256.New,s.secret);mac.Write([]byte("native-sync-v1:"));mac.Write(b)
+ return base64.RawURLEncoding.EncodeToString(b)+"."+base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
+}
+func(s *server) decodeNativeSync(raw string)(nativeSyncCursor,error){
+ var c nativeSyncCursor;if len(raw)>2048{return c,fail(400,"Invalid sync cursor.")}
+ parts:=strings.Split(raw,".");if len(parts)!=2{return c,fail(400,"Invalid sync cursor.")}
+ b,e:=base64.RawURLEncoding.DecodeString(parts[0]);if e!=nil{return c,fail(400,"Invalid sync cursor.")}
+ sig,e:=base64.RawURLEncoding.DecodeString(parts[1]);mac:=hmac.New(sha256.New,s.secret);mac.Write([]byte("native-sync-v1:"));mac.Write(b)
+ if e!=nil||!hmac.Equal(sig,mac.Sum(nil))||json.Unmarshal(b,&c)!=nil{return c,fail(400,"Invalid sync cursor.")};return c,nil
+}
+func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err}
+ ctx:=r.Context();room:=r.PathValue("room");q:=r.URL.Query()
+ if q.Get("topicId")!=""||q.Get("threadId")!=""{return fail(409,"Native scoped history is not yet available.")}
+ limit:=50;if v:=q.Get("limit");v!=""{limit,err=strconv.Atoi(v);if err!=nil||limit<1||limit>200{return fail(400,"Invalid page size.")}}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ var allowed bool;err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM rooms r WHERE id=$1 AND retired_at IS NULL AND $2 IN(low_id,high_id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id)))",room,owner).Scan(&allowed);if err!=nil{return err};if !allowed{return fail(404,"Conversation unavailable.")}
+ var rows *sql.Rows;var cursor nativeSyncCursor;syncMode:=q.Has("syncFrom")||q.Has("syncCursor");search:=strings.TrimSpace(q.Get("q"))
+ if syncMode{
+  if q.Has("before")||q.Has("after")||q.Has("since")||search!=""||q.Has("syncFrom")&&q.Has("syncCursor"){return fail(400,"Invalid sync request.")}
+  if q.Has("syncCursor"){cursor,err=s.decodeNativeSync(q.Get("syncCursor"));if err!=nil{return err};if cursor.Room!=room||cursor.Owner!=owner{return fail(400,"Invalid sync scope.")}}else{
+   cursor.Room=room;cursor.Owner=owner;cursor.From,err=time.Parse(time.RFC3339Nano,q.Get("syncFrom"));if err!=nil{return fail(400,"Invalid sync start.")}
+   err=tx.QueryRowContext(ctx,"SELECT created_at,id FROM messages WHERE room_id=$1 AND created_at>=$2 ORDER BY created_at DESC,id DESC LIMIT 1",room,cursor.From).Scan(&cursor.UpperAt,&cursor.UpperID)
+   if errors.Is(err,sql.ErrNoRows){respond(w,200,map[string]any{"messages":[]any{},"hasMore":false,"total":0,"syncVersion":1,"nextSyncCursor":nil});return nil};if err!=nil{return err}
+  }
+  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND created_at>=$2 AND (created_at,id)<=($3,$4) AND ($5='' OR (created_at,id)>($6,$5)) ORDER BY created_at,id LIMIT $7",room,cursor.From,cursor.UpperAt,cursor.UpperID,cursor.AfterID,cursor.AfterAt,limit+1)
+ }else{
+  var before,since time.Time;beforeRaw:=q.Get("before");key:=q.Get("beforeId")
+  if beforeRaw!=""{before,err=time.Parse(time.RFC3339Nano,beforeRaw);if err!=nil{return fail(400,"Invalid history boundary.")}}else if key!=""{return fail(400,"Missing history boundary.")}
+  for _,k:=range []string{"after","since"}{if v:=q.Get(k);v!=""{at,e:=time.Parse(time.RFC3339Nano,v);if e!=nil{return fail(400,"Invalid history boundary.")};if at.After(since){since=at}}}
+  if utf8.RuneCountInString(search)>200{return fail(400,"Search too long.")}
+  if search!=""{limit=min(limit,100)}
+  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND (NOT $2 OR ($3='' AND created_at<$4) OR ($3<>'' AND (created_at,id)<($4,$3))) AND (NOT $5 OR created_at>$6) AND ($7='' OR ("+liveMessage+" AND (strpos(lower(body),lower($7))>0 OR strpos(lower(coalesce(file_name,'')),lower($7))>0))) ORDER BY created_at DESC,id DESC LIMIT $8",room,beforeRaw!="",key,before,!since.IsZero(),since,search,limit+1)
+ }
+ if err!=nil{return err};items:=[]message{};for rows.Next(){v,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,v)};err=rows.Err();rows.Close();if err!=nil{return err}
+ more:=len(items)>limit;if more{items=items[:limit]}
+ result:=map[string]any{"hasMore":more};var total int64
+ if syncMode{result["syncVersion"]=1;result["nextSyncCursor"]=nil;if more{last:=items[len(items)-1];cursor.AfterAt=last.CreatedAt;cursor.AfterID=last.ID;result["nextSyncCursor"]=s.encodeNativeSync(cursor)};total=int64(len(items))}else{
+  for i,j:=0,len(items)-1;i<j;i,j=i+1,j-1{items[i],items[j]=items[j],items[i]}
+  err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND ($2='' OR ("+liveMessage+" AND (strpos(lower(body),lower($2))>0 OR strpos(lower(coalesce(file_name,'')),lower($2))>0)))",room,search).Scan(&total);if err!=nil{return err}
+  if search!=""{result["hasMore"]=false}
+ }
+ out:=[]map[string]any{};for _,m:=range items{v,e:=nativeMessage(ctx,tx,room,owner,m);if e!=nil{return e};out=append(out,v)}
+ result["messages"]=out;result["total"]=total;if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
+}
+func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ var b struct{SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Content string `json:"content"`;Kind string `json:"kind,omitempty"`;Payload map[string]any `json:"payload,omitempty"`;ReplyToID *string `json:"replyToId,omitempty"`;ParentID *string `json:"parentId,omitempty"`;TopicID *string `json:"topicId,omitempty"`;ImagePath *string `json:"imagePath,omitempty"`;AudioPath *string `json:"audioPath,omitempty"`;FilePath *string `json:"filePath,omitempty"`;FileName *string `json:"fileName,omitempty"`;FileSize *int64 `json:"fileSize,omitempty"`;ViewOnce bool `json:"viewOnce,omitempty"`;Anon bool `json:"anon,omitempty"`}
+ if err=decode(w,r,&b);err!=nil{return err};if b.SenderID!=owner{return fail(403,"Account mismatch.")}
+ if b.Kind!=""&&b.Kind!="text"||b.ReplyToID!=nil||b.ParentID!=nil||b.TopicID!=nil||b.ImagePath!=nil||b.AudioPath!=nil||b.FilePath!=nil||b.FileName!=nil||b.FileSize!=nil||b.ViewOnce||b.Anon{return fail(409,"This native message type is not yet available on the migration target.")}
+ effect:="none";if len(b.Payload)>0{v,ok:=b.Payload["effect"].(string);if len(b.Payload)!=1||!ok||!oneOf(v,"explosive","magic"){return fail(400,"Unsupported message effect.")};effect=v}
+ body:=strings.TrimSpace(b.Content);if utf8.RuneCountInString(body)<1||utf8.RuneCountInString(body)>8000||!clientIDRE.MatchString(b.ClientID){return fail(400,"Invalid message.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback();if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,b.ClientID));status:=200
+ if err==nil{
+  if old.DeletedAt!=nil||old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now()){return fail(410,"Message no longer available.")}
+  var digest *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT request_digest,expiry_seconds FROM messages WHERE id=$1",old.ID).Scan(&digest,&expiry);err!=nil{return err}
+  if old.FileName!=nil||(digest!=nil&&*digest!=messageDigest(body,effect,expiry))||(digest==nil&&(old.Body!=body||old.Effect!=effect)){return fail(409,"Send identity already used.")}
+ }else if errors.Is(err,sql.ErrNoRows){
+  p,e:=readChatPrefs(ctx,tx,owner);if e!=nil{return e};id,e:=randomHex(16);if e!=nil{return e}
+  old,err=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,request_digest) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8) RETURNING "+messageColumns,id,room,owner,b.ClientID,body,effect,p.ExpirySeconds,messageDigest(body,effect,p.ExpirySeconds)));if err!=nil{return err};status=201
+ }else{return err}
+ v,err:=nativeMessage(ctx,tx,room,owner,old);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,status,map[string]any{"message":v});return nil
+}

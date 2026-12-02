@@ -11,15 +11,17 @@ func (s *server) roomActivity(w http.ResponseWriter,r *http.Request)error{
  var peer string
  if err=tx.QueryRowContext(ctx,"SELECT CASE WHEN low_id=$1 THEN high_id ELSE low_id END FROM rooms WHERE id=$2",owner,room).Scan(&peer);err!=nil{return err}
  own,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return err};other,err:=readChatPrefs(ctx,tx,peer);if err!=nil{return err}
- var seen *time.Time
+ var seen *time.Time;seenIDs:=[]string{}
  if own.ReadReceipts&&other.ReadReceipts{
   if err=tx.QueryRowContext(ctx,"SELECT (SELECT read_at FROM room_reads WHERE room_id=$1 AND account_id=$2)",room,peer).Scan(&seen);err!=nil{return err}
+  rows,e:=tx.QueryContext(ctx,"SELECT m.id FROM messages m JOIN message_observations o ON o.message_id=m.id WHERE m.room_id=$1 AND m.sender_id=$2 AND o.account_id=$3 AND o.source<>'migrated' AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) ORDER BY m.created_at DESC,m.id DESC LIMIT 200",room,owner,peer);if e!=nil{return e}
+  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return e};seenIDs=append(seenIDs,id)};e=rows.Err();rows.Close();if e!=nil{return e}
  }
  var typing bool
  if other.TypingVisible{
   if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM room_typing WHERE room_id=$1 AND account_id=$2 AND expires_at>now()) AND EXISTS(SELECT 1 FROM accounts WHERE id=$2 AND presence<>'invisible')",room,peer).Scan(&typing);err!=nil{return err}
  }
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerReadAt":seen,"peerTyping":typing});return nil
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerReadAt":seen,"peerReadIds":seenIDs,"peerTyping":typing});return nil
 }
 func (s *server) typing(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")

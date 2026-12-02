@@ -99,6 +99,15 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/communities/{community}/members",s.communityMembers)
  route(m,"GET /api/v2/communities/{community}/messages",s.communityMessages)
  route(m,"POST /api/v2/communities/{community}/messages",s.communitySend)
+ route(m,"GET /api/conversations",s.nativeInbox)
+ route(m,"POST /api/conversations",s.nativeCreateRoom)
+ route(m,"GET /api/conversations/{room}",s.nativeRoom)
+ route(m,"GET /api/conversations/{room}/messages",s.nativeMessages)
+ route(m,"POST /api/conversations/{room}/messages",s.nativeSend)
+ route(m,"GET /api/conversations/{room}/read-intent",s.nativeReadIntent)
+ route(m,"GET /api/conversations/{room}/read-state",s.nativeReadState)
+ route(m,"POST /api/conversations/{room}/read-state",s.nativeMarkRead)
+ route(m,"PATCH /api/conversations/{room}/mark-unread",s.nativeMarkUnread)
  route(m,"GET /api/v2/rooms",s.rooms)
  route(m,"POST /api/v2/rooms",s.openRoom)
  route(m,"DELETE /api/v2/rooms/{room}",s.retireRoom)
@@ -165,7 +174,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

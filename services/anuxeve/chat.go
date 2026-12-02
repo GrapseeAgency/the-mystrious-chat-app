@@ -19,7 +19,7 @@ func scanMessage(row scanner)(message,error){var m message;err:=row.Scan(&m.ID,&
 const messageColumns="id,sender_id,client_id,body,effect,created_at,file_name,media_type,media_size,revision,edited_at,deleted_at,expires_at"
 func (s *server) rooms(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err}
- rows,err:=s.db.QueryContext(r.Context(),"SELECT r.id,a.id,a.name,(SELECT count(*) FROM messages m WHERE m.room_id=r.id AND m.sender_id<>$1 AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) AND m.created_at>coalesce((SELECT read_at FROM room_reads rr WHERE rr.room_id=r.id AND rr.account_id=$1),'-infinity'::timestamptz)),r.created_at FROM rooms r JOIN accounts a ON a.id=CASE WHEN r.low_id=$1 THEN r.high_id ELSE r.low_id END WHERE (r.low_id=$1 OR r.high_id=$1) AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
+ rows,err:=s.db.QueryContext(r.Context(),"SELECT r.id,a.id,a.name,(SELECT count(*) FROM messages m WHERE m.room_id=r.id AND m.sender_id<>$1 AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=$1)),r.created_at FROM rooms r JOIN accounts a ON a.id=CASE WHEN r.low_id=$1 THEN r.high_id ELSE r.low_id END WHERE (r.low_id=$1 OR r.high_id=$1) AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
  if err!=nil{return err};defer rows.Close();items:=[]roomSummary{}
  for rows.Next(){var item roomSummary;if err=rows.Scan(&item.ID,&item.PeerID,&item.Name,&item.Unread,&item.CreatedAt);err!=nil{return err};items=append(items,item)}
  if err=rows.Err();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"rooms":items});return nil
@@ -68,9 +68,13 @@ func (s *server) readRoom(w http.ResponseWriter,r *http.Request)error{
  var b struct{MessageID string `json:"messageId"`};if err=decode(w,r,&b);err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
- var at time.Time;err=tx.QueryRowContext(ctx,"SELECT created_at FROM messages WHERE room_id=$1 AND id=$2",room,b.MessageID).Scan(&at)
+ // Web mark-read is an explicit action covering the displayed boundary.
+ var at time.Time;err=tx.QueryRowContext(ctx,"SELECT created_at FROM messages WHERE room_id=$1 AND id=$2 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at>now())",room,b.MessageID).Scan(&at)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
- if _,err=tx.ExecContext(ctx,"INSERT INTO room_reads(room_id,account_id,read_at) VALUES($1,$2,$3) ON CONFLICT(room_id,account_id) DO UPDATE SET read_at=greatest(room_reads.read_at,excluded.read_at)",room,owner,at);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO message_observations(message_id,account_id,source) SELECT id,$2,'all' FROM messages WHERE room_id=$1 AND (created_at,id)<=($3,$4) AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at>now()) ON CONFLICT(message_id,account_id) DO UPDATE SET source=CASE WHEN message_observations.source='migrated' THEN 'all' ELSE message_observations.source END",room,owner,at,b.MessageID);err!=nil{return err}
+ if _,err=recordReadBoundary(ctx,tx,room,owner,at);err!=nil{return err}
+ if err=rotateAttention(ctx,tx,room,owner,false);err!=nil{return err}
+ if err=emitAttention(ctx,tx,room,owner,true);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"messageId":b.MessageID});return nil
 }
 func (s *server) send(w http.ResponseWriter,r *http.Request)error{
@@ -98,6 +102,7 @@ func (s *server) retireRoom(w http.ResponseWriter,r *http.Request)error{
  if _,err=tx.ExecContext(ctx,"DELETE FROM messages WHERE room_id=$1",room);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM room_reads WHERE room_id=$1",room);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM room_typing WHERE room_id=$1",room);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"DELETE FROM room_attention WHERE room_id=$1",room);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"UPDATE rooms SET retired_at=now() WHERE id=$1",room);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"retired":true});return nil
 }
