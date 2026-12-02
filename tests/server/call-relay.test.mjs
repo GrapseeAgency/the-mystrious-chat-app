@@ -515,10 +515,12 @@ test('R56 acknowledged call signaling: un-acked transactions replay, acks stop t
       sockets.push(lateDevice)
       await event(lateDevice, 'connect')
       const joinedAck = event(lateDevice, 'joined')
-      lateDevice.emit('join', { userId: 'r56-callee' })
-      await joinedAck
+      // Register replay listeners before join: the relay may emit the offer
+      // and ICE in the same packet batch as the joined receipt.
       const lateOffer = event(lateDevice, 'call:offer', row => row.callId === 'r56-live')
       const lateIce = event(lateDevice, 'call:ice', row => row.candidate === 'early-caller-ice')
+      lateDevice.emit('join', { userId: 'r56-callee' })
+      await joinedAck
       assert.equal((await lateOffer).sdp, 'offer-sdp')
       await lateIce
       await logged(/\[call\] offer re-delivered on join call=r56-live/)
