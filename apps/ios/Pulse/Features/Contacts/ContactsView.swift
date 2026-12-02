@@ -158,6 +158,13 @@ struct ContactsView: View {
     private var list: some View {
         ScrollViewReader { proxy in
             List {
+                Section{
+                    AnuxeveExplorePanel(session:session,onProfile:{p in
+                        session.noteRoomNavigationIntent()
+                        viewModel.cancelOpening()
+                        path.append(UserRoute(userId:p.id,name:p.name))
+                    }).id(session.sessionGeneration)
+                }
                 if isFiltering {
                     Section {
                         ForEach(filtered) { user in
@@ -557,6 +564,114 @@ final class ContactsViewModel: ObservableObject {
         } catch {
             guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
             session.toasts.show(ChatsViewModel.describe(error))
+        }
+    }
+}
+
+
+@MainActor
+struct AnuxeveExplorePanel: View {
+    @ObservedObject var session:PulseSession
+    let onProfile:(AnuxeveDiscoveryPerson)->Void
+    @State private var confirmed:AnuxeveDiscoveryPreference?
+    @State private var draft:AnuxeveDiscoveryPreference?
+    @State private var opened=false
+    @State private var error:String?
+    @State private var pageError:String?
+    @State private var page:AnuxeveDiscoveryPage?
+    @State private var input=""
+    @State private var query=""
+    @State private var after=""
+    @State private var retry=0
+    @State private var browseRetry=0
+    @State private var saveIntent:AnuxeveDiscoveryPreference?
+    var body:some View {
+        VStack(alignment:.leading,spacing:12){
+            if confirmed != nil || error != nil{
+                Button(opened ? "Close Explore":"Explore · discover people"){opened.toggle()}
+                    .buttonStyle(.borderless)
+                if opened{
+                    if let error{Text(error).font(.caption);Button("Retry"){retry+=1}}
+                    if let pref=draft ?? confirmed{
+                        Text("Choose who can discover you. No GPS or precise location is collected.").font(.caption).foregroundStyle(.secondary)
+                        Picker("Discovery visibility",selection:Binding(get:{pref.visibility},set:{v in
+                            var next=pref;next.visibility=v;next.region=v=="region" ? pref.region ?? "":nil;draft=next
+                        })){
+                            Text("Hidden").tag("off");Text("Region").tag("region");Text("Worldwide").tag("global")
+                        }.pickerStyle(.segmented).disabled(saveIntent != nil)
+                        if pref.visibility=="region"{
+                            TextField("Province or state",text:Binding(get:{pref.region ?? ""},set:{v in var next=pref;next.region=String(v.prefix(64));draft=next})).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
+                        }
+                        if draft != nil{
+                            HStack{
+                                Button("Save privacy"){saveIntent=pref}.buttonStyle(.borderedProminent)
+                                Button("Discard"){draft=nil}.buttonStyle(.borderless)
+                            }.disabled(saveIntent != nil)
+                        }
+                        if confirmed?.visibility=="off"{Text("You are hidden from Explore.").font(.caption)}
+                        else if confirmed != nil{
+                            HStack{
+                                TextField("Name or username",text:$input).textFieldStyle(.roundedBorder)
+                                Button("Search"){after="";query=String(input.prefix(32));browseRetry+=1}.buttonStyle(.borderless)
+                            }
+                            if let pageError{Text(pageError).font(.caption);Button("Retry"){browseRetry+=1}}
+                            else if let page{
+                                if page.people.isEmpty{Text("No matching people yet.").font(.caption)}
+                                ForEach(page.people){p in
+                                    Button{onProfile(p)}label:{
+                                        HStack{
+                                            PulseAvatar(name:p.name,color:PulseTheme.color(named:p.color),photoURL:PulseTheme.photoURL(p.avatar),size:36)
+                                            VStack(alignment:.leading){Text(p.name);if let username=p.username{Text("@"+username).font(.caption).foregroundStyle(.secondary)}}
+                                            Spacer();Image(systemName:"chevron.right").font(.caption)
+                                        }
+                                    }.buttonStyle(.plain)
+                                }
+                                HStack{
+                                    if !after.isEmpty{Button("First page"){after=""}}
+                                    if let cursor=page.nextCursor{Button("Next page"){after=cursor}}
+                                }.buttonStyle(.borderless)
+                            }else{ProgressView("Finding people…")}
+                        }
+                    }
+                }
+            }
+        }
+        .task(id:"\(session.sessionGeneration):\(retry)"){await load()}
+        .task(id:"\(session.sessionGeneration):\(opened):\(confirmed?.revision ?? -1):\(query):\(after):\(browseRetry)"){await browse()}
+        .task(id:saveIntent){await save()}
+    }
+    private func current(_ gen:UUID,_ client:PulseAPIClient)->Bool{
+        !Task.isCancelled && gen==session.sessionGeneration && client.userId==session.viewer?.id
+    }
+    private func load() async{
+        let gen=session.sessionGeneration,client=session.api
+        guard client.userId==session.viewer?.id else{return}
+        do{let r=try await client.anuxeveDiscoverySettings();guard current(gen,client) else{return};confirmed=r?.preference;error=nil}
+        catch{if current(gen,client){confirmed=nil;page=nil;self.error="Discovery settings unavailable."}}
+    }
+    private func browse() async{
+        page=nil;pageError=nil
+        guard opened,let pref=confirmed,pref.visibility != "off" else{return}
+        let gen=session.sessionGeneration,client=session.api
+        while current(gen,client){
+            do{
+                let result=try await client.anuxeveDiscover(scope:pref.visibility,query:query,after:after)
+                guard current(gen,client) else{return}
+                page=result;pageError=nil
+            }catch{if current(gen,client){page=nil;pageError="Could not load people."}}
+            do{try await Task.sleep(for:.seconds(15))}catch{return}
+        }
+    }
+    private func save() async{
+        guard let pref=saveIntent else{return}
+        let gen=session.sessionGeneration,client=session.api
+        defer{if current(gen,client){saveIntent=nil}}
+        do{
+            let r=try await client.anuxeveDiscoverySave(pref)
+            guard current(gen,client) else{return}
+            confirmed=r.preference;draft=nil;error=nil;page=nil;query="";input="";after=""
+        }catch{
+            if current(gen,client){await load();self.error="Privacy change was not confirmed. Refresh and retry."}
         }
     }
 }

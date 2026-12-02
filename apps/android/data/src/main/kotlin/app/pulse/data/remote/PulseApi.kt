@@ -1610,6 +1610,26 @@ class PulseApi(
             app.pulse.protocol.AnuxeveSocialWire.tree(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveTreeDto.serializer(),it),owner)
         }
 
+    suspend fun anuxeveDiscoverySettings(owner:String):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
+        get("/api/anuxeve/discovery"){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->require(r.ownerId==owner);r.preference.confirmed() }
+        }
+    suspend fun anuxeveDiscoverySave(owner:String,pref:app.pulse.protocol.AnuxeveDiscoveryPreference):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
+        post("/api/anuxeve/discovery",buildJsonObject{put("visibility",pref.visibility);put("region",pref.region ?: "");put("revision",pref.revision)}){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->
+                require(r.ownerId==owner && r.preference.revision==pref.revision+1 && r.preference.visibility==pref.visibility);r.preference.confirmed()
+            }
+        }
+    suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> =
+        get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).also { r->
+                val ids=r.people.map{p->p.id}
+                require(r.ownerId==owner && r.scope==scope && ids.size<=30 && ids.distinct().size==ids.size &&
+                    ids.all{ id->id.isNotBlank() && id!=owner && id>after} && ids==ids.sorted() &&
+                    (r.nextCursor==null || (ids.size==30 && r.nextCursor==ids.last())))
+            }
+        }
+
     private fun safetyReceipt(text: String, owner: String, peer: String, desired: Boolean? = null): SafetyStateDto {
         val raw = PulseJson.parseToJsonElement(text) as? JsonObject
             ?: throw kotlinx.serialization.SerializationException("Comparison receipt is missing")

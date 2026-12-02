@@ -6361,6 +6361,33 @@ class PulseRepositoryImpl constructor(
         return anuxevePreview(api.anuxeveTree(owner))
     }
 
+    override suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> {
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        return anuxevePreview(api.anuxeveDiscoverySettings(owner))
+    }
+    override suspend fun anuxeveDiscoverySave(pref:app.pulse.protocol.AnuxeveDiscoveryPreference):Result<app.pulse.protocol.AnuxeveDiscoverySettings> {
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveDiscoverySave(owner,pref)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
+        return when(result){
+            is PulseResult.Success->Result.success(result.value)
+            is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Settings not confirmed"))
+        }
+    }
+    override suspend fun anuxeveDiscover(scope:String,query:String,after:String):Result<app.pulse.protocol.AnuxeveDiscoveryPage> {
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveDiscover(owner,scope,query,after)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
+        return when(result){
+            is PulseResult.Success->Result.success(result.value)
+            is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Discovery unavailable"))
+        }
+    }
+
     override suspend fun userStats(userId: String): Result<UserStats> =
         when (val r = api.userStats(userId)) {
             is PulseResult.Success -> Result.success(

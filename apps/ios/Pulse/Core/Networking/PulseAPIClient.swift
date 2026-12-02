@@ -974,6 +974,26 @@ public struct PulseAPIClient: Sendable {
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
 
+    public func anuxeveDiscoverySettings() async throws -> AnuxeveDiscoverySettings? {
+        do{
+            let result:AnuxeveDiscoverySettings=try await get("/api/anuxeve/discovery")
+            guard result.ownerId==userId,result.preference.valid else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
+            return result
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
+    public func anuxeveDiscoverySave(_ pref:AnuxeveDiscoveryPreference) async throws -> AnuxeveDiscoverySettings{
+        let data=try await postRaw("/api/anuxeve/discovery",body:["visibility":pref.visibility,"region":pref.region ?? "","revision":pref.revision])
+        let result=try decoder.decode(AnuxeveDiscoverySettings.self,from:data)
+        guard result.ownerId==userId,result.preference.valid,result.preference.revision==pref.revision+1,result.preference.visibility==pref.visibility else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
+        return result
+    }
+    public func anuxeveDiscover(scope:String,query:String,after:String) async throws -> AnuxeveDiscoveryPage{
+        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))")
+        let ids=page.people.map(\.id)
+        guard page.ownerId==userId,page.scope==scope,ids.count<=30,Set(ids).count==ids.count,ids==ids.sorted(),ids.allSatisfy({!$0.isEmpty && $0 != userId && $0>after}),page.nextCursor==nil || (ids.count==30 && page.nextCursor==ids.last) else{throw Failure(kind:.validation,message:"Discovery page not confirmed.")}
+        return page
+    }
+
     private func confirmedSafety(_ data: Data, peer: String, desired: Bool? = nil) throws -> WireSafetyState {
         struct Receipt: Decodable {
             let ok: Bool; let safetyReceiptVersion: Int; let ownerId: String; let peerId: String
@@ -3289,4 +3309,21 @@ public struct AnuxeveConnections: Decodable, Sendable {
 }
 public struct AnuxeveTree: Decodable, Sendable {
     let ownerId: String, stage: Int, blossoms: Int, birds: Int, friends: Int, stories: Int, recentMessages: Int
+}
+
+public struct AnuxeveDiscoveryPreference:Decodable,Sendable,Equatable {
+    var visibility:String
+    var region:String?
+    let revision:Int
+    var valid:Bool{["off","region","global"].contains(visibility) && revision>=0 && (visibility=="region" ? !(region ?? "").isEmpty && (region ?? "").count<=64 : region==nil)}
+}
+public struct AnuxeveDiscoverySettings:Decodable,Sendable {
+    let ownerId:String,preference:AnuxeveDiscoveryPreference
+}
+public struct AnuxeveDiscoveryPerson:Decodable,Sendable,Identifiable {
+    public let id:String
+    let name:String,username:String?,color:String,avatar:String?,about:String
+}
+public struct AnuxeveDiscoveryPage:Decodable,Sendable{
+    let ownerId:String,scope:String,people:[AnuxeveDiscoveryPerson],nextCursor:String?
 }

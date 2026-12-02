@@ -229,3 +229,19 @@ data class AnuxeveAuthModeDto(val enabled:Boolean,val available:Boolean?=null)
 data class AnuxeveChallengeDto(val challengeId:String,val expiresInSeconds:Int)
 @Serializable
 data class AnuxeveResetDto(val ok:Boolean)
+
+
+@Serializable
+data class AnuxeveDiscoveryPreference(val visibility:String,val region:String?,val revision:Long) {
+    fun confirmed():AnuxeveDiscoveryPreference {
+        require(visibility in setOf("off","region","global") && revision>=0)
+        require(if(visibility=="region") !region.isNullOrBlank() && region.length<=64 else region==null)
+        return this
+    }
+}
+@Serializable
+data class AnuxeveDiscoverySettings(val ownerId:String,val preference:AnuxeveDiscoveryPreference)
+@Serializable
+data class AnuxeveDiscoveryPerson(val id:String,val name:String,val username:String?,val color:String,val avatar:String?,val about:String)
+@Serializable
+data class AnuxeveDiscoveryPage(val ownerId:String,val scope:String,val people:List<AnuxeveDiscoveryPerson>,val nextCursor:String?)

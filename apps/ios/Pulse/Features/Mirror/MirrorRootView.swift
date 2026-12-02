@@ -1272,6 +1272,10 @@ private struct MirrorProfileIdentity: View {
 
             MirrorStatsCardView(model: model)
             AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
+            AnuxeveExplorePanel(session:session,onProfile:{p in
+                session.noteRoomNavigationIntent()
+                session.pendingUserRoute = UserRoute(userId:p.id,name:p.name)
+            }).id(session.sessionGeneration)
 
             MirrorSectionLabel(text: "SAVED")
             MirrorCard {
