@@ -50,3 +50,5 @@ small,.muted{color:$muted;font-size:.82rem}
 .composer{background:$surface;padding:12px;border-radius:18px;border:1px solid $line}
 @media(max-width:380px){.app-shell{padding-inline:12px}.panel{padding:12px}.dock button small{font-size:.58rem}.list-row{flex-wrap:wrap}.auth-stage{padding:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.scatter span{transform:none}}
+
+.living-tree{border-radius:22px;overflow:hidden;border:1px solid $line;background:#7d947e;svg{width:100%;display:block}&.dawn{background:linear-gradient(#c59c75,#788d7c)}&.noon{background:linear-gradient(#7bafc7,#bed3b3)}&.dusk{background:linear-gradient(#b47759,#5c646d)}&.night{background:#242d48}.tree-caption{display:flex;flex-wrap:wrap;justify-content:space-between;padding:14px;background:$surface;gap:8px;span{color:$muted;font-size:.8rem}}}.constellation{width:100%;max-height:340px;background:radial-gradient(ellipse,#35405c,#161b2b);border-radius:16px}.star-list{display:grid;gap:8px;button{text-align:left;overflow-wrap:anywhere;&.active{border-color:$accent}}}

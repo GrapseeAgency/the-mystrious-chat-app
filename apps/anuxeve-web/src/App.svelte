@@ -3,18 +3,21 @@
  import Auth from './Auth.svelte'
  import Message from './Message.svelte'
  import GlobalChat from './GlobalChat.svelte'
+ import LivingTree from './LivingTree.svelte'
+ import StoryMusic from './StoryMusic.svelte'
+ import Constellation from './Constellation.svelte'
  import {api,requireOwner} from './api.js'
  let session=null,epoch=0,tab='home',error='',busy=false,reading=false
  let profile=null,draft=null,rooms=[],connections=[],people=[],stories=[],room=null,messages=[],nextMessages=null
  let search='',scope='global',nextPeople=null,nextConnections=null
  let body='',effect='none',sendAttempt=null
  let caption='',background='dawn',visibility='private',music='none',storyAttempt=null
- let security=null,armed=false,composer=false,retireArmed=false,scroller,globalOpen=false
+ let security=null,armed=false,composer=false,retireArmed=false,scroller,globalOpen=false,tree=null,constellationRoot=null
  const tabs=[['home','⌂','Home'],['explore','✧','Explore'],['plus','＋','Create'],['alerts','♧','Notifications'],['profile','◉','Profile']]
  function current(e){return session&&epoch===e}
  async function call(path,options={}){const e=epoch,token=session?.token;if(!token)throw Error('Sign in.');const r=await api(path,{...options,token});if(!current(e)||session.token!==token)throw Error('Account changed.');return r}
  function owner(r,key){return requireOwner(r,session.user.id,key)}
- function reset(){epoch++;session=null;globalOpen=false;reading=false;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';sendAttempt=null;storyAttempt=null;security=null;armed=false}
+ function reset(){epoch++;session=null;globalOpen=false;reading=false;tree=null;constellationRoot=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';sendAttempt=null;storyAttempt=null;security=null;armed=false}
  function signIn(r){reset();session=r;void load()}
  async function action(fn){if(busy||!session)return;const e=epoch;busy=true;error='';try{await fn()}catch(err){if(current(e))error=err.message}finally{if(current(e))busy=false}}
  async function load(){
@@ -32,7 +35,7 @@
     profile=await call('/api/v2/profile');if(profile.id!==session.user.id)throw Error('Profile identity mismatch.')
     if(active==='profile'&&!draft)draft={...profile}
     if(active==='explore'&&profile.discovery!=='off')await discover(false)
-    if(active==='profile')security=owner(await call('/api/anuxeve/auth/security'))
+    if(active==='profile'){security=owner(await call('/api/anuxeve/auth/security'));tree=owner(await call('/api/v2/tree'))}
    }
    if(target&&room?.id===target)await refreshMessages()
   }catch(err){if(current(e))error=err.message}
@@ -40,7 +43,7 @@
  }
  const timer=setInterval(()=>{if(session&&!busy&&document.visibilityState==='visible')void load()},10000)
  onDestroy(()=>clearInterval(timer))
- function navigate(next){if(busy)return;globalOpen=false;error='';room=null;messages=[];retireArmed=false;draft=null;connections=[];nextConnections=null
+ function navigate(next){if(busy)return;globalOpen=false;constellationRoot=null;error='';room=null;messages=[];retireArmed=false;draft=null;connections=[];nextConnections=null
   if(next==='plus'){composer=true;return}
   composer=false;tab=next;void load()
  }
@@ -118,16 +121,17 @@
   <header class="app-header"><div><span class="eyebrow">Anuxeve</span><h1>{room?room.name:composer?'New story':tab==='home'?'Your world':tab==='explore'?'Explore':tab==='alerts'?'Notifications':'Your profile'}</h1></div><div class="avatar" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div></header>
   {#if error}<div class="notice" role="alert">{error}<button aria-label="Dismiss error" on:click={()=>error=''}>×</button></div>{/if}
   <main class="main-content">
-   {#if globalOpen}<GlobalChat {call} owner={session.user.id} onClose={()=>globalOpen=false}/>
+   {#if constellationRoot}{#key constellationRoot}<Constellation root={constellationRoot} owner={session.user.id} {call} onClose={()=>constellationRoot=null}/>{/key}
+   {:else if globalOpen}<GlobalChat {call} owner={session.user.id} onClose={()=>globalOpen=false}/>
    {:else if composer}
-    <section class="panel"><h2>Share a moment</h2><div class={'story-preview '+background}>{caption||'Your words, your world'}</div><form on:submit|preventDefault={()=>action(publish)}><label>Story<textarea bind:value={caption} required maxlength="280" rows="4"></textarea></label><label>Background<select bind:value={background}>{#each ['dawn','forest','ocean','night'] as v}<option value={v}>{v}</option>{/each}</select></label><label>Soundtrack<select bind:value={music}>{#each ['none','dawn','tide','starlight'] as v}<option value={v}>{v}</option>{/each}</select></label><label>Audience<select bind:value={visibility}><option value="private">Only me</option><option value="connections">Connections</option></select></label><button class="primary" disabled={busy}>Publish story</button></form><button on:click={()=>composer=false}>Cancel</button></section>
+    <section class="panel"><h2>Share a moment</h2><div class={'story-preview '+background}>{caption||'Your words, your world'}</div><form on:submit|preventDefault={()=>action(publish)}><label>Story<textarea bind:value={caption} required maxlength="280" rows="4"></textarea></label><label>Background<select bind:value={background}>{#each ['dawn','forest','ocean','night'] as v}<option value={v}>{v}</option>{/each}</select></label><label>Soundtrack<select bind:value={music}>{#each ['none','dawn','tide','starlight'] as v}<option value={v}>{v}</option>{/each}</select></label>{#key music}<StoryMusic track={music}/>{/key}<label>Audience<select bind:value={visibility}><option value="private">Only me</option><option value="connections">Connections</option></select></label><button class="primary" disabled={busy}>Publish story</button></form><button on:click={()=>composer=false}>Cancel</button></section>
    {:else if room}
     <div class="actions"><button on:click={()=>{room=null;messages=[];void load()}}>← All chats</button><button disabled={busy||!messages.length} on:click={()=>action(markRead)}>Mark read</button><button class="danger" disabled={busy} on:click={()=>retireArmed=!retireArmed}>Delete chat</button></div>
     {#if retireArmed}<section class="panel"><p>Delete this entire conversation for both people? This cannot be undone.</p><div class="actions"><button class="danger" disabled={busy} on:click={()=>action(retire)}>Confirm deletion</button><button on:click={()=>retireArmed=false}>Cancel</button></div></section>{/if}
     <div class="message-list" bind:this={scroller}>{#if nextMessages}<button disabled={busy} on:click={()=>action(()=>refreshMessages(true))}>Load earlier messages</button>{/if}{#if !messages.length}<p class="muted">Start your conversation.</p>{/if}{#each messages as item (item.id)}<Message {item} mine={item.senderId===session.user.id}/>{/each}</div>
     <form class="composer" on:submit|preventDefault={()=>action(send)}><label>Message<textarea rows="2" bind:value={body} maxlength="8000" required></textarea></label><div class="actions"><select aria-label="Message effect" bind:value={effect}><option value="none">Ordinary</option><option value="explosive">Explosive</option><option value="magic">Magic gesture</option></select><button class="primary" disabled={busy||!body.trim()}>Send</button></div></form>
    {:else if tab==='home'}
-    <section><div class="section-title"><h2>Stories</h2><button on:click={()=>navigate('plus')}>+ Your story</button></div><div class="story-grid">{#each stories as story (story.id)}<article class={'story-preview '+story.background}><strong>{story.name}</strong><p>{story.caption}</p>{#if story.music!=='none'}<small>♪ {story.music} · soundtrack selected</small>{/if}{#if story.authorId===session.user.id}<button disabled={busy} on:click={()=>action(()=>removeStory(story.id))}>Remove</button>{/if}</article>{:else}<p class="muted">No stories yet. Share your first moment.</p>{/each}</div></section>
+    <section><div class="section-title"><h2>Stories</h2><button on:click={()=>navigate('plus')}>+ Your story</button></div><div class="story-grid">{#each stories as story (story.id)}<article class={'story-preview '+story.background}><strong>{story.name}</strong><p>{story.caption}</p>{#if story.music!=='none'}<StoryMusic track={story.music}/>{/if}<button on:click={()=>constellationRoot=story.id}>Starlink</button>{#if story.authorId===session.user.id}<button disabled={busy} on:click={()=>action(()=>removeStory(story.id))}>Remove</button>{/if}</article>{:else}<p class="muted">No stories yet. Share your first moment.</p>{/each}</div></section>
     <button class="list-row" on:click={()=>globalOpen=true}><span class="avatar">◎</span><div class="grow"><strong>Global Chat</strong><small>Meet people worldwide</small></div>→</button>
     <section><h2>Conversations</h2>{#each rooms as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{room=r;messages=[];nextMessages=null;await refreshMessages()})}><span class="avatar">{r.name.slice(0,1)}</span><strong>{r.name}</strong>{#if r.unreadCount}<span class="count">{r.unreadCount}</span>{/if}</button>{:else}<p class="muted">Your chats will appear here. Find a connection in Explore.</p>{/each}</section>
    {:else if tab==='explore'}
@@ -138,6 +142,7 @@
     <section><h2>Unread conversations</h2>{#each rooms.filter(r=>r.unreadCount>0) as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{tab='home';room=r;messages=[];await refreshMessages()})}><strong>{r.name}</strong><span class="count">{r.unreadCount}</span></button>{:else}<p class="muted">You're caught up.</p>{/each}</section>
     <section><h2>Incoming Sparks</h2>{#each connections as c (c.peerId)}<article class="panel compact"><strong>{c.name}</strong><small>@{c.username}</small><div class="actions">{#each actions(c.state) as a}<button disabled={busy} on:click={()=>action(()=>change(c.peerId,a[0],c.revision))}>{a[1]}</button>{/each}</div></article>{:else}<p class="muted">No pending requests.</p>{/each}{#if nextConnections}<button disabled={busy} on:click={()=>action(moreConnections)}>More requests</button>{/if}</section>
    {:else if tab==='profile'}
+    {#if tree}<LivingTree {tree}/>{/if}
     {#if draft}<section class="panel"><div class="profile-hero"><div class="avatar large" style={'--avatar:'+session.user.color}>{session.user.name.slice(0,1)}</div><h2>{session.user.name}</h2><small>@{session.user.username} · {session.user.treeStyle} tree</small></div><form on:submit|preventDefault={()=>action(saveProfile)}><label>Display name<input bind:value={draft.name} maxlength="60" required></label><label>Bio<textarea bind:value={draft.about} maxlength="280"></textarea></label><label>Availability<select bind:value={draft.presence}><option value="available">Available</option><option value="away">Away</option><option value="dnd">Do not disturb</option><option value="invisible">Invisible</option></select></label><label class="toggle"><input type="checkbox" bind:checked={draft.privateAccount}>Private account</label><label>Discovery<select bind:value={draft.discovery} disabled={draft.privateAccount}><option value="off">Off</option><option value="region">My region</option><option value="global">Global</option></select></label>{#if draft.discovery==='region'&&!draft.privateAccount}<label>Broad region<input bind:value={draft.region} maxlength="64" required></label>{/if}<button class="primary" disabled={busy}>Save profile</button></form></section>{:else}<p class="muted">Loading profile…</p>{/if}
     <section class="panel"><h2>Account security</h2><p>{security?security.otherSessions+' other active credentials':'Session count unavailable'}</p><div class="actions"><button disabled={busy} on:click={()=>action(async()=>{security=owner(await call('/api/anuxeve/auth/security'))})}>Refresh</button>{#if security?.otherSessions>0}<button class="danger" disabled={busy} on:click={()=>armed?action(revoke):armed=true}>{armed?'Confirm revocation':'Revoke other sessions'}</button>{/if}{#if armed}<button on:click={()=>armed=false}>Cancel</button>{/if}</div><button disabled={busy} on:click={()=>action(signOut)}>Sign out</button><button on:click={localSignOut}>Forget local credential</button></section>
    {/if}

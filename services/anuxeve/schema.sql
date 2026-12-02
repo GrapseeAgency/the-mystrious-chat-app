@@ -120,4 +120,9 @@ CREATE TABLE IF NOT EXISTS global_suspensions(
  account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
  until_at timestamptz NOT NULL
 );
+CREATE TABLE IF NOT EXISTS story_links(
+ low_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+ high_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+ PRIMARY KEY(low_id,high_id),CHECK(low_id COLLATE "C" < high_id COLLATE "C")
+);
 COMMIT;
