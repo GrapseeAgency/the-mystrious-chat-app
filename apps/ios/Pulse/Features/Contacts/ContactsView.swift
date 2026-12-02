@@ -159,6 +159,7 @@ struct ContactsView: View {
         ScrollViewReader { proxy in
             List {
                 Section{
+                    AnuxeveGlobalChatPanel(session:session).id(session.sessionGeneration)
                     AnuxeveExplorePanel(session:session,onProfile:{p in
                         session.noteRoomNavigationIntent()
                         viewModel.cancelOpening()
@@ -674,4 +675,95 @@ struct AnuxeveExplorePanel: View {
             if current(gen,client){await load();self.error="Privacy change was not confirmed. Refresh and retry."}
         }
     }
+}
+
+
+@MainActor
+struct AnuxeveGlobalChatPanel:View{
+ @ObservedObject var session:PulseSession
+ @State private var opened=false
+ @State private var page:AnuxeveGlobalPage?
+ @State private var before=""
+ @State private var revision=0
+ @State private var error:String?
+ @State private var notice:String?
+ @State private var draft=""
+ @State private var sendKey:String?
+ @State private var intent:AnuxeveGlobalAction?
+ var body:some View{
+  VStack(alignment:.leading,spacing:12){
+   Button(opened ? "Close Global Chat":"Global Chat"){
+    opened.toggle()
+    if !opened{page=nil;before=""}
+   }.disabled(intent != nil)
+   if opened{
+    if let error{Text(error).font(.caption).foregroundStyle(.red)}
+    if let notice{Text(notice).font(.caption).foregroundStyle(.secondary)}
+    if let p=page{
+     if !p.joined{
+      Text("Global Chat").font(.headline)
+      Text("Your display name, username and messages are visible to joined members. Do not share private information, harass others or post spam. Leaving does not erase published messages.").font(.caption)
+      Button("Accept rules and join"){intent=AnuxeveGlobalAction(action:"join",rulesVersion:p.rulesVersion)}.buttonStyle(.borderedProminent).disabled(p.suspended || intent != nil)
+      if p.suspended{Text("Your access is suspended.")}
+     }else{
+      HStack{Text("Global Chat").font(.headline);Spacer();Button("Leave",role:.destructive){intent=AnuxeveGlobalAction(action:"leave")}.disabled(intent != nil)}
+      if !before.isEmpty{Button("Latest"){before=""}.disabled(intent != nil)}
+      ScrollView{
+       LazyVStack(alignment:.leading,spacing:10){
+        if p.messages.isEmpty{Text("No visible messages yet.").font(.caption)}
+        ForEach(Array(p.messages.reversed())){m in
+         VStack(alignment:.leading,spacing:4){
+          Text(m.name+(m.username.map{" · @"+$0} ?? "")).font(.caption.weight(.semibold))
+          Text(m.content).font(.subheadline)
+          if m.authorId != session.viewer?.id{
+           Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(intent != nil)
+          }
+          Divider()
+         }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+       }
+      }.frame(maxHeight:360)
+      if let cursor=p.nextCursor{Button("Older messages"){before=cursor}.disabled(intent != nil)}
+      if p.suspended{Text("Sending is suspended.")}
+      else{
+       TextField("Public message",text:Binding(get:{draft},set:{draft=String($0.prefix(1000));sendKey=nil}),axis:.vertical).textFieldStyle(.roundedBorder).disabled(intent != nil)
+       Button(intent==nil ? "Send":"Confirming…"){
+        let key=sendKey ?? UUID().uuidString.lowercased();sendKey=key
+        intent=AnuxeveGlobalAction(action:"send",content:draft.trimmingCharacters(in:.whitespacesAndNewlines),clientId:key)
+       }.buttonStyle(.borderedProminent).disabled(intent != nil || draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+      }
+     }
+    }else if error==nil{ProgressView()}else{Button("Retry"){revision+=1}}
+   }
+  }
+  .task(id:"\(session.sessionGeneration):\(opened):\(before):\(revision):\(intent != nil)"){
+   guard opened,intent==nil else{return}
+   let epoch=session.sessionGeneration,api=session.api
+   while !Task.isCancelled && session.sessionGeneration==epoch{
+    do{
+     let r=try await api.anuxeveGlobalPage(before:before)
+     guard owns(epoch,api) else{return}
+     page=r;error=r==nil ? "Global Chat is not available.":nil
+    }catch{guard owns(epoch,api) else{return};page=nil;self.error="Global Chat unavailable."}
+    do{try await Task.sleep(nanoseconds:5_000_000_000)}catch{return}
+   }
+  }
+  .task(id:intent){
+   guard let action=intent else{return}
+   let epoch=session.sessionGeneration,api=session.api
+   defer{if owns(epoch,api){intent=nil}}
+   error=nil;notice=nil
+   do{
+    _=try await api.anuxeveGlobalAction(action)
+    guard owns(epoch,api) else{return}
+    if action.action=="send"||action.action=="leave"{draft="";sendKey=nil;before=""}
+    if action.action=="leave"{page=nil}
+    if action.action=="report"{notice="Report received."}
+    revision+=1
+   }catch{if owns(epoch,api){self.error="Action not confirmed. Retry the same request."}}
+  }
+ }
+ private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
+  !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
+ }
 }

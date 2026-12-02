@@ -327,3 +327,33 @@ data class AnuxeveMembership(val viewerId:String,val subjectId:String,val tier:S
   return this
  }
 }
+
+
+@Serializable
+data class AnuxeveGlobalMessage(val id:String,val authorId:String,val name:String,val username:String?=null,val content:String,val createdAt:String){
+ fun valid()=id.matches(Regex("[a-f0-9-]{36}"))&&authorId.isNotBlank()&&content.length in 1..1000
+}
+@Serializable
+data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null){
+ fun confirmed(owner:String):AnuxeveGlobalPage{
+  require(viewerId==owner&&rulesVersion=="global-v1"&&messages.size<=40&&messages.all{it.valid()}&&messages.map{it.id}.distinct().size==messages.size)
+  require(nextCursor==null||(messages.size==40&&nextCursor.endsWith("."+messages.last().id)))
+  require(joined||(messages.isEmpty()&&nextCursor==null))
+  return this
+ }
+}
+@Serializable
+data class AnuxeveGlobalAction(val action:String,val content:String?=null,val clientId:String?=null,val messageId:String?=null,val reason:String?=null,val rulesVersion:String?=null)
+@Serializable
+data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val suspended:Boolean?=null,val rulesVersion:String?=null,val message:AnuxeveGlobalMessage?=null,val clientId:String?=null,val reportedId:String?=null){
+ fun confirmed(owner:String,request:AnuxeveGlobalAction):AnuxeveGlobalReceipt{
+  require(viewerId==owner)
+  when(request.action){
+   "join","leave"->require(joined==(request.action=="join")&&rulesVersion=="global-v1"&&suspended!=null)
+   "send"->require(clientId==request.clientId&&message?.valid()==true&&message.authorId==owner&&message.content==request.content?.trim())
+   "report"->require(reportedId==request.messageId)
+   else->error("Unknown action")
+  }
+  return this
+ }
+}

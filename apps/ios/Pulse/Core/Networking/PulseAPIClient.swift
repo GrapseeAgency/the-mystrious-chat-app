@@ -1012,6 +1012,22 @@ public struct PulseAPIClient: Sendable {
         guard result.confirmed(owner:userId,room:snapshot.conversationId),result.state=="deleted" else{throw Failure(kind:.validation,message:"Deletion not confirmed.")}
         return result
     }
+    public func anuxeveGlobalPage(before:String) async throws -> AnuxeveGlobalPage? {
+        do{
+            let page:AnuxeveGlobalPage=try await get("/api/anuxeve/global-chat?before=\(q(before))")
+            guard page.confirmed(owner:userId) else{throw Failure(kind:.validation,message:"Global Chat not confirmed.")}
+            return page
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
+    public func anuxeveGlobalAction(_ action:AnuxeveGlobalAction) async throws -> AnuxeveGlobalReceipt{
+        var body:[String:Any]=["action":action.action]
+        if let v=action.content{body["content"]=v};if let v=action.clientId{body["clientId"]=v}
+        if let v=action.messageId{body["messageId"]=v};if let v=action.reason{body["reason"]=v};if let v=action.rulesVersion{body["rulesVersion"]=v}
+        let data=try await postRaw("/api/anuxeve/global-chat",body:body)
+        let r=try decoder.decode(AnuxeveGlobalReceipt.self,from:data)
+        guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
+        return r
+    }
     public func anuxeveMembership(subject:String) async throws -> AnuxeveMembership? {
         do{
             let value:AnuxeveMembership=try await get("/api/anuxeve/membership/\(q(subject))")
@@ -3478,5 +3494,36 @@ public struct AnuxeveMembership:Decodable,Sendable{
         collectibles.allSatisfy({["connections-100","loyalty-6-months"].contains($0.kind)}) else{return false}
   if viewer==subject{return ownProgress.map{(0...100).contains($0.connections)} ?? false}
   return ownProgress==nil && collectibles.isEmpty
+ }
+}
+
+
+public struct AnuxeveGlobalMessage:Decodable,Sendable,Identifiable{
+ public let id:String
+ let authorId:String,name:String,username:String?,content:String,createdAt:String
+ var valid:Bool{id.range(of:"^[a-f0-9-]{36}$",options:.regularExpression) != nil && !authorId.isEmpty && (1...1000).contains(content.utf16.count)}
+}
+public struct AnuxeveGlobalPage:Decodable,Sendable{
+ let viewerId:String,joined:Bool,suspended:Bool,rulesVersion:String,messages:[AnuxeveGlobalMessage],nextCursor:String?
+ func confirmed(owner:String)->Bool{
+  viewerId==owner && rulesVersion=="global-v1" && messages.count<=40 && messages.allSatisfy(\.valid) &&
+  Set(messages.map(\.id)).count==messages.count && (nextCursor==nil || (messages.count==40 && nextCursor?.hasSuffix("."+(messages.last?.id ?? ""))==true)) &&
+  (joined || (messages.isEmpty && nextCursor==nil))
+ }
+}
+public struct AnuxeveGlobalAction:Equatable,Sendable{
+ let action:String
+ var content:String?=nil,clientId:String?=nil,messageId:String?=nil,reason:String?=nil,rulesVersion:String?=nil
+}
+public struct AnuxeveGlobalReceipt:Decodable,Sendable{
+ let viewerId:String,joined:Bool?,suspended:Bool?,rulesVersion:String?,message:AnuxeveGlobalMessage?,clientId:String?,reportedId:String?
+ func confirmed(owner:String,request:AnuxeveGlobalAction)->Bool{
+  guard viewerId==owner else{return false}
+  switch request.action{
+   case "join","leave":return joined==(request.action=="join") && rulesVersion=="global-v1" && suspended != nil
+   case "send":return clientId==request.clientId && message?.valid==true && message?.authorId==owner && message?.content==request.content?.trimmingCharacters(in:.whitespacesAndNewlines)
+   case "report":return reportedId==request.messageId
+   default:return false
+  }
  }
 }

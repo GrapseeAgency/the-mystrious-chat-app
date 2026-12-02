@@ -6478,6 +6478,20 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(IllegalStateException(response.message?:"Deletion not confirmed."))
         }
     }
+    override suspend fun anuxeveGlobalPage(before:String):Result<app.pulse.protocol.AnuxeveGlobalPage?>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveGlobalPage(owner,before)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
+        return anuxevePreview(result)
+    }
+    override suspend fun anuxeveGlobalAction(action:app.pulse.protocol.AnuxeveGlobalAction):Result<app.pulse.protocol.AnuxeveGlobalReceipt>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveGlobalAction(owner,action)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
+        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Action not confirmed"))}
+    }
     override suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

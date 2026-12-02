@@ -187,6 +187,7 @@ internal fun MirrorContacts(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
+            item(key="anuxeve-global"){AnuxeveGlobalChatPanel(repository,viewerId)}
             item(key="anuxeve-explore"){AnuxeveExplorePanel(repository,viewerId,onOpenProfile)}
             if (others.isEmpty()) {
                 item(key = "empty") {
