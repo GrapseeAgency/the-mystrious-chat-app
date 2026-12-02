@@ -88,7 +88,7 @@ func (s *server) viewStory(w http.ResponseWriter,r *http.Request)error{
  err=tx.QueryRowContext(ctx,"SELECT author_id FROM stories s WHERE s.id=$2 AND "+storyAllowed,owner,id).Scan(&author)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err}
  var share bool;if err=tx.QueryRowContext(ctx,"SELECT story_receipts FROM accounts WHERE id=$1",owner).Scan(&share);err!=nil{return err}
- if share&&owner!=author{if _,err=tx.ExecContext(ctx,"INSERT INTO story_views(story_id,viewer_id) VALUES($1,$2) ON CONFLICT DO NOTHING",id,owner);err!=nil{return err}}
+ if owner!=author{if _,err=tx.ExecContext(ctx,"INSERT INTO story_views(story_id,viewer_id) VALUES($1,$2) ON CONFLICT DO NOTHING",id,owner);err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"storyId":id,"recorded":share&&owner!=author});return nil
 }
 func (s *server) storyViewers(w http.ResponseWriter,r *http.Request)error{
@@ -96,7 +96,7 @@ func (s *server) storyViewers(w http.ResponseWriter,r *http.Request)error{
  var exists bool
  if err=s.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM stories WHERE id=$1 AND author_id=$2 AND expires_at>now())",id,owner).Scan(&exists);err!=nil{return err}
  if !exists{return fail(404,"Story unavailable.")}
- rows,err:=s.db.QueryContext(ctx,"SELECT a.id,a.name,v.viewed_at FROM story_views v JOIN accounts a ON a.id=v.viewer_id WHERE v.story_id=$1 AND a.story_receipts AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=a.id) OR (b.blocked=$2 AND b.blocker=a.id)) ORDER BY v.viewed_at DESC LIMIT 100",id,owner)
+ rows,err:=s.db.QueryContext(ctx,"SELECT a.id,a.name,v.viewed_at FROM story_views v JOIN accounts a ON a.id=v.viewer_id WHERE v.story_id=$1 AND a.story_receipts AND EXISTS(SELECT 1 FROM stories s WHERE s.id=v.story_id AND s.expires_at>now() AND s.visibility IN ('connections','close') AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$2 AND c.high_id=v.viewer_id) OR (c.high_id=$2 AND c.low_id=v.viewer_id))) AND (s.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=$2 AND f.peer_id=v.viewer_id))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=a.id) OR (b.blocked=$2 AND b.blocker=a.id)) ORDER BY v.viewed_at DESC LIMIT 100",id,owner)
  if err!=nil{return err};defer rows.Close();items:=[]map[string]any{}
  for rows.Next(){var id,name string;var at time.Time;if err=rows.Scan(&id,&name,&at);err!=nil{return err};items=append(items,map[string]any{"id":id,"name":name,"viewedAt":at})}
  if err=rows.Err();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"storyId":id,"viewers":items});return nil

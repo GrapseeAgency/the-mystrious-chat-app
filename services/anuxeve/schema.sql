@@ -352,4 +352,19 @@ BEGIN
 END $anuxeve$;
 DROP TRIGGER IF EXISTS anuxeve_call_events ON direct_calls;
 CREATE TRIGGER anuxeve_call_events AFTER INSERT OR UPDATE OF state ON direct_calls FOR EACH ROW EXECUTE FUNCTION anuxeve_call_event();
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS story_default_visibility text NOT NULL DEFAULT 'connections' CHECK(story_default_visibility IN ('connections','close','private'));
+ALTER TABLE stories DROP CONSTRAINT IF EXISTS stories_background_check;
+ALTER TABLE stories ADD CONSTRAINT stories_background_check CHECK(background IN ('dawn','forest','ocean','night','emerald','rose','amber','violet','teal','orange','pink','cyan'));
+CREATE TABLE IF NOT EXISTS native_story_uploads(
+ id text PRIMARY KEY,owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_key text NOT NULL,digest text NOT NULL,
+ media_type text NOT NULL CHECK(media_type IN ('image/jpeg','image/png','image/webp')),
+ payload bytea CHECK(payload IS NULL OR octet_length(payload) BETWEEN 1 AND 10485760),
+ size_bytes bigint NOT NULL CHECK(size_bytes BETWEEN 1 AND 10485760),
+ story_id text UNIQUE REFERENCES stories(id) ON DELETE CASCADE,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ expires_at timestamptz NOT NULL DEFAULT now()+interval '1 day',
+ UNIQUE(owner_id,client_key)
+);
+CREATE INDEX IF NOT EXISTS native_story_uploads_expiry_idx ON native_story_uploads(expires_at);
 COMMIT;

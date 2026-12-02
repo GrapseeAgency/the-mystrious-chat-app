@@ -38,7 +38,7 @@ func (s *server) deleteStory(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  // Expire rather than erase the idempotency identity, so a retry cannot resurrect it.
- if _,err=tx.ExecContext(ctx,"UPDATE stories SET expires_at=least(expires_at,now()) WHERE id=$1 AND author_id=$2",r.PathValue("story"),owner);err!=nil{return err}
+ changed,err:=tx.ExecContext(ctx,"UPDATE stories SET expires_at=least(expires_at,now()) WHERE id=$1 AND author_id=$2",r.PathValue("story"),owner);if err!=nil{return err};n,err:=changed.RowsAffected();if err!=nil{return err};if n==0{return fail(404,"Story unavailable.")}
  if _,err=tx.ExecContext(ctx,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.id=$1 AND s.author_id=$2",r.PathValue("story"),owner);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM story_views v USING stories s WHERE v.story_id=s.id AND s.id=$1 AND s.author_id=$2",r.PathValue("story"),owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"storyId":r.PathValue("story"),"deleted":true});return nil

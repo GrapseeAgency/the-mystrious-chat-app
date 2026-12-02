@@ -1,0 +1,187 @@
+package main
+
+import(
+ "context"
+ "crypto/sha256"
+ "database/sql"
+ "encoding/base64"
+ "encoding/hex"
+ "encoding/json"
+ "errors"
+ "io"
+ "net/http"
+ "regexp"
+ "sort"
+ "strconv"
+ "strings"
+ "time"
+ "unicode/utf8"
+)
+var nativePhotoRE=regexp.MustCompile("^[a-f0-9]{32}\\.(jpg|png|webp)$")
+var nativeCursorID=regexp.MustCompile("^[a-zA-Z0-9_-]{1,128}$")
+func nativeIdentity(r *http.Request,owner,requester string)error{
+ if requester==""{requester=r.URL.Query().Get("requesterId")}
+ if requester!=owner{return fail(403,"Account mismatch.")}
+ return nil
+}
+func nativePage(r *http.Request,maximum int)(int,time.Time,string,error){
+ limit:=maximum;var at time.Time;key:=""
+ if raw:=r.URL.Query().Get("limit");raw!=""{n,e:=strconv.Atoi(raw);if e!=nil||n<1||n>maximum{return 0,at,key,fail(400,"Invalid limit.")};limit=n}
+ if raw:=r.URL.Query().Get("cursor");raw!=""{
+  parts:=strings.SplitN(raw,".",2);if len(parts)!=2||!nativeCursorID.MatchString(parts[1]){return 0,at,key,fail(400,"Invalid cursor.")}
+  n,e:=strconv.ParseInt(parts[0],10,64);if e!=nil||n<0||n>time.Now().AddDate(1,0,0).UnixMilli(){return 0,at,key,fail(400,"Invalid cursor.")};at=time.UnixMilli(n);key=parts[1]
+ }
+ return limit,at,key,nil
+}
+func nativeCursor(at time.Time,id string)string{return strconv.FormatInt(at.UnixMilli(),10)+"."+id}
+func nativeBackground(s string)string{
+ switch s{case "dawn":return "amber";case "forest":return "emerald";case "ocean":return "teal";case "night":return "violet"}
+ if oneOf(s,"emerald","rose","amber","violet","teal","orange","pink","cyan"){return s};return "emerald"
+}
+func nativeStoryItem(v story,count int64,mine bool)map[string]any{
+ var image any;kind:="text";background:=nativeBackground(v.Background)
+ if v.MediaType!=nil&&strings.HasPrefix(*v.MediaType,"image/"){image="/api/v2/stories/"+v.ID+"/media";kind="image";background="emerald"}
+ return map[string]any{"id":v.ID,"kind":kind,"imagePath":image,"caption":v.Caption,"background":background,"createdAt":v.CreatedAt,"expiresAt":v.ExpiresAt,"viewCount":count,"viewedByMe":mine,"music":v.Music}
+}
+const receiptAudience=`u.story_receipts AND s.visibility IN ('connections','close') AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=s.author_id AND c.high_id=v.viewer_id) OR (c.high_id=s.author_id AND c.low_id=v.viewer_id))) AND (s.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=s.author_id AND f.peer_id=v.viewer_id)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=s.author_id AND b.blocked=v.viewer_id) OR (b.blocked=s.author_id AND b.blocker=v.viewer_id))`
+func nativeCount(ctx context.Context,tx *sql.Tx,storyID,viewer string)(int64,bool,error){
+ var count int64;var mine bool
+ err:=tx.QueryRowContext(ctx,"SELECT count(*) FILTER(WHERE "+receiptAudience+"),coalesce(bool_or(v.viewer_id=$2),false) FROM story_views v JOIN stories s ON s.id=v.story_id JOIN accounts u ON u.id=v.viewer_id WHERE v.story_id=$1",storyID,viewer).Scan(&count,&mine)
+ return count,mine,err
+}
+func (s *server) nativeStories(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeIdentity(r,owner,"");err!=nil{return err}
+ ctx:=r.Context();limit,at,key,err:=nativePage(r,60);if err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ // Existing native viewers support text and photos, not video.
+ rows,err:=tx.QueryContext(ctx,"SELECT "+storyColumns+" FROM stories s JOIN accounts a ON a.id=s.author_id WHERE "+storyAllowed+" AND (s.media_type IS NULL OR s.media_type LIKE 'image/%') AND ($2='' OR (date_trunc('milliseconds',s.created_at),s.id)<($3,$2)) ORDER BY date_trunc('milliseconds',s.created_at) DESC,s.id DESC LIMIT $4",owner,key,at,limit+1)
+ if err!=nil{return err};items:=[]story{}
+ for rows.Next(){v,e:=scanStory(rows);if e!=nil{rows.Close();return e};items=append(items,v)}
+ err=rows.Err();rows.Close();if err!=nil{return err}
+ hasMore:=len(items)>limit;var next any
+ if hasMore{items=items[:limit];last:=items[len(items)-1];next=nativeCursor(last.CreatedAt,last.ID)}
+ type group struct{User user `json:"user"`;Mine bool `json:"mine"`;AllSeen bool `json:"allSeen"`;Stories []map[string]any `json:"stories"`}
+ by:=map[string]*group{};order:=[]string{}
+ for _,v:=range items{
+  g:=by[v.AuthorID]
+  if g==nil{
+   u,e:=scanUser(tx.QueryRowContext(ctx,"SELECT "+userColumns+" FROM accounts WHERE id=$1",v.AuthorID));if e!=nil{return e};u.About="";u.Bio=""
+   g=&group{User:u,Mine:v.AuthorID==owner,AllSeen:true,Stories:[]map[string]any{}};by[v.AuthorID]=g;order=append(order,v.AuthorID)
+  }
+  count,seen,e:=nativeCount(ctx,tx,v.ID,owner);if e!=nil{return e}
+  g.Stories=append(g.Stories,nativeStoryItem(v,count,seen));g.AllSeen=g.AllSeen&&seen
+ }
+ groups:=[]*group{}
+ for _,id:=range order{g:=by[id];sort.SliceStable(g.Stories,func(i,j int)bool{a,b:=g.Stories[i]["createdAt"].(time.Time),g.Stories[j]["createdAt"].(time.Time);if a.Equal(b){return g.Stories[i]["id"].(string)<g.Stories[j]["id"].(string)};return a.Before(b)});if g.Mine{groups=append([]*group{g},groups...)}else{groups=append(groups,g)}}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"groups":groups,"nextCursor":next,"hasMore":hasMore});return nil
+}
+func (s *server) nativeStoryUpload(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ if err=s.throttle(ctx,"native-story-upload",owner,20,time.Minute);err!=nil{return err}
+ select{case s.uploads<-struct{}{}:defer func(){<-s.uploads}();default:return fail(429,"Upload capacity busy.")}
+ r.Body=http.MaxBytesReader(w,r.Body,14*1024*1024+65536)
+ var b struct{DataURL string `json:"dataUrl"`;ClientKey string `json:"clientKey,omitempty"`}
+ d:=json.NewDecoder(r.Body);d.DisallowUnknownFields()
+ if err=d.Decode(&b);err!=nil||d.Decode(new(any))!=io.EOF{return fail(400,"Invalid upload request.")}
+ parts:=strings.SplitN(b.DataURL,",",2);if len(parts)!=2||!oneOf(parts[0],"data:image/jpeg;base64","data:image/png;base64","data:image/webp;base64"){return fail(415,"Migration preview supports JPEG, PNG and WebP photo uploads.")}
+ data,err:=base64.StdEncoding.DecodeString(parts[1]);if err!=nil||len(data)==0||len(data)>perFileLimit{return fail(413,"Photo must be at most 10 MiB.")}
+ kind:=storyMediaKind(data);if !oneOf(kind,"image/jpeg","image/png","image/webp")||parts[0]!="data:"+kind+";base64"{return fail(415,"Invalid photo format.")}
+ if b.ClientKey==""{b.ClientKey,err=randomHex(16);if err!=nil{return err}}
+ if !clientIDRE.MatchString(b.ClientKey){return fail(400,"Invalid upload identity.")}
+ hash:=sha256.Sum256(data);digest:=hex.EncodeToString(hash[:]);ext:=map[string]string{"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[kind]
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var prior,oldDigest,oldKind string;var usable bool
+ err=tx.QueryRowContext(ctx,"SELECT id,digest,media_type,(expires_at>now() AND (payload IS NOT NULL OR story_id IS NOT NULL)) FROM native_story_uploads WHERE owner_id=$1 AND client_key=$2",owner,b.ClientKey).Scan(&prior,&oldDigest,&oldKind,&usable)
+ if err==nil{if oldDigest!=digest||oldKind!=kind{return fail(409,"Upload identity already used.")};if !usable{return fail(410,"Photo expired.")};if err=tx.Commit();err!=nil{return err};p:="/api/uploads/"+prior+"."+ext;respond(w,200,map[string]any{"filePath":p,"imagePath":p});return nil}
+ if !errors.Is(err,sql.ErrNoRows){return err}
+ now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err};if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted.")}
+ id,err:=randomHex(16);if err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO native_story_uploads(id,owner_id,client_key,digest,media_type,payload,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7)",id,owner,b.ClientKey,digest,kind,data,len(data));err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3) ON CONFLICT(account_id,day_utc) DO UPDATE SET bytes=upload_accounting.bytes+excluded.bytes",owner,now.Format("2006-01-02"),len(data));err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};p:="/api/uploads/"+id+"."+ext;respond(w,201,map[string]any{"filePath":p,"imagePath":p});return nil
+}
+func nativeUploadID(path string)(string,bool){
+ raw:=strings.TrimPrefix(path,"/api/uploads/");if raw==path||!nativePhotoRE.MatchString(raw){return "",false};return strings.SplitN(raw,".",2)[0],true
+}
+func (s *server) nativeStoryUploadRead(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ raw:=r.PathValue("file");if !nativePhotoRE.MatchString(raw){return fail(404,"Photo unavailable.")}
+ id:=strings.SplitN(raw,".",2)[0]
+ var kind string;var data []byte
+ err=s.db.QueryRowContext(ctx,"SELECT media_type,payload FROM native_story_uploads WHERE id=$2 AND owner_id=$1 AND story_id IS NULL AND expires_at>now() AND payload IS NOT NULL",owner,id).Scan(&kind,&data)
+ if errors.Is(err,sql.ErrNoRows){err=s.db.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM native_story_uploads n JOIN stories s ON s.id=n.story_id JOIN story_media m ON m.story_id=s.id WHERE n.id=$2 AND "+storyAllowed,owner,id).Scan(&kind,&data)}
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
+}
+func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ var b struct{RequesterID string `json:"requesterId"`;Caption string `json:"caption,omitempty"`;Background string `json:"background,omitempty"`;ImagePath string `json:"imagePath,omitempty"`;ClientID string `json:"clientId,omitempty"`;Music string `json:"music,omitempty"`}
+ if err=decode(w,r,&b);err!=nil{return err};if err=nativeIdentity(r,owner,b.RequesterID);err!=nil{return err}
+ b.Caption=strings.TrimSpace(b.Caption);if b.Music==""{b.Music="none"};if b.Background==""{b.Background="emerald"}
+ if utf8.RuneCountInString(b.Caption)>280||!oneOf(b.Music,"none","dawn","tide","starlight")||!oneOf(b.Background,"emerald","rose","amber","violet","teal","orange","pink","cyan"){return fail(400,"Invalid story.")}
+ uploadID:="";if b.ImagePath!=""{var ok bool;uploadID,ok=nativeUploadID(b.ImagePath);if !ok{return fail(400,"Choose a photo uploaded by this account.")};b.Background="emerald"}
+ if uploadID==""&&b.Caption==""{return fail(400,"Write a caption or choose a photo.")}
+ if b.ClientID==""{b.ClientID,err=randomHex(16);if err!=nil{return err}}
+ if !clientIDRE.MatchString(b.ClientID){return fail(400,"Invalid publication identity.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ lookup:="SELECT "+storyColumns+" FROM stories s JOIN accounts a ON a.id=s.author_id WHERE s.author_id=$1 AND s.client_id=$2"
+ old,err:=scanStory(tx.QueryRowContext(ctx,lookup,owner,b.ClientID))
+ if err==nil{
+  if !old.ExpiresAt.After(time.Now()){return fail(410,"Story expired.")}
+  var linked string;if err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT id FROM native_story_uploads WHERE story_id=$1),'')",old.ID).Scan(&linked);err!=nil{return err}
+  if linked!=uploadID||old.Caption!=b.Caption||old.Background!=b.Background||old.Music!=b.Music{return fail(409,"Publication identity already used.")}
+  count,mine,e:=nativeCount(ctx,tx,old.ID,owner);if e!=nil{return e}
+  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"story":nativeStoryItem(old,count,mine),"replayed":true});return nil
+ }
+ if !errors.Is(err,sql.ErrNoRows){return err}
+ var visibility string;if err=tx.QueryRowContext(ctx,"SELECT story_default_visibility FROM accounts WHERE id=$1",owner).Scan(&visibility);err!=nil{return err}
+ var kind *string;var bytes []byte;var digest string;var size *int64
+ if uploadID!=""{
+  err=tx.QueryRowContext(ctx,"SELECT media_type,payload,digest,size_bytes FROM native_story_uploads WHERE id=$1 AND owner_id=$2 AND story_id IS NULL AND expires_at>now() AND payload IS NOT NULL FOR UPDATE",uploadID,owner).Scan(&kind,&bytes,&digest,&size)
+  if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
+ }
+ id,err:=randomHex(16);if err!=nil{return err};caption:=b.Caption;if caption==""{caption=" "}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO stories(id,author_id,client_id,caption,background,music,visibility,media_type,media_size) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)",id,owner,b.ClientID,caption,b.Background,b.Music,visibility,kind,size);err!=nil{return err}
+ if uploadID!=""{
+  if _,err=tx.ExecContext(ctx,"INSERT INTO story_media(story_id,media_type,payload,digest) VALUES($1,$2,$3,$4)",id,kind,bytes,digest);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET story_id=$2,payload=NULL WHERE id=$1",uploadID,id);err!=nil{return err}
+ }
+ v,err:=scanStory(tx.QueryRowContext(ctx,lookup,owner,b.ClientID));if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,201,map[string]any{"story":nativeStoryItem(v,0,false),"replayed":false});return nil
+}
+func (s *server) nativeDeleteStory(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeIdentity(r,owner,"");err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ res,err:=tx.ExecContext(ctx,"UPDATE stories SET expires_at=least(expires_at,now()) WHERE id=$1 AND author_id=$2",id,owner);if err!=nil{return err};n,err:=res.RowsAffected();if err!=nil{return err};if n==0{return fail(404,"Story unavailable.")}
+ if _,err=tx.ExecContext(ctx,"DELETE FROM story_media WHERE story_id=$1",id);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"DELETE FROM story_views WHERE story_id=$1",id);err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]bool{"ok":true});return nil
+}
+func (s *server) nativeStoryViewed(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")
+ var b struct{RequesterID string `json:"requesterId"`};if err=decode(w,r,&b);err!=nil{return err};if err=nativeIdentity(r,owner,b.RequesterID);err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var author string
+ err=tx.QueryRowContext(ctx,"SELECT author_id FROM stories s WHERE s.id=$2 AND "+storyAllowed,owner,id).Scan(&author);if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err}
+ var receipts bool;if err=tx.QueryRowContext(ctx,"SELECT story_receipts FROM accounts WHERE id=$1",owner).Scan(&receipts);err!=nil{return err}
+ if author!=owner{if _,err=tx.ExecContext(ctx,"INSERT INTO story_views(story_id,viewer_id) VALUES($1,$2) ON CONFLICT DO NOTHING",id,owner);err!=nil{return err}}
+ count,_,err:=nativeCount(ctx,tx,id,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"viewCount":count,"receiptVisible":receipts,"owner":author==owner});return nil
+}
+func (s *server) nativeStoryViewers(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeIdentity(r,owner,"");err!=nil{return err}
+ ctx:=r.Context();id:=r.PathValue("story");limit,at,key,err:=nativePage(r,100);if err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ var author string;err=tx.QueryRowContext(ctx,"SELECT author_id FROM stories WHERE id=$1 AND expires_at>now()",id).Scan(&author)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err};if author!=owner{return fail(403,"Only the owner can see viewers.")}
+ rows,err:=tx.QueryContext(ctx,"SELECT u.id,u.name,u.username,u.color,v.viewed_at FROM story_views v JOIN stories s ON s.id=v.story_id JOIN accounts u ON u.id=v.viewer_id WHERE v.story_id=$1 AND "+receiptAudience+" AND ($2='' OR (date_trunc('milliseconds',v.viewed_at),u.id)>($3,$2)) ORDER BY date_trunc('milliseconds',v.viewed_at),u.id LIMIT $4",id,key,at,limit+1)
+ if err!=nil{return err};items:=[]map[string]any{}
+ for rows.Next(){var uid,name,username,color string;var viewed time.Time;if err=rows.Scan(&uid,&name,&username,&color,&viewed);err!=nil{rows.Close();return err};items=append(items,map[string]any{"userId":uid,"name":name,"username":username,"color":color,"viewedAt":viewed})}
+ err=rows.Err();rows.Close();if err!=nil{return err}
+ more:=len(items)>limit;var next any;if more{items=items[:limit];v:=items[len(items)-1];next=nativeCursor(v["viewedAt"].(time.Time),v["userId"].(string))}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"viewers":items,"hasMore":more,"nextCursor":next});return nil
+}
