@@ -409,4 +409,18 @@ CREATE TABLE IF NOT EXISTS native_settings_operations (
  client_id text NOT NULL, digest text NOT NULL, receipt jsonb NOT NULL,
  PRIMARY KEY(account_id,client_id)
 );
+ALTER TABLE blocks ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
+CREATE TABLE IF NOT EXISTS block_watermarks(
+ blocker text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ blocked text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ intent_at timestamptz NOT NULL,
+ PRIMARY KEY(blocker,blocked)
+);
+CREATE TABLE IF NOT EXISTS block_operations(
+ blocker text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ blocked text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL, desired boolean NOT NULL, intent_at timestamptz NOT NULL,
+ PRIMARY KEY(blocker,blocked,client_id)
+);
+CREATE INDEX IF NOT EXISTS blocks_page_idx ON blocks(blocker,created_at DESC,blocked DESC);
 COMMIT;

@@ -91,6 +91,10 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/anuxeve/connections",s.connections)
  route(m,"GET /api/anuxeve/connections/{peer}",s.connection)
  route(m,"POST /api/anuxeve/connections/{peer}",s.changeConnection)
+ route(m,"GET /api/users/{peer}/block",s.nativeBlock)
+ route(m,"POST /api/users/{peer}/block",s.nativeBlock)
+ route(m,"DELETE /api/users/{peer}/block",s.nativeBlock)
+ route(m,"GET /api/users/{peer}/blocks",s.nativeBlocks)
  route(m,"POST /api/v2/blocks/{peer}",s.block)
  route(m,"DELETE /api/v2/blocks/{peer}",s.unblock)
  route(m,"GET /api/v2/communities",s.communities)
@@ -176,7 +180,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

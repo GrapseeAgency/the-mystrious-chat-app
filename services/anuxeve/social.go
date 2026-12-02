@@ -117,12 +117,5 @@ func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
 func (s *server) block(w http.ResponseWriter,r *http.Request)error{return s.setBlock(w,r,true)}
 func (s *server) unblock(w http.ResponseWriter,r *http.Request)error{return s.setBlock(w,r,false)}
 func (s *server) setBlock(w http.ResponseWriter,r *http.Request,value bool)error{
- owner,err:=s.actor(r);if err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
- ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- if err=lockAccounts(ctx,tx,low,high);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- if value{
-  if _,err=tx.ExecContext(ctx,"INSERT INTO blocks(blocker,blocked) VALUES($1,$2) ON CONFLICT DO NOTHING",owner,peer);err!=nil{return err}
-  if _,err=tx.ExecContext(ctx,"UPDATE connections SET state='none',requester=NULL,revision=revision+1 WHERE low_id=$1 AND high_id=$2 AND state<>'none'",low,high);err!=nil{return err}
- }else{if _,err=tx.ExecContext(ctx,"DELETE FROM blocks WHERE blocker=$1 AND blocked=$2",owner,peer);err!=nil{return err}}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"peerId":peer,"blocked":value});return nil
+ return s.applyBlock(w,r,&value,false)
 }
