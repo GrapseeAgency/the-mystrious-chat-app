@@ -426,5 +426,6 @@ func WireStoryItemCopy(_ item: WireStoryItem, viewedByMe: Bool, viewCount: Int) 
         expiresAt: item.expiresAt,
         viewCount: viewCount,
         viewedByMe: viewedByMe,
+        music: item.music
     )
 }

@@ -1448,17 +1448,17 @@ struct AnuxeveMembershipPanel:View{
 }
 
 
-private enum AnuxeveAmbient{
- nonisolated static func wav(_ track:String)->Data{
+enum AnuxeveAmbient{
+ nonisolated static func wav(_ track:String, duration:Int=15)->Data{
   let notes:[Double]=track=="dawn" ? [130.8128,164.8138,195.9977,261.6256] : track=="tide" ? [110,146.8324,164.8138,220] : [146.8324,185,220,293.6648]
-  let rate=24000,count=rate*15
+  let rate=24000,count=rate*duration
   var bytes=Data()
   func ascii(_ s:String){bytes.append(contentsOf:s.utf8)}
   func u16(_ value:UInt16){var v=value.littleEndian;withUnsafeBytes(of:&v){bytes.append(contentsOf:$0)}}
   func u32(_ value:UInt32){var v=value.littleEndian;withUnsafeBytes(of:&v){bytes.append(contentsOf:$0)}}
   ascii("RIFF");u32(UInt32(36+count*2));ascii("WAVEfmt ");u32(16);u16(1);u16(1);u32(UInt32(rate));u32(UInt32(rate*2));u16(2);u16(16);ascii("data");u32(UInt32(count*2))
   for i in 0..<count{
-   let t=Double(i)/Double(rate),envelope=min(1,t/1.2)*min(1,(15-t)/1.8)
+   let t=Double(i)/Double(rate),envelope=min(1,t/1.2)*min(1,(Double(duration)-t)/1.8)
    var signal=0.0
    for (n,f) in notes.enumerated(){
     signal+=sin(2*Double.pi*f*t+0.16*sin(2*Double.pi*(0.12+Double(n)*0.04)*t))*(0.65+0.35*sin(2*Double.pi*(0.10+Double(n)*0.035)*t+Double(n)))

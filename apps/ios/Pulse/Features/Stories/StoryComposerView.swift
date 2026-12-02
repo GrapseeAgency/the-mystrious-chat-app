@@ -17,6 +17,7 @@ struct StoryComposerView: View {
     let onClose: () -> Void
 
     @State private var cs = StoryComposerState()
+    @State private var music = "none"
     @State private var localPreview: UIImage?
     @State private var originalPhoto: Data?
     @State private var photoFilter: StoryPhotoFilter = .original
@@ -39,6 +40,13 @@ struct StoryComposerView: View {
                 modePills.disabled(cs.posting)
                 stage.disabled(cs.posting)
                 captionRow.disabled(cs.posting)
+                HStack {
+                    Picker("Soundtrack", selection: $music) {
+                        ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { Text($0.capitalized).tag($0) }
+                    }.tint(.white)
+                    Spacer()
+                    if !cs.posting { StoryMusicPreview(track: music).id(music) }
+                }.disabled(cs.posting)
                 if cs.mode == .text { swatches.disabled(cs.posting) }
                 else if originalPhoto != nil {
                     filterPicker.disabled(cs.posting || cs.uploading)
@@ -309,13 +317,14 @@ struct StoryComposerView: View {
     private func post() {
         guard cs.canPost else { return }
         let submitted = cs
+        let selectedMusic = music
         let generation = session.sessionGeneration
         cs = cs.withPosting(true)
         operations.run(key: "publish", operation: {
             guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
             let error = await stories.publish(caption: submitted.caption,
                 background: submitted.mode == .text ? submitted.background : nil,
-                imagePath: submitted.mode == .photo ? submitted.imagePath : nil)
+                imagePath: submitted.mode == .photo ? submitted.imagePath : nil, music: selectedMusic)
             guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
             if let error { cs = cs.withPosting(false).withError(error); return false }
             return true

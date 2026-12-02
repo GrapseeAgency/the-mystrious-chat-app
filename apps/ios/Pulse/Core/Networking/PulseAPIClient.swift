@@ -1463,16 +1463,17 @@ public struct PulseAPIClient: Sendable {
     /// caller journaled BEFORE calling - a lost-ACK retry reuses the SAME
     /// value and the server answers with the SAME story (replayed=true)
     /// instead of duplicating. Nil keeps the legacy identity-less path.
-    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil) async throws -> WireStoryItem {
+    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil, music: String? = nil) async throws -> WireStoryItem {
         var body: [String: Any] = ["requesterId": userId]
         let trimmed = caption.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { body["caption"] = trimmed }
         if let background { body["background"] = background }
         if let imagePath { body["imagePath"] = imagePath }
         if let clientId { body["clientId"] = clientId }
+        if let music, music != "none" { body["music"] = music }
         let data = try await postRaw("/api/stories", body: body)
         let created = try decoder.decode(WireStoryCreated.self, from: data)
-        guard let story = created.story, let id = story.id, !id.isEmpty else {
+        guard let story = created.story, let id = story.id, !id.isEmpty, (story.music ?? "none") == (music ?? "none") else {
             throw Failure(kind: .validation, message: "Story response missing the created story")
         }
         return story

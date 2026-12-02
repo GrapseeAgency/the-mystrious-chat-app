@@ -1,0 +1,3 @@
+# Story soundtracks
+
+Story publication accepts `music` = `none`, `dawn`, `tide` or `starlight`. Music requires a stable publication identity and the additive `prisma/patches/anuxeve-story-music.sql` migration. The story and soundtrack are committed together; replay must match the soundtrack. Existing clients and stories default to silence. All three clients expose selection, local original ambient previews and explicit viewer playback. No external audio catalog, automatic playback, arbitrary audio URL, uploaded track or licensed music is implied. The current viewer remains five seconds; full-length track timelines and video mixing remain future work. Migration has not been applied and implementation has not been built or tested.

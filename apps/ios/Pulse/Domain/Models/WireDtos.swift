@@ -802,6 +802,7 @@ public struct WireStoryItem: Codable, Hashable, Sendable {
     public let expiresAt: String?
     public let viewCount: Int?
     public let viewedByMe: Bool?
+    public var music: String? = nil
 }
 
 public struct WireStoriesPage: Codable, Sendable {

@@ -1,4 +1,6 @@
 import SwiftUI
+import AVFoundation
+import Combine
 
 /// Full-screen story viewer (Wave 4) - a thin renderer over the pure
 /// [StoryViewerMachine]: 5000ms stories, per-group progress bars,
@@ -207,6 +209,7 @@ struct StoryViewerView: View {
     private func header(for current: StoryViewerMachine.FlatStory) -> some View {
         VStack(spacing: 10) {
             bars(for: current)
+            if !playbackBlocked { StoryMusicPreview(track: current.story.music).id(current.id) }
             HStack(spacing: 10) {
                 RowAvatar(name: current.userName, colorName: current.userColor, size: 34)
                 VStack(alignment: .leading, spacing: 1) {
@@ -651,4 +654,43 @@ private struct StarlinkCanvas:View {
             }
         }.frame(height:240)
     }
+}
+
+
+@MainActor
+struct StoryMusicPreview: View {
+    let track: String?
+    @Environment(\.scenePhase) private var phase
+    @State private var player: AVAudioPlayer?
+    @State private var job: Task<Void,Never>?
+    @State private var playing = false
+    @State private var failed = false
+    var body: some View {
+        if let track, ["dawn", "tide", "starlight"].contains(track) {
+            Button {
+                if playing { stop(); return }
+                playing = true; failed = false
+                job = Task {
+                    let wav = await Task.detached(priority: .userInitiated) { AnuxeveAmbient.wav(track,duration:5) }.value
+                    guard !Task.isCancelled, phase == .active else { return }
+                    do {
+                        let next = try AVAudioPlayer(data: wav)
+                        guard next.play() else { playing = false; failed = true; return }
+                        player = next
+                        try await Task.sleep(nanoseconds: 5_000_000_000)
+                        if !Task.isCancelled { stop() }
+                    } catch is CancellationError {} catch { failed = true; stop() }
+                }
+            } label: {
+                Label(playing ? "Stop music" : failed ? "Retry sound" : "Play " + track.capitalized, systemImage: playing ? "speaker.slash" : "music.note")
+                    .font(.caption.weight(.semibold)).foregroundStyle(.white)
+                    .padding(.horizontal,12).padding(.vertical,8).background(Capsule().fill(Color.black.opacity(0.5)))
+            }.buttonStyle(.plain)
+            .onDisappear { stop() }
+            .onChange(of: phase) { _, next in if next != .active { stop() } }
+            .onChange(of: track) { _, _ in stop() }
+            .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in stop() }
+        }
+    }
+    private func stop() { job?.cancel(); job = nil; player?.stop(); player = nil; playing = false }
 }
