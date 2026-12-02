@@ -619,11 +619,8 @@ internal fun MirrorRoot(
                         )
                     }
                     MirrorTab.Hub -> {
-                        MirrorHub(
-                            repository = repository,
-                            viewerId = viewerId.orEmpty(),
-                            onOpenConversation = { openById(it) },
-                        )
+                        // Keep the Updates destination and dock item; its content is intentionally empty.
+                        Box(Modifier.fillMaxSize())
                     }
                     MirrorTab.Contacts -> {
                         MirrorContacts(

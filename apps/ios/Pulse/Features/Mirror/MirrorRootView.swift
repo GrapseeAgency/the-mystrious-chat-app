@@ -351,7 +351,8 @@ struct MirrorRootView: View {
                     switch tab {
                     case 0: MirrorHomeView(model: model, session: session, activeSheet: $homeSheet, onOpen: { openRow = $0 })
                     case 3: MirrorProfileView(model: model, session: session, prefs: prefs)
-                    default: MirrorLaterView(title: tab == 1 ? "Calls" : "Updates")
+                    case 2: Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
+                    default: MirrorLaterView(title: "Calls")
                     }
                     Spacer(minLength: 0)
                 }

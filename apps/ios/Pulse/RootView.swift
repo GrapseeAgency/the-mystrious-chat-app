@@ -315,12 +315,10 @@ struct RootView: View {
                 })
                 .transition(panelTransition)
             case .hub:
-                HubView(session: session, onOpenRoom: { conversation in
-                    switchTab(.chats)
-                    session.requestOpenRoom(conversation)
-                })
-                .id(session.sessionGeneration)
-                .transition(panelTransition)
+                // Keep the Updates destination and dock item; its content is intentionally empty.
+                Color.clear
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .transition(panelTransition)
             case .contacts:
                 ContactsView(session: session, onOpenRoom: { conversation in
                     guard tab == .contacts else { return }
