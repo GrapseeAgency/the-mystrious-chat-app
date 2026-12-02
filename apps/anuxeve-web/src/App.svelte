@@ -6,6 +6,7 @@
  import UploadAllowance from './UploadAllowance.svelte'
  import ChatPreferences from './ChatPreferences.svelte'
  import BlockedAccounts from './BlockedAccounts.svelte'
+ import PersonalStatus from './PersonalStatus.svelte'
  import MessageActions from './MessageActions.svelte'
  import GlobalChat from './GlobalChat.svelte'
  import Communities from './Communities.svelte'
@@ -55,7 +56,7 @@
   }catch(err){if(owns())error=err.message}
   finally{if(serial===loadSerial){reading=false;if(pendingLive&&!busy){pendingLive=false;void load()}}}
  }
- const timer=setInterval(()=>{if(session&&!busy&&document.visibilityState==='visible')void load()},10000)
+ const timer=setInterval(()=>{if(session&&document.visibilityState==='visible'){void call('/api/v2/presence',{method:'POST'}).catch(()=>{});if(!busy)void load()}},10000)
  onDestroy(()=>{clearInterval(timer);stopLive?.()})
  function navigate(next){if(busy)return;loadSerial++;reading=false;globalOpen=false;communitiesOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];activity=null;typingAt=0;file=null;fileAttempt=null;retireArmed=false;draft=null;connections=[];nextConnections=null
   if(next==='plus'){composer=true;return}
@@ -214,6 +215,7 @@
     <UploadAllowance {call} owner={session.user.id}/>
     <ChatPreferences {call} owner={session.user.id} onSaved={r=>chatPrefs=r}/>
     <BlockedAccounts {call} owner={session.user.id}/>
+    <PersonalStatus {call} owner={session.user.id}/>
     <Circles {call} owner={session.user.id}/>
     <section class="panel"><h2>Account security</h2><p>{security?security.otherSessions+' other active credentials':'Session count unavailable'}</p><div class="actions"><button disabled={busy} on:click={()=>action(async()=>{security=owner(await call('/api/anuxeve/auth/security'))})}>Refresh</button>{#if security?.otherSessions>0}<button class="danger" disabled={busy} on:click={()=>armed?action(revoke):armed=true}>{armed?'Confirm revocation':'Revoke other sessions'}</button>{/if}{#if armed}<button on:click={()=>armed=false}>Cancel</button>{/if}</div><button disabled={busy} on:click={()=>action(signOut)}>Sign out</button><button on:click={localSignOut}>Forget local credential</button></section>
    {/if}

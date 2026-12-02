@@ -24,9 +24,9 @@ func nativeUser(r *http.Request,owner string)error{
 func membershipID(room,owner string)string{return room+"_"+owner}
 func nativeStamp(t time.Time)string{return t.UTC().Format(time.RFC3339Nano)}
 func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error){
- var name,username,color string
- err:=tx.QueryRowContext(ctx,"SELECT name,username,color FROM accounts WHERE id=$1",id).Scan(&name,&username,&color)
- return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":nil},err
+ var name,username,color string;var avatar *string
+ err:=tx.QueryRowContext(ctx,"SELECT name,username,color,avatar_path FROM accounts WHERE id=$1",id).Scan(&name,&username,&color,&avatar)
+ return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar},err
 }
 func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
  sender,err:=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}

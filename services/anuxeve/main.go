@@ -82,7 +82,12 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/anuxeve/auth/session",s.logout)
  route(m,"GET /api/anuxeve/auth/security",s.security)
  route(m,"POST /api/anuxeve/auth/security",s.revokeOthers)
+ route(m,"GET /api/users",s.nativeDirectory)
+ route(m,"GET /api/users/check-username",s.checkUsername)
+ route(m,"GET /api/users/{peer}",s.nativeProfileRead)
+ route(m,"PATCH /api/users/{peer}",s.nativeProfilePatch)
  route(m,"GET /api/v2/profile",s.profile)
+ route(m,"POST /api/v2/presence",s.presenceHeartbeat)
  route(m,"PATCH /api/v2/profile",s.updateProfile)
  route(m,"GET /api/anuxeve/discovery",s.discoveryRead)
  route(m,"POST /api/anuxeve/discovery",s.discoverySave)
@@ -180,7 +185,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

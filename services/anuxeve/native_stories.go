@@ -92,7 +92,7 @@ func (s *server) nativeStoryUpload(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var prior,oldDigest,oldKind string;var usable bool
- err=tx.QueryRowContext(ctx,"SELECT id,digest,media_type,(expires_at>now() AND (payload IS NOT NULL OR story_id IS NOT NULL)) FROM native_story_uploads WHERE owner_id=$1 AND client_key=$2",owner,b.ClientKey).Scan(&prior,&oldDigest,&oldKind,&usable)
+ err=tx.QueryRowContext(ctx,"SELECT id,digest,media_type,((expires_at>now() AND (payload IS NOT NULL OR story_id IS NOT NULL)) OR EXISTS(SELECT 1 FROM profile_media p WHERE p.id=native_story_uploads.id AND p.owner_id=$1)) FROM native_story_uploads WHERE owner_id=$1 AND client_key=$2",owner,b.ClientKey).Scan(&prior,&oldDigest,&oldKind,&usable)
  if err==nil{if oldDigest!=digest||oldKind!=kind{return fail(409,"Upload identity already used.")};if !usable{return fail(410,"Photo expired.")};if err=tx.Commit();err!=nil{return err};p:="/api/uploads/"+prior+"."+ext;respond(w,200,map[string]any{"filePath":p,"imagePath":p});return nil}
  if !errors.Is(err,sql.ErrNoRows){return err}
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err};if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted.")}
@@ -111,6 +111,7 @@ func (s *server) nativeStoryUploadRead(w http.ResponseWriter,r *http.Request)err
  var kind string;var data []byte
  err=s.db.QueryRowContext(ctx,"SELECT media_type,payload FROM native_story_uploads WHERE id=$2 AND owner_id=$1 AND story_id IS NULL AND expires_at>now() AND payload IS NOT NULL",owner,id).Scan(&kind,&data)
  if errors.Is(err,sql.ErrNoRows){err=s.db.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM native_story_uploads n JOIN stories s ON s.id=n.story_id JOIN story_media m ON m.story_id=s.id WHERE n.id=$2 AND "+storyAllowed,owner,id).Scan(&kind,&data)}
+ if errors.Is(err,sql.ErrNoRows){kind,data,err=s.profileMediaRead(ctx,owner,id,raw)}
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
 }

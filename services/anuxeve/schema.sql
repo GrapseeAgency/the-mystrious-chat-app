@@ -423,4 +423,19 @@ CREATE TABLE IF NOT EXISTS block_operations(
  PRIMARY KEY(blocker,blocked,client_id)
 );
 CREATE INDEX IF NOT EXISTS blocks_page_idx ON blocks(blocker,created_at DESC,blocked DESC);
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS avatar_path text;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS cover_path text;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS status_icon text;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS status_text text;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS last_active_at timestamptz;
+CREATE TABLE IF NOT EXISTS profile_media(
+ id text PRIMARY KEY,owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ media_type text NOT NULL CHECK(media_type IN ('image/jpeg','image/png','image/webp')),
+ payload bytea NOT NULL CHECK(octet_length(payload) BETWEEN 1 AND 10485760)
+);
+CREATE TABLE IF NOT EXISTS native_profile_operations(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,digest text NOT NULL,receipt jsonb NOT NULL,
+ PRIMARY KEY(account_id,client_id)
+);
 COMMIT;
