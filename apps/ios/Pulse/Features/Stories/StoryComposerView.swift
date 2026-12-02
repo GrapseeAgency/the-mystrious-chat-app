@@ -387,6 +387,6 @@ private enum StoryPhotoFilter:String,CaseIterable,Sendable {
         }
         guard let output=matrix.outputImage,let colorSpace=CGColorSpace(name:CGColorSpace.sRGB) else{throw CocoaError(.fileWriteUnknown)}
         let context=CIContext(options:[.workingColorSpace:colorSpace,.outputColorSpace:colorSpace])
-        return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption:0.82])
+        return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])
     }
 }

@@ -31,12 +31,13 @@ struct StoryViewerView: View {
         _ownerEpoch = State(initialValue: session.sessionGeneration)
     }
 
-    private var playbackBlocked: Bool { scenePhase != .active || viewersOpen || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
+    private var playbackBlocked: Bool { scenePhase != .active || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
     private var markTaskId: String {
         "\(ownerEpoch)|\(session.sessionGeneration)|\(playbackBlocked)|\(machine.state.pendingMark?.storyId ?? "")|\(machine.state.pendingMark?.attempt ?? 0)"
     }
     private var playbackNow: Int64 { Int64(ProcessInfo.processInfo.systemUptime * 1000) }
     @State private var viewersOpen = false
+    @State private var constellation:StarlinkTarget?
     @State private var confirmDelete = false
     /// Vertical drag offset (visual only; the machine owns dismissal truth).
     @State private var dragY: CGFloat = 0
@@ -101,6 +102,7 @@ struct StoryViewerView: View {
         }
         .onChange(of: machine.state.current?.id) { _, id in
             if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
+            if constellation?.id != id{constellation=nil}
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
@@ -140,6 +142,12 @@ struct StoryViewerView: View {
         }
         .sheet(isPresented: $viewersOpen, onDismiss: { stories.resetViewers() }) {
             viewersSheet
+        }
+        .sheet(item:$constellation){target in
+            StarlinkSheet(session:session,target:target,ownerEpoch:ownerEpoch,
+                available:Set(machine.state.flat.filter{$0.userId==target.author}.map(\.id)),
+                onClose:{constellation=nil},onOpen:{id in constellation=nil;machine.jump(to:id)})
+                .presentationDetents([.large])
         }
     }
 
@@ -286,6 +294,13 @@ struct StoryViewerView: View {
                         }
                         .accessibilityLabel("Delete status")
                     }
+                    Button {
+                        constellation=StarlinkTarget(id:current.id,author:current.userId)
+                    } label: {
+                        Image(systemName:"sparkles").font(.system(size:16,weight:.semibold))
+                            .foregroundStyle(Color(red:0.95,green:0.86,blue:0.63))
+                            .frame(width:38,height:44)
+                    }.accessibilityLabel("Starlink constellation")
                     Button {
                         onClose()
                     } label: {
@@ -509,5 +524,131 @@ struct StoryViewerView: View {
                 do { try await Task.sleep(nanoseconds: 5_000_000_000) } catch { break }
             }
         }
+    }
+}
+
+
+private struct StarlinkTarget:Identifiable {
+    let id:String,author:String
+}
+@MainActor
+private struct StarlinkSheet:View {
+    @ObservedObject var session:PulseSession
+    let target:StarlinkTarget
+    let ownerEpoch:UUID
+    let available:Set<String>
+    let onClose:()->Void
+    let onOpen:(String)->Void
+    @State private var graph:StarlinkGraph?
+    @State private var error:String?
+    @State private var actionError:String?
+    @State private var retry=0
+    private struct Intent:Equatable{let id:String;let expected:Bool}
+    @State private var intent:Intent?
+    private var current:Bool{!Task.isCancelled && session.sessionGeneration==ownerEpoch && session.api.userId==session.viewer?.id}
+    var body:some View{
+        NavigationStack{
+            ScrollView{
+                VStack(alignment:.leading,spacing:16){
+                    if let error{
+                        Text(error).foregroundStyle(.secondary)
+                        Button("Retry"){retry+=1}
+                    }else if let g=graph{
+                        Text(g.canEdit ? "Connect your active stories into a constellation. Up to three links per story." : "The author’s active story constellation.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        StarlinkCanvas(graph:g,onSelect:{id in if current && intent==nil && id != target.id && available.contains(id){onOpen(id)}})
+                        if g.hasMore{Text("Showing the selected story and up to 23 recent stories.").font(.caption).foregroundStyle(.secondary)}
+                        if g.nodes.count==1{Text("Post another story to begin a constellation.").font(.subheadline)}
+                        ForEach(Array(g.nodes.enumerated()),id:\.element.id){index,node in
+                            let active=node.id==target.id,connected=g.linked(target.id,node.id)
+                            HStack{
+                                VStack(alignment:.leading,spacing:3){
+                                    Text("\(index+1). \(node.label)").font(.subheadline.weight(.semibold))
+                                    Text(active ? "Current story" : connected ? "Linked" : "Unlinked").font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                if !active && available.contains(node.id){Button("Open"){if current{onOpen(node.id)}}.buttonStyle(.bordered).disabled(intent != nil)}
+                                if !active && g.canEdit{Button(connected ? "Unlink":"Link"){intent=Intent(id:node.id,expected:connected)}.buttonStyle(.borderedProminent).disabled(intent != nil)}
+                            }
+                            Divider()
+                        }
+                        if intent != nil{ProgressView("Saving link…")}
+                        if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
+                    }else{ProgressView("Finding stars…").frame(maxWidth:.infinity)}
+                }.padding(20)
+            }
+            .navigationTitle("Starlink").navigationBarTitleDisplayMode(.inline)
+            .toolbar{ToolbarItem(placement:.cancellationAction){Button("Close",action:onClose)}}
+        }
+        .task(id:"\(retry):\(intent != nil)"){
+            guard intent==nil else{return}
+            while current{
+                await refresh()
+                do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+            }
+        }
+        .task(id:intent){await save()}
+    }
+    private func refresh() async{
+        guard current else{return}
+        let api=session.api
+        do{
+            let result=try await api.starlinkGraph(storyId:target.id)
+            guard current else{return}
+            graph=result.flatMap{$0.authorId==target.author ? $0:nil}
+            error=graph==nil ? "Starlink is unavailable for this story.":nil
+        }catch{
+            if current{graph=nil;self.error="Could not load Starlink."}
+        }
+    }
+    private func save() async{
+        guard current,let pending=intent else{return}
+        let api=session.api
+        actionError=nil
+        defer{if current{intent=nil}}
+        do{
+            let result=try await api.starlinkChange(storyId:target.id,targetId:pending.id,linked:!pending.expected,expected:pending.expected)
+            guard current else{return}
+            if result.authorId==target.author{graph=result;error=nil}
+            else{graph=nil;error="Story changed."}
+        }catch{if current{actionError="Link not confirmed. Refresh and try again."}}
+    }
+}
+private struct StarlinkCanvas:View {
+    let graph:StarlinkGraph
+    let onSelect:(String)->Void
+    private func position(_ index:Int,_ size:CGSize)->CGPoint{
+        let n=graph.nodes.count,outer=n<=12 || index<12
+        let count=n<=12 ? n : outer ? 12 : n-12
+        let i=outer ? index:index-12
+        let angle=2*Double.pi*Double(i)/Double(max(1,count))-Double.pi/2
+        let radius=min(size.width,size.height)*0.39*(outer ? 1:0.5)
+        return CGPoint(x:size.width/2+CGFloat(cos(angle))*radius,y:size.height/2+CGFloat(sin(angle))*radius)
+    }
+    var body:some View{
+        GeometryReader{geo in
+            ZStack{
+                RoundedRectangle(cornerRadius:16).fill(Color(red:0.067,green:0.114,blue:0.173))
+                Canvas{context,size in
+                    let points=Dictionary(uniqueKeysWithValues:graph.nodes.enumerated().map{($0.element.id,position($0.offset,size))})
+                    for edge in graph.edges{
+                        if let a=points[edge.lowId],let b=points[edge.highId]{
+                            var path=Path();path.move(to:a);path.addLine(to:b)
+                            context.stroke(path,with:.color(Color(red:0.79,green:0.65,blue:0.43)),lineWidth:1.4)
+                        }
+                    }
+                }.accessibilityHidden(true)
+                ForEach(Array(graph.nodes.enumerated()),id:\.element.id){i,node in
+                    let active=node.id==graph.storyId
+                    Button{onSelect(node.id)}label:{
+                        ZStack{
+                            Circle().fill(Color(red:0.95,green:0.86,blue:0.66).opacity(0.18)).frame(width:active ? 36:29,height:active ? 36:29)
+                            Circle().fill(active ? Color(red:0.95,green:0.86,blue:0.66):Color(red:0.47,green:0.59,blue:0.72)).frame(width:active ? 26:22,height:active ? 26:22)
+                            Text("\(i+1)").font(.system(size:10,weight:.bold)).foregroundStyle(Color.black.opacity(0.85))
+                        }
+                    }.buttonStyle(.plain).position(position(i,geo.size)).accessibilityLabel("Story \(i+1), \(node.label)")
+                }
+            }
+        }.frame(height:240)
     }
 }

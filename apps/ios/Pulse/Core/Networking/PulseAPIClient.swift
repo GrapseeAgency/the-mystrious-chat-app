@@ -974,6 +974,22 @@ public struct PulseAPIClient: Sendable {
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
 
+    public func starlinkGraph(storyId:String) async throws -> StarlinkGraph? {
+        do{
+            let result:StarlinkGraph=try await get("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))")
+            guard result.confirmed(viewer:userId,anchor:storyId) else{throw Failure(kind:.validation,message:"Constellation not confirmed.")}
+            return result
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
+    public func starlinkChange(storyId:String,targetId:String,linked:Bool,expected:Bool) async throws -> StarlinkGraph{
+        let data=try await postRaw("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))",body:["targetId":targetId,"linked":linked,"expectedLinked":expected])
+        let result=try decoder.decode(StarlinkGraph.self,from:data)
+        guard result.confirmed(viewer:userId,anchor:storyId),result.canEdit,result.nodes.contains(where:{$0.id==targetId}),result.linked(storyId,targetId)==linked else{
+            throw Failure(kind:.validation,message:"Link not confirmed.")
+        }
+        return result
+    }
+
     public func anuxeveDiscoverySettings() async throws -> AnuxeveDiscoverySettings? {
         do{
             let result:AnuxeveDiscoverySettings=try await get("/api/anuxeve/discovery")
@@ -3310,6 +3326,9 @@ public struct AnuxeveConnections: Decodable, Sendable {
 public struct AnuxeveTree: Decodable, Sendable {
     let ownerId: String, stage: Int, blossoms: Int, birds: Int, friends: Int, stories: Int, recentMessages: Int
     let treeStyle:String?
+    init(ownerId:String,stage:Int,blossoms:Int,birds:Int,friends:Int,stories:Int,recentMessages:Int,treeStyle:String?=nil){
+        self.ownerId=ownerId;self.stage=stage;self.blossoms=blossoms;self.birds=birds;self.friends=friends;self.stories=stories;self.recentMessages=recentMessages;self.treeStyle=treeStyle
+    }
 }
 
 public struct AnuxeveDiscoveryPreference:Decodable,Sendable,Equatable {
@@ -3327,4 +3346,28 @@ public struct AnuxeveDiscoveryPerson:Decodable,Sendable,Identifiable {
 }
 public struct AnuxeveDiscoveryPage:Decodable,Sendable{
     let ownerId:String,scope:String,people:[AnuxeveDiscoveryPerson],nextCursor:String?
+}
+
+
+public struct StarlinkNode:Decodable,Sendable,Identifiable {
+    public let id:String
+    let label:String,createdAt:String
+}
+public struct StarlinkEdge:Decodable,Sendable,Hashable {
+    let lowId:String,highId:String
+}
+public struct StarlinkGraph:Decodable,Sendable{
+    let viewerId:String,authorId:String,storyId:String,canEdit:Bool,nodes:[StarlinkNode],edges:[StarlinkEdge],hasMore:Bool
+    func linked(_ a:String,_ b:String)->Bool{
+        edges.contains{($0.lowId==a && $0.highId==b)||($0.lowId==b && $0.highId==a)}
+    }
+    func confirmed(viewer:String,anchor:String)->Bool{
+        let ids=Set(nodes.map(\.id))
+        return viewerId==viewer && storyId==anchor && !authorId.isEmpty && canEdit==(viewerId==authorId) &&
+            (1...24).contains(nodes.count) && ids.count==nodes.count && ids.contains(anchor) &&
+            nodes.allSatisfy{!$0.id.isEmpty && $0.label.utf16.count<=80} &&
+            edges.count<=36 && Set(edges).count==edges.count &&
+            edges.allSatisfy{$0.lowId<$0.highId && ids.contains($0.lowId) && ids.contains($0.highId)} &&
+            ids.allSatisfy{id in edges.filter{$0.lowId==id || $0.highId==id}.count<=3}
+    }
 }

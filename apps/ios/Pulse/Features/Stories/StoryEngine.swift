@@ -254,6 +254,12 @@ final class StoryViewerMachine: ObservableObject {
         apply(go(to: next.index - 1, from: next))
     }
 
+    func jump(to storyId:String){
+        let next=bump()
+        guard !next.dismissed,let author=next.current?.userId,let index=next.flat.firstIndex(where:{$0.id==storyId && $0.userId==author}) else{return}
+        apply(go(to:index,from:next))
+    }
+
     func holdStart(nowMs: Int64) {
         held = true
         updatePause(nowMs: nowMs)
