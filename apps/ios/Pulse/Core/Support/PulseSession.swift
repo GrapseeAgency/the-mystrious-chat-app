@@ -1052,6 +1052,7 @@ public final class PulseSession: ObservableObject {
 
     private var socket: PulseSocketClient?
     private var cancellables: Set<AnyCancellable> = []
+    private var sessionCancellables: Set<AnyCancellable> = []
 
     public init(notificationCenter: NotificationCenter = .default) {
         // Pre-login client: no viewer yet (no token to attach). start(as:)
@@ -1360,6 +1361,7 @@ public final class PulseSession: ObservableObject {
         voiceRooms?.leaveSpace()
         PulsePushNotifications.deactivate()
         generation = UUID()
+        sessionCancellables.removeAll()
         savedRefresh.cancel(); savedSyncTimer?.cancel(); savedSyncTimer = nil
         composerSyncTicket = UUID(); composerSyncTask?.cancel(); composerSyncTask = nil
         savedSyncObservation?.cancel(); savedSyncObservation = nil; savedSyncStatus = nil
@@ -1597,12 +1599,19 @@ public final class PulseSession: ObservableObject {
     private func startCalls(viewer: PulseViewer) {
         guard let store else { return }
         let media = PulseRTCMediaProvider()
+        let epoch = generation
+        let client = api
+        let signaling = PulseSessionCallSignaling(session: self)
+        let currentClient: () -> PulseAPIClient? = { [weak self] in
+            guard let self, self.generation == epoch, self.viewer?.id == viewer.id else { return nil }
+            return client
+        }
         let engine = PulseCallEngine(
             store: store,
             viewer: viewer,
-            signaling: PulseSessionCallSignaling(session: self),
+            signaling: signaling,
             media: media,
-            apiProvider: { [weak self] in self?.api },
+            apiProvider: currentClient,
             toasts: toasts,
         )
         callEngine = engine
@@ -1610,17 +1619,17 @@ public final class PulseSession: ObservableObject {
 
         let groupEngine = PulseGroupCallEngine(
             viewer: viewer,
-            signaling: PulseSessionCallSignaling(session: self),
+            signaling: signaling,
             media: media,
-            apiProvider: { [weak self] in self?.api },
-            connectedProvider: { [weak self] in self?.connected ?? false },
-            voiceCallBusy: { [weak self] in self?.callEngine?.isBusy ?? false },
+            apiProvider: currentClient,
+            connectedProvider: { [weak self] in self?.generation == epoch && self?.connected == true },
+            voiceCallBusy: { [weak self] in self?.generation == epoch && self?.callEngine?.isBusy == true },
             toasts: toasts,
         )
         groupCallEngine = groupEngine
-        engine.$state.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &cancellables)
-        groupEngine.$uiState.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &cancellables)
-        groupEngine.$ring.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &cancellables)
+        engine.$state.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
+        groupEngine.$uiState.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
+        groupEngine.$ring.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
 
         // 3-d - CallKit OS-call integration: the coordinator observes BOTH
         // engines and reports every call to the system CXProvider (incoming
@@ -1645,9 +1654,9 @@ public final class PulseSession: ObservableObject {
     /// audio engine live here; the socket stays session-owned.
     private func startVoiceRooms(viewer: PulseViewer) {
         voiceRooms = VoiceRoomSessionModel(session: self)
-        voiceRooms?.$surface.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &cancellables)
-        PulseAppLock.shared.$needsLock.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &cancellables)
-        pip.$panes.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &cancellables)
+        voiceRooms?.$surface.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
+        PulseAppLock.shared.$needsLock.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
+        pip.$panes.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
     }
 
     /// The rooms owner's emit funnel - the socket is session-owned
@@ -2309,15 +2318,24 @@ public final class PulseSession: ObservableObject {
 @MainActor
 private final class PulseSessionCallSignaling: PulseCallSignalingSending {
     private weak var session: PulseSession?
+    private let epoch: UUID
+    private let owner: String?
 
     init(session: PulseSession) {
         self.session = session
+        self.epoch = session.sessionGeneration
+        self.owner = session.viewer?.id
     }
 
-    var isReady: Bool { session?.callSignalingReady ?? false }
+    var isReady: Bool {
+        guard let session, owner != nil, session.sessionGeneration == epoch,
+              session.viewer?.id == owner else { return false }
+        return session.callSignalingReady
+    }
 
     @discardableResult
     func send(event: String, payload: [String: Any]) -> Bool {
-        session?.emitCallSignal(event: event, payload: payload) ?? false
+        guard isReady else { return false }
+        return session?.emitCallSignal(event: event, payload: payload) ?? false
     }
 }

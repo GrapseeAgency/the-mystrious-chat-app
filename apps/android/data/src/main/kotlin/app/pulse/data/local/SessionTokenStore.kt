@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Wave 8 - session-token crypto seam. The STORE logic is JVM-testable with a
@@ -65,6 +67,7 @@ class SessionTokenStore @Inject constructor(
     private val cipher: SessionTokenCipher,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val credentialMutex = Mutex()
 
     /** Synchronous mirror for the request pipeline (null = no token). */
     @Volatile
@@ -81,9 +84,9 @@ class SessionTokenStore @Inject constructor(
     val invalidated: StateFlow<Boolean> = _invalidated.asStateFlow()
 
     /** Load + decrypt the persisted token into the cache (idempotent). */
-    suspend fun load(): String? {
-        cached?.let { return it }
-        val stored = persistence.read() ?: return null
+    suspend fun load(): String? = credentialMutex.withLock {
+        cached?.let { return@withLock it }
+        val stored = persistence.read() ?: return@withLock null
         val plain = cipher.decryptOrNull(stored)
         if (plain.isNullOrBlank()) {
             // Do not turn key loss into an anonymous request or destroy the
@@ -92,19 +95,19 @@ class SessionTokenStore @Inject constructor(
             throw IllegalStateException("Stored session credential could not be decrypted")
         }
         cached = plain
-        return plain
+        plain
     }
 
     /** Persist + cache a freshly issued/rotated token. */
-    suspend fun save(token: String) {
-        val clean = token.trim().takeIf { it.isNotEmpty() } ?: return
+    suspend fun save(token: String) = credentialMutex.withLock {
+        val clean = token.trim().takeIf { it.isNotEmpty() } ?: return@withLock
         persistence.write(cipher.encrypt(clean))
         cached = clean
         _invalidated.value = false
     }
 
     /** Identity forget/switch - the credential must not outlive the identity. */
-    suspend fun clear() {
+    suspend fun clear() = credentialMutex.withLock {
         persistence.clear()
         cached = null
         _invalidated.value = false
@@ -115,8 +118,10 @@ class SessionTokenStore @Inject constructor(
      * token is invalid or has been rotated. Retain it and raise the invalidated
      * flag so transports stop without falling back to anonymous access.
      */
-    suspend fun markInvalid(reason: String?) {
-        if (cached == null && !_invalidated.value) return
+    suspend fun markInvalid(reason: String?, expectedToken: String? = cached) = credentialMutex.withLock {
+        // A delayed rejection for token A must not invalidate a newly issued
+        // token B, even when both identities have the same viewer ID.
+        if (cached != expectedToken || (cached == null && !_invalidated.value)) return@withLock
         // Retain the rejected credential until explicit recovery/sign-out.
         // Removing the header would turn a rejected authenticated request into
         // a tokenless request accepted by older servers.
@@ -128,8 +133,8 @@ class SessionTokenStore @Inject constructor(
      * Fire-and-forget variant for non-suspend hooks (the Ktor failure mapper /
      * the socket join:error callback). Runs on the store's own IO scope.
      */
-    fun markInvalidAsync(reason: String?) {
-        scope.launch { runCatching { markInvalid(reason) } }
+    fun markInvalidAsync(reason: String?, expectedToken: String? = cached) {
+        scope.launch { runCatching { markInvalid(reason, expectedToken) } }
     }
 }
 

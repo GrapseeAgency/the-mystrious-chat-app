@@ -68,13 +68,13 @@ class AccountRepositories @Inject constructor(
         val credential: () -> String? = {
             if (!alive.get()) throw CancellationException("Account session ended")
             if (owner == null) null else {
-                if (tokens.cached != token) throw CancellationException("Account credential changed")
+                if (tokens.cached != token || tokens.invalidated.value) throw CancellationException("Account credential changed or rejected")
                 check(!token.isNullOrBlank()) { "Sign in before synchronizing this account" }
                 token
             }
         }
         val invalid: (String?) -> Unit = { reason ->
-            if (owner != null && alive.get() && tokens.cached == token) tokens.markInvalidAsync(reason)
+            if (owner != null && alive.get() && tokens.cached == token) tokens.markInvalidAsync(reason, token)
         }
         val api = PulseApi(http, bearerToken = credential, onAuthInvalid = invalid, gateway = {
             if (!alive.get()) throw CancellationException("Account session ended")

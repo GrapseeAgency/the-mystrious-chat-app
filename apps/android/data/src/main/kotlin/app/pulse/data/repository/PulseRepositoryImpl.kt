@@ -736,11 +736,19 @@ class PulseRepositoryImpl constructor(
     override suspend fun login(name: String): Result<User> =
         when (val r = api.login(name)) {
             is PulseResult.Success -> {
-                // ROTATION: the raw token shows up exactly once - persist it now.
-                r.value.token?.let { t -> runCatching { sessionTokenStore.save(t) } }
                 val user = r.value.user
                     ?: return Result.failure(IllegalStateException("Malformed login response"))
-                Result.success(user.toDomain())
+                // A successful login is not usable until its credential is durable.
+                val credential = r.value.token?.takeIf { it.isNotBlank() }
+                    ?: return Result.failure(IllegalStateException("The gateway did not issue a session credential"))
+                try {
+                    sessionTokenStore.save(credential)
+                    Result.success(user.toDomain())
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    Result.failure(IllegalStateException("Could not securely save the session credential", failure))
+                }
             }
             is PulseResult.Failure ->
                 // 404 copy "No identity with that name on this Pulse." rides verbatim
@@ -896,7 +904,13 @@ class PulseRepositoryImpl constructor(
                             // Wave 8 - the relay verified our PRESENTED token and
                             // refused it (rotated/invalid). Clear the credential;
                             // the app layer routes to the honest re-login flow.
-                            scope.launch { runCatching { sessionTokenStore.markInvalid(signal.error) } }
+                            val rejectedToken = sessionTokenStore.cached
+                            val rejectedEpoch = attachmentSession
+                            scope.launch {
+                                if (attachmentSession == rejectedEpoch && viewerId != null) {
+                                    sessionTokenStore.markInvalid(signal.error, rejectedToken)
+                                }
+                            }
                         }
                         is PulseSocketClient.Signal.Joined -> onlineIds.value = signal.onlineUserIds.toSet()
                         is PulseSocketClient.Signal.PresenceSnapshot -> onlineIds.value = signal.onlineUserIds.toSet()
@@ -1488,12 +1502,18 @@ class PulseRepositoryImpl constructor(
     override suspend fun createIdentity(name: String, color: String?, username: String?): Result<User> =
         when (val r = api.createUser(name, color, username)) {
             is PulseResult.Success -> {
-                // Wave 8 - the create response carries the raw session token
-                // (shown once server-side); persist it before returning.
-                r.value.token?.let { t -> runCatching { sessionTokenStore.save(t) } }
                 val user = r.value.user
                     ?: return Result.failure(IllegalStateException("Malformed create response"))
-                Result.success(user.toDomain())
+                val credential = r.value.token?.takeIf { it.isNotBlank() }
+                    ?: return Result.failure(IllegalStateException("The gateway did not issue a session credential"))
+                try {
+                    sessionTokenStore.save(credential)
+                    Result.success(user.toDomain())
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    Result.failure(IllegalStateException("Could not securely save the session credential", failure))
+                }
             }
             is PulseResult.Failure ->
                 when {
