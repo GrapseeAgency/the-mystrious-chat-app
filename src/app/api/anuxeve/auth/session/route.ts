@@ -1,5 +1,5 @@
 import { db } from '@/lib/db'
-import { mapUser } from '@/lib/serializers'
+import { mapFullUser } from '@/lib/serializers'
 import { requireActionActor } from '@/lib/wallet-authorization'
 import { protectedAccount } from '@/lib/anuxeve/auth-guard'
 import { authConfig,authJson,authError } from '@/lib/anuxeve/auth-service'
@@ -12,6 +12,6 @@ export async function GET(req:Request){
     if(!await protectedAccount(db,actor.userId))return authJson({error:'Sign in with a protected account.'},403)
     const user=await db.user.findUnique({where:{id:actor.userId}})
     if(!user)return authJson({error:'Account unavailable.'},404)
-    return authJson({user:mapUser(user)})
+    return authJson({user:mapFullUser(user)})
   }catch(error){return authError(error)}
 }

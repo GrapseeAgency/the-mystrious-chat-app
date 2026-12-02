@@ -155,7 +155,7 @@ struct SettingsView: View {
 
     private var accountCard: some View {
         settingsCard(title: "Account", icon: "person.crop.circle.fill") {
-            if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)}
+            if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration);AnuxeveSecurityPanel(session:session).id(session.sessionGeneration)}
             HStack(spacing: 12) {
                 PulseAvatar(
                     name: prefs.viewer?.name ?? "You",
@@ -1524,4 +1524,38 @@ final class PulseNetworkMonitor: ObservableObject {
     deinit {
         monitor.cancel()
     }
+}
+
+@MainActor
+private struct AnuxeveSecurityPanel:View{
+ @ObservedObject var session:PulseSession
+ @State private var data:AnuxeveSecurityReceipt?
+ @State private var notice=""
+ @State private var retry=0
+ @State private var armed=false
+ @State private var revoke=false
+ @State private var busy=false
+ var body:some View{
+  VStack(alignment:.leading,spacing:8){
+   Text("Account security").font(.headline)
+   Text(data.map{"\($0.otherSessions) other accepted credentials"} ?? "Session count unavailable").font(.subheadline)
+   Text("Counts sign-in credentials, not unique devices. Revocation keeps this credential active.").font(.caption).foregroundStyle(.secondary)
+   Button("Refresh"){revoke=false;retry+=1}.disabled(busy)
+   if (data?.otherSessions ?? 0)>0{
+    Button(armed ? "Confirm revoke other sessions":"Revoke other sessions",role:.destructive){if armed{revoke=true;retry+=1}else{armed=true}}.disabled(busy)
+    if armed{Button("Cancel"){armed=false}.disabled(busy)}
+   }
+   if !notice.isEmpty{Text(notice).font(.caption)}
+  }.task(id:retry){
+   let epoch=session.sessionGeneration,api=session.api,action=revoke
+   busy=true;notice=""
+   defer{if session.sessionGeneration==epoch{busy=false}}
+   do{
+    let value=try await api.anuxeveSecurity(revoke:action)
+    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==api.userId else{return}
+    data=value;armed=false;revoke=false
+    if action{notice="Other credentials revoked."}
+   }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};data=nil;armed=false;revoke=false;notice="Session state not confirmed. Refresh to retry."}
+  }
+ }
 }

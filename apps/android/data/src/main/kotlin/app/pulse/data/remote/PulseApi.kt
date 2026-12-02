@@ -1663,6 +1663,10 @@ class PulseApi(
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,owner).also{r->
             val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride&&(settings.scene==null||next.scene==settings.scene))
         }}
+    suspend fun anuxeveSecurity(owner:String,revoke:Boolean):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{
+        val decode:(String)->app.pulse.protocol.AnuxeveSecurityReceipt={PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSecurityReceipt.serializer(),it).confirmed(owner,revoke)}
+        return if(revoke)post("/api/anuxeve/auth/security",buildJsonObject{put("action","revoke-others")}){decode(it)} else get("/api/anuxeve/auth/security"){decode(it)}
+    }
     suspend fun anuxeveMembership(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveMembership> =
         get("/api/anuxeve/membership/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveMembership.serializer(),it).confirmed(owner,subject)}
     private fun expressionPath(owner:String,subject:String)="/api/anuxeve/profile-style/"+anuxeveQuery(subject)+"?ownerId="+anuxeveQuery(owner)

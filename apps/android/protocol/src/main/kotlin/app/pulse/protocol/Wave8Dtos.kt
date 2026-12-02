@@ -389,3 +389,11 @@ data class AnuxeveCircles(val viewerId:String,val mode:String,val revision:Long,
   return this
  }
 }
+
+@Serializable
+data class AnuxeveSecurityReceipt(val ownerId:String,val currentSession:Boolean,val otherSessions:Int,val revoked:Int){
+ fun confirmed(owner:String,revoke:Boolean):AnuxeveSecurityReceipt{
+  require(ownerId==owner&&currentSession&&otherSessions>=0&&revoked>=0&&(if(revoke)otherSessions==0 else revoked==0))
+  return this
+ }
+}

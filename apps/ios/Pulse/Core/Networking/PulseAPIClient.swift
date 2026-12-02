@@ -1068,6 +1068,12 @@ public struct PulseAPIClient: Sendable {
         guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
         return result
     }
+    public func anuxeveSecurity(revoke:Bool) async throws -> AnuxeveSecurityReceipt{
+        let receipt:AnuxeveSecurityReceipt
+        if revoke{let raw=try await postRaw("/api/anuxeve/auth/security",body:["action":"revoke-others"]);receipt=try decoder.decode(AnuxeveSecurityReceipt.self,from:raw)}else{receipt=try await get("/api/anuxeve/auth/security")}
+        guard receipt.ownerId==userId,receipt.currentSession,receipt.otherSessions>=0,receipt.revoked>=0,revoke ? receipt.otherSessions==0 : receipt.revoked==0 else{throw Failure(kind:.validation,message:"Session state not confirmed.")}
+        return receipt
+    }
     public func anuxeveMembership(subject:String) async throws -> AnuxeveMembership? {
         do{
             let value:AnuxeveMembership=try await get("/api/anuxeve/membership/\(q(subject))")
@@ -3603,3 +3609,5 @@ public struct AnuxeveCircles:Decodable,Sendable{
   Set(candidates.map{$0.id}).count==candidates.count && (selected+candidates).allSatisfy{!$0.id.isEmpty && $0.id != owner}
  }
 }
+
+public struct AnuxeveSecurityReceipt:Decodable,Sendable{let ownerId:String,currentSession:Bool,otherSessions:Int,revoked:Int}

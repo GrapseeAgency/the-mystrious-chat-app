@@ -20,6 +20,7 @@
 // shells, .glass-pill segmented pickers, .glass-row-hover rows,
 // GlassMenu popups. Zero emojis - Lucide icons only.
 'use client'
+import {AccountSecurityPanel} from '@/components/profile/account-security-panel'
 import { AnuxeveMembershipPanel } from '@/components/profile/anuxeve-membership'
 
 import { useEffect, useState } from 'react'
@@ -836,6 +837,7 @@ function AccountSection({ ctx }: { ctx: SectionCtx }) {
         />
       </Group>
 
+      {user&&<AccountSecurityPanel key={user.id} owner={user.id}/>}
       <Group label="Session">
         <div className="flex min-h-[56px] items-center gap-3 rounded-2xl px-3 py-2.5">
           <IconTile Icon={Copy} />

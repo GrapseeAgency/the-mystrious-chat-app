@@ -6529,6 +6529,14 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Profile world not confirmed"))}
     }
+    override suspend fun anuxeveSecurity(revoke:Boolean):Result<app.pulse.protocol.AnuxeveSecurityReceipt>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveSecurity(owner,revoke)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner,epoch)
+        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Account security not confirmed"))}
+    }
     override suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession
