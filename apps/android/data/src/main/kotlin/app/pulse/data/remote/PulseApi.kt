@@ -1655,8 +1655,9 @@ class PulseApi(
         post("/api/anuxeve/profile-world/"+anuxeveQuery(owner),buildJsonObject{
             put("treeOverride",settings.treeOverride?.let{ kotlinx.serialization.json.JsonPrimitive(it) }?:kotlinx.serialization.json.JsonNull)
             put("music",settings.music);put("musicVisibility",settings.musicVisibility);put("revision",settings.revision)
+            settings.scene?.let{put("scene",buildJsonObject{put("theme",it.theme);put("visibility",it.visibility)})}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,owner).also{r->
-            val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride)
+            val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride&&(settings.scene==null||next.scene==settings.scene))
         }}
     suspend fun anuxeveMembership(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveMembership> =
         get("/api/anuxeve/membership/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveMembership.serializer(),it).confirmed(owner,subject)}

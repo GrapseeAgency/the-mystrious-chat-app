@@ -15,7 +15,7 @@ const stars = [[24,19],[54,40],[87,15],[126,33],[155,13],[188,48],[278,20],[313,
  * The minute-boundary refresh is independent of the account and does not
  * transmit the viewer's timezone. SSR keeps the pre-existing cover underneath.
  */
-export function AnuxeveProfileScene() {
+export function AnuxeveProfileScene({theme='classic'}:{theme?:string}) {
   const [phase, setPhase] = useState<ProfileDayPhase | null>(null)
   useEffect(() => {
     const refresh = () => setPhase(profileDayPhase(new Date().getHours()))
@@ -49,8 +49,7 @@ export function AnuxeveProfileScene() {
             <path d="M275 50 H332 M288 55 H346" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".26"/>
           </>
         )}
-        <path d="M0 105 Q47 66 102 92 T210 87 T360 89 V132 H0Z" fill={p.hill}/>
-        <path d="M0 116 Q64 88 125 110 T244 105 T360 108 V132 H0Z" fill={p.land}/>
+        {theme==='ocean'?<><rect y="83" width="360" height="49" fill={p.hill}/>{[0,1,2,3,4].map(i=><path key={i} d={'M0 '+(89+i*10)+' Q45 '+(84+i*10)+' 90 '+(89+i*10)+' T180 '+(89+i*10)+' T270 '+(89+i*10)+' T360 '+(89+i*10)} fill="none" stroke={i%2?p.land:p.light} strokeOpacity=".6" strokeWidth="2"/>)}</>:theme==='city'?<><rect y="105" width="360" height="27" fill={p.land}/>{[32,55,42,72,48,64,35,56,42,68,37,48].map((h,i)=><g key={i}><rect x={i*30+2} y={110-h} width="25" height={h} fill={i%2?p.land:p.hill}/>{Array.from({length:Math.floor(h/12)},(_,j)=><rect key={j} x={i*30+9} y={116-h+j*12} width="3" height="5" fill={p.light} opacity=".65"/>)}</g>)}</>:<><path d="M0 105 Q47 66 102 92 T210 87 T360 89 V132 H0Z" fill={p.hill}/><path d="M0 116 Q64 88 125 110 T244 105 T360 108 V132 H0Z" fill={p.land}/>{theme==='forest'&&[24,52,93,287,324,350].map((x,i)=><path key={x} d={'M'+x+' '+(67+i%3*9)+' l-18 39 h11 l-17 20 h48 l-17-20 h10Z'} fill={p.land}/>)}</>}
       </svg>
     </div>
   )

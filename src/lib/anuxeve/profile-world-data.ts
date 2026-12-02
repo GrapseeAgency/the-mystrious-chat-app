@@ -34,3 +34,27 @@ export async function effectiveTree(tx:Tx,owner:string){
  }
  return signupTree(tx,owner)
 }
+
+export const sceneThemes=['classic','forest','ocean','city'] as const
+export type SceneTheme=typeof sceneThemes[number]
+export type SceneSettings={theme:SceneTheme;visibility:'private'|'connections'}
+export function validScene(value:unknown):value is SceneSettings{
+ if(!value||typeof value!=='object'||Array.isArray(value))return false
+ const v=value as Record<string,unknown>
+ return typeof v.theme==='string'&&(sceneThemes as readonly string[]).includes(v.theme)&&(v.visibility==='private'||v.visibility==='connections')
+}
+export async function sceneReady(tx:Tx){
+ const rows=await tx.$queryRaw<Array<{n:bigint}>>`SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name='AnuxeveProfileScene'`
+ return Number(rows[0]?.n)===1
+}
+export async function readScene(tx:Tx,owner:string):Promise<SceneSettings|null>{
+ if(!await sceneReady(tx))return null
+ const rows=await tx.$queryRaw<SceneSettings[]>`SELECT theme,visibility FROM AnuxeveProfileScene WHERE userId=${owner}`
+ if(!rows.length)return {theme:'classic',visibility:'private'}
+ if(!validScene(rows[0]))throw Error('Invalid scene settings')
+ return rows[0]
+}
+export async function saveScene(tx:Tx,owner:string,scene:SceneSettings){
+ await tx.$executeRaw`INSERT INTO AnuxeveProfileScene(userId,theme,visibility) VALUES(${owner},${scene.theme},${scene.visibility})
+ ON CONFLICT(userId) DO UPDATE SET theme=excluded.theme,visibility=excluded.visibility`
+}

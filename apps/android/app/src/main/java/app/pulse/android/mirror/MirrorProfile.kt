@@ -71,6 +71,7 @@ internal fun MirrorProfile(
     onEditProfile: () -> Unit,
 ) {
     val context = LocalContext.current
+    var worldScene by remember(viewerId){mutableStateOf("classic")}
     var profile by remember { mutableStateOf<UserProfile?>(null) }
     var stats by remember { mutableStateOf<UserStats?>(null) }
     var coins by remember { mutableStateOf<Long?>(null) }
@@ -183,6 +184,7 @@ internal fun MirrorProfile(
                     hasCover = profile?.coverImage != null,
                     coverBusy = coverBusy,
                     coverPath = profile?.coverImage,
+                    sceneTheme=worldScene,
                     onKebab = { kebabOpen = true },
                     onAddCover = {
                         gate.beginWrite()?.let { ticket ->
@@ -372,7 +374,7 @@ internal fun MirrorProfile(
                 }
 
                 AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
-                AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
+                AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp),onScene={worldScene=it})
                 AnuxeveCirclesPanel(repository,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveSocialPanel(repository, viewerId, Modifier.padding(horizontal = 20.dp))
@@ -449,6 +451,7 @@ private fun MirrorCoverHeader(
     hasCover: Boolean,
     coverBusy: Boolean,
     coverPath: String? = null,
+    sceneTheme:String="classic",
     onKebab: () -> Unit,
     onAddCover: () -> Unit,
     onRemoveCover: () -> Unit,
@@ -468,7 +471,7 @@ private fun MirrorCoverHeader(
                 y += 6f
             }
         }
-        if (!hasCover || coverPath.isNullOrBlank()) AnuxeveProfileScene()
+        if (!hasCover || coverPath.isNullOrBlank()) AnuxeveProfileScene(sceneTheme)
         // R72 - the uploaded cover picture renders over the palette wash
         // (web profile-tab.tsx 609-615 renders me.coverImage the same way)
         if (hasCover && !coverPath.isNullOrBlank()) {
@@ -678,7 +681,7 @@ private fun MirrorMonthYear(iso: String?): String {
 
 /** Automatic local-time profile cover. No GPS, no network, no perpetual animation. */
 @Composable
-private fun AnuxeveProfileScene() {
+internal fun AnuxeveProfileScene(theme:String="classic") {
     var hour by remember { mutableStateOf(java.time.LocalTime.now().hour) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -740,6 +743,30 @@ private fun AnuxeveProfileScene() {
             lineTo(w,h); lineTo(0f,h); close()
         }
         drawPath(land,scene[3])
+        when(theme){
+            "ocean"->{
+                drawRect(scene[2],topLeft=Offset(0f,h*.63f),size=androidx.compose.ui.geometry.Size(w,h*.37f))
+                repeat(5){i->
+                    val y=h*(.68f+i*.07f)
+                    val wave=androidx.compose.ui.graphics.Path().apply{moveTo(0f,y);repeat(4){j->quadraticBezierTo(w*(j+.5f)/4,y-h*.04f,w*(j+1)/4,y)}}
+                    drawPath(wave,if(i%2==0)scene[4].copy(alpha=.55f) else scene[3],style=androidx.compose.ui.graphics.drawscope.Stroke(width=2f*scale))
+                }
+            }
+            "city"->{
+                val heights=listOf(32,55,42,72,48,64,35,56,42,68,37,48)
+                drawRect(scene[3],topLeft=Offset(0f,h*.8f),size=androidx.compose.ui.geometry.Size(w,h*.2f))
+                heights.forEachIndexed{i,v->
+                    val bh=v*h/132f;val left=w*(i+.08f)/12;val top=h*.833f-bh
+                    drawRect(scene[if(i%2==0)2 else 3],Offset(left,top),androidx.compose.ui.geometry.Size(w*.069f,bh))
+                    repeat(v/12){j->drawRect(scene[4].copy(alpha=.65f),Offset(left+w*.018f,top+h*(.045f+j*.09f)),androidx.compose.ui.geometry.Size(w*.008f,h*.038f))}
+                }
+            }
+            "forest"->listOf(.067f,.145f,.258f,.797f,.90f,.97f).forEachIndexed{i,x->
+                val top=h*(.51f+(i%3)*.07f)
+                val tree=androidx.compose.ui.graphics.Path().apply{moveTo(w*x,top);lineTo(w*x-w*.055f,h*.8f);lineTo(w*x-w*.023f,h*.8f);lineTo(w*x-w*.07f,h*.96f);lineTo(w*x+w*.07f,h*.96f);lineTo(w*x+w*.023f,h*.8f);lineTo(w*x+w*.055f,h*.8f);close()}
+                drawPath(tree,scene[3])
+            }
+        }
     }
 }
 

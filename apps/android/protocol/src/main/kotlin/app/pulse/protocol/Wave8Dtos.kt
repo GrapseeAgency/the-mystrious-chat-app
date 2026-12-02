@@ -360,14 +360,17 @@ data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val
 
 
 @Serializable
-data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,val musicVisibility:String,val revision:Long,val canCustomizeTree:Boolean,val signupTree:String){
- fun valid()=(treeOverride==null||treeOverride in setOf("oak","willow","pine"))&&signupTree in setOf("oak","willow","pine")&&music in setOf("none","dawn","tide","starlight")&&musicVisibility in setOf("private","connections")&&revision>=0
+data class AnuxeveSceneSettings(val theme:String,val visibility:String){fun valid()=theme in setOf("classic","forest","ocean","city")&&visibility in setOf("private","connections")}
+@Serializable
+data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,val musicVisibility:String,val revision:Long,val canCustomizeTree:Boolean,val signupTree:String,val scene:AnuxeveSceneSettings?=null){
+ fun valid()=(treeOverride==null||treeOverride in setOf("oak","willow","pine"))&&signupTree in setOf("oak","willow","pine")&&music in setOf("none","dawn","tide","starlight")&&musicVisibility in setOf("private","connections")&&revision>=0&&(scene==null||scene.valid())
 }
 @Serializable
-data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null){
+data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic"){
  fun confirmed(viewer:String,subject:String):AnuxeveWorldReceipt{
   require(viewerId==viewer&&subjectId==subject&&music in setOf("none","dawn","tide","starlight"))
-  require(if(viewer==subject)settings?.valid()==true&&settings.music==music else settings==null&&music!="none")
+  require(scene in setOf("classic","forest","ocean","city"))
+  require(if(viewer==subject)settings?.valid()==true&&settings.music==music else settings==null&&(music!="none"||scene!="classic"))
   return this
  }
 }

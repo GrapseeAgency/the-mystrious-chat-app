@@ -36,7 +36,7 @@ private fun ambientSamples(track:String):ShortArray{
 }
 
 @Composable
-internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier){
+internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier,onScene:((String)->Unit)?=null){
  val epoch=repository.attachmentSessionKey()
  val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
  val context=LocalContext.current
@@ -89,10 +89,12 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   catch(failure:Exception){playing=null;error="Could not play the preview."}
   finally{audio?.let{runCatching{it.stop()};it.release()};@Suppress("DEPRECATION") manager.abandonAudioFocus(listener)}
  }
+ LaunchedEffect(receipt?.scene,bound,epoch){if(current())onScene?.invoke(receipt?.scene?:"classic")}
  if(!current())return
  val loaded=receipt
  if(loaded==null){if(own&&error!=null)TextButton(onClick={retry++}){Text("Profile world unavailable · Retry")};return}
  Column(modifier.fillMaxWidth().padding(vertical=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  if(loaded.scene!="classic")Box(Modifier.fillMaxWidth().height(116.dp)){AnuxeveProfileScene(loaded.scene)}
   Text("Profile music",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
   if(loaded.music!="none"){
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
@@ -110,6 +112,13 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     WorldChoices(trackNames.keys.toList(),d.music,!busy,{trackNames[it].orEmpty()}){draft=d.copy(music=it)}
     Text("Music visibility",color=MirrorArt.TextSoft)
     WorldChoices(listOf("private","connections"),d.musicVisibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(musicVisibility=it)}
+    d.scene?.let{scene->
+     Text("Time-based scene",color=MirrorArt.TextSoft)
+     val options=if(settings.canCustomizeTree)listOf("classic","forest","ocean","city") else listOf("classic",scene.theme).distinct()
+     WorldChoices(options,scene.theme,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(theme=it))}
+     Text("Scene visibility",color=MirrorArt.TextSoft)
+     WorldChoices(listOf("private","connections"),scene.visibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(visibility=it))}
+    }
     Text("Living tree",color=MirrorArt.TextSoft)
     if(settings.canCustomizeTree)WorldChoices(listOf("signup","oak","willow","pine"),d.treeOverride?:"signup",!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(treeOverride=it.takeUnless{x->x=="signup"})}
     else Text("Signup tree: "+settings.signupTree+". Changing it requires Pro, Elite or Legacy.",color=MirrorArt.TextSoft)

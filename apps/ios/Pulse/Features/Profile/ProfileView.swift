@@ -39,6 +39,7 @@ struct ProfileView: View {
     // The account card: copy-ID confirmation + sign-out dialog.
     @State private var idCopied = false
     @State private var signOutArmed = false
+    @State private var worldScene="classic"
     // R39 - profile cover picture (web parity): pick, upload, remove.
     @State private var coverItem: PhotosPickerItem?
     @State private var coverOwner: ProfileMutationGate.Owner?
@@ -74,7 +75,7 @@ struct ProfileView: View {
                         statsRow
                         if let owner=session.viewer?.id{
                             AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)
-                            AnuxeveWorldPanel(session:session,subject:owner).id(session.sessionGeneration)
+                            AnuxeveWorldPanel(session:session,subject:owner,onScene:{worldScene=$0}).id(session.sessionGeneration)
                             AnuxeveCirclesPanel(session:session,owner:owner).id(session.sessionGeneration)
                         }
                         if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner).id(session.sessionGeneration)}
@@ -253,7 +254,7 @@ struct ProfileView: View {
             }
         } else {
             VStack(spacing: 8) {
-                AnuxeveProfileScene()
+                AnuxeveProfileScene(theme:worldScene)
                     .frame(height: 116)
                     .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             PhotosPicker(selection: $coverItem, matching: .images) {
@@ -975,6 +976,7 @@ struct ProfileView: View {
 /// Local-clock cover for Anuxeve. Decorative only: no location permission or
 /// server-side timezone disclosure. TimelineView handles resume and day changes.
 struct AnuxeveProfileScene: View {
+    var theme:String="classic"
     private func color(_ hex: UInt32) -> Color {
         Color(red: Double((hex >> 16) & 255)/255, green: Double((hex >> 8) & 255)/255, blue: Double(hex & 255)/255)
     }
@@ -1035,6 +1037,15 @@ struct AnuxeveProfileScene: View {
                     var land = Path()
                     land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
                     context.fill(land, with:.color(color(palette[3])))
+                    if theme=="ocean"{
+                        context.fill(Path(CGRect(x:0,y:h*0.63,width:w,height:h*0.37)),with:.color(color(palette[2])))
+                        for i in 0..<5{let y=h*(0.68+CGFloat(i)*0.07);var wave=Path();wave.move(to:CGPoint(x:0,y:y));for j in 0..<4{wave.addQuadCurve(to:CGPoint(x:w*CGFloat(j+1)/4,y:y),control:CGPoint(x:w*(CGFloat(j)+0.5)/4,y:y-h*0.04))};context.stroke(wave,with:.color(color(palette[i%2==0 ? 4:3]).opacity(0.65)),lineWidth:2*scale)}
+                    }else if theme=="city"{
+                        context.fill(Path(CGRect(x:0,y:h*0.8,width:w,height:h*0.2)),with:.color(color(palette[3])))
+                        for (i,v) in [32,55,42,72,48,64,35,56,42,68,37,48].enumerated(){let bh=CGFloat(v)*h/132,left=w*(CGFloat(i)+0.08)/12,top=h*0.833-bh;context.fill(Path(CGRect(x:left,y:top,width:w*0.069,height:bh)),with:.color(color(palette[i%2==0 ? 2:3])));for j in 0..<(v/12){context.fill(Path(CGRect(x:left+w*0.018,y:top+h*(0.045+CGFloat(j)*0.09),width:w*0.008,height:h*0.038)),with:.color(light.opacity(0.65)))}}
+                    }else if theme=="forest"{
+                        for (i,x) in [0.067,0.145,0.258,0.797,0.90,0.97].enumerated(){let x=CGFloat(x),top=0.51+CGFloat(i%3)*0.07;var tree=Path();tree.move(to:pt(x,top));for p in [(x-0.055,0.8),(x-0.023,0.8),(x-0.07,0.96),(x+0.07,0.96),(x+0.023,0.8),(x+0.055,0.8)]{tree.addLine(to:pt(p.0,p.1))};tree.closeSubpath();context.fill(tree,with:.color(color(palette[3])))}
+                    }
                 }
             }
         }
@@ -1462,6 +1473,7 @@ private enum AnuxeveAmbient{
 struct AnuxeveWorldPanel:View{
  @ObservedObject var session:PulseSession
  let subject:String
+ var onScene:((String)->Void)?=nil
  @Environment(\.scenePhase) private var scenePhase
  @State private var receipt:AnuxeveWorldReceipt?
  @State private var draft:AnuxeveWorldSettings?
@@ -1474,6 +1486,7 @@ struct AnuxeveWorldPanel:View{
  var body:some View{
   VStack(alignment:.leading,spacing:10){
    if let r=receipt{
+    if let scene=r.scene,scene != "classic"{AnuxeveProfileScene(theme:scene).frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))}
     Text("Profile music").font(.headline)
     if r.music != "none"{
      HStack{Text(r.music.capitalized+" · 15 sec");Spacer();Button(playing==r.music ? "Stop":"Play"){playing=playing==r.music ? nil:r.music}.buttonStyle(.bordered)}
@@ -1487,6 +1500,14 @@ struct AnuxeveWorldPanel:View{
       }
       Picker("Music visibility",selection:Binding(get:{d.musicVisibility},set:{var next=d;next.musicVisibility=$0;draft=next})){
        ForEach(["private","connections"],id:\.self){Text($0.capitalized).tag($0)}
+      }
+      if let scene=d.scene{
+       Picker("Time-based scene",selection:Binding(get:{scene.theme},set:{var next=d;next.scene?.theme=$0;draft=next})){
+        ForEach(settings.canCustomizeTree ? ["classic","forest","ocean","city"] : Array(Set(["classic",scene.theme])).sorted(),id:\.self){Text($0.capitalized).tag($0)}
+       }
+       Picker("Scene visibility",selection:Binding(get:{scene.visibility},set:{var next=d;next.scene?.visibility=$0;draft=next})){
+        Text("Only me").tag("private");Text("Connections").tag("connections")
+       }
       }
       if settings.canCustomizeTree{
        Picker("Living tree",selection:Binding(get:{d.treeOverride ?? "signup"},set:{var next=d;next.treeOverride=$0=="signup" ? nil:$0;draft=next})){
@@ -1506,9 +1527,9 @@ struct AnuxeveWorldPanel:View{
     do{
      let r=try await api.anuxeveWorld(subject:subject)
      guard owns(epoch,api) else{return}
-     receipt=r
+     receipt=r;onScene?(r?.scene ?? "classic")
      if r?.music != playing{playing=nil}
-    }catch{guard owns(epoch,api) else{return};receipt=nil;playing=nil;self.error="Profile world unavailable."}
+    }catch{guard owns(epoch,api) else{return};receipt=nil;onScene?("classic");playing=nil;self.error="Profile world unavailable."}
     do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
    }
   }
@@ -1517,7 +1538,7 @@ struct AnuxeveWorldPanel:View{
    let epoch=session.sessionGeneration,api=session.api
    defer{if owns(epoch,api){intent=nil}}
    error=nil
-   do{let r=try await api.anuxeveWorldSave(d);guard owns(epoch,api) else{return};receipt=r;draft=nil}
+   do{let r=try await api.anuxeveWorldSave(d);guard owns(epoch,api) else{return};receipt=r;onScene?(r.scene ?? "classic");draft=nil}
    catch{if owns(epoch,api){self.error="Settings not confirmed. Cancel and refresh before retrying."}}
   }
   .task(id:playing){

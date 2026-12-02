@@ -309,6 +309,8 @@ export function ProfileTab({
   onOpenHub?: () => void
   onOpenSettings?: () => void
 }) {
+  const [worldScene,setWorldScene]=useState('classic')
+  useEffect(()=>{setWorldScene('classic')},[me.id])
   // remount the editor whenever the underlying identity changes,
   // which re-initializes all local field state (no sync effects)
   const identityKey = `${me.id}|${me.name}|${me.about}|${me.color}|${me.username}`
@@ -621,7 +623,7 @@ function ProfileEditor({
                 alt="Your cover picture"
                 className="absolute inset-0 size-full object-cover"
               />
-            ) : <AnuxeveProfileScene />}
+             ) : <AnuxeveProfileScene theme={worldScene}/>}
             <span
               aria-hidden
               className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.16),transparent_60%),radial-gradient(130%_150%_at_88%_-12%,rgba(255,255,255,0.2),transparent_55%)]"
@@ -819,7 +821,7 @@ function ProfileEditor({
         </section>
 
         <div className="px-5"><AnuxeveMembershipPanel key={me.id} viewer={me.id} subject={me.id}/></div>
-        <div className="px-5"><AnuxeveWorldPanel key={me.id} viewer={me.id} subject={me.id}/></div>
+        <div className="px-5"><AnuxeveWorldPanel key={me.id} viewer={me.id} subject={me.id} onScene={setWorldScene}/></div>
         <div className="px-5"><AnuxeveProfileStyle key={me.id} viewer={me.id} subject={me.id}/></div>
         <AnuxeveSocialProfile key={me.id} owner={me.id} />
 
