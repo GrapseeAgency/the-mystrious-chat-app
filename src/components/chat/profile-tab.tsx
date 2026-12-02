@@ -78,6 +78,7 @@ import { GlassMenu, GlassMenuItem, GlassMenuSeparator } from '@/components/ui/gl
 import { STATUS_GLYPH_CHOICES, StatusGlyph } from '@/components/profile/status-glyph'
 import { HandleEditorDialog } from '@/components/profile/handle-editor'
 import { AnuxeveProfileScene } from '@/components/profile/anuxeve-profile-scene'
+import { AnuxeveProfileStyle } from '@/components/profile/anuxeve-profile-style'
 import { AnuxeveSocialProfile } from '@/components/profile/anuxeve-connections'
 
 const NAME_MAX = 32
@@ -815,6 +816,7 @@ function ProfileEditor({
           </div>
         </section>
 
+        <div className="px-5"><AnuxeveProfileStyle key={me.id} viewer={me.id} subject={me.id}/></div>
         <AnuxeveSocialProfile key={me.id} owner={me.id} />
 
         {/*  SAVED - real starred-message library  */}

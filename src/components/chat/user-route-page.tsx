@@ -48,6 +48,7 @@ import { GroupAvatar, UserAvatar } from '@/components/chat/user-avatar'
 import { ChatRoom } from '@/components/chat/chat-room'
 import { StatusGlyph } from '@/components/profile/status-glyph'
 import { ReportPanel } from '@/components/chat/report-panel'
+import { AnuxeveProfileStyle } from '@/components/profile/anuxeve-profile-style'
 import { AnuxeveConnectionControl } from '@/components/profile/anuxeve-connections'
 
 const EMPTY_ONLINE_IDS: ReadonlySet<string> = new Set()
@@ -593,6 +594,7 @@ function UserPageBody({
             </motion.button>
           </motion.div>
 
+          {me && user.id !== me.id && blockQ.data === false && <AnuxeveProfileStyle key={me.id+':'+user.id} viewer={me.id} subject={user.id}/>}
           {me && user.id !== me.id && blockQ.data === false && <AnuxeveConnectionControl key={me.id+':'+user.id} owner={me.id} peer={user.id} />}
 
           {/*  R47 - block / unblock (danger quiet row) + R48 report (expanding panel)  */}
