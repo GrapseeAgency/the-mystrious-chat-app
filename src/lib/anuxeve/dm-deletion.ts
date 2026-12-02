@@ -4,10 +4,11 @@ import { requireActionActor } from '@/lib/wallet-authorization'
 import { protectedAccount } from './auth-guard'
 import { socialJson } from './connections'
 import { notifySocket,safeJson } from '@/lib/serializers'
+import { retirementMediaPlan,retireMedia } from './retired-media'
 
 type Tx=Prisma.TransactionClient
 type Retired={conversationId:string;lowId:string;highId:string;actorId:string;deletedAtMs:bigint|number}
-type Eligibility={eligible:boolean;reason:string|null}
+type Eligibility={eligible:boolean;reason:string|null;mediaNames?:string[]}
 const invalid=(error:string,status:number)=>socialJson({error},status)
 const deletionEnabled=()=>process.env.ANUXEVE_AUTH_PREVIEW==='1'&&process.env.ANUXEVE_DM_DELETE_PREVIEW==='1'
 async function actor(req:Request,write=false):Promise<string|Response>{
@@ -46,11 +47,9 @@ async function eligibility(tx:Tx,row:Room):Promise<Eligibility>{
   // Never cascade-delete a monetary carrier or its settlement audit history.
   if(await tx.redPacket.count({where:{message:{conversationId:row.id}}}))
     return {eligible:false,reason:'Chats with financial history cannot be deleted in this preview.'}
-  // The legacy headerless media bridge is not a revocable asset capability.
-  // Do not promise bilateral media revocation until that bridge is retired.
-  if(await tx.message.count({where:{conversationId:row.id,OR:[{imagePath:{not:null}},{audioPath:{not:null}},{filePath:{not:null}}]}}))
-    return {eligible:false,reason:'Chats containing attachments require the private-media upgrade.'}
-  return {eligible:true,reason:null}
+  const plan=await retirementMediaPlan(tx,row.id)
+  if(plan.reason)return {eligible:false,reason:plan.reason}
+  return {eligible:true,reason:null,mediaNames:plan.names}
 }
 export async function deletionStatus(req:Request,id:string){
   const owner=await actor(req)
@@ -61,8 +60,9 @@ export async function deletionStatus(req:Request,id:string){
     if(!deletionEnabled())return invalid('Bilateral deletion preview is disabled.',404)
     const current=await room(tx,id,owner)
     if(!current)return invalid('Conversation not found.',404)
+    const {eligible,reason}=await eligibility(tx,current)
     return socialJson({viewerId:owner,conversationId:id,state:'active',updatedAt:current.updatedAt.toISOString(),
-      metadataRev:current.metadataRev,...await eligibility(tx,current)})
+      metadataRev:current.metadataRev,eligible,reason})
   },{isolationLevel:'Serializable'})
 }
 export async function deleteDM(req:Request,id:string){
@@ -85,6 +85,7 @@ export async function deleteDM(req:Request,id:string){
     const now=Date.now()
     await tx.$executeRaw`INSERT INTO AnuxeveDeletedDM(conversationId,lowId,highId,actorId,deletedAtMs)
       VALUES(${id},${low},${high},${owner},${BigInt(now)})`
+    await retireMedia(tx,id,allowed.mediaNames??[],now)
     const result=await tx.conversation.deleteMany({where:{id,isGroup:false,isSelf:false,updatedAt:current.updatedAt,metadataRev:current.metadataRev}})
     if(result.count!==1)throw Error('Conversation changed during deletion')
     return {response:retirementView({conversationId:id,lowId:low,highId:high,actorId:owner,deletedAtMs:now},owner),recipients:[low,high]}

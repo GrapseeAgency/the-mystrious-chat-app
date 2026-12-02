@@ -10,6 +10,7 @@
 // PRESENT-but-invalid one is rejected 401) so the web and pre-token natives
 // do not break; the natives attach their token on every media fetch.
 import { db } from '@/lib/db'
+import { isRetiredMedia } from '@/lib/anuxeve/retired-media'
 import { bearerToken, tokenAccepted, hashSessionToken } from '@/lib/session-token'
 
 export type MediaAccessDecision =
@@ -46,6 +47,8 @@ async function actorOf(token: string): Promise<{ id: string } | null> {
  * previously-forever fetch window.
  */
 export async function mediaAccessDecision(req: Request, file: string, clock: () => Date = () => new Date()): Promise<MediaAccessDecision> {
+  // Revocation precedes even the old headerless migration bridge.
+  if(await isRetiredMedia(file))return {kind:'denied',status:403,reason:'This attachment has been retired.'}
   const token = bearerToken(req)
   if (!token) return { kind: 'open' }
   const actor = await actorOf(token)

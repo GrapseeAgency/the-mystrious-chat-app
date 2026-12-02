@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import type { Prisma, PrismaClient } from '../../prisma/generated-client'
+import { isRetiredMedia } from '@/lib/anuxeve/retired-media'
 
 export class UploadOperationError extends Error {
   constructor(public readonly status: number, message: string, public readonly retryAfter?: string) { super(message) }
@@ -45,6 +46,7 @@ export async function replayUploadOperation(db: PrismaClient, op: UploadOperatio
   if (receipt.contentHash !== op.contentHash) {
     throw new UploadOperationError(409, 'clientKey was already used for a different upload.')
   }
+  if(await isRetiredMedia(receipt.name,db))throw new UploadOperationError(410,'This upload has been retired. Select the file again to create a new upload.')
   return receipt.name
 }
 
