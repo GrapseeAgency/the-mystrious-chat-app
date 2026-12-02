@@ -1,6 +1,6 @@
 import { db } from '@/lib/db'
 import { Prisma } from '../../../prisma/generated-client'
-import { storyAudience, storyJson } from '@/lib/story-access'
+import { storyAudience, storyJson, storyCirclesReady } from '@/lib/story-access'
 import { requireActionOwner } from '@/lib/wallet-authorization'
 
 const MAX_NODES=24
@@ -22,8 +22,9 @@ export async function starlinkOwner(req:Request):Promise<string|Response>{
 }
 function validId(id:unknown):id is string{return typeof id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(id)}
 async function anchor(tx:Tx,viewer:string,id:string,now:number):Promise<Anchor|undefined>{
+  const circles=await storyCirclesReady(tx)
   const rows=await tx.$queryRaw<Anchor[]>`SELECT s.id,s.userId FROM StatusStory s
-    WHERE s.id=${id} AND s.expiresAt>${now} AND ${storyAudience(viewer,Prisma.sql`s.userId`)} LIMIT 1`
+    WHERE s.id=${id} AND s.expiresAt>${now} AND ${storyAudience(viewer,Prisma.sql`s.userId`,circles)} LIMIT 1`
   return rows[0]
 }
 async function graph(tx:Tx,viewer:string,a:Anchor,now:number){

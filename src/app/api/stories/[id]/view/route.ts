@@ -6,7 +6,7 @@ import { safeJson, strField } from '@/lib/serializers'
 import { requireActionOwner } from '@/lib/wallet-authorization'
 import {
   encodeStoryCursor, parseStoryCursor, parseStoryPageLimit, STORY_VIEWERS_PAGE_MAX,
-  privateStoryResponse, storyAudience, storyUnblocked, storyReceiptDisclosed,
+  privateStoryResponse, storyCirclesReady, storyAudience, storyUnblocked, storyReceiptDisclosed,
   storyViewerInAuthorAudience, storyJson,
 } from '@/lib/story-access'
 
@@ -37,6 +37,7 @@ export async function GET(req: Request, { params }: RouteCtx) {
   const denied = await requireActionOwner(req, requesterId, 'story')
   if (denied) return privateStoryResponse(denied)
   return db.$transaction(async tx => {
+    const circles=await storyCirclesReady(tx)
     const rows = await tx.$queryRaw<Array<{ userId: string }>>(
       Prisma.sql`SELECT userId FROM StatusStory WHERE id = ${id} AND expiresAt > ${Date.now()} LIMIT 1`,
     )
@@ -44,7 +45,7 @@ export async function GET(req: Request, { params }: RouteCtx) {
     if (rows[0].userId !== requesterId) return storyJson({ error: 'Only the owner can see viewers.' }, { status: 403 })
     const receiptVisible = storyReceiptDisclosed(Prisma.sql`v.userId`)
     // The owner IS the requester here (403 gate above) - their audience bounds disclosure.
-    const viewerAudience = storyViewerInAuthorAudience(Prisma.sql`${requesterId}`, Prisma.sql`v.userId`)
+    const viewerAudience = storyViewerInAuthorAudience(Prisma.sql`${requesterId}`, Prisma.sql`v.userId`,circles)
     const pageGuard = limit
       ? Prisma.sql`LIMIT ${limit + 1}`
       : Prisma.empty
@@ -93,10 +94,11 @@ export async function POST(req: Request, { params }: RouteCtx) {
   const denied = await requireActionOwner(req, requesterId, 'story')
   if (denied) return privateStoryResponse(denied)
   return db.$transaction(async tx => {
+    const circles=await storyCirclesReady(tx)
     const rows = await tx.$queryRaw<Array<{ id: string; userId: string }>>(
       Prisma.sql`SELECT s.id, s.userId FROM StatusStory s
                  WHERE s.id = ${id} AND s.expiresAt > ${Date.now()}
-                   AND ${storyAudience(requesterId, Prisma.sql`s.userId`)} LIMIT 1`,
+                   AND ${storyAudience(requesterId, Prisma.sql`s.userId`,circles)} LIMIT 1`,
     )
     const story = rows[0]
     // Hidden, expired and nonexistent stories are indistinguishable to a non-audience caller.
@@ -117,7 +119,7 @@ export async function POST(req: Request, { params }: RouteCtx) {
       Prisma.sql`SELECT COUNT(*) AS n FROM StoryView v JOIN User viewer ON viewer.id = v.userId WHERE v.storyId = ${id}
                  AND ${storyUnblocked(Prisma.sql`${story.userId}`, Prisma.sql`v.userId`)}
                  AND ${storyReceiptDisclosed(Prisma.sql`v.userId`)}
-                 AND ${storyViewerInAuthorAudience(Prisma.sql`${story.userId}`, Prisma.sql`v.userId`)}`,
+                 AND ${storyViewerInAuthorAudience(Prisma.sql`${story.userId}`, Prisma.sql`v.userId`,circles)}`,
     )
     return storyJson({
       viewCount: Number(counts[0]?.n ?? 0),

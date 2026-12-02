@@ -13,7 +13,7 @@ import { db } from '@/lib/db'
 import { requireActionOwner } from '@/lib/wallet-authorization'
 import {
   encodeStoryCursor, parseStoryCursor, parseStoryPageLimit, STORY_FEED_PAGE_MAX,
-  privateStoryResponse, storyAudience, storyUnblocked, storyViewerInAuthorAudience, storyReceiptDisclosed, storyJson,
+  privateStoryResponse, storyCirclesReady, storyAudience, storyUnblocked, storyViewerInAuthorAudience, storyReceiptDisclosed, storyJson,
 } from '@/lib/story-access'
 import { AVATAR_COLORS, safeJson, strField } from '@/lib/serializers'
 
@@ -66,6 +66,7 @@ async function viewCountsFor(tx: Prisma.TransactionClient, requesterId: string, 
   // Paged feeds pass the (bounded, <= page max) row ids so a page never pays
   // for the whole audience.
   if (storyIds && storyIds.length === 0) return new Map()
+  const circles=await storyCirclesReady(tx)
   const scoped = storyIds
     ? Prisma.sql`AND v.storyId IN (${Prisma.join(storyIds.map(id => Prisma.sql`${id}`))})`
     : Prisma.empty
@@ -79,9 +80,9 @@ async function viewCountsFor(tx: Prisma.TransactionClient, requesterId: string, 
                  MAX(CASE WHEN v.userId = ${requesterId} THEN 1 ELSE 0 END) AS mine
                FROM StoryView v JOIN StatusStory s ON s.id = v.storyId
                JOIN User viewer ON viewer.id = v.userId
-               WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`)}
+               WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`,circles)}
                  AND ${storyUnblocked(Prisma.sql`s.userId`, Prisma.sql`v.userId`)}
-                 AND ${storyViewerInAuthorAudience(Prisma.sql`s.userId`, Prisma.sql`v.userId`)}
+                 AND ${storyViewerInAuthorAudience(Prisma.sql`s.userId`, Prisma.sql`v.userId`,circles)}
                  ${scoped}
                GROUP BY v.storyId`,
   )
@@ -172,19 +173,20 @@ export async function GET(req: Request) {
 
   const payload = await db.$transaction(async tx => {
     const nowMs = Date.now()
+    const circles=await storyCirclesReady(tx)
     const rows = await tx.$queryRaw<Array<StoryRow & { name: string; username: string | null; color: string }>>(
       cursor
         ? Prisma.sql`SELECT s.id, s.userId, s.imagePath, s.caption, s.background, s.createdAt, s.expiresAt,
                         u.name, u.username, u.color
                  FROM StatusStory s JOIN User u ON u.id = s.userId
-                 WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`)}
+                 WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`,circles)}
                    AND (s.createdAt < ${cursor.atMs} OR (s.createdAt = ${cursor.atMs} AND s.id < ${cursor.id}))
                  ORDER BY s.createdAt DESC, s.id DESC
                  ${limit ? Prisma.sql`LIMIT ${limit + 1}` : Prisma.empty}`
         : Prisma.sql`SELECT s.id, s.userId, s.imagePath, s.caption, s.background, s.createdAt, s.expiresAt,
                         u.name, u.username, u.color
                  FROM StatusStory s JOIN User u ON u.id = s.userId
-                 WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`)}
+                 WHERE s.expiresAt > ${nowMs} AND ${storyAudience(requesterId, Prisma.sql`s.userId`,circles)}
                  ORDER BY s.createdAt DESC, s.id DESC
                  ${limit ? Prisma.sql`LIMIT ${limit + 1}` : Prisma.empty}`,
     )

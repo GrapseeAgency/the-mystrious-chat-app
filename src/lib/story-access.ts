@@ -9,19 +9,39 @@ export function storyUnblocked(left: Prisma.Sql, right: Prisma.Sql): Prisma.Sql 
   )`
 }
 
+export async function storyCirclesReady(tx:Prisma.TransactionClient):Promise<boolean>{
+ const rows=await tx.$queryRaw<Array<{n:bigint}>>`SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('AnuxeveStoryAudience','AnuxeveCloseFriend','AnuxeveProtectedStoryMedia','AnuxeveConnection')`
+ const n=Number(rows[0]?.n)
+ if(n!==4){
+  const partial=await tx.$queryRaw<Array<{n:bigint}>>`SELECT COUNT(*) AS n FROM sqlite_master WHERE name IN ('AnuxeveStoryAudience','AnuxeveCloseFriend','AnuxeveProtectedStoryMedia')`
+  if(Number(partial[0]?.n)>0)throw Error('Story circle migration incomplete')
+ }
+ return n===4
+}
+function circleAllows(author:Prisma.Sql,viewer:Prisma.Sql,ready:boolean):Prisma.Sql{
+ if(!ready)return Prisma.sql`1=1`
+ return Prisma.sql`(
+ COALESCE((SELECT mode FROM AnuxeveStoryAudience a WHERE a.ownerId=${author}),'peers')='peers'
+ OR (COALESCE((SELECT mode FROM AnuxeveStoryAudience a WHERE a.ownerId=${author}),'peers')='close'
+ AND EXISTS(SELECT 1 FROM AnuxeveCloseFriend f JOIN AnuxeveConnection c ON
+ ((c.lowId=f.ownerId AND c.highId=f.peerId) OR (c.highId=f.ownerId AND c.lowId=f.peerId))
+ WHERE f.ownerId=${author} AND f.peerId=${viewer} AND c.state='accepted'))
+ )`
+}
+
 /** A story's live audience: its owner, or an unblocked current conversation peer.
  * Use the same predicate for feed reads and view mutations, not just client filtering. */
-export function storyAudience(requesterId: string, author: Prisma.Sql): Prisma.Sql {
+export function storyAudience(requesterId: string, author: Prisma.Sql, circles=false): Prisma.Sql {
   const viewer = Prisma.sql`${requesterId}`
   // IN (subquery), not an OR/correlated scan over all historical stories: SQLite
   // can still use StatusStory(userId, expiresAt), without a JS-sized bind list.
-  return Prisma.sql`${author} IN (
+  return Prisma.sql`(${author} = ${viewer} OR (${circleAllows(author,viewer,circles)} AND ${author} IN (
     SELECT ${viewer} AS userId
     UNION
     SELECT peer.userId FROM ConversationParticipant mine
     JOIN ConversationParticipant peer ON peer.conversationId = mine.conversationId
     WHERE mine.userId = ${viewer} AND ${storyUnblocked(viewer, Prisma.sql`peer.userId`)}
-  )`
+  )))`
 }
 
 export function privateStoryResponse(response: Response): Response {
@@ -82,10 +102,10 @@ export function storyReceiptDisclosed(viewer: Prisma.Sql): Prisma.Sql {
  * the viewer is STILL in the author's current audience (shared conversation +
  * unblocked). A removed or blocked viewer cannot stay visible to an owner
  * whose story they can no longer even open. Same predicate on every surface. */
-export function storyViewerInAuthorAudience(author: Prisma.Sql, viewer: Prisma.Sql): Prisma.Sql {
-  return Prisma.sql`${viewer} IN (
+export function storyViewerInAuthorAudience(author: Prisma.Sql, viewer: Prisma.Sql, circles=false): Prisma.Sql {
+  return Prisma.sql`(${circleAllows(author,viewer,circles)} AND ${viewer} IN (
     SELECT peer.userId FROM ConversationParticipant mine
     JOIN ConversationParticipant peer ON peer.conversationId = mine.conversationId
     WHERE mine.userId = ${author} AND ${storyUnblocked(viewer, Prisma.sql`peer.userId`)}
-  )`
+  ))`
 }

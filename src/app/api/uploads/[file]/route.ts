@@ -5,7 +5,6 @@ import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { UPLOADS_DIR, UPLOAD_MIME } from '@/lib/serializers'
 import { mediaAccessDecision } from '@/lib/media-access'
-import { isRetiredMedia } from '@/lib/anuxeve/retired-media'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,7 +40,8 @@ export async function GET(req: Request, { params }: RouteCtx) {
 
   try {
     const bytes = await readFile(path.join(UPLOADS_DIR, path.basename(file)))
-    if(await isRetiredMedia(file))return NextResponse.json({error:'Attachment retired.'},{status:403,headers:{'Cache-Control':'private, no-store'}})
+    const finalAccess=await mediaAccessDecision(req,file)
+    if(finalAccess.kind==='denied')return NextResponse.json({error:finalAccess.reason},{status:finalAccess.status,headers:{'Cache-Control':'private, no-store'}})
     return new NextResponse(new Uint8Array(bytes), {
       headers: {
         'Content-Type': mime,
@@ -57,7 +57,8 @@ export async function GET(req: Request, { params }: RouteCtx) {
     try {
       const row = await db.uploadedFile.findUnique({ where: { name: file } })
       if (row) {
-        if(await isRetiredMedia(file))return NextResponse.json({error:'Attachment retired.'},{status:403,headers:{'Cache-Control':'private, no-store'}})
+        const finalAccess=await mediaAccessDecision(req,file)
+    if(finalAccess.kind==='denied')return NextResponse.json({error:finalAccess.reason},{status:finalAccess.status,headers:{'Cache-Control':'private, no-store'}})
         return new NextResponse(new Uint8Array(row.bytes), {
           headers: {
             'Content-Type': row.mime || mime,

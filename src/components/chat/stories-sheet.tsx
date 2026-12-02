@@ -14,6 +14,8 @@ import { apiJson, gradientFor } from '@/lib/pulse-utils'
 import { cn } from '@/lib/utils'
 import { UserAvatar } from '@/components/chat/user-avatar'
 import { StarlinkPanel } from './starlink-panel'
+import { readStoredToken } from '@/lib/session-token-client'
+import { usePulseSession } from '@/lib/pulse-store'
 
 // Shared stories contract (single source of truth for the wave) 
 
@@ -312,13 +314,7 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
         onContextMenu={(e) => e.preventDefault()}
       >
         {story && story.kind === 'image' && story.imagePath ? (
-          <img
-            key={story.id}
-            src={`/api/uploads/${encodeURIComponent(story.imagePath)}`}
-            alt="Status photo"
-            draggable={false}
-            className="absolute inset-0 h-full w-full select-none object-contain"
-          />
+          <AuthorizedStoryPhoto key={story.id} viewer={me.id} file={story.imagePath}/>
         ) : null}
         {story && story.kind === 'text' ? (
           <div
@@ -514,4 +510,30 @@ export function StoriesSheet({ me, groups, start, onClose }: StoriesSheetProps) 
       </AnimatePresence>
     </motion.div>
   )
+}
+
+function AuthorizedStoryPhoto({viewer,file}:{viewer:string;file:string}){
+ const [src,setSrc]=useState<string|null>(null)
+ useEffect(()=>{
+  const controller=new AbortController()
+  let objectUrl:string|null=null
+  const token=readStoredToken(viewer)
+  const owns=()=>!controller.signal.aborted&&!!token&&readStoredToken(viewer)===token&&usePulseSession.getState().user?.id===viewer
+  setSrc(null)
+  if(!owns())return ()=>controller.abort()
+  const load=async()=>{
+   try{
+    const res=await fetch('/api/uploads/'+encodeURIComponent(file),{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:controller.signal})
+    if(!res.ok||!owns())throw Error('Unavailable')
+    const blob=await res.blob()
+    if(!owns())return
+    if(objectUrl)URL.revokeObjectURL(objectUrl)
+    objectUrl=URL.createObjectURL(blob);setSrc(objectUrl)
+   }catch{if(!controller.signal.aborted){if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;setSrc(null)}}
+  }
+  void load()
+  const timer=window.setInterval(()=>void load(),15000)
+  return ()=>{controller.abort();window.clearInterval(timer);if(objectUrl)URL.revokeObjectURL(objectUrl)}
+ },[viewer,file])
+ return src?<img src={src} alt="Status photo" draggable={false} className="absolute inset-0 h-full w-full select-none object-contain"/>:<div className="absolute inset-0 grid place-items-center text-sm text-white/70">Photo unavailable or loading</div>
 }

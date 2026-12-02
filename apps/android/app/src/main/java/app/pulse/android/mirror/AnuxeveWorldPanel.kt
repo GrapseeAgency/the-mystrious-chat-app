@@ -28,7 +28,9 @@ private fun ambientSamples(track:String):ShortArray{
  return ShortArray(rate*15){i->
   val t=i.toDouble()/rate
   val envelope=min(1.0,t/1.2)*min(1.0,(15-t)/1.8)
-  val signal=notes.mapIndexed{n,f->sin(2*PI*f*t+0.16*sin(2*PI*(.12+n*.04)*t))*(.65+.35*sin(2*PI*(.10+n*.035)*t+n))}.sum()/notes.size
+  var sum=0.0
+  notes.forEachIndexed{n,f->sum+=sin(2*PI*f*t+0.16*sin(2*PI*(.12+n*.04)*t))*(.65+.35*sin(2*PI*(.10+n*.035)*t+n))}
+  val signal=sum/notes.size
   (signal*envelope*32767*.22).roundToInt().coerceIn(-32767,32767).toShort()
  }
 }
@@ -99,8 +101,8 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    }
    if(playing!=null)LinearProgressIndicator(Modifier.fillMaxWidth())
   }else Text("No music selected.",color=MirrorArt.TextSoft)
-  if(own&&loaded.settings!=null){
-   val settings=loaded.settings
+  val settings=loaded.settings
+  if(own&&settings!=null){
    TextButton(onClick={draft=if(draft==null)settings else null;error=null},enabled=!busy){Text(if(draft==null)"Customize music and tree" else "Cancel")}
    val d=draft
    if(d!=null){

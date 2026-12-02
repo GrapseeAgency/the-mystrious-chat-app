@@ -10,6 +10,8 @@
 // PRESENT-but-invalid one is rejected 401) so the web and pre-token natives
 // do not break; the natives attach their token on every media fetch.
 import { db } from '@/lib/db'
+import { Prisma } from '../../prisma/generated-client'
+import { storyAudience,storyCirclesReady } from './story-access'
 import { isRetiredMedia } from '@/lib/anuxeve/retired-media'
 import { bearerToken, tokenAccepted, hashSessionToken } from '@/lib/session-token'
 
@@ -50,7 +52,12 @@ export async function mediaAccessDecision(req: Request, file: string, clock: () 
   // Revocation precedes even the old headerless migration bridge.
   if(await isRetiredMedia(file))return {kind:'denied',status:403,reason:'This attachment has been retired.'}
   const token = bearerToken(req)
-  if (!token) return { kind: 'open' }
+  const circles=await storyCirclesReady(db)
+  if (!token) {
+    if(circles && (await db.$queryRaw<Array<{name:string}>>`SELECT name FROM AnuxeveProtectedStoryMedia WHERE name=${file}`).length)
+      return {kind:'denied',status:401,reason:'Sign in to view this story.'}
+    return { kind: 'open' }
+  }
   const actor = await actorOf(token)
   if (!actor) return { kind: 'denied', status: 401, reason: 'This session is no longer valid.' }
 
@@ -85,21 +92,9 @@ export async function mediaAccessDecision(req: Request, file: string, clock: () 
   }, select: { id: true } })
   if (peerAsset) return { kind: 'granted' }
 
-  // Live stories by anyone the actor shares a conversation with (the same
-  // social-graph audience rule the /api/stories feed applies). A story's
-  // 24h expiry is its own revocation: past it, the image stops serving.
-  const liveStory = await db.statusStory.findFirst({ where: {
-    imagePath: file, expiresAt: { gt: now },
-    user: { participations: { some: { conversation: { participants: { some: { userId: actor.id } } } } } },
-  }, select: { id: true } })
-  if (liveStory) return { kind: 'granted' }
-  // The actor's own stories: reachable while live; the 24h expiry revokes
-  // even the owner (parity with the /api/stories feed, which hard-filters
-  // expired rows for everyone including the author).
-  const ownStory = await db.statusStory.findFirst({ where: {
-    userId: actor.id, imagePath: file, expiresAt: { gt: now },
-  }, select: { id: true } })
-  if (ownStory) return { kind: 'granted' }
+  // Match the story feed's live audience, including blocks and circle restrictions.
+  const liveStory=await db.$queryRaw<Array<{id:string}>>`SELECT s.id FROM StatusStory s WHERE s.imagePath=${file} AND s.expiresAt>${now.getTime()} AND ${storyAudience(actor.id,Prisma.sql`s.userId`,circles)} LIMIT 1`
+  if(liveStory.length)return {kind:'granted'}
 
   // Group/channel photos of rooms the actor is in.
   const roomPhoto = await db.conversation.findFirst({ where: {
