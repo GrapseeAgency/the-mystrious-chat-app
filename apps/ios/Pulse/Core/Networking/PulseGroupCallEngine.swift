@@ -121,6 +121,14 @@ public final class PulseGroupCallEngine: ObservableObject {
     private var expectedJoin: (roomId: String, callId: String)?
     private var joinAttemptId: String?
     private var joinedCallId: String?
+
+    /// CallKit must never act on a replacement ring or a different mesh.
+    func ownsSystemCall(room: String, callId: String) -> Bool {
+        if uiState == .idle { return ring?.conversationId == room && ring?.callId == callId }
+        guard uiState == .joining || uiState == .active else { return false }
+        return (joinedConv == room && joinedCallId == callId) ||
+            (expectedJoin?.roomId == room && expectedJoin?.callId == callId)
+    }
     private var joinSentAt: Date?
     private var pendingRing = false
     private var ringTask: Task<Void, Never>?

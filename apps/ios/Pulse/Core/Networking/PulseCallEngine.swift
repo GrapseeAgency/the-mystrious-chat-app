@@ -433,6 +433,7 @@ public final class PulseCallEngine: ObservableObject {
 
     /// 3-d - the conversation of the live call (CallKit bookkeeping).
     public var activeCallConversationId: String? { machine.call?.conversationId }
+    var activeCallId: String? { machine.call?.callId }
 
     /// Speaker toggle → AVAudioSession.overrideOutputAudioPort (earpiece ⇄
     /// loudspeaker). Hardware-gated: real routes need a physical device.

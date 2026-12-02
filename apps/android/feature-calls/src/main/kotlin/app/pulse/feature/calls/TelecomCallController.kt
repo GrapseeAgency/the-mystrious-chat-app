@@ -61,6 +61,7 @@ class TelecomCallController @Inject constructor(
     @Volatile private var fallbackRingNotificationId: Int? = null
 
     @Volatile private var lastState: CallState = CallState.IDLE
+    private var lastCallId: String? = null
 
     fun start() {
         if (started) return
@@ -72,6 +73,14 @@ class TelecomCallController @Inject constructor(
 
     /** The service registers the connection it created for this mirror. */
     fun attachConnection(connection: PulseConnection) {
+        if (!connection.ownsCurrentCall()) {
+            connection.finishMirror(DisconnectCause(DisconnectCause.MISSED))
+            return
+        }
+        val prior = activeConnection
+        if (prior != null && prior !== connection) {
+            prior.finishMirror(DisconnectCause(DisconnectCause.CANCELED))
+        }
         activeConnection = connection
     }
 
@@ -82,8 +91,13 @@ class TelecomCallController @Inject constructor(
 
     private fun onSnapshot(snapshot: CallSnapshot) {
         val state = snapshot.state
-        if (state == lastState) return
+        if (state == lastState && snapshot.callId == lastCallId) return
         val previous = lastState
+        if (lastCallId != snapshot.callId) {
+            cancelFallbackRing()
+            activeConnection?.finishMirror(DisconnectCause(DisconnectCause.CANCELED))
+        }
+        lastCallId = snapshot.callId
         lastState = state
         Log.d(TAG, "telecom mirror $previous -> $state")
         // Any exit from the ringing state clears the fallback ring notification
@@ -192,10 +206,6 @@ class TelecomCallController @Inject constructor(
         } else {
             DisconnectCause(DisconnectCause.REMOTE)
         }
-        runCatching {
-            connection.setDisconnected(cause)
-            connection.destroy()
-        }
-        activeConnection = null
+        connection.finishMirror(cause)
     }
 }

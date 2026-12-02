@@ -47,7 +47,9 @@ class PulseConnectionService : ConnectionService() {
 
         // The ring may have already been answered/declined in-app (or expired)
         // by the time the system builds the connection - never fake a ring.
-        if (engine.snapshot.value.state != CallState.INCOMING_RINGING) {
+        val snapshot = engine.snapshot.value
+        if (snapshot.state != CallState.INCOMING_RINGING || callId.isBlank() ||
+            snapshot.callId != callId || snapshot.conversationId != conversationId || snapshot.peer?.id != peerId) {
             Log.w(TAG, "incoming connection for a non-ringing engine - failing honestly")
             return failedConnection(request)
         }
@@ -74,27 +76,27 @@ class PulseConnectionService : ConnectionService() {
         val callId = extras.getString(TelecomCallController.EXTRA_PULSE_CALL_ID).orEmpty()
         val kind = extras.getString(TelecomCallController.EXTRA_PULSE_KIND) ?: "voice"
         // The real dial already happened in the engine (in-app start path);
-        // this connection only mirrors it into the OS surface.
+        // refuse a late system request belonging to a different call.
+        val snapshot = engine.snapshot.value
+        if (callId.isBlank() || snapshot.callId != callId || snapshot.conversationId != conversationId ||
+            snapshot.peer?.id != peerId || snapshot.direction != app.pulse.domain.model.CallDirection.OUTGOING ||
+            snapshot.state !in setOf(CallState.OUTGOING_RINGING, CallState.CONNECTING, CallState.CONNECTED)) {
+            return failedConnection(request)
+        }
         val connection = PulseConnection(engine, controller).apply {
             this.conversationId = conversationId
             this.callId = callId
             audioMode = kind
             setAddress(TelecomRegistrar.handleUri(peerId), TelecomManager.PRESENTATION_ALLOWED)
             setCallerDisplayName(peerName, TelecomManager.PRESENTATION_ALLOWED)
-            setDialing()
+            if (snapshot.isAnswered) setActive() else setDialing()
         }
         controller.attachConnection(connection)
         return connection
     }
 
     private fun failedConnection(request: ConnectionRequest): Connection {
-        val connection = PulseConnection(engine, controller)
-        runCatching {
-            connection.setAddress(request.address ?: Uri.EMPTY, TelecomManager.PRESENTATION_ALLOWED)
-            connection.setDisconnected(DisconnectCause(DisconnectCause.MISSED))
-            connection.destroy()
-        }
-        return connection
+        return Connection.createFailedConnection(DisconnectCause(DisconnectCause.MISSED))
     }
 
     private companion object {

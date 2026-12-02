@@ -27,21 +27,44 @@ class PulseConnection(
 
     /** Stable mirror flags so lifecycle transitions never double-drive. */
     @Volatile private var localEnded = false
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+
+    internal fun ownsCurrentCall(): Boolean {
+        val snapshot = engine.snapshot.value
+        return !localEnded && callId.isNotBlank() && snapshot.callId == callId &&
+            snapshot.conversationId == conversationId &&
+            snapshot.state != CallState.IDLE && snapshot.state != CallState.ENDED
+    }
+
+    private fun onMain(action: () -> Unit) {
+        if (android.os.Looper.myLooper() == main.looper) action() else main.post { action() }
+    }
+
+    internal fun finishMirror(cause: DisconnectCause) {
+        if (localEnded) return
+        localEnded = true
+        runCatching { setDisconnected(cause); destroy() }
+        controller.detachConnection(this)
+    }
 
     override fun onAnswer(videoStateHint: Int) {
         Log.d(TAG, "telecom answer (callId=$callId)")
-        runCatching {
-            if (engine.snapshot.value.state == CallState.INCOMING_RINGING) engine.accept()
-            setActive()
+        onMain {
+            if (!ownsCurrentCall()) {
+                finishMirror(DisconnectCause(DisconnectCause.MISSED))
+            } else if (engine.snapshot.value.state == CallState.INCOMING_RINGING) {
+                engine.accept()
+                // The engine publishes CONNECTING only after acceptance.
+                // Its controller, not this callback, activates the mirror.
+            }
         }
     }
 
     override fun onReject() {
         Log.d(TAG, "telecom reject (callId=$callId)")
-        runCatching {
-            if (engine.snapshot.value.state == CallState.INCOMING_RINGING) engine.decline()
-            setDisconnected(DisconnectCause(DisconnectCause.REMOTE))
-            destroy()
+        onMain {
+            if (ownsCurrentCall() && engine.snapshot.value.state == CallState.INCOMING_RINGING) engine.decline()
+            finishMirror(DisconnectCause(DisconnectCause.REJECTED))
         }
     }
 
@@ -61,8 +84,8 @@ class PulseConnection(
      */
     override fun onMuteStateChanged(muted: Boolean) {
         Log.d(TAG, "telecom mute $muted")
-        runCatching {
-            if (engine.micMuted.value != muted) engine.toggleMute()
+        onMain {
+            if (ownsCurrentCall() && engine.micMuted.value != muted) engine.toggleMute()
         }
     }
 
@@ -71,6 +94,7 @@ class PulseConnection(
 
     /** Engine reached CONNECTED - the controller calls this (idempotent). */
     fun setActiveIfSensible() {
+        if (!ownsCurrentCall()) return
         runCatching {
             // STATE_NEW (API 26) is the just-created state; the legacy
             // STATE_INITIALIZED name no longer exists in the API-35 stubs.
@@ -81,20 +105,17 @@ class PulseConnection(
     }
 
     private fun endLocally() {
-        if (localEnded) return
-        localEnded = true
-        runCatching {
-            val snapshot = engine.snapshot.value
-            when (snapshot.state) {
-                CallState.INCOMING_RINGING -> engine.decline()
-                CallState.OUTGOING_RINGING -> engine.cancel()
-                CallState.CONNECTING, CallState.CONNECTED -> engine.hangup()
-                else -> Unit
+        onMain {
+            if (ownsCurrentCall()) {
+                when (engine.snapshot.value.state) {
+                    CallState.INCOMING_RINGING -> engine.decline()
+                    CallState.OUTGOING_RINGING -> engine.cancel()
+                    CallState.CONNECTING, CallState.CONNECTED -> engine.hangup()
+                    else -> Unit
+                }
             }
-            setDisconnected(DisconnectCause(DisconnectCause.LOCAL))
-            destroy()
+            finishMirror(DisconnectCause(DisconnectCause.LOCAL))
         }
-        controller.detachConnection(this)
     }
 
     private companion object {

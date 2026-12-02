@@ -50,6 +50,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         let uuid: UUID
         let isGroup: Bool
         let conversationId: String?
+        let callId: String?
         let outgoing: Bool
         var reportedConnecting = false
         var reportedConnected = false
@@ -58,6 +59,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
     }
 
     private var provider: CXProvider?
+    private var providerDelegate: PulseCallKitProviderDelegate?
     private let controller = CXCallController()
     private var live: LiveCall?
 
@@ -86,6 +88,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         let delegate = PulseCallKitProviderDelegate()
         delegate.coordinator = self
         provider.setDelegate(delegate, queue: nil)
+        providerDelegate = delegate
         self.provider = provider
         return provider
     }
@@ -94,27 +97,38 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
 
     public func attach(engine: PulseCallEngine) {
         guard observedEngine !== engine else { return }
+        if observedEngine != nil, live?.isGroup == false { endLiveCall(reason: .remoteEnded) }
         observedEngine = engine
         self.engine = engine
         engineCancellables.removeAll()
         engine.$state
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] state in self?.engineStateChanged(state) }
+            .sink { [weak self, weak engine] state in
+                guard let self, let engine, self.engine === engine, engine.state == state else { return }
+                self.engineStateChanged(state)
+            }
             .store(in: &engineCancellables)
     }
 
     public func attachGroup(engine: PulseGroupCallEngine) {
         guard observedGroupEngine !== engine else { return }
+        if observedGroupEngine != nil, live?.isGroup == true { endLiveCall(reason: .remoteEnded) }
         observedGroupEngine = engine
         self.groupEngine = engine
         groupCancellables.removeAll()
         engine.$ring
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] ring in self?.groupRingChanged(ring) }
+            .sink { [weak self, weak engine] ring in
+                guard let self, let engine, self.groupEngine === engine, engine.ring == ring else { return }
+                self.groupRingChanged(ring)
+            }
             .store(in: &groupCancellables)
         engine.$uiState
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] state in self?.groupStateChanged(state) }
+            .sink { [weak self, weak engine] state in
+                guard let self, let engine, self.groupEngine === engine, engine.uiState == state else { return }
+                self.groupStateChanged(state)
+            }
             .store(in: &groupCancellables)
     }
 
@@ -130,6 +144,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
                 hasVideo: engine.activeKind == .video,
                 isGroup: false,
                 conversationId: convId,
+                callId: engine.activeCallId,
                 outgoing: false,
             )
         case .outgoingRinging:
@@ -139,31 +154,32 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
                 hasVideo: engine.activeKind == .video,
                 isGroup: false,
                 conversationId: convId,
+                callId: engine.activeCallId,
             )
         case .connecting:
-            guard let info = live else { return }
+            guard let info = live, !info.isGroup, ownsEngineCall(info) else { return }
             if info.outgoing, !info.reportedConnecting {
                 live?.reportedConnecting = true
                 ensureProvider().reportOutgoingCall(with: info.uuid, startedConnectingAt: Date())
             }
             ownsIncomingPresentation = false
         case .connected:
-            guard let info = live else { return }
+            guard let info = live, !info.isGroup, ownsEngineCall(info) else { return }
             if info.outgoing, !info.reportedConnecting {
                 live?.reportedConnecting = true
                 ensureProvider().reportOutgoingCall(with: info.uuid, startedConnectingAt: Date())
             }
-            if !info.reportedConnected {
+            if info.outgoing, !info.reportedConnected {
                 live?.reportedConnected = true
                 ensureProvider().reportOutgoingCall(with: info.uuid, connectedAt: Date())
             }
             ownsIncomingPresentation = false
         case .ended:
-            if let info = live {
+            if let info = live, !info.isGroup, info.callId == engine.activeCallId {
                 endLiveCall(reason: info.reportedConnected ? .remoteEnded : .unanswered)
             }
         case .idle:
-            break
+            if let info = live, !info.isGroup, info.callId != nil { endLiveCall(reason: .remoteEnded) }
         }
     }
 
@@ -172,12 +188,16 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
     private func groupRingChanged(_ ring: PulseGroupCallEngine.Ring?) {
         if let ring {
             guard live == nil || live?.isGroup == true else { return }
+            if let info = live, info.isGroup, info.callId != ring.callId || info.conversationId != ring.conversationId {
+                endLiveCall(reason: .unanswered)
+            }
             if live == nil {
                 reportIncoming(
                     callerName: ring.caller.name,
                     hasVideo: ring.kind == .video,
                     isGroup: true,
                     conversationId: ring.conversationId,
+                    callId: ring.callId,
                     outgoing: false,
                 )
             }
@@ -213,6 +233,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         hasVideo: Bool,
         isGroup: Bool,
         conversationId: String,
+        callId: String? = nil,
         outgoing: Bool
     ) {
         let uuid = UUID()
@@ -220,6 +241,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
             uuid: uuid,
             isGroup: isGroup,
             conversationId: conversationId,
+            callId: callId,
             outgoing: outgoing,
         )
         let update = CXCallUpdate()
@@ -236,8 +258,8 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
                     NSLog("Pulse CallKit: incoming report failed %@", error.localizedDescription)
                     if self.live?.uuid == uuid {
                         self.live = nil
+                        self.ownsIncomingPresentation = false
                     }
-                    self.ownsIncomingPresentation = false
                 }
             }
         }
@@ -247,13 +269,15 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         callerName: String,
         hasVideo: Bool,
         isGroup: Bool,
-        conversationId: String
+        conversationId: String,
+        callId: String?
     ) {
         let uuid = UUID()
         live = LiveCall(
             uuid: uuid,
             isGroup: isGroup,
             conversationId: conversationId,
+            callId: callId,
             outgoing: true,
         )
         let action = CXStartCallAction(call: uuid, handle: CXHandle(type: .generic, value: callerName))
@@ -266,9 +290,13 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
                     if self.live?.uuid == uuid { self.live = nil }
                     return
                 }
-                // The system accepted the start - the call is dialing.
-                self.ensureProvider().reportOutgoingCall(with: uuid, startedConnectingAt: Date())
-                if self.live?.uuid == uuid {
+                // An asynchronous completion cannot recreate an ended call.
+                guard self.live?.uuid == uuid else {
+                    self.ensureProvider().reportCall(with: uuid, endedAt: Date(), reason: .remoteEnded)
+                    return
+                }
+                if self.live?.reportedConnecting != true {
+                    self.ensureProvider().reportOutgoingCall(with: uuid, startedConnectingAt: Date())
                     self.live?.reportedConnecting = true
                 }
             }
@@ -298,7 +326,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         guard let uuid = live?.uuid else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + PulseGroupCallPolicy.ringTimeoutSec) { [weak self] in
             Task { @MainActor in
-                if self?.live?.uuid == uuid, self?.engine == nil, self?.groupEngine == nil {
+                if self?.live?.uuid == uuid, self?.live?.callId == nil {
                     self?.endLiveCall(reason: .unanswered)
                 }
             }
@@ -307,29 +335,45 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
 
     // CXProviderDelegate effects (hopped from the bridge)
 
-    func performAnswerAction(uuid: UUID) {
-        guard let info = live, info.uuid == uuid else { return }
+    private func ownsEngineCall(_ info: LiveCall) -> Bool {
+        guard let room = info.conversationId, let callId = info.callId, !callId.isEmpty else { return false }
+        if info.isGroup { return groupEngine?.ownsSystemCall(room: room, callId: callId) == true }
+        guard let engine else { return false }
+        return engine.activeCallId == callId && engine.activeCallConversationId == room &&
+            engine.state != .idle && engine.state != .ended
+    }
+
+    func performAnswerAction(uuid: UUID) -> Bool {
+        guard let info = live, info.uuid == uuid, ownsEngineCall(info) else { return false }
+        if info.isGroup {
+            guard groupEngine?.ring?.callId == info.callId else { return false }
+        } else {
+            guard engine?.state == .incomingRinging else { return false }
+        }
         ownsIncomingPresentation = false
         if info.isGroup {
             groupEngine?.joinCall()
         } else {
             engine?.acceptIncoming()
         }
+        return info.isGroup ? groupEngine?.isInCall == true : engine?.state == .connecting
     }
 
-    func performEndAction(uuid: UUID) {
-        guard let info = live, info.uuid == uuid else { return }
+    func performEndAction(uuid: UUID) -> Bool {
+        guard let info = live, info.uuid == uuid else { return false }
+        let owns = ownsEngineCall(info)
         live = nil
         ownsIncomingPresentation = false
+        guard owns else { return true } // End only this system report, never another engine call.
         if info.isGroup {
             if groupEngine?.isInCall == true {
                 groupEngine?.leaveCall()
             } else {
                 groupEngine?.dismissRing()
             }
-            return
+            return true
         }
-        guard let engine else { return }
+        guard let engine else { return true }
         switch engine.state {
         case .incomingRinging:
             engine.declineIncoming()
@@ -338,25 +382,27 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         default:
             break
         }
+        return true
     }
 
-    func performMuteAction(muted: Bool) {
-        guard let info = live else { return }
+    func performMuteAction(uuid: UUID, muted: Bool) -> Bool {
+        guard let info = live, info.uuid == uuid, ownsEngineCall(info) else { return false }
         if info.isGroup {
-            guard let group = groupEngine else { return }
+            guard let group = groupEngine else { return false }
             // Toggle when micEnabled == muted → lands on micEnabled == !muted.
             if group.micEnabled == muted { group.toggleMic() }
         } else if let engine {
             if engine.micEnabled == muted { engine.toggleMute() }
         }
+        return true
     }
 
     /// Honest hold approximation: the engines have no media pause, so hold
     /// mutes the mic (remembering the pre-hold state) and unhold restores it.
-    func performHoldAction(onHold: Bool) {
-        guard var info = live else { return }
+    func performHoldAction(uuid: UUID, onHold: Bool) -> Bool {
+        guard var info = live, info.uuid == uuid, ownsEngineCall(info) else { return false }
         if onHold {
-            guard !info.mutedForHold else { return }
+            guard !info.mutedForHold else { return true }
             let micEnabledNow: Bool = info.isGroup
                 ? (groupEngine?.micEnabled ?? true)
                 : (engine?.micEnabled ?? true)
@@ -365,10 +411,12 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
                 info.mutedForHold = true
             }
         } else if info.mutedForHold {
-            if info.isGroup { groupEngine?.toggleMic() } else { engine?.toggleMute() }
+            let muted = info.isGroup ? groupEngine?.micEnabled == false : engine?.micEnabled == false
+            if muted { if info.isGroup { groupEngine?.toggleMic() } else { engine?.toggleMute() } }
             info.mutedForHold = false
         }
         live = info
+        return true
     }
 
     func providerDidReset() {
@@ -403,33 +451,29 @@ private final class PulseCallKitProviderDelegate: NSObject, CXProviderDelegate {
     func provider(_ provider: CXProvider, perform action: CXAnswerCallAction) {
         let uuid = action.callUUID
         Task { @MainActor in
-            coordinator?.performAnswerAction(uuid: uuid)
+            if coordinator?.performAnswerAction(uuid: uuid) == true { action.fulfill() } else { action.fail() }
         }
-        action.fulfill()
     }
 
     func provider(_ provider: CXProvider, perform action: CXEndCallAction) {
         let uuid = action.callUUID
         Task { @MainActor in
-            coordinator?.performEndAction(uuid: uuid)
+            if coordinator?.performEndAction(uuid: uuid) == true { action.fulfill() } else { action.fail() }
         }
-        action.fulfill()
     }
 
     func provider(_ provider: CXProvider, perform action: CXSetMutedCallAction) {
-        let muted = action.isMuted
+        let muted = action.isMuted, uuid = action.callUUID
         Task { @MainActor in
-            coordinator?.performMuteAction(muted: muted)
+            if coordinator?.performMuteAction(uuid: uuid, muted: muted) == true { action.fulfill() } else { action.fail() }
         }
-        action.fulfill()
     }
 
     func provider(_ provider: CXProvider, perform action: CXSetHeldCallAction) {
-        let onHold = action.isOnHold
+        let onHold = action.isOnHold, uuid = action.callUUID
         Task { @MainActor in
-            coordinator?.performHoldAction(onHold: onHold)
+            if coordinator?.performHoldAction(uuid: uuid, onHold: onHold) == true { action.fulfill() } else { action.fail() }
         }
-        action.fulfill()
     }
 
     func provider(_ provider: CXProvider, didActivate audioSession: AVAudioSession) {
