@@ -661,6 +661,8 @@ data class AttachmentDraftEntity(
 
 @Dao
 interface AttachmentDraftDao {
+    @Query("DELETE FROM attachment_draft WHERE conversationId = :room")
+    suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT fileKey FROM attachment_draft UNION SELECT uploadKey AS fileKey FROM outbox WHERE uploadKey IS NOT NULL UNION SELECT fileKey FROM attachment_consumption WHERE outcome = 'queued'")
     suspend fun references(): List<String>
     @Query("SELECT * FROM attachment_draft WHERE conversationId = :conversationId")
@@ -710,6 +712,8 @@ data class RecordingJournalEntity(
 
 @Dao
 interface AttachmentConsumptionDao {
+    @Query("DELETE FROM attachment_consumption WHERE conversationId = :room")
+    suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT fileKey FROM attachment_consumption")
     suspend fun references(): List<String>
     @Insert(onConflict = OnConflictStrategy.REPLACE)

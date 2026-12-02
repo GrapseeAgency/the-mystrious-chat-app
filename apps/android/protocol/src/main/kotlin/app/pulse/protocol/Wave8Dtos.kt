@@ -293,3 +293,16 @@ data class AnuxeveDmDeletion(val viewerId:String,val conversationId:String,val s
         return this
     }
 }
+
+
+@Serializable
+data class AnuxeveDmReceiptPage(val viewerId:String,val receipts:List<AnuxeveDmDeletion>,val nextCursor:String?=null){
+    fun confirmed(owner:String,after:String):AnuxeveDmReceiptPage{
+        require(viewerId==owner&&receipts.size<=100)
+        val ids=receipts.map{it.conversationId}
+        require(ids==ids.distinct().sorted()&&ids.all{it>after&&it.matches(Regex("[A-Za-z0-9_-]{1,128}"))})
+        require(nextCursor==null||(ids.size==100&&nextCursor==ids.last()))
+        receipts.forEach{require(it.confirmed(owner,it.conversationId).state=="deleted")}
+        return this
+    }
+}

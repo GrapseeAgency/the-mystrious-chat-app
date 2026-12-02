@@ -585,9 +585,10 @@ class PulseRepositoryImpl constructor(
             // poller storm. The existing syncFrom window re-checks edits AND
             // tombstones across the whole cached range (not just new rows).
             launch {
-                kotlinx.coroutines.delay(60_000)
+                var deletionCursor=""
                 var cursor = 0
                 while (viewerId == userId && attachmentSession == savedEpoch) {
+                    deletionCursor=reconcileDmReceiptPage(userId,savedEpoch,deletionCursor)
                     // Section-5 "Old Android expiry loss": rooms still holding a
                     // malformed-deadline row are visited FIRST so the next
                     // authoritative fetch rebuilds the poisoned value instead
@@ -2015,6 +2016,7 @@ class PulseRepositoryImpl constructor(
         send: suspend () -> PulseResult<app.pulse.protocol.MessageSendEnvelopeDto>,
     ): Result<SendReceipt> {
         val deliveryEpoch = attachmentSession
+        if(dmRetired(temp.conversationId))return Result.failure(IllegalStateException("Conversation retired"))
         val immediate = try {
             outboxRetryJournal.restore(temp.authorId)
             dispatchGate.tryImmediate(
@@ -2778,6 +2780,8 @@ class PulseRepositoryImpl constructor(
     catch (error: Exception) { Result.failure(error) }
 
     private suspend fun persistDraftWithMirror(key: String, text: String) = database.withTransaction {
+        val (retiredRoom,_)=app.pulse.domain.model.composerDraftScope(key)
+        if(dmRetired(retiredRoom))throw kotlinx.coroutines.CancellationException("Conversation retired")
         val before = draftDao.get(key)?.text ?: ""
         draftDao.upsert(DraftEntity(key,text,java.time.OffsetDateTime.now().toString()))
         // Same transaction as save / queue+clear: late checkpoint files cannot
@@ -6385,12 +6389,31 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Link not confirmed"))
         }
     }
+    private suspend fun reconcileDmReceiptPage(owner:String,epoch:String,after:String):String {
+        requireConversationOwner(owner,epoch)
+        return when(val page=api.anuxeveDmReceipts(owner,after)){
+            is PulseResult.Success->{
+                requireConversationOwner(owner,epoch)
+                try{
+                    for(receipt in page.value.receipts){
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        requireConversationOwner(owner,epoch)
+                        retireDm(receipt,owner,epoch)
+                    }
+                    page.value.nextCursor.orEmpty()
+                }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+                catch(error:Exception){Log.w(TAG,"Retirement receipt reconciliation deferred",error);after}
+            }
+            is PulseResult.Failure->after
+        }
+    }
     private fun retiredDmKey(room:String)="anuxeve-retired-dm:v1|"+room
     private suspend fun dmRetired(room:String)=wave7Dao.get(retiredDmKey(room))!=null
     private suspend fun retireDm(receipt:app.pulse.protocol.AnuxeveDmDeletion,owner:String,epoch:String){
         requireConversationOwner(owner,epoch)
         require(receipt.state=="deleted"&&receipt.viewerId==owner)
         val room=receipt.conversationId
+        if(dmRetired(room))return
         conversationSnapshots.invalidate(room)
         inboxRefreshVersion.incrementAndGet()
         messageCacheMutex.withLock{
@@ -6399,6 +6422,8 @@ class PulseRepositoryImpl constructor(
                 wave7Dao.upsert(app.pulse.data.local.Wave7CacheEntity(retiredDmKey(room),requireNotNull(receipt.deletedAt),System.currentTimeMillis()))
                 // Remove cached rows and pending sends from the retired room.
                 savedDao.deleteForRetiredDm(room)
+                database.attachmentDraftDao().deleteForRetiredDm(room)
+                attachmentConsumptionDao.deleteForRetiredDm(room)
                 outboxDao.deleteForRetiredDm(room)
                 messageDao.deleteForRetiredDm(room)
                 topicDao.deleteByConversation(room)

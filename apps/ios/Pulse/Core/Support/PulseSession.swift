@@ -266,6 +266,7 @@ public final class PulseSession: ObservableObject {
     let retiredDmEvents = PassthroughSubject<String,Never>()
     func acceptDmRetirement(_ receipt:AnuxeveDmDeletion,epoch:UUID)throws{
         guard generation==epoch,viewer?.id==receipt.viewerId,receipt.state=="deleted",let store else{throw CancellationError()}
+        if try store.isDmRetired(receipt.conversationId){return}
         try store.retireDm(receipt)
         outbox?.reloadPending()
         realtimeRefreshTick += 1
@@ -457,10 +458,19 @@ public final class PulseSession: ObservableObject {
         })
         savedSyncTimer?.cancel()
         savedSyncTimer = Task { [weak self] in
+            var deletionCursor=""
             while !Task.isCancelled {
                 guard let self, self.generation == epoch else { return }
                 self.requestSavedSync()
                 self.requestComposerSync()
+                if self.ready && self.isForeground{
+                    do{
+                        if let page=try await self.api.anuxeveDmReceipts(after:deletionCursor),!Task.isCancelled,self.generation==epoch{
+                            for receipt in page.receipts{try self.acceptDmRetirement(receipt,epoch:epoch)}
+                            deletionCursor=page.nextCursor ?? ""
+                        }
+                    }catch{/* Retain the cursor and retry without treating network errors as deletion. */}
+                }
                 do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
             }
         }

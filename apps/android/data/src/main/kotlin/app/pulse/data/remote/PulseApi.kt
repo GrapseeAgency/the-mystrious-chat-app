@@ -1622,6 +1622,10 @@ class PulseApi(
             }
         }
 
+    suspend fun anuxeveDmReceipts(owner:String,after:String):PulseResult<app.pulse.protocol.AnuxeveDmReceiptPage> =
+        get("/api/anuxeve/dm-deletion/receipts?after="+anuxeveQuery(after)){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmReceiptPage.serializer(),it).confirmed(owner,after)
+        }
     private fun dmDeletionPath(room:String)="/api/anuxeve/dm-deletion/"+anuxeveQuery(room)
     suspend fun anuxeveDmDeletion(owner:String,room:String):PulseResult<app.pulse.protocol.AnuxeveDmDeletion> =
         get(dmDeletionPath(room)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmDeletion.serializer(),it).confirmed(owner,room)}

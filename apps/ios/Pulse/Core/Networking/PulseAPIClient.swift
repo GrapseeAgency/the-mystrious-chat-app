@@ -990,6 +990,13 @@ public struct PulseAPIClient: Sendable {
         return result
     }
 
+    public func anuxeveDmReceipts(after:String) async throws -> AnuxeveDmReceiptPage? {
+        do{
+            let page:AnuxeveDmReceiptPage=try await get("/api/anuxeve/dm-deletion/receipts?after=\(q(after))")
+            guard page.confirmed(owner:userId,after:after) else{throw Failure(kind:.validation,message:"Retirement page not confirmed.")}
+            return page
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
     public func anuxeveDmDeletion(room:String) async throws -> AnuxeveDmDeletion? {
         do{
             let result:AnuxeveDmDeletion=try await get("/api/anuxeve/dm-deletion/\(q(room))")
@@ -3428,5 +3435,17 @@ public struct AnuxeveDmDeletion:Decodable,Sendable,Equatable{
         guard viewerId==owner,conversationId==room else{return false}
         if state=="active"{return updatedAt != nil && (metadataRev ?? -1)>=0 && eligible != nil}
         return state=="deleted" && deletedAt?.isEmpty==false
+    }
+}
+
+
+public struct AnuxeveDmReceiptPage:Decodable,Sendable{
+    let viewerId:String,receipts:[AnuxeveDmDeletion],nextCursor:String?
+    func confirmed(owner:String,after:String)->Bool{
+        let ids=receipts.map(\.conversationId)
+        return viewerId==owner && ids.count<=100 && ids==Array(Set(ids)).sorted() &&
+            ids.allSatisfy{$0>after && $0.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil} &&
+            (nextCursor==nil || (ids.count==100 && nextCursor==ids.last)) &&
+            receipts.allSatisfy{$0.confirmed(owner:owner,room:$0.conversationId) && $0.state=="deleted"}
     }
 }
