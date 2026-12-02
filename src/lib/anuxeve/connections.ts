@@ -1,6 +1,5 @@
 import { db } from '@/lib/db'
-import { protectedCredentialTable } from './auth-guard'
-import { validTreeStyle } from './auth-crypto'
+import { effectiveTree } from './profile-world-data'
 import { Prisma } from '../../../prisma/generated-client'
 import { requireActionOwner } from '@/lib/wallet-authorization'
 import { canonicalPair, ConnectionConflict, type ConnectionAction, type ConnectionRow, transitionConnection, viewConnection, growthStage } from './connection-state'
@@ -95,12 +94,7 @@ export async function livingTree(actor: string) {
     ])
     const flowerCount = Number(stories[0]?.n ?? 0)
     const friendCount = Number(friends[0]?.n ?? 0)
-    // Only the owner can fetch this aggregate. Select the style alone, not
-    // private credential data. Old social-only preview databases use oak.
-    const chosen = await protectedCredentialTable(tx)
-      ? (await tx.$queryRaw<Array<{treeStyle:string}>>`SELECT treeStyle FROM AnuxeveCredential WHERE userId=${actor}`)[0]?.treeStyle
-      : undefined
-    const treeStyle = validTreeStyle(chosen) ? chosen : 'oak'
+    const treeStyle = await effectiveTree(tx,actor)
     return socialJson({ownerId:actor,treeStyle,stage:growthStage(messages,flowerCount,friendCount),
       blossoms:Math.min(8,flowerCount),birds:Math.min(6,friendCount),friends:friendCount,
       stories:flowerCount,recentMessages:messages})
