@@ -132,6 +132,9 @@ struct RoomInfoSheet: View {
 
     private func content(_ detail: WireConversationSummary) -> some View {
         List {
+            if partner.id != viewerId && detail.isSelf != true {
+                AnuxeveDmDeletionSection(session:session,room:conversation.id)
+            }
             Section {
                 HStack(spacing: 12) {
                     RowAvatar(
@@ -350,5 +353,63 @@ struct RoomInfoSheet: View {
             try acceptDetail(fresh)
             session.toasts.show(fresh.screenPrivacy == true ? "Screen security on" : "Screen security off")
         })
+    }
+}
+
+
+@MainActor
+private struct AnuxeveDmDeletionSection:View{
+    @ObservedObject var session:PulseSession
+    let room:String
+    @State private var receipt:AnuxeveDmDeletion?
+    @State private var armed:AnuxeveDmDeletion?
+    @State private var intent:AnuxeveDmDeletion?
+    @State private var error:String?
+    @State private var retry=0
+    var body:some View{
+        if let current=receipt,current.state=="active"{
+            Section("Delete chat for both"){
+                Text("Permanently removes the server chat history for both participants. Exported copies and already-delivered notifications cannot be recalled.").font(.caption).foregroundStyle(.secondary)
+                if current.eligible != true{Text(current.reason ?? "Deletion unavailable").font(.caption)}
+                else if armed==nil{Button("Review deletion",role:.destructive){armed=current}}
+                else{
+                    Text("This cannot be undone.").foregroundStyle(.red)
+                    Button("Cancel"){armed=nil}.disabled(intent != nil)
+                    Button(intent==nil ? "Delete for both":"Deleting…",role:.destructive){intent=armed}.disabled(intent != nil)
+                }
+                if let error{Text(error).font(.caption).foregroundStyle(.red)}
+            }
+        }else if let error{
+            Section{Text(error).font(.caption);Button("Retry"){retry+=1}}
+        }
+        // A stable invisible host maintains the status task even before the first response.
+        Color.clear.frame(height:0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+            .task(id:"\(session.sessionGeneration):\(room):\(retry):\(intent != nil)"){
+                guard intent==nil else{return}
+                let epoch=session.sessionGeneration,api=session.api
+                while !Task.isCancelled && session.sessionGeneration==epoch{
+                    do{
+                        let next=try await api.anuxeveDmDeletion(room:room)
+                        guard owns(epoch,api) else{return}
+                        if let next,next.state=="deleted"{try session.acceptDmRetirement(next,epoch:epoch);return}
+                        receipt=next
+                        if armed?.updatedAt != next?.updatedAt || armed?.metadataRev != next?.metadataRev || next?.eligible != true{armed=nil}
+                    }catch{guard owns(epoch,api) else{return};receipt=nil;armed=nil;self.error="Deletion status unavailable."}
+                    do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+                }
+            }
+            .task(id:intent){
+                guard let snapshot=intent else{return}
+                let epoch=session.sessionGeneration,api=session.api
+                defer{if owns(epoch,api){intent=nil;armed=nil}}
+                do{
+                    let result=try await api.anuxeveDeleteDm(snapshot)
+                    guard owns(epoch,api) else{return}
+                    try session.acceptDmRetirement(result,epoch:epoch)
+                }catch{if owns(epoch,api){self.error="Deletion not confirmed. Refresh before trying again."}}
+            }
+    }
+    private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
+        !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
     }
 }

@@ -263,6 +263,25 @@ public final class PulseSession: ObservableObject {
 
     /// Outbox deliver/drop events (queued-bubble swap in the open room).
     public let outboxEvents = PassthroughSubject<PulseOutboxEvent, Never>()
+    let retiredDmEvents = PassthroughSubject<String,Never>()
+    func acceptDmRetirement(_ receipt:AnuxeveDmDeletion,epoch:UUID)throws{
+        guard generation==epoch,viewer?.id==receipt.viewerId,receipt.state=="deleted",let store else{throw CancellationError()}
+        try store.retireDm(receipt)
+        outbox?.reloadPending()
+        realtimeRefreshTick += 1
+        noteInboxChanged()
+        requestSavedSync()
+        retiredDmEvents.send(receipt.conversationId)
+    }
+    func reconcileDmRetirement(_ room:String) async{
+        guard ready,let owner=viewer?.id else{return}
+        let epoch=generation,client=api
+        do{
+            guard let receipt=try await client.anuxeveDmDeletion(room:room),receipt.state=="deleted",
+                  !Task.isCancelled,generation==epoch,viewer?.id==owner else{return}
+            try acceptDmRetirement(receipt,epoch:epoch)
+        }catch{/* network failure is not proof */}
+    }
 
     @Published public private(set) var ready = false {
         didSet {
@@ -2175,7 +2194,8 @@ public final class PulseSession: ObservableObject {
         case .savedChanged(let owner, let messageId):
             guard owner == viewer?.id else { return }
             requestSavedSync(ids: [messageId])
-        case .conversationUpdated:
+        case .conversationUpdated(let room,let raw):
+            if raw["removed"] as? Bool == true{Task{[weak self] in await self?.reconcileDmRetirement(room)}}
             realtimeRefreshTick += 1
             noteInboxChanged()
         case .callSignal(let event, let raw):

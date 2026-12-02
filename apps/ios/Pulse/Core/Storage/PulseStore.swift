@@ -594,11 +594,29 @@ public final class PulseStore: Sendable {
         }
     }
 
+    static func retiredDmKey(_ room:String)->String{"anuxeve-retired-dm:v1|"+room}
+    private static func dmRetired(_ db:Database,_ room:String)throws->Bool{
+        try String.fetchOne(db,sql:"SELECT json FROM wave7Cache WHERE key=?",arguments:[retiredDmKey(room)]) != nil
+    }
+    func isDmRetired(_ room:String)throws->Bool{try dbQueue.read{try Self.dmRetired($0,room)}}
+    func retireDm(_ receipt:AnuxeveDmDeletion)throws{
+        guard receipt.state=="deleted",composerOwner==nil || composerOwner==receipt.viewerId,let at=receipt.deletedAt else{throw CocoaError(.coderInvalidValue)}
+        let room=receipt.conversationId
+        try dbQueue.write{db in
+            try db.execute(sql:"INSERT OR REPLACE INTO wave7Cache(key,json,updatedAt) VALUES(?,?,?)",
+                arguments:[Self.retiredDmKey(room),at,Int64(Date().timeIntervalSince1970*1000)])
+            for table in ["savedMessages","outbox","message","topics","draft","stagedAttachment","attachmentReceipt"]{
+                try db.execute(sql:"DELETE FROM "+table+" WHERE conversationId=?",arguments:[room])
+            }
+            try db.execute(sql:"DELETE FROM conversation WHERE id=?",arguments:[room])
+        }
+    }
     // conversation cache
     public func upsert(conversations: [PulseConversation], replacingSnapshot: Bool = false) throws {
         try dbQueue.write { db in
             if replacingSnapshot { try db.execute(sql: "DELETE FROM conversation") }
             for c in conversations {
+                if try Self.dmRetired(db,c.id){continue}
                 try db.execute(
                     sql: """
                     INSERT INTO conversation (id, kind, title, lastMessagePreview, lastActivityAt,
@@ -651,6 +669,7 @@ public final class PulseStore: Sendable {
         try dbQueue.write { db in
             var committed: [WireChatMessage] = [], accepted: [String] = []
             for message in messages {
+                if try Self.dmRetired(db,message.conversationId){continue}
                 if messageSnapshotVersions.accepts(message.id, request: snapshotRequest) {
                     committed.append(try Self.writeMessage(message, db: db))
                     accepted.append(message.id)
@@ -759,6 +778,7 @@ public final class PulseStore: Sendable {
     /// Shared by the bulk cache upsert and the saved-library sync.
     @discardableResult
     private static func writeMessage(_ incoming: WireChatMessage, db: Database) throws -> WireChatMessage {
+        guard try !Self.dmRetired(db,incoming.conversationId) else{throw CocoaError(.userCancelled)}
         let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [incoming.id])
         let current = row.flatMap { Self.messageRow(from: $0) }
         var m = PulseMessageMerge.merge(current, incoming: incoming)
@@ -1821,6 +1841,8 @@ public final class PulseStore: Sendable {
     }
 
     private func writeDraftSnapshot(_ db: Database, room: String, text: String) throws {
+        let scope=try PulseThreadDraft.scope(room)
+        guard try !Self.dmRetired(db,scope.room) else{throw CocoaError(.userCancelled)}
         try acknowledgeDraftCheckpoint(db, scope: room)
         if let owner = composerOwner {
             let scope = try PulseThreadDraft.scope(room)

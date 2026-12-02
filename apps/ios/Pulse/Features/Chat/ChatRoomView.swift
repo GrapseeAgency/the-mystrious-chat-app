@@ -965,7 +965,9 @@ private struct RoomContent: View {
         }
         // R2-D ITEM 1 - the DM info sheet (groups keep GroupInfoView below;
         // the onDetailUpdated handoff matches that sheet's veil plumbing).
-        .sheet(isPresented: $dmInfoOpen) {
+        .sheet(isPresented: $dmInfoOpen,onDismiss:{
+            if departureEpoch==session.sessionGeneration{onLeft()}
+        }) {
             if let partner = dmPartner {
                 RoomInfoSheet(
                     conversation: conversation,
@@ -994,6 +996,19 @@ private struct RoomContent: View {
 
     private var chatBodyStyled2: some View {
         chatBodyStyled1
+        .onReceive(session.retiredDmEvents){room in
+            guard room==conversation.id,departureEpoch==nil else{return}
+            departureEpoch=session.sessionGeneration
+            viewModel.updateReadViewport(visibleIDs:[],tailVisible:false)
+            if dmInfoOpen{dmInfoOpen=false}else{onLeft()}
+        }
+        .task(id:session.sessionGeneration){
+            guard !conversation.isGroup,conversation.isSelf != true else{return}
+            while !Task.isCancelled{
+                await session.reconcileDmRetirement(conversation.id)
+                do{try await Task.sleep(nanoseconds:20_000_000_000)}catch{return}
+            }
+        }
         .task {
             // R1-W2B F-MS-29 - the quick-phrase rail seeds on room open.
             viewModel.loadQuickPhrases(session: session)

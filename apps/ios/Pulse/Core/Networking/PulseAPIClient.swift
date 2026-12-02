@@ -990,6 +990,21 @@ public struct PulseAPIClient: Sendable {
         return result
     }
 
+    public func anuxeveDmDeletion(room:String) async throws -> AnuxeveDmDeletion? {
+        do{
+            let result:AnuxeveDmDeletion=try await get("/api/anuxeve/dm-deletion/\(q(room))")
+            guard result.confirmed(owner:userId,room:room) else{throw Failure(kind:.validation,message:"Deletion status not confirmed.")}
+            return result
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
+    public func anuxeveDeleteDm(_ snapshot:AnuxeveDmDeletion) async throws -> AnuxeveDmDeletion{
+        guard snapshot.confirmed(owner:userId,room:snapshot.conversationId),snapshot.state=="active",snapshot.eligible==true,
+              let at=snapshot.updatedAt,let revision=snapshot.metadataRev else{throw Failure(kind:.validation,message:"Refresh deletion status.")}
+        let data=try await postRaw("/api/anuxeve/dm-deletion/\(q(snapshot.conversationId))",body:["confirm":"delete-for-both","updatedAt":at,"metadataRev":revision])
+        let result=try decoder.decode(AnuxeveDmDeletion.self,from:data)
+        guard result.confirmed(owner:userId,room:snapshot.conversationId),result.state=="deleted" else{throw Failure(kind:.validation,message:"Deletion not confirmed.")}
+        return result
+    }
     public func anuxeveExpression(subject:String) async throws -> AnuxeveExpressionReceipt? {
         do {
             let r:AnuxeveExpressionReceipt=try await get("/api/anuxeve/profile-style/\(q(subject))?ownerId=\(q(userId))")
@@ -3402,5 +3417,16 @@ public struct AnuxeveExpressionReceipt:Decodable,Sendable{
     let viewerId:String,subjectId:String,style:AnuxeveProfileExpression,bio:String
     func confirmed(viewer:String,subject:String)->Bool{
         viewerId==viewer && subjectId==subject && style.valid && (viewer==subject || style.visibility=="connections")
+    }
+}
+
+
+public struct AnuxeveDmDeletion:Decodable,Sendable,Equatable{
+    let viewerId:String,conversationId:String,state:String
+    let updatedAt:String?,metadataRev:Int?,eligible:Bool?,reason:String?,deletedAt:String?
+    func confirmed(owner:String,room:String)->Bool{
+        guard viewerId==owner,conversationId==room else{return false}
+        if state=="active"{return updatedAt != nil && (metadataRev ?? -1)>=0 && eligible != nil}
+        return state=="deleted" && deletedAt?.isEmpty==false
     }
 }
