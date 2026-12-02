@@ -196,7 +196,7 @@ async function fixture(run) {
       suggestUsername: async () => 'suggestion', generateSessionToken, hashSessionToken,
       NextResponse: Response, USER_NAME_MAX: 40,
     }, 'GET')
-    const loginRoute = await load('src/app/api/users/login/route.ts', {
+    const loginRoute = await load('src/app/api/users/login/route.ts', { protectedAccount: await load('src/lib/anuxeve/auth-guard.ts', { db }, 'protectedAccount'),
       db, mapUser, safeJson: r => r.json(), strField: v => typeof v === 'string' ? v.trim() : '',
       generateSessionToken, hashSessionToken, pushLegacyTokenHash, NextResponse: Response,
     }, 'POST')

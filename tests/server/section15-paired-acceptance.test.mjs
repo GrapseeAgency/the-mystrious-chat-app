@@ -133,7 +133,7 @@ async function fixture(run) {
       }, method)
     }
 
-    const loginRoute = await load('src/app/api/users/login/route.ts', {
+    const loginRoute = await load('src/app/api/users/login/route.ts', { protectedAccount: await load('src/lib/anuxeve/auth-guard.ts', { db }, 'protectedAccount'),
       db, mapUser: u => ({ id: u.id, name: u.name }), safeJson: r => r.json(),
       strField: v => typeof v === 'string' ? v.trim() : '',
       generateSessionToken, hashSessionToken, pushLegacyTokenHash, NextResponse: Response,
