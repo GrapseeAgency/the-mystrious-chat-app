@@ -1001,6 +1001,8 @@ interface PulseRepository {
     suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion> = Result.failure(UnsupportedOperationException("Bilateral deletion unavailable"))
     suspend fun anuxeveGlobalPage(before:String):Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
     suspend fun anuxeveGlobalAction(action:app.pulse.protocol.AnuxeveGlobalAction):Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
+    suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
+    suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings):Result<app.pulse.protocol.AnuxeveWorldReceipt> = Result.failure(UnsupportedOperationException("Profile world unavailable"))
     suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?> = Result.success(null)
     suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?> = Result.success(null)
     suspend fun anuxeveExpressionSave(style:app.pulse.protocol.AnuxeveProfileExpression):Result<app.pulse.protocol.AnuxeveExpressionReceipt> = Result.failure(UnsupportedOperationException("Profile expression unavailable"))

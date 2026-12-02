@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import PhotosUI
+import AVFoundation
 
 /// Profile - PULSE EMBER (EMB-I) mirror of the reference profile screen:
 /// the sunset ground with glass chrome, a centered 96pt avatar with the
@@ -71,7 +72,10 @@ struct ProfileView: View {
                         identityBlock
                         statusBioBlock
                         statsRow
-                        if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)}
+                        if let owner=session.viewer?.id{
+                            AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)
+                            AnuxeveWorldPanel(session:session,subject:owner).id(session.sessionGeneration)
+                        }
                         if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner).id(session.sessionGeneration)}
                         AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
                         actionCapsules
@@ -1429,4 +1433,108 @@ struct AnuxeveMembershipPanel:View{
  private func status(_ title:String,_ active:Bool)->some View{
   HStack{Text(title);Spacer();Text(active ? "Confirmed":"Not verified").foregroundStyle(.secondary)}.font(.caption)
  }
+}
+
+
+private enum AnuxeveAmbient{
+ nonisolated static func wav(_ track:String)->Data{
+  let notes:[Double]=track=="dawn" ? [130.8128,164.8138,195.9977,261.6256] : track=="tide" ? [110,146.8324,164.8138,220] : [146.8324,185,220,293.6648]
+  let rate=24000,count=rate*15
+  var bytes=Data()
+  func ascii(_ s:String){bytes.append(contentsOf:s.utf8)}
+  func u16(_ value:UInt16){var v=value.littleEndian;withUnsafeBytes(of:&v){bytes.append(contentsOf:$0)}}
+  func u32(_ value:UInt32){var v=value.littleEndian;withUnsafeBytes(of:&v){bytes.append(contentsOf:$0)}}
+  ascii("RIFF");u32(UInt32(36+count*2));ascii("WAVEfmt ");u32(16);u16(1);u16(1);u32(UInt32(rate));u32(UInt32(rate*2));u16(2);u16(16);ascii("data");u32(UInt32(count*2))
+  for i in 0..<count{
+   let t=Double(i)/Double(rate),envelope=min(1,t/1.2)*min(1,(15-t)/1.8)
+   var signal=0.0
+   for (n,f) in notes.enumerated(){
+    signal+=sin(2*Double.pi*f*t+0.16*sin(2*Double.pi*(0.12+Double(n)*0.04)*t))*(0.65+0.35*sin(2*Double.pi*(0.10+Double(n)*0.035)*t+Double(n)))
+   }
+   let value=Int16(clamping:Int((signal/Double(notes.count)*envelope*32767*0.22).rounded()))
+   u16(UInt16(bitPattern:value))
+  }
+  return bytes
+ }
+}
+@MainActor
+struct AnuxeveWorldPanel:View{
+ @ObservedObject var session:PulseSession
+ let subject:String
+ @Environment(\.scenePhase) private var scenePhase
+ @State private var receipt:AnuxeveWorldReceipt?
+ @State private var draft:AnuxeveWorldSettings?
+ @State private var intent:AnuxeveWorldSettings?
+ @State private var playing:String?
+ @State private var player:AVAudioPlayer?
+ @State private var error:String?
+ @State private var retry=0
+ private var own:Bool{session.viewer?.id==subject}
+ var body:some View{
+  VStack(alignment:.leading,spacing:10){
+   if let r=receipt{
+    Text("Profile music").font(.headline)
+    if r.music != "none"{
+     HStack{Text(r.music.capitalized+" · 15 sec");Spacer();Button(playing==r.music ? "Stop":"Play"){playing=playing==r.music ? nil:r.music}.buttonStyle(.bordered)}
+     if playing != nil{ProgressView()}
+    }else{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
+    if let settings=r.settings,own{
+     Button(draft==nil ? "Customize music and tree":"Cancel"){draft=draft==nil ? settings:nil;error=nil}.disabled(intent != nil)
+     if let d=draft{
+      Picker("Original ambient track",selection:Binding(get:{d.music},set:{var next=d;next.music=$0;draft=next})){
+       ForEach(["none","dawn","tide","starlight"],id:\.self){Text($0.capitalized).tag($0)}
+      }
+      Picker("Music visibility",selection:Binding(get:{d.musicVisibility},set:{var next=d;next.musicVisibility=$0;draft=next})){
+       ForEach(["private","connections"],id:\.self){Text($0.capitalized).tag($0)}
+      }
+      if settings.canCustomizeTree{
+       Picker("Living tree",selection:Binding(get:{d.treeOverride ?? "signup"},set:{var next=d;next.treeOverride=$0=="signup" ? nil:$0;draft=next})){
+        ForEach(["signup","oak","willow","pine"],id:\.self){Text($0.capitalized).tag($0)}
+       }
+      }else{Text("Signup tree: "+settings.signupTree.capitalized+". Changing it requires Pro, Elite or Legacy.").font(.caption)}
+      Button(intent==nil ? "Save profile world":"Saving…"){playing=nil;intent=d}.buttonStyle(.borderedProminent)
+     }
+    }
+   }else if own,let error{Button("Profile world unavailable · Retry"){retry+=1};Text(error).font(.caption)}
+   if receipt != nil,let error{Text(error).font(.caption).foregroundStyle(.red)}
+  }.disabled(intent != nil)
+  .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil)"){
+   guard intent==nil else{return}
+   let epoch=session.sessionGeneration,api=session.api
+   while !Task.isCancelled && session.sessionGeneration==epoch{
+    do{
+     let r=try await api.anuxeveWorld(subject:subject)
+     guard owns(epoch,api) else{return}
+     receipt=r
+     if r?.music != playing{playing=nil}
+    }catch{guard owns(epoch,api) else{return};receipt=nil;playing=nil;self.error="Profile world unavailable."}
+    do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+   }
+  }
+  .task(id:intent){
+   guard let d=intent else{return}
+   let epoch=session.sessionGeneration,api=session.api
+   defer{if owns(epoch,api){intent=nil}}
+   error=nil
+   do{let r=try await api.anuxeveWorldSave(d);guard owns(epoch,api) else{return};receipt=r;draft=nil}
+   catch{if owns(epoch,api){self.error="Settings not confirmed. Cancel and refresh before retrying."}}
+  }
+  .task(id:playing){
+   guard let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
+   let epoch=session.sessionGeneration,api=session.api
+   do{
+    let data=await Task.detached(priority:.userInitiated){AnuxeveAmbient.wav(selected)}.value
+    guard owns(epoch,api),playing==selected,scenePhase == .active else{return}
+    let audio=try AVAudioPlayer(data:data)
+    audio.volume=0.7
+    guard audio.play() else{throw CocoaError(.fileReadUnknown)}
+    player=audio
+    do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{audio.stop();return}
+    audio.stop();if playing==selected{playing=nil;player=nil}
+   }catch{if owns(epoch,api){playing=nil;self.error="Could not play the preview."}}
+  }
+  .onChange(of:scenePhase){_,phase in if phase != .active{playing=nil;player?.stop();player=nil}}
+  .onDisappear{playing=nil;player?.stop();player=nil}
+ }
+ private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{!Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId}
 }

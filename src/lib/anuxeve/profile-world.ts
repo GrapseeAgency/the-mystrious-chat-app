@@ -38,8 +38,8 @@ export async function saveWorld(req:Request,subject:string){
  if(viewer!==subject)return socialJson({error:'Only the owner can edit this profile.'},403)
  const body=await safeJson(req)
  const music=body.music,visibility=body.musicVisibility,tree=body.treeOverride,rev=body.revision
- if((tree!==null&&!validTreeStyle(tree))||!['none','dawn','tide','starlight'].includes(String(music))||
- !['private','connections'].includes(String(visibility))||typeof rev!=='number'||!Number.isSafeInteger(rev)||rev<0||rev>=Number.MAX_SAFE_INTEGER)return socialJson({error:'Invalid profile world options.'},400)
+ if((tree!==null&&!validTreeStyle(tree))||(typeof music!=='string'||!['none','dawn','tide','starlight'].includes(music))||
+ (typeof visibility!=='string'||!['private','connections'].includes(visibility))||typeof rev!=='number'||!Number.isSafeInteger(rev)||rev<0||rev>=Number.MAX_SAFE_INTEGER)return socialJson({error:'Invalid profile world options.'},400)
  return db.$transaction(async tx=>{
   const old=await readWorld(tx,viewer),canCustomizeTree=await treeEntitlement(tx,viewer)
   if(old.revision!==rev)return socialJson({error:'Profile world changed. Refresh and retry.'},409)

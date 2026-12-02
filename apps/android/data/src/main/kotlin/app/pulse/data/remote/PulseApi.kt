@@ -1639,6 +1639,15 @@ class PulseApi(
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalReceipt.serializer(),it).confirmed(owner,action)}
+    suspend fun anuxeveWorld(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
+        get("/api/anuxeve/profile-world/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,subject)}
+    suspend fun anuxeveWorldSave(owner:String,settings:app.pulse.protocol.AnuxeveWorldSettings):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
+        post("/api/anuxeve/profile-world/"+anuxeveQuery(owner),buildJsonObject{
+            put("treeOverride",settings.treeOverride?.let{ kotlinx.serialization.json.JsonPrimitive(it) }?:kotlinx.serialization.json.JsonNull)
+            put("music",settings.music);put("musicVisibility",settings.musicVisibility);put("revision",settings.revision)
+        }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,owner).also{r->
+            val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride)
+        }}
     suspend fun anuxeveMembership(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveMembership> =
         get("/api/anuxeve/membership/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveMembership.serializer(),it).confirmed(owner,subject)}
     private fun expressionPath(owner:String,subject:String)="/api/anuxeve/profile-style/"+anuxeveQuery(subject)+"?ownerId="+anuxeveQuery(owner)

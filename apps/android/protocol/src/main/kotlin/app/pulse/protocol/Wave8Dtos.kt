@@ -357,3 +357,17 @@ data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val
   return this
  }
 }
+
+
+@Serializable
+data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,val musicVisibility:String,val revision:Long,val canCustomizeTree:Boolean,val signupTree:String){
+ fun valid()=(treeOverride==null||treeOverride in setOf("oak","willow","pine"))&&signupTree in setOf("oak","willow","pine")&&music in setOf("none","dawn","tide","starlight")&&musicVisibility in setOf("private","connections")&&revision>=0
+}
+@Serializable
+data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null){
+ fun confirmed(viewer:String,subject:String):AnuxeveWorldReceipt{
+  require(viewerId==viewer&&subjectId==subject&&music in setOf("none","dawn","tide","starlight"))
+  require(if(viewer==subject)settings?.valid()==true&&settings.music==music else settings==null&&music!="none")
+  return this
+ }
+}

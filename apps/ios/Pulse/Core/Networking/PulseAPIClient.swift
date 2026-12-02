@@ -1028,6 +1028,20 @@ public struct PulseAPIClient: Sendable {
         guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
         return r
     }
+    public func anuxeveWorld(subject:String) async throws -> AnuxeveWorldReceipt? {
+        do{
+            let result:AnuxeveWorldReceipt=try await get("/api/anuxeve/profile-world/\(q(subject))")
+            guard result.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
+            return result
+        }catch let failure as Failure where failure.kind == .notFound{return nil}
+    }
+    public func anuxeveWorldSave(_ settings:AnuxeveWorldSettings) async throws -> AnuxeveWorldReceipt{
+        let tree:Any=settings.treeOverride.map{$0 as Any} ?? NSNull()
+        let data=try await postRaw("/api/anuxeve/profile-world/\(q(userId))",body:["treeOverride":tree,"music":settings.music,"musicVisibility":settings.musicVisibility,"revision":settings.revision])
+        let result=try decoder.decode(AnuxeveWorldReceipt.self,from:data)
+        guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
+        return result
+    }
     public func anuxeveMembership(subject:String) async throws -> AnuxeveMembership? {
         do{
             let value:AnuxeveMembership=try await get("/api/anuxeve/membership/\(q(subject))")
@@ -3525,5 +3539,23 @@ public struct AnuxeveGlobalReceipt:Decodable,Sendable{
    case "report":return reportedId==request.messageId
    default:return false
   }
+ }
+}
+
+
+public struct AnuxeveWorldSettings:Decodable,Sendable,Equatable{
+ var treeOverride:String?
+ var music:String,musicVisibility:String
+ let revision:Int,canCustomizeTree:Bool,signupTree:String
+ var valid:Bool{
+  (treeOverride==nil || ["oak","willow","pine"].contains(treeOverride!)) && ["oak","willow","pine"].contains(signupTree) &&
+  ["none","dawn","tide","starlight"].contains(music) && ["private","connections"].contains(musicVisibility) && revision>=0 && revision<Int.max
+ }
+}
+public struct AnuxeveWorldReceipt:Decodable,Sendable{
+ let viewerId:String,subjectId:String,music:String,settings:AnuxeveWorldSettings?
+ func confirmed(viewer:String,subject:String)->Bool{
+  viewerId==viewer && subjectId==subject && ["none","dawn","tide","starlight"].contains(music) &&
+  (viewer==subject ? settings?.valid==true && settings?.music==music : settings==nil && music != "none")
  }
 }
