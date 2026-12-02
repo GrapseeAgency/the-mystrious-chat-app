@@ -8,7 +8,7 @@
  import Constellation from './Constellation.svelte'
  import Expression from './Expression.svelte'
  import {api,requireOwner} from './api.js'
- let session=null,epoch=0,tab='home',error='',busy=false,reading=false
+ let session=null,epoch=0,tab='home',error='',busy=false,reading=false,loadSerial=0
  let profile=null,draft=null,rooms=[],connections=[],people=[],stories=[],room=null,messages=[],nextMessages=null
  let search='',scope='global',nextPeople=null,nextConnections=null
  let body='',effect='none',sendAttempt=null
@@ -18,45 +18,50 @@
  function current(e){return session&&epoch===e}
  async function call(path,options={}){const e=epoch,token=session?.token;if(!token)throw Error('Sign in.');const r=await api(path,{...options,token});if(!current(e)||session.token!==token)throw Error('Account changed.');return r}
  function owner(r,key){return requireOwner(r,session.user.id,key)}
- function reset(){epoch++;session=null;globalOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';sendAttempt=null;storyAttempt=null;security=null;armed=false}
+ function reset(){epoch++;loadSerial++;session=null;globalOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';sendAttempt=null;storyAttempt=null;security=null;armed=false}
  function signIn(r){reset();session=r;void load()}
  async function action(fn){if(busy||!session)return;const e=epoch;busy=true;error='';try{await fn()}catch(err){if(current(e))error=err.message}finally{if(current(e))busy=false}}
  async function load(){
-  if(!session||reading)return;reading=true;const e=epoch,active=tab,target=room?.id
+  if(!session||reading)return;reading=true;const e=epoch,serial=++loadSerial,active=tab,target=room?.id
+  const owns=()=>current(e)&&serial===loadSerial&&tab===active
   try{
    if(active==='home'||active==='alerts'){
-    const r=owner(await call('/api/v2/rooms'));rooms=r.rooms
-    if(active==='home'){stories=owner(await call('/api/v2/stories')).stories}
+    const r=owner(await call('/api/v2/rooms'));if(!owns())return;rooms=r.rooms
+    if(active==='home'){const r=owner(await call('/api/v2/stories'));if(!owns())return;stories=r.stories}
    }
    if(active==='explore'||active==='alerts'){
     const r=owner(await call('/api/anuxeve/connections?filter='+(active==='alerts'?'incoming':'all')))
-    connections=r.connections;nextConnections=r.nextCursor
+    if(!owns())return;connections=r.connections;nextConnections=r.nextCursor
    }
    if(active==='profile'||active==='explore'){
-    profile=await call('/api/v2/profile');if(profile.id!==session.user.id)throw Error('Profile identity mismatch.')
+    const p=await call('/api/v2/profile');if(!owns())return;if(p.id!==session.user.id)throw Error('Profile identity mismatch.');profile=p
     if(active==='profile'&&!draft)draft={...profile}
-    if(active==='explore'&&profile.discovery!=='off')await discover(false)
-    if(active==='profile'){security=owner(await call('/api/anuxeve/auth/security'));tree=owner(await call('/api/v2/tree'))}
+    if(active==='explore'&&profile.discovery!=='off'&&!people.length)await discover(false)
+    if(active==='profile'){const q=owner(await call('/api/anuxeve/auth/security'));if(!owns())return;security=q;const t=owner(await call('/api/v2/tree'));if(!owns())return;tree=t}
    }
    if(target&&room?.id===target)await refreshMessages()
-  }catch(err){if(current(e))error=err.message}
-  finally{reading=false}
+  }catch(err){if(owns())error=err.message}
+  finally{if(serial===loadSerial)reading=false}
  }
  const timer=setInterval(()=>{if(session&&!busy&&document.visibilityState==='visible')void load()},10000)
  onDestroy(()=>clearInterval(timer))
- function navigate(next){if(busy)return;globalOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];retireArmed=false;draft=null;connections=[];nextConnections=null
+ function navigate(next){if(busy)return;loadSerial++;reading=false;globalOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];retireArmed=false;draft=null;connections=[];nextConnections=null
   if(next==='plus'){composer=true;return}
   composer=false;tab=next;void load()
  }
  async function discover(more){
+  const requestScope=scope,requestSearch=search,serial=loadSerial
   const suffix=more&&nextPeople?'&after='+encodeURIComponent(nextPeople):''
   const r=owner(await call('/api/anuxeve/discovery?scope='+scope+'&q='+encodeURIComponent(search)+suffix))
-  if(r.scope!==scope)throw Error('Discovery scope mismatch.')
+  if(serial!==loadSerial||tab!=='explore'||scope!==requestScope||search!==requestSearch)return
+  if(r.scope!==requestScope)throw Error('Discovery scope mismatch.')
   people=more?[...people,...r.people]:r.people;nextPeople=r.nextCursor
  }
  async function moreConnections(){
   if(!nextConnections)return
-  const r=owner(await call('/api/anuxeve/connections?filter='+(tab==='alerts'?'incoming':'all')+'&after='+encodeURIComponent(nextConnections)))
+  const active=tab,serial=loadSerial
+  const r=owner(await call('/api/anuxeve/connections?filter='+(active==='alerts'?'incoming':'all')+'&after='+encodeURIComponent(nextConnections)))
+  if(serial!==loadSerial||tab!==active)return
   connections=[...connections,...r.connections];nextConnections=r.nextCursor
  }
  function actions(state){return state==='incoming'?[['accept','Ignite'],['decline','Decline']]:state==='outgoing'?[['cancel','Cancel Spark']]:state==='connected'?[['remove','Disconnect']]:[['spark','Spark']]}
@@ -75,7 +80,7 @@
  async function openPeer(peer){
   const r=owner(await call('/api/v2/rooms',{method:'POST',body:{peerId:peer}}));if(!r.roomId)throw Error('Room not confirmed.')
   const item=connections.find(c=>c.peerId===peer)||people.find(p=>p.id===peer)
-  tab='home';room={id:r.roomId,peerId:peer,name:item?.name??'Conversation'};messages=[];await refreshMessages()
+  loadSerial++;reading=false;tab='home';room={id:r.roomId,peerId:peer,name:item?.name??'Conversation'};messages=[];nextMessages=null;await refreshMessages()
  }
  async function refreshMessages(older=false){
   const id=room?.id;if(!id)return
@@ -141,7 +146,7 @@
     <section class="panel"><h2>Find people</h2>{#if !profile||profile.discovery==='off'}<p class="muted">Discovery is opt-in. Enable it in your profile.</p><button on:click={()=>navigate('profile')}>Discovery settings</button>{:else}<form class="actions" on:submit|preventDefault={()=>action(()=>discover(false))}><input aria-label="Search name or username" bind:value={search} placeholder="Name or @username"><select aria-label="Discovery scope" bind:value={scope}><option value="global">Global</option><option value="region">My region</option></select><button class="primary" disabled={busy}>Search</button></form>{#each people as p (p.id)}<div class="list-row"><span class="avatar" style={'--avatar:'+p.color}>{p.name.slice(0,1)}</span><div class="grow"><strong>{p.name}</strong><small>@{p.username}</small></div><button disabled={busy} on:click={()=>action(()=>spark(p.id))}>Spark / chat</button></div>{:else}<p class="muted">No matching people.</p>{/each}{#if nextPeople}<button disabled={busy} on:click={()=>action(()=>discover(true))}>More people</button>{/if}{/if}</section>
     <section><h2>Connections</h2>{#each connections as c (c.peerId)}<article class="panel compact"><strong>{c.name}</strong><small>@{c.username} · {c.state}</small><div class="actions">{#if c.state==='connected'}<button disabled={busy} on:click={()=>action(()=>openPeer(c.peerId))}>Chat</button><button on:click={()=>expressionPeer=c.peerId}>Profile world</button>{/if}{#each actions(c.state) as a}<button disabled={busy} on:click={()=>action(()=>change(c.peerId,a[0],c.revision))}>{a[1]}</button>{/each}<button disabled={busy} on:click={()=>action(async()=>{await call('/api/v2/blocks/'+c.peerId,{method:'POST'});await load()})}>Block</button></div></article>{:else}<p class="muted">No connections yet.</p>{/each}{#if nextConnections}<button disabled={busy} on:click={()=>action(moreConnections)}>More connections</button>{/if}</section>
    {:else if tab==='alerts'}
-    <section><h2>Unread conversations</h2>{#each rooms.filter(r=>r.unreadCount>0) as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{tab='home';room=r;messages=[];await refreshMessages()})}><strong>{r.name}</strong><span class="count">{r.unreadCount}</span></button>{:else}<p class="muted">You're caught up.</p>{/each}</section>
+    <section><h2>Unread conversations</h2>{#each rooms.filter(r=>r.unreadCount>0) as r (r.id)}<button class="list-row" on:click={()=>action(async()=>{loadSerial++;reading=false;tab='home';room=r;messages=[];nextMessages=null;await refreshMessages()})}><strong>{r.name}</strong><span class="count">{r.unreadCount}</span></button>{:else}<p class="muted">You're caught up.</p>{/each}</section>
     <section><h2>Incoming Sparks</h2>{#each connections as c (c.peerId)}<article class="panel compact"><strong>{c.name}</strong><small>@{c.username}</small><div class="actions">{#each actions(c.state) as a}<button disabled={busy} on:click={()=>action(()=>change(c.peerId,a[0],c.revision))}>{a[1]}</button>{/each}</div></article>{:else}<p class="muted">No pending requests.</p>{/each}{#if nextConnections}<button disabled={busy} on:click={()=>action(moreConnections)}>More requests</button>{/if}</section>
    {:else if tab==='profile'}
     {#if tree}<LivingTree {tree}/>{/if}

@@ -1,0 +1,38 @@
+# Explicit isolated migration deployment. Does NOT replace deploy/docker-compose.yml.
+# No published DB or API port. Loopback preview only, TLS required for remote use.
+services:
+  anuxeve-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: anuxeve
+      POSTGRES_USER: anuxeve
+      POSTGRES_PASSWORD: ${ANUXEVE_POSTGRES_PASSWORD:?Choose a password}
+    volumes:
+      - anuxeve-v2-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U anuxeve -d anuxeve"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  anuxeve-api:
+    build:
+      context: ../services/anuxeve
+    environment:
+      DATABASE_URL: ${ANUXEVE_V2_DATABASE_URL:?Set PostgreSQL DSN}
+      ANUXEVE_LISTEN: 0.0.0.0:8080
+      ANUXEVE_OTP_SECRET: ${ANUXEVE_OTP_SECRET:?Set OTP secret}
+      ANUXEVE_OTP_DELIVERY_URL: ${ANUXEVE_OTP_DELIVERY_URL:?Set HTTPS mail adapter}
+      ANUXEVE_OTP_DELIVERY_KEY: ${ANUXEVE_OTP_DELIVERY_KEY:?Set mail adapter key}
+    depends_on:
+      anuxeve-db:
+        condition: service_healthy
+    restart: "no"
+  anuxeve-web:
+    build:
+      context: ../apps/anuxeve-web
+    depends_on:
+      - anuxeve-api
+    ports:
+      - "127.0.0.1:8088:8080"
+volumes:
+  anuxeve-v2-data:

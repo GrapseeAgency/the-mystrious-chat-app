@@ -177,8 +177,9 @@ func (s *server) session(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"user":u});return nil
 }
 func (s *server) logout(w http.ResponseWriter,r *http.Request)error{
- id,err:=s.actor(r);if err!=nil{return err}
- if _,err=s.db.ExecContext(r.Context(),"UPDATE sessions SET revoked_at=now() WHERE account_id=$1 AND token_hash=$2 AND revoked_at IS NULL",id,hashToken(bearer(r)));err!=nil{return err}
+ token:=bearer(r);if token==""{return fail(401,"Sign in.")};ctx:=r.Context()
+ // Logout is idempotent, including after a lost acknowledgement.
+ if _,err:=s.db.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE token_hash=$1 AND revoked_at IS NULL",hashToken(token));err!=nil{return err}
  respond(w,200,map[string]bool{"ok":true});return nil
 }
 func (s *server) security(w http.ResponseWriter,r *http.Request)error{return s.securityAction(w,r,false)}

@@ -119,6 +119,8 @@ func main(){
   cancel();return
  }
  cancel()
+ var ready bool
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
@@ -127,7 +129,22 @@ func main(){
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()
+ go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")
  if err=httpServer.ListenAndServe();!errors.Is(err,http.ErrServerClosed){log.Fatal("HTTP server failed")}
+}
+
+func (s *server) maintenance(ctx context.Context){
+ ticker:=time.NewTicker(time.Hour);defer ticker.Stop()
+ for{
+  select{case <-ctx.Done():return;case <-ticker.C:
+   c,cancel:=context.WithTimeout(ctx,10*time.Second)
+   // Buckets mix minute/hour widths; keep the newest 48 hours of either.
+   _,_ = s.db.ExecContext(c,"DELETE FROM auth_challenges WHERE expires_at<now()-interval '1 hour'")
+   _,_ = s.db.ExecContext(c,"DELETE FROM sessions WHERE expires_at<now()-interval '1 day' OR revoked_at<now()-interval '1 day'")
+   _,_ = s.db.ExecContext(c,"DELETE FROM auth_throttle WHERE (bucket>10000000 AND bucket<extract(epoch from now())/60-2880) OR (bucket<=10000000 AND bucket<extract(epoch from now())/3600-48)")
+   cancel()
+  }
+ }
 }

@@ -1,6 +1,8 @@
 <script>
+ import {onMount} from 'svelte'
  export let tree
  let hour=new Date().getHours()
+ onMount(()=>{const timer=setInterval(()=>hour=new Date().getHours(),60000);return()=>clearInterval(timer)})
  $: day=hour>=5&&hour<10?'dawn':hour>=10&&hour<17?'noon':hour>=17&&hour<21?'dusk':'night'
  $: leaves=tree?.treeStyle==='willow'?[[-36,5],[-20,-12],[0,-22],[23,-12],[38,5]]:tree?.treeStyle==='pine'?[[0,-29],[0,-6],[0,18]]:[[-35,-4],[-18,-24],[12,-26],[37,-5],[0,11]]
  const flowers=[[-27,-8],[-15,-28],[3,-20],[27,-9],[-4,1],[18,12],[-36,9],[36,11]]
