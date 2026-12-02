@@ -13,7 +13,8 @@
  import Constellation from './Constellation.svelte'
  import Expression from './Expression.svelte'
  import {api,requireOwner} from './api.js'
- let session=null,epoch=0,tab='home',error='',busy=false,reading=false,loadSerial=0
+ import {connectLive} from './live.js'
+ let session=null,epoch=0,tab='home',error='',busy=false,reading=false,loadSerial=0,stopLive=null,pendingLive=false
  let profile=null,draft=null,rooms=[],connections=[],people=[],stories=[],room=null,messages=[],nextMessages=null
  let search='',scope='global',nextPeople=null,nextConnections=null
  let body='',effect='none',sendAttempt=null,file=null,fileAttempt=null,chatPrefs=null,activity=null,typingAt=0
@@ -23,9 +24,9 @@
  function current(e){return session&&epoch===e}
  async function call(path,options={}){const e=epoch,token=session?.token;if(!token)throw Error('Sign in.');const r=await api(path,{...options,token});if(!current(e)||session.token!==token)throw Error('Account changed.');return r}
  function owner(r,key){return requireOwner(r,session.user.id,key)}
- function reset(){epoch++;loadSerial++;session=null;globalOpen=false;communitiesOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';file=null;fileAttempt=null;chatPrefs=null;activity=null;typingAt=0;sendAttempt=null;storyAttempt=null;security=null;armed=false}
- function signIn(r){reset();session=r;void load()}
- async function action(fn){if(busy||!session)return;const e=epoch;busy=true;error='';try{await fn()}catch(err){if(current(e))error=err.message}finally{if(current(e))busy=false}}
+ function reset(){stopLive?.();stopLive=null;pendingLive=false;epoch++;loadSerial++;session=null;globalOpen=false;communitiesOpen=false;reading=false;tree=null;constellationRoot=null;expressionPeer=null;tab='home';profile=null;draft=null;rooms=[];connections=[];people=[];stories=[];room=null;messages=[];error='';busy=false;composer=false;body='';caption='';file=null;fileAttempt=null;chatPrefs=null;activity=null;typingAt=0;sendAttempt=null;storyAttempt=null;security=null;armed=false}
+ function signIn(r){reset();session=r;const e=epoch;stopLive=connectLive(r.token,r.user.id,()=>{if(!current(e))return;if(busy||reading){pendingLive=true;return}if(document.visibilityState==='visible')void load()},()=>{if(current(e)){reset();error='Session expired. Sign in again.'}});void load()}
+ async function action(fn){if(busy||!session)return;const e=epoch;busy=true;error='';try{await fn()}catch(err){if(current(e))error=err.message}finally{if(current(e)){busy=false;if(pendingLive&&!reading){pendingLive=false;void load()}}}}
  async function load(){
   if(!session||reading)return;reading=true;const e=epoch,serial=++loadSerial,active=tab,target=room?.id
   const owns=()=>current(e)&&serial===loadSerial&&tab===active
@@ -47,10 +48,10 @@
    }
    if(target&&room?.id===target){if(!rooms.some(x=>x.id===target)){room=null;messages=[];activity=null;return}await refreshMessages()}
   }catch(err){if(owns())error=err.message}
-  finally{if(serial===loadSerial)reading=false}
+  finally{if(serial===loadSerial){reading=false;if(pendingLive&&!busy){pendingLive=false;void load()}}}
  }
  const timer=setInterval(()=>{if(session&&!busy&&document.visibilityState==='visible')void load()},10000)
- onDestroy(()=>clearInterval(timer))
+ onDestroy(()=>{clearInterval(timer);stopLive?.()})
  function navigate(next){if(busy)return;loadSerial++;reading=false;globalOpen=false;communitiesOpen=false;constellationRoot=null;expressionPeer=null;error='';room=null;messages=[];activity=null;typingAt=0;file=null;fileAttempt=null;retireArmed=false;draft=null;connections=[];nextConnections=null
   if(next==='plus'){composer=true;return}
   composer=false;tab=next;void load()

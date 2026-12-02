@@ -29,6 +29,7 @@ type server struct {
  mail *http.Client
  kdf chan struct{}
  uploads chan struct{}
+ streams chan struct{}
 }
 
 type apiError struct { Status int; Message string }
@@ -65,6 +66,7 @@ func route(m *http.ServeMux,pattern string,h endpoint){
 func (s *server) routes() http.Handler{
  m:=http.NewServeMux()
  route(m,"GET /api/health",s.health)
+ route(m,"GET /api/v2/events",s.events)
  route(m,"POST /api/anuxeve/auth/signup-start",s.signupStart)
  route(m,"POST /api/anuxeve/auth/signup-verify",s.signupVerify)
  route(m,"POST /api/anuxeve/auth/login",s.login)
@@ -141,12 +143,12 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
  if len(secret)<32||len(key)<32||err!=nil||parsed.Scheme!="https"||parsed.Host==""||parsed.User!=nil||parsed.Fragment!=""{log.Fatal("OTP delivery configuration required")}
- s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),uploads:make(chan struct{},4),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
+ s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),uploads:make(chan struct{},4),streams:make(chan struct{},64),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()
@@ -166,6 +168,8 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"DELETE FROM sessions WHERE expires_at<now()-interval '1 day' OR revoked_at<now()-interval '1 day'")
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_throttle WHERE (bucket>10000000 AND bucket<extract(epoch from now())/60-2880) OR (bucket<=10000000 AND bucket<extract(epoch from now())/3600-48)")
    _,_ = s.db.ExecContext(c,"WITH expired AS (UPDATE messages SET body=\x27Expired message\x27,deleted_at=now(),file_name=NULL,media_type=NULL,media_size=NULL WHERE expires_at<=now() AND deleted_at IS NULL RETURNING id) DELETE FROM message_media a USING expired e WHERE a.message_id=e.id")
+   _,_ = s.db.ExecContext(c,"DELETE FROM account_events WHERE created_at<now()-interval '1 day'")
+   _,_ = s.db.ExecContext(c,"DELETE FROM room_typing WHERE expires_at<now()-interval '1 minute'")
    cancel()
   }
  }

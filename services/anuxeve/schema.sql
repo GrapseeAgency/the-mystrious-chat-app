@@ -212,4 +212,76 @@ CREATE TABLE IF NOT EXISTS collectibles(
  kind text NOT NULL CHECK(kind IN ('connections-100','loyalty-6-months')),
  earned_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(account_id,kind)
 );
+-- Scoped durable invalidation events: never put message content or tokens here.
+CREATE TABLE IF NOT EXISTS account_events(
+ seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS account_events_owner_seq_idx ON account_events(account_id,seq DESC);
+CREATE INDEX IF NOT EXISTS account_events_created_idx ON account_events(created_at);
+CREATE OR REPLACE FUNCTION anuxeve_room_event() RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE room_key text;
+BEGIN
+ IF TG_TABLE_NAME='rooms' THEN
+  IF TG_OP='DELETE' THEN room_key=OLD.id; ELSE room_key=NEW.id; END IF;
+ ELSE
+  IF TG_OP='DELETE' THEN room_key=OLD.room_id; ELSE room_key=NEW.room_id; END IF;
+ END IF;
+ INSERT INTO account_events(account_id)
+ SELECT low_id FROM rooms WHERE id=room_key UNION SELECT high_id FROM rooms WHERE id=room_key;
+ RETURN NULL;
+END $;
+DROP TRIGGER IF EXISTS anuxeve_room_events ON rooms;
+CREATE TRIGGER anuxeve_room_events AFTER INSERT OR UPDATE ON rooms FOR EACH ROW EXECUTE FUNCTION anuxeve_room_event();
+DROP TRIGGER IF EXISTS anuxeve_message_events ON messages;
+CREATE TRIGGER anuxeve_message_events AFTER INSERT OR UPDATE OR DELETE ON messages FOR EACH ROW EXECUTE FUNCTION anuxeve_room_event();
+DROP TRIGGER IF EXISTS anuxeve_read_events ON room_reads;
+CREATE TRIGGER anuxeve_read_events AFTER INSERT OR UPDATE ON room_reads FOR EACH ROW EXECUTE FUNCTION anuxeve_room_event();
+DROP TRIGGER IF EXISTS anuxeve_typing_events ON room_typing;
+CREATE TRIGGER anuxeve_typing_events AFTER INSERT OR UPDATE OR DELETE ON room_typing FOR EACH ROW EXECUTE FUNCTION anuxeve_room_event();
+CREATE OR REPLACE FUNCTION anuxeve_connection_event() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ IF TG_TABLE_NAME='blocks' THEN
+  IF TG_OP='DELETE' THEN INSERT INTO account_events(account_id) VALUES(OLD.blocker),(OLD.blocked);
+  ELSE INSERT INTO account_events(account_id) VALUES(NEW.blocker),(NEW.blocked); END IF;
+ ELSE INSERT INTO account_events(account_id) VALUES(NEW.low_id),(NEW.high_id);
+ END IF;
+ RETURN NULL;
+END $;
+DROP TRIGGER IF EXISTS anuxeve_connection_events ON connections;
+CREATE TRIGGER anuxeve_connection_events AFTER INSERT OR UPDATE ON connections FOR EACH ROW EXECUTE FUNCTION anuxeve_connection_event();
+DROP TRIGGER IF EXISTS anuxeve_block_events ON blocks;
+CREATE TRIGGER anuxeve_block_events AFTER INSERT OR DELETE ON blocks FOR EACH ROW EXECUTE FUNCTION anuxeve_connection_event();
+CREATE OR REPLACE FUNCTION anuxeve_community_event() RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE community_key text;
+BEGIN
+ IF TG_TABLE_NAME='communities' THEN community_key=NEW.id;
+ ELSE community_key=NEW.community_id; END IF;
+ INSERT INTO account_events(account_id)
+ SELECT account_id FROM community_members WHERE community_id=community_key AND state IN ('joined','invited');
+ IF TG_TABLE_NAME='community_members' THEN
+  IF NEW.state='left' THEN INSERT INTO account_events(account_id) VALUES(NEW.account_id); END IF;
+ END IF;
+ RETURN NULL;
+END $;
+DROP TRIGGER IF EXISTS anuxeve_community_events ON communities;
+CREATE TRIGGER anuxeve_community_events AFTER UPDATE ON communities FOR EACH ROW EXECUTE FUNCTION anuxeve_community_event();
+DROP TRIGGER IF EXISTS anuxeve_community_member_events ON community_members;
+CREATE TRIGGER anuxeve_community_member_events AFTER INSERT OR UPDATE ON community_members FOR EACH ROW EXECUTE FUNCTION anuxeve_community_event();
+DROP TRIGGER IF EXISTS anuxeve_community_message_events ON community_messages;
+CREATE TRIGGER anuxeve_community_message_events AFTER INSERT ON community_messages FOR EACH ROW EXECUTE FUNCTION anuxeve_community_event();
+CREATE OR REPLACE FUNCTION anuxeve_story_event() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ INSERT INTO account_events(account_id) VALUES(NEW.author_id);
+ IF NEW.visibility='connections' THEN
+  INSERT INTO account_events(account_id)
+  SELECT CASE WHEN c.low_id=NEW.author_id THEN c.high_id ELSE c.low_id END
+  FROM connections c WHERE c.state='accepted' AND NEW.author_id IN (c.low_id,c.high_id)
+  AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocker=c.high_id AND b.blocked=c.low_id));
+ END IF;
+ RETURN NULL;
+END $;
+DROP TRIGGER IF EXISTS anuxeve_story_events ON stories;
+CREATE TRIGGER anuxeve_story_events AFTER INSERT OR UPDATE ON stories FOR EACH ROW EXECUTE FUNCTION anuxeve_story_event();
 COMMIT;
