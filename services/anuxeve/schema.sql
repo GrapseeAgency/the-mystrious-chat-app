@@ -438,4 +438,12 @@ CREATE TABLE IF NOT EXISTS native_profile_operations(
  client_id text NOT NULL,digest text NOT NULL,receipt jsonb NOT NULL,
  PRIMARY KEY(account_id,client_id)
 );
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS pinned_at timestamptz;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS pinned_by text REFERENCES accounts(id);
+CREATE TABLE IF NOT EXISTS room_pins(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ pinned_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(account_id,room_id)
+);
+CREATE INDEX IF NOT EXISTS pinned_messages_idx ON messages(room_id,pinned_at) WHERE pinned_at IS NOT NULL;
 COMMIT;

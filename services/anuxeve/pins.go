@@ -1,0 +1,85 @@
+package main
+
+import(
+ "context"
+ "database/sql"
+ "errors"
+ "net/http"
+ "time"
+)
+func pinLimits(m membershipView)(int,int){
+ if m.Tier=="elite"||m.Tier=="legacy"{return 30,20};return 5,3
+}
+func(s *server) pinConversation(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ var b struct{UserID string `json:"userId"`;Pinned *bool `json:"pinned"`}
+ if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")};if b.Pinned==nil{return fail(400,"Choose a pin state.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ var pinned *time.Time
+ if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE account_id=$1 AND room_id=$2)",owner,room).Scan(&pinned);err!=nil{return err}
+ if *b.Pinned&&pinned==nil{
+  m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};limit,_:=pinLimits(m)
+  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM room_pins p JOIN rooms r ON r.id=p.room_id WHERE p.account_id=$1 AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))",owner).Scan(&count);err!=nil{return err}
+  if count>=limit{return fail(409,"Conversation pin limit reached.")}
+  var at time.Time;if err=tx.QueryRowContext(ctx,"INSERT INTO room_pins(account_id,room_id) VALUES($1,$2) RETURNING pinned_at",owner,room).Scan(&at);err!=nil{return err};pinned=&at
+ }else if !*b.Pinned&&pinned!=nil{
+  if _,err=tx.ExecContext(ctx,"DELETE FROM room_pins WHERE account_id=$1 AND room_id=$2",owner,room);err!=nil{return err};pinned=nil
+ }
+ if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ok":true,"conversationPreferenceVersion":1,"conversationId":room,"userId":owner,"pinned":pinned!=nil,"pinnedAt":pinned});return nil
+}
+func(s *server) pinnedMessages(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND "+liveMessage+" ORDER BY pinned_at,id LIMIT 100",room)
+ if err!=nil{return err};items:=[]message{}
+ for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
+ out:=[]map[string]any{};for _,m:=range items{v,e:=nativeMessage(ctx,tx,room,owner,m);if e!=nil{return e};out=append(out,v)}
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"messages":out,"ownerId":owner,"roomId":room});return nil
+}
+func(s *server) pinMessageState(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("message")
+ var b struct{UserID string `json:"userId"`;Pinned *bool `json:"pinned,omitempty"`}
+ if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")}
+ if r.Method=="DELETE"{v:=false;b.Pinned=&v};if b.Pinned==nil{return fail(400,"Choose a pin state.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ var room string
+ err=tx.QueryRowContext(ctx,"SELECT room_id FROM messages WHERE id=$1",id).Scan(&room);if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND "+liveMessage,id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ if *b.Pinned&&m.PinnedAt==nil{
+  tier,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};_,limit:=pinLimits(tier)
+  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND "+liveMessage,room).Scan(&count);err!=nil{return err};if count>=limit{return fail(409,"Pinned message limit reached.")}
+  m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET pinned_at=now(),pinned_by=$2,revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,owner));if err!=nil{return err}
+ }else if !*b.Pinned&&m.PinnedAt!=nil{
+  m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET pinned_at=NULL,pinned_by=NULL,revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id));if err!=nil{return err}
+ }
+ v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"message":v,"pin":map[string]any{"messageId":id,"pinned":*b.Pinned},"unpinned":!*b.Pinned});return nil
+}
+func analyticsAt(ctx context.Context,tx *sql.Tx,owner string,days int)(map[string]any,error){
+ // Only aggregate currently retained records. Read counts exclude inferred
+ // observations and viewers who currently opt out of receipts.
+ var sent,received,observed,stories,views,connections int64
+ err:=tx.QueryRowContext(ctx,`SELECT
+ (SELECT count(*) FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.sender_id=$1 AND r.retired_at IS NULL AND m.created_at>=now()-make_interval(days=>$2) AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())),
+ (SELECT count(*) FROM messages m JOIN rooms r ON r.id=m.room_id WHERE $1 IN (r.low_id,r.high_id) AND m.sender_id<>$1 AND r.retired_at IS NULL AND m.created_at>=now()-make_interval(days=>$2) AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))),
+ (SELECT count(DISTINCT m.id) FROM messages m JOIN rooms r ON r.id=m.room_id JOIN message_observations o ON o.message_id=m.id AND o.account_id<>$1 AND o.source<>'migrated' WHERE m.sender_id=$1 AND r.retired_at IS NULL AND m.created_at>=now()-make_interval(days=>$2) AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$1),true) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=o.account_id) OR (b.blocked=$1 AND b.blocker=o.account_id))),
+ (SELECT count(*) FROM stories WHERE author_id=$1 AND expires_at>now() AND created_at>=now()-make_interval(days=>$2)),
+ (SELECT count(*) FROM stories s JOIN story_views v ON v.story_id=s.id JOIN accounts a ON a.id=v.viewer_id WHERE s.author_id=$1 AND s.expires_at>now() AND s.created_at>=now()-make_interval(days=>$2) AND a.story_receipts AND v.viewer_id<>$1 AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=v.viewer_id) OR (b.blocked=$1 AND b.blocker=v.viewer_id))),
+ (SELECT count(*) FROM connections c WHERE c.state='accepted' AND $1 IN (c.low_id,c.high_id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocker=c.high_id AND b.blocked=c.low_id)))`,owner,days).Scan(&sent,&received,&observed,&stories,&views,&connections)
+ if err!=nil{return nil,err}
+ return map[string]any{"sent":sent,"received":received,"confirmedReads":observed,"activeStories":stories,"visibleStoryReceipts":views,"connections":connections},nil
+}
+func(s *server) analytics(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ days:=7;switch r.URL.Query().Get("days"){case "","7":case "30":days=30;default:return fail(400,"Choose 7 or 30 days.")}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err}
+ if !oneOf(m.Tier,"elite","legacy"){return fail(403,"Elite or Legacy membership required.")}
+ result,err:=analyticsAt(ctx,tx,owner,days);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"ownerId":owner,"days":days,"tier":m.Tier,"metrics":result,"asOf":time.Now().UTC()});return nil
+}

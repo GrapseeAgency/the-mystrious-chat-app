@@ -117,6 +117,11 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}/read-state",s.nativeReadState)
  route(m,"POST /api/conversations/{room}/read-state",s.nativeMarkRead)
  route(m,"PATCH /api/conversations/{room}/mark-unread",s.nativeMarkUnread)
+ route(m,"PATCH /api/conversations/{room}/pin",s.pinConversation)
+ route(m,"GET /api/conversations/{room}/pinned",s.pinnedMessages)
+ route(m,"POST /api/messages/{message}/pin-state",s.pinMessageState)
+ route(m,"DELETE /api/messages/{message}/pin",s.pinMessageState)
+ route(m,"GET /api/v2/analytics",s.analytics)
  route(m,"GET /api/v2/rooms",s.rooms)
  route(m,"POST /api/v2/rooms",s.openRoom)
  route(m,"DELETE /api/v2/rooms/{room}",s.retireRoom)
@@ -185,7 +190,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

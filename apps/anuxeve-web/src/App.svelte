@@ -7,6 +7,8 @@
  import ChatPreferences from './ChatPreferences.svelte'
  import BlockedAccounts from './BlockedAccounts.svelte'
  import PersonalStatus from './PersonalStatus.svelte'
+ import Analytics from './Analytics.svelte'
+ import RoomPins from './RoomPins.svelte'
  import MessageActions from './MessageActions.svelte'
  import GlobalChat from './GlobalChat.svelte'
  import Communities from './Communities.svelte'
@@ -190,7 +192,8 @@
    {:else if room}
     <div class="actions"><button on:click={()=>{room=null;messages=[];void load()}}>← All chats</button><button disabled={busy||!messages.length} on:click={()=>action(markRead)}>Mark read</button><button class="danger" disabled={busy} on:click={()=>retireArmed=!retireArmed}>Delete chat</button></div>
     {#if retireArmed}<section class="panel"><p>Delete this entire conversation for both people? This cannot be undone.</p><div class="actions"><button class="danger" disabled={busy} on:click={()=>action(retire)}>Confirm deletion</button><button on:click={()=>retireArmed=false}>Cancel</button></div></section>{/if}
-    <div class="message-list" bind:this={scroller}>{#if nextMessages}<button disabled={busy} on:click={()=>action(()=>refreshMessages(true))}>Load earlier messages</button>{/if}{#if !messages.length}<p class="muted">Start your conversation.</p>{/if}{#each messages as item (item.id)}<div class="message-unit" class:mine={item.senderId===session.user.id}>{#if item.fileName}{#key item.id+":"+item.revision}<Attachment {item} roomId={room.id} mine={item.senderId===session.user.id} download={downloadFile}/>{/key}{:else}<Message {item} mine={item.senderId===session.user.id}/>{/if}{#if item.senderId===session.user.id&&!item.deletedAt}<MessageActions {item} premium={chatPrefs?.premium===true} disabled={busy} change={mutateMessage}/>{#if activity?.peerReadIds?.includes(item.id)}<small class="read-receipt">Seen</small>{/if}{/if}</div>{/each}</div>
+    {#key room.id}<RoomPins {call} owner={session.user.id} roomId={room.id} pinned={rooms.find(r=>r.id===room.id)?.pinnedAt??null} onChange={async()=>{await load();await refreshMessages()}}/>{/key}
+    <div class="message-list" bind:this={scroller}>{#if nextMessages}<button disabled={busy} on:click={()=>action(()=>refreshMessages(true))}>Load earlier messages</button>{/if}{#if !messages.length}<p class="muted">Start your conversation.</p>{/if}{#each messages as item (item.id)}<div class="message-unit" class:mine={item.senderId===session.user.id}>{#if item.fileName}{#key item.id+":"+item.revision}<Attachment {item} roomId={room.id} mine={item.senderId===session.user.id} download={downloadFile}/>{/key}{:else}<Message {item} mine={item.senderId===session.user.id}/>{/if}{#if !item.deletedAt}<button class="pin-control" disabled={busy} on:click={()=>action(async()=>{const r=await call("/api/messages/"+item.id+"/pin-state",{method:"POST",body:{userId:session.user.id,pinned:!item.pinnedAt}});if(r.pin?.messageId!==item.id||r.pin.pinned===!!item.pinnedAt)throw Error("Pin not confirmed.");await refreshMessages()})}>{item.pinnedAt?"Unpin":"Pin"}</button>{/if}{#if item.senderId===session.user.id&&!item.deletedAt}<MessageActions {item} premium={chatPrefs?.premium===true} disabled={busy} change={mutateMessage}/>{#if activity?.peerReadIds?.includes(item.id)}<small class="read-receipt">Seen</small>{/if}{/if}</div>{/each}</div>
     {#if activity?.peerTyping}<p class="muted" role="status">Typing…</p>{/if}
     {#if chatPrefs?.preferences?.expirySeconds}<small>New messages expire after {chatPrefs.preferences.expirySeconds/3600} hours.</small>{/if}
     <form class="composer" on:submit|preventDefault={()=>action(send)}><label>Message<textarea rows="2" bind:value={body} maxlength="8000" required on:input={()=>void signalTyping()} on:blur={()=>void signalTyping(false)}></textarea></label><div class="actions"><select aria-label="Message effect" bind:value={effect}><option value="none">Ordinary</option><option value="explosive">Explosive</option><option value="magic">Magic gesture</option></select><button class="primary" disabled={busy||!body.trim()}>Send</button></div></form>
@@ -216,6 +219,7 @@
     <ChatPreferences {call} owner={session.user.id} onSaved={r=>chatPrefs=r}/>
     <BlockedAccounts {call} owner={session.user.id}/>
     <PersonalStatus {call} owner={session.user.id}/>
+    <Analytics {call} owner={session.user.id}/>
     <Circles {call} owner={session.user.id}/>
     <section class="panel"><h2>Account security</h2><p>{security?security.otherSessions+' other active credentials':'Session count unavailable'}</p><div class="actions"><button disabled={busy} on:click={()=>action(async()=>{security=owner(await call('/api/anuxeve/auth/security'))})}>Refresh</button>{#if security?.otherSessions>0}<button class="danger" disabled={busy} on:click={()=>armed?action(revoke):armed=true}>{armed?'Confirm revocation':'Revoke other sessions'}</button>{/if}{#if armed}<button on:click={()=>armed=false}>Cancel</button>{/if}</div><button disabled={busy} on:click={()=>action(signOut)}>Sign out</button><button on:click={localSignOut}>Forget local credential</button></section>
    {/if}

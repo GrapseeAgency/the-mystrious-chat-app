@@ -71,7 +71,7 @@ func (s *server) changeMessage(w http.ResponseWriter,r *http.Request,remove bool
  if remove{
   // Retain send identity, not deleted content. Attached bytes disappear in
   // the same transaction; daily accounting is not refunded.
-  next,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body='Deleted message',effect='none',file_name=NULL,media_type=NULL,media_size=NULL,deleted_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id))
+  next,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body='Deleted message',effect='none',file_name=NULL,media_type=NULL,media_size=NULL,pinned_at=NULL,pinned_by=NULL,deleted_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id))
   if err!=nil{return err}
   if _,err=tx.ExecContext(ctx,"DELETE FROM message_media WHERE message_id=$1",id);err!=nil{return err}
  }else{

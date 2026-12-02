@@ -33,7 +33,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  body:=m.Body;kind:="text";var payload,image,file any;var name,size any
  deleted:=m.DeletedAt
  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now())&&deleted==nil{deleted=m.ExpiresAt}
- if deleted!=nil{body="Deleted message"}else{
+ if deleted!=nil{body="Deleted message";m.PinnedAt=nil;m.PinnedBy=nil}else{
   if m.Effect!="none"{payload=map[string]string{"effect":m.Effect}}
   if m.FileName!=nil&&m.MediaType!=nil{
    p:="/api/v2/rooms/"+room+"/attachments/"+m.ID
@@ -47,7 +47,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
   if e!=nil{return nil,e};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};receipts=append(receipts,membershipID(room,id))};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  }
  updated:=m.CreatedAt;if m.EditedAt!=nil{updated=*m.EditedAt};if deleted!=nil{updated=*deleted}
- return map[string]any{"id":m.ID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"readByMembershipIds":receipts},nil
+ return map[string]any{"id":m.ID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
 }
 type unreadProjection struct{Count int64;First *string;Expirations []map[string]any;Manual bool}
 func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjection,error){
@@ -73,12 +73,14 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  var last any
  m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND "+liveMessage+" ORDER BY created_at DESC,id DESC LIMIT 1",room))
  if err==nil{last,err=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return nil,err}}else if !errors.Is(err,sql.ErrNoRows){return nil,err}
- return map[string]any{"id":room,"isGroup":false,"isSelf":false,"broadcastMode":false,"name":nil,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ var pinned *time.Time
+ if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2)",room,owner).Scan(&pinned);err!=nil{return nil,err}
+ return map[string]any{"pinnedAt":pinned,"id":room,"isGroup":false,"isSelf":false,"broadcastMode":false,"name":nil,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- rows,err:=tx.QueryContext(ctx,"SELECT r.id FROM rooms r WHERE $1 IN (r.low_id,r.high_id) AND retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id)) ORDER BY coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
+ rows,err:=tx.QueryContext(ctx,"SELECT r.id FROM rooms r WHERE $1 IN (r.low_id,r.high_id) AND retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id)) ORDER BY (SELECT pinned_at FROM room_pins p WHERE p.room_id=r.id AND p.account_id=$1) DESC NULLS LAST,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
  if err!=nil{return err};ids:=[]string{};for rows.Next(){var id string;if err=rows.Scan(&id);err!=nil{rows.Close();return err};ids=append(ids,id)};err=rows.Err();rows.Close();if err!=nil{return err}
  items:=[]map[string]any{};for _,id:=range ids{v,e:=nativeSummary(ctx,tx,id,owner);if e!=nil{return e};items=append(items,v)}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversations":items});return nil
