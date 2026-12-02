@@ -1636,7 +1636,9 @@ public final class PulseSession: ObservableObject {
             let go=await client.anuxeveGoBackend()
             guard current() else{return}
             if go==true{
-                goLiveMode=true;socket?.disconnect();socket=nil;connected=false;onlineUserIds=[];typers=[:];break
+                goLiveMode=true;callEngine?.serverOwnsCallHistory=true
+                callEngine?.handleSocketDisconnected();groupCallEngine?.handleSocketDisconnected()
+                socket?.disconnect();socket=nil;connected=false;onlineUserIds=[];typers=[:];break
             }
             startLegacyRelay(owner:owner,epoch:epoch)
             if go==false{return}
@@ -1828,6 +1830,7 @@ public final class PulseSession: ObservableObject {
                     handle(.callSignal(event:"call:cancel",raw:raw));handle(.callSignal(event:"call:hangup",raw:raw))
                     retired.insert(id)
                 }
+                if Set(active.keys) != Set(latest.keys) || !terminal.isEmpty{realtimeRefreshTick+=1}
                 active=latest
                 if retired.count>2048{retired.formIntersection(latest.keys)}
                 try await Task.sleep(nanoseconds:page.signals.count==100 ? 100_000_000 : (latest.isEmpty ? 2_000_000_000 : 750_000_000))

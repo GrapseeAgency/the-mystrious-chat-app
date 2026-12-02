@@ -657,6 +657,7 @@ class PulseRepositoryImpl constructor(
                                 retired.add(id)
                             }
                         }
+                        if(active.keys!=latest.keys || terminal.isNotEmpty())refreshCallLog()
                         active=latest
                         if(retired.size>2048){retired.retainAll(latest.keys)}
                         delay(if(page.signals.size==100)100L else if(latest.isNotEmpty())750L else 2_000L)
@@ -5693,6 +5694,7 @@ class PulseRepositoryImpl constructor(
         }
 
     override suspend fun writeCallLog(entry: CallLogEntry): Result<Unit> {
+        if(goLiveMode){return refreshCallLog().map{Unit}}
         val payload = buildJsonObject {
             put("userId", entry.callerId)
             put("conversationId", entry.conversationId)
@@ -5710,6 +5712,8 @@ class PulseRepositoryImpl constructor(
         ownedAccountRequest { api.quickPhrases(it) }.getOrThrow()
 
     override suspend fun flushCallLogQueue(): Result<Int> {
+        // Preserve pre-migration legacy rows for explicit migration; never replay them into Go.
+        if(goLiveMode || api.anuxeveGoBackend()!=false)return Result.success(0)
         val rows = callLogDao.queued(MAX_CALL_LOG_QUEUE)
         if (rows.isEmpty()) return Result.success(0)
         var flushed = 0

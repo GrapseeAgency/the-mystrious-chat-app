@@ -71,6 +71,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/calls/config",s.callConfig)
  route(m,"POST /api/v2/native-calls/signals",s.nativeCallSend)
  route(m,"GET /api/v2/native-calls/feed",s.nativeCallFeed)
+ route(m,"GET /api/calls",s.nativeCallHistory)
  route(m,"GET /api/v2/calls",s.callList)
  route(m,"POST /api/v2/rooms/{room}/calls",s.startCall)
  route(m,"GET /api/v2/calls/{call}",s.getCall)

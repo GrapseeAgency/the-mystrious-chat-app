@@ -540,6 +540,7 @@ BEGIN
 END $member$;
 DROP TRIGGER IF EXISTS native_group_member_events ON native_group_members;
 CREATE TRIGGER native_group_member_events AFTER INSERT OR UPDATE ON native_group_members FOR EACH ROW EXECUTE FUNCTION native_group_member_event();
+ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS answered_at timestamptz;
 ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS native_caller_session text;
 ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS native_callee_session text;
 CREATE TABLE IF NOT EXISTS native_call_signals(

@@ -62,6 +62,7 @@ public final class PulseCallEngine: ObservableObject {
     private let signaling: any PulseCallSignalingSending
     private let media: any PulseCallMediaProviding
     private let apiProvider: () -> PulseAPIClient?
+    var serverOwnsCallHistory=false
     private let toasts: ToastCenter
 
     // live media state (cleared on every teardown)
@@ -744,6 +745,7 @@ public final class PulseCallEngine: ObservableObject {
     // call-log write path (single writer, offline queue)
 
     private func writeLogRow(_ body: [String: Any]) async {
+        if serverOwnsCallHistory{return}
         guard let api = apiProvider() else {
             try? store.appendCallLogQueue(payload: body)
             return
@@ -768,7 +770,9 @@ public final class PulseCallEngine: ObservableObject {
     /// FIFO drain; stops at the first network-class failure; 4xx rows are
     /// dropped (outbox parity).
     public func flushCallLogQueue() async {
-        guard let api = apiProvider() else { return }
+        guard !serverOwnsCallHistory,let api = apiProvider() else { return }
+        // Unknown or Go origins must not consume pending legacy journal rows.
+        guard await api.anuxeveGoBackend()==false else{return}
         let rows = (try? store.callLogQueueAll()) ?? []
         for row in rows {
             guard let id = row.id else { continue }

@@ -125,7 +125,7 @@ func (s *server) callAction(w http.ResponseWriter,r *http.Request,change bool)er
    switch b.Action{
    case "accept":
     if c.CalleeID!=owner||c.State!="ringing"||!validSDP(b.Answer){return fail(403,"Cannot accept this call.")}
-    c,err=scanCall(tx.QueryRowContext(ctx,"UPDATE direct_calls SET state='active',answer=$2,expires_at=now()+interval '4 hours',caller_seen_at=now(),callee_seen_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+callProjection,id,b.Answer))
+    c,err=scanCall(tx.QueryRowContext(ctx,"UPDATE direct_calls SET state='active',answer=$2,answered_at=now(),expires_at=now()+interval '4 hours',caller_seen_at=now(),callee_seen_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+callProjection,id,b.Answer))
    case "decline":
     if c.CalleeID!=owner||c.State!="ringing"{return fail(403,"Cannot decline this call.")}
     c,err=scanCall(tx.QueryRowContext(ctx,"UPDATE direct_calls SET state='declined',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+callProjection,id))

@@ -89,7 +89,7 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
   if err=tx.QueryRowContext(ctx,"SELECT name,color,avatar_path FROM accounts WHERE id=$1",owner).Scan(&clean.CallerName,&clean.CallerColor,&clean.CallerAvatar);err!=nil{return err}
  case "call:answer":
   if callee!=owner||state!="ringing"{return fail(409,"Call is no longer ringing.")}
-  if _,err=tx.ExecContext(ctx,"UPDATE direct_calls SET state='active',answer=$2,native_callee_session=$3,expires_at=now()+interval '4 hours',caller_seen_at=now(),callee_seen_at=now(),revision=revision+1 WHERE id=$1",p.CallID,p.SDP,token);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,"UPDATE direct_calls SET state='active',answer=$2,answered_at=now(),native_callee_session=$3,expires_at=now()+interval '4 hours',caller_seen_at=now(),callee_seen_at=now(),revision=revision+1 WHERE id=$1",p.CallID,p.SDP,token);err!=nil{return err}
  case "call:ice":
   if callee==owner&&(state!="active"||calleeSession==nil){return fail(409,"Answer the call before sending candidates.")}
   var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_call_signals WHERE call_id=$1 AND sender_id=$2 AND event='call:ice'",p.CallID,owner).Scan(&n);err!=nil{return err};if n>=256{return fail(429,"Call candidate limit reached.")}
