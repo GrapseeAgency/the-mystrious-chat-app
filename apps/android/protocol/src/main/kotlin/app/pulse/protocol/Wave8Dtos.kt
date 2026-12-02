@@ -221,3 +221,11 @@ object AnuxeveSocialWire {
         return value
     }
 }
+
+
+@Serializable
+data class AnuxeveAuthModeDto(val enabled:Boolean,val available:Boolean?=null)
+@Serializable
+data class AnuxeveChallengeDto(val challengeId:String,val expiresInSeconds:Int)
+@Serializable
+data class AnuxeveResetDto(val ok:Boolean)

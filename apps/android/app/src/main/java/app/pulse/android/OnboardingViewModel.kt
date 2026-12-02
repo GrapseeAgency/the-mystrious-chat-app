@@ -14,6 +14,7 @@ import app.pulse.protocol.PulseJson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +28,7 @@ import kotlinx.coroutines.launch
 //      availability via GET /api/users/check-username (debounced),
 //      skippable. Creates the real account via POST /api/users.
 
-enum class OnboardingStep { CONNECT, NAME, HANDLE }
+enum class OnboardingStep { CONNECT, NAME, HANDLE, PROTECTED }
 
 const val NAME_MAX = 32
 const val USERNAME_MIN = 3
@@ -287,6 +288,17 @@ class OnboardingViewModel @Inject constructor(
         if (s.signingIn) return
         viewModelScope.launch {
             _state.value = _state.value.copy(signingIn = true, connectNotice = null)
+            val origin=app.pulse.core.PulseEndpoints.gatewayHttpUrl
+            val mode=repo.anuxeveAuthMode()
+            if(origin!=app.pulse.core.PulseEndpoints.gatewayHttpUrl){_state.value=_state.value.copy(signingIn=false);return@launch}
+            if(mode.isFailure){
+                _state.value=_state.value.copy(signingIn=false,connectNotice=mode.exceptionOrNull()?.message ?: "Account service unavailable",connectNoticeTone=ConnectNoticeTone.AMBER)
+                return@launch
+            }
+            if(mode.getOrThrow()){
+                _state.value=_state.value.copy(step=OnboardingStep.PROTECTED,signingIn=false,connectNotice=null)
+                return@launch
+            }
             repo.login(DEMO_ACCOUNT_NAME).fold(
                 onSuccess = { user -> complete(user, celebrate) },
                 onFailure = { error ->
@@ -301,6 +313,17 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
+    suspend fun protectedStart(action:String, fields:Map<String,String>):Result<app.pulse.protocol.AnuxeveChallengeDto> = repo.anuxeveAuthStart(action,fields)
+    suspend fun protectedReset(fields:Map<String,String>):Result<Unit> = repo.anuxeveAuthReset(fields)
+    suspend fun protectedEnter(action:String, fields:Map<String,String>):Result<Unit> {
+        val origin=app.pulse.core.PulseEndpoints.gatewayHttpUrl
+        val result=repo.anuxeveAuthEnter(action,fields)
+        if(result.isFailure)return Result.failure(result.exceptionOrNull()!!)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(origin!=app.pulse.core.PulseEndpoints.gatewayHttpUrl)return Result.failure(IllegalStateException("Server changed"))
+        complete(result.getOrThrow())
+        return Result.success(Unit)
+    }
     fun setName(value: String) {
         _state.value = _state.value.copy(
             name = value.take(NAME_MAX),

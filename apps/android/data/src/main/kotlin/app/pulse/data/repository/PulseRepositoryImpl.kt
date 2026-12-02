@@ -733,6 +733,52 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    private fun protectedOrigin(): String? = app.pulse.core.PulseEndpoints.gatewayHttpUrl.takeIf { it.startsWith("https://",ignoreCase=true) && viewerId==null }
+    override suspend fun anuxeveAuthMode(): Result<Boolean> = when(val r=api.anuxeveAuthMode()){
+        is PulseResult.Success -> if(r.value.enabled && r.value.available!=true) Result.failure(IllegalStateException("Account verification is unavailable")) else Result.success(r.value.enabled)
+        is PulseResult.Failure -> Result.failure(IllegalStateException(r.message ?: "Account service unavailable"))
+    }
+    override suspend fun anuxeveAuthStart(action:String,fields:Map<String,String>): Result<app.pulse.protocol.AnuxeveChallengeDto> {
+        val origin=protectedOrigin() ?: return Result.failure(IllegalStateException("Protected accounts require HTTPS and a signed-out session"))
+        if(action !in setOf("signup-start","reset-start"))return Result.failure(IllegalArgumentException("Unknown account action"))
+        val result=api.anuxeveAuthStart(action,fields)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(origin!=protectedOrigin())return Result.failure(IllegalStateException("Server changed"))
+        return when(result){
+            is PulseResult.Success->Result.success(result.value)
+            is PulseResult.Failure->Result.failure(OnboardingError.of(result))
+        }
+    }
+    override suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): Result<User> {
+        val origin=protectedOrigin() ?: return Result.failure(IllegalStateException("Protected accounts require HTTPS and a signed-out session"))
+        if(action !in setOf("signup-verify","login"))return Result.failure(IllegalArgumentException("Unknown account action"))
+        return when(val r=api.anuxeveAuthEnter(action,fields)){
+            is PulseResult.Success->{
+                val user=r.value.user ?: return Result.failure(IllegalStateException("Account not confirmed"))
+                val token=r.value.token?.takeIf{Regex("^[a-f0-9]{64}$").matches(it)}
+                    ?: return Result.failure(IllegalStateException("Session not confirmed"))
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(origin!=protectedOrigin())return Result.failure(IllegalStateException("Account or server changed"))
+                try{
+                    sessionTokenStore.save(token)
+                    Result.success(user.toDomain())
+                }catch(e:kotlinx.coroutines.CancellationException){throw e}
+                catch(e:Exception){Result.failure(IllegalStateException("Could not save your session",e))}
+            }
+            is PulseResult.Failure->Result.failure(OnboardingError.of(r))
+        }
+    }
+    override suspend fun anuxeveAuthReset(fields:Map<String,String>): Result<Unit> {
+        val origin=protectedOrigin() ?: return Result.failure(IllegalStateException("Protected accounts require HTTPS and a signed-out session"))
+        val r=api.anuxeveAuthReset(fields)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(origin!=protectedOrigin())return Result.failure(IllegalStateException("Server changed"))
+        return when(r){
+            is PulseResult.Success->if(r.value.ok)Result.success(Unit) else Result.failure(IllegalStateException("Password reset not confirmed"))
+            is PulseResult.Failure->Result.failure(OnboardingError.of(r))
+        }
+    }
+
     override suspend fun login(name: String): Result<User> =
         when (val r = api.login(name)) {
             is PulseResult.Success -> {

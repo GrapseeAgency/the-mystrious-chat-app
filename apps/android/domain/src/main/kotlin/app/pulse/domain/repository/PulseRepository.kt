@@ -316,6 +316,10 @@ interface PulseRepository {
      * secure store before Result.success surfaces.
      */
     suspend fun login(name: String): Result<User>
+    suspend fun anuxeveAuthMode(): Result<Boolean> = Result.failure(UnsupportedOperationException("Account service unavailable"))
+    suspend fun anuxeveAuthStart(action:String,fields:Map<String,String>): Result<app.pulse.protocol.AnuxeveChallengeDto> = Result.failure(UnsupportedOperationException("Account service unavailable"))
+    suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): Result<User> = Result.failure(UnsupportedOperationException("Account service unavailable"))
+    suspend fun anuxeveAuthReset(fields:Map<String,String>): Result<Unit> = Result.failure(UnsupportedOperationException("Account service unavailable"))
 
     /**
      * Identity forget/switch - the stored session credential must not

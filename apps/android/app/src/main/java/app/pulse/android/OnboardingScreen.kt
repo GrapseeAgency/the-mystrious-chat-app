@@ -133,6 +133,7 @@ fun OnboardingScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val haptics = app.pulse.ui.rememberGatedHaptics()
+    if(state.step==OnboardingStep.PROTECTED){AnuxeveProtectedOnboarding(viewModel);return}
 
     Column(
         modifier = Modifier
@@ -169,6 +170,7 @@ fun OnboardingScreen(
                 )
                 OnboardingStep.NAME -> NameStep(state = state, viewModel = viewModel, haptics = haptics)
                 OnboardingStep.HANDLE -> HandleStep(state = state, viewModel = viewModel, haptics = haptics)
+                OnboardingStep.PROTECTED -> Unit
             }
         }
 

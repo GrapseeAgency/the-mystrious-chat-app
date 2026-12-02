@@ -773,6 +773,34 @@ public struct PulseAPIClient: Sendable {
         return try decoder.decode(WireAuthEnvelope.self, from: data)
     }
 
+    public func anuxeveAuthMode() async throws -> Bool {
+        struct Mode: Decodable { let enabled:Bool;let available:Bool? }
+        let result:Mode=try await get("/api/anuxeve/auth/status")
+        guard !result.enabled || result.available==true else {throw Failure(kind:.server,message:"Account verification is unavailable.")}
+        return result.enabled
+    }
+    public func anuxeveAuthStart(_ action:String, fields:[String:String]) async throws -> String {
+        struct Challenge:Decodable {let challengeId:String;let expiresInSeconds:Int}
+        guard baseURL.scheme?.lowercased()=="https", ["signup-start","reset-start"].contains(action) else {throw Failure(kind:.validation,message:"Protected accounts require HTTPS.")}
+        let data=try await postRaw("/api/anuxeve/auth/"+action,body:fields,timeoutCap:15)
+        let result=try decoder.decode(Challenge.self,from:data)
+        guard result.challengeId.range(of:"^[a-f0-9]{48}$",options:.regularExpression) != nil,result.expiresInSeconds==600 else {throw Failure(kind:.validation,message:"Verification request not confirmed.")}
+        return result.challengeId
+    }
+    public func anuxeveAuthEnter(_ action:String,fields:[String:String]) async throws -> WireAuthEnvelope {
+        guard baseURL.scheme?.lowercased()=="https", ["signup-verify","login"].contains(action) else {throw Failure(kind:.validation,message:"Protected accounts require HTTPS.")}
+        let data=try await postRaw("/api/anuxeve/auth/"+action,body:fields,timeoutCap:15)
+        let result=try decoder.decode(WireAuthEnvelope.self,from:data)
+        guard !result.user.id.isEmpty,let token=result.token,token.range(of:"^[a-f0-9]{64}$",options:.regularExpression) != nil else {throw Failure(kind:.validation,message:"Account session not confirmed.")}
+        return result
+    }
+    public func anuxeveAuthReset(_ fields:[String:String]) async throws {
+        struct Receipt:Decodable {let ok:Bool}
+        guard baseURL.scheme?.lowercased()=="https" else {throw Failure(kind:.validation,message:"Protected accounts require HTTPS.")}
+        let data=try await postRaw("/api/anuxeve/auth/reset-verify",body:fields,timeoutCap:15)
+        guard try decoder.decode(Receipt.self,from:data).ok else {throw Failure(kind:.validation,message:"Password reset not confirmed.")}
+    }
+
     // Wave 8 - settings blob (PulsePrefs server sync)
 
     /// GET /api/settings?userId= → 200 { preferences } (defaults merged

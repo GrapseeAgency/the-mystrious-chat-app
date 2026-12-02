@@ -678,6 +678,23 @@ class PulseApi(
     suspend fun login(name: String): PulseResult<UserAuthEnvelopeDto> =
         post("/api/users/login", jsonOf("name" to name)) { decodeUserAuth(it) }
 
+    suspend fun anuxeveAuthMode(): PulseResult<app.pulse.protocol.AnuxeveAuthModeDto> =
+        get("/api/anuxeve/auth/status") { PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAuthModeDto.serializer(),it) }
+    private fun authFields(fields:Map<String,String>)=buildJsonObject { fields.forEach { (key,value)->put(key,value) } }
+    suspend fun anuxeveAuthStart(action:String,fields:Map<String,String>): PulseResult<app.pulse.protocol.AnuxeveChallengeDto> =
+        post("/api/anuxeve/auth/"+action,authFields(fields),timeoutMillis=15_000) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveChallengeDto.serializer(),it).also { receipt ->
+                if(!Regex("^[a-f0-9]{48}$").matches(receipt.challengeId)||receipt.expiresInSeconds!=600)
+                    throw kotlinx.serialization.SerializationException("Verification request not confirmed")
+            }
+        }
+    suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): PulseResult<UserAuthEnvelopeDto> =
+        post("/api/anuxeve/auth/"+action,authFields(fields),timeoutMillis=15_000) { decodeUserAuth(it) }
+    suspend fun anuxeveAuthReset(fields:Map<String,String>): PulseResult<app.pulse.protocol.AnuxeveResetDto> =
+        post("/api/anuxeve/auth/reset-verify",authFields(fields),timeoutMillis=15_000) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveResetDto.serializer(),it)
+        }
+
     // settings (Wave 8 - src/app/api/settings contract)
 
     /** GET /api/settings?userId= → { preferences } (defaults merged server-side). */

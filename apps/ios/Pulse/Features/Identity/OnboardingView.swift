@@ -358,6 +358,9 @@ struct OnboardingView: View {
     @State private var glowUp = false
     /// guards the one-shot ?login= auto-lookup (web deepLinkHandled parity)
     @State private var deepLinkHandled = false
+    @State private var protectedMode:Bool?
+    @State private var modeError=false
+    @State private var modeRetry=0
 
     init(session: PulseSession, prefs: PulsePrefs, deepLinkLoginName: String? = nil, onPicked: @escaping () -> Void) {
         self.session = session
@@ -386,6 +389,29 @@ struct OnboardingView: View {
     }
 
     var body: some View {
+        Group {
+            if protectedMode == true {
+                AnuxeveProtectedOnboarding(session:session,prefs:prefs,onPicked:onPicked)
+            } else if protectedMode == false {
+                legacyBody
+            } else if modeError {
+                VStack(spacing:16){Text("Account service unavailable.");Button("Retry"){modeRetry+=1}}
+            } else {
+                ProgressView("Checking account service…")
+            }
+        }
+        .task(id:modeRetry){
+            modeError=false
+            do {
+                let client=PulseAPIClient(baseURL:session.api.baseURL,userId:"")
+                let mode=try await client.anuxeveAuthMode()
+                guard !Task.isCancelled,client.baseURL==session.api.baseURL else{return}
+                protectedMode=mode
+            }catch {if !Task.isCancelled{modeError=true}}
+        }
+    }
+
+    private var legacyBody: some View {
         ScrollView {
             VStack(spacing: 20) {
                 hero
@@ -959,5 +985,161 @@ private extension Color {
             green: Double((hex >> 8) & 0xFF) / 255.0,
             blue: Double(hex & 0xFF) / 255.0,
         )
+    }
+}
+
+
+/// Verified onboarding keeps passwords and codes in ephemeral view state.
+@MainActor
+struct AnuxeveProtectedOnboarding: View {
+    let session:PulseSession
+    let prefs:PulsePrefs
+    let onPicked:()->Void
+    private enum Step:String {case identity,credentials,profile,verify,login,reset,resetVerify}
+    @State private var step:Step = .identity
+    @State private var name=""
+    @State private var username=""
+    @State private var birth=Calendar.current.date(byAdding:.year,value:-18,to:Date()) ?? Date()
+    @State private var email=""
+    @State private var password=""
+    @State private var color="emerald"
+    @State private var tree="oak"
+    @State private var challenge=""
+    @State private var code=""
+    @State private var notice:String?
+    @State private var error:String?
+    @State private var work:UUID?
+    private var heading:String {
+        switch step {
+        case .identity:return "1 · Your identity"
+        case .credentials:return "2 · Your credentials"
+        case .profile:return "3 · Make it yours"
+        case .verify:return "4 · Verify your email"
+        case .login:return "Welcome back"
+        case .reset:return "Recover your account"
+        case .resetVerify:return "Choose a new password"
+        }
+    }
+    var body:some View{
+        ScrollView{
+            VStack(alignment:.leading,spacing:16){
+                Text("ANUXEVE").font(.title.bold()).foregroundStyle(.teal)
+                Text(heading).font(.title2.weight(.semibold))
+                if step == .identity {
+                    TextField("Display name",text:$name).textContentType(.name)
+                    TextField("Username",text:$username).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    DatePicker("Date of birth",selection:$birth,in:...Date(),displayedComponents:.date)
+                    Text("Private. Adults-only preview.").font(.caption).foregroundStyle(.secondary)
+                }
+                if [.credentials,.login,.reset].contains(step) {
+                    TextField("Email",text:$email).textContentType(.emailAddress).keyboardType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled().disabled(work != nil)
+                }
+                if [.credentials,.login,.resetVerify].contains(step){
+                    SecureField(step == .resetVerify ? "New password":"Password",text:$password).textContentType(step == .login ? .password:.newPassword).disabled(work != nil)
+                    Text("At least 15 characters.").font(.caption).foregroundStyle(.secondary)
+                }
+                if step == .profile {
+                    Text("Avatar color").font(.headline)
+                    LazyVGrid(columns:[GridItem(.adaptive(minimum:68))]){
+                        ForEach(["emerald","rose","amber","violet","teal","orange","pink","cyan"],id:\.self){c in
+                            Button {color=c} label:{
+                                VStack {Circle().fill(PulseTheme.color(named:c)).frame(width:36,height:36).overlay{if color==c{Image(systemName:"checkmark").foregroundStyle(.white)}};Text(c.capitalized).font(.caption)}
+                            }.buttonStyle(.plain).accessibilityAddTraits(color==c ? .isSelected:[]).disabled(work != nil)
+                        }
+                    }
+                    Picker("Your tree",selection:$tree){
+                        ForEach(["oak","willow","pine"],id:\.self){Text($0.capitalized).tag($0)}
+                    }.pickerStyle(.segmented).disabled(work != nil)
+                }
+                if step == .verify || step == .resetVerify{
+                    TextField("Six-digit email code",text:$code).keyboardType(.numberPad).textContentType(.oneTimeCode).disabled(work != nil)
+                    Text("Code expires after 10 minutes.").font(.caption).foregroundStyle(.secondary)
+                }
+                if let notice {Text(notice).font(.footnote).foregroundStyle(.secondary)}
+                if let error {Text(error).font(.footnote).foregroundStyle(.red)}
+                Button(action:submit) {
+                    Text(work != nil ? "Working…" : buttonTitle).frame(maxWidth:.infinity,minHeight:44)
+                }.buttonStyle(.borderedProminent).disabled(work != nil)
+                Group{
+                    switch step{
+                    case .identity:Button("Already have an account? Sign in"){go(.login)}
+                    case .login:Button("Create account"){go(.identity)};Button("Forgot password?"){go(.reset)}
+                    case .credentials:Button("Back"){go(.identity)}
+                    case .profile:Button("Back"){go(.credentials)}
+                    case .verify:Button("Restart sign up"){go(.identity)}
+                    default:Button("Back to sign in"){go(.login)}
+                    }
+                }.buttonStyle(.borderless).disabled(work != nil)
+            }.textFieldStyle(.roundedBorder).padding(24).frame(maxWidth:500)
+            .frame(maxWidth:.infinity)
+        }
+        .task(id:work){await run()}
+    }
+    private func submit(){
+        guard work==nil else{return}
+        error=nil;notice=nil
+        if step == .identity{
+            let age=Calendar.current.dateComponents([.year],from:birth,to:Date()).year ?? -1
+            guard !name.trimmingCharacters(in:.whitespaces).isEmpty,name.utf16.count<=32,username.range(of:"^[a-z0-9_]{3,20}$",options:.regularExpression) != nil,(18...120).contains(age) else{error="Enter a display name, valid username and adult date of birth.";return}
+            step = .credentials
+        }else if step == .credentials{
+            guard validPassword,email.contains("@") else{error="Enter a valid email and password of at least 15 characters.";return}
+            step = .profile
+        }else{
+            if [.login,.resetVerify].contains(step),!validPassword{error="Use at least 15 characters and at most 256 UTF-8 bytes.";return}
+            if [.verify,.resetVerify].contains(step),code.range(of:"^[0-9]{6}$",options:.regularExpression)==nil{error="Enter the six-digit code.";return}
+            work=UUID()
+        }
+    }
+    private var validPassword:Bool{password.unicodeScalars.count>=15 && password.utf8.count<=256}
+    private func run() async{
+        guard work != nil else{return}
+        let generation=session.sessionGeneration,client=PulseAPIClient(baseURL:session.api.baseURL,userId:"")
+        do{
+            switch step{
+            case .profile:
+                let fmt=DateFormatter();fmt.calendar=Calendar(identifier:.gregorian);fmt.locale=Locale(identifier:"en_US_POSIX");fmt.dateFormat="yyyy-MM-dd"
+                let value=try await client.anuxeveAuthStart("signup-start",fields:["name":name,"username":username,"birthDate":fmt.string(from:birth),"email":email,"password":password,"color":color,"treeStyle":tree])
+                guard current(generation,client) else{return}
+                challenge=value;password="";code="";step = .verify;notice="If registration is available, check your email."
+            case .verify,.login:
+                let action=step == .verify ? "signup-verify":"login"
+                let fields=step == .verify ? ["challengeId":challenge,"code":code]:["email":email,"password":password]
+                let receipt=try await client.anuxeveAuthEnter(action,fields:fields)
+                guard current(generation,client),let token=receipt.token else{return}
+                let viewer=PulseViewer(from:receipt.user)
+                prefs.setViewer(viewer);PulseKeychain.shared.saveSessionToken(token)
+                guard PulseKeychain.shared.loadSessionToken()==token else{prefs.setViewer(nil);error="Could not securely store the session.";work=nil;return}
+                password="";code="";session.start(as:viewer);onPicked()
+            case .reset:
+                let value=try await client.anuxeveAuthStart("reset-start",fields:["email":email])
+                guard current(generation,client) else{return}
+                challenge=value;step = .resetVerify;notice="If an account exists, check your email."
+            case .resetVerify:
+                try await client.anuxeveAuthReset(["challengeId":challenge,"code":code,"password":password])
+                guard current(generation,client) else{return}
+                go(.login);notice="Password changed. Sign in again."
+            default:break
+            }
+        }catch let failure as PulseAPIClient.Failure {if current(generation,client){error=failure.message ?? "Account request failed."}}
+        catch{if current(generation,client){self.error="Account request failed. Try again."}}
+        if current(generation,client){work=nil}
+    }
+    private var buttonTitle:String{
+        switch step{
+        case .profile:return "Send verification code"
+        case .verify:return "Create account"
+        case .login:return "Sign in"
+        case .reset:return "Send recovery code"
+        case .resetVerify:return "Reset password"
+        default:return "Continue"
+        }
+    }
+    private func current(_ generation:UUID,_ client:PulseAPIClient)->Bool{
+        !Task.isCancelled && session.sessionGeneration==generation && session.api.baseURL==client.baseURL
+    }
+    private func go(_ next:Step){
+        step=next;error=nil;notice=nil;code=""
+        if [.identity,.login,.reset].contains(next){password="";challenge=""}
     }
 }
