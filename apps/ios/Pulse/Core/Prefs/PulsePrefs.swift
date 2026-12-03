@@ -538,6 +538,8 @@ public final class PulsePrefs: ObservableObject {
     /// aero). The raw value stored under "pulse.uiTheme.v2" is byte-identical
     /// to the web's zustand-persist payload.
     public func setUiTheme(_ theme: PulseUiThemeId) {
+        guard theme != uiTheme else { return }
+        PulseTheme.activeUiTheme = theme
         uiTheme = theme
         defaults.set(theme.rawValue, forKey: Self.uiThemeKey)
     }

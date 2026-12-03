@@ -58,14 +58,14 @@ internal fun MirrorDock(
 ) {
     Row(
         modifier.navigationBarsPadding().padding(horizontal=8.dp,vertical=8.dp)
-            .widthIn(max=480.dp).fillMaxWidth().clip(CircleShape).background(MirrorArt.Panel)
+            .widthIn(max=480.dp).fillMaxWidth().clip(CircleShape).background(BotanicalChrome.panel)
             .border(1.dp,MirrorArt.Hairline,CircleShape).padding(4.dp),
         verticalAlignment=Alignment.CenterVertically,
     ){
         MirrorDockItem(MirrorTab.Chats,"PChats","Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f))
         MirrorDockItem(MirrorTab.Contacts,"PContacts","Explore",activeTab==MirrorTab.Contacts,0,onTab,Modifier.weight(1f))
         Box(Modifier.weight(1f),contentAlignment=Alignment.Center){
-            Box(Modifier.size(48.dp).clip(CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFF0A35C),Color(0xFFD95F22))))
+            Box(Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.fab)
                 .mirrorPressClick(onClick=onFab),contentAlignment=Alignment.Center){
                 MirrorLucideIcon("LPlus",tint=Color.White,modifier=Modifier.size(24.dp))
             }
@@ -92,7 +92,7 @@ private fun MirrorDockItem(
         // NOT pure white and NOT the orange accent), inactive = var(--art-dim)
         // #9b8c7b. R88's accent reading misquoted the web; this is the
         // byte-matched value.
-        targetValue = if (active) MirrorArt.Text else MirrorArt.Dim,
+        targetValue = if (active) BotanicalChrome.text else BotanicalChrome.muted,
         animationSpec = spring(
             dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
             stiffness = androidx.compose.animation.core.Spring.StiffnessMedium,

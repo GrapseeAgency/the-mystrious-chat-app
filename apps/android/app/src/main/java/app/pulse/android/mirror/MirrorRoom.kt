@@ -1631,7 +1631,7 @@ internal fun MirrorRoom(
                 .imePadding(),
         ) {
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
-            Column(Modifier.background(Color(0xB30D0906))) {
+            Column(Modifier.background(BotanicalChrome.roomHeader)) {
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -1707,7 +1707,7 @@ internal fun MirrorRoom(
                             // web: the typing label wins and renders italic accent-2
                             Text(
                                 if (typerLabel.isNotEmpty()) typerLabel else subtitle,
-                                color = if (typerLabel.isNotEmpty()) MirrorArt.Accent2 else MirrorArt.Dim,
+                                color = if (typerLabel.isNotEmpty()) BotanicalChrome.accent else BotanicalChrome.muted,
                                 fontSize = 11.sp,
                                 lineHeight = 13.sp,
                                 fontWeight = if (typerLabel.isNotEmpty()) FontWeight.Medium else FontWeight.Normal,
@@ -4414,6 +4414,7 @@ internal fun mirrorBubbleShapeOf(mine: Boolean, deleted: Boolean) =
 internal fun Modifier.mirrorBubbleShape(mine: Boolean, deleted: Boolean): Modifier =
     this.clip(mirrorBubbleShapeOf(mine, deleted))
 
+@Composable
 internal fun Modifier.mirrorBubbleBackground(mine: Boolean, deleted: Boolean): Modifier =
     when {
         deleted -> this.drawBehind {
@@ -4426,8 +4427,8 @@ internal fun Modifier.mirrorBubbleBackground(mine: Boolean, deleted: Boolean): M
                 cornerRadius = CornerRadius(16.dp.toPx()),
             )
         }
-        mine -> this.background(MirrorArt.BubbleOut)
-        else -> this.background(MirrorArt.BubbleIn)
+        mine -> this.background(BotanicalChrome.outgoing)
+        else -> this.background(BotanicalChrome.incoming)
     }
 
 /** Does the body mention the viewer (@Name, case-insensitive)? */

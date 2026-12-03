@@ -365,14 +365,34 @@ extension PulseTheme {
     }
     /// Warm radial glow behind room headers (#7A4E33, rendered at 35%).
     static let emberGlowColor = PulseUiThemeColor(hex: "#7A4E33").color
+    private static func botanicalInk(autumn: String, cherry: String, birch: String) -> Color {
+        let hex: String
+        switch activeUiTheme {
+        case .sakura: hex = cherry
+        case .birch: hex = birch
+        default: hex = autumn
+        }
+        return PulseUiThemeColor(hex: hex).color
+    }
+
     /// Chrome surface (dock pill, composer field, dark circles).
-    static let emberChrome = PulseUiThemeColor(hex: "#1C1410").color
+    static var emberChrome: Color {
+        botanicalInk(autumn: "#1C1410", cherry: "#211824", birch: "#172425")
+    }
     /// Bubble fills: incoming #2E2824, outgoing #17110D.
-    static let emberBubbleIncoming = PulseUiThemeColor(hex: "#2E2824").color
-    static let emberBubbleOutgoing = PulseUiThemeColor(hex: "#17110D").color
+    static var emberBubbleIncoming: Color {
+        botanicalInk(autumn: "#2E2824", cherry: "#322438", birch: "#243535")
+    }
+    static var emberBubbleOutgoing: Color {
+        botanicalInk(autumn: "#17110D", cherry: "#211621", birch: "#162322")
+    }
     /// The Ember signal pair (send button, story rings, primary moments).
-    static let emberGlowTop = PulseUiThemeColor(hex: "#FFB86B").color
-    static let emberGlowBottom = PulseUiThemeColor(hex: "#FF7A3D").color
+    static var emberGlowTop: Color {
+        botanicalInk(autumn: "#FFB86B", cherry: "#F2AAC8", birch: "#B7D6C6")
+    }
+    static var emberGlowBottom: Color {
+        botanicalInk(autumn: "#FF7A3D", cherry: "#C792BB", birch: "#9EB5C5")
+    }
     static var emberSignalGradient: LinearGradient {
         LinearGradient(
             colors: [emberGlowTop, emberGlowBottom],
@@ -383,12 +403,18 @@ extension PulseTheme {
     static let emberRed = PulseUiThemeColor(hex: "#FF453A").color
     static let emberOnline = PulseUiThemeColor(hex: "#FF9F0A").color
     /// Ring color for dots/badges floating on the ember ground.
-    static let emberDotRing = PulseUiThemeColor(hex: "#1C1410").color
+    static var emberDotRing: Color {
+        botanicalInk(autumn: "#1C1410", cherry: "#211824", birch: "#172425")
+    }
     /// R94 - web art-token truth (globals.css:432/434): the dock's active
     /// tab renders the warm ember cream (--art-text), inactive the ember
     /// dim (--art-dim) - never pure white.
-    static let emberText = PulseUiThemeColor(hex: "#F5EFE8").color
-    static let emberDim = PulseUiThemeColor(hex: "#9B8C7B").color
+    static var emberText: Color {
+        botanicalInk(autumn: "#F5EFE8", cherry: "#F8EFF6", birch: "#ECF5F1")
+    }
+    static var emberDim: Color {
+        botanicalInk(autumn: "#9B8C7B", cherry: "#B9A7B6", birch: "#A1B7B2")
+    }
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -477,9 +503,7 @@ extension View {
     /// adaptive tokens resolve onto the ember ground.
     func emberScreen(headerGlow: Bool = false) -> some View {
         ZStack {
-            Rectangle()
-                .fill(PulseTheme.emberBackdrop)
-                .ignoresSafeArea()
+            PulseSeasonalBackdrop().ignoresSafeArea()
             if headerGlow {
                 EmberRadialGlow()
                     .ignoresSafeArea()
@@ -779,20 +803,43 @@ struct PulseSeasonalBackdrop: View {
                             (0.52, 0.058), (0.62, 0.115), (0.73, 0.14), (0.65, 0.198),
                             (0.50, 0.235), (0.38, 0.25), (0.25, 0.288), (0.59, 0.32), (0.89, 0.09),
                         ]
-                        for (x, y) in sprays {
-                            let center = point(x, y)
-                            for petal in 0..<5 {
-                                let angle = Double(petal) * .pi * 2 / 5
-                                let dx = unit * 0.011 * CGFloat(cos(angle))
-                                let dy = unit * 0.011 * CGFloat(sin(angle))
-                                let r = unit * 0.009
-                                details.addEllipse(in: CGRect(x: center.x + dx - r, y: center.y + dy - r,
-                                                              width: 2 * r, height: 2 * r))
+                        var stems = Path()
+                        var centers = Path()
+                        for (index, spray) in sprays.enumerated() {
+                            let anchor = point(spray.0, spray.1)
+                            for bloom in 0..<(2 + index % 3) {
+                                let angle = CGFloat(index) * 2.4 + CGFloat(bloom) * 2.1
+                                let cx = anchor.x + cos(angle) * unit * 0.036
+                                let cy = anchor.y + sin(angle) * unit * 0.038
+                                let scale = unit * (0.008 + CGFloat((index + bloom) % 4) * 0.002)
+                                stems.move(to: anchor)
+                                stems.addQuadCurve(to: CGPoint(x: cx, y: cy), control: CGPoint(x: cx, y: anchor.y))
+                                for petal in 0..<5 {
+                                    let rotation = angle + CGFloat(petal) * 2 * .pi / 5
+                                    let c = cos(rotation)
+                                    let d = sin(rotation)
+                                    func petalPoint(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                                        CGPoint(x: cx + scale * (x*c-y*d), y: cy + scale * (x*d+y*c))
+                                    }
+                                    let base = petalPoint(0.12, 0)
+                                    details.move(to: base)
+                                    details.addQuadCurve(to: petalPoint(1.38, -0.60), control: petalPoint(0.45, -0.65))
+                                    details.addQuadCurve(to: petalPoint(1.14, 0), control: petalPoint(1.31, -0.18))
+                                    details.addQuadCurve(to: petalPoint(1.38, 0.60), control: petalPoint(1.31, 0.18))
+                                    details.addQuadCurve(to: base, control: petalPoint(0.45, 0.65))
+                                    details.closeSubpath()
+                                }
+                                let core = scale * 0.19
+                                centers.addEllipse(in: CGRect(x: cx-core, y: cy-core, width: core*2, height: core*2))
                             }
                         }
                         context.stroke(trunks, with: .color(tokens.accent.color.opacity(0.16)), lineWidth: unit * 0.006)
-                        context.fill(details, with: .color(tokens.accent.color.opacity(0.16)))
+                        context.stroke(stems, with: .color(tokens.accent.color.opacity(0.20)), lineWidth: unit * 0.002)
+                        context.fill(details, with: .color(PulseUiThemeColor(hex: "#FFE9F2").color.opacity(0.38)))
+                        context.fill(centers, with: .color(PulseUiThemeColor(hex: "#F5C192").color.opacity(0.53)))
                     } else {
+                        var twigs = Path()
+                        var leaves = Path()
                         let positions: [CGFloat] = [0.036, 0.11, 0.22, 0.80, 0.91, 0.978]
                         for (index, x) in positions.enumerated() {
                             let bend: CGFloat = index.isMultiple(of: 2) ? 0.04 : -0.03
@@ -809,19 +856,82 @@ struct PulseSeasonalBackdrop: View {
                                 let t = CGFloat(step) / 10
                                 let dot = point(x + bend * (1 - t) * (0.5 + 1.5 * t), t)
                                 let y = dot.y + unit * 0.04 * CGFloat(index % 3)
-                                details.move(to: CGPoint(x: dot.x - unit * 0.004, y: y))
-                                details.addLine(to: CGPoint(x: dot.x + unit * (0.006 + 0.003 * CGFloat(step % 3)), y: y + unit * 0.003))
+                                let mark = unit * (0.004 + 0.0025 * CGFloat(step % 3))
+                                details.move(to: CGPoint(x: dot.x-mark, y: y))
+                                details.addLine(to: CGPoint(x: dot.x+mark, y: y-unit*0.002))
+                                details.addLine(to: CGPoint(x: dot.x+mark*0.44, y: y+unit*0.003))
+                                details.addLine(to: CGPoint(x: dot.x-mark*0.48, y: y+unit*0.004))
+                                details.closeSubpath()
+                                if step <= 3 && index % 2 == step % 2 {
+                                    let direction: CGFloat = index < 3 ? 1 : -1
+                                    let tip = dot.x + direction*unit*0.13
+                                    twigs.move(to: CGPoint(x: dot.x, y: y))
+                                    twigs.addQuadCurve(to: CGPoint(x: tip+direction*unit*0.021, y: y-unit*0.005),
+                                                       control: CGPoint(x: tip, y: y-unit*0.066))
+                                    for leaf in 0...2 {
+                                        let x = tip + direction*unit*0.02*CGFloat(leaf)
+                                        let yy = y-unit*(0.018-0.010*CGFloat(leaf))
+                                        let q = unit*0.01
+                                        leaves.move(to: CGPoint(x: x, y: yy-q))
+                                        for (dx, dy) in [(-0.4, -0.28), (-0.29, -0.30), (-0.73, 0.43),
+                                                         (0.73, 0.43), (0.29, -0.30), (0.4, -0.28)] as [(CGFloat, CGFloat)] {
+                                            leaves.addLine(to: CGPoint(x: x+q*dx, y: yy+q*dy))
+                                        }
+                                        leaves.closeSubpath()
+                                    }
+                                }
                             }
                         }
                         context.fill(trunks, with: .color(tokens.accent.color.opacity(0.085)))
-                        context.stroke(details, with: .color(tokens.pageBg.color.opacity(0.56)), lineWidth: unit * 0.003)
+                        context.fill(details, with: .color(tokens.pageBg.color.opacity(0.70)))
+                        context.stroke(twigs, with: .color(tokens.accent.color.opacity(0.20)), lineWidth: unit * 0.002)
+                        context.fill(leaves, with: .color(tokens.accent.color.opacity(0.26)))
                     }
                 }
             }
             .accessibilityHidden(true)
             .allowsHitTesting(false)
         } else {
-            Rectangle().fill(PulseTheme.emberBackdrop)
+            ZStack {
+                Rectangle().fill(PulseTheme.emberBackdrop)
+                if theme == .glass { mapleCanopy }
+            }
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+        }
+    }
+
+    private var mapleCanopy: some View {
+        Canvas { context, size in
+            let unit = min(size.width, size.height)
+            let lobes: [(CGFloat, CGFloat)] = [(0,-1), (0.18,-0.53), (0.52,-0.66), (0.47,-0.30),
+                (0.90,-0.19), (0.58,0.11), (0.65,0.35), (0.27,0.33), (0,0.61),
+                (-0.27,0.33), (-0.65,0.35), (-0.58,0.11), (-0.90,-0.19), (-0.47,-0.30),
+                (-0.52,-0.66), (-0.18,-0.53)]
+            let placements: [(CGFloat, CGFloat, CGFloat)] = [(0.04,0.08,-0.62), (0.11,0.13,0.37),
+                                                                (0.92,0.04,0.69), (0.98,0.17,-0.25)]
+            var silhouettes = Path()
+            var veins = Path()
+            for (index, k) in placements.enumerated() {
+                let scale = unit*(0.043+0.013*CGFloat(index%3))
+                let c = cos(k.2), d = sin(k.2)
+                func leafPoint(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                    CGPoint(x: k.0*size.width + scale*(x*c-y*d), y: k.1*size.height + scale*(x*d+y*c))
+                }
+                silhouettes.move(to: leafPoint(lobes[0].0,lobes[0].1))
+                for (x,y) in lobes.dropFirst() { silhouettes.addLine(to: leafPoint(x,y)) }
+                silhouettes.closeSubpath()
+                let hub = leafPoint(0,0.32)
+                for tip in [0,2,4,12,14] {
+                    veins.move(to: hub)
+                    veins.addLine(to: leafPoint(lobes[tip].0*0.86,lobes[tip].1*0.86))
+                }
+                veins.move(to: hub)
+                veins.addLine(to: leafPoint(0,0.80))
+            }
+            context.fill(silhouettes, with: .color(PulseUiThemeColor(hex: "#C9723D").color.opacity(0.14)))
+            context.stroke(veins, with: .color(PulseUiThemeColor(hex: "#F3AC71").color.opacity(0.19)),
+                           lineWidth: unit*0.0017)
         }
     }
 }

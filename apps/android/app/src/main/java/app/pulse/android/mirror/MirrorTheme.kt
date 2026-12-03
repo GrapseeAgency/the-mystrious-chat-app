@@ -175,6 +175,7 @@ internal object MirrorArt {
 // input handling or motion. The original Autumn modifier is used verbatim.
 internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier): Modifier {
     val cherry = theme == app.pulse.ui.PulseUiTheme.SAKURA
+    if (theme == app.pulse.ui.PulseUiTheme.GLASS) return autumn.then(mapleCanopy())
     if (!cherry && theme != app.pulse.ui.PulseUiTheme.BIRCH) return autumn
     return Modifier.drawWithCache {
         val w = size.width
@@ -192,6 +193,8 @@ internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier
         )
         val trunks = Path()
         val details = Path()
+        val veins = Path()
+        val cores = Path()
         if (cherry) {
             trunks.moveTo(w, 0f)
             trunks.cubicTo(w*.86f,h*.10f,w*.79f,h*.12f,w*.66f,h*.20f)
@@ -202,15 +205,35 @@ internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier
             trunks.quadraticBezierTo(w*.59f,h*.25f,w*.58f,h*.35f)
             val sprays = listOf(.52f to .058f,.62f to .115f,.73f to .14f,.65f to .198f,
                 .50f to .235f,.38f to .25f,.25f to .288f,.59f to .32f,.89f to .09f)
-            for ((x,y) in sprays) {
-                for (i in 0 until 5) {
-                    val angle = i * 1.256637f
-                    val dx = kotlin.math.cos(angle) * u * .011f
-                    val dy = kotlin.math.sin(angle) * u * .011f
-                    val r = u * .009f
-                    details.addOval(androidx.compose.ui.geometry.Rect(
-                        x*w+dx-r,y*h+dy-r,x*w+dx+r,y*h+dy+r,
-                    ))
+            // Yoshino flower clusters are held out from the spreading wood on
+            // slender pedicels. Each petal has the shallow cleft of a cherry.
+            for ((index, pair) in sprays.withIndex()) {
+                val (x, y) = pair
+                for (bloom in 0 until 2 + index % 3) {
+                    val angle = (index * 2.4f + bloom * 2.1f)
+                    val cx = x*w + kotlin.math.cos(angle)*u*.036f
+                    val cy = y*h + kotlin.math.sin(angle)*u*.038f
+                    val scale = u * (.008f + ((index+bloom)%4)*.002f)
+                    veins.moveTo(x*w,y*h)
+                    veins.quadraticBezierTo(cx, y*h, cx, cy)
+                    for (petal in 0 until 5) {
+                        val rotation = angle + petal * 1.256637f
+                        fun point(x: Float, y: Float) = Offset(
+                            cx + scale*(x*kotlin.math.cos(rotation)-y*kotlin.math.sin(rotation)),
+                            cy + scale*(x*kotlin.math.sin(rotation)+y*kotlin.math.cos(rotation)),
+                        )
+                        val p0=point(.12f,0f); val p1=point(.45f,-.65f); val p2=point(1.38f,-.60f)
+                        val p3=point(1.31f,-.18f); val p4=point(1.14f,0f); val p5=point(1.31f,.18f)
+                        val p6=point(1.38f,.60f); val p7=point(.45f,.65f)
+                        details.moveTo(p0.x,p0.y)
+                        details.quadraticBezierTo(p1.x,p1.y,p2.x,p2.y)
+                        details.quadraticBezierTo(p3.x,p3.y,p4.x,p4.y)
+                        details.quadraticBezierTo(p5.x,p5.y,p6.x,p6.y)
+                        details.quadraticBezierTo(p7.x,p7.y,p0.x,p0.y)
+                        details.close()
+                    }
+                    val core = scale*.19f
+                    cores.addOval(androidx.compose.ui.geometry.Rect(cx-core,cy-core,cx+core,cy+core))
                 }
             }
         } else {
@@ -225,8 +248,28 @@ internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier
                     val t=step/10f
                     val cx=w*(x+bend*(1f-t)*(.5f+1.5f*t))
                     val cy=h*t+u*.04f*(index%3)
-                    details.moveTo(cx-u*.004f,cy)
-                    details.lineTo(cx+u*(.006f+.003f*(step%3)),cy+u*.003f)
+                    val mark = u * (.004f + .0025f * (step % 3))
+                    details.moveTo(cx-mark,cy)
+                    details.lineTo(cx+mark,cy-u*.002f)
+                    details.lineTo(cx+mark*.44f,cy+u*.003f)
+                    details.lineTo(cx-mark*.48f,cy+u*.004f)
+                    details.close()
+                    if (step <= 3 && index % 2 == step % 2) {
+                        val direction = if (index < 3) 1f else -1f
+                        val tip = cx + direction*u*.13f
+                        veins.moveTo(cx,cy)
+                        veins.quadraticBezierTo(tip,cy-u*.066f,tip+direction*u*.021f,cy-u*.005f)
+                        for (leaf in 0..2) {
+                            val lx = tip + direction*u*.02f*leaf
+                            val ly = cy-u*(.018f-.010f*leaf)
+                            val q = u*.01f
+                            cores.moveTo(lx,ly-q)
+                            cores.lineTo(lx-q*.4f,ly-q*.28f); cores.lineTo(lx-q*.29f,ly-q*.3f)
+                            cores.lineTo(lx-q*.73f,ly+q*.43f); cores.lineTo(lx+q*.73f,ly+q*.43f)
+                            cores.lineTo(lx+q*.29f,ly-q*.3f); cores.lineTo(lx+q*.4f,ly-q*.28f)
+                            cores.close()
+                        }
+                    }
                 }
             }
         }
@@ -235,8 +278,93 @@ internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier
             drawRect(mist)
             if (cherry) drawPath(trunks, accent.copy(alpha=.16f), style=Stroke(width=u*.006f))
             else drawPath(trunks, accent.copy(alpha=.085f))
-            if (cherry) drawPath(details, accent.copy(alpha=.16f))
-            else drawPath(details, theme.pageBaseDark.copy(alpha=.56f), style=Stroke(width=u*.003f))
+            drawPath(veins, accent.copy(alpha=.20f), style=Stroke(width=u*.002f))
+            if (cherry) {
+                drawPath(details, Color(0xFFFFE9F2).copy(alpha=.38f))
+                drawPath(cores, Color(0xFFF5C192).copy(alpha=.53f))
+            } else {
+                drawPath(details, theme.pageBaseDark.copy(alpha=.70f))
+                drawPath(cores, accent.copy(alpha=.26f))
+            }
         }
+    }
+}
+
+
+/** Colors sampled from the selected app theme, not from a room wallpaper.
+ * The legacy palette is the fallback so a theme switch never rewrites room preferences. */
+internal object BotanicalChrome {
+    private fun pick(theme: app.pulse.ui.PulseUiTheme, autumn: Color, cherry: Long, birch: Long): Color =
+        when (theme) {
+            app.pulse.ui.PulseUiTheme.SAKURA -> Color(cherry)
+            app.pulse.ui.PulseUiTheme.BIRCH -> Color(birch)
+            else -> autumn
+        }
+
+    val accent: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6)
+    val text: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Text, 0xFFF8EFF6, 0xFFECF5F1)
+    val muted: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Dim, 0xFFB9A7B6, 0xFFA1B7B2)
+    val panel: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Panel, 0xDC211824, 0xDC172425)
+    val roomHeader: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, Color(0xB30D0906), 0xD9211824, 0xD9172425)
+    val incoming: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleIn, 0xFF322438, 0xFF243535)
+    val outgoing: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleOut, 0xFFF6E8F1, 0xFFE4F1EA)
+    val fab: Brush
+        @Composable get() {
+            val theme = app.pulse.ui.LocalPulseUiTheme.current
+            return Brush.linearGradient(
+                when (theme) {
+                    app.pulse.ui.PulseUiTheme.SAKURA -> listOf(Color(0xFFA74877), Color(0xFF773660))
+                    app.pulse.ui.PulseUiTheme.BIRCH -> listOf(Color(0xFF4B7668), Color(0xFF35576A))
+                    else -> listOf(Color(0xFFF0A35C), Color(0xFFD95F22))
+                },
+            )
+        }
+}
+
+
+// Traced from the five-lobed silhouette and branching veins of sugar maple.
+// Kept at the edges and off the central message/reading column.
+private fun mapleCanopy(): Modifier = Modifier.drawWithCache {
+    val width = size.width
+    val height = size.height
+    val unit = minOf(width, height)
+    val lobes = listOf(0f to -1f, .18f to -.53f, .52f to -.66f, .47f to -.30f,
+        .90f to -.19f, .58f to .11f, .65f to .35f, .27f to .33f, 0f to .61f,
+        -.27f to .33f, -.65f to .35f, -.58f to .11f, -.90f to -.19f,
+        -.47f to -.30f, -.52f to -.66f, -.18f to -.53f)
+    val placements = listOf(Triple(.04f,.08f,-.62f), Triple(.11f,.13f,.37f),
+        Triple(.92f,.04f,.69f), Triple(.98f,.17f,-.25f))
+    val silhouettes = Path()
+    val veins = Path()
+    for ((index, placement) in placements.withIndex()) {
+        val (x,y,angle) = placement
+        val scale = unit*(.043f+.013f*(index%3))
+        val c = kotlin.math.cos(angle)
+        val d = kotlin.math.sin(angle)
+        fun leafPoint(px: Float, py: Float) = Offset(x*width+scale*(px*c-py*d), y*height+scale*(px*d+py*c))
+        for ((n, p) in lobes.withIndex()) {
+            val pt = leafPoint(p.first,p.second)
+            if (n == 0) silhouettes.moveTo(pt.x, pt.y) else silhouettes.lineTo(pt.x, pt.y)
+        }
+        silhouettes.close()
+        val hub = leafPoint(0f,.32f)
+        for (tip in listOf(0,2,4,12,14)) {
+            val end = leafPoint(lobes[tip].first*.86f,lobes[tip].second*.86f)
+            veins.moveTo(hub.x,hub.y)
+            veins.lineTo(end.x,end.y)
+        }
+        val stem = leafPoint(0f,.80f)
+        veins.moveTo(hub.x,hub.y); veins.lineTo(stem.x,stem.y)
+    }
+    onDrawBehind {
+        drawPath(silhouettes, Color(0xFFC9723D).copy(alpha=.14f))
+        drawPath(veins, Color(0xFFF3AC71).copy(alpha=.19f), style=Stroke(width=unit*.0017f))
     }
 }
