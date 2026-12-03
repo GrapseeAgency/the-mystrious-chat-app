@@ -283,7 +283,7 @@ struct CallView: View {
                         CallActionButton(
                             label: engine.speakerOn ? "Speaker" : "Earpiece",
                             icon: engine.speakerOn ? "speaker.wave.2.fill" : "iphone.gen3",
-                            tone: .neutral,
+                            tone: engine.speakerOn ? .selected : .neutral,
                             size: 60,
                         ) {
                             engine.toggleSpeaker()
@@ -369,6 +369,7 @@ private struct HaloPulse: ViewModifier {
 struct CallActionButton: View {
     enum Tone {
         case neutral
+        case selected
         case danger
         case dangerSoft
         case accept
@@ -379,6 +380,10 @@ struct CallActionButton: View {
     let tone: Tone
     let size: CGFloat
     let action: () -> Void
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : .white }
 
     var body: some View {
         VStack(spacing: 8) {
@@ -396,6 +401,7 @@ struct CallActionButton: View {
             }
             .buttonStyle(CallPressStyle())
             .accessibilityLabel(label)
+            .accessibilityAddTraits(tone == .selected ? .isSelected : [])
             Text(label)
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(Color(white: 0.65))
@@ -403,12 +409,13 @@ struct CallActionButton: View {
     }
 
     private var foreground: Color {
-        tone == .neutral ? .white : .white
+        tone == .selected ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white
     }
 
     private var fill: Color {
         switch tone {
-        case .neutral: return Color.white.opacity(0.14)
+        case .neutral: return seasonal ? PulseTheme.emberChrome.opacity(0.86) : Color.white.opacity(0.14)
+        case .selected: return accent
         case .danger: return PulseTheme.rose500.opacity(0.92)
         case .dangerSoft: return PulseTheme.rose500.opacity(0.30)
         case .accept: return PulseTheme.emerald.opacity(0.92)
@@ -417,7 +424,8 @@ struct CallActionButton: View {
 
     private var border: Color {
         switch tone {
-        case .neutral: return Color.white.opacity(0.16)
+        case .neutral: return seasonal ? accent.opacity(0.26) : Color.white.opacity(0.16)
+        case .selected: return accent.opacity(0.58)
         case .danger: return PulseTheme.rose500.opacity(0.4)
         case .dangerSoft: return PulseTheme.rose500.opacity(0.4)
         case .accept: return PulseTheme.emerald500.opacity(0.4)

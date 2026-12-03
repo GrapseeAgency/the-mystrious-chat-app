@@ -284,6 +284,14 @@ struct GroupCallView: View {
 
     // error / ended cards (CallView glass card parity)
 
+    private var summaryActionFill: Color {
+        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) ? PulseTheme.emberGlowTop : PulseTheme.emerald
+    }
+
+    private var summaryActionInk: Color {
+        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white
+    }
+
     private func errorCard(_ text: String) -> some View {
         VStack(spacing: 12) {
             Image(systemName: "mic.slash.fill")
@@ -300,9 +308,9 @@ struct GroupCallView: View {
             } label: {
                 Text("Close")
                     .font(.footnote.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 40)
-                    .background(Capsule().fill(PulseTheme.emerald))
+                    .foregroundStyle(summaryActionInk)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(Capsule().fill(summaryActionFill))
             }
             .buttonStyle(CallPressStyle())
         }
@@ -333,9 +341,9 @@ struct GroupCallView: View {
             } label: {
                 Text("Done")
                     .font(.footnote.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 40)
-                    .background(Capsule().fill(PulseTheme.emerald))
+                    .foregroundStyle(summaryActionInk)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(Capsule().fill(summaryActionFill))
             }
             .buttonStyle(CallPressStyle())
         }

@@ -2,6 +2,8 @@ package app.pulse.feature.calls
 
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.seasonalModalBase
+import app.pulse.ui.pulseInkOnAccent
+import app.pulse.ui.seasonalCallSelection
 import app.pulse.ui.seasonalControlSurface
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -34,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -195,8 +198,8 @@ fun CallOverlay(vm: CallViewModel) {
                             CallButton(
                                 icon = if (cameraEnabled) PulseIcons.Video else PulseIcons.VideoSlash,
                                 description = if (cameraEnabled) "Turn camera off" else "Turn camera on",
-                                container = if (cameraEnabled) Color(0xFF3F3F46) else Color.White,
-                                tint = if (cameraEnabled) Color.White else Color.Black,
+                                container = Color(0xFF3F3F46),
+                                selected = !cameraEnabled,
                             ) { vm.toggleVideo() }
                             CallButton(
                                 icon = PulseIcons.FlipCamera,
@@ -216,8 +219,8 @@ fun CallOverlay(vm: CallViewModel) {
                         CallButton(
                             icon = if (micMuted) PulseIcons.MicOff else PulseIcons.Mic,
                             description = if (micMuted) "Unmute microphone" else "Mute microphone",
-                            container = if (micMuted) Color.White else Color(0xFF3F3F46),
-                            tint = if (micMuted) Color.Black else Color.White,
+                            container = Color(0xFF3F3F46),
+                                selected = micMuted,
                         ) { vm.toggleMute() }
                         CallButton(
                             icon = PulseIcons.PhoneDown,
@@ -235,8 +238,8 @@ fun CallOverlay(vm: CallViewModel) {
                         CallButton(
                             icon = if (speakerOn) PulseIcons.VolumeUp else PulseIcons.VolumeOff,
                             description = if (speakerOn) "Switch to earpiece" else "Switch to speaker",
-                            container = if (speakerOn) Color.White else Color(0xFF3F3F46),
-                            tint = if (speakerOn) Color.Black else Color.White,
+                            container = Color(0xFF3F3F46),
+                                selected = speakerOn,
                         ) { vm.toggleSpeaker() }
                     }
                 }
@@ -289,12 +292,12 @@ private fun PeerAvatar(name: String?) {
     Box(
         modifier = Modifier
             .size(112.dp)
-            .background(Color(0xFF2A2A30), CircleShape),
+            .background(seasonalControlSurface(Color(0xFF2A2A30)), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = initialsOf(name ?: "?").uppercase().take(2).ifBlank { "?" },
-            color = Color(0xFFFFB86B), // EMB-B ember initials
+            color = seasonalCallSelection(Color(0xFFFFB86B)),
             style = MaterialTheme.typography.headlineMedium,
         )
     }
@@ -305,18 +308,27 @@ private fun CallButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     description: String,
     container: Color,
+    selected: Boolean = false,
     tint: Color = Color.White,
     onClick: () -> Unit,
 ) {
     val neutral = container == Color(0xFF3F3F46)
-    val surface = if (neutral) seasonalControlSurface(container) else container
+    val surface = when {
+        selected -> seasonalCallSelection(Color.White)
+        neutral -> seasonalControlSurface(container)
+        else -> container
+    }
+    val iconInk = if (selected || container == Color(0xFFFF9F0A)) pulseInkOnAccent(surface) else tint
     IconButton(
         onClick = onClick,
         modifier = Modifier
             .size(72.dp)
             .background(surface, CircleShape)
-            .semantics { contentDescription = description },
+            .semantics {
+                contentDescription = description
+                if (selected) this.selected = true
+            },
     ) {
-        Icon(icon, contentDescription = null, tint = tint)
+        Icon(icon, contentDescription = null, tint = iconInk)
     }
 }

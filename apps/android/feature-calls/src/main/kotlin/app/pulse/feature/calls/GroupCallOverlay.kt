@@ -2,6 +2,8 @@ package app.pulse.feature.calls
 
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.seasonalModalBase
+import app.pulse.ui.pulseInkOnAccent
+import app.pulse.ui.seasonalCallSelection
 import app.pulse.ui.seasonalControlSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,6 +45,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -168,8 +172,8 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
                     GroupCallButton(
                         icon = if (snapshot.micEnabled) PulseIcons.Mic else PulseIcons.MicOff,
                         description = if (snapshot.micEnabled) "Mute mic" else "Unmute mic",
-                        container = if (snapshot.micEnabled) seasonalControlSurface(Color(0x26FFFFFF)) else Color.White,
-                        tint = if (snapshot.micEnabled) Color.White else Color.Black,
+                        container = seasonalControlSurface(Color(0x26FFFFFF)),
+                        selected = !snapshot.micEnabled,
                     ) { vm.toggleMic() }
                     Spacer(Modifier.width(18.dp))
                     GroupCallButton(
@@ -182,8 +186,8 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
                     GroupCallButton(
                         icon = if (snapshot.cameraEnabled) PulseIcons.Video else PulseIcons.VideoSlash,
                         description = if (snapshot.cameraEnabled) "Turn camera off" else "Turn camera on",
-                        container = if (snapshot.cameraEnabled) seasonalControlSurface(Color(0x26FFFFFF)) else Color.White,
-                        tint = if (snapshot.cameraEnabled) Color.White else Color.Black,
+                        container = seasonalControlSurface(Color(0x26FFFFFF)),
+                        selected = !snapshot.cameraEnabled,
                         enabled = snapshot.kind == CallKind.VIDEO,
                     ) { vm.toggleCamera() }
                 }
@@ -338,13 +342,15 @@ private fun ParticipantTile(
 /** Honest glass card - the error/ended surfaces (web :793-812). */
 @Composable
 private fun HonestCard(text: String, actionLabel: String, onAction: () -> Unit) {
+    val actionFill = seasonalCallSelection(Color(0x26FFFFFF))
+    val actionInk = if (actionFill.alpha < 1f) Color.White else pulseInkOnAccent(actionFill)
     Column(
         Modifier
             .fillMaxWidth()
             .padding(top = 32.dp)
             .clip(RoundedCornerShape(24.dp))
             .border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(24.dp))
-            .background(Color(0x1AFFFFFF))
+            .background(seasonalControlSurface(Color(0x1AFFFFFF)))
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -357,13 +363,15 @@ private fun HonestCard(text: String, actionLabel: String, onAction: () -> Unit) 
         Spacer(Modifier.height(20.dp))
         Box(
             Modifier
+                .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(999.dp))
-                .background(Color(0x26FFFFFF))
+                .background(actionFill)
                 .clickable(onClick = onAction)
                 .padding(horizontal = 20.dp, vertical = 10.dp)
                 .semantics { contentDescription = actionLabel },
+            contentAlignment = Alignment.Center,
         ) {
-            Text(actionLabel, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(actionLabel, color = actionInk, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -373,20 +381,25 @@ private fun GroupCallButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     description: String,
     container: Color,
+    selected: Boolean = false,
     tint: Color = Color.White,
     size: androidx.compose.ui.unit.Dp = 56.dp,
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
+    val fill = if (selected) seasonalCallSelection(Color.White) else container
     IconButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier
             .size(size)
-            .background(if (enabled) container else container.copy(alpha = 0.3f), CircleShape)
-            .semantics { contentDescription = description },
+            .background(if (enabled) fill else fill.copy(alpha = 0.3f), CircleShape)
+            .semantics {
+                contentDescription = description
+                if (selected) this.selected = true
+            },
     ) {
-        Icon(icon, contentDescription = null, tint = tint)
+        Icon(icon, contentDescription = null, tint = if (selected && enabled) pulseInkOnAccent(fill) else tint)
     }
 }
 

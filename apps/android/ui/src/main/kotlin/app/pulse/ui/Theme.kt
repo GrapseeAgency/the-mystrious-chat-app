@@ -320,6 +320,19 @@ fun seasonalControlSurface(fallback: Color): Color {
 }
 
 
+/** Accent for an active app-owned control on an intentionally dark call surface.
+ * The caller keeps accept, hang-up, and media indicators semantically distinct. */
+@Composable
+fun seasonalCallSelection(fallback: Color): Color {
+    val theme = LocalPulseUiTheme.current
+    return if (theme == PulseUiTheme.GLASS || theme == PulseUiTheme.SAKURA || theme == PulseUiTheme.BIRCH) {
+        theme.accentDark
+    } else {
+        fallback
+    }
+}
+
+
 private val Ink = Color(0xFF09090B)
 
 private data class SeasonalInk(
