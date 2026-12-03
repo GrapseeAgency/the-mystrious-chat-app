@@ -540,6 +540,12 @@ CREATE INDEX IF NOT EXISTS native_group_member_account ON native_group_members(a
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_broadcast boolean NOT NULL DEFAULT false;
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_slow_mode_seconds integer NOT NULL DEFAULT 0
  CHECK(group_slow_mode_seconds IN (0,5,10,30,60,300));
+CREATE TABLE IF NOT EXISTS native_message_reactions(
+ message_id text NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ emoji text NOT NULL CHECK(emoji IN ('heart','fire','laugh','wow','sad','celebrate','thumbsup')),
+ PRIMARY KEY(message_id,account_id,emoji)
+);
 CREATE TABLE IF NOT EXISTS native_group_send_times(
  room_id text NOT NULL,
  account_id text NOT NULL,

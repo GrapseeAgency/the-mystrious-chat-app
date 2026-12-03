@@ -52,14 +52,17 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
   }
  }
  receipts:=[]string{}
+ reactions:=[]nativeReactionGroup{}
  if deleted==nil{
   receipts,err=nativeMessageReceipts(ctx,tx,room,owner,m.ID)
+  if err!=nil{return nil,err}
+  reactions,err=nativeReactions(ctx,tx,room,owner,m.ID)
   if err!=nil{return nil,err}
  }
  updated:=m.CreatedAt;if m.EditedAt!=nil{updated=*m.EditedAt};if deleted!=nil{updated=*deleted}
  var sendClientID any
  if m.SenderID==owner&&clientIDRE.MatchString(m.ClientID){sendClientID=m.ClientID}
- return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
+ return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":reactions,"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
 }
 // Shared by timeline and exact Info snapshots so the two never disagree
 // about migrated observations, departed members or read-receipt privacy.
