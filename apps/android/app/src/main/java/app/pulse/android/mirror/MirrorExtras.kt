@@ -1276,14 +1276,15 @@ internal fun MirrorSheet(
                 )
                 Box(
                     Modifier
-                        .size(32.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .clickable(onClick = { leaving = true }),
+                        .background(BotanicalChrome.accent.copy(alpha = 0.10f))
+                        .clickable(role = Role.Button, onClick = { leaving = true }),
                     contentAlignment = Alignment.Center,
                 ) {
                     // Section 15 accessibility: every sheet's close control is a
                     // labeled icon-only button for TalkBack.
-                    MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp), description = "Close")
+                    MirrorLucideIcon("LX", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp), description = "Close sheet")
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -1313,25 +1314,25 @@ private fun MirrorSheetSearch(query: String, placeholder: String, onQuery: (Stri
     Row(
         Modifier
             .fillMaxWidth()
-            .height(40.dp)
+            .heightIn(min = 48.dp)
             .clip(CircleShape)
-            .background(MirrorArt.White7)
-            .border(1.dp, MirrorArt.Hairline, CircleShape)
+            .background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, CircleShape)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+        MirrorLucideIcon("LSearch", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
         Box(Modifier.weight(1f)) {
             if (query.isBlank()) {
-                Text(placeholder, color = MirrorArt.Faint, fontSize = 14.sp)
+                Text(placeholder, color = BotanicalChrome.muted, fontSize = 14.sp)
             }
             BasicTextField(
                 value = query,
                 onValueChange = onQuery,
                 singleLine = true,
-                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent),
+                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp),
+                cursorBrush = SolidColor(BotanicalChrome.accent),
                 modifier = Modifier.fillMaxWidth(),
             )
         }

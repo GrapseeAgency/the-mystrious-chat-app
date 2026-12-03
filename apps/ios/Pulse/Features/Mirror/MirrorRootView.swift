@@ -26,6 +26,18 @@ enum MirrorArt {
     static var dim: Color { season(fallback: Color(red: 0x9B/255.0, green: 0x8C/255.0, blue: 0x7B/255.0), cherry: "#B9A7B6", birch: "#A1B7B2") }
     static var faint: Color { season(fallback: PulseUiThemeColor(hex: "#AA9684").color, cherry: "#AA96A6", birch: "#8DA8A1") }
     static let hairline = Color.white.opacity(0.08)
+    static var controlField: Color {
+        PulseTheme.activeUiTheme.seasonalAppearance == nil
+            ? glass7
+            : season(fallback: PulseUiThemeColor(hex: "#2A2019").color, cherry: "#36293B", birch: "#2B3B3C")
+    }
+    static var controlRim: Color {
+        PulseTheme.activeUiTheme.seasonalAppearance == nil ? hairline : accent2.opacity(0.24)
+    }
+    static var controlAccent: Color {
+        PulseTheme.activeUiTheme.seasonalAppearance == nil ? accent : accent2
+    }
+
     static let chip = Color.white.opacity(0.06)
     static let chipActive = Color.white.opacity(0.16)
     static var panel: Color { season(fallback: Color(red: 24/255.0, green: 18/255.0, blue: 13/255.0).opacity(0.66), cherry: "#211824", birch: "#172425").opacity(seasonal ? 0.86 : 1) }
@@ -918,11 +930,13 @@ struct MirrorPanel<Content: View>: View {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "xmark").font(.system(size: 14)).foregroundColor(MirrorArt.dim)
-                        .frame(width: 32, height: 32)
-                        .background(MirrorArt.glass7)
+                    Image(systemName: "xmark").font(.system(size: 14)).foregroundColor(MirrorArt.controlAccent)
+                        .frame(width: 44, height: 44)
+                        .background(MirrorArt.controlField)
                         .clipShape(Circle())
                 }
+                .buttonStyle(PulseButtonStyle())
+                .accessibilityLabel("Close sheet")
             }
             .padding(.bottom, 12)
             content
@@ -932,7 +946,7 @@ struct MirrorPanel<Content: View>: View {
         .background(botanicalTheme.seasonalAppearance == nil
             ? Color(red: 0x1C/255.0, green: 0x16/255.0, blue: 0x10/255.0)
             : PulseTheme.emberChrome)
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(MirrorArt.hairline, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(MirrorArt.controlRim, lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 24))
     }
 }
@@ -947,15 +961,27 @@ struct MirrorPanelScroll<Content: View>: View {
 
 struct MirrorPanelSearch: View {
     @Binding var query: String
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").font(.system(size: 14)).foregroundColor(MirrorArt.faint)
+            Image(systemName: "magnifyingglass").font(.system(size: 14)).foregroundColor(MirrorArt.controlAccent)
+                .accessibilityHidden(true)
             TextField("Search people…", text: $query)
                 .font(.system(size: 14)).foregroundColor(MirrorArt.text)
+                .tint(botanicalTheme.seasonalAppearance == nil ? Color.accentColor : MirrorArt.controlAccent)
+            if !query.isEmpty {
+                Button { query = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(MirrorArt.controlAccent)
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .buttonStyle(PulseButtonStyle())
+                .accessibilityLabel("Clear search")
+            }
         }
-        .padding(.horizontal, 16).frame(height: 40)
-        .background(MirrorArt.glass7)
-        .overlay(Capsule().strokeBorder(MirrorArt.hairline, lineWidth: 1))
+        .padding(.horizontal, 16).frame(minHeight: 48)
+        .background(MirrorArt.controlField)
+        .overlay(Capsule().strokeBorder(MirrorArt.controlRim, lineWidth: 1))
         .clipShape(Capsule())
         .padding(.bottom, 8)
     }
@@ -996,13 +1022,14 @@ struct MirrorPanelUserRow: View {
                 Spacer(minLength: 0)
                 if let checked {
                     ZStack {
-                        Circle().fill(checked ? MirrorArt.accent : MirrorArt.glass7)
-                            .overlay(Circle().strokeBorder(checked ? Color.clear : MirrorArt.hairline, lineWidth: 1))
+                        Circle().fill(checked ? MirrorArt.controlAccent : MirrorArt.controlField)
+                            .overlay(Circle().strokeBorder(checked ? Color.clear : MirrorArt.controlRim, lineWidth: 1))
                         if checked {
-                            Image(systemName: "check").font(.system(size: 11, weight: .bold)).foregroundColor(.white)
+                            Image(systemName: "check").font(.system(size: 11, weight: .bold)).foregroundColor(MirrorArt.pillInk)
                         }
                     }
                     .frame(width: 22, height: 22)
+                    .accessibilityHidden(true)
                 }
                 if let trailingIcon {
                     Image(systemName: trailingIcon).font(.system(size: 14)).foregroundColor(MirrorArt.dim)
@@ -1011,7 +1038,8 @@ struct MirrorPanelUserRow: View {
             .padding(.horizontal, 4).padding(.vertical, 6)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PulseButtonStyle())
+        .accessibilityAddTraits(checked == true ? .isSelected : [])
     }
 }
 
@@ -3488,14 +3516,16 @@ private struct MirrorRecordingBar: View {
 private struct MirrorTrayField: View {
     let placeholder: String
     @Binding var text: String
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     var body: some View {
         TextField(placeholder, text: $text, axis: .vertical)
             .font(.system(size: 14)).foregroundColor(MirrorArt.text)
             .lineLimit(1...3)
+            .tint(botanicalTheme.seasonalAppearance == nil ? Color.accentColor : MirrorArt.controlAccent)
             .padding(.horizontal, 14).padding(.vertical, 10)
-            .background(MirrorArt.glass7)
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(MirrorArt.hairline, lineWidth: 1))
+            .background(MirrorArt.controlField)
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(MirrorArt.controlRim, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
@@ -3510,13 +3540,12 @@ private struct MirrorTrayAction: View {
         Button(action: action) {
             Text(label)
                 .font(.system(size: 14, weight: .bold))
-                .foregroundColor(MirrorArt.gapInk)
+                .foregroundColor(disabled ? MirrorArt.textSoft : MirrorArt.pillInk)
                 .frame(maxWidth: .infinity).frame(height: 44)
-                .background(MirrorArt.accent)
+                .background(disabled ? MirrorArt.controlField : MirrorArt.controlAccent)
                 .clipShape(Capsule())
-                .opacity(disabled ? 0.4 : 1.0)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PulseButtonStyle())
         .disabled(disabled)
     }
 }
