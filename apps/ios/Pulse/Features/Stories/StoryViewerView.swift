@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import AVFoundation
 import Combine
 
@@ -23,6 +24,8 @@ struct StoryViewerView: View {
     @State private var viewersStoryId: String?
     @State private var deleteStoryId: String?
     @State private var holdTask: Task<Void, Never>?
+    @State private var videoProgress: Double = 0
+    @State private var videoReadyID: String?
 
     init(session: PulseSession, stories: StoriesSessionModel, startUserId: String?, onClose: @escaping () -> Void) {
         self.session = session
@@ -35,7 +38,7 @@ struct StoryViewerView: View {
 
     private var playbackBlocked: Bool { scenePhase != .active || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
     private var markTaskId: String {
-        "\(ownerEpoch)|\(session.sessionGeneration)|\(playbackBlocked)|\(machine.state.pendingMark?.storyId ?? "")|\(machine.state.pendingMark?.attempt ?? 0)"
+        "\(ownerEpoch)|\(session.sessionGeneration)|\(playbackBlocked)|\(machine.state.pendingMark?.storyId ?? "")|\(machine.state.pendingMark?.attempt ?? 0)|\(videoReadyID ?? "")"
     }
     private var playbackNow: Int64 { Int64(ProcessInfo.processInfo.systemUptime * 1000) }
     @State private var viewersOpen = false
@@ -98,11 +101,14 @@ struct StoryViewerView: View {
             machine.setPlaybackBlocked(playbackBlocked, nowMs: playbackNow)
             guard !playbackBlocked else { return }
             while !Task.isCancelled {
-                machine.tick(nowMs: playbackNow)
+                if machine.state.current?.story.kind != "video" {
+                    machine.tick(nowMs: playbackNow)
+                }
                 do { try await Task.sleep(nanoseconds: 33_000_000) } catch { break }
             }
         }
         .onChange(of: machine.state.current?.id) { _, id in
+            videoProgress = 0; videoReadyID = nil
             if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
             if constellation?.id != id{constellation=nil}
         }
@@ -119,6 +125,7 @@ struct StoryViewerView: View {
         }
         .task(id: markTaskId) {
             guard !playbackBlocked, let mark = machine.state.pendingMark else { return }
+            if let active = machine.state.current, active.story.kind == "video", videoReadyID != active.id { return }
             await markViewed(mark)
         }
         .onChange(of: session.sessionGeneration) { _, _ in operations.stop(); onClose() }
@@ -157,7 +164,30 @@ struct StoryViewerView: View {
 
     @ViewBuilder
     private func stage(for current: StoryViewerMachine.FlatStory) -> some View {
-        if current.isImage, let path = current.story.imagePath {
+        if current.story.kind == "video" {
+            ZStack(alignment: .bottom) {
+                if let path = current.story.videoPath {
+                    StoryVideoStage(api: session.api, storyID: current.id, path: path,
+                                    paused: playbackBlocked || machine.state.paused) { fraction, playing in
+                        guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id else { return }
+                        videoProgress = fraction
+                        if playing { videoReadyID = current.id }
+                    } onFinish: {
+                        guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id, !playbackBlocked else { return }
+                        machine.tapNext()
+                    }
+                    .id(current.id)
+                } else {
+                    Text("Video unavailable").foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                if !caption.isEmpty {
+                    Text(caption).foregroundStyle(.white).lineLimit(3)
+                        .padding(10).background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
+                        .padding(.horizontal, 24).padding(.bottom, 42)
+                }
+            }
+        } else if current.isImage, let path = current.story.imagePath {
             ZStack(alignment: .bottom) {
                 // R44 - authenticated media fetch (revocable URLs). The
                 // story's 24h lifetime is its own revocation on the server.
@@ -209,7 +239,7 @@ struct StoryViewerView: View {
     private func header(for current: StoryViewerMachine.FlatStory) -> some View {
         VStack(spacing: 10) {
             bars(for: current)
-            if !playbackBlocked { StoryMusicPreview(track: current.story.music).id(current.id) }
+            if !playbackBlocked && current.story.kind != "video" { StoryMusicPreview(track: current.story.music).id(current.id) }
             HStack(spacing: 10) {
                 RowAvatar(name: current.userName, colorName: current.userColor, size: 34)
                 VStack(alignment: .leading, spacing: 1) {
@@ -326,7 +356,7 @@ struct StoryViewerView: View {
             ForEach(groupStories) { item in
                 let fraction: CGFloat = item.storyIndexInGroup < current.storyIndexInGroup
                     ? 1
-                    : (item.id == current.id ? CGFloat(machine.state.progress) : 0)
+                    : (item.id == current.id ? CGFloat(current.story.kind == "video" ? videoProgress : machine.state.progress) : 0)
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         Capsule().fill(Color.white.opacity(0.32))
@@ -658,6 +688,108 @@ private struct StarlinkCanvas:View {
 
 
 @MainActor
+private struct StoryVideoStage: View {
+    let api: PulseAPIClient
+    let storyID: String
+    let path: String
+    let paused: Bool
+    let onProgress: (Double, Bool) -> Void
+    let onFinish: () -> Void
+
+    @State private var player: AVPlayer?
+    @State private var localFile: URL?
+    @State private var unavailable = false
+
+    private var shouldPlay: Bool { player != nil && !paused && !unavailable }
+
+    var body: some View {
+        ZStack {
+            Color.black
+            if unavailable {
+                Text("Video unavailable").foregroundStyle(.white)
+            } else if let player {
+                StoryVideoCanvas(player: player).allowsHitTesting(false)
+            } else {
+                ProgressView().tint(.white)
+            }
+        }
+        .accessibilityLabel("Video story")
+        .task(id: storyID) {
+            do {
+                let file = try await api.downloadStoryVideo(id: storyID, path: path)
+                guard !Task.isCancelled else {
+                    try? FileManager.default.removeItem(at: file)
+                    return
+                }
+                localFile = file
+                let engine = AVPlayer(url: file)
+                engine.actionAtItemEnd = .pause
+                player = engine
+            } catch is CancellationError {
+                return
+            } catch {
+                if !Task.isCancelled { unavailable = true }
+            }
+        }
+        .onChange(of: shouldPlay, initial: true) { _, play in
+            if play { player?.play() } else { player?.pause() }
+        }
+        .task(id: shouldPlay) {
+            guard shouldPlay, let engine = player else { return }
+            while !Task.isCancelled {
+                if engine.currentItem?.status == .failed {
+                    unavailable = true
+                    cleanUp()
+                    return
+                }
+                let duration = engine.currentItem?.duration.seconds ?? 0
+                let current = engine.currentTime().seconds
+                if duration.isFinite && duration > 0 && current.isFinite {
+                    onProgress(min(1, max(0, current / duration)), engine.timeControlStatus == .playing)
+                }
+                do { try await Task.sleep(nanoseconds: 100_000_000) } catch { return }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { note in
+            guard !paused, let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }
+            onProgress(1, true)
+            onFinish()
+        }
+        .onDisappear { cleanUp() }
+    }
+
+    private func cleanUp() {
+        player?.pause()
+        player?.replaceCurrentItem(with: nil)
+        player = nil
+        if let localFile { try? FileManager.default.removeItem(at: localFile) }
+        localFile = nil
+    }
+}
+
+private struct StoryVideoCanvas: UIViewRepresentable {
+    let player: AVPlayer
+
+    final class Surface: UIView {
+        override class var layerClass: AnyClass { AVPlayerLayer.self }
+        var videoLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+    }
+
+    func makeUIView(context: Context) -> Surface {
+        let view = Surface()
+        view.videoLayer.videoGravity = .resizeAspect
+        return view
+    }
+
+    func updateUIView(_ view: Surface, context: Context) {
+        view.videoLayer.player = player
+    }
+
+    static func dismantleUIView(_ view: Surface, coordinator: ()) {
+        view.videoLayer.player = nil
+    }
+}
+
 struct StoryMusicPreview: View {
     let track: String?
     @Environment(\.scenePhase) private var phase

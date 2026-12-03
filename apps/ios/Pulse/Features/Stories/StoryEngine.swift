@@ -86,7 +86,7 @@ public enum PulseStoryRing {
 /// the 8 gradient keys, upload/post flags and the canPost gate that mirrors
 /// POST /api/stories server validation exactly.
 struct StoryComposerState: Equatable {
-    enum Mode: Equatable { case text, photo }
+    enum Mode: Equatable { case text, photo, video }
 
     static let captionMax = 280
 
@@ -95,6 +95,7 @@ struct StoryComposerState: Equatable {
     var background: String = StoryPalette.defaultKey
     /// Uploaded gateway filename (from POST /api/uploads) - non-nil ⇒ photo content.
     var imagePath: String?
+    var videoPath: String?
     var uploading = false
     var posting = false
     /// User-visible failure copy.
@@ -106,6 +107,7 @@ struct StoryComposerState: Equatable {
         switch mode {
         case .text: return !caption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .photo: return !(imagePath ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .video: return !(videoPath ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
     }
 
@@ -146,6 +148,10 @@ struct StoryComposerState: Equatable {
         next.mode = path == nil ? .text : .photo
         next.error = nil
         return next
+    }
+
+    func withVideo(_ path: String?) -> StoryComposerState {
+        mutating { $0.videoPath = path; $0.mode = .video; $0.error = nil }
     }
 
     func withUploading(_ flag: Bool) -> StoryComposerState { mutating { $0.uploading = flag } }
@@ -426,6 +432,7 @@ func WireStoryItemCopy(_ item: WireStoryItem, viewedByMe: Bool, viewCount: Int) 
         expiresAt: item.expiresAt,
         viewCount: viewCount,
         viewedByMe: viewedByMe,
-        music: item.music
+        music: item.music,
+        videoPath: item.videoPath
     )
 }

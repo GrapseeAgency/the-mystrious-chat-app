@@ -1531,7 +1531,7 @@ public struct PulseAPIClient: Sendable {
 
     /// Preserve access failures for callers deciding whether a private cache may remain visible.
     public func storySnapshot() async throws -> WireStoriesPage {
-        let page: WireStoriesPage = try await get("/api/stories?requesterId=\(Self.queryEncoded(userId))", as: WireStoriesPage.self)
+        let page: WireStoriesPage = try await get("/api/stories?requesterId=\(Self.queryEncoded(userId))&includeVideo=1", as: WireStoriesPage.self)
         guard let groups = page.groups,
               groups.allSatisfy({ !($0.user?.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.stories != nil }),
               Set(groups.compactMap { $0.user?.id }).count == groups.count else {
@@ -1555,12 +1555,13 @@ public struct PulseAPIClient: Sendable {
     /// caller journaled BEFORE calling - a lost-ACK retry reuses the SAME
     /// value and the server answers with the SAME story (replayed=true)
     /// instead of duplicating. Nil keeps the legacy identity-less path.
-    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil, music: String? = nil) async throws -> WireStoryItem {
+    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil, music: String? = nil, videoPath: String? = nil) async throws -> WireStoryItem {
         var body: [String: Any] = ["requesterId": userId]
         let trimmed = caption.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { body["caption"] = trimmed }
         if let background { body["background"] = background }
         if let imagePath { body["imagePath"] = imagePath }
+        if let videoPath { body["videoPath"] = videoPath }
         if let clientId { body["clientId"] = clientId }
         if let music, music != "none" { body["music"] = music }
         let data = try await postRaw("/api/stories", body: body)
@@ -1568,7 +1569,69 @@ public struct PulseAPIClient: Sendable {
         guard let story = created.story, let id = story.id, !id.isEmpty, (story.music ?? "none") == (music ?? "none") else {
             throw Failure(kind: .validation, message: "Story response missing the created story")
         }
+        if videoPath != nil {
+            guard story.kind == "video", story.videoPath == "/api/v2/stories/\(id)/media", story.imagePath == nil else {
+                throw Failure(kind: .validation, message: "Video publication was not confirmed.")
+            }
+        }
         return story
+    }
+
+    static let storyVideoLimit = 10 * 1024 * 1024
+
+    func canPublishStoryVideo() async -> Bool {
+        struct Health: Decodable { let nativeVideoStoriesVersion: Int? }
+        let health: Health? = try? await get("/api/health")
+        return health?.nativeVideoStoriesVersion == 1
+    }
+
+    func uploadStoryVideo(_ bytes: Data, clientKey: String) async throws -> String {
+        guard (1...Self.storyVideoLimit).contains(bytes.count) else {
+            throw Failure(kind: .validation, message: "Choose an MP4 no larger than 10 MiB.")
+        }
+        let data = try await postRaw("/api/stories/video-upload", body: [
+            "clientKey": clientKey,
+            "dataUrl": "data:video/mp4;base64," + bytes.base64EncodedString()
+        ], timeoutCap: 45)
+        let receipt = try decoder.decode(WireUploadResult.self, from: data)
+        guard let path = receipt.filePath, path.range(of: #"^[a-f0-9]{32}\.mp4$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Video upload was not confirmed.")
+        }
+        return path
+    }
+
+    func downloadStoryVideo(id: String, path: String) async throws -> URL {
+        guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil,
+              path == "/api/v2/stories/\(id)/media", let token = authToken, !token.isEmpty else {
+            throw Failure(kind: .validation, message: "Video address could not be verified.")
+        }
+        let address = url(path)
+        var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        request.setValue("video/mp4", forHTTPHeaderField: "Accept")
+        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token))
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.mimeType == "video/mp4",
+              http.url == address, http.expectedContentLength <= Int64(Self.storyVideoLimit) else {
+            throw Failure(kind: .server, message: "Video is unavailable.", status: (response as? HTTPURLResponse)?.statusCode)
+        }
+        var data = Data()
+        for try await byte in bytes {
+            guard data.count < Self.storyVideoLimit else {
+                throw Failure(kind: .validation, message: "Video exceeded the download limit.")
+            }
+            data.append(byte)
+            if (data.count & 0x3fff) == 0 { try Task.checkCancellation() }
+        }
+        try Task.checkCancellation()
+        guard !data.isEmpty else { throw Failure(kind: .server, message: "The video was empty.") }
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("pulse-story-" + UUID().uuidString + ".mp4")
+        do {
+            try data.write(to: file, options: [.atomic, .completeFileProtection])
+            try Task.checkCancellation()
+            return file
+        } catch {
+            try? FileManager.default.removeItem(at: file)
+            throw error
+        }
     }
 
     // Section 9 item 2 - bounded keyset pages (limit/cursor ride the query).
@@ -1576,7 +1639,7 @@ public struct PulseAPIClient: Sendable {
     /// One feed page: `limit` (1..60) story rows newest-first; `nil` cursor
     /// opens the walk. Continuation contract: hasMore ⇒ nextCursor non-empty.
     public func storiesPage(limit: Int, cursor: String?) async throws -> WireStoriesPage {
-        var path = "/api/stories?requesterId=\(Self.queryEncoded(userId))&limit=\(limit)"
+        var path = "/api/stories?requesterId=\(Self.queryEncoded(userId))&limit=\(limit)&includeVideo=1"
         if let cursor { path += "&cursor=\(Self.queryEncoded(cursor))" }
         let page: WireStoriesPage = try await get(path, as: WireStoriesPage.self)
         if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
