@@ -494,16 +494,21 @@ internal fun MirrorRoot(
     }
 
     // art-scene ::before breathe: opacity 1 -> 0.86 -> 1 over 7s (globals.css)
-    val sceneBreathe = rememberInfiniteTransition(label = "sceneBreathe")
-    val breatheAlpha by sceneBreathe.animateFloat(
-        initialValue = 1f,
-        targetValue = 0.86f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 3_500, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "sceneBreatheAlpha",
-    )
+    val breatheAlpha = if (app.pulse.ui.LocalPulseReducedMotion.current) {
+        1f
+    } else {
+        val sceneBreathe = rememberInfiniteTransition(label = "sceneBreathe")
+        val alpha by sceneBreathe.animateFloat(
+            initialValue = 1f,
+            targetValue = 0.86f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 3_500, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "sceneBreatheAlpha",
+        )
+        alpha
+    }
     Box(
         Modifier
             .fillMaxSize()

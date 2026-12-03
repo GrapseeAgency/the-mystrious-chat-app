@@ -101,7 +101,7 @@ struct RootView: View {
             if prefs.uiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             }
-            AmbientFieldView(mode: prefs.ambientMode, dark: isDark)
+            AmbientFieldView(mode: prefs.ambientMode, dark: isDark, prefersStatic: prefs.reducedMotion)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .opacity(prefs.uiTheme.seasonalAppearance == nil ? 1 : 0.20)
 

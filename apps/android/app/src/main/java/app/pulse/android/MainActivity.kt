@@ -650,7 +650,7 @@ fun PulseRoot(
     // live @handle picker). Wait for prefs hydration to avoid a flash.
     val onboarding = hydrated && viewerId == null
 
-    PulseTheme(darkTheme = dark, uiTheme = uiTheme) {
+    PulseTheme(darkTheme = dark, uiTheme = uiTheme, reducedMotion = reduced) {
         val seasonal = app.pulse.android.mirror.botanicalAppearance(uiTheme) != null
         val pageGround = Modifier.pulseUiThemePageBackground(uiTheme, dark)
         val shellGround = if (seasonal) {
@@ -662,7 +662,7 @@ fun PulseRoot(
             AmbientField(
                 mode = FxMode.from(fxRaw),
                 dark = dark,
-                reducedMotion = reduced,
+                reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current,
                 modifier = Modifier.fillMaxSize().alpha(if (seasonal) 0.20f else 1f),
             )
 

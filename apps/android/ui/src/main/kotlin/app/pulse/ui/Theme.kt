@@ -299,6 +299,9 @@ enum class PulseUiTheme(
 /** Current design language - provided by [PulseTheme], read by any surface. */
 val LocalPulseUiTheme = staticCompositionLocalOf { PulseUiTheme.GLASS }
 
+/** The account's Reduce Motion preference, combined with the system setting. */
+val LocalPulseReducedMotion = staticCompositionLocalOf { false }
+
 /** App-owned modal chrome. Leaves media and system-owned UI alone. */
 @Composable
 fun seasonalModalBase(fallback: Color, dark: Boolean = true): Color {
@@ -462,9 +465,21 @@ fun PulseTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     /** R2-C - the selected design language (web `pulse.uiTheme.v2` value). */
     uiTheme: PulseUiTheme = PulseUiTheme.GLASS,
+    reducedMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    androidx.compose.runtime.CompositionLocalProvider(LocalPulseUiTheme provides uiTheme) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val systemReducedMotion = androidx.compose.runtime.remember(context) {
+        android.provider.Settings.Global.getFloat(
+            context.contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f,
+        ) == 0f
+    }
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalPulseUiTheme provides uiTheme,
+        LocalPulseReducedMotion provides (reducedMotion || systemReducedMotion),
+    ) {
         MaterialTheme(
             colorScheme = if (darkTheme) darkScheme(uiTheme) else lightScheme(uiTheme),
             shapes = shapesFor(uiTheme),

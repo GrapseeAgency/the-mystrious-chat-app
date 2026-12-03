@@ -71,9 +71,10 @@ internal fun Modifier.mirrorPressClick(
 ): Modifier = composed {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
+    val reduceMotion = app.pulse.ui.LocalPulseReducedMotion.current
     val scale by animateFloatAsState(
-        targetValue = if (pressed) scaleDown else 1f,
-        animationSpec = MirrorMotion.press(),
+        targetValue = if (pressed && !reduceMotion) scaleDown else 1f,
+        animationSpec = if (reduceMotion) androidx.compose.animation.core.snap() else MirrorMotion.press(),
         label = "mirrorPress",
     )
     val haptics = LocalHapticFeedback.current

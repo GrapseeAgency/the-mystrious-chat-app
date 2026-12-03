@@ -1184,27 +1184,21 @@ internal fun MirrorSheet(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val context = androidx.compose.ui.platform.LocalContext.current
-    // Section 15 reduced-motion: honor the OS-level "remove animations"
-    // (Settings.Global.ANIMATOR_DURATION_SCALE == 0, the same probe the settings
-    // surfaces already display) - the sheet enters/leaves without springs, the
-    // scrim snaps, but the dismissal CONTRACT (onDismiss fires) is unchanged.
-    val reducedMotion = androidx.compose.runtime.remember {
-        android.provider.Settings.Global.getFloat(
-            context.contentResolver,
-            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
-            1f,
-        ) == 0f
-    }
+    // Keep the dismissal contract but remove decorative motion when either
+    // the OS or the account's accessibility setting requests it.
+    val reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current
     // enter/exit progress 0..1 driven by spring physics (web AnimatePresence)
     val progress = remember { androidx.compose.animation.core.Animatable(0f) }
     var leaving by remember { androidx.compose.runtime.mutableStateOf(false) }
     var dragPx by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
-        if (reducedMotion) {
-            progress.snapTo(1f)
-        } else {
-            progress.animateTo(
+    LaunchedEffect(leaving, reducedMotion) {
+        when {
+            reducedMotion -> progress.snapTo(if (leaving) 0f else 1f)
+            leaving -> progress.animateTo(
+                0f,
+                androidx.compose.animation.core.tween(170, easing = androidx.compose.animation.core.FastOutLinearInEasing),
+            )
+            else -> progress.animateTo(
                 1f,
                 androidx.compose.animation.core.spring(
                     dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
@@ -1212,20 +1206,7 @@ internal fun MirrorSheet(
                 ),
             )
         }
-    }
-    LaunchedEffect(leaving) {
-        if (leaving) {
-            if (reducedMotion) {
-                progress.snapTo(0f)
-                onDismiss()
-            } else {
-                progress.animateTo(
-                    0f,
-                    androidx.compose.animation.core.tween(170, easing = androidx.compose.animation.core.FastOutLinearInEasing),
-                )
-                onDismiss()
-            }
-        }
+        if (leaving) onDismiss()
     }
     androidx.activity.compose.BackHandler { leaving = true }
     val scrimAlpha = androidx.compose.animation.core.animateFloatAsState(

@@ -10,16 +10,18 @@ public struct AmbientFieldView: View {
     public let dark: Bool
     /// Preview strips force a single frame and drop fullscreen bleed.
     public var preview: Bool
+    public var prefersStatic: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The web starts its loop at t = 14.2 - a pleasing moment of the field.
     private let epoch = Date(timeIntervalSinceNow: -14.2)
 
-    public init(mode: AmbientMode, dark: Bool, preview: Bool = false) {
+    public init(mode: AmbientMode, dark: Bool, preview: Bool = false, prefersStatic: Bool = false) {
         self.mode = mode
         self.dark = dark
         self.preview = preview
+        self.prefersStatic = prefersStatic
     }
 
     public var body: some View {
@@ -30,7 +32,7 @@ public struct AmbientFieldView: View {
             case .aurora, .mesh, .stars:
                 shaderField
             case .caustics, .liquid:
-                CanvasAmbient(mode: mode, dark: dark, reduceMotion: reduceMotion)
+                CanvasAmbient(mode: mode, dark: dark, reduceMotion: reduceMotion || prefersStatic || preview)
             }
         }
         .allowsHitTesting(false)
@@ -41,7 +43,7 @@ public struct AmbientFieldView: View {
     // Metal path (aurora / mesh / stars)
     private var shaderField: some View {
         Group {
-            if reduceMotion || preview {
+            if reduceMotion || prefersStatic || preview {
                 staticShader(time: 14.2)
             } else {
                 TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
