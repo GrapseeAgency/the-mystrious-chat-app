@@ -76,6 +76,7 @@ func (s *server) readRoom(w http.ResponseWriter,r *http.Request)error{
  if _,err=recordReadBoundary(ctx,tx,room,owner,at);err!=nil{return err}
  if err=rotateAttention(ctx,tx,room,owner,false);err!=nil{return err}
  if err=emitAttention(ctx,tx,room,owner,true);err!=nil{return err}
+ if err=s.queueNativeReadPush(ctx,tx,room,owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"messageId":b.MessageID});return nil
 }
 func (s *server) send(w http.ResponseWriter,r *http.Request)error{

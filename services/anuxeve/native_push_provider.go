@@ -160,7 +160,7 @@ func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(str
 }
 
 type nativePushMessage struct {
- platform,environment,token,room,message,recipient string
+ platform,environment,token,room,message,recipient,kind string
  expiresAt time.Time
  sound,quiet bool
 }
@@ -175,6 +175,9 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
  data:=map[string]string{"kind":"message","conversationId":n.room,"messageId":n.message,
   "recipientUserId":n.recipient,"origin":p.origin,"expiresAt":nativeStamp(n.expiresAt),
   "title":"Anuxeve","body":"New message"}
+ if n.kind=="read-state"{
+  data=map[string]string{"kind":"read-state","conversationId":n.room,"recipientUserId":n.recipient,"origin":p.origin}
+ }
  switch n.platform{
  case "ios":
   if p.apple==nil||!oneOf(n.environment,"sandbox","production"){return nativePushResult{}}
@@ -183,7 +186,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   aps:=map[string]any{"alert":map[string]string{"title":data["title"],"body":data["body"]},"content-available":1,"category":"PULSE_MSG"}
   if n.sound{aps["sound"]="default"}
   pushType,priority:="alert","10"
-  if n.quiet{
+  if n.quiet||n.kind=="read-state"{
    aps=map[string]any{"content-available":1}
    data["kind"]="read-state"
    pushType,priority="background","5"
@@ -201,15 +204,22 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   req.Header.Set("apns-push-type",pushType)
   req.Header.Set("apns-priority",priority)
   req.Header.Set("apns-expiration","0")
-  req.Header.Set("apns-collapse-id",n.message)
+  collapse:=n.message
+  if n.kind=="read-state"{
+   hashed:=sha256.Sum256([]byte(n.room))
+   collapse="r:"+base64.RawURLEncoding.EncodeToString(hashed[:])
+  }
+  req.Header.Set("apns-collapse-id",collapse)
   return p.pushRequest(req,true)
  case "android":
   if p.firebase==nil{return nativePushResult{}}
   auth,err:=p.firebase.bearer(ctx,p.http)
   if err!=nil{return nativePushResult{retry:true}}
   // Data-only preserves the client's owner/gateway/expiry checks on cold delivery.
+  priority:="HIGH"
+  if n.kind=="read-state"{priority="NORMAL"}
   packed,_:=json.Marshal(map[string]any{"message":map[string]any{"token":n.token,"data":data,
-   "android":map[string]string{"ttl":"0s","priority":"HIGH"}}})
+   "android":map[string]string{"ttl":"0s","priority":priority}}})
   req,err:=http.NewRequestWithContext(ctx,http.MethodPost,"https://fcm.googleapis.com/v1/projects/"+url.PathEscape(p.firebase.project)+"/messages:send",bytes.NewReader(packed))
   if err!=nil{return nativePushResult{}}
   req.Header.Set("Authorization","Bearer "+auth)

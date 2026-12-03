@@ -30,8 +30,10 @@ best-effort; failed or expired alerts do not affect stored messages. The worker
 uses data-only FCM messages, and APNs receives a generic alert. Provider-side
 store-and-forward is disabled so a queued alert cannot linger there after signout.
 
-This is message delivery only. Calls, remote retractions, cross-device read
-hints, and the broader quiet-hours and priority-contact policies are separate.
+Read actions and message deletions in active rooms enqueue content-free
+read-state hints. Capable clients recalculate badge and tray state from the
+authenticated server, including during Quiet Hours. Group calls, retired-room
+recalls and priority-contact overrides are separate.
 
 References: [APNs request contract](https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns)
 and [FCM HTTP v1](https://firebase.google.com/docs/cloud-messaging/send/v1-api).

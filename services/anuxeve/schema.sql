@@ -788,3 +788,18 @@ CREATE INDEX IF NOT EXISTS native_push_outbox_expiry_idx ON native_push_outbox(e
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_start int CHECK(quiet_start BETWEEN 0 AND 1439);
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_end int CHECK(quiet_end BETWEEN 0 AND 1439);
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_timezone text CHECK(length(quiet_timezone) BETWEEN 1 AND 128);
+
+-- Read-state broadcasts are control messages, never notification banners.
+CREATE TABLE IF NOT EXISTS native_push_read_outbox (
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ device_id text NOT NULL REFERENCES native_push_devices(id) ON DELETE CASCADE,
+ device_revision bigint NOT NULL,
+ generation text NOT NULL,
+ expires_at timestamptz NOT NULL,
+ next_attempt_at timestamptz NOT NULL DEFAULT (now()+interval '1 second'),
+ attempts int NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 4),
+ PRIMARY KEY(room_id,device_id)
+);
+CREATE INDEX IF NOT EXISTS native_push_read_outbox_ready_idx ON native_push_read_outbox(next_attempt_at,room_id,device_id);
+CREATE INDEX IF NOT EXISTS native_push_read_outbox_device_idx ON native_push_read_outbox(device_id);
+CREATE INDEX IF NOT EXISTS native_push_read_outbox_expiry_idx ON native_push_read_outbox(expires_at);

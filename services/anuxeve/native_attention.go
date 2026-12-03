@@ -104,7 +104,8 @@ func(s *server) nativeMarkRead(w http.ResponseWriter,r *http.Request)error{
  }
  at,err=recordReadBoundary(ctx,tx,room,owner,at);if err!=nil{return err}
  if fresh{if b.Mode=="all"{err=rotateAttention(ctx,tx,room,owner,false)}else{_,err=tx.ExecContext(ctx,"UPDATE room_attention SET manual_unread=false WHERE room_id=$1 AND account_id=$2",room,owner)};if err!=nil{return err}}
- if err=emitAttention(ctx,tx,room,owner,true);err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ if err=emitAttention(ctx,tx,room,owner,true);err!=nil{return err}
+ if err=s.queueNativeReadPush(ctx,tx,room,owner);err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"ok":true,"readReceiptVersion":3,"conversationId":room,"userId":owner,"mode":b.Mode,"messageId":b.MessageID,"readIntent":b.ReadIntent,"lastReadAt":at});return nil
 }
 func(s *server) nativeMarkUnread(w http.ResponseWriter,r *http.Request)error{

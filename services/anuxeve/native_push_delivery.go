@@ -75,23 +75,16 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&start,&end,&zone)
  if errors.Is(err,sql.ErrNoRows){return s.finishNativePush(ctx,job,false)}
  if err!=nil{return err}
- box,err:=s.nativePushTokenCipher()
- if err!=nil{return err}
- if len(ciphertext)<box.NonceSize(){return s.finishNativePush(ctx,job,false)}
- token,err:=box.Open(nil,ciphertext[:box.NonceSize()],ciphertext[box.NonceSize():],[]byte(digest))
- if err!=nil{return s.finishNativePush(ctx,job,false)}
- notice.token=string(token)
+ token,ok:=s.openNativePushToken(ciphertext,digest)
+ if !ok{return s.finishNativePush(ctx,job,false)}
+ notice.token=token
  if start!=nil&&end!=nil&&zone!=nil{
   hours:=nativeDeviceQuietHours{StartMinute:*start,EndMinute:*end,TimeZone:*zone}
   notice.quiet=hours.active(time.Now())
  }
  result:=s.push.sendMessage(ctx,notice)
  if result.unregistered{
-  var invalid any
-  if !result.invalidatedAt.IsZero(){invalid=result.invalidatedAt}
-  _,err=s.db.ExecContext(ctx,`DELETE FROM native_push_devices WHERE id=$1 AND revision=$2
-   AND ($3::timestamptz IS NULL OR updated_at<=$3)`,job.device,revision,invalid)
-  if err!=nil{return err}
+  if err:=s.pruneNativePushToken(ctx,job.device,revision,result.invalidatedAt);err!=nil{return err}
  }
  return s.finishNativePush(ctx,job,result.retry)
 }
@@ -122,4 +115,20 @@ func (s *server) runNativePushWorker(ctx context.Context){
   }
   select{case <-ctx.Done():return;case <-time.After(delay):}
  }
+}
+
+
+func(s *server) openNativePushToken(ciphertext []byte,digest string)(string,bool){
+ box,err:=s.nativePushTokenCipher()
+ if err!=nil||len(ciphertext)<box.NonceSize(){return "",false}
+ token,err:=box.Open(nil,ciphertext[:box.NonceSize()],ciphertext[box.NonceSize():],[]byte(digest))
+ return string(token),err==nil
+}
+
+func(s *server) pruneNativePushToken(ctx context.Context,device string,revision int64,invalidatedAt time.Time)error{
+ var invalid any
+ if !invalidatedAt.IsZero(){invalid=invalidatedAt}
+ _,err:=s.db.ExecContext(ctx,`DELETE FROM native_push_devices WHERE id=$1 AND revision=$2
+   AND ($3::timestamptz IS NULL OR updated_at<=$3)`,device,revision,invalid)
+ return err
 }
