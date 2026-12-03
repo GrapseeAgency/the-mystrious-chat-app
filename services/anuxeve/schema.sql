@@ -992,4 +992,8 @@ CREATE TABLE IF NOT EXISTS native_group_call_signals (
 );
 CREATE INDEX IF NOT EXISTS native_group_call_feed_idx ON native_group_call_signals(call_id,recipient_id,recipient_attempt,seq);
 CREATE INDEX IF NOT EXISTS native_group_call_signal_expiry_idx ON native_group_call_signals(expires_at);
+ALTER TABLE native_group_calls ADD COLUMN IF NOT EXISTS ring_by text;
+ALTER TABLE native_group_calls ADD COLUMN IF NOT EXISTS ring_version text;
+ALTER TABLE native_group_calls ADD COLUMN IF NOT EXISTS ring_until timestamptz;
+CREATE INDEX IF NOT EXISTS native_group_call_ring_idx ON native_group_calls(ring_until) WHERE ring_until IS NOT NULL;
 COMMIT;
