@@ -95,14 +95,19 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  if(loaded==null){if(own&&error!=null)TextButton(onClick={retry++}){Text("Profile world unavailable · Retry")};return}
  Column(modifier.fillMaxWidth().padding(vertical=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(loaded.scene!="classic")Box(Modifier.fillMaxWidth().height(116.dp)){AnuxeveProfileScene(loaded.scene)}
-  Text("Profile music",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
+  loaded.growth?.let { growth ->
+   Text("Living tree",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
+   AnuxeveTreeDrawing(growth.treeStyle,growth.stage,growth.blossoms,growth.birds)
+   Text("The tree reflects stories shared with you.",color=MirrorArt.TextSoft)
+  }
+  if(own||loaded.music!="none")Text("Profile music",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
   if(loaded.music!="none"){
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
     Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=MirrorArt.Text)
     OutlinedButton(onClick={playing=if(playing==loaded.music)null else loaded.music}){Text(if(playing==loaded.music)"Stop" else "Play")}
    }
    if(playing!=null)LinearProgressIndicator(Modifier.fillMaxWidth())
-  }else Text("No music selected.",color=MirrorArt.TextSoft)
+  }else if(own) Text("No music selected.",color=MirrorArt.TextSoft)
   val settings=loaded.settings
   if(own&&settings!=null){
    TextButton(onClick={draft=if(draft==null)settings else null;error=null},enabled=!busy){Text(if(draft==null)"Customize music and tree" else "Cancel")}
@@ -116,7 +121,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
      Text("Time-based scene",color=MirrorArt.TextSoft)
      val options=if(settings.canCustomizeTree)listOf("classic","forest","ocean","city") else listOf("classic",scene.theme).distinct()
      WorldChoices(options,scene.theme,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(theme=it))}
-     Text("Scene visibility",color=MirrorArt.TextSoft)
+     Text("Scene and tree visibility",color=MirrorArt.TextSoft)
      WorldChoices(listOf("private","connections"),scene.visibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(visibility=it))}
     }
     Text("Living tree",color=MirrorArt.TextSoft)

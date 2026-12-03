@@ -3749,13 +3749,23 @@ public struct AnuxeveWorldSettings:Decodable,Sendable,Equatable{
   ["none","dawn","tide","starlight"].contains(music) && ["private","connections"].contains(musicVisibility) && revision>=0 && revision<Int.max && (scene?.valid ?? true)
  }
 }
+public struct AnuxeveSharedGrowth: Decodable, Sendable {
+ let treeStyle: String
+ let stage: Int, blossoms: Int, birds: Int
+ var valid: Bool {
+  ["oak","willow","pine"].contains(treeStyle) && (0...5).contains(stage) &&
+  (0...8).contains(blossoms) && (0...1).contains(birds)
+ }
+}
 public struct AnuxeveWorldReceipt:Decodable,Sendable{
  let viewerId:String,subjectId:String,music:String,settings:AnuxeveWorldSettings?
  let scene:String?
+ let growth:AnuxeveSharedGrowth?
  func confirmed(viewer:String,subject:String)->Bool{
   viewerId==viewer && subjectId==subject && ["none","dawn","tide","starlight"].contains(music) &&
   ["classic","forest","ocean","city"].contains(scene ?? "classic") &&
-  (viewer==subject ? settings?.valid==true && settings?.music==music : settings==nil && (music != "none" || (scene ?? "classic") != "classic"))
+  (viewer==subject ? growth == nil && settings?.valid==true && settings?.music==music :
+   settings==nil && (growth?.valid ?? true) && (music != "none" || (scene ?? "classic") != "classic" || growth != nil))
  }
 }
 

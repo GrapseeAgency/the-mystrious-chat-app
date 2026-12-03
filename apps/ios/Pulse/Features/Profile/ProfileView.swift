@@ -1139,7 +1139,8 @@ struct AnuxevePeerPanel: View {
 }
 
 private struct AnuxeveTreeCanvas: View {
-    let tree: AnuxeveTree
+    let treeStyle: String
+    let stage: Int, blossoms: Int, birds: Int
     var body: some View {
         Canvas { context,size in
             let w=size.width,h=size.height,s=min(w/360,h/168)
@@ -1152,7 +1153,7 @@ private struct AnuxeveTreeCanvas: View {
             var ground=Path()
             ground.move(to:pt(0,142));ground.addQuadCurve(to:pt(180,143),control:pt(90,128));ground.addQuadCurve(to:pt(360,141),control:pt(270,158));ground.addLine(to:pt(360,168));ground.addLine(to:pt(0,168));ground.closeSubpath()
             context.fill(ground,with:.color(Color(red:0.16,green:0.29,blue:0.24)))
-            let style=tree.treeStyle ?? "oak"
+            let style=treeStyle
             var trunk=Path()
             switch style{
             case "willow":
@@ -1174,7 +1175,7 @@ private struct AnuxeveTreeCanvas: View {
                 trunk.move(to:pt(180,78));trunk.addLine(to:pt(148,49))
                 trunk.move(to:pt(180,78));trunk.addLine(to:pt(212,50))
             }
-            context.stroke(trunk,with:.color(Color(red:0.69,green:0.57,blue:0.45)),style:StrokeStyle(lineWidth:CGFloat(7+tree.stage)*s,lineCap:.round))
+            context.stroke(trunk,with:.color(Color(red:0.69,green:0.57,blue:0.45)),style:StrokeStyle(lineWidth:CGFloat(7+stage)*s,lineCap:.round))
             let positions:[(CGFloat,CGFloat)]
             switch style{
             case "willow":positions=[(180,34),(143,39),(217,39),(113,53),(247,53),(90,74),(270,74),(84,96),(276,96),(105,112),(255,112),(180,63)]
@@ -1182,20 +1183,20 @@ private struct AnuxeveTreeCanvas: View {
             default:positions=[(88,87),(113,64),(148,49),(180,34),(212,50),(245,68),(268,91),(151,92),(207,89),(179,72),(112,106),(245,110)]
             }
             let leaves=positions.map{pt($0.0,$0.1)}
-            for (i,p) in leaves.prefix(2+tree.stage*2).enumerated() {
+            for (i,p) in leaves.prefix(2+stage*2).enumerated() {
                 if style=="pine"{
-                    let r=CGFloat(17+tree.stage)*s
+                    let r=CGFloat(17+stage)*s
                     var triangle=Path();triangle.move(to:CGPoint(x:p.x,y:p.y-r))
                     triangle.addLine(to:CGPoint(x:p.x+r,y:p.y+10*s));triangle.addLine(to:CGPoint(x:p.x-r,y:p.y+10*s));triangle.closeSubpath()
                     context.fill(triangle,with:.color(i%2==0 ? Color(red:0.40,green:0.59,blue:0.54):Color(red:0.26,green:0.42,blue:0.39)))
                 }else{
                     let willow=style=="willow"
                     let tint:Color=willow ? (i%2==0 ? Color(red:0.67,green:0.76,blue:0.54):Color(red:0.47,green:0.59,blue:0.39)) : (i%2==0 ? Color(red:0.53,green:0.67,blue:0.47):Color(red:0.39,green:0.56,blue:0.42))
-                    context.fill(oval(p,CGFloat((willow ? 10:18)+tree.stage),CGFloat((willow ? 22:13)+tree.stage)),with:.color(tint))
+                    context.fill(oval(p,CGFloat((willow ? 10:18)+stage),CGFloat((willow ? 22:13)+stage)),with:.color(tint))
                 }
             }
-            for p in leaves.prefix(tree.blossoms) {context.fill(oval(CGPoint(x:p.x+4*s,y:p.y-4*s),5,5),with:.color(Color(red:0.945,green:0.76,blue:0.65)))}
-            for i in 0..<tree.birds {
+            for p in leaves.prefix(blossoms) {context.fill(oval(CGPoint(x:p.x+4*s,y:p.y-4*s),5,5),with:.color(Color(red:0.945,green:0.76,blue:0.65)))}
+            for i in 0..<birds {
                 let p=pt(CGFloat(26+i*45),CGFloat(25+(i%3)*10));var bird=Path()
                 bird.move(to:p);bird.addQuadCurve(to:CGPoint(x:p.x+10*s,y:p.y),control:CGPoint(x:p.x+5*s,y:p.y-5*s));bird.addQuadCurve(to:CGPoint(x:p.x+20*s,y:p.y),control:CGPoint(x:p.x+15*s,y:p.y-5*s))
                 context.stroke(bird,with:.color(.white.opacity(0.85)),style:StrokeStyle(lineWidth:1.5*s,lineCap:.round))
@@ -1216,7 +1217,7 @@ struct AnuxeveSocialPanel: View {
         VStack(alignment:.leading,spacing:10) {
             if let tree {
                 Text("Your living tree · \((tree.treeStyle ?? "oak").capitalized)").font(.headline)
-                AnuxeveTreeCanvas(tree:tree)
+                AnuxeveTreeCanvas(treeStyle:tree.treeStyle ?? "oak",stage:tree.stage,blossoms:tree.blossoms,birds:tree.birds)
                 Text("Growth stage \(tree.stage+1) of 6 · \(tree.friends) connections · \(tree.stories) active stories").font(.subheadline)
                 Text("\(tree.recentMessages) messages this week. Only visible to you.").font(.caption).foregroundStyle(.secondary)
             }
@@ -1498,11 +1499,16 @@ struct AnuxeveWorldPanel:View{
   VStack(alignment:.leading,spacing:10){
    if let r=receipt{
     if let scene=r.scene,scene != "classic"{AnuxeveProfileScene(theme:scene).frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))}
-    Text("Profile music").font(.headline)
+    if let growth=r.growth {
+     Text("Living tree").font(.headline)
+     AnuxeveTreeCanvas(treeStyle:growth.treeStyle,stage:growth.stage,blossoms:growth.blossoms,birds:growth.birds)
+     Text("The tree reflects stories shared with you.").font(.caption).foregroundStyle(.secondary)
+    }
+    if own || r.music != "none" { Text("Profile music").font(.headline) }
     if r.music != "none"{
      HStack{Text(r.music.capitalized+" · 15 sec");Spacer();Button(playing==r.music ? "Stop":"Play"){playing=playing==r.music ? nil:r.music}.buttonStyle(.bordered)}
      if playing != nil{ProgressView()}
-    }else{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
+    }else if own{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
     if let settings=r.settings,own{
      Button(draft==nil ? "Customize music and tree":"Cancel"){draft=draft==nil ? settings:nil;error=nil}.disabled(intent != nil)
      if let d=draft{
@@ -1516,7 +1522,7 @@ struct AnuxeveWorldPanel:View{
        Picker("Time-based scene",selection:Binding(get:{scene.theme},set:{var next=d;next.scene?.theme=$0;draft=next})){
         ForEach(settings.canCustomizeTree ? ["classic","forest","ocean","city"] : Array(Set(["classic",scene.theme])).sorted(),id:\.self){Text($0.capitalized).tag($0)}
        }
-       Picker("Scene visibility",selection:Binding(get:{scene.visibility},set:{var next=d;next.scene?.visibility=$0;draft=next})){
+       Picker("Scene and tree visibility",selection:Binding(get:{scene.visibility},set:{var next=d;next.scene?.visibility=$0;draft=next})){
         Text("Only me").tag("private");Text("Connections").tag("connections")
        }
       }

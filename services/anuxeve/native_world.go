@@ -3,6 +3,7 @@ package main
 import(
  "context"
  "database/sql"
+ "math"
  "net/http"
 )
 type worldExtras struct{TreeOverride *string;MusicVisibility,SceneVisibility string}
@@ -54,8 +55,11 @@ func(s *server) nativeWorld(w http.ResponseWriter,r *http.Request)error{return s
 func(s *server) nativeSaveWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,true)}
 func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.PathValue("subject");if write&&owner!=subject{return fail(403,"Only the owner can edit this profile.")}
- tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- if write{if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}}
+ var opts *sql.TxOptions
+ if !write{opts=&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead}}
+ tx,err:=s.db.BeginTx(ctx,opts);if err!=nil{return err};defer tx.Rollback()
+ if write{if err=lockAccounts(ctx,tx,owner);err!=nil{return err}}
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  if err=expressionAudience(ctx,tx,owner,subject);err!=nil{return err}
  var signup string;if err=tx.QueryRowContext(ctx,"SELECT tree_style FROM accounts WHERE id=$1",subject).Scan(&signup);err!=nil{return err}
  e,err:=readExpression(ctx,tx,subject);if err!=nil{return err};x,err:=readWorldExtras(ctx,tx,subject,e.Visibility);if err!=nil{return err};m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
@@ -69,9 +73,37 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   if b.Scene!=nil{e.Theme=b.Scene.Theme;x.SceneVisibility=b.Scene.Visibility};e.Revision++
   if err=expressionWrite(ctx,tx,owner,e,x);err!=nil{return err}
  }
- theme:=effectiveExpression(e,m).Theme;music:=e.Music;var settings any
+ theme:=effectiveExpression(e,m).Theme;music:=e.Music;var settings any;var growth *nativeSharedGrowth
  if owner==subject{settings=map[string]any{"treeOverride":x.TreeOverride,"music":music,"musicVisibility":x.MusicVisibility,"revision":e.Revision,"canCustomizeTree":m.Premium,"signupTree":signup,"scene":nativeScene{e.Theme,x.SceneVisibility}}}else{
-  if x.MusicVisibility!="connections"{music="none"};if x.SceneVisibility!="connections"{theme="classic"};if music=="none"&&theme=="classic"{return fail(404,"Profile world unavailable.")}
+  if x.MusicVisibility!="connections"{music="none"}
+  if x.SceneVisibility!="connections"{theme="classic"}else{
+   growth,err=readSharedGrowth(ctx,tx,owner,subject,signup,x,m)
+   if err!=nil{return err}
+  }
+  if music=="none"&&theme=="classic"&&growth==nil{return fail(404,"Profile world unavailable.")}
  }
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"settings":settings});return nil
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"settings":settings,"growth":growth});return nil
+}
+
+// Visitors receive visual parameters, never private chat activity or the
+// subject's connection totals. One bird represents the authorized viewer link.
+type nativeSharedGrowth struct{
+ Style string `json:"treeStyle"`
+ Stage int `json:"stage"`
+ Blossoms int `json:"blossoms"`
+ Birds int `json:"birds"`
+}
+
+func readSharedGrowth(ctx context.Context,tx *sql.Tx,viewer,subject,style string,x worldExtras,tier membershipView)(*nativeSharedGrowth,error){
+ low,high,err:=pair(viewer,subject)
+ if err!=nil{return nil,err}
+ var stories,birds int
+ err=tx.QueryRowContext(ctx,`SELECT
+  (SELECT count(*) FROM stories s WHERE s.author_id=$2 AND `+storyAllowed+`),
+  (SELECT count(*) FROM connections c WHERE c.low_id=$3 AND c.high_id=$4 AND c.state='accepted')`,
+  viewer,subject,low,high).Scan(&stories,&birds)
+ if err!=nil{return nil,err}
+ if tier.Premium&&x.TreeOverride!=nil{style=*x.TreeOverride}
+ stage:=min(5,int(math.Log2(float64(1+min(10,stories)*3+min(1,birds)*2))))
+ return &nativeSharedGrowth{Style:style,Stage:stage,Blossoms:min(8,stories),Birds:min(1,birds)},nil
 }
