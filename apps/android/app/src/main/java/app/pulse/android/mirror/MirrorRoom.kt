@@ -107,6 +107,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -3871,6 +3874,9 @@ private fun MirrorBubbleRow(
     onRematch: () -> Unit = {},
     verificationBadge: app.pulse.domain.model.VerificationBadge? = null,
 ) {
+    val inlineAccent = BotanicalChrome.accent
+    val incomingInk = BotanicalChrome.text
+    val outgoingInk = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.outgoing)
     // R74 - effect origin registration (web data-mid querySelector): report
     // this row's live geometry so a payload effect can burst from the bubble.
     BoxWithConstraints(
@@ -3997,7 +4003,7 @@ private fun MirrorBubbleRow(
                                     .mirrorBubbleBackground(mine, message.deletedAt != null)
                             },
                         )
-                        .then(if (mentionsMe) Modifier.border(2.dp, Color(0xB3FFAB5E), mirrorBubbleShapeOf(mine, deleted = false)) else Modifier)
+                        .then(if (mentionsMe) Modifier.border(2.dp, inlineAccent.copy(alpha = 0.68f), mirrorBubbleShapeOf(mine, deleted = false)) else Modifier)
                         .then(
                             if (isCard) {
                                 Modifier
@@ -4211,8 +4217,8 @@ private fun MirrorBubbleRow(
                                 }
                                 if (message.body.isNotBlank()) {
                                     Text(
-                                        mirrorAnnotated(message.body, mine, memberNames),
-                                        color = if (mine) MirrorArt.Ink else MirrorArt.Text,
+                                        mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),
+                                        color = if (mine) outgoingInk else incomingInk,
                                         fontSize = 13.sp,
                                         lineHeight = 17.sp,
                                     )
@@ -4230,8 +4236,8 @@ private fun MirrorBubbleRow(
                                 )
                                 if (message.body.isNotBlank()) {
                                     Text(
-                                        mirrorAnnotated(message.body, mine, memberNames),
-                                        color = if (mine) MirrorArt.Ink else MirrorArt.Text,
+                                        mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),
+                                        color = if (mine) outgoingInk else incomingInk,
                                         fontSize = 15.sp,
                                         lineHeight = 20.sp,
                                         modifier = Modifier.padding(top = 2.dp, start = 2.dp, end = 2.dp, bottom = 2.dp),
@@ -4244,8 +4250,8 @@ private fun MirrorBubbleRow(
                             }
                             else -> {
                                 Text(
-                                    mirrorAnnotated(message.body, mine, memberNames),
-                                    color = if (mine) MirrorArt.Ink else MirrorArt.Text,
+                                    mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),
+                                    color = if (mine) outgoingInk else incomingInk,
                                     fontSize = 15.sp,
                                     lineHeight = 20.sp,
                                 )
@@ -4295,28 +4301,33 @@ private fun MirrorBubbleRow(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         for (chip in reactionChips) {
+                            val reactionLabel = MirrorReactions.ALL.firstOrNull { it.id == chip.emoji }?.label ?: "Reaction"
                             Row(
                                 Modifier
                                     .clip(CircleShape)
-                                    .background(if (chip.iReacted) Color(0xE61A120B) else Color(0xCC1A120B))
+                                    .background(if (chip.iReacted) BotanicalChrome.panel else BotanicalChrome.sheet)
                                     .border(
                                         1.dp,
-                                        if (chip.iReacted) Color(0x73FF7A3D) else MirrorArt.Hairline,
+                                        if (chip.iReacted) inlineAccent.copy(alpha = 0.48f) else BotanicalChrome.border,
                                         CircleShape,
                                     )
-                                    .clickable { onToggleReaction(message.id, chip.emoji) }
+                                    .semantics { this.selected = chip.iReacted }
+                                    .clickable(
+                                        role = Role.Button,
+                                        onClickLabel = if (chip.iReacted) "Remove $reactionLabel reaction" else "Add $reactionLabel reaction",
+                                    ) { onToggleReaction(message.id, chip.emoji) }
                                     .padding(horizontal = 6.dp, vertical = 2.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 val glyph = MirrorReactions.glyphOf(chip.emoji)
-                                val tint = if (chip.iReacted) MirrorArt.Accent2 else MirrorArt.TextSoft
+                                val tint = if (chip.iReacted) inlineAccent else incomingInk
                                 if (glyph.startsWith("P")) MirrorPhosphorIcon(glyph, tint, Modifier.size(12.dp))
                                 else MirrorLucideIcon(glyph, tint, Modifier.size(12.dp))
                                 if (chip.count > 1) {
                                     Text(
                                         chip.count.toString(),
-                                        color = if (chip.iReacted) MirrorArt.Accent2 else MirrorArt.TextSoft,
+                                        color = if (chip.iReacted) inlineAccent else incomingInk,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.SemiBold,
                                     )
@@ -4343,7 +4354,7 @@ private fun MirrorBubbleRow(
                                 Box(
                                     Modifier
                                         .clip(CircleShape)
-                                        .background(Color(0xFF292019))
+                                        .background(BotanicalChrome.panel)
                                         .padding(1.dp),
                                 ) {
                                     MirrorAvatar(
@@ -4483,12 +4494,19 @@ private val MIRROR_FORMAT = Regex(
  * web BubbleText: mention spans, links, bold/underline/strike/spoiler/code/
  * italic runs - 15sp, ink on own bubbles, art-text on incoming.
  */
-internal fun mirrorAnnotated(content: String, mine: Boolean, memberNames: List<String>): AnnotatedString =
+internal fun mirrorAnnotated(
+    content: String,
+    mine: Boolean,
+    memberNames: List<String>,
+    accent: Color,
+    incomingInk: Color,
+    outgoingInk: Color,
+): AnnotatedString =
     buildAnnotatedString {
-        val mentionBg = if (mine) Color(0x1A9A4E06) else Color(0x26FFAB5E)
-        val mentionFg = if (mine) Color(0xFF9A4E06) else Color(0xFFFFAB5E)
-        val linkFg = if (mine) Color(0xFF9A4E06) else Color(0xFFFFAB5E)
-        val bodyColor = if (mine) MirrorArt.Ink else MirrorArt.Text
+        val mentionBg = if (mine) outgoingInk.copy(alpha = 0.10f) else accent.copy(alpha = 0.16f)
+        val mentionFg = if (mine) outgoingInk else accent
+        val linkFg = mentionFg
+        val bodyColor = if (mine) outgoingInk else incomingInk
         val codeBg = if (mine) Color(0x12000000) else Color(0x4D000000)
 
         var i = 0

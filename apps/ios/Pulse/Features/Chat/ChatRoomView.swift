@@ -3664,6 +3664,11 @@ struct PulseBubbleBody: View {
     let mine: Bool
 
     @State private var revealedSpoilers: Set<Int> = []
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var inlineAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? (mine ? .white : PulseTheme.accent) : PulseTheme.emberGlowTop
+    }
 
     var body: some View {
         let runs = PulseBubbleTextLogic.cachedRuns(key: cacheKey, content: content, memberNames: memberNames)
@@ -3731,8 +3736,8 @@ struct PulseBubbleBody: View {
             break
         case .mention:
             piece.inlinePresentationIntent = .stronglyEmphasized
-            piece.foregroundColor = .white
-            piece.backgroundColor = PulseTheme.emberGlowBottom.opacity(0.24)
+            piece.foregroundColor = inlineAccent
+            piece.backgroundColor = inlineAccent.opacity(0.17)
         case .url:
             // Web renderPlain :6876-6891 - href https://-prefixes www.,
             // underline, text-white on my bubbles / emerald-700 light and
@@ -3740,7 +3745,7 @@ struct PulseBubbleBody: View {
             // promote to a URL degrades to styled text (honest, no crash).
             piece.link = Self.linkURL(for: run.text)
             piece.underlineStyle = .single
-            piece.foregroundColor = mine ? Color.white : PulseTheme.emberGlowTop
+            piece.foregroundColor = inlineAccent
         }
         return piece
     }
