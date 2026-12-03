@@ -87,6 +87,7 @@ struct UserPageView: View {
                 if session.viewer?.id != nil && session.viewer?.id != userId {
                     if model.blockKnown && !model.blocked {
                         AnuxeveMembershipPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-membership")
+                        NativePriorityContactControl(session: session, peer: userId)
                         NativeVoiceBioPanel(session: session, subject: userId)
                         AnuxeveWorldPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-world")
                         AnuxeveExpressionPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-expression")

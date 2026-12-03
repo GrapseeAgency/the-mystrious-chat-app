@@ -1499,6 +1499,8 @@ private fun NotificationsSection(
     }
 
     SettingsGroup("Quiet hours") {
+        Text("Choose priority contacts from their profiles. Chat mute and Do Not Disturb still apply.",
+            color = MirrorArt.TextSoft, fontSize = 12.sp)
         SettingsToggleRow(
             glyph = "LMoonStar",
             title = "Quiet hours",

@@ -646,6 +646,8 @@ struct SettingsView: View {
 
             Divider().padding(.vertical, 4)
 
+            Text("Choose priority contacts from their profiles. Chat mute and Do Not Disturb still apply.")
+                .font(.caption).foregroundStyle(.secondary)
             // Wave 8 - LOCAL quiet hours (pulse.settings.v1 parity):
             // silences incoming sounds/vibration/preview toasts in-window.
             toggleRow(icon: "moon.stars.fill", title: "Quiet hours", description: "Silence sounds and vibration inside the window.", isOn: prefs.quietHoursOn) {

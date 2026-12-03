@@ -162,7 +162,7 @@ func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(str
 type nativePushMessage struct {
  platform,environment,token,room,message,recipient,kind string
  expiresAt time.Time
- sound,quiet bool
+ sound,quiet,priority bool
 }
 
 type nativePushResult struct {
@@ -175,6 +175,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
  data:=map[string]string{"kind":"message","conversationId":n.room,"messageId":n.message,
   "recipientUserId":n.recipient,"origin":p.origin,"expiresAt":nativeStamp(n.expiresAt),
   "title":"Anuxeve","body":"New message"}
+ if n.priority{data["priorityContact"]="true"}
  if n.kind=="read-state"{
   data=map[string]string{"kind":"read-state","conversationId":n.room,"recipientUserId":n.recipient,"origin":p.origin}
  }
@@ -186,7 +187,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   aps:=map[string]any{"alert":map[string]string{"title":data["title"],"body":data["body"]},"content-available":1,"category":"PULSE_MSG"}
   if n.sound{aps["sound"]="default"}
   pushType,priority:="alert","10"
-  if n.quiet||n.kind=="read-state"{
+  if n.quiet&&!n.priority||n.kind=="read-state"{
    aps=map[string]any{"content-available":1}
    data["kind"]="read-state"
    pushType,priority="background","5"

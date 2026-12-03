@@ -159,14 +159,18 @@ class PulseMessagingService : FirebaseMessagingService() {
                     } == true }
                 }.getOrDefault(false)
                 // The socket path already applies mute/quiet-hours/toast/sound policy.
-                if (!handledInApp) showMessageNotification(title, body, conversationId, data["messageId"], recipient ?: owner)
+                // This exception must come from the trusted, bound gateway.
+                val stamp = PushOriginGate.normalize(data["origin"])
+                val priority = recipient == owner && stamp != null &&
+                    stamp == PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl) && data["priorityContact"] == "true"
+                if (!handledInApp) showMessageNotification(title, body, conversationId, data["messageId"], recipient ?: owner, priority)
             }
             else -> Unit // An unknown control event is not an inbound message.
         }
     }
 
     /** The default-importance message push with the room deep-link tap. */
-    private fun showMessageNotification(title: String, body: String, conversationId: String?, messageId: String?, recipientUserId: String?) {
+    private fun showMessageNotification(title: String, body: String, conversationId: String?, messageId: String?, recipientUserId: String?, priority: Boolean) {
         if (!PulsePush.canPostMessageNotification(this)) return
         // A push can start the process before UI preference collectors run.
         // Read the same persisted window and fail quiet if it is unavailable.
@@ -177,7 +181,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                 }.first()
             }
         } }.getOrNull()
-        if (quiet != false) return
+        if (!priority && quiet != false) return
         PulsePush.ensureChannels(this)
         val deepLink = conversationId?.takeIf { it.isNotBlank() }?.let { conv ->
             PulseDeepLink.roomUri(conv, messageId)

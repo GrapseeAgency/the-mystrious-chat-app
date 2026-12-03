@@ -512,3 +512,15 @@ data class NativeVoiceBio(
         return this
     }
 }
+
+
+@Serializable
+data class NativePriorityContact(
+    val priorityVersion: Int, val userId: String, val peerId: String, val revision: Long,
+    val eligible: Boolean, val enabled: Boolean,
+) {
+    fun confirmed(owner: String, peer: String): NativePriorityContact {
+        require(priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible))
+        return this
+    }
+}

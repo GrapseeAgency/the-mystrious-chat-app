@@ -35,7 +35,9 @@ read-state hints. Capable clients recalculate badge and tray state from the
 authenticated server, including during Quiet Hours. A direct room retired for
 both participants can send a silent cleanup hint to their active devices; the
 read-state wake cannot restore the conversation or reveal its old messages.
-Group calls and priority-contact overrides are separate.
+Priority contacts can bypass Quiet Hours only for direct message alerts.
+Conversation mute, Do Not Disturb, blocks and membership checks still take
+precedence. Group calls remain separate.
 
 References: [APNs request contract](https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns)
 and [FCM HTTP v1](https://firebase.google.com/docs/cloud-messaging/send/v1-api).

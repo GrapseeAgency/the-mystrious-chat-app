@@ -61,7 +61,13 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  // contain identifiers only. A rebound device never inherits the old job.
  err:=s.db.QueryRowContext(ctx,`SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
   d.revision,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at),
-  coalesce((p.extras->>'notifSound')::boolean,true),d.quiet_start,d.quiet_end,d.quiet_timezone
+  coalesce((p.extras->>'notifSound')::boolean,true),d.quiet_start,d.quiet_end,d.quiet_timezone,
+  r.group_name IS NULL AND EXISTS(
+   SELECT 1 FROM native_priority_contacts pc JOIN connections c
+    ON ((c.low_id=pc.account_id AND c.high_id=pc.peer_id) OR (c.high_id=pc.account_id AND c.low_id=pc.peer_id))
+    AND c.state='accepted' AND c.revision=pc.connection_revision
+   WHERE pc.account_id=d.account_id AND pc.peer_id=m.sender_id AND pc.enabled
+  )
  FROM native_push_outbox q JOIN native_push_devices d ON d.id=q.device_id AND d.revision=q.device_revision
  JOIN messages m ON m.id=q.message_id JOIN rooms r ON r.id=m.room_id
  JOIN accounts a ON a.id=d.account_id
@@ -72,7 +78,7 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  AND `+liveMessage+" AND "+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
  AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=d.account_id)`,job.message,job.device,job.attempt).
- Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&start,&end,&zone)
+ Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&start,&end,&zone,&notice.priority)
  if errors.Is(err,sql.ErrNoRows){return s.finishNativePush(ctx,job,false)}
  if err!=nil{return err}
  token,ok:=s.openNativePushToken(ciphertext,digest)

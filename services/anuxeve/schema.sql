@@ -914,3 +914,13 @@ CREATE TABLE IF NOT EXISTS native_voice_bios (
  CHECK(payload IS NULL OR octet_length(payload) BETWEEN 16044 AND 480044),
  CHECK(duration_ms IS NULL OR duration_ms BETWEEN 500 AND 15000)
 );
+
+CREATE TABLE IF NOT EXISTS native_priority_contacts (
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ peer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ enabled bool NOT NULL,
+ revision bigint NOT NULL CHECK(revision>0),
+ connection_revision bigint NOT NULL,
+ PRIMARY KEY(account_id,peer_id),
+ CHECK(account_id<>peer_id)
+);

@@ -1775,6 +1775,16 @@ class PulseApi(
         post("/api/anuxeve/story-circles",buildJsonObject{
           put("mode",mode);put("revision",revision);put("peerIds",JsonArray(peerIds.map{JsonPrimitive(it)}))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet())}}
+    suspend fun nativePriorityContact(owner: String, peer: String): PulseResult<app.pulse.protocol.NativePriorityContact> =
+        get("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer)) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it).confirmed(owner, peer)
+        }
+    suspend fun setNativePriorityContact(owner: String, peer: String, enabled: Boolean, revision: Long): PulseResult<app.pulse.protocol.NativePriorityContact> =
+        patch("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer),
+            jsonOf("userId" to owner, "enabled" to enabled, "expectedRevision" to revision)) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it)
+                .confirmed(owner, peer).also { state -> require(state.enabled == enabled) }
+        }
     suspend fun nativeVoiceBio(owner: String, subject: String): PulseResult<app.pulse.protocol.NativeVoiceBio> =
         get("/api/anuxeve/voice-bio/" + anuxeveQuery(subject)) {
             PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, subject)

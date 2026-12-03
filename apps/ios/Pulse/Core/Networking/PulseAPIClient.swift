@@ -1135,6 +1135,23 @@ public struct PulseAPIClient: Sendable {
         return audio
     }
 
+    func nativePriorityContact(peer: String) async throws -> NativePriorityContactReceipt {
+        let value: NativePriorityContactReceipt = try await get("/api/anuxeve/priority-contacts/\(q(peer))")
+        guard value.confirmed(owner: userId, peer: peer) else { throw CocoaError(.coderInvalidValue) }
+        return value
+    }
+
+    func setNativePriorityContact(peer: String, enabled: Bool, revision: Int) async throws -> NativePriorityContactReceipt {
+        let raw = try await patchRaw("/api/anuxeve/priority-contacts/\(q(peer))", body: [
+            "userId": userId, "enabled": enabled, "expectedRevision": revision
+        ])
+        let value = try decoder.decode(NativePriorityContactReceipt.self, from: raw)
+        guard value.confirmed(owner: userId, peer: peer), value.enabled == enabled else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        return value
+    }
+
     func nativeVoiceBio(subject: String) async throws -> NativeVoiceBioReceipt? {
         do {
             let receipt: NativeVoiceBioReceipt = try await get("/api/anuxeve/voice-bio/\(q(subject))")
@@ -3943,5 +3960,16 @@ struct NativeVoiceBioReceipt: Decodable, Sendable {
         if viewer != subject { return settings == nil && clip != nil }
         guard let settings else { return false }
         return settings.revision >= 0 && ["private", "connections"].contains(settings.visibility)
+    }
+}
+
+
+struct NativePriorityContactReceipt: Decodable, Sendable {
+    let priorityVersion: Int
+    let userId: String, peerId: String
+    let revision: Int
+    let eligible: Bool, enabled: Bool
+    func confirmed(owner: String, peer: String) -> Bool {
+        priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible)
     }
 }

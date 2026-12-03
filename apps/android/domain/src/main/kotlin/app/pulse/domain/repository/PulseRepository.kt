@@ -1019,6 +1019,10 @@ interface PulseRepository {
     suspend fun anuxeveGlobalAction(action:app.pulse.protocol.AnuxeveGlobalAction):Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
     suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?> = Result.success(null)
     suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
+    suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
+        Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
+    suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long): Result<app.pulse.protocol.NativePriorityContact> =
+        Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
     suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> =

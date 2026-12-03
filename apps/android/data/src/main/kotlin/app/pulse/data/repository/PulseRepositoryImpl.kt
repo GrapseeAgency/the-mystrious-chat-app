@@ -6783,6 +6783,12 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Circle save not confirmed"))}
     }
+    override suspend fun nativePriorityContact(peer: String) =
+        ownedAccountRequest(typedFailure = true) { owner -> api.nativePriorityContact(owner, peer) }
+
+    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long) =
+        ownedAccountRequest(typedFailure = true) { owner -> api.setNativePriorityContact(owner, peer, enabled, revision) }
+
     override suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch = attachmentSession
