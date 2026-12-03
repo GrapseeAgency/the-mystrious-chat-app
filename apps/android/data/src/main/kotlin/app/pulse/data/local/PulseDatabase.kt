@@ -754,6 +754,9 @@ interface ConversationDao {
     @Query("DELETE FROM conversations WHERE id != :localId")
     suspend fun clearServerSnapshot(localId: String)
 
+    @Query("DELETE FROM conversations")
+    suspend fun clearAllConversations()
+
     @Query("SELECT * FROM conversations ORDER BY isPinned DESC, lastActivityAt DESC")
     fun observeAll(): Flow<List<ConversationEntity>>
 
@@ -769,6 +772,9 @@ interface ConversationDao {
 
 @Dao
 interface MessageDao {
+    @Query("DELETE FROM messages WHERE conversationId = :room AND (id GLOB 'demo_seed_*' OR id GLOB 'demo_in_*')")
+    suspend fun deleteGeneratedDemoMessages(room: String)
+
     @Query("DELETE FROM messages WHERE conversationId = :room")
     suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT * FROM messages WHERE conversationId = :conversationId AND pinnedAt IS NOT NULL ORDER BY pinnedAt ASC, id ASC")

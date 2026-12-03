@@ -308,8 +308,6 @@ class PulseRepositoryImpl constructor(
     /** Backoff so a dead network doesn't re-pay the timeout on every keystroke. */
     @Volatile private var offlineUntil: Long = 0L
 
-    /** Demo companion rotation counter - cycles the default reply bank. */
-    @Volatile private var demoReplyTurn: Int = 0
 
     private val queueOwner = MutableStateFlow<String?>(null)
 
@@ -735,7 +733,16 @@ class PulseRepositoryImpl constructor(
                 runCatching { sweepExportCopies() }
                     .onFailure { Log.w(TAG, "Export copy sweep deferred", it) }
             }
-            launch { runCatching { ensureDemoSeeded(userId) } }
+            val cleanupEpoch = attachmentSession
+            launch {
+                try {
+                    removeGeneratedDemoCache(userId, cleanupEpoch)
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Log.w(TAG, "Old demo cache cleanup deferred", error)
+                }
+            }
             launch {
                 runCatching { fetchSettings() }
                     .onFailure { Log.w(TAG, "settings snapshot deferred", it) }
@@ -772,7 +779,8 @@ class PulseRepositoryImpl constructor(
                     // malformed-deadline row are visited FIRST so the next
                     // authoritative fetch rebuilds the poisoned value instead
                     // of the row staying invisible until its natural turn.
-                    val rooms = (messageDao.roomsWithMalformedExpiry() + messageDao.conversationsWithServerRows()).distinct()
+                    val rooms = (messageDao.roomsWithMalformedExpiry() + messageDao.conversationsWithServerRows())
+                        .distinct().filterNot(app.pulse.domain.model.PulseDemo::isDemoConversation)
                     if (rooms.isNotEmpty()) {
                         val room = rooms[cursor % rooms.size]
                         cursor = (cursor + 1) % rooms.size
@@ -1482,17 +1490,19 @@ class PulseRepositoryImpl constructor(
     override fun observeConversations(query: String): Flow<List<Conversation>> =
         kotlinx.coroutines.flow.combine(conversationDao.observeAll(), draftDao.observeAll()) { rows, drafts ->
             val local = drafts.associate { it.conversationId to it.text }
-            rows.map { row ->
+            rows.filterNot { app.pulse.domain.model.PulseDemo.isDemoConversation(it.id) }.map { row ->
                 val conversation = row.toDomain()
                 local[conversation.id]?.let { conversation.copy(myDraft = it) } ?: conversation
             }.filter { query.isBlank() || it.title.contains(query, ignoreCase = true) }
         }.withConversationExpiry()
 
     override fun observeMessages(conversationId: String): Flow<List<Message>> =
-        trackLiveRoom(conversationId,messageDao.observeFor(conversationId).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry())
+        if (app.pulse.domain.model.PulseDemo.isDemoConversation(conversationId)) kotlinx.coroutines.flow.flowOf(emptyList())
+        else trackLiveRoom(conversationId,messageDao.observeFor(conversationId).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry())
 
     override fun observeRiverMessages(conversationId: String, selectedIds: List<String>): Flow<List<Message>> =
-        trackLiveRoom(conversationId,messageDao.observeRiver(conversationId, selectedIds).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry())
+        if (app.pulse.domain.model.PulseDemo.isDemoConversation(conversationId)) kotlinx.coroutines.flow.flowOf(emptyList())
+        else trackLiveRoom(conversationId,messageDao.observeRiver(conversationId, selectedIds).map { rows -> rows.map { it.toDomain() } }.withMessageExpiry())
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     override fun observeThreadReplyCounts(conversationId: String): Flow<Map<String, Int>> =
@@ -1650,7 +1660,7 @@ class PulseRepositoryImpl constructor(
                             if (version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
                             if (request < inboxCommittedRequest) return@withTransaction false
                             val rows = r.value.conversations.filterNot{dmRetired(it.id)}.map { ConversationEntity.from(it.toDomain(owner)) }
-                            conversationDao.clearServerSnapshot(app.pulse.domain.model.PulseDemo.CONVERSATION_ID)
+                            conversationDao.clearAllConversations()
                             conversationDao.upsertAll(rows)
                             requireConversationOwner(owner, epoch)
                             if (version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
@@ -1839,121 +1849,15 @@ class PulseRepositoryImpl constructor(
         color = color ?: "emerald",
     )
 
-    // ------------------------------------------------------------------
-    // Demo companion (Nova) - the on-device first-run room. A fresh offline
-    // install can open a REAL chat immediately (Room rows, same pipeline as
-    // every other conversation) instead of staring at a dead inbox.
-
-    private fun demoNowIso(): String =
-        java.time.OffsetDateTime.now().format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-
-    /** Idempotent seed: one Nova DM per install, unread badge so it gets noticed. */
-    private suspend fun ensureDemoSeeded(viewerId: String) {
-        val demo = app.pulse.domain.model.PulseDemo
-        if (viewerId.isBlank()) return
-        if (conversationDao.byId(demo.CONVERSATION_ID) != null) return
-        val conversation = Conversation(
-            id = demo.CONVERSATION_ID,
-            kind = Conversation.Kind.DM,
-            title = demo.USER_NAME,
-            lastMessageAuthorName = demo.USER_NAME,
-            lastMessageKind = "text",
-            lastActivityAt = demoNowIso(),
-            unreadCount = 1,
-            memberIds = listOf(viewerId, demo.USER_ID),
-            memberNames = listOf(demo.USER_NAME),
-            accentColor = demo.COLOR,
-            otherUserId = demo.USER_ID,
-        )
-        conversationDao.upsertAll(listOf(ConversationEntity.from(conversation)))
-        val messages = demo.openingLines("").mapIndexed { index, pair ->
-            val isSystem = pair.first == "SYSTEM"
-            val body = pair.second
-            Message(
-                id = "demo_seed_$index",
-                conversationId = demo.CONVERSATION_ID,
-                authorId = if (isSystem) "system" else demo.USER_ID,
-                authorName = if (isSystem) "Pulse" else demo.USER_NAME,
-                kind = if (isSystem) Message.Kind.SYSTEM else Message.Kind.TEXT,
-                body = body,
-                createdAt = demoNowIso(),
-                senderColor = if (isSystem) null else demo.COLOR,
-            )
-        }
-        messageDao.upsertAll(messages.map { MessageEntity.from(it) })
-    }
-
-    /** On-device send: settle the bubble instantly, then let Nova answer. */
-    private suspend fun demoSend(
-        conversationId: String,
-        body: String,
-        replyToId: String?,
-        parentId: String?,
-        topicId: String?,
-        draftToken: app.pulse.domain.model.ComposerDraftToken?,
-    ): Result<SendReceipt> {
-        val demo = app.pulse.domain.model.PulseDemo
-        if (viewerId.isNullOrBlank()) {
-            return Result.failure(IllegalStateException("No identity - complete onboarding first."))
-        }
-        if (draftToken != null && !draftToken.owns(conversationId, viewerId, parentId)) {
-            return Result.failure(IllegalStateException("The composer account changed; nothing was saved"))
-        }
-        val mine = Message(
-            id = "demo_out_" + java.util.UUID.randomUUID().toString().replace("-", "").take(16),
-            conversationId = conversationId,
-            authorId = viewerId ?: "",
-            authorName = viewerId ?: "",
-            kind = Message.Kind.TEXT,
-            body = body,
-            createdAt = demoNowIso(),
-            replyToId = replyToId,
-            threadRootId = parentId,
-            topicId = topicId,
-        )
-        persistComposerSend(draftToken) { messageDao.upsertAll(listOf(MessageEntity.from(mine))) }
-        mutateConversation(conversationId) {
-            it.copy(
-                lastMessagePreview = body,
-                lastMessageKind = "text",
-                lastActivityAt = mine.createdAt,
-                lastMessageMine = true,
-                lastMessageDeleted = false,
-                lastMessageIsReply = false,
-            )
-        }
-        scheduleDemoReply(body)
-        return Result.success(SendReceipt(message = mine, streak = null))
-    }
-
-    /** Nova answers after a human-feeling beat; Room flows carry it live. */
-    private fun scheduleDemoReply(userBody: String) {
-        val demo = app.pulse.domain.model.PulseDemo
-        scope.launch {
-            kotlinx.coroutines.delay(800L + (0L..1000L).random())
-            runCatching {
-                val reply = Message(
-                    id = "demo_in_" + java.util.UUID.randomUUID().toString().replace("-", "").take(16),
-                    conversationId = demo.CONVERSATION_ID,
-                    authorId = demo.USER_ID,
-                    authorName = demo.USER_NAME,
-                    kind = Message.Kind.TEXT,
-                    body = demo.reply(userBody, demoReplyTurn++),
-                    createdAt = demoNowIso(),
-                    senderColor = demo.COLOR,
-                )
-                messageDao.upsertAll(listOf(MessageEntity.from(reply)))
-                mutateConversation(demo.CONVERSATION_ID) {
-                    it.copy(
-                        lastMessagePreview = reply.body,
-                        lastMessageAuthorName = demo.USER_NAME,
-                        lastMessageKind = "text",
-                        lastActivityAt = reply.createdAt,
-                        lastMessageMine = false,
-                        unreadCount = it.unreadCount + 1,
-                    )
-                }
-            }.onFailure { Log.w(TAG, "demo reply failed", it) }
+    // Only generated Nova rows are disposable. Keep any text the user typed
+    // in that local-only room, but do not show or sync it as real chat history.
+    private suspend fun removeGeneratedDemoCache(owner: String, epoch: String) {
+        val room = app.pulse.domain.model.PulseDemo.CONVERSATION_ID
+        database.withTransaction {
+            requireConversationOwner(owner, epoch)
+            conversationDao.delete(room)
+            messageDao.deleteGeneratedDemoMessages(room)
+            requireConversationOwner(owner, epoch)
         }
     }
 
@@ -2100,10 +2004,8 @@ class PulseRepositoryImpl constructor(
             return Result.failure(IllegalStateException("The notification account changed; nothing was queued"))
         }
 
-        // Demo companion room: fully on-device. No gateway round-trip, no
-        // outbox - the bubble settles instantly and Nova replies locally.
         if (app.pulse.domain.model.PulseDemo.isDemoConversation(conversationId)) {
-            return demoSend(conversationId, body, replyToId, parentId, topicId, draftToken)
+            return Result.failure(IllegalStateException("This demo conversation is no longer available"))
         }
         // Optimistic echo FIRST (spec §2 row 2): the bubble appears on the very
         // keystroke-to-send beat, not after the round-trip. The same clientId
@@ -2171,10 +2073,8 @@ class PulseRepositoryImpl constructor(
         topicId: String?,
         draftToken: app.pulse.domain.model.ComposerDraftToken?,
     ): Result<SendReceipt> {
-        // Demo room rides the same on-device path (sticker/effect wrappers
-        // degrade to their text body here - the bursts still fire client-side).
         if (app.pulse.domain.model.PulseDemo.isDemoConversation(conversationId)) {
-            return demoSend(conversationId, body, replyToId, parentId, topicId, draftToken)
+            return Result.failure(IllegalStateException("This demo conversation is no longer available"))
         }
         if (kind !in setOf("text", "image", "audio", "file", "sticker", "location", "poll")) {
             return Result.failure(IllegalArgumentException("Unsupported message kind"))
@@ -4761,8 +4661,7 @@ class PulseRepositoryImpl constructor(
     private suspend fun acknowledgeRead(conversationId: String, messageId: String?, readIntent: String? = null): Result<Unit> {
         return try {
             if (app.pulse.domain.model.PulseDemo.isDemoConversation(conversationId)) {
-                mutateConversation(conversationId) { it.copy(unreadCount = 0, myManualUnread = false) }
-                return Result.success(Unit)
+                return Result.failure(IllegalStateException("This demo conversation is no longer available"))
             }
             val owner = viewerId ?: return Result.failure(IllegalStateException("The account is no longer active"))
             val epoch = attachmentSession
@@ -6741,7 +6640,8 @@ class PulseRepositoryImpl constructor(
         }
     }
     private fun retiredDmKey(room:String)="anuxeve-retired-dm:v1|"+room
-    private suspend fun dmRetired(room:String)=wave7Dao.get(retiredDmKey(room))!=null
+    private suspend fun dmRetired(room:String)=
+        app.pulse.domain.model.PulseDemo.isDemoConversation(room) || wave7Dao.get(retiredDmKey(room))!=null
     private suspend fun retireDm(receipt:app.pulse.protocol.AnuxeveDmDeletion,owner:String,epoch:String){
         requireConversationOwner(owner,epoch)
         require(receipt.state=="deleted"&&receipt.viewerId==owner)

@@ -306,25 +306,13 @@ private fun ConnectStep(
             PulsePrimaryButton(
                 text = "Connect",
                 icon = PulseIcons.ArrowRight,
-                enabled = state.serverUrl.isNotBlank() && !state.probing,
-                loading = state.probing,
+                enabled = state.serverUrl.isNotBlank() && !state.probing && !state.signingIn,
+                loading = state.probing || state.signingIn,
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     viewModel.connect(onApplyServerBase)
                 },
             )
-            // R50-a - the demo door: one tap lands inside the seeded demo
-            // account with its full chat history, exactly what the server
-            // probe just validated.
-            if (state.serverConnected) {
-                PulseLoginButton(
-                    text = if (state.signingIn) "Opening the demo account..." else "Explore the demo account (Alice Chen)",
-                    icon = PulseIcons.Login,
-                    loading = state.signingIn,
-                    enabled = !state.signingIn,
-                    onClick = { viewModel.demoLogin() },
-                )
-            }
         }
 
         if (state.connectNotice != null) {
@@ -396,18 +384,6 @@ private fun NameStep(
                 )
             }
 
-            // R50-a - the demo door also lives on the name step for returning
-            // users whose gateway is already configured (they never see the
-            // connect gate). One tap, straight into the seeded demo chats.
-            if (state.serverConnected || app.pulse.core.PulseEndpoints.isConfigured) {
-                PulseLoginButton(
-                    text = if (state.signingIn) "Opening the demo account..." else "Explore the demo account (Alice Chen)",
-                    icon = PulseIcons.Login,
-                    loading = state.signingIn,
-                    enabled = !state.signingIn,
-                    onClick = { viewModel.demoLogin() },
-                )
-            }
         }
 
         if (notice != null && state.step == OnboardingStep.NAME) {

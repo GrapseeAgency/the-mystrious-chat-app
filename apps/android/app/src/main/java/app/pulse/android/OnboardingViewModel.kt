@@ -68,7 +68,7 @@ data class OnboardingUiState(
     /** The base URL the user is typing on the connect gate. */
     val serverUrl: String = "",
     val probing: Boolean = false,
-    /** Connect-gate status line (probe result / demo login errors). */
+    /** Connect-gate status line (probe result or account discovery errors). */
     val connectNotice: String? = null,
     val connectNoticeTone: ConnectNoticeTone = ConnectNoticeTone.AMBER,
     // handle step
@@ -88,9 +88,6 @@ data class OnboardingUiState(
 /** Tone of the connect-gate status line (emerald = good news). */
 enum class ConnectNoticeTone { EMERALD, AMBER }
 
-/** The seeded demo identity the connect gate offers after a live probe. */
-const val DEMO_ACCOUNT_NAME = "Alice Chen"
-
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
     private val repo: PulseRepository,
@@ -105,15 +102,8 @@ class OnboardingViewModel @Inject constructor(
     private var checkJob: Job? = null
 
     init {
-        // R50-a - a fresh install with no gateway configured must NOT land on
-        // the name step (every request there fails as a bare "server error").
-        // R52-c - the user directive: the gateway LINK is the only step. The
-        // name/handle creation steps are gone from the flow entirely:
-        //   • a known base (stored Server field / baked / manifest) skips
-        //     straight into a SILENT demo sign-in - the shell opens with the
-        //     seeded identity, zero taps;
-        //   • no known base -> the connect gate (link field) shows, and a
-        //     successful probe auto-signs in - it never advances anywhere.
+        // A configured gateway selects the real account flow; it never signs
+        // in as a shared account. Unconfigured installs stay on the link screen.
         viewModelScope.launch {
             val stored = runCatching { prefs.serverBase.first() }.getOrNull()
             // Deterministic endpoint adoption (PulseApplication re-applies the
@@ -128,7 +118,7 @@ class OnboardingViewModel @Inject constructor(
                 serverConnected = configured,
             )
             if (configured) {
-                demoLogin(celebrate = false)
+                openAccountFlow()
             }
         }
     }
@@ -255,10 +245,10 @@ class OnboardingViewModel @Inject constructor(
                 _state.value = _state.value.copy(
                     probing = false,
                     serverConnected = true,
-                    connectNotice = "Connected - opening your account...",
+                    connectNotice = "Connected. Checking account setup…",
                     connectNoticeTone = ConnectNoticeTone.EMERALD,
                 )
-                demoLogin()
+                openAccountFlow()
             } else {
                 _state.value = _state.value.copy(
                     probing = false,
@@ -275,37 +265,28 @@ class OnboardingViewModel @Inject constructor(
         _state.value = _state.value.copy(step = OnboardingStep.NAME)
     }
 
-    /**
-     * R50-a - one-tap demo login (R52-c: ALSO the automatic path - a known
-     * gateway signs in silently on cold start, no taps, no account
-     * creation): reclaim the seeded demo identity through the SAME
-     * POST /api/users/login chain the "log in instead" flow uses (token
-     * rotate, vault persist, repo.start) - the shell then opens straight
-     * onto the rich demo chats.
-     */
-    fun demoLogin(celebrate: Boolean = true) {
-        val s = _state.value
-        if (s.signingIn) return
+    private fun openAccountFlow() {
+        if (_state.value.signingIn) return
+        _state.value = _state.value.copy(signingIn = true, connectNotice = null)
         viewModelScope.launch {
-            _state.value = _state.value.copy(signingIn = true, connectNotice = null)
-            val origin=app.pulse.core.PulseEndpoints.gatewayHttpUrl
-            val mode=repo.anuxeveAuthMode()
-            if(origin!=app.pulse.core.PulseEndpoints.gatewayHttpUrl){_state.value=_state.value.copy(signingIn=false);return@launch}
-            if(mode.isFailure){
-                _state.value=_state.value.copy(signingIn=false,connectNotice=mode.exceptionOrNull()?.message ?: "Account service unavailable",connectNoticeTone=ConnectNoticeTone.AMBER)
+            val origin = app.pulse.core.PulseEndpoints.gatewayHttpUrl
+            val mode = repo.anuxeveAuthMode()
+            if (origin != app.pulse.core.PulseEndpoints.gatewayHttpUrl) {
+                _state.value = _state.value.copy(signingIn = false)
                 return@launch
             }
-            if(mode.getOrThrow()){
-                _state.value=_state.value.copy(step=OnboardingStep.PROTECTED,signingIn=false,connectNotice=null)
-                return@launch
-            }
-            repo.login(DEMO_ACCOUNT_NAME).fold(
-                onSuccess = { user -> complete(user, celebrate) },
+            mode.fold(
+                onSuccess = { protected ->
+                    _state.value = _state.value.copy(
+                        step = if (protected) OnboardingStep.PROTECTED else OnboardingStep.NAME,
+                        signingIn = false,
+                        connectNotice = null,
+                    )
+                },
                 onFailure = { error ->
                     _state.value = _state.value.copy(
                         signingIn = false,
-                        connectNotice = (error as? OnboardingError)?.message
-                            ?: "Network error - connect to a live Pulse server first.",
+                        connectNotice = error.message ?: "Account service unavailable.",
                         connectNoticeTone = ConnectNoticeTone.AMBER,
                     )
                 },
