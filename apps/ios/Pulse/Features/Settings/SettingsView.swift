@@ -37,6 +37,8 @@ struct SettingsView: View {
     // Wave 6 - blocked accounts (F-CP-05, P-SE-05).
     @State private var blockedOpen = false
     // Wave 8 - new section surfaces + local UI state.
+    @AppStorage(MagicGestureDeviceSettings.shake) private var showShakeReveal = true
+    @AppStorage(MagicGestureDeviceSettings.blow) private var showBlowReveal = true
     @State private var draftsOutboxOpen = false
     @State private var editProfileOpen = false
     @State private var draftCount = 0
@@ -557,6 +559,14 @@ struct SettingsView: View {
 
     private var chatCard: some View {
         settingsCard(title: "Chat", icon: "bubble.left.and.bubble.right.fill") {
+            toggleRow(icon: "iphone.radiowaves.left.and.right", title: "Shake to reveal",
+                description: "Show the shake option on covered Magic messages on this device.",
+                isOn: showShakeReveal) { showShakeReveal = $0 }
+            toggleRow(icon: "mic", title: "Blow to reveal",
+                description: "Show the microphone option. It listens only after you arm it.",
+                isOn: showBlowReveal) { showBlowReveal = $0 }
+            Text("Tap and swipe always remain available.").font(.caption).foregroundStyle(.secondary)
+
             VStack(alignment: .leading, spacing: 8) {
                 Text("Bubble corners")
                     .font(.system(size: 13, weight: .semibold))

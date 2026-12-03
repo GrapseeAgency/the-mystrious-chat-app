@@ -1402,6 +1402,20 @@ private fun ChatSection(
         }
     }
 
+    val gestureContext = androidx.compose.ui.platform.LocalContext.current
+    val magicGestures by MagicGestureDeviceSettings.observe()
+    SettingsGroup("Magic Gesture") {
+        SettingsToggleRow(glyph = "LSmartphone", title = "Shake to reveal",
+            description = "Show the shake option on covered Magic messages on this device.",
+            checked = magicGestures.shake,
+            onCheckedChange = { MagicGestureDeviceSettings.setShake(gestureContext, it) })
+        SettingsToggleRow(glyph = "LMic", title = "Blow to reveal",
+            description = "Show the microphone option. It listens only after you arm it.",
+            checked = magicGestures.blow,
+            onCheckedChange = { MagicGestureDeviceSettings.setBlow(gestureContext, it) })
+        SettingsFooterNote("Tap and swipe always remain available.")
+    }
+
     SettingsGroup("Chats list") {
         SettingsPickerBlock(glyph = "LEye", title = "Default list filter", caption = "Applied to the Chats tab when you open it.") {
             SettingsPillPicker(

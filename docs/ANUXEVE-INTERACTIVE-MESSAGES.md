@@ -13,3 +13,5 @@ The primary native room renderers now present a recipient-controlled opening ani
 ## Native blow reveal
 
 A covered Magic message lets the reader explicitly arm a brief microphone listener. Permission is requested only after that action, and no message opens merely from granting permission. The app keeps only transient buffer and energy measurements while listening, not a recording, and does not transmit samples. A sustained broadband burst can reveal the message. The listener is canceled when the user leaves the message, loses foreground focus, starts an incompatible audio session, cancels, or reaches the seven-second limit. Tap, swipe and the separately armed shake action are still available.
+
+Chat settings on Android and iOS can independently hide shake and blow reveal on the current device. Toggling off an armed gesture tears down that listener. Tap and swipe remain available, and switching a setting on does not access a sensor or grant microphone permission.

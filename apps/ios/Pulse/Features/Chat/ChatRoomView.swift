@@ -6456,6 +6456,8 @@ private struct AnuxeveInteractiveMessage: View {
     let content: String
     let magic: Bool
     let mine: Bool
+    @AppStorage(MagicGestureDeviceSettings.shake) private var showShake = true
+    @AppStorage(MagicGestureDeviceSettings.blow) private var showBlow = true
     @State private var revealed = false
 
     var body: some View {
@@ -6471,8 +6473,8 @@ private struct AnuxeveInteractiveMessage: View {
                     .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded {
                         if abs($0.translation.width) > 24 { revealed = true }
                     })
-                    AnuxeveShakeReveal { revealed = true }
-                    AnuxeveBlowReveal { revealed = true }
+                    if showShake { AnuxeveShakeReveal { revealed = true } }
+                    if showBlow { AnuxeveBlowReveal { revealed = true } }
                 } else {
                     Text(content).textSelection(.enabled)
                     Button("Cover again") { revealed = false }.font(.caption).buttonStyle(.plain)
