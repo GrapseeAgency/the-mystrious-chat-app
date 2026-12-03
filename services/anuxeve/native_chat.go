@@ -64,8 +64,8 @@ func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjectio
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
 }
 func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){
- var low,high,groupName *string;var created,updated time.Time
- err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r WHERE id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&created,&updated)
+ var low,high,groupName *string;var created,updated time.Time;var broadcast bool
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r WHERE id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&created,&updated)
  if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Conversation unavailable.")};if err!=nil{return nil,err}
  members:=[]map[string]any{}
  roles:=map[string]string{};ids:=[]string{}
@@ -86,7 +86,7 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  if err==nil{last,err=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return nil,err}}else if !errors.Is(err,sql.ErrNoRows){return nil,err}
  var pinned *time.Time
  if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2)",room,owner).Scan(&pinned);err!=nil{return nil,err}
- return map[string]any{"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":false,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()

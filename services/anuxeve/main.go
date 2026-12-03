@@ -44,9 +44,8 @@ func respond(w http.ResponseWriter,status int,data any){
  w.WriteHeader(status)
  _ = json.NewEncoder(w).Encode(data)
 }
-// nativeRenameGroup serves the metadata route already used by both native
-// clients. The Go backend currently supports name updates only.
-func (s *server) nativeRenameGroup(w http.ResponseWriter, r *http.Request) error {
+// nativeUpdateGroupMetadata serves the metadata route already used by both native clients.
+func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Request) error {
  owner, err := s.actor(r)
  if err != nil {
   return err
@@ -58,7 +57,7 @@ func (s *server) nativeRenameGroup(w http.ResponseWriter, r *http.Request) error
  var input struct {
   RequesterID string          `json:"requesterId"`
   Name        *string         `json:"name"`
-  Broadcast   json.RawMessage `json:"broadcast"`
+  Broadcast   *bool           `json:"broadcast"`
   Photo       json.RawMessage `json:"photo"`
   Screen      json.RawMessage `json:"screenPrivacy"`
  }
@@ -68,15 +67,18 @@ func (s *server) nativeRenameGroup(w http.ResponseWriter, r *http.Request) error
  if input.RequesterID != owner {
   return fail(http.StatusForbidden, "Account mismatch.")
  }
- if len(input.Broadcast) != 0 || len(input.Photo) != 0 || len(input.Screen) != 0 {
-  return fail(http.StatusUnprocessableEntity, "Only group name changes are supported on this server.")
+ if len(input.Photo) != 0 || len(input.Screen) != 0 {
+  return fail(http.StatusUnprocessableEntity, "Only group name and announcement mode changes are supported on this server.")
  }
- if input.Name == nil {
-  return fail(http.StatusBadRequest, "Enter a group name.")
+ if input.Name == nil && input.Broadcast == nil {
+  return fail(http.StatusBadRequest, "Choose a group name or announcement mode.")
  }
- name := strings.TrimSpace(*input.Name)
- if name == "" || utf8.RuneCountInString(name) > 60 || strings.ContainsRune(name, '\x00') {
-  return fail(http.StatusBadRequest, "Group names must contain 1 to 60 characters.")
+ if input.Name != nil {
+  name := strings.TrimSpace(*input.Name)
+  if name == "" || utf8.RuneCountInString(name) > 60 || strings.ContainsRune(name, '\x00') {
+   return fail(http.StatusBadRequest, "Group names must contain 1 to 60 characters.")
+  }
+  input.Name = &name
  }
 
  ctx := r.Context()
@@ -96,7 +98,12 @@ func (s *server) nativeRenameGroup(w http.ResponseWriter, r *http.Request) error
  if role != "admin" {
   return fail(http.StatusForbidden, "Group admin required.")
  }
- if _, err := tx.ExecContext(ctx, "UPDATE rooms SET group_name=$2, changed_at=now() WHERE id=$1 AND group_name IS DISTINCT FROM $2", room, name); err != nil {
+ if _, err := tx.ExecContext(ctx, `UPDATE rooms
+  SET group_name=COALESCE($2::text, group_name),
+      group_broadcast=COALESCE($3::boolean, group_broadcast),
+      changed_at=now()
+  WHERE id=$1 AND (group_name IS DISTINCT FROM COALESCE($2::text, group_name)
+   OR group_broadcast IS DISTINCT FROM COALESCE($3::boolean, group_broadcast))`, room, input.Name, input.Broadcast); err != nil {
   return err
  }
  conversation, err := nativeSummary(ctx, tx, room, owner)
@@ -111,6 +118,11 @@ func (s *server) nativeRenameGroup(w http.ResponseWriter, r *http.Request) error
 }
 
 func errorResponse(w http.ResponseWriter,err error){
+ var pgError interface{ SQLState() string }
+ if errors.As(err, &pgError) && pgError.SQLState() == "PAB01" {
+  respond(w, http.StatusForbidden, map[string]string{"error": "Only admins can post in this group."})
+  return
+ }
  var e apiError
  if errors.As(err,&e){respond(w,e.Status,map[string]string{"error":e.Message});return}
  // Do not log SQL details or request bodies containing credentials.
@@ -188,7 +200,7 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/conversations/{room}/members/{peer}",s.nativeGroupMembers)
  route(m,"DELETE /api/conversations/{room}/members/{peer}",s.nativeGroupMembers)
  route(m,"GET /api/conversations/{room}",s.nativeRoom)
- route(m,"PATCH /api/conversations/{room}",s.nativeRenameGroup)
+ route(m,"PATCH /api/conversations/{room}",s.nativeUpdateGroupMetadata)
  route(m,"PATCH /api/messages/{message}",s.nativeEdit)
  route(m,"DELETE /api/messages/{message}",s.nativeDelete)
  route(m,"GET /api/anuxeve/dm-deletion/{room}",s.nativeRetirementRead)
@@ -280,7 +292,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

@@ -509,6 +509,27 @@ CREATE TABLE IF NOT EXISTS native_group_members(
  PRIMARY KEY(room_id,account_id)
 );
 CREATE INDEX IF NOT EXISTS native_group_member_account ON native_group_members(account_id,room_id) WHERE left_at IS NULL;
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_broadcast boolean NOT NULL DEFAULT false;
+
+-- Enforce announcement mode for every new message, including attachments,
+-- without changing replay receipts for messages accepted before the toggle.
+CREATE OR REPLACE FUNCTION anuxeve_group_broadcast_guard() RETURNS trigger LANGUAGE plpgsql AS $broadcast$
+DECLARE announcement_only boolean;
+BEGIN
+ SELECT group_broadcast INTO announcement_only FROM rooms
+ WHERE id=NEW.room_id AND group_name IS NOT NULL FOR NO KEY UPDATE;
+ IF announcement_only IS TRUE AND NOT EXISTS (
+  SELECT 1 FROM native_group_members WHERE room_id=NEW.room_id
+   AND account_id=NEW.sender_id AND left_at IS NULL AND role='admin'
+ ) THEN
+  RAISE EXCEPTION USING ERRCODE='PAB01', MESSAGE='Only admins can post in this group.';
+ END IF;
+ RETURN NEW;
+END;
+$broadcast$;
+DROP TRIGGER IF EXISTS anuxeve_group_broadcast_guard ON messages;
+CREATE TRIGGER anuxeve_group_broadcast_guard BEFORE INSERT ON messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_group_broadcast_guard();
 CREATE TABLE IF NOT EXISTS native_group_creations(
  owner_id text NOT NULL REFERENCES accounts(id),client_id text NOT NULL,
  room_id text NOT NULL UNIQUE REFERENCES rooms(id),digest text NOT NULL,
