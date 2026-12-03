@@ -175,8 +175,8 @@ private fun MirrorRedPacketSheetContent(
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MirrorArt.White7)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                        .background(BotanicalChrome.field)
+                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                         .padding(horizontal = 14.dp, vertical = 12.dp),
                 ) {
                     BasicTextField(
@@ -184,8 +184,8 @@ private fun MirrorRedPacketSheetContent(
                         value = amountRaw,
                         onValueChange = { amountRaw = it.take(6).filter { ch -> ch.isDigit() } },
                         singleLine = true,
-                        textStyle = TextStyle(color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold),
-                        cursorBrush = SolidColor(MirrorArt.Accent),
+                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Bold),
+                        cursorBrush = SolidColor(BotanicalChrome.accent),
                         decorationBox = { inner ->
                             Box {
                                 if (amountRaw.isEmpty()) Text("30", color = MirrorArt.Faint, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -219,8 +219,8 @@ private fun MirrorRedPacketSheetContent(
                         Modifier
                             .size(44.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
                             .clickable(enabled = !pending && count > RP_COUNT_MIN) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 count = (count - 1).coerceAtLeast(RP_COUNT_MIN)
@@ -234,8 +234,8 @@ private fun MirrorRedPacketSheetContent(
                             .weight(1f)
                             .heightIn(min = 44.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
                             .padding(vertical = 11.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -245,8 +245,8 @@ private fun MirrorRedPacketSheetContent(
                         Modifier
                             .size(44.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
                             .clickable(enabled = !pending && count < RP_COUNT_MAX) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 count = (count + 1).coerceAtMost(RP_COUNT_MAX)
@@ -269,8 +269,8 @@ private fun MirrorRedPacketSheetContent(
                         .fillMaxWidth()
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(MirrorArt.White7)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
+                        .background(BotanicalChrome.field)
+                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
                         .padding(horizontal = 14.dp, vertical = 12.dp),
                 ) {
                     BasicTextField(
@@ -278,8 +278,8 @@ private fun MirrorRedPacketSheetContent(
                         value = note,
                         onValueChange = { note = it.take(RP_NOTE_MAX) },
                         singleLine = true,
-                        textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Medium),
-                        cursorBrush = SolidColor(MirrorArt.Accent),
+                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                        cursorBrush = SolidColor(BotanicalChrome.accent),
                         decorationBox = { inner ->
                             Box {
                                 if (note.isEmpty()) Text("Lucky money, on me!", color = MirrorArt.Faint, fontSize = 14.sp)
@@ -296,8 +296,8 @@ private fun MirrorRedPacketSheetContent(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(MirrorArt.White7)
-                    .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                    .background(BotanicalChrome.field)
+                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                     .padding(horizontal = 14.dp, vertical = 10.dp),
             ) {
                 Text(
@@ -366,7 +366,7 @@ private fun MirrorRedPacketSheetContent(
                 } else {
                     Text(
                         if (totalValid) "Send $total PC" else "Send red packet",
-                        color = if (valid) MirrorArt.Text else MirrorArt.Faint,
+                        color = if (valid) MirrorArt.Text else BotanicalChrome.muted,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -827,20 +827,22 @@ private fun MirrorTicTacToeContent(
         label = "statusShimmerAlpha",
     )
 
+    val accent = BotanicalChrome.accent
+    val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
     Column(
         Modifier
             .widthIn(max = 300.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(MirrorArt.Chip)
-            .border(1.dp, RP_EMERALD.copy(alpha = 0.35f), RoundedCornerShape(20.dp))
+            .background(BotanicalChrome.panel)
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(20.dp))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // header row (web L312-333)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                MirrorLucideIcon("LSwords", tint = RP_EMERALD, modifier = Modifier.size(16.dp))
+                MirrorLucideIcon("LSwords", tint = accent, modifier = Modifier.size(16.dp))
                 Text("Tic-tac-toe", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
             val badge = when {
@@ -897,16 +899,16 @@ private fun MirrorTicTacToeContent(
                                 .weight(1f)
                                 .aspectRatio(1f)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(if (isWinCell) RP_EMERALD.copy(alpha = 0.15f) else MirrorArt.White7)
+                                .background(if (isWinCell) RP_EMERALD.copy(alpha = 0.15f) else BotanicalChrome.field)
                                 .border(
                                     1.dp,
                                     when {
                                         isWinCell -> RP_EMERALD.copy(alpha = 0.8f)
-                                        else -> MirrorArt.Hairline
+                                        else -> BotanicalChrome.border
                                     },
                                     RoundedCornerShape(12.dp),
                                 )
-                                .clickable(enabled = canTap) {
+                                .clickable(enabled = canTap, onClickLabel = "Row ${rowIdx + 1}, column ${colIdx + 1}: ${if (cellFilled) glyph.toString() else "empty"}") {
                                     if (pendingCell >= 0 || joining || rematching || data?.match != match) return@clickable
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     pendingCell = i; errorNote = null
@@ -971,9 +973,9 @@ private fun MirrorTicTacToeContent(
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 40.dp)
+                        .heightIn(min = 48.dp)
                         .clip(CircleShape)
-                        .background(RP_EMERALD.copy(alpha = 0.85f))
+                        .background(accent)
                         .clickable(enabled = !joining) {
                             if (joining || pendingCell >= 0 || rematching) return@clickable
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -991,11 +993,11 @@ private fun MirrorTicTacToeContent(
                     contentAlignment = Alignment.Center,
                 ) {
                     if (joining) {
-                        MirrorLucideIcon("LLoaderCircle", tint = Color.White, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LLoaderCircle", tint = onAccent, modifier = Modifier.size(16.dp))
                     } else {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            MirrorLucideIcon("LSwords", tint = Color.White, modifier = Modifier.size(16.dp))
-                            Text("Join as O", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                            MirrorLucideIcon("LSwords", tint = onAccent, modifier = Modifier.size(16.dp))
+                            Text("Join as O", color = onAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -1017,10 +1019,10 @@ private fun MirrorTicTacToeContent(
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 40.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
-                    .background(RP_EMERALD.copy(alpha = 0.10f))
-                    .border(1.dp, RP_EMERALD.copy(alpha = 0.30f), CircleShape)
+                    .background(accent.copy(alpha = 0.12f))
+                    .border(1.dp, accent.copy(alpha = 0.36f), CircleShape)
                     .clickable(enabled = !rematching) {
                         if (rematching || joining || pendingCell >= 0) return@clickable
                         val opponentId = (if (mySide == 'X') match.playerOId else match.playerXId) ?: return@clickable
@@ -1037,11 +1039,11 @@ private fun MirrorTicTacToeContent(
                 contentAlignment = Alignment.Center,
             ) {
                 if (rematching) {
-                    MirrorLucideIcon("LLoaderCircle", tint = RP_EMERALD, modifier = Modifier.size(16.dp))
+                    MirrorLucideIcon("LLoaderCircle", tint = accent, modifier = Modifier.size(16.dp))
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        MirrorLucideIcon("LRefreshCw", tint = RP_EMERALD, modifier = Modifier.size(16.dp))
-                        Text("Rematch", color = RP_EMERALD, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        MirrorLucideIcon("LRefreshCw", tint = accent, modifier = Modifier.size(16.dp))
+                        Text("Rematch", color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

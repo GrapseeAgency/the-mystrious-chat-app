@@ -546,6 +546,11 @@ struct Wave7TicTacToeCard: View {
 
     @State private var detail: WireGameDetail?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var gameAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald }
+
     @State private var loadFailed = false
     @StateObject private var operations = PulseRoomOperations()
 
@@ -607,17 +612,19 @@ struct Wave7TicTacToeCard: View {
                         Text("Rematch")
                     }
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(PulseTheme.emerald)
-                    .frame(maxWidth: .infinity, minHeight: 40)
-                    .background(Capsule().fill(PulseTheme.emerald.opacity(0.10)))
-                    .overlay(Capsule().strokeBorder(PulseTheme.emerald.opacity(0.30)))
+                    .foregroundStyle(gameAccent)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(Capsule().fill(gameAccent.opacity(0.12)))
+                    .overlay(Capsule().strokeBorder(gameAccent.opacity(0.36)))
                 }
                 .buttonStyle(PulseButtonStyle())
                 .disabled(!operations.pending.isEmpty)
             }
         }
         .padding(12)
-        .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
+        .background(PulseTheme.seasonalSurfaceMaterial(.thinMaterial), in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1).allowsHitTesting(false))
+        .tint(gameAccent)
         .onDisappear { operations.stop() }
         .task(id: operations.settledRevision) {
             if operations.settledRevision > 0 { await refresh() }
@@ -678,14 +685,19 @@ struct Wave7TicTacToeCard: View {
                     ForEach(0..<3, id: \.self) { col in
                         let idx = row * 3 + col
                         let mark = PulseWave7Logic.cellAt(match.board, idx)
-                        Text(mark == "X" ? "X" : mark == "O" ? "O" : " ")
-                            .font(.system(size: 28, weight: .bold))
-                            .foregroundStyle(mark == "X" ? PulseTheme.color(named: "emerald") : Color.orange)
-                            .frame(width: 56, height: 56)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                if myTurn && mark == " " && match.status == "active" { mutate { await onMove(idx) } }
-                            }
+                        Button {
+                            guard myTurn, mark == " ", match.status == "active" else { return }
+                            mutate { await onMove(idx) }
+                        } label: {
+                            Text(mark == "X" ? "X" : mark == "O" ? "O" : " ")
+                                .font(.system(size: 28, weight: .bold))
+                                .foregroundStyle(mark == "X" ? PulseTheme.color(named: "emerald") : Color.orange)
+                                .frame(width: 56, height: 56)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!myTurn || mark != " " || match.status != "active")
+                        .accessibilityLabel("Row \(row + 1), column \(col + 1): \(mark == " " ? "empty" : String(mark))")
                     }
                 }
             }
@@ -761,6 +773,11 @@ struct Wave7TournamentCard: View {
 
     @State private var tournament: WireTournamentSummary?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var tournamentAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
     @State private var loadFailed = false
     @StateObject private var operations = PulseRoomOperations()
     private func refresh() async {
@@ -818,7 +835,9 @@ struct Wave7TournamentCard: View {
             .disabled(!operations.pending.isEmpty || loadFailed)
         }
         .padding(12)
-        .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
+        .background(PulseTheme.seasonalSurfaceMaterial(.thinMaterial), in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1).allowsHitTesting(false))
+        .tint(tournamentAccent)
         .onDisappear { operations.stop() }
         .task(id: operations.settledRevision) {
             if operations.settledRevision > 0 { await refresh() }
