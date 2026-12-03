@@ -462,6 +462,8 @@ public final class PulseSession: ObservableObject {
             guard receipt.message.id == requested.id, receipt.message.conversationId == requested.conversationId else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "Unexpected photo acknowledgement.")
             }
+            let marker = "/api/messages/\(requested.id)/view-once"
+            guard receipt.openURL == nil || receipt.message.imagePath == marker else { return nil }
             let retained = try store.mergeMessageAcknowledgement(receipt.message)
             noteMessageRevision(retained.id)
             messageVisibilityClock.send(Date())
@@ -474,7 +476,18 @@ public final class PulseSession: ObservableObject {
                 return nil
             }
             guard isForeground, activeRoomId == requested.conversationId else { return nil }
-            return retained
+            var ephemeral = retained
+            if let open = receipt.openURL {
+                let prefix = "/api/uploads/once/\(requested.id)/"
+                guard open.hasPrefix(prefix),
+                      String(open.dropFirst(prefix.count)).range(of: "^[a-f0-9]{48}$", options: .regularExpression) != nil
+                else { return nil }
+                // The database holds only the canonical burn stamp and marker.
+                ephemeral.imagePath = open
+            } else if retained.imagePath == marker {
+                return nil
+            }
+            return ephemeral
         } catch is CancellationError {
             return nil
         } catch {

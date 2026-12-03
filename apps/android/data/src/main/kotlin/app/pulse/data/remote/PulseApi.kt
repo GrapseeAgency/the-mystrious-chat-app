@@ -1298,7 +1298,7 @@ class PulseApi(
 
     /** POST /api/messages/{id}/viewed {userId} → { message } (idempotent burn stamp). */
     suspend fun markViewed(messageId: String, userId: String): PulseResult<app.pulse.protocol.ViewOnceReceiptDto> =
-        post("/api/messages/$messageId/viewed", jsonOf("userId" to userId)) {
+        post("/api/messages/$messageId/viewed", jsonOf("userId" to userId, "grantVersion" to 1)) {
             PulseJson.decodeFromString(app.pulse.protocol.ViewOnceReceiptDto.serializer(), it)
         }
 

@@ -862,6 +862,8 @@ private fun ThreadContentBubble(
     val gated = viewOncePhoto && !mine && message.viewedAt == null && !message.isDeleted
     when {
         message.isDeleted -> TombstoneBubble()
+        viewOncePhoto && mine && message.imagePath == "/api/messages/${message.id}/view-once" ->
+            Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened")
         message.poll != null || message.kind == Message.Kind.POLL -> PollCard(
             message = message,
             viewerId = viewerId,

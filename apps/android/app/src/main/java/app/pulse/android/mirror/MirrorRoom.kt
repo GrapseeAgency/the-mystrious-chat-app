@@ -4091,6 +4091,10 @@ private fun MirrorBubbleRow(
                         // poll tallies, stamps, location pins, voice waveform
                         // players, document cards, images, plain text.
                         when {
+                            message.viewOnce && mine && message.imagePath == "/api/messages/${message.id}/view-once" -> {
+                                Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened",
+                                    color = MirrorArt.TextSoft, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
+                            }
                             message.viewOnce && !mine -> {
                                 Text(if (message.viewedAt != null) "Photo opened" else "View-once photo · Tap to open",
                                     color = MirrorArt.TextSoft, fontSize = 13.sp,

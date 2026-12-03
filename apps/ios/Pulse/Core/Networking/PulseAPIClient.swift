@@ -1800,7 +1800,7 @@ public struct PulseAPIClient: Sendable {
     /// attachment. Idempotent: the FIRST non-sender open stamps
     /// viewedAt/viewedBy forever; the {message} back is authoritative.
     public func markViewed(messageId: String, userId: String) async throws -> WireViewOnceReceipt {
-        let data = try await postRaw("/api/messages/\(messageId)/viewed", body: ["userId": userId])
+        let data = try await postRaw("/api/messages/\(messageId)/viewed", body: ["userId": userId, "grantVersion": 1])
         return try decoder.decode(WireViewOnceReceipt.self, from: data)
     }
 

@@ -892,3 +892,13 @@ END $schedule$;
 DROP TRIGGER IF EXISTS native_cancel_departed_schedules ON native_group_members;
 CREATE TRIGGER native_cancel_departed_schedules AFTER UPDATE OF left_at ON native_group_members
  FOR EACH ROW EXECUTE FUNCTION native_cancel_departed_schedules();
+
+-- One atomic receipt grants one authenticated download for a limited time.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_view_once bool NOT NULL DEFAULT false;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_viewed_at timestamptz;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_viewed_by text REFERENCES accounts(id) ON DELETE SET NULL;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_view_grant_hash text;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_view_session_hash text;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_view_grant_until timestamptz;
+CREATE INDEX IF NOT EXISTS native_one_time_photo_grants_idx ON messages(native_view_grant_until)
+ WHERE native_view_grant_until IS NOT NULL;

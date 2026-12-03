@@ -305,7 +305,7 @@ public struct WireChatMessage: Codable, Hashable, Sendable, Identifiable {
     public let reactions: [WireReactionGroup]?
     public var replyTo: WireReplySnippet?
     public let parentId: String?
-    public let imagePath: String?
+    public var imagePath: String?
     public let audioPath: String?
     public let durationMs: Double?
     public let filePath: String?
@@ -401,6 +401,7 @@ public struct WireMessageWindow: Codable, Sendable {
 public struct WireViewOnceReceipt: Codable, Sendable {
     public let message: WireChatMessage
     public let consumed: Bool?
+    public var openURL: String? = nil
 }
 
 /// GET /api/messages/{id}/thread?userId= - thread-root message + its replies

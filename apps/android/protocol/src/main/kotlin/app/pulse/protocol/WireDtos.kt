@@ -118,7 +118,7 @@ data class MessageWindowDto(
 
 /** Missing consumed on older gateways must never grant a reveal. */
 @Serializable
-data class ViewOnceReceiptDto(val message: ChatMessageDto, val consumed: Boolean = false)
+data class ViewOnceReceiptDto(val message: ChatMessageDto, val consumed: Boolean = false, val openURL: String? = null)
 
 /** GET /api/messages/{id}/thread?userId= → { parent, replies } (replies ascending). */
 @Serializable

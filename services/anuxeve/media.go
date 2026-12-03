@@ -98,7 +98,7 @@ func (s *server) readAttachment(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  var name,kind string;var data []byte
- err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2 AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())",room,r.PathValue("message")).Scan(&name,&kind,&data)
+ err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2 AND NOT m.native_view_once AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())",room,r.PathValue("message")).Scan(&name,&kind,&data)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Attachment unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")

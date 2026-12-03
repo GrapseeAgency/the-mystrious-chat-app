@@ -66,7 +66,7 @@ func(s *server) composerDraft(ctx context.Context,tx *sql.Tx,room,owner,root str
 func(s *server) composerEdit(ctx context.Context,tx *sql.Tx,room,owner,id string,joined time.Time)(nativeComposerProjection,error){
  var out nativeComposerProjection
  var root *string
- m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND id=$3",room,owner,id))
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND id=$3 AND NOT native_view_once",room,owner,id))
  if errors.Is(err,sql.ErrNoRows){return out,fail(404,"Message unavailable.")}
  if err!=nil{return out,err}
  if !nativeThreadRootAlive(m,time.Now()){return out,fail(410,"Message no longer available.")}

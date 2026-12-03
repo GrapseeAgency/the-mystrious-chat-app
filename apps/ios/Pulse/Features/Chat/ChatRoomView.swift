@@ -3302,11 +3302,14 @@ struct BubbleView: View {
 
     /// Stored image render - authenticated media fetch against the gateway URL,
     /// clamped bubble size, tap → lightbox, caption rides `content`.
-    /// Wave 2 view-once (spec §1 rows 5/6/7): gated = blurred + overlay
-    /// + instant-reveal tap; burned = dashed tombstone, NO image render.
+    /// View-once pictures have no preview fetch. Opening requires a grant;
+    /// a burned picture only renders the tombstone.
     @ViewBuilder
     private var imageContent: some View {
-        if viewOnceBurned {
+        if mine && message.viewOnce == true && message.imagePath == "/api/messages/\(message.id)/view-once" {
+            Label(message.viewedAt == nil ? "View-once photo sent" : "Photo opened", systemImage: "eye.slash")
+                .font(.subheadline)
+        } else if viewOnceBurned {
             burnedPlaceholder
         } else if viewOnceGated {
             gatedImage
@@ -3344,23 +3347,10 @@ struct BubbleView: View {
     private var gatedImage: some View {
         VStack(alignment: .leading, spacing: 5) {
             ZStack {
-                if let url = PulseEndpoints.mediaURL(message.imagePath) {
-                    // R44 - authenticated media fetch (revocable URLs).
-                    PulseMediaImage(url: url) { image in
-                        Image(uiImage: image).resizable().scaledToFill()
-                    } placeholder: {
-                        RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.white.opacity(0.08))
-                    }
-                    .frame(maxWidth: 240, maxHeight: 240)
+                // Do not fetch even a blurred preview before consumption.
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(Color.white.opacity(0.08))
                     .frame(width: 200, height: 200)
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    // Blur the IMAGE only (spec) - the overlay stays crisp.
-                    .blur(radius: 24)
-                } else {
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(.quaternary)
-                        .frame(width: 200, height: 200)
-                }
                 VStack(spacing: 6) {
                     Image(systemName: "eye.slash.fill")
                         .font(.title3)

@@ -33,7 +33,7 @@ func(s *server) pinnedMessages(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
- rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND "+liveMessage+" ORDER BY pinned_at,id LIMIT 100",room)
+ rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND NOT m.native_view_once AND "+liveMessage+" ORDER BY pinned_at,id LIMIT 100",room)
  if err!=nil{return err};items:=[]message{}
  for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
  out:=[]map[string]any{};for _,m:=range items{v,e:=nativeMessage(ctx,tx,room,owner,m);if e!=nil{return e};out=append(out,v)}
@@ -48,7 +48,7 @@ func(s *server) pinMessageState(w http.ResponseWriter,r *http.Request)error{
  var room string
  err=tx.QueryRowContext(ctx,"SELECT room_id FROM messages WHERE id=$1",id).Scan(&room);if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
- m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND "+liveMessage,id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND NOT m.native_view_once AND "+liveMessage,id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
  if *b.Pinned&&m.PinnedAt==nil{
   tier,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};_,limit:=pinLimits(tier)
   var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND "+liveMessage,room).Scan(&count);err!=nil{return err};if count>=limit{return fail(409,"Pinned message limit reached.")}

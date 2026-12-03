@@ -30,7 +30,7 @@ func validNativeMedia(m string,b []byte)bool{
 }
 func nativeReply(ctx context.Context,tx *sql.Tx,room,id string)(any,error){
  var body,name string;var deleted,expires *time.Time
- err:=tx.QueryRowContext(ctx,"SELECT m.body,a.name,m.deleted_at,m.expires_at FROM messages m JOIN accounts a ON a.id=m.sender_id WHERE m.id=$1 AND m.room_id=$2",id,room).Scan(&body,&name,&deleted,&expires)
+ err:=tx.QueryRowContext(ctx,"SELECT CASE WHEN m.native_view_once THEN 'View-once photo' ELSE m.body END,a.name,m.deleted_at,m.expires_at FROM messages m JOIN accounts a ON a.id=m.sender_id WHERE m.id=$1 AND m.room_id=$2",id,room).Scan(&body,&name,&deleted,&expires)
  if errors.Is(err,sql.ErrNoRows){return nil,nil};if err!=nil{return nil,err}
  gone:=deleted!=nil||expires!=nil&&!expires.After(time.Now());if gone{body="Deleted message"}
  runes:=[]rune(body);if len(runes)>160{body=string(runes[:160])}
@@ -47,7 +47,8 @@ func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
 func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner string,b nativeSendInput)error{
  ctx:=r.Context();room:=r.PathValue("room")
  if b.SenderID!=owner{return fail(403,"Account mismatch.")}
- if b.Kind==""{b.Kind="text"};if b.ViewOnce||b.Anon||!oneOf(b.Kind,"text","image","audio","file","poll","sticker","location"){return fail(409,"This message mode is unavailable on the migration target.")}
+ if b.Kind==""{b.Kind="text"};if b.Anon||!oneOf(b.Kind,"text","image","audio","file","poll","sticker","location"){return fail(409,"This message mode is unavailable on the migration target.")}
+ if b.ViewOnce&&b.Kind!="image"{return fail(400,"One-time access requires a photo.")}
  if b.ParentID!=nil&&(!nativeCursorID.MatchString(*b.ParentID)||b.TopicID!=nil){return fail(400,"Choose a valid thread without a separate topic.")}
  if b.TopicID!=nil&&!nativeCursorID.MatchString(*b.TopicID){return fail(400,"Invalid topic identity.")}
  b.Content=strings.TrimSpace(b.Content);if !clientIDRE.MatchString(b.ClientID)||utf8.RuneCountInString(b.Content)>8000{return fail(400,"Invalid message.")}
@@ -94,7 +95,7 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
    filename=&rawPath;if b.Kind=="file"{if *size!=*b.FileSize{return fail(400,"Attachment size mismatch.")};filename=b.FileName}
   }
   body:=b.Content;if body==""{body=" "}
-  old,err=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,native_kind,native_request_digest,file_name,media_type,media_size,duration_ms,reply_to_id,native_rich_payload,native_topic_id,native_parent_id) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16,$17) RETURNING "+messageColumns,id,room,owner,b.ClientID,body,effect,p.ExpirySeconds,b.Kind,digest,filename,kind,size,ms,b.ReplyToID,rich,b.TopicID,b.ParentID));if err!=nil{return err}
+  old,err=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,native_kind,native_request_digest,file_name,media_type,media_size,duration_ms,reply_to_id,native_rich_payload,native_topic_id,native_parent_id,native_view_once) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16,$17,$18) RETURNING "+messageColumns,id,room,owner,b.ClientID,body,effect,p.ExpirySeconds,b.Kind,digest,filename,kind,size,ms,b.ReplyToID,rich,b.TopicID,b.ParentID,b.ViewOnce));if err!=nil{return err}
   if b.Kind=="poll"{if err=insertNativePoll(ctx,tx,id,options);err!=nil{return err}}
   if uploadID!=""{
    if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,bytes,mediaDigest);err!=nil{return err}

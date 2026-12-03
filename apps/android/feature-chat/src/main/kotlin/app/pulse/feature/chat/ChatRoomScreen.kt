@@ -3647,6 +3647,8 @@ private fun MessageRow(
             when {
                 // Tombstone - soft-deleted rows render the honest placeholder.
                 message.isDeleted -> TombstoneBubble()
+                viewOncePhoto && mine && message.imagePath == "/api/messages/${message.id}/view-once" ->
+                    Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened")
                 // Wave 7 - red packet carrier (payload {packetId,total,count,note}).
                 message.kind == Message.Kind.RED_PACKET -> MediaWithQuote(
                     quoteId = message.replyToId,

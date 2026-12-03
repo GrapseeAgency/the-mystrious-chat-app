@@ -30,7 +30,7 @@ type nativeSavedInput struct{
  Predecessor *string `json:"predecessorClientId,omitempty"`
 }
 
-const nativeSavedLive = "m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>clock_timestamp())"
+const nativeSavedLive = "NOT m.native_view_once AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>clock_timestamp())"
 
 var nativeSavedRevision=regexp.MustCompile("^(0|[1-9][0-9]{0,39})$")
 

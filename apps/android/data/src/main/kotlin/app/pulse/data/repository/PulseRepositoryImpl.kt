@@ -5465,13 +5465,25 @@ class PulseRepositoryImpl constructor(
                     check(viewerId == owner) { "The account changed." }
                     val returned = response.value.message.toDomain()
                     check(returned.id == messageId && returned.conversationId == requested.conversationId) { "Unexpected photo acknowledgement." }
+                    val marker = "/api/messages/$messageId/view-once"
+                    check(response.value.openURL == null || returned.imagePath == marker) { "Invalid one-time photo acknowledgement." }
                     val retained = upsertMessage(returned)
                     val parentId = retained.threadRootId
                     val rootLive = parentId == null || (!threadIsDenied(parentId) && app.pulse.domain.sync.threadRootAvailable(
                         messageDao.byId(parentId)?.toDomain(), retained.conversationId, parentId))
                     if (rootLive && (response.value.message.viewedBy as? kotlinx.serialization.json.JsonPrimitive)?.content == owner &&
                         app.pulse.domain.sync.acceptsViewOnceGrant(response.value.consumed, requested, retained, owner)) {
-                        Result.success(retained)
+                        val open = response.value.openURL
+                        val prefix = "/api/uploads/once/$messageId/"
+                        if (open != null) {
+                            check(open.startsWith(prefix) && open.removePrefix(prefix).matches(Regex("[a-f0-9]{48}"))) {
+                                "Invalid one-time photo access."
+                            }
+                            // Only the in-memory lightbox receives a capability.
+                            Result.success(retained.copy(imagePath = open))
+                        } else if (retained.imagePath == marker) {
+                            Result.failure(IllegalStateException("One-time access wasn't granted."))
+                        } else Result.success(retained)
                     } else Result.failure(IllegalStateException("One-time access wasn't granted. The photo may already have been opened."))
                 }
             }
