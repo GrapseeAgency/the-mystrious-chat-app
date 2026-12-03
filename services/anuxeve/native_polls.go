@@ -41,13 +41,6 @@ func insertNativePoll(ctx context.Context,tx *sql.Tx,id string,options []string)
  return nil
 }
 
-func rejectNativePollTextEdit(ctx context.Context,tx *sql.Tx,id string)error{
- var isPoll bool
- if err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM native_message_polls WHERE message_id=$1)",id).Scan(&isPoll);err!=nil{return err}
- if isPoll{return fail(http.StatusBadRequest,"Poll questions cannot be edited after publication.")}
- return nil
-}
-
 type nativePollOption struct {
  ID string `json:"id"`
  Text string `json:"text"`

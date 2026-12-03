@@ -39,10 +39,11 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
    if err != nil { return nil, err }
    payload=string(raw)
   }
-  var nativeKind,upload,replyID *string;var ms *int64
-  if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1) FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload);err!=nil{return nil,err}
+  var nativeKind,upload,replyID,rich *string;var ms *int64
+  if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1),native_rich_payload::text FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload,&rich);err!=nil{return nil,err}
   if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID);if err!=nil{return nil,err}}
   if nativeKind!=nil{kind=*nativeKind};duration=ms
+  if rich!=nil&&oneOf(kind,"sticker","location"){payload=*rich}
   if m.FileName!=nil&&m.MediaType!=nil{
    p:="/api/v2/rooms/"+room+"/attachments/"+m.ID
    if upload!=nil{p=*upload+"."+nativeMediaExt(*m.MediaType)}

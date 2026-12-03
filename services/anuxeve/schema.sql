@@ -509,6 +509,17 @@ ALTER TABLE native_story_uploads DROP CONSTRAINT IF EXISTS native_story_uploads_
 ALTER TABLE native_story_uploads ADD CONSTRAINT native_story_uploads_media_type_check CHECK(media_type IN ('image/jpeg','image/png','image/webp','audio/mp4','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','application/pdf','application/zip','text/plain','text/csv'));
 ALTER TABLE native_story_uploads ADD COLUMN IF NOT EXISTS message_id text UNIQUE REFERENCES messages(id) ON DELETE SET NULL;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_kind text;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_rich_payload jsonb CHECK(
+ native_rich_payload IS NULL OR (native_kind IS NOT NULL AND native_kind IN ('sticker','location') AND jsonb_typeof(native_rich_payload)='object')
+);
+-- Do not retain precise coordinates or sticker payloads in soft-deleted rows.
+CREATE OR REPLACE FUNCTION anuxeve_redact_deleted_message_payload() RETURNS trigger LANGUAGE plpgsql AS $redact$
+BEGIN
+ IF NEW.deleted_at IS NOT NULL THEN NEW.native_rich_payload:=NULL; END IF;
+ RETURN NEW;
+END $redact$;
+DROP TRIGGER IF EXISTS anuxeve_redact_deleted_payload ON messages;
+CREATE TRIGGER anuxeve_redact_deleted_payload BEFORE UPDATE OF deleted_at ON messages FOR EACH ROW EXECUTE FUNCTION anuxeve_redact_deleted_message_payload();
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_request_digest text;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS duration_ms bigint;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS reply_to_id text REFERENCES messages(id) ON DELETE SET NULL;

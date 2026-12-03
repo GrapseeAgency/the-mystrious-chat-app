@@ -114,6 +114,7 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
   if msg.DeletedAt!=nil||(msg.ExpiresAt!=nil&&!msg.ExpiresAt.After(time.Now())){continue}
   wire,err:=nativeMessage(ctx,tx,hit.Room,owner,msg)
   if err!=nil{return err}
+  if wire["kind"]=="location"{delete(wire,"payload")}
   wire["conversationName"],wire["isGroup"]=hit.Title,hit.Group
   rendered=append(rendered,renderedHit{Wire:wire,Expires:msg.ExpiresAt})
  }
