@@ -1,0 +1,131 @@
+package main
+
+import (
+ "crypto/aes"
+ "crypto/cipher"
+ "crypto/hmac"
+ "crypto/rand"
+ "crypto/sha256"
+ "database/sql"
+ "encoding/hex"
+ "errors"
+ "net/http"
+ "strings"
+)
+
+type nativePushRegistration struct {
+ UserID string `json:"userId"`
+ Platform string `json:"platform"`
+ Token string `json:"token"`
+ ReadStateHints int `json:"readStateHints,omitempty"`
+ APNSEnvironment string `json:"apnsEnvironment,omitempty"`
+}
+
+func (s *server) nativePushKey(purpose string) []byte {
+ mac := hmac.New(sha256.New,s.secret)
+ mac.Write([]byte("anuxeve/native-push/v1/"+purpose))
+ return mac.Sum(nil)
+}
+
+func (s *server) nativePushTokenID(token string) string {
+ mac := hmac.New(sha256.New,s.nativePushKey("lookup"))
+ mac.Write([]byte(token))
+ return hex.EncodeToString(mac.Sum(nil))
+}
+
+func (s *server) nativePushTokenCipher() (cipher.AEAD,error) {
+ block,err:=aes.NewCipher(s.nativePushKey("encryption"))
+ if err!=nil{return nil,err}
+ return cipher.NewGCM(block)
+}
+
+func (s *server) sealNativePushToken(token, identity string) ([]byte,error) {
+ box,err:=s.nativePushTokenCipher()
+ if err!=nil{return nil,err}
+ nonce:=make([]byte,box.NonceSize())
+ if _,err=rand.Read(nonce);err!=nil{return nil,err}
+ // The stable token digest is authenticated as associated data.
+ return box.Seal(nonce,nonce,[]byte(token),[]byte(identity)),nil
+}
+
+func normalizeNativePushToken(token string) string {
+ token=strings.TrimSpace(token)
+ if len(token)<16||len(token)>4096{return ""}
+ for _,c:=range token {
+  if c<33||c>126{return ""}
+ }
+ return token
+}
+
+// The signed-in session owns this registration. Neither a user identifier nor
+// knowledge of a token is sufficient to remove another session's binding.
+func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r)
+ if err!=nil{return err}
+ var b nativePushRegistration
+ if r.Method==http.MethodDelete {
+  var input struct{Token string `json:"token"`}
+  if err:=decode(w,r,&input);err!=nil{return err}
+  b.Token=input.Token
+ }else{
+  if err:=decode(w,r,&b);err!=nil{return err}
+  if b.UserID!=owner{return fail(403,"Account mismatch.")}
+  if !oneOf(b.Platform,"android","ios"){return fail(400,"Choose a native push platform.")}
+  if b.APNSEnvironment!=""&&(b.Platform!="ios"||!oneOf(b.APNSEnvironment,"sandbox","production")){
+   return fail(400,"Invalid APNs environment.")
+  }
+  if b.ReadStateHints!=0&&b.ReadStateHints!=1{return fail(400,"Unsupported read-state hints version.")}
+ }
+ token:=normalizeNativePushToken(b.Token)
+ if token==""{return fail(400,"Invalid device token.")}
+ if b.Platform=="ios" {
+  if _,err:=hex.DecodeString(token);err!=nil{return fail(400,"Invalid APNs device token.")}
+  token=strings.ToLower(token)
+ }
+ identity:=s.nativePushTokenID(token)
+ ctx:=r.Context()
+ sessionHash:=hashToken(bearer(r))
+ tx,err:=s.db.BeginTx(ctx,nil)
+ if err!=nil{return err}
+ defer tx.Rollback()
+
+ // Serialize with logout, session revocation and other writes for this
+ // session, preventing a registration from landing after revocation.
+ var locked string
+ err=tx.QueryRowContext(ctx,`SELECT token_hash FROM sessions WHERE token_hash=$1 AND account_id=$2
+   AND revoked_at IS NULL AND expires_at>clock_timestamp() FOR UPDATE`,sessionHash,owner).Scan(&locked)
+ if errors.Is(err,sql.ErrNoRows){return fail(401,"Sign in again.")}
+ if err!=nil{return err}
+ if r.Method==http.MethodDelete {
+  // APNs is hex and case-insensitive; FCM tokens are case-sensitive.
+  apnsIdentity:=s.nativePushTokenID(strings.ToLower(token))
+  if _,err=tx.ExecContext(ctx,`DELETE FROM native_push_devices WHERE session_hash=$2 AND account_id=$3
+   AND (token_id=$1 OR (platform='ios' AND token_id=$4))`,identity,sessionHash,owner,apnsIdentity);err!=nil{return err}
+  if err=tx.Commit();err!=nil{return err}
+  respond(w,200,map[string]bool{"ok":true})
+  return nil
+ }
+
+ secret,err:=s.sealNativePushToken(token,identity)
+ if err!=nil{return err}
+ id,err:=randomHex(16)
+ if err!=nil{return err}
+ var revision int64
+ // A newer binding keeps its own revision even when the provider is slow to
+ // reject an older send. Device tokens and ciphertext are never returned.
+ err=tx.QueryRowContext(ctx,`INSERT INTO native_push_devices
+   (id,token_id,token_ciphertext,account_id,session_hash,platform,apns_environment,read_state_hints)
+   VALUES($1,$2,$3,$4,$5,$6,NULLIF($7,''),$8)
+   ON CONFLICT(token_id) DO UPDATE SET token_ciphertext=excluded.token_ciphertext,
+     account_id=excluded.account_id,session_hash=excluded.session_hash,platform=excluded.platform,
+     apns_environment=excluded.apns_environment,read_state_hints=excluded.read_state_hints,
+     revision=native_push_devices.revision+1,updated_at=clock_timestamp()
+   RETURNING id,revision`,id,identity,secret,owner,sessionHash,b.Platform,b.APNSEnvironment,b.ReadStateHints).Scan(&id,&revision)
+ if err!=nil{return err}
+ var count int
+ if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_push_devices WHERE session_hash=$1",sessionHash).Scan(&count);err!=nil{return err}
+ if count>8{return fail(429,"Too many registered push devices for this session.")}
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"ok":true,"id":id,"revision":revision})
+ return nil
+}

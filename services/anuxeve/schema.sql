@@ -735,3 +735,31 @@ END $thread$;
 DROP TRIGGER IF EXISTS anuxeve_thread_reply_retirement ON messages;
 CREATE TRIGGER anuxeve_thread_reply_retirement AFTER UPDATE OF deleted_at ON messages
  FOR EACH ROW EXECUTE FUNCTION anuxeve_retire_thread_replies();
+
+-- Native device registration; delivery must join an active session and match
+-- the registration id/revision before removing a provider-rejected token.
+CREATE TABLE IF NOT EXISTS native_push_devices (
+ id text PRIMARY KEY,
+ token_id text NOT NULL UNIQUE,
+ token_ciphertext bytea NOT NULL CHECK(octet_length(token_ciphertext) BETWEEN 44 AND 4124),
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ session_hash text NOT NULL REFERENCES sessions(token_hash) ON DELETE CASCADE,
+ platform text NOT NULL CHECK(platform IN ('android','ios')),
+ apns_environment text CHECK(platform='ios' AND apns_environment IN ('sandbox','production')),
+ read_state_hints int NOT NULL CHECK(read_state_hints IN (0,1)),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS native_push_devices_session_idx ON native_push_devices(session_hash);
+CREATE INDEX IF NOT EXISTS native_push_devices_account_idx ON native_push_devices(account_id);
+
+CREATE OR REPLACE FUNCTION anuxeve_unbind_revoked_push() RETURNS trigger LANGUAGE plpgsql AS $push$
+BEGIN
+ IF OLD.revoked_at IS NULL AND NEW.revoked_at IS NOT NULL THEN
+  DELETE FROM native_push_devices WHERE session_hash=NEW.token_hash;
+ END IF;
+ RETURN NEW;
+END $push$;
+DROP TRIGGER IF EXISTS anuxeve_unbind_revoked_push ON sessions;
+CREATE TRIGGER anuxeve_unbind_revoked_push AFTER UPDATE OF revoked_at ON sessions
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_unbind_revoked_push();
