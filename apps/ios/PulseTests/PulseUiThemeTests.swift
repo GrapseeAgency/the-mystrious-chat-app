@@ -35,13 +35,13 @@ final class PulseUiThemeTests: XCTestCase {
 
     func testAllMetaCoversEveryThemeExactlyOnce() {
         let metas = PulseUiTheme.allMeta()
-        XCTAssertEqual(metas.count, 5)
+        XCTAssertEqual(metas.count, 7)
         XCTAssertEqual(Set(metas.map(\.id)), Set(PulseUiThemeId.allCases))
     }
 
     // tolerant decode (web isUiThemeId parity)
 
-    func testParseAcceptsTheFiveLockedValues() {
+    func testParseAcceptsEveryThemeId() {
         XCTAssertTrue(PulseUiThemeId.allCases.allSatisfy { id in
             PulseUiTheme.parse(id.rawValue) == id
         })

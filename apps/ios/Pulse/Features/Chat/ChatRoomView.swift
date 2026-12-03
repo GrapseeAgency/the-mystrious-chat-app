@@ -731,8 +731,7 @@ private struct RoomContent: View {
             // wallpaper still layers on top of it (Wave 8 behavior kept).
             .background(alignment: .top) {
                 ZStack {
-                    Rectangle()
-                        .fill(PulseTheme.emberBackdrop)
+                    PulseSeasonalBackdrop()
                     EmberRadialGlow()
                     wallpaperWash
                 }

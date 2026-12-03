@@ -115,12 +115,11 @@ internal fun MirrorHub(
     Box(
         Modifier
             .fillMaxSize()
-            .background(SubPageInk.Page),
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(SubPageInk.Page))),
     ) {
         Column(
             Modifier
                 .fillMaxSize()
-                .background(SubPageInk.Page)
                 .statusBarsPadding(),
         ) {
         // header: glass-deep px-4 pb-3 pt-3 - Flame tile + Hub + wallet chip

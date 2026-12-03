@@ -1,5 +1,9 @@
 package app.pulse.android.mirror
 
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -164,5 +168,75 @@ internal object MirrorArt {
         if (parts.isEmpty()) return "?"
         if (parts.size == 1) return parts[0].take(2).uppercase()
         return (parts[0].first() + "" + parts[parts.size - 1].first()).uppercase()
+    }
+}
+
+// Native botanical scenes. Cache geometry per size; no timer, asset download,
+// input handling or motion. The original Autumn modifier is used verbatim.
+internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier): Modifier {
+    val cherry = theme == app.pulse.ui.PulseUiTheme.SAKURA
+    if (!cherry && theme != app.pulse.ui.PulseUiTheme.BIRCH) return autumn
+    return Modifier.drawWithCache {
+        val w = size.width
+        val h = size.height
+        val u = minOf(w, h)
+        val base = Brush.verticalGradient(
+            listOf(theme.pageBaseDarkTop ?: theme.pageBaseDark, theme.pageBaseDark),
+            endY = h.coerceAtLeast(1f),
+        )
+        val accent = theme.accentDark
+        val mist = Brush.radialGradient(
+            listOf(accent.copy(alpha = .13f), Color.Transparent),
+            center = Offset(w * .25f, h * .08f),
+            radius = (maxOf(w, h) * .57f).coerceAtLeast(1f),
+        )
+        val trunks = Path()
+        val details = Path()
+        if (cherry) {
+            trunks.moveTo(w, 0f)
+            trunks.cubicTo(w*.86f,h*.10f,w*.79f,h*.12f,w*.66f,h*.20f)
+            trunks.cubicTo(w*.54f,h*.28f,w*.33f,h*.22f,w*.23f,h*.29f)
+            trunks.moveTo(w*.81f,h*.12f)
+            trunks.cubicTo(w*.69f,h*.12f,w*.56f,h*.09f,w*.52f,h*.04f)
+            trunks.moveTo(w*.66f,h*.20f)
+            trunks.quadraticBezierTo(w*.59f,h*.25f,w*.58f,h*.35f)
+            val sprays = listOf(.52f to .058f,.62f to .115f,.73f to .14f,.65f to .198f,
+                .50f to .235f,.38f to .25f,.25f to .288f,.59f to .32f,.89f to .09f)
+            for ((x,y) in sprays) {
+                for (i in 0 until 5) {
+                    val angle = i * 1.256637f
+                    val dx = kotlin.math.cos(angle) * u * .011f
+                    val dy = kotlin.math.sin(angle) * u * .011f
+                    val r = u * .009f
+                    details.addOval(androidx.compose.ui.geometry.Rect(
+                        x*w+dx-r,y*h+dy-r,x*w+dx+r,y*h+dy+r,
+                    ))
+                }
+            }
+        } else {
+            for ((index, x) in listOf(.036f,.11f,.22f,.80f,.91f,.978f).withIndex()) {
+                val bend = if (index % 2 == 0) .04f else -.03f
+                trunks.moveTo(w*x-u*.012f,h)
+                trunks.quadraticBezierTo(w*(x+bend),h*.52f,w*(x+bend*.5f),0f)
+                trunks.lineTo(w*(x+bend*.5f)+u*.011f,0f)
+                trunks.quadraticBezierTo(w*(x+bend)+u*.01f,h*.52f,w*x+u*.016f,h)
+                trunks.close()
+                for (step in 1..9) {
+                    val t=step/10f
+                    val cx=w*(x+bend*(1f-t)*(.5f+1.5f*t))
+                    val cy=h*t+u*.04f*(index%3)
+                    details.moveTo(cx-u*.004f,cy)
+                    details.lineTo(cx+u*(.006f+.003f*(step%3)),cy+u*.003f)
+                }
+            }
+        }
+        onDrawBehind {
+            drawRect(base)
+            drawRect(mist)
+            if (cherry) drawPath(trunks, accent.copy(alpha=.16f), style=Stroke(width=u*.006f))
+            else drawPath(trunks, accent.copy(alpha=.085f))
+            if (cherry) drawPath(details, accent.copy(alpha=.16f))
+            else drawPath(details, theme.pageBaseDark.copy(alpha=.56f), style=Stroke(width=u*.003f))
+        }
     }
 }

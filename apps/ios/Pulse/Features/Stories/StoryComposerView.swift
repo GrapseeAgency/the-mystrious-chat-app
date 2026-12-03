@@ -39,7 +39,7 @@ struct StoryComposerView: View {
     var body: some View {
         ZStack {
             // PULSE EMBER (EMB-I): the sunset ground behind the composer.
-            Rectangle().fill(PulseTheme.emberBackdrop).ignoresSafeArea()
+            PulseSeasonalBackdrop().ignoresSafeArea()
 
             VStack(spacing: 12) {
                 header

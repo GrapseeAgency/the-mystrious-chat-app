@@ -88,8 +88,7 @@ struct SettingsView: View {
                 // PULSE EMBER (EMB-I): the sunset ground under the whole
                 // sheet; the content subtree pins dark so every adaptive
                 // token resolves onto the ember surface.
-                Rectangle()
-                    .fill(PulseTheme.emberBackdrop)
+                PulseSeasonalBackdrop()
                     .ignoresSafeArea()
 
                 ScrollView {

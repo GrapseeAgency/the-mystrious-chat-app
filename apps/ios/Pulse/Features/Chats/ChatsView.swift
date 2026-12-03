@@ -131,8 +131,7 @@ struct ChatsView: View {
                 // whole tab. The scheme pins dark on the CONTENT subtree
                 // only, so the sheets mounted on the stack keep their own
                 // environment while every list row resolves onto ember.
-                Rectangle()
-                    .fill(PulseTheme.emberBackdrop)
+                PulseSeasonalBackdrop()
                     .ignoresSafeArea()
 
                 content

@@ -1625,7 +1625,7 @@ internal fun MirrorRoom(
                 // R87 - the room canvas is OPAQUE (web art-scene absolute inset-0):
                 // without this base the shell tab content and the dock bleed
                 // through every surface of the room.
-                .background(MirrorArt.Bg)
+                .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(MirrorArt.Bg)))
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding(),

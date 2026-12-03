@@ -409,7 +409,7 @@ struct OnboardingView: View {
         .background(
             // PULSE EMBER (EMB-I): sunset ground; the palette helpers below
             // pin the dark values so the screen is scheme-independent.
-            Rectangle().fill(PulseTheme.emberBackdrop).ignoresSafeArea()
+            PulseSeasonalBackdrop().ignoresSafeArea()
         )
         .tint(.white)
         .animation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.87), value: viewModel.step)

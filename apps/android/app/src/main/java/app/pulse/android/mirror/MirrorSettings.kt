@@ -312,13 +312,7 @@ internal fun MirrorSettingsScreen(
         "mono" -> "Mono"
         else -> "None"
     }
-    val themeLabel = when (uiTheme) {
-        "kinetic" -> "Kinetic"
-        "minimal" -> "Quiet Minimal"
-        "dynamic" -> "Dynamic"
-        "aero" -> "Aero Kinetic"
-        else -> "Immersive Glass"
-    }
+    val themeLabel = app.pulse.ui.PulseUiTheme.fromId(uiTheme).label
     val quietNow = isQuietHoursNow(quietHoursOn, quietStart, quietEnd)
 
     val hints: Map<SettingsSection, String> = mapOf(
@@ -340,7 +334,7 @@ internal fun MirrorSettingsScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF09090B)),
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(Color(0xFF09090B)))),
     ) {
         if (section == null) {
             // ROOT: PULSE eyebrow + Settings title + close, grouped section list.
@@ -1159,21 +1153,20 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
 
 // APPEARANCE
 
-private val UI_THEMES = listOf(
-    Triple("glass", "Immersive Glass", "LSparkles"),
-    Triple("kinetic", "Kinetic", "LZap"),
-    Triple("minimal", "Quiet Minimal", "LFeather"),
-    Triple("dynamic", "Dynamic", "LWandSparkles"),
-    Triple("aero", "Aero Kinetic", "LWind"),
-)
+private val UI_THEMES = app.pulse.ui.PulseUiTheme.entries.map { theme ->
+    val glyph = when (theme) {
+        app.pulse.ui.PulseUiTheme.GLASS -> "LSparkles"
+        app.pulse.ui.PulseUiTheme.KINETIC -> "LZap"
+        app.pulse.ui.PulseUiTheme.MINIMAL -> "LFeather"
+        app.pulse.ui.PulseUiTheme.DYNAMIC -> "LWandSparkles"
+        app.pulse.ui.PulseUiTheme.AERO -> "LWind"
+        app.pulse.ui.PulseUiTheme.SAKURA -> "LSparkles"
+        app.pulse.ui.PulseUiTheme.BIRCH -> "LFeather"
+    }
+    Triple(theme.id, theme.label, glyph)
+}
 
-private val THEME_DETAIL = mapOf(
-    "glass" to "Layered frosted glass, aurora backdrop, specular edges, elastic motion.",
-    "kinetic" to "High-contrast ink, sharp corners, bold type, whip-crack springs.",
-    "minimal" to "Hairlines and whitespace. Motion whispers, structure speaks.",
-    "dynamic" to "Soft neutrals with vivid gradient accents and playful bounce.",
-    "aero" to "Frost-stroke panels on cool graphite, gliding inertia.",
-)
+private val THEME_DETAIL = app.pulse.ui.PulseUiTheme.entries.associate { it.id to it.detail }
 
 private val NAV_STYLES: List<Pair<PulseNavStyle, Triple<String, String, String>>> = listOf(
     PulseNavStyle.CAPSULE to Triple("Floating Capsule", "LComponent", "bottom"),

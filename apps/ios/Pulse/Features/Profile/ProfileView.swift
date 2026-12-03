@@ -62,8 +62,7 @@ struct ProfileView: View {
             ZStack(alignment: .top) {
                 // PULSE EMBER (EMB-I): sunset ground; the content subtree
                 // pins dark so adaptive tokens resolve onto it.
-                Rectangle()
-                    .fill(PulseTheme.emberBackdrop)
+                PulseSeasonalBackdrop()
                     .ignoresSafeArea()
 
                 ScrollView {

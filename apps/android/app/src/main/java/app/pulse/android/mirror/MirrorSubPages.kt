@@ -103,7 +103,7 @@ internal fun MirrorSubPageScaffold(
     Column(
         Modifier
             .fillMaxSize()
-            .background(SubPageInk.Page)
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(SubPageInk.Page)))
             .statusBarsPadding(),
     ) {
         // header: glass-deep glass-sheen, border-b white/10, px-3 py-2.5

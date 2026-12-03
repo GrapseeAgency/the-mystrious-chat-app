@@ -507,8 +507,10 @@ internal fun MirrorRoot(
     Box(
         Modifier
             .fillMaxSize()
-            .background(MirrorArt.Bg)
-            .drawBehind { MirrorScene(this, breatheAlpha) },
+            .then(botanicalSurface(
+                app.pulse.ui.LocalPulseUiTheme.current,
+                Modifier.background(MirrorArt.Bg).drawBehind { MirrorScene(this, breatheAlpha) },
+            )),
     ) {
         when {
             viewingStory != null -> {

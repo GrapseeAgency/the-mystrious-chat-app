@@ -46,7 +46,7 @@ struct SavedLibraryView: View {
             }
             .background(
                 // PULSE EMBER (EMB-I): sunset ground, subtree pinned dark.
-                Rectangle().fill(PulseTheme.emberBackdrop).ignoresSafeArea()
+                PulseSeasonalBackdrop().ignoresSafeArea()
             )
             .environment(\.colorScheme, .dark)
             .tint(.white)

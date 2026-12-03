@@ -401,10 +401,12 @@ extension PulseTheme {
 /// Warm radial glow behind room headers: #7A4E33 at 35% fading out by
 /// 40% of the container height. Pinned to the top edge, never hit-testable.
 struct EmberRadialGlow: View {
+    @Environment(\.pulseBotanicalTheme) private var theme
+
     var body: some View {
         GeometryReader { proxy in
             RadialGradient(
-                colors: [PulseTheme.emberGlowColor.opacity(0.35), Color.clear],
+                colors: [glow, Color.clear],
                 center: UnitPoint(x: 0.5, y: 0.0),
                 startRadius: 0,
                 endRadius: max(proxy.size.width, proxy.size.height * 0.9) * 0.62,
@@ -413,6 +415,15 @@ struct EmberRadialGlow: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .allowsHitTesting(false)
+    }
+
+    private var glow: Color {
+        switch theme {
+        case .sakura, .birch:
+            return PulseUiTheme.tokens(for: theme, dark: true).accent.color.opacity(0.12)
+        default:
+            return PulseTheme.emberGlowColor.opacity(0.35)
+        }
     }
 }
 
@@ -490,7 +501,7 @@ extension View {
 
 /// Theme ids - raw values are the wire strings (web UiThemeId).
 public enum PulseUiThemeId: String, CaseIterable, Sendable {
-    case glass, kinetic, minimal, dynamic, aero
+    case glass, kinetic, minimal, dynamic, aero, sakura, birch
 }
 
 /// One language's picker metadata (web UiThemeMeta - strings byte-same).
@@ -601,6 +612,12 @@ public enum PulseUiTheme {
                 swatch: ["#38bdf8", "#818cf8"],
                 motion: "glide",
             )
+        case .sakura:
+            return PulseUiThemeMeta(id: .sakura, label: "Cherry Blossom", tagline: "Botanical",
+                                    detail: "Pale petals, ink-dark branches and a soft spring glow.", swatch: ["#F2AAC8", "#C792BB"], motion: "quiet")
+        case .birch:
+            return PulseUiThemeMeta(id: .birch, label: "Silver Birch", tagline: "Botanical",
+                                    detail: "Silver bark, a veil of mist and muted sage.", swatch: ["#B7D6C6", "#9EB5C5"], motion: "quiet")
         }
     }
 
@@ -694,6 +711,117 @@ public enum PulseUiTheme {
                     : PulseUiThemeColor(hex: "#818cf8", alpha: 0.22),
                 blur: 34,
             )
+        case .sakura:
+            return PulseUiThemeTokens(
+                accent: PulseUiThemeColor(hex: dark ? "#F2AAC8" : "#8A345C"),
+                accent2: PulseUiThemeColor(hex: dark ? "#C792BB" : "#A54569"),
+                radiusPanel: 28,
+                pageBg: PulseUiThemeColor(hex: dark ? "#15121D" : "#FFF4F6"),
+                panelBg: PulseUiThemeColor(hex: dark ? "#221928" : "#FFFFFF", alpha: 0.85),
+                panelBorder: PulseUiThemeColor(hex: dark ? "#FFFFFF" : "#332233", alpha: 0.14),
+                blur: 22,
+            )
+        case .birch:
+            return PulseUiThemeTokens(
+                accent: PulseUiThemeColor(hex: dark ? "#B7D6C6" : "#395F53"),
+                accent2: PulseUiThemeColor(hex: dark ? "#9EB5C5" : "#4B7566"),
+                radiusPanel: 28,
+                pageBg: PulseUiThemeColor(hex: dark ? "#121A20" : "#F2F6F1"),
+                panelBg: PulseUiThemeColor(hex: dark ? "#182527" : "#FFFFFF", alpha: 0.85),
+                panelBorder: PulseUiThemeColor(hex: dark ? "#FFFFFF" : "#332233", alpha: 0.14),
+                blur: 22,
+            )
+        }
+    }
+}
+
+private struct PulseBotanicalThemeKey: EnvironmentKey {
+    static let defaultValue: PulseUiThemeId = .glass
+}
+
+extension EnvironmentValues {
+    var pulseBotanicalTheme: PulseUiThemeId {
+        get { self[PulseBotanicalThemeKey.self] }
+        set { self[PulseBotanicalThemeKey.self] = newValue }
+    }
+}
+
+/// Native atmospheric artwork, deliberately static and decoration-only.
+/// Night tones keep the existing Ember screens' foreground colors readable.
+struct PulseSeasonalBackdrop: View {
+    @Environment(\.pulseBotanicalTheme) private var theme
+
+    var body: some View {
+        if theme == .sakura || theme == .birch {
+            let cherry = theme == .sakura
+            let tokens = PulseUiTheme.tokens(for: theme, dark: true)
+            ZStack {
+                LinearGradient(colors: [PulseUiThemeColor(hex: cherry ? "#2A2032" : "#263738").color,
+                                        tokens.pageBg.color], startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [tokens.accent.color.opacity(0.13), .clear],
+                               center: UnitPoint(x: 0.25, y: 0.08), startRadius: 0, endRadius: 420)
+                Canvas { context, size in
+                    let unit = min(size.width, size.height)
+                    func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                        CGPoint(x: x * size.width, y: y * size.height)
+                    }
+                    var trunks = Path()
+                    var details = Path()
+                    if cherry {
+                        trunks.move(to: point(1, 0))
+                        trunks.addCurve(to: point(0.66, 0.20), control1: point(0.86, 0.10), control2: point(0.79, 0.12))
+                        trunks.addCurve(to: point(0.23, 0.29), control1: point(0.54, 0.28), control2: point(0.33, 0.22))
+                        trunks.move(to: point(0.81, 0.12))
+                        trunks.addCurve(to: point(0.52, 0.04), control1: point(0.69, 0.12), control2: point(0.56, 0.09))
+                        trunks.move(to: point(0.66, 0.20))
+                        trunks.addQuadCurve(to: point(0.58, 0.35), control: point(0.59, 0.25))
+                        let sprays: [(CGFloat, CGFloat)] = [
+                            (0.52, 0.058), (0.62, 0.115), (0.73, 0.14), (0.65, 0.198),
+                            (0.50, 0.235), (0.38, 0.25), (0.25, 0.288), (0.59, 0.32), (0.89, 0.09),
+                        ]
+                        for (x, y) in sprays {
+                            let center = point(x, y)
+                            for petal in 0..<5 {
+                                let angle = Double(petal) * .pi * 2 / 5
+                                let dx = unit * 0.011 * CGFloat(cos(angle))
+                                let dy = unit * 0.011 * CGFloat(sin(angle))
+                                let r = unit * 0.009
+                                details.addEllipse(in: CGRect(x: center.x + dx - r, y: center.y + dy - r,
+                                                              width: 2 * r, height: 2 * r))
+                            }
+                        }
+                        context.stroke(trunks, with: .color(tokens.accent.color.opacity(0.16)), lineWidth: unit * 0.006)
+                        context.fill(details, with: .color(tokens.accent.color.opacity(0.16)))
+                    } else {
+                        let positions: [CGFloat] = [0.036, 0.11, 0.22, 0.80, 0.91, 0.978]
+                        for (index, x) in positions.enumerated() {
+                            let bend: CGFloat = index.isMultiple(of: 2) ? 0.04 : -0.03
+                            let bottom = point(x, 1)
+                            let top = point(x + bend * 0.5, 0)
+                            let middle = point(x + bend, 0.52)
+                            trunks.move(to: CGPoint(x: bottom.x - unit * 0.012, y: bottom.y))
+                            trunks.addQuadCurve(to: top, control: middle)
+                            trunks.addLine(to: CGPoint(x: top.x + unit * 0.011, y: 0))
+                            trunks.addQuadCurve(to: CGPoint(x: bottom.x + unit * 0.016, y: bottom.y),
+                                                control: CGPoint(x: middle.x + unit * 0.01, y: middle.y))
+                            trunks.closeSubpath()
+                            for step in 1...9 {
+                                let t = CGFloat(step) / 10
+                                let dot = point(x + bend * (1 - t) * (0.5 + 1.5 * t), t)
+                                let y = dot.y + unit * 0.04 * CGFloat(index % 3)
+                                details.move(to: CGPoint(x: dot.x - unit * 0.004, y: y))
+                                details.addLine(to: CGPoint(x: dot.x + unit * (0.006 + 0.003 * CGFloat(step % 3)), y: y + unit * 0.003))
+                            }
+                        }
+                        context.fill(trunks, with: .color(tokens.accent.color.opacity(0.085)))
+                        context.stroke(details, with: .color(tokens.pageBg.color.opacity(0.56)), lineWidth: unit * 0.003)
+                    }
+                }
+            }
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+        } else {
+            Rectangle().fill(PulseTheme.emberBackdrop)
         }
     }
 }

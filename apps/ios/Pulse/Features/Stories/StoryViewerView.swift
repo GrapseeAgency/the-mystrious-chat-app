@@ -486,7 +486,7 @@ struct StoryViewerView: View {
         NavigationStack {
             ZStack {
                 // PULSE EMBER (EMB-I): sunset ground under the viewers sheet.
-                Rectangle().fill(PulseTheme.emberBackdrop).ignoresSafeArea()
+                PulseSeasonalBackdrop().ignoresSafeArea()
                 Group {
                     if stories.viewers.isEmpty {
                         VStack(spacing: 8) {
