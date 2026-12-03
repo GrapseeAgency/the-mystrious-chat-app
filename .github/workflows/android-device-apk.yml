@@ -24,7 +24,7 @@ jobs:
       - name: Assemble full signed Android APK
         working-directory: apps/android
         run: ./gradlew :app:assembleRelease -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
-      - name: Verify and stage installable APK
+      - name: Verify APK signature and stage download
         shell: bash
         run: |
           set -euo pipefail
