@@ -822,6 +822,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     var cs by remember { mutableStateOf(ComposerState()) }
     var storyMusic by remember { mutableStateOf("none") }
     var videoSticker by remember { mutableStateOf("none") }
+    var videoFilter by remember { mutableStateOf("original") }
     var preview by remember { mutableStateOf<ByteArray?>(null) }
     var photoJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var pickerOwner by remember { mutableStateOf<String?>(null) }
@@ -958,6 +959,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                 if (!cs.posting) androidx.compose.runtime.key(storyMusic) { app.pulse.feature.stories.StoryMusicPreview(storyMusic) }
             }
             if (cs.mode == ComposerState.Mode.VIDEO) {
+                app.pulse.feature.stories.VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { videoFilter = it })
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("none", "star", "heart", "moon").forEach { sticker ->
@@ -978,12 +980,13 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     val submitted = cs
                     val music = storyMusic
                     val sticker = videoSticker
+                    val filter = videoFilter
                     cs = cs.withPosting(true).copy(error = null)
                     actionScope.launch {
                         try {
                             if (!ownsDraft()) return@launch
                             if (submitted.mode == ComposerState.Mode.VIDEO) {
-                                account.createVideoStoryWithStyle(submitted.caption, requireNotNull(submitted.videoPath), music, sticker).getOrThrow()
+                                account.createVideoStoryWithStyle(submitted.caption, requireNotNull(submitted.videoPath), music, sticker, filter).getOrThrow()
                             } else {
                                 account.createStoryWithMusic(submitted.caption,
                                     if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,

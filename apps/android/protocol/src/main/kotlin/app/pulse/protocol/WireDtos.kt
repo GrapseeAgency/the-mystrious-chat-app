@@ -528,6 +528,7 @@ data class StoryItemDto(
     val music: String? = null,
     val videoPath: String? = null,
     val videoSticker: String? = null,
+    val videoFilter: String? = null,
 )
 
 @Serializable

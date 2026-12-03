@@ -376,7 +376,8 @@ class PulseRepositoryImpl constructor(
                         (body["imagePath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
                         intent.clientId, (body["music"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
                         (body["videoPath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["videoSticker"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none")
+                        (body["videoSticker"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
+                        (body["videoFilter"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "original")
                 }
                 "story-view" -> api.markStoryViewed(intent.targetId, owner)
                 "story-delete" -> api.deleteStory(intent.targetId, owner)
@@ -5098,10 +5099,10 @@ class PulseRepositoryImpl constructor(
     override suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
         createVideoStoryWithStyle(caption, videoPath, "none", "none")
 
-    override suspend fun createVideoStoryWithStyle(caption: String, videoPath: String, music: String, sticker: String): Result<StoryItem> =
-        publishStoryMedia(caption, null, null, music, videoPath, sticker)
+    override suspend fun createVideoStoryWithStyle(caption: String, videoPath: String, music: String, sticker: String, filter: String): Result<StoryItem> =
+        publishStoryMedia(caption, null, null, music, videoPath, sticker, filter)
 
-    private suspend fun publishStoryMedia(caption: String, background: String?, imagePath: String?, music: String, videoPath: String?, videoSticker: String = "none"): Result<StoryItem> {
+    private suspend fun publishStoryMedia(caption: String, background: String?, imagePath: String?, music: String, videoPath: String?, videoSticker: String = "none", videoFilter: String = "original"): Result<StoryItem> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
         // Section 9 item 1: the publication identity is journaled BEFORE the
@@ -5116,12 +5117,13 @@ class PulseRepositoryImpl constructor(
                 if (imagePath != null) put("imagePath", kotlinx.serialization.json.JsonPrimitive(imagePath))
                 if (videoPath != null) put("videoPath", kotlinx.serialization.json.JsonPrimitive(videoPath))
                 if (videoSticker != "none") put("videoSticker", kotlinx.serialization.json.JsonPrimitive(videoSticker))
+                if (videoFilter != "original") put("videoFilter", kotlinx.serialization.json.JsonPrimitive(videoFilter))
                 if (music != "none") put("music", kotlinx.serialization.json.JsonPrimitive(music))
             })
         }.getOrNull()
         if ((music != "none" || videoPath != null) && intent == null) return Result.failure(IllegalStateException("Could not save publication identity"))
         requireConversationOwner(owner, epoch)
-        val response = api.postStory(owner, caption, background, imagePath, intent?.clientId, music, videoPath, videoSticker)
+        val response = api.postStory(owner, caption, background, imagePath, intent?.clientId, music, videoPath, videoSticker, videoFilter)
         requireConversationOwner(owner, epoch)
         return when (val r = response) {
             is PulseResult.Success -> {
@@ -5233,6 +5235,7 @@ class PulseRepositoryImpl constructor(
             music = music?.takeIf { it in setOf("dawn", "tide", "starlight") },
             videoPath = videoPath?.takeIf { it == "/api/v2/stories/$id/media" && kind == "video" },
             videoSticker = videoSticker?.takeIf { kind == "video" && it in setOf("star", "heart", "moon") },
+            videoFilter = videoFilter?.takeIf { kind == "video" && it in setOf("warm", "cool", "mono") },
         )
     }
 

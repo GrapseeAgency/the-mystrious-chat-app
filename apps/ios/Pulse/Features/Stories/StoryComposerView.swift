@@ -22,6 +22,7 @@ struct StoryComposerView: View {
     @State private var cs = StoryComposerState()
     @State private var music = "none"
     @State private var videoSticker = "none"
+    @State private var videoFilter = "original"
     @State private var localPreview: UIImage?
     @State private var originalPhoto: Data?
     @State private var photoFilter: StoryPhotoFilter = .original
@@ -53,6 +54,9 @@ struct StoryComposerView: View {
                     if !cs.posting { StoryMusicPreview(track: music).id(music) }
                 }.disabled(cs.posting)
                 if cs.mode == .video {
+                    Picker("Video filter", selection: $videoFilter) {
+                        ForEach(["original", "warm", "cool", "mono"], id: \.self) { Text($0.capitalized).tag($0) }
+                    }.pickerStyle(.segmented).disabled(cs.posting)
                     HStack {
                         Picker("Video sticker", selection: $videoSticker) {
                             ForEach(["none", "star", "heart", "moon"], id: \.self) {
@@ -371,6 +375,7 @@ struct StoryComposerView: View {
         let submitted = cs
         let selectedMusic = music
         let selectedSticker = submitted.mode == .video ? videoSticker : nil
+        let selectedFilter = submitted.mode == .video ? videoFilter : nil
         let generation = session.sessionGeneration
         cs = cs.withPosting(true)
         operations.run(key: "publish", operation: {
@@ -378,7 +383,7 @@ struct StoryComposerView: View {
             let error = await stories.publish(caption: submitted.caption,
                 background: submitted.mode == .text ? submitted.background : nil,
                 imagePath: submitted.mode == .photo ? submitted.imagePath : nil, music: selectedMusic,
-                videoPath: submitted.mode == .video ? submitted.videoPath : nil, videoSticker: selectedSticker)
+                videoPath: submitted.mode == .video ? submitted.videoPath : nil, videoSticker: selectedSticker, videoFilter: selectedFilter)
             guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
             if let error { cs = cs.withPosting(false).withError(error); return false }
             return true

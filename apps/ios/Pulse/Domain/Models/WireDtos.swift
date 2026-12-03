@@ -815,6 +815,7 @@ public struct WireStoryItem: Codable, Hashable, Sendable {
     public var music: String? = nil
     public var videoPath: String? = nil
     public var videoSticker: String? = nil
+    public var videoFilter: String? = nil
 }
 
 public struct WireStoriesPage: Codable, Sendable {

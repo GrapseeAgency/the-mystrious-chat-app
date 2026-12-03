@@ -1275,6 +1275,7 @@ class PulseApi(
         music: String = "none",
         videoPath: String? = null,
         videoSticker: String = "none",
+        videoFilter: String = "original",
     ): PulseResult<StoryCreatedDto> =
         post(
             "/api/stories",
@@ -1285,6 +1286,7 @@ class PulseApi(
                 if (imagePath != null) put("imagePath", imagePath)
                 if (videoPath != null) put("videoPath", videoPath)
                 if (videoSticker != "none") put("videoSticker", videoSticker)
+                if (videoFilter != "original") put("videoFilter", videoFilter)
                 if (clientId != null) put("clientId", clientId)
                 if (music != "none") put("music", music)
             },
@@ -1293,7 +1295,8 @@ class PulseApi(
                 val story = requireNotNull(receipt.story) { "Story publication was not confirmed." }
                 require((story.music ?: "none") == music) { "Story soundtrack not confirmed." }
                 if (videoPath != null) require(story.kind == "video" && story.id.isNotBlank() && story.imagePath == null &&
-                    story.videoPath == "/api/v2/stories/${story.id}/media" && (story.videoSticker ?: "none") == videoSticker) { "Video publication was not confirmed." }
+                    story.videoPath == "/api/v2/stories/${story.id}/media" && (story.videoSticker ?: "none") == videoSticker &&
+                    (story.videoFilter ?: "original") == videoFilter) { "Video publication was not confirmed." }
             }
         }
 

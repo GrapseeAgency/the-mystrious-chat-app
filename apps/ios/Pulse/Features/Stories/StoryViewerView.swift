@@ -169,7 +169,7 @@ struct StoryViewerView: View {
                 if let path = current.story.videoPath {
                     StoryVideoStage(api: session.api, storyID: current.id, path: path,
                                     paused: playbackBlocked || machine.state.paused, soundtrack: current.story.music,
-                                    videoSticker: current.story.videoSticker) { fraction, playing in
+                                    videoSticker: current.story.videoSticker, videoFilter: current.story.videoFilter) { fraction, playing in
                         guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id else { return }
                         videoProgress = fraction
                         if playing { videoReadyID = current.id }
@@ -696,6 +696,7 @@ private struct StoryVideoStage: View {
     let paused: Bool
     let soundtrack: String?
     let videoSticker: String?
+    let videoFilter: String?
     let onProgress: (Double, Bool) -> Void
     let onFinish: () -> Void
 
@@ -747,7 +748,13 @@ private struct StoryVideoStage: View {
                     return
                 }
                 localFile = file
-                let engine = AVPlayer(url: file)
+                let asset = AVURLAsset(url: file)
+                let item = AVPlayerItem(asset: asset)
+                if let videoFilter, ["warm", "cool", "mono"].contains(videoFilter) {
+                    item.videoComposition = try await VideoStoryColorRendering.composition(for: asset, filter: videoFilter)
+                }
+                try Task.checkCancellation()
+                let engine = AVPlayer(playerItem: item)
                 engine.actionAtItemEnd = .pause
                 player = engine
             } catch is CancellationError {

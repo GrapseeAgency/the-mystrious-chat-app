@@ -610,6 +610,8 @@ fun VideoStoryStage(
     var local by remember { mutableStateOf<String?>(null) }
     var view by remember { mutableStateOf<android.widget.VideoView?>(null) }
     var engine by remember(story.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    var texture by remember(story.id) { mutableStateOf<FilteredStoryVideoTexture?>(null) }
+    val filter = story.videoFilter?.takeIf { it in setOf("warm", "cool", "mono") }
     var mixing by remember(story.id) { mutableStateOf(false) }
     var aspect by remember(story.id) { mutableStateOf<Float?>(null) }
     var prepared by remember { mutableStateOf(false) }
@@ -642,27 +644,34 @@ fun VideoStoryStage(
     androidx.compose.runtime.DisposableEffect(story.id) {
         onDispose {
             view?.stopPlayback()
+            texture?.close()
             local?.let { java.io.File(it).delete() }
         }
     }
-    LaunchedEffect(view, prepared, paused, unavailable, lifecycle) {
-        val active = view ?: return@LaunchedEffect
+    LaunchedEffect(view, texture, prepared, paused, unavailable, lifecycle) {
+        val original = view
+        val filtered = texture
+        if (original == null && filtered == null) return@LaunchedEffect
+        fun pauseVideo() { original?.pause(); filtered?.pause() }
         if (!prepared || paused || unavailable) {
-            active.pause()
+            pauseVideo()
             return@LaunchedEffect
         }
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (!ownsCurrent()) return@repeatOnLifecycle
             try {
-                active.start()
+                if (filtered != null && !filtered.play()) return@repeatOnLifecycle
+                original?.start()
                 while (isActive) {
                     if (!ownsCurrent()) break
-                    val duration = active.duration
-                    if (duration > 0) report((active.currentPosition.toFloat() / duration).coerceIn(0f, 1f), active.isPlaying)
+                    val duration = filtered?.durationMs ?: original?.duration ?: 0
+                    val position = filtered?.positionMs ?: original?.currentPosition ?: 0
+                    val playing = filtered?.isPlayingVideo ?: original?.isPlaying ?: false
+                    if (duration > 0) report((position.toFloat() / duration).coerceIn(0f, 1f), playing)
                     delay(100)
                 }
             } finally {
-                active.pause()
+                pauseVideo()
             }
         }
     }
@@ -671,6 +680,21 @@ fun VideoStoryStage(
         when {
             unavailable -> Text("Video unavailable", color = Color.White)
             file == null -> CircularProgressIndicator(color = Color.White)
+            filter != null -> androidx.compose.ui.viewinterop.AndroidView(
+                modifier = Modifier.fillMaxSize(),
+                factory = { context ->
+                    FilteredStoryVideoTexture(context, file, filter,
+                        onPrepared = { media, ratio ->
+                            engine = media
+                            prepared = media != null
+                            aspect = ratio
+                        },
+                        onFailure = { unavailable = true },
+                        onComplete = {
+                            if (!pauseNow && ownsCurrent()) { report(1f, true); finish() }
+                        }).also { texture = it }
+                },
+            )
             else -> androidx.compose.ui.viewinterop.AndroidView(
                 modifier = Modifier.fillMaxSize(),
                 factory = { context ->

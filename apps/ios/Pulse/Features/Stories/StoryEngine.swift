@@ -434,6 +434,7 @@ func WireStoryItemCopy(_ item: WireStoryItem, viewedByMe: Bool, viewCount: Int) 
         viewedByMe: viewedByMe,
         music: item.music,
         videoPath: item.videoPath,
-        videoSticker: item.videoSticker
+        videoSticker: item.videoSticker,
+        videoFilter: item.videoFilter
     )
 }

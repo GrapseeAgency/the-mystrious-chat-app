@@ -1,8 +1,6 @@
 package app.pulse.feature.stories
 
-import android.content.Context
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
@@ -36,15 +34,13 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: 
     LaunchedEffect(playing, track, lifecycle, mixWithVideo) {
         if (!playing) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            val manager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
             var output: AudioTrack? = null
             val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
-            val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-                .setAudioAttributes(attributes).setOnAudioFocusChangeListener { change -> if (change < 0) playing = false }.build()
+            val focus = StoryAudioFocus(context, attributes, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) { playing = false }
             var granted = false
             try {
                 if (!mixWithVideo) {
-                    granted = manager.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+                    granted = focus.acquire()
                     if (!granted) { failed = true; return@repeatOnLifecycle }
                 }
                 val rate = 24000
@@ -56,7 +52,10 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: 
                         (signal*envelope*0.16*Short.MAX_VALUE).toInt().toShort()
                     }
                 }
-                val player = AudioTrack.Builder().setAudioAttributes(attributes).setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()).setBufferSizeInBytes(samples.size*2).setTransferMode(AudioTrack.MODE_STATIC).build()
+                val format = AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
+                val player = AudioTrack(attributes, format, samples.size * 2, AudioTrack.MODE_STATIC,
+                    AudioManager.AUDIO_SESSION_ID_GENERATE)
                 output = player
                 check(player.write(samples,0,samples.size) == samples.size)
                 if (mixWithVideo) check(player.setLoopPoints(0, samples.size, -1) == AudioTrack.SUCCESS)
@@ -69,7 +68,7 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: 
             finally {
                 output?.let { runCatching { it.stop() }; it.release() }
                 onPlayback(false)
-                if (granted) manager.abandonAudioFocusRequest(focus)
+                if (granted) focus.release()
                 playing = false
             }
         }

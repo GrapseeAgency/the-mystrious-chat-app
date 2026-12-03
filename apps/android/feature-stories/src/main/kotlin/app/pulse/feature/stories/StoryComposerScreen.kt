@@ -168,6 +168,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
     var music by remember { mutableStateOf("none") }
     var videoSticker by remember { mutableStateOf("none") }
+    var videoFilter by remember { mutableStateOf("original") }
     var placement by remember {mutableStateOf(StickerPlacement())}
     var placementDraft by remember {mutableStateOf(StickerPlacement())}
     var photoJob by remember { mutableStateOf<Job?>(null) }
@@ -257,13 +258,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         val submitted = cs
         val selectedMusic = music
         val selectedSticker = if (submitted.mode == ComposerState.Mode.VIDEO) videoSticker else "none"
+        val selectedFilter = if (submitted.mode == ComposerState.Mode.VIDEO) videoFilter else "original"
         cs = cs.withPosting(true)
         scope.launch {
             try {
                 storiesVm.publishStory(submitted.caption,
                     if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
                     if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, session, selectedMusic,
-                    if (submitted.mode == ComposerState.Mode.VIDEO) submitted.videoPath else null, selectedSticker).getOrThrow()
+                    if (submitted.mode == ComposerState.Mode.VIDEO) submitted.videoPath else null, selectedSticker, selectedFilter).getOrThrow()
                 currentCoroutineContext().ensureActive()
                 if (storiesVm.acceptsComposer(session)) onPublished()
             } catch (cancelled: CancellationException) { throw cancelled
@@ -478,6 +480,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 if (!cs.posting) androidx.compose.runtime.key(music) { StoryMusicPreview(music) }
             }
             if (cs.mode == ComposerState.Mode.VIDEO) {
+                VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { videoFilter = it })
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
                     listOf("none", "star", "heart", "moon").forEach { sticker ->
                         FilterChip(selected = videoSticker == sticker, onClick = { videoSticker = sticker },

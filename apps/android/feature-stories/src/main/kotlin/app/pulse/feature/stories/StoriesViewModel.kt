@@ -148,9 +148,9 @@ class StoriesViewModel @Inject constructor(
     }
 
     /** The calling presentation owns the coroutine; never detach its upload/post into viewModelScope. */
-    suspend fun publishStory(caption: String, background: String?, imagePath: String?, session: ComposerSession, music: String = "none", videoPath: String? = null, videoSticker: String = "none"): Result<Unit> {
+    suspend fun publishStory(caption: String, background: String?, imagePath: String?, session: ComposerSession, music: String = "none", videoPath: String? = null, videoSticker: String = "none", videoFilter: String = "original"): Result<Unit> {
         requireComposer(session)
-        val result = if (videoPath != null) session.account.createVideoStoryWithStyle(caption, videoPath, music, videoSticker)
+        val result = if (videoPath != null) session.account.createVideoStoryWithStyle(caption, videoPath, music, videoSticker, videoFilter)
             else session.account.createStoryWithMusic(caption, background, imagePath, music)
         requireComposer(session)
         if (result.isSuccess) refresh(quiet = true)

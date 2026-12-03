@@ -268,6 +268,7 @@ data class StoryItem(
     val music: String? = null,
     val videoPath: String? = null,
     val videoSticker: String? = null,
+    val videoFilter: String? = null,
 ) {
     val isVideo: Boolean get() = videoPath != null
     val isImage: Boolean get() = imagePath != null && !isVideo
