@@ -36,6 +36,14 @@ struct UserPageView: View {
     @State private var messageTask: Task<Void, Never>?
     @State private var blockTask: Task<Void, Never>?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var profileAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var messageInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
+    private var messageFill: AnyShapeStyle {
+        seasonal ? AnyShapeStyle(profileAccent) : AnyShapeStyle(PulseTheme.brandGradient)
+    }
     @StateObject private var model = UserPageModel()
 
     var body: some View {
@@ -59,6 +67,9 @@ struct UserPageView: View {
                 ProgressView("Loading profile…")
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .seasonalSubpage()
+        .tint(profileAccent)
         .navigationTitle(model.user?.name ?? "Profile")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: "\(session.sessionGeneration)-\(userId)-\(scenePhase)") {
@@ -104,7 +115,6 @@ struct UserPageView: View {
             .padding(14)
             .padding(.bottom, 24)
         }
-        .seasonalSubpage()
     }
 
     // hero
@@ -146,7 +156,7 @@ struct UserPageView: View {
             if let handle = user.username {
                 Text("@\(handle)")
                     .font(.system(size: 12, weight: .bold, design: .monospaced))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(profileAccent)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 5)
                     .background(Capsule().fill(PulseTheme.glassFill))
@@ -200,7 +210,7 @@ struct UserPageView: View {
                     if let id = PulseStatusIconId.normalize(user.statusEmoji) {
                         Image(systemName: id.symbolName)
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(PulseTheme.accent)
+                            .foregroundStyle(profileAccent)
                             .accessibilityLabel(id.label)
                     }
                     if let text = user.statusText {
@@ -258,8 +268,9 @@ struct UserPageView: View {
     }
 
     private func statCell(_ label: String, _ value: Int?) -> some View {
-        VStack(spacing: 2) {
-            Text("\(value ?? 0)")
+        let valueLabel = value.map { String($0) } ?? "Unavailable"
+        return VStack(spacing: 2) {
+            Text(valueLabel)
                 .font(.system(size: 17, weight: .bold, design: .rounded))
                 .foregroundStyle(PulseTheme.titleOnPanel)
             Text(label)
@@ -269,7 +280,7 @@ struct UserPageView: View {
         .frame(maxWidth: .infinity, minHeight: 56)
         .background(RoundedRectangle(cornerRadius: 14).fill(PulseTheme.rowFill))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(value ?? 0) \(label)")
+        .accessibilityLabel("\(label): \(valueLabel)")
     }
 
     // rooms in common (max 3 + "+N more")
@@ -353,15 +364,15 @@ struct UserPageView: View {
                 } label: {
                     Group {
                         if model.messaging {
-                            ProgressView().tint(.white)
+                            ProgressView().tint(messageInk)
                         } else {
                             Label("Message \(firstName(user))", systemImage: "message.fill")
                                 .font(.system(size: 14, weight: .bold))
                         }
                     }
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(RoundedRectangle(cornerRadius: 16).fill(PulseTheme.brandGradient))
-                    .foregroundStyle(.white)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(messageFill))
+                    .foregroundStyle(messageInk)
                 }
                 .buttonStyle(PulseButtonStyle())
 
@@ -399,7 +410,7 @@ struct UserPageView: View {
                             .frame(maxWidth: .infinity, minHeight: 42)
                     }
                     .buttonStyle(.bordered)
-                    .tint(PulseTheme.amber600)
+                    .tint(profileAccent)
                 }
             }
         }

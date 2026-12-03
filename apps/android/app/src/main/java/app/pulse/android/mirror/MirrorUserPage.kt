@@ -198,7 +198,13 @@ internal fun MirrorUserPage(
     }
     val isSelf = userId == viewerId
 
-    Box(Modifier.fillMaxSize().background(MirrorArt.Bg)) {
+    val profileAccent = BotanicalChrome.accent
+    val inkOnAccent = app.pulse.ui.pulseInkOnAccent(profileAccent)
+    val secondaryInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
+    Box(Modifier.fillMaxSize().then(botanicalSurface(
+        app.pulse.ui.LocalPulseUiTheme.current,
+        Modifier.background(app.pulse.ui.seasonalModalBase(MirrorArt.Bg)),
+    ))) {
         when {
             // not found - web UserX state
             loadFailed -> {
@@ -218,7 +224,7 @@ internal fun MirrorUserPage(
                     Text("Profile unavailable", color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Text(
                         if (blockKnown && blocked) "You blocked this account." else "Profile access could not be confirmed.",
-                        color = MirrorArt.Dim, fontSize = 12.sp, textAlign = TextAlign.Center,
+                        color = secondaryInk, fontSize = 12.sp, textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                     Spacer(Modifier.height(16.dp))
@@ -233,18 +239,18 @@ internal fun MirrorUserPage(
             user == null -> {
                 // loading skeleton - web skeleton shape
                 Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxWidth().height(176.dp).background(MirrorArt.White7))
+                    Box(Modifier.fillMaxWidth().height(176.dp).background(BotanicalChrome.field))
                     Column(Modifier.padding(horizontal = 16.dp)) {
                         Spacer(Modifier.height(12.dp))
-                        Box(Modifier.size(96.dp).clip(CircleShape).background(MirrorArt.White7))
+                        Box(Modifier.size(96.dp).clip(CircleShape).background(BotanicalChrome.field))
                         Spacer(Modifier.height(16.dp))
-                        Box(Modifier.fillMaxWidth(0.4f).height(22.dp).clip(RoundedCornerShape(8.dp)).background(MirrorArt.White7))
+                        Box(Modifier.fillMaxWidth(0.4f).height(22.dp).clip(RoundedCornerShape(8.dp)).background(BotanicalChrome.field))
                         Spacer(Modifier.height(10.dp))
-                        Box(Modifier.fillMaxWidth(0.6f).height(32.dp).clip(RoundedCornerShape(16.dp)).background(MirrorArt.White7))
+                        Box(Modifier.fillMaxWidth(0.6f).height(32.dp).clip(RoundedCornerShape(16.dp)).background(BotanicalChrome.field))
                         Spacer(Modifier.height(22.dp))
-                        Box(Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(24.dp)).background(MirrorArt.White7))
+                        Box(Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(24.dp)).background(BotanicalChrome.field))
                         Spacer(Modifier.height(14.dp))
-                        Box(Modifier.fillMaxWidth().height(80.dp).clip(RoundedCornerShape(24.dp)).background(MirrorArt.White7))
+                        Box(Modifier.fillMaxWidth().height(80.dp).clip(RoundedCornerShape(24.dp)).background(BotanicalChrome.field))
                     }
                 }
             }
@@ -285,7 +291,7 @@ internal fun MirrorUserPage(
                             )
                             Row(
                                 Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
-                                    .background(MirrorArt.White7).padding(horizontal = 12.dp, vertical = 8.dp),
+                                    .background(BotanicalChrome.field).padding(horizontal = 12.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
@@ -305,7 +311,7 @@ internal fun MirrorUserPage(
                                             else -> "Last seen hidden"
                                         }
                                     },
-                                    color = MirrorArt.Dim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                                    color = secondaryInk, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                             }
@@ -319,13 +325,13 @@ internal fun MirrorUserPage(
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.widthIn(max = 260.dp),
                             )
-                            MirrorLucideIcon("LBadgeCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(20.dp))
+                            MirrorLucideIcon("LBadgeCheck", tint = profileAccent, modifier = Modifier.size(20.dp))
                         }
                         Spacer(Modifier.height(8.dp))
                         // handle chip - tap to copy (web copyHandle)
                         if (!user.handle.isNullOrBlank()) {
                             Row(
-                                Modifier.clip(RoundedCornerShape(50)).background(MirrorArt.White7)
+                                Modifier.clip(RoundedCornerShape(50)).background(BotanicalChrome.field)
                                     .clickable {
                                         handleCopied = true
                                         mirrorCopyText(context, "@${user.handle}", "@${user.handle} copied")
@@ -335,15 +341,15 @@ internal fun MirrorUserPage(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 if (handleCopied) {
-                                    MirrorLucideIcon("LCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(14.dp))
-                                    Text("Copied", color = MirrorArt.Accent2, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    MirrorLucideIcon("LCheck", tint = profileAccent, modifier = Modifier.size(14.dp))
+                                    Text("Copied", color = profileAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 } else {
-                                    Text("@${user.handle}", color = MirrorArt.Accent2, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                    MirrorLucideIcon("LCopy", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
+                                    Text("@${user.handle}", color = profileAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    MirrorLucideIcon("LCopy", tint = profileAccent, modifier = Modifier.size(12.dp))
                                 }
                             }
                         } else {
-                            Text("No handle yet", color = MirrorArt.Faint, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                            Text("No handle yet", color = secondaryInk, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                         }
                         // status glyph + text
                         if (!user.statusEmoji.isNullOrBlank() || !user.statusText.isNullOrBlank()) {
@@ -353,7 +359,7 @@ internal fun MirrorUserPage(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 mirrorStatusGlyphName(user.statusEmoji)?.let { glyph ->
-                                    MirrorLucideIcon(glyph, tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
+                                    MirrorLucideIcon(glyph, tint = profileAccent, modifier = Modifier.size(16.dp))
                                 }
                                 val statusValue = user.statusText
                                 if (!statusValue.isNullOrBlank()) {
@@ -364,14 +370,14 @@ internal fun MirrorUserPage(
                         // about
                         Text(
                             text = user.about?.trim()?.ifBlank { null } ?: "No bio yet",
-                            color = MirrorArt.Dim, fontSize = 13.sp, lineHeight = 19.sp,
+                            color = secondaryInk, fontSize = 13.sp, lineHeight = 19.sp,
                             modifier = Modifier.padding(top = 6.dp),
                         )
                         Spacer(Modifier.height(16.dp))
                         // activity stamps
                         Column(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-                                .background(MirrorArt.White7).padding(6.dp),
+                                .background(BotanicalChrome.field).padding(6.dp),
                         ) {
                             MirrorUserStampRow("LCalendarDays", "Member since", memberSinceLabel(user))
                             Box(Modifier.padding(horizontal = 12.dp).height(1.dp).fillMaxWidth().background(MirrorArt.Hairline))
@@ -389,17 +395,17 @@ internal fun MirrorUserPage(
                         // shared groups (real membership overlap)
                         Column(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-                                .background(MirrorArt.White7).padding(6.dp),
+                                .background(BotanicalChrome.field).padding(6.dp),
                         ) {
                             Text(
                                 "SHARED GROUPS",
-                                color = MirrorArt.Faint, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                                color = secondaryInk, fontSize = 10.sp, fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                             )
                             if (sharedGroups.isEmpty()) {
                                 Text(
                                     "No shared groups yet - say hello in a room you both joined.",
-                                    color = MirrorArt.Faint, fontSize = 12.sp,
+                                    color = secondaryInk, fontSize = 12.sp,
                                     modifier = Modifier.padding(horizontal = 10.dp).padding(bottom = 10.dp),
                                 )
                             } else {
@@ -425,9 +431,9 @@ internal fun MirrorUserPage(
                                         Column(Modifier.weight(1f)) {
                                             Text(room.title, color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                             val n = room.members.size
-                                            Text("$n ${if (n == 1) "member" else "members"}", color = MirrorArt.Faint, fontSize = 11.sp)
+                                            Text("$n ${if (n == 1) "member" else "members"}", color = secondaryInk, fontSize = 11.sp)
                                         }
-                                        MirrorLucideIcon("LChevronRight", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                                        MirrorLucideIcon("LChevronRight", tint = secondaryInk, modifier = Modifier.size(16.dp))
                                     }
                                 }
                             }
@@ -441,13 +447,13 @@ internal fun MirrorUserPage(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     Box(
-                                        Modifier.size(36.dp).clip(CircleShape).background(MirrorArt.Accent.copy(alpha = 0.15f)),
+                                        Modifier.size(36.dp).clip(CircleShape).background(profileAccent.copy(alpha = 0.15f)),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        MirrorLucideIcon("LMessageCircle", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
+                                        MirrorLucideIcon("LMessageCircle", tint = profileAccent, modifier = Modifier.size(16.dp))
                                     }
                                     Text("Continue direct chat", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                                    MirrorLucideIcon("LChevronRight", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                                    MirrorLucideIcon("LChevronRight", tint = secondaryInk, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -456,7 +462,7 @@ internal fun MirrorUserPage(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(
                                 Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(16.dp))
-                                    .background(MirrorArt.Accent)
+                                    .background(if (dmBusy || isSelf) BotanicalChrome.field else profileAccent)
                                     .clickable(enabled = !isSelf && !dmBusy) {
                                         val epoch = ownerEpoch ?: return@clickable
                                         if (repository.attachmentSessionKey() != epoch) return@clickable
@@ -481,12 +487,14 @@ internal fun MirrorUserPage(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                             ) {
-                                MirrorLucideIcon("LMessageCircle", tint = Color.White, modifier = Modifier.size(16.dp))
-                                Text("Message $firstName", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                val messageInk = if (dmBusy || isSelf) secondaryInk else inkOnAccent
+                                MirrorLucideIcon("LMessageCircle", tint = messageInk, modifier = Modifier.size(16.dp))
+                                Text(if (dmBusy) "Opening chat…" else "Message $firstName",
+                                    color = messageInk, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                             }
                             Box(
-                                Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(MirrorArt.White7)
-                                    .clickable {
+                                Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(BotanicalChrome.field)
+                                    .clickable(onClickLabel = "Copy account ID") {
                                         mirrorCopyText(context, user.id, "Account ID copied")
                                     },
                                 contentAlignment = Alignment.Center,
@@ -652,14 +660,14 @@ internal fun MirrorUserPage(
 private fun MirrorUserBackButton(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier
-            .size(36.dp)
+            .size(48.dp)
             .clip(CircleShape)
-            .background(Color(0x9918181B))
-            .border(1.dp, MirrorArt.Hairline, CircleShape)
-            .clickable(onClick = onDismiss),
+            .background(BotanicalChrome.sheet)
+            .border(1.dp, BotanicalChrome.border, CircleShape)
+            .clickable(onClickLabel = "Back", onClick = onDismiss),
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon("LChevronLeft", tint = MirrorArt.Text, modifier = Modifier.size(18.dp))
+        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
     }
 }
 
