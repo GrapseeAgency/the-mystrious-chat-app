@@ -75,6 +75,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -1655,12 +1658,12 @@ internal fun MirrorRoomInfoPage(
                             // h. INVITE LINK (groups + admin only)
                             if (m.isAdmin) {
                                 InfoPressableRow {
-                                    MirrorLucideIcon("LUsers", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                                    MirrorLucideIcon("LUsers", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(12.dp))
                                     Column(Modifier.weight(1f)) {
                                         Text(
                                             "Invite link",
-                                            color = MirrorArt.Text,
+                                            color = BotanicalChrome.text,
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.Medium,
                                             maxLines = 1,
@@ -1668,7 +1671,7 @@ internal fun MirrorRoomInfoPage(
                                         )
                                         Text(
                                             if (m.inviteCode != null) "Code ${m.inviteCode}" else "No active link yet",
-                                            color = MirrorArt.Faint,
+                                            color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                                             fontSize = 11.sp,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
@@ -1678,13 +1681,14 @@ internal fun MirrorRoomInfoPage(
                                     val invitePressed by inviteInteraction.collectIsPressedAsState()
                                     Row(
                                         Modifier
-                                            .heightIn(min = 28.dp)
+                                            .heightIn(min = 48.dp)
                                             .clip(CircleShape)
-                                            .background(if (invitePressed) InfoInk.AmberPress else InfoInk.AmberSoft)
+                                            .background(BotanicalChrome.accent.copy(alpha = if (invitePressed) 0.22f else 0.12f))
                                             .clickable(
                                                 interactionSource = inviteInteraction,
                                                 indication = null,
                                                 enabled = !invitePending,
+                                                role = Role.Button,
                                             ) {
                                                 val code = m.inviteCode
                                                 if (code != null) copyInvite(code) else createInvite()
@@ -1694,13 +1698,17 @@ internal fun MirrorRoomInfoPage(
                                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                                     ) {
                                         if (invitePending) {
-                                            InfoSpinner(MirrorArt.Accent2, Modifier.size(14.dp))
+                                            InfoSpinner(BotanicalChrome.accent, Modifier.size(14.dp))
                                         } else {
-                                            MirrorLucideIcon("LCopy", tint = MirrorArt.Accent2, modifier = Modifier.size(14.dp))
+                                            MirrorLucideIcon("LCopy", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
                                         }
                                         Text(
-                                            if (m.inviteCode != null) "Copy" else "Create",
-                                            color = MirrorArt.Accent2,
+                                            when {
+                                                invitePending -> "Creating…"
+                                                m.inviteCode != null -> "Copy"
+                                                else -> "Create"
+                                            },
+                                            color = BotanicalChrome.accent,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                         )
@@ -2046,18 +2054,19 @@ private fun InfoTtlStrip(current: Int, pending: Boolean, onCommit: (Int) -> Unit
                 Modifier
                     .weight(1f)
                     .alpha(if (pending) 0.5f else 1f)
-                    .heightIn(min = 28.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
-                    .background(if (selected) InfoInk.AmberPress else MirrorArt.White7)
+                    .background(if (selected) BotanicalChrome.accent.copy(alpha = 0.18f) else BotanicalChrome.field)
                     .then(
-                        if (selected) Modifier.border(1.dp, MirrorArt.Accent2.copy(alpha = 0.35f), CircleShape) else Modifier,
+                        if (selected) Modifier.border(1.dp, BotanicalChrome.accent.copy(alpha = 0.45f), CircleShape) else Modifier,
                     )
-                    .clickable(interactionSource = interaction, indication = null, enabled = !pending) { onCommit(stop) },
+                    .semantics { this.selected = selected }
+                    .clickable(interactionSource = interaction, indication = null, enabled = !pending, role = Role.Button) { onCommit(stop) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     infoTtlLabel(stop),
-                    color = if (selected) MirrorArt.Accent2 else MirrorArt.TextSoft,
+                    color = if (selected) BotanicalChrome.accent else BotanicalChrome.text,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -2084,17 +2093,18 @@ private fun InfoSlowStrip(current: Int, pending: Boolean, onCommit: (Int) -> Uni
                         Modifier
                             .weight(1f)
                             .alpha(if (pending) 0.5f else 1f)
-                            .heightIn(min = 32.dp)
+                            .heightIn(min = 48.dp)
                             .clip(CircleShape)
-                            .background(if (selected) MirrorArt.Accent else MirrorArt.White7)
-                            .clickable(interactionSource = interaction, indication = null, enabled = !pending) {
+                            .background(if (selected) BotanicalChrome.accent else BotanicalChrome.field)
+                            .semantics { this.selected = selected }
+                            .clickable(interactionSource = interaction, indication = null, enabled = !pending, role = Role.Button) {
                                 onCommit(preset.seconds)
                             },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             preset.label,
-                            color = if (selected) Color.White else MirrorArt.TextSoft,
+                            color = if (selected) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.text,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                         )

@@ -22,6 +22,11 @@ struct GroupInfoView: View {
     var onLeft: () -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var controlAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
 
     enum Phase: Equatable { case loading, loaded, failed(String) }
     @State private var phase: Phase = .loading
@@ -83,7 +88,7 @@ struct GroupInfoView: View {
             Group {
                 switch phase {
                 case .loading:
-                    ProgressView("Loading group info…").frame(maxWidth: .infinity, maxHeight: .infinity)
+                    ProgressView("Loading group info…").tint(controlAccent).frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .failed(let message):
                     VStack(spacing: 10) {
                         Image(systemName: "wifi.exclamationmark")
@@ -101,6 +106,7 @@ struct GroupInfoView: View {
                 }
             }
             .seasonalSubpage()
+            .tint(controlAccent)
             .navigationTitle("Group info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -357,14 +363,14 @@ struct GroupInfoView: View {
                             session.toasts.show("Invite link copied")
                             PulseHaptics.tap()
                         } label: {
-                            Label("Copy pulse://invite/\(code)", systemImage: "doc.on.doc")
+                            Label("Copy invite link", systemImage: "doc.on.doc")
                         }
                         .disabled(inviteBusy)
                         Button {
                             rotateInvite(regenerate: true)
                         } label: {
                             if inviteBusy {
-                                ProgressView().controlSize(.small)
+                                ProgressView("Updating invite link…").tint(controlAccent).controlSize(.small)
                             } else {
                                 Label("Regenerate link", systemImage: "arrow.triangle.2.circlepath")
                             }
@@ -375,7 +381,7 @@ struct GroupInfoView: View {
                             rotateInvite(regenerate: false)
                         } label: {
                             if inviteBusy {
-                                ProgressView().controlSize(.small)
+                                ProgressView("Creating invite link…").tint(controlAccent).controlSize(.small)
                             } else {
                                 Label("Get invite link", systemImage: "link.badge.plus")
                             }
@@ -572,7 +578,7 @@ struct GroupInfoView: View {
             titleVisibility: .visible,
         ) {
             ForEach(Self.ttlPresets, id: \.seconds) { preset in
-                Button(preset.label) { setTtl(preset.seconds) }
+                Button(preset.seconds == (detail.ttlSeconds ?? 0) ? preset.label + " (current)" : preset.label) { setTtl(preset.seconds) }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -588,7 +594,7 @@ struct GroupInfoView: View {
             titleVisibility: .visible,
         ) {
             ForEach(Self.slowModePresets, id: \.seconds) { preset in
-                Button(preset.label) { setSlowMode(preset.seconds) }
+                Button(preset.seconds == (detail.slowModeSeconds ?? 0) ? preset.label + " (current)" : preset.label) { setSlowMode(preset.seconds) }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
