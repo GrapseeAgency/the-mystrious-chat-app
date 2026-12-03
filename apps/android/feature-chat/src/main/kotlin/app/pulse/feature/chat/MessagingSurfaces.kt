@@ -28,6 +28,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -56,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -569,23 +572,31 @@ internal fun ScheduleSheet(
                 modifier = Modifier.padding(top = 2.dp),
             )
             Spacer(Modifier.height(10.dp))
-            presets.forEachIndexed { index, (label, _) ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(enabled = !busy) { selected = index }
-                        .padding(horizontal = 8.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    if (selected == index) {
-                        Icon(
-                            PulseIcons.Check,
-                            contentDescription = null,
-                            tint = PulsePalette.Emerald,
-                            modifier = Modifier.size(18.dp),
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                presets.forEachIndexed { index, (label, _) ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (selected == index) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                            .selectable(selected = selected == index, enabled = !busy, role = Role.RadioButton) { selected = index }
+                            .padding(horizontal = 8.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = if (selected == index) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f),
                         )
+                        if (selected == index) {
+                            Icon(
+                                PulseIcons.Check,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -632,7 +643,7 @@ internal fun ScheduledSendsSheet(
                 Icon(
                     PulseIcons.Clock,
                     contentDescription = null,
-                    tint = PulsePalette.Amber,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(15.dp),
                 )
                 Spacer(Modifier.width(6.dp))
@@ -697,7 +708,7 @@ internal fun ScheduledSendsSheet(
                                 Icon(
                                     if (refused) PulseIcons.Ban else PulseIcons.Clock,
                                     contentDescription = null,
-                                    tint = if (refused) MaterialTheme.colorScheme.error else PulsePalette.Amber,
+                                    tint = if (refused) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(14.dp),
                                 )
                                 Spacer(Modifier.width(6.dp))
@@ -716,7 +727,7 @@ internal fun ScheduledSendsSheet(
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 0.4.sp,
-                                    color = if (refused) MaterialTheme.colorScheme.error else PulsePalette.Amber,
+                                    color = if (refused) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                                 )
                                 Spacer(Modifier.weight(1f))
                                 IconButton(

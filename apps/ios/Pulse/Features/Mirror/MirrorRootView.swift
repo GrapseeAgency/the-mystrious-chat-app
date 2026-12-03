@@ -882,6 +882,7 @@ struct MirrorPanel<Content: View>: View {
     let title: String
     @ViewBuilder var content: Content
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -902,7 +903,9 @@ struct MirrorPanel<Content: View>: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(red: 0x1C/255.0, green: 0x16/255.0, blue: 0x10/255.0))
+        .background(botanicalTheme.seasonalAppearance == nil
+            ? Color(red: 0x1C/255.0, green: 0x16/255.0, blue: 0x10/255.0)
+            : PulseTheme.emberChrome)
         .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(MirrorArt.hairline, lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 24))
     }
@@ -3544,6 +3547,8 @@ private struct MirrorScheduleBuilder: View {
     let captureDraft: () -> PulseDraftReceipt?
     let onScheduled: (String, PulseDraftReceipt?) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
     @State private var content = ""
     @State private var when = Date().addingTimeInterval(3600)
     @State private var minimumDate = Date()
@@ -3559,9 +3564,12 @@ private struct MirrorScheduleBuilder: View {
                 MirrorPanelHint("WHEN - 30 SECONDS TO 30 DAYS OUT")
                 DatePicker("", selection: $when, in: minimumDate..., displayedComponents: [.date, .hourAndMinute])
                     .labelsHidden()
+                    .accessibilityLabel("Scheduled date and time")
                 MirrorTrayAction(label: "Schedule send", disabled: !valid || busy) { send() }
             }
         }
+        .environment(\.colorScheme, botanicalTheme.seasonalAppearance != nil ? .dark : systemScheme)
+        .tint(botanicalTheme.seasonalAppearance != nil ? PulseTheme.emberGlowTop : PulseTheme.accent)
         .disabled(busy)
         .onAppear { if content.isEmpty { content = draftText } }
         .onDisappear { request = UUID() }

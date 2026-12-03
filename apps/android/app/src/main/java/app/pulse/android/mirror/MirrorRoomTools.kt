@@ -41,6 +41,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -233,6 +235,7 @@ private fun ToolsIconButton(
     pressedTint: Color,
     pending: Boolean,
     onClick: () -> Unit,
+    label: String? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -241,7 +244,15 @@ private fun ToolsIconButton(
             .size(28.dp)
             .clip(CircleShape)
             .background(if (pressed) pressedTint else Color.Transparent)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+            .clickable(
+                enabled = !pending,
+                interactionSource = interaction,
+                indication = null,
+                onClickLabel = label,
+                role = androidx.compose.ui.semantics.Role.Button,
+                onClick = onClick,
+            )
+            .then(if (label == null) Modifier else Modifier.semantics { contentDescription = label }),
         contentAlignment = Alignment.Center,
     ) {
         if (pending) {
@@ -646,7 +657,7 @@ private fun MirrorOwnedScheduledSheet(repository: PulseRepository, conversationI
             } else if (loaded.isEmpty()) {
                 Text(
                     "Draft a message and choose \u201CSchedule message\u201D - it sends itself later.",
-                    color = ToolsInk.Zinc500,
+                    color = BotanicalChrome.muted,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
@@ -683,11 +694,11 @@ private fun MirrorOwnedScheduledSheet(repository: PulseRepository, conversationI
                 .fillMaxWidth()
                 .height(44.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(ToolsInk.Zinc800)
+                .background(BotanicalChrome.field)
                 .clickable(onClick = onDismiss),
             contentAlignment = Alignment.Center,
         ) {
-            Text("Close", color = ToolsInk.Zinc300, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text("Close", color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -714,8 +725,8 @@ private fun ToolsScheduledRow(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (refused) Color(0x14EF4444) else Color(0x9927272A))
-            .border(1.dp, if (refused) Color(0x40EF4444) else ToolsInk.Zinc700, RoundedCornerShape(16.dp))
+            .background(if (refused) Color(0x14EF4444) else BotanicalChrome.field)
+            .border(1.dp, if (refused) Color(0x40EF4444) else BotanicalChrome.border, RoundedCornerShape(16.dp))
             .padding(10.dp),
     ) {
         Row(
@@ -726,12 +737,12 @@ private fun ToolsScheduledRow(
             // same "dead row" signal in rose
             MirrorLucideIcon(
                 if (refused) "LX" else "LCalendarClock",
-                tint = if (refused) ToolsInk.Rose500 else ToolsInk.Amber500,
+                tint = if (refused) ToolsInk.Rose500 else BotanicalChrome.accent,
                 modifier = Modifier.size(14.dp),
             )
             Text(
                 stampLine,
-                color = if (refused) ToolsInk.Rose400 else ToolsInk.Amber400,
+                color = if (refused) ToolsInk.Rose400 else BotanicalChrome.accent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.28.sp,
@@ -741,15 +752,16 @@ private fun ToolsScheduledRow(
             )
             ToolsIconButton(
                 icon = "LX",
-                iconTint = ToolsInk.Zinc500,
+                iconTint = BotanicalChrome.muted,
                 pressedTint = Color(0x1AEF4444),
                 pending = cancelPending,
+                label = if (refused) "Remove this blocked message" else "Cancel this scheduled message",
                 onClick = onCancel,
             )
         }
         Text(
             item.content.replace(Regex("\\s+"), " ").trim(),
-            color = if (refused) ToolsInk.Rose300Soft else ToolsInk.Zinc300,
+            color = if (refused) ToolsInk.Rose300Soft else BotanicalChrome.text,
             fontSize = 13.sp,
             lineHeight = 18.sp,
             textDecoration = if (refused) TextDecoration.LineThrough else null,

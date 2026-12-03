@@ -352,7 +352,7 @@ private fun PulseUiTheme.seasonalInk(dark: Boolean): SeasonalInk? = when (this) 
 }
 
 /** Pick the stronger of two opaque foregrounds by relative luminance. */
-private fun onAccent(background: Color): Color {
+fun pulseInkOnAccent(background: Color): Color {
     fun contrast(ink: Color): Float {
         val light = maxOf(ink.luminance(), background.luminance())
         val dark = minOf(ink.luminance(), background.luminance())
@@ -370,11 +370,11 @@ private fun lightScheme(theme: PulseUiTheme) = with(theme) {
     val fg = roles?.onSurface ?: Ink
     lightColorScheme(
         primary = accent,
-        onPrimary = onAccent(accent),
+        onPrimary = pulseInkOnAccent(accent),
         primaryContainer = roles?.accentContainer ?: lerp(pageBaseLight, accent, 0.18f),
         onPrimaryContainer = roles?.onSurface ?: lerp(accent, Color.Black, 0.55f),
         secondary = accent2,
-        onSecondary = onAccent(accent2),
+        onSecondary = pulseInkOnAccent(accent2),
         secondaryContainer = if (roles != null) lerp(roles.accentContainer, material, 0.48f)
             else lerp(pageBaseLight, accent2, 0.18f),
         onSecondaryContainer = roles?.onSurface ?: lerp(accent2, Color.Black, 0.55f),
@@ -406,11 +406,11 @@ private fun darkScheme(theme: PulseUiTheme) = with(theme) {
     val fg = roles?.onSurface ?: Color(0xFFF5EFE8)
     darkColorScheme(
         primary = accent,
-        onPrimary = onAccent(accent),
+        onPrimary = pulseInkOnAccent(accent),
         primaryContainer = roles?.accentContainer ?: lerp(Color(0xFF1E1610), accent, 0.30f),
         onPrimaryContainer = roles?.onSurface ?: lerp(accent, Color.White, 0.72f),
         secondary = accent2,
-        onSecondary = onAccent(accent2),
+        onSecondary = pulseInkOnAccent(accent2),
         secondaryContainer = if (roles != null) lerp(roles.accentContainer, material, 0.48f)
             else lerp(Color(0xFF1E1610), accent2, 0.30f),
         onSecondaryContainer = roles?.onSurface ?: lerp(accent2, Color.White, 0.72f),

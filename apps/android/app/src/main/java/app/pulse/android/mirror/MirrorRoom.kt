@@ -5015,38 +5015,40 @@ private fun MirrorOwnedScheduleComposerSheet(
     }
 
     MirrorSheet(title = "Schedule message", onDismiss = onDismiss) {
+        val actionFill = BotanicalChrome.accent
+        val actionInk = app.pulse.ui.pulseInkOnAccent(actionFill)
         MirrorSheetScroll {
             BasicTextField(
                 value = body,
                 onValueChange = { if (!busy) body = it },
-                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp, lineHeight = 18.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent2),
+                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp, lineHeight = 18.sp),
+                cursorBrush = SolidColor(BotanicalChrome.accent),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(MirrorArt.White7)
+                    .background(BotanicalChrome.field)
                     .padding(horizontal = 10.dp, vertical = 10.dp),
                 decorationBox = { inner ->
                     if (body.isBlank()) {
-                        Text("Message to send later", color = MirrorArt.Faint, fontSize = 13.sp)
+                        Text("Message to send later", color = BotanicalChrome.muted, fontSize = 13.sp)
                     }
                     inner()
                 },
             )
             Text(
                 "QUICK TIMES",
-                color = MirrorArt.Faint, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
+                color = BotanicalChrome.muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
                 modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (preset in presets) {
                     Text(
                         preset.first,
-                        color = MirrorArt.TextSoft, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold,
+                        color = BotanicalChrome.text, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold,
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(50))
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(50))
                             .clickable(enabled = !busy) { scheduleAt(preset.second) }
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                     )
@@ -5054,23 +5056,23 @@ private fun MirrorOwnedScheduleComposerSheet(
             }
             Text(
                 "OR PICK EXACTLY (YYYY-MM-DD HH:MM)",
-                color = MirrorArt.Faint, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
+                color = BotanicalChrome.muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
                 modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp),
             )
             BasicTextField(
                 value = customWhen,
                 onValueChange = { if (!busy) customWhen = it },
                 singleLine = true,
-                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent2),
+                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                cursorBrush = SolidColor(BotanicalChrome.accent),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
-                    .background(MirrorArt.White7)
+                    .background(BotanicalChrome.field)
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 decorationBox = { inner ->
                     if (customWhen.isBlank()) {
-                        Text(java.time.LocalDateTime.now().plusDays(2).withSecond(0).withNano(0).toString().take(16), color = MirrorArt.Faint, fontSize = 13.sp)
+                        Text(java.time.LocalDateTime.now().plusDays(2).withSecond(0).withNano(0).toString().take(16), color = BotanicalChrome.muted, fontSize = 13.sp)
                     }
                     inner()
                 },
@@ -5081,16 +5083,16 @@ private fun MirrorOwnedScheduleComposerSheet(
             Row(
                 Modifier.fillMaxWidth().padding(top = 12.dp).height(46.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(MirrorArt.Accent)
+                    .background(actionFill)
                     .clickable(enabled = !busy) { scheduleAt(null) }
                     .padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             ) {
-                MirrorLucideIcon("LCalendarClock", tint = Color.White, modifier = Modifier.size(16.dp))
+                MirrorLucideIcon("LCalendarClock", tint = actionInk, modifier = Modifier.size(16.dp))
                 Text(
                     if (busy) "Scheduling..." else "Schedule message",
-                    color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                    color = actionInk, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                 )
             }
         }

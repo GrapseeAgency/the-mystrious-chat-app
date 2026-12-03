@@ -17,6 +17,12 @@ import CoreLocation
 /// 30-day horizon; the presets mirror the web schedule sheet.
 struct ScheduleSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var rowBackground: Color? { seasonal ? PulseTheme.emberChrome : nil }
+    private var selectedInk: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
     @State private var mode: Mode = .preset
     @State private var presetIndex = 0
     @State private var presetDates = PulseScheduledChip.presetDates()
@@ -56,6 +62,7 @@ struct ScheduleSheet: View {
                         ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                     }
                     .pickerStyle(.segmented)
+                    .listRowBackground(rowBackground)
                     if mode == .preset {
                         ForEach(Array(Self.presets.enumerated()), id: \.offset) { index, preset in
                             Button {
@@ -65,24 +72,31 @@ struct ScheduleSheet: View {
                                     Text(preset.label).foregroundStyle(.primary)
                                     Spacer()
                                     if presetIndex == index {
-                                        Image(systemName: "checkmark").foregroundStyle(PulseTheme.emerald)
+                                        Image(systemName: "checkmark").foregroundStyle(selectedInk).accessibilityHidden(true)
                                     }
                                 }
                             }
+                            .accessibilityAddTraits(presetIndex == index ? .isSelected : [])
+                            .listRowBackground(rowBackground)
                         }
                     } else {
                         DatePicker("Date", selection: $customDate, displayedComponents: .date)
+                            .listRowBackground(rowBackground)
                         DatePicker("Time", selection: $customTime, displayedComponents: .hourAndMinute)
+                            .listRowBackground(rowBackground)
                     }
                 }
                 if let when = resolvedDate {
                     Section {
                         LabeledContent("Will send at", value: PulseFormat.dayLabel(isoOf(when)) + " " + PulseFormat.clockTime(isoOf(when)))
+                            .listRowBackground(rowBackground)
                     } footer: {
                         Text("Between 30 seconds and 30 days from now. Cancel any time from the banner.")
                     }
                 }
             }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .scheduleSeasonalBackdrop(seasonal)
             .disabled(!operations.pending.isEmpty)
             .navigationTitle("Schedule message")
             .navigationBarTitleDisplayMode(.inline)
@@ -97,6 +111,8 @@ struct ScheduleSheet: View {
                 }
             }
         }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(selectedInk)
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
         .onDisappear { operations.stop() }
@@ -136,6 +152,12 @@ struct ScheduledManagerSheet: View {
     @ObservedObject var session: PulseSession
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var rowBackground: Color? { seasonal ? PulseTheme.emberChrome : nil }
+    private var selectedInk: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
     @State private var items: [WireScheduledItem] = []
     @State private var loading = true
     @State private var busy = false
@@ -145,9 +167,17 @@ struct ScheduledManagerSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                if let loadError { Button("\(loadError) Retry") { Task { await load() } } }
+                if let loadError {
+                    Button { Task { await load() } } label: {
+                        Label("\(loadError) Retry", systemImage: "arrow.clockwise")
+                    }
+                    .listRowBackground(rowBackground)
+                }
                 if loading && items.isEmpty {
-                    ProgressView().frame(maxWidth: .infinity).padding(.vertical, 20)
+                    ProgressView("Loading scheduled messages")
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 20)
+                        .listRowBackground(rowBackground)
                 }
                 ForEach(items) { item in
                     VStack(alignment: .leading, spacing: 4) {
@@ -162,7 +192,7 @@ struct ScheduledManagerSheet: View {
                             } else {
                                 Image(systemName: "clock")
                                     .font(.caption2)
-                                    .foregroundStyle(PulseTheme.amber)
+                                    .foregroundStyle(seasonal ? selectedInk : PulseTheme.amber)
                                 Text(PulseFormat.dayLabel(item.scheduledAt) + " " + PulseFormat.clockTime(item.scheduledAt))
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
@@ -170,6 +200,7 @@ struct ScheduledManagerSheet: View {
                         }
                     }
                     .padding(.vertical, 2)
+                    .listRowBackground(rowBackground)
                     .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                         Button(role: .destructive) {
                             cancel(item)
@@ -186,6 +217,8 @@ struct ScheduledManagerSheet: View {
                     ContentUnavailableCompat(title: "Nothing scheduled", systemImage: "hourglass", note: "Arm a delayed send from the composer banner.")
                 }
             }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .scheduleSeasonalBackdrop(seasonal)
             .navigationTitle("Scheduled messages")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -197,6 +230,8 @@ struct ScheduledManagerSheet: View {
             .task(id: session.sessionGeneration) { items = []; busy = false; await load() }
             .onDisappear { request = UUID() }
         }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(selectedInk)
         .presentationDetents([.medium, .large])
     }
 
@@ -241,6 +276,15 @@ struct ScheduledManagerSheet: View {
                 guard !Task.isCancelled, session.sessionGeneration == epoch, request == ticket else { return }
                 session.toasts.show(RoomViewModel.describe(error))
             }
+        }
+    }
+}
+
+private extension View {
+    /// Apply only to authored schedule surfaces. Date/time pickers retain native behavior.
+    func scheduleSeasonalBackdrop(_ enabled: Bool) -> some View {
+        background {
+            if enabled { PulseSeasonalBackdrop().ignoresSafeArea() }
         }
     }
 }
