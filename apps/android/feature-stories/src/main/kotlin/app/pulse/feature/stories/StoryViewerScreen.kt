@@ -729,13 +729,14 @@ fun VideoStoryStage(
         }
         if (prepared && !unavailable) {
             val ratio = aspect
-            if (ratio != null && story.videoSticker != null) {
+            val sticker = story.videoSticker
+            if (ratio != null && sticker != null) {
                 androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
                     val width = minOf(maxWidth, maxHeight * ratio)
                     val height = width / ratio
                     val diameter = minOf(width, height) * 0.16f
                     Box(Modifier.align(Alignment.Center).size(width, height)) {
-                        VideoStoryStickerArtwork(story.videoSticker,
+                        VideoStoryStickerArtwork(sticker,
                             Modifier.align(Alignment.TopEnd).padding(diameter * 0.20f).size(diameter))
                     }
                 }
