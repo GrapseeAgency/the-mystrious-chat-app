@@ -118,7 +118,7 @@ internal fun MirrorContacts(
     Column(
         Modifier
             .fillMaxSize()
-            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(SubPageInk.Page)))
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page))))
             .statusBarsPadding(),
     ) {
         // header: border-b zinc-800/80, "Contacts" xl bold + count subtitle

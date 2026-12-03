@@ -342,7 +342,7 @@ internal fun MirrorSettingsScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(Color(0xFF09090B)))),
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(Color(0xFF09090B))))),
     ) {
         if (section == null) {
             // ROOT: PULSE eyebrow + Settings title + close, grouped section list.

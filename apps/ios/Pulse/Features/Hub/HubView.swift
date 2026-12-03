@@ -644,6 +644,11 @@ struct HubView: View {
         .sheet(item: $surface) { s in
             NavigationStack {
                 surfaceBody(s)
+                    .background {
+                        if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+                            PulseSeasonalBackdrop().ignoresSafeArea()
+                        }
+                    }
             }
         }
         .sheet(item: Binding(
@@ -662,6 +667,17 @@ struct HubView: View {
                 },
             )
         }
+    }
+
+    private var walletBackdrop: [Color] {
+        let shades: [String]
+        switch PulseTheme.activeUiTheme {
+        case .glass: shades = ["#513727", "#2B1C10"]
+        case .sakura: shades = ["#513451", "#2D2032"]
+        case .birch: shades = ["#38534B", "#203234"]
+        default: shades = ["#123B2B", "#0D2B21"]
+        }
+        return shades.map { PulseUiThemeColor(hex: $0).color }
     }
 
     // F-HB-01 + F-HB-02 - wallet hero
@@ -705,7 +721,7 @@ struct HubView: View {
         .padding(16)
         .background {
             let g = LinearGradient(
-                colors: [Color(red: 0.07, green: 0.23, blue: 0.17), Color(red: 0.05, green: 0.17, blue: 0.13)],
+                colors: walletBackdrop,
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing,
             )

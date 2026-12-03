@@ -115,7 +115,7 @@ internal fun MirrorHub(
     Box(
         Modifier
             .fillMaxSize()
-            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(SubPageInk.Page))),
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page)))),
     ) {
         Column(
             Modifier
@@ -126,7 +126,7 @@ internal fun MirrorHub(
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(SubPageInk.Panel)
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                 .border(1.dp, SubPageInk.PanelBorder),
         ) {
             Row(
@@ -1637,7 +1637,7 @@ private fun MirrorHubCategoryContent(
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(SubPageInk.Panel)
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                 .border(1.dp, SubPageInk.PanelBorder)
                 .padding(start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1706,7 +1706,7 @@ private fun MirrorHubCategoryContent(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(24.dp))
-                    .background(SubPageInk.Panel)
+                    .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                     .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1766,7 +1766,7 @@ private fun MirrorHubCategoryContent(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(24.dp))
-                            .background(SubPageInk.Panel)
+                            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                             .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
                             .padding(vertical = 44.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1809,7 +1809,7 @@ private fun MirrorHubCategoryContent(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(24.dp))
-                            .background(SubPageInk.Panel)
+                            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                             .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp)),
                     ) {
                         apps.forEachIndexed { index, app ->
@@ -2029,7 +2029,7 @@ private fun HubCategoryStateCard(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(SubPageInk.Panel)
+            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
             .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
             .padding(horizontal = 24.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

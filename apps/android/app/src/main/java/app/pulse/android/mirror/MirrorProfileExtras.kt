@@ -577,7 +577,7 @@ internal fun MirrorEditProfilePage(
     Column(
         Modifier
             .fillMaxSize()
-            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(Color(0xFF09090B))))
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(Color(0xFF09090B)))))
             .statusBarsPadding()
             .imePadding(),
     ) {
