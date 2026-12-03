@@ -1,6 +1,7 @@
 package app.pulse.android.mirror
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
@@ -44,37 +45,41 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
  if(!current())return
  val value=info
  if(value==null){
-  if(own&&error)TextButton(onClick={retry++}){Text("Membership unavailable · Retry")}
+  if(own&&error)TextButton(onClick={retry++}){Text("Membership unavailable · Retry",color=BotanicalChrome.accent)}
   return
  }
  if(!own&&value.badge=="none")return
- Column(modifier.fillMaxWidth().border(1.dp,MirrorArt.Text.copy(alpha=.12f),RoundedCornerShape(16.dp)).padding(12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-  if(own)Text("Membership · "+value.tier.replaceFirstChar{it.uppercase()},style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
+ val shape = RoundedCornerShape(16.dp)
+ Column(
+  modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
+  verticalArrangement=Arrangement.spacedBy(10.dp),
+ ){
+  if(own)Text("Membership · "+value.tier.replaceFirstChar{it.uppercase()},style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
   if(value.badge!="none")Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
    MembershipGlyph(value.badge)
-   Text(when(value.badge){"premium"->"Premium Verified";"community"->"Community Verified";else->"Standard Verified"},color=MirrorArt.Text)
+   Text(when(value.badge){"premium"->"Premium Verified";"community"->"Community Verified";else->"Standard Verified"},color=BotanicalChrome.text)
   }
   if(own){
-   Text("Daily upload allowance",color=MirrorArt.Text,style=MaterialTheme.typography.titleSmall)
+   Text("Daily upload allowance",color=BotanicalChrome.text,style=MaterialTheme.typography.titleSmall)
    quota?.let{q->
-    Text(String.format(java.util.Locale.US,"%.1f MB uploaded today",q.usedBytes/1000000.0)+if(q.limitBytes!=null)" of 100 MB" else " · Basic cap does not apply",color=MirrorArt.TextSoft)
-    if(q.limitBytes!=null)LinearProgressIndicator(progress={(q.usedBytes/100000000f).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth())
-    Text("Resets at midnight UTC. Per-file size limits still apply.",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
-   }?:TextButton(onClick={retry++}){Text("Upload allowance unavailable · Refresh")}
+    Text(String.format(java.util.Locale.US,"%.1f MB uploaded today",q.usedBytes/1000000.0)+if(q.limitBytes!=null)" of 100 MB" else " · Basic cap does not apply",color=BotanicalChrome.muted)
+    if(q.limitBytes!=null)LinearProgressIndicator(progress={(q.usedBytes/100000000f).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
+    Text("Resets at midnight UTC. Per-file size limits still apply.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+   }?:TextButton(onClick={retry++}){Text("Upload allowance unavailable · Refresh",color=BotanicalChrome.accent)}
    if(value.tier=="elite"||value.tier=="legacy")key(viewer,epoch){AnuxeveAnalyticsPanel(bound,viewer)}
-   Text("Verification status",style=MaterialTheme.typography.titleSmall,color=MirrorArt.Text)
+   Text("Verification status",style=MaterialTheme.typography.titleSmall,color=BotanicalChrome.text)
    listOf("Premium subscription or Legacy invitation" to value.verification.premium,"Community recognition" to value.verification.community,"Identity confirmation" to value.verification.standard).forEach{(label,active)->
-    Text(label+" · "+if(active)"Confirmed" else "Not verified",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
+    Text(label+" · "+if(active)"Confirmed" else "Not verified",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    }
-   Text("Collectibles",style=MaterialTheme.typography.titleSmall,color=MirrorArt.Text)
+   Text("Collectibles",style=MaterialTheme.typography.titleSmall,color=BotanicalChrome.text)
    val p=value.ownProgress
-   if(value.collectibles.isEmpty())Text("No collectibles earned yet.",color=MirrorArt.TextSoft)
-   value.collectibles.forEach{Text(if(it.kind=="connections-100")"✦ 100 Connections" else "✦ Six-month loyalty",color=MirrorArt.Text)}
+   if(value.collectibles.isEmpty())Text("No collectibles earned yet.",color=BotanicalChrome.muted)
+   value.collectibles.forEach{Text(if(it.kind=="connections-100")"✦ 100 Connections" else "✦ Six-month loyalty",color=BotanicalChrome.text)}
    if(p!=null){
-    Text("Connections: ${p.connections}/100",color=MirrorArt.TextSoft)
-    LinearProgressIndicator(progress={p.connections/100f},modifier=Modifier.fillMaxWidth())
-    Text("Loyalty milestone: "+p.loyaltyTarget.take(10),color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
-    Text(if(p.communityAccountAge30Days)"30-day account milestone reached; community approval is separate." else "Community verification requires a separate review.",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
+    Text("Connections: ${p.connections}/100",color=BotanicalChrome.muted)
+    LinearProgressIndicator(progress={p.connections/100f},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
+    Text("Loyalty milestone: "+p.loyaltyTarget.take(10),color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    Text(if(p.communityAccountAge30Days)"30-day account milestone reached; community approval is separate." else "Community verification requires a separate review.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    }
   }
  }
@@ -114,18 +119,18 @@ private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String){
    delay(30000)
   }
  }
- Text("Personal analytics",style=MaterialTheme.typography.titleSmall,color=MirrorArt.Text)
+ Text("Personal analytics",style=MaterialTheme.typography.titleSmall,color=BotanicalChrome.text)
  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-  listOf(7,30).forEach{period->FilterChip(selected=days==period,onClick={data=null;days=period},label={Text("$period days")})}
+  listOf(7,30).forEach{period->FilterChip(selected=days==period,onClick={data=null;days=period},label={Text("$period days")},colors=profileBotanicalChipColors())}
  }
  val receipt=data
  if(receipt!=null&&receipt.days==days&&receipt.ownerId==owner){
   val m=receipt.metrics
   listOf("Messages sent" to m.sent,"Messages received" to m.received,"Messages with confirmed reads" to m.confirmedReads,"Active stories" to m.activeStories,"Visible story receipts" to m.visibleStoryReceipts,"Current connections" to m.connections).forEach{(label,count)->
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label,color=MirrorArt.TextSoft,modifier=Modifier.weight(1f));Text(count.toString(),color=MirrorArt.Text)}
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label,color=BotanicalChrome.muted,modifier=Modifier.weight(1f));Text(count.toString(),color=BotanicalChrome.text)}
   }
-  Text("Retained messages and current privacy permissions only. Stories and connections reflect current activity.",style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)
- }else if(failed)TextButton(onClick={retry++}){Text("Analytics unavailable · Retry")}else CircularProgressIndicator(Modifier.size(20.dp))
+  Text("Retained messages and current privacy permissions only. Stories and connections reflect current activity.",style=MaterialTheme.typography.bodySmall,color=BotanicalChrome.muted)
+ }else if(failed)TextButton(onClick={retry++}){Text("Analytics unavailable · Retry",color=BotanicalChrome.accent)}else CircularProgressIndicator(Modifier.size(20.dp),color=BotanicalChrome.accent)
 }
 
 @Composable

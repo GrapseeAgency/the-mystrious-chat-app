@@ -1420,6 +1420,27 @@ private struct AnuxeveExpressionArt:View{
 }
 
 
+private struct AnuxeveProfilePanelChrome: ViewModifier {
+    let showsContent: Bool
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    func body(content: Content) -> some View {
+        let seasonal = botanicalTheme.seasonalAppearance != nil && showsContent
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        content
+            .padding(seasonal ? 12 : 0)
+            .background {
+                if seasonal { shape.fill(PulseTheme.emberChrome) }
+            }
+            .overlay {
+                if seasonal { shape.strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1).allowsHitTesting(false) }
+            }
+            .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+            .tint(seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent)
+    }
+}
+
 @MainActor
 struct AnuxeveMembershipPanel:View{
  @ObservedObject var session:PulseSession
@@ -1464,6 +1485,9 @@ struct AnuxeveMembershipPanel:View{
    }
   }
   .frame(maxWidth:.infinity,alignment:.leading)
+  .modifier(AnuxeveProfilePanelChrome(showsContent:
+    info.map { $0.viewerId == subject || $0.badge != "none" } ?? (error && session.viewer?.id == subject)
+  ))
   .task(id:"\(session.sessionGeneration):\(subject):\(retry)"){
    let epoch=session.sessionGeneration,api=session.api
    while !Task.isCancelled && session.sessionGeneration==epoch{
@@ -1518,6 +1542,10 @@ struct AnuxeveWorldPanel:View{
  @State private var error:String?
  @State private var retry=0
  private var own:Bool{session.viewer?.id==subject}
+ private var showsContent: Bool {
+  guard let receipt else { return own && error != nil }
+  return own || error != nil || receipt.growth != nil || receipt.music != "none" || (receipt.scene ?? "classic") != "classic"
+ }
  var body:some View{
   VStack(alignment:.leading,spacing:10){
    if let r=receipt{
@@ -1530,7 +1558,7 @@ struct AnuxeveWorldPanel:View{
     if own || r.music != "none" { Text("Profile music").font(.headline) }
     if r.music != "none"{
      HStack{Text(r.music.capitalized+" · 15 sec");Spacer();Button(playing==r.music ? "Stop":"Play"){playing=playing==r.music ? nil:r.music}.buttonStyle(.bordered)}
-     if playing != nil{ProgressView()}
+     if playing != nil{ProgressView("Playing profile music")}
     }else if own{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
     if let settings=r.settings,own{
      Button(draft==nil ? "Customize music and tree":"Cancel"){draft=draft==nil ? settings:nil;error=nil}.disabled(intent != nil)
@@ -1559,7 +1587,10 @@ struct AnuxeveWorldPanel:View{
     }
    }else if own,let error{Button("Profile world unavailable · Retry"){retry+=1};Text(error).font(.caption)}
    if receipt != nil,let error{Text(error).font(.caption).foregroundStyle(.red)}
-  }.disabled(intent != nil)
+  }
+  .frame(maxWidth:.infinity,alignment:.leading)
+  .modifier(AnuxeveProfilePanelChrome(showsContent: showsContent))
+  .disabled(intent != nil)
   .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil)"){
    guard intent==nil else{return}
    let epoch=session.sessionGeneration,api=session.api

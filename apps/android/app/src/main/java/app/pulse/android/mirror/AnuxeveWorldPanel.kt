@@ -5,11 +5,15 @@ import android.media.AudioManager
 import android.media.AudioTrack
 import android.media.AudioFormat
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -92,41 +96,46 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  LaunchedEffect(receipt?.scene,bound,epoch){if(current())onScene?.invoke(receipt?.scene?:"classic")}
  if(!current())return
  val loaded=receipt
- if(loaded==null){if(own&&error!=null)TextButton(onClick={retry++}){Text("Profile world unavailable · Retry")};return}
- Column(modifier.fillMaxWidth().padding(vertical=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  if(loaded.scene!="classic")Box(Modifier.fillMaxWidth().height(116.dp)){AnuxeveProfileScene(loaded.scene)}
+ if(loaded==null){if(own&&error!=null)TextButton(onClick={retry++}){Text("Profile world unavailable · Retry",color=BotanicalChrome.accent)};return}
+ if (!own && loaded.scene == "classic" && loaded.growth == null && loaded.music == "none") return
+ val shape = RoundedCornerShape(16.dp)
+ Column(
+  modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
+  verticalArrangement=Arrangement.spacedBy(8.dp),
+ ){
+  if(loaded.scene!="classic")Box(Modifier.fillMaxWidth().height(116.dp).clip(RoundedCornerShape(12.dp))){AnuxeveProfileScene(loaded.scene)}
   loaded.growth?.let { growth ->
-   Text("Living tree",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
+   Text("Living tree",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
    AnuxeveTreeDrawing(growth.treeStyle,growth.stage,growth.blossoms,growth.birds,growth.foliage)
-   Text("The tree reflects stories shared with you.",color=MirrorArt.TextSoft)
+   Text("The tree reflects stories shared with you.",color=BotanicalChrome.muted)
   }
-  if(own||loaded.music!="none")Text("Profile music",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
+  if(own||loaded.music!="none")Text("Profile music",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
   if(loaded.music!="none"){
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
-    Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=MirrorArt.Text)
+    Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
     OutlinedButton(onClick={playing=if(playing==loaded.music)null else loaded.music}){Text(if(playing==loaded.music)"Stop" else "Play")}
    }
-   if(playing!=null)LinearProgressIndicator(Modifier.fillMaxWidth())
-  }else if(own) Text("No music selected.",color=MirrorArt.TextSoft)
+   if(playing!=null)LinearProgressIndicator(Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
+  }else if(own) Text("No music selected.",color=BotanicalChrome.muted)
   val settings=loaded.settings
   if(own&&settings!=null){
    TextButton(onClick={draft=if(draft==null)settings else null;error=null},enabled=!busy){Text(if(draft==null)"Customize music and tree" else "Cancel")}
    val d=draft
    if(d!=null){
-    Text("Original ambient tracks",color=MirrorArt.TextSoft)
+    Text("Original ambient tracks",color=BotanicalChrome.muted)
     WorldChoices(trackNames.keys.toList(),d.music,!busy,{trackNames[it].orEmpty()}){draft=d.copy(music=it)}
-    Text("Music visibility",color=MirrorArt.TextSoft)
+    Text("Music visibility",color=BotanicalChrome.muted)
     WorldChoices(listOf("private","connections"),d.musicVisibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(musicVisibility=it)}
     d.scene?.let{scene->
-     Text("Time-based scene",color=MirrorArt.TextSoft)
+     Text("Time-based scene",color=BotanicalChrome.muted)
      val options=if(settings.canCustomizeTree)listOf("classic","forest","ocean","city") else listOf("classic",scene.theme).distinct()
      WorldChoices(options,scene.theme,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(theme=it))}
-     Text("Scene and tree visibility",color=MirrorArt.TextSoft)
+     Text("Scene and tree visibility",color=BotanicalChrome.muted)
      WorldChoices(listOf("private","connections"),scene.visibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(visibility=it))}
     }
-    Text("Living tree",color=MirrorArt.TextSoft)
+    Text("Living tree",color=BotanicalChrome.muted)
     if(settings.canCustomizeTree)WorldChoices(listOf("signup","oak","willow","pine"),d.treeOverride?:"signup",!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(treeOverride=it.takeUnless{x->x=="signup"})}
-    else Text("Signup tree: "+settings.signupTree+". Changing it requires Pro, Elite or Legacy.",color=MirrorArt.TextSoft)
+    else Text("Signup tree: "+settings.signupTree+". Changing it requires Pro, Elite or Legacy.",color=BotanicalChrome.muted)
     Button(onClick={
      if(!current()||busy)return@Button
      busy=true;error=null;playing=null
@@ -145,6 +154,15 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
 }
 @Composable private fun WorldChoices(options:List<String>,selected:String,enabled:Boolean,label:(String)->String,onSelect:(String)->Unit){
  Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-  options.forEach{FilterChip(selected=selected==it,onClick={onSelect(it)},enabled=enabled,label={Text(label(it))})}
+  options.forEach{FilterChip(selected=selected==it,onClick={onSelect(it)},enabled=enabled,label={Text(label(it))},colors=profileBotanicalChipColors())}
  }
 }
+
+
+@Composable
+internal fun profileBotanicalChipColors() = FilterChipDefaults.filterChipColors(
+    containerColor = BotanicalChrome.field,
+    labelColor = BotanicalChrome.muted,
+    selectedContainerColor = BotanicalChrome.selectionLow,
+    selectedLabelColor = BotanicalChrome.text,
+)
