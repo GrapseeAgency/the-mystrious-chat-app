@@ -4203,7 +4203,7 @@ private struct MirrorWhiteboardBoardView: View {
             // status dot row (web 663-671): rose offline, amber otherwise
             HStack(spacing: 6) {
                 Circle()
-                    .fill(board.error != nil ? MirrorArt.red : MirrorTrayTone.amber)
+                    .fill(board.error != nil ? MirrorArt.red : MirrorArt.controlAccent)
                     .frame(width: 6, height: 6)
                 Text(statusLine).font(.system(size: 11, weight: .medium)).foregroundColor(MirrorArt.dim)
                 Spacer(minLength: 0)
@@ -4229,9 +4229,9 @@ private struct MirrorWhiteboardBoardView: View {
                         VStack(spacing: 10) {
                             Image(systemName: "pencil.line")
                                 .font(.system(size: 20))
-                                .foregroundColor(MirrorArt.faint)
+                                .foregroundColor(MirrorArt.controlAccent)
                                 .frame(width: 44, height: 44)
-                                .background(Color.white.opacity(0.05))
+                                .background(MirrorArt.controlField)
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
                             Text("The board is empty - draw something, everyone in this chat sees it live.")
                                 .font(.system(size: 12.5, weight: .medium))
@@ -4269,41 +4269,46 @@ private struct MirrorWhiteboardBoardView: View {
                 )
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 340)
+            .frame(minHeight: 220, idealHeight: 340, maxHeight: 420)
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .background(MirrorArt.bg)
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.controlRim, lineWidth: 1))
             // toolbar (web 731-818)
             VStack(spacing: 10) {
-                HStack(spacing: 6) {
-                    // color radiogroup (web 735-756)
-                    ForEach(colors, id: \.0) { entry in
-                        Button {
-                            color = entry.0
-                        } label: {
-                            Circle().fill(Color(hex: entry.0))
-                                .frame(width: 20, height: 20)
-                                .overlay(Circle().strokeBorder(color == entry.0 ? MirrorArt.text : Color.clear, lineWidth: 2))
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        // color radiogroup (web 735-756)
+                        ForEach(colors, id: \.0) { entry in
+                            Button {
+                                color = entry.0
+                            } label: {
+                                Circle().fill(Color(hex: entry.0))
+                                    .frame(width: 20, height: 20)
+                                    .padding(5)
+                                    .overlay(Circle().strokeBorder(color == entry.0 ? MirrorArt.controlAccent : Color.clear, lineWidth: 2))
+                                    .frame(width: 44, height: 44)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(entry.1)
+                            .accessibilityAddTraits(color == entry.0 ? .isSelected : [])
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(entry.1)
-                    }
-                    Rectangle().fill(Color.white.opacity(0.1)).frame(width: 1, height: 28)
-                    // width radiogroup (web 760-781): dots sized by width
-                    ForEach(widths, id: \.self) { w in
-                        Button {
-                            width = w
-                        } label: {
-                            Circle().fill(MirrorArt.text)
-                                .frame(width: CGFloat(w) * 1.2 + 2, height: CGFloat(w) * 1.2 + 2)
-                                .frame(width: 36, height: 36)
-                                .background(width == w ? Color.white.opacity(0.1) : Color.clear)
-                                .clipShape(Circle())
+                        Rectangle().fill(MirrorArt.controlRim).frame(width: 1, height: 28)
+                        // width radiogroup (web 760-781): dots sized by width
+                        ForEach(widths, id: \.self) { w in
+                            Button {
+                                width = w
+                            } label: {
+                                Circle().fill(MirrorArt.text)
+                                    .frame(width: CGFloat(w) * 1.2 + 2, height: CGFloat(w) * 1.2 + 2)
+                                    .frame(width: 44, height: 44)
+                                    .background(width == w ? MirrorArt.controlAccent.opacity(0.16) : Color.clear)
+                                    .clipShape(Circle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Stroke width \(Int(w))")
+                            .accessibilityAddTraits(width == w ? .isSelected : [])
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Stroke width \(Int(w))")
                     }
-                    Spacer(minLength: 0)
                 }
                 HStack(spacing: 8) {
                     // Undo (web 793-799)
@@ -4317,8 +4322,8 @@ private struct MirrorWhiteboardBoardView: View {
                         }
                         .foregroundColor(MirrorArt.text)
                         .frame(maxWidth: .infinity).frame(height: 44)
-                        .background(Color.white.opacity(0.05))
-                        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
+                        .background(MirrorArt.controlField)
+                        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.controlRim, lineWidth: 1))
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                     .buttonStyle(.plain)
@@ -4341,8 +4346,8 @@ private struct MirrorWhiteboardBoardView: View {
                         }
                         .foregroundColor(confirmClear ? .white : MirrorArt.red)
                         .frame(maxWidth: .infinity).frame(height: 44)
-                        .background(confirmClear ? MirrorArt.red : Color.white.opacity(0.05))
-                        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(confirmClear ? Color.clear : MirrorArt.hairline, lineWidth: 1))
+                        .background(confirmClear ? MirrorArt.red : MirrorArt.controlField)
+                        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(confirmClear ? Color.clear : MirrorArt.controlRim, lineWidth: 1))
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                     .buttonStyle(.plain)
