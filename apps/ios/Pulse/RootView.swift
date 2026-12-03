@@ -1164,15 +1164,29 @@ struct AnuxeveNotificationsView:View{
     @State private var retry=0
     private struct Intent:Equatable{let peer:String;let action:String;let revision:Int}
     @State private var intent:Intent?
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var notificationAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
     var body:some View{
         ScrollView{
             VStack(alignment:.leading,spacing:16){
                 Text("Notifications").font(.largeTitle.bold())
                 Text("Unread conversations and pending requests").font(.subheadline).foregroundStyle(.secondary)
                 Text("Unread conversations").font(.headline)
-                if let roomError{Text(roomError).font(.caption);Button("Retry"){retry+=1}}
-                else if loading{ProgressView()}
-                else if rooms.isEmpty{Text("You’re caught up.").foregroundStyle(.secondary)}
+                if let roomError {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(roomError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                        Button("Retry conversations") { retry += 1 }
+                    }
+                    .modifier(PulseBotanicalPanelChrome())
+                }
+                else if loading{ProgressView("Loading conversations…").tint(notificationAccent)}
+                else if rooms.isEmpty {
+                    Label("You’re caught up.", systemImage: "checkmark.circle")
+                        .foregroundStyle(PulseTheme.textSecondary)
+                        .modifier(PulseBotanicalPanelChrome())
+                }
                 ForEach(rooms,id:\.id){room in
                     Button{
                         if session.viewer?.id==session.api.userId{onOpenRoom(room)}
@@ -1182,23 +1196,41 @@ struct AnuxeveNotificationsView:View{
                                 Text(room.name ?? room.members.first(where:{$0.id != session.viewer?.id})?.name ?? "Conversation").font(.subheadline.bold())
                                 Text((room.unreadCount ?? 0)>0 ? "\(room.unreadCount ?? 0) unread":"Marked unread").font(.caption).foregroundStyle(.secondary)
                             }
-                            Spacer();Image(systemName:"chevron.right")
-                        }.padding(12).background(RoundedRectangle(cornerRadius:14).fill(PulseTheme.rowFill))
+                            Spacer();Image(systemName:"chevron.right").foregroundStyle(notificationAccent).accessibilityHidden(true)
+                        }
+                        .modifier(PulseBotanicalPanelChrome())
+                        .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
                 Text("Spark requests").font(.headline)
-                if let sparkError{Text(sparkError).font(.caption);Button("Retry"){retry+=1}}
-                else if loading{ProgressView()}
+                if let sparkError {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(sparkError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                        Button("Retry Spark requests") { retry += 1 }
+                    }
+                    .modifier(PulseBotanicalPanelChrome())
+                }
+                else if loading{ProgressView("Loading Spark requests…").tint(notificationAccent)}
                 else if sparks?.connections.isEmpty != false{Text(sparks==nil ? "Spark requests are unavailable on this server.":"No pending requests on this page.").foregroundStyle(.secondary)}
                 ForEach(sparks?.connections ?? []){entry in
                     VStack(alignment:.leading,spacing:8){
                         Text(entry.name).font(.subheadline.bold())
-                        if let username=entry.username{Text("@"+username).font(.caption)}
+                        if let username=entry.username{Text("@"+username).font(.caption).foregroundStyle(PulseTheme.textSecondary)}
                         HStack{
-                            Button("Accept Spark"){intent=Intent(peer:entry.peerId,action:"accept",revision:entry.revision)}.buttonStyle(.borderedProminent)
-                            Button("Decline"){intent=Intent(peer:entry.peerId,action:"decline",revision:entry.revision)}.buttonStyle(.bordered)
+                            Button(intent?.peer == entry.peerId && intent?.action == "accept" ? "Saving…" : "Accept Spark") {
+                                intent = Intent(peer: entry.peerId, action: "accept", revision: entry.revision)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(notificationAccent)
+                            Button(intent?.peer == entry.peerId && intent?.action == "decline" ? "Saving…" : "Decline") {
+                                intent = Intent(peer: entry.peerId, action: "decline", revision: entry.revision)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(PulseTheme.rose500)
                         }.disabled(intent != nil)
-                    }.padding(12).frame(maxWidth:.infinity,alignment:.leading).background(RoundedRectangle(cornerRadius:14).fill(PulseTheme.rowFill))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(PulseBotanicalPanelChrome())
                 }
                 if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
                 HStack{
@@ -1207,6 +1239,8 @@ struct AnuxeveNotificationsView:View{
                 }
             }.padding(20).padding(.bottom,90)
         }
+        .seasonalSubpage()
+        .tint(notificationAccent)
         .task(id:"\(session.sessionGeneration):\(after):\(retry):\(intent != nil)"){
             let epoch=session.sessionGeneration,api=session.api
             guard intent==nil else{return}
