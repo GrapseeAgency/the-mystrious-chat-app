@@ -319,17 +319,17 @@ private fun InfoGlassChip(
     Box(
         Modifier
             .alpha(if (enabled) 1f else 0.5f)
-            .heightIn(min = 28.dp)
+            .heightIn(min = 44.dp)
             .clip(CircleShape)
             .background(
                 when {
-                    !enabled -> MirrorArt.White7
+                    !enabled -> BotanicalChrome.field
                     amber -> BotanicalChrome.control(InfoInk.AmberSoft, 0x2DF2AAC8, 0x2DB7D6C6)
                     pressed -> BotanicalChrome.control(InfoInk.AmberPress, 0x42F2AAC8, 0x42B7D6C6)
-                    else -> MirrorArt.White7
+                    else -> BotanicalChrome.field
                 },
             )
-            .clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -415,14 +415,14 @@ private fun InfoSheetHeader(icon: String, title: String, subtitle: String) {
             Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(InfoInk.AmberSoft),
+                .background(BotanicalChrome.selectionLow),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon(icon, tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
+            MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text(subtitle, color = MirrorArt.Faint, fontSize = 11.sp)
+            Text(title, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = BotanicalChrome.muted, fontSize = 11.sp)
         }
     }
 }
@@ -462,25 +462,25 @@ private fun InfoInputField(
         value = value,
         onValueChange = onValueChange,
         singleLine = singleLine,
-        textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium),
-        cursorBrush = SolidColor(MirrorArt.Accent2),
+        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+        cursorBrush = SolidColor(BotanicalChrome.accent),
         decorationBox = { inner ->
             Box(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(InfoInk.Glass)
+                    .background(BotanicalChrome.field)
                     .border(
                         1.dp,
-                        if (invalid) InfoInk.RoseStrong else InfoInk.FieldBorder,
+                        if (invalid) InfoInk.RoseStrong else BotanicalChrome.border,
                         RoundedCornerShape(16.dp),
                     )
-                    .heightIn(min = if (singleLine) 40.dp else 72.dp)
+                    .heightIn(min = if (singleLine) 48.dp else 72.dp)
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
             ) {
                 if (value.isEmpty()) {
-                    Text(placeholder, color = MirrorArt.Faint, fontSize = 13.sp)
+                    Text(placeholder, color = BotanicalChrome.muted, fontSize = 13.sp)
                 }
                 Box(Modifier.fillMaxWidth()) { inner() }
             }
@@ -495,15 +495,16 @@ private fun InfoRetryPill(onRetry: () -> Unit) {
     Row(
         Modifier
             .clip(CircleShape)
-            .background(MirrorArt.White7)
-            .border(1.dp, MirrorArt.Hairline, CircleShape)
-            .clickable(onClick = onRetry)
+            .background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, CircleShape)
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClick = onRetry)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        MirrorLucideIcon("LRefreshCw", tint = MirrorArt.TextSoft, modifier = Modifier.size(12.dp))
-        Text("Retry", color = MirrorArt.TextSoft, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        MirrorLucideIcon("LRefreshCw", tint = BotanicalChrome.accent, modifier = Modifier.size(12.dp))
+        Text("Retry", color = BotanicalChrome.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -513,37 +514,37 @@ private fun InfoSearchField(query: String, placeholder: String, onQuery: (String
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 40.dp)
+            .heightIn(min = 48.dp)
             .clip(CircleShape)
-            .background(MirrorArt.White7)
-            .border(1.dp, MirrorArt.Hairline, CircleShape)
+            .background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, CircleShape)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+        MirrorLucideIcon("LSearch", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
         Box(Modifier.weight(1f)) {
             if (query.isEmpty()) {
-                Text(placeholder, color = MirrorArt.Faint, fontSize = 13.sp)
+                Text(placeholder, color = BotanicalChrome.muted, fontSize = 13.sp)
             }
             BasicTextField(
                 value = query,
                 onValueChange = { if (it.length <= 40) onQuery(it) },
                 singleLine = true,
-                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent2),
+                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                cursorBrush = SolidColor(BotanicalChrome.accent),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         if (query.isNotEmpty()) {
             Box(
                 Modifier
-                    .size(28.dp)
+                    .size(44.dp)
                     .clip(CircleShape)
-                    .clickable(onClick = onClear),
+                    .clickable(role = Role.Button, onClickLabel = "Clear search", onClick = onClear),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LSearchX", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+                MirrorLucideIcon("LSearchX", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
             }
         }
     }
@@ -2731,24 +2732,25 @@ private fun InfoSolidButton(
     pending: Boolean,
     onClick: () -> Unit,
 ) {
+    val actionFill = if (enabled) BotanicalChrome.accent else BotanicalChrome.field
+    val actionInk = if (enabled) app.pulse.ui.pulseInkOnAccent(actionFill) else BotanicalChrome.muted
     Row(
         Modifier
             .fillMaxWidth()
-            .alpha(if (enabled) 1f else 0.5f)
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clip(CircleShape)
-            .background(if (enabled) MirrorArt.Accent else MirrorArt.White7)
-            .clickable(enabled = enabled, onClick = onClick)
+            .background(actionFill)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
         if (pending) {
-            InfoSpinner(Color.White, Modifier.size(16.dp))
+            InfoSpinner(actionInk, Modifier.size(16.dp))
         } else {
-            MirrorLucideIcon(icon, tint = Color.White, modifier = Modifier.size(16.dp))
+            MirrorLucideIcon(icon, tint = actionInk, modifier = Modifier.size(16.dp))
         }
-        Text(label, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = actionInk, fontSize = 14.sp, fontWeight = FontWeight.Bold)
     }
 }
 

@@ -182,17 +182,30 @@ extension PulseTheme {
         return adaptive(zinc(200), zinc(800))
     }
 
-    /// Strong titles - zinc-900 light, Neo text dark.
-    static var titleOnWash: Color { adaptive(zinc(900), neoText) }
+    /// Paired light and dark ink for authored chrome. On-media text and
+    /// severity markers retain the colors specified by their surfaces.
+    private static func botanicalText(lightAutumn: String, lightCherry: String, lightBirch: String, dark: Color, fallback: Color) -> Color {
+        switch activeUiTheme {
+        case .glass: return adaptive(PulseUiThemeColor(hex: lightAutumn).color, dark)
+        case .sakura: return adaptive(PulseUiThemeColor(hex: lightCherry).color, dark)
+        case .birch: return adaptive(PulseUiThemeColor(hex: lightBirch).color, dark)
+        default: return adaptive(fallback, dark)
+        }
+    }
 
-    /// Body titles on panels - zinc-900 light, Neo text dark.
-    static var titleOnPanel: Color { adaptive(zinc(900), neoText) }
+    static var titleOnWash: Color {
+        botanicalText(lightAutumn: "#241811", lightCherry: "#2B1728", lightBirch: "#142720", dark: neoText, fallback: zinc(900))
+    }
 
-    /// Primary body text - zinc-600 light, Neo dim text dark.
-    static var textPrimary: Color { adaptive(zinc(600), neoTextDim) }
+    static var titleOnPanel: Color { titleOnWash }
 
-    /// Muted body text - zinc-500 light, Neo muted dark.
-    static var textSecondary: Color { adaptive(zinc(500), neoMuted) }
+    static var textPrimary: Color {
+        botanicalText(lightAutumn: "#3A281D", lightCherry: "#472B40", lightBirch: "#284740", dark: neoTextDim, fallback: zinc(600))
+    }
+
+    static var textSecondary: Color {
+        botanicalText(lightAutumn: "#584235", lightCherry: "#613E54", lightBirch: "#39564D", dark: neoMuted, fallback: zinc(500))
+    }
 
     /// Faint text - zinc-400 light, dimmed Neo muted dark.
     static var textTertiary: Color {
@@ -263,7 +276,7 @@ extension PulseTheme {
     }
 
     static func emberLabelInk(fallback: Color) -> Color {
-        guard activeUiTheme == .sakura || activeUiTheme == .birch else { return fallback }
+        guard activeUiTheme.seasonalAppearance != nil else { return fallback }
         return textSecondary
     }
 
