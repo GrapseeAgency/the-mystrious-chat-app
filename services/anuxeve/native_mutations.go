@@ -40,7 +40,7 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
 }
 
 func(s *server) retireLockedRoom(ctx context.Context,tx *sql.Tx,room string)error{
- for _,q:=range []string{"DELETE FROM messages WHERE room_id=$1","DELETE FROM room_reads WHERE room_id=$1","DELETE FROM native_composer_drafts WHERE room_id=$1","DELETE FROM room_typing WHERE room_id=$1","DELETE FROM room_attention WHERE room_id=$1","DELETE FROM room_pins WHERE room_id=$1","DELETE FROM native_room_archives WHERE room_id=$1","DELETE FROM native_room_mutes WHERE room_id=$1","UPDATE direct_calls SET state='ended',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE room_id=$1 AND state IN ('ringing','active')","UPDATE rooms SET retired_at=now(),retirement_revision=retirement_revision+1 WHERE id=$1"}{
+ for _,q:=range []string{"DELETE FROM messages WHERE room_id=$1","DELETE FROM room_reads WHERE room_id=$1","DELETE FROM native_composer_drafts WHERE room_id=$1","UPDATE native_scheduled_messages SET cancelled_at=coalesce(cancelled_at,clock_timestamp()),cancelled_reason='conversation-unavailable',body='' WHERE room_id=$1 AND sent_at IS NULL AND body<>''","DELETE FROM room_typing WHERE room_id=$1","DELETE FROM room_attention WHERE room_id=$1","DELETE FROM room_pins WHERE room_id=$1","DELETE FROM native_room_archives WHERE room_id=$1","DELETE FROM native_room_mutes WHERE room_id=$1","UPDATE direct_calls SET state='ended',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE room_id=$1 AND state IN ('ringing','active')","UPDATE rooms SET retired_at=now(),retirement_revision=retirement_revision+1 WHERE id=$1"}{
   if _,err:=tx.ExecContext(ctx,q,room);err!=nil{return err}
  }
  return s.queueNativeRoomRetirementPush(ctx,tx,room)

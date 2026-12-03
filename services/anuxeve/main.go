@@ -144,6 +144,11 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
 }
 
 func errorResponse(w http.ResponseWriter,err error){
+ var schedule nativeScheduleError
+ if errors.As(err,&schedule){
+  respond(w,schedule.status,map[string]string{"error":schedule.message,"code":schedule.code,"clientId":schedule.client})
+  return
+ }
  var thread nativeThreadError
  if errors.As(err,&thread){respond(w,thread.status,map[string]string{"error":thread.message,"code":thread.code});return}
  var slow nativeSlowModeError
@@ -232,6 +237,9 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations",s.nativeInbox)
  route(m,"GET /api/composer-state",s.nativeComposerState)
  route(m,"PATCH /api/composer-state",s.nativeComposerState)
+ route(m,"GET /api/conversations/{room}/scheduled",s.nativeScheduleList)
+ route(m,"POST /api/conversations/{room}/scheduled/create-v2",s.nativeScheduleCreate)
+ route(m,"DELETE /api/scheduled/{schedule}",s.nativeScheduleCancel)
  route(m,"GET /api/search",s.nativeSearch)
  route(m,"POST /api/conversations",s.nativeCreateRoom)
  route(m,"POST /api/conversations/create-v2",s.nativeCreateRoom)
@@ -355,7 +363,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL AND to_regprocedure('anuxeve_guard_thread_reply()') IS NOT NULL AND to_regprocedure('anuxeve_retire_thread_replies()') IS NOT NULL AND to_regclass('native_push_devices') IS NOT NULL AND to_regprocedure('anuxeve_unbind_revoked_push()') IS NOT NULL AND to_regclass('native_room_mutes') IS NOT NULL AND to_regclass('native_room_archives') IS NOT NULL AND to_regclass('native_composer_drafts') IS NOT NULL AND to_regclass('native_composer_operations') IS NOT NULL AND to_regprocedure('native_clear_retired_composers()') IS NOT NULL AND to_regclass('native_push_outbox') IS NOT NULL AND to_regclass('native_push_read_outbox') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_push_devices') AND attname='quiet_timezone' AND NOT attisdropped)").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL AND to_regprocedure('anuxeve_guard_thread_reply()') IS NOT NULL AND to_regprocedure('anuxeve_retire_thread_replies()') IS NOT NULL AND to_regclass('native_push_devices') IS NOT NULL AND to_regprocedure('anuxeve_unbind_revoked_push()') IS NOT NULL AND to_regclass('native_room_mutes') IS NOT NULL AND to_regclass('native_room_archives') IS NOT NULL AND to_regclass('native_composer_drafts') IS NOT NULL AND to_regclass('native_composer_operations') IS NOT NULL AND to_regprocedure('native_clear_retired_composers()') IS NOT NULL AND to_regclass('native_scheduled_messages') IS NOT NULL AND to_regprocedure('native_cancel_departed_schedules()') IS NOT NULL AND to_regclass('native_push_outbox') IS NOT NULL AND to_regclass('native_push_read_outbox') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_push_devices') AND attname='quiet_timezone' AND NOT attisdropped)").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
@@ -371,6 +379,7 @@ func main(){
   for i:=0;i<4;i++{go s.runNativePushWorker(stop)}
   for i:=0;i<2;i++{go s.runNativeReadPushWorker(stop)}
  }
+ go s.runNativeScheduleWorker(stop)
  go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")

@@ -854,3 +854,41 @@ CREATE TRIGGER native_composer_root_retired AFTER UPDATE OF deleted_at ON messag
 DROP TRIGGER IF EXISTS native_composer_member_left ON native_group_members;
 CREATE TRIGGER native_composer_member_left AFTER UPDATE OF left_at ON native_group_members
  FOR EACH ROW EXECUTE FUNCTION native_clear_retired_composers();
+
+-- A confirmed operation never creates a second scheduled send. Keep its
+-- receipt after completion but erase the stored body on send or user cancel.
+CREATE TABLE IF NOT EXISTS native_scheduled_messages (
+ id text PRIMARY KEY,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ request_digest text NOT NULL,
+ joined_at timestamptz NOT NULL,
+ body text NOT NULL CHECK(char_length(body)<=8000),
+ scheduled_at timestamptz NOT NULL,
+ next_attempt_at timestamptz NOT NULL,
+ sent_at timestamptz,
+ cancelled_at timestamptz,
+ cancelled_reason text,
+ UNIQUE(owner_id,client_id),
+ UNIQUE(owner_id,request_digest),
+ CHECK(sent_at IS NULL OR cancelled_at IS NULL),
+ CHECK((cancelled_at IS NULL)=(cancelled_reason IS NULL)),
+ CHECK(sent_at IS NOT NULL OR cancelled_at IS NOT NULL OR body<>'')
+);
+CREATE INDEX IF NOT EXISTS native_scheduled_due_idx ON native_scheduled_messages(next_attempt_at,id)
+ WHERE sent_at IS NULL AND cancelled_at IS NULL;
+CREATE INDEX IF NOT EXISTS native_scheduled_room_page_idx ON native_scheduled_messages(room_id,owner_id,scheduled_at,id) WHERE sent_at IS NULL;
+
+CREATE OR REPLACE FUNCTION native_cancel_departed_schedules() RETURNS trigger LANGUAGE plpgsql AS $schedule$
+BEGIN
+ IF OLD.left_at IS NULL AND NEW.left_at IS NOT NULL THEN
+  UPDATE native_scheduled_messages SET cancelled_at=coalesce(cancelled_at,clock_timestamp()),
+    cancelled_reason='membership-changed',body=''
+  WHERE room_id=NEW.room_id AND owner_id=NEW.account_id AND sent_at IS NULL AND body<>'';
+ END IF;
+ RETURN NEW;
+END $schedule$;
+DROP TRIGGER IF EXISTS native_cancel_departed_schedules ON native_group_members;
+CREATE TRIGGER native_cancel_departed_schedules AFTER UPDATE OF left_at ON native_group_members
+ FOR EACH ROW EXECUTE FUNCTION native_cancel_departed_schedules();
