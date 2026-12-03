@@ -220,6 +220,7 @@ private fun OnboardingHero() {
 
 @Composable
 private fun Wordmark() {
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
     val dark = isSystemInDarkTheme()
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -234,7 +235,10 @@ private fun Wordmark() {
                 Modifier
                     .size(8.dp)
                     .clip(CircleShape)
-                    .background(Brush.linearGradient(listOf(Emerald400, Emerald600))),
+                    .background(Brush.linearGradient(
+                        if (theme in setOf(app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH))
+                            listOf(theme.accent(dark), theme.accent2(dark)) else listOf(Emerald400, Emerald600),
+                    )),
             )
         }
         Spacer(Modifier.height(4.dp))
@@ -760,16 +764,20 @@ private fun PulsePrimaryButton(
     onClick: () -> Unit,
 ) {
     val interaction = rememberPressSource()
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    val seasonal = theme in setOf(app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH)
+    val fill = if (seasonal) MaterialTheme.colorScheme.primary else Emerald600
+    val ink = if (seasonal) MaterialTheme.colorScheme.onPrimary else White
     Button(
         onClick = onClick,
         enabled = enabled,
         interactionSource = interaction,
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Emerald600,
-            contentColor = White,
-            disabledContainerColor = Emerald600.copy(alpha = 0.5f),
-            disabledContentColor = White,
+            containerColor = fill,
+            contentColor = ink,
+            disabledContainerColor = fill.copy(alpha = 0.5f),
+            disabledContentColor = ink,
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -781,7 +789,7 @@ private fun PulsePrimaryButton(
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 strokeWidth = 2.dp,
-                color = White,
+                color = ink,
             )
         }
         Text(

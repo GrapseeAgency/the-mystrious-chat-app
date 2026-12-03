@@ -18,38 +18,53 @@ import CoreLocation
 // the real editor, Share via the native share sheet, the cover kebab menu).
 
 enum MirrorArt {
-    static let bg = Color(red: 0x0D/255.0, green: 0x09/255.0, blue: 0x06/255.0)
-    static let sceneTop = Color(red: 0x2B/255.0, green: 0x1C/255.0, blue: 0x10/255.0)
-    static let sceneMid = Color(red: 0x15/255.0, green: 0x0D/255.0, blue: 0x07/255.0)
-    static let text = Color(red: 0xF5/255.0, green: 0xEF/255.0, blue: 0xE8/255.0)
-    static let textSoft = Color(red: 0xCB/255.0, green: 0xC0/255.0, blue: 0xB4/255.0)
-    static let dim = Color(red: 0x9B/255.0, green: 0x8C/255.0, blue: 0x7B/255.0)
-    static let faint = Color(red: 0x7A/255.0, green: 0x6D/255.0, blue: 0x5D/255.0)
+    static var bg: Color { season(fallback: Color(red: 0x0D/255.0, green: 0x09/255.0, blue: 0x06/255.0), cherry: "#15121D", birch: "#121A20") }
+    static var sceneTop: Color { season(fallback: Color(red: 0x2B/255.0, green: 0x1C/255.0, blue: 0x10/255.0), cherry: "#2A2032", birch: "#263738") }
+    static var sceneMid: Color { season(fallback: Color(red: 0x15/255.0, green: 0x0D/255.0, blue: 0x07/255.0), cherry: "#221928", birch: "#1A292B") }
+    static var text: Color { season(fallback: Color(red: 0xF5/255.0, green: 0xEF/255.0, blue: 0xE8/255.0), cherry: "#F8EFF6", birch: "#ECF5F1") }
+    static var textSoft: Color { season(fallback: Color(red: 0xCB/255.0, green: 0xC0/255.0, blue: 0xB4/255.0), cherry: "#E5D9E5", birch: "#D1E1DB") }
+    static var dim: Color { season(fallback: Color(red: 0x9B/255.0, green: 0x8C/255.0, blue: 0x7B/255.0), cherry: "#B9A7B6", birch: "#A1B7B2") }
+    static var faint: Color { season(fallback: Color(red: 0x7A/255.0, green: 0x6D/255.0, blue: 0x5D/255.0), cherry: "#AA96A6", birch: "#8DA8A1") }
     static let hairline = Color.white.opacity(0.08)
     static let chip = Color.white.opacity(0.06)
     static let chipActive = Color.white.opacity(0.16)
-    static let panel = Color(red: 24/255.0, green: 18/255.0, blue: 13/255.0).opacity(0.66)
-    static let bubbleOut = Color(red: 0xF2/255.0, green: 0xEB/255.0, blue: 0xDF/255.0)
+    static var panel: Color { season(fallback: Color(red: 24/255.0, green: 18/255.0, blue: 13/255.0).opacity(0.66), cherry: "#211824", birch: "#172425").opacity(seasonal ? 0.86 : 1) }
+    static var bubbleOut: Color { season(fallback: Color(red: 0xF2/255.0, green: 0xEB/255.0, blue: 0xDF/255.0), cherry: "#F6E8F1", birch: "#E4F1EA") }
     static let onBubbleOut = Color(red: 0x20/255.0, green: 0x15/255.0, blue: 0x0C/255.0)
-    static let bubbleIn = Color(red: 0x29/255.0, green: 0x1F/255.0, blue: 0x16/255.0)
+    static var bubbleIn: Color { season(fallback: Color(red: 0x29/255.0, green: 0x1F/255.0, blue: 0x16/255.0), cherry: "#322438", birch: "#243535") }
     static let inkSoft = Color(red: 0x20/255.0, green: 0x15/255.0, blue: 0x0C/255.0).opacity(0.66)
     static let inkFaint = Color(red: 0x20/255.0, green: 0x15/255.0, blue: 0x0C/255.0).opacity(0.48)
     static let glass7 = Color.white.opacity(0.07)
-    static let accent = Color(red: 0xFF/255.0, green: 0x7A/255.0, blue: 0x3D/255.0)
-    static let accent2 = Color(red: 0xFF/255.0, green: 0xB8/255.0, blue: 0x6B/255.0)
+    static var accent: Color { season(fallback: Color(red: 0xFF/255.0, green: 0x7A/255.0, blue: 0x3D/255.0), cherry: "#C792BB", birch: "#9EB5C5") }
+    static var accent2: Color { season(fallback: Color(red: 0xFF/255.0, green: 0xB8/255.0, blue: 0x6B/255.0), cherry: "#F2AAC8", birch: "#B7D6C6") }
     static let red = Color(red: 0xFF/255.0, green: 0x45/255.0, blue: 0x3A/255.0)
     static let presenceOnline = Color(red: 0x22/255.0, green: 0xC5/255.0, blue: 0x5E/255.0)
     static let presenceOffline = Color(red: 0x52/255.0, green: 0x52/255.0, blue: 0x5B/255.0)
     static let sealAmber = Color(red: 0xC9/255.0, green: 0x76/255.0, blue: 0x2B/255.0)
-    static let gapInk = Color(red: 0x1E/255.0, green: 0x16/255.0, blue: 0x10/255.0)
-    static let pillInk = Color(red: 0x24/255.0, green: 0x13/255.0, blue: 0x04/255.0)
-    static let ridgeFloor = Color(red: 0x19/255.0, green: 0x10/255.0, blue: 0x09/255.0)
+    static var gapInk: Color { season(fallback: Color(red: 0x1E/255.0, green: 0x16/255.0, blue: 0x10/255.0), cherry: "#211824", birch: "#172425") }
+    static var pillInk: Color { season(fallback: Color(red: 0x24/255.0, green: 0x13/255.0, blue: 0x04/255.0), cherry: "#26182A", birch: "#122321") }
+    static var ridgeFloor: Color { season(fallback: Color(red: 0x19/255.0, green: 0x10/255.0, blue: 0x09/255.0), cherry: "#15121D", birch: "#121A20") }
     static let starAmber = Color(red: 0xE5/255.0, green: 0xA3/255.0, blue: 0x3C/255.0)
-    static let fabGradient = LinearGradient(colors: [fabTop, accent, fabDeep], startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let fabTop = Color(red: 0xF0/255.0, green: 0xA3/255.0, blue: 0x5C/255.0)
-    static let fabDeep = Color(red: 0xD9/255.0, green: 0x5F/255.0, blue: 0x22/255.0)
+    static var fabGradient: LinearGradient {
+        LinearGradient(colors: seasonal ? [fabTop, fabDeep] : [fabTop, accent, fabDeep],
+                       startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+    static var fabTop: Color { season(fallback: Color(red: 0xF0/255.0, green: 0xA3/255.0, blue: 0x5C/255.0), cherry: "#A74877", birch: "#4B7668") }
+    static var fabDeep: Color { season(fallback: Color(red: 0xD9/255.0, green: 0x5F/255.0, blue: 0x22/255.0), cherry: "#773660", birch: "#35576A") }
     static let badgeTop = Color(red: 0xF4/255.0, green: 0x3F/255.0, blue: 0x5E/255.0)
     static let badgeDeep = Color(red: 0xEF/255.0, green: 0x44/255.0, blue: 0x44/255.0)
+
+    private static var seasonal: Bool {
+        PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+    }
+
+    private static func season(fallback: Color, cherry: String, birch: String) -> Color {
+        switch PulseTheme.activeUiTheme {
+        case .sakura: return PulseUiThemeColor(hex: cherry).color
+        case .birch: return PulseUiThemeColor(hex: birch).color
+        default: return fallback
+        }
+    }
 
     static func avatarGradient(_ color: String?) -> [Color] {
         switch color {
@@ -343,8 +358,12 @@ struct MirrorRootView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [MirrorArt.sceneTop, MirrorArt.sceneMid, MirrorArt.bg], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+            if [PulseUiThemeId.glass, .sakura, .birch].contains(prefs.uiTheme) {
+                PulseSeasonalBackdrop().ignoresSafeArea()
+            } else {
+                LinearGradient(colors: [MirrorArt.sceneTop, MirrorArt.sceneMid, MirrorArt.bg], startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+            }
             if let row = openRow {
                 MirrorRoomView(row: row, session: session, onBack: { openRow = nil })
                     .id("\(row.id):\(session.sessionGeneration)")
@@ -556,7 +575,7 @@ struct MirrorHomeKebab: View {
                 MirrorKebabRow(icon: "archivebox", label: "Archived", trailing: "\(archivedCount)", action: onArchived)
             }
             .frame(width: 240)
-            .background(Color(red: 0x1C/255.0, green: 0x16/255.0, blue: 0x10/255.0).opacity(0.95))
+            .background(MirrorArt.gapInk.opacity(0.95))
             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .padding(.trailing, 12)
@@ -1204,7 +1223,7 @@ private struct MirrorProfileKebab: View {
                 MirrorKebabRow(icon: "gearshape", label: "Settings (exit preview)", action: onSettings)
             }
             .frame(width: 240)
-            .background(Color(red: 0x1C/255.0, green: 0x16/255.0, blue: 0x10/255.0).opacity(0.95))
+            .background(MirrorArt.gapInk.opacity(0.95))
             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .padding(.trailing, 12)
@@ -1846,7 +1865,7 @@ struct MirrorRoomView: View {
                 .padding(.horizontal, 6).frame(minHeight: 56)
                 Rectangle().fill(MirrorArt.hairline).frame(height: 1)
             }
-            .background(Color(red: 0x0D/255.0, green: 0x09/255.0, blue: 0x06/255.0).opacity(0.7))
+            .background(MirrorArt.bg.opacity(0.7))
 
             if let loadError {
                 Button("\(loadError) Tap to retry.") { refreshRevision &+= 1 }
@@ -2424,7 +2443,7 @@ struct MirrorRoomView: View {
                     .padding(.horizontal, 12).padding(.bottom, 10)
             }
         }
-        .background(Color(red: 0x1C/255.0, green: 0x16/255.0, blue: 0x10/255.0).opacity(0.8))
+        .background(MirrorArt.gapInk.opacity(0.8))
         .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(MirrorArt.hairline, lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 24))
         .shadow(color: .black.opacity(0.3), radius: 10, y: 4)
@@ -3099,7 +3118,7 @@ struct MirrorRoomKebab: View {
                 }
             }
             .frame(width: 224)
-            .background(Color(red: 0x1C/255.0, green: 0x16/255.0, blue: 0x10/255.0).opacity(0.95))
+            .background(MirrorArt.gapInk.opacity(0.95))
             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .padding(.trailing, 8)

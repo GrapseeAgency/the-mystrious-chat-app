@@ -132,6 +132,11 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
     if (!current) return
 
     ModalBottomSheet(
+        containerColor = when (app.pulse.ui.LocalPulseUiTheme.current) {
+            app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH ->
+                MaterialTheme.colorScheme.surface
+            else -> MaterialTheme.colorScheme.surfaceContainerLow
+        },
         onDismissRequest = { if (progress !is ShareInViewModel.Progress.Sending) onDismiss() },
         sheetState = rememberModalBottomSheetState(
             confirmValueChange = { value ->

@@ -18,6 +18,9 @@ struct ShareInSheet: View {
 
     @State private var sendingTo: String?
     @State private var failureText: String?
+    @Environment(\.pulseBotanicalTheme) private var season
+
+    private var seasonal: Bool { [PulseUiThemeId.glass, .sakura, .birch].contains(season) }
 
     var body: some View {
         NavigationStack {
@@ -25,6 +28,10 @@ struct ShareInSheet: View {
                 shareSummarySection
                 conversationSection
                 removeSection
+            }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .background {
+                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
             }
             .interactiveDismissDisabled(sendingTo != nil)
             .navigationTitle("Share to Pulse")
@@ -36,7 +43,10 @@ struct ShareInSheet: View {
                 }
             }
         }
+        .environment(\.colorScheme, seasonal ? .dark : defaultColorScheme)
     }
+
+    @Environment(\.colorScheme) private var defaultColorScheme
 
     private var shareSummarySection: some View {
         Section {
@@ -44,6 +54,7 @@ struct ShareInSheet: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
+                .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome) : nil)
             if let failureText {
                 Text(failureText)
                     .font(.footnote)
@@ -67,6 +78,7 @@ struct ShareInSheet: View {
                                         busy: sendingTo == conversation.id)
                     }
                     .disabled(sendingTo != nil)
+                    .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome) : nil)
                 }
             }
         } header: {
@@ -83,6 +95,7 @@ struct ShareInSheet: View {
                     .frame(maxWidth: .infinity)
             }
             .disabled(sendingTo != nil)
+            .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome) : nil)
         }
     }
 
