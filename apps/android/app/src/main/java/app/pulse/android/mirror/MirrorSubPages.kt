@@ -220,8 +220,8 @@ internal fun MirrorGlassGroup(content: @Composable () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = 8.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(SubPageInk.Panel)
-            .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
+            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
+            .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(24.dp))
             .padding(6.dp),
     ) {
         content()
@@ -241,23 +241,23 @@ internal fun MirrorSubPageEmpty(icon: String, title: String, copy: String) {
             Modifier
                 .size(64.dp)
                 .clip(RoundedCornerShape(24.dp))
-                .background(SubPageInk.Panel)
-                .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp)),
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
+                .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(24.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon(icon, tint = SubPageInk.Zinc500, modifier = Modifier.size(28.dp))
+            MirrorLucideIcon(icon, tint = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(28.dp))
         }
         Spacer(Modifier.height(12.dp))
         Text(
             title,
-            color = SubPageInk.Zinc100,
+            color = BotanicalChrome.control(SubPageInk.Zinc100, 0xFFF8EFF6, 0xFFECF5F1),
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
         )
         Spacer(Modifier.height(4.dp))
         Text(
             copy,
-            color = SubPageInk.Zinc500,
+            color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
             fontSize = 13.sp,
             lineHeight = 19.sp,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,

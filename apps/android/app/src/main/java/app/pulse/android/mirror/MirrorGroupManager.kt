@@ -2150,7 +2150,7 @@ private fun MgrInlineError(message: String, onRetry: () -> Unit) {
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(message, color = MirrorArt.TextSoft, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+        Text(message, color = BotanicalChrome.glyph(MirrorArt.TextSoft), fontSize = 12.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(8.dp))
         MgrPillButton(label = "Try again", amber = false, onClick = onRetry)
     }
@@ -2249,7 +2249,7 @@ private fun MgrLoadError(onRetry: () -> Unit) {
     ) {
         MirrorLucideIcon("LUsersRound", tint = MirrorArt.Faint, modifier = Modifier.size(30.dp))
         Spacer(Modifier.height(12.dp))
-        Text("Could not load the conversation info.", color = MirrorArt.TextSoft, fontSize = 13.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
+        Text("Could not load the conversation info.", color = BotanicalChrome.glyph(MirrorArt.TextSoft), fontSize = 13.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
         Spacer(Modifier.height(12.dp))
         MgrPillButton(label = "Try again", amber = false, onClick = onRetry)
     }

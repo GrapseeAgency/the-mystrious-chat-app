@@ -216,7 +216,7 @@ private fun ToolsLoadError(message: String, onRetry: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         MirrorLucideIcon("LCloudOff", tint = MirrorArt.Red, modifier = Modifier.size(16.dp))
-        Text(message, color = MirrorArt.Faint, fontSize = 13.sp, modifier = Modifier.weight(1f))
+        Text(message, color = BotanicalChrome.muted, fontSize = 13.sp, modifier = Modifier.weight(1f))
         ToolsRetryPill(onRetry = onRetry)
     }
 }
