@@ -113,7 +113,10 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
    if !leave&&targetRole=="admin"{return fail(403,"Demote the member first.")}
    if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET left_at=now() WHERE room_id=$1 AND account_id=$2",room,peer);err!=nil{return err};count--
    for _,q:=range []string{"DELETE FROM room_reads WHERE room_id=$1 AND account_id=$2","DELETE FROM room_typing WHERE room_id=$1 AND account_id=$2","DELETE FROM room_attention WHERE room_id=$1 AND account_id=$2","DELETE FROM room_pins WHERE room_id=$1 AND account_id=$2","DELETE FROM native_room_screen_privacy WHERE room_id=$1 AND account_id=$2"}{if _,err=tx.ExecContext(ctx,q,room,peer);err!=nil{return err}}
-   if count==0{if _,err=tx.ExecContext(ctx,"UPDATE rooms SET retired_at=now() WHERE id=$1",room);err!=nil{return err}}else if targetRole=="admin"{
+   if count==0{
+    if _,err=tx.ExecContext(ctx,"DELETE FROM native_group_photos WHERE room_id=$1",room);err!=nil{return err}
+    if _,err=tx.ExecContext(ctx,"UPDATE rooms SET retired_at=now() WHERE id=$1",room);err!=nil{return err}
+   }else if targetRole=="admin"{
     var admins int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_group_members WHERE room_id=$1 AND role='admin' AND left_at IS NULL",room).Scan(&admins);err!=nil{return err}
     if admins==0{var chosen string;if err=tx.QueryRowContext(ctx,"SELECT account_id FROM native_group_members WHERE room_id=$1 AND left_at IS NULL ORDER BY joined_at,account_id LIMIT 1",room).Scan(&chosen);err!=nil{return err};if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET role='admin' WHERE room_id=$1 AND account_id=$2",room,chosen);err!=nil{return err};promoted=&chosen}
    }
@@ -124,4 +127,56 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
  result:=map[string]any{"ok":true,"added":added,"remainingMembers":count,"promotedUserId":promoted}
  if r.Method!="DELETE"{v,e:=nativeSummary(ctx,tx,room,owner);if e!=nil{return e};result["conversation"]=v}
  if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
+}
+
+// setNativeGroupPhoto runs under the same room and session locks as metadata updates.
+func setNativeGroupPhoto(ctx context.Context, tx *sql.Tx, room, owner, path string) (bool, error) {
+ if path == "" {
+  result, err := tx.ExecContext(ctx, "DELETE FROM native_group_photos WHERE room_id=$1", room)
+  if err != nil {
+   return false, err
+  }
+  changed, err := result.RowsAffected()
+  return changed != 0, err
+ }
+ id, ok := nativeUploadID(path)
+ if !ok || !strings.HasPrefix(path, "/api/uploads/") {
+  return false, fail(http.StatusBadRequest, "Choose an uploaded group photo.")
+ }
+ var currentID, kind string
+ err := tx.QueryRowContext(ctx, "SELECT id,media_type FROM native_group_photos WHERE room_id=$1", room).Scan(&currentID, &kind)
+ if err != nil && !errors.Is(err, sql.ErrNoRows) {
+  return false, err
+ }
+ if currentID == id {
+  if path != "/api/uploads/"+id+"."+nativeMediaExt(kind) {
+   return false, fail(http.StatusBadRequest, "Photo path mismatch.")
+  }
+  return false, nil
+ }
+ var data []byte
+ err = tx.QueryRowContext(ctx, `SELECT media_type,payload FROM native_story_uploads
+  WHERE id=$1 AND owner_id=$2 AND expires_at>now() AND story_id IS NULL
+   AND message_id IS NULL AND payload IS NOT NULL FOR UPDATE`, id, owner).Scan(&kind, &data)
+ if errors.Is(err, sql.ErrNoRows) {
+  return false, fail(http.StatusNotFound, "Photo unavailable.")
+ }
+ if err != nil {
+  return false, err
+ }
+ if !oneOf(kind, "image/jpeg", "image/png", "image/webp") {
+  return false, fail(http.StatusUnsupportedMediaType, "Choose a photo.")
+ }
+ if path != "/api/uploads/"+id+"."+nativeMediaExt(kind) {
+  return false, fail(http.StatusBadRequest, "Photo path mismatch.")
+ }
+ if _, err = tx.ExecContext(ctx, `INSERT INTO native_group_photos(room_id,id,owner_id,media_type,payload)
+  VALUES($1,$2,$3,$4,$5) ON CONFLICT(room_id) DO UPDATE SET
+   id=EXCLUDED.id,owner_id=EXCLUDED.owner_id,media_type=EXCLUDED.media_type,payload=EXCLUDED.payload`, room, id, owner, kind, data); err != nil {
+  return false, err
+ }
+ if _, err = tx.ExecContext(ctx, "UPDATE native_story_uploads SET payload=NULL WHERE id=$1", id); err != nil {
+  return false, err
+ }
+ return true, nil
 }

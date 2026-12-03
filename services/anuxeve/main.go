@@ -67,10 +67,13 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  if input.RequesterID != owner {
   return fail(http.StatusForbidden, "Account mismatch.")
  }
+ var photo *string
  if len(input.Photo) != 0 {
-  return fail(http.StatusUnprocessableEntity, "Group photos are not supported on this server.")
+  if err := json.Unmarshal(input.Photo, &photo); err != nil || photo == nil {
+   return fail(http.StatusBadRequest, "Photo must be an upload path or an empty string.")
+  }
  }
- if input.Name == nil && input.Broadcast == nil && input.Screen == nil {
+ if input.Name == nil && input.Broadcast == nil && input.Screen == nil && photo == nil {
   return fail(http.StatusBadRequest, "No group settings were supplied.")
  }
  if input.Name != nil {
@@ -95,18 +98,37 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  if err := tx.QueryRowContext(ctx, "SELECT role FROM native_group_members WHERE room_id=$1 AND account_id=$2 AND left_at IS NULL", room, owner).Scan(&role); err != nil {
   return err
  }
- if (input.Name != nil || input.Broadcast != nil) && role != "admin" {
+ if (input.Name != nil || input.Broadcast != nil || photo != nil) && role != "admin" {
   return fail(http.StatusForbidden, "Group admin required.")
  }
- if _, err := tx.ExecContext(ctx, `UPDATE rooms
+ photoChanged := false
+ if photo != nil {
+  photoChanged, err = setNativeGroupPhoto(ctx, tx, room, owner, *photo)
+  if err != nil {
+   return err
+  }
+ }
+ result, err := tx.ExecContext(ctx, `UPDATE rooms
   SET group_name=COALESCE($2::text, group_name),
       group_broadcast=COALESCE($3::boolean, group_broadcast),
       group_screen_privacy=COALESCE($4::boolean, group_screen_privacy),
       changed_at=now()
   WHERE id=$1 AND (group_name IS DISTINCT FROM COALESCE($2::text, group_name)
    OR group_broadcast IS DISTINCT FROM COALESCE($3::boolean, group_broadcast)
-   OR group_screen_privacy IS DISTINCT FROM COALESCE($4::boolean, group_screen_privacy))`, room, input.Name, input.Broadcast, input.Screen); err != nil {
+   OR group_screen_privacy IS DISTINCT FROM COALESCE($4::boolean, group_screen_privacy)
+   OR $5::boolean)`, room, input.Name, input.Broadcast, input.Screen, photoChanged)
+ if err != nil {
   return err
+ }
+ changed, err := result.RowsAffected()
+ if err != nil {
+  return err
+ }
+ if changed != 0 {
+  // Committed hints prompt both native clients to refresh the authoritative summary.
+  if _, err := tx.ExecContext(ctx, "INSERT INTO account_events(account_id) SELECT recipient.account_id FROM native_group_members recipient JOIN rooms r ON r.id=recipient.room_id WHERE recipient.room_id=$1 AND recipient.left_at IS NULL AND "+nativeRoomVisible("recipient.account_id"), room); err != nil {
+   return err
+  }
  }
  conversation, err := nativeSummary(ctx, tx, room, owner)
  if err != nil {
