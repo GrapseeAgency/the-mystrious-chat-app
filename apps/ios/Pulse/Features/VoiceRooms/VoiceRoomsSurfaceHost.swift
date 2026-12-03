@@ -101,12 +101,24 @@ struct VoiceRoomSurface: View {
         }
     }
 
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.colorScheme) private var scheme
+
+    private var seasonal: Bool { [PulseUiThemeId.glass, .sakura, .birch].contains(season) }
+
     var body: some View {
         VStack(spacing: 0) {
             header
             content
         }
-        .background(PulseTheme.pageWash.ignoresSafeArea())
+        .background {
+            if seasonal {
+                PulseSeasonalBackdrop().ignoresSafeArea()
+            } else {
+                PulseTheme.pageWash.ignoresSafeArea()
+            }
+        }
+        .environment(\.colorScheme, seasonal ? .dark : scheme)
     }
 
     @ViewBuilder
@@ -126,9 +138,9 @@ struct VoiceRoomSurface: View {
         HStack(spacing: 10) {
             Image(systemName: icon)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(PulseTheme.emerald500)
+                .foregroundStyle(seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald500)
                 .frame(width: 34, height: 34)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(PulseTheme.emerald500.opacity(0.15)))
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill((seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald500).opacity(0.15)))
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))

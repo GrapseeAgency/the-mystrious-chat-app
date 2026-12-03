@@ -734,7 +734,9 @@ internal fun MirrorVoiceRoomSheet(
                 Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .background(if (joined) LiveRoseTint10 else LiveAmber500)
+                    .background(if (joined) LiveRoseTint10 else BotanicalChrome.control(
+                        LiveAmber600, 0xFF863C65, 0xFF3D6358,
+                    ))
                     .border(1.dp, if (joined) LiveRoseRing30 else Color.Transparent, CircleShape)
                     .clickable(enabled = !joining) {
                         if (joined) leave() else join()
@@ -2352,7 +2354,10 @@ private fun MirrorTournamentContent(
                                                 .padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
                                                 .height(40.dp)
                                                 .clip(RoundedCornerShape(12.dp))
-                                                .background(Brush.linearGradient(listOf(LiveAmber500, LiveAmber600)))
+                                                .background(Brush.linearGradient(listOf(
+                                                    BotanicalChrome.control(Color(0xFF98501F), 0xFF9F416E, 0xFF467468),
+                                                    BotanicalChrome.control(Color(0xFF723A1B), 0xFF72365C, 0xFF35576A),
+                                                )))
                                                 .clickable(enabled = joiningId == null && !pending && !joined) { join(season.id) },
                                             contentAlignment = Alignment.Center,
                                         ) {
