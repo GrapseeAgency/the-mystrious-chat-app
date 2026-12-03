@@ -44,15 +44,13 @@ struct StoryComposerView: View {
                 modePills.disabled(cs.posting)
                 stage.disabled(cs.posting)
                 captionRow.disabled(cs.posting)
-                if cs.mode != .video {
-                    HStack {
-                        Picker("Soundtrack", selection: $music) {
-                            ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { Text($0.capitalized).tag($0) }
-                        }.tint(.white)
-                        Spacer()
-                        if !cs.posting { StoryMusicPreview(track: music).id(music) }
-                    }.disabled(cs.posting)
-                }
+                HStack {
+                    Picker("Soundtrack", selection: $music) {
+                        ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { Text($0.capitalized).tag($0) }
+                    }.tint(.white)
+                    Spacer()
+                    if !cs.posting { StoryMusicPreview(track: music).id(music) }
+                }.disabled(cs.posting)
                 if cs.mode == .text { swatches.disabled(cs.posting) }
                 else if cs.mode == .photo, originalPhoto != nil {
                     filterPicker.disabled(cs.posting || cs.uploading)
@@ -360,7 +358,7 @@ struct StoryComposerView: View {
     private func post() {
         guard cs.canPost else { return }
         let submitted = cs
-        let selectedMusic = submitted.mode == .video ? "none" : music
+        let selectedMusic = music
         let generation = session.sessionGeneration
         cs = cs.withPosting(true)
         operations.run(key: "publish", operation: {

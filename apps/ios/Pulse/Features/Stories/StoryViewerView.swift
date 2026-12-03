@@ -168,7 +168,7 @@ struct StoryViewerView: View {
             ZStack(alignment: .bottom) {
                 if let path = current.story.videoPath {
                     StoryVideoStage(api: session.api, storyID: current.id, path: path,
-                                    paused: playbackBlocked || machine.state.paused) { fraction, playing in
+                                    paused: playbackBlocked || machine.state.paused, soundtrack: current.story.music) { fraction, playing in
                         guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id else { return }
                         videoProgress = fraction
                         if playing { videoReadyID = current.id }
@@ -693,6 +693,7 @@ private struct StoryVideoStage: View {
     let storyID: String
     let path: String
     let paused: Bool
+    let soundtrack: String?
     let onProgress: (Double, Bool) -> Void
     let onFinish: () -> Void
 
@@ -709,6 +710,14 @@ private struct StoryVideoStage: View {
                 Text("Video unavailable").foregroundStyle(.white)
             } else if let player {
                 StoryVideoCanvas(player: player).allowsHitTesting(false)
+                if !paused {
+                    StoryMusicPreview(track: soundtrack, mixWithVideo: true) { audible in
+                        player.volume = audible ? 0.25 : 1
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                    .padding(.leading, 20)
+                    .padding(.bottom, 106)
+                }
             } else {
                 ProgressView().tint(.white)
             }
@@ -792,6 +801,8 @@ private struct StoryVideoCanvas: UIViewRepresentable {
 
 struct StoryMusicPreview: View {
     let track: String?
+    var mixWithVideo = false
+    var onAudible: (Bool) -> Void = { _ in }
     @Environment(\.scenePhase) private var phase
     @State private var player: AVAudioPlayer?
     @State private var job: Task<Void,Never>?
@@ -807,10 +818,14 @@ struct StoryMusicPreview: View {
                     guard !Task.isCancelled, phase == .active else { return }
                     do {
                         let next = try AVAudioPlayer(data: wav)
+                        if mixWithVideo { next.numberOfLoops = -1 }
                         guard next.play() else { playing = false; failed = true; return }
                         player = next
-                        try await Task.sleep(nanoseconds: 5_000_000_000)
-                        if !Task.isCancelled { stop() }
+                        onAudible(true)
+                        if !mixWithVideo {
+                            try await Task.sleep(nanoseconds: 5_000_000_000)
+                            if !Task.isCancelled { stop() }
+                        }
                     } catch is CancellationError {} catch { failed = true; stop() }
                 }
             } label: {
@@ -824,5 +839,5 @@ struct StoryMusicPreview: View {
             .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in stop() }
         }
     }
-    private func stop() { job?.cancel(); job = nil; player?.stop(); player = nil; playing = false }
+    private func stop() { job?.cancel(); job = nil; player?.stop(); player = nil; playing = false; onAudible(false) }
 }

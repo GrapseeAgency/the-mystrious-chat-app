@@ -254,7 +254,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     fun post() {
         if (!cs.canPost || session == null) return
         val submitted = cs
-        val selectedMusic = if (submitted.mode == ComposerState.Mode.VIDEO) "none" else music
+        val selectedMusic = music
         cs = cs.withPosting(true)
         scope.launch {
             try {
@@ -469,7 +469,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 }
             }
 
-            if (cs.mode != ComposerState.Mode.VIDEO) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
                 listOf("none", "dawn", "tide", "starlight").forEach { track ->
                     FilterChip(selected = music == track, onClick = { music = track }, enabled = !cs.posting, label = { Text(track.replaceFirstChar { it.uppercase() }) })
                 }

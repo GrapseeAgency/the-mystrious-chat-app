@@ -607,12 +607,18 @@ fun VideoStoryStage(
 ) {
     var local by remember { mutableStateOf<String?>(null) }
     var view by remember { mutableStateOf<android.widget.VideoView?>(null) }
+    var engine by remember(story.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    var mixing by remember(story.id) { mutableStateOf(false) }
     var prepared by remember { mutableStateOf(false) }
     var unavailable by remember { mutableStateOf(false) }
     val finish by androidx.compose.runtime.rememberUpdatedState(onFinish)
     val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
     val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused)
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
+    LaunchedEffect(engine, mixing) {
+        val volume = if (mixing) 0.25f else 1f
+        runCatching { engine?.setVolume(volume, volume) }
+    }
     LaunchedEffect(story.id) {
         try {
             val file = load()
@@ -668,8 +674,8 @@ fun VideoStoryStage(
                     android.widget.VideoView(context).apply {
                         isFocusable = false
                         contentDescription = "Video story"
-                        setOnPreparedListener { prepared = true }
-                        setOnErrorListener { _, _, _ -> unavailable = true; true }
+                        setOnPreparedListener { player -> engine = player; prepared = true }
+                        setOnErrorListener { _, _, _ -> engine = null; unavailable = true; true }
                         setOnCompletionListener {
                             if (!pauseNow && ownsCurrent()) {
                                 report(1f, true)
@@ -681,6 +687,12 @@ fun VideoStoryStage(
                     }
                 },
             )
+        }
+        if (prepared && !paused && !unavailable && ownsCurrent() && story.music != null && story.music != "none") {
+            Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
+                .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
+                StoryMusicPreview(story.music, mixWithVideo = true, onAudible = { mixing = it })
+            }
         }
         if (showCaption && story.caption.isNotBlank()) {
             Text(story.caption, color = Color.White, maxLines = 3,

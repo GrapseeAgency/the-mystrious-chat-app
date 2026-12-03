@@ -19,9 +19,9 @@ import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** Explicit playback of a five-second original ambient motif, never a remote URL. */
+/** Explicit original ambient audio. Video playback can loop the motif without taking a second audio focus lease. */
 @Composable
-internal fun StoryMusicPreview(track: String?) {
+internal fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: (Boolean) -> Unit = {}) {
     val frequencies = when(track) {
         "dawn" -> doubleArrayOf(130.8128,164.8138,195.9977,261.6256)
         "tide" -> doubleArrayOf(110.0,146.8324,164.8138,220.0)
@@ -32,7 +32,8 @@ internal fun StoryMusicPreview(track: String?) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var playing by remember(track) { mutableStateOf(false) }
     var failed by remember(track) { mutableStateOf(false) }
-    LaunchedEffect(playing, track, lifecycle) {
+    val onPlayback by rememberUpdatedState(onAudible)
+    LaunchedEffect(playing, track, lifecycle, mixWithVideo) {
         if (!playing) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val manager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -42,8 +43,10 @@ internal fun StoryMusicPreview(track: String?) {
                 .setAudioAttributes(attributes).setOnAudioFocusChangeListener { change -> if (change < 0) playing = false }.build()
             var granted = false
             try {
-                granted = manager.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-                if (!granted) { failed = true; return@repeatOnLifecycle }
+                if (!mixWithVideo) {
+                    granted = manager.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+                    if (!granted) { failed = true; return@repeatOnLifecycle }
+                }
                 val rate = 24000
                 val samples = withContext(Dispatchers.Default) {
                     ShortArray(rate * 5) { i ->
@@ -56,12 +59,16 @@ internal fun StoryMusicPreview(track: String?) {
                 val player = AudioTrack.Builder().setAudioAttributes(attributes).setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()).setBufferSizeInBytes(samples.size*2).setTransferMode(AudioTrack.MODE_STATIC).build()
                 output = player
                 check(player.write(samples,0,samples.size) == samples.size)
+                if (mixWithVideo) check(player.setLoopPoints(0, samples.size, -1) == AudioTrack.SUCCESS)
                 player.play()
-                delay(5000)
+                check(player.playState == AudioTrack.PLAYSTATE_PLAYING)
+                onPlayback(true)
+                if (mixWithVideo) kotlinx.coroutines.awaitCancellation() else delay(5_000)
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (_: Exception) { failed = true }
             finally {
                 output?.let { runCatching { it.stop() }; it.release() }
+                onPlayback(false)
                 if (granted) manager.abandonAudioFocusRequest(focus)
                 playing = false
             }
