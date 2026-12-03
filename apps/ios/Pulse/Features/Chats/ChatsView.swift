@@ -1080,7 +1080,7 @@ private struct SearchHeaderBar: View {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(Color.white.opacity(0.40))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                 TextField(
                     "Search chats and messages",
                     text: Binding(
@@ -1105,7 +1105,7 @@ private struct SearchHeaderBar: View {
                             .font(.system(size: 11, weight: .bold))
                             .foregroundStyle(.white)
                             .frame(width: 24, height: 24)
-                            .background(Circle().fill(Color.white.opacity(0.14)))
+                            .background(Circle().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.14))))
                     }
                     .buttonStyle(PulseButtonStyle())
                     .accessibilityLabel("Clear search")
@@ -1116,8 +1116,8 @@ private struct SearchHeaderBar: View {
             .padding(.trailing, 10)
             .frame(height: 40)
             .frame(maxWidth: .infinity)
-            .background(Capsule().fill(Color.white.opacity(0.08)))
-            .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+            .background(Capsule().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08))))
+            .overlay(Capsule().strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1))
             .overlay {
                 if hot {
                     Capsule()
@@ -2175,7 +2175,7 @@ private struct EmptyChatsCard: View {
                             Image(systemName: "arrow.right")
                         }
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(PulseTheme.activeUiTheme.seasonalAppearance == nil ? Color.white : PulseTheme.emberChrome)
                         .padding(.horizontal, 20)
                         .frame(height: 40)
                         .background(Capsule().fill(PulseTheme.emberSignalGradient))
@@ -2190,11 +2190,11 @@ private struct EmptyChatsCard: View {
         .frame(maxWidth: 300)
         .background(
             RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .fill(Color.white.opacity(0.05)),
+                .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.05))),
         )
         .overlay(
             RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.10), lineWidth: 1),
+                .strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1),
         )
         .opacity(entered ? 1 : 0)
         .offset(y: entered ? 0 : 14)
@@ -2230,8 +2230,8 @@ private struct ErrorCard: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 24)
                     .frame(height: 40)
-                    .background(Capsule().fill(Color.white.opacity(0.10)))
-                    .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+                    .background(Capsule().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.10))))
+                    .overlay(Capsule().strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1))
             }
             .buttonStyle(PulseButtonStyle())
         }
@@ -2240,7 +2240,7 @@ private struct ErrorCard: View {
         .padding(.vertical, 32)
         .background(
             RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .fill(Color.white.opacity(0.05)),
+                .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.05))),
         )
         .overlay(
             RoundedRectangle(cornerRadius: 28, style: .continuous)

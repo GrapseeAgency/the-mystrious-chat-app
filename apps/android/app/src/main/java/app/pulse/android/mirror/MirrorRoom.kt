@@ -3405,8 +3405,8 @@ private fun MirrorRoomSearchSheet(
             Modifier
                 .padding(16.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
                 .padding(10.dp)
                 .clickable(enabled = false) {},
         ) {
@@ -3415,8 +3415,8 @@ private fun MirrorRoomSearchSheet(
                     .fillMaxWidth()
                     .height(40.dp)
                     .clip(CircleShape)
-                    .background(MirrorArt.White7)
-                    .border(1.dp, MirrorArt.Hairline, CircleShape)
+                    .background(BotanicalChrome.composerField)
+                    .border(1.dp, BotanicalChrome.composerRim, CircleShape)
                     .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -3424,7 +3424,7 @@ private fun MirrorRoomSearchSheet(
                 MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isBlank()) {
-                        Text("Search this conversation…", color = MirrorArt.Faint, fontSize = 14.sp)
+                        Text("Search this conversation…", color = BotanicalChrome.faint, fontSize = 14.sp)
                     }
                     BasicTextField(
                         value = query,
@@ -3449,7 +3449,7 @@ private fun MirrorRoomSearchSheet(
                 if (trimmed.length >= 2 && serverError != null) {
                     Text(
                         serverError.orEmpty() + " Showing matches from the loaded window only.",
-                        color = MirrorArt.Dim,
+                        color = BotanicalChrome.muted,
                         fontSize = 11.sp,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     )
@@ -3458,7 +3458,7 @@ private fun MirrorRoomSearchSheet(
                     Text(
                         if (serverBusy) "Searching the full conversation…"
                         else "No matches in this conversation",
-                        color = MirrorArt.Faint,
+                        color = BotanicalChrome.faint,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(8.dp),
                     )
@@ -3473,7 +3473,7 @@ private fun MirrorRoomSearchSheet(
                     ) {
                         Text(
                             hit.displayAuthorName,
-                            color = MirrorArt.Dim,
+                            color = BotanicalChrome.muted,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -3481,14 +3481,14 @@ private fun MirrorRoomSearchSheet(
                         )
                         Text(
                             hit.body,
-                            color = MirrorArt.TextSoft,
+                            color = BotanicalChrome.glyph(MirrorArt.TextSoft),
                             fontSize = 13.sp,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             MirrorRoomStamp(hit.createdAt),
-                            color = MirrorArt.Faint,
+                            color = BotanicalChrome.faint,
                             fontSize = 10.sp,
                         )
                     }
@@ -3534,14 +3534,14 @@ private fun MirrorPinnedSheet(
             Modifier
                 .padding(16.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
                 .padding(10.dp)
                 .clickable(enabled = false) {},
         ) {
             Text(
                 "PINNED MESSAGES",
-                color = MirrorArt.Faint,
+                color = BotanicalChrome.faint,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.2.sp,
@@ -3553,9 +3553,9 @@ private fun MirrorPinnedSheet(
             }
             val list = pinned?.let { reconcileMessageSelection(it, messages, now) { row -> row.pinnedAt != null && !row.viewOnce } }
             when {
-                list == null && error == null -> Text("Loading pins…", color = MirrorArt.Faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
+                list == null && error == null -> Text("Loading pins…", color = BotanicalChrome.faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
                 list == null -> Unit
-                list.isEmpty() -> Text("Nothing pinned yet", color = MirrorArt.Faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
+                list.isEmpty() -> Text("Nothing pinned yet", color = BotanicalChrome.faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
                 else -> Column(
                     Modifier
                         .heightIn(max = 320.dp)
@@ -3569,12 +3569,12 @@ private fun MirrorPinnedSheet(
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     message.body.ifBlank { "Photo" },
-                                    color = MirrorArt.TextSoft,
+                                    color = BotanicalChrome.glyph(MirrorArt.TextSoft),
                                     fontSize = 13.sp,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                 )
-                                Text(MirrorRoomStamp(message.createdAt), color = MirrorArt.Faint, fontSize = 10.sp)
+                                Text(MirrorRoomStamp(message.createdAt), color = BotanicalChrome.faint, fontSize = 10.sp)
                             }
                             Box(
                                 Modifier
