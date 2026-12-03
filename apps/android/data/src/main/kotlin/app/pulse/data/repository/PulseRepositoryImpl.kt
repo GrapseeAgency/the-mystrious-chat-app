@@ -7134,6 +7134,11 @@ fun ConversationSummaryDto.toDomain(viewerId: String?, previous: Conversation? =
                 role = dto.role,
                 readMembershipId = dto.readMembershipId,
                 readIntent = dto.readIntent,
+                verificationBadge = dto.verificationBadge?.let { badge ->
+                    val until = PulseTime.epochMs(badge.validUntil)
+                    if (badge.kind in setOf("premium", "community", "standard") && until > System.currentTimeMillis())
+                        app.pulse.domain.model.VerificationBadge(badge.kind, until) else null
+                },
             )
         },
     )

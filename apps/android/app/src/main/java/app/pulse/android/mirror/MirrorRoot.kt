@@ -1622,5 +1622,6 @@ private fun Conversation.toRow(presence: Set<String>, viewerId: String?): Conver
         typing = false,
         draft = myDraft?.takeIf { it.isNotBlank() },
         manualUnread = myManualUnread,
+        verificationBadge = other?.verificationBadge?.takeUnless { isGroupish },
     )
 }

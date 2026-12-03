@@ -1579,6 +1579,7 @@ private fun MgrMemberRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                MirrorVerifiedMark(member.verificationBadge)
                 if (isMe) {
                     Text("you", color = MirrorArt.Accent2, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                 }

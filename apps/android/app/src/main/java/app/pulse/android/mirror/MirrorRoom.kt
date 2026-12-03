@@ -1904,6 +1904,7 @@ internal fun MirrorRoom(
                                 readers = readers,
                                 showReadBy = showReadBy,
                                 animateIn = isNewest && entry.message.deletedAt == null,
+                                verificationBadge = members.firstOrNull { it.id == entry.message.authorId }?.verificationBadge,
                                 onOpenMenu = { actionFor = entry.message },
                                 onViewOnce = { openViewOnce(entry.message) },
                                 onVote = { optionId ->
@@ -3866,6 +3867,7 @@ private fun MirrorBubbleRow(
     registerRect: (Rect) -> Unit = {},
     repository: PulseRepository? = null,
     onRematch: () -> Unit = {},
+    verificationBadge: app.pulse.domain.model.VerificationBadge? = null,
 ) {
     // R74 - effect origin registration (web data-mid querySelector): report
     // this row's live geometry so a payload effect can burst from the bubble.
@@ -4061,16 +4063,21 @@ private fun MirrorBubbleRow(
                             Text(message.integrationLabel.orEmpty(), color = MirrorArt.Accent2, fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.padding(bottom = 2.dp))
                         } else if (!mine && isGroup && head) {
-                            Text(
-                            // Section-5 anonymity audit: the mirror renders the
-                            // same masked attribution as the live room.
-                            message.displayAuthorName,
-                                color = MirrorArt.TextSoft,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                lineHeight = 15.sp,
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
                                 modifier = Modifier.padding(bottom = 2.dp),
-                            )
+                            ) {
+                                Text(
+                                    message.displayAuthorName,
+                                    color = MirrorArt.TextSoft,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    lineHeight = 15.sp,
+                                    maxLines = 1,
+                                )
+                                if (!message.anon) MirrorVerifiedMark(verificationBadge)
+                            }
                         }
                         if (message.visibleQuote()?.content != null || message.visibleQuote()?.senderName != null) {
                             MirrorReplyQuote(

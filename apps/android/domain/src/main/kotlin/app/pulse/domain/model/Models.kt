@@ -48,7 +48,11 @@ data class ConversationMember(
     val role: String? = null,
     val readMembershipId: String? = null,
     val readIntent: String? = null,
+    val verificationBadge: VerificationBadge? = null,
 )
+
+@Serializable
+data class VerificationBadge(val kind: String, val validUntilEpochMs: Long)
 
 @Serializable
 data class UnreadExpiration(val expiresAtEpochMs: Long, val count: Int)

@@ -4,7 +4,13 @@ import Foundation
 /// `apps/android/protocol/WireDtos.kt` and `packages/protocol/contracts.ts`).
 /// Codable + Sendable; unknown keys ignored for forward compatibility.
 
+public struct WireVerificationBadge: Codable, Hashable, Sendable {
+    public let kind: String
+    public let validUntil: String
+}
+
 public struct WireSender: Codable, Hashable, Sendable {
+    public var verificationBadge: WireVerificationBadge? = nil
     public let id: String
     public let name: String
     public let username: String?
@@ -628,6 +634,7 @@ public struct WirePhraseEnvelope: Codable, Sendable {
 }
 
 public struct WireConversationMember: Codable, Hashable, Sendable {
+    public var verificationBadge: WireVerificationBadge? = nil
     public var readMembershipId: String? = nil
     public var readIntent: String? = nil
     public let id: String

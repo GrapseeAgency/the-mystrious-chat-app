@@ -659,10 +659,13 @@ struct GroupInfoView: View {
                     size: 40,
                 )
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(member.name)
-                        .font(.system(size: 14.5, weight: .semibold))
-                        .foregroundStyle(PulseTheme.titleOnPanel)
-                        .lineLimit(1)
+                    HStack(spacing: 5) {
+                        Text(member.name)
+                            .font(.system(size: 14.5, weight: .semibold))
+                            .foregroundStyle(PulseTheme.titleOnPanel)
+                            .lineLimit(1)
+                        PulseVerifiedMark(badge: member.verificationBadge)
+                    }
                     if member.id == viewerId {
                         Text("You")
                             .font(.caption2)
@@ -696,7 +699,7 @@ struct GroupInfoView: View {
         }
         .buttonStyle(.plain)
         .disabled(busy)
-        .accessibilityLabel("\(member.name), \(member.role == "admin" ? "admin" : "member")")
+        .accessibilityElement(children: .combine)
     }
 
     // actions

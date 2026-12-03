@@ -256,6 +256,9 @@ data class UploadResultDto(
 )
 
 @Serializable
+data class VerificationBadgeDto(val kind: String, val validUntil: String)
+
+@Serializable
 data class ConversationMemberDto(
     val id: String,
     val name: String,
@@ -268,6 +271,7 @@ data class ConversationMemberDto(
     val role: String? = null,
     val readMembershipId: String? = null,
     val readIntent: String? = null,
+    val verificationBadge: VerificationBadgeDto? = null,
 )
 
 @Serializable

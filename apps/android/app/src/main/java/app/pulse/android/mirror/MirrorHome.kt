@@ -132,6 +132,7 @@ internal data class ConversationRow(
     val typing: Boolean = false,
     val draft: String? = null,
     val manualUnread: Boolean = false,
+    val verificationBadge: app.pulse.domain.model.VerificationBadge? = null,
 )
 
 private val TIME_FORMAT: DateTimeFormatter =
@@ -975,16 +976,19 @@ private fun MirrorConversationRow(
             // leaving the time floating at a name-length-dependent x (crooked
             // column the user circled).
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    row.title,
-                    color = MirrorArt.Text,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    lineHeight = 20.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f).alignByBaseline(),
-                )
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        row.title,
+                        color = MirrorArt.Text,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        lineHeight = 20.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    MirrorVerifiedMark(row.verificationBadge, Modifier.padding(start = 5.dp))
+                }
                 if (row.streak > 0) {
                     // web streak chip: bg-white/[0.06] px-1.5 py-0.5 text-10 bold Dim ring hairline
                     Row(

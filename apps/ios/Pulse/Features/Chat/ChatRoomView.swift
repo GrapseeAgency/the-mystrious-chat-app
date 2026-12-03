@@ -3039,6 +3039,9 @@ struct BubbleView: View {
                         Text(message.anon == true ? message.displayAuthorName : sender.name)
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
+                        if message.anon != true && message.deletedAt == nil {
+                            PulseVerifiedMark(badge: sender.verificationBadge)
+                        }
                     }
                     .padding(.horizontal, 4)
                 }

@@ -122,6 +122,7 @@ final class MirrorViewModel: ObservableObject {
         var manualUnread: Bool = false
         var streak: Int = 0
         var draft: String? = nil
+        var verificationBadge: WireVerificationBadge? = nil
     }
 
     private var timer: Timer?
@@ -180,7 +181,8 @@ final class MirrorViewModel: ObservableObject {
             isArchived: summary.isArchived,
             manualUnread: summary.manualUnread,
             streak: summary.myStreak?.count ?? 0,
-            draft: (summary.myDraft ?? "").isEmpty ? nil : summary.myDraft
+            draft: (summary.myDraft ?? "").isEmpty ? nil : summary.myDraft,
+            verificationBadge: summary.isGroup ? nil : other?.verificationBadge
         )
     }
 
@@ -1043,6 +1045,7 @@ struct MirrorRowView: View {
                 // L1 - name ... streak chip + time (baseline feel)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(row.title).font(.system(size: 15, weight: .semibold)).foregroundColor(MirrorArt.text).lineLimit(1)
+                    PulseVerifiedMark(badge: row.verificationBadge)
                     Spacer(minLength: 8)
                     if row.streak > 0 {
                         HStack(spacing: 2) {
@@ -4719,5 +4722,33 @@ private struct MirrorRedPacketBubble: View {
                 onToast((error as? PulseAPIClient.Failure)?.message ?? "Could not grab the red packet.")
             }
         }
+    }
+}
+
+
+/// Successive summaries replace the assertion; the mark also disappears at
+/// its expiry while the device is offline or the room is already open.
+struct PulseVerifiedMark: View {
+    let badge: WireVerificationBadge?
+    var body: some View {
+        if let badge, let end = PulseFormat.date(badge.validUntil), end > Date() {
+            TimelineView(.explicit([Date(), end])) { context in
+                if context.date < end {
+                    switch badge.kind {
+                    case "premium": mark("diamond.fill", .purple, "Premium verified")
+                    case "community": mark("star.fill", .yellow, "Community verified")
+                    case "standard": mark("checkmark.seal.fill", .blue, "Identity verified")
+                    default: EmptyView()
+                    }
+                }
+            }
+        }
+    }
+    private func mark(_ glyph: String, _ tint: Color, _ label: String) -> some View {
+        Image(systemName: glyph)
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(tint)
+            .accessibilityLabel(label)
+            .fixedSize()
     }
 }

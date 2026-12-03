@@ -24,9 +24,21 @@ func nativeUser(r *http.Request,owner string)error{
 func membershipID(room,owner string)string{return room+"_"+owner}
 func nativeStamp(t time.Time)string{return t.UTC().Format(time.RFC3339Nano)}
 func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error){
- var name,username,color string;var avatar *string
- err:=tx.QueryRowContext(ctx,"SELECT name,username,color,avatar_path FROM accounts WHERE id=$1",id).Scan(&name,&username,&color,&avatar)
- return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar},err
+ var name,username,color string;var avatar,badge *string;var validUntil *time.Time
+ // Same hierarchy as membershipAt. Bound the lifetime of a cached visual
+ // assertion even if a grant has no expiry or is revoked after this read.
+ err:=tx.QueryRowContext(ctx,`SELECT a.name,a.username,a.color,a.avatar_path,b.badge,b.valid_until
+  FROM accounts a LEFT JOIN LATERAL (
+   SELECT CASE WHEN g.kind IN ('pro','elite','legacy') THEN 'premium' WHEN g.kind='community' THEN 'community' ELSE 'standard' END AS badge,
+    least(g.expires_at,g.revoked_at,now()+interval '2 minutes') AS valid_until
+   FROM membership_grants g WHERE g.account_id=a.id AND g.issued_at<=now()
+    AND (g.expires_at IS NULL OR g.expires_at>now()) AND (g.revoked_at IS NULL OR g.revoked_at>now())
+   ORDER BY CASE WHEN g.kind IN ('pro','elite','legacy') THEN 3 WHEN g.kind='community' THEN 2 ELSE 1 END DESC,valid_until DESC
+   LIMIT 1
+  ) b ON true WHERE a.id=$1`,id).Scan(&name,&username,&color,&avatar,&badge,&validUntil)
+ out:=map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar}
+ if badge!=nil&&validUntil!=nil{out["verificationBadge"]=map[string]string{"kind":*badge,"validUntil":nativeStamp(*validUntil)}}
+ return out,err
 }
 func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
  sender,err:=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}
