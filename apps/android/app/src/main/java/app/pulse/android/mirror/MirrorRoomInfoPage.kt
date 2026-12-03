@@ -53,6 +53,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -1513,14 +1514,25 @@ internal fun MirrorRoomInfoPage(
                             }
 
                             if (personalPrivacy.unreadable) {
-                                Text("Saved screen-security choices could not be read. Protection remains on.",
-                                    color = MirrorArt.Faint, fontSize = 12.sp)
+                                InfoGlassCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 14.dp) {
+                                    Row(
+                                        Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        MirrorLucideIcon("LShieldCheck", tint = MaterialTheme.colorScheme.error,
+                                            modifier = Modifier.size(16.dp))
+                                        Text("Saved screen-security choices could not be read. Protection remains on.",
+                                            color = BotanicalChrome.text, fontSize = 12.sp)
+                                    }
+                                }
                             }
                             if (personalPrivacy.pending) {
-                                TextButton(onClick = { changeScreenPrivacy(personalPrivacy.on ?: true, personal = true, retry = true) },
-                                    enabled = myPrivacyLocal == null && everyonePrivacyLocal == null) {
-                                    Text("Retry screen-security sync")
-                                }
+                                InfoGlassChip(
+                                    text = "Retry screen-security sync",
+                                    enabled = myPrivacyLocal == null && everyonePrivacyLocal == null,
+                                    amber = true,
+                                    onClick = { changeScreenPrivacy(personalPrivacy.on ?: true, personal = true, retry = true) },
+                                )
                             }
 
                             // d. SCREEN SECURITY FOR EVERYONE - the room-wide flag
