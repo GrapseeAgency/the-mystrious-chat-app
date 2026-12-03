@@ -4238,7 +4238,7 @@ private fun MirrorBubbleRow(
                             }
                             message.kind == Message.Kind.TEXT && message.payload?.let { raw -> runCatching { Json.decodeFromString(EffectPayloadDto.serializer(),raw).effect }.getOrNull() } in setOf("explosive","magic") -> {
                                 val effect=message.payload?.let { raw -> runCatching { Json.decodeFromString(EffectPayloadDto.serializer(),raw).effect }.getOrNull() }
-                                AnuxeveInteractiveMessage(message.id,message.body,effect=="magic",if(mine)MirrorArt.Ink else MirrorArt.Text)
+                                AnuxeveInteractiveMessage(message.id,message.body,effect=="magic",if(mine)MirrorArt.Ink else MirrorArt.Text,mine)
                             }
                             else -> {
                                 Text(

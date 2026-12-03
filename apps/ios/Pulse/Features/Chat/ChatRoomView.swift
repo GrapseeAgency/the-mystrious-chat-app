@@ -6453,48 +6453,32 @@ extension PulseWallpaper {
 /// Visual-only reveal and recipient-controlled letter play. Plain message
 /// data remains readable on old clients and through normal copy/search.
 private struct AnuxeveInteractiveMessage: View {
-    let content:String
-    let magic:Bool
-    let mine:Bool
-    @Environment(\.accessibilityReduceMotion) private var reduced
-    @State private var revealed=false
-    @State private var scattered=false
-    @State private var positions:[Int:CGSize]=[:]
-    var body:some View{
-        VStack(alignment:.leading,spacing:8){
-            if magic && !revealed{
-                Button{revealed=true}label:{
-                    VStack(alignment:.leading,spacing:4){
-                        Label("Magic reveal",systemImage:"wand.and.stars").font(.subheadline.weight(.semibold))
-                        Text("Swipe or tap · visual only").font(.caption)
-                    }.frame(maxWidth:.infinity,alignment:.leading).padding(8)
-                }.buttonStyle(.plain)
-                .simultaneousGesture(DragGesture(minimumDistance:24).onEnded{if abs($0.translation.width)>24{revealed=true}})
-                AnuxeveShakeReveal { revealed = true }
-            }else{
-                Text(content).textSelection(.enabled)
-                if magic{
-                    Button("Cover again"){revealed=false}.font(.caption).buttonStyle(.plain)
-                }else{
-                    if scattered{
-                        LazyVGrid(columns:[GridItem(.adaptive(minimum:24),spacing:4)],spacing:4){
-                            ForEach(Array(Array(content.filter{!$0.isWhitespace}.prefix(36)).enumerated()),id:\.offset){index,letter in
-                                Text(String(letter)).font(.subheadline.weight(.semibold))
-                                    .frame(width:24,height:24)
-                                    .background(RoundedRectangle(cornerRadius:6).strokeBorder(.primary.opacity(0.25)))
-                                    .rotationEffect(.degrees(reduced ? 0:Double((index*11)%25-12)))
-                                    .offset(positions[index] ?? .zero)
-                                    .gesture(DragGesture().onChanged{v in if !reduced{positions[index]=CGSize(width:max(-12,min(12,v.translation.width)),height:max(-10,min(10,v.translation.height)))}})
-                                    .accessibilityHidden(true)
-                            }
-                        }.padding(8).clipped()
-                    }
-                    Button(scattered ? "Restore letters":"Scatter letters"){
-                        positions=[:]
-                        if reduced{scattered.toggle()}else{withAnimation(.easeOut(duration:0.2)){scattered.toggle()}}
-                    }.font(.caption).buttonStyle(.plain)
+    let content: String
+    let magic: Bool
+    let mine: Bool
+    @State private var revealed = false
+
+    var body: some View {
+        if magic {
+            VStack(alignment: .leading, spacing: 8) {
+                if !revealed {
+                    Button { revealed = true } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Label("Magic reveal", systemImage: "wand.and.stars").font(.subheadline.weight(.semibold))
+                            Text("Swipe or tap · visual only").font(.caption)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                    }.buttonStyle(.plain)
+                    .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded {
+                        if abs($0.translation.width) > 24 { revealed = true }
+                    })
+                    AnuxeveShakeReveal { revealed = true }
+                } else {
+                    Text(content).textSelection(.enabled)
+                    Button("Cover again") { revealed = false }.font(.caption).buttonStyle(.plain)
                 }
             }
+        } else {
+            AnuxeveExplosiveReveal(content: content, mine: mine)
         }
     }
 }
