@@ -33,7 +33,9 @@ func(s *server) nativeReadIntent(w http.ResponseWriter,r *http.Request)error{
 }
 func(s *server) nativeReadState(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room");q:=r.URL.Query()
- if q.Has("threadId")||q.Has("topicId"){return fail(409,"Scoped read state is not yet available.")}
+ if q.Has("threadId"){return fail(409,"Thread read state is not yet available.")}
+ topic:=q.Get("topicId")
+ if q.Has("topicId")&&(!nativeCursorID.MatchString(topic)||q.Has("messageId")){return fail(400,"Choose a valid topic read scope.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  err=lockRoom(ctx,tx,r,owner,room,false)
  if q.Has("messageId"){
@@ -41,8 +43,11 @@ func(s *server) nativeReadState(w http.ResponseWriter,r *http.Request)error{
   if err==nil{err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM messages m WHERE m.room_id=$1 AND m.id=$3 AND "+unreadMessage+")",room,owner,id).Scan(&unread);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}}else{var ae apiError;if !errors.As(err,&ae)||ae.Status!=404{return err}}
   respond(w,200,map[string]any{"notificationStateVersion":1,"conversationId":room,"userId":owner,"messageId":id,"messageUnread":unread});return nil
  }
- if err!=nil{return err};p,err:=unreadFor(ctx,tx,room,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"readStateVersion":1,"conversationId":room,"userId":owner,"threadId":nil,"topicId":nil,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"manualUnread":p.Manual});return nil
+ if err!=nil{return err}
+ var topicID any
+ if topic!=""{if err=requireNativeTopic(ctx,tx,room,topic);err!=nil{return err};topicID=topic}
+ p,err:=unreadForTopic(ctx,tx,room,owner,topic);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"readStateVersion":1,"conversationId":room,"userId":owner,"threadId":nil,"topicId":topicID,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"manualUnread":p.Manual});return nil
 }
 // nativeMessageReadState returns exactly the proof the native Info surfaces
 // request. Missing, expired, revoked and foreign messages are indistinguishable.

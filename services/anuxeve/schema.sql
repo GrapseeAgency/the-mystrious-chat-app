@@ -571,6 +571,19 @@ CREATE TABLE IF NOT EXISTS native_poll_votes(
  FOREIGN KEY(message_id,option_id) REFERENCES native_poll_options(message_id,id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS native_poll_votes_by_option ON native_poll_votes(message_id,option_id,account_id);
+CREATE TABLE IF NOT EXISTS native_group_topics(
+ id text PRIMARY KEY,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ created_by text REFERENCES accounts(id) ON DELETE SET NULL,
+ name text NOT NULL CHECK(char_length(name) BETWEEN 1 AND 32),
+ emoji text NOT NULL CHECK(emoji IN ('chat','palette','rocket','brain','confetti','wrench','pin','coffee')),
+ created_at timestamptz NOT NULL DEFAULT now(),
+ retired_at timestamptz
+);
+CREATE UNIQUE INDEX IF NOT EXISTS native_group_unique_live_topics ON native_group_topics(room_id,lower(name)) WHERE retired_at IS NULL;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_topic_id text REFERENCES native_group_topics(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS messages_native_topic_order ON messages(room_id,native_topic_id,created_at DESC,id DESC) WHERE native_topic_id IS NOT NULL;
+
 -- Keep owner-scoped revisions across message retirement so a stale
 -- device cannot revive a bookmark. Library reads still require live access.
 CREATE TABLE IF NOT EXISTS native_saved_state(

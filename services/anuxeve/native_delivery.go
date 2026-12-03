@@ -47,7 +47,8 @@ func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
 func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner string,b nativeSendInput)error{
  ctx:=r.Context();room:=r.PathValue("room")
  if b.SenderID!=owner{return fail(403,"Account mismatch.")}
- if b.Kind==""{b.Kind="text"};if b.ParentID!=nil||b.TopicID!=nil||b.ViewOnce||b.Anon||!oneOf(b.Kind,"text","image","audio","file","poll","sticker","location"){return fail(409,"This message mode is unavailable on the migration target.")}
+ if b.Kind==""{b.Kind="text"};if b.ParentID!=nil||b.ViewOnce||b.Anon||!oneOf(b.Kind,"text","image","audio","file","poll","sticker","location"){return fail(409,"This message mode is unavailable on the migration target.")}
+ if b.TopicID!=nil&&!nativeCursorID.MatchString(*b.TopicID){return fail(400,"Invalid topic identity.")}
  b.Content=strings.TrimSpace(b.Content);if !clientIDRE.MatchString(b.ClientID)||utf8.RuneCountInString(b.Content)>8000{return fail(400,"Invalid message.")}
  var options []string
  var rich *string
@@ -78,6 +79,7 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   var stored,legacy *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT native_request_digest,request_digest,coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&stored,&legacy,&expiry);err!=nil{return err}
   if stored!=nil{if *stored!=digest{return fail(409,"Send identity already used.")}}else if b.Kind!="text"||b.ReplyToID!=nil||old.FileName!=nil||(legacy!=nil&&*legacy!=messageDigest(b.Content,effect,expiry))||(legacy==nil&&(old.Body!=b.Content||old.Effect!=effect)){return fail(409,"Send identity already used.")}
  }else if errors.Is(err,sql.ErrNoRows){
+  if b.TopicID!=nil{if err=requireNativeTopic(ctx,tx,room,*b.TopicID);err!=nil{return err}}
   if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{return err}
   if b.ReplyToID!=nil{var yes bool;if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM messages m WHERE room_id=$1 AND id=$2 AND "+liveMessage+")",room,*b.ReplyToID).Scan(&yes);err!=nil{return err};if !yes{return fail(409,"Quoted message unavailable.")}}
   p,e:=readChatPrefs(ctx,tx,owner);if e!=nil{return e};id,e:=randomHex(16);if e!=nil{return e}
@@ -90,7 +92,7 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
    filename=&rawPath;if b.Kind=="file"{if *size!=*b.FileSize{return fail(400,"Attachment size mismatch.")};filename=b.FileName}
   }
   body:=b.Content;if body==""{body=" "}
-  old,err=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,native_kind,native_request_digest,file_name,media_type,media_size,duration_ms,reply_to_id,native_rich_payload) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8,$9,$10,$11,$12,$13,$14,$15::jsonb) RETURNING "+messageColumns,id,room,owner,b.ClientID,body,effect,p.ExpirySeconds,b.Kind,digest,filename,kind,size,ms,b.ReplyToID,rich));if err!=nil{return err}
+  old,err=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,native_kind,native_request_digest,file_name,media_type,media_size,duration_ms,reply_to_id,native_rich_payload,native_topic_id) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16) RETURNING "+messageColumns,id,room,owner,b.ClientID,body,effect,p.ExpirySeconds,b.Kind,digest,filename,kind,size,ms,b.ReplyToID,rich,b.TopicID));if err!=nil{return err}
   if b.Kind=="poll"{if err=insertNativePoll(ctx,tx,id,options);err!=nil{return err}}
   if uploadID!=""{
    if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,bytes,mediaDigest);err!=nil{return err}

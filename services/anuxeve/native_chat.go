@@ -31,16 +31,20 @@ func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error
 func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
  sender,err:=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}
  body:=m.Body;kind:="text";var payload,image,file,audio,reply any;var name,size,duration any
+ var topicID *string
  deleted:=m.DeletedAt
  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now())&&deleted==nil{deleted=m.ExpiresAt}
- if deleted!=nil{body="Deleted message";m.PinnedAt=nil;m.PinnedBy=nil}else{
+ if deleted!=nil{
+  body="Deleted message";m.PinnedAt=nil;m.PinnedBy=nil
+  if err=tx.QueryRowContext(ctx,"SELECT t.id FROM messages m LEFT JOIN native_group_topics t ON t.id=m.native_topic_id AND t.room_id=m.room_id AND t.retired_at IS NULL WHERE m.id=$1",m.ID).Scan(&topicID);err!=nil{return nil,err}
+ }else{
   if m.Effect!="none"{
    raw, err := json.Marshal(map[string]string{"effect":m.Effect})
    if err != nil { return nil, err }
    payload=string(raw)
   }
   var nativeKind,upload,replyID,rich *string;var ms *int64
-  if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1),native_rich_payload::text FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload,&rich);err!=nil{return nil,err}
+  if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1),native_rich_payload::text,(SELECT t.id FROM native_group_topics t WHERE t.id=messages.native_topic_id AND t.room_id=messages.room_id AND t.retired_at IS NULL) FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload,&rich,&topicID);err!=nil{return nil,err}
   if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID);if err!=nil{return nil,err}}
   if nativeKind!=nil{kind=*nativeKind};duration=ms
   if rich!=nil&&oneOf(kind,"sticker","location"){payload=*rich}
@@ -68,7 +72,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  }
  var sendClientID any
  if m.SenderID==owner&&clientIDRE.MatchString(m.ClientID){sendClientID=m.ClientID}
- return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":reactions,"poll":poll,"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
+ return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"topicId":topicID,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":reactions,"poll":poll,"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
 }
 // Shared by timeline and exact Info snapshots so the two never disagree
 // about migrated observations, departed members or read-receipt privacy.
@@ -94,10 +98,14 @@ func nativeMessageReceipts(ctx context.Context, tx *sql.Tx, room, owner, id stri
 }
 type unreadProjection struct{Count int64;First *string;Expirations []map[string]any;Manual bool}
 func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjection,error){
+ return unreadForTopic(ctx,tx,room,owner,"")
+}
+func unreadForTopic(ctx context.Context,tx *sql.Tx,room,owner,topic string)(unreadProjection,error){
  p:=unreadProjection{Expirations:[]map[string]any{}}
- err:=tx.QueryRowContext(ctx,"SELECT count(*),(array_agg(m.id ORDER BY m.created_at,m.id))[1] FROM messages m WHERE m.room_id=$1 AND "+unreadMessage,room,owner).Scan(&p.Count,&p.First);if err!=nil{return p,err}
- rows,err:=tx.QueryContext(ctx,"SELECT m.expires_at,count(*) FROM messages m WHERE m.room_id=$1 AND "+unreadMessage+" AND m.expires_at IS NOT NULL GROUP BY m.expires_at ORDER BY m.expires_at",room,owner);if err!=nil{return p,err}
+ err:=tx.QueryRowContext(ctx,"SELECT count(*),(array_agg(m.id ORDER BY m.created_at,m.id))[1] FROM messages m WHERE m.room_id=$1 AND ($3='' OR m.native_topic_id=$3) AND "+unreadMessage,room,owner,topic).Scan(&p.Count,&p.First);if err!=nil{return p,err}
+ rows,err:=tx.QueryContext(ctx,"SELECT m.expires_at,count(*) FROM messages m WHERE m.room_id=$1 AND ($3='' OR m.native_topic_id=$3) AND "+unreadMessage+" AND m.expires_at IS NOT NULL GROUP BY m.expires_at ORDER BY m.expires_at",room,owner,topic);if err!=nil{return p,err}
  for rows.Next(){var at time.Time;var count int64;if err=rows.Scan(&at,&count);err!=nil{rows.Close();return p,err};p.Expirations=append(p.Expirations,map[string]any{"expiresAt":nativeStamp(at),"count":count})};err=rows.Err();rows.Close();if err!=nil{return p,err}
+ if topic!=""{return p,nil}
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
 }
 func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){
@@ -157,7 +165,7 @@ func (s *server) nativeCreateRoom(w http.ResponseWriter,r *http.Request)error{
  if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT id FROM rooms WHERE low_id=$1 AND high_id=$2 AND retired_at IS NULL",low,high).Scan(&id)};if err!=nil{return err}
  v,err:=nativeSummary(ctx,tx,id,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversation":v});return nil
 }
-type nativeSyncCursor struct{Room,Owner string;From,UpperAt,AfterAt time.Time;UpperID,AfterID string}
+type nativeSyncCursor struct{Room,Owner string;From,UpperAt,AfterAt time.Time;UpperID,AfterID string;Topic string `json:",omitempty"`}
 func(s *server) encodeNativeSync(c nativeSyncCursor)string{
  b,_:=json.Marshal(c);mac:=hmac.New(sha256.New,s.secret);mac.Write([]byte("native-sync-v1:"));mac.Write(b)
  return base64.RawURLEncoding.EncodeToString(b)+"."+base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
@@ -172,7 +180,9 @@ func(s *server) decodeNativeSync(raw string)(nativeSyncCursor,error){
 func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err}
  ctx:=r.Context();room:=r.PathValue("room");q:=r.URL.Query()
- if q.Get("topicId")!=""||q.Get("threadId")!=""{return fail(409,"Native scoped history is not yet available.")}
+ if q.Has("threadId"){return fail(409,"Native thread history is not yet available.")}
+ topic:=q.Get("topicId")
+ if q.Has("topicId")&&!nativeCursorID.MatchString(topic){return fail(400,"Invalid topic identity.")}
  limit:=50;if v:=q.Get("limit");v!=""{limit,err=strconv.Atoi(v);if err!=nil||limit<1||limit>200{return fail(400,"Invalid page size.")}}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
@@ -180,26 +190,30 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
  var rows *sql.Rows;var cursor nativeSyncCursor;syncMode:=q.Has("syncFrom")||q.Has("syncCursor");search:=strings.TrimSpace(q.Get("q"))
  if syncMode{
   if q.Has("before")||q.Has("after")||q.Has("since")||search!=""||q.Has("syncFrom")&&q.Has("syncCursor"){return fail(400,"Invalid sync request.")}
-  if q.Has("syncCursor"){cursor,err=s.decodeNativeSync(q.Get("syncCursor"));if err!=nil{return err};if cursor.Room!=room||cursor.Owner!=owner{return fail(400,"Invalid sync scope.")}}else{
-   cursor.Room=room;cursor.Owner=owner;cursor.From,err=time.Parse(time.RFC3339Nano,q.Get("syncFrom"));if err!=nil{return fail(400,"Invalid sync start.")}
-   err=tx.QueryRowContext(ctx,"SELECT created_at,id FROM messages WHERE room_id=$1 AND created_at>=$2 ORDER BY created_at DESC,id DESC LIMIT 1",room,cursor.From).Scan(&cursor.UpperAt,&cursor.UpperID)
+  if q.Has("syncCursor"){cursor,err=s.decodeNativeSync(q.Get("syncCursor"));if err!=nil{return err};if cursor.Room!=room||cursor.Owner!=owner||(topic!=""&&topic!=cursor.Topic){return fail(400,"Invalid sync scope.")};topic=cursor.Topic
+   if topic!=""{if err=requireNativeTopic(ctx,tx,room,topic);err!=nil{return err}}
+  }else{
+   if topic!=""{if err=requireNativeTopic(ctx,tx,room,topic);err!=nil{return err}}
+   cursor.Room=room;cursor.Owner=owner;cursor.Topic=topic;cursor.From,err=time.Parse(time.RFC3339Nano,q.Get("syncFrom"));if err!=nil{return fail(400,"Invalid sync start.")}
+   err=tx.QueryRowContext(ctx,"SELECT created_at,id FROM messages WHERE room_id=$1 AND created_at>=$2 AND ($3='' OR native_topic_id=$3) ORDER BY created_at DESC,id DESC LIMIT 1",room,cursor.From,topic).Scan(&cursor.UpperAt,&cursor.UpperID)
    if errors.Is(err,sql.ErrNoRows){if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"messages":[]any{},"hasMore":false,"total":0,"syncVersion":1,"nextSyncCursor":nil});return nil};if err!=nil{return err}
   }
-  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND created_at>=$2 AND (created_at,id)<=($3,$4) AND ($5='' OR (created_at,id)>($6,$5)) ORDER BY created_at,id LIMIT $7",room,cursor.From,cursor.UpperAt,cursor.UpperID,cursor.AfterID,cursor.AfterAt,limit+1)
+  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND created_at>=$2 AND (created_at,id)<=($3,$4) AND ($5='' OR (created_at,id)>($6,$5)) AND ($8='' OR native_topic_id=$8) ORDER BY created_at,id LIMIT $7",room,cursor.From,cursor.UpperAt,cursor.UpperID,cursor.AfterID,cursor.AfterAt,limit+1,topic)
  }else{
+  if topic!=""{if err=requireNativeTopic(ctx,tx,room,topic);err!=nil{return err}}
   var before,since time.Time;beforeRaw:=q.Get("before");key:=q.Get("beforeId")
   if beforeRaw!=""{before,err=time.Parse(time.RFC3339Nano,beforeRaw);if err!=nil{return fail(400,"Invalid history boundary.")}}else if key!=""{return fail(400,"Missing history boundary.")}
   for _,k:=range []string{"after","since"}{if v:=q.Get(k);v!=""{at,e:=time.Parse(time.RFC3339Nano,v);if e!=nil{return fail(400,"Invalid history boundary.")};if at.After(since){since=at}}}
   if utf8.RuneCountInString(search)>200{return fail(400,"Search too long.")}
   if search!=""{limit=min(limit,100)}
-  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND (NOT $2 OR ($3='' AND created_at<$4) OR ($3<>'' AND (created_at,id)<($4,$3))) AND (NOT $5 OR created_at>$6) AND ($7='' OR ("+liveMessage+" AND (strpos(lower(body),lower($7))>0 OR strpos(lower(coalesce(file_name,'')),lower($7))>0))) ORDER BY created_at DESC,id DESC LIMIT $8",room,beforeRaw!="",key,before,!since.IsZero(),since,search,limit+1)
+  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND (NOT $2 OR ($3='' AND created_at<$4) OR ($3<>'' AND (created_at,id)<($4,$3))) AND (NOT $5 OR created_at>$6) AND ($7='' OR ("+liveMessage+" AND (strpos(lower(body),lower($7))>0 OR strpos(lower(coalesce(file_name,'')),lower($7))>0))) AND ($9='' OR native_topic_id=$9) ORDER BY created_at DESC,id DESC LIMIT $8",room,beforeRaw!="",key,before,!since.IsZero(),since,search,limit+1,topic)
  }
  if err!=nil{return err};items:=[]message{};for rows.Next(){v,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,v)};err=rows.Err();rows.Close();if err!=nil{return err}
  more:=len(items)>limit;if more{items=items[:limit]}
  result:=map[string]any{"hasMore":more};var total int64
  if syncMode{result["syncVersion"]=1;result["nextSyncCursor"]=nil;if more{last:=items[len(items)-1];cursor.AfterAt=last.CreatedAt;cursor.AfterID=last.ID;result["nextSyncCursor"]=s.encodeNativeSync(cursor)};total=int64(len(items))}else{
   for i,j:=0,len(items)-1;i<j;i,j=i+1,j-1{items[i],items[j]=items[j],items[i]}
-  err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND ($2='' OR ("+liveMessage+" AND (strpos(lower(body),lower($2))>0 OR strpos(lower(coalesce(file_name,'')),lower($2))>0)))",room,search).Scan(&total);if err!=nil{return err}
+  err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND ($2='' OR ("+liveMessage+" AND (strpos(lower(body),lower($2))>0 OR strpos(lower(coalesce(file_name,'')),lower($2))>0))) AND ($3='' OR native_topic_id=$3)",room,search,topic).Scan(&total);if err!=nil{return err}
   if search!=""{result["hasMore"]=false}
  }
  out:=[]map[string]any{};for _,m:=range items{v,e:=nativeMessage(ctx,tx,room,owner,m);if e!=nil{return e};out=append(out,v)}

@@ -4372,10 +4372,13 @@ final class RoomViewModel: ObservableObject {
         session.$realtimeRefreshTick
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
-                guard let self else { return }
+                guard let self, session.sessionGeneration == self.readSessionGeneration else { return }
                 refilterInPlace()
                 captureTopicAnchor(activeTopicId)
-            setActiveTopic(TopicHeal.healed(activeTopicId, topics: topics), session: session, feedback: false)
+                setActiveTopic(TopicHeal.healed(activeTopicId, topics: topics), session: session, feedback: false)
+                if session.usesGoRealtime && session.isForeground && session.activeRoomId == self.conversationId {
+                    loadTopics(session: session)
+                }
             }
             .store(in: &cancellables)
 

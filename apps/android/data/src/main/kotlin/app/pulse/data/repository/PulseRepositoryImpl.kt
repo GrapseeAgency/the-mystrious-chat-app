@@ -580,7 +580,11 @@ class PulseRepositoryImpl constructor(
                     var roomsOK=true
                     for(room in observedLiveRooms.keys.toList().sorted().take(12)){
                         requireConversationOwner(owner,epoch)
-                        if(!dmRetired(room)&&refreshMessagesWindow(room,limit=200,pageBudget=6).isFailure)roomsOK=false
+                        if (!dmRetired(room)) {
+                            if (refreshMessagesWindow(room, limit = 200, pageBudget = 6).isFailure) roomsOK = false
+                            requireConversationOwner(owner, epoch)
+                            if (room.startsWith("g_") && !dmRetired(room) && refreshTopics(room).isFailure) roomsOK = false
+                        }
                     }
                     requireConversationOwner(owner,epoch)
                     fetchSettings()

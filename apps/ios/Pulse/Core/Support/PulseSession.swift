@@ -1123,6 +1123,7 @@ public final class PulseSession: ObservableObject {
 
     private var socket: PulseSocketClient?
     private var goLiveMode=false
+    var usesGoRealtime: Bool { goLiveMode }
     private var nativeLiveTask:Task<Void,Never>?
     private var nativeCallTask:Task<Void,Never>?
     private var nativeCallSendTail:Task<Void,Never>?
