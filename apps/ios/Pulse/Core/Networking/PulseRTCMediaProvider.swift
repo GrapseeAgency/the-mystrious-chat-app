@@ -185,6 +185,7 @@ public final class PulseRTCMediaProvider: PulseCallMediaProviding, PulseGroupCal
     }
 
     var nativeIceServers:[PulseIceServer]?
+    var nativeGroupRelayRequired = false
 
     public func makePeerConnection(delegate: (any PulseCallPeerDelegate)?) -> (any PulseCallPeerConnecting)? {
         PulseRTCPeerAdapter(factory: factory, delegate: delegate, attachLocalAudio:true, iceOverride:nativeIceServers)
@@ -195,7 +196,10 @@ public final class PulseRTCMediaProvider: PulseCallMediaProviding, PulseGroupCal
     public func makeMeshPeerConnection(delegate: (any PulseCallPeerDelegate)?) -> (any PulseGroupCallPeerConnecting)? {
         // Bare adapter - NO internal audio track; the engine attaches the
         // shared tracks (web addTrack-at-creation parity).
-        PulseRTCPeerAdapter(factory: factory, delegate: delegate, attachLocalAudio: false)
+        let ice = nativeIceServers
+        if nativeGroupRelayRequired, ice?.isEmpty != false { return nil }
+        return PulseRTCPeerAdapter(factory: factory, delegate: delegate, attachLocalAudio: false,
+            iceOverride: ice, relayOnly: nativeGroupRelayRequired)
     }
 
     public func makeSharedAudioTrack() -> RTCAudioTrack? {
@@ -353,7 +357,7 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
     /// Full initializer. `attachLocalAudio: false` produces the BARE mesh
     /// adapter (3-d): no local tracks at construction - the group engine
     /// attaches the ONE shared audio/video track pair instead.
-    init?(factory: RTCPeerConnectionFactory, delegate: (any PulseCallPeerDelegate)?, attachLocalAudio: Bool, iceOverride:[PulseIceServer]?=nil) {
+    init?(factory: RTCPeerConnectionFactory, delegate: (any PulseCallPeerDelegate)?, attachLocalAudio: Bool, iceOverride:[PulseIceServer]?=nil, relayOnly: Bool = false) {
         box = PulseRTCDelegateBox(delegate)
         self.factory = factory
 
@@ -378,6 +382,7 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
                 RTCIceServer(urlStrings: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"]),
             ]
         }
+        if relayOnly { config.iceTransportPolicy = .relay }
         config.sdpSemantics = .unifiedPlan
 
         let constraints = RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil)

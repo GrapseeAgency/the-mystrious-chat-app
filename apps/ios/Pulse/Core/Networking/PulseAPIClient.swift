@@ -2116,6 +2116,85 @@ public struct PulseAPIClient: Sendable {
             startedAtMs: receipt.startedAt, members: receipt.members)
     }
 
+    // The Go gateway uses an account-bound, room-scoped transport; legacy
+    // Socket.IO and its HTTP probe keep their original endpoints.
+    private func goGroupPath(_ room: String, _ action: String) -> String {
+        "/api/v2/native-group-calls/\(q(room))/\(action)"
+    }
+
+    func goGroupState(room: String) async throws -> GoGroupState {
+        let result: GoGroupStateReceipt = try await get(goGroupPath(room, "state"))
+        guard result.ownerId == userId, result.version == 1, result.state.confirmed(room: room) else {
+            throw Failure(kind: .validation, message: "Group call state was not confirmed.")
+        }
+        return result.state
+    }
+
+    func goGroupSend(room: String, event: String, call: String, attempt: String, body: [String: Any]) async throws -> GoGroupSignalReceipt {
+        let data = try await postRaw(goGroupPath(room, "signals"), body: body)
+        let result = try decoder.decode(GoGroupSignalReceipt.self, from: data)
+        guard result.ownerId == userId, result.version == 1, result.conversationId == room,
+              result.joinAttemptId == attempt, result.event == event, result.accepted,
+              (event == "gcall:join" ? (result.state?.confirmed(room: room) == true && result.callId == result.state?.callId)
+                : (result.callId == call && result.state == nil)) else {
+            throw Failure(kind: .validation, message: "Group call signal was not confirmed.")
+        }
+        return result
+    }
+
+    func goGroupRing(room: String, call: String, attempt: String) async throws {
+        let data = try await postRaw(goGroupPath(room, "ring"), body: ["callId": call, "joinAttemptId": attempt])
+        let result = try decoder.decode(GoGroupSignalReceipt.self, from: data)
+        guard result.ownerId == userId, result.version == 1, result.conversationId == room,
+              result.joinAttemptId == attempt, result.callId == call, result.accepted else {
+            throw Failure(kind: .validation, message: "Group call ring was not confirmed.")
+        }
+    }
+
+    func goGroupFeed(room: String, call: String, attempt: String, after: Int64) async throws -> GoGroupFeed {
+        let result: GoGroupFeed = try await get(goGroupPath(room, "feed") +
+            "?callId=\(q(call))&joinAttemptId=\(q(attempt))&after=\(after)")
+        let state = result.state
+        guard result.ownerId == userId, result.version == 1, result.joinAttemptId == attempt,
+              state.confirmed(room: room), state.callId == call,
+              state.members.contains(where: { $0.id == userId && $0.participantVersion == attempt }),
+              result.signals.count <= 64, !result.hasMore || result.signals.count == 64 else {
+            throw Failure(kind: .validation, message: "Group call feed identity was not confirmed.")
+        }
+        let roster = Dictionary(uniqueKeysWithValues: state.members.compactMap { member -> (String, String)? in
+            guard let version = member.participantVersion else { return nil }
+            return (member.id, version)
+        })
+        var cursor = after
+        for signal in result.signals {
+            let p = signal.payload
+            guard signal.seq > cursor, p.to == userId, p.from != userId,
+                  p.callId == call, p.conversationId == room, p.recipientVersion == attempt,
+                  roster[p.from] == p.senderVersion, p.kind == state.kind,
+                  ["gcall:offer", "gcall:answer", "gcall:ice"].contains(signal.event),
+                  (signal.event == "gcall:ice" ? (p.candidate?.hasPrefix("candidate:") == true) : (p.sdp?.hasPrefix("v=0") == true)) else {
+                throw Failure(kind: .validation, message: "Group call signal scope was not confirmed.")
+            }
+            cursor = signal.seq
+        }
+        guard result.nextCursor == cursor else {
+            throw Failure(kind: .validation, message: "Group call cursor was not confirmed.")
+        }
+        return result
+    }
+
+    func goGroupRings() async throws -> GoGroupRings {
+        let result: GoGroupRings = try await get("/api/v2/native-group-calls/rings")
+        guard result.ownerId == userId, result.version == 1, result.rings.count <= 20,
+              Set(result.rings.map(\.callId)).count == result.rings.count,
+              result.rings.allSatisfy({ $0.conversationId.hasPrefix("g_") && GoGroupState.identity($0.callId) &&
+                  ["voice", "video"].contains($0.kind) && !$0.caller.id.isEmpty && $0.caller.id != userId &&
+                  PulseFormat.date($0.expiresAt) != nil }) else {
+            throw Failure(kind: .validation, message: "Group call rings were not confirmed.")
+        }
+        return result
+    }
+
     // Wave 7 - collaboration & hub (F-RO / F-HB)
 
     private func q(_ id: String) -> String {

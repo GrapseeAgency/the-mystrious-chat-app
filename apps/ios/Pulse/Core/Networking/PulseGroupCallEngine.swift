@@ -104,6 +104,7 @@ public final class PulseGroupCallEngine: ObservableObject {
     private let media: any PulseGroupCallMediaProviding
     private let apiProvider: () -> PulseAPIClient?
     private let connectedProvider: () -> Bool
+    var goTransport: (() -> PulseGoGroupCalls?)?
     private let voiceCallBusy: () -> Bool
     private let toasts: ToastCenter
     private let activateAudioSession: @MainActor () -> Bool
@@ -455,7 +456,11 @@ public final class PulseGroupCallEngine: ObservableObject {
             guard let self, !Task.isCancelled, self.joinGeneration == ticket,
                   self.joinedConv == conversationId else { return }
             do {
-                try await api.ringGroupCall(conversationId: conversationId, userId: self.viewer.id, kind: resolved, callId: callId)
+                if let go = self.goTransport?() {
+                    try await go.ring(room: conversationId, id: callId)
+                } else {
+                    try await api.ringGroupCall(conversationId: conversationId, userId: self.viewer.id, kind: resolved, callId: callId)
+                }
             } catch {
                 guard !Task.isCancelled, self.joinGeneration == ticket, self.joinedConv == conversationId else { return }
                 self.toasts.show("Could not ring other members")
@@ -505,6 +510,12 @@ public final class PulseGroupCallEngine: ObservableObject {
     /// applyRoster parity - the deterministic mesh rule lives in the policy).
     private func applyRoster(_ roster: [PulseGroupCallMember], rosterConvId: String) {
         guard joinedConv == rosterConvId, mediaReady else { return }
+        let previousVersions = Dictionary(members.map { ($0.id, $0.participantVersion) }, uniquingKeysWith: { first, _ in first })
+        for peer in roster where peer.id != viewer.id && peer.participantVersion != nil {
+            if let previous = previousVersions[peer.id] ?? nil, previous != peer.participantVersion {
+                closePeer(peer.id)
+            }
+        }
         members = roster
         ongoingMembers = roster
         let plan = PulseGroupCallPolicy.rosterPlan(
@@ -769,7 +780,10 @@ public final class PulseGroupCallEngine: ObservableObject {
     private func probeOngoing(conversationId: String, ticket: UUID, joinTicket: UUID) async {
         guard probeGeneration == ticket, joinGeneration == joinTicket, let api = apiProvider() else { return }
         // Socket down / no call → { members: [] } (honest empty).
-        guard let snapshot = try? await api.groupCallState(conversationId: conversationId) else { return }
+        let target: PulseGroupCallStateSnapshot?
+        if let go = goTransport?() { target = try? await go.state(in: conversationId) }
+        else { target = try? await api.groupCallState(conversationId: conversationId) }
+        guard let snapshot = target else { return }
         // Late answers re-verify against the CURRENT context.
         guard probeGeneration == ticket, joinGeneration == joinTicket,
               activeConversationId == conversationId, uiState == .idle, joinedConv == nil else { return }

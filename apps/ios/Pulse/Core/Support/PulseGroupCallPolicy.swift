@@ -103,12 +103,21 @@ public struct PulseGroupCallMember: Codable, Equatable, Hashable, Sendable {
     public var name: String
     public var color: String
     public var avatar: String?
+    var participantVersion: String?
 
-    public init(id: String, name: String, color: String, avatar: String?) {
+    var goSignalRaw: [String: Any] {
+        var result: [String: Any] = ["id": id, "name": name, "color": color]
+        result["avatar"] = avatar
+        result["participantVersion"] = participantVersion
+        return result
+    }
+
+    public init(id: String, name: String, color: String, avatar: String?, participantVersion: String? = nil) {
         self.id = id
         self.name = name
         self.color = color
         self.avatar = avatar
+        self.participantVersion = participantVersion
     }
 
     /// Tolerant decode from a raw relay payload - web fallbacks
@@ -119,7 +128,7 @@ public struct PulseGroupCallMember: Codable, Equatable, Hashable, Sendable {
         let name = (raw["name"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "Someone"
         let color = (raw["color"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "emerald"
         let avatar = (raw["avatar"] as? String).flatMap { $0.isEmpty ? nil : $0 }
-        return PulseGroupCallMember(id: id, name: name, color: color, avatar: avatar)
+        return PulseGroupCallMember(id: id, name: name, color: color, avatar: avatar, participantVersion: raw["participantVersion"] as? String)
     }
 
     /// Roster decode - skips entries without a usable id (web :473-483).

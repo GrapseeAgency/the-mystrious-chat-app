@@ -1153,6 +1153,7 @@ public final class PulseSession: ObservableObject {
         nativeRefreshPending = false
     }
     private var nativeCallTask:Task<Void,Never>?
+    fileprivate var nativeGroupTransport: PulseGoGroupCalls?
     private var nativeCallSendTail:Task<Void,Never>?
     private var nativeCallSendEpoch=UUID()
     private var nativeCallPending=0
@@ -1478,6 +1479,7 @@ public final class PulseSession: ObservableObject {
         stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport()
+        nativeGroupTransport?.stop()
         outbox?.stop()
         connected = false
         toasts.show(message ?? "Session expired. Pending messages are kept until you sign in again.")
@@ -1507,6 +1509,7 @@ public final class PulseSession: ObservableObject {
         stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil;goLiveMode=false
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport();nativeCallMedia=nil
+        nativeGroupTransport?.stop();nativeGroupTransport=nil
         sessionCancellables.removeAll()
         savedRefresh.cancel(); savedSyncTimer?.cancel(); savedSyncTimer = nil
         composerSyncTicket = UUID(); composerSyncTask?.cancel(); composerSyncTask = nil
@@ -1751,6 +1754,8 @@ public final class PulseSession: ObservableObject {
         }
         guard current(),goLiveMode else{return}
         nativeCallTask=Task{[weak self] in await self?.runNativeCallTransport(owner:owner,epoch:epoch)}
+        nativeCallMedia?.nativeGroupRelayRequired = true
+        nativeGroupTransport?.start()
         var fingerprint: String?
         var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
         var nextHintRepair: TimeInterval = 0
@@ -1871,16 +1876,31 @@ public final class PulseSession: ObservableObject {
         callEngine = engine
         Task { await engine.flushCallLogQueue() }
 
+        let groupSignaling = PulseSessionCallSignaling(session: self, group: true)
         let groupEngine = PulseGroupCallEngine(
             viewer: viewer,
-            signaling: signaling,
+            signaling: groupSignaling,
             media: media,
             apiProvider: currentClient,
-            connectedProvider: { [weak self] in self?.generation == epoch && self?.socket?.isJoined == true },
+            connectedProvider: { groupSignaling.isReady },
             voiceCallBusy: { [weak self] in self?.generation == epoch && self?.callEngine?.isBusy == true },
             toasts: toasts,
         )
         groupCallEngine = groupEngine
+        groupEngine.goTransport = { [weak self] in
+            guard let self, self.generation == epoch, self.goLiveMode else { return nil }
+            return self.nativeGroupTransport
+        }
+        nativeGroupTransport = PulseGoGroupCalls(client: client, current: { [weak self] in
+            guard let self else { return false }
+            return self.generation == epoch && self.viewer?.id == viewer.id && self.goLiveMode
+        }, available: { [weak self, weak media] in
+            self?.isForeground == true && media?.nativeIceServers != nil
+        }, emit: { [weak groupEngine] in
+            groupEngine?.handleGroupCallSignal(event: $0, raw: $1)
+        }, disconnected: { [weak groupEngine] in
+            groupEngine?.handleSocketDisconnected()
+        })
         engine.$state.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
         groupEngine.$uiState.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
         groupEngine.$ring.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
@@ -1922,6 +1942,13 @@ public final class PulseSession: ObservableObject {
 
     /// The engine's signaling sender funnels here (the socket is session-owned).
     public var callSignalingReady: Bool { ready && (goLiveMode ? nativeCallReady : socket?.isJoined == true) }
+    fileprivate var groupCallSignalingReady: Bool {
+        ready && (goLiveMode ? nativeGroupTransport?.isReady == true : socket?.isJoined == true)
+    }
+    fileprivate func emitGroupSignal(event: String, payload: [String: Any]) -> Bool {
+        if goLiveMode { return nativeGroupTransport?.send(event: event, raw: payload) ?? false }
+        return socket?.emitCallSignal(event: event, payload: payload) ?? false
+    }
 
     private func loseNativeCallTransport(){
         let wasReady=nativeCallReady
@@ -2665,8 +2692,10 @@ private final class PulseSessionCallSignaling: PulseCallSignalingSending {
     private weak var session: PulseSession?
     private let epoch: UUID
     private let owner: String?
+    private let group: Bool
 
-    init(session: PulseSession) {
+    init(session: PulseSession, group: Bool = false) {
+        self.group = group
         self.session = session
         self.epoch = session.sessionGeneration
         self.owner = session.viewer?.id
@@ -2675,12 +2704,13 @@ private final class PulseSessionCallSignaling: PulseCallSignalingSending {
     var isReady: Bool {
         guard let session, owner != nil, session.sessionGeneration == epoch,
               session.viewer?.id == owner else { return false }
-        return session.callSignalingReady
+        return group ? session.groupCallSignalingReady : session.callSignalingReady
     }
 
     @discardableResult
     func send(event: String, payload: [String: Any]) -> Bool {
         guard isReady else { return false }
-        return session?.emitCallSignal(event: event, payload: payload) ?? false
+        return (group ? session?.emitGroupSignal(event: event, payload: payload) :
+            session?.emitCallSignal(event: event, payload: payload)) ?? false
     }
 }
