@@ -161,28 +161,48 @@ class PulseMessagingService : FirebaseMessagingService() {
                 // The socket path already applies mute/quiet-hours/toast/sound policy.
                 // This exception must come from the trusted, bound gateway.
                 val stamp = PushOriginGate.normalize(data["origin"])
-                val priority = recipient == owner && stamp != null &&
-                    stamp == PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl) && data["priorityContact"] == "true"
-                if (!handledInApp) showMessageNotification(title, body, conversationId, data["messageId"], recipient ?: owner, priority)
+                val bound = recipient == owner && stamp != null &&
+                    stamp == PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl)
+                val priority = bound && data["priorityContact"] == "true"
+                val canonical = bound && data["attentionSource"] == "go-snapshot-v1"
+                // Go live snapshots merge history, not socket arrival events.
+                // Suppressing these pushes as socket duplicates loses alerts.
+                val attention = app.pulse.android.notify.IncomingAttention
+                if (canonical && attention.foreground && conversationId != null &&
+                    attention.activeReadingRoom == conversationId) return
+                if (canonical || !handledInApp) showMessageNotification(
+                    title, body, conversationId, data["messageId"], recipient ?: owner, priority,
+                    if (canonical) data["messageSound"] == "true" else null,
+                    canonical && data["messageVibration"] == "true",
+                )
             }
             else -> Unit // An unknown control event is not an inbound message.
         }
     }
 
     /** The default-importance message push with the room deep-link tap. */
-    private fun showMessageNotification(title: String, body: String, conversationId: String?, messageId: String?, recipientUserId: String?, priority: Boolean) {
+    private fun showMessageNotification(
+        title: String, body: String, conversationId: String?, messageId: String?,
+        recipientUserId: String?, priority: Boolean, accountSound: Boolean?, vibrate: Boolean,
+    ) {
         if (!PulsePush.canPostMessageNotification(this)) return
         // A push can start the process before UI preference collectors run.
         // Read the same persisted window and fail quiet if it is unavailable.
-        val quiet = runCatching { kotlinx.coroutines.runBlocking {
+        val device = runCatching { kotlinx.coroutines.runBlocking {
             kotlinx.coroutines.withTimeoutOrNull(1_000) {
-                combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd) { enabled, start, end ->
-                    app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end)
+                combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd, prefs.soundOn, prefs.viewerId) {
+                    enabled, start, end, sound, localOwner ->
+                    Triple(app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end), sound, localOwner)
                 }.first()
             }
         } }.getOrNull()
-        if (!priority && quiet != false) return
+        if (!priority && device?.first != false) return
+        if (accountSound != null && device?.third != recipientUserId) return
+        if (repository.viewerId?.let { it != recipientUserId } == true) return
         PulsePush.ensureChannels(this)
+        val sound = accountSound == true && device?.second == true
+        val channel = if (accountSound == null) PulsePush.MESSAGES_CHANNEL_ID
+            else PulsePush.messageAttentionChannel(this, sound, vibrate) ?: return
         val deepLink = conversationId?.takeIf { it.isNotBlank() }?.let { conv ->
             PulseDeepLink.roomUri(conv, messageId)
         }
@@ -208,14 +228,23 @@ class PulseMessagingService : FirebaseMessagingService() {
         // pulse-<conversationId> group with a per-conversation summary, so a
         // busy room stacks under ONE tray entry instead of N.
         val groupKey = if (identity != null) PulseMessageNotifications.summaryTag(identity.ownerId, identity.conversationId) else null
-        val notification = NotificationCompat.Builder(this, PulsePush.MESSAGES_CHANNEL_ID)
+        val notification = NotificationCompat.Builder(this, channel)
             .setSmallIcon(app.pulse.android.R.drawable.ic_stat_pulse_message)
             .setContentTitle(title)
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(contentPi)
             .setAutoCancel(true)
-            .apply { if (groupKey != null) setGroup(groupKey) }
+            .apply {
+                if (groupKey != null) {
+                    setGroup(groupKey)
+                    setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+                }
+                if (accountSound != null && android.os.Build.VERSION.SDK_INT < 26) {
+                    setDefaults((if (sound) NotificationCompat.DEFAULT_SOUND else 0) or
+                        (if (vibrate) NotificationCompat.DEFAULT_VIBRATE else 0))
+                }
+            }
         // R10-a - quick reply (RemoteInput): the action routes through
         // PulseReplyReceiver → SendMessageUseCase - the SAME send path the
         // room composer uses, so offline replies queue in the outbox.
@@ -259,7 +288,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                 // R77 - the per-conversation summary the children collapse
                 // under. Same channel, same deep link, GROUP_ALERT_CHILDREN so
                 // only the newest child dings (web renotify cadence).
-                val summary = NotificationCompat.Builder(this, PulsePush.MESSAGES_CHANNEL_ID)
+                val summary = NotificationCompat.Builder(this, channel)
                     .setSmallIcon(app.pulse.android.R.drawable.ic_stat_pulse_message)
                     .setContentTitle(title)
                     .setContentText(body)

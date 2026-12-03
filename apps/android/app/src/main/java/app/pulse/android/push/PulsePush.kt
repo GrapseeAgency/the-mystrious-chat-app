@@ -2,6 +2,8 @@ package app.pulse.android.push
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.media.AudioAttributes
+import android.media.RingtoneManager
 import android.content.Context
 import android.os.Build
 import android.util.Log
@@ -35,6 +37,35 @@ object PulsePush {
 
     /** Notification channel for message pushes (default importance). */
     const val MESSAGES_CHANNEL_ID = "pulse_messages"
+
+    // Selection never bypasses a disabled main Messages channel. Android
+    // owns the final sound/vibration decision for all of these channels.
+    internal fun messageAttentionChannel(context: Context, sound: Boolean, vibrate: Boolean): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || (sound && !vibrate)) return MESSAGES_CHANNEL_ID
+        val variant = when {
+            sound -> MESSAGES_CHANNEL_ID + "_sound_vibration"
+            vibrate -> MESSAGES_CHANNEL_ID + "_vibration"
+            else -> MESSAGES_CHANNEL_ID + "_silent"
+        }
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (manager.getNotificationChannel(variant) == null) {
+            val label = when {
+                sound -> "Messages · Sound and vibration"
+                vibrate -> "Messages · Vibration"
+                else -> "Messages · Silent"
+            }
+            manager.createNotificationChannel(NotificationChannel(variant, label, NotificationManager.IMPORTANCE_DEFAULT).apply {
+                if (!sound) setSound(null, null)
+                else setSound(
+                    RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),
+                    AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build(),
+                )
+                enableVibration(vibrate)
+            })
+        }
+        return manager.getNotificationChannel(variant)
+            ?.takeIf { it.importance != NotificationManager.IMPORTANCE_NONE }?.id
+    }
 
     /** Armed = a real FirebaseApp exists and tokens may be fetched. */
     @Volatile

@@ -145,6 +145,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// RootView assigns - receives the deep link parsed from the tapped
     /// notification (reminder taps produce PulseDeepLink.room).
     @MainActor var handlesForegroundMessage: ((String) -> Bool)?
+    @MainActor var foregroundCanonicalMessage: ((String, String?, Bool) -> UNNotificationPresentationOptions)?
 
     @MainActor public var onDeepLink: ((PulseDeepLink) -> Void)?
 
@@ -207,6 +208,16 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                 // so the OS banner would be duplicate attention on one device.
                 if kind == "message", PulseAppLock.shared.needsLock {
                     completionHandler([])
+                    return
+                }
+                if kind == "message", info["recipientUserId"] as? String == recipient,
+                   let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
+                   stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase),
+                   info["attentionSource"] as? String == "go-snapshot-v1" {
+                    let options = self.foregroundCanonicalMessage?(
+                        recipient, info["conversationId"] as? String, info["priorityContact"] as? String == "true"
+                    ) ?? [.banner, .list]
+                    completionHandler(options)
                     return
                 }
                 completionHandler(self.handlesForegroundMessage?(recipient) == true ? [] : [.banner, .list, .sound])

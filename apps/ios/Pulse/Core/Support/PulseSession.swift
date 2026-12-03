@@ -1138,6 +1138,11 @@ public final class PulseSession: ObservableObject {
     private var socket: PulseSocketClient?
     private var goLiveMode=false
     var usesGoRealtime: Bool { goLiveMode }
+
+    func isReadingPushConversation(_ room: String?) -> Bool {
+        guard let room else { return false }
+        return ready && isForeground && activeRoomId == room && !readAttentionBlocked
+    }
     private var nativeLiveTask:Task<Void,Never>?
     private var nativeRefreshStream: Task<Void, Never>?
     private var nativeRefreshPending = false

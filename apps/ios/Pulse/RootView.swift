@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 /// Pulse design tokens - native mirror of the web palette (emerald on warm neutrals).
 enum PulseTheme {
@@ -133,6 +134,15 @@ struct RootView: View {
             session.setShellReadObscured(shellObscuresReading)
             PulseReminderNotificationDelegate.shared.handlesForegroundMessage = { [weak session] owner in
                 session?.viewer?.id == owner && session?.ready == true && session?.isForeground == true && session?.connected == true
+            }
+            // Go snapshots do not produce socket arrival banners, so APNs
+            // owns this foreground alert unless the conversation is visible.
+            PulseReminderNotificationDelegate.shared.foregroundCanonicalMessage = { [weak session, weak prefs] owner, room, priority in
+                guard let session, session.viewer?.id == owner else { return [] }
+                if session.isReadingPushConversation(room) || prefs?.presenceMode == "dnd" ||
+                    (!priority && prefs?.isQuietHoursNow == true) { return [] }
+                if prefs?.soundOn == true, prefs?.notifSound == true { return [.banner, .list, .sound] }
+                return [.banner, .list]
             }
             session.setForeground(scenePhase == .active)
             // 3-d - push handoff: the registration center reads the live API

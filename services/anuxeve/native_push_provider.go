@@ -17,6 +17,7 @@ import (
  "net/http"
  "net/url"
  "os"
+ "strconv"
  "regexp"
  "strings"
  "sync"
@@ -162,7 +163,7 @@ func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(str
 type nativePushMessage struct {
  platform,environment,token,room,message,recipient,kind string
  expiresAt time.Time
- sound,quiet,priority bool
+ sound,vibrate,quiet,priority bool
 }
 
 type nativePushResult struct {
@@ -174,7 +175,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
  if !n.expiresAt.After(time.Now()){return nativePushResult{}}
  data:=map[string]string{"kind":"message","conversationId":n.room,"messageId":n.message,
   "recipientUserId":n.recipient,"origin":p.origin,"expiresAt":nativeStamp(n.expiresAt),
-  "title":"Anuxeve","body":"New message"}
+  "title":"Anuxeve","body":"New message","attentionSource":"go-snapshot-v1"}
  if n.priority{data["priorityContact"]="true"}
  if n.kind=="read-state"{
   data=map[string]string{"kind":"read-state","conversationId":n.room,"recipientUserId":n.recipient,"origin":p.origin}
@@ -213,6 +214,10 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   req.Header.Set("apns-collapse-id",collapse)
   return p.pushRequest(req,true)
  case "android":
+  if n.kind!="read-state"{
+   data["messageSound"]=strconv.FormatBool(n.sound)
+   data["messageVibration"]=strconv.FormatBool(n.vibrate)
+  }
   if p.firebase==nil{return nativePushResult{}}
   auth,err:=p.firebase.bearer(ctx,p.http)
   if err!=nil{return nativePushResult{retry:true}}
