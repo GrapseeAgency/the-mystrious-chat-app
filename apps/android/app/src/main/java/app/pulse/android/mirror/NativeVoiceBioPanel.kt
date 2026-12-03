@@ -220,28 +220,28 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     val loaded = receipt ?: return
     val settings = loaded.settings
     if (!owns() || (loaded.clip == null && settings?.canRecord != true && settings?.hasRecording != true)) return
-    Column(modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Voice bio", style = MaterialTheme.typography.titleMedium, color = MirrorArt.Text)
+    Column(modifier.fillMaxWidth().padding(vertical = 8.dp).profileSeasonalPanel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Voice bio", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
         loaded.clip?.let { clip ->
             TextButton(onClick = { if (playback != null) playback?.cancel() else play(clip = clip) },
                 enabled = mutation == null && recording == null) { Text(if (playback == null) "Play intro" else "Stop intro") }
         }
         if (own && settings?.canRecord == true) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(visibility == "private", { visibility = "private" }, { Text("Only me") }, enabled = mutation == null)
-                FilterChip(visibility == "connections", { visibility = "connections" }, { Text("Connections") }, enabled = mutation == null)
+                FilterChip(visibility == "private", { visibility = "private" }, { Text("Only me") }, enabled = mutation == null, colors = profileBotanicalChipColors())
+                FilterChip(visibility == "connections", { visibility = "connections" }, { Text("Connections") }, enabled = mutation == null, colors = profileBotanicalChipColors())
             }
             TextButton(onClick = {
                 if (recording != null) stopRecording.set(true)
                 else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startRecording()
                 else mic.launch(Manifest.permission.RECORD_AUDIO)
-            }, enabled = mutation == null) { Text(if (recording == null) "Record intro" else "Finish recording") }
+            }, enabled = mutation == null) { Text(if (recording == null) "Record intro" else "Finish recording", color = if (recording == null) BotanicalChrome.accent else SubPageInk.Rose400) }
             if (candidate != null) {
                 TextButton(onClick = { if (playback != null) playback?.cancel() else play(local = candidate) },
                     enabled = mutation == null) { Text(if (playback == null) "Preview recording" else "Stop preview") }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { save(settings, false, false) }, enabled = mutation == null) { Text("Publish") }
-                    TextButton(onClick = { playback?.cancel(); candidate = null; uploadKey = null }, enabled = mutation == null) { Text("Discard") }
+                    TextButton(onClick = { playback?.cancel(); candidate = null; uploadKey = null }, enabled = mutation == null) { Text("Discard", color = MaterialTheme.colorScheme.error) }
                 }
             } else if (settings.hasRecording && settings.visibility != visibility) {
                 TextButton(onClick = { save(settings, false, true) }, enabled = mutation == null) { Text("Save visibility") }
@@ -254,7 +254,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 onDismissRequest = { removal = false },
                 title = { Text("Remove the voice bio?") },
                 text = { Text("Only this recording is removed from your profile.") },
-                confirmButton = { TextButton(onClick = { removal = false; save(settings, true, false) }) { Text("Remove") } },
+                confirmButton = { TextButton(onClick = { removal = false; save(settings, true, false) }) { Text("Remove", color = MaterialTheme.colorScheme.error) } },
                 dismissButton = { TextButton(onClick = { removal = false }) { Text("Keep") } },
             )
         }

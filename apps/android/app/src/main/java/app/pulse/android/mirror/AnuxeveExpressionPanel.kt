@@ -2,7 +2,6 @@ package app.pulse.android.mirror
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
@@ -61,16 +60,15 @@ internal fun AnuxeveExpressionPanel(repository:PulseRepository,viewer:String,sub
     }
     val loaded=receipt
     if(!current()||(loaded==null&&(!own||error==null)))return
-    val shape=RoundedCornerShape(18.dp)
-    Column(modifier.fillMaxWidth().padding(vertical=8.dp).border(1.dp,MirrorArt.Text.copy(alpha=.12f),shape).padding(12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+    Column(modifier.fillMaxWidth().padding(vertical=8.dp).profileSeasonalPanel().padding(12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
         if(loaded==null){
-            Text(error.orEmpty(),color=MirrorArt.TextSoft)
-            TextButton(onClick={retry++}){Text("Retry")}
+            Text(error.orEmpty(),color=BotanicalChrome.muted)
+            TextButton(onClick={retry++}){Text("Retry", color = BotanicalChrome.accent)}
         }else{
             val style=draft?:loaded.style
             Row(verticalAlignment=Alignment.CenterVertically){
                 Text("Profile expression",color=MirrorArt.Text,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
-                if(own)TextButton(enabled=!busy,onClick={draft=if(draft==null)loaded.style else null;actionError=null}){Text(if(draft==null)"Customize" else "Cancel")}
+                if(own)TextButton(enabled=!busy,onClick={draft=if(draft==null)loaded.style else null;actionError=null}){Text(if(draft==null)"Customize" else "Cancel", color = BotanicalChrome.accent)}
             }
             ExpressionArt(style,loaded.bio)
             if(own&&draft!=null){
@@ -101,7 +99,7 @@ internal fun AnuxeveExpressionPanel(repository:PulseRepository,viewer:String,sub
 private fun ExpressionChoices(label:String,choices:List<String>,selected:String,enabled:Boolean,onSelect:(String)->Unit){
     Text(label,color=MirrorArt.TextSoft,fontSize=12.sp)
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-        choices.forEach{option->FilterChip(selected=selected==option,onClick={onSelect(option)},enabled=enabled,label={Text(human(option))})}
+        choices.forEach{option->FilterChip(selected=selected==option,onClick={onSelect(option)},enabled=enabled,label={Text(human(option))},colors=profileBotanicalChipColors())}
     }
 }
 @Composable

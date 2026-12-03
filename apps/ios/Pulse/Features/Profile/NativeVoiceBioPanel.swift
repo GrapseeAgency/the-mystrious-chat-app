@@ -7,6 +7,7 @@ struct NativeVoiceBioPanel: View {
     @ObservedObject var session: PulseSession
     let subject: String
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var receipt: NativeVoiceBioReceipt?
     @State private var recorder: VoiceRecorder?
     @State private var candidate: Data?
@@ -46,7 +47,7 @@ struct NativeVoiceBioPanel: View {
     @ViewBuilder private var controls: some View {
         if let receipt, receipt.clip != nil || receipt.settings?.canRecord == true || receipt.settings?.hasRecording == true {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Voice bio").font(.headline)
+                Label("Voice bio", systemImage: "waveform").font(.headline)
                 if let clip = receipt.clip {
                     Button(playing ? "Stop intro" : "Play intro") {
                         if playing { cancelAction(); stopPlayback() }
@@ -75,7 +76,7 @@ struct NativeVoiceBioPanel: View {
                             HStack {
                                 Button("Publish recording") { save(settings, remove: false, keep: false) }
                                     .buttonStyle(.borderedProminent)
-                                Button("Discard") { candidate = nil; uploadKey = nil }
+                                Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil }
                             }
                             .disabled(action != nil)
                         } else if settings.hasRecording && settings.visibility != visibility {
@@ -93,8 +94,10 @@ struct NativeVoiceBioPanel: View {
                             }
                     }
                 }
-                if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
+                if let error { Text(error).font(.caption).foregroundStyle(PulseTheme.textSecondary) }
             }
+            .modifier(PulseBotanicalPanelChrome())
+            .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
         }
     }
 

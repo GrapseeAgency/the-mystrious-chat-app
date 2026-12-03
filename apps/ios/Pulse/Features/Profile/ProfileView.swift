@@ -1316,6 +1316,7 @@ struct AnuxeveExpressionPanel:View{
     @State private var actionError:String?
     @State private var retry=0
     @State private var intent:AnuxeveProfileExpression?
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var own:Bool{session.viewer?.id==subject}
     var body:some View{
         VStack(alignment:.leading,spacing:12){
@@ -1341,10 +1342,8 @@ struct AnuxeveExpressionPanel:View{
                 Button("Retry"){retry+=1}
             }
         }
-        .padding(receipt==nil && error==nil ? 0:12)
-        .background{
-            if receipt != nil{RoundedRectangle(cornerRadius:18).strokeBorder(Color.primary.opacity(0.12),lineWidth:1)}
-        }
+        .modifier(PulseBotanicalPanelChrome(showsContent: receipt != nil || (own && error != nil)))
+        .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
         .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil)"){
             let epoch=session.sessionGeneration,api=session.api
             guard intent==nil else{return}
@@ -1622,9 +1621,10 @@ private struct AnuxeveCirclesPanel:View{
  @State private var search="",after="",error=""
  @State private var expanded=false,busy=false
  @State private var request=0
+ @Environment(\.pulseBotanicalTheme) private var botanicalTheme
  var body:some View{
   VStack(alignment:.leading,spacing:10){
-   Button{expanded.toggle()}label:{HStack{Text("Story audience & close friends").font(.headline);Spacer();Image(systemName:expanded ? "chevron.up":"chevron.down")}}.buttonStyle(.plain)
+   Button{expanded.toggle()}label:{HStack{Text("Story audience & close friends").font(.headline);Spacer();Image(systemName:expanded ? "chevron.up":"chevron.down")}}.buttonStyle(.plain).accessibilityValue(expanded ? "Expanded" : "Collapsed")
    if expanded{
     if let data{
      Text("Applies to every active story. Close friends must also share a conversation.").font(.caption).foregroundStyle(.secondary)
@@ -1635,12 +1635,14 @@ private struct AnuxeveCirclesPanel:View{
      Button("Search"){after="";request+=1}
      ForEach(candidates.filter{p in !selected.contains(where:{$0.id==p.id})}){p in HStack{Text(p.name);Spacer();Button("Add"){if selected.count<100{selected.append(p)}}.disabled(selected.count>=100)}}
      if let cursor=data.nextCursor{Button("More connections"){after=cursor;request+=1}}
-     Button("Save audience"){save()}.buttonStyle(.borderedProminent).disabled(busy)
+     Button(busy ? "Saving…" : "Save audience"){save()}.buttonStyle(.borderedProminent).disabled(busy)
      Button("Reload saved settings"){after="";self.data=nil;request+=1}
     }else if error.isEmpty{ProgressView()}
     if !error.isEmpty{Text(error).font(.caption).foregroundStyle(.red);Button("Retry"){request+=1}}
    }
-  }.padding(12)
+  }
+  .modifier(PulseBotanicalPanelChrome())
+  .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
   .task(id:"\(expanded)-\(request)-\(session.sessionGeneration)"){
    guard expanded else{return}
    let epoch=session.sessionGeneration,api=session.api
