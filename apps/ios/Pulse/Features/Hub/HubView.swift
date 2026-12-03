@@ -1291,6 +1291,15 @@ private struct HubAppDetailSheet: View {
         self.onOpenCommunity = onOpenCommunity
     }
 
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.colorScheme) private var appDetailScheme
+
+    private var seasonal: Bool { [PulseUiThemeId.glass, .sakura, .birch].contains(season) }
+
+    private var detailQuietFill: Color {
+        seasonal ? PulseTheme.emberChrome.opacity(0.84) : Color(uiColor: .secondarySystemBackground)
+    }
+
     private var appId: String { String(currentApp.n) }
     private var tagline: String? { catalog.taglines[appId] }
     private var installState: WireAppInstallState? { vm.installs[appId] }
@@ -1318,7 +1327,14 @@ private struct HubAppDetailSheet: View {
                 }
             }
             .disabled(vm.appBusy.contains("install:" + appId) || vm.appBusy.contains("community:" + appId))
-            .background(Color(.systemBackground))
+            .background {
+                if seasonal {
+                    PulseSeasonalBackdrop().ignoresSafeArea()
+                } else {
+                    Color(.systemBackground).ignoresSafeArea()
+                }
+            }
+            .environment(\.colorScheme, seasonal ? .dark : appDetailScheme)
             .navigationTitle(currentApp.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
@@ -1358,7 +1374,7 @@ private struct HubAppDetailSheet: View {
                         .monospacedDigit()
                         .padding(.horizontal, 5)
                         .padding(.vertical, 1)
-                        .background(Capsule().fill(Color(uiColor: .secondarySystemBackground)))
+                        .background(Capsule().fill(detailQuietFill))
                 }
             }
             .foregroundStyle(tab == id ? PulseTheme.emberGlowBottom : Color.secondary)
@@ -1412,7 +1428,7 @@ private struct HubAppDetailSheet: View {
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                         .frame(width: 26, height: 26)
-                        .background(Circle().fill(Color(uiColor: .secondarySystemBackground)))
+                        .background(Circle().fill(detailQuietFill))
                         .overlay(Circle().strokeBorder(Color(.systemBackground), lineWidth: 2))
                 }
             }
@@ -1474,7 +1490,7 @@ private struct HubAppDetailSheet: View {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(installed ? PulseTheme.emberGlowBottom.opacity(0.12) : PulseTheme.emberGlowBottom),
             )
-            .foregroundStyle(installed ? PulseTheme.emberGlowBottom : Color.white)
+            .foregroundStyle(installed ? PulseTheme.emberGlowBottom : (seasonal ? PulseTheme.emberChrome : .white))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(installed ? "Disconnect from \(currentApp.name)" : "Connect to \(currentApp.name)")

@@ -667,13 +667,23 @@ struct OnboardingView: View {
         }
     }
 
+    private var onboardingSeasonal: Bool {
+        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
+    }
+    private var onboardingAction: Color {
+        onboardingSeasonal ? PulseTheme.emberGlowTop : emerald600
+    }
+    private var onboardingActionInk: Color {
+        onboardingSeasonal ? PulseTheme.emberChrome : .white
+    }
+
     private func primaryButton(title: String, icon: String?, enabled: Bool, loading: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if loading {
                     ProgressView()
                         .controlSize(.mini)
-                        .tint(.white)
+                        .tint(onboardingActionInk)
                 }
                 Text(title)
                     .font(.system(size: 15, weight: .semibold))
@@ -685,10 +695,10 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(emerald600.opacity(enabled ? 1.0 : 0.5)),
+                    .fill(onboardingAction.opacity(enabled ? 1.0 : 0.5)),
             )
-            .foregroundStyle(.white)
-            .shadow(color: emerald600.opacity(0.2), radius: 6, y: 3)
+            .foregroundStyle(onboardingActionInk)
+            .shadow(color: onboardingAction.opacity(0.2), radius: 6, y: 3)
         }
         .buttonStyle(PulseButtonStyle())
         .disabled(!enabled)
@@ -750,8 +760,8 @@ struct OnboardingView: View {
                             .font(.system(size: 14, weight: .semibold))
                     }
                     .frame(maxWidth: .infinity, minHeight: 42)
-                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(emerald600))
-                    .foregroundStyle(.white)
+                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(onboardingAction))
+                    .foregroundStyle(onboardingActionInk)
                 }
                 .buttonStyle(PulseButtonStyle())
                 .disabled(viewModel.confirming)

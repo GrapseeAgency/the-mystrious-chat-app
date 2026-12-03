@@ -220,7 +220,10 @@ private fun MirrorHubAppContent(
     Column(
         Modifier
             .fillMaxSize()
-            .background(SubPageInk.Page)
+            .then(botanicalSurface(
+                app.pulse.ui.LocalPulseUiTheme.current,
+                Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page)),
+            ))
             .statusBarsPadding(),
     ) {
         // HubSubHeader (web 1074-1082): title = app name, subtitle = category,
@@ -228,7 +231,7 @@ private fun MirrorHubAppContent(
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(SubPageInk.Panel)
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                 .border(1.dp, SubPageInk.PanelBorder)
                 .padding(start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -281,7 +284,7 @@ private fun MirrorHubAppContent(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .background(SubPageInk.Page)
+                    .background(app.pulse.ui.seasonalModalBase(SubPageInk.Page))
                     .padding(horizontal = 8.dp),
             ) {
                 tabLabels.forEachIndexed { index, label ->
@@ -381,7 +384,7 @@ private fun MirrorHubAppContent(
                             Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(SubPageInk.Panel)
+                                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                                 .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp))
                                 .padding(16.dp),
                         ) {
@@ -437,7 +440,7 @@ private fun MirrorHubAppContent(
                                         Modifier
                                             .heightIn(min = 28.dp)
                                             .clip(CircleShape)
-                                            .background(SubPageInk.GlassPill)
+                                            .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
                                             .border(1.dp, SubPageInk.PanelBorder, CircleShape)
                                             .mirrorPressClick(onClick = {
                                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -471,7 +474,7 @@ private fun MirrorHubAppContent(
                                             Modifier
                                                 .heightIn(min = 28.dp)
                                                 .clip(CircleShape)
-                                                .background(SubPageInk.GlassPill)
+                                                .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
                                                 .border(1.dp, SubPageInk.PanelBorder, CircleShape)
                                                 .padding(horizontal = 10.dp, vertical = 5.dp),
                                             verticalAlignment = Alignment.CenterVertically,
@@ -677,7 +680,7 @@ private fun MirrorHubAppContent(
                                             Modifier
                                                 .size(44.dp)
                                                 .clip(CircleShape)
-                                                .background(SubPageInk.GlassPill)
+                                                .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
                                                 .border(1.dp, SubPageInk.PanelBorder, CircleShape)
                                                 .mirrorPressClick(onClick = {
                                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -701,7 +704,7 @@ private fun MirrorHubAppContent(
                                                         .width(228.dp)
                                                         .padding(top = 50.dp)
                                                         .clip(RoundedCornerShape(16.dp))
-                                                        .background(Color(0xF21C1610))
+                                                        .background(BotanicalChrome.sheet)
                                                         .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                                                         .padding(vertical = 6.dp),
                                                 ) {
@@ -770,7 +773,7 @@ private fun MirrorHubAppContent(
                             Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(SubPageInk.Panel)
+                                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                                 .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp)),
                         ) {
                             Text(
@@ -848,7 +851,7 @@ private fun MirrorHubAppContent(
                                             Modifier
                                                 .width(104.dp)
                                                 .clip(RoundedCornerShape(16.dp))
-                                                .background(SubPageInk.Panel)
+                                                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                                                 .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp))
                                                 .mirrorPressClick(onClick = {
                                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -918,13 +921,16 @@ private fun MirrorHubAppUnknown(appId: Int, onBack: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(SubPageInk.Page)
+            .then(botanicalSurface(
+                app.pulse.ui.LocalPulseUiTheme.current,
+                Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page)),
+            ))
             .statusBarsPadding(),
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(SubPageInk.Panel)
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                 .border(1.dp, SubPageInk.PanelBorder)
                 .padding(start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1059,7 +1065,7 @@ private fun HubAppCommunityPanel(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(SubPageInk.Panel)
+                    .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                     .border(1.dp, Color(0x2EFFFFFF), RoundedCornerShape(16.dp))
                     .padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -1132,7 +1138,7 @@ private fun HubAppCommunityPanel(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(SubPageInk.Panel)
+                    .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                     .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp))
                     .padding(16.dp),
             ) {
@@ -1311,7 +1317,7 @@ private fun HubAppCommunityPanel(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(SubPageInk.Panel)
+                    .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                     .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp)),
             ) {
                 Row(
@@ -1436,7 +1442,7 @@ private fun HubAppConnectorsPanel(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(SubPageInk.Panel)
+            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
             .border(1.dp, if (installed) Color(0x66F59E0B) else SubPageInk.PanelBorder, RoundedCornerShape(16.dp))
             .padding(16.dp),
     ) {
@@ -1526,7 +1532,7 @@ private fun HubAppConnectorsPanel(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(SubPageInk.Panel)
+                    .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                     .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp)),
             ) {
                 Row(
@@ -1636,7 +1642,7 @@ private fun HubAppSkeletonCard(lines: Int) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(SubPageInk.Panel)
+            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
             .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -1685,7 +1691,7 @@ private fun HubAppStateCard(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(SubPageInk.Panel)
+            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
             .border(1.dp, Color(0x2EFFFFFF), RoundedCornerShape(16.dp))
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
