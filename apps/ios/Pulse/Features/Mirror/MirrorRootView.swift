@@ -1886,12 +1886,9 @@ struct MirrorRoomView: View {
     var body: some View {
         VStack(spacing: 0) {
             if let pending = pendingAttachment {
-                HStack {
-                    Text(pending.envelope.fileName ?? "Attachment kept — not queued").font(.caption).lineLimit(1)
-                    Spacer()
-                    Button("Retry") { sendPendingAttachment() }
-                    Button("Discard", role: .destructive) { pendingAttachment = nil }
-                }.padding(10)
+                recoveredAttachmentPanel(fileName: pending.envelope.fileName)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
             }
             // header: bg #0d0906/70, hairline bottom, back / 40 avatar / title+subtitle / 3 icons
             VStack(spacing: 0) {
@@ -2721,6 +2718,41 @@ struct MirrorRoomView: View {
                 return false
             }
         })
+    }
+
+    private func recoveredAttachmentPanel(fileName: String?) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label("Attachment kept, not queued", systemImage: "paperclip")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(MirrorArt.text)
+            if let fileName, !fileName.isEmpty {
+                Text(fileName)
+                    .font(.caption)
+                    .foregroundStyle(MirrorArt.textSoft)
+                    .lineLimit(2)
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { recoveredAttachmentActions }
+                    .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: 4) { recoveredAttachmentActions }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(PulseBotanicalPanelChrome())
+    }
+
+    @ViewBuilder
+    private var recoveredAttachmentActions: some View {
+        Button { sendPendingAttachment() } label: {
+            Label("Retry", systemImage: "arrow.clockwise")
+                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        Button(role: .destructive) { pendingAttachment = nil } label: {
+            Label("Discard", systemImage: "trash")
+                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
     }
 
     private func prepareAttachment(dataUrl: String, envelope: PulseOutboxForward) {

@@ -2071,9 +2071,26 @@ internal fun MirrorRoom(
                         MirrorComposerBar(glyph = "LTriangleAlert", tint = MirrorArt.Red, text = it, onCancel = { sendError = null })
                     }
                     if (!voiceBusy && !recording && recordFileRef.value != null && recordedDurationMs > 0L) {
-                        Row {
-                            androidx.compose.material3.TextButton(onClick = { sendRecording() }) { Text("Send voice note") }
-                            androidx.compose.material3.TextButton(onClick = { cancelRecording(); sendError = null }) { Text("Discard voice note") }
+                        val shape = RoundedCornerShape(14.dp)
+                        Column(
+                            Modifier.fillMaxWidth()
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .background(BotanicalChrome.field, shape)
+                                .border(1.dp, BotanicalChrome.border, shape)
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                        ) {
+                            Text("Voice note kept", color = BotanicalChrome.text, fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                androidx.compose.material3.TextButton(
+                                    onClick = { sendRecording() },
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                ) { Text("Send voice note", color = BotanicalChrome.accent) }
+                                androidx.compose.material3.TextButton(
+                                    onClick = { cancelRecording(); sendError = null },
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                ) { Text("Discard voice note", color = MirrorArt.Red) }
+                            }
                         }
                     }
                 }
