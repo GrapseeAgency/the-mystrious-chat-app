@@ -2646,7 +2646,7 @@ internal fun MirrorRoom(
                         // must scroll, never clip
                         .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.72f, 520f).dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color(0xF21C1610))
+                        .background(BotanicalChrome.sheet)
                         .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                         .verticalScroll(rememberScrollState())
                         .padding(6.dp)
@@ -3238,10 +3238,11 @@ private fun MirrorRoomMenuLabel(text: String) {
 /** Web trailing pill: rounded-full 10px bold, neutral white/8 or accent variants. */
 @Composable
 private fun MirrorRoomMenuPill(text: String, style: String) {
+    val accent = BotanicalChrome.accent
     val (bg, fg) = when (style) {
-        "accent" -> MirrorArt.Accent to Color(0xFFFFFFFF)
-        "accentSoft" -> MirrorArt.Accent2.copy(alpha = 0.2f) to MirrorArt.Accent2
-        "accentUp" -> MirrorArt.Accent2.copy(alpha = 0.15f) to MirrorArt.Accent2
+        "accent" -> accent to app.pulse.ui.pulseInkOnAccent(accent)
+        "accentSoft" -> accent.copy(alpha = 0.2f) to accent
+        "accentUp" -> accent.copy(alpha = 0.15f) to accent
         else -> Color.White.copy(alpha = 0.08f) to MirrorArt.TextSoft
     }
     Text(
@@ -3276,7 +3277,7 @@ private fun MirrorRoomMenuItem(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (pressed) Color.White.copy(alpha = 0.10f) else Color.Transparent)
+            .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.13f) else Color.Transparent)
             .clickable(
                 interactionSource = interaction,
                 indication = null,
@@ -3289,14 +3290,14 @@ private fun MirrorRoomMenuItem(
     ) {
         MirrorLucideIcon(
             icon,
-            tint = iconColor,
+            tint = BotanicalChrome.glyph(iconColor),
             modifier = Modifier
                 .size(16.dp)
                 .graphicsLayer { rotationZ = iconRotate },
         )
         Text(
             label,
-            color = labelColor,
+            color = BotanicalChrome.glyph(labelColor),
             fontSize = 13.5.sp,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),
@@ -3734,7 +3735,7 @@ private fun MirrorPhraseManager(
             Modifier
                 .padding(16.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xF21C1610))
+                .background(BotanicalChrome.sheet)
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                 .padding(10.dp)
                 .clickable(enabled = false) {},

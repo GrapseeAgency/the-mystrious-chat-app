@@ -575,13 +575,24 @@ struct MirrorHomeKebab: View {
                 MirrorKebabRow(icon: "archivebox", label: "Archived", trailing: "\(archivedCount)", action: onArchived)
             }
             .frame(width: 240)
-            .background(MirrorArt.gapInk.opacity(0.95))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .modifier(MirrorSeasonalMenuChrome())
             .padding(.trailing, 12)
             .padding(.top, 60)
             .shadow(color: .black.opacity(0.5), radius: 18, y: 8)
         }
+    }
+}
+
+private struct MirrorSeasonalMenuChrome: ViewModifier {
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    func body(content: Content) -> some View {
+        let seasonal = botanicalTheme.seasonalAppearance != nil
+        let shape = RoundedRectangle(cornerRadius: 16)
+        content
+            .background(shape.fill(seasonal ? PulseTheme.emberChrome : MirrorArt.gapInk.opacity(0.95)))
+            .overlay(shape.strokeBorder(seasonal ? PulseTheme.emberGlowTop.opacity(0.22) : MirrorArt.hairline, lineWidth: 1))
+            .clipShape(shape)
     }
 }
 
@@ -590,18 +601,25 @@ struct MirrorKebabRow: View {
     let label: String
     var trailing: String = ""
     let action: () -> Void
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var iconInk: Color {
+        botanicalTheme.seasonalAppearance == nil ? MirrorArt.dim : PulseTheme.emberGlowTop
+    }
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 15)).foregroundColor(MirrorArt.dim).frame(width: 20)
+                Image(systemName: icon).font(.system(size: 15)).foregroundColor(iconInk).frame(width: 20)
+                    .accessibilityHidden(true)
                 Text(label).font(.system(size: 13.5, weight: .medium)).foregroundColor(MirrorArt.text)
                 Spacer(minLength: 0)
                 if !trailing.isEmpty {
-                    Text(trailing).font(.system(size: 11, weight: .semibold)).foregroundColor(MirrorArt.faint)
+                    Text(trailing).font(.system(size: 11, weight: .semibold)).foregroundColor(MirrorArt.textSoft)
                 }
             }
             .padding(.horizontal, 12).padding(.vertical, 11)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1234,9 +1252,7 @@ private struct MirrorProfileKebab: View {
                 MirrorKebabRow(icon: "gearshape", label: "Settings (exit preview)", action: onSettings)
             }
             .frame(width: 240)
-            .background(MirrorArt.gapInk.opacity(0.95))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .modifier(MirrorSeasonalMenuChrome())
             .padding(.trailing, 12)
             .padding(.top, 60)
             .shadow(color: .black.opacity(0.5), radius: 18, y: 8)
@@ -3144,9 +3160,7 @@ struct MirrorRoomKebab: View {
                 }
             }
             .frame(width: 224)
-            .background(MirrorArt.gapInk.opacity(0.95))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .modifier(MirrorSeasonalMenuChrome())
             .padding(.trailing, 8)
             .padding(.top, 62)
             .shadow(color: .black.opacity(0.5), radius: 16, y: 8)

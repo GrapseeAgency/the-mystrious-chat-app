@@ -96,8 +96,8 @@ internal fun MirrorProfileMoreMenu(
                 // the fillMaxWidth rows must not stretch the menu edge to edge.
                 .width(232.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                 .padding(6.dp)
                 .clickable(enabled = false) {},
         ) {
@@ -113,7 +113,7 @@ internal fun MirrorProfileMoreMenu(
                 Modifier
                     .height(1.dp)
                     .fillMaxWidth()
-                    .background(MirrorArt.Hairline),
+                    .background(BotanicalChrome.border),
             )
             MirrorProfileMoreItem("PStar", "Saved messages") {
                 onDismiss()
@@ -131,14 +131,14 @@ private fun MirrorProfileMoreItem(glyph: String, label: String, onClick: () -> U
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (pressed) Color.White.copy(alpha = 0.07f) else Color.Transparent)
+            .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.13f) else Color.Transparent)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        MirrorPhosphorIcon(glyph, tint = MirrorArt.Dim, modifier = Modifier.size(18.dp))
-        Text(label, color = MirrorArt.Text, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
+        MirrorPhosphorIcon(glyph, tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
+        Text(label, color = BotanicalChrome.text, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -977,8 +977,8 @@ private fun MirrorHandleDialog(
             Modifier
                 .widthIn(max = 320.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(18.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(18.dp))
                 .clickable(enabled = false) {}
                 .padding(18.dp),
         ) {
@@ -986,7 +986,7 @@ private fun MirrorHandleDialog(
             Spacer(Modifier.height(4.dp))
             Text(
                 "Friends can find you by it. Letters, numbers and underscores.",
-                color = MirrorArt.Dim,
+                color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
             )
@@ -995,12 +995,12 @@ private fun MirrorHandleDialog(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(MirrorArt.White7)
-                    .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
+                    .background(BotanicalChrome.field)
+                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
                     .padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("@", color = MirrorArt.Accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("@", color = BotanicalChrome.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 BasicTextField(
                     value = handle,
                     onValueChange = { raw ->
@@ -1008,8 +1008,8 @@ private fun MirrorHandleDialog(
                         error = null
                     },
                     singleLine = true,
-                    textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                    cursorBrush = SolidColor(MirrorArt.Accent),
+                    textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp),
+                    cursorBrush = SolidColor(BotanicalChrome.accent),
                     modifier = Modifier
                         .weight(1f)
                         .padding(vertical = 10.dp),
@@ -1036,7 +1036,7 @@ private fun MirrorHandleDialog(
                         .weight(1f)
                         .height(44.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
+                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
                         .clickable(onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1047,7 +1047,7 @@ private fun MirrorHandleDialog(
                         .weight(1f)
                         .height(44.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (handle.isNotBlank() && !busy) MirrorArt.Accent else MirrorArt.Chip)
+                        .background(if (handle.isNotBlank() && !busy) BotanicalChrome.accent else BotanicalChrome.field)
                         .clickable(enabled = handle.isNotBlank() && !busy) {
                             busy = true
                             val candidate = handle.trim()
@@ -1070,7 +1070,7 @@ private fun MirrorHandleDialog(
                 ) {
                     Text(
                         if (busy) "Checking" else "Save",
-                        color = if (handle.isNotBlank() && !busy) Color(0xFF241304) else MirrorArt.Dim,
+                        color = if (handle.isNotBlank() && !busy) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -1096,8 +1096,8 @@ internal fun MirrorSignOutDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
             Modifier
                 .widthIn(max = 320.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(18.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(18.dp))
                 .clickable(enabled = false) {}
                 .padding(18.dp),
         ) {
@@ -1105,7 +1105,7 @@ internal fun MirrorSignOutDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
             Spacer(Modifier.height(6.dp))
             Text(
                 "You'll return to the welcome screen. Nothing is deleted - you can always create or join back in later.",
-                color = MirrorArt.Dim,
+                color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
             )
@@ -1116,7 +1116,7 @@ internal fun MirrorSignOutDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
                         .weight(1f)
                         .height(44.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
+                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
                         .clickable(onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {

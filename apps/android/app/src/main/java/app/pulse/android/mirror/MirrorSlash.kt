@@ -143,8 +143,8 @@ internal fun MirrorSlashPalette(
             .padding(horizontal = 12.dp)
             .padding(bottom = 4.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xF21C1610))
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp)),
+            .background(BotanicalChrome.sheet)
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp)),
     ) {
         Column(
             Modifier
@@ -158,7 +158,7 @@ internal fun MirrorSlashPalette(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (active) MirrorArt.ChipActive else Color.Transparent)
+                        .background(if (active) BotanicalChrome.accent.copy(alpha = 0.16f) else Color.Transparent)
                         .clickable { onPick(command.cmd) }
                         .padding(horizontal = 10.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -178,7 +178,7 @@ internal fun MirrorSlashPalette(
                         Row {
                             Text(
                                 command.cmd,
-                                color = MirrorArt.Text,
+                                color = BotanicalChrome.text,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,

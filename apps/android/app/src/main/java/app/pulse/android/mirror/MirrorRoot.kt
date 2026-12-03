@@ -1452,13 +1452,13 @@ private fun MirrorPipChat(
             .width(272.dp)
             .heightIn(max = 336.dp)
             .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xF21C1610))
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(18.dp)),
+            .background(BotanicalChrome.sheet)
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(18.dp)),
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(MirrorArt.Panel)
+                .background(BotanicalChrome.panel)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1473,7 +1473,7 @@ private fun MirrorPipChat(
             )
             Text(
                 "Expand",
-                color = MirrorArt.Accent2,
+                color = BotanicalChrome.accent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
@@ -1510,7 +1510,7 @@ private fun MirrorPipChat(
                         Text(
                             // Section-5 anonymity audit: glance cards obey the anon mask.
                             message.displayAuthorName,
-                            color = MirrorArt.Accent2,
+                            color = BotanicalChrome.accent,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                         )

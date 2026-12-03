@@ -400,8 +400,8 @@ internal fun MirrorKebabMenu(
                 // web KEBAB_CONTENT_CLS: max-h-[min(70vh,560px)] overflow-y-auto
                 .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.7f, 560f).dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                 .verticalScroll(rememberScrollState())
                 .padding(6.dp)
                 .clickable(enabled = false) {},
@@ -412,7 +412,7 @@ internal fun MirrorKebabMenu(
             MirrorKebabItem("PPencilSimpleBold", "New chat", onClick = { onDismiss(); onNewChat() })
             MirrorKebabItem("LUsers", "New group", onClick = { onDismiss(); onNewGroup() })
             MirrorKebabItem("LTicket", "Join with code", onClick = { onDismiss(); onJoinCode() })
-            Spacer(Modifier.height(1.dp).fillMaxWidth().background(MirrorArt.Hairline))
+            Spacer(Modifier.height(1.dp).fillMaxWidth().background(BotanicalChrome.border))
             MirrorKebabLabel("Browse")
             MirrorKebabItem("LBookUser", "Contacts", onClick = { onDismiss(); onContacts() })
             MirrorKebabItem("LPhone", "Calls", onClick = { onDismiss(); onCalls() })
@@ -431,7 +431,7 @@ internal fun MirrorKebabMenu(
             MirrorKebabItem("LAtSign", "Mentions", trailing = if (mentionCount > 0) (if (mentionCount > 99) "99+" else mentionCount.toString()) else "", onClick = { onDismiss(); onMentions() })
             MirrorKebabItem("LRadio", "Channels", trailing = channelCount.toString(), onClick = { onDismiss(); onChannels() })
             MirrorKebabItem("LFolderPlus", "Folders", onClick = { onDismiss(); onFolders() })
-            Spacer(Modifier.height(1.dp).fillMaxWidth().background(MirrorArt.Hairline))
+            Spacer(Modifier.height(1.dp).fillMaxWidth().background(BotanicalChrome.border))
             MirrorKebabLabel("System")
             MirrorKebabItem("LBookmark", "Saved", onClick = { onDismiss(); onSaved() })
             MirrorKebabItem("LCircleDashed", "Stories", onClick = { onDismiss(); onStories() })
@@ -471,18 +471,18 @@ private fun MirrorKebabItem(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (pressed) Color.White.copy(alpha = 0.07f) else Color.Transparent)
+            .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.13f) else Color.Transparent)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (glyph.startsWith("P")) {
-            MirrorPhosphorIcon(glyph, tint = MirrorArt.Dim, modifier = Modifier.size(18.dp))
+            MirrorPhosphorIcon(glyph, tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
         } else {
-            MirrorLucideIcon(glyph, tint = MirrorArt.Dim, modifier = Modifier.size(18.dp))
+            MirrorLucideIcon(glyph, tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
         }
-        Text(label, color = MirrorArt.Text, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = BotanicalChrome.text, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
         if (trailing.isNotEmpty()) {
             Spacer(Modifier.weight(1f))
             Text(
