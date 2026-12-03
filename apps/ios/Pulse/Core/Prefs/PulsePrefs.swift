@@ -825,18 +825,27 @@ public final class PulsePrefs: ObservableObject {
         quietHoursOn = enabled
         defaults.set(enabled, forKey: Self.quietHoursOnKey)
         Self.applyHapticGate(enabled: hapticsOn, quietNow: isQuietHoursNow)
+        if defaults === UserDefaults.standard {
+            PulsePushRegistrationCenter.shared.refreshDevicePolicy()
+        }
     }
 
     public func setQuietStart(_ value: String) {
         quietStart = value
         defaults.set(value, forKey: Self.quietStartKey)
         Self.applyHapticGate(enabled: hapticsOn, quietNow: isQuietHoursNow)
+        if defaults === UserDefaults.standard {
+            PulsePushRegistrationCenter.shared.refreshDevicePolicy()
+        }
     }
 
     public func setQuietEnd(_ value: String) {
         quietEnd = value
         defaults.set(value, forKey: Self.quietEndKey)
         Self.applyHapticGate(enabled: hapticsOn, quietNow: isQuietHoursNow)
+        if defaults === UserDefaults.standard {
+            PulsePushRegistrationCenter.shared.refreshDevicePolicy()
+        }
     }
 
     public func setHapticsOn(_ enabled: Bool) {

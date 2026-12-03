@@ -55,11 +55,13 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  var digest string
  var ciphertext []byte
  var revision int64
+ var start,end *int
+ var zone *string
  // Reauthorize after claiming, not from the state at enqueue time. Jobs
  // contain identifiers only. A rebound device never inherits the old job.
  err:=s.db.QueryRowContext(ctx,`SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
   d.revision,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at),
-  coalesce((p.extras->>'notifSound')::boolean,true)
+  coalesce((p.extras->>'notifSound')::boolean,true),d.quiet_start,d.quiet_end,d.quiet_timezone
  FROM native_push_outbox q JOIN native_push_devices d ON d.id=q.device_id AND d.revision=q.device_revision
  JOIN messages m ON m.id=q.message_id JOIN rooms r ON r.id=m.room_id
  JOIN accounts a ON a.id=d.account_id
@@ -70,7 +72,7 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  AND `+liveMessage+" AND "+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
  AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=d.account_id)`,job.message,job.device,job.attempt).
- Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound)
+ Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&start,&end,&zone)
  if errors.Is(err,sql.ErrNoRows){return s.finishNativePush(ctx,job,false)}
  if err!=nil{return err}
  box,err:=s.nativePushTokenCipher()
@@ -79,6 +81,10 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  token,err:=box.Open(nil,ciphertext[:box.NonceSize()],ciphertext[box.NonceSize():],[]byte(digest))
  if err!=nil{return s.finishNativePush(ctx,job,false)}
  notice.token=string(token)
+ if start!=nil&&end!=nil&&zone!=nil{
+  hours:=nativeDeviceQuietHours{StartMinute:*start,EndMinute:*end,TimeZone:*zone}
+  notice.quiet=hours.active(time.Now())
+ }
  result:=s.push.sendMessage(ctx,notice)
  if result.unregistered{
   var invalid any

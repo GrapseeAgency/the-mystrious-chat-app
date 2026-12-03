@@ -1928,10 +1928,16 @@ public struct PulseAPIClient: Sendable {
 
     // 3-d - push registration + group calls
 
+    public struct PushQuietHours: Equatable, Sendable {
+        public let startMinute: Int
+        public let endMinute: Int
+        public let timeZone: String
+    }
+
     /// POST /api/push/register { userId, platform: 'ios', token } → { ok, id }.
     /// Upsert keyed by the unique token - re-registrations rebind the user.
     public func registerPushToken(userId: String, platform: String, token: String,
-                                   apnsEnvironment: String? = nil) async throws {
+                                   apnsEnvironment: String? = nil, quietHours: PushQuietHours? = nil) async throws {
         var body: [String: Any] = [
             "userId": userId,
             "platform": platform,
@@ -1940,6 +1946,12 @@ public struct PulseAPIClient: Sendable {
         ]
         if let apnsEnvironment, !apnsEnvironment.isEmpty {
             body["apnsEnvironment"] = apnsEnvironment
+        }
+        if let quietHours {
+            body["quietHours"] = [
+                "startMinute": quietHours.startMinute, "endMinute": quietHours.endMinute,
+                "timeZone": quietHours.timeZone
+            ] as [String: Any]
         }
         _ = try await postRaw("/api/push/register", body: body)
     }

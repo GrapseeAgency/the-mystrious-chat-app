@@ -783,3 +783,8 @@ CREATE TABLE IF NOT EXISTS native_push_outbox (
 CREATE INDEX IF NOT EXISTS native_push_outbox_ready_idx ON native_push_outbox(next_attempt_at,message_id,device_id);
 CREATE INDEX IF NOT EXISTS native_push_outbox_device_idx ON native_push_outbox(device_id);
 CREATE INDEX IF NOT EXISTS native_push_outbox_expiry_idx ON native_push_outbox(expires_at);
+
+-- Local device wall-clock schedule, not a UTC offset or an account-wide mute.
+ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_start int CHECK(quiet_start BETWEEN 0 AND 1439);
+ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_end int CHECK(quiet_end BETWEEN 0 AND 1439);
+ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_timezone text CHECK(length(quiet_timezone) BETWEEN 1 AND 128);

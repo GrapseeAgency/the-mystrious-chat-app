@@ -162,7 +162,7 @@ func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(str
 type nativePushMessage struct {
  platform,environment,token,room,message,recipient string
  expiresAt time.Time
- sound bool
+ sound,quiet bool
 }
 
 type nativePushResult struct {
@@ -182,6 +182,12 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   if err!=nil{return nativePushResult{retry:true}}
   aps:=map[string]any{"alert":map[string]string{"title":data["title"],"body":data["body"]},"content-available":1,"category":"PULSE_MSG"}
   if n.sound{aps["sound"]="default"}
+  pushType,priority:="alert","10"
+  if n.quiet{
+   aps=map[string]any{"content-available":1}
+   data["kind"]="read-state"
+   pushType,priority="background","5"
+  }
   body:=map[string]any{"aps":aps}
   for k,v:=range data{if k!="title"&&k!="body"{body[k]=v}}
   host:="api.push.apple.com"
@@ -192,8 +198,8 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   req.Header.Set("authorization","bearer "+auth)
   req.Header.Set("content-type","application/json")
   req.Header.Set("apns-topic",p.apple.bundle)
-  req.Header.Set("apns-push-type","alert")
-  req.Header.Set("apns-priority","10")
+  req.Header.Set("apns-push-type",pushType)
+  req.Header.Set("apns-priority",priority)
   req.Header.Set("apns-expiration","0")
   req.Header.Set("apns-collapse-id",n.message)
   return p.pushRequest(req,true)

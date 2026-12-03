@@ -194,6 +194,11 @@ public enum PulsePushNotifications {
 public final class PulseAppDelegate: NSObject, UIApplicationDelegate {
 
     @MainActor
+    public func applicationSignificantTimeChange(_ application: UIApplication) {
+        PulsePushRegistrationCenter.shared.refreshDevicePolicy()
+    }
+
+    @MainActor
     public func application(_ application: UIApplication,
         didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
         guard let kind = userInfo["kind"] as? String else { return .noData }
@@ -310,6 +315,10 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     private var apiProvider: (() -> PulseAPIClient?)?
     private var lastRegisteredUserId: String?
     private var lastRegisteredToken: String?
+    private var lastRegisteredQuietHours: PulseAPIClient.PushQuietHours?
+    private var lastRegisteredOrigin: String?
+    private var registrationPending = false
+    private var registrationGeneration = 0
     private var registrationTask: Task<Void, Never>?
 
     private static let tokenKey = "push.apnsTokenHex"
@@ -400,7 +409,10 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     /// prompts - requestAuthorization returns the determined verdict.
     func reprobeIfGranted() {
         switch status {
-        case .registered, .registering, .authorizing, .tokenCaptured:
+        case .registered:
+            refreshDevicePolicy()
+            return
+        case .registering, .authorizing, .tokenCaptured:
             return
         case .permissionDenied, .idle, .gatewayUnconfigured, .failed:
             break
@@ -477,12 +489,16 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     /// local state is dead either way; a failed DELETE can only leave the
     /// SERVER row behind, which the next successful register upserts away).
     public func deactivate() {
+        registrationGeneration &+= 1
+        registrationPending = false
         registrationTask?.cancel()
         registrationTask = nil
         let hex = deviceTokenHex
         deviceTokenHex = nil
         lastRegisteredUserId = nil
         lastRegisteredToken = nil
+        lastRegisteredQuietHours = nil
+        lastRegisteredOrigin = nil
         UserDefaults.standard.removeObject(forKey: Self.tokenKey)
         status = .idle
         guard let hex, !hex.isEmpty else {
@@ -507,11 +523,34 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         }
     }
 
+    func refreshDevicePolicy() {
+        scheduleRegistration()
+    }
+
+    // Serialize edits: a slower response for an old window may never
+    // overwrite a newer window submitted by this device.
     private func scheduleRegistration() {
-        registrationTask?.cancel()
+        registrationPending = true
+        guard registrationTask == nil else { return }
+        let generation = registrationGeneration
         registrationTask = Task { [weak self] in
-            await self?.registerCurrentToken()
+            guard let self else { return }
+            while self.registrationPending && !Task.isCancelled && self.registrationGeneration == generation {
+                self.registrationPending = false
+                await self.registerCurrentToken()
+            }
+            if self.registrationGeneration == generation {
+                self.registrationTask = nil
+            }
         }
+    }
+
+    private func deviceQuietHours() -> PulseAPIClient.PushQuietHours? {
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: PulsePrefs.quietHoursOnKey) else { return nil }
+        let start = PulseWave8Logic.minutesOf(defaults.string(forKey: PulsePrefs.quietStartKey) ?? "22:00")
+        let end = PulseWave8Logic.minutesOf(defaults.string(forKey: PulsePrefs.quietEndKey) ?? "07:00")
+        return .init(startMinute: start, endMinute: end, timeZone: TimeZone.autoupdatingCurrent.identifier)
     }
 
     private func registerCurrentToken() async {
@@ -528,13 +567,16 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             status = .tokenCaptured
             return
         }
-        if lastRegisteredUserId == userId, lastRegisteredToken == hex, status == .registered {
-            return // already bound
+        let quietHours = deviceQuietHours()
+        let origin = api.baseURL.absoluteString
+        if lastRegisteredUserId == userId, lastRegisteredToken == hex, lastRegisteredOrigin == origin,
+           lastRegisteredQuietHours == quietHours, status == .registered {
+            return // already bound with this device policy
         }
         status = .registering
         do {
             try await api.registerPushToken(userId: userId, platform: "ios", token: hex,
-                apnsEnvironment: Self.declaredApnsEnvironment)
+                apnsEnvironment: Self.declaredApnsEnvironment, quietHours: quietHours)
             if Task.isCancelled {
                 // Task 5-d - deactivate() (sign-out) or a re-schedule
                 // superseded this run AFTER the request may have landed: the
@@ -547,6 +589,8 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             }
             lastRegisteredUserId = userId
             lastRegisteredToken = hex
+            lastRegisteredQuietHours = quietHours
+            lastRegisteredOrigin = origin
             status = .registered
             NSLog("Pulse push: device registered for user %@", userId)
         } catch {

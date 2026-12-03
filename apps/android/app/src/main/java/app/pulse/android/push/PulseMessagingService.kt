@@ -16,6 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 
 /**
@@ -167,9 +168,16 @@ class PulseMessagingService : FirebaseMessagingService() {
     /** The default-importance message push with the room deep-link tap. */
     private fun showMessageNotification(title: String, body: String, conversationId: String?, messageId: String?, recipientUserId: String?) {
         if (!PulsePush.canPostMessageNotification(this)) return
-        // Device-local quiet hours gate the OS banner exactly like the reminder
-        // notifier and the foreground socket ding (evaluated now, never cached).
-        if (app.pulse.android.notify.ReminderAlertPolicy.quietNow()) return
+        // A push can start the process before UI preference collectors run.
+        // Read the same persisted window and fail quiet if it is unavailable.
+        val quiet = runCatching { kotlinx.coroutines.runBlocking {
+            kotlinx.coroutines.withTimeoutOrNull(1_000) {
+                combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd) { enabled, start, end ->
+                    app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end)
+                }.first()
+            }
+        } }.getOrNull()
+        if (quiet != false) return
         PulsePush.ensureChannels(this)
         val deepLink = conversationId?.takeIf { it.isNotBlank() }?.let { conv ->
             PulseDeepLink.roomUri(conv, messageId)
