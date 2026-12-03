@@ -6472,6 +6472,7 @@ private struct AnuxeveInteractiveMessage: View {
                         if abs($0.translation.width) > 24 { revealed = true }
                     })
                     AnuxeveShakeReveal { revealed = true }
+                    AnuxeveBlowReveal { revealed = true }
                 } else {
                     Text(content).textSelection(.enabled)
                     Button("Cover again") { revealed = false }.font(.caption).buttonStyle(.plain)

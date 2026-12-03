@@ -56,7 +56,7 @@ targets:
         UIBackgroundModes: [fetch, remote-notification, voip]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSFaceIDUsageDescription: Pulse uses Face ID to unlock your private chats.
-        NSMicrophoneUsageDescription: Pulse uses the microphone for voice notes, voice rooms and calls.
+        NSMicrophoneUsageDescription: Pulse uses the microphone for voice features and when you choose blow to reveal a message.
         NSMotionUsageDescription: Pulse uses device motion only when you enable shake to reveal a message.
         # Wave R1-W2D — video calls capture the camera through WebRTC; the
         # description covers every camera surface (photos, video notes, calls).

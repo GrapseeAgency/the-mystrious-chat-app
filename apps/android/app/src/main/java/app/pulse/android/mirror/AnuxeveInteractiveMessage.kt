@@ -34,6 +34,7 @@ internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,co
                 Text("Swipe or tap · visual only",color=color.copy(alpha=.8f),fontSize=11.sp)
             }
             AnuxeveShakeReveal(id,content,color){revealed=true}
+            AnuxeveBlowReveal(id,content,color){revealed=true}
         }else{
             Text(content,color=color,fontSize=15.sp,lineHeight=20.sp)
             Text("Cover again",color=color,fontSize=12.sp,modifier=Modifier.clickable{revealed=false}.padding(vertical=8.dp))
