@@ -1118,6 +1118,8 @@ private fun MgrLeaderboardDrawer(
     viewerId: String,
     onDismiss: () -> Unit,
 ) {
+    val accent = BotanicalChrome.accent
+    val secondaryInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     var page by remember { mutableStateOf<LeaderboardPageDto?>(null) }
     var loadError by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -1156,7 +1158,7 @@ private fun MgrLeaderboardDrawer(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .background(BotanicalChrome.sheet)
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .clickable(enabled = false) {}
                 .navigationBarsPadding()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -1166,14 +1168,14 @@ private fun MgrLeaderboardDrawer(
                 Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFFFBBF24), Color(0xFFD97706)))),
+                    .background(accent.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LTrophy", tint = Color.White, modifier = Modifier.size(20.dp))
+                MirrorLucideIcon("LTrophy", tint = accent, modifier = Modifier.size(20.dp))
             }
             Column(Modifier.weight(1f)) {
                 Text("Leaderboard", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("Points - wins - XP · live every 20s", color = MirrorArt.Faint, fontSize = 11.sp)
+                Text("Points - wins - XP · live every 20s", color = secondaryInk, fontSize = 11.sp)
             }
             MgrIconButton("Close leaderboard", onClick = onDismiss) {
                 MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp))
@@ -1189,9 +1191,9 @@ private fun MgrLeaderboardDrawer(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Faint, modifier = Modifier.size(18.dp))
+                MirrorLucideIcon("LLoaderCircle", tint = accent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Ranking the room…", color = MirrorArt.Faint, fontSize = 13.sp)
+                Text("Ranking the room…", color = secondaryInk, fontSize = 13.sp)
             }
             loadError -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Could not load the leaderboard.", color = MirrorArt.TextSoft, fontSize = 13.sp)
@@ -1200,7 +1202,7 @@ private fun MgrLeaderboardDrawer(
             }
             rows != null && rows.isEmpty() -> Text(
                 "No members to rank yet.",
-                color = MirrorArt.Faint,
+                color = secondaryInk,
                 fontSize = 13.sp,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1228,19 +1230,20 @@ private fun MgrLeaderboardDrawer(
 
 @Composable
 private fun MgrLeaderboardRow(row: LeaderboardRowDto, index: Int, maxXp: Long, viewerId: String) {
+    val accent = BotanicalChrome.accent
     val isMe = row.userId == viewerId
     val pct = if (maxXp > 0) ((row.xp * 100L) / maxXp).toInt().coerceIn(4, 100) else 0
     Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (isMe) MgrInk.AmberSoft else MgrInk.Glass)
-            .border(1.dp, if (isMe) Color(0x99FFB454) else MirrorArt.Hairline, RoundedCornerShape(16.dp))
+            .background(if (isMe) accent.copy(alpha = 0.14f) else BotanicalChrome.field)
+            .border(1.dp, if (isMe) accent.copy(alpha = 0.42f) else BotanicalChrome.border, RoundedCornerShape(16.dp))
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                if (index < 3) "${index + 1}" else "${index + 1}",
+                "${index + 1}",
                 color = when (index) {
                     0 -> MgrInk.Bronze
                     1 -> MirrorArt.Dim
@@ -1274,12 +1277,12 @@ private fun MgrLeaderboardRow(row: LeaderboardRowDto, index: Int, maxXp: Long, v
                     if (isMe) {
                         Text(
                             "You",
-                            color = MirrorArt.Accent2,
+                            color = accent,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(Color(0x33FFB454))
+                                .background(accent.copy(alpha = 0.20f))
                                 .padding(horizontal = 6.dp, vertical = 2.dp),
                         )
                     }
@@ -1303,7 +1306,7 @@ private fun MgrLeaderboardRow(row: LeaderboardRowDto, index: Int, maxXp: Long, v
             }
             Spacer(Modifier.width(8.dp))
             Column(horizontalAlignment = Alignment.End) {
-                Text("${row.xp}", color = MirrorArt.Accent2, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                Text("${row.xp}", color = accent, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                 Text("XP", color = MirrorArt.Faint, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
             }
         }

@@ -524,6 +524,7 @@ struct Wave7RedPacketCreateSheet: View {
                     }
                 }
             }
+            .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("Red packet")
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -738,6 +739,7 @@ struct Wave7GameCreateSheet: View {
             }
             .disabled(!operations.pending.isEmpty)
             .overlay { if !operations.pending.isEmpty { ProgressView("Sending challenge…") } }
+            .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("Tic-tac-toe")
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -867,6 +869,7 @@ struct Wave7TournamentCreateSheet: View {
             }
             .disabled(!operations.pending.isEmpty)
             .overlay { if !operations.pending.isEmpty { ProgressView("Starting season…") } }
+            .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("New tournament")
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -876,7 +879,6 @@ struct Wave7TournamentCreateSheet: View {
 
 // MARK: - Kanban (F-RO-04)
 
-@MainActor
 private struct Wave7SeasonalToolChrome: ViewModifier {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
@@ -891,6 +893,7 @@ private struct Wave7SeasonalToolChrome: ViewModifier {
     }
 }
 
+@MainActor
 struct Wave7KanbanSheet: View {
     let conversationId: String
     let viewerId: String
@@ -1533,8 +1536,17 @@ struct Wave7LeaderboardSheet: View {
     let loadGlobal: () async -> WireLeaderboardPage?
     @Environment(\.dismiss) private var dismiss
 
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var scopeGlobal = false
+    @State private var resultScope: Bool?
+    @State private var loading = true
+    @State private var loadFailed = false
+    @State private var reload = 0
     @State private var rows: [WireLeaderboardRow] = []
+
+    private var rankAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
 
     var body: some View {
         NavigationStack {
@@ -1542,14 +1554,21 @@ struct Wave7LeaderboardSheet: View {
                 Section {
                     Button(scopeGlobal ? "This room" : "Global") { scopeGlobal.toggle() }
                 }
-                if rows.isEmpty {
-                    Section { Text("No standings yet - send messages, win games, join tournaments.").foregroundStyle(.secondary) }
+                if loading || resultScope != scopeGlobal {
+                    Section { ProgressView("Loading standings…").tint(rankAccent) }
+                } else if loadFailed {
+                    Section {
+                        Text("Could not load standings.").foregroundStyle(PulseTheme.textSecondary)
+                        Button("Retry") { loading = true; reload += 1 }
+                    }
+                } else if rows.isEmpty {
+                    Section { Text("No standings yet.").foregroundStyle(PulseTheme.textSecondary) }
                 }
-                ForEach(Array(rows.enumerated()), id: \.offset) { i, row in
+                ForEach(Array(((loading || resultScope != scopeGlobal) ? [] : rows).enumerated()), id: \.offset) { i, row in
                     HStack {
                         Text("#\(i + 1)")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(PulseTheme.color(named: "emerald"))
+                            .foregroundStyle(rankAccent)
                             .frame(width: 40, alignment: .leading)
                         Text(row.name ?? "")
                             .lineLimit(1)
@@ -1560,11 +1579,18 @@ struct Wave7LeaderboardSheet: View {
                     }
                 }
             }
+            .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("Leaderboard")
             .navigationBarTitleDisplayMode(.inline)
-            .task(id: scopeGlobal) {
-                let page = await (scopeGlobal ? loadGlobal() : loadRoom())
+            .task(id: "\(scopeGlobal):\(reload)") {
+                let requestedScope = scopeGlobal
+                loading = true
+                let page = await (requestedScope ? loadGlobal() : loadRoom())
+                guard !Task.isCancelled, requestedScope == scopeGlobal else { return }
                 rows = page?.rows ?? []
+                loadFailed = page == nil
+                resultScope = requestedScope
+                loading = false
             }
         }
     }
