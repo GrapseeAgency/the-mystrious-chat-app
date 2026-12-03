@@ -889,6 +889,9 @@ private struct CapsuleDock: View {
     // R50-c - More → Hub (tab jump parity with the shared dock context).
     var onHub: () -> Void = {}
 
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+
     @State private var moreOpen = false
     @State private var wobbling: PulseTab?
     @State private var wobbleAngle = 0.0
@@ -950,11 +953,16 @@ private struct CapsuleDock: View {
                     .minimumScaleFactor(0.75)
             }
             .frame(maxWidth: .infinity, minHeight: 56)
+            .background {
+                if isActive && seasonal {
+                    Capsule().fill(PulseTheme.emberGlowTop.opacity(0.10))
+                }
+            }
             .overlay(alignment: .top) {
                 if isActive {
-                    // 4pt red signal dot, centered 3pt under the icon.
+                    // Navigation selection uses a seasonal dot; unread keeps its red badge.
                     Circle()
-                        .fill(PulseTheme.emberRed)
+                        .fill(seasonal ? PulseTheme.emberGlowTop : PulseTheme.emberRed)
                         .frame(width: 4, height: 4)
                         .offset(y: 27)
                         .accessibilityHidden(true)
@@ -976,6 +984,7 @@ private struct CapsuleDock: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isActive ? .isSelected : [])
         .rotationEffect(.degrees(wobbling == target ? wobbleAngle : 0))
         // Section 15 reduced-motion: the tab-active/badge springs are gated -
         // state still lands, nothing bounces.
@@ -991,10 +1000,10 @@ private struct CapsuleDock: View {
         } label: {
             Image(systemName: "plus")
                 .font(.system(size: 24, weight: .medium))
-                .foregroundStyle(.white)
+                .foregroundStyle(seasonal ? PulseTheme.emberChrome : Color.white)
                 .frame(width: 56, height: 56)
-                .background(Circle().fill(Color.white.opacity(0.10)))
-                .overlay(Circle().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+                .background(Circle().fill(seasonal ? PulseTheme.emberGlowTop : Color.white.opacity(0.10)))
+                .overlay(Circle().strokeBorder(PulseTheme.emberGlassButtonRim, lineWidth: 1))
                 .contentShape(Circle())
         }
         .buttonStyle(DockPressStyle())

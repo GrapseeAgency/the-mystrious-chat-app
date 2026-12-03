@@ -6,6 +6,9 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.animation.core.Animatable
@@ -612,17 +615,32 @@ internal fun MirrorHome(
     }
 }
 
-/** 44dp bare header icon button - web HEADER_ICON_CLS: no chrome, 22dp glyph. */
+/** App-owned inbox controls keep a quiet resting glyph and a visible press/focus ring. */
 @Composable
 private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val focused by interaction.collectIsFocusedAsState()
     Box(
         Modifier
             .size(44.dp)
             .clip(CircleShape)
-            .clickable(onClick = onClick),
+            .background(if (pressed || focused) BotanicalChrome.selectionLow else Color.Transparent)
+            .border(1.dp, if (focused) BotanicalChrome.accent else if (pressed) BotanicalChrome.selectionRing else Color.Transparent, CircleShape)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                role = androidx.compose.ui.semantics.Role.Button,
+                onClick = onClick,
+            ),
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon(glyph, tint = MirrorArt.Text, modifier = Modifier.size(22.dp))
+        MirrorLucideIcon(
+            glyph,
+            tint = if (pressed || focused) BotanicalChrome.accent else BotanicalChrome.text,
+            modifier = Modifier.size(22.dp),
+            description = label,
+        )
     }
 }
 

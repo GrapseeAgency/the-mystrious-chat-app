@@ -30,6 +30,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,7 +63,7 @@ internal fun MirrorDock(
     Row(
         modifier.navigationBarsPadding().padding(horizontal=8.dp,vertical=8.dp)
             .widthIn(max=480.dp).fillMaxWidth().clip(CircleShape).background(BotanicalChrome.panel)
-            .border(1.dp,MirrorArt.Hairline,CircleShape).padding(4.dp),
+            .border(1.dp,BotanicalChrome.border,CircleShape).padding(4.dp),
         verticalAlignment=Alignment.CenterVertically,
     ){
         MirrorDockItem(MirrorTab.Chats,"PChats","Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f))
@@ -67,7 +71,13 @@ internal fun MirrorDock(
         Box(Modifier.weight(1f),contentAlignment=Alignment.Center){
             Box(Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.fab)
                 .mirrorPressClick(onClick=onFab),contentAlignment=Alignment.Center){
-                MirrorLucideIcon("LPlus",tint=Color.White,modifier=Modifier.size(24.dp))
+                val classic = app.pulse.ui.LocalPulseUiTheme.current == app.pulse.ui.PulseUiTheme.GLASS
+                MirrorLucideIcon(
+                    "LPlus",
+                    tint = if (classic) Color(0xFF21160F) else Color.White,
+                    modifier = Modifier.size(24.dp),
+                    description = "New chat",
+                )
             }
         }
         MirrorDockItem(MirrorTab.Hub,"PBellRinging","Alerts",activeTab==MirrorTab.Hub,0,onTab,Modifier.weight(1f))
@@ -113,6 +123,9 @@ private fun MirrorDockItem(
     Box(
         modifier
             .heightIn(min = 54.dp)
+            .clip(CircleShape)
+            .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
+            .semantics { selected = active; role = Role.Tab }
             .mirrorPressClick(onClick = { onTab(tab) }),
         contentAlignment = Alignment.Center,
     ) {

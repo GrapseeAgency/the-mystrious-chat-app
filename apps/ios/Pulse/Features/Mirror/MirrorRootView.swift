@@ -1561,6 +1561,8 @@ struct MirrorDock: View {
     @Binding var tab: Int
     let unread: Int
     let onFab: () -> Void
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
 
     var body: some View {
         HStack(spacing: 10) {
@@ -1568,9 +1570,13 @@ struct MirrorDock: View {
                 MirrorDockItem(icon:"ellipsis.bubble",label:"Home",active:tab==0,badge:unread){tab=0}
                 MirrorDockItem(icon:"safari",label:"Explore",active:tab==1,badge:0){tab=1}
                 Button(action:onFab){
-                    Image(systemName:"plus").font(.system(size:22,weight:.semibold)).foregroundColor(MirrorArt.text)
-                        .frame(width:48,height:48).background(MirrorArt.glass7).clipShape(Circle())
-                }.accessibilityLabel("New chat")
+                    Image(systemName: "plus").font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(seasonal ? PulseTheme.emberChrome : MirrorArt.text)
+                        .frame(width: 48, height: 48)
+                        .background(Circle().fill(seasonal ? PulseTheme.emberGlowTop : MirrorArt.glass7))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("New chat")
                 MirrorDockItem(icon:"bell",label:"Alerts",active:tab==2,badge:0){tab=2}
                 MirrorDockItem(icon: "person.crop.circle", label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
             }
@@ -1590,6 +1596,7 @@ struct MirrorDockItem: View {
     let active: Bool
     let badge: Int
     let action: () -> Void
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     var body: some View {
         Button(action: action) {
@@ -1607,7 +1614,15 @@ struct MirrorDockItem: View {
                 Text(label).font(.system(size: 10, weight: .medium)).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                if active && botanicalTheme.seasonalAppearance != nil {
+                    Capsule().fill(PulseTheme.emberGlowTop.opacity(0.10))
+                }
+            }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 
