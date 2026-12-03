@@ -76,7 +76,7 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,clientID))
  if err==nil{
   if old.DeletedAt!=nil||(old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now())){return fail(410,"Attachment no longer available.")}
-  var oldExpiry int;if err=tx.QueryRowContext(ctx,"SELECT expiry_seconds FROM messages WHERE id=$1",old.ID).Scan(&oldExpiry);err!=nil{return err}
+  var oldExpiry int;if err=tx.QueryRowContext(ctx,"SELECT coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&oldExpiry);err!=nil{return err}
   if oldExpiry!=expiry||old.FileName==nil||*old.FileName!=name{return fail(409,"Upload identity already used.")}
   var stored string;if err=tx.QueryRowContext(ctx,"SELECT digest FROM message_media WHERE message_id=$1",old.ID).Scan(&stored);err!=nil{return err};if stored!=digest{return fail(409,"Upload identity already used for different bytes.")}
   if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil

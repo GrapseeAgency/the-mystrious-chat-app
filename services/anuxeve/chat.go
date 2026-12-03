@@ -88,7 +88,7 @@ func (s *server) send(w http.ResponseWriter,r *http.Request)error{
  old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,b.ClientID))
  if err==nil{
   if old.DeletedAt!=nil||(old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now())){return fail(410,"Message no longer available.")}
-  var stored *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT request_digest,expiry_seconds FROM messages WHERE id=$1",old.ID).Scan(&stored,&expiry);err!=nil{return err}
+  var stored *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT request_digest,coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&stored,&expiry);err!=nil{return err}
   if old.FileName!=nil||expiry!=b.ExpirySeconds||(stored!=nil&&*stored!=messageDigest(b.Body,b.Effect,b.ExpirySeconds))||(stored==nil&&(old.Body!=b.Body||old.Effect!=b.Effect)){return fail(409,"Send identity already used.")};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil}
  if !errors.Is(err,sql.ErrNoRows){return err}
  id,err:=randomHex(16);if err!=nil{return err}

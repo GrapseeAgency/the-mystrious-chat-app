@@ -226,6 +226,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}",s.nativeRoom)
  route(m,"PATCH /api/conversations/{room}",s.nativeUpdateGroupMetadata)
  route(m,"PATCH /api/conversations/{room}/screen-privacy",s.nativeSetScreenPrivacy)
+ route(m,"PATCH /api/conversations/{room}/disappearing",s.nativeSetDisappearing)
  route(m,"PATCH /api/messages/{message}",s.nativeEdit)
  route(m,"DELETE /api/messages/{message}",s.nativeDelete)
  route(m,"GET /api/anuxeve/dm-deletion/{room}",s.nativeRetirementRead)
@@ -319,7 +320,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

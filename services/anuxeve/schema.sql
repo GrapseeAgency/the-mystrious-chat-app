@@ -192,6 +192,26 @@ ALTER TABLE messages ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS expires_at timestamptz;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS expiry_seconds integer NOT NULL DEFAULT 0 CHECK(expiry_seconds IN (0,3600,86400,604800));
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS request_digest text;
+-- Duration saved on a message is effective; retry identity still uses the
+-- supplied duration. Existing rows need neither rewriting nor backfill.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS requested_expiry_seconds integer;
+ALTER TABLE messages DROP CONSTRAINT IF EXISTS messages_expiry_seconds_check;
+ALTER TABLE messages ADD CONSTRAINT messages_expiry_seconds_check CHECK(expiry_seconds IN (0,3600,86400,604800,2592000));
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS native_expiry_seconds integer NOT NULL DEFAULT 0
+ CHECK(native_expiry_seconds IN (0,86400,604800,2592000));
+CREATE OR REPLACE FUNCTION anuxeve_apply_room_expiry() RETURNS trigger LANGUAGE plpgsql AS $expiry$
+DECLARE room_ttl integer;
+BEGIN
+ SELECT native_expiry_seconds INTO room_ttl FROM rooms WHERE id=NEW.room_id;
+ IF room_ttl>0 AND (NEW.expiry_seconds=0 OR room_ttl<NEW.expiry_seconds) THEN
+  NEW.requested_expiry_seconds:=NEW.expiry_seconds;
+  NEW.expiry_seconds:=room_ttl;
+  NEW.expires_at:=NEW.created_at+make_interval(secs=>room_ttl);
+ END IF;
+ RETURN NEW;
+END $expiry$;
+DROP TRIGGER IF EXISTS anuxeve_room_message_expiry ON messages;
+CREATE TRIGGER anuxeve_room_message_expiry BEFORE INSERT ON messages FOR EACH ROW EXECUTE FUNCTION anuxeve_apply_room_expiry();
 CREATE INDEX IF NOT EXISTS messages_expiry_idx ON messages(expires_at) WHERE expires_at IS NOT NULL AND deleted_at IS NULL;
 CREATE TABLE IF NOT EXISTS chat_preferences(
  account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
