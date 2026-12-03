@@ -40,14 +40,25 @@ type nativeSendInput struct{
  SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Content string `json:"content"`;Kind string `json:"kind,omitempty"`;Payload map[string]any `json:"payload,omitempty"`;ReplyToID *string `json:"replyToId,omitempty"`;ParentID *string `json:"parentId,omitempty"`;TopicID *string `json:"topicId,omitempty"`;ImagePath *string `json:"imagePath,omitempty"`;AudioPath *string `json:"audioPath,omitempty"`;DurationMS *float64 `json:"durationMs,omitempty"`;FilePath *string `json:"filePath,omitempty"`;FileName *string `json:"fileName,omitempty"`;FileSize *int64 `json:"fileSize,omitempty"`;ViewOnce bool `json:"viewOnce,omitempty"`;Anon bool `json:"anon,omitempty"`
 }
 func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
- owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
- var b nativeSendInput;if err=decode(w,r,&b);err!=nil{return err};if b.SenderID!=owner{return fail(403,"Account mismatch.")}
- if b.Kind==""{b.Kind="text"};if b.ParentID!=nil||b.TopicID!=nil||b.ViewOnce||b.Anon||!oneOf(b.Kind,"text","image","audio","file"){return fail(409,"This message mode is unavailable on the migration target.")}
+ owner,err:=s.actor(r);if err!=nil{return err}
+ var b nativeSendInput;if err=decode(w,r,&b);err!=nil{return err}
+ return s.nativeSendOwned(w,r,owner,b)
+}
+func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner string,b nativeSendInput)error{
+ ctx:=r.Context();room:=r.PathValue("room")
+ if b.SenderID!=owner{return fail(403,"Account mismatch.")}
+ if b.Kind==""{b.Kind="text"};if b.ParentID!=nil||b.TopicID!=nil||b.ViewOnce||b.Anon||!oneOf(b.Kind,"text","image","audio","file","poll"){return fail(409,"This message mode is unavailable on the migration target.")}
  b.Content=strings.TrimSpace(b.Content);if !clientIDRE.MatchString(b.ClientID)||utf8.RuneCountInString(b.Content)>8000{return fail(400,"Invalid message.")}
- effect:="none";if len(b.Payload)>0{v,ok:=b.Payload["effect"].(string);if b.Kind!="text"||len(b.Payload)!=1||!ok||!oneOf(v,"explosive","magic"){return fail(400,"Unsupported message effect.")};effect=v}
+ var options []string
+ effect:="none"
+ if b.Kind=="poll"{
+  var err error
+  options,err=normalizeNativePoll(b.Content,b.Payload);if err!=nil{return err}
+  b.Payload=map[string]any{"question":b.Content,"options":options}
+ }else if len(b.Payload)>0{v,ok:=b.Payload["effect"].(string);if b.Kind!="text"||len(b.Payload)!=1||!ok||!oneOf(v,"explosive","magic"){return fail(400,"Unsupported message effect.")};effect=v}
  var mediaPath *string;var ms *int64
  switch b.Kind{
- case "text":if b.Content==""||b.ImagePath!=nil||b.AudioPath!=nil||b.FilePath!=nil||b.DurationMS!=nil||b.FileName!=nil||b.FileSize!=nil{return fail(400,"Invalid text message.")}
+ case "text","poll":if b.Content==""||b.ImagePath!=nil||b.AudioPath!=nil||b.FilePath!=nil||b.DurationMS!=nil||b.FileName!=nil||b.FileSize!=nil{return fail(400,"Invalid text message.")}
  case "image":mediaPath=b.ImagePath;if mediaPath==nil||b.AudioPath!=nil||b.FilePath!=nil||b.DurationMS!=nil||b.FileName!=nil||b.FileSize!=nil{return fail(400,"Invalid photo message.")}
  case "audio":mediaPath=b.AudioPath;if mediaPath==nil||b.ImagePath!=nil||b.FilePath!=nil||b.FileName!=nil||b.FileSize!=nil||b.DurationMS==nil||math.IsNaN(*b.DurationMS)||math.IsInf(*b.DurationMS,0)||*b.DurationMS<1||*b.DurationMS>600000{return fail(400,"Invalid voice note.")};v:=int64(math.Round(*b.DurationMS));ms=&v
  case "file":mediaPath=b.FilePath;if mediaPath==nil||b.ImagePath!=nil||b.AudioPath!=nil||b.DurationMS!=nil||b.FileName==nil||b.FileSize==nil||*b.FileSize<1||*b.FileSize>perFileLimit{return fail(400,"Invalid document.")};n:=cleanFilename(*b.FileName);if n==""||n!=*b.FileName||utf8.RuneCountInString(n)>120{return fail(400,"Invalid document name.")}
@@ -74,6 +85,7 @@ func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
   }
   body:=b.Content;if body==""{body=" "}
   old,err=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,native_kind,native_request_digest,file_name,media_type,media_size,duration_ms,reply_to_id) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8,$9,$10,$11,$12,$13,$14) RETURNING "+messageColumns,id,room,owner,b.ClientID,body,effect,p.ExpirySeconds,b.Kind,digest,filename,kind,size,ms,b.ReplyToID));if err!=nil{return err}
+  if b.Kind=="poll"{if err=insertNativePoll(ctx,tx,id,options);err!=nil{return err}}
   if uploadID!=""{
    if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,bytes,mediaDigest);err!=nil{return err}
    if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET message_id=$2,payload=NULL WHERE id=$1",uploadID,id);err!=nil{return err}

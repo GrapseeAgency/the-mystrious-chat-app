@@ -244,6 +244,9 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}/messages",s.nativeMessages)
  route(m,"GET /api/conversations/{room}/message-window",s.nativeMessageWindow)
  route(m,"POST /api/conversations/{room}/messages",s.nativeSend)
+ route(m,"POST /api/conversations/{room}/poll",s.nativeCreatePoll)
+ route(m,"POST /api/polls/{poll}/vote",s.nativeVotePoll)
+ route(m,"POST /api/polls/{poll}/close",s.nativeClosePoll)
  route(m,"GET /api/conversations/{room}/read-intent",s.nativeReadIntent)
  route(m,"GET /api/conversations/{room}/read-state",s.nativeReadState)
  route(m,"GET /api/messages/{message}/read-state",s.nativeMessageReadState)
@@ -329,7 +332,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

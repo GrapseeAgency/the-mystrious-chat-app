@@ -30,6 +30,7 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
     if _,err=tx.ExecContext(ctx,"DELETE FROM message_media WHERE message_id=$1",id);err!=nil{return err}
    }else{
     if m.FileName!=nil{return fail(400,"Attachments cannot be edited.")}
+    if err=rejectNativePollTextEdit(ctx,tx,id);err!=nil{return err}
     m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body=$2,edited_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,b.Content));if err!=nil{return err}
    }
   }

@@ -540,6 +540,26 @@ CREATE INDEX IF NOT EXISTS native_group_member_account ON native_group_members(a
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_broadcast boolean NOT NULL DEFAULT false;
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_slow_mode_seconds integer NOT NULL DEFAULT 0
  CHECK(group_slow_mode_seconds IN (0,5,10,30,60,300));
+CREATE TABLE IF NOT EXISTS native_message_polls(
+ message_id text PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE,
+ closed_at timestamptz
+);
+CREATE TABLE IF NOT EXISTS native_poll_options(
+ message_id text NOT NULL REFERENCES native_message_polls(message_id) ON DELETE CASCADE,
+ id text NOT NULL,
+ label text NOT NULL CHECK(char_length(label) BETWEEN 1 AND 80),
+ position int NOT NULL CHECK(position BETWEEN 0 AND 5),
+ PRIMARY KEY(message_id,id),
+ UNIQUE(message_id,position)
+);
+CREATE TABLE IF NOT EXISTS native_poll_votes(
+ message_id text NOT NULL,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ option_id text NOT NULL,
+ PRIMARY KEY(message_id,account_id),
+ FOREIGN KEY(message_id,option_id) REFERENCES native_poll_options(message_id,id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS native_poll_votes_by_option ON native_poll_votes(message_id,option_id,account_id);
 CREATE TABLE IF NOT EXISTS native_message_reactions(
  message_id text NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
