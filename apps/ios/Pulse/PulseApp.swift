@@ -51,8 +51,8 @@ struct PulseApp: App {
 
     var body: some Scene {
         WindowGroup {
+            // RootView applies the persisted appearance at the shell boundary.
             RootView()
-                .tint(PulseTheme.emerald)
                 .onChange(of: scenePhase) { _, phase in
                     switch phase {
                     case .background:

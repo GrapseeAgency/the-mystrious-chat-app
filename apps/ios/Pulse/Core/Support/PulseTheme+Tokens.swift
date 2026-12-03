@@ -1,5 +1,30 @@
 import SwiftUI
+import Observation
 import UIKit
+
+/// SwiftUI can invalidate views that read a palette role through the static
+/// helpers, without tearing down their navigation, scroll, or draft state.
+@Observable
+private final class PulseAppearanceSnapshot: @unchecked Sendable {
+    private let lock = NSLock()
+    @ObservationIgnored private var stored: PulseUiThemeId
+
+    init(_ selection: PulseUiThemeId) { stored = selection }
+
+    var selection: PulseUiThemeId {
+        get {
+            access(keyPath: \.selection)
+            return lock.withLock { stored }
+        }
+        set {
+            // The preferences owner and shell publish on the main actor.
+            guard lock.withLock({ stored != newValue }) else { return }
+            withMutation(keyPath: \.selection) {
+                lock.withLock { stored = newValue }
+            }
+        }
+    }
+}
 
 // Adaptive token set for the home rebuild - every zinc shade, surface and
 // hairline the web glass recipes use, resolved per color scheme at draw time.
@@ -180,10 +205,16 @@ extension PulseTheme {
     }
 
     // ── R2-D - active design language (web ui-theme.ts R25 parity) ──────
-    // PulsePrefs owns the persisted selection; RootView mirrors it here so
-    // every PulseTheme-fed view swaps tokens without any screen redesign.
-    // Main-thread only (set at shell attach + on change).
-    static var activeUiTheme: PulseUiThemeId = .glass
+    // PulsePrefs owns writes. Resolve the persisted selection on cold start,
+    // before RootView's onAppear, and track subsequent changes from SwiftUI.
+    private static let appearanceSnapshot = PulseAppearanceSnapshot(
+        PulseUiTheme.parse(UserDefaults.standard.string(forKey: PulseUiTheme.storageKey))
+    )
+
+    static var activeUiTheme: PulseUiThemeId {
+        get { appearanceSnapshot.selection }
+        set { appearanceSnapshot.selection = newValue }
+    }
 
     // Capture the selected theme before creating adaptive colors. UIKit's color
     // provider can then resolve the appearance trait without reading mutable state.
@@ -678,6 +709,7 @@ public enum PulseUiTheme {
 
     /// Web DEFAULT_UI_THEME.
     public static let defaultId: PulseUiThemeId = .glass
+    static let storageKey = "pulse.uiTheme.v2"
 
     /// The metadata table - web UI_THEMES verbatim (ui-theme.ts:35-76).
     public static func meta(for id: PulseUiThemeId) -> PulseUiThemeMeta {

@@ -305,7 +305,7 @@ public final class PulsePrefs: ObservableObject {
     /// R2-D - the design-language selection. Key AND values are byte-identical
     /// to the web store (ui-theme.ts `pulse.uiTheme.v2`:
     /// glass|kinetic|minimal|dynamic|aero) so the two platforms converge.
-    public static let uiThemeKey = "pulse.uiTheme.v2"
+    public static let uiThemeKey = PulseUiTheme.storageKey
     /// R4-A item 3 - the navigation architecture. Key AND values byte-identical
     /// to the web store (nav-registry.ts `pulse.navStyle.v2`); the 5 excluded
     /// web ids + junk decode to capsule via PulseNavStyle.parse.

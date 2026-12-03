@@ -196,7 +196,7 @@ struct PulseAppLockView: View {
 
     var body: some View {
         ZStack {
-            if PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch {
+            if PulseTheme.activeUiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             } else {
                 PulseTheme.pageWash.ignoresSafeArea()
@@ -226,7 +226,7 @@ struct PulseAppLockView: View {
                 } label: {
                     Label("Unlock", systemImage: "lock.open")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+                        .foregroundStyle(PulseTheme.activeUiTheme.seasonalAppearance != nil
                             ? PulseTheme.onAccent : Color.white)
                         .padding(.horizontal, 28)
                         .frame(minHeight: 46)
@@ -252,7 +252,7 @@ struct PulseAppLockView: View {
                 }
             }
         }
-        .environment(\.colorScheme, PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+        .environment(\.colorScheme, PulseTheme.activeUiTheme.seasonalAppearance != nil
                      ? .dark : lockAppearance)
         .task {
             // Auto-prompt once the cover is up - the user asked for the
