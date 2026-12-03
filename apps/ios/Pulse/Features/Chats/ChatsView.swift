@@ -1147,6 +1147,14 @@ private struct SearchHeaderBar: View {
 // Filter chips · stories · folders
 // ─────────────────────────────────────────────────────────────
 
+private enum ChatRailInk {
+    static var seasonal: Bool { PulseTheme.activeUiTheme.seasonalAppearance != nil }
+    static var selectedInk: Color { seasonal ? PulseTheme.emberChrome : .black }
+    static var selectionFill: Color { seasonal ? PulseTheme.emberGlowTop : .white }
+    static var quietInk: Color { seasonal ? PulseTheme.emberText.opacity(0.82) : Color.white.opacity(0.65) }
+    static var quietFill: Color { PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)) }
+}
+
 private struct FilterChipsRow: View {
     let filter: PulsePrefs.ChatsFilter
     let unreadTotal: Int
@@ -1181,14 +1189,14 @@ private struct FilterChipsRow: View {
                 Text(label)
             }
             .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(active ? Color.black : Color.white.opacity(0.65))
+            .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
             .padding(.horizontal, 12)
             .frame(height: 32)
             .background(
-                Capsule().fill(active ? Color.white : Color.white.opacity(0.08)),
+                Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
             )
             .overlay(
-                Capsule().strokeBorder(Color.white.opacity(active ? 0.0 : 0.10), lineWidth: 1),
+                Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1),
             )
         }
         .buttonStyle(PulseButtonStyle())
@@ -1304,7 +1312,7 @@ private struct FolderRailView: View {
                 if let icon {
                     Image(systemName: icon)
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(active ? Color.black : Color.white.opacity(0.65))
+                        .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
                 }
                 Text(label)
                     .lineLimit(1)
@@ -1312,7 +1320,7 @@ private struct FolderRailView: View {
                 if count > 0 {
                     Text(count > 99 ? "99+" : "\(count)")
                         .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(active ? Color.black : .white)
+                        .foregroundStyle(active ? ChatRailInk.selectedInk : .white)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 15, minHeight: 15)
                         .background(
@@ -1321,13 +1329,13 @@ private struct FolderRailView: View {
                 }
             }
             .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(active ? Color.black : Color.white.opacity(0.65))
+            .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
             .padding(.horizontal, 16)
             .frame(height: 40)
             .background(
-                Capsule().fill(active ? Color.white : Color.white.opacity(0.08)),
+                Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
             )
-            .overlay(Capsule().strokeBorder(Color.white.opacity(active ? 0.0 : 0.10), lineWidth: 1))
+            .overlay(Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1))
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel(id == nil ? "All chats" : "Folder \(label)")
@@ -2811,7 +2819,7 @@ private struct ArchivedPageView: View {
                 .font(.system(size: 26, weight: .light))
                 .foregroundStyle(PulseTheme.textTertiary)
                 .frame(width: 64, height: 64)
-                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(.ultraThinMaterial))
+                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
             Text("No archived chats")
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(PulseTheme.titleOnPanel)

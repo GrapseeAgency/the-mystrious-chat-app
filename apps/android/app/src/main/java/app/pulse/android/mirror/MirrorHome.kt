@@ -52,6 +52,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -720,11 +722,20 @@ private fun MirrorStoryCardCell(story: MirrorStoryCard, onClick: () -> Unit) {
 /** Artboard chip - web ART_CHIP_CLS: h-30 px-3.5 rounded-full 13sp medium. */
 @Composable
 private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, count: Int = 0) {
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    val seasonal = botanicalAppearance(theme) != null
+    val fill = if (seasonal) {
+        if (active) theme.accentDark else BotanicalChrome.panel
+    } else if (active) MirrorArt.ChipActive else MirrorArt.Chip
+    val ink = if (seasonal && active) theme.pageBaseDark
+        else if (active) BotanicalChrome.text else BotanicalChrome.muted
+
     Row(
         Modifier
             .height(30.dp)
             .clip(CircleShape)
-            .background(if (active) MirrorArt.ChipActive else MirrorArt.Chip)
+            .background(fill)
+            .semantics { selected = active }
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -743,7 +754,7 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
             ) {
                 Text(
                     if (count > 99) "99+" else count.toString(),
-                    color = MirrorArt.TextSoft,
+                    color = if (seasonal) ink else MirrorArt.TextSoft,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
                     lineHeight = 15.sp,
@@ -752,7 +763,7 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
         }
         Text(
             label,
-            color = if (active) MirrorArt.Text else MirrorArt.Dim,
+            color = ink,
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
         )
@@ -762,11 +773,20 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
 /** Folder chip - web: glyph 14 + name (max 96) + white count bubble. */
 @Composable
 private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onClick: () -> Unit) {
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    val seasonal = botanicalAppearance(theme) != null
+    val fill = if (seasonal) {
+        if (active) theme.accentDark else BotanicalChrome.panel
+    } else if (active) MirrorArt.ChipActive else MirrorArt.Chip
+    val ink = if (seasonal && active) theme.pageBaseDark
+        else if (active) BotanicalChrome.text else BotanicalChrome.muted
+
     Row(
         Modifier
             .height(30.dp)
             .clip(CircleShape)
-            .background(if (active) MirrorArt.ChipActive else MirrorArt.Chip)
+            .background(fill)
+            .semantics { selected = active }
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -775,7 +795,7 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
         Text(folder.emoji, fontSize = 14.sp)
         Text(
             folder.name,
-            color = if (active) MirrorArt.Text else MirrorArt.Dim,
+            color = ink,
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
@@ -788,13 +808,13 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
                     .heightIn(min = 15.dp)
                     .widthIn(min = 15.dp)
                     .clip(CircleShape)
-                    .background(if (active) MirrorArt.White20 else MirrorArt.White7)
+                    .background(if (seasonal && active) ink.copy(alpha = 0.16f) else if (active) MirrorArt.White20 else MirrorArt.White7)
                     .padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     if (folder.count > 99) "99+" else folder.count.toString(),
-                    color = if (active) MirrorArt.Text else MirrorArt.Dim,
+                    color = ink,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
                     lineHeight = 15.sp,
