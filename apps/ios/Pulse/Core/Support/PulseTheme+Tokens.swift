@@ -46,17 +46,17 @@ extension PulseTheme {
     // exact hex mirrors; the adaptive helpers below consume them in
     // dark mode while light mode keeps the paper palette.
     /// Page base - carbon green-cast near-black (web --background).
-    static var neoBackground: Color { botanicalInk(autumn: "#07090b", cherry: "#15121D", birch: "#121A20") }
+    static var neoBackground: Color { botanicalInk(autumn: "#07090b", maple: "#150F0B", cherry: "#15121D", birch: "#121A20") }
     /// Elevated card surface (web --card).
-    static var neoSurface: Color { botanicalInk(autumn: "#0d1211", cherry: "#221928", birch: "#182527") }
+    static var neoSurface: Color { botanicalInk(autumn: "#0d1211", maple: "#1E1610", cherry: "#221928", birch: "#182527") }
     /// Secondary surface / chip fill (web --secondary).
-    static var neoSurfaceAlt: Color { botanicalInk(autumn: "#161c1a", cherry: "#31243B", birch: "#263738") }
+    static var neoSurfaceAlt: Color { botanicalInk(autumn: "#161c1a", maple: "#2A2019", cherry: "#31243B", birch: "#263738") }
     /// Primary text (web --foreground).
-    static var neoText: Color { botanicalInk(autumn: "#ecf4ef", cherry: "#F8EFF6", birch: "#ECF5F1") }
+    static var neoText: Color { botanicalInk(autumn: "#ecf4ef", maple: "#F5EFE8", cherry: "#F8EFF6", birch: "#ECF5F1") }
     /// Body text one step down (web --secondary-foreground).
-    static var neoTextDim: Color { botanicalInk(autumn: "#d7e4dd", cherry: "#E5D9E5", birch: "#D1E1DB") }
+    static var neoTextDim: Color { botanicalInk(autumn: "#d7e4dd", maple: "#E5D7CC", cherry: "#E5D9E5", birch: "#D1E1DB") }
     /// Muted text (web --muted-foreground).
-    static var neoMuted: Color { botanicalInk(autumn: "#8ca398", cherry: "#B9A7B6", birch: "#A1B7B2") }
+    static var neoMuted: Color { botanicalInk(autumn: "#8ca398", maple: "#CCBCAF", cherry: "#B9A7B6", birch: "#A1B7B2") }
     /// THE Neo signal - neon mint (web --primary).
     static var neonMint: Color { PulseUiThemeColor(hex: "#2be8a6").color }
     /// Text on filled mint surfaces (web --primary-foreground).
@@ -198,7 +198,7 @@ extension PulseTheme {
         lightOpacity: Double = 1, darkOpacity: Double = 1
     ) -> Color? {
         let theme = activeUiTheme
-        guard theme == .sakura || theme == .birch else { return nil }
+        guard theme.seasonalAppearance != nil else { return nil }
         return adaptive(
             light.resolve(PulseUiTheme.tokens(for: theme, dark: false)).opacity(lightOpacity),
             dark.resolve(PulseUiTheme.tokens(for: theme, dark: true)).opacity(darkOpacity)
@@ -245,8 +245,9 @@ extension PulseTheme {
     /// THE accent token - theme-driven (glass emerald #10b981, kinetic ink
     /// flipping to near-white in dark, minimal zinc, dynamic amber, aero
     /// sky). Resolved per color-scheme trait at draw time.
-    static var accent: Color {
-        let id = activeUiTheme
+    static var accent: Color { accent(for: activeUiTheme) }
+
+    static func accent(for id: PulseUiThemeId) -> Color {
         let light = PulseUiTheme.tokens(for: id, dark: false).accent
         let dark = PulseUiTheme.tokens(for: id, dark: true).accent
         return adaptive(light.color, dark.color)
@@ -446,9 +447,10 @@ extension PulseTheme {
     }
     /// Warm radial glow behind room headers (#7A4E33, rendered at 35%).
     static let emberGlowColor = PulseUiThemeColor(hex: "#7A4E33").color
-    private static func botanicalInk(autumn: String, cherry: String, birch: String) -> Color {
+    private static func botanicalInk(autumn: String, maple: String? = nil, cherry: String, birch: String) -> Color {
         let hex: String
         switch activeUiTheme {
+        case .glass: hex = maple ?? autumn
         case .sakura: hex = cherry
         case .birch: hex = birch
         default: hex = autumn

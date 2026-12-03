@@ -114,7 +114,7 @@ struct RootView: View {
             ParticleOverlayView(bus: session.particles)
         }
         .environment(\.pulseBotanicalTheme, prefs.uiTheme)
-        .tint(PulseTheme.accent)
+        .tint(PulseTheme.accent(for: prefs.uiTheme))
         // R17 Neo - rounded system type everywhere the theme does not set an
         // explicit font (SF Rounded floor; iOS 17 target covers the 16.1 API).
         .fontDesign(.rounded)

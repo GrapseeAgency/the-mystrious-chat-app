@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -321,33 +322,77 @@ fun seasonalControlSurface(fallback: Color): Color {
 
 private val Ink = Color(0xFF09090B)
 
-private fun onAccent(color: Color): Color =
-    if (color.luminanceCompat() > 0.6f) Color(0xFF04120C) else Color.White
+private data class SeasonalInk(
+    val onSurface: Color,
+    val secondaryInk: Color,
+    val material: Color,
+    val accentContainer: Color,
+    val outline: Color,
+)
 
-/** Stand-in for androidx.core luminance - keeps the ui module dependency-lean. */
-private fun Color.luminanceCompat(): Float =
-    0.2126f * red + 0.7152f * green + 0.0722f * blue
+/** Explicit paired foreground and surface roles, in the active color scheme.
+ * Media, warning and destructive colors are not affected by these roles. */
+private fun PulseUiTheme.seasonalInk(dark: Boolean): SeasonalInk? = when (this) {
+    PulseUiTheme.GLASS -> if (dark) {
+        SeasonalInk(Color(0xFFF5EFE8), Color(0xFFCCBCAF), Color(0xFF2A2019), Color(0xFF39271C), Color(0xFF957C6C))
+    } else {
+        SeasonalInk(Color(0xFF241811), Color(0xFF584235), Color(0xFFF4E7DD), Color(0xFFF4DDC9), Color(0xFF8A6D5D))
+    }
+    PulseUiTheme.SAKURA -> if (dark) {
+        SeasonalInk(Color(0xFFF8EFF6), Color(0xFFD2BCCF), Color(0xFF31243B), Color(0xFF422A40), Color(0xFFA0849B))
+    } else {
+        SeasonalInk(Color(0xFF2B1728), Color(0xFF613E54), Color(0xFFF7E8EF), Color(0xFFF3DAE8), Color(0xFF8C687E))
+    }
+    PulseUiTheme.BIRCH -> if (dark) {
+        SeasonalInk(Color(0xFFECF5F1), Color(0xFFBBCDC7), Color(0xFF263738), Color(0xFF304340), Color(0xFF839F96))
+    } else {
+        SeasonalInk(Color(0xFF142720), Color(0xFF39564D), Color(0xFFE8F0EB), Color(0xFFDDEBE2), Color(0xFF6C8679))
+    }
+    else -> null
+}
+
+/** Pick the stronger of two opaque foregrounds by relative luminance. */
+private fun onAccent(background: Color): Color {
+    fun contrast(ink: Color): Float {
+        val light = maxOf(ink.luminance(), background.luminance())
+        val dark = minOf(ink.luminance(), background.luminance())
+        return (light + .05f) / (dark + .05f)
+    }
+    return if (contrast(Ink) >= contrast(Color.White)) Ink else Color.White
+}
 
 private fun lightScheme(theme: PulseUiTheme) = with(theme) {
     val accent = accentLight
     val accent2 = accent2Light
+    val roles = seasonalInk(dark = false)
+    val material = roles?.material ?: Color(0xFFF0F0EE)
+    val surfaceBase = surface(dark = false)
+    val fg = roles?.onSurface ?: Ink
     lightColorScheme(
         primary = accent,
         onPrimary = onAccent(accent),
-        primaryContainer = lerp(pageBaseLight, accent, 0.18f),
-        onPrimaryContainer = lerp(accent, Color.Black, 0.55f),
+        primaryContainer = roles?.accentContainer ?: lerp(pageBaseLight, accent, 0.18f),
+        onPrimaryContainer = roles?.onSurface ?: lerp(accent, Color.Black, 0.55f),
         secondary = accent2,
         onSecondary = onAccent(accent2),
-        secondaryContainer = lerp(pageBaseLight, accent2, 0.18f),
-        onSecondaryContainer = lerp(accent2, Color.Black, 0.55f),
+        secondaryContainer = if (roles != null) lerp(roles.accentContainer, material, 0.48f)
+            else lerp(pageBaseLight, accent2, 0.18f),
+        onSecondaryContainer = roles?.onSurface ?: lerp(accent2, Color.Black, 0.55f),
         tertiary = Color(0xFF8B5CF6),
         error = Color(0xFFE11D48),
         background = pageBaseLight,
-        onBackground = Ink,
-        surface = surface(dark = false),
-        onSurface = Ink,
-        surfaceVariant = Color(0xFFF0F0EE),
-        onSurfaceVariant = Color(0xFF52525B),
+        onBackground = fg,
+        surface = surfaceBase,
+        onSurface = fg,
+        surfaceVariant = material,
+        onSurfaceVariant = roles?.secondaryInk ?: Color(0xFF52525B),
+        surfaceContainerLowest = lerp(surfaceBase, Color.White, 0.28f),
+        surfaceContainerLow = lerp(surfaceBase, material, 0.26f),
+        surfaceContainer = lerp(surfaceBase, material, 0.55f),
+        surfaceContainerHigh = lerp(surfaceBase, material, 0.79f),
+        surfaceContainerHighest = material,
+        surfaceTint = accent,
+        outline = roles?.outline ?: Color(0xFF767680),
         outlineVariant = panelBorderLight,
     )
 }
@@ -355,27 +400,35 @@ private fun lightScheme(theme: PulseUiTheme) = with(theme) {
 private fun darkScheme(theme: PulseUiTheme) = with(theme) {
     val accent = accentDark
     val accent2 = accent2Dark
+    val roles = seasonalInk(dark = true)
+    val material = roles?.material ?: Color(0xFF2A2019)
+    val surfaceBase = surface(dark = true)
+    val fg = roles?.onSurface ?: Color(0xFFF5EFE8)
     darkColorScheme(
         primary = accent,
         onPrimary = onAccent(accent),
-        // EMB-B: warm ink containers instead of the green-cast carbon.
-        primaryContainer = lerp(Color(0xFF1E1610), accent, 0.30f),
-        onPrimaryContainer = lerp(accent, Color.White, 0.72f),
+        primaryContainer = roles?.accentContainer ?: lerp(Color(0xFF1E1610), accent, 0.30f),
+        onPrimaryContainer = roles?.onSurface ?: lerp(accent, Color.White, 0.72f),
         secondary = accent2,
         onSecondary = onAccent(accent2),
-        secondaryContainer = lerp(Color(0xFF1E1610), accent2, 0.30f),
-        onSecondaryContainer = lerp(accent2, Color.White, 0.72f),
+        secondaryContainer = if (roles != null) lerp(roles.accentContainer, material, 0.48f)
+            else lerp(Color(0xFF1E1610), accent2, 0.30f),
+        onSecondaryContainer = roles?.onSurface ?: lerp(accent2, Color.White, 0.72f),
         tertiary = Color(0xFFA78BFA),
-        // R35 Neo destructive (web --destructive #ff5c6c).
         error = Color(0xFFFF5C6C),
         background = pageBaseDark,
-        // EMB-B warm text tokens (soft parchment white on the sunset field).
-        onBackground = Color(0xFFF5EFE8),
-        surface = surface(dark = true),
-        onSurface = Color(0xFFF5EFE8),
-        // Secondary warm surface + dimmed warm text.
-        surfaceVariant = Color(0xFF2A2019),
-        onSurfaceVariant = Color(0xFFB8A89A),
+        onBackground = fg,
+        surface = surfaceBase,
+        onSurface = fg,
+        surfaceVariant = material,
+        onSurfaceVariant = roles?.secondaryInk ?: Color(0xFFB8A89A),
+        surfaceContainerLowest = lerp(pageBaseDark, Color.Black, 0.14f),
+        surfaceContainerLow = lerp(surfaceBase, material, 0.26f),
+        surfaceContainer = lerp(surfaceBase, material, 0.55f),
+        surfaceContainerHigh = lerp(surfaceBase, material, 0.79f),
+        surfaceContainerHighest = material,
+        surfaceTint = accent,
+        outline = roles?.outline ?: Color(0xFF93939B),
         outlineVariant = panelBorderDark,
     )
 }
