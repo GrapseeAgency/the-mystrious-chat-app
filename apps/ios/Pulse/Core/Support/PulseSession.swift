@@ -1166,40 +1166,64 @@ public final class PulseSession: ObservableObject {
         }
     }
 
+    private var headlessRecoveryFlights = Set<String>()
+
     private func revalidateRoomHeadless(_ conversationId: String) async {
-        guard let store else { return }
-        let cachedRows = (try? store.messages(conversationId: conversationId)) ?? []
-        let from = PulseHistoryCursor.reconciliationStart(cached: cachedRows, displayed: [])
-        var cursor: String?
-        var seenCursors = Set<String>()
-        let epoch = sessionGeneration
-        var pages = 0
-        repeat {
-            pages += 1
-            do {
+        guard let store, let owner = viewer?.id else { return }
+        let epoch = sessionGeneration, client = api
+        let flight = epoch.uuidString + "|" + conversationId
+        guard headlessRecoveryFlights.insert(flight).inserted else { return }
+        defer { headlessRecoveryFlights.remove(flight) }
+        do {
+            guard try !store.isDmRetired(conversationId) else { return }
+            let key = try store.recoveryCheckpointKey(owner: owner,
+                gateway: client.baseURL.absoluteString + (goLiveMode ? "|go" : "|legacy"), conversationId: conversationId)
+            let from = try store.recoveryStart(conversationId: conversationId)
+            var cursor = try store.loadWave7Cache(key: key)?.json
+            var seenCursors = Set<String>()
+            if let cursor { seenCursors.insert(cursor) }
+            for _ in 0..<6 {
                 try Task.checkCancellation()
-                guard sessionGeneration == epoch else { return }
+                guard sessionGeneration == epoch, viewer?.id == owner, isForeground else { return }
                 let watermark = messageRevision
                 let snapshotRequest = store.beginMessageSnapshot()
-                let page = try await api.messages(conversationId: conversationId,
-                    syncFrom: cursor == nil ? from : nil, syncCursor: cursor)
+                let page: WireMessagesPage
+                do {
+                    page = try await client.messages(conversationId: conversationId,
+                        syncFrom: cursor == nil ? from : nil, syncCursor: cursor)
+                } catch let failure as PulseAPIClient.Failure {
+                    // A rotated signing key may invalidate an old Go cursor.
+                    // Only an explicit cursor rejection permits restarting.
+                    if cursor != nil, goLiveMode, failure.status == 400,
+                       failure.message == "Invalid sync cursor.",
+                       sessionGeneration == epoch, viewer?.id == owner {
+                        try store.deleteWave7Cache(key: key)
+                    }
+                    throw failure
+                }
                 try Task.checkCancellation()
-                guard sessionGeneration == epoch else { return }
-                if from != nil, page.syncVersion != 1 {
-                    // Same contract gate as the mounted refresh: do not guess.
-                    return
+                guard sessionGeneration == epoch, viewer?.id == owner, isForeground,
+                      try !store.isDmRetired(conversationId) else { return }
+                let syncing = from != nil || cursor != nil
+                guard !syncing || page.syncVersion == 1 else { return }
+                guard page.messages.allSatisfy({ $0.conversationId == conversationId }) else { return }
+                var next: String?
+                if syncing && page.hasMore {
+                    guard let value = page.nextSyncCursor, !value.isEmpty,
+                          seenCursors.insert(value).inserted else { return }
+                    next = value
                 }
                 let eligible = page.messages.filter { acceptsSyncMessage($0.id, startedAt: watermark) }
-                _ = try? store.mergeMessages(eligible, snapshotRequest: snapshotRequest)
-                if from == nil { return }
-                if !page.hasMore { return }
-                guard let next = page.nextSyncCursor, seenCursors.insert(next).inserted else { return }
+                _ = try store.mergeRecoveryPage(eligible, snapshotRequest: snapshotRequest,
+                    checkpointKey: key, expectedCursor: cursor, nextCursor: next)
+                guard let next else { return }
                 cursor = next
-            } catch {
-                // A beat failure is deferral, not a room-level error surface.
-                return
             }
-        } while pages < 6
+            // The next foreground beat resumes the last committed continuation.
+        } catch {
+            // Retain committed progress on cancellation, storage or network failure.
+            return
+        }
     }
 
     // Wave 8 - prefs handoff

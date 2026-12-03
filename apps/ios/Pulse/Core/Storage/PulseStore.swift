@@ -684,7 +684,19 @@ public final class PulseStore: Sendable {
 
     /// Return the same privacy-preserving rows that committed, not stale HTTP inputs.
     public func mergeMessages(_ messages: [WireChatMessage], snapshotRequest: UInt64? = nil) throws -> [WireChatMessage] {
+        try mergeRecoveryPage(messages, snapshotRequest: snapshotRequest)
+    }
+
+    // The continuation and the canonical rows commit in the same SQLite
+    // transaction. A crash or rejected page must never advance the cursor.
+    func mergeRecoveryPage(_ messages: [WireChatMessage], snapshotRequest: UInt64?,
+                           checkpointKey: String? = nil, expectedCursor: String? = nil,
+                           nextCursor: String? = nil) throws -> [WireChatMessage] {
         try dbQueue.write { db in
+            if let key = checkpointKey {
+                let current = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key = ?", arguments: [key])
+                guard current == expectedCursor else { throw CocoaError(.userCancelled) }
+            }
             var committed: [WireChatMessage] = [], accepted: [String] = []
             for message in messages {
                 if try Self.dmRetired(db,message.conversationId){continue}
@@ -698,6 +710,14 @@ public final class PulseStore: Sendable {
             }
             // A later source in the same page may have revoked an earlier quote.
             let projected = try Self.projectCachedQuotes(committed, db: db)
+            if let key = checkpointKey {
+                if let next = nextCursor {
+                    try db.execute(sql: "INSERT INTO wave7Cache(key,json,updatedAt) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET json=excluded.json,updatedAt=excluded.updatedAt",
+                                   arguments: [key, next, Int64(Date().timeIntervalSince1970 * 1000)])
+                } else {
+                    try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [key])
+                }
+            }
             messageSnapshotVersions.note(accepted, request: snapshotRequest)
             return projected
         }
@@ -967,6 +987,20 @@ public final class PulseStore: Sendable {
         try dbQueue.read { db in
             try String.fetchAll(db, sql: "SELECT DISTINCT conversationId FROM message WHERE substr(id, 1, 6) != 'local_' ORDER BY conversationId")
         }
+    }
+
+    // Do not derive the reconciliation floor from the latest 300 displayed
+    // rows: older cached messages may have been edited/deleted while offline.
+    func recoveryStart(conversationId: String) throws -> String? {
+        try dbQueue.read { db in
+            try String.fetchOne(db, sql: "SELECT createdAt FROM message WHERE conversationId = ? AND substr(id,1,6) != 'local_' ORDER BY createdAt,id LIMIT 1", arguments: [conversationId])
+        }
+    }
+
+    func recoveryCheckpointKey(owner: String, gateway: String, conversationId: String) throws -> String {
+        guard composerOwner == nil || composerOwner == owner, !owner.isEmpty else { throw CocoaError(.userCancelled) }
+        let scope = [owner, gateway, conversationId].map { "\($0.utf8.count):\($0)" }.joined()
+        return "message-recovery:v1|" + SHA256.hash(data: Data(scope.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
     public func messages(conversationId: String, limit: Int = 300, now: Date = Date()) throws -> [WireChatMessage] {
