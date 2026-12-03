@@ -766,14 +766,14 @@ fun ArchivedScreen(
     val archived = chats.filter { it.isArchived }
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().pulseTabBackdrop(LocalPulseUiTheme.current)) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(PulseIcons.ChevronLeft, contentDescription = "Back")
+                    Icon(PulseIcons.ChevronLeft, contentDescription = "Back to chats", tint = MaterialTheme.colorScheme.primary)
                 }
                 Column {
                     Text(
@@ -785,7 +785,7 @@ fun ArchivedScreen(
                     Text(
                         if (archived.size == 1) "1 chat" else "${archived.size} chats",
                         fontSize = 12.sp,
-                        color = Zinc400,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -800,7 +800,7 @@ fun ArchivedScreen(
                         "No archived chats.\nChats you archive will appear here.",
                         fontSize = 13.sp,
                         lineHeight = 20.sp,
-                        color = Zinc400,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 80.dp),
                     )
@@ -810,7 +810,7 @@ fun ArchivedScreen(
                     ) {
                         items(archived, key = { it.id }) { conv ->
                             Box(Modifier.animateItem()) {
-ConversationRowItem(
+                                ConversationRowItem(
                                     conversation = conv,
                                     typing = typing[conv.id] != null,
                                     online = !conv.isGroupish && conv.otherUserId != null && conv.otherUserId in presence,
@@ -838,8 +838,8 @@ ConversationRowItem(
             Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp + navBottom),
         ) { data ->
             Snackbar(
-                containerColor = Color(0xFF18181B),
-                contentColor = Color.White,
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 shape = RoundedCornerShape(14.dp),
             ) { Text(data.visuals.message, fontSize = 13.sp) }
         }

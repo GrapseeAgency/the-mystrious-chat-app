@@ -48,11 +48,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.pulse.domain.model.SavedItem
 import app.pulse.domain.repository.PulseRepository
-import app.pulse.ui.EmberPalette
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.PulsePalette
 import app.pulse.ui.LocalPulseUiTheme
-import app.pulse.ui.emberBackdrop
 import app.pulse.ui.pulseTabBackdrop
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
@@ -224,7 +222,7 @@ fun SavedLibraryScreen(
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
-        if (state.cached) Text("Cached saved messages · reopen to refresh online", modifier = Modifier.padding(12.dp))
+        if (state.cached) Text("Cached saved messages · reopen to refresh online", modifier = Modifier.padding(12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
         syncStatus?.let { Text(it, modifier = Modifier.padding(12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         Surface(color = Color.Transparent) {
             Column(Modifier.fillMaxWidth()) {
@@ -233,14 +231,14 @@ fun SavedLibraryScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = onBack) {
-                        Icon(PulseIcons.ChevronLeft, contentDescription = "Back", tint = Color.White)
+                        Icon(PulseIcons.ChevronLeft, contentDescription = "Back", tint = MaterialTheme.colorScheme.onSurface)
                     }
                     Column(Modifier.weight(1f)) {
                         Text(
                             "Saved",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             if (state.items.isEmpty()) "Your kept messages" else "${state.items.size} ${if (state.items.size == 1) "message" else "messages"}",
@@ -254,7 +252,7 @@ fun SavedLibraryScreen(
                     onValueChange = viewModel::setQuery,
                     placeholder = "Filter this saved page…",
                     leading = {
-                        Icon(PulseIcons.Search, contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(16.dp))
+                        Icon(PulseIcons.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -269,7 +267,7 @@ fun SavedLibraryScreen(
             when {
                 state.loading && state.items.isEmpty() -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = EmberPalette.Amber)
+                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                     }
                 }
                 state.error != null && state.items.isEmpty() -> {
@@ -294,7 +292,7 @@ fun SavedLibraryScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                                 Spacer(Modifier.width(10.dp))
-                                TextButton(onClick = viewModel::refresh) { Text("Retry") }
+                                TextButton(onClick = viewModel::refresh) { Text("Retry", color = MaterialTheme.colorScheme.onErrorContainer) }
                             }
                         }
                     }
@@ -310,7 +308,7 @@ fun SavedLibraryScreen(
                         Icon(
                             PulseIcons.Star,
                             contentDescription = null,
-                            tint = EmberPalette.Amber,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(42.dp),
                         )
                         Spacer(Modifier.height(10.dp))
@@ -427,7 +425,7 @@ private fun SavedRow(
                         title,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = PulsePalette.EmeraldDeep,
+                        color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
@@ -448,11 +446,11 @@ private fun SavedRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            IconButton(onClick = onUnsave, modifier = Modifier.size(34.dp)) {
+            IconButton(onClick = onUnsave, modifier = Modifier.size(48.dp)) {
                 Icon(
                     PulseIcons.Trash,
                     contentDescription = "Unsave",
-                    tint = Color.White.copy(alpha = 0.55f),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(17.dp),
                 )
             }

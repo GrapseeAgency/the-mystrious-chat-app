@@ -28,6 +28,12 @@ struct SavedLibraryView: View {
     @State private var observationGeneration = UUID()
     @Environment(\.dismiss) private var dismiss
 
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var libraryAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
@@ -49,12 +55,12 @@ struct SavedLibraryView: View {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             )
             .environment(\.colorScheme, .dark)
-            .tint(.white)
+            .tint(libraryAccent)
             .navigationTitle("Saved")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                    Button("Close") { dismiss() }.foregroundStyle(libraryAccent)
                 }
             }
         }
@@ -236,7 +242,8 @@ struct SavedLibraryView: View {
     private var searchField: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(libraryAccent)
+                .accessibilityHidden(true)
             TextField("Filter this saved page", text: $query)
                 .textFieldStyle(.plain)
                 .autocorrectionDisabled()
@@ -245,13 +252,15 @@ struct SavedLibraryView: View {
                     query = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(libraryAccent)
+                        .frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Clear saved message filter")
             }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 10)
+        .frame(minHeight: 48)
         .background(PulseTheme.seasonalSurfaceMaterial())
     }
 
@@ -259,13 +268,14 @@ struct SavedLibraryView: View {
     private var content: some View {
         switch phase {
         case .loading:
-            ProgressView("Loading your library…")
+            ProgressView("Loading your library…").tint(libraryAccent)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed(let message):
             VStack(spacing: 10) {
                 Image(systemName: "wifi.exclamationmark")
                     .font(.system(size: 26, weight: .light))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(libraryAccent)
+                    .accessibilityHidden(true)
                 Text(message)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -288,8 +298,11 @@ struct SavedLibraryView: View {
             } else {
                 List(filtered, id: \.message.id) { item in
                     row(item)
+                        .listRowBackground(PulseTheme.emberChrome.opacity(0.72))
+                        .listRowSeparatorTint(PulseTheme.hairlinePanel)
                 }
                 .listStyle(.plain)
+                .scrollContentBackground(.hidden)
             }
         }
     }
@@ -302,14 +315,15 @@ struct SavedLibraryView: View {
                 HStack(spacing: 6) {
                     Text(rowTitle(item))
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(PulseTheme.emberOnline)
+                        .foregroundStyle(libraryAccent)
                         .lineLimit(1)
                     Spacer(minLength: 4)
                     Text(PulseFormat.listStamp(item.savedAt))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                     if openingId == item.message.id {
-                        ProgressView().controlSize(.mini)
+                        ProgressView().tint(libraryAccent).controlSize(.mini)
+                            .accessibilityLabel("Opening original chat")
                     }
                 }
                 Text(snippet(item))

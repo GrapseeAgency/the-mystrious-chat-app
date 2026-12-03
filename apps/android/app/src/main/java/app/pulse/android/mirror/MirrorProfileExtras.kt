@@ -222,7 +222,7 @@ internal fun MirrorSavedSheet(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(Color(0xF21C1610))
+                .background(app.pulse.ui.seasonalModalBase(Color(0xF21C1610)))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .clickable(enabled = false) {}
                 .padding(16.dp)
@@ -235,7 +235,7 @@ internal fun MirrorSavedSheet(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                MirrorPhosphorIcon("PStar", tint = MirrorArt.Accent, modifier = Modifier.size(16.dp))
+                MirrorPhosphorIcon("PStar", tint = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     when {
@@ -248,14 +248,14 @@ internal fun MirrorSavedSheet(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            syncStatus?.let { Text(it, color = MirrorArt.Dim, fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp)) }
-            if (cachedPage) Text("Cached saved messages · reopen to refresh online", color = MirrorArt.Dim, fontSize = 12.sp)
+            syncStatus?.let { Text(it, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7), fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp)) }
+            if (cachedPage) Text("Cached saved messages · reopen to refresh online", color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7), fontSize = 12.sp)
             app.pulse.feature.chat.FeedPageButtons(previous.isNotEmpty(), next != null, loading,
                 onPrevious = { if (loading || previous.isEmpty()) return@FeedPageButtons; loading = true; selected = emptyList(); cursor = previous.last(); previous = previous.dropLast(1) },
                 onNext = { if (loading) return@FeedPageButtons; next?.let { value -> loading = true; selected = emptyList(); previous = previous + listOf(cursor); cursor = value } })
             if (error != null) {
                 androidx.compose.material3.TextButton(onClick = { retry++ }) {
-                    Text("Could not refresh · Retry", color = MirrorArt.Dim)
+                    Text("Could not refresh · Retry", color = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6))
                 }
             }
             if (loading && list.isEmpty()) {
@@ -264,7 +264,7 @@ internal fun MirrorSavedSheet(
                         .fillMaxWidth()
                         .height(64.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MirrorArt.Chip),
+                        .background(BotanicalChrome.control(Color(0x303D2A1F), 0x433D2E42, 0x43405451)),
                 )
                 Box(
                     Modifier
@@ -272,7 +272,7 @@ internal fun MirrorSavedSheet(
                         .padding(top = 8.dp)
                         .height(64.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MirrorArt.Chip),
+                        .background(BotanicalChrome.control(Color(0x303D2A1F), 0x433D2E42, 0x43405451)),
                 )
             } else if (list.isEmpty()) {
                 Column(
@@ -285,10 +285,10 @@ internal fun MirrorSavedSheet(
                         Modifier
                             .size(48.dp)
                             .clip(RoundedCornerShape(16.dp))
-                            .background(Color(0x14E5A33C)),
+                            .background(BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6).copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorPhosphorIcon("PStar", tint = MirrorArt.Accent, modifier = Modifier.size(22.dp))
+                        MirrorPhosphorIcon("PStar", tint = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(22.dp))
                     }
                     Spacer(Modifier.height(10.dp))
                     Text(
@@ -297,7 +297,7 @@ internal fun MirrorSavedSheet(
                             cachedPage -> "No cached saved messages. Connect to refresh your library."
                             else -> "Long-press a message in any chat and choose Save message."
                         },
-                        color = MirrorArt.Dim,
+                        color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                         fontSize = 12.sp,
                         lineHeight = 17.sp,
                         textAlign = TextAlign.Center,
@@ -341,7 +341,7 @@ private fun MirrorSavedRow(item: SavedItem, viewerId: String, onPress: () -> Uni
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(MirrorArt.Chip)
+            .background(BotanicalChrome.control(Color(0x303D2A1F), 0x433D2E42, 0x43405451))
             .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
             .clickable(onClick = onPress)
             .padding(10.dp),
@@ -360,7 +360,7 @@ private fun MirrorSavedRow(item: SavedItem, viewerId: String, onPress: () -> Uni
             Spacer(Modifier.width(8.dp))
             Text(
                 if (senderIsMe) "You" else item.message.authorName,
-                color = MirrorArt.Accent2,
+                color = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,

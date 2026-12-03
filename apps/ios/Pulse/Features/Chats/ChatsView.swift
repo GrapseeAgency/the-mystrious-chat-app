@@ -2733,8 +2733,6 @@ private struct ArchivedPageView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            PulseTheme.pageWash
-                .ignoresSafeArea()
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if loading && rows.isEmpty {
@@ -2765,6 +2763,7 @@ private struct ArchivedPageView: View {
             }
         }
         .safeAreaInset(edge: .top, spacing: 0) { header }
+        .seasonalSubpage()
         .sheet(item: $sheetTarget) { target in
             ChatActionSheet(
                 conversation: target.conversation,
@@ -2780,7 +2779,7 @@ private struct ArchivedPageView: View {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(PulseTheme.textPrimary)
-                    .frame(width: 40, height: 40)
+                    .frame(width: 44, height: 44)
                     .background(Circle().fill(PulseTheme.glassFill))
                     .overlay(Circle().strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
             }
@@ -2793,15 +2792,15 @@ private struct ArchivedPageView: View {
                         .foregroundStyle(PulseTheme.titleOnWash)
                     Text("\(rows.count)")
                         .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(PulseTheme.accent)
+                        .foregroundStyle(PulseTheme.emberGlowTop)
                         .padding(.horizontal, 6)
                         .frame(minWidth: 18, minHeight: 18)
-                        .background(Capsule().fill(PulseTheme.emerald500.opacity(0.15)))
+                        .background(Capsule().fill(PulseTheme.emberGlowTop.opacity(0.14)))
                 }
                 Text("Muted here - a new message moves a chat back to your inbox")
                     .font(.system(size: 11))
-                    .foregroundStyle(PulseTheme.textTertiary)
-                    .lineLimit(1)
+                    .foregroundStyle(PulseTheme.textSecondary)
+                    .lineLimit(2)
             }
             Spacer(minLength: 0)
         }
@@ -2817,7 +2816,8 @@ private struct ArchivedPageView: View {
         VStack(spacing: 12) {
             Image(systemName: "archivebox")
                 .font(.system(size: 26, weight: .light))
-                .foregroundStyle(PulseTheme.textTertiary)
+                .foregroundStyle(PulseTheme.emberGlowTop)
+                .accessibilityHidden(true)
                 .frame(width: 64, height: 64)
                 .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
             Text("No archived chats")

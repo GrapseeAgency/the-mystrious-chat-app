@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -100,6 +101,9 @@ internal fun MirrorSubPageScaffold(
     onRefresh: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
+    val chrome = BotanicalChrome.control(Color(0xEE2A2019), 0xEE2E2231, 0xEE243332)
+    val outline = BotanicalChrome.control(Color(0x3CB89070), 0x3EC9A6BF, 0x43AAC8BE)
+    val accent = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6)
     Column(
         Modifier
             .fillMaxSize()
@@ -110,8 +114,8 @@ internal fun MirrorSubPageScaffold(
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(SubPageInk.Panel)
-                .border(1.dp, SubPageInk.PanelBorder),
+                .background(chrome)
+                .border(1.dp, outline),
         ) {
             Row(
                 Modifier
@@ -125,12 +129,12 @@ internal fun MirrorSubPageScaffold(
                     Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(SubPageInk.GlassPill)
-                        .border(1.dp, SubPageInk.PanelBorder, CircleShape)
-                        .clickable(onClick = onClose),
+                        .background(accent.copy(alpha = 0.09f))
+                        .border(1.dp, outline, CircleShape)
+                        .clickable(role = Role.Button, onClickLabel = "Go back", onClick = onClose),
                     contentAlignment = Alignment.Center,
                 ) {
-                    MirrorLucideIcon("LArrowLeft", tint = SubPageInk.Zinc300, modifier = Modifier.size(20.dp))
+                    MirrorLucideIcon("LArrowLeft", tint = accent, modifier = Modifier.size(20.dp))
                 }
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -149,13 +153,13 @@ internal fun MirrorSubPageScaffold(
                                     .heightIn(min = 18.dp)
                                     .widthIn(min = 18.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0x26F59E0B))
+                                    .background(accent.copy(alpha = 0.15f))
                                     .padding(horizontal = 6.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
                                     if (countChip > 99) "99+" else countChip.toString(),
-                                    color = SubPageInk.Amber400,
+                                    color = accent,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
                                     lineHeight = 18.sp,
@@ -165,7 +169,7 @@ internal fun MirrorSubPageScaffold(
                     }
                     Text(
                         subtitle,
-                        color = SubPageInk.Zinc500,
+                        color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                         fontSize = 11.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -176,12 +180,12 @@ internal fun MirrorSubPageScaffold(
                         Modifier
                             .size(40.dp)
                             .clip(CircleShape)
-                            .background(SubPageInk.GlassPill)
-                            .border(1.dp, SubPageInk.PanelBorder, CircleShape)
-                            .clickable(onClick = onRefresh),
+                            .background(accent.copy(alpha = 0.09f))
+                            .border(1.dp, outline, CircleShape)
+                            .clickable(role = Role.Button, onClickLabel = "Refresh", onClick = onRefresh),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LRefreshCw", tint = SubPageInk.Zinc300, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LRefreshCw", tint = accent, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -189,7 +193,7 @@ internal fun MirrorSubPageScaffold(
                 Modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(Color(0x1AFFFFFF)),
+                    .background(outline),
             )
         }
 
@@ -202,7 +206,7 @@ internal fun MirrorSubPageScaffold(
 internal fun MirrorSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
-        color = SubPageInk.Zinc500,
+        color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
         fontSize = 10.sp,
         fontWeight = FontWeight.Bold,
         letterSpacing = 1.4.sp,
@@ -245,7 +249,7 @@ internal fun MirrorSubPageEmpty(icon: String, title: String, copy: String) {
                 .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(24.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon(icon, tint = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(28.dp))
+            MirrorLucideIcon(icon, tint = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(28.dp))
         }
         Spacer(Modifier.height(12.dp))
         Text(
@@ -257,7 +261,7 @@ internal fun MirrorSubPageEmpty(icon: String, title: String, copy: String) {
         Spacer(Modifier.height(4.dp))
         Text(
             copy,
-            color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
+            color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
             fontSize = 13.sp,
             lineHeight = 19.sp,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -806,21 +810,22 @@ private fun MirrorArchivedRow(
             Spacer(Modifier.height(2.dp))
             Text(
                 convo.lastMessagePreview ?: "No messages yet",
-                color = SubPageInk.Zinc400,
+                color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        // 34dp ghost unarchive (web swipe chip equivalent)
+        val unarchiveTint = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6)
         Box(
             Modifier
-                .size(34.dp)
+                .size(48.dp)
                 .clip(CircleShape)
-                .clickable(onClick = onUnarchive),
+                .background(unarchiveTint.copy(alpha = 0.10f))
+                .clickable(role = Role.Button, onClickLabel = "Unarchive chat", onClick = onUnarchive),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon("LArchiveRestore", tint = SubPageInk.Zinc400, modifier = Modifier.size(16.dp))
+            MirrorLucideIcon("LArchiveRestore", tint = unarchiveTint, modifier = Modifier.size(16.dp))
         }
     }
 }

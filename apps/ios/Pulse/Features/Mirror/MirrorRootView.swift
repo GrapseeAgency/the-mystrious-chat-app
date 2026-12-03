@@ -652,7 +652,15 @@ struct MirrorHomeSheetView: View {
             if sheet == .archived {
                 MirrorPanelScroll {
                     if model.archivedRows.isEmpty {
-                        MirrorPanelHint("Nothing archived")
+                        VStack(spacing: 10) {
+                            Image(systemName: "archivebox")
+                                .font(.system(size: 22, weight: .medium))
+                                .foregroundStyle(MirrorArt.accent)
+                                .accessibilityHidden(true)
+                            MirrorPanelHint("Nothing archived")
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 18)
                     }
                     ForEach(model.archivedRows) { row in
                         MirrorPanelUserRow(
