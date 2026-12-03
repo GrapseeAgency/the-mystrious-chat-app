@@ -64,8 +64,8 @@ func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjectio
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
 }
 func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){
- var low,high,groupName *string;var created,updated time.Time;var broadcast bool
- err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r WHERE id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&created,&updated)
+ var low,high,groupName *string;var created,updated time.Time;var broadcast,screenPrivacy,myScreenPrivacy bool
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,group_screen_privacy,COALESCE((SELECT enabled FROM native_room_screen_privacy p WHERE p.room_id=r.id AND p.account_id=$2),true),created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r WHERE id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&screenPrivacy,&myScreenPrivacy,&created,&updated)
  if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Conversation unavailable.")};if err!=nil{return nil,err}
  members:=[]map[string]any{}
  roles:=map[string]string{};ids:=[]string{}
@@ -86,7 +86,7 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  if err==nil{last,err=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return nil,err}}else if !errors.Is(err,sql.ErrNoRows){return nil,err}
  var pinned *time.Time
  if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2)",room,owner).Scan(&pinned);err!=nil{return nil,err}
- return map[string]any{"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":0,"slowModeSeconds":0,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
@@ -165,4 +165,49 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
  }
  out:=[]map[string]any{};for _,m:=range items{v,e:=nativeMessage(ctx,tx,room,owner,m);if e!=nil{return e};out=append(out,v)}
  result["messages"]=out;result["total"]=total;if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
+}
+
+// nativeSetScreenPrivacy writes only the authenticated viewer's personal
+// veil preference. It never changes the conversation-wide group setting.
+func (s *server) nativeSetScreenPrivacy(w http.ResponseWriter, r *http.Request) error {
+ owner, err := s.actor(r)
+ if err != nil {
+  return err
+ }
+ var input struct {
+  UserID string `json:"userId"`
+  On     *bool  `json:"on"`
+ }
+ if err := decode(w, r, &input); err != nil {
+  return err
+ }
+ if input.UserID != owner {
+  return fail(http.StatusForbidden, "Account mismatch.")
+ }
+ if input.On == nil {
+  return fail(http.StatusBadRequest, "Choose a screen privacy setting.")
+ }
+ ctx, room := r.Context(), r.PathValue("room")
+ tx, err := s.db.BeginTx(ctx, nil)
+ if err != nil {
+  return err
+ }
+ defer tx.Rollback()
+ if err := lockRoom(ctx, tx, r, owner, room, false); err != nil {
+  return err
+ }
+ if _, err := tx.ExecContext(ctx, `WITH changed AS (
+  INSERT INTO native_room_screen_privacy(room_id,account_id,enabled)
+  VALUES ($1,$2,$3)
+  ON CONFLICT(room_id,account_id) DO UPDATE SET enabled=EXCLUDED.enabled
+  WHERE native_room_screen_privacy.enabled IS DISTINCT FROM EXCLUDED.enabled
+  RETURNING account_id
+ ) INSERT INTO account_events(account_id) SELECT account_id FROM changed`, room, owner, *input.On); err != nil {
+  return err
+ }
+ if err := tx.Commit(); err != nil {
+  return err
+ }
+ respond(w, http.StatusOK, map[string]any{"ok": true, "screenPrivacy": *input.On})
+ return nil
 }

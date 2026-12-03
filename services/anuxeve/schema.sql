@@ -510,6 +510,13 @@ CREATE TABLE IF NOT EXISTS native_group_members(
 );
 CREATE INDEX IF NOT EXISTS native_group_member_account ON native_group_members(account_id,room_id) WHERE left_at IS NULL;
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_broadcast boolean NOT NULL DEFAULT false;
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_screen_privacy boolean NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS native_room_screen_privacy(
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ enabled boolean NOT NULL,
+ PRIMARY KEY(room_id, account_id)
+);
 
 -- Enforce announcement mode for every new message, including attachments,
 -- without changing replay receipts for messages accepted before the toggle.

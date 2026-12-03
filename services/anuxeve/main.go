@@ -59,7 +59,7 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
   Name        *string         `json:"name"`
   Broadcast   *bool           `json:"broadcast"`
   Photo       json.RawMessage `json:"photo"`
-  Screen      json.RawMessage `json:"screenPrivacy"`
+  Screen      *bool           `json:"screenPrivacy"`
  }
  if err := decode(w, r, &input); err != nil {
   return err
@@ -67,11 +67,11 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  if input.RequesterID != owner {
   return fail(http.StatusForbidden, "Account mismatch.")
  }
- if len(input.Photo) != 0 || len(input.Screen) != 0 {
-  return fail(http.StatusUnprocessableEntity, "Only group name and announcement mode changes are supported on this server.")
+ if len(input.Photo) != 0 {
+  return fail(http.StatusUnprocessableEntity, "Group photos are not supported on this server.")
  }
- if input.Name == nil && input.Broadcast == nil {
-  return fail(http.StatusBadRequest, "Choose a group name or announcement mode.")
+ if input.Name == nil && input.Broadcast == nil && input.Screen == nil {
+  return fail(http.StatusBadRequest, "No group settings were supplied.")
  }
  if input.Name != nil {
   name := strings.TrimSpace(*input.Name)
@@ -95,15 +95,17 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  if err := tx.QueryRowContext(ctx, "SELECT role FROM native_group_members WHERE room_id=$1 AND account_id=$2 AND left_at IS NULL", room, owner).Scan(&role); err != nil {
   return err
  }
- if role != "admin" {
+ if (input.Name != nil || input.Broadcast != nil) && role != "admin" {
   return fail(http.StatusForbidden, "Group admin required.")
  }
  if _, err := tx.ExecContext(ctx, `UPDATE rooms
   SET group_name=COALESCE($2::text, group_name),
       group_broadcast=COALESCE($3::boolean, group_broadcast),
+      group_screen_privacy=COALESCE($4::boolean, group_screen_privacy),
       changed_at=now()
   WHERE id=$1 AND (group_name IS DISTINCT FROM COALESCE($2::text, group_name)
-   OR group_broadcast IS DISTINCT FROM COALESCE($3::boolean, group_broadcast))`, room, input.Name, input.Broadcast); err != nil {
+   OR group_broadcast IS DISTINCT FROM COALESCE($3::boolean, group_broadcast)
+   OR group_screen_privacy IS DISTINCT FROM COALESCE($4::boolean, group_screen_privacy))`, room, input.Name, input.Broadcast, input.Screen); err != nil {
   return err
  }
  conversation, err := nativeSummary(ctx, tx, room, owner)
@@ -201,6 +203,7 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/conversations/{room}/members/{peer}",s.nativeGroupMembers)
  route(m,"GET /api/conversations/{room}",s.nativeRoom)
  route(m,"PATCH /api/conversations/{room}",s.nativeUpdateGroupMetadata)
+ route(m,"PATCH /api/conversations/{room}/screen-privacy",s.nativeSetScreenPrivacy)
  route(m,"PATCH /api/messages/{message}",s.nativeEdit)
  route(m,"DELETE /api/messages/{message}",s.nativeDelete)
  route(m,"GET /api/anuxeve/dm-deletion/{room}",s.nativeRetirementRead)
@@ -292,7 +295,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
