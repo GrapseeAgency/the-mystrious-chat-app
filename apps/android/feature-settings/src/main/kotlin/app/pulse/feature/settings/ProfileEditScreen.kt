@@ -323,7 +323,7 @@ fun ProfileEditScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .nativeSettingsBackdrop()
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp),
@@ -351,8 +351,8 @@ fun ProfileEditScreen(
                 .fillMaxWidth()
                 .height(120.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(Color.White.copy(alpha = 0.05f))
-                .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(20.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
                 .clickable(enabled = !state.loading && !state.coverBusy && !state.uploading && !state.saving) {
                     if (viewModel.beginPhotoSelection(true)) {
                         try { coverPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -364,9 +364,9 @@ fun ProfileEditScreen(
             when (state.coverImage) {
                 null -> {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(PulseIcons.ImageIcon, contentDescription = null, tint = Color.White.copy(alpha = 0.6f))
+                        Icon(PulseIcons.ImageIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.height(6.dp))
-                        Text("Add a cover picture", fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f))
+                        Text("Add a cover picture", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 else -> {
@@ -387,7 +387,7 @@ fun ProfileEditScreen(
         }
         if (state.coverImage != null) {
             TextButton(onClick = viewModel::removeCover, enabled = !state.coverBusy && !state.uploading && !state.saving) {
-                Text("Remove cover", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
+                Text("Remove cover", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
             }
         }
 

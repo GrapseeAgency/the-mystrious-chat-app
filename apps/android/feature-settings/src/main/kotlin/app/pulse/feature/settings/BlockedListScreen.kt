@@ -142,14 +142,14 @@ fun BlockedListScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .nativeSettingsBackdrop()
             .statusBarsPadding(),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack) { Icon(PulseIcons.ChevronLeft, contentDescription = "Back") }
+            IconButton(onClick = onBack) { Icon(PulseIcons.ChevronLeft, contentDescription = "Back to settings", tint = MaterialTheme.colorScheme.primary) }
             Column {
                 Text("Blocked accounts", fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
                 Text(
@@ -175,8 +175,14 @@ fun BlockedListScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) }
 
-            state.rows.isEmpty() && !state.error -> Column(Modifier.padding(20.dp)) {
-                Text("Nobody is blocked. Blocked accounts cannot message you in direct chats.", fontSize = 13.sp)
+            state.rows.isEmpty() && !state.error -> Column(
+                Modifier.fillMaxWidth().padding(16.dp).clip(RoundedCornerShape(18.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant).padding(20.dp),
+            ) {
+                Icon(PulseIcons.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.height(8.dp))
+                Text("Nobody is blocked. Blocked accounts cannot message you in direct chats.", fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
             else -> LazyColumn {
@@ -203,7 +209,7 @@ fun BlockedListScreen(
                                 enabled = state.busyId == null,
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 ),
                                 shape = RoundedCornerShape(999.dp),
                             ) { Text("Unblock") }

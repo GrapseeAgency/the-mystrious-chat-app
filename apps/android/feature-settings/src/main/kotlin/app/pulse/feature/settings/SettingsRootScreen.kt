@@ -96,9 +96,8 @@ import app.pulse.ui.PulsePalette
 import app.pulse.ui.PulseUiTheme
 import app.pulse.ui.PulseWallpaper
 import app.pulse.ui.LocalPulseUiTheme
-import app.pulse.ui.emberBackdrop
 import app.pulse.ui.pulseTabBackdrop
-import app.pulse.ui.emberGlass
+import app.pulse.ui.isPulseDarkTheme
 import app.pulse.ui.update.LiveUpdater
 import app.pulse.ui.update.UpdaterDetail
 
@@ -123,6 +122,17 @@ private val GROUPS: List<Pair<String, List<String>>> = listOf(
     "Data" to listOf("data"),
     "About" to listOf("about"),
 )
+
+@Composable
+internal fun Modifier.nativeSettingsBackdrop(): Modifier =
+    if (isPulseDarkTheme()) pulseTabBackdrop(LocalPulseUiTheme.current)
+    else background(MaterialTheme.colorScheme.background)
+
+@Composable
+private fun Modifier.settingsPanel(shape: RoundedCornerShape): Modifier =
+    clip(shape)
+        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.86f))
+        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
 
 /** Root - compact grouped section list (web parity: no search, no overlay). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -157,13 +167,6 @@ fun SettingsRootScreen(
         }.getOrNull()
     }
 
-    val themeLabels = mapOf(
-        "glass" to "Immersive Glass",
-        "kinetic" to "Kinetic",
-        "minimal" to "Quiet Minimal",
-        "dynamic" to "Dynamic",
-        "aero" to "Aero Kinetic",
-    )
     val wallpaperLabels = mapOf(
         "none" to "None",
         "aurora" to "Aurora",
@@ -177,7 +180,7 @@ fun SettingsRootScreen(
                 ?: viewerName?.takeIf { it.isNotBlank() }
                 ?: "Signed out"
         ),
-        "appearance" to (themeLabels[uiTheme] ?: uiTheme),
+        "appearance" to displayThemeName(PulseUiTheme.fromId(uiTheme)),
         "chat" to "${if (pulsePrefs.density == "compact") "Compact" else "Cozy"} · ${wallpaperLabels[pulsePrefs.wallpaper] ?: "None"}",
         "notifications" to when {
             quietHoursOn -> "Quiet $quietStart–$quietEnd"
@@ -193,7 +196,7 @@ fun SettingsRootScreen(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .pulseTabBackdrop(LocalPulseUiTheme.current),
+            .nativeSettingsBackdrop(),
         containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
@@ -205,8 +208,8 @@ fun SettingsRootScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
-                    navigationIconContentColor = Color.White,
-                    titleContentColor = Color.White,
+                    navigationIconContentColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
                 ),
             )
         },
@@ -222,7 +225,7 @@ fun SettingsRootScreen(
             if (prefsOffline) {
                 Text(
                     "Some settings still need server confirmation. Retry sends the retained changes.",
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(vertical = 6.dp),
                 )
@@ -234,7 +237,7 @@ fun SettingsRootScreen(
                     label,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .padding(top = 14.dp, bottom = 6.dp)
                         .semantics { heading() },
@@ -242,7 +245,7 @@ fun SettingsRootScreen(
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = Color.Transparent,
-                    modifier = Modifier.emberGlass(RoundedCornerShape(16.dp)),
+                    modifier = Modifier.settingsPanel(RoundedCornerShape(16.dp)),
                 ) {
                     Column {
                         ids.forEachIndexed { index, id ->
@@ -254,32 +257,30 @@ fun SettingsRootScreen(
                                     .padding(horizontal = 14.dp, vertical = 13.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                // EMB: plain hand-drawn icon at white 80% - the
-                                // accent tile is gone, the registry is intact.
                                 Icon(
                                     def.icon,
                                     contentDescription = null,
-                                    tint = Color.White.copy(alpha = 0.8f),
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(20.dp),
                                 )
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text(def.label, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color.White)
+                                    Text(def.label, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
                                     Text(
                                         hints[def.id] ?: def.caption,
                                         fontSize = 11.5.sp,
-                                        color = Color.White.copy(alpha = 0.5f),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                                 Spacer(Modifier.width(8.dp))
                                 Icon(
                                     PulseIcons.ChevronRight,
                                     contentDescription = null,
-                                    tint = Color.White.copy(alpha = 0.3f),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp),
                                 )
                             }
-                            if (index != ids.lastIndex) HorizontalDivider(color = EmberPalette.Hairline)
+                            if (index != ids.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     }
                 }
@@ -288,7 +289,7 @@ fun SettingsRootScreen(
             Text(
                 "Pulse v${versionName ?: "?"} - every control here is live.",
                 fontSize = 11.sp,
-                color = Color.White.copy(alpha = 0.5f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp),
@@ -305,7 +306,7 @@ private fun SectionScaffold(title: String, onBack: () -> Unit, content: @Composa
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .pulseTabBackdrop(LocalPulseUiTheme.current),
+            .nativeSettingsBackdrop(),
         containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
@@ -317,8 +318,8 @@ private fun SectionScaffold(title: String, onBack: () -> Unit, content: @Composa
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
-                    navigationIconContentColor = Color.White,
-                    titleContentColor = Color.White,
+                    navigationIconContentColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
                 ),
             )
         },
@@ -342,9 +343,9 @@ private fun RowToggle(title: String, subtitle: String?, checked: Boolean, onChan
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color.White)
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
             if (subtitle != null) {
-                Text(subtitle, fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+                Text(subtitle, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Switch(
@@ -357,7 +358,7 @@ private fun RowToggle(title: String, subtitle: String?, checked: Boolean, onChan
 
 @Composable
 private fun SegPicker(label: String, options: List<Pair<String, String>>, value: String, onPick: (String) -> Unit) {
-    Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
+    Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         options.forEachIndexed { index, (id, name) ->
             SegmentedButton(
@@ -370,24 +371,24 @@ private fun SegPicker(label: String, options: List<Pair<String, String>>, value:
     }
 }
 
-/** EMB: segmented pickers ride the ember signal instead of the mint accent. */
+/** Pickers resolve the active palette with paired foreground colors. */
 @Composable
 private fun emberSegmentedColors() = SegmentedButtonDefaults.colors(
-    activeContainerColor = EmberPalette.Deep,
-    activeContentColor = Color(0xFF1C1410),
+    activeContainerColor = MaterialTheme.colorScheme.primary,
+    activeContentColor = MaterialTheme.colorScheme.onPrimary,
     inactiveContainerColor = Color.Transparent,
-    inactiveContentColor = Color.White.copy(alpha = 0.55f),
+    inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
 )
 
-/** EMB: switches wear the ember signal, not the mint accent. */
+/** Switches use paired palette roles; their checked state remains native. */
 @Composable
 private fun emberSwitchColors() = SwitchDefaults.colors(
-    checkedThumbColor = Color.White,
-    checkedTrackColor = EmberPalette.Deep,
-    checkedBorderColor = EmberPalette.Deep,
-    uncheckedThumbColor = Color.White.copy(alpha = 0.6f),
-    uncheckedTrackColor = EmberPalette.ChipFill,
-    uncheckedBorderColor = Color.White.copy(alpha = 0.25f),
+    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+    checkedTrackColor = MaterialTheme.colorScheme.primary,
+    checkedBorderColor = MaterialTheme.colorScheme.primary,
+    uncheckedThumbColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.6f),
+    uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
+    uncheckedBorderColor = MaterialTheme.colorScheme.outline,
 )
 
 // ── Account ──────────────────────────────────────────────────
@@ -405,7 +406,7 @@ fun AccountSection(onBack: () -> Unit, onEditProfile: () -> Unit, viewModel: Set
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .padding(vertical = 8.dp)
-                .emberGlass(RoundedCornerShape(16.dp)),
+                .settingsPanel(RoundedCornerShape(16.dp)),
         ) {
             Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 PulseAvatar(name = profile?.name ?: viewerName ?: "?", colorHex = profile?.color, size = 44.dp)
@@ -420,7 +421,7 @@ fun AccountSection(onBack: () -> Unit, onEditProfile: () -> Unit, viewModel: Set
                             Spacer(Modifier.width(6.dp))
                             Surface(
                                 shape = RoundedCornerShape(999.dp),
-                                color = EmberPalette.ChipFill,
+                                color = MaterialTheme.colorScheme.surfaceVariant,
                             ) {
                                 Text(glyph, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                             }
@@ -443,7 +444,7 @@ fun AccountSection(onBack: () -> Unit, onEditProfile: () -> Unit, viewModel: Set
                         Text(
                             statusLine,
                             fontSize = 12.sp,
-                            color = Color.White.copy(alpha = 0.5f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                             modifier = Modifier.padding(top = 1.dp),
@@ -454,7 +455,7 @@ fun AccountSection(onBack: () -> Unit, onEditProfile: () -> Unit, viewModel: Set
                             Text(
                                 "Member since $formatted",
                                 fontSize = 11.sp,
-                                color = Color.White.copy(alpha = 0.5f),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(top = 2.dp),
                             )
                         }
@@ -474,11 +475,11 @@ fun AccountSection(onBack: () -> Unit, onEditProfile: () -> Unit, viewModel: Set
                 .padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PulseIcons.Copy, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+            Icon(PulseIcons.Copy, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text("Copy user ID", fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
-                Text("Share this with tools that troubleshoot your account.", fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+                Text("Share this with tools that troubleshoot your account.", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Row(
@@ -488,7 +489,7 @@ fun AccountSection(onBack: () -> Unit, onEditProfile: () -> Unit, viewModel: Set
                 .padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PulseIcons.Pencil, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+            Icon(PulseIcons.Pencil, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(12.dp))
             Text("Edit profile", fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
         }
@@ -499,25 +500,25 @@ fun AccountSection(onBack: () -> Unit, onEditProfile: () -> Unit, viewModel: Set
             Modifier.fillMaxWidth().padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PulseIcons.Person, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+            Icon(PulseIcons.Person, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text("Session scope", fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
                 Text(
                     "Signed in on this device only (encrypted session vault) - other devices keep their own sessions.",
                     fontSize = 11.5.sp,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Surface(
                 shape = RoundedCornerShape(999.dp),
-                color = if (viewerId != null) EmberPalette.Online.copy(alpha = 0.14f) else EmberPalette.ChipFill,
+                color = if (viewerId != null) EmberPalette.Online.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant,
             ) {
                 Text(
                     if (viewerId != null) "Active" else "None",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (viewerId != null) EmberPalette.Online else Color.White.copy(alpha = 0.5f),
+                    color = if (viewerId != null) EmberPalette.Online else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                 )
             }
@@ -626,7 +627,7 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
             "Navigation style",
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White.copy(alpha = 0.5f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 12.dp, bottom = 2.dp),
         )
         NAV_STYLE_CARDS.chunked(2).forEach { row ->
@@ -640,10 +641,10 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
                         Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(EmberPalette.ChipFill)
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
                             .border(
                                 if (selected) 2.dp else 1.dp,
-                                if (selected) EmberPalette.Amber else EmberPalette.GlassBorder,
+                                if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                                 RoundedCornerShape(14.dp),
                             )
                             .clickable {
@@ -660,7 +661,7 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
                             label,
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (selected) EmberPalette.Online else Color.White,
+                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                         )
                         Spacer(Modifier.height(2.dp))
@@ -668,7 +669,7 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
                             hint,
                             fontSize = 10.sp,
                             lineHeight = 13.sp,
-                            color = Color.White.copy(alpha = 0.5f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
                         )
                     }
@@ -677,7 +678,7 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
             }
         }
         SegPicker("Color mode", listOf("system" to "System", "dark" to "Dark", "light" to "Light"), darkOverride, viewModel::setDarkOverride)
-        Text("Wallpaper", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
+        Text("Wallpaper", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             WALLPAPERS.forEach { (id, name) ->
                 val selected = prefs.wallpaper == id
@@ -687,16 +688,16 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
                             .size(46.dp)
                             .clip(CircleShape)
                             .background(PulseWallpaper.brush(id) ?: Brush.verticalGradient(listOf(EmberPalette.BubbleOut, EmberPalette.BubbleOut)))
-                            .then(if (selected) Modifier.border(2.dp, EmberPalette.Online, CircleShape) else Modifier),
+                            .then(if (selected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier),
                     )
                     Spacer(Modifier.height(4.dp))
-                    Text(name, fontSize = 10.5.sp, color = if (selected) EmberPalette.Online else Color.White.copy(alpha = 0.5f))
+                    Text(name, fontSize = 10.5.sp, color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
         // R2-A item 11 - the FULL six-mode set (web WEBGL_MODES: off · aurora ·
         // caustics · mesh · stars · liquid); two 3-wide rows keep the labels legible.
-        Text("Ambient FX", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
+        Text("Ambient FX", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             FX_MODE_ROW_1.forEachIndexed { index, (id, name) ->
                 SegmentedButton(
@@ -773,8 +774,8 @@ fun ChatSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
             prefs.density ?: "cozy",
             viewModel::setDensity,
         )
-        Text("Drafts & Outbox", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
-        Text("Drafts live on this device; outbox messages flush when Pulse reconnects.", fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+        Text("Drafts & Outbox", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+        Text("Drafts live on this device; outbox messages flush when Pulse reconnects.", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         outboxNotice?.let { Text(it, fontSize = 12.sp, modifier = Modifier.padding(vertical = 6.dp)) }
         Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically) {
             Text("Composer recovery",fontSize=13.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.weight(1f))
@@ -785,7 +786,7 @@ fun ChatSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
             Column(Modifier.fillMaxWidth().padding(vertical=8.dp)) {
                 Text(entry.kind,fontSize=13.sp,fontWeight=FontWeight.SemiBold)
                 if (entry.text.isNotEmpty()) Text(entry.text,fontSize=12.sp,maxLines=3)
-                Text(entry.notice,fontSize=11.5.sp,color=Color.White.copy(alpha=0.6f))
+                Text(entry.notice,fontSize=11.5.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(horizontalArrangement=Arrangement.spacedBy(4.dp)) {
                     if (entry.text.isNotEmpty()) TextButton(onClick={ viewModel.recoveryText(row)?.let { app.pulse.ui.text.SensitiveClipboard.copy(copyContext, "draft-recovery", it) } }) { Text("Copy text") }
                     if (entry.canRetry) TextButton(onClick={ viewModel.recoverComposer(row,"retry") }) { Text("Retry original") }
@@ -796,7 +797,7 @@ fun ChatSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
         }
         if (recoveryCursor != null) TextButton(onClick={ viewModel.refreshComposerRecovery(more=true) }) { Text("Load more recovery") }
         if (drafts.isEmpty() && outbox.isEmpty() && recovery.isEmpty()) {
-            Text("Nothing queued - all clear.", fontSize = 13.sp, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(vertical = 12.dp))
+            Text("Nothing queued - all clear.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 12.dp))
         }
         if (drafts.isNotEmpty()) {
             Text("Drafts · ${drafts.size}", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp))
@@ -805,16 +806,16 @@ fun ChatSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
                 TextButton(onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     viewModel.clearDrafts(displayedDrafts)
-                }) { Text("Clear all drafts", color = EmberPalette.Amber) }
+                }) { Text("Clear all drafts", color = MaterialTheme.colorScheme.error) }
             }
             drafts.forEach { draft ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(draft.title, fontSize = 13.5.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                        Text(draft.text, fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1)
+                        Text(draft.text, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                     }
                     IconButton(onClick = { viewModel.deleteDraft(draft) }) {
-                        Icon(PulseIcons.Trash, contentDescription = "Delete draft in ${draft.title}", tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                        Icon(PulseIcons.Trash, contentDescription = "Delete draft in ${draft.title}", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -826,19 +827,19 @@ fun ChatSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
                 TextButton(onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     viewModel.clearOutbox(displayedOutbox)
-                }) { Text("Clear all", color = EmberPalette.Amber) }
+                }) { Text("Clear all", color = MaterialTheme.colorScheme.error) }
             }
             outbox.forEach { row ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(row.title, fontSize = 13.5.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                        Text("${row.content} · ${row.failureReason ?: "attempt ${row.attempts}"}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1)
+                        Text("${row.content} · ${row.failureReason ?: "attempt ${row.attempts}"}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                     }
                     if (row.failureReason != null) {
                         TextButton(onClick = { viewModel.retryOutboxEntry(row) }) { Text("Retry") }
                     }
                     IconButton(onClick = { viewModel.deleteOutboxEntry(row) }) {
-                        Icon(PulseIcons.Trash, contentDescription = "Discard queued message", tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                        Icon(PulseIcons.Trash, contentDescription = "Discard queued message", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -869,7 +870,7 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
         RowToggle("Show message previews", "Message text in notification-style toasts.", prefs.notifPreviews == true, viewModel::setNotifPreviews)
         RowToggle("Play a soft pop", "Per-account pop sound for incoming messages.", prefs.notifSound == true, viewModel::setNotifSound)
         RowToggle("Vibrate", "Where the device supports it.", prefs.notifVibrate == true, viewModel::setNotifVibrate)
-        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = EmberPalette.Hairline)
+        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
         RowToggle("Quiet hours", "Silence pings and haptics inside the window.", quietOn, viewModel::setQuietHoursOn)
         if (quietOn) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(vertical = 6.dp)) {
@@ -879,10 +880,10 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             Text(
                 if (quietNow) "Quiet hours are active right now." else "Quiet hours are set but not active right now.",
                 fontSize = 12.sp,
-                color = if (quietNow) EmberPalette.Online else Color.White.copy(alpha = 0.5f),
+                color = if (quietNow) EmberPalette.Online else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = EmberPalette.Hairline)
+        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
         // R9 - honest device state (web parity: settings-screen.tsx Remote-push
         // toggle row; iOS parity: SettingsView status row). Device state, not a
         // preference - an unarmed build says Off instead of pretending.
@@ -890,8 +891,8 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
         // R14 gap 2 - the "Preview alert" test row (web settings-screen.tsx
         // Test group :1258-1275): plays the REAL incoming ding through
         // IncomingAttention - honoring soundOn, haptics and quiet hours.
-        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = EmberPalette.Hairline)
-        Text("Test", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(bottom = 6.dp))
+        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
+        Text("Test", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 6.dp))
         Button(
             // R14 gap 2 - the REAL :app IncomingAttention path through the
             // domain seam (feature modules cannot see app-module code).
@@ -900,8 +901,8 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             modifier = Modifier.fillMaxWidth().height(44.dp),
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = EmberPalette.Deep,
-                contentColor = Color(0xFF1C1410),
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
             ),
         ) {
             Icon(PulseIcons.Bell, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -911,7 +912,7 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
         Text(
             "Plays the real incoming ding and fires a haptic buzz, honoring the toggles above.",
             fontSize = 11.5.sp,
-            color = Color.White.copy(alpha = 0.5f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp),
         )
         Spacer(Modifier.height(20.dp))
@@ -937,13 +938,13 @@ private fun RemotePushStatusRow(
     ) {
         Column(Modifier.weight(1f)) {
             Text("Remote push", fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
-            Text(note, fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+            Text(note, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(
             badge,
             fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            color = if (on) EmberPalette.Online else Color.White.copy(alpha = 0.5f),
+            color = if (on) EmberPalette.Online else MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (status.armed) {
             Text(
@@ -974,15 +975,15 @@ private fun OutlinedField(label: String, value: String, onChange: (String) -> Un
         supportingText = {
             Text(
                 if (valid) "HH:MM" else "Use HH:MM - e.g. 22:00",
-                color = if (Regex("^\\d{1,2}:\\d{2}$").matches(value)) Color.White.copy(alpha = 0.5f) else EmberPalette.Signal,
+                color = if (Regex("^\\d{1,2}:\\d{2}$").matches(value)) MaterialTheme.colorScheme.onSurfaceVariant else EmberPalette.Signal,
             )
         },
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = EmberPalette.Amber,
-            unfocusedBorderColor = Color.White.copy(alpha = 0.25f),
-            cursorColor = EmberPalette.Amber,
-            focusedLabelColor = EmberPalette.Amber,
-            unfocusedLabelColor = Color.White.copy(alpha = 0.5f),
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            cursorColor = MaterialTheme.colorScheme.primary,
+            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
         singleLine = true,
         modifier = modifier,
@@ -1015,7 +1016,7 @@ fun PrivacySection(onBack: () -> Unit, onOpenBlocked: () -> Unit, viewModel: Set
         // story views NEVER disclose to authors (list, counts, receipts sheet).
         RowToggle("Story view receipts", "Let others see when you view their status.", prefs.storyViewReceipts == true, viewModel::setStoryViewReceipts)
         RowToggle("Typing indicator", "Broadcast when you type. Server-enforced.", prefs.typingVisible == true, viewModel::setTypingVisible)
-        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = EmberPalette.Hairline)
+        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
         // R10-a - biometric App lock (device-local). Turning it ON runs ONE
         // confirmation BiometricPrompt right here: only a device that can
         // actually verify keeps the flag - anything else is an honest revert.
@@ -1035,7 +1036,7 @@ fun PrivacySection(onBack: () -> Unit, onOpenBlocked: () -> Unit, viewModel: Set
                 else -> confirmAppLock(activity) { viewModel.setAppLockEnabled(true) }
             }
         }
-        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = EmberPalette.Hairline)
+        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
         Row(
             Modifier
                 .fillMaxWidth()
@@ -1043,16 +1044,16 @@ fun PrivacySection(onBack: () -> Unit, onOpenBlocked: () -> Unit, viewModel: Set
                 .padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PulseIcons.Lock, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+            Icon(PulseIcons.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text("Blocked accounts", fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
-                Text("Blocked accounts cannot message you in direct chats.", fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+                Text("Blocked accounts cannot message you in direct chats.", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Icon(
                 PulseIcons.ChevronRight,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.3f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -1079,18 +1080,18 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .padding(vertical = 8.dp)
-                .emberGlass(RoundedCornerShape(16.dp)),
+                .settingsPanel(RoundedCornerShape(16.dp)),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(PulseIcons.Radio, contentDescription = null, tint = if (connected) EmberPalette.Online else Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
+                    Icon(PulseIcons.Radio, contentDescription = null, tint = if (connected) EmberPalette.Online else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(if (connected) "Realtime connected" else "Realtime offline - polling fallback", fontSize = 13.5.sp)
                 }
-                Text("Gateway · ${viewModel.gatewayHost}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
-                HorizontalDivider(color = EmberPalette.Hairline)
+                Text("Gateway · ${viewModel.gatewayHost}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(PulseIcons.Radio, contentDescription = null, tint = if (probe.ok == true) EmberPalette.Online else Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
+                    Icon(PulseIcons.Radio, contentDescription = null, tint = if (probe.ok == true) EmberPalette.Online else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Column {
                         Text(
@@ -1103,11 +1104,11 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
                             fontSize = 13.sp,
                         )
                         if (probe.ok == false) {
-                            Text("Voice rooms and live typing need the gateway.", fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+                            Text("Voice rooms and live typing need the gateway.", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = { viewModel.probeGateway() }, enabled = !probe.running) { Text("Test", color = EmberPalette.Amber) }
+                    TextButton(onClick = { viewModel.probeGateway() }, enabled = !probe.running) { Text("Test", color = MaterialTheme.colorScheme.primary) }
                 }
             }
         }
@@ -1123,7 +1124,7 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
             Icon(
                 PulseIcons.Users,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.5f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp),
             )
             Spacer(Modifier.width(12.dp))
@@ -1132,19 +1133,19 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
                 Text(
                     "Live presence snapshot from the socket server.",
                     fontSize = 11.5.sp,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Surface(
                 shape = RoundedCornerShape(999.dp),
-                color = EmberPalette.ChipFill,
+                color = MaterialTheme.colorScheme.surfaceVariant,
             ) {
                 Text(
                     "$onlineCount",
                     Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -1159,7 +1160,7 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
             Icon(
                 if (deviceOnline) PulseIcons.Radio else PulseIcons.Globe,
                 contentDescription = null,
-                tint = if (deviceOnline) EmberPalette.Online else Color.White.copy(alpha = 0.5f),
+                tint = if (deviceOnline) EmberPalette.Online else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp),
             )
             Spacer(Modifier.width(12.dp))
@@ -1169,7 +1170,7 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
                     if (deviceOnline) "This device is online - delivery is instant."
                     else "This device is offline - messages wait in the queue.",
                     fontSize = 11.5.sp,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Surface(
@@ -1196,7 +1197,7 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
             Icon(
                 PulseIcons.Mic,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.5f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp),
             )
             Spacer(Modifier.width(12.dp))
@@ -1205,7 +1206,7 @@ fun RealtimeSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
                 Text(
                     "Studio capture with echo cancellation, noise suppression and auto gain. Quality presets are not configurable yet.",
                     fontSize = 11.5.sp,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -1268,7 +1269,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .padding(vertical = 8.dp)
-                .emberGlass(RoundedCornerShape(16.dp)),
+                .settingsPanel(RoundedCornerShape(16.dp)),
         ) {
             Column(Modifier.padding(14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1277,7 +1278,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                         Text(
                             "Live counts straight from the Pulse database.",
                             fontSize = 12.sp,
-                            color = Color.White.copy(alpha = 0.5f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     IconButton(
@@ -1287,7 +1288,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                         Icon(
                             PulseIcons.Refresh,
                             contentDescription = null,
-                            tint = Color.White.copy(alpha = 0.5f),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -1304,7 +1305,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                         TextButton(onClick = { viewModel.refreshFootprintStats() }) {
                             Icon(PulseIcons.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Try again", color = EmberPalette.Amber)
+                            Text("Try again", color = MaterialTheme.colorScheme.primary)
                         }
                     }
                     else -> {
@@ -1328,7 +1329,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                                                     .weight(1f)
                                                     .height(64.dp)
                                                     .clip(RoundedCornerShape(14.dp))
-                                                    .background(EmberPalette.ChipFill),
+                                                    .background(MaterialTheme.colorScheme.surfaceVariant),
                                             )
                                         }
                                     }
@@ -1344,7 +1345,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                                                     .weight(1f)
                                                     .clip(RoundedCornerShape(14.dp))
                                                     .semantics { contentDescription = "$label: $value" },
-                                                color = EmberPalette.GlassFill,
+                                                color = MaterialTheme.colorScheme.surfaceVariant,
                                             ) {
                                                 Column(Modifier.padding(10.dp)) {
                                                     Text(
@@ -1355,7 +1356,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                                                     Text(
                                                         label,
                                                         fontSize = 11.sp,
-                                                        color = Color.White.copy(alpha = 0.5f),
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     )
                                                 }
                                             }
@@ -1374,13 +1375,13 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .padding(vertical = 8.dp)
-                .emberGlass(RoundedCornerShape(16.dp)),
+                .settingsPanel(RoundedCornerShape(16.dp)),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Footprint · ${formatBytes(footprint.totalBytes)}", fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
-                Text("Database · ${formatBytes(footprint.databaseBytes)}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
-                Text("Image cache · ${formatBytes(footprint.imageCacheBytes)}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
-                Text("Saved attachments · ${formatBytes(footprint.attachmentBytes)}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
+                Text("Database · ${formatBytes(footprint.databaseBytes)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Image cache · ${formatBytes(footprint.imageCacheBytes)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Saved attachments · ${formatBytes(footprint.attachmentBytes)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 footprint.error?.let { Text(it, fontSize = 12.sp, color = EmberPalette.Signal) }
             }
         }
@@ -1390,11 +1391,11 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                 Toast.makeText(context, if (success) "Image cache cleared; saved attachments are kept" else "Image cache could not be cleared", Toast.LENGTH_SHORT).show()
             }
         }) { Text("Clear image cache") }
-        Text("App updates", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+        Text("App updates", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
         Card(
             colors = CardDefaults.cardColors(containerColor = Color.Transparent),
             shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.emberGlass(RoundedCornerShape(16.dp)),
+            modifier = Modifier.settingsPanel(RoundedCornerShape(16.dp)),
         ) {
             Column(Modifier.padding(14.dp)) {
                 UpdaterDetail()
@@ -1408,7 +1409,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
         // lands on the Hub tab through the shell's switchTab (which pops the
         // settings back stack to the start destination - the sheet closes).
         if (onOpenHub != null) {
-            Text("Explore", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+            Text("Explore", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -1416,11 +1417,11 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                     .padding(vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(PulseIcons.Info, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                Icon(PulseIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text("The Hub", fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
-                    Text("Wallet · Tasks · Market · Swap · Apps · Logs", fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+                    Text("Wallet · Tasks · Market · Swap · Apps · Logs", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(
                     "Open",
@@ -1471,13 +1472,13 @@ fun AboutSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMode
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .padding(vertical = 8.dp)
-                .emberGlass(RoundedCornerShape(16.dp)),
+                .settingsPanel(RoundedCornerShape(16.dp)),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Pulse", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                Text("Real-time chat with a built-in economy", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
-                Text("versionName ${pm.versionName} · versionCode ${pm.longVersionCode}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
-                Text("Native Android build - Kotlin + Compose.", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
+                Text("Real-time chat with a built-in economy", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("versionName ${pm.versionName} · versionCode ${pm.longVersionCode}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Native Android build - Kotlin + Compose.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         AboutInfoRow("Version", "${pm.versionName} · Stable")
@@ -1495,11 +1496,11 @@ fun AboutSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMode
                 .padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PulseIcons.Globe, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+            Icon(PulseIcons.Globe, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text("GitHub repository", fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
-                Text("GrapseeAgency/the-mystrious-chat-app", fontSize = 11.5.sp, color = Color.White.copy(alpha = 0.5f))
+                Text("GrapseeAgency/the-mystrious-chat-app", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         // R14 gap 3 - the footer (web settings-screen.tsx:1755-1763).
@@ -1512,7 +1513,7 @@ fun AboutSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMode
             Text(
                 "Version ${pm.versionName} · chats, hub economy and settings sync live",
                 fontSize = 11.sp,
-                color = Color.White.copy(alpha = 0.5f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(Modifier.height(20.dp))
@@ -1526,13 +1527,13 @@ private fun AboutInfoRow(label: String, value: String, live: Boolean = false) {
         Modifier.fillMaxWidth().padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PulseIcons.Info, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
+        Icon(PulseIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(12.dp))
         Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.width(88.dp))
         Text(
             value,
             fontSize = 12.sp,
-            color = if (live) EmberPalette.Online else Color.White.copy(alpha = 0.5f),
+            color = if (live) EmberPalette.Online else MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = if (live) FontWeight.SemiBold else FontWeight.Normal,
         )
     }

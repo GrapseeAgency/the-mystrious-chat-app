@@ -8,6 +8,11 @@ struct BlockedListView: View {
     @ObservedObject var session: PulseSession
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var actionAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
 
     @State private var blocks: [WireBlockedAccount] = []
     @State private var loading = true
@@ -44,6 +49,7 @@ struct BlockedListView: View {
                 .padding(.top, 10)
             }
             .seasonalSubpage()
+            .tint(actionAccent)
             .navigationTitle("Blocked accounts")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -74,7 +80,8 @@ struct BlockedListView: View {
         VStack(spacing: 10) {
             Image(systemName: "hand.raised")
                 .font(.system(size: 26, weight: .light))
-                .foregroundStyle(PulseTheme.textTertiary)
+                .foregroundStyle(actionAccent)
+                .accessibilityHidden(true)
                 .frame(width: 64, height: 64)
                 .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(seasonalPanel))
             Text("Nobody is blocked. Blocked accounts cannot message you in direct chats.")
@@ -119,21 +126,22 @@ struct BlockedListView: View {
                 unblock(account)
             } label: {
                 if busyId == account.id {
-                    ProgressView().controlSize(.small)
+                    ProgressView().tint(actionAccent).controlSize(.small)
+                        .accessibilityLabel("Unblocking account")
                 } else {
                     Text("Unblock")
                         .font(.system(size: 12.5, weight: .bold))
                 }
             }
             .buttonStyle(.bordered)
-            .tint(PulseTheme.accent)
+            .tint(actionAccent)
             .disabled(busyId != nil)
+            .accessibilityLabel(busyId == account.id ? "Unblocking account" : "Unblock \(account.name ?? "account")")
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(seasonalPanel))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(account.name ?? "Account"), \(blockedStamp(account.blockedAt) ?? "blocked"), unblock button")
+        .accessibilityElement(children: .contain)
     }
 
     /// "Blocked {Mon d}" - month short + day numeric (en-US, web parity).
