@@ -540,6 +540,8 @@ class PulseRepositoryImpl constructor(
         scope.launch { runGoCallTransport(owner,epoch) }
         var fingerprint:String?=null
         var nextFull=0L
+        var nextHintRepair=0L
+        var streamHint=false
         var nextHeartbeat=0L
         var failures=0
         var oldTypers=emptyList<app.pulse.protocol.AnuxeveLiveTyper>()
@@ -552,6 +554,7 @@ class PulseRepositoryImpl constructor(
                     stream?.cancel()
                     stream = null
                     hints.tryReceive()
+                    streamHint=false
                     connectedFlow.value=false;onlineIds.value=emptySet()
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                     oldTypers=emptyList();fingerprint=null
@@ -594,7 +597,8 @@ class PulseRepositoryImpl constructor(
                 snapshot.typers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,true))}
                 oldTypers=snapshot.typers
                 if(reconnected){readStateRevisions.reconnected();scheduleSettingsRetry()}
-                if(reconnected||snapshot.fingerprint!=fingerprint||now>=nextFull){
+                if(reconnected || snapshot.fingerprint!=fingerprint || now>=nextFull ||
+                    (streamHint && now>=nextHintRepair)){
                     try{
                         // Retirement proof precedes inbox/history merging. Never
                         // infer deletion from a missing inbox item or failed GET.
@@ -603,10 +607,12 @@ class PulseRepositoryImpl constructor(
                         inboxRefreshVersion.incrementAndGet()
                         val inbox=refreshConversations()
                         var roomsOK=true
+                        var moreMessages=false
                         for(room in observedLiveRooms.keys.toList().sorted().take(12)){
                             requireConversationOwner(owner,epoch)
                             if (!dmRetired(room)) {
-                                if (refreshMessagesWindow(room, limit = 200, pageBudget = 6).isFailure) roomsOK = false
+                                if (refreshMessagesWindow(room, limit = 200, pageBudget = 6,
+                                        onContinuation = { moreMessages = true }).isFailure) roomsOK = false
                                 requireConversationOwner(owner, epoch)
                                 if (room.startsWith("g_") && !dmRetired(room) && refreshTopics(room).isFailure) roomsOK = false
                             }
@@ -616,7 +622,10 @@ class PulseRepositoryImpl constructor(
                         eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
                         if(inbox.isSuccess&&roomsOK){
                             fingerprint=snapshot.fingerprint
-                            nextFull = now + (if (moreRetirements) 2_000L else 30_000L)
+                            val settledAt = android.os.SystemClock.elapsedRealtime()
+                            nextFull = settledAt + (if (moreRetirements || moreMessages) 2_000L else 30_000L)
+                            nextHintRepair = settledAt + 10_000L
+                            streamHint = false
                         }
                         if(reconnected)flushOutbox()
                     }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){Log.w(TAG,"Go reconciliation deferred",e)}
@@ -624,7 +633,7 @@ class PulseRepositoryImpl constructor(
                 // Preserve the periodic presence/typing read and cap wakeups
                 // from bursty invalidations. A lost hint only delays the next read.
                 delay(500)
-                kotlinx.coroutines.withTimeoutOrNull(1_500) { hints.receive() }
+                if (kotlinx.coroutines.withTimeoutOrNull(1_500) { hints.receive() } != null) streamHint = true
             }
         } finally {
             stream?.cancel()
@@ -820,8 +829,14 @@ class PulseRepositoryImpl constructor(
                     if (rooms.isNotEmpty()) {
                         val room = rooms[cursor % rooms.size]
                         cursor = (cursor + 1) % rooms.size
-                        runCatching { refreshMessagesWindow(room, limit = 200, pageBudget = 6) }
-                            .onFailure { Log.w(TAG, "privacy revalidation failed for $room", it) }
+                        try {
+                            refreshMessagesWindow(room, limit = 200, pageBudget = 6)
+                                .getOrThrow()
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Log.w(TAG, "privacy revalidation failed", e)
+                        }
                         // Tombstones that arrived during the beat retire their
                         // retained download copies immediately.
                         runCatching { sweepDownloadCopies() }
@@ -1741,6 +1756,7 @@ class PulseRepositoryImpl constructor(
         limit: Int = 200,
         topicId: String? = null,
         pageBudget: Int = Int.MAX_VALUE,
+        onContinuation: () -> Unit = {},
     ): Result<Unit> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
@@ -1833,6 +1849,9 @@ class PulseRepositoryImpl constructor(
                 cursor = next
                 pages++
             } while (pages < pageBudget)
+            // The cursor and rows are durable; give the foreground loop a
+            // reason to resume soon instead of waiting for a new server change.
+            if (pages >= pageBudget && !dmRetired(conversationId)) onContinuation()
             requireScope()
             Result.success(Unit)
         }

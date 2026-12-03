@@ -1227,29 +1227,32 @@ public final class PulseSession: ObservableObject {
         let epoch = sessionGeneration
         Task { @MainActor [weak self] in
             guard let self, self.sessionGeneration == epoch else { return }
-            await self.revalidateRoomHeadless(room)
+            _ = await self.revalidateRoomHeadless(room)
         }
     }
 
     private var headlessRecoveryFlights = Set<String>()
 
-    private func revalidateRoomHeadless(_ conversationId: String) async {
-        guard let store, let owner = viewer?.id else { return }
+    private enum RoomRecovery { case complete, continuation, deferred }
+
+    private func revalidateRoomHeadless(_ conversationId: String) async -> RoomRecovery {
+        guard let store, let owner = viewer?.id else { return .deferred }
         let epoch = sessionGeneration, client = api
         let flight = epoch.uuidString + "|" + conversationId
-        guard headlessRecoveryFlights.insert(flight).inserted else { return }
+        guard headlessRecoveryFlights.insert(flight).inserted else { return .deferred }
         defer { headlessRecoveryFlights.remove(flight) }
         do {
-            guard try !store.isDmRetired(conversationId) else { return }
+            guard try !store.isDmRetired(conversationId) else { return .complete }
             let key = try store.recoveryCheckpointKey(owner: owner,
                 gateway: client.baseURL.absoluteString + (goLiveMode ? "|go" : "|legacy"), conversationId: conversationId)
-            let from = try store.recoveryStart(conversationId: conversationId)
+            let from = try store.recoveryStart(conversationId: conversationId, go: goLiveMode)
+                ?? (goLiveMode ? PulseCompleteHistory.start : nil)
             var cursor = try store.loadWave7Cache(key: key)?.json
             var seenCursors = Set<String>()
             if let cursor { seenCursors.insert(cursor) }
             for _ in 0..<6 {
                 try Task.checkCancellation()
-                guard sessionGeneration == epoch, viewer?.id == owner, isForeground else { return }
+                guard sessionGeneration == epoch, viewer?.id == owner, isForeground else { return .deferred }
                 let watermark = messageRevision
                 let snapshotRequest = store.beginMessageSnapshot()
                 let page: WireMessagesPage
@@ -1268,14 +1271,16 @@ public final class PulseSession: ObservableObject {
                 }
                 try Task.checkCancellation()
                 guard sessionGeneration == epoch, viewer?.id == owner, isForeground,
-                      try !store.isDmRetired(conversationId) else { return }
+                      try !store.isDmRetired(conversationId) else { return .deferred }
                 let syncing = from != nil || cursor != nil
-                guard !syncing || page.syncVersion == 1 else { return }
-                guard page.messages.allSatisfy({ $0.conversationId == conversationId }) else { return }
+                guard !syncing || page.syncVersion == 1 else { return .deferred }
+                guard page.messages.allSatisfy({
+                    $0.conversationId == conversationId && !$0.id.isEmpty && !$0.id.hasPrefix("local_")
+                }) else { return .deferred }
                 var next: String?
                 if syncing && page.hasMore {
                     guard let value = page.nextSyncCursor, !value.isEmpty,
-                          seenCursors.insert(value).inserted else { return }
+                          seenCursors.insert(value).inserted else { return .deferred }
                     next = value
                 }
                 let eligible = page.messages.filter { acceptsSyncMessage($0.id, startedAt: watermark) }
@@ -1285,13 +1290,13 @@ public final class PulseSession: ObservableObject {
                 ) { clientId, message in
                     self.outboxEvents.send(.delivered(message: message, conversationId: conversationId, clientId: clientId))
                 }
-                guard let next else { return }
+                guard let next else { return .complete }
                 cursor = next
             }
-            // The next foreground beat resumes the last committed continuation.
+            return .continuation
         } catch {
             // Retain committed progress on cancellation, storage or network failure.
-            return
+            return .deferred
         }
     }
 
@@ -1743,6 +1748,7 @@ public final class PulseSession: ObservableObject {
         nativeCallTask=Task{[weak self] in await self?.runNativeCallTransport(owner:owner,epoch:epoch)}
         var fingerprint: String?
         var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
+        var nextHintRepair: TimeInterval = 0
         var failures=0
         defer {
             if generation == epoch { stopNativeRefreshStream() }
@@ -1785,26 +1791,37 @@ public final class PulseSession: ObservableObject {
                     readGate.restartDwell(now:now);readFailureCount=0;scheduleVisibleRead(after:PulseReadReceiptGate.dwell)
                     flushPendingSettings();flushPendingProfilePatches();requestSavedSync();flushOutbox()
                 }
-                if reconnected || live.fingerprint != fingerprint || now>=nextFull{
+                if reconnected || live.fingerprint != fingerprint || now >= nextFull ||
+                    (nativeRefreshPending && now >= nextHintRepair) {
+                    // Consume before suspending so an invalidation received
+                    // during these reads stays pending for the next pass.
+                    nativeRefreshPending = false
                     let moreRetirements = try await reconcileRetirementPage(owner: owner, epoch: epoch, client: client)
                     guard current(),isForeground else{continue}
                     // Existing mounted surfaces consume the refresh tick. The
                     // headless merge also repairs durable cached edits/deletions.
-                    if let room=activeRoomId{await revalidateRoomHeadless(room)}
+                    let recovery: RoomRecovery
+                    if let room = activeRoomId { recovery = await revalidateRoomHeadless(room) }
+                    else { recovery = .complete }
                     guard current(),isForeground else{continue}
                     await prefs?.syncFromServer(api:client,isCurrent:{[weak self] in self?.generation==epoch})
                     guard current(),isForeground else{continue}
                     realtimeRefreshTick+=1;noteInboxChanged();refreshOwnProfile()
                     signals.send(.privateFeedsChanged(userId:owner))
-                    fingerprint=live.fingerprint;nextFull=now+(moreRetirements ? 2 : 30)
+                    let settledAt = ProcessInfo.processInfo.systemUptime
+                    fingerprint = live.fingerprint
+                    nextHintRepair = settledAt + 10
+                    if moreRetirements || recovery == .continuation { nextFull = settledAt + 2 }
+                    else if recovery == .deferred { nextFull = settledAt + 5 }
+                    else { nextFull = settledAt + 30 }
                 }
                 // Bound burst-driven snapshot reads while preserving the
                 // existing foreground presence/typing and reconnect cadence.
                 for _ in 0..<4 {
                     try await Task.sleep(nanoseconds: 500_000_000)
-                    if !isForeground || nativeRefreshPending { break }
+                    if !isForeground || (nativeRefreshPending &&
+                        ProcessInfo.processInfo.systemUptime >= nextHintRepair) { break }
                 }
-                nativeRefreshPending = false
             }catch{
                 guard current() else{return}
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil

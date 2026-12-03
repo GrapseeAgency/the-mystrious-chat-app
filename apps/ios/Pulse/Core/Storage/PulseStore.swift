@@ -1014,9 +1014,14 @@ public final class PulseStore: Sendable {
 
     // Do not derive the reconciliation floor from the latest 300 displayed
     // rows: older cached messages may have been edited/deleted while offline.
-    func recoveryStart(conversationId: String) throws -> String? {
+    func recoveryStart(conversationId: String, go: Bool = false) throws -> String? {
         try dbQueue.read { db in
-            try String.fetchOne(db, sql: "SELECT createdAt FROM message WHERE conversationId = ? AND substr(id,1,6) != 'local_' ORDER BY createdAt,id LIMIT 1", arguments: [conversationId])
+            if go {
+                // Go emits UTC RFC3339 with variable fractional precision.
+                // A whole-second inclusive floor cannot skip a tied row.
+                return try String.fetchOne(db, sql: "SELECT MIN(substr(createdAt,1,19)) || 'Z' FROM message WHERE conversationId = ? AND substr(id,1,6) != 'local_'", arguments: [conversationId])
+            }
+            return try String.fetchOne(db, sql: "SELECT createdAt FROM message WHERE conversationId = ? AND substr(id,1,6) != 'local_' ORDER BY createdAt,id LIMIT 1", arguments: [conversationId])
         }
     }
 
