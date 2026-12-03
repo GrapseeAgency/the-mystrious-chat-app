@@ -2607,6 +2607,8 @@ private struct RoomContent: View {
             HStack(spacing: 10) {
                 if viewModel.uploading {
                     ProgressView().controlSize(.small)
+                        .tint(seasonal ? PulseTheme.emberGlowTop : .accentColor)
+                        .accessibilityLabel("Preparing attachment")
                 }
                 switch staged.kind {
                 case .image:
@@ -2634,7 +2636,11 @@ private struct RoomContent: View {
                 }
                 TextField("Caption (optional)", text: $viewModel.caption, axis: .vertical)
                     .lineLimit(1...3)
-                    .textFieldStyle(.roundedBorder)
+                    .textFieldStyle(.plain)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 8)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(PulseTheme.rowFill))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1).allowsHitTesting(false))
                     .tint(seasonal ? PulseTheme.emberGlowTop : .accentColor)
                     .font(.subheadline)
                     // R42 parity - the staged caption rides the same 2000-char
@@ -2648,8 +2654,12 @@ private struct RoomContent: View {
                     viewModel.cancelStaged()
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(seasonal ? PulseTheme.emberGlowTop : Color.secondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Remove attachment")
             }
             // Wave 2 view-once - image sends only (server: viewOnce requires
             // imagePath, spec §0).

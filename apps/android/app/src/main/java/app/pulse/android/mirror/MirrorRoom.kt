@@ -38,6 +38,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -5190,9 +5191,11 @@ private fun MirrorComposerBar(
 @Composable
 private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: String, busy: Boolean, error: String?, onViewOnce: (Boolean) -> Unit, onEdit: (String, Boolean) -> Unit = { _, _ -> }, onDismiss: () -> Unit, onSend: (String) -> Unit) {
     val accent = BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)
+    val actionInk = app.pulse.ui.pulseInkOnAccent(accent)
     val draft = selection.draft
     val locked = selection.submitted != null
     var caption by remember(draft.selectionId) { mutableStateOf(draft.caption) }
+    val canSend = !busy && caption.trim().length <= 2000
     // R42 - caption + view-once edits persist (debounced) so a process death
     // mid-caption restores the typed text, not the last full re-pick.
     var editTouched by remember(draft.selectionId) { mutableStateOf(false) }
@@ -5224,13 +5227,20 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
                 // Section-5 REVIEW "View-once guarantees": honest copy - the
                 // consumption receipt hides the photo after opening; it cannot
                 // stop screenshots or already-disclosed bytes.
-                Row(Modifier.fillMaxWidth().clickable(enabled = !busy && !locked) { onViewOnce(!draft.viewOnce) }.padding(vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween) {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (draft.viewOnce) accent.copy(alpha = 0.12f) else BotanicalChrome.field)
+                        .toggleable(value = draft.viewOnce, enabled = !busy && !locked, role = Role.Switch, onValueChange = onViewOnce)
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(Modifier.weight(1f)) {
                         Text("View once", color = BotanicalChrome.text, fontSize = 13.sp)
                         Text("Hides after opening - can't stop screenshots", color = BotanicalChrome.muted, fontSize = 11.sp)
                     }
-                    Text(if (draft.viewOnce) "On" else "Off", color = accent, fontSize = 13.sp)
+                    Text(if (draft.viewOnce) "On" else "Off", color = if (draft.viewOnce) accent else BotanicalChrome.text, fontSize = 13.sp)
                 }
             }
             if (draft.anon) Text("Sending anonymously", color = BotanicalChrome.accent, fontSize = 12.sp)
@@ -5269,22 +5279,26 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier
+                        .heightIn(min = 48.dp)
                         .clip(CircleShape)
-                        .clickable(enabled = !busy, onClick = onDismiss)
+                        .clickable(enabled = !busy, role = Role.Button, onClick = onDismiss)
                         .padding(horizontal = 12.dp, vertical = 8.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(if (locked) "Close" else "Cancel", color = BotanicalChrome.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Box(
                     Modifier
+                        .heightIn(min = 48.dp)
                         .clip(CircleShape)
-                        .background(accent)
-                        .clickable(enabled = !busy && caption.trim().length <= 2000, onClick = { onSend(caption.trim()) })
+                        .background(if (canSend) accent else BotanicalChrome.field)
+                        .clickable(enabled = canSend, role = Role.Button, onClick = { onSend(caption.trim()) })
                         .padding(horizontal = 18.dp, vertical = 8.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        if (busy) "Saving..." else if (locked) "Retry" else "Send",
-                        color = Color(0xFF20150C),
+                        if (busy) "Saving…" else if (locked) "Retry" else "Send",
+                        color = if (canSend) actionInk else BotanicalChrome.muted,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                     )

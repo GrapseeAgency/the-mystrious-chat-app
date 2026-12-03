@@ -2939,8 +2939,8 @@ private fun StagedMediaCard(
     onRemove: () -> Unit,
 ) {
     Surface(
-        color = EmberPalette.CardFill,
-        border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+        color = MaterialTheme.colorScheme.surface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
         shape = RoundedCornerShape(14.dp),
     ) {
@@ -2959,10 +2959,10 @@ private fun StagedMediaCard(
                         Modifier
                             .size(52.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(Color.White.copy(alpha = 0.08f)),
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(PulseIcons.Paperclip, contentDescription = "Document", tint = EmberPalette.Amber, modifier = Modifier.size(24.dp))
+                        Icon(PulseIcons.Paperclip, contentDescription = "Document", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
                     }
                 }
                 Column(Modifier.weight(1f)) {
@@ -2990,7 +2990,7 @@ private fun StagedMediaCard(
                             Text(
                                 "Retry",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = EmberPalette.Amber,
+                                color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
@@ -2999,12 +2999,12 @@ private fun StagedMediaCard(
                             )
                         }
                         staged.uploading || staged.sending -> Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(modifier = Modifier.size(11.dp), strokeWidth = 1.6.dp, color = EmberPalette.Amber)
+                            CircularProgressIndicator(modifier = Modifier.size(11.dp), strokeWidth = 1.6.dp, color = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.width(6.dp))
                             Text(
                                 "Preparing and saving…",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color.White.copy(alpha = 0.45f),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                         staged.saved -> {
@@ -3017,8 +3017,8 @@ private fun StagedMediaCard(
                         }
                     }
                 }
-                IconButton(onClick = onRemove, enabled = !staged.sending, modifier = Modifier.size(28.dp)) {
-                    Icon(PulseIcons.X, contentDescription = "Remove attachment", modifier = Modifier.size(15.dp), tint = Color.White.copy(alpha = 0.55f))
+                IconButton(onClick = onRemove, enabled = !staged.sending, modifier = Modifier.size(48.dp)) {
+                    Icon(PulseIcons.X, contentDescription = "Remove attachment", modifier = Modifier.size(15.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             // Wave 2 view-once send toggle - IMAGE kind only (the wire
@@ -3044,14 +3044,15 @@ private fun StagedMediaCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Switch(checked = staged.viewOnce, onCheckedChange = onViewOnceChange, enabled = !staged.sending)
+                    Switch(checked = staged.viewOnce, onCheckedChange = onViewOnceChange, enabled = !staged.sending,
+                        modifier = Modifier.semantics { contentDescription = "View once" })
                 }
             }
             Row(
                 Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp)
-                    .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -3059,8 +3060,8 @@ private fun StagedMediaCard(
                     value = caption,
                     onValueChange = onCaptionChange,
                     enabled = !staged.sending && !(staged.kind == StagedMedia.Kind.AUDIO && staged.uploading),
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
-                    cursorBrush = SolidColor(EmberPalette.Amber),
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     modifier = Modifier.weight(1f),
                     decorationBox = { inner ->
                         Box {
@@ -3068,7 +3069,7 @@ private fun StagedMediaCard(
                                 Text(
                                     "Add a caption…",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.White.copy(alpha = 0.40f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             inner()
