@@ -831,10 +831,10 @@ internal fun MirrorRecapSheet(
                 Modifier
                     .size(28.dp)
                     .clip(CircleShape)
-                    .background(Color(0x1A8B5CF6)),
+                    .background(BotanicalChrome.accent.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LSparkles", tint = ToolsInk.Violet400, modifier = Modifier.size(16.dp))
+                MirrorLucideIcon("LSparkles", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
             }
             val loadedHead = recap
             Text(
@@ -843,7 +843,7 @@ internal fun MirrorRecapSheet(
                     loadedHead != null -> "Based on ${loadedHead.basedOn} messages"
                     else -> ""
                 },
-                color = MirrorArt.Faint,
+                color = BotanicalChrome.muted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
@@ -853,8 +853,8 @@ internal fun MirrorRecapSheet(
                 Row(
                     Modifier
                         .clip(CircleShape)
-                        .background(MirrorArt.White7)
-                        .border(1.dp, MirrorArt.Hairline, CircleShape)
+                        .background(BotanicalChrome.field)
+                        .border(1.dp, BotanicalChrome.border, CircleShape)
                         .clickable {
                             val text = loadedForCopy.recap
                             if (text.isNotEmpty()) {
@@ -864,14 +864,14 @@ internal fun MirrorRecapSheet(
                         }
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                 ) {
-                    Text("Copy", color = MirrorArt.Accent2, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text("Copy", color = BotanicalChrome.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
         if (copied) {
             Text(
                 "Recap copied",
-                color = MirrorArt.Accent2,
+                color = BotanicalChrome.accent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(top = 6.dp),
@@ -886,10 +886,10 @@ internal fun MirrorRecapSheet(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    ToolsSpinner(MirrorArt.Dim, Modifier.size(14.dp))
+                    ToolsSpinner(BotanicalChrome.muted, Modifier.size(14.dp))
                     Text(
                         "Reading the room…",
-                        color = MirrorArt.Dim,
+                        color = BotanicalChrome.muted,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                     )
@@ -898,7 +898,7 @@ internal fun MirrorRecapSheet(
             loadedBody != null -> {
                 Text(
                     loadedBody.recap,
-                    color = MirrorArt.TextSoft,
+                    color = BotanicalChrome.text,
                     fontSize = 12.5.sp,
                     lineHeight = 20.sp,
                     modifier = Modifier.fillMaxWidth(),

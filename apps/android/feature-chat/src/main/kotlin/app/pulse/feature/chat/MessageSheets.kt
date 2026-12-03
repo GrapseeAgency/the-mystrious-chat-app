@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 // R1-W2F - F-MD-06 translation action.
@@ -303,7 +304,12 @@ internal fun ForwardSheet(
 
     // Section 13 item 11 - audited, NOT protected: a conversation picker only,
     // the forwarded message's content is never rendered here.
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -351,7 +357,12 @@ internal fun ForwardSheet(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clickable(enabled = !sending) {
+                        .background(if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                        .selectable(
+                            selected = isSelected,
+                            enabled = !sending,
+                            role = androidx.compose.ui.semantics.Role.Checkbox,
+                        ) {
                             selected = if (isSelected) selected - conv.id else selected + conv.id
                         }
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -368,6 +379,7 @@ internal fun ForwardSheet(
                         Text(
                             conv.title,
                             style = MaterialTheme.typography.bodyLarge,
+                            color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -375,7 +387,7 @@ internal fun ForwardSheet(
                             Text(
                                 it,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -392,8 +404,8 @@ internal fun ForwardSheet(
                         if (isSelected) {
                             Icon(
                                 PulseIcons.Check,
-                                contentDescription = "Selected",
-                                tint = PulsePalette.Emerald,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(18.dp),
                             )
                         }

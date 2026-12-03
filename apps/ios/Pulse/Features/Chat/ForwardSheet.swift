@@ -19,6 +19,12 @@ struct ForwardSheet: View {
     @State private var loadRevision = UUID()
     @State private var reloadToken = UUID()
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var fieldFill: Color { seasonal ? PulseTheme.emberBubbleIncoming : Color(.secondarySystemBackground) }
 
     var body: some View {
         NavigationStack {
@@ -30,7 +36,7 @@ struct ForwardSheet: View {
             .seasonalSubpage()
             .navigationTitle("Forward")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+            .toolbarBackground(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial), for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -51,6 +57,8 @@ struct ForwardSheet: View {
                 }
             }
         }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(accent)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .task(id: reloadToken) {
@@ -66,7 +74,7 @@ struct ForwardSheet: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .font(.footnote)
-                .foregroundStyle(PulseTheme.textTertiary)
+                .foregroundStyle(PulseTheme.textSecondary)
             TextField("Search chats", text: $query)
                 .font(.subheadline)
                 .autocorrectionDisabled()
@@ -75,13 +83,15 @@ struct ForwardSheet: View {
                     query = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(PulseTheme.textTertiary)
+                        .foregroundStyle(PulseTheme.textSecondary)
                 }
+                .accessibilityLabel("Clear search")
             }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
-        .background(Capsule().fill(Color(.secondarySystemBackground)))
+        .background(Capsule().fill(fieldFill))
+        .overlay(Capsule().strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
     }
@@ -114,7 +124,7 @@ struct ForwardSheet: View {
                         VStack(spacing: 6) {
                             Image(systemName: "magnifyingglass")
                                 .font(.system(size: 24, weight: .light))
-                                .foregroundStyle(PulseTheme.zinc(300))
+                                .foregroundStyle(accent)
                             Text("No chats match")
                                 .font(.footnote)
                                 .foregroundStyle(PulseTheme.textSecondary)
@@ -151,21 +161,27 @@ struct ForwardSheet: View {
                         .lineLimit(1)
                     Text(subtitle(conversation))
                         .font(.system(size: 12))
-                        .foregroundStyle(PulseTheme.textTertiary)
+                        .foregroundStyle(PulseTheme.textSecondary)
                         .lineLimit(1)
                 }
                 Spacer(minLength: 8)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 20))
-                    .foregroundStyle(isSelected ? PulseTheme.accent : PulseTheme.textTertiary)
+                    .foregroundStyle(isSelected ? accent : PulseTheme.textSecondary)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
+            .background {
+                if isSelected && seasonal {
+                    RoundedRectangle(cornerRadius: 12).fill(accent.opacity(0.12))
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
         .disabled(sending)
-        .accessibilityLabel("\(isSelected ? "Deselect" : "Select") \(title(conversation))")
+        .accessibilityLabel(title(conversation))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     // helpers

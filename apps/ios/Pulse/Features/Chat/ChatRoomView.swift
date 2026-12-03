@@ -1820,12 +1820,13 @@ private struct RoomContent: View {
     /// and a dismiss control; auto-dismiss is armed by the view model.
     @ViewBuilder
     private var recapCard: some View {
+        let tint = PulseTheme.activeUiTheme.seasonalAppearance != nil ? PulseTheme.emberGlowTop : PulseTheme.violet700
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "sparkles")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(PulseTheme.violet700)
+                .foregroundStyle(tint)
                 .frame(width: 28, height: 28)
-                .background(Circle().fill(PulseTheme.violet700.opacity(0.12)))
+                .background(Circle().fill(tint.opacity(0.12)))
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text("AI recap")
@@ -1876,7 +1877,7 @@ private struct RoomContent: View {
             }
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.regularMaterial))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.regularMaterial)))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1),

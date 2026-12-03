@@ -391,7 +391,9 @@ internal fun MirrorForwardSheet(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clickable(enabled = busyId == null) {
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (busyId == convo.id) BotanicalChrome.field else Color.Transparent)
+                        .clickable(enabled = busyId == null, onClickLabel = "Forward to ${convo.title}") {
                             busyId = convo.id
                             error = null
                             actionScope.launch {
@@ -422,17 +424,21 @@ internal fun MirrorForwardSheet(
                         cornerDp = 17,
                     )
                     Column(Modifier.weight(1f)) {
-                        Text(convo.title, color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(convo.title, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             convo.lastMessagePreview.orEmpty().ifBlank { "Conversation" },
-                            color = MirrorArt.Dim,
+                            color = BotanicalChrome.muted,
                             fontSize = 11.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
                     if (busyId == convo.id) {
-                        MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Dim, modifier = Modifier.size(16.dp))
+                        androidx.compose.material3.CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            color = BotanicalChrome.accent,
+                            strokeWidth = 2.dp,
+                        )
                     }
                 }
             }
@@ -1221,10 +1227,10 @@ internal fun MirrorSheetSearchField(query: String, onQuery: (String) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+        MirrorLucideIcon("LSearch", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
         Box(Modifier.weight(1f)) {
             if (query.isBlank()) {
-                Text("Search chats", color = BotanicalChrome.faint, fontSize = 13.sp)
+                Text("Search chats", color = BotanicalChrome.muted, fontSize = 13.sp)
             }
             androidx.compose.foundation.text.BasicTextField(
                 value = query,
