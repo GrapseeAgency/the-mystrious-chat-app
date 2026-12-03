@@ -239,6 +239,31 @@ internal object BotanicalChrome {
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleIn, 0xFF322438, 0xFF243535)
     val outgoing: Color
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleOut, 0xFFF6E8F1, 0xFFE4F1EA)
+    val faint: Color
+        @Composable get() = control(MirrorArt.Faint, 0xFFAA96A6, 0xFF8DA8A1)
+    val sheet: Color
+        @Composable get() = control(Color(0xF21C1610), 0xF2211824, 0xF2172425)
+    val field: Color
+        @Composable get() = control(MirrorArt.White7, 0xF236293B, 0xF22B3B3C)
+    val border: Color
+        @Composable get() = control(MirrorArt.Hairline, 0x3EC9A6BF, 0x43AAC8BE)
+
+    @Composable
+    fun control(autumn: Color, cherry: Long, birch: Long): Color =
+        pick(app.pulse.ui.LocalPulseUiTheme.current, autumn, cherry, birch)
+
+    /** Only remap known decorative roles, never arbitrary photos, system status
+     * colors or message/attachment colors supplied by callers. */
+    @Composable
+    fun glyph(tint: Color): Color = when (tint) {
+        MirrorArt.Text -> text
+        MirrorArt.TextSoft -> control(tint, 0xFFE5D9E5, 0xFFD1E1DB)
+        MirrorArt.Dim -> muted
+        MirrorArt.Faint -> faint
+        MirrorArt.Accent, MirrorArt.Accent2 -> control(tint, 0xFFF2AAC8, 0xFFB7D6C6)
+        else -> tint
+    }
+
     val fab: Brush
         @Composable get() {
             val theme = app.pulse.ui.LocalPulseUiTheme.current

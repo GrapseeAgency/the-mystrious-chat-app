@@ -563,7 +563,7 @@ private fun SettingsGroup(label: String, content: @Composable () -> Unit) {
     Column(Modifier.padding(bottom = 18.dp)) {
         Text(
             label.uppercase(),
-            color = SubPageInk.Zinc500,
+            color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
             fontSize = 10.5.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.4.sp,
@@ -573,8 +573,8 @@ private fun SettingsGroup(label: String, content: @Composable () -> Unit) {
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(SubPageInk.Panel)
-                .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
+                .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(24.dp))
                 .padding(6.dp),
         ) {
             content()
@@ -598,16 +598,16 @@ private fun settingsRootRow(def: SettingsSection, hints: Map<SettingsSection, St
     ) {
         SettingsIconTile(def.glyph, phosphor = true)
         Column(Modifier.weight(1f)) {
-            Text(def.label, color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(def.label, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             Text(
                 hints[def] ?: "",
-                color = SubPageInk.Zinc500,
+                color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        MirrorLucideIcon("LChevronRight", tint = SubPageInk.Zinc600, modifier = Modifier.size(16.dp))
+        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.control(SubPageInk.Zinc600, 0xFFAA96A6, 0xFF8DA8A1), modifier = Modifier.size(16.dp))
     }
 }
 
@@ -617,13 +617,13 @@ private fun SettingsIconTile(glyph: String, phosphor: Boolean = false) {
         Modifier
             .size(36.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0x14E5A33C)),
+            .background(BotanicalChrome.control(Color(0x14E5A33C), 0x26F2AAC8, 0x26B7D6C6)),
         contentAlignment = Alignment.Center,
     ) {
         if (phosphor) {
-            MirrorPhosphorIcon(glyph, tint = SubPageInk.Amber400, modifier = Modifier.size(18.dp))
+            MirrorPhosphorIcon(glyph, tint = BotanicalChrome.control(SubPageInk.Amber400, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(18.dp))
         } else {
-            MirrorLucideIcon(glyph, tint = SubPageInk.Amber400, modifier = Modifier.size(18.dp))
+            MirrorLucideIcon(glyph, tint = BotanicalChrome.control(SubPageInk.Amber400, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -661,9 +661,9 @@ private fun SettingsStaticRow(
     ) {
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
-            Text(title, color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             if (caption.isNotBlank()) {
-                Text(caption, color = SubPageInk.Zinc500, fontSize = 12.sp, lineHeight = 16.sp)
+                Text(caption, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
             }
         }
         trailing?.invoke()
@@ -697,8 +697,8 @@ private fun SettingsToggleRow(
     ) {
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
-            Text(title, color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            Text(description, color = SubPageInk.Zinc500, fontSize = 12.sp, lineHeight = 16.sp)
+            Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(description, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
         }
         SettingsSwitch(checked = checked, enabled = enabled, onChange = onCheckedChange)
     }
@@ -709,7 +709,7 @@ private fun SettingsToggleRow(
 private fun SettingsSwitch(checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     val track = when {
         !enabled -> Color(0x26FFFFFF)
-        checked -> SubPageInk.Amber500
+        checked -> BotanicalChrome.control(SubPageInk.Amber500, 0xFFF2AAC8, 0xFFB7D6C6)
         else -> Color(0x33FFFFFF)
     }
     Row(
@@ -755,11 +755,11 @@ private fun SettingsPickerRow(
     ) {
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
-            Text(title, color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             if (caption.isNotBlank()) {
                 Text(
                     caption,
-                    color = SubPageInk.Zinc500,
+                    color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     maxLines = 2,
@@ -775,7 +775,7 @@ private fun SettingsPickerRow(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        MirrorLucideIcon("LChevronRight", tint = SubPageInk.Zinc600, modifier = Modifier.size(16.dp))
+        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.control(SubPageInk.Zinc600, 0xFFAA96A6, 0xFF8DA8A1), modifier = Modifier.size(16.dp))
     }
 }
 
@@ -796,9 +796,9 @@ private fun SettingsPickerBlock(
         ) {
             SettingsIconTile(glyph)
             Column(Modifier.weight(1f)) {
-                Text(title, color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 if (caption.isNotBlank()) {
-                    Text(caption, color = SubPageInk.Zinc500, fontSize = 12.sp, lineHeight = 16.sp)
+                    Text(caption, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
                 }
             }
         }
@@ -818,8 +818,8 @@ private fun SettingsPillPicker(
         Modifier
             .fillMaxWidth()
             .clip(CircleShape)
-            .background(Color(0x14201A13))
-            .border(1.dp, SubPageInk.PanelBorder, CircleShape)
+            .background(BotanicalChrome.control(Color(0x14201A13), 0xEE36293B, 0xEE2B3B3C))
+            .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
             .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -832,7 +832,7 @@ private fun SettingsPillPicker(
                     .weight(1f)
                     .heightIn(min = 36.dp)
                     .clip(CircleShape)
-                    .background(if (selected) Color(0xB352525B) else Color.Transparent)
+                    .background(if (selected) BotanicalChrome.control(Color(0xB352525B), 0xD96E415D, 0xD948665F) else Color.Transparent)
                     .clickable { onChange(id) }
                     .padding(horizontal = 6.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -872,13 +872,13 @@ private fun SettingsActionRow(
     ) {
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
-            Text(title, color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            Text(caption, color = SubPageInk.Zinc500, fontSize = 12.sp, lineHeight = 16.sp)
+            Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(caption, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
         }
         Box(
             Modifier
                 .clip(CircleShape)
-                .border(1.dp, if (enabled) Color(0x4DF43F5E) else SubPageInk.PanelBorder, CircleShape)
+                .border(1.dp, if (enabled) Color(0x4DF43F5E) else BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
                 .clickable(enabled = enabled, onClick = onAction)
                 .padding(horizontal = 14.dp, vertical = 6.dp),
         ) {
@@ -896,7 +896,7 @@ private fun SettingsActionRow(
 private fun SettingsFooterNote(text: String) {
     Text(
         text,
-        color = SubPageInk.Zinc500,
+        color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
         fontSize = 11.5.sp,
         lineHeight = 17.sp,
         modifier = Modifier
@@ -931,15 +931,15 @@ private fun MirrorSettingsMenu(
                 .width(width)
                 .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.7f, 480f).dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                 .verticalScroll(rememberScrollState())
                 .padding(6.dp)
                 .clickable(enabled = false) {},
         ) {
             Text(
                 title,
-                color = MirrorArt.Faint,
+                color = BotanicalChrome.faint,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.4.sp,
@@ -966,7 +966,7 @@ private fun MirrorSettingsMenu(
                     )
                     Text(
                         row.label,
-                        color = MirrorArt.Text,
+                        color = BotanicalChrome.text,
                         fontSize = 13.5.sp,
                         fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
                         modifier = Modifier.weight(1f),
@@ -976,7 +976,7 @@ private fun MirrorSettingsMenu(
                     } else if (row.trailing.isNotEmpty()) {
                         Text(
                             row.trailing.uppercase(),
-                            color = MirrorArt.Faint,
+                            color = BotanicalChrome.faint,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = 1.sp,
@@ -989,12 +989,12 @@ private fun MirrorSettingsMenu(
                     Modifier
                         .height(1.dp)
                         .fillMaxWidth()
-                        .background(MirrorArt.Hairline)
+                        .background(BotanicalChrome.border)
                         .padding(top = 4.dp),
                 )
                 Text(
                     footnote,
-                    color = MirrorArt.Faint,
+                    color = BotanicalChrome.faint,
                     fontSize = 11.sp,
                     lineHeight = 15.sp,
                     modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 6.dp),
@@ -1046,7 +1046,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
                 ) {
                     Text(
                         user?.name ?: "Signed out",
-                        color = SubPageInk.Zinc50,
+                        color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1),
                         fontSize = 15.5.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -1069,7 +1069,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
                 }
                 Text(
                     if (!user?.handle.isNullOrBlank()) "@${user?.handle}" else "No handle yet",
-                    color = SubPageInk.Zinc500,
+                    color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
                     fontSize = 12.5.sp,
                 )
                 if (statusLine.isNotBlank()) {
@@ -1116,10 +1116,10 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
         ) {
             SettingsIconTile("LCopy")
             Column(Modifier.weight(1f)) {
-                Text("User ID", color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("User ID", color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     viewerId.ifBlank { "-" },
-                    color = SubPageInk.Zinc500,
+                    color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
                     fontSize = 11.5.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1128,7 +1128,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
             Box(
                 Modifier
                     .clip(CircleShape)
-                    .border(1.dp, SubPageInk.PanelBorder, CircleShape)
+                    .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
                     .clickable(enabled = viewerId.isNotBlank()) {
                         mirrorCopyText(context, viewerId, "User ID copied")
                     }

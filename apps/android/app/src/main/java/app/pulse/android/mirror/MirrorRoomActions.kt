@@ -1209,8 +1209,8 @@ internal fun MirrorSheetSearchField(query: String, onQuery: (String) -> Unit) {
             .fillMaxWidth()
             .height(40.dp)
             .clip(CircleShape)
-            .background(MirrorArt.White7)
-            .border(1.dp, MirrorArt.Hairline, CircleShape)
+            .background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, CircleShape)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -1218,14 +1218,14 @@ internal fun MirrorSheetSearchField(query: String, onQuery: (String) -> Unit) {
         MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
         Box(Modifier.weight(1f)) {
             if (query.isBlank()) {
-                Text("Search chats", color = MirrorArt.Faint, fontSize = 13.sp)
+                Text("Search chats", color = BotanicalChrome.faint, fontSize = 13.sp)
             }
             androidx.compose.foundation.text.BasicTextField(
                 value = query,
                 onValueChange = onQuery,
                 singleLine = true,
-                textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
+                textStyle = androidx.compose.ui.text.TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)),
             )
         }
     }
@@ -1237,19 +1237,19 @@ internal fun MirrorSheetInput(value: String, placeholder: String, max: Int, onVa
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(MirrorArt.White7)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
+            .background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 9.dp),
     ) {
         Box(Modifier.weight(1f)) {
             if (value.isBlank()) {
-                Text(placeholder, color = MirrorArt.Faint, fontSize = 13.sp)
+                Text(placeholder, color = BotanicalChrome.faint, fontSize = 13.sp)
             }
             androidx.compose.foundation.text.BasicTextField(
                 value = value,
                 onValueChange = { if (it.length <= max) onValue(it) },
-                textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
+                textStyle = androidx.compose.ui.text.TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)),
                 maxLines = 2,
             )
         }

@@ -128,19 +128,24 @@ fun EmberGlassButton(
     iconSize: Dp = 20.dp,
     tint: Color = Color.White,
 ) {
+    val theme = LocalPulseUiTheme.current
+    val botanical = theme == PulseUiTheme.SAKURA || theme == PulseUiTheme.BIRCH
+    val fill = if (botanical) theme.panelBgDark else EmberPalette.GlassFill
+    val rim = if (botanical) theme.panelBorderDark else EmberPalette.GlassBorder
+    val ink = if (botanical && tint == Color.White) theme.accentDark else tint
     Box(
         modifier
             .size(size)
             .clip(CircleShape)
-            .background(EmberPalette.GlassFill)
-            .border(1.dp, EmberPalette.GlassBorder, CircleShape)
+            .background(fill)
+            .border(1.dp, rim, CircleShape)
             .clickable(onClick = onClick, role = Role.Button),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             icon,
             contentDescription = label,
-            tint = tint,
+            tint = ink,
             modifier = Modifier.size(iconSize),
         )
     }

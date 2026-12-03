@@ -113,10 +113,10 @@ public struct CapsuleLabel: View {
     public var body: some View {
         Text(text)
             .font(.system(size: 11, weight: .medium))
-            .foregroundStyle(Color.white.opacity(0.40))
+            .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(Capsule().fill(Color.white.opacity(0.08)))
+            .background(Capsule().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08))))
     }
 }
 
@@ -283,17 +283,17 @@ struct MutedChip: View {
             }
         }
         .font(.system(size: 10, weight: .bold))
-        .foregroundStyle(Color.white.opacity(unreadCount > 0 ? 0.85 : 0.35))
+        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(unreadCount > 0 ? 0.85 : 0.35)))
         .padding(.horizontal, 6)
         .frame(height: 18)
         .background {
             if unreadCount > 0 {
-                Capsule().fill(Color.white.opacity(0.08))
+                Capsule().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)))
             }
         }
         .overlay {
             if unreadCount > 0 {
-                Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+                Capsule().strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1)
             }
         }
     }
@@ -309,17 +309,17 @@ struct SectionHeader: View {
             Text(label)
                 .font(.system(size: 11, weight: .semibold))
                 .tracking(0.8)
-                .foregroundStyle(Color.white.opacity(0.40))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
             if count > 0 {
                 Text(count > 99 ? "99+" : "\(count)")
                     .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .padding(.horizontal, 6)
                     .frame(minWidth: 16, minHeight: 16)
-                    .background(Capsule().fill(Color.white.opacity(0.10)))
+                    .background(Capsule().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.10))))
             }
             Rectangle()
-                .fill(Color.white.opacity(0.10))
+                .fill(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)))
                 .frame(height: 1)
         }
         .padding(.horizontal, 12)
@@ -460,12 +460,12 @@ struct StoryRingCell: View {
     private var youTile: some View {
         ZStack {
             Circle()
-                .fill(Color.white.opacity(0.08))
+                .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)))
             Circle()
-                .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+                .strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1)
             Image(systemName: "plus")
                 .font(.system(size: 20, weight: .medium))
-                .foregroundStyle(.white)
+                .foregroundStyle(PulseTheme.emberGlassIcon)
         }
         .frame(width: youTileSize, height: youTileSize)
     }

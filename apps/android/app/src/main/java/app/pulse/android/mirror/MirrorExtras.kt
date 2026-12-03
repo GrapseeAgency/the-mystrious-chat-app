@@ -1223,8 +1223,8 @@ internal fun MirrorSheet(
                     alpha = progress.value.coerceIn(0f, 1f)
                 }
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .padding(16.dp)
                 .navigationBarsPadding()
                 .imePadding()
@@ -1243,7 +1243,7 @@ internal fun MirrorSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     title,
-                    color = MirrorArt.Text,
+                    color = BotanicalChrome.text,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),

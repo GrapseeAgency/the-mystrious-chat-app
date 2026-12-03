@@ -88,7 +88,8 @@ internal object MirrorIcons {
  */
 @Composable
 internal fun MirrorPhosphorIcon(name: String, tint: Color, modifier: Modifier = Modifier, description: String? = null) {
-    val vector = remember(name, tint) { MirrorIcons.phosphorVector(name, tint) }
+    val ink = BotanicalChrome.glyph(tint)
+    val vector = remember(name, ink) { MirrorIcons.phosphorVector(name, ink) }
     Icon(painter = rememberVectorPainter(vector), contentDescription = description, modifier = modifier, tint = Color.Unspecified)
 }
 
@@ -106,6 +107,7 @@ internal fun MirrorLucideIcon(
     filled: Boolean = false,
     description: String? = null,
 ) {
-    val vector = remember(name, tint, strokeWidth, filled) { MirrorIcons.lucideVector(name, tint, strokeWidth, filled) }
+    val ink = BotanicalChrome.glyph(tint)
+    val vector = remember(name, ink, strokeWidth, filled) { MirrorIcons.lucideVector(name, ink, strokeWidth, filled) }
     Icon(painter = rememberVectorPainter(vector), contentDescription = description, modifier = modifier, tint = Color.Unspecified)
 }

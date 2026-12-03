@@ -46,17 +46,17 @@ extension PulseTheme {
     // exact hex mirrors; the adaptive helpers below consume them in
     // dark mode while light mode keeps the paper palette.
     /// Page base - carbon green-cast near-black (web --background).
-    static var neoBackground: Color { PulseUiThemeColor(hex: "#07090b").color }
+    static var neoBackground: Color { botanicalInk(autumn: "#07090b", cherry: "#15121D", birch: "#121A20") }
     /// Elevated card surface (web --card).
-    static var neoSurface: Color { PulseUiThemeColor(hex: "#0d1211").color }
+    static var neoSurface: Color { botanicalInk(autumn: "#0d1211", cherry: "#221928", birch: "#182527") }
     /// Secondary surface / chip fill (web --secondary).
-    static var neoSurfaceAlt: Color { PulseUiThemeColor(hex: "#161c1a").color }
+    static var neoSurfaceAlt: Color { botanicalInk(autumn: "#161c1a", cherry: "#31243B", birch: "#263738") }
     /// Primary text (web --foreground).
-    static var neoText: Color { PulseUiThemeColor(hex: "#ecf4ef").color }
+    static var neoText: Color { botanicalInk(autumn: "#ecf4ef", cherry: "#F8EFF6", birch: "#ECF5F1") }
     /// Body text one step down (web --secondary-foreground).
-    static var neoTextDim: Color { PulseUiThemeColor(hex: "#d7e4dd").color }
+    static var neoTextDim: Color { botanicalInk(autumn: "#d7e4dd", cherry: "#E5D9E5", birch: "#D1E1DB") }
     /// Muted text (web --muted-foreground).
-    static var neoMuted: Color { PulseUiThemeColor(hex: "#8ca398").color }
+    static var neoMuted: Color { botanicalInk(autumn: "#8ca398", cherry: "#B9A7B6", birch: "#A1B7B2") }
     /// THE Neo signal - neon mint (web --primary).
     static var neonMint: Color { PulseUiThemeColor(hex: "#2be8a6").color }
     /// Text on filled mint surfaces (web --primary-foreground).
@@ -71,17 +71,22 @@ extension PulseTheme {
     /// Neo page base - paper grouped background in light, carbon in dark
     /// (web R35 re-skins the dark palette only; light keeps its own).
     static var neoPage: Color {
-        adaptive(Color(UIColor.systemGroupedBackground), neoBackground)
+        if let material = botanicalMaterial(light: .pageBg, dark: .pageBg) { return material }
+        return adaptive(Color(UIColor.systemGroupedBackground), neoBackground)
     }
 
     /// Neo elevated card fill - system card white in light, #0d1211 dark.
     static var neoCard: Color {
-        adaptive(Color(UIColor.secondarySystemGroupedBackground), neoSurface)
+        if let material = botanicalMaterial(light: .panelBg, dark: .panelBg) { return material }
+        return adaptive(Color(UIColor.secondarySystemGroupedBackground), neoSurface)
     }
 
     /// Text/icons on accent fills - white in light, #04120c in dark.
     static var onAccent: Color {
-        adaptive(Color.white, onNeon)
+        if activeUiTheme == .sakura || activeUiTheme == .birch {
+            return adaptive(.white, PulseUiTheme.tokens(for: activeUiTheme, dark: true).pageBg.color)
+        }
+        return adaptive(Color.white, onNeon)
     }
 
     // ── adaptive surfaces / hairlines (light / dark) ─────────
@@ -97,7 +102,8 @@ extension PulseTheme {
 
     /// Page wash behind everything - the translucent layer that makes glass read.
     static var pageWash: Color {
-        adaptive(
+        if let material = botanicalMaterial(light: .pageBg, dark: .pageBg, lightOpacity: 1, darkOpacity: 0.38) { return material }
+        return adaptive(
             UIColor.white.withAlphaComponent(0.30),
             UIColor(red: 0.035, green: 0.035, blue: 0.043, alpha: 0.20),
         )
@@ -105,7 +111,8 @@ extension PulseTheme {
 
     /// Conversation row fill - white/80 light, Neo carbon surface 70% dark.
     static var rowFill: Color {
-        adaptive(
+        if let material = botanicalMaterial(light: .panelBg, dark: .panelBg) { return material }
+        return adaptive(
             UIColor.white.withAlphaComponent(0.80),
             UIColor(red: 0.051, green: 0.071, blue: 0.067, alpha: 0.70),
         )
@@ -113,7 +120,8 @@ extension PulseTheme {
 
     /// Row inner hairline - white/40 light, white 8% dark (Neo hairline).
     static var rowRim: Color {
-        adaptive(
+        if let material = botanicalMaterial(light: .panelBorder, dark: .panelBorder) { return material }
+        return adaptive(
             UIColor.white.withAlphaComponent(0.40),
             UIColor.white.withAlphaComponent(0.08),
         )
@@ -121,7 +129,8 @@ extension PulseTheme {
 
     /// Glass pill fill - zinc-100/80 light, Neo secondary surface 60% dark.
     static var glassFill: Color {
-        adaptive(
+        if let material = botanicalMaterial(light: .panelBg, dark: .panelBg, lightOpacity: 0.88, darkOpacity: 0.72) { return material }
+        return adaptive(
             UIColor(red: 0.957, green: 0.957, blue: 0.961, alpha: 0.80),
             UIColor(red: 0.086, green: 0.110, blue: 0.102, alpha: 0.60),
         )
@@ -129,7 +138,8 @@ extension PulseTheme {
 
     /// Glass pill ring - zinc-200/70 light, white 8% dark (Neo hairline).
     static var hairlineStrong: Color {
-        adaptive(
+        if let material = botanicalMaterial(light: .panelBorder, dark: .panelBorder) { return material }
+        return adaptive(
             UIColor(red: 0.894, green: 0.894, blue: 0.906, alpha: 0.70),
             UIColor.white.withAlphaComponent(0.08),
         )
@@ -137,12 +147,14 @@ extension PulseTheme {
 
     /// Soft hairline - zinc-100 light, zinc-800 dark.
     static var hairlineSoft: Color {
-        adaptive(zinc(100), zinc(800))
+        if let material = botanicalMaterial(light: .panelBorder, dark: .panelBorder, lightOpacity: 0.72, darkOpacity: 0.68) { return material }
+        return adaptive(zinc(100), zinc(800))
     }
 
     /// Panel separator - zinc-200 light, zinc-800 dark.
     static var hairlinePanel: Color {
-        adaptive(zinc(200), zinc(800))
+        if let material = botanicalMaterial(light: .panelBorder, dark: .panelBorder) { return material }
+        return adaptive(zinc(200), zinc(800))
     }
 
     /// Strong titles - zinc-900 light, Neo text dark.
@@ -165,6 +177,60 @@ extension PulseTheme {
     // every PulseTheme-fed view swaps tokens without any screen redesign.
     // Main-thread only (set at shell attach + on change).
     static var activeUiTheme: PulseUiThemeId = .glass
+
+    // Capture the selected theme before creating adaptive colors. UIKit's color
+    // provider can then resolve the appearance trait without reading mutable state.
+    private enum BotanicalMaterial {
+        case pageBg, panelBg, panelBorder, accent
+
+        func resolve(_ tokens: PulseUiThemeTokens) -> Color {
+            switch self {
+            case .pageBg: return tokens.pageBg.color
+            case .panelBg: return tokens.panelBg.color
+            case .panelBorder: return tokens.panelBorder.color
+            case .accent: return tokens.accent.color
+            }
+        }
+    }
+
+    private static func botanicalMaterial(
+        light: BotanicalMaterial, dark: BotanicalMaterial,
+        lightOpacity: Double = 1, darkOpacity: Double = 1
+    ) -> Color? {
+        let theme = activeUiTheme
+        guard theme == .sakura || theme == .birch else { return nil }
+        return adaptive(
+            light.resolve(PulseUiTheme.tokens(for: theme, dark: false)).opacity(lightOpacity),
+            dark.resolve(PulseUiTheme.tokens(for: theme, dark: true)).opacity(darkOpacity)
+        )
+    }
+
+    static var emberGlassButtonFill: Color {
+        botanicalMaterial(light: .panelBg, dark: .panelBg, lightOpacity: 0.60, darkOpacity: 0.82)
+            ?? Color.white.opacity(0.09)
+    }
+
+    static var emberGlassButtonRim: Color {
+        botanicalMaterial(light: .panelBorder, dark: .panelBorder) ?? Color.white.opacity(0.12)
+    }
+
+    static func emberLabelInk(fallback: Color) -> Color {
+        guard activeUiTheme == .sakura || activeUiTheme == .birch else { return fallback }
+        return textSecondary
+    }
+
+    static func emberQuietFill(fallback: Color) -> Color {
+        botanicalMaterial(light: .panelBg, dark: .panelBg, lightOpacity: 0.72, darkOpacity: 0.66) ?? fallback
+    }
+
+    static func emberQuietRim(fallback: Color) -> Color {
+        botanicalMaterial(light: .panelBorder, dark: .panelBorder) ?? fallback
+    }
+
+    static var emberGlassIcon: Color {
+        botanicalMaterial(light: .accent, dark: .accent) ?? .white
+    }
+
 
     /// THE accent token - theme-driven (glass emerald #10b981, kinetic ink
     /// flipping to near-white in dark, minimal zinc, dynamic amber, aero
@@ -204,7 +270,10 @@ extension PulseTheme {
     static var badgeRing: Color { adaptive(.white, zinc(900)) }
 
     /// Filter chip inactive fill - zinc-100 light, Neo secondary surface dark.
-    static var chipFill: Color { adaptive(zinc(100), neoSurfaceAlt) }
+    static var chipFill: Color {
+        if let material = botanicalMaterial(light: .panelBg, dark: .panelBg) { return material }
+        return adaptive(zinc(100), neoSurfaceAlt)
+    }
 
     /// Pressed overlay on rows - zinc-900 4% light, white 5% dark.
     static var pressOverlay: Color {
@@ -216,7 +285,8 @@ extension PulseTheme {
 
     /// Pinned wash - ember amber 4.5% light, 6% dark (EMB-B).
     static var pinnedWash: Color {
-        adaptive(
+        if let material = botanicalMaterial(light: .accent, dark: .accent, lightOpacity: 0.09, darkOpacity: 0.13) { return material }
+        return adaptive(
             UIColor(red: 0.788, green: 0.463, blue: 0.169, alpha: 0.045),
             UIColor(red: 1.0, green: 0.722, blue: 0.42, alpha: 0.06),
         )
@@ -226,7 +296,8 @@ extension PulseTheme {
     /// EMB-B readable burnt ember light, ember amber dark (mine rows
     /// override to white at the call site).
     static var bubbleLink: Color {
-        adaptive(PulseUiThemeColor(hex: "#B4631F").color, emberGlowTop)
+        if let material = botanicalMaterial(light: .accent, dark: .accent) { return material }
+        return adaptive(PulseUiThemeColor(hex: "#B4631F").color, emberGlowTop)
     }
 
     /// Dock/panel shadow strength - heavier in dark.
@@ -463,10 +534,10 @@ struct EmberGlassCircleIcon: View {
     var body: some View {
         Image(systemName: systemImage)
             .font(.system(size: iconSize, weight: .medium))
-            .foregroundStyle(.white)
+            .foregroundStyle(PulseTheme.emberGlassIcon)
             .frame(width: size, height: size)
-            .background(Circle().fill(Color.white.opacity(0.09)))
-            .overlay(Circle().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+            .background(Circle().fill(PulseTheme.emberGlassButtonFill))
+            .overlay(Circle().strokeBorder(PulseTheme.emberGlassButtonRim, lineWidth: 1))
             .contentShape(Circle())
     }
 }
@@ -494,7 +565,8 @@ extension View {
     func emberCard(radius: CGFloat = 16) -> some View {
         background(
             RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .fill(Color.white.opacity(0.05))
+                .fill(PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+                      ? PulseTheme.rowFill.opacity(0.68) : Color.white.opacity(0.05))
         )
     }
 
