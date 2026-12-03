@@ -163,30 +163,34 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    }
   }
   LaunchedEffect(bound){load(null)}
-  if(current())Column(modifier.fillMaxWidth().border(1.dp,MirrorArt.Text.copy(alpha=.12f),RoundedCornerShape(16.dp)).padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-   Text("Support",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
-   Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
+  val shape = RoundedCornerShape(16.dp)
+  if(current())Column(
+   modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
+   verticalArrangement=Arrangement.spacedBy(8.dp),
+  ){
+   Text("Support",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
+   Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    val ticket=data?.ticket
    if(ticket==null){
     data?.tickets?.forEach{t->TextButton(enabled=!busy,onClick={scope.launch{load(t.id)}}){Text(t.subject+" · "+t.state)}}
     if(data!=null){
-     listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy)}}}
+     listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy,colors=profileBotanicalChipColors())}}}
      OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy,modifier=Modifier.fillMaxWidth())
      OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Details")},enabled=!busy,minLines=3,modifier=Modifier.fillMaxWidth())
      Button(enabled=!busy&&subject.isNotBlank()&&body.isNotBlank(),onClick={submit("create")}){Text("Submit request")}
     }
    }else{
     TextButton(enabled=!busy,onClick={scope.launch{load(null)}}){Text("Back to requests")}
-    Text(ticket.subject,color=MirrorArt.Text);Text(ticket.state+" · "+listOf("Standard","Elite priority","Legacy priority")[ticket.priority],color=MirrorArt.TextSoft)
-    data?.messages?.forEach{m->Text(if(m.role=="staff")"Support team" else "You",style=MaterialTheme.typography.labelMedium,color=MirrorArt.TextSoft);Text(m.body,color=MirrorArt.Text)}
+    Text(ticket.subject,color=BotanicalChrome.text);Text(ticket.state+" · "+listOf("Standard","Elite priority","Legacy priority")[ticket.priority],color=BotanicalChrome.muted)
+    data?.messages?.forEach{m->Text(if(m.role=="staff")"Support team" else "You",style=MaterialTheme.typography.labelMedium,color=BotanicalChrome.muted);Text(m.body,color=BotanicalChrome.text)}
     if(ticket.state=="open"){
      OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Reply")},enabled=!busy,modifier=Modifier.fillMaxWidth())
      Button(enabled=!busy&&body.isNotBlank(),onClick={submit("reply")}){Text("Send reply")}
-     TextButton(enabled=!busy,onClick={confirmClose=true}){Text("Close request")}
+     TextButton(enabled=!busy,onClick={confirmClose=true}){Text("Close request",color=MaterialTheme.colorScheme.error)}
     }
    }
-   if(busy)CircularProgressIndicator(Modifier.size(20.dp))else TextButton(onClick={scope.launch{load(ticket?.id)}}){Text("Refresh support")}
+   if(busy)CircularProgressIndicator(Modifier.size(20.dp),color=BotanicalChrome.accent)else TextButton(onClick={scope.launch{load(ticket?.id)}}){Text("Refresh support")}
   }
   if(confirmClose&&current())AlertDialog(onDismissRequest={confirmClose=false},title={Text("Close this request?")},text={Text("You will no longer be able to reply to this thread.")},confirmButton={TextButton(onClick={confirmClose=false;submit("close")}){Text("Close")}},dismissButton={TextButton(onClick={confirmClose=false}){Text("Cancel")}})
  }

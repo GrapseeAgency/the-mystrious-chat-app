@@ -974,3 +974,26 @@ extension View {
         modifier(SeasonalSubpageModifier())
     }
 }
+
+struct PulseBotanicalPanelChrome: ViewModifier {
+    let showsContent: Bool
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    init(showsContent: Bool = true) { self.showsContent = showsContent }
+
+    func body(content: Content) -> some View {
+        let seasonal = botanicalTheme.seasonalAppearance != nil && showsContent
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        content
+            .padding(seasonal ? 12 : 0)
+            .background {
+                if seasonal { shape.fill(PulseTheme.emberChrome) }
+            }
+            .overlay {
+                if seasonal { shape.strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1).allowsHitTesting(false) }
+            }
+            .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+            .tint(seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent)
+    }
+}

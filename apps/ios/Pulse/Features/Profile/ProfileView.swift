@@ -1420,27 +1420,6 @@ private struct AnuxeveExpressionArt:View{
 }
 
 
-private struct AnuxeveProfilePanelChrome: ViewModifier {
-    let showsContent: Bool
-    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
-    @Environment(\.colorScheme) private var systemScheme
-
-    func body(content: Content) -> some View {
-        let seasonal = botanicalTheme.seasonalAppearance != nil && showsContent
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-        content
-            .padding(seasonal ? 12 : 0)
-            .background {
-                if seasonal { shape.fill(PulseTheme.emberChrome) }
-            }
-            .overlay {
-                if seasonal { shape.strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1).allowsHitTesting(false) }
-            }
-            .environment(\.colorScheme, seasonal ? .dark : systemScheme)
-            .tint(seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent)
-    }
-}
-
 @MainActor
 struct AnuxeveMembershipPanel:View{
  @ObservedObject var session:PulseSession
@@ -1485,7 +1464,7 @@ struct AnuxeveMembershipPanel:View{
    }
   }
   .frame(maxWidth:.infinity,alignment:.leading)
-  .modifier(AnuxeveProfilePanelChrome(showsContent:
+  .modifier(PulseBotanicalPanelChrome(showsContent:
     info.map { $0.viewerId == subject || $0.badge != "none" } ?? (error && session.viewer?.id == subject)
   ))
   .task(id:"\(session.sessionGeneration):\(subject):\(retry)"){
@@ -1589,7 +1568,7 @@ struct AnuxeveWorldPanel:View{
    if receipt != nil,let error{Text(error).font(.caption).foregroundStyle(.red)}
   }
   .frame(maxWidth:.infinity,alignment:.leading)
-  .modifier(AnuxeveProfilePanelChrome(showsContent: showsContent))
+  .modifier(PulseBotanicalPanelChrome(showsContent: showsContent))
   .disabled(intent != nil)
   .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil)"){
    guard intent==nil else{return}

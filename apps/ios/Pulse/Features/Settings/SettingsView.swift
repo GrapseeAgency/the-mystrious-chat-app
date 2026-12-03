@@ -1580,7 +1580,11 @@ private struct AnuxeveSecurityPanel:View{
  var body:some View{
   VStack(alignment:.leading,spacing:8){
    Text("Account security").font(.headline)
-   Text(data.map{"\($0.otherSessions) other accepted credentials"} ?? "Session count unavailable").font(.subheadline)
+   if busy {
+    ProgressView(revoke ? "Revoking other sessions…" : "Loading session count…")
+   } else {
+    Text(data.map{"\($0.otherSessions) other accepted credentials"} ?? "Session count unavailable").font(.subheadline)
+   }
    Text("Counts sign-in credentials, not unique devices. Revocation keeps this credential active.").font(.caption).foregroundStyle(.secondary)
    Button("Refresh"){revoke=false;retry+=1}.disabled(busy)
    if (data?.otherSessions ?? 0)>0{
@@ -1588,7 +1592,10 @@ private struct AnuxeveSecurityPanel:View{
     if armed{Button("Cancel"){armed=false}.disabled(busy)}
    }
    if !notice.isEmpty{Text(notice).font(.caption)}
-  }.task(id:retry){
+  }
+  .frame(maxWidth:.infinity,alignment:.leading)
+  .modifier(PulseBotanicalPanelChrome())
+  .task(id:retry){
    let epoch=session.sessionGeneration,api=session.api,action=revoke
    busy=true;notice=""
    defer{if session.sessionGeneration==epoch{busy=false}}
@@ -1635,9 +1642,10 @@ private struct AnuxeveSupportPanel:View{
      Button("Submit request"){Task{await write("create")}}.disabled(busy||subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.count>120||message.count>2000)
     }
    }
-   if busy{ProgressView()}else{Button("Refresh support"){Task{await load(data?.ticket?.id)}}}
+   if busy{ProgressView("Updating support request…")}else{Button("Refresh support"){Task{await load(data?.ticket?.id)}}}
   }
   .frame(maxWidth:.infinity,alignment:.leading)
+  .modifier(PulseBotanicalPanelChrome())
   .task(id:session.sessionGeneration){await load(nil)}
   .confirmationDialog("Close this support request?",isPresented:$confirmClose,titleVisibility:.visible){Button("Close request",role:.destructive){Task{await write("close")}}}
  }
