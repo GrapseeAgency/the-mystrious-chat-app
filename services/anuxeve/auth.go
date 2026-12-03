@@ -63,9 +63,9 @@ type signupPayload struct{Name,Username,BirthDate,TreeStyle,Color,PasswordHash s
 type credentials struct{Email string `json:"email"`;Password string `json:"password"`}
 type confirmation struct{ChallengeID string `json:"challengeId"`;Code string `json:"code"`;Password string `json:"password,omitempty"`}
 type user struct{ID string `json:"id"`;Name string `json:"name"`;Username string `json:"username"`;Color string `json:"color"`;About string `json:"about"`;TreeStyle string `json:"treeStyle"`;Avatar *string `json:"avatar"`;Bio string `json:"bio"`}
-const userColumns="id,name,username,color,about,tree_style"
+const userColumns="id,name,username,color,about,tree_style,avatar_path"
 type scanner interface{Scan(...any)error}
-func scanUser(row scanner)(user,error){var u user;err:=row.Scan(&u.ID,&u.Name,&u.Username,&u.Color,&u.About,&u.TreeStyle);u.Bio=u.About;return u,err}
+func scanUser(row scanner)(user,error){var u user;err:=row.Scan(&u.ID,&u.Name,&u.Username,&u.Color,&u.About,&u.TreeStyle,&u.Avatar);u.Bio=u.About;return u,err}
 func (s *server) issue(w http.ResponseWriter,r *http.Request,purpose,email string,payload *signupPayload,deliver bool)error{
  ctx:=r.Context();id,err:=randomHex(24);if err!=nil{return err}
  n,err:=rand.Int(rand.Reader,big.NewInt(1000000));if err!=nil{return err};code:=fmt.Sprintf("%06d",n.Int64())
