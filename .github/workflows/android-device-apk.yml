@@ -1,4 +1,5 @@
 name: Android device APK
+run-name: Android device APK (${{ github.sha }})
 
 on:
   workflow_dispatch:
