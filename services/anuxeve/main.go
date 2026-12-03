@@ -29,6 +29,7 @@ type server struct {
  secret []byte
  mailURL, mailKey string
  mail *http.Client
+ push *nativePushProviders
  kdf chan struct{}
  uploads chan struct{}
  streams chan struct{}
@@ -242,6 +243,7 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/conversations/{room}/screen-privacy",s.nativeSetScreenPrivacy)
  route(m,"PATCH /api/conversations/{room}/disappearing",s.nativeSetDisappearing)
  route(m,"PATCH /api/conversations/{room}/slow-mode",s.nativeSetSlowMode)
+ route(m,"PATCH /api/conversations/{room}/mute",s.nativeRoomMute)
  route(m,"PATCH /api/messages/{message}",s.nativeEdit)
  route(m,"POST /api/messages/{message}/react-state",s.nativeReactState)
  route(m,"POST /api/messages/{message}/save-state",s.nativeMutateSaved)
@@ -350,7 +352,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL AND to_regprocedure('anuxeve_guard_thread_reply()') IS NOT NULL AND to_regprocedure('anuxeve_retire_thread_replies()') IS NOT NULL AND to_regclass('native_push_devices') IS NOT NULL AND to_regprocedure('anuxeve_unbind_revoked_push()') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL AND to_regprocedure('anuxeve_guard_thread_reply()') IS NOT NULL AND to_regprocedure('anuxeve_retire_thread_replies()') IS NOT NULL AND to_regclass('native_push_devices') IS NOT NULL AND to_regprocedure('anuxeve_unbind_revoked_push()') IS NOT NULL AND to_regclass('native_room_mutes') IS NOT NULL AND to_regclass('native_push_outbox') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
@@ -359,6 +361,10 @@ func main(){
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()
+ push,pushErr:=loadNativePushProviders()
+ if pushErr!=nil{log.Print(pushErr.Error())}
+ s.push=push
+ if s.push!=nil{for i:=0;i<4;i++{go s.runNativePushWorker(stop)}}
  go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")
@@ -372,6 +378,8 @@ func (s *server) maintenance(ctx context.Context){
    c,cancel:=context.WithTimeout(ctx,10*time.Second)
    // Buckets mix minute/hour widths; keep the newest 48 hours of either.
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_challenges WHERE expires_at<now()-interval '1 hour'")
+   _,_ = s.db.ExecContext(c,"DELETE FROM native_room_mutes WHERE muted_until<=now()")
+   _,_ = s.db.ExecContext(c,"DELETE FROM native_push_outbox WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_push_devices d USING sessions s WHERE s.token_hash=d.session_hash AND (s.expires_at<=now() OR s.revoked_at IS NOT NULL)")
    _,_ = s.db.ExecContext(c,"DELETE FROM sessions WHERE expires_at<now()-interval '1 day' OR revoked_at<now()-interval '1 day'")
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_throttle WHERE (bucket>10000000 AND bucket<extract(epoch from now())/60-2880) OR (bucket<=10000000 AND bucket<extract(epoch from now())/3600-48)")

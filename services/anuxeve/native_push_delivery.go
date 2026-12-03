@@ -1,0 +1,119 @@
+package main
+
+import (
+ "context"
+ "database/sql"
+ "errors"
+ "log"
+ "time"
+)
+
+// The saved message and its delivery requests commit together. No work is
+// enqueued when neither provider is configured, and no replay queues twice.
+func (s *server) queueNativeMessagePush(ctx context.Context,tx *sql.Tx,id,room string)error{
+ if s.push==nil{return nil}
+ _,err:=tx.ExecContext(ctx,`INSERT INTO native_push_outbox(message_id,device_id,device_revision,expires_at)
+ SELECT m.id,d.id,d.revision,least(m.expires_at,now()+interval '5 minutes')
+ FROM messages m JOIN rooms r ON r.id=m.room_id
+ JOIN LATERAL (
+  SELECT r.low_id AS account_id WHERE r.group_name IS NULL
+  UNION ALL SELECT r.high_id WHERE r.group_name IS NULL
+  UNION ALL SELECT member.account_id FROM native_group_members member WHERE member.room_id=r.id AND member.left_at IS NULL AND r.group_name IS NOT NULL
+ ) recipient ON recipient.account_id<>m.sender_id
+ JOIN native_push_devices d ON d.account_id=recipient.account_id
+ JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
+ JOIN accounts a ON a.id=d.account_id
+ WHERE m.id=$1 AND r.id=$2 AND se.revoked_at IS NULL AND se.expires_at>now() AND a.presence<>'dnd'
+ AND (($3 AND d.platform='android') OR ($4 AND d.platform='ios' AND d.apns_environment IS NOT NULL))
+ AND `+nativeRoomVisible("d.account_id")+`
+ AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
+ ON CONFLICT DO NOTHING`,id,room,s.push.firebase!=nil,s.push.apple!=nil)
+ return err
+}
+
+type nativePushJob struct{
+ message,device string
+ attempt int
+}
+
+func (s *server) claimNativePush(ctx context.Context)(nativePushJob,error){
+ var job nativePushJob
+ err:=s.db.QueryRowContext(ctx,`WITH next AS (
+  SELECT q.message_id,q.device_id FROM native_push_outbox q
+  JOIN native_push_devices d ON d.id=q.device_id
+  WHERE q.next_attempt_at<=now() AND q.expires_at>now() AND q.attempts<5
+  AND (($1 AND d.platform='android') OR ($2 AND d.platform='ios'))
+  ORDER BY q.next_attempt_at,q.message_id,q.device_id LIMIT 1 FOR UPDATE OF q SKIP LOCKED
+ ) UPDATE native_push_outbox q SET attempts=q.attempts+1,next_attempt_at=now()+interval '45 seconds'
+ FROM next WHERE q.message_id=next.message_id AND q.device_id=next.device_id
+ RETURNING q.message_id,q.device_id,q.attempts`,s.push.firebase!=nil,s.push.apple!=nil).Scan(&job.message,&job.device,&job.attempt)
+ return job,err
+}
+
+func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
+ var notice nativePushMessage
+ var digest string
+ var ciphertext []byte
+ var revision int64
+ // Reauthorize after claiming, not from the state at enqueue time. Jobs
+ // contain identifiers only. A rebound device never inherits the old job.
+ err:=s.db.QueryRowContext(ctx,`SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
+  d.revision,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at),
+  coalesce((p.extras->>'notifSound')::boolean,true)
+ FROM native_push_outbox q JOIN native_push_devices d ON d.id=q.device_id AND d.revision=q.device_revision
+ JOIN messages m ON m.id=q.message_id JOIN rooms r ON r.id=m.room_id
+ JOIN accounts a ON a.id=d.account_id
+ JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
+ LEFT JOIN native_settings p ON p.account_id=d.account_id
+ WHERE q.message_id=$1 AND q.device_id=$2 AND q.attempts=$3 AND q.expires_at>now()
+ AND a.presence<>'dnd' AND se.revoked_at IS NULL AND se.expires_at>now()
+ AND `+liveMessage+" AND "+nativeRoomVisible("d.account_id")+`
+ AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
+ AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=d.account_id)`,job.message,job.device,job.attempt).
+ Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound)
+ if errors.Is(err,sql.ErrNoRows){return s.finishNativePush(ctx,job,false)}
+ if err!=nil{return err}
+ box,err:=s.nativePushTokenCipher()
+ if err!=nil{return err}
+ if len(ciphertext)<box.NonceSize(){return s.finishNativePush(ctx,job,false)}
+ token,err:=box.Open(nil,ciphertext[:box.NonceSize()],ciphertext[box.NonceSize():],[]byte(digest))
+ if err!=nil{return s.finishNativePush(ctx,job,false)}
+ notice.token=string(token)
+ result:=s.push.sendMessage(ctx,notice)
+ if result.unregistered{
+  var invalid any
+  if !result.invalidatedAt.IsZero(){invalid=result.invalidatedAt}
+  _,err=s.db.ExecContext(ctx,`DELETE FROM native_push_devices WHERE id=$1 AND revision=$2
+   AND ($3::timestamptz IS NULL OR updated_at<=$3)`,job.device,revision,invalid)
+  if err!=nil{return err}
+ }
+ return s.finishNativePush(ctx,job,result.retry)
+}
+
+func (s *server) finishNativePush(ctx context.Context,job nativePushJob,retry bool)error{
+ if retry&&job.attempt<5{
+  seconds:=5*(1<<(job.attempt-1))
+  _,err:=s.db.ExecContext(ctx,`UPDATE native_push_outbox SET next_attempt_at=now()+make_interval(secs=>$4)
+   WHERE message_id=$1 AND device_id=$2 AND attempts=$3`,job.message,job.device,job.attempt,seconds)
+  return err
+ }
+ _,err:=s.db.ExecContext(ctx,`DELETE FROM native_push_outbox WHERE message_id=$1 AND device_id=$2 AND attempts=$3`,
+  job.message,job.device,job.attempt)
+ return err
+}
+
+func (s *server) runNativePushWorker(ctx context.Context){
+ for ctx.Err()==nil{
+  c,cancel:=context.WithTimeout(ctx,22*time.Second)
+  job,err:=s.claimNativePush(c)
+  if err==nil{err=s.deliverNativePush(c,job)}
+  cancel()
+  if err==nil{continue}
+  delay:=time.Second
+  if !errors.Is(err,sql.ErrNoRows)&&ctx.Err()==nil{
+   log.Print("native push queue temporarily unavailable")
+   delay=5*time.Second
+  }
+  select{case <-ctx.Done():return;case <-time.After(delay):}
+ }
+}

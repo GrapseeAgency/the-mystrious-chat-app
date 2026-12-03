@@ -99,7 +99,8 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   if uploadID!=""{
    if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,bytes,mediaDigest);err!=nil{return err}
    if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET message_id=$2,payload=NULL WHERE id=$1",uploadID,id);err!=nil{return err}
-  };status=201
+  }
+  if err=s.queueNativeMessagePush(ctx,tx,id,room);err!=nil{return err};status=201
  }else{return err}
  v,err:=nativeMessage(ctx,tx,room,owner,old);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,status,map[string]any{"message":v});return nil
 }

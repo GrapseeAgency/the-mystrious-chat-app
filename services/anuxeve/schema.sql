@@ -763,3 +763,23 @@ END $push$;
 DROP TRIGGER IF EXISTS anuxeve_unbind_revoked_push ON sessions;
 CREATE TRIGGER anuxeve_unbind_revoked_push AFTER UPDATE OF revoked_at ON sessions
  FOR EACH ROW EXECUTE FUNCTION anuxeve_unbind_revoked_push();
+
+CREATE TABLE IF NOT EXISTS native_room_mutes (
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ muted_until timestamptz NOT NULL,
+ PRIMARY KEY(room_id,account_id)
+);
+
+CREATE TABLE IF NOT EXISTS native_push_outbox (
+ message_id text NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
+ device_id text NOT NULL REFERENCES native_push_devices(id) ON DELETE CASCADE,
+ device_revision bigint NOT NULL,
+ expires_at timestamptz NOT NULL,
+ next_attempt_at timestamptz NOT NULL DEFAULT now(),
+ attempts int NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 5),
+ PRIMARY KEY(message_id,device_id)
+);
+CREATE INDEX IF NOT EXISTS native_push_outbox_ready_idx ON native_push_outbox(next_attempt_at,message_id,device_id);
+CREATE INDEX IF NOT EXISTS native_push_outbox_device_idx ON native_push_outbox(device_id);
+CREATE INDEX IF NOT EXISTS native_push_outbox_expiry_idx ON native_push_outbox(expires_at);

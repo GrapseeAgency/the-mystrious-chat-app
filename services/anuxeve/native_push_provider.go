@@ -1,0 +1,244 @@
+package main
+
+import (
+ "bytes"
+ "context"
+ "crypto"
+ "crypto/ecdsa"
+ "crypto/rand"
+ "crypto/rsa"
+ "crypto/sha256"
+ "crypto/x509"
+ "encoding/base64"
+ "encoding/json"
+ "encoding/pem"
+ "fmt"
+ "io"
+ "net/http"
+ "net/url"
+ "os"
+ "regexp"
+ "strings"
+ "sync"
+ "time"
+)
+
+const nativeGoogleTokenURL = "https://oauth2.googleapis.com/token"
+
+var nativePushIdentifier = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`)
+
+type nativePushCredentialCache struct {
+ mu sync.Mutex
+ token string
+ renew time.Time
+}
+
+type nativeApplePush struct {
+ key *ecdsa.PrivateKey
+ team, keyID, bundle string
+ cache nativePushCredentialCache
+}
+
+type nativeFirebasePush struct {
+ key *rsa.PrivateKey
+ project, email string
+ cache nativePushCredentialCache
+}
+
+type nativePushProviders struct {
+ apple *nativeApplePush
+ firebase *nativeFirebasePush
+ http *http.Client
+ origin string
+}
+
+func loadNativePushProviders() (*nativePushProviders,error) {
+ path:=os.Getenv("ANUXEVE_APNS_KEY_FILE")
+ fcmPath:=os.Getenv("ANUXEVE_FCM_CREDENTIALS_FILE")
+ if path==""&&fcmPath==""{return nil,nil}
+ origin,err:=url.Parse(os.Getenv("ANUXEVE_PUSH_ORIGIN"))
+ if err!=nil||origin.Scheme!="https"||origin.Hostname()==""||origin.User!=nil||
+    (origin.Path!=""&&origin.Path!="/")||origin.RawQuery!=""||origin.Fragment!=""{
+  return nil,fmt.Errorf("push requires a configured HTTPS gateway origin")
+ }
+ p:=&nativePushProviders{origin:"https://"+origin.Host,http:&http.Client{
+  Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse},
+ }}
+ if path!=""{
+  raw,err:=os.ReadFile(path)
+  if err!=nil{return nil,fmt.Errorf("cannot load configured APNs key")}
+  pk,err:=readNativePushKey(raw)
+  k,ok:=pk.(*ecdsa.PrivateKey)
+  cfg:=&nativeApplePush{key:k,team:os.Getenv("ANUXEVE_APNS_TEAM_ID"),keyID:os.Getenv("ANUXEVE_APNS_KEY_ID"),bundle:os.Getenv("ANUXEVE_APNS_BUNDLE_ID")}
+  if err!=nil||!ok||k.Curve.Params().BitSize!=256||!nativePushIdentifier.MatchString(cfg.team)||
+     !nativePushIdentifier.MatchString(cfg.keyID)||!nativePushIdentifier.MatchString(cfg.bundle){
+   return nil,fmt.Errorf("invalid APNs push configuration")
+  }
+  p.apple=cfg
+ }
+ if fcmPath!=""{
+  raw,err:=os.ReadFile(fcmPath)
+  if err!=nil{return nil,fmt.Errorf("cannot load configured Firebase credentials")}
+  var cfg struct{
+   Type string `json:"type"`
+   Email string `json:"client_email"`
+   Project string `json:"project_id"`
+   Key string `json:"private_key"`
+  }
+  if json.Unmarshal(raw,&cfg)!=nil||cfg.Type!="service_account"||!nativePushIdentifier.MatchString(cfg.Project)||emailValue(cfg.Email)!=cfg.Email{
+   return nil,fmt.Errorf("invalid Firebase service account configuration")
+  }
+  pk,err:=readNativePushKey([]byte(cfg.Key))
+  k,ok:=pk.(*rsa.PrivateKey)
+  if err!=nil||!ok||k.N.BitLen()<2048{return nil,fmt.Errorf("invalid Firebase signing key")}
+  p.firebase=&nativeFirebasePush{key:k,project:cfg.Project,email:cfg.Email}
+ }
+ return p,nil
+}
+
+func readNativePushKey(raw []byte)(any,error){
+ block,rest:=pem.Decode(raw)
+ if block==nil||len(bytes.TrimSpace(rest))!=0||block.Type!="PRIVATE KEY"{
+  return nil,fmt.Errorf("invalid configured push key")
+ }
+ return x509.ParsePKCS8PrivateKey(block.Bytes)
+}
+
+func nativePushJWTInput(headers,claims map[string]any)string{
+ h,_:=json.Marshal(headers)
+ c,_:=json.Marshal(claims)
+ return base64.RawURLEncoding.EncodeToString(h)+"."+base64.RawURLEncoding.EncodeToString(c)
+}
+
+func (a *nativeApplePush) bearer()(string,error){
+ a.cache.mu.Lock()
+ defer a.cache.mu.Unlock()
+ now:=time.Now()
+ if now.Before(a.cache.renew){return a.cache.token,nil}
+ input:=nativePushJWTInput(map[string]any{"alg":"ES256","kid":a.keyID},map[string]any{"iss":a.team,"iat":now.Unix()})
+ digest:=sha256.Sum256([]byte(input))
+ r,s,err:=ecdsa.Sign(rand.Reader,a.key,digest[:])
+ if err!=nil{return "",err}
+ signature:=make([]byte,64)
+ r.FillBytes(signature[:32])
+ s.FillBytes(signature[32:])
+ a.cache.token=input+"."+base64.RawURLEncoding.EncodeToString(signature)
+ a.cache.renew=now.Add(45*time.Minute)
+ return a.cache.token,nil
+}
+
+func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(string,error){
+ f.cache.mu.Lock()
+ defer f.cache.mu.Unlock()
+ now:=time.Now()
+ if now.Before(f.cache.renew){return f.cache.token,nil}
+ input:=nativePushJWTInput(map[string]any{"alg":"RS256","typ":"JWT"},map[string]any{
+  "iss":f.email,"scope":"https://www.googleapis.com/auth/firebase.messaging","aud":nativeGoogleTokenURL,
+  "iat":now.Unix(),"exp":now.Add(time.Hour).Unix(),
+ })
+ digest:=sha256.Sum256([]byte(input))
+ signature,err:=rsa.SignPKCS1v15(rand.Reader,f.key,crypto.SHA256,digest[:])
+ if err!=nil{return "",err}
+ form:=url.Values{"grant_type":{"urn:ietf:params:oauth:grant-type:jwt-bearer"},"assertion":{input+"."+base64.RawURLEncoding.EncodeToString(signature)}}
+ req,err:=http.NewRequestWithContext(ctx,http.MethodPost,nativeGoogleTokenURL,strings.NewReader(form.Encode()))
+ if err!=nil{return "",err}
+ req.Header.Set("Content-Type","application/x-www-form-urlencoded")
+ res,err:=client.Do(req)
+ if err!=nil{return "",err}
+ defer res.Body.Close()
+ var token struct{
+  Value string `json:"access_token"`
+  Lifetime int `json:"expires_in"`
+ }
+ if res.StatusCode!=200||json.NewDecoder(io.LimitReader(res.Body,65536)).Decode(&token)!=nil||
+    token.Value==""||token.Lifetime<=0||token.Lifetime>3600{
+  return "",fmt.Errorf("Firebase authorization unavailable")
+ }
+ f.cache.token=token.Value
+ f.cache.renew=now.Add(time.Duration(token.Lifetime-min(60,token.Lifetime/2))*time.Second)
+ return f.cache.token,nil
+}
+
+type nativePushMessage struct {
+ platform,environment,token,room,message,recipient string
+ expiresAt time.Time
+ sound bool
+}
+
+type nativePushResult struct {
+ delivered, retry, unregistered bool
+ invalidatedAt time.Time
+}
+
+func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessage) nativePushResult {
+ if !n.expiresAt.After(time.Now()){return nativePushResult{}}
+ data:=map[string]string{"kind":"message","conversationId":n.room,"messageId":n.message,
+  "recipientUserId":n.recipient,"origin":p.origin,"expiresAt":nativeStamp(n.expiresAt),
+  "title":"Anuxeve","body":"New message"}
+ switch n.platform{
+ case "ios":
+  if p.apple==nil||!oneOf(n.environment,"sandbox","production"){return nativePushResult{}}
+  auth,err:=p.apple.bearer()
+  if err!=nil{return nativePushResult{retry:true}}
+  aps:=map[string]any{"alert":map[string]string{"title":data["title"],"body":data["body"]},"content-available":1,"category":"PULSE_MSG"}
+  if n.sound{aps["sound"]="default"}
+  body:=map[string]any{"aps":aps}
+  for k,v:=range data{if k!="title"&&k!="body"{body[k]=v}}
+  host:="api.push.apple.com"
+  if n.environment=="sandbox"{host="api.sandbox.push.apple.com"}
+  packed,_:=json.Marshal(body)
+  req,err:=http.NewRequestWithContext(ctx,http.MethodPost,"https://"+host+"/3/device/"+url.PathEscape(n.token),bytes.NewReader(packed))
+  if err!=nil{return nativePushResult{}}
+  req.Header.Set("authorization","bearer "+auth)
+  req.Header.Set("content-type","application/json")
+  req.Header.Set("apns-topic",p.apple.bundle)
+  req.Header.Set("apns-push-type","alert")
+  req.Header.Set("apns-priority","10")
+  req.Header.Set("apns-expiration","0")
+  req.Header.Set("apns-collapse-id",n.message)
+  return p.pushRequest(req,true)
+ case "android":
+  if p.firebase==nil{return nativePushResult{}}
+  auth,err:=p.firebase.bearer(ctx,p.http)
+  if err!=nil{return nativePushResult{retry:true}}
+  // Data-only preserves the client's owner/gateway/expiry checks on cold delivery.
+  packed,_:=json.Marshal(map[string]any{"message":map[string]any{"token":n.token,"data":data,
+   "android":map[string]string{"ttl":"0s","priority":"HIGH"}}})
+  req,err:=http.NewRequestWithContext(ctx,http.MethodPost,"https://fcm.googleapis.com/v1/projects/"+url.PathEscape(p.firebase.project)+"/messages:send",bytes.NewReader(packed))
+  if err!=nil{return nativePushResult{}}
+  req.Header.Set("Authorization","Bearer "+auth)
+  req.Header.Set("Content-Type","application/json")
+  return p.pushRequest(req,false)
+ }
+ return nativePushResult{}
+}
+
+func (p *nativePushProviders) pushRequest(req *http.Request,apple bool)nativePushResult{
+ res,err:=p.http.Do(req)
+ if err!=nil{return nativePushResult{retry:true}}
+ defer res.Body.Close()
+ if res.StatusCode>=200&&res.StatusCode<300{
+  _,_=io.Copy(io.Discard,io.LimitReader(res.Body,32768))
+  return nativePushResult{delivered:true}
+ }
+ switch {
+ case apple&&res.StatusCode==410:
+  var refusal struct{
+   Reason string `json:"reason"`
+   Timestamp int64 `json:"timestamp"`
+  }
+  if json.NewDecoder(io.LimitReader(res.Body,32768)).Decode(&refusal)==nil&&refusal.Reason=="Unregistered"&&refusal.Timestamp>0{
+   return nativePushResult{unregistered:true,invalidatedAt:time.UnixMilli(refusal.Timestamp)}
+  }
+ case !apple&&res.StatusCode==404:
+  var refusal struct{Error struct{Details []struct{Type string `json:"@type"`;Code string `json:"errorCode"`} `json:"details"`} `json:"error"`}
+  if json.NewDecoder(io.LimitReader(res.Body,32768)).Decode(&refusal)==nil{
+   for _,detail:=range refusal.Error.Details{
+    if detail.Type=="type.googleapis.com/google.firebase.fcm.v1.FcmError"&&detail.Code=="UNREGISTERED"{
+     return nativePushResult{unregistered:true}
+    }
+   }
+  }
+ }
+ return nativePushResult{retry:res.StatusCode==429||res.StatusCode>=500}
+}

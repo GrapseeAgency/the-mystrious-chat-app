@@ -132,11 +132,11 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  var last any
  m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND "+liveMessage+" ORDER BY created_at DESC,id DESC LIMIT 1",room))
  if err==nil{last,err=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return nil,err}}else if !errors.Is(err,sql.ErrNoRows){return nil,err}
- var pinned *time.Time
- if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2)",room,owner).Scan(&pinned);err!=nil{return nil,err}
+ var pinned,muted *time.Time
+ if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2),(SELECT muted_until FROM native_room_mutes WHERE room_id=$1 AND account_id=$2 AND muted_until>now())",room,owner).Scan(&pinned,&muted);err!=nil{return nil,err}
  var photo any
  if photoID!=nil&&photoMediaType!=nil{photo="/api/uploads/"+*photoID+"."+nativeMediaExt(*photoMediaType)}
- return map[string]any{"photo":photo,"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"photo":photo,"pinnedAt":pinned,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
