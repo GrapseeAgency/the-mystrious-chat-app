@@ -291,7 +291,7 @@ internal object BotanicalChrome {
     val composerField: Color
         @Composable get() = when (app.pulse.ui.LocalPulseUiTheme.current) {
             app.pulse.ui.PulseUiTheme.GLASS -> Color(0xE62A2019)
-            else -> field
+            else -> this.field
         }
     val composerFocus: Color
         @Composable get() = control(Color(0x73FFB86B), 0x89F2AAC8, 0x89B7D6C6)
