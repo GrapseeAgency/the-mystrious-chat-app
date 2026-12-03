@@ -205,6 +205,16 @@ extension PulseTheme {
         )
     }
 
+    /// Neutral app chrome, not a filter for video or other authored media.
+    static func seasonalSurfaceMaterial(_ fallback: Material = .thinMaterial) -> AnyShapeStyle {
+        switch activeUiTheme {
+        case .glass, .sakura, .birch:
+            return AnyShapeStyle(emberChrome.opacity(0.94))
+        default:
+            return AnyShapeStyle(fallback)
+        }
+    }
+
     static var emberGlassButtonFill: Color {
         botanicalMaterial(light: .panelBg, dark: .panelBg, lightOpacity: 0.60, darkOpacity: 0.82)
             ?? Color.white.opacity(0.09)

@@ -120,7 +120,7 @@ struct PipPaneHostView: View {
             .frame(maxHeight: .infinity, alignment: .top)
         }
         .frame(width: width, height: height)
-        .background(.ultraThinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.white.opacity(0.14), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .shadow(color: .black.opacity(0.28), radius: 18, y: 10)

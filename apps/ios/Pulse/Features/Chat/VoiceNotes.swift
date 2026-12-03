@@ -519,7 +519,7 @@ struct VoiceRecordingBar: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }

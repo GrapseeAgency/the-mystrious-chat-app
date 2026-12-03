@@ -734,7 +734,7 @@ struct ThreadView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
     }
 
     /// Commit locally before clearing the composer. Recovery always reuses

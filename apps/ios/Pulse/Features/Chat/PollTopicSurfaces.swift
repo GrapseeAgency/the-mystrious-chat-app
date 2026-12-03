@@ -328,7 +328,7 @@ struct TopicBar: View {
             }
             Divider()
         }
-        .background(.thinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial())
     }
 
     private func chip<Content: View>(active: Bool, @ViewBuilder content: () -> Content, action: @escaping () -> Void) -> some View {

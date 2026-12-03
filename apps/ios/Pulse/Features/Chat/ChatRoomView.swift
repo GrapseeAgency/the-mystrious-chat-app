@@ -1479,7 +1479,7 @@ private struct RoomContent: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .background(.thinMaterial)
+            .background(PulseTheme.seasonalSurfaceMaterial())
             Divider()
             if !viewModel.searchResults.isEmpty {
                 List(viewModel.searchResults, id: \.id) { hit in
@@ -1528,7 +1528,7 @@ private struct RoomContent: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
-                .background(.thinMaterial)
+                .background(PulseTheme.seasonalSurfaceMaterial())
             }
             .buttonStyle(PulseButtonStyle())
             .simultaneousGesture(TapGesture())
@@ -2035,7 +2035,7 @@ private struct RoomContent: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
-                .background(.ultraThinMaterial)
+                .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
                 .accessibilityElement(children: .combine)
             } else if viewModel.dmBlocked {
                 dmBlockedNotice
@@ -2060,7 +2060,7 @@ private struct RoomContent: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .background(.ultraThinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
         .accessibilityElement(children: .combine)
     }
 
@@ -2260,7 +2260,7 @@ private struct RoomContent: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .background(.ultraThinMaterial)
+            .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
     }
 
     /// Type-check relief: the 52pt ember input capsule split out of the
@@ -2439,7 +2439,7 @@ private struct RoomContent: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
-        .background(.thinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial())
     }
 
     private func requestCamera() {
@@ -2584,7 +2584,7 @@ private struct RoomContent: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
-        .background(.thinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial())
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
@@ -2662,9 +2662,7 @@ private struct RoomContent: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
-        .background(seasonal
-            ? AnyShapeStyle(PulseTheme.emberChrome.opacity(0.96))
-            : AnyShapeStyle(Material.thinMaterial))
+        .background(PulseTheme.seasonalSurfaceMaterial())
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
@@ -2692,7 +2690,7 @@ private struct RoomContent: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
-        .background(.thinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial())
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }
