@@ -1,6 +1,7 @@
 package main
 
 import(
+ "bytes"
  "crypto/sha256"
  "database/sql"
  "encoding/hex"
@@ -54,7 +55,7 @@ func (s *server) publishStoryMedia(w http.ResponseWriter,r *http.Request)error{
  old,err:=scanStory(tx.QueryRowContext(ctx,lookup,owner,b.ClientID))
  if err==nil{
   if !old.ExpiresAt.After(time.Now()){return fail(410,"Story expired.")}
-  if old.MediaType==nil||*old.MediaType!=kind||old.Caption!=b.Caption||old.Background!=b.Background||old.Music!=b.Music||old.Visibility!=b.Visibility||old.Filter!=b.Filter||old.Sticker!=b.Sticker{return fail(409,"Publication identity already used.")}
+  if old.MediaType==nil||*old.MediaType!=kind||strings.TrimSpace(old.Caption)!=b.Caption||old.Background!=b.Background||old.Music!=b.Music||old.Visibility!=b.Visibility||old.Filter!=b.Filter||old.Sticker!=b.Sticker{return fail(409,"Publication identity already used.")}
   var stored string;if err=tx.QueryRowContext(ctx,"SELECT digest FROM story_media WHERE story_id=$1",old.ID).Scan(&stored);err!=nil{return err};if stored!=digest{return fail(409,"Publication identity already used for different media.")}
   if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"story":old});return nil
  }
@@ -78,7 +79,11 @@ func (s *server) readStoryMedia(w http.ResponseWriter,r *http.Request)error{
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Story media unavailable.")};if err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
- w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
+ w.Header().Set("Content-Type",kind)
+ // A video player's range requests are separately authorized and carry
+ // the same private cache policy as the full-file request.
+ if strings.HasPrefix(kind,"video/"){http.ServeContent(w,r,"story",time.Time{},bytes.NewReader(data));return nil}
+ w.WriteHeader(200);_,_=w.Write(data);return nil
 }
 func (s *server) viewStory(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")

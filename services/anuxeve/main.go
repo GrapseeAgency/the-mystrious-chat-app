@@ -287,6 +287,7 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/v2/chat-preferences",s.saveChatPreferences)
  route(m,"GET /api/stories",s.nativeStories)
  route(m,"POST /api/stories",s.nativePublishStory)
+ route(m,"POST /api/stories/video-upload",s.nativeStoryVideoUpload)
  route(m,"DELETE /api/stories/{story}",s.nativeDeleteStory)
  route(m,"POST /api/stories/{story}/view",s.nativeStoryViewed)
  route(m,"GET /api/stories/{story}/view",s.nativeStoryViewers)
@@ -323,7 +324,7 @@ func (s *server) routes() http.Handler{
 func (s *server) health(w http.ResponseWriter,r *http.Request)error{
  ctx,cancel:=context.WithTimeout(r.Context(),2*time.Second);defer cancel()
  if err:=s.db.PingContext(ctx);err!=nil{return err}
- respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up"});return nil
+ respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up","nativeVideoStoriesVersion":1});return nil
 }
 func main(){
  dsn:=os.Getenv("DATABASE_URL")

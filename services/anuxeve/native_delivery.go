@@ -14,8 +14,8 @@ import (
  "time"
  "unicode/utf8"
 )
-var nativeMediaRE=regexp.MustCompile("^[a-f0-9]{32}\\.(jpg|png|webp|m4a|aac|webm|mp3|ogg|wav|pdf|zip|txt|csv)$")
-func nativeMediaExt(m string)string{return map[string]string{"image/jpeg":"jpg","image/png":"png","image/webp":"webp","audio/mp4":"m4a","audio/aac":"aac","audio/webm":"webm","audio/mpeg":"mp3","audio/ogg":"ogg","audio/wav":"wav","application/pdf":"pdf","application/zip":"zip","text/plain":"txt","text/csv":"csv"}[m]}
+var nativeMediaRE=regexp.MustCompile("^[a-f0-9]{32}\\.(jpg|png|webp|mp4|m4a|aac|webm|mp3|ogg|wav|pdf|zip|txt|csv)$")
+func nativeMediaExt(m string)string{return map[string]string{"image/jpeg":"jpg","image/png":"png","image/webp":"webp","video/mp4":"mp4","audio/mp4":"m4a","audio/aac":"aac","audio/webm":"webm","audio/mpeg":"mp3","audio/ogg":"ogg","audio/wav":"wav","application/pdf":"pdf","application/zip":"zip","text/plain":"txt","text/csv":"csv"}[m]}
 func validNativeMedia(m string,b []byte)bool{
  if nativeMediaExt(m)==""||len(b)==0{return false};k:=http.DetectContentType(b)
  switch m{

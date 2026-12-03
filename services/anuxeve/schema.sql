@@ -506,7 +506,7 @@ END $version$;
 DROP TRIGGER IF EXISTS anuxeve_retirement_version_trigger ON messages;
 CREATE TRIGGER anuxeve_retirement_version_trigger AFTER INSERT OR UPDATE OR DELETE ON messages FOR EACH ROW EXECUTE FUNCTION anuxeve_retirement_version();
 ALTER TABLE native_story_uploads DROP CONSTRAINT IF EXISTS native_story_uploads_media_type_check;
-ALTER TABLE native_story_uploads ADD CONSTRAINT native_story_uploads_media_type_check CHECK(media_type IN ('image/jpeg','image/png','image/webp','audio/mp4','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','application/pdf','application/zip','text/plain','text/csv'));
+ALTER TABLE native_story_uploads ADD CONSTRAINT native_story_uploads_media_type_check CHECK(media_type IN ('image/jpeg','image/png','image/webp','video/mp4','audio/mp4','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','application/pdf','application/zip','text/plain','text/csv'));
 ALTER TABLE native_story_uploads ADD COLUMN IF NOT EXISTS message_id text UNIQUE REFERENCES messages(id) ON DELETE SET NULL;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_kind text;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_rich_payload jsonb CHECK(
