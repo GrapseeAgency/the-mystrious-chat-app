@@ -996,4 +996,14 @@ ALTER TABLE native_group_calls ADD COLUMN IF NOT EXISTS ring_by text;
 ALTER TABLE native_group_calls ADD COLUMN IF NOT EXISTS ring_version text;
 ALTER TABLE native_group_calls ADD COLUMN IF NOT EXISTS ring_until timestamptz;
 CREATE INDEX IF NOT EXISTS native_group_call_ring_idx ON native_group_calls(ring_until) WHERE ring_until IS NOT NULL;
+CREATE TABLE IF NOT EXISTS native_group_ring_push_outbox (
+ call_id text NOT NULL REFERENCES native_group_calls(id) ON DELETE CASCADE,
+ device_id text NOT NULL REFERENCES native_push_devices(id) ON DELETE CASCADE,
+ device_revision bigint NOT NULL,
+ expires_at timestamptz NOT NULL,
+ attempts int NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 3),
+ next_attempt_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(call_id,device_id)
+);
+CREATE INDEX IF NOT EXISTS native_group_ring_push_ready_idx ON native_group_ring_push_outbox(next_attempt_at,expires_at);
 COMMIT;

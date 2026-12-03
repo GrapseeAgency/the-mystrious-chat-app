@@ -1942,7 +1942,7 @@ public final class PulseSession: ObservableObject {
 
     /// The engine's signaling sender funnels here (the socket is session-owned).
     public var callSignalingReady: Bool { ready && (goLiveMode ? nativeCallReady : socket?.isJoined == true) }
-    fileprivate var groupCallSignalingReady: Bool {
+    var groupCallSignalingReady: Bool {
         ready && (goLiveMode ? nativeGroupTransport?.isReady == true : socket?.isJoined == true)
     }
     fileprivate func emitGroupSignal(event: String, payload: [String: Any]) -> Bool {

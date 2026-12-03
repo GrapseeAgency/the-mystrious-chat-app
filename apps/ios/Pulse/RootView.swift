@@ -135,6 +135,10 @@ struct RootView: View {
             PulseReminderNotificationDelegate.shared.handlesForegroundMessage = { [weak session] owner in
                 session?.viewer?.id == owner && session?.ready == true && session?.isForeground == true && session?.connected == true
             }
+            PulseReminderNotificationDelegate.shared.handlesForegroundGroupRing = { [weak session, weak prefs] owner in
+                guard let session, session.viewer?.id == owner else { return false }
+                return session.groupCallSignalingReady || prefs?.isQuietHoursNow == true || prefs?.presenceMode == "dnd"
+            }
             // Go snapshots do not produce socket arrival banners, so APNs
             // owns this foreground alert unless the conversation is visible.
             PulseReminderNotificationDelegate.shared.foregroundCanonicalMessage = { [weak session, weak prefs] owner, room, priority in

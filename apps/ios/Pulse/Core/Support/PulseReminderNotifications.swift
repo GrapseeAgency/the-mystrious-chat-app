@@ -145,6 +145,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// RootView assigns - receives the deep link parsed from the tapped
     /// notification (reminder taps produce PulseDeepLink.room).
     @MainActor var handlesForegroundMessage: ((String) -> Bool)?
+    @MainActor var handlesForegroundGroupRing: ((String) -> Bool)?
     @MainActor var foregroundCanonicalMessage: ((String, String?, Bool) -> UNNotificationPresentationOptions)?
 
     @MainActor public var onDeepLink: ((PulseDeepLink) -> Void)?
@@ -210,6 +211,16 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                     completionHandler([])
                     return
                 }
+                if kind == "gcall", info["attentionSource"] as? String == "go-group-v1" {
+                    guard info["recipientUserId"] as? String == recipient,
+                          let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
+                          stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase) else {
+                        completionHandler([])
+                        return
+                    }
+                    completionHandler(self.handlesForegroundGroupRing?(recipient) == true ? [] : [.banner, .list, .sound])
+                    return
+                }
                 if kind == "message", info["recipientUserId"] as? String == recipient,
                    let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
                    stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase),
@@ -253,6 +264,12 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
             return
         }
         let userInfo = response.notification.request.content.userInfo
+        if userInfo["attentionSource"] as? String == "go-group-v1" {
+            guard let expires = userInfo["expiresAt"] as? String, PulseRemediationLogic.isAlive(expires) else {
+                completionHandler()
+                return
+            }
+        }
         if let link = Self.deepLink(from: userInfo) {
             Task { @MainActor [weak self] in
                 defer { completionHandler() }

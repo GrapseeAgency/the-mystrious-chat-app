@@ -81,6 +81,9 @@ func (s *server) nativeGroupCallRing(w http.ResponseWriter, r *http.Request) err
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=gm.account_id AND m.muted_until>now())`, room, owner); err != nil {
 			return err
 		}
+		if err = s.queueNativeGroupRingPush(ctx, tx, b.CallID); err != nil {
+			return err
+		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err

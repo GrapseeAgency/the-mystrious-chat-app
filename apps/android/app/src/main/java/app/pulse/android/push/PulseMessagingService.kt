@@ -128,9 +128,23 @@ class PulseMessagingService : FirebaseMessagingService() {
                 // Socket/push dedup: a foregrounded app with a live socket already
                 // rings in-app from the realtime event; a second OS banner would be
                 // duplicate attention on the same device.
+                val goGroup = kind == "gcall" && data["attentionSource"] == "go-group-v1"
+                if (goGroup) {
+                    val stamp = PushOriginGate.normalize(data["origin"])
+                    if (recipient != owner || stamp == null ||
+                        stamp != PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl)) return
+                    val quiet = runCatching { kotlinx.coroutines.runBlocking {
+                        kotlinx.coroutines.withTimeoutOrNull(1_000) {
+                            combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd) { enabled, start, end ->
+                                app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end)
+                            }.first()
+                        }
+                    } }.getOrNull()
+                    if (quiet != false) return
+                }
                 val handledInApp = app.pulse.android.notify.IncomingAttention.foreground && runCatching {
                     kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(500) {
-                        repository.observeConnected().first()
+                        (if (goGroup) repository.observeGroupCallConnected() else repository.observeConnected()).first()
                     } == true }
                 }.getOrDefault(false)
                 if (handledInApp) return

@@ -1,6 +1,6 @@
 # Native group calls on the Go gateway
 
-The Go/PostgreSQL transport is separate from the existing Socket.IO group calls. Android and iOS use this foreground transport only for the Go gateway, after confirmed authenticated rings access and usable TURN configuration. The existing Socket.IO path remains for legacy gateways. Background ringing is not implemented on this transport.
+The Go/PostgreSQL transport is separate from the existing Socket.IO group calls. Android and iOS use this foreground transport only for the Go gateway, after confirmed authenticated rings access and usable TURN configuration. The existing Socket.IO path remains for legacy gateways. A separate short-lived push queue can notify devices in the background when APNs or FCM is configured.
 
 ## Version 1 contract
 
@@ -17,3 +17,5 @@ Every admission is session-bound, including the sender and recipient of each sto
 The schema is an explicit rollout step. Source landing neither applies the schema nor proves device media connectivity, ringing, or background delivery.
 
 The native adapters check the account, room, call, admission and peer admission versions before delivering signals. A replaced peer is disconnected before renegotiation; Go group calls use relay-only ICE rather than falling back to a public STUN server.
+
+Background alerts carry the call identity and deadline, not caller metadata. Android uses the existing call notification surface; iOS uses a standard APNs alert and opens the room on tap, not a PushKit VoIP call while suspended. The client still has to obtain a current group-call receipt before joining. The server rechecks the host's current admission, the recipient's membership and device revision, Do Not Disturb, room mute and the device quiet window immediately before provider delivery.
