@@ -374,7 +374,8 @@ class PulseRepositoryImpl constructor(
                         (body["caption"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
                         (body["background"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
                         (body["imagePath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        intent.clientId, (body["music"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none")
+                        intent.clientId, (body["music"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
+                        (body["videoPath"] as? kotlinx.serialization.json.JsonPrimitive)?.content)
                 }
                 "story-view" -> api.markStoryViewed(intent.targetId, owner)
                 "story-delete" -> api.deleteStory(intent.targetId, owner)
@@ -4981,8 +4982,50 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> = createStoryWithMusic(caption, background, imagePath, "none")
 
-    override suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> {
+    override suspend fun supportsVideoStories(): Boolean {
+        if (viewerId == null) return false
+        val owner = viewerId
+        val epoch = attachmentSession
+        val available = api.supportsVideoStories()
+        return available && viewerId == owner && attachmentSession == epoch
+    }
+
+    override suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
+        ownedAccountRequest(typedFailure = true) { api.uploadStoryVideo(bytes, clientId) }
+
+    override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> {
+        var target: File? = null
+        return try {
+            val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
+            val epoch = attachmentSession
+            withContext(Dispatchers.IO) {
+                val bytes = ownedAccountRequest(typedFailure = true) { api.downloadStoryVideo(storyId, videoPath) }.getOrThrow()
+                requireConversationOwner(owner, epoch)
+                val file = File.createTempFile("story-video-", ".mp4", context.cacheDir)
+                target = file
+                file.writeBytes(bytes)
+                requireConversationOwner(owner, epoch)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                Result.success(file.absolutePath)
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            target?.delete()
+            throw cancelled
+        } catch (error: Exception) {
+            target?.delete()
+            Result.failure(error)
+        }
+    }
+
+    override suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> =
+        publishStoryMedia(caption, background, imagePath, music, null)
+
+    override suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
+        publishStoryMedia(caption, null, null, "none", videoPath)
+
+    private suspend fun publishStoryMedia(caption: String, background: String?, imagePath: String?, music: String, videoPath: String?): Result<StoryItem> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
+        val epoch = attachmentSession
         // Section 9 item 1: the publication identity is journaled BEFORE the
         // wire; every retry (lost ACK, process death between acceptance and
         // the cache refresh - item 4) replays the SAME clientId and converges
@@ -4993,11 +5036,15 @@ class PulseRepositoryImpl constructor(
                 put("caption", kotlinx.serialization.json.JsonPrimitive(caption))
                 if (background != null) put("background", kotlinx.serialization.json.JsonPrimitive(background))
                 if (imagePath != null) put("imagePath", kotlinx.serialization.json.JsonPrimitive(imagePath))
+                if (videoPath != null) put("videoPath", kotlinx.serialization.json.JsonPrimitive(videoPath))
                 if (music != "none") put("music", kotlinx.serialization.json.JsonPrimitive(music))
             })
         }.getOrNull()
-        if (music != "none" && intent == null) return Result.failure(IllegalStateException("Could not save publication identity"))
-        return when (val r = api.postStory(owner, caption, background, imagePath, intent?.clientId, music)) {
+        if ((music != "none" || videoPath != null) && intent == null) return Result.failure(IllegalStateException("Could not save publication identity"))
+        requireConversationOwner(owner, epoch)
+        val response = api.postStory(owner, caption, background, imagePath, intent?.clientId, music, videoPath)
+        requireConversationOwner(owner, epoch)
+        return when (val r = response) {
             is PulseResult.Success -> {
                 val dto = r.value.story
                 val item = dto?.let { it.toStoryItem() }
@@ -5094,7 +5141,7 @@ class PulseRepositoryImpl constructor(
         val created = isoToEpochMs(createdAt) ?: 0L
         return StoryItem(
             id = id,
-            kind = if (imagePath != null) "image" else (kind ?: "text"),
+            kind = if (kind == "video" && videoPath == "/api/v2/stories/$id/media") "video" else if (imagePath != null) "image" else "text",
             imagePath = imagePath,
             caption = caption,
             background = if (imagePath != null) "emerald" else background.ifBlank { "emerald" },
@@ -5105,6 +5152,7 @@ class PulseRepositoryImpl constructor(
             createdAtIso = createdAt,
             expiresAtIso = expiresAt,
             music = music?.takeIf { it in setOf("dawn", "tide", "starlight") },
+            videoPath = videoPath?.takeIf { it == "/api/v2/stories/$id/media" && kind == "video" },
         )
     }
 

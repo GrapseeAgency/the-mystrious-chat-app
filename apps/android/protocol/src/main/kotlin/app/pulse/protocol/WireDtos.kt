@@ -522,6 +522,7 @@ data class StoryItemDto(
     val viewCount: Int = 0,
     val viewedByMe: Boolean = false,
     val music: String? = null,
+    val videoPath: String? = null,
 )
 
 @Serializable

@@ -136,6 +136,8 @@ private val Rose500 = Color(0xFFEF4444)
 object StoryMedia {
     suspend fun imageToDataUrl(context: Context, uri: Uri): Result<String> =
         app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, uri)
+
+    suspend fun videoBytes(context: Context, uri: Uri): ByteArray = readStoryMP4(context, uri)
 }
 
 /**
@@ -171,9 +173,13 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val session = remember { storiesVm.composerSession() }
+    var canPickVideo by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(session) {
+        if (session != null) canPickVideo = storiesVm.supportsVideoStories(session)
+    }
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null && !cs.posting && session != null) {
+        if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.PHOTO && session != null) {
             photoJob?.cancel()
             cs = cs.withUploading(true)
             photoJob = scope.launch {
@@ -193,6 +199,29 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 } catch (failure: Exception) {
                     if (storiesVm.acceptsComposer(session)) cs = cs.withUploading(false)
                         .withError(failure.message ?: "Couldn't upload that photo. Any previous photo is kept.")
+                }
+            }
+        }
+    }
+
+    val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.VIDEO && session != null && canPickVideo) {
+            photoJob?.cancel()
+            cs = cs.withUploading(true)
+            photoJob = scope.launch {
+                try {
+                    val bytes = readStoryMP4(context, uri)
+                    currentCoroutineContext().ensureActive()
+                    val path = storiesVm.uploadStoryVideo(bytes, java.util.UUID.randomUUID().toString(), session).getOrThrow()
+                    currentCoroutineContext().ensureActive()
+                    if (storiesVm.acceptsComposer(session) && cs.mode == ComposerState.Mode.VIDEO) {
+                        cs = cs.withVideo(path).withUploading(false)
+                    }
+                } catch (cancelled: CancellationException) { throw cancelled }
+                catch (failure: Exception) {
+                    if (storiesVm.acceptsComposer(session) && cs.mode == ComposerState.Mode.VIDEO) {
+                        cs = cs.withUploading(false).withError(failure.message ?: "Couldn’t upload that video.")
+                    }
                 }
             }
         }
@@ -225,13 +254,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     fun post() {
         if (!cs.canPost || session == null) return
         val submitted = cs
-        val selectedMusic = music
+        val selectedMusic = if (submitted.mode == ComposerState.Mode.VIDEO) "none" else music
         cs = cs.withPosting(true)
         scope.launch {
             try {
                 storiesVm.publishStory(submitted.caption,
                     if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
-                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, session, selectedMusic).getOrThrow()
+                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, session, selectedMusic,
+                    if (submitted.mode == ComposerState.Mode.VIDEO) submitted.videoPath else null).getOrThrow()
                 currentCoroutineContext().ensureActive()
                 if (storiesVm.acceptsComposer(session)) onPublished()
             } catch (cancelled: CancellationException) { throw cancelled
@@ -303,8 +333,18 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 }
                 ModePill("Photo", PulseIcons.Camera, cs.mode == ComposerState.Mode.PHOTO) {
                     if (!cs.posting) {
-                        cs = cs.withMode(ComposerState.Mode.PHOTO)
+                        photoJob?.cancel()
+                        cs = cs.withUploading(false).withMode(ComposerState.Mode.PHOTO)
                         photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    }
+                }
+                if (canPickVideo) {
+                    ModePill("Video", PulseIcons.Camera, cs.mode == ComposerState.Mode.VIDEO) {
+                        if (!cs.posting) {
+                            photoJob?.cancel()
+                            cs = cs.withUploading(false).withMode(ComposerState.Mode.VIDEO)
+                            videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                        }
                     }
                 }
             }
@@ -380,6 +420,22 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         )
                     }
                 }
+                ComposerState.Mode.VIDEO -> Box(
+                    Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(22.dp)).background(Zinc800),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (cs.uploading) {
+                            CircularProgressIndicator(color = Color.White)
+                            Text("Uploading video…", color = Color.White)
+                        } else {
+                            Text(if (cs.videoPath == null) "Choose an MP4 up to 10 MiB" else "Video uploaded and ready to post", color = Color.White)
+                            androidx.compose.material3.TextButton(onClick = {
+                                videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                            }, enabled = !cs.posting) { Text(if (cs.videoPath == null) "Choose video" else "Replace video") }
+                        }
+                    }
+                }
             }
 
             Spacer(Modifier.height(10.dp))
@@ -413,7 +469,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 }
             }
 
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+            if (cs.mode != ComposerState.Mode.VIDEO) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
                 listOf("none", "dawn", "tide", "starlight").forEach { track ->
                     FilterChip(selected = music == track, onClick = { music = track }, enabled = !cs.posting, label = { Text(track.replaceFirstChar { it.uppercase() }) })
                 }
@@ -516,4 +572,34 @@ private fun ModePill(
         Spacer(Modifier.width(6.dp))
         Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
+}
+
+
+private suspend fun readStoryMP4(context: Context, uri: Uri): ByteArray = withContext(Dispatchers.IO) {
+    val limit = 10 * 1024 * 1024
+    val mime = context.contentResolver.getType(uri)
+    require(mime == "video/mp4" || mime == null) { "Choose a video in MP4 format." }
+    val input = context.contentResolver.openInputStream(uri) ?: error("Couldn’t open that video.")
+    val output = ByteArrayOutputStream()
+    val buffer = ByteArray(64 * 1024)
+    input.use {
+        while (true) {
+            currentCoroutineContext().ensureActive()
+            val count = it.read(buffer)
+            if (count < 0) break
+            require(output.size() + count <= limit) { "Choose an MP4 no larger than 10 MiB." }
+            output.write(buffer, 0, count)
+        }
+    }
+    require(output.size() > 0) { "The selected video is empty." }
+    val checker = android.media.MediaMetadataRetriever()
+    try {
+        checker.setDataSource(context, uri)
+        require(checker.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes") {
+            "This file has no playable video track."
+        }
+    } finally {
+        checker.release()
+    }
+    output.toByteArray()
 }

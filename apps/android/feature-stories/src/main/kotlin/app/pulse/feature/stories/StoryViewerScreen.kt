@@ -115,6 +115,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     var confirmDelete by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<String?>(null) }
     var viewersTarget by remember { mutableStateOf<String?>(null) }
+    var videoProgress by remember(state.current?.story?.id) { mutableStateOf(0f) }
+    var videoReadyId by remember(state.current?.story?.id) { mutableStateOf<String?>(null) }
     LaunchedEffect(state.current?.story?.id) {
         if (viewersTarget != state.current?.story?.id) { viewersOpen = false; viewersTarget = null; storiesVm.resetViewers() }
         if (deleteTarget != state.current?.story?.id) { confirmDelete = false; deleteTarget = null }
@@ -148,7 +150,9 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
             machine.on(StoryViewerInput.PlaybackBlocked(false, SystemClock.elapsedRealtime()))
             try {
                 while (isActive) {
-                    machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
+                    if (machine.state.value.current?.story?.isVideo != true) {
+                        machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
+                    }
                     delay(16)
                 }
             } finally {
@@ -159,9 +163,10 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
     // D6: mark non-mine stories as viewed the moment they are DISPLAYED
     // (not after 5s); confirmation and the single retry are driven by the machine.
-    LaunchedEffect(state.pendingMark, lifecycle, blocked) {
+    LaunchedEffect(state.pendingMark, lifecycle, blocked, videoReadyId, state.current?.story?.id) {
         val mark = state.pendingMark ?: return@LaunchedEffect
         if (blocked || session == null) return@LaunchedEffect
+        if (state.current?.story?.isVideo == true && videoReadyId != mark.storyId) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val result = storiesVm.markViewed(mark.storyId, session)
             currentCoroutineContext().ensureActive()
@@ -250,6 +255,22 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                 CircularProgressIndicator(color = Color.White.copy(alpha = 0.6f))
             }
 
+            current.story.isVideo && session != null -> androidx.compose.runtime.key(current.story.id) {
+                VideoStoryStage(current.story, lifecycle, state.paused || blocked,
+                    owns = { storiesVm.acceptsComposer(session) },
+                    load = { storiesVm.downloadStoryVideo(current.story.id, requireNotNull(current.story.videoPath), session).getOrThrow() },
+                    onProgress = { point, playing ->
+                        if (storiesVm.acceptsComposer(session) && machine.state.value.current?.story?.id == current.story.id) {
+                            videoProgress = point
+                            if (playing) videoReadyId = current.story.id
+                        }
+                    }, onFinish = {
+                        if (storiesVm.acceptsComposer(session) && machine.state.value.current?.story?.id == current.story.id && !blocked) {
+                            machine.on(StoryViewerInput.TapNext)
+                        }
+                    })
+            }
+
             current.story.isImage -> ImageStage(
                 imagePath = current.story.imagePath.orEmpty(),
                 caption = current.story.caption,
@@ -276,7 +297,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     group?.stories.orEmpty().forEachIndexed { i, _ ->
                         val fraction = when {
                             i < current.storyIndexInGroup -> 1f
-                            i == current.storyIndexInGroup -> state.progress
+                            i == current.storyIndexInGroup -> if (current.story.isVideo) videoProgress else state.progress
                             else -> 0f
                         }
                         Box(
@@ -333,7 +354,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     },
                     onClose = onClose,
                 )
-                if (!blocked) androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music) }
+                if (!blocked && !current.story.isVideo) androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music) }
             }
 
             if (state.paused) {
@@ -568,6 +589,105 @@ private fun TextStage(background: String, caption: String) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(vertical = 90.dp),
             )
+        }
+    }
+}
+
+
+@Composable
+fun VideoStoryStage(
+    story: app.pulse.domain.model.StoryItem,
+    lifecycle: Lifecycle,
+    paused: Boolean,
+    showCaption: Boolean = true,
+    owns: () -> Boolean,
+    load: suspend () -> String,
+    onProgress: (Float, Boolean) -> Unit,
+    onFinish: () -> Unit,
+) {
+    var local by remember { mutableStateOf<String?>(null) }
+    var view by remember { mutableStateOf<android.widget.VideoView?>(null) }
+    var prepared by remember { mutableStateOf(false) }
+    var unavailable by remember { mutableStateOf(false) }
+    val finish by androidx.compose.runtime.rememberUpdatedState(onFinish)
+    val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
+    val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused)
+    val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
+    LaunchedEffect(story.id) {
+        try {
+            val file = load()
+            try {
+                currentCoroutineContext().ensureActive()
+                if (!ownsCurrent()) throw CancellationException("Story account changed")
+                local = file
+            } catch (cancelled: CancellationException) {
+                java.io.File(file).delete()
+                throw cancelled
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            unavailable = true
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(story.id) {
+        onDispose {
+            view?.stopPlayback()
+            local?.let { java.io.File(it).delete() }
+        }
+    }
+    LaunchedEffect(view, prepared, paused, unavailable, lifecycle) {
+        val active = view ?: return@LaunchedEffect
+        if (!prepared || paused || unavailable) {
+            active.pause()
+            return@LaunchedEffect
+        }
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (!ownsCurrent()) return@repeatOnLifecycle
+            try {
+                active.start()
+                while (isActive) {
+                    if (!ownsCurrent()) break
+                    val duration = active.duration
+                    if (duration > 0) report((active.currentPosition.toFloat() / duration).coerceIn(0f, 1f), active.isPlaying)
+                    delay(100)
+                }
+            } finally {
+                active.pause()
+            }
+        }
+    }
+    Box(Modifier.fillMaxSize().background(StageBlack), contentAlignment = Alignment.Center) {
+        val file = local
+        when {
+            unavailable -> Text("Video unavailable", color = Color.White)
+            file == null -> CircularProgressIndicator(color = Color.White)
+            else -> androidx.compose.ui.viewinterop.AndroidView(
+                modifier = Modifier.fillMaxSize(),
+                factory = { context ->
+                    android.widget.VideoView(context).apply {
+                        isFocusable = false
+                        contentDescription = "Video story"
+                        setOnPreparedListener { prepared = true }
+                        setOnErrorListener { _, _, _ -> unavailable = true; true }
+                        setOnCompletionListener {
+                            if (!pauseNow && ownsCurrent()) {
+                                report(1f, true)
+                                finish()
+                            }
+                        }
+                        setVideoPath(file)
+                        view = this
+                    }
+                },
+            )
+        }
+        if (showCaption && story.caption.isNotBlank()) {
+            Text(story.caption, color = Color.White, maxLines = 3,
+                modifier = Modifier.align(Alignment.BottomCenter)
+                    .padding(horizontal = 24.dp, vertical = 48.dp)
+                    .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(12.dp))
+                    .padding(10.dp))
         }
     }
 }

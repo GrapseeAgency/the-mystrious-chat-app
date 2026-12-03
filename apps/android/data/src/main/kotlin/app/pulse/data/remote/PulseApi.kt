@@ -124,6 +124,7 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
+import io.ktor.client.request.prepareGet
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.put
@@ -131,6 +132,7 @@ import io.ktor.client.request.header
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.readBytes
 import io.ktor.client.statement.bodyAsText
+import io.ktor.client.statement.bodyAsChannel
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
@@ -953,6 +955,68 @@ class PulseApi(
      * data URL, NOT multipart. clientKey is the R42 stable upload receipt: a
      * lost-ack retry with the same key replays the SAME stored file instead
      * of minting a second orphan copy server-side. */
+    suspend fun supportsVideoStories(): Boolean = when (val response = get("/api/health") { raw ->
+        val fields = PulseJson.parseToJsonElement(raw) as? JsonObject
+        fields?.get("service") == JsonPrimitive("anuxeve-go") &&
+            fields?.get("nativeVideoStoriesVersion") == JsonPrimitive(1)
+    }) {
+        is PulseResult.Success -> response.value
+        is PulseResult.Failure -> false
+    }
+
+    suspend fun uploadStoryVideo(bytes: ByteArray, clientKey: String): PulseResult<String> {
+        if (bytes.isEmpty() || bytes.size > 10 * 1024 * 1024) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Choose an MP4 no larger than 10 MiB.")
+        }
+        val dataUrl = "data:video/mp4;base64," + android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+        return post("/api/stories/video-upload", jsonOf("dataUrl" to dataUrl, "clientKey" to clientKey), timeoutMillis = 45_000) {
+            val path = PulseJson.decodeFromString(UploadResultDto.serializer(), it).filePath
+            requireNotNull(path?.takeIf { value -> Regex("^[a-f0-9]{32}\\.mp4$").matches(value) }) {
+                "Video upload was not confirmed."
+            }
+        }
+    }
+
+    internal suspend fun downloadStoryVideo(storyId: String, path: String): PulseResult<ByteArray> {
+        val limit = 10 * 1024 * 1024
+        if (!Regex("^[A-Za-z0-9_-]{1,128}$").matches(storyId) || path != "/api/v2/stories/$storyId/media") {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Video address could not be verified.")
+        }
+        if (gateway().isBlank()) return offlineFailure
+        return try {
+            http.prepareGet(url(path)) {
+                authHeader()
+                timeout { requestTimeoutMillis = 30_000 }
+            }.execute { res ->
+                if (!res.status.isSuccess()) {
+                    return@execute failureOf(res.status.value, res.bodyAsText(), res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
+                }
+                if (res.status.value != 200 || res.headers[HttpHeaders.ContentType]?.substringBefore(';') != "video/mp4" ||
+                    (res.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > limit) {
+                    return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid story video.")
+                }
+                val channel = res.bodyAsChannel()
+                val output = java.io.ByteArrayOutputStream()
+                val buffer = ByteArray(32 * 1024)
+                while (true) {
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    val count = channel.readAvailable(buffer, 0, buffer.size)
+                    if (count < 0) break
+                    if (output.size() + count > limit) {
+                        return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Video exceeded the download limit.")
+                    }
+                    output.write(buffer, 0, count)
+                }
+                if (output.size() == 0) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "The video was empty.")
+                else PulseResult.Success(output.toByteArray())
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, error.message)
+        }
+    }
+
     suspend fun uploadMedia(dataUrl: String, clientKey: String? = null): PulseResult<UploadResultDto> =
         post("/api/uploads", if (clientKey.isNullOrBlank()) jsonOf("dataUrl" to dataUrl)
             else jsonOf("dataUrl" to dataUrl, "clientKey" to clientKey)) {
@@ -1054,7 +1118,7 @@ class PulseApi(
 
     /** GET /api/stories?requesterId= - 24h status rail (tolerant subset). */
     suspend fun stories(requesterId: String): PulseResult<StoriesPageDto> =
-        get("/api/stories?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8")) {
+        get("/api/stories?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8") + "&includeVideo=1") {
             val root = PulseJson.parseToJsonElement(it).jsonObject
             if (root["groups"] !is kotlinx.serialization.json.JsonArray) throw kotlinx.serialization.SerializationException("Story feed missing")
             if ((root["groups"] as kotlinx.serialization.json.JsonArray).any { group -> group.jsonObject["stories"] !is kotlinx.serialization.json.JsonArray })
@@ -1078,7 +1142,7 @@ class PulseApi(
      */
     suspend fun storiesPage(requesterId: String, limit: Int, cursor: String?): PulseResult<StoriesPageDto> {
         var url = "/api/stories?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8") +
-            "&limit=" + limit
+            "&limit=" + limit + "&includeVideo=1"
         if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
         return get(url) {
             val page = PulseJson.decodeFromString(StoriesPageDto.serializer(), it)
@@ -1122,20 +1186,25 @@ class PulseApi(
         imagePath: String? = null,
         clientId: String? = null,
         music: String = "none",
+        videoPath: String? = null,
     ): PulseResult<StoryCreatedDto> =
         post(
             "/api/stories",
             buildJsonObject {
                 put("requesterId", requesterId)
                 if (!caption.isNullOrBlank()) put("caption", caption)
-                if (background != null && imagePath == null) put("background", background)
+                if (background != null && imagePath == null && videoPath == null) put("background", background)
                 if (imagePath != null) put("imagePath", imagePath)
+                if (videoPath != null) put("videoPath", videoPath)
                 if (clientId != null) put("clientId", clientId)
                 if (music != "none") put("music", music)
             },
         ) {
             PulseJson.decodeFromString(StoryCreatedDto.serializer(), it).also { receipt ->
-                require(receipt.story != null && (receipt.story.music ?: "none") == music) { "Story soundtrack not confirmed" }
+                val story = requireNotNull(receipt.story) { "Story publication was not confirmed." }
+                require((story.music ?: "none") == music) { "Story soundtrack not confirmed." }
+                if (videoPath != null) require(story.kind == "video" && story.id.isNotBlank() && story.imagePath == null &&
+                    story.videoPath == "/api/v2/stories/${story.id}/media") { "Video publication was not confirmed." }
             }
         }
 

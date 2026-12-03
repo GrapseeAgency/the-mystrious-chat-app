@@ -21,15 +21,17 @@ data class ComposerState(
     val posting: Boolean = false,
     /** User-visible failure copy (snackbar/toast channel). */
     val error: String? = null,
+    val videoPath: String? = null,
 ) {
 
-    enum class Mode { TEXT, PHOTO }
+    enum class Mode { TEXT, PHOTO, VIDEO }
 
     /** Post gate: the exact client-side mirror of the server validation. */
     val canPost: Boolean
         get() = !uploading && !posting && caption.length <= CAPTION_MAX && when (mode) {
             Mode.TEXT -> caption.isNotBlank()
             Mode.PHOTO -> !imagePath.isNullOrBlank()
+            Mode.VIDEO -> !videoPath.isNullOrBlank()
         }
 
     /** Hard cap: typing past 280 is TRUNCATED (never silently sent and 400'd). */
@@ -54,6 +56,8 @@ data class ComposerState(
         mode = if (imagePath != null) Mode.PHOTO else Mode.TEXT,
         error = null,
     )
+
+    fun withVideo(path: String) = copy(videoPath = path, mode = Mode.VIDEO, error = null)
 
     fun withUploading(flag: Boolean): ComposerState = copy(uploading = flag)
     fun withPosting(flag: Boolean): ComposerState = copy(posting = flag)

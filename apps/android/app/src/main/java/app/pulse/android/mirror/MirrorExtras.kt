@@ -517,6 +517,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     val index = state.index
     val stories = state.flat.map { it.story }
     val story = state.current?.story
+    var videoProgress by remember(story?.id) { mutableStateOf(0f) }
+    var videoReadyId by remember(story?.id) { mutableStateOf<String?>(null) }
 
     LaunchedEffect(machine, visibleGroup) {
         machine.on(StoryViewerInput.GroupsUpdated(listOf(visibleGroup), System.currentTimeMillis()))
@@ -537,7 +539,9 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             machine.on(StoryViewerInput.PlaybackBlocked(false, SystemClock.elapsedRealtime()))
             try {
                 while (isActive) {
-                    machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
+                    if (machine.state.value.current?.story?.isVideo != true) {
+                        machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
+                    }
                     delay(16)
                 }
             } finally {
@@ -546,9 +550,9 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         }
     }
     // A slow/failed view receipt must not freeze playback. Only mark while actually visible.
-    LaunchedEffect(machine, state.pendingMark, canPlay, lifecycle) {
+    LaunchedEffect(machine, state.pendingMark, canPlay, lifecycle, videoReadyId) {
         val mark = state.pendingMark ?: return@LaunchedEffect
-        if (!canPlay) return@LaunchedEffect
+        if (!canPlay || (story?.isVideo == true && videoReadyId != mark.storyId)) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (owner == null || repository.attachmentSessionKey() != owner) return@repeatOnLifecycle
             val result = account.markStoryViewed(mark.storyId)
@@ -573,7 +577,29 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 else Brush.verticalGradient(MirrorArt.avatarGradient(story?.background ?: "emerald")),
             ),
     ) {
-        if (story?.imagePath != null) {
+        if (story != null && story.isVideo) {
+            androidx.compose.runtime.key(story.id) {
+                app.pulse.feature.stories.VideoStoryStage(
+                    story, lifecycle, !canPlay || state.paused, showCaption = false,
+                    owns = { owner != null && repository.attachmentSessionKey() == owner },
+                    load = {
+                        if (owner == null || repository.attachmentSessionKey() != owner) throw kotlinx.coroutines.CancellationException("Story account changed")
+                        account.downloadStoryVideo(story.id, requireNotNull(story.videoPath)).getOrThrow()
+                    },
+                    onProgress = { point, playing ->
+                        if (owner != null && repository.attachmentSessionKey() == owner && machine.state.value.current?.story?.id == story.id) {
+                            videoProgress = point
+                            if (playing) videoReadyId = story.id
+                        }
+                    },
+                    onFinish = {
+                        if (owner != null && repository.attachmentSessionKey() == owner && canPlay && machine.state.value.current?.story?.id == story.id) {
+                            machine.on(StoryViewerInput.TapNext)
+                        }
+                    },
+                )
+            }
+        } else if (story?.imagePath != null) {
             coil.compose.AsyncImage(
                 model = mirrorUploadHttp(story.imagePath!!),
                 contentDescription = story.caption.ifBlank { "Story photo" },
@@ -617,7 +643,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     } else if (i == index) {
                         Box(
                             Modifier
-                                .fillMaxWidth(state.progress)
+                                .fillMaxWidth(if (story?.isVideo == true) videoProgress else state.progress)
                                 .height(2.5.dp)
                                 .background(MirrorArt.Text.copy(alpha = 0.9f)),
                         )
@@ -785,7 +811,14 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     var preview by remember { mutableStateOf<ByteArray?>(null) }
     var photoJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var pickerOwner by remember { mutableStateOf<String?>(null) }
+    var canPickVideo by remember { mutableStateOf(false) }
     fun ownsDraft() = owner != null && repository.attachmentSessionKey() == owner
+    LaunchedEffect(owner) {
+        if (ownsDraft()) {
+            val supported = account.supportsVideoStories()
+            if (ownsDraft()) canPickVideo = supported
+        }
+    }
     fun cancelPhoto() {
         pickerOwner = null
         photoJob?.cancel(); photoJob = null
@@ -815,6 +848,32 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
             }
         }
     }
+    val videoPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        val requestedOwner = pickerOwner
+        pickerOwner = null
+        if (uri != null && requestedOwner == owner && ownsDraft() && !cs.posting &&
+            cs.mode == ComposerState.Mode.VIDEO && canPickVideo) {
+            photoJob?.cancel()
+            cs = cs.withUploading(true).copy(error = null)
+            photoJob = actionScope.launch {
+                try {
+                    val bytes = app.pulse.feature.stories.StoryMedia.videoBytes(context, uri)
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if (!ownsDraft()) return@launch
+                    val uploaded = account.uploadStoryVideo(bytes, java.util.UUID.randomUUID().toString()).getOrThrow()
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if (ownsDraft() && cs.mode == ComposerState.Mode.VIDEO) cs = cs.withVideo(uploaded).withUploading(false)
+                } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                catch (failure: Exception) {
+                    if (ownsDraft() && cs.mode == ComposerState.Mode.VIDEO) {
+                        cs = cs.withUploading(false).withError(failure.message ?: "Couldn’t upload that video.")
+                    }
+                }
+            }
+        }
+    }
     MirrorSheet(title = "New status", onDismiss = { cancelPhoto(); onDismiss() }) {
         MirrorSheetScroll {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -822,12 +881,22 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     modifier = Modifier.clickable(enabled = !cs.posting) { cancelPhoto(); cs = cs.withMode(ComposerState.Mode.TEXT) }.padding(vertical = 8.dp))
                 Text(if (cs.imagePath == null) "Choose photo" else "Change photo", color = if (cs.mode == ComposerState.Mode.PHOTO) MirrorArt.Accent else MirrorArt.Dim,
                     modifier = Modifier.clickable(enabled = !cs.posting) {
+                        cancelPhoto()
                         cs = cs.withMode(ComposerState.Mode.PHOTO)
                         pickerOwner = owner
                         try { picker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                         catch (_: Exception) { pickerOwner = null; cs = cs.withError("The photo picker couldn't open. Try again.") }
                     }.padding(vertical = 8.dp))
-                if (cs.imagePath != null || cs.uploading) Text("Remove photo", color = MirrorArt.Dim,
+                if (canPickVideo) Text(if (cs.videoPath == null) "Video" else "Change video",
+                    color = if (cs.mode == ComposerState.Mode.VIDEO) MirrorArt.Accent else MirrorArt.Dim,
+                    modifier = Modifier.clickable(enabled = !cs.posting) {
+                        cancelPhoto()
+                        cs = cs.withMode(ComposerState.Mode.VIDEO)
+                        pickerOwner = owner
+                        try { videoPicker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+                        catch (_: Exception) { pickerOwner = null; cs = cs.withError("The video picker couldn’t open. Try again.") }
+                    }.padding(vertical = 8.dp))
+                if (cs.mode == ComposerState.Mode.PHOTO && (cs.imagePath != null || cs.uploading)) Text("Remove photo", color = MirrorArt.Dim,
                     modifier = Modifier.clickable(enabled = !cs.posting) { cancelPhoto(); preview = null; cs = cs.withImage(null) }.padding(vertical = 8.dp))
             }
             Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(18.dp))
@@ -839,6 +908,12 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     if (cs.uploading) Text("Preparing and uploading…", color = Color.White,
                         modifier = Modifier.background(Color.Black.copy(alpha = 0.7f), RoundedCornerShape(8.dp)).padding(10.dp))
                     else if (preview == null) Text("Choose a photo to share", color = MirrorArt.Dim)
+                } else if (cs.mode == ComposerState.Mode.VIDEO) {
+                    Text(when {
+                        cs.uploading -> "Uploading video…"
+                        cs.videoPath != null -> "Video uploaded and ready to post"
+                        else -> "Choose an MP4 up to 10 MiB"
+                    }, color = MirrorArt.Text)
                 } else {
                     BasicTextField(value = cs.caption, onValueChange = { if (!cs.posting) cs = cs.withCaption(it) }, enabled = !cs.posting,
                         textStyle = TextStyle(color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
@@ -847,7 +922,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                 }
             }
             Spacer(Modifier.height(12.dp))
-            if (cs.mode == ComposerState.Mode.PHOTO) {
+            if (cs.mode != ComposerState.Mode.TEXT) {
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MirrorArt.Chip).padding(12.dp)) {
                     BasicTextField(value = cs.caption, onValueChange = { if (!cs.posting) cs = cs.withCaption(it) }, enabled = !cs.posting,
                         textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp), cursorBrush = SolidColor(MirrorArt.Accent), modifier = Modifier.fillMaxWidth())
@@ -871,9 +946,13 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     actionScope.launch {
                         try {
                             if (!ownsDraft()) return@launch
-                            account.createStory(submitted.caption,
-                                if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
-                                if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null).getOrThrow()
+                            if (submitted.mode == ComposerState.Mode.VIDEO) {
+                                account.createVideoStory(submitted.caption, requireNotNull(submitted.videoPath)).getOrThrow()
+                            } else {
+                                account.createStory(submitted.caption,
+                                    if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
+                                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null).getOrThrow()
+                            }
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
                             if (ownsDraft()) onPosted()
                         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled

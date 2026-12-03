@@ -262,8 +262,10 @@ data class StoryItem(
     val createdAtIso: String? = null,
     val expiresAtIso: String? = null,
     val music: String? = null,
+    val videoPath: String? = null,
 ) {
-    val isImage: Boolean get() = imagePath != null
+    val isVideo: Boolean get() = videoPath != null
+    val isImage: Boolean get() = imagePath != null && !isVideo
 }
 
 /** One author's story stack (mine first per server order, stories oldest-first). */

@@ -148,9 +148,10 @@ class StoriesViewModel @Inject constructor(
     }
 
     /** The calling presentation owns the coroutine; never detach its upload/post into viewModelScope. */
-    suspend fun publishStory(caption: String, background: String?, imagePath: String?, session: ComposerSession, music: String = "none"): Result<Unit> {
+    suspend fun publishStory(caption: String, background: String?, imagePath: String?, session: ComposerSession, music: String = "none", videoPath: String? = null): Result<Unit> {
         requireComposer(session)
-        val result = session.account.createStoryWithMusic(caption, background, imagePath, music)
+        val result = if (videoPath != null) session.account.createVideoStory(caption, videoPath)
+            else session.account.createStoryWithMusic(caption, background, imagePath, music)
         requireComposer(session)
         if (result.isSuccess) refresh(quiet = true)
         return result.map { Unit }
@@ -160,6 +161,31 @@ class StoriesViewModel @Inject constructor(
         requireComposer(session)
         val result = session.account.uploadMedia(dataUrl)
         requireComposer(session)
+        return result
+    }
+
+    suspend fun supportsVideoStories(session: ComposerSession): Boolean {
+        requireComposer(session)
+        val supported = session.account.supportsVideoStories()
+        requireComposer(session)
+        return supported
+    }
+
+    suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String, session: ComposerSession): Result<String> {
+        requireComposer(session)
+        val result = session.account.uploadStoryVideo(bytes, clientId)
+        requireComposer(session)
+        return result
+    }
+
+    suspend fun downloadStoryVideo(id: String, path: String, session: ComposerSession): Result<String> {
+        requireComposer(session)
+        val result = session.account.downloadStoryVideo(id, path)
+        try { requireComposer(session) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) {
+            result.getOrNull()?.let { java.io.File(it).delete() }
+            throw cancelled
+        }
         return result
     }
 

@@ -443,6 +443,13 @@ interface PulseRepository {
 
     /** POST /api/stories {requesterId, caption?, background?, imagePath?} → 201 fresh story (viewCount 0). */
     suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem>
+    suspend fun supportsVideoStories(): Boolean = false
+    suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
+        Result.failure(UnsupportedOperationException("Video stories are unavailable."))
+    suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
+        Result.failure(UnsupportedOperationException("Video stories are unavailable."))
+    suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> =
+        Result.failure(UnsupportedOperationException("Video stories are unavailable."))
     suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> =
         if (music == "none") createStory(caption, background, imagePath) else Result.failure(UnsupportedOperationException("Soundtrack publication unavailable"))
 
