@@ -310,6 +310,10 @@ struct MediaLightboxView: View {
     @State private var zoom: CGFloat = 1
     @State private var pinchBase: CGFloat = 1
 
+    private var themedChrome: Bool {
+        !singleUse && [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
+    }
+
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
@@ -361,7 +365,11 @@ struct MediaLightboxView: View {
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 34, height: 34)
-                    .background(Circle().fill(.white.opacity(0.16)))
+                    .background(Circle().fill(themedChrome ? PulseTheme.emberChrome : Color.white.opacity(0.16)))
+                    .overlay(Circle().strokeBorder(
+                        themedChrome ? PulseTheme.emberGlowTop.opacity(0.52) : .clear,
+                        lineWidth: 1
+                    ))
                     .contentShape(Circle())
             }
             .buttonStyle(PulseButtonStyle())

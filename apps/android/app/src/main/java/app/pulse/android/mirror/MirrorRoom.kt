@@ -5162,6 +5162,7 @@ private fun MirrorComposerBar(
 /** R73 - the photo caption sheet (web caption-sheet chat-room.tsx:5868-5945). */
 @Composable
 private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: String, busy: Boolean, error: String?, onViewOnce: (Boolean) -> Unit, onEdit: (String, Boolean) -> Unit = { _, _ -> }, onDismiss: () -> Unit, onSend: (String) -> Unit) {
+    val accent = BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)
     val draft = selection.draft
     val locked = selection.submitted != null
     var caption by remember(draft.selectionId) { mutableStateOf(draft.caption) }
@@ -5178,11 +5179,11 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
     }
     MirrorSheet(title = "Add a caption", onDismiss = onDismiss) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(destination, color = MirrorArt.Dim, fontSize = 12.sp)
-            if (draft.replyToId != null) Text("Replying to the selected message", color = MirrorArt.Dim, fontSize = 12.sp)
+            Text(destination, color = BotanicalChrome.muted, fontSize = 12.sp)
+            if (draft.replyToId != null) Text("Replying to the selected message", color = BotanicalChrome.muted, fontSize = 12.sp)
             if (draft.kind == "file") {
-                Text(draft.fileName ?: "Document", color = MirrorArt.Text, fontWeight = FontWeight.SemiBold)
-                Text("${draft.fileSize ?: 0} bytes · review before sending", color = MirrorArt.Dim, fontSize = 12.sp)
+                Text(draft.fileName ?: "Document", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+                Text("${draft.fileSize ?: 0} bytes · review before sending", color = BotanicalChrome.muted, fontSize = 12.sp)
             } else AsyncImage(
                 model = preview,
                 contentDescription = "Staged photo",
@@ -5199,40 +5200,40 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
                 Row(Modifier.fillMaxWidth().clickable(enabled = !busy && !locked) { onViewOnce(!draft.viewOnce) }.padding(vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween) {
                     Column(Modifier.weight(1f)) {
-                        Text("View once", color = MirrorArt.Text, fontSize = 13.sp)
-                        Text("Hides after opening - can't stop screenshots", color = MirrorArt.Dim, fontSize = 11.sp)
+                        Text("View once", color = BotanicalChrome.text, fontSize = 13.sp)
+                        Text("Hides after opening - can't stop screenshots", color = BotanicalChrome.muted, fontSize = 11.sp)
                     }
-                    Text(if (draft.viewOnce) "On" else "Off", color = MirrorArt.Accent, fontSize = 13.sp)
+                    Text(if (draft.viewOnce) "On" else "Off", color = accent, fontSize = 13.sp)
                 }
             }
-            if (draft.anon) Text("Sending anonymously", color = MirrorArt.Accent2, fontSize = 12.sp)
-            if (locked) Text("Send was attempted. This attachment may already be queued; retries use the same operation.", color = MirrorArt.Dim, fontSize = 12.sp)
-            error?.let { Text(it, color = MirrorArt.Accent2, fontSize = 12.sp) }
+            if (draft.anon) Text("Sending anonymously", color = BotanicalChrome.accent, fontSize = 12.sp)
+            if (locked) Text("Send was attempted. This attachment may already be queued; retries use the same operation.", color = BotanicalChrome.muted, fontSize = 12.sp)
+            error?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
             Row(
                 Modifier
                     .fillMaxWidth()
                     .clip(CircleShape)
-                    .background(MirrorArt.White7)
-                    .border(1.dp, MirrorArt.Hairline, CircleShape)
+                    .background(BotanicalChrome.field)
+                    .border(1.dp, BotanicalChrome.border, CircleShape)
                     .padding(horizontal = 14.dp, vertical = 10.dp),
             ) {
                 Box(Modifier.weight(1f)) {
                     if (caption.isBlank()) {
-                        Text("Add a caption...", color = MirrorArt.Faint, fontSize = 13.sp)
+                        Text("Add a caption...", color = BotanicalChrome.faint, fontSize = 13.sp)
                     }
                     BasicTextField(
                         value = caption,
                         onValueChange = { if (!busy && !locked) { caption = it; editTouched = true } },
                         readOnly = busy || locked,
-                        textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                        cursorBrush = SolidColor(MirrorArt.Accent),
+                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                        cursorBrush = SolidColor(accent),
                         maxLines = 2,
                     )
                 }
                 if (caption.length > 1900) {
                     Text(
                         "${2000 - caption.trim().length}",
-                        color = MirrorArt.Accent2,
+                        color = BotanicalChrome.accent,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -5245,12 +5246,12 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
                         .clickable(enabled = !busy, onClick = onDismiss)
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                 ) {
-                    Text(if (locked) "Close" else "Cancel", color = MirrorArt.Dim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(if (locked) "Close" else "Cancel", color = BotanicalChrome.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Box(
                     Modifier
                         .clip(CircleShape)
-                        .background(MirrorArt.Accent)
+                        .background(accent)
                         .clickable(enabled = !busy && caption.trim().length <= 2000, onClick = { onSend(caption.trim()) })
                         .padding(horizontal = 18.dp, vertical = 8.dp),
                 ) {

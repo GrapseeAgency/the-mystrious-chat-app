@@ -2589,7 +2589,8 @@ private struct RoomContent: View {
     }
 
     private func stagedMediaBar(_ staged: RoomViewModel.StagedMedia) -> some View {
-        VStack(spacing: 6) {
+        let seasonal = [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
+        return VStack(spacing: 6) {
             HStack(spacing: 10) {
                 if viewModel.uploading {
                     ProgressView().controlSize(.small)
@@ -2621,6 +2622,7 @@ private struct RoomContent: View {
                 TextField("Caption (optional)", text: $viewModel.caption, axis: .vertical)
                     .lineLimit(1...3)
                     .textFieldStyle(.roundedBorder)
+                    .tint(seasonal ? PulseTheme.emberGlowTop : .accentColor)
                     .font(.subheadline)
                     // R42 parity - the staged caption rides the same 2000-char
                     // message ceiling the server and Android enforce.
@@ -2660,7 +2662,9 @@ private struct RoomContent: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
-        .background(.thinMaterial)
+        .background(seasonal
+            ? AnyShapeStyle(PulseTheme.emberChrome.opacity(0.96))
+            : AnyShapeStyle(Material.thinMaterial))
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
@@ -6332,7 +6336,7 @@ struct ConvThemeSheet: View {
                 }
                 .padding(16)
             }
-            .background(PulseTheme.pageWash.ignoresSafeArea())
+            .seasonalSubpage()
             .navigationTitle("Chat theme")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -1821,13 +1821,13 @@ private fun MgrWideButton(label: String, leading: String, onClick: () -> Unit) {
 private fun MgrPillButton(label: String, amber: Boolean, onClick: () -> Unit) {
     Text(
         label,
-        color = if (amber) Color(0xFF20150C) else MirrorArt.Text,
+        color = if (amber) Color(0xFF20150C) else BotanicalChrome.text,
         fontSize = 12.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier
             .clip(CircleShape)
-            .background(if (amber) MirrorArt.Accent else Color(0x1AFFFFFF))
-            .border(1.dp, if (amber) Color.Transparent else MirrorArt.Hairline, CircleShape)
+            .background(if (amber) BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6) else BotanicalChrome.field)
+            .border(1.dp, if (amber) Color.Transparent else BotanicalChrome.border, CircleShape)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 6.dp),
     )
