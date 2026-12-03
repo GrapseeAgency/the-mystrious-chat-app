@@ -303,6 +303,7 @@ struct MediaLightboxView: View {
 
     var singleUse = false
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var captureActive = UIScreen.main.isCaptured
 
     @Environment(\.dismiss) private var dismiss
@@ -311,7 +312,7 @@ struct MediaLightboxView: View {
     @State private var pinchBase: CGFloat = 1
 
     private var themedChrome: Bool {
-        !singleUse && [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
+        !singleUse && botanicalTheme.seasonalAppearance != nil
     }
 
     var body: some View {
@@ -332,7 +333,10 @@ struct MediaLightboxView: View {
                                 PulseMediaImage(url: url) { image in
                                     Image(uiImage: image).resizable().scaledToFit()
                                 } placeholder: {
-                                    ProgressView().tint(.white).frame(width: 240, height: 240)
+                                    ProgressView()
+                                        .tint(themedChrome ? PulseTheme.emberGlowTop : Color.white)
+                                        .accessibilityLabel("Loading photo")
+                                        .frame(width: 240, height: 240)
                                 }
                             }
                         }
@@ -363,8 +367,8 @@ struct MediaLightboxView: View {
             } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 34, height: 34)
+                    .foregroundStyle(themedChrome ? PulseTheme.emberGlowTop : Color.white)
+                    .frame(width: themedChrome ? 44 : 34, height: themedChrome ? 44 : 34)
                     .background(Circle().fill(themedChrome ? PulseTheme.emberChrome : Color.white.opacity(0.16)))
                     .overlay(Circle().strokeBorder(
                         themedChrome ? PulseTheme.emberGlowTop.opacity(0.52) : .clear,

@@ -8,6 +8,7 @@ import android.provider.OpenableColumns
 import android.util.Base64
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -22,11 +23,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -557,6 +561,12 @@ fun ImageLightbox(
     onDismiss: () -> Unit,
 ) {
     val dismiss = androidx.compose.runtime.rememberUpdatedState(onDismiss)
+    val appearance = app.pulse.ui.LocalPulseUiTheme.current
+    val botanical = appearance in setOf(
+        app.pulse.ui.PulseUiTheme.GLASS,
+        app.pulse.ui.PulseUiTheme.SAKURA,
+        app.pulse.ui.PulseUiTheme.BIRCH,
+    )
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val context = androidx.compose.ui.platform.LocalContext.current
     val imageModel = remember(message.id, message.imagePath, message.viewOnce) {
@@ -647,6 +657,25 @@ fun ImageLightbox(
                         }
                     },
             )
+            if (!message.viewOnce) {
+                Box(Modifier.align(Alignment.TopEnd).safeDrawingPadding()) {
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .background(if (botanical) appearance.pageBaseDark else Color.Black.copy(alpha = 0.70f))
+                            .border(1.dp, if (botanical) appearance.accentDark.copy(alpha = 0.52f) else Color.White.copy(alpha = 0.42f), CircleShape),
+                    ) {
+                        Icon(
+                            PulseIcons.X,
+                            contentDescription = "Close photo",
+                            tint = if (botanical) appearance.accentDark else Color.White,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+            }
             if (message.body.isNotBlank()) {
                 Text(
                     message.body,
