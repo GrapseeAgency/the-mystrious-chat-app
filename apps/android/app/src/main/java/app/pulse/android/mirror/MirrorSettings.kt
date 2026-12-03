@@ -13,6 +13,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.provider.Settings
 import android.widget.Toast
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,6 +51,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -65,7 +71,9 @@ import app.pulse.domain.repository.PulseRepository
 import app.pulse.domain.push.PulsePushStatus
 import app.pulse.protocol.PulseNavStyle
 import app.pulse.protocol.WirePulsePrefs
+import app.pulse.android.R
 import app.pulse.android.SessionViewModel
+import app.pulse.ui.PulseUiTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -312,7 +320,7 @@ internal fun MirrorSettingsScreen(
         "mono" -> "Mono"
         else -> "None"
     }
-    val themeLabel = app.pulse.ui.PulseUiTheme.fromId(uiTheme).label
+    val themeLabel = themeDisplayName(PulseUiTheme.fromId(uiTheme))
     val quietNow = isQuietHoursNow(quietHoursOn, quietStart, quietEnd)
 
     val hints: Map<SettingsSection, String> = mapOf(
@@ -522,10 +530,12 @@ internal fun MirrorSettingsScreen(
         // Appearance section.
         when (pickerMenu) {
             "ui-theme" -> MirrorSettingsMenu(
-                title = "UI language",
+                title = "App theme",
                 width = 272.dp,
                 rows = UI_THEMES.map { (id, label, glyph) ->
-                    MirrorSettingsMenuRow(glyph, label, if (uiTheme == id) "check" else "", id)
+                    MirrorSettingsMenuRow(
+                        glyph, label, if (uiTheme == id) "check" else "", id, PulseUiTheme.fromId(id),
+                    )
                 },
                 footnote = THEME_DETAIL[uiTheme],
                 onPick = {
@@ -907,7 +917,40 @@ private fun SettingsFooterNote(text: String) {
 
 // Centered glass menu popups (web GlassMenu language)
 
-private data class MirrorSettingsMenuRow(val glyph: String, val label: String, val trailing: String, val id: String)
+private data class MirrorSettingsMenuRow(
+    val glyph: String, val label: String, val trailing: String, val id: String,
+    val appearance: PulseUiTheme? = null,
+)
+
+@Composable
+private fun ThemeMaterialPreview(theme: PulseUiTheme) {
+    val shape = RoundedCornerShape(8.dp)
+    val resource = when (theme) {
+        PulseUiTheme.GLASS -> R.drawable.maple_canopy
+        PulseUiTheme.SAKURA -> R.drawable.yoshino_canopy
+        PulseUiTheme.BIRCH -> R.drawable.birch_canopy
+        else -> null
+    }
+    Box(
+        Modifier.size(width = 46.dp, height = 34.dp)
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark)))
+            .border(1.dp, theme.accentDark.copy(alpha = 0.45f), shape),
+    ) {
+        if (resource != null) {
+            Image(
+                painterResource(resource), contentDescription = null,
+                modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop, alpha = 0.64f,
+            )
+        }
+        Box(
+            Modifier.align(Alignment.BottomStart).padding(5.dp).size(width = 14.dp, height = 4.dp)
+                .clip(CircleShape)
+                .background(Brush.horizontalGradient(listOf(theme.accentDark, theme.accent2Dark))),
+        )
+    }
+}
+
 
 @Composable
 private fun MirrorSettingsMenu(
@@ -954,16 +997,21 @@ private fun MirrorSettingsMenu(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (pressed) Color.White.copy(alpha = 0.07f) else Color.Transparent)
-                        .clickable(interactionSource = interaction, indication = null) { onPick(row.id) }
+                        .then(if (row.appearance != null) Modifier.semantics { selected = active } else Modifier)
+                        .clickable(interactionSource = interaction, indication = null, role = Role.Button) { onPick(row.id) }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    MirrorLucideIcon(
-                        row.glyph,
-                        tint = if (active) SubPageInk.Amber400 else MirrorArt.Dim,
-                        modifier = Modifier.size(18.dp),
-                    )
+                    if (row.appearance != null) {
+                        ThemeMaterialPreview(row.appearance)
+                    } else {
+                        MirrorLucideIcon(
+                            row.glyph,
+                            tint = if (active) SubPageInk.Amber400 else MirrorArt.Dim,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                     Text(
                         row.label,
                         color = BotanicalChrome.text,
@@ -972,7 +1020,7 @@ private fun MirrorSettingsMenu(
                         modifier = Modifier.weight(1f),
                     )
                     if (active) {
-                        MirrorLucideIcon("LCheck", tint = SubPageInk.Amber400, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LCheck", tint = row.appearance?.accentDark ?: SubPageInk.Amber400, modifier = Modifier.size(16.dp))
                     } else if (row.trailing.isNotEmpty()) {
                         Text(
                             row.trailing.uppercase(),
@@ -1153,6 +1201,9 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
 
 // APPEARANCE
 
+private fun themeDisplayName(theme: PulseUiTheme): String =
+    if (theme == PulseUiTheme.GLASS) "Autumn" else theme.label
+
 private val UI_THEMES = app.pulse.ui.PulseUiTheme.entries.map { theme ->
     val glyph = when (theme) {
         app.pulse.ui.PulseUiTheme.GLASS -> "LSparkles"
@@ -1163,7 +1214,7 @@ private val UI_THEMES = app.pulse.ui.PulseUiTheme.entries.map { theme ->
         app.pulse.ui.PulseUiTheme.SAKURA -> "LSparkles"
         app.pulse.ui.PulseUiTheme.BIRCH -> "LFeather"
     }
-    Triple(theme.id, theme.label, glyph)
+    Triple(theme.id, themeDisplayName(theme), glyph)
 }
 
 private val THEME_DETAIL = app.pulse.ui.PulseUiTheme.entries.associate { it.id to it.detail }
@@ -1234,16 +1285,16 @@ private fun AppearanceSection(
         }
     }
 
-    SettingsGroup("UI language") {
+    SettingsGroup("App theme") {
         SettingsPickerRow(
             glyph = themeMeta.third,
-            title = "Design language",
+            title = "App appearance",
             caption = THEME_DETAIL[themeMeta.first] ?: "",
             value = themeMeta.second,
             onClick = { onMenu("ui-theme") },
         )
         SettingsFooterNote(
-            "Running ${themeMeta.second} with elastic motion - each language restyles every surface through its own design tokens, instantly.",
+            "App appearance is saved on this device. It does not change your per-chat wallpapers.",
         )
     }
 

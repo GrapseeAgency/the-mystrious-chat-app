@@ -350,10 +350,10 @@ struct SettingsView: View {
             // parity; the selection persists under the web's exact
             // `pulse.uiTheme.v2` key and re-skins every PulseTheme-fed token).
             VStack(alignment: .leading, spacing: 8) {
-                Text("Design language")
+                Text("App theme")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                Text("One of five locked looks - \(PulseUiTheme.meta(for: prefs.uiTheme).detail)")
+                Text(PulseUiTheme.meta(for: prefs.uiTheme).detail)
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
@@ -460,6 +460,14 @@ struct SettingsView: View {
     /// wallpaper swatches.
     private func uiThemeSwatch(_ themeMeta: PulseUiThemeMeta) -> some View {
         let selected = prefs.uiTheme == themeMeta.id
+        let label = themeMeta.id == .glass ? "Autumn" : themeMeta.label
+        let artwork: String?
+        switch themeMeta.id {
+        case .glass: artwork = "MapleCanopy"
+        case .sakura: artwork = "YoshinoCanopy"
+        case .birch: artwork = "BirchCanopy"
+        default: artwork = nil
+        }
         let first = PulseUiThemeColor(hex: themeMeta.swatch.first ?? "#10b981").color
         let second = PulseUiThemeColor(hex: themeMeta.swatch.count > 1 ? themeMeta.swatch[1] : themeMeta.swatch.first ?? "#0ea5e9").color
         return Button {
@@ -468,22 +476,35 @@ struct SettingsView: View {
         } label: {
             VStack(spacing: 5) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [first, second],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing,
-                            ),
+                    let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    shape.fill(
+                        LinearGradient(
+                            colors: artwork == nil ? [first, second] : [
+                                first.opacity(0.42), PulseUiTheme.tokens(for: themeMeta.id, dark: true).pageBg.color,
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
                         )
-                        .frame(height: 44)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .strokeBorder(
-                                    selected ? PulseTheme.emberGlowTop : Color.white.opacity(0.14),
-                                    lineWidth: selected ? 2 : 1,
-                                ),
-                        )
+                    )
+                    .overlay(alignment: .topTrailing) {
+                        if let artwork {
+                            GeometryReader { proxy in
+                                Image(artwork)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: proxy.size.width * 0.78)
+                                    .offset(x: proxy.size.width * 0.25, y: -4)
+                                    .opacity(0.76)
+                            }
+                            .accessibilityHidden(true)
+                        }
+                    }
+                    .frame(height: 44)
+                    .clipShape(shape)
+                    .overlay(shape.strokeBorder(
+                        selected ? first : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.14)),
+                        lineWidth: selected ? 2 : 1
+                    ))
                     if selected {
                         Image(systemName: "checkmark")
                             .font(.system(size: 12, weight: .bold))
@@ -491,7 +512,7 @@ struct SettingsView: View {
                             .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
                     }
                 }
-                Text(themeMeta.label)
+                Text(label)
                     .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(selected ? PulseTheme.emberGlowTop : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .lineLimit(1)
@@ -499,7 +520,7 @@ struct SettingsView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(themeMeta.label) design language - \(themeMeta.tagline)")
+        .accessibilityLabel("\(label) theme. \(themeMeta.detail)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
