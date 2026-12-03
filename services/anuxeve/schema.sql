@@ -571,6 +571,25 @@ CREATE TABLE IF NOT EXISTS native_poll_votes(
  FOREIGN KEY(message_id,option_id) REFERENCES native_poll_options(message_id,id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS native_poll_votes_by_option ON native_poll_votes(message_id,option_id,account_id);
+-- Keep owner-scoped revisions across message retirement so a stale
+-- device cannot revive a bookmark. Library reads still require live access.
+CREATE TABLE IF NOT EXISTS native_saved_state(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ message_id text NOT NULL,
+ revision bigint NOT NULL CHECK(revision>0),
+ saved_at timestamptz,
+ PRIMARY KEY(account_id,message_id)
+);
+CREATE INDEX IF NOT EXISTS native_saved_page_idx ON native_saved_state(account_id,saved_at DESC,message_id COLLATE "C" DESC) WHERE saved_at IS NOT NULL;
+CREATE TABLE IF NOT EXISTS native_saved_operations(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ message_id text NOT NULL,
+ digest text NOT NULL,
+ revision bigint NOT NULL CHECK(revision>=0),
+ outcome text NOT NULL CHECK(outcome IN ('applied','conflict','rejected')),
+ PRIMARY KEY(account_id,client_id)
+);
 CREATE TABLE IF NOT EXISTS native_message_reactions(
  message_id text NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
