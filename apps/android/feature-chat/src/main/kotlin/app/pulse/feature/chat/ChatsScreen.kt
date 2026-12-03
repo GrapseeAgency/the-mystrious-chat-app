@@ -766,7 +766,13 @@ fun ArchivedScreen(
     val archived = chats.filter { it.isArchived }
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-    Box(Modifier.fillMaxSize().pulseTabBackdrop(LocalPulseUiTheme.current)) {
+    val dark = isPulseDarkTheme()
+    Box(
+        Modifier.fillMaxSize().then(
+            if (dark) Modifier.pulseTabBackdrop(LocalPulseUiTheme.current)
+            else Modifier.background(MaterialTheme.colorScheme.background),
+        ),
+    ) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp),

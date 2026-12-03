@@ -214,11 +214,15 @@ fun SavedLibraryScreen(
     }
 
     var unsaveTarget by remember { mutableStateOf<SavedItem?>(null) }
+    val dark = app.pulse.ui.isPulseDarkTheme()
 
     Column(
         Modifier
             .fillMaxSize()
-            .pulseTabBackdrop(LocalPulseUiTheme.current)
+            .then(
+                if (dark) Modifier.pulseTabBackdrop(LocalPulseUiTheme.current)
+                else Modifier.background(MaterialTheme.colorScheme.background),
+            )
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {

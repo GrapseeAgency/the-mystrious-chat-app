@@ -16,6 +16,11 @@ struct DraftsOutboxManagerView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var managerAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
 
     @State private var drafts: [DraftRow] = []
     @State private var queued: [OutboxRow] = []
@@ -52,6 +57,7 @@ struct DraftsOutboxManagerView: View {
                 .padding(.bottom, 28)
             }
             .seasonalSubpage()
+            .tint(managerAccent)
             .navigationTitle("Drafts & outbox")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -59,7 +65,7 @@ struct DraftsOutboxManagerView: View {
                     Text("Drafts & outbox").font(.headline)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button("Done") { dismiss() }.foregroundStyle(managerAccent)
                 }
             }
         }
@@ -168,7 +174,7 @@ struct DraftsOutboxManagerView: View {
                     Image(systemName: "trash")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.red)
-                        .frame(width: 32, height: 32)
+                        .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -221,7 +227,7 @@ struct DraftsOutboxManagerView: View {
             HStack(spacing: 8) {
                 Image(systemName: "clock.arrow.circlepath")
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(PulseTheme.amber)
+                    .foregroundStyle(row.failureReason == nil ? managerAccent : Color.red)
                 Text(name(for: row.conversationId))
                     .font(.system(size: 13.5, weight: .semibold))
                     .foregroundStyle(PulseTheme.titleOnPanel)
@@ -238,7 +244,7 @@ struct DraftsOutboxManagerView: View {
                     Image(systemName: "trash")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.red)
-                        .frame(width: 32, height: 32)
+                        .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -287,12 +293,12 @@ struct DraftsOutboxManagerView: View {
             HStack(spacing: 6) {
                 Label(title, systemImage: icon)
                     .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(managerAccent)
                     .textCase(.uppercase)
                 Spacer()
                 Text("\(count)")
                     .font(.system(size: 12, weight: .bold, design: .rounded))
-                    .foregroundStyle(count > 0 ? PulseTheme.accent : .secondary)
+                    .foregroundStyle(count > 0 ? managerAccent : PulseTheme.textSecondary)
             }
             VStack(alignment: .leading, spacing: 8) {
                 content()
@@ -316,14 +322,15 @@ struct DraftsOutboxManagerView: View {
         Button(action: action) {
             Text(label)
                 .font(.system(size: 13.5, weight: .semibold))
-                .foregroundStyle(armed ? Color.white : PulseTheme.accent)
-                .frame(maxWidth: .infinity, minHeight: 42)
+                .foregroundStyle(armed ? Color.white : managerAccent)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .background(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(armed ? Color.red : PulseTheme.accent.opacity(0.10)),
+                        .fill(armed ? Color.red : managerAccent.opacity(0.10)),
                 )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PulseButtonStyle())
+        .opacity(disabled ? 0.48 : 1)
         .disabled(disabled)
         .accessibilityLabel(label)
     }
@@ -335,12 +342,17 @@ struct DraftsOutboxManagerView: View {
         }
     }
 
+    private var panelRim: Color {
+        if botanicalTheme.seasonalAppearance != nil { return managerAccent.opacity(0.22) }
+        return systemScheme == .dark ? Color.white.opacity(0.10) : PulseTheme.zinc(200).opacity(0.7)
+    }
+
     private var rowPanel: some View {
         RoundedRectangle(cornerRadius: 12, style: .continuous)
             .fill(seasonalPanel)
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(systemScheme == .dark ? Color.white.opacity(0.10) : PulseTheme.zinc(200).opacity(0.7), lineWidth: 1),
+                    .strokeBorder(panelRim, lineWidth: 1),
             )
     }
 
@@ -349,7 +361,7 @@ struct DraftsOutboxManagerView: View {
             .fill(seasonalPanel)
             .overlay(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(systemScheme == .dark ? Color.white.opacity(0.10) : PulseTheme.zinc(200).opacity(0.7), lineWidth: 1),
+                    .strokeBorder(panelRim, lineWidth: 1),
             )
             .shadow(color: .black.opacity(0.08), radius: 12, y: 5)
     }

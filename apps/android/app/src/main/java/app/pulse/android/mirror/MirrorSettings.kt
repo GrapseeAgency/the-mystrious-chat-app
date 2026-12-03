@@ -1484,9 +1484,9 @@ private fun ChatSection(
 
     composerRecovery()
     SettingsGroup("Drafts & outbox") {
-        recoveryNotice?.let { Text(it, fontSize = 12.sp, color = SubPageInk.Zinc500) }
+        recoveryNotice?.let { Text(it, fontSize = 12.sp, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)) }
         if (discardArmed != null) Text("Confirm to discard this recovery copy. An in-flight send may still arrive.",
-            fontSize = 12.sp, color = SubPageInk.Zinc500)
+            fontSize = 12.sp, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7))
         SettingsStaticRow(
             glyph = "LFileText",
             title = "Saved drafts",
@@ -1494,11 +1494,12 @@ private fun ChatSection(
             trailing = { SettingsStatusBadge("info", drafts.toString()) },
         )
         outbox.forEach { row ->
-            Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                .clip(RoundedCornerShape(12.dp)).background(BotanicalChrome.field).padding(10.dp)) {
                 Text(if (row.failureReason == null) "Waiting to send" else "Not sent — kept for recovery",
-                    fontSize = 13.sp, color = if (row.failureReason == null) SubPageInk.Amber400 else Color(0xFFEF4444))
-                Text(row.content, fontSize = 13.sp, maxLines = 4)
-                row.failureReason?.let { Text(it, fontSize = 11.sp) }
+                    fontSize = 13.sp, color = if (row.failureReason == null) BotanicalChrome.accent else SubPageInk.Rose400)
+                Text(row.content, color = BotanicalChrome.text, fontSize = 13.sp, maxLines = 4)
+                row.failureReason?.let { Text(it, color = SubPageInk.Rose400, fontSize = 11.sp) }
                 androidx.compose.material3.TextButton(onClick = {
                     app.pulse.ui.text.SensitiveClipboard.copy(copyContext, "outbox-content", row.content)
                 }) { Text("Copy text") }
@@ -1515,7 +1516,7 @@ private fun ChatSection(
                 }
             }
         }
-        if (outbox.isEmpty()) Text("No retained outgoing messages.", fontSize = 12.sp)
+        if (outbox.isEmpty()) Text("No retained outgoing messages.", fontSize = 12.sp, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7))
     }
 }
 
@@ -1603,17 +1604,18 @@ private fun NotificationsSection(
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .height(44.dp)
+                    .height(48.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(12.dp))
-                    .clickable { MirrorPing.play(context, soundOn = soundOn, haptics = hapticsOn) },
+                    .background(BotanicalChrome.accent.copy(alpha = 0.10f))
+                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button) { MirrorPing.play(context, soundOn = soundOn, haptics = hapticsOn) },
                 contentAlignment = Alignment.Center,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MirrorLucideIcon("LPlay", tint = SubPageInk.Zinc100, modifier = Modifier.size(16.dp))
+                    MirrorLucideIcon("LPlay", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
                     Text(
                         "Preview alert",
-                        color = SubPageInk.Zinc100,
+                        color = BotanicalChrome.accent,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -1621,7 +1623,7 @@ private fun NotificationsSection(
             }
             Text(
                 "Plays the real two-note ding and fires a haptic buzz, honoring the toggles above.",
-                color = SubPageInk.Zinc600,
+                color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 11.5.sp,
                 lineHeight = 16.sp,
                 modifier = Modifier.padding(top = 6.dp),
@@ -1665,10 +1667,11 @@ private fun RemotePushRow() {
 @Composable
 private fun QuietTimeField(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
     var draft by remember(value) { mutableStateOf(value) }
+    val companionInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     Column(modifier) {
         Text(
             label.uppercase(),
-            color = SubPageInk.Zinc600,
+            color = companionInk,
             fontSize = 10.5.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.2.sp,
@@ -1683,20 +1686,20 @@ private fun QuietTimeField(label: String, value: String, onChange: (String) -> U
             },
             singleLine = true,
             textStyle = TextStyle(
-                color = SubPageInk.Zinc100,
+                color = BotanicalChrome.text,
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.SemiBold,
             ),
-            cursorBrush = SolidColor(SubPageInk.Amber500),
+            cursorBrush = SolidColor(BotanicalChrome.accent),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(44.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0x14FFFFFF))
-                .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(12.dp))
+                .background(BotanicalChrome.field)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
                 .padding(horizontal = 12.dp, vertical = 12.dp),
             decorationBox = { inner ->
-                if (draft.isBlank()) Text("22:00", color = SubPageInk.Zinc600, fontSize = 13.5.sp)
+                if (draft.isBlank()) Text("22:00", color = companionInk, fontSize = 13.5.sp)
                 inner()
             },
         )
@@ -2203,20 +2206,20 @@ private fun SettingsStatTile(glyph: String, value: Long, label: String, modifier
     Column(
         modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0x0AFFFFFF))
-            .border(1.dp, Color(0x0FFFFFFF), RoundedCornerShape(16.dp))
+            .background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
             .padding(10.dp),
     ) {
-        MirrorLucideIcon(glyph, tint = SubPageInk.Amber400, modifier = Modifier.size(16.dp))
+        MirrorLucideIcon(glyph, tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
         Spacer(Modifier.height(6.dp))
         Text(
             value.toString(),
-            color = SubPageInk.Zinc50,
+            color = BotanicalChrome.text,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(label, color = SubPageInk.Zinc500, fontSize = 10.5.sp, lineHeight = 13.sp)
+        Text(label, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7), fontSize = 10.5.sp, lineHeight = 13.sp)
     }
 }
 

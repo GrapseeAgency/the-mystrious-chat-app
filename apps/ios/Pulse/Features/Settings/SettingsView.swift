@@ -702,6 +702,7 @@ struct SettingsView: View {
                             .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours start", selection: quietStartBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
+                            .tint(PulseTheme.emberGlowTop)
                     }
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Until")
@@ -710,8 +711,11 @@ struct SettingsView: View {
                             .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours end", selection: quietEndBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
+                            .tint(PulseTheme.emberGlowTop)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .modifier(PulseBotanicalPanelChrome())
                 settingsRow(
                     icon: "moon.stars",
                     label: "Window status",
