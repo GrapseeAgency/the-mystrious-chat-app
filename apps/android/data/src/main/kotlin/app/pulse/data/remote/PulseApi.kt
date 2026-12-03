@@ -169,6 +169,8 @@ class PulseApi(
 ) {
     private fun url(path: String): String = gateway().trimEnd('/') + if (path.startsWith("/")) path else "/$path"
 
+    internal fun recoveryGateway(): String = gateway().trimEnd('/')
+
     /**
      * Honest offline-first gate. With NO configured gateway, `PulseEndpoints.http`
      * returns a bare relative path - and Ktor's URLBuilder resolves that against

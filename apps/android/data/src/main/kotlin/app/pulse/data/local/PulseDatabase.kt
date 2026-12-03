@@ -852,6 +852,11 @@ interface MessageDao {
         "AND substr(id, 1, 6) != 'local_' ORDER BY createdAt ASC, id ASC LIMIT 1")
     suspend fun earliestServerCreatedAt(conversationId: String): String?
 
+    // Go emits UTC ISO timestamps. Truncate fractional precision at the
+    // inclusive floor so differing fractional widths cannot exclude a row.
+    @Query("SELECT MIN(substr(createdAt,1,19)) || 'Z' FROM messages WHERE conversationId = :conversationId AND substr(id,1,6) != 'local_'")
+    suspend fun goRecoveryFloor(conversationId: String): String?
+
     /** R44 privacy revalidation round-robin: rooms that actually carry cached
      * server rows (bounded, deterministic order). */
     @Query("SELECT DISTINCT conversationId FROM messages WHERE substr(id, 1, 6) != 'local_' ORDER BY conversationId")

@@ -91,6 +91,7 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  rows,err:=tx.QueryContext(ctx,"SELECT r.id FROM rooms r WHERE "+nativeRoomVisible("$1")+" ORDER BY (SELECT pinned_at FROM room_pins p WHERE p.room_id=r.id AND p.account_id=$1) DESC NULLS LAST,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
  if err!=nil{return err};ids:=[]string{};for rows.Next(){var id string;if err=rows.Scan(&id);err!=nil{rows.Close();return err};ids=append(ids,id)};err=rows.Err();rows.Close();if err!=nil{return err}
  items:=[]map[string]any{};for _,id:=range ids{v,e:=nativeSummary(ctx,tx,id,owner);if e!=nil{return e};items=append(items,v)}
@@ -99,6 +100,7 @@ func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
 func (s *server) nativeRoom(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  v,err:=nativeSummary(ctx,tx,r.PathValue("room"),owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversation":v});return nil
 }
 func (s *server) nativeCreateRoom(w http.ResponseWriter,r *http.Request)error{
@@ -134,6 +136,7 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
  if q.Get("topicId")!=""||q.Get("threadId")!=""{return fail(409,"Native scoped history is not yet available.")}
  limit:=50;if v:=q.Get("limit");v!=""{limit,err=strconv.Atoi(v);if err!=nil||limit<1||limit>200{return fail(400,"Invalid page size.")}}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var allowed bool;err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM rooms r WHERE id=$1 AND "+nativeRoomVisible("$2")+")",room,owner).Scan(&allowed);if err!=nil{return err};if !allowed{return fail(404,"Conversation unavailable.")}
  var rows *sql.Rows;var cursor nativeSyncCursor;syncMode:=q.Has("syncFrom")||q.Has("syncCursor");search:=strings.TrimSpace(q.Get("q"))
  if syncMode{
@@ -141,7 +144,7 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
   if q.Has("syncCursor"){cursor,err=s.decodeNativeSync(q.Get("syncCursor"));if err!=nil{return err};if cursor.Room!=room||cursor.Owner!=owner{return fail(400,"Invalid sync scope.")}}else{
    cursor.Room=room;cursor.Owner=owner;cursor.From,err=time.Parse(time.RFC3339Nano,q.Get("syncFrom"));if err!=nil{return fail(400,"Invalid sync start.")}
    err=tx.QueryRowContext(ctx,"SELECT created_at,id FROM messages WHERE room_id=$1 AND created_at>=$2 ORDER BY created_at DESC,id DESC LIMIT 1",room,cursor.From).Scan(&cursor.UpperAt,&cursor.UpperID)
-   if errors.Is(err,sql.ErrNoRows){respond(w,200,map[string]any{"messages":[]any{},"hasMore":false,"total":0,"syncVersion":1,"nextSyncCursor":nil});return nil};if err!=nil{return err}
+   if errors.Is(err,sql.ErrNoRows){if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"messages":[]any{},"hasMore":false,"total":0,"syncVersion":1,"nextSyncCursor":nil});return nil};if err!=nil{return err}
   }
   rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND created_at>=$2 AND (created_at,id)<=($3,$4) AND ($5='' OR (created_at,id)>($6,$5)) ORDER BY created_at,id LIMIT $7",room,cursor.From,cursor.UpperAt,cursor.UpperID,cursor.AfterID,cursor.AfterAt,limit+1)
  }else{

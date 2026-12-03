@@ -583,7 +583,7 @@ class PulseRepositoryImpl constructor(
                     var roomsOK=true
                     for(room in observedLiveRooms.keys.toList().sorted().take(12)){
                         requireConversationOwner(owner,epoch)
-                        if(!dmRetired(room)&&refreshMessages(room,limit=200).isFailure)roomsOK=false
+                        if(!dmRetired(room)&&refreshMessagesWindow(room,limit=200,pageBudget=6).isFailure)roomsOK=false
                     }
                     requireConversationOwner(owner,epoch)
                     fetchSettings()
@@ -775,7 +775,7 @@ class PulseRepositoryImpl constructor(
                     if (rooms.isNotEmpty()) {
                         val room = rooms[cursor % rooms.size]
                         cursor = (cursor + 1) % rooms.size
-                        runCatching { refreshMessages(room, limit = 50) }
+                        runCatching { refreshMessagesWindow(room, limit = 200, pageBudget = 6) }
                             .onFailure { Log.w(TAG, "privacy revalidation failed for $room", it) }
                         // Tombstones that arrived during the beat retire their
                         // retained download copies immediately.
@@ -1680,47 +1680,90 @@ class PulseRepositoryImpl constructor(
 
     private val messageRefreshLocks = java.util.concurrent.ConcurrentHashMap<String, Mutex>()
 
+    private fun recoveryKey(owner: String, gateway: String, go: Boolean, room: String): String {
+        val scope = listOf(owner, gateway, if (go) "go" else "legacy", room)
+            .joinToString("") { "${it.toByteArray(Charsets.UTF_8).size}:$it" }
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(scope.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        return "message-recovery:v1|$digest"
+    }
+
     private suspend fun refreshMessagesWindow(
         conversationId: String,
         limit: Int = 200,
         topicId: String? = null,
+        pageBudget: Int = Int.MAX_VALUE,
     ): Result<Unit> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
-        return messageRefreshLocks.getOrPut(conversationId) { Mutex() }.withLock {
+        val gateway = api.recoveryGateway()
+        val go = goLiveMode
+        fun requireScope() {
             requireConversationOwner(owner, epoch)
-            // Revisit the cached range, not just its newest timestamp: missed edits
-            // and tombstones matter as much as new messages. Never replace pending rows.
-            val from = messageDao.earliestServerCreatedAt(conversationId)
-            var cursor: String? = null
+            if (api.recoveryGateway() != gateway || goLiveMode != go) {
+                throw kotlinx.coroutines.CancellationException("Recovery gateway changed")
+            }
+        }
+        return messageRefreshLocks.getOrPut(conversationId) { Mutex() }.withLock {
+            requireScope()
+            if (dmRetired(conversationId)) return@withLock Result.success(Unit)
+            val key = recoveryKey(owner, gateway, go, conversationId)
+            // Revisit the entire cached range; an edit/delete can affect the
+            // oldest cached row, not just messages created since reconnect.
+            val from = if (go) messageDao.goRecoveryFloor(conversationId)
+                ?: (if (topicId == null && pageBudget != Int.MAX_VALUE) app.pulse.data.remote.CompleteHistory.START else null)
+            else messageDao.earliestServerCreatedAt(conversationId)
+            var cursor = wave7Dao.get(key)?.json
             val seenCursors = mutableSetOf<String>()
+            cursor?.let { seenCursors.add(it) }
+            var pages = 0
             do {
+                requireScope()
                 val watermark = messageFetchFence()
+                val syncing = from != null || cursor != null
                 val result = api.messages(conversationId, limit = limit,
-                    topicId = if (from == null) topicId else null,
+                    topicId = if (!syncing) topicId else null,
                     syncFrom = if (cursor == null) from else null, syncCursor = cursor)
+                requireScope()
                 val page = when (result) {
                     is PulseResult.Success -> result.value
-                    is PulseResult.Failure -> return@withLock Result.failure(apiExceptionOf(result))
+                    is PulseResult.Failure -> {
+                        if (go && cursor != null && result.status == 400 && result.message == "Invalid sync cursor.") {
+                            // A signing-key rotation is an explicit reset, not
+                            // permission to discard progress on ordinary I/O failure.
+                            wave7Dao.delete(key)
+                        }
+                        return@withLock Result.failure(apiExceptionOf(result))
+                    }
                 }
-                if (from != null && page.syncVersion != 1) {
+                if (syncing && page.syncVersion != 1) {
                     return@withLock Result.failure(IllegalStateException("Gateway needs the paged message-sync update"))
                 }
+                if (page.messages.any { it.conversationId != conversationId || it.id.isBlank() || it.id.startsWith("local_") }) {
+                    return@withLock Result.failure(IllegalStateException("Message sync returned an unrelated row"))
+                }
+                val next = if (syncing && page.hasMore) {
+                    page.nextSyncCursor?.takeIf { it.isNotBlank() && seenCursors.add(it) }
+                        ?: return@withLock Result.failure(IllegalStateException("Message sync returned a missing/repeated cursor"))
+                } else null
                 messageCacheMutex.withLock {
                     database.withTransaction {
                         kotlin.coroutines.coroutineContext.ensureActive()
-                        requireConversationOwner(owner, epoch)
+                        requireScope()
+                        if (dmRetired(conversationId)) return@withTransaction
+                        check(wave7Dao.get(key)?.json == cursor) { "Recovery checkpoint changed" }
                         cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark)
-                        requireConversationOwner(owner, epoch)
+                        requireScope()
+                        if (next == null) wave7Dao.delete(key)
+                        else wave7Dao.upsert(Wave7CacheEntity(key, next, System.currentTimeMillis()))
                     }
                 }
-                if (from == null || !page.hasMore) break
-                cursor = page.nextSyncCursor
-                if (cursor == null || !seenCursors.add(cursor)) {
-                    return@withLock Result.failure(IllegalStateException("Message sync returned a missing/repeated cursor"))
-                }
-            } while (true)
-            requireConversationOwner(owner, epoch)
+                if (dmRetired(conversationId) || next == null) break
+                cursor = next
+                pages++
+            } while (pages < pageBudget)
+            requireScope()
             Result.success(Unit)
         }
     }
