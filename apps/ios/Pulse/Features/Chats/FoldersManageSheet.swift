@@ -59,11 +59,17 @@ struct FoldersManageSheet: View {
 
     private enum Mode { case list, create }
 
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var folderAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var folderActionInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
+    private var folderActionFill: AnyShapeStyle {
+        seasonal ? AnyShapeStyle(folderAccent) : AnyShapeStyle(PulseTheme.brandGradient)
+    }
+
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                PulseTheme.pageWash
-                    .ignoresSafeArea()
                 ScrollView {
                     LazyVStack(spacing: 8) {
                         switch mode {
@@ -76,6 +82,8 @@ struct FoldersManageSheet: View {
                     .padding(.top, 10)
                 }
             }
+            .seasonalSubpage()
+            .tint(folderAccent)
             .disabled(busyFolderId != nil)
             .navigationTitle(mode == .create ? "New folder" : "Chat folders")
             .navigationBarTitleDisplayMode(.inline)
@@ -132,16 +140,16 @@ struct FoldersManageSheet: View {
                 } label: {
                     Text("Create a folder")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(folderActionInk)
                         .padding(.horizontal, 16)
                         .frame(minHeight: 40)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(PulseTheme.brandGradient))
+                        .background(RoundedRectangle(cornerRadius: 12).fill(folderActionFill))
                 }
                 .buttonStyle(PulseButtonStyle())
             }
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.ultraThinMaterial))
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
         } else {
             ForEach(folders, id: \.id) { folder in
                 if membershipFolder?.id == folder.id {
@@ -156,7 +164,7 @@ struct FoldersManageSheet: View {
             } label: {
                 Label("New folder", systemImage: "plus")
                     .font(.system(size: 13.5, weight: .bold))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(folderAccent)
                     .frame(maxWidth: .infinity, minHeight: 46)
                     .background(RoundedRectangle(cornerRadius: 14).fill(PulseTheme.glassFill))
                     .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
@@ -173,7 +181,7 @@ struct FoldersManageSheet: View {
             HStack(spacing: 10) {
                 Image(systemName: PulseFolderIconId.normalize(editIcon ?? folder.emoji).symbolName)
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(folderAccent)
                     .frame(width: 22)
                 if editing {
                     TextField("Folder name", text: $editName)
@@ -235,8 +243,8 @@ struct FoldersManageSheet: View {
                     Image(systemName: editing ? "checkmark" : "pencil")
                         .font(.system(size: 12, weight: .semibold))
                         .frame(width: 30, height: 30)
-                        .background(Circle().fill(editing ? PulseTheme.emerald500.opacity(0.2) : PulseTheme.chipFill))
-                        .foregroundStyle(editing ? PulseTheme.accent : PulseTheme.textSecondary)
+                        .background(Circle().fill(editing ? folderAccent.opacity(0.2) : PulseTheme.chipFill))
+                        .foregroundStyle(editing ? folderAccent : PulseTheme.textSecondary)
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel(editing ? "Save name" : "Rename \(folder.name)")
@@ -265,12 +273,12 @@ struct FoldersManageSheet: View {
                             } label: {
                                 Image(systemName: PulseFolderIconId(rawValue: preset)?.symbolName ?? "folder")
                                     .font(.system(size: 14, weight: .semibold))
-                                    .foregroundStyle(editIcon == preset ? PulseTheme.accent : PulseTheme.textSecondary)
+                                    .foregroundStyle(editIcon == preset ? folderAccent : PulseTheme.textSecondary)
                                     .frame(width: 36, height: 36)
-                                    .background(RoundedRectangle(cornerRadius: 9).fill(editIcon == preset ? PulseTheme.emerald500.opacity(0.2) : PulseTheme.chipFill))
+                                    .background(RoundedRectangle(cornerRadius: 9).fill(editIcon == preset ? folderAccent.opacity(0.2) : PulseTheme.chipFill))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 9)
-                                            .strokeBorder(editIcon == preset ? PulseTheme.accent : Color.clear, lineWidth: 1.5),
+                                            .strokeBorder(editIcon == preset ? folderAccent : Color.clear, lineWidth: 1.5),
                                     )
                             }
                             .buttonStyle(PulseButtonStyle())
@@ -290,19 +298,19 @@ struct FoldersManageSheet: View {
                     Image(systemName: "chevron.right")
                 }
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(PulseTheme.accent)
+                .foregroundStyle(folderAccent)
             }
             .buttonStyle(.plain)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.ultraThinMaterial))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
     }
 
     // create mode
 
     private var createFill: AnyShapeStyle {
-        PulseFolderDraft.isValidName(newName) ? AnyShapeStyle(PulseTheme.brandGradient) : AnyShapeStyle(PulseTheme.zinc(300))
+        PulseFolderDraft.isValidName(newName) ? folderActionFill : AnyShapeStyle(PulseTheme.chipFill)
     }
 
     private var createIconRow: some View {
@@ -329,16 +337,17 @@ struct FoldersManageSheet: View {
         } label: {
             Image(systemName: PulseFolderIconId(rawValue: preset)?.symbolName ?? "folder")
                 .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(selected ? PulseTheme.accent : PulseTheme.textSecondary)
+                .foregroundStyle(selected ? folderAccent : PulseTheme.textSecondary)
                 .frame(width: 46, height: 46)
-                .background(RoundedRectangle(cornerRadius: 12).fill(selected ? PulseTheme.emerald500.opacity(0.2) : PulseTheme.chipFill))
+                .background(RoundedRectangle(cornerRadius: 12).fill(selected ? folderAccent.opacity(0.2) : PulseTheme.chipFill))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(selected ? PulseTheme.accent : Color.clear, lineWidth: 2),
+                        .strokeBorder(selected ? folderAccent : Color.clear, lineWidth: 2),
                 )
         }
         .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel("Icon \(preset)\(selected ? ", selected" : "")")
+        .accessibilityLabel("Icon \(preset)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private var createForm: some View {
@@ -367,7 +376,7 @@ struct FoldersManageSheet: View {
             } label: {
                 Group {
                     if busyFolderId == "creating" {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(folderActionInk)
                     } else {
                         Text("Create folder")
                             .font(.system(size: 14, weight: .bold))
@@ -375,13 +384,13 @@ struct FoldersManageSheet: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 46)
                 .background(RoundedRectangle(cornerRadius: 14).fill(createFill))
-                .foregroundStyle(.white)
+                .foregroundStyle(PulseFolderDraft.isValidName(newName) ? folderActionInk : PulseTheme.textSecondary)
             }
             .buttonStyle(PulseButtonStyle())
             .disabled(!PulseFolderDraft.isValidName(newName) || busyFolderId == "creating")
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.ultraThinMaterial))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
     }
 
@@ -415,7 +424,7 @@ struct FoldersManageSheet: View {
                         HStack(spacing: 10) {
                             Image(systemName: checked.contains(conv.id) ? "checkmark.circle.fill" : "circle")
                                 .font(.system(size: 19))
-                                .foregroundStyle(checked.contains(conv.id) ? PulseTheme.accent : PulseTheme.zinc(300))
+                                .foregroundStyle(checked.contains(conv.id) ? folderAccent : PulseTheme.zinc(300))
                             RowAvatar(
                                 name: rowTitle(conv),
                                 colorName: conv.isGroup ? nil : conv.members.first?.color,
@@ -432,6 +441,7 @@ struct FoldersManageSheet: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(checked.contains(conv.id) ? .isSelected : [])
                 }
             }
             Button {
@@ -439,22 +449,22 @@ struct FoldersManageSheet: View {
             } label: {
                 Group {
                     if busyFolderId == folder.id {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(folderActionInk)
                     } else {
                         Text("Save")
                             .font(.system(size: 14, weight: .bold))
                     }
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(RoundedRectangle(cornerRadius: 12).fill(PulseTheme.brandGradient))
-                .foregroundStyle(.white)
+                .background(RoundedRectangle(cornerRadius: 12).fill(folderActionFill))
+                .foregroundStyle(folderActionInk)
             }
             .buttonStyle(PulseButtonStyle())
             .disabled(busyFolderId == folder.id)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.emerald500.opacity(0.05)))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PulseTheme.emerald500.opacity(0.3), lineWidth: 1))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(folderAccent.opacity(0.05)))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(folderAccent.opacity(0.3), lineWidth: 1))
     }
 
     private func rowTitle(_ conv: WireConversationSummary) -> String {

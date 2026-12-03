@@ -68,6 +68,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -1630,6 +1633,9 @@ private fun MirrorOwnedFoldersSheet(
         }
     }
 
+    val accent = BotanicalChrome.accent
+    val inkOnAccent = app.pulse.ui.pulseInkOnAccent(accent)
+    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     MirrorSheet(title = "Folders", onDismiss = onDismiss) {
         MirrorSheetScroll {
             if (editingFolder != null) {
@@ -1639,7 +1645,7 @@ private fun MirrorOwnedFoldersSheet(
                 var selected by remember(folder.id) { mutableStateOf(folder.conversationIds.toSet()) }
                 Text(
                     "Chats in \u201C${folder.name}\u201D",
-                    color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                    color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                 )
                 for (convo in conversations.filter { !it.isSelf }) {
@@ -1648,34 +1654,36 @@ private fun MirrorOwnedFoldersSheet(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (checked) MirrorArt.ChipActive else Color.Transparent)
-                            .clickable(enabled = !createBusy) {
+                            .background(if (checked) accent.copy(alpha = 0.16f) else Color.Transparent)
+                            .heightIn(min = 48.dp)
+                            .semantics { this.selected = checked }
+                            .clickable(enabled = !createBusy, role = Role.Button) {
                                 selected = if (checked) selected - convo.id else selected + convo.id
                             }
                             .padding(horizontal = 8.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        MirrorLucideIcon(if (checked) "LCheck" else "LFolder", tint = if (checked) MirrorArt.Accent2 else MirrorArt.Faint, modifier = Modifier.size(16.dp))
-                        Text(convo.title, color = MirrorArt.Text, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        MirrorLucideIcon(if (checked) "LCheck" else "LFolder", tint = if (checked) accent else secondary, modifier = Modifier.size(16.dp))
+                        Text(convo.title, color = BotanicalChrome.text, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                     Text(
                         "Cancel",
-                        color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                        color = secondary, fontSize = 12.sp, fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
-                            .background(MirrorArt.White7)
+                            .background(BotanicalChrome.field)
                             .clickable(enabled = !createBusy) { editingFolder = null }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                     )
                     Text(
-                        "Save chats",
-                        color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                        if (createBusy) "Saving…" else "Save chats",
+                        color = inkOnAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
-                            .background(MirrorArt.Accent)
+                            .background(accent)
                             .clickable(enabled = !createBusy) {
                                 val payload = selected.toList()
                                 mutate({ repository.setFolderConversations(folder.id, payload).getOrThrow() }) {
@@ -1696,12 +1704,12 @@ private fun MirrorOwnedFoldersSheet(
                         textAlign = TextAlign.Center,
                     )
                 } else {
-                    Text("Loading...", color = MirrorArt.Faint, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), textAlign = TextAlign.Center)
+                    Text("Loading...", color = secondary, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), textAlign = TextAlign.Center)
                 }
             }
             val loaded = folders
             if (loaded != null && loaded.isEmpty()) {
-                Text("No folders yet - create your first one below", color = MirrorArt.Faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
+                Text("No folders yet - create your first one below", color = secondary, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
             }
             for (folder in loaded ?: emptyList()) {
                 val active = folder.id == activeFolderId
@@ -1718,17 +1726,17 @@ private fun MirrorOwnedFoldersSheet(
                             value = renameDraft,
                             onValueChange = { if (!createBusy && it.length <= 24) renameDraft = it },
                             singleLine = true,
-                            textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                            cursorBrush = SolidColor(MirrorArt.Accent2),
+                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                            cursorBrush = SolidColor(accent),
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(MirrorArt.White7)
+                                .background(BotanicalChrome.field)
                                 .padding(horizontal = 10.dp, vertical = 8.dp),
                         )
                         Text(
                             "Save",
-                            color = MirrorArt.Accent2, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                            color = accent, fontSize = 12.sp, fontWeight = FontWeight.Bold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable(enabled = renameDraft.isNotBlank() && !createBusy) {
@@ -1746,40 +1754,41 @@ private fun MirrorOwnedFoldersSheet(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (active) MirrorArt.ChipActive else Color.Transparent)
-                            .clickable(enabled = !createBusy) { onPick(if (active) null else folder.id) }
+                            .background(if (active) accent.copy(alpha = 0.16f) else Color.Transparent)
+                            .semantics { this.selected = active }
+                            .clickable(enabled = !createBusy, role = Role.Button) { onPick(if (active) null else folder.id) }
                             .padding(horizontal = 8.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        MirrorLucideIcon(folderGlyphName(folder.emoji) ?: "LFolder", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-                        Text(folder.name, color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                        Text(folder.conversationIds.size.toString(), color = MirrorArt.Faint, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        MirrorLucideIcon(folderGlyphName(folder.emoji) ?: "LFolder", tint = accent, modifier = Modifier.size(16.dp))
+                        Text(folder.name, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                        Text(folder.conversationIds.size.toString(), color = secondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         // web row kebab: rename / chats / delete
                         Box(
                             Modifier
-                                .size(28.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .clickable(enabled = !createBusy) { renamingId = folder.id; renameDraft = folder.name },
+                                .clickable(enabled = !createBusy, role = Role.Button, onClickLabel = "Rename folder") { renamingId = folder.id; renameDraft = folder.name },
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LPenLine", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+                            MirrorLucideIcon("LPenLine", tint = secondary, modifier = Modifier.size(14.dp))
                         }
                         Box(
                             Modifier
-                                .size(28.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .clickable(enabled = !createBusy) { editingFolder = folder },
+                                .clickable(enabled = !createBusy, role = Role.Button, onClickLabel = "Edit chats in folder") { editingFolder = folder },
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LUsers", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+                            MirrorLucideIcon("LUsers", tint = secondary, modifier = Modifier.size(14.dp))
                         }
                         Box(
                             Modifier
-                                .size(28.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .background(if (confirmDeleteId == folder.id) MirrorArt.Red else Color.Transparent)
-                                .clickable(enabled = !createBusy) {
+                                .clickable(enabled = !createBusy, role = Role.Button, onClickLabel = if (confirmDeleteId == folder.id) "Confirm folder deletion" else "Delete folder") {
                                     if (confirmDeleteId == folder.id) {
                                         confirmDeleteId = null
                                         mutate({ repository.deleteFolder(folder.id).getOrThrow() }) {
@@ -1800,11 +1809,11 @@ private fun MirrorOwnedFoldersSheet(
             if (!createOpen) {
                 Text(
                     "+ New folder",
-                    color = MirrorArt.Accent2, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                    color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(MirrorArt.White7)
+                        .background(BotanicalChrome.field)
                         .clickable(enabled = !createBusy) { createOpen = true }
                         .padding(horizontal = 8.dp, vertical = 10.dp),
                     textAlign = TextAlign.Center,
@@ -1814,30 +1823,30 @@ private fun MirrorOwnedFoldersSheet(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(MirrorArt.White7)
+                        .background(BotanicalChrome.field)
                         .padding(8.dp),
                 ) {
                     BasicTextField(
                         value = newName,
                         onValueChange = { if (!createBusy && it.length <= 24) newName = it },
                         singleLine = true,
-                        textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                        cursorBrush = SolidColor(MirrorArt.Accent2),
+                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                        cursorBrush = SolidColor(accent),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .background(MirrorArt.White10)
+                            .background(BotanicalChrome.field)
                             .padding(horizontal = 10.dp, vertical = 8.dp),
                         decorationBox = { inner ->
                             if (newName.isBlank()) {
-                                Text("Folder name (1-24 characters)", color = MirrorArt.Faint, fontSize = 13.sp)
+                                Text("Folder name (1-24 characters)", color = secondary, fontSize = 13.sp)
                             }
                             inner()
                         },
                     )
                     Text(
                         "ICON",
-                        color = MirrorArt.Faint, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
+                        color = secondary, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
                         modifier = Modifier.padding(start = 2.dp, top = 8.dp, bottom = 4.dp),
                     )
                     // web FOLDER_ICON_IDS registry - the 8 designed icons
@@ -1849,20 +1858,21 @@ private fun MirrorOwnedFoldersSheet(
                             val active = icon == newIcon
                             Box(
                                 Modifier
-                                    .size(30.dp)
+                                    .size(48.dp)
                                     .clip(CircleShape)
-                                    .background(if (active) MirrorArt.Accent else MirrorArt.White10)
-                                    .clickable(enabled = !createBusy) { newIcon = icon },
+                                    .background(if (active) accent else BotanicalChrome.field)
+                                    .semantics { this.selected = active }
+                                    .clickable(enabled = !createBusy, role = Role.Button, onClickLabel = "Choose ${icon} icon") { newIcon = icon },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                MirrorLucideIcon(folderGlyphName(icon) ?: "LFolder", tint = if (active) Color.White else MirrorArt.TextSoft, modifier = Modifier.size(15.dp))
+                                MirrorLucideIcon(folderGlyphName(icon) ?: "LFolder", tint = if (active) inkOnAccent else secondary, modifier = Modifier.size(15.dp))
                             }
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
                         Text(
                             "Cancel",
-                            color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                            color = secondary, fontSize = 12.sp, fontWeight = FontWeight.Bold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable(enabled = !createBusy) { createOpen = false; newName = "" }
@@ -1870,11 +1880,11 @@ private fun MirrorOwnedFoldersSheet(
                         )
                         Text(
                             if (createBusy) "Creating..." else "Create folder",
-                            color = if (newName.isNotBlank()) Color.White else MirrorArt.Faint,
+                            color = if (newName.isNotBlank() && !createBusy) inkOnAccent else secondary,
                             fontSize = 12.sp, fontWeight = FontWeight.Bold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (newName.isNotBlank() && !createBusy) MirrorArt.Accent else MirrorArt.White10)
+                                .background(if (newName.isNotBlank() && !createBusy) accent else BotanicalChrome.field)
                                 .clickable(enabled = newName.isNotBlank() && !createBusy) {
                                     val name = newName.trim(); val icon = newIcon
                                     var created: FolderSummary? = null
@@ -1889,7 +1899,7 @@ private fun MirrorOwnedFoldersSheet(
                 }
             }
             if (notice.isNotEmpty()) {
-                Text(notice, color = MirrorArt.Dim, fontSize = 12.sp, modifier = Modifier.clickable(enabled = loadFailed && !createBusy) { reloadKey++ }.padding(8.dp))
+                Text(notice, color = secondary, fontSize = 12.sp, modifier = Modifier.clickable(enabled = loadFailed && !createBusy) { reloadKey++ }.padding(8.dp))
             }
             }
         }
