@@ -36,6 +36,7 @@ jobs:
           mkdir -p dist
           cp "$apk" "dist/Anuxeve-${GITHUB_SHA:0:12}.apk"
           (cd dist && sha256sum ./*.apk > SHA256SUMS)
+          { printf '### APK SHA-256\n\n```text\n'; cat dist/SHA256SUMS; printf '```\n'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: anuxeve-android-apk-${{ github.sha }}
