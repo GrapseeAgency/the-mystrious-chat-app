@@ -898,7 +898,7 @@ private fun EditGroup(title: String, content: @Composable () -> Unit) {
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(20.dp))
-                .background(SubPageInk.Panel)
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
                 .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(20.dp))
                 .padding(12.dp),
         ) {
@@ -932,17 +932,17 @@ private fun EditInput(
         singleLine = singleLine,
         maxLines = if (singleLine) 1 else 3,
         textStyle = TextStyle(color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, lineHeight = 19.sp),
-        cursorBrush = SolidColor(MirrorArt.Accent),
+        cursorBrush = SolidColor(BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)),
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0x14FFFFFF))
+            .background(BotanicalChrome.control(Color(0x14FFFFFF), 0xF236293B, 0xF22B3B3C))
             .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 10.dp),
         decorationBox = { inner ->
             Box {
                 if (value.isBlank() && placeholder.isNotBlank()) {
-                    Text(placeholder, color = SubPageInk.Zinc600, fontSize = 14.sp)
+                    Text(placeholder, color = BotanicalChrome.control(SubPageInk.Zinc600, 0xFFAA96A6, 0xFF8DA8A1), fontSize = 14.sp)
                 }
                 inner()
             }

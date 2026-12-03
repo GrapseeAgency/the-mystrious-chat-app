@@ -113,15 +113,23 @@ struct ProfileEditView: View {
     @State private var profileDrafts = PulseProfileDraftJournal(defaults: .standard)
 
     private var viewer: PulseViewer? { prefs.viewer }
+    private var seasonal: Bool { prefs.uiTheme.seasonalAppearance != nil }
+    private var formRowMaterial: AnyView? {
+        seasonal ? AnyView(PulseTheme.emberChrome.opacity(0.88)) : nil
+    }
 
     var body: some View {
         NavigationStack {
             Form {
                 if loaded {
                     identitySection
+                        .listRowBackground(formRowMaterial)
                     statusSection
+                        .listRowBackground(formRowMaterial)
                     colorSection
+                        .listRowBackground(formRowMaterial)
                     handleSection
+                        .listRowBackground(formRowMaterial)
                     saveSection
                 } else {
                     Section {
@@ -129,8 +137,11 @@ struct ProfileEditView: View {
                         if let notice { Text(notice).foregroundStyle(PulseTheme.amber600) }
                         if !loadingProfile { Button("Retry loading profile", action: seedFromViewer) }
                     }
+                    .listRowBackground(formRowMaterial)
                 }
             }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .seasonalSubpage()
             .navigationTitle("Edit profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -400,7 +411,7 @@ struct ProfileEditView: View {
             } label: {
                 Group {
                     if saving {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(canSave && seasonal ? PulseTheme.emberChrome : .white)
                     } else {
                         Label("Save changes", systemImage: "checkmark")
                             .font(.system(size: 15, weight: .bold))
@@ -408,8 +419,8 @@ struct ProfileEditView: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .listRowBackground(canSave ? PulseTheme.emerald : PulseTheme.zinc(300))
-            .foregroundStyle(.white)
+            .listRowBackground(canSave ? (seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald) : PulseTheme.zinc(300))
+            .foregroundStyle(canSave && seasonal ? PulseTheme.emberChrome : .white)
             .disabled(!canSave || operationTask != nil)
             if let notice {
                 Text(notice)

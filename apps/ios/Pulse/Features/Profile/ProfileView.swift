@@ -837,6 +837,25 @@ struct ProfileView: View {
     private var appearanceCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             emberCardHeader("Appearance")
+            Button {
+                PulseHaptics.tap()
+                onOpenSettings()
+            } label: {
+                HStack {
+                    Label("App theme", systemImage: "paintbrush")
+                        .foregroundStyle(PulseTheme.emberGlowTop)
+                    Spacer()
+                    Text(prefs.uiTheme.appearanceTitle)
+                        .foregroundStyle(PulseTheme.emberText)
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(PulseTheme.emberDim)
+                }
+                .font(.subheadline)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens Settings, where you can change the app theme.")
             Picker("Mode", selection: Binding(
                 get: { prefs.appearance },
                 set: { prefs.setAppearance($0) },
