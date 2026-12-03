@@ -89,6 +89,7 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,file_name,media_type,media_size,expiry_seconds,expires_at) VALUES($1,$2,$3,$4,$5,'none',$5,$6,$7,$8,CASE WHEN $8=0 THEN NULL ELSE now()+make_interval(secs=>$8) END) RETURNING "+messageColumns,id,room,owner,clientID,name,kind,len(data),expiry));if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,data,digest);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3) ON CONFLICT(account_id,day_utc) DO UPDATE SET bytes=upload_accounting.bytes+excluded.bytes",owner,now.Format("2006-01-02"),len(data));err!=nil{return err}
+ if err=nativeRestoreArchivedRecipients(ctx,tx,room,owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  respond(w,201,map[string]any{"roomId":room,"message":m});return nil
 }

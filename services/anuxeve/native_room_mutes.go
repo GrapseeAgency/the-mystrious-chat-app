@@ -40,7 +40,7 @@ func(s *server) nativeRoomMute(w http.ResponseWriter,r *http.Request)error{
   if _,err=tx.ExecContext(ctx,`DELETE FROM native_push_outbox q USING messages m,native_push_devices d
    WHERE q.message_id=m.id AND q.device_id=d.id AND m.room_id=$1 AND d.account_id=$2`,room,owner);err!=nil{return err}
  }
- if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
+ if err=s.emitNativePersonalRoomUpdate(ctx,tx,room,owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  var stamp any
  if until!=nil{stamp=nativeStamp(*until)}

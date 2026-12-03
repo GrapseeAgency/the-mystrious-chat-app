@@ -789,6 +789,14 @@ ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_start int CHECK(q
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_end int CHECK(quiet_end BETWEEN 0 AND 1439);
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_timezone text CHECK(length(quiet_timezone) BETWEEN 1 AND 128);
 
+-- Archive state belongs to one room participant.
+CREATE TABLE IF NOT EXISTS native_room_archives (
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ archived_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(room_id,account_id)
+);
+
 -- Read-state broadcasts are control messages, never notification banners.
 CREATE TABLE IF NOT EXISTS native_push_read_outbox (
  room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,

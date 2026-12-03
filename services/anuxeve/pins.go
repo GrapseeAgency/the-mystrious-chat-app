@@ -26,7 +26,7 @@ func(s *server) pinConversation(w http.ResponseWriter,r *http.Request)error{
  }else if !*b.Pinned&&pinned!=nil{
   if _,err=tx.ExecContext(ctx,"DELETE FROM room_pins WHERE account_id=$1 AND room_id=$2",owner,room);err!=nil{return err};pinned=nil
  }
- if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
+ if err=s.emitNativePersonalRoomUpdate(ctx,tx,room,owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ok":true,"conversationPreferenceVersion":1,"conversationId":room,"userId":owner,"pinned":pinned!=nil,"pinnedAt":pinned});return nil
 }
 func(s *server) pinnedMessages(w http.ResponseWriter,r *http.Request)error{
