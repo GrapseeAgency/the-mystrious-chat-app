@@ -23,13 +23,31 @@ async function fixture(run) {
   const dir = await mkdtemp(join(tmpdir(), 'media-access-'))
   const db = new PrismaClient({ datasourceUrl: `file:${join(dir, 'test.sqlite')}` })
   try {
-    for (const name of ['User', 'Conversation', 'ConversationParticipant', 'Message', 'StatusStory']) await table(db, name)
+    // R107: UserBlock joined the fixture because the real storyAudience gate
+    // (now bound with its real implementation) probes the block table on the
+    // own-live-story reachability path; without it the raw query fails with
+    // "no such table" instead of a decision.
+    for (const name of ['User', 'Conversation', 'ConversationParticipant', 'Message', 'StatusStory', 'UserBlock']) await table(db, name)
     await db.user.create({ data: { id: 'member', name: 'member', sessionTokenHash: hashSessionToken('synthetic-member'), legacyTokenHashes: '[]' } })
     await db.user.create({ data: { id: 'stranger', name: 'stranger', sessionTokenHash: hashSessionToken('synthetic-stranger'), legacyTokenHashes: '[]' } })
     await db.conversation.create({ data: { id: 'room', isGroup: true } })
     await db.conversationParticipant.create({ data: { id: 'cp1', userId: 'member', conversationId: 'room' } })
     await db.message.create({ data: { id: 'm1', conversationId: 'room', senderId: 'member', content: 'photo', imagePath: 'photo-1.jpg' } })
-    const mediaAccessDecision = await load('src/lib/media-access.ts', { db, bearerToken, tokenAccepted, hashSessionToken }, 'mediaAccessDecision')
+    // R107: media-access.ts now consults the story-circle probe, the
+    // retirement registry, the protected-upload ledger and the private-profile
+    // gates. Its functions are extracted from an eval whose scope carries
+    // ONLY these bindings, so every new dependency must be bound HERE with
+    // its real implementation (all four are self-adapting sqlite_master
+    // probes against this suite's schema; an unstubbed binding would
+    // ReferenceError in the stripped-import eval and turn every decision
+    // into a false denial).
+    const { storyAudience, storyCirclesReady } = await load('src/lib/story-access.ts', { Prisma }, '({storyAudience,storyCirclesReady})')
+    const { isRetiredMedia } = await load('src/lib/anuxeve/retired-media.ts', { db }, '({isRetiredMedia})')
+    const { protectedUploadExists } = await load('src/lib/anuxeve/upload-quota.ts', { isRetiredMedia }, '({protectedUploadExists})')
+    const { requireActionActor } = await load('src/lib/wallet-authorization.ts', { db, bearerToken, tokenAccepted }, '({requireActionActor})')
+    const { privateAccountEnabled } = await load('src/lib/privacy-preferences.ts', {}, '({privateAccountEnabled})')
+    const { profileViewer, canReadPrivateProfile, privateCoverProtected } = await load('src/lib/anuxeve/private-profile.ts', { db, Prisma, requireActionActor, privateAccountEnabled }, '({profileViewer,canReadPrivateProfile,privateCoverProtected})')
+    const mediaAccessDecision = await load('src/lib/media-access.ts', { db, bearerToken, tokenAccepted, hashSessionToken, Prisma, storyAudience, storyCirclesReady, isRetiredMedia, protectedUploadExists, profileViewer, canReadPrivateProfile, privateCoverProtected }, 'mediaAccessDecision')
     const request = (token) => new Request('https://media.test/api/uploads/photo-1.jpg',
       token ? { headers: { authorization: `Bearer ${token}` } } : {})
     await run({ db, mediaAccessDecision, request })

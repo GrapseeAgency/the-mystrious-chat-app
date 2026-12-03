@@ -73,7 +73,11 @@ test('rejoining repairs projections independently of outbox contents and Swift i
   assert.match(recovery, /revision != self.notificationRefreshRevision/)
   assert.ok(recovery.indexOf('Task.sleep(nanoseconds: 500_000_000)') < recovery.indexOf('let revision = self.notificationRefreshRevision'))
 
-  for (const start of ['case .messageNew(let conversationId, let raw):', 'case .messageDeleted(let room, let raw):', 'case .messageReact(let room, let raw):', 'case .conversationUpdated:']) {
+  // R107: conversationUpdated now carries (room, raw) on the wire (the DM
+  // retirement receipt rides it), so the source anchor follows the current
+  // case shape; the block still ends the inbox-repair contract with
+  // realtimeRefreshTick + noteInboxChanged.
+  for (const start of ['case .messageNew(let conversationId, let raw):', 'case .messageDeleted(let room, let raw):', 'case .messageReact(let room, let raw):', 'case .conversationUpdated(let room,let raw):']) {
     const event = session.split(start)[1].split('\n        case ')[0]
     assert.match(event, /noteInboxChanged\(\)/)
   }

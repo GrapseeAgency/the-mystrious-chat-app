@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { stripTypeScriptTypes } from 'node:module'
-import { privacyPreferenceEnabled, privacyPreferenceSnapshot } from '../../src/lib/privacy-preferences.ts'
+import { privacyPreferenceEnabled, privacyPreferenceSnapshot, privateAccountEnabled } from '../../src/lib/privacy-preferences.ts'
 import { clientIdFrom } from '../../src/lib/section10-contracts.ts'
 import * as settingsContracts from '../../src/lib/settings-contracts.ts'
 import { receiptRecipients } from '../../src/lib/read-receipt.ts'
@@ -29,7 +29,7 @@ test('actual serializers hide timestamps without viewer context and preserve the
  const source=(await readFile(new URL('../../src/lib/serializers.ts',import.meta.url),'utf8'))
   .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm,'')
   .replace(/^export \{[^}]+\} from [^\n]+$/gm,'').replace(/^export /gm,'')
- const {mapUser,membersForViewer}=new Function('privacyPreferenceEnabled','path',stripTypeScriptTypes(source,{mode:'transform'})+';return {mapUser,membersForViewer}')(privacyPreferenceEnabled,path)
+ const {mapUser,membersForViewer}=new Function('privacyPreferenceEnabled','privateAccountEnabled','path',stripTypeScriptTypes(source,{mode:'transform'})+';return {mapUser,membersForViewer}')(privacyPreferenceEnabled,privateAccountEnabled,path)
  const stamp=new Date('2026-10-24T00:00:00Z')
  const user={id:'owner',name:'Owner',about:'',color:'amber',avatar:null,statusEmoji:null,statusText:null,createdAt:stamp,lastSeenAt:stamp}
  const prepared=[{id:'membership',user:{...user,preferences:'{"readReceipts":false}'},lastReadAt:stamp,role:'member',readIntentState:{revision:'original'}}]

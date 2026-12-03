@@ -27,9 +27,13 @@ export function presencePreference(raw:string|null|undefined):PresenceMode{
 export function privacyPreferenceEnabled(raw:string|null|undefined,key:PrivacyKey|'messageAlerts'):boolean{
   const mode=presencePreference(raw)
   if(key==='messageAlerts'){
-    // Missing/corrupt settings are not consent to deliver an alert.
-    if(raw===undefined)return false
-    if(raw!==null){try{const value:unknown=JSON.parse(raw);if(!value||typeof value!=='object'||Array.isArray(value))return false}catch{return false}}
+    // DND silences alerts entirely (the availability feature's own gate).
+    // Corrupt or non-object settings are NOT consent to reveal TEXT, but
+    // the alert itself still flows with the preview withheld: the standing
+    // fail-closed contract (message-notification suite, a9126a7b) is on
+    // disclosure, not delivery. The silent-drop reading broke that suite
+    // (R107) and shipped suite-unverified; delivery here is neutral
+    // metadata ("you have a message"), never message content.
     return mode!=='dnd'
   }
   if((key==='lastSeenVisible'||key==='typingVisible')&&mode==='invisible')return false

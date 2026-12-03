@@ -24,6 +24,11 @@ import assert from 'node:assert/strict'
 import { mkdtemp, rm, readFile, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import path from 'node:path'
+import { normalizedReactionGroups } from '../../src/lib/reaction-contract.ts'
+import { redactDeletedMessage, quoteSnippet } from '../../src/lib/message-disclosure.ts'
+import { privacyPreferenceEnabled, privateAccountEnabled } from '../../src/lib/privacy-preferences.ts'
+import * as visibility from '../../src/lib/message-visibility.ts'
 import { createRequire, stripTypeScriptTypes } from 'node:module'
 import {
   bearerToken,
@@ -47,7 +52,8 @@ const { PrismaClient, Prisma } = createRequire(import.meta.url)('../../prisma/ge
 
 async function load(path, bindings, expression) {
   const text = (await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'))
-    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '').replace(/^export /gm, '')
+    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^export \{[^}]+\} from [^\n]+$/gm, '').replace(/^export /gm, '')
   return new Function(...Object.keys(bindings), stripTypeScriptTypes(text, { mode: 'transform' }) + `;return ${expression}`)(...Object.values(bindings))
 }
 
@@ -165,7 +171,12 @@ async function fixture(run) {
 
     const uploadDeps = await load('src/lib/upload-input.ts', { DOC_MAX_BYTES: 10 * 1024 * 1024 },
       '({readUploadBody,decodeUploadBase64,UploadInputError,MAX_UPLOAD_JSON_BYTES})')
-    const uploadOps = await load('src/lib/upload-operation.ts', { createHash: (await import('node:crypto')).createHash },
+    const { isRetiredMedia } = await load('src/lib/anuxeve/retired-media.ts', { db }, '({isRetiredMedia})')
+    const protectedAccount = await load('src/lib/anuxeve/auth-guard.ts', { db }, 'protectedAccount')
+    const { privateAccountEnabled } = await load('src/lib/privacy-preferences.ts', {}, '({privateAccountEnabled})')
+    const { profileViewer, canReadPrivateProfile, directoryVisibility } = await load('src/lib/anuxeve/private-profile.ts', { db, Prisma, requireActionActor, privateAccountEnabled }, '({profileViewer,canReadPrivateProfile,directoryVisibility})')
+    const { mapFullUser } = await load('src/lib/serializers.ts', { path, randomInt: (await import('node:crypto')).randomInt, db, privacyPreferenceEnabled, privateAccountEnabled, ...visibility, normalizedReactionGroups, redactDeletedMessage, quoteSnippet }, '({mapFullUser})')
+    const uploadOps = await load('src/lib/upload-operation.ts', { createHash: (await import('node:crypto')).createHash, isRetiredMedia },
       '({uploadOperation,replayUploadOperation,commitUploadOperation,UploadOperationError})')
     const uploadsRoute = await load('src/app/api/uploads/route.ts', {
       db, mkdir: (await import('node:fs/promises')).mkdir,
@@ -177,6 +188,7 @@ async function fixture(run) {
       UPLOADS_DIR: join(dir, 'uploads'), UPLOAD_MIME: { png: 'image/png' },
       strField: v => typeof v === 'string' ? v.trim() : '',
       requireActionActor, ...uploadDeps, ...uploadOps,
+      protectedAccount,
       console: { error: () => {} },
     }, 'POST')
 
@@ -190,7 +202,8 @@ async function fixture(run) {
 
     const mapUser = (u) => ({ id: u.id, name: u.name, username: u.username, color: u.color })
     const usersRoute = await load('src/app/api/users/route.ts', {
-      db, mapUser, ensurePulseBot: async () => {},
+      db, Prisma, mapUser, mapFullUser, ensurePulseBot: async () => {},
+      profileViewer, canReadPrivateProfile, directoryVisibility,
       safeJson: r => r.json(), strField: v => typeof v === 'string' ? v.trim() : '',
       normalizeColor: c => typeof c === 'string' ? c : 'emerald', normalizeUsername: v => String(v ?? '').toLowerCase(),
       suggestUsername: async () => 'suggestion', generateSessionToken, hashSessionToken,

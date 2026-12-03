@@ -46,8 +46,8 @@ function AnuxeveWorldContent({viewer,subject,onScene}:{viewer:string;subject:str
  }
  const q=useQuery({queryKey:key,queryFn:({signal})=>request({signal}),retry:false,gcTime:0,refetchInterval:15000})
  const r=q.isError?undefined:q.data
- useEffect(()=>{onScene?.(r?.scene??'classic')},[r?.scene,onScene])
- useEffect(()=>{stop()},[r?.music,viewer,subject])
+ useEffect(()=>{const id=requestAnimationFrame(()=>onScene?.(r?.scene??'classic'));return()=>cancelAnimationFrame(id)},[r?.scene,onScene])
+ useEffect(()=>{const id=requestAnimationFrame(()=>stop());return()=>cancelAnimationFrame(id)},[r?.music,viewer,subject])
  const play=async()=>{
   if(playing){stop();return}if(!r||r.music==='none')return
   try{

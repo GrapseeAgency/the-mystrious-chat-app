@@ -27,7 +27,11 @@ const { io } = createRequire(new URL('../../mini-services/pulse-socket/package.j
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-function event(socket, name, predicate = () => true, timeoutMs = 4000) {
+function event(socket, name, predicate = () => true, timeoutMs = 8000) {
+  // R107: default raised 4000 -> 8000. Under the FULL suite's parallel relay
+  // spawns this suite's wait crossed 4s wall-clock with zero assertion
+  // relevance (it passes isolated; the contract is unchanged). The parent
+  // test keeps its 40s budget.
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => { socket.off(name, receive); reject(new Error(`Timed out: ${name}`)) }, timeoutMs)
     function receive(data) {

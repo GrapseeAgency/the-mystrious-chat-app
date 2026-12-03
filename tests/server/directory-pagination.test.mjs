@@ -8,11 +8,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire, stripTypeScriptTypes } from 'node:module'
 import { readFile } from 'node:fs/promises'
-const { PrismaClient } = createRequire(import.meta.url)('../../prisma/generated-client')
+const { PrismaClient, Prisma } = createRequire(import.meta.url)('../../prisma/generated-client')
+import { bearerToken, tokenAccepted } from '../../src/lib/session-token.ts'
+import { privateAccountEnabled, privacyPreferenceEnabled } from '../../src/lib/privacy-preferences.ts'
+import path from 'node:path'
+import { randomInt } from 'node:crypto'
+import { normalizedReactionGroups } from '../../src/lib/reaction-contract.ts'
+import { redactDeletedMessage, quoteSnippet } from '../../src/lib/message-disclosure.ts'
+import * as visibility from '../../src/lib/message-visibility.ts'
 
 async function load(path, bindings, expression) {
   const text = (await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'))
-    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '').replace(/^export /gm, '')
+    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^export \{[^}]+\} from [^\n]+$/gm, '').replace(/^export /gm, '')
   return new Function(...Object.keys(bindings), stripTypeScriptTypes(text, { mode: 'transform' }) + `;return ${expression}`)(...Object.values(bindings))
 }
 
@@ -36,8 +44,15 @@ test('a large directory pages by (name, id) keyset with no duplicates or gaps', 
   for (const [i, name] of names.entries()) {
     await db.$executeRawUnsafe('INSERT INTO User (id,name,username) VALUES (?,?,?)', `u${i}`, name, `handle${i}`)
   }
+  // R107: the users route now resolves the viewer and applies the private
+  // profile gates; their real implementations are chained (the sqlite
+  // probes self-adapt to this suite's schema).
+  const { requireActionActor } = await load('src/lib/wallet-authorization.ts', { db, bearerToken, tokenAccepted }, '({requireActionActor})')
+  const { profileViewer, canReadPrivateProfile, directoryVisibility } = await load('src/lib/anuxeve/private-profile.ts', { db, Prisma, requireActionActor, privateAccountEnabled }, '({profileViewer,canReadPrivateProfile,directoryVisibility})')
+  const { mapFullUser } = await load('src/lib/serializers.ts', { path, randomInt, db, privacyPreferenceEnabled, privateAccountEnabled, ...visibility, normalizedReactionGroups, redactDeletedMessage, quoteSnippet }, '({mapFullUser})')
   const h = await load('src/app/api/users/route.ts', {
-    db, mapUser, ensurePulseBot: noopBot,
+    db, Prisma, mapUser, mapFullUser, ensurePulseBot: noopBot,
+    profileViewer, canReadPrivateProfile, directoryVisibility,
     safeJson: r => r.json(), strField: v => typeof v === 'string' ? v.trim() : '',
     normalizeColor: c => typeof c === 'string' ? c : 'emerald', normalizeUsername: v => String(v ?? '').toLowerCase(),
     suggestUsername: async () => 'suggestion', generateSessionToken: () => 'tok', hashSessionToken: () => 'hash',

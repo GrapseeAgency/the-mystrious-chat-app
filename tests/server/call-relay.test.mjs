@@ -281,7 +281,14 @@ test('real call relay binds membership, signaling and disconnect to the admitted
       reached = once(authority, 'access-request')
       switching.emit('gcall:join', { conversationId: 'identity-held', kind: 'voice', user: { id: 'switch-old' }, joinAttemptId: 'switch' })
       await reached
-      await barrier(switching, 'switch-new')
+      // R107: d7749ae9 binds a socket to its original identity - a same-socket
+      // identity change is refused with join:error + server disconnect instead
+      // of re-binding. The held access must stay unusable either way: the
+      // disconnected socket's pending intent aborts and 'identity-held' stays
+      // null.
+      const refusedSwitch = event(switching, 'join:error')
+      switching.emit('join', { userId: 'switch-new' })
+      assert.equal((await refusedSwitch).error, 'Reconnect to change accounts.')
       heldAccess.shift()()
       assert.equal(await read('identity-held'), null)
       switching.disconnect()

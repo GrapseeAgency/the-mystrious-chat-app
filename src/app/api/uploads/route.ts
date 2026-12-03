@@ -76,7 +76,7 @@ export async function POST(req: Request) {
     return response
   } catch (error) {
     if (error instanceof UploadInputError) return NextResponse.json({ error: error.message }, { status: error.status, headers: privateHeaders })
-    console.error('[uploads] Upload processing failed')
+    console.error('[uploads] Upload processing failed', error)
     return NextResponse.json({ error: 'Upload was not saved. Please retry.' }, { status: 503, headers: privateHeaders })
   } finally { activeUploads-- }
 }

@@ -5,14 +5,20 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire, stripTypeScriptTypes } from 'node:module'
 import { bearerToken, tokenAccepted, hashSessionToken } from '../../src/lib/session-token.ts'
-import { privacyPreferenceSnapshot, privacyPreferenceEnabled } from '../../src/lib/privacy-preferences.ts'
+import { privacyPreferenceSnapshot, privacyPreferenceEnabled, privateAccountEnabled } from '../../src/lib/privacy-preferences.ts'
+import path from 'node:path'
+import { randomInt } from 'node:crypto'
+import { normalizedReactionGroups } from '../../src/lib/reaction-contract.ts'
+import { redactDeletedMessage, quoteSnippet } from '../../src/lib/message-disclosure.ts'
+import * as visibility from '../../src/lib/message-visibility.ts'
 import { clientIdFrom, opHash } from '../../src/lib/section10-contracts.ts'
 import * as settingsContracts from '../../src/lib/settings-contracts.ts'
 const { PrismaClient, Prisma } = createRequire(import.meta.url)('../../prisma/generated-client')
 
 async function load(path, bindings, expression) {
   const text = (await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'))
-    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '').replace(/^export /gm, '')
+    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^export \{[^}]+\} from [^\n]+$/gm, '').replace(/^export /gm, '')
   return new Function(...Object.keys(bindings), stripTypeScriptTypes(text, { mode: 'transform' }) + `;return ${expression}`)(...Object.values(bindings))
 }
 
@@ -205,10 +211,13 @@ async function profileFixture(run) {
       data: { id, name: id, about: 'kept bio', color: 'amber',
         sessionTokenHash: hashSessionToken(`synthetic-${id}`), legacyTokenHashes: '[]', preferences: '{"lastSeenVisible":false}' },
     })
-    const { requireActionOwner } = await load("src/lib/wallet-authorization.ts", { db, bearerToken, tokenAccepted, hashSessionToken }, "({requireActionOwner})")
+    const { requireActionOwner, requireActionActor } = await load("src/lib/wallet-authorization.ts", { db, bearerToken, tokenAccepted, hashSessionToken }, "({requireActionOwner,requireActionActor})")
+    const { mapFullUser } = await load('src/lib/serializers.ts', { path, randomInt, db, ...visibility, privacyPreferenceEnabled, privateAccountEnabled, normalizedReactionGroups, redactDeletedMessage, quoteSnippet }, '({mapFullUser})')
+    const { profileViewer, canReadPrivateProfile } = await load('src/lib/anuxeve/private-profile.ts', { db, Prisma, requireActionActor, privateAccountEnabled }, '({profileViewer,canReadPrivateProfile})')
     const feedHints = []
     const { PATCH, GET } = await load('src/app/api/users/[id]/route.ts', {
       db, Prisma, requireActionOwner, NextResponse: { json: Response.json }, privacyPreferenceEnabled,
+      mapFullUser, profileViewer, canReadPrivateProfile,
       safeJson: r => r.json(), strField: v => typeof v === 'string' ? v.trim() : '',
       notifySocket: async (...args) => feedHints.push(args),
       clientIdFrom, probeSettingsOp: settingsContracts.probeSettingsOp, settleSettingsOp: settingsContracts.settleSettingsOp,

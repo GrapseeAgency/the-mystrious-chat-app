@@ -19,7 +19,7 @@ export function AnuxeveCirclesPanel({viewer}:{viewer:string}){
   return r
  }
  const q=useQuery({queryKey:['story-circles',viewer,term,after],queryFn:({signal})=>request('?search='+encodeURIComponent(term)+'&after='+encodeURIComponent(after),{signal}),enabled:open,retry:false,gcTime:0})
- useEffect(()=>{if(q.data&&!draft)setDraft({mode:q.data.mode,revision:q.data.revision,selected:q.data.selected})},[q.data,draft])
+ useEffect(()=>{if(!q.data||draft)return;const id=requestAnimationFrame(()=>setDraft({mode:q.data.mode,revision:q.data.revision,selected:q.data.selected}));return()=>cancelAnimationFrame(id)},[q.data,draft])
  const m=useMutation({mutationFn:async(d:NonNullable<typeof draft>)=>{
   const r=await request('',{method:'POST',body:JSON.stringify({mode:d.mode,revision:d.revision,peerIds:d.selected.map(p=>p.id)})})
   if(r.revision!==d.revision+1||r.mode!==d.mode||JSON.stringify(r.selected.map(p=>p.id).sort())!==JSON.stringify(d.selected.map(p=>p.id).sort()))throw Error('Save not confirmed.')

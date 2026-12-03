@@ -5,13 +5,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire, stripTypeScriptTypes } from 'node:module'
 import { bearerToken, tokenAccepted, hashSessionToken } from '../../src/lib/session-token.ts'
-import { privacyPreferenceEnabled } from '../../src/lib/privacy-preferences.ts'
+import { privacyPreferenceEnabled, privateAccountEnabled } from '../../src/lib/privacy-preferences.ts'
 import { clientIdFrom } from '../../src/lib/section10-contracts.ts'
 import * as settingsContracts from '../../src/lib/settings-contracts.ts'
+import path from 'node:path'
+import { randomInt } from 'node:crypto'
+import { normalizedReactionGroups } from '../../src/lib/reaction-contract.ts'
+import { redactDeletedMessage, quoteSnippet } from '../../src/lib/message-disclosure.ts'
+import * as visibility from '../../src/lib/message-visibility.ts'
 const { PrismaClient, Prisma } = createRequire(import.meta.url)('../../prisma/generated-client')
 async function load(path, bindings, expression) {
   const text = (await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'))
-    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '').replace(/^export /gm, '')
+    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^export \{[^}]+\} from [^\n]+$/gm, '').replace(/^export /gm, '')
   return new Function(...Object.keys(bindings), stripTypeScriptTypes(text, { mode: 'transform' }) + `;return ${expression}`)(...Object.values(bindings))
 }
 async function fixture(run, routeDatabase = db => db) {
@@ -27,10 +33,17 @@ async function fixture(run, routeDatabase = db => db) {
     await db.$executeRawUnsafe('CREATE UNIQUE INDEX user_username_unique ON User(username)')
     for (const id of ['owner', 'other']) await db.user.create({ data: { id, name: id, about: 'kept bio', color: 'amber',
       sessionTokenHash: hashSessionToken(`synthetic-${id}`), legacyTokenHashes: '[]', preferences: '{"lastSeenVisible":false}' } })
-    const requireActionOwner = await load('src/lib/wallet-authorization.ts', { db, bearerToken, tokenAccepted }, 'requireActionOwner')
+    // R107: the users/[id] route now consults the private-profile gates and
+    // the real full-user serializer. Their real implementations are chained
+    // here (self-adapting against this suite's schema; the viewer resolution
+    // rides the same real wallet-authorization actor as the route itself).
+    const { requireActionOwner, requireActionActor } = await load('src/lib/wallet-authorization.ts', { db, bearerToken, tokenAccepted }, '({requireActionOwner,requireActionActor})')
+    const { mapFullUser } = await load('src/lib/serializers.ts', { path, randomInt, db, ...visibility, privacyPreferenceEnabled, privateAccountEnabled, normalizedReactionGroups, redactDeletedMessage, quoteSnippet }, '({mapFullUser})')
+    const { profileViewer, canReadPrivateProfile } = await load('src/lib/anuxeve/private-profile.ts', { db, Prisma, requireActionActor, privateAccountEnabled }, '({profileViewer,canReadPrivateProfile})')
     const feedHints = []
     const { PATCH } = await load('src/app/api/users/[id]/route.ts', {
       db: routeDatabase(db), Prisma, requireActionOwner, NextResponse: { json: Response.json }, privacyPreferenceEnabled,
+      mapFullUser, profileViewer, canReadPrivateProfile,
       safeJson: r => r.json(), strField: v => typeof v === 'string' ? v.trim() : '',
       notifySocket: async (...args) => feedHints.push(args),
       clientIdFrom, probeSettingsOp: settingsContracts.probeSettingsOp, settleSettingsOp: settingsContracts.settleSettingsOp,

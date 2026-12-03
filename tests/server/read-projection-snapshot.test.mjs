@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { randomInt } from 'node:crypto'
 import { createRequire, stripTypeScriptTypes } from 'node:module'
-import { privacyPreferenceEnabled } from '../../src/lib/privacy-preferences.ts'
+import { privacyPreferenceEnabled, privateAccountEnabled } from '../../src/lib/privacy-preferences.ts'
 import { normalizedReactionGroups } from '../../src/lib/reaction-contract.ts'
 import { redactDeletedMessage, quoteSnippet } from '../../src/lib/message-disclosure.ts'
 import * as visibility from '../../src/lib/message-visibility.ts'
@@ -81,7 +81,7 @@ async function fixture(run) {
       return target[key]
     } })
     const serializers = await load('src/lib/serializers.ts', {
-      path, randomInt, db: guardedDB, ...visibility, privacyPreferenceEnabled,
+      path, randomInt, db: guardedDB, ...visibility, privacyPreferenceEnabled, privateAccountEnabled,
       normalizedReactionGroups, redactDeletedMessage, quoteSnippet,
     }, '({buildConversationSummary,buildConversationDetail,CONVERSATION_FULL_INCLUDE})')
     const deps = { ...serializers, db: guardedDB, NextResponse: Response,

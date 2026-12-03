@@ -13,7 +13,14 @@ async function load(file, bindings, expression) {
   return new Function(...Object.keys(bindings), stripTypeScriptTypes(text, {mode:'transform'}) + `;return ${expression}`)(...Object.values(bindings))
 }
 const input = await load('src/lib/upload-input.ts', { DOC_MAX_BYTES }, '({readUploadBody,decodeUploadBase64,UploadInputError,MAX_UPLOAD_JSON_BYTES})')
-const receipts = await load('src/lib/upload-operation.ts', { createHash }, '({uploadOperation,replayUploadOperation,commitUploadOperation,UploadOperationError})')
+const receipts = await load('src/lib/upload-operation.ts', { createHash,
+  // R107: upload-operation.ts now consults the retirement registry on every
+  // receipt replay (src/lib/anuxeve/retired-media.ts). Its functions are
+  // extracted from an eval whose scope carries ONLY these bindings, so the
+  // stub must live HERE - the route-level binding set does not reach the
+  // already-extracted closure (an unstubbed binding ReferenceErrors and the
+  // lost-ack retry dies as a false 503, the duplicate-key race rethrows).
+  isRetiredMedia: async () => false }, '({uploadOperation,replayUploadOperation,commitUploadOperation,UploadOperationError})')
 const request = (body, headers = {}) => new Request('https://upload.test/api/uploads', {method:'POST',body:JSON.stringify(body),headers})
 const document = bytes => ({dataUrl:'data:text/plain;base64,' + Buffer.from(bytes).toString('base64')})
 async function fixture(run, overrides = {}) {
@@ -33,7 +40,14 @@ async function fixture(run, overrides = {}) {
       // like its web/native callers supply; this storage-contract suite stubs
       // the validator permissive (the real 401/403 authority matrix lives in
       // section16-endpoint-authorization.test.mjs against the real validator).
-      requireActionActor: async () => ({ userId: 'contract-uploader' }) }
+      requireActionActor: async () => ({ userId: 'contract-uploader' }),
+      // R107: the route additionally gates uploads for protected accounts
+      // (src/lib/anuxeve/auth-guard.ts). This storage-contract suite runs
+      // headerless against stubbed bindings, so the protected-account gate is
+      // stubbed permissive (the real matrix lives with the auth-guard suite;
+      // an unstubbed binding would ReferenceError inside the stripped-import
+      // eval and turn every upload POST into a false 503).
+      protectedAccount: async () => false }
     const post = await load('src/app/api/uploads/route.ts',bindings,'POST')
     const get = await load('src/app/api/uploads/[file]/route.ts',bindings,'GET')
     await run({db,post,get,dir})

@@ -33,7 +33,7 @@ async function fixture(run) {
   for(const id of ['me','peer'])await db.$executeRawUnsafe('INSERT INTO User(id,name,sessionTokenHash,legacyTokenHashes,preferences) VALUES(?,?,?,?,?)',id,'Name '+id,hashSessionToken(`synthetic-${id}`),'[]','{}')
   await db.conversation.create({data:{id:'room',isGroup:true}})
   for(const id of ['me','peer'])await db.conversationParticipant.create({data:{id:'p-'+id,userId:id,conversationId:'room'}})
-  const access=await load('src/lib/story-access.ts',{Prisma},'({storyAudience,storyUnblocked,storyJson,privateStoryResponse,encodeStoryCursor,parseStoryCursor,parseStoryPageLimit,STORY_FEED_PAGE_MAX,STORY_VIEWERS_PAGE_MAX,storyReceiptDisclosed,storyViewerInAuthorAudience})')
+  const access=await load('src/lib/story-access.ts',{Prisma},'({storyAudience,storyUnblocked,storyJson,privateStoryResponse,encodeStoryCursor,parseStoryCursor,parseStoryPageLimit,STORY_FEED_PAGE_MAX,STORY_VIEWERS_PAGE_MAX,storyReceiptDisclosed,storyViewerInAuthorAudience,storyCirclesReady})')
   const prefs=await load('src/lib/privacy-preferences.ts',{},'({privacyPreferenceSnapshot})')
   const requireActionOwner=await load('src/lib/wallet-authorization.ts',{db,bearerToken,tokenAccepted},'requireActionOwner')
   const bindings={db,Prisma,randomUUID,...access,...prefs,requireActionOwner,AVATAR_COLORS:['emerald','rose','amber','violet','teal','orange','pink','cyan'],safeJson:r=>r.json(),strField:v=>typeof v==='string'?v.trim():'',
