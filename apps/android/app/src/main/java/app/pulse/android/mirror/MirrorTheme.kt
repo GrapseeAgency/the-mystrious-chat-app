@@ -100,7 +100,7 @@ internal object MirrorArt {
     val Text = Color(0xFFF5EFE8)
     val TextSoft = Color(0xFFCBC0B4)
     val Dim = Color(0xFF9B8C7B)
-    val Faint = Color(0xFF7A6D5D)
+    val Faint = Color(0xFFAA9684)
     val Hairline = Color(0x14FFFFFF) // rgba(255,255,255,0.08)
     val Chip = Color(0x0FFFFFFF) // rgba(255,255,255,0.06)
     val ChipActive = Color(0x29FFFFFF) // rgba(255,255,255,0.16)

@@ -24,7 +24,7 @@ enum MirrorArt {
     static var text: Color { season(fallback: Color(red: 0xF5/255.0, green: 0xEF/255.0, blue: 0xE8/255.0), cherry: "#F8EFF6", birch: "#ECF5F1") }
     static var textSoft: Color { season(fallback: Color(red: 0xCB/255.0, green: 0xC0/255.0, blue: 0xB4/255.0), cherry: "#E5D9E5", birch: "#D1E1DB") }
     static var dim: Color { season(fallback: Color(red: 0x9B/255.0, green: 0x8C/255.0, blue: 0x7B/255.0), cherry: "#B9A7B6", birch: "#A1B7B2") }
-    static var faint: Color { season(fallback: Color(red: 0x7A/255.0, green: 0x6D/255.0, blue: 0x5D/255.0), cherry: "#AA96A6", birch: "#8DA8A1") }
+    static var faint: Color { season(fallback: PulseUiThemeColor(hex: "#AA9684").color, cherry: "#AA96A6", birch: "#8DA8A1") }
     static let hairline = Color.white.opacity(0.08)
     static let chip = Color.white.opacity(0.06)
     static let chipActive = Color.white.opacity(0.16)

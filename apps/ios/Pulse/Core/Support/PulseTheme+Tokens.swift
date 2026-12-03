@@ -170,7 +170,14 @@ extension PulseTheme {
     static var textSecondary: Color { adaptive(zinc(500), neoMuted) }
 
     /// Faint text - zinc-400 light, dimmed Neo muted dark.
-    static var textTertiary: Color { adaptive(zinc(400), PulseUiThemeColor(hex: "#6e837a").color) }
+    static var textTertiary: Color {
+        switch activeUiTheme {
+        case .glass: return adaptive(PulseUiThemeColor(hex: "#735848").color, PulseUiThemeColor(hex: "#AA9684").color)
+        case .sakura: return adaptive(PulseUiThemeColor(hex: "#754F67").color, PulseUiThemeColor(hex: "#AA96A6").color)
+        case .birch: return adaptive(PulseUiThemeColor(hex: "#4B685E").color, PulseUiThemeColor(hex: "#8DA8A1").color)
+        default: return adaptive(zinc(400), PulseUiThemeColor(hex: "#6E837A").color)
+        }
+    }
 
     // ── R2-D - active design language (web ui-theme.ts R25 parity) ──────
     // PulsePrefs owns the persisted selection; RootView mirrors it here so
