@@ -69,6 +69,7 @@ func nativeMessageReceipts(ctx context.Context, tx *sql.Tx, room, owner, id stri
   WHERE r.id=$1 AND o.message_id=$3 AND o.source IN ('visible','all')
    AND ((r.group_name IS NULL AND o.account_id IN (r.low_id,r.high_id))
     OR EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=r.id AND g.account_id=o.account_id AND g.left_at IS NULL))
+   AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=o.account_id) OR (b.blocker=o.account_id AND b.blocked=$2))
    AND (o.account_id=$2 OR (coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true)
     AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)))
   ORDER BY o.account_id`, room, owner, id)
