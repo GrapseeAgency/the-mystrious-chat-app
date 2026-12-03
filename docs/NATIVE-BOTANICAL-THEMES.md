@@ -37,3 +37,18 @@ Use sugar maple's ochre, burnt orange, and occasional red rather than a uniform 
 Autumn resolves warm ink, parchment foregrounds and ochre accents at the app theme boundary. Elevation is a set of material colors, not an additional copy of the artwork. Filled Android controls choose their label ink by relative luminance; this does not claim a complete contrast audit. In iOS, root tint comes from the persisted appearance, while the seasonal background and reusable material layers follow that same selection. Android onboarding follows the app's effective light/dark setting.
 
 Sources: [W3C contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [Material 3 surface roles](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme). Device appearance, accessibility and route coverage still need the final review.
+
+### Autumn surface review
+
+Track both reachable shells separately; matching the artwork in the picker is not a full-app pass. This list identifies the source owners, not a claim of successful device review.
+
+| Surface | Android source owner | iOS source owner |
+| --- | --- | --- |
+| Launch, signed-out and locked | MainActivity, OnboardingScreen, AnuxeveProtectedOnboarding | RootView, OnboardingView, PulseAppLock |
+| Inbox, filters, folders, archived and saved | MirrorRoot, MirrorHome, MirrorSubPages, MirrorProfileExtras | ChatsView, MirrorRootView, SavedLibraryView |
+| Room, replies, forward, media, calls and live controls | MirrorRoom, MirrorRoomActions, MirrorRoomInfoPage, MirrorRoomLive, feature-calls overlays | ChatRoomView, ThreadView, ForwardSheet, MediaPickerSupport, Calls and VoiceRooms |
+| Contacts, discovery and moderation | MirrorContacts, AnuxeveGlobalChatPanel, MirrorGroupManager | ContactsView, UserPageView, SafetySheetView, ReportPanelView |
+| Profile, settings, outbox and appearance | MirrorProfile, MirrorProfileExtras, MirrorSettings, alternate feature-settings | ProfileView, ProfileEditView, SettingsView, BlockedListView, DraftsOutboxManagerView |
+| Stories, sharing and Hub | MirrorExtras, ShareInSheet, MirrorHub and MirrorHubAppPage | StoryComposerView, StoryViewerView, ShareInSheet, HubView |
+
+Final review follows the real app routes with the native default appearance, light and dark settings, large text, and an existing chat wallpaper. Include first launch and restart, selecting another preset and restoring Autumn while a draft is open, portrait/landscape, loading/empty/error cases, and native system bars. Do not reinterpret fixed moderation colors, unread markers, system consent prompts, user-selected colors or real photos/video as theme defects. The visual state of a view-once attachment must not be changed to make the theme more visible.

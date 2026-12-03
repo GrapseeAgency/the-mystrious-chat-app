@@ -607,19 +607,27 @@ fun PulseRoot(
         else -> isSystemInDarkTheme()
     }
 
-    // System bars follow the IN-APP theme (not just the system one), so the
-    // clock/battery icons flip together with the in-app light/dark override.
+    // Authenticated Mirror surfaces are dark, even when preference-driven
+    // forms use light paper. Match system icon ink to the actual visible
+    // root rather than always painting a white clock on a light sign-in.
+    val appLocked by appLock.locked.collectAsStateWithLifecycle()
+    val darkSystemIcons = !dark && (viewerId == null || appLocked)
     val view = LocalView.current
     if (!view.isInEditMode) {
+        val activity = remember(view) {
+            var context = view.context
+            while (context is android.content.ContextWrapper && context !is Activity) {
+                val base = context.baseContext
+                if (base === context) break
+                context = base
+            }
+            context as? Activity
+        }
         SideEffect {
-            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            val window = activity?.window ?: return@SideEffect
             WindowCompat.getInsetsController(window, view).apply {
-                // R76 - the mirror is the ONLY shell on every build (the
-                // WebView artboard is deleted): mirror surfaces are ALWAYS
-                // dark, so the system icons stay light everywhere.
-                val lightIcons = false
-                isAppearanceLightStatusBars = lightIcons
-                isAppearanceLightNavigationBars = lightIcons
+                isAppearanceLightStatusBars = darkSystemIcons
+                isAppearanceLightNavigationBars = darkSystemIcons
             }
         }
     }
@@ -760,7 +768,7 @@ fun PulseRoot(
                         }
                     },
                     session = session,
-                    readingEnabled = !appLock.locked.collectAsStateWithLifecycle().value && liveSurface == null &&
+                    readingEnabled = !appLocked && liveSurface == null &&
                         readCallState.state == app.pulse.domain.model.CallState.IDLE &&
                         readGroupCallState.phase == app.pulse.feature.calls.GroupCallEngine.UiPhase.IDLE &&
                         readGroupCallState.ring == null && pendingCallPermission == null && readShareIn == null && pendingInvite == null,
@@ -829,7 +837,7 @@ fun PulseRoot(
 
             // R10-a - the App lock gate draws LAST: a full-screen overlay over
             // onboarding/shell/particles so nothing behind it is reachable.
-            if (appLock.locked.collectAsStateWithLifecycle().value) {
+            if (appLocked) {
                 AppLockGate(appLock = appLock, onRequestUnlock = onRequestUnlock)
             }
         }
