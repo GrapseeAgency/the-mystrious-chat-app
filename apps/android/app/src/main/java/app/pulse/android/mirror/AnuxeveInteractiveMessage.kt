@@ -36,6 +36,7 @@ internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,co
                 Text("✧ Magic reveal",color=color,fontSize=14.sp)
                 Text("Swipe or tap · visual only",color=color.copy(alpha=.8f),fontSize=11.sp)
             }
+            AnuxeveShakeReveal(id,content,color){revealed=true}
         }else{
             Text(content,color=color,fontSize=15.sp,lineHeight=20.sp)
             if(magic){

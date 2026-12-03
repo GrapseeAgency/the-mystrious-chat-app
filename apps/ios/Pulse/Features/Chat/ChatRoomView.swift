@@ -6470,6 +6470,7 @@ private struct AnuxeveInteractiveMessage: View {
                     }.frame(maxWidth:.infinity,alignment:.leading).padding(8)
                 }.buttonStyle(.plain)
                 .simultaneousGesture(DragGesture(minimumDistance:24).onEnded{if abs($0.translation.width)>24{revealed=true}})
+                AnuxeveShakeReveal { revealed = true }
             }else{
                 Text(content).textSelection(.enabled)
                 if magic{
