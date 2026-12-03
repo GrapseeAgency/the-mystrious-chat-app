@@ -21,6 +21,11 @@ struct ContactsView: View {
     // active letter highlight + drag-live-jump tracking.
     @State private var activeLetter: String?
     @State private var railDragging = false
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var contactAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop
+    }
 
     var body: some View {
         NavigationStack(path: Binding(get: { path }, set: { next in
@@ -29,7 +34,7 @@ struct ContactsView: View {
         })) {
             Group {
                 if viewModel.loading && viewModel.users.isEmpty {
-                    ProgressView("Loading contacts…")
+                    ProgressView("Loading contacts…").tint(contactAccent)
                 } else if let error = viewModel.errorText, viewModel.users.isEmpty {
                     VStack {
                         ContentUnavailableCompat(
@@ -37,8 +42,10 @@ struct ContactsView: View {
                             systemImage: "person.2.slash",
                             note: error,
                         )
-                        Button("Retry") { directoryRetry += 1 }
+                        Button("Retry contacts") { directoryRetry += 1 }
+                            .tint(contactAccent)
                     }
+                    .modifier(PulseBotanicalPanelChrome())
                 } else {
                     list
                 }
@@ -48,7 +55,7 @@ struct ContactsView: View {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             )
             .environment(\.colorScheme, .dark)
-            .tint(.white)
+            .tint(contactAccent)
             .navigationTitle("Contacts")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -339,14 +346,14 @@ struct ContactsView: View {
             } label: {
                 Label("Call", systemImage: "phone.fill")
             }
-            .tint(.white)
+            .tint(contactAccent)
             // Wave R1-W2D - real video call entry (wire kind 'video').
             Button {
                 viewModel.callVideo(user, session: session)
             } label: {
                 Label("Video", systemImage: "video.fill")
             }
-            .tint(.white)
+            .tint(contactAccent)
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) {
@@ -378,6 +385,11 @@ private struct ContactRow: View {
     var actionPending = false
     var onOpenProfile: () -> Void = {}
     let onMessage: () -> Void
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var contactAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -425,13 +437,13 @@ private struct ContactRow: View {
                 onMessage()
             } label: {
                 if opening {
-                    ProgressView().controlSize(.small)
+                    ProgressView().controlSize(.small).tint(contactAccent)
                 } else {
                     Label("Chat", systemImage: "bubble.left.fill")
                         .font(.footnote.weight(.semibold))
                 }
             }
-            .tint(.white)
+            .tint(contactAccent)
             .buttonStyle(.bordered)
             .disabled(isViewer || actionPending)
         }

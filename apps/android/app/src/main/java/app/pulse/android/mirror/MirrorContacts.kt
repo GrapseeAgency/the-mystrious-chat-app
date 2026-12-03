@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,6 +77,7 @@ internal fun MirrorContacts(
     var openingUser by remember { mutableStateOf<String?>(null) }
     var people by remember(viewerId) { mutableStateOf<List<User>>(emptyList()) }
     var loadError by remember(viewerId) { mutableStateOf(false) }
+    var loading by remember(viewerId) { mutableStateOf(true) }
     var loadRevision by remember { mutableStateOf(0) }
     var viewerName by remember { mutableStateOf("") }
     var viewerAbout by remember { mutableStateOf("") }
@@ -85,10 +88,12 @@ internal fun MirrorContacts(
     val conversations by repository.observeConversations().collectAsState(initial = emptyList())
 
     LaunchedEffect(viewerId, loadRevision) {
+        loading = true
         repository.users("").onSuccess { loaded ->
             people = loaded.filter { it.id != viewerId }
             loadError = false
         }.onFailure { loadError = true }
+        loading = false
         val me = repository.me()
         viewerName = me?.name.orEmpty()
         viewerAbout = me?.bio.orEmpty()
@@ -97,6 +102,8 @@ internal fun MirrorContacts(
 
     val others = people
     val onlineCount = others.count { it.id in onlineIds }
+    val accent = BotanicalChrome.accent
+    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
 
     // DM-membership marks: the DM whose other member is the person (web dmByUserId)
     val dmByUserId = remember(conversations) {
@@ -137,12 +144,12 @@ internal fun MirrorContacts(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text("Contacts", color = SubPageInk.Zinc50, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    if (loadError) Text("Couldn't load people. Tap to retry.", color = SubPageInk.Amber400,
+                    if (loadError && !loading && others.isNotEmpty()) Text("Couldn't refresh people. Tap to retry.", color = accent,
                         fontSize = 12.sp, modifier = Modifier.clickable { loadRevision++ }.padding(vertical = 8.dp))
                     Text(
                         others.size.toString() + (if (others.size == 1) " person" else " people") +
                             " on this Pulse · $onlineCount online",
-                        color = SubPageInk.Zinc500,
+                        color = secondary,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                     )
@@ -150,11 +157,11 @@ internal fun MirrorContacts(
                 // glass-pill 40dp UsersRound (new group)
                 Box(
                     Modifier
-                        .size(40.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
                         .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
                         .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
-                        .clickable(onClick = onNewGroup),
+                        .clickable(role = Role.Button, onClickLabel = "New group", onClick = onNewGroup),
                     contentAlignment = Alignment.Center,
                 ) {
                     MirrorLucideIcon("LUsersRound", tint = SubPageInk.Zinc300, modifier = Modifier.size(18.dp))
@@ -162,7 +169,7 @@ internal fun MirrorContacts(
                 // glass-pill h-10 Add (amber, UserPlus)
                 Row(
                     Modifier
-                        .heightIn(min = 40.dp)
+                        .heightIn(min = 48.dp)
                         .clip(CircleShape)
                         .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
                         .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
@@ -171,8 +178,8 @@ internal fun MirrorContacts(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    MirrorLucideIcon("LUserPlus", tint = SubPageInk.Amber400, modifier = Modifier.size(16.dp))
-                    Text("Add", color = SubPageInk.Amber400, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    MirrorLucideIcon("LUserPlus", tint = accent, modifier = Modifier.size(16.dp))
+                    Text("Add", color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Box(
@@ -196,7 +203,8 @@ internal fun MirrorContacts(
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                             .clip(RoundedCornerShape(24.dp))
-                            .border(1.dp, Color(0x2EFFFFFF), RoundedCornerShape(24.dp))
+                            .background(BotanicalChrome.panel)
+                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(24.dp))
                             .padding(32.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -204,21 +212,34 @@ internal fun MirrorContacts(
                             Modifier
                                 .size(56.dp)
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(Color(0x1AF59E0B)),
+                                .background(accent.copy(alpha = 0.14f)),
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LUsersRound", tint = SubPageInk.Amber400, modifier = Modifier.size(28.dp))
+                            MirrorLucideIcon("LUsersRound", tint = accent, modifier = Modifier.size(28.dp))
                         }
                         Spacer(Modifier.height(12.dp))
-                        Text("It's quiet in here", color = SubPageInk.Zinc100, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        Spacer(Modifier.height(4.dp))
                         Text(
-                            "No other humans yet. Add someone with the button above and they will appear here.",
-                            color = SubPageInk.Zinc500,
-                            fontSize = 12.sp,
-                            lineHeight = 18.sp,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            when {
+                                loading -> "Loading contacts…"
+                                loadError -> "Contacts unavailable"
+                                else -> "It's quiet in here"
+                            },
+                            color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                         )
+                        Spacer(Modifier.height(4.dp))
+                        when {
+                            loading -> CircularProgressIndicator(modifier = Modifier.size(18.dp), color = accent, strokeWidth = 2.dp)
+                            loadError -> androidx.compose.material3.TextButton(onClick = { loadRevision++ }) {
+                                Text("Retry contacts", color = accent)
+                            }
+                            else -> Text(
+                                "No other contacts yet. Add someone to get started.",
+                                color = secondary,
+                                fontSize = 12.sp,
+                                lineHeight = 18.sp,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            )
+                        }
                     }
                 }
             } else {
@@ -259,13 +280,13 @@ internal fun MirrorContacts(
                             )
                             Text(
                                 viewerAbout,
-                                color = SubPageInk.Zinc500,
+                                color = secondary,
                                 fontSize = 12.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
-                        MirrorLucideIcon("LChevronRight", tint = SubPageInk.Zinc500, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LChevronRight", tint = accent, modifier = Modifier.size(16.dp))
                     }
                 }
 
@@ -294,7 +315,7 @@ internal fun MirrorContacts(
                                 )
                                 Text(
                                     letterPeople.size.toString(),
-                                    color = SubPageInk.Zinc600,
+                                    color = secondary,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.SemiBold,
                                 )
@@ -350,11 +371,13 @@ private fun indexLetterOf(name: String): String {
 /** PersonRow: 44dp avatar + presence halo, name/@handle, Chat chip, divider. */
 @Composable
 private fun MirrorPersonRow(person: User, online: Boolean, sharesDm: Boolean, onProfile: () -> Unit, onPress: () -> Unit) {
+    val accent = BotanicalChrome.accent
+    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onProfile)
+                .clickable(role = Role.Button, onClickLabel = "Open profile", onClick = onProfile)
                 .padding(horizontal = 8.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -404,7 +427,7 @@ private fun MirrorPersonRow(person: User, online: Boolean, sharesDm: Boolean, on
                     if (person.handle.isNotBlank()) {
                         Text(
                             "@" + person.handle,
-                            color = SubPageInk.Amber400,
+                            color = accent,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -416,27 +439,27 @@ private fun MirrorPersonRow(person: User, online: Boolean, sharesDm: Boolean, on
                             Modifier
                                 .heightIn(min = 16.dp)
                                 .clip(CircleShape)
-                                .background(Color(0x1AF59E0B))
-                                .border(1.dp, Color(0x33F59E0B), CircleShape)
-                                .clickable(onClick = onPress)
+                                .background(accent.copy(alpha = 0.14f))
+                                .border(1.dp, accent.copy(alpha = 0.28f), CircleShape)
+                                .clickable(role = Role.Button, onClickLabel = "Open chat", onClick = onPress)
                                 .padding(horizontal = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
-                            MirrorLucideIcon("LMessageCircle", tint = SubPageInk.Amber400, modifier = Modifier.size(10.dp))
-                            Text("Chat", color = SubPageInk.Amber400, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                            MirrorLucideIcon("LMessageCircle", tint = accent, modifier = Modifier.size(10.dp))
+                            Text("Chat", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
                 Text(
                     listOfNotNull(person.statusText).joinToString(" ").ifBlank { person.bio.orEmpty() },
-                    color = SubPageInk.Zinc500,
+                    color = secondary,
                     fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            MirrorLucideIcon("LChevronRight", tint = SubPageInk.Zinc600, modifier = Modifier.size(16.dp))
+            MirrorLucideIcon("LChevronRight", tint = secondary, modifier = Modifier.size(16.dp))
         }
         // hairline divider indented under the text column (ml-[60px])
         Box(
@@ -444,7 +467,7 @@ private fun MirrorPersonRow(person: User, online: Boolean, sharesDm: Boolean, on
                 .padding(start = 60.dp)
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(Color(0xFF27272A)),
+                .background(BotanicalChrome.border),
         )
     }
 }
