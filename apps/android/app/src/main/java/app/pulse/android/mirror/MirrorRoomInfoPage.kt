@@ -224,8 +224,8 @@ private fun InfoGlassCard(
     Column(
         modifier
             .clip(RoundedCornerShape(cornerRadius))
-            .background(InfoInk.Glass)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(cornerRadius)),
+            .background(BotanicalChrome.control(InfoInk.Glass, 0x9E322438, 0x9E243535))
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(cornerRadius)),
         content = content,
     )
 }
@@ -235,7 +235,7 @@ private fun InfoGlassCard(
 private fun InfoSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        color = MirrorArt.Faint,
+        color = BotanicalChrome.faint,
         fontSize = 10.sp,
         fontWeight = FontWeight.Bold,
         letterSpacing = 1.4.sp,
@@ -295,10 +295,10 @@ private fun InfoStatePill(text: String, amber: Boolean) {
     Box(
         Modifier
             .clip(CircleShape)
-            .background(if (amber) InfoInk.AmberSoft else MirrorArt.White7)
+            .background(if (amber) BotanicalChrome.control(InfoInk.AmberSoft, 0x2DF2AAC8, 0x2DB7D6C6) else BotanicalChrome.field)
             .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
-        Text(text, color = if (amber) MirrorArt.Accent2 else MirrorArt.Dim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+        Text(text, color = if (amber) BotanicalChrome.accent else BotanicalChrome.muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -320,8 +320,8 @@ private fun InfoGlassChip(
             .background(
                 when {
                     !enabled -> MirrorArt.White7
-                    amber -> InfoInk.AmberSoft
-                    pressed -> InfoInk.AmberPress
+                    amber -> BotanicalChrome.control(InfoInk.AmberSoft, 0x2DF2AAC8, 0x2DB7D6C6)
+                    pressed -> BotanicalChrome.control(InfoInk.AmberPress, 0x42F2AAC8, 0x42B7D6C6)
                     else -> MirrorArt.White7
                 },
             )
@@ -331,7 +331,7 @@ private fun InfoGlassChip(
     ) {
         Text(
             text,
-            color = if (amber || pressed) MirrorArt.Accent2 else MirrorArt.TextSoft,
+            color = if (amber || pressed) BotanicalChrome.accent else BotanicalChrome.glyph(MirrorArt.TextSoft),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
         )
@@ -380,8 +380,8 @@ private fun InfoSheetPanel(onDismiss: () -> Unit, content: @Composable ColumnSco
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .clickable(enabled = false) {}
                 .imePadding()
                 .padding(horizontal = 16.dp)

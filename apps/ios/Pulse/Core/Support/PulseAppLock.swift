@@ -192,11 +192,15 @@ public final class PulseAppLock: ObservableObject {
 @MainActor
 struct PulseAppLockView: View {
     @ObservedObject private var lock = PulseAppLock.shared
+    @Environment(\.colorScheme) private var lockAppearance
 
     var body: some View {
         ZStack {
-            PulseTheme.pageWash
-                .ignoresSafeArea()
+            if PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch {
+                PulseSeasonalBackdrop().ignoresSafeArea()
+            } else {
+                PulseTheme.pageWash.ignoresSafeArea()
+            }
 
             VStack(spacing: 18) {
                 Image(systemName: "faceid")
@@ -222,7 +226,8 @@ struct PulseAppLockView: View {
                 } label: {
                     Label("Unlock", systemImage: "lock.open")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+                            ? PulseTheme.onAccent : Color.white)
                         .padding(.horizontal, 28)
                         .frame(minHeight: 46)
                         .background(Capsule().fill(PulseTheme.brandGradient))
@@ -247,6 +252,8 @@ struct PulseAppLockView: View {
                 }
             }
         }
+        .environment(\.colorScheme, PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+                     ? .dark : lockAppearance)
         .task {
             // Auto-prompt once the cover is up - the user asked for the
             // lock; asking again on every return IS the feature.

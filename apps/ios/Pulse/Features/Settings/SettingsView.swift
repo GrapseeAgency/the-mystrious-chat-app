@@ -182,11 +182,11 @@ struct SettingsView: View {
                     }
                     Text(prefs.viewer?.username.map { "@\($0)" } ?? "No handle yet")
                         .font(.system(size: 12.5, weight: .medium))
-                        .foregroundStyle(Color.white.opacity(0.55))
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     if let statusLine, !statusLine.isEmpty {
                         Text(statusLine)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color.white.opacity(0.40))
+                            .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                             .lineLimit(1)
                     }
                     // R14 5-b - the member-since line (web AccountSection card
@@ -199,7 +199,7 @@ struct SettingsView: View {
                             .font(.system(size: 11, weight: .medium))
                             .tracking(0.4)
                             .textCase(.uppercase)
-                            .foregroundStyle(Color.white.opacity(0.40))
+                            .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                             .lineLimit(1)
                     }
                 }
@@ -225,7 +225,7 @@ struct SettingsView: View {
                         .foregroundStyle(.white)
                     Text(prefs.viewer?.id ?? "-")
                         .font(.system(size: 11.5, design: .monospaced))
-                        .foregroundStyle(Color.white.opacity(0.55))
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -332,7 +332,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Light / dark")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Picker("Color mode", selection: Binding(
                     get: { prefs.appearance },
                     set: { prefs.setAppearance($0) },
@@ -352,10 +352,10 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Design language")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Text("One of five locked looks - \(PulseUiTheme.meta(for: prefs.uiTheme).detail)")
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                     ForEach(PulseUiTheme.allMeta(), id: \.id) { themeMeta in
@@ -390,10 +390,10 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Navigation style")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Text("How the app's dock is laid out - currently \(prefs.navStyle.label).")
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 2), spacing: 10) {
                     ForEach(PulseNavStyle.allCases, id: \.self) { style in
@@ -406,10 +406,10 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Chat wallpaper")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Text("Background behind every chat room - currently \(prefs.wallpaper.label).")
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 HStack(spacing: 10) {
                     ForEach(PulseWallpaper.allCases, id: \.self) { token in
                         wallpaperSwatch(token)
@@ -447,7 +447,7 @@ struct SettingsView: View {
                 .frame(maxWidth: .infinity)
                 Text(token.label)
                     .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(selected ? PulseTheme.emberGlowTop : Color.white.opacity(0.55))
+                    .foregroundStyle(selected ? PulseTheme.emberGlowTop : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
             }
         }
         .buttonStyle(.plain)
@@ -493,7 +493,7 @@ struct SettingsView: View {
                 }
                 Text(themeMeta.label)
                     .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(selected ? PulseTheme.emberGlowTop : Color.white.opacity(0.55))
+                    .foregroundStyle(selected ? PulseTheme.emberGlowTop : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -516,7 +516,7 @@ struct SettingsView: View {
                 HStack(spacing: 6) {
                     Image(systemName: style.pickerIcon)
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(selected ? PulseTheme.emberGlowTop : Color.white.opacity(0.55))
+                        .foregroundStyle(selected ? PulseTheme.emberGlowTop : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     Text(style.label)
                         .font(.system(size: 11.5, weight: .semibold))
                         .foregroundStyle(selected ? PulseTheme.emberGlowTop : .white)
@@ -531,7 +531,7 @@ struct SettingsView: View {
                 }
                 Text(style.hint)
                     .font(.system(size: 10))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 10)
@@ -569,7 +569,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Bubble corners")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Picker("Bubble corner radius", selection: Binding(
                     get: { prefs.bubbleRadius },
                     set: { prefs.setBubbleRadius($0) },
@@ -586,7 +586,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Message density")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Picker("Message density", selection: Binding(
                     get: { prefs.density },
                     set: { prefs.setDensity($0) },
@@ -603,7 +603,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Default list filter")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Picker("Default filter", selection: Binding(
                     get: { prefs.chatsFilter },
                     set: { prefs.setChatsFilter($0) },
@@ -668,7 +668,7 @@ struct SettingsView: View {
                         Text("From")
                             .font(.system(size: 10.5, weight: .bold))
                             .tracking(0.8)
-                            .foregroundStyle(Color.white.opacity(0.40))
+                            .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours start", selection: quietStartBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
                     }
@@ -676,7 +676,7 @@ struct SettingsView: View {
                         Text("Until")
                             .font(.system(size: 10.5, weight: .bold))
                             .tracking(0.8)
-                            .foregroundStyle(Color.white.opacity(0.40))
+                            .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours end", selection: quietEndBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
                     }
@@ -688,7 +688,7 @@ struct SettingsView: View {
                 )
                 Text("\(prefs.quietStart) → \(prefs.quietEnd) - overnight windows are supported.")
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
             }
 
             Divider().padding(.vertical, 4)
@@ -710,7 +710,7 @@ struct SettingsView: View {
             .buttonStyle(.plain)
             Text("Plays the incoming pop and fires a buzz, honoring the toggles above and quiet hours.")
                 .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
 
             // 3-d - REMOTE push (R8-web transport parity): the honest
             // registration state. The rows above are all in-app surfaces;
@@ -733,20 +733,20 @@ struct SettingsView: View {
                                 .font(.system(size: 10.5, weight: .bold))
                                 .tracking(0.6)
                                 .textCase(.uppercase)
-                                .foregroundStyle(pushCenter.status == .registered ? PulseTheme.emberOnline : Color.white.opacity(0.55))
+                                .foregroundStyle(pushCenter.status == .registered ? PulseTheme.emberOnline : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 2)
                                 .background(Capsule().fill(PulseTheme.emberOnline.opacity(0.10)))
                         }
                         Text(pushCenter.statusNote)
                             .font(.system(size: 11.5))
-                            .foregroundStyle(Color.white.opacity(0.55))
+                            .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                             .multilineTextAlignment(.leading)
                     }
                     Spacer()
                     Image(systemName: "arrow.clockwise")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(Color.white.opacity(0.55))
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 }
                 .frame(minHeight: 40)
                 .contentShape(Rectangle())
@@ -828,7 +828,7 @@ struct SettingsView: View {
             }
             Text("App lock guards this device only - it never syncs to your account.")
                 .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
 
             Divider().padding(.vertical, 4)
 
@@ -843,7 +843,7 @@ struct SettingsView: View {
 
             Text("These sync to your Pulse account and are enforced server-side - hidden last-seen also hides your online status, hidden typing ends the relay before it reaches anyone, and blocked accounts cannot DM you.")
                 .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
         }
     }
 
@@ -877,7 +877,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Server address")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 TextField("https://your-pulse-server", text: $serverField)
                     .textFieldStyle(.roundedBorder)
                     .keyboardType(.URL)
@@ -886,7 +886,7 @@ struct SettingsView: View {
                     .font(.system(size: 14, design: .monospaced))
                 Text("Paste the origin of your Pulse web server. Applied on next launch; Test probes it right away.")
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 HStack(spacing: 18) {
                     Button("Test") { probe(hostOverride: serverField) }
                         .font(.system(size: 14, weight: .semibold))
@@ -944,7 +944,7 @@ struct SettingsView: View {
             if let probeResult {
                 Text(probeText)
                     .font(.system(size: 12.5, weight: .medium))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .transition(.opacity)
             }
@@ -956,7 +956,7 @@ struct SettingsView: View {
             )
             Text("Studio capture with echo cancellation, noise suppression and auto gain. Quality presets are not configurable yet.")
                 .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
         }
     }
 
@@ -984,7 +984,7 @@ struct SettingsView: View {
                 ? "Your OS asks apps to reduce motion - motion is reduced regardless of the toggle."
                 : "When the OS Reduce Motion setting is on, motion is reduced regardless of the toggle above.")
                 .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
             toggleRow(icon: "iphone.radiowaves.left.and.right", title: "Haptics", description: "Vibration on taps, sends and incoming alerts.", isOn: prefs.hapticsOn) {
                 prefs.setHapticsOn($0)
             }
@@ -1037,7 +1037,7 @@ struct SettingsView: View {
                 .foregroundStyle(.white)
             Text(label)
                 .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
@@ -1060,7 +1060,7 @@ struct SettingsView: View {
                     .foregroundStyle(.white)
                 Text("Straight from the Pulse database.")
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
             }
             Spacer()
             Button {
@@ -1069,7 +1069,7 @@ struct SettingsView: View {
             } label: {
                 Image(systemName: "arrow.clockwise")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .rotationEffect(.degrees(footprintLoading ? 360 : 0))
                     .animation(footprintLoading ? .linear(duration: 0.9).repeatForever(autoreverses: false) : .default, value: footprintLoading)
                     .frame(width: 30, height: 30)
@@ -1082,7 +1082,7 @@ struct SettingsView: View {
         if session.viewer == nil && prefs.viewer == nil {
             Text("Sign in to see your stats.")
                 .font(.system(size: 13))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
         } else if footprintLoading && footprintStats == nil {
             // Loading - six honest placeholder tiles (web Skeleton grid).
             HStack(spacing: 0) {
@@ -1091,14 +1091,14 @@ struct SettingsView: View {
                     .frame(maxWidth: .infinity)
                 Text("Counting your messages, photos, voice notes, chats, groups and days…")
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         } else if footprintFailed && footprintStats == nil {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Couldn't load your stats.")
                     .font(.system(size: 13))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 Button {
                     loadFootprintStats()
                 } label: {
@@ -1135,7 +1135,7 @@ struct SettingsView: View {
             )
             Text("The offline store (GRDB/SQLite) keeps conversations, drafts, the outbox, call history and stories readable without a network.")
                 .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
 
             Divider().padding(.vertical, 4)
 
@@ -1161,7 +1161,7 @@ struct SettingsView: View {
             settingsRow(icon: "arrow.triangle.2.circlepath", label: "Updates", value: "App Store pipeline")
             Text("iOS updates ship through the App Store pipeline - in-place live updates are the Android build's superpower. This screen always shows the exact installed version below.")
                 .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
 
             // R14 5-b - the Hub link row (web "Explore" group,
             // settings-screen.tsx :1676-1686). Dismisses this sheet and
@@ -1214,7 +1214,7 @@ struct SettingsView: View {
                         .foregroundStyle(.white)
                     Text("Real-time chat with a built-in economy")
                         .font(.system(size: 12))
-                        .foregroundStyle(Color.white.opacity(0.55))
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                         .lineLimit(2)
                 }
                 Spacer()
@@ -1268,7 +1268,7 @@ struct SettingsView: View {
                     .foregroundStyle(.white)
                 Text("Version \(version) · chats, hub economy and settings sync live")
                     .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
@@ -1302,7 +1302,7 @@ struct SettingsView: View {
                 emberTileIcon(icon)
                 Text(title)
                     .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .textCase(.uppercase)
             }
             VStack(alignment: .leading, spacing: 4) {
@@ -1352,7 +1352,7 @@ struct SettingsView: View {
             Spacer()
             Text(value)
                 .font(.system(size: 13.5, weight: .semibold, design: .rounded))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 .lineLimit(1)
                 .truncationMode(.middle)
         }
@@ -1373,13 +1373,13 @@ struct SettingsView: View {
                     .foregroundStyle(.white)
                 Text(caption)
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .multilineTextAlignment(.leading)
             }
             Spacer()
             Text(value)
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
             Image(systemName: "chevron.right")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(Color.white.opacity(0.30))
@@ -1405,7 +1405,7 @@ struct SettingsView: View {
                     .foregroundStyle(.white)
                 Text(description)
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .multilineTextAlignment(.leading)
             }
             Spacer()
@@ -1432,7 +1432,7 @@ struct SettingsView: View {
                     .foregroundStyle(.white)
                 Text(caption)
                     .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .multilineTextAlignment(.leading)
             }
             Spacer()

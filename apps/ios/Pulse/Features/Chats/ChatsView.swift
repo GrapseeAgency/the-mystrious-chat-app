@@ -2279,6 +2279,13 @@ private struct ChatActionSheet: View {
     }
     private var mutedNow: Bool { conversation.isMutedNow }
 
+    private var chatMenuMaterial: AnyShapeStyle {
+        switch PulseTheme.activeUiTheme {
+        case .sakura, .birch: return AnyShapeStyle(PulseTheme.neoCard)
+        default: return AnyShapeStyle(Material.ultraThinMaterial)
+        }
+    }
+
     var body: some View {
         VStack(spacing: 4) {
             sheetHeader
@@ -2300,7 +2307,7 @@ private struct ChatActionSheet: View {
         .frame(maxWidth: .infinity)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .presentationBackground(.ultraThinMaterial)
+        .presentationBackground(chatMenuMaterial)
         .confirmationDialog(
             "Clear this chat?",
             isPresented: $confirmClear,

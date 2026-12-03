@@ -168,7 +168,9 @@ internal fun MirrorProfile(
     }
 
     val scroll = rememberScrollState()
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().then(botanicalSurface(
+        app.pulse.ui.LocalPulseUiTheme.current, Modifier,
+    ))) {
         Column(
             Modifier
                 .fillMaxSize()
@@ -220,7 +222,7 @@ internal fun MirrorProfile(
                                     Modifier
                                         .fillMaxSize()
                                         .clip(CircleShape)
-                                        .background(Color(0xFF1E1610))
+                                        .background(BotanicalChrome.control(Color(0xFF1E1610), 0xFF211824, 0xFF172425))
                                         .padding(2.5.dp),
                                 ) {
                                     MirrorAvatar(
@@ -244,7 +246,7 @@ internal fun MirrorProfile(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 profile?.name ?: viewerId,
-                                color = MirrorArt.Text,
+                                color = BotanicalChrome.text,
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
@@ -316,7 +318,12 @@ internal fun MirrorProfile(
                                 Modifier
                                     .height(40.dp)
                                     .clip(CircleShape)
-                                    .background(MirrorArt.FabGradient)
+                                    .background(
+                                        BotanicalChrome.control(Color.Transparent, 0xFFA74877, 0xFF4B7668).let { themed ->
+                                            if (themed == Color.Transparent) MirrorArt.FabGradient
+                                            else androidx.compose.ui.graphics.SolidColor(themed)
+                                        },
+                                    )
                                     .clickable(onClick = onEditProfile)
                                     .padding(horizontal = 16.dp),
                                 verticalAlignment = Alignment.CenterVertically,

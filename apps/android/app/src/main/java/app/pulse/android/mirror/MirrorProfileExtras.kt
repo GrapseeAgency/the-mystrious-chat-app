@@ -577,7 +577,7 @@ internal fun MirrorEditProfilePage(
     Column(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF09090B))
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(Color(0xFF09090B))))
             .statusBarsPadding()
             .imePadding(),
     ) {
@@ -592,8 +592,8 @@ internal fun MirrorEditProfilePage(
             Row(
                 Modifier
                     .clip(CircleShape)
-                    .background(SubPageInk.GlassPill)
-                    .border(1.dp, SubPageInk.PanelBorder, CircleShape)
+                    .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
+                    .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
                     .clickable(onClick = onDismiss)
                     .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -604,7 +604,7 @@ internal fun MirrorEditProfilePage(
             }
             Text(
                 "Edit profile",
-                color = SubPageInk.Zinc50,
+                color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f),
@@ -613,7 +613,7 @@ internal fun MirrorEditProfilePage(
                 Row(
                     Modifier
                         .clip(CircleShape)
-                        .background(if (canSave) MirrorArt.Accent else MirrorArt.Chip)
+                        .background(if (canSave) BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6) else MirrorArt.Chip)
                         .clickable(enabled = canSave) { save() }
                         .padding(horizontal = 14.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -792,10 +792,10 @@ internal fun MirrorEditProfilePage(
                         MirrorLucideIcon("LAtSign", tint = SubPageInk.Amber400, modifier = Modifier.size(18.dp))
                     }
                     Column(Modifier.weight(1f)) {
-                        Text("Your handle", color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Your handle", color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                         Text(
                             if (!profile?.handle.isNullOrBlank()) "@${profile?.handle}" else "Claim yours - friends can find you by it",
-                            color = SubPageInk.Zinc500,
+                            color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
                             fontSize = 12.sp,
                         )
                     }
@@ -808,7 +808,7 @@ internal fun MirrorEditProfilePage(
                     .fillMaxWidth()
                     .height(48.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(if (canSave) MirrorArt.Accent else MirrorArt.Chip)
+                    .background(if (canSave) BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6) else MirrorArt.Chip)
                     .clickable(enabled = canSave) { save() }
                     .padding(top = 8.dp),
                 contentAlignment = Alignment.Center,
@@ -888,7 +888,7 @@ private fun EditGroup(title: String, content: @Composable () -> Unit) {
     Column(Modifier.padding(bottom = 16.dp)) {
         Text(
             title.uppercase(),
-            color = SubPageInk.Zinc500,
+            color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
             fontSize = 10.5.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.4.sp,
@@ -899,7 +899,7 @@ private fun EditGroup(title: String, content: @Composable () -> Unit) {
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(20.dp))
                 .background(SubPageInk.Panel)
-                .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(20.dp))
+                .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(20.dp))
                 .padding(12.dp),
         ) {
             content()
@@ -931,13 +931,13 @@ private fun EditInput(
         onValueChange = { raw -> onChange(clipProfileText(raw, max)) },
         singleLine = singleLine,
         maxLines = if (singleLine) 1 else 3,
-        textStyle = TextStyle(color = SubPageInk.Zinc50, fontSize = 14.sp, lineHeight = 19.sp),
+        textStyle = TextStyle(color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, lineHeight = 19.sp),
         cursorBrush = SolidColor(MirrorArt.Accent),
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(Color(0x14FFFFFF))
-            .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(12.dp))
+            .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 10.dp),
         decorationBox = { inner ->
             Box {
