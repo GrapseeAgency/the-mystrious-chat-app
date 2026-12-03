@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -59,6 +60,9 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -253,17 +257,17 @@ private fun BoardHeaderRow(icon: String, statusDot: @Composable () -> Unit, stat
             Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(MirrorArt.Accent2.copy(alpha = 0.15f)),
+                .background(BotanicalChrome.accent.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon(icon, tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
+            MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             statusDot()
-            Text(statusLine, color = MirrorArt.Faint, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+            Text(statusLine, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7), fontSize = 11.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -276,21 +280,21 @@ private fun BoardFormTextField(
     placeholder: String,
     modifier: Modifier = Modifier,
     mono: Boolean = false,
-    valueColor: Color = MirrorArt.Text,
+    valueColor: Color = BotanicalChrome.text,
 ) {
     Box(
         modifier
             .height(40.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(MirrorArt.White7)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
+            .background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         if (value.isEmpty() && placeholder.isNotEmpty()) {
             Text(
                 placeholder,
-                color = MirrorArt.Faint,
+                color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -305,7 +309,7 @@ private fun BoardFormTextField(
                 fontSize = if (mono) 12.5.sp else 13.sp,
                 fontFamily = if (mono) FontFamily.Monospace else FontFamily.Default,
             ),
-            cursorBrush = SolidColor(MirrorArt.Accent2),
+            cursorBrush = SolidColor(BotanicalChrome.accent),
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -445,8 +449,8 @@ private fun MirrorEventsContent(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(MirrorArt.White7)
-                    .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                    .background(BotanicalChrome.field)
+                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -478,18 +482,18 @@ private fun MirrorEventsContent(
                         .graphicsLayer { alpha = if (canSubmit) 1f else 0.5f }
                         .height(40.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(MirrorArt.Accent)
+                        .background(BotanicalChrome.accent)
                         .clickable(enabled = canSubmit) { submitCreate() },
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (creating) {
-                        BoardSpinner(Color.White, Modifier.size(16.dp))
+                        BoardSpinner(app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent), Modifier.size(16.dp))
                     } else {
-                        MirrorLucideIcon("LCalendarDays", tint = Color.White, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LCalendarDays", tint = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent), modifier = Modifier.size(16.dp))
                     }
                     Spacer(Modifier.width(6.dp))
-                    Text("Schedule event", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text("Schedule event", color = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
             }
             val currentNotice = notice
@@ -519,7 +523,7 @@ private fun MirrorEventsContent(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    BoardSpinner(MirrorArt.Accent2, Modifier.size(20.dp))
+                    BoardSpinner(BotanicalChrome.accent, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
                         "Loading events…",
@@ -921,25 +925,28 @@ private fun MirrorRsvpPill(
     disabled: Boolean,
     onClick: () -> Unit,
 ) {
+    val accent = BotanicalChrome.accent
+    val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
     Row(
         Modifier
-            .height(32.dp)
+            .heightIn(min = 44.dp)
             .clip(CircleShape)
-            .background(if (selected) MirrorArt.Accent else MirrorArt.White7)
-            .clickable(enabled = !disabled, onClick = onClick)
+            .background(if (selected) accent else BotanicalChrome.field)
+            .semantics { this.selected = selected }
+            .clickable(enabled = !disabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Text(
             label,
-            color = if (selected) Color.White else MirrorArt.TextSoft,
+            color = if (selected) onAccent else BotanicalChrome.text,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
         )
         Text(
             count.toString(),
-            color = if (selected) Color.White.copy(alpha = 0.9f) else MirrorArt.Faint,
+            color = if (selected) onAccent else BotanicalChrome.text,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
         )
@@ -1189,10 +1196,10 @@ private fun MirrorKanbanColumn(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
-                .background(if (accent) MirrorArt.Accent2.copy(alpha = 0.10f) else MirrorArt.White7)
+                .background(if (accent) BotanicalChrome.accent.copy(alpha = 0.10f) else BotanicalChrome.field)
                 .border(
                     1.dp,
-                    if (accent) MirrorArt.Accent2.copy(alpha = 0.25f) else MirrorArt.Hairline,
+                    if (accent) BotanicalChrome.accent.copy(alpha = 0.25f) else BotanicalChrome.border,
                     RoundedCornerShape(8.dp),
                 )
                 .padding(horizontal = 8.dp, vertical = 6.dp),
@@ -1203,11 +1210,11 @@ private fun MirrorKanbanColumn(
                 Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(if (accent) MirrorArt.Accent2 else MirrorArt.Dim),
+                    .background(if (accent) BotanicalChrome.accent else MirrorArt.Dim),
             )
             Text(
                 kanbanColumnLabel(column),
-                color = if (accent) MirrorArt.Accent2 else MirrorArt.TextSoft,
+                color = if (accent) BotanicalChrome.accent else MirrorArt.TextSoft,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.8.sp,
@@ -1264,8 +1271,8 @@ private fun MirrorKanbanColumn(
                 .fillMaxWidth()
                 .height(32.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(MirrorArt.White7)
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(8.dp))
+                .background(BotanicalChrome.field)
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(8.dp))
                 .padding(start = 8.dp, end = 18.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
@@ -1278,13 +1285,13 @@ private fun MirrorKanbanColumn(
                 singleLine = true,
                 enabled = !adding,
                 textStyle = TextStyle(color = MirrorArt.Text, fontSize = 11.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent2),
+                cursorBrush = SolidColor(BotanicalChrome.accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onAdd() }),
                 modifier = Modifier.fillMaxWidth(),
             )
             if (adding) {
-                BoardSpinner(MirrorArt.Accent2, Modifier.align(Alignment.CenterEnd).size(12.dp))
+                BoardSpinner(BotanicalChrome.accent, Modifier.align(Alignment.CenterEnd).size(12.dp))
             }
         }
     }
@@ -1307,10 +1314,10 @@ private fun MirrorKanbanCard(
             .fillMaxWidth()
             .graphicsLayer { alpha = if (busy) 0.6f else 1f }
             .clip(RoundedCornerShape(12.dp))
-            .background(if (done) MirrorArt.Accent2.copy(alpha = 0.05f) else MirrorArt.White7)
+            .background(if (done) BotanicalChrome.accent.copy(alpha = 0.05f) else BotanicalChrome.field)
             .border(
                 1.dp,
-                if (done) MirrorArt.Accent2.copy(alpha = 0.20f) else MirrorArt.Hairline,
+                if (done) BotanicalChrome.accent.copy(alpha = 0.20f) else BotanicalChrome.border,
                 RoundedCornerShape(12.dp),
             )
             .padding(8.dp),
@@ -1620,9 +1627,9 @@ internal fun MirrorWhiteboardSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1632,15 +1639,16 @@ internal fun MirrorWhiteboardSheet(
                         val selected = color == hex
                         Box(
                             Modifier
-                                .size(36.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .background(if (selected) MirrorArt.Accent2.copy(alpha = 0.15f) else Color.Transparent)
+                                .background(if (selected) BotanicalChrome.accent.copy(alpha = 0.15f) else Color.Transparent)
                                 .border(
                                     if (selected) 2.dp else 1.dp,
-                                    if (selected) MirrorArt.Accent2 else MirrorArt.Hairline,
+                                    if (selected) BotanicalChrome.accent else BotanicalChrome.border,
                                     CircleShape,
                                 )
-                                .clickable { color = hex },
+                                .semantics { this.selected = selected }
+                                .clickable(role = Role.Button, onClickLabel = "Select ink $hex") { color = hex },
                             contentAlignment = Alignment.Center,
                         ) {
                             Box(
@@ -1656,7 +1664,7 @@ internal fun MirrorWhiteboardSheet(
                     Modifier
                         .width(1.dp)
                         .height(28.dp)
-                        .background(MirrorArt.Hairline),
+                        .background(BotanicalChrome.border),
                 )
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -1666,15 +1674,16 @@ internal fun MirrorWhiteboardSheet(
                         val selected = width == w
                         Box(
                             Modifier
-                                .size(36.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .background(if (selected) MirrorArt.Accent2.copy(alpha = 0.15f) else Color.Transparent)
+                                .background(if (selected) BotanicalChrome.accent.copy(alpha = 0.15f) else Color.Transparent)
                                 .border(
                                     if (selected) 2.dp else 1.dp,
-                                    if (selected) MirrorArt.Accent2 else MirrorArt.Hairline,
+                                    if (selected) BotanicalChrome.accent else BotanicalChrome.border,
                                     CircleShape,
                                 )
-                                .clickable { width = w },
+                                .semantics { this.selected = selected }
+                                .clickable(role = Role.Button, onClickLabel = "Select stroke width $w") { width = w },
                             contentAlignment = Alignment.Center,
                         ) {
                             Box(
@@ -1693,8 +1702,8 @@ internal fun MirrorWhiteboardSheet(
                         .weight(1f)
                         .height(44.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MirrorArt.White7)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                        .background(BotanicalChrome.field)
+                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                         .clickable(enabled = synced && !undoBusy && state.pending.isEmpty()) { undoMine() },
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
@@ -1708,10 +1717,10 @@ internal fun MirrorWhiteboardSheet(
                         .weight(1f)
                         .height(44.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(if (confirmClear) MirrorArt.Red else MirrorArt.White7)
+                        .background(if (confirmClear) MirrorArt.Red else BotanicalChrome.field)
                         .border(
                             1.dp,
-                            if (confirmClear) Color.Transparent else MirrorArt.Hairline,
+                            if (confirmClear) Color.Transparent else BotanicalChrome.border,
                             RoundedCornerShape(16.dp),
                         )
                         .clickable(enabled = synced && !clearBusy) { clearBoard() },

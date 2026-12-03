@@ -877,6 +877,20 @@ struct Wave7TournamentCreateSheet: View {
 // MARK: - Kanban (F-RO-04)
 
 @MainActor
+private struct Wave7SeasonalToolChrome: ViewModifier {
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if botanicalTheme.seasonalAppearance != nil {
+            content.scrollContentBackground(.hidden)
+                .seasonalSubpage()
+                .tint(PulseTheme.emberGlowTop)
+        } else {
+            content
+        }
+    }
+}
+
 struct Wave7KanbanSheet: View {
     let conversationId: String
     let viewerId: String
@@ -943,6 +957,7 @@ struct Wave7KanbanSheet: View {
                     }
                 }
             }
+            .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("Kanban")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -988,14 +1003,17 @@ struct Wave7KanbanSheet: View {
             if col != "todo" {
                 Button { operations.run(key: card.id, operation: { await onMoveCard(card.id, "todo") }) } label: { Text("‹").font(.title3) }
                     .buttonStyle(.borderless)
+                    .accessibilityLabel("Move to To do")
             }
             if col != "doing" && col != "done" {
                 Button { operations.run(key: card.id, operation: { await onMoveCard(card.id, "doing") }) } label: { Text("›").font(.title3) }
                     .buttonStyle(.borderless)
+                    .accessibilityLabel("Move to Doing")
             }
             if col == "doing" {
                 Button { operations.run(key: card.id, operation: { await onMoveCard(card.id, "done") }) } label: { Text("›").font(.title3) }
                     .buttonStyle(.borderless)
+                    .accessibilityLabel("Move to Done")
             }
             if card.createdById == viewerId || isAdmin {
                 Button { operations.run(key: card.id, operation: { await onDeleteCard(card.id) }) } label: { Image(systemName: "xmark").foregroundStyle(.red) }
@@ -1043,13 +1061,22 @@ struct Wave7WhiteboardSheet: View {
                     .disabled(!board.ready || board.busy)
                 }
                 .padding(.horizontal, 14)
-                HStack(spacing: 8) {
-                    ForEach(colors, id: \.self) { c in
-                        Circle().fill(Color(hex: c)).frame(width: 26, height: 26)
-                            .overlay(Circle().stroke(Color.primary, lineWidth: color == c ? 3 : 1))
-                            .onTapGesture { color = c }
+                VStack(spacing: 6) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 4)], spacing: 4) {
+                        ForEach(colors, id: \.self) { ink in
+                            Button { color = ink } label: {
+                                Circle().fill(Color(hex: ink)).frame(width: 26, height: 26)
+                                    .padding(5)
+                                    .overlay(Circle().strokeBorder(Color.accentColor, lineWidth: color == ink ? 2 : 0))
+                                    .frame(minWidth: 44, minHeight: 44)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Ink \(ink)")
+                            .accessibilityAddTraits(color == ink ? .isSelected : [])
+                        }
                     }
                     Slider(value: $width, in: 0.5...40)
+                        .accessibilityLabel("Stroke width")
                 }
                 .padding(.horizontal, 14)
                 Wave7WhiteboardCanvas(remote: board.remote,
@@ -1066,6 +1093,7 @@ struct Wave7WhiteboardSheet: View {
                     .font(.caption2).foregroundStyle(.secondary)
                 Spacer()
             }
+            .modifier(Wave7SeasonalToolChrome())
             .task { await board.run() }
             .onDisappear { board.stop() }
             .task(id: confirmClear) {
@@ -1174,6 +1202,11 @@ struct Wave7EventsSheet: View {
     let onCheckin: (String) async -> Bool
     let onDelete: (String) async -> Bool
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var rsvpAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
 
     @StateObject private var operations = PulseRoomOperations()
     @State private var events: [WireGroupEvent] = []
@@ -1257,13 +1290,15 @@ struct Wave7EventsSheet: View {
                                     Text("\(Self.statusLabel(status)) \(Self.count(event, status))")
                                         .font(.caption)
                                         .padding(.horizontal, 8)
-                                        .padding(.vertical, 5)
+                                        .frame(minHeight: 44)
                                         .background(
-                                            selected ? PulseTheme.color(named: "emerald").opacity(0.25) : Color.primary.opacity(0.06),
+                                            selected ? rsvpAccent.opacity(0.18) : PulseTheme.chipFill,
                                             in: Capsule(),
                                         )
+                                        .foregroundStyle(selected ? rsvpAccent : PulseTheme.textSecondary)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityAddTraits(selected ? .isSelected : [])
                             }
                         }
                         if let my = event.myStatus, my != "no", inWindow(event) {
@@ -1274,6 +1309,7 @@ struct Wave7EventsSheet: View {
                     .disabled(operations.pending.contains(event.id))
                 }
             }
+            .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("Events")
             .navigationBarTitleDisplayMode(.inline)
             .onDisappear { operations.stop() }
