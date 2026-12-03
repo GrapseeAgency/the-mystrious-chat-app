@@ -2603,12 +2603,13 @@ private struct RoomContent: View {
     }
 
     private func stagedMediaBar(_ staged: RoomViewModel.StagedMedia) -> some View {
-        let seasonal = [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
-        return VStack(spacing: 6) {
+        let seasonal = botanicalTheme.seasonalAppearance != nil
+        let accent = seasonal ? PulseTheme.emberGlowTop : Color.accentColor
+        return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 if viewModel.uploading {
                     ProgressView().controlSize(.small)
-                        .tint(seasonal ? PulseTheme.emberGlowTop : .accentColor)
+                        .tint(accent)
                         .accessibilityLabel("Preparing attachment")
                 }
                 switch staged.kind {
@@ -2616,52 +2617,60 @@ private struct RoomContent: View {
                     Group {
                         if let data = staged.previewData, let image = UIImage(data: data) {
                             Image(uiImage: image).resizable().scaledToFill()
-                        } else { RoundedRectangle(cornerRadius: 8).fill(.quaternary) }
+                        } else {
+                            Image(systemName: "photo")
+                                .foregroundStyle(accent)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .background(PulseTheme.rowFill)
+                        }
                     }
                     .frame(width: 44, height: 44)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .accessibilityHidden(true)
                 case .file, .audio:
                     Image(systemName: staged.kind == .audio ? "waveform.circle.fill" : "paperclip.circle.fill")
                         .font(.system(size: 30))
-                        .foregroundStyle(PulseTheme.emberGlowTop)
+                        .foregroundStyle(accent)
+                        .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: 1) {
                     Text(staged.kind == .image ? "Photo" : (staged.fileName ?? "Document"))
                         .font(.caption.weight(.semibold))
-                        .lineLimit(1)
+                        .lineLimit(2)
                     if let size = staged.fileSize {
                         Text(PulseMediaSupport.humanized(bytes: size))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
                 }
-                TextField("Caption (optional)", text: $viewModel.caption, axis: .vertical)
-                    .lineLimit(1...3)
-                    .textFieldStyle(.plain)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 8)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(PulseTheme.rowFill))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1).allowsHitTesting(false))
-                    .tint(seasonal ? PulseTheme.emberGlowTop : .accentColor)
-                    .font(.subheadline)
-                    // R42 parity - the staged caption rides the same 2000-char
-                    // message ceiling the server and Android enforce.
-                    .onChange(of: viewModel.caption) { _, value in
-                        if value.count > PulseMediaSupport.maxCaptionLength {
-                            viewModel.caption = String(value.prefix(PulseMediaSupport.maxCaptionLength))
-                        }
-                    }
+                Spacer(minLength: 4)
                 Button {
                     viewModel.cancelStaged()
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(seasonal ? PulseTheme.emberGlowTop : Color.secondary)
+                        .foregroundStyle(accent)
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Remove attachment")
             }
+            TextField("Caption (optional)", text: $viewModel.caption, axis: .vertical)
+                .lineLimit(1...3)
+                .textFieldStyle(.plain)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 8)
+                .background(RoundedRectangle(cornerRadius: 10).fill(PulseTheme.rowFill))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1).allowsHitTesting(false))
+                .tint(accent)
+                .font(.subheadline)
+                // R42 parity - the staged caption rides the same 2000-char
+                // message ceiling the server and Android enforce.
+                .onChange(of: viewModel.caption) { _, value in
+                    if value.count > PulseMediaSupport.maxCaptionLength {
+                        viewModel.caption = String(value.prefix(PulseMediaSupport.maxCaptionLength))
+                    }
+                }
             // Wave 2 view-once - image sends only (server: viewOnce requires
             // imagePath, spec §0).
             // Section-5 REVIEW "View-once guarantees": the copy stays honest -

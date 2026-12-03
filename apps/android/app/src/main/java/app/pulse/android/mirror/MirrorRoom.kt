@@ -5214,7 +5214,10 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
     val draft = selection.draft
     val locked = selection.submitted != null
     var caption by remember(draft.selectionId) { mutableStateOf(draft.caption) }
-    val canSend = !busy && caption.trim().length <= 2000
+    val remaining = 2000 - caption.trim().length
+    val canSend = !busy && remaining >= 0
+    var captionFocused by remember(draft.selectionId) { mutableStateOf(false) }
+    var previewFailed by remember(draft.selectionId) { mutableStateOf(false) }
     // R42 - caption + view-once edits persist (debounced) so a process death
     // mid-caption restores the typed text, not the last full re-pick.
     var editTouched by remember(draft.selectionId) { mutableStateOf(false) }
@@ -5232,11 +5235,18 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
             if (draft.replyToId != null) Text("Replying to the selected message", color = BotanicalChrome.muted, fontSize = 12.sp)
             if (draft.kind == "file") {
                 Text(draft.fileName ?: "Document", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
-                Text("${draft.fileSize ?: 0} bytes · review before sending", color = BotanicalChrome.muted, fontSize = 12.sp)
+                draft.fileSize?.let { bytes ->
+                    Text("$bytes bytes · review before sending", color = BotanicalChrome.muted, fontSize = 12.sp)
+                }
+            } else if (preview == null || previewFailed) {
+                Text("Photo preview unavailable", color = BotanicalChrome.muted, fontSize = 12.sp,
+                    modifier = Modifier.fillMaxWidth().background(BotanicalChrome.field, RoundedCornerShape(14.dp))
+                        .padding(12.dp))
             } else AsyncImage(
                 model = preview,
                 contentDescription = "Staged photo",
                 contentScale = ContentScale.Crop,
+                onError = { previewFailed = true },
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 220.dp)
@@ -5264,13 +5274,22 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
             }
             if (draft.anon) Text("Sending anonymously", color = BotanicalChrome.accent, fontSize = 12.sp)
             if (locked) Text("Send was attempted. This attachment may already be queued; retries use the same operation.", color = BotanicalChrome.muted, fontSize = 12.sp)
-            error?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
+            error?.let {
+                Row(
+                    Modifier.fillMaxWidth().background(BotanicalChrome.field, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 9.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    MirrorLucideIcon("LTriangleAlert", tint = MirrorArt.Red, modifier = Modifier.size(16.dp))
+                    Text(it, color = BotanicalChrome.text, fontSize = 12.sp)
+                }
+            }
             Row(
                 Modifier
                     .fillMaxWidth()
                     .clip(CircleShape)
                     .background(BotanicalChrome.field)
-                    .border(1.dp, BotanicalChrome.border, CircleShape)
+                    .border(1.dp, if (captionFocused && !busy && !locked) BotanicalChrome.composerFocus else BotanicalChrome.border, CircleShape)
                     .padding(horizontal = 14.dp, vertical = 10.dp),
             ) {
                 Box(Modifier.weight(1f)) {
@@ -5283,13 +5302,14 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
                         readOnly = busy || locked,
                         textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
                         cursorBrush = SolidColor(accent),
+                        modifier = Modifier.onFocusChanged { captionFocused = it.isFocused },
                         maxLines = 2,
                     )
                 }
                 if (caption.length > 1900) {
                     Text(
-                        "${2000 - caption.trim().length}",
-                        color = BotanicalChrome.accent,
+                        "$remaining",
+                        color = if (remaining < 0) MirrorArt.Red else BotanicalChrome.accent,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
