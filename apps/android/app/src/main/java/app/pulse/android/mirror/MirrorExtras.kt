@@ -1476,14 +1476,17 @@ internal fun MirrorJoinSheet(
     var code by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
+    val enabled = code.isNotBlank() && !busy
+    val accent = BotanicalChrome.accent
+    val actionInk = app.pulse.ui.pulseInkOnAccent(accent)
     MirrorSheet(title = "Join with code", onDismiss = onDismiss) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .height(44.dp)
                 .clip(CircleShape)
-                .background(MirrorArt.White7)
-                .border(1.dp, MirrorArt.Hairline, CircleShape)
+                .background(BotanicalChrome.field)
+                .border(1.dp, BotanicalChrome.border, CircleShape)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1492,11 +1495,11 @@ internal fun MirrorJoinSheet(
                 enabled = !busy,
                 onValueChange = { code = it },
                 singleLine = true,
-                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 15.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent),
+                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp),
+                cursorBrush = SolidColor(accent),
                 modifier = Modifier.weight(1f),
                 decorationBox = { inner ->
-                    if (code.isBlank()) Text("Paste an invite code or link", color = MirrorArt.Faint, fontSize = 14.sp)
+                    if (code.isBlank()) Text("Paste an invite code or link", color = BotanicalChrome.muted, fontSize = 14.sp)
                     inner()
                 },
             )
@@ -1511,8 +1514,8 @@ internal fun MirrorJoinSheet(
                 .fillMaxWidth()
                 .height(44.dp)
                 .clip(CircleShape)
-                .background(if (code.isNotBlank() && !busy) MirrorArt.Accent else MirrorArt.White7)
-                .clickable(enabled = code.isNotBlank() && !busy) {
+                .background(if (enabled) accent else BotanicalChrome.field)
+                .clickable(enabled = enabled) {
                     val clean = app.pulse.core.link.PulseDeepLink.inviteCode(code)
                     if (clean == null) {
                         error = "Paste a valid invite code or invite link"
@@ -1539,7 +1542,7 @@ internal fun MirrorJoinSheet(
         ) {
             Text(
                 if (busy) "Joining…" else "Join",
-                color = if (code.isNotBlank() && !busy) Color.White else MirrorArt.Faint,
+                color = if (enabled) actionInk else BotanicalChrome.muted,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
             )

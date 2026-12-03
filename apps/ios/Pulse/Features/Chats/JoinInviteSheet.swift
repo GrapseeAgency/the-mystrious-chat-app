@@ -13,6 +13,14 @@ struct JoinInviteSheet: View {
     var onJoined: (WireConversationSummary) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var actionFill: Color { seasonal ? accent : PulseTheme.emerald600 }
+    private var actionInk: Color { seasonal ? PulseTheme.emberChrome : Color.white }
+    private var raisedFill: Color { seasonal ? PulseTheme.emberBubbleIncoming : PulseTheme.chipFill }
 
     @State private var preview: WireInvitePreview?
     @State private var loading = true
@@ -32,12 +40,14 @@ struct JoinInviteSheet: View {
             if loading {
                 VStack(spacing: 14) {
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(PulseTheme.chipFill)
+                        .fill(raisedFill)
                         .frame(width: 64, height: 64)
-                    RoundedRectangle(cornerRadius: 8).fill(PulseTheme.chipFill).frame(width: 160, height: 20)
-                    RoundedRectangle(cornerRadius: 8).fill(PulseTheme.chipFill).frame(width: 96, height: 16)
+                    RoundedRectangle(cornerRadius: 8).fill(raisedFill).frame(width: 160, height: 20)
+                    RoundedRectangle(cornerRadius: 8).fill(raisedFill).frame(width: 96, height: 16)
                 }
                 .padding(.vertical, 26)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Loading invite")
             } else if let loadError {
                 VStack(spacing: 10) {
                     Text(loadError).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
@@ -50,7 +60,7 @@ struct JoinInviteSheet: View {
                         .font(.system(size: 22))
                         .foregroundStyle(PulseTheme.textTertiary)
                         .frame(width: 56, height: 56)
-                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.chipFill))
+                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(raisedFill))
                     Text("Link not valid")
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(PulseTheme.titleOnPanel)
@@ -77,7 +87,13 @@ struct JoinInviteSheet: View {
         }
         .padding(.horizontal, 20)
         .padding(.top, 6)
-        .presentationDetents([.medium])
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
+        }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(accent)
+        .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .onAppear {
             mounted = true
@@ -122,7 +138,7 @@ struct JoinInviteSheet: View {
             } label: {
                 HStack(spacing: 8) {
                     if joining {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(actionInk)
                         Text("Joining…")
                     } else {
                         Image(systemName: "arrow.right.to.line")
@@ -130,9 +146,9 @@ struct JoinInviteSheet: View {
                     }
                 }
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(actionInk)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(RoundedRectangle(cornerRadius: 12).fill(PulseTheme.emerald600))
+                .background(RoundedRectangle(cornerRadius: 12).fill(actionFill))
             }
             .buttonStyle(PulseButtonStyle())
             .disabled(joining)
