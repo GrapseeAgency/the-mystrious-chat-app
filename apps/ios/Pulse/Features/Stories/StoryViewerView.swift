@@ -168,7 +168,8 @@ struct StoryViewerView: View {
             ZStack(alignment: .bottom) {
                 if let path = current.story.videoPath {
                     StoryVideoStage(api: session.api, storyID: current.id, path: path,
-                                    paused: playbackBlocked || machine.state.paused, soundtrack: current.story.music) { fraction, playing in
+                                    paused: playbackBlocked || machine.state.paused, soundtrack: current.story.music,
+                                    videoSticker: current.story.videoSticker) { fraction, playing in
                         guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id else { return }
                         videoProgress = fraction
                         if playing { videoReadyID = current.id }
@@ -694,12 +695,14 @@ private struct StoryVideoStage: View {
     let path: String
     let paused: Bool
     let soundtrack: String?
+    let videoSticker: String?
     let onProgress: (Double, Bool) -> Void
     let onFinish: () -> Void
 
     @State private var player: AVPlayer?
     @State private var localFile: URL?
     @State private var unavailable = false
+    @State private var presentationSize = CGSize.zero
 
     private var shouldPlay: Bool { player != nil && !paused && !unavailable }
 
@@ -710,6 +713,19 @@ private struct StoryVideoStage: View {
                 Text("Video unavailable").foregroundStyle(.white)
             } else if let player {
                 StoryVideoCanvas(player: player).allowsHitTesting(false)
+                if presentationSize.width > 0, presentationSize.height > 0, videoSticker != nil {
+                    GeometryReader { geometry in
+                        let ratio = presentationSize.width / presentationSize.height
+                        let width = min(geometry.size.width, geometry.size.height * ratio)
+                        let height = width / ratio
+                        let diameter = min(width, height) * 0.16
+                        VideoStoryStickerArtwork(sticker: videoSticker)
+                            .frame(width: diameter, height: diameter)
+                            .padding(diameter * 0.20)
+                            .frame(width: width, height: height, alignment: .topTrailing)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }.allowsHitTesting(false)
+                }
                 if !paused {
                     StoryMusicPreview(track: soundtrack, mixWithVideo: true) { audible in
                         player.volume = audible ? 0.25 : 1
@@ -751,6 +767,8 @@ private struct StoryVideoStage: View {
                     cleanUp()
                     return
                 }
+                let size = engine.currentItem?.presentationSize ?? .zero
+                if size != presentationSize, size.width.isFinite, size.height.isFinite { presentationSize = size }
                 let duration = engine.currentItem?.duration.seconds ?? 0
                 let current = engine.currentTime().seconds
                 if duration.isFinite && duration > 0 && current.isFinite {

@@ -167,6 +167,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
     var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
     var music by remember { mutableStateOf("none") }
+    var videoSticker by remember { mutableStateOf("none") }
     var placement by remember {mutableStateOf(StickerPlacement())}
     var placementDraft by remember {mutableStateOf(StickerPlacement())}
     var photoJob by remember { mutableStateOf<Job?>(null) }
@@ -255,13 +256,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         if (!cs.canPost || session == null) return
         val submitted = cs
         val selectedMusic = music
+        val selectedSticker = if (submitted.mode == ComposerState.Mode.VIDEO) videoSticker else "none"
         cs = cs.withPosting(true)
         scope.launch {
             try {
                 storiesVm.publishStory(submitted.caption,
                     if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
                     if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, session, selectedMusic,
-                    if (submitted.mode == ComposerState.Mode.VIDEO) submitted.videoPath else null).getOrThrow()
+                    if (submitted.mode == ComposerState.Mode.VIDEO) submitted.videoPath else null, selectedSticker).getOrThrow()
                 currentCoroutineContext().ensureActive()
                 if (storiesVm.acceptsComposer(session)) onPublished()
             } catch (cancelled: CancellationException) { throw cancelled
@@ -474,6 +476,15 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     FilterChip(selected = music == track, onClick = { music = track }, enabled = !cs.posting, label = { Text(track.replaceFirstChar { it.uppercase() }) })
                 }
                 if (!cs.posting) androidx.compose.runtime.key(music) { StoryMusicPreview(music) }
+            }
+            if (cs.mode == ComposerState.Mode.VIDEO) {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                    listOf("none", "star", "heart", "moon").forEach { sticker ->
+                        FilterChip(selected = videoSticker == sticker, onClick = { videoSticker = sticker },
+                            enabled = !cs.posting, label = { Text(sticker.replaceFirstChar { it.uppercase() }) })
+                    }
+                    VideoStoryStickerArtwork(videoSticker, Modifier.size(48.dp))
+                }
             }
             // Caption (photo mode: optional) + live 280 counter.
             Row(verticalAlignment = Alignment.CenterVertically) {

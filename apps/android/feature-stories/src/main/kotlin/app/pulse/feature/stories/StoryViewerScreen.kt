@@ -600,6 +600,8 @@ fun VideoStoryStage(
     lifecycle: Lifecycle,
     paused: Boolean,
     showCaption: Boolean = true,
+    showSoundtrackControl: Boolean = true,
+    soundtrackAudible: Boolean = false,
     owns: () -> Boolean,
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
@@ -609,14 +611,15 @@ fun VideoStoryStage(
     var view by remember { mutableStateOf<android.widget.VideoView?>(null) }
     var engine by remember(story.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
     var mixing by remember(story.id) { mutableStateOf(false) }
+    var aspect by remember(story.id) { mutableStateOf<Float?>(null) }
     var prepared by remember { mutableStateOf(false) }
     var unavailable by remember { mutableStateOf(false) }
     val finish by androidx.compose.runtime.rememberUpdatedState(onFinish)
     val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
     val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused)
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
-    LaunchedEffect(engine, mixing) {
-        val volume = if (mixing) 0.25f else 1f
+    LaunchedEffect(engine, mixing, soundtrackAudible) {
+        val volume = if (mixing || soundtrackAudible) 0.25f else 1f
         runCatching { engine?.setVolume(volume, volume) }
     }
     LaunchedEffect(story.id) {
@@ -674,7 +677,13 @@ fun VideoStoryStage(
                     android.widget.VideoView(context).apply {
                         isFocusable = false
                         contentDescription = "Video story"
-                        setOnPreparedListener { player -> engine = player; prepared = true }
+                        setOnPreparedListener { player ->
+                            engine = player
+                            if (player.videoWidth > 0 && player.videoHeight > 0) {
+                                aspect = player.videoWidth.toFloat() / player.videoHeight
+                            }
+                            prepared = true
+                        }
                         setOnErrorListener { _, _, _ -> engine = null; unavailable = true; true }
                         setOnCompletionListener {
                             if (!pauseNow && ownsCurrent()) {
@@ -688,10 +697,24 @@ fun VideoStoryStage(
                 },
             )
         }
-        if (prepared && !paused && !unavailable && ownsCurrent() && story.music != null && story.music != "none") {
+        if (showSoundtrackControl && prepared && !paused && !unavailable && ownsCurrent() && story.music != null && story.music != "none") {
             Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
                 .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
                 StoryMusicPreview(story.music, mixWithVideo = true, onAudible = { mixing = it })
+            }
+        }
+        if (prepared && !unavailable) {
+            val ratio = aspect
+            if (ratio != null && story.videoSticker != null) {
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+                    val width = minOf(maxWidth, maxHeight * ratio)
+                    val height = width / ratio
+                    val diameter = minOf(width, height) * 0.16f
+                    Box(Modifier.align(Alignment.Center).size(width, height)) {
+                        VideoStoryStickerArtwork(story.videoSticker,
+                            Modifier.align(Alignment.TopEnd).padding(diameter * 0.20f).size(diameter))
+                    }
+                }
             }
         }
         if (showCaption && story.caption.isNotBlank()) {

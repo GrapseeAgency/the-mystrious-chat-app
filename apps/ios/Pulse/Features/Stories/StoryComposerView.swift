@@ -21,6 +21,7 @@ struct StoryComposerView: View {
 
     @State private var cs = StoryComposerState()
     @State private var music = "none"
+    @State private var videoSticker = "none"
     @State private var localPreview: UIImage?
     @State private var originalPhoto: Data?
     @State private var photoFilter: StoryPhotoFilter = .original
@@ -51,6 +52,16 @@ struct StoryComposerView: View {
                     Spacer()
                     if !cs.posting { StoryMusicPreview(track: music).id(music) }
                 }.disabled(cs.posting)
+                if cs.mode == .video {
+                    HStack {
+                        Picker("Video sticker", selection: $videoSticker) {
+                            ForEach(["none", "star", "heart", "moon"], id: \.self) {
+                                Text($0.capitalized).tag($0)
+                            }
+                        }.pickerStyle(.segmented)
+                        VideoStoryStickerArtwork(sticker: videoSticker).frame(width: 42, height: 42)
+                    }.disabled(cs.posting)
+                }
                 if cs.mode == .text { swatches.disabled(cs.posting) }
                 else if cs.mode == .photo, originalPhoto != nil {
                     filterPicker.disabled(cs.posting || cs.uploading)
@@ -359,6 +370,7 @@ struct StoryComposerView: View {
         guard cs.canPost else { return }
         let submitted = cs
         let selectedMusic = music
+        let selectedSticker = submitted.mode == .video ? videoSticker : nil
         let generation = session.sessionGeneration
         cs = cs.withPosting(true)
         operations.run(key: "publish", operation: {
@@ -366,7 +378,7 @@ struct StoryComposerView: View {
             let error = await stories.publish(caption: submitted.caption,
                 background: submitted.mode == .text ? submitted.background : nil,
                 imagePath: submitted.mode == .photo ? submitted.imagePath : nil, music: selectedMusic,
-                videoPath: submitted.mode == .video ? submitted.videoPath : nil)
+                videoPath: submitted.mode == .video ? submitted.videoPath : nil, videoSticker: selectedSticker)
             guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
             if let error { cs = cs.withPosting(false).withError(error); return false }
             return true

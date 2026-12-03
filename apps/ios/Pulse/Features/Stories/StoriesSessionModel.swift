@@ -89,7 +89,8 @@ public final class StoriesSessionModel: ObservableObject {
                         caption: intent.payload["caption"] ?? "",
                         background: intent.payload["background"],
                         imagePath: intent.payload["imagePath"],
-                        clientId: intent.clientId, music: intent.payload["music"], videoPath: intent.payload["videoPath"])
+                        clientId: intent.clientId, music: intent.payload["music"], videoPath: intent.payload["videoPath"],
+                        videoSticker: intent.payload["videoSticker"])
                     guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .validation {
@@ -375,7 +376,7 @@ public final class StoriesSessionModel: ObservableObject {
     /// refresh - item 4) replays the SAME clientId and converges on the SAME
     /// server row instead of duplicating.
     @discardableResult
-    public func publish(caption: String, background: String?, imagePath: String?, music: String? = nil, videoPath: String? = nil) async -> String? {
+    public func publish(caption: String, background: String?, imagePath: String?, music: String? = nil, videoPath: String? = nil, videoSticker: String? = nil) async -> String? {
         guard session.sessionGeneration == ownerEpoch else { return "The original story session ended." }
         let epoch = session.sessionGeneration
         let api = session.api
@@ -386,11 +387,12 @@ public final class StoriesSessionModel: ObservableObject {
         if let background { payload["background"] = background }
         if let imagePath { payload["imagePath"] = imagePath }
         if let videoPath { payload["videoPath"] = videoPath }
+        if let videoSticker, videoSticker != "none" { payload["videoSticker"] = videoSticker }
         if let music, music != "none" { payload["music"] = music }
         let intent = journal.enqueue(owner: api.userId, kind: "story-publish", targetId: "", payload: payload)
         do {
             try Task.checkCancellation()
-            _ = try await api.postStory(caption: caption, background: background, imagePath: imagePath, clientId: intent.clientId, music: music, videoPath: videoPath)
+            _ = try await api.postStory(caption: caption, background: background, imagePath: imagePath, clientId: intent.clientId, music: music, videoPath: videoPath, videoSticker: videoSticker)
             try Task.checkCancellation()
             guard session.sessionGeneration == epoch else { return "The original story session ended." }
             journal.confirm(owner: api.userId, clientId: intent.clientId)

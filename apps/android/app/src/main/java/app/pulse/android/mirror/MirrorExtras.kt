@@ -518,6 +518,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     val stories = state.flat.map { it.story }
     val story = state.current?.story
     var videoProgress by remember(story?.id) { mutableStateOf(0f) }
+    var soundtrackAudible by remember(story?.id) { mutableStateOf(false) }
     var videoReadyId by remember(story?.id) { mutableStateOf<String?>(null) }
 
     LaunchedEffect(machine, visibleGroup) {
@@ -581,6 +582,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             androidx.compose.runtime.key(story.id) {
                 app.pulse.feature.stories.VideoStoryStage(
                     story, lifecycle, !canPlay || state.paused, showCaption = false,
+                    showSoundtrackControl = false, soundtrackAudible = soundtrackAudible,
                     owns = { owner != null && repository.attachmentSessionKey() == owner },
                     load = {
                         if (owner == null || repository.attachmentSessionKey() != owner) throw kotlinx.coroutines.CancellationException("Story account changed")
@@ -621,6 +623,16 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     .fillMaxSize()
                     .clickable(enabled = canPlay) { machine.on(StoryViewerInput.TapNext) },
             )
+        }
+        if (story != null && story.music != null && canPlay && !state.paused &&
+            (!story.isVideo || videoReadyId == story.id)) {
+            androidx.compose.runtime.key(story.id) {
+                Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
+                    .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
+                    app.pulse.feature.stories.StoryMusicPreview(story.music, mixWithVideo = story.isVideo,
+                        onAudible = { soundtrackAudible = it })
+                }
+            }
         }
         // progress bars - one segment per story, the ACTIVE one fills with
         // the real elapsed fraction (web rAF parity)
@@ -808,6 +820,8 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     val account = remember { repository.boundToCurrentAccount() }
     val context = androidx.compose.ui.platform.LocalContext.current
     var cs by remember { mutableStateOf(ComposerState()) }
+    var storyMusic by remember { mutableStateOf("none") }
+    var videoSticker by remember { mutableStateOf("none") }
     var preview by remember { mutableStateOf<ByteArray?>(null) }
     var photoJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var pickerOwner by remember { mutableStateOf<String?>(null) }
@@ -934,6 +948,26 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     .background(Brush.verticalGradient(MirrorArt.avatarGradient(key)))
                     .clickable(enabled = !cs.posting) { cs = cs.withBackground(key) })
             }
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("none", "dawn", "tide", "starlight").forEach { track ->
+                    androidx.compose.material3.FilterChip(selected = storyMusic == track, enabled = !cs.posting,
+                        onClick = { storyMusic = track },
+                        label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
+                }
+                if (!cs.posting) androidx.compose.runtime.key(storyMusic) { app.pulse.feature.stories.StoryMusicPreview(storyMusic) }
+            }
+            if (cs.mode == ComposerState.Mode.VIDEO) {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("none", "star", "heart", "moon").forEach { sticker ->
+                        androidx.compose.material3.FilterChip(selected = videoSticker == sticker, enabled = !cs.posting,
+                            onClick = { videoSticker = sticker },
+                            label = { Text(if (sticker == "none") "No sticker" else sticker.replaceFirstChar { it.uppercase() }) })
+                    }
+                    app.pulse.feature.stories.VideoStoryStickerArtwork(videoSticker, Modifier.size(48.dp))
+                }
+            }
             Text("${cs.caption.length}/${ComposerState.CAPTION_MAX}", color = MirrorArt.Dim, fontSize = 11.sp,
                 modifier = Modifier.align(Alignment.End).padding(top = 6.dp))
             cs.error?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp)) }
@@ -942,16 +976,18 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                 .background(if (cs.canPost) MirrorArt.Accent else MirrorArt.Chip)
                 .clickable(enabled = cs.canPost && ownsDraft()) {
                     val submitted = cs
+                    val music = storyMusic
+                    val sticker = videoSticker
                     cs = cs.withPosting(true).copy(error = null)
                     actionScope.launch {
                         try {
                             if (!ownsDraft()) return@launch
                             if (submitted.mode == ComposerState.Mode.VIDEO) {
-                                account.createVideoStory(submitted.caption, requireNotNull(submitted.videoPath)).getOrThrow()
+                                account.createVideoStoryWithStyle(submitted.caption, requireNotNull(submitted.videoPath), music, sticker).getOrThrow()
                             } else {
-                                account.createStory(submitted.caption,
+                                account.createStoryWithMusic(submitted.caption,
                                     if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
-                                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null).getOrThrow()
+                                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, music).getOrThrow()
                             }
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
                             if (ownsDraft()) onPosted()

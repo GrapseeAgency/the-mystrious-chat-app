@@ -1678,13 +1678,14 @@ public struct PulseAPIClient: Sendable {
     /// caller journaled BEFORE calling - a lost-ACK retry reuses the SAME
     /// value and the server answers with the SAME story (replayed=true)
     /// instead of duplicating. Nil keeps the legacy identity-less path.
-    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil, music: String? = nil, videoPath: String? = nil) async throws -> WireStoryItem {
+    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil, music: String? = nil, videoPath: String? = nil, videoSticker: String? = nil) async throws -> WireStoryItem {
         var body: [String: Any] = ["requesterId": userId]
         let trimmed = caption.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { body["caption"] = trimmed }
         if let background { body["background"] = background }
         if let imagePath { body["imagePath"] = imagePath }
         if let videoPath { body["videoPath"] = videoPath }
+        if let videoSticker, videoSticker != "none" { body["videoSticker"] = videoSticker }
         if let clientId { body["clientId"] = clientId }
         if let music, music != "none" { body["music"] = music }
         let data = try await postRaw("/api/stories", body: body)
@@ -1693,7 +1694,8 @@ public struct PulseAPIClient: Sendable {
             throw Failure(kind: .validation, message: "Story response missing the created story")
         }
         if videoPath != nil {
-            guard story.kind == "video", story.videoPath == "/api/v2/stories/\(id)/media", story.imagePath == nil else {
+            guard story.kind == "video", story.videoPath == "/api/v2/stories/\(id)/media", story.imagePath == nil,
+                  (story.videoSticker ?? "none") == (videoSticker ?? "none") else {
                 throw Failure(kind: .validation, message: "Video publication was not confirmed.")
             }
         }

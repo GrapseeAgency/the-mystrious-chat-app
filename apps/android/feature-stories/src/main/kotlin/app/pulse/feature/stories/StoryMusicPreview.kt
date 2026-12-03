@@ -21,7 +21,7 @@ import kotlin.math.sin
 
 /** Explicit original ambient audio. Video playback can loop the motif without taking a second audio focus lease. */
 @Composable
-internal fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: (Boolean) -> Unit = {}) {
+fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: (Boolean) -> Unit = {}) {
     val frequencies = when(track) {
         "dawn" -> doubleArrayOf(130.8128,164.8138,195.9977,261.6256)
         "tide" -> doubleArrayOf(110.0,146.8324,164.8138,220.0)

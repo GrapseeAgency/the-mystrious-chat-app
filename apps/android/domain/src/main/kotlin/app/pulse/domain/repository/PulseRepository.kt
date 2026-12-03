@@ -453,6 +453,9 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Video stories are unavailable."))
     suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> =
         if (music == "none") createStory(caption, background, imagePath) else Result.failure(UnsupportedOperationException("Soundtrack publication unavailable"))
+    suspend fun createVideoStoryWithStyle(caption: String, videoPath: String, music: String, sticker: String): Result<StoryItem> =
+        if (music == "none" && sticker == "none") createVideoStory(caption, videoPath)
+        else Result.failure(IllegalStateException("Video story customization is unavailable."))
 
     /** POST /api/stories/{id}/view {requesterId} → fresh viewCount (idempotent; owner short-circuits). */
     suspend fun markStoryViewed(storyId: String): Result<Int>

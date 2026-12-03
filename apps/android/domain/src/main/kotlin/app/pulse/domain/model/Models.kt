@@ -267,6 +267,7 @@ data class StoryItem(
     val expiresAtIso: String? = null,
     val music: String? = null,
     val videoPath: String? = null,
+    val videoSticker: String? = null,
 ) {
     val isVideo: Boolean get() = videoPath != null
     val isImage: Boolean get() = imagePath != null && !isVideo
