@@ -34,7 +34,11 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  deleted:=m.DeletedAt
  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now())&&deleted==nil{deleted=m.ExpiresAt}
  if deleted!=nil{body="Deleted message";m.PinnedAt=nil;m.PinnedBy=nil}else{
-  if m.Effect!="none"{payload=map[string]string{"effect":m.Effect}}
+  if m.Effect!="none"{
+   raw, err := json.Marshal(map[string]string{"effect":m.Effect})
+   if err != nil { return nil, err }
+   payload=string(raw)
+  }
   var nativeKind,upload,replyID *string;var ms *int64
   if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1) FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload);err!=nil{return nil,err}
   if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID);if err!=nil{return nil,err}}
@@ -53,7 +57,9 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
   if e!=nil{return nil,e};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};receipts=append(receipts,membershipID(room,id))};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  }
  updated:=m.CreatedAt;if m.EditedAt!=nil{updated=*m.EditedAt};if deleted!=nil{updated=*deleted}
- return map[string]any{"id":m.ID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
+ var sendClientID any
+ if m.SenderID==owner&&clientIDRE.MatchString(m.ClientID){sendClientID=m.ClientID}
+ return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
 }
 type unreadProjection struct{Count int64;First *string;Expirations []map[string]any;Manual bool}
 func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjection,error){

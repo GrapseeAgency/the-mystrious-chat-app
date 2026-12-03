@@ -491,7 +491,18 @@ class PulseApi(
                 if (anon == true) put("anon", true)
                 if (payload != null) put("payload", payload)
             },
-        ) { app.pulse.protocol.decodeMessageSend(it) }
+        ) { raw ->
+            app.pulse.protocol.decodeMessageSend(raw).also { receipt ->
+                val message = requireNotNull(receipt.message)
+                message.sendClientId?.let { confirmed ->
+                    require(confirmed == clientId && message.senderId == senderId &&
+                        message.conversationId == conversationId && message.id.isNotBlank() &&
+                        !message.id.startsWith("local_")) {
+                        "Send receipt was not confirmed; retry with the same identity"
+                    }
+                }
+            }
+        }
 
     /** POST /api/conversations { creatorId, memberIds, isGroup } → tolerant conversation. */
     suspend fun createConversation(creatorId: String, memberIds: List<String>, isGroup: Boolean, name: String?, clientId: String? = null): PulseResult<ConversationSummaryDto> =

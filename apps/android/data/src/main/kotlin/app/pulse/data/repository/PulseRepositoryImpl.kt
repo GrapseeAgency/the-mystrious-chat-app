@@ -1747,19 +1747,42 @@ class PulseRepositoryImpl constructor(
                     page.nextSyncCursor?.takeIf { it.isNotBlank() && seenCursors.add(it) }
                         ?: return@withLock Result.failure(IllegalStateException("Message sync returned a missing/repeated cursor"))
                 } else null
-                messageCacheMutex.withLock {
+                val recovered = messageCacheMutex.withLock {
                     database.withTransaction {
                         kotlin.coroutines.coroutineContext.ensureActive()
                         requireScope()
-                        if (dmRetired(conversationId)) return@withTransaction
+                        if (dmRetired(conversationId)) return@withTransaction emptyList<Pair<String, Message>>()
                         check(wave7Dao.get(key)?.json == cursor) { "Recovery checkpoint changed" }
-                        cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark)
+                        val stored = cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark)
+                            .associateBy { it.id }
+                        val settled = mutableListOf<Pair<String, Message>>()
+                        if (go) for (wire in page.messages) {
+                            val clientId = wire.sendClientId ?: continue
+                            if (wire.senderId != owner) continue
+                            val canonical = stored[wire.id] ?: continue
+                            if (canonical.authorId != owner || canonical.conversationId != conversationId) continue
+                            val queued = outboxDao.byClientId(clientId) ?: continue
+                            if (queued.conversationId != conversationId) continue
+                            val localId = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId
+                            val local = messageDao.byId(localId) ?: continue
+                            if (local.authorId != owner || local.conversationId != conversationId) continue
+                            outboxDao.deleteByClientId(clientId)
+                            messageDao.deleteById(localId)
+                            attachmentConsumptionDao.deleteOutcome(clientId, "queued")
+                            settled.add(clientId to canonical)
+                        }
                         requireScope()
                         if (next == null) wave7Dao.delete(key)
                         else wave7Dao.upsert(Wave7CacheEntity(key, next, System.currentTimeMillis()))
+                        settled
                     }
                 }
-                if (dmRetired(conversationId) || next == null) break
+                requireScope()
+                if (dmRetired(conversationId)) break
+                for ((clientId, canonical) in recovered) {
+                    eventsBus.tryEmit(PulseEvent.OutboxFlushed(clientId, canonical))
+                }
+                if (next == null) break
                 cursor = next
                 pages++
             } while (pages < pageBudget)

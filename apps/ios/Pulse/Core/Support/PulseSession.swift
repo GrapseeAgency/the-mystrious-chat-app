@@ -1215,7 +1215,11 @@ public final class PulseSession: ObservableObject {
                 }
                 let eligible = page.messages.filter { acceptsSyncMessage($0.id, startedAt: watermark) }
                 _ = try store.mergeRecoveryPage(eligible, snapshotRequest: snapshotRequest,
-                    checkpointKey: key, expectedCursor: cursor, nextCursor: next)
+                    checkpointKey: key, expectedCursor: cursor, nextCursor: next,
+                    confirmingSendsFor: goLiveMode ? owner : nil
+                ) { clientId, message in
+                    self.outboxEvents.send(.delivered(message: message, conversationId: conversationId, clientId: clientId))
+                }
                 guard let next else { return }
                 cursor = next
             }

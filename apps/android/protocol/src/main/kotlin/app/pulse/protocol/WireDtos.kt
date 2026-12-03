@@ -84,6 +84,8 @@ data class ChatMessageDto(
     val anonAlias: String? = null,
     val expiresAt: String? = null,
     val readByMembershipIds: List<String> = emptyList(),
+    // Present only for the authenticated sender on Go's recovery target.
+    val sendClientId: String? = null,
 )
 
 @Serializable

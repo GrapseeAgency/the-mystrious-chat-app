@@ -691,8 +691,9 @@ public final class PulseStore: Sendable {
     // transaction. A crash or rejected page must never advance the cursor.
     func mergeRecoveryPage(_ messages: [WireChatMessage], snapshotRequest: UInt64?,
                            checkpointKey: String? = nil, expectedCursor: String? = nil,
-                           nextCursor: String? = nil) throws -> [WireChatMessage] {
-        try dbQueue.write { db in
+                           nextCursor: String? = nil, confirmingSendsFor owner: String? = nil,
+                           onConfirmedSend: ((String, WireChatMessage) -> Void)? = nil) throws -> [WireChatMessage] {
+        let (projected, confirmed) = try dbQueue.write { db -> ([WireChatMessage], [(String, WireChatMessage)]) in
             if let key = checkpointKey {
                 let current = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key = ?", arguments: [key])
                 guard current == expectedCursor else { throw CocoaError(.userCancelled) }
@@ -710,6 +711,24 @@ public final class PulseStore: Sendable {
             }
             // A later source in the same page may have revoked an earlier quote.
             let projected = try Self.projectCachedQuotes(committed, db: db)
+            var confirmed: [(String, WireChatMessage)] = []
+            if let owner, owner == composerOwner {
+                let identities = Dictionary(messages.compactMap { message -> (String, String)? in
+                    guard message.senderId == owner, let clientId = message.sendClientId,
+                          !message.id.isEmpty, !message.id.hasPrefix("local_") else { return nil }
+                    return (message.id, clientId)
+                }, uniquingKeysWith: { first, _ in first })
+                for message in projected where message.senderId == owner {
+                    guard let clientId = identities[message.id],
+                          try Bool.fetchOne(db, sql: """
+                            SELECT EXISTS(SELECT 1 FROM outbox o JOIN message m ON m.id = 'local_' || o.clientId
+                              WHERE o.clientId = ? AND o.conversationId = ? AND m.conversationId = o.conversationId
+                                AND m.authorId = ?)
+                            """, arguments: [clientId, message.conversationId, owner]) == true else { continue }
+                    try Self.retireDeliveredOutbox(clientId: clientId, db: db)
+                    confirmed.append((clientId, message))
+                }
+            }
             if let key = checkpointKey {
                 if let next = nextCursor {
                     try db.execute(sql: "INSERT INTO wave7Cache(key,json,updatedAt) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET json=excluded.json,updatedAt=excluded.updatedAt",
@@ -719,8 +738,10 @@ public final class PulseStore: Sendable {
                 }
             }
             messageSnapshotVersions.note(accepted, request: snapshotRequest)
-            return projected
+            return (projected, confirmed)
         }
+        for (clientId, message) in confirmed { onConfirmedSend?(clientId, message) }
+        return projected
     }
 
     /// Resolve a previously accepted page again after an actor suspension. This
@@ -949,14 +970,16 @@ public final class PulseStore: Sendable {
     public func resolveDelivery(clientId: String, message: WireChatMessage) throws -> WireChatMessage {
         try dbQueue.write { db in
             let retained = try Self.writeAcknowledgedMessage(message, db: db)
-            try db.execute(sql: "DELETE FROM message WHERE id = ?", arguments: ["local_" + clientId])
-            try db.execute(sql: "DELETE FROM outbox WHERE clientId = ?", arguments: [clientId])
-            // R42 - the delivered entry retires its queued consumption receipt
-            // in the same transaction (its staged bytes left with the envelope).
-            try db.execute(sql: "DELETE FROM attachmentReceipt WHERE selectionId = ? AND outcome = 'queued'", arguments: [clientId])
+            try Self.retireDeliveredOutbox(clientId: clientId, db: db)
             messageSnapshotVersions.note([message.id])
             return retained
         }
+    }
+
+    private static func retireDeliveredOutbox(clientId: String, db: Database) throws {
+        try db.execute(sql: "DELETE FROM message WHERE id = ?", arguments: ["local_" + clientId])
+        try db.execute(sql: "DELETE FROM outbox WHERE clientId = ?", arguments: [clientId])
+        try db.execute(sql: "DELETE FROM attachmentReceipt WHERE selectionId = ? AND outcome = 'queued'", arguments: [clientId])
     }
 
     public func clearMessagePin(id: String) throws {

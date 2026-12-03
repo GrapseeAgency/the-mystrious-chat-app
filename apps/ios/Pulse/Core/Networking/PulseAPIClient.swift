@@ -423,7 +423,15 @@ public struct PulseAPIClient: Sendable {
         if let payload { body["payload"] = payload }
         if anon == true { body["anon"] = true }
         let data = try await postRaw("/api/conversations/\(conversationId)/messages", body: body)
-        return try WireMessageEnvelope.extractSendResult(from: data)
+        let receipt = try WireMessageEnvelope.extractSendResult(from: data)
+        if let confirmed = receipt.message.sendClientId {
+            guard confirmed == clientId, receipt.message.senderId == userId,
+                  receipt.message.conversationId == conversationId,
+                  !receipt.message.id.isEmpty, !receipt.message.id.hasPrefix("local_") else {
+                throw Failure(kind: .server, message: "Send receipt was not confirmed. Retry with the same identity.")
+            }
+        }
+        return receipt
     }
 
     public func unreadCount(conversationId: String, threadId: String? = nil, topicId: String? = nil) async throws -> Int {
