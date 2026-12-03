@@ -372,7 +372,7 @@ internal fun MirrorRemindersSheet(
             } else if (upcoming.isEmpty() && history.isEmpty()) {
                 Text(
                     "No reminders yet - long-press a message and choose Remind me.",
-                    color = ToolsInk.Zinc500,
+                    color = BotanicalChrome.muted,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
@@ -384,7 +384,7 @@ internal fun MirrorRemindersSheet(
                     if (upcoming.isEmpty()) {
                         Text(
                             "Nothing upcoming.",
-                            color = ToolsInk.Zinc500,
+                            color = BotanicalChrome.muted,
                             fontSize = 12.sp,
                             textAlign = TextAlign.Center,
                             modifier = Modifier
@@ -420,10 +420,10 @@ internal fun MirrorRemindersSheet(
                     ) {
                         // web History glyph is not in the mirror icon set; the
                         // clock reads the same "past" language at this size
-                        MirrorLucideIcon("LClock", tint = ToolsInk.Zinc500, modifier = Modifier.size(12.dp))
+                        MirrorLucideIcon("LClock", tint = BotanicalChrome.muted, modifier = Modifier.size(12.dp))
                         Text(
                             "History · ${history.size}".uppercase(Locale.US),
-                            color = ToolsInk.Zinc500,
+                            color = BotanicalChrome.muted,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.4.sp,
@@ -431,7 +431,7 @@ internal fun MirrorRemindersSheet(
                         Spacer(Modifier.weight(1f))
                         MirrorLucideIcon(
                             "LChevronRight",
-                            tint = ToolsInk.Zinc500,
+                            tint = BotanicalChrome.muted,
                             modifier = Modifier
                                 .size(12.dp)
                                 .graphicsLayer { rotationZ = if (historyOpen) -90f else 90f },
@@ -484,7 +484,8 @@ private fun ToolsReminderRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .alpha(if (fired) 0.6f else 1f)
+            .padding(vertical = 2.dp)
+            .background(BotanicalChrome.field, RoundedCornerShape(12.dp))
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -498,7 +499,7 @@ private fun ToolsReminderRow(
         ) {
             MirrorLucideIcon(
                 if (fired) "LBellOff" else "LBell",
-                tint = if (fired) ToolsInk.Zinc500 else ToolsInk.Amber600,
+                tint = if (fired) BotanicalChrome.muted else ToolsInk.Amber600,
                 modifier = Modifier.size(12.dp),
             )
         }
@@ -507,7 +508,7 @@ private fun ToolsReminderRow(
         ) { target?.let(onOpen) }) {
             Text(
                 item.conversation.name,
-                color = ToolsInk.Zinc200,
+                color = BotanicalChrome.text,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -515,14 +516,14 @@ private fun ToolsReminderRow(
             )
             Text(
                 toolsReminderText(item),
-                color = ToolsInk.Zinc300,
+                color = BotanicalChrome.text,
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(if (target == null) "No linked chat" else if (target.messageId == null) "Open chat" else "Open original message",
-                color = ToolsInk.Zinc500, fontSize = 10.sp)
+                color = BotanicalChrome.muted, fontSize = 10.sp)
         }
         if (!fired) {
             // malformed stamp must never become a blank badge (R67 lesson)
@@ -544,23 +545,25 @@ private fun ToolsReminderRow(
             // task R69-a: resolve = PATCH mark-handled, own pending spinner
             ToolsIconButton(
                 icon = "LCheck",
-                iconTint = MirrorArt.Accent2,
-                pressedTint = Color(0x29FFB86B),
+                iconTint = BotanicalChrome.accent,
+                pressedTint = BotanicalChrome.accent.copy(alpha = 0.16f),
                 pending = resolvePending,
+                label = "Mark reminder handled",
                 onClick = onResolve,
             )
             // web cancel button: BellOff, rose hover tint
             ToolsIconButton(
                 icon = "LBellOff",
-                iconTint = ToolsInk.Zinc500,
+                iconTint = BotanicalChrome.muted,
                 pressedTint = Color(0x1AEF4444),
                 pending = deletePending,
+                label = "Delete reminder",
                 onClick = onDelete,
             )
         } else {
             Text(
                 "fired",
-                color = ToolsInk.Zinc500,
+                color = BotanicalChrome.muted,
                 fontSize = 10.sp,
             )
         }

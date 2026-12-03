@@ -1337,6 +1337,13 @@ struct Wave7RemindersSheet: View {
     let onJump: (WireReminderItem) -> Void
     let anchored: WireChatMessage?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var rowFill: Color? { seasonal ? PulseTheme.emberChrome : nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.color(named: "emerald") }
+    private var dueInk: Color { seasonal ? PulseTheme.amber : PulseTheme.color(named: "emerald") }
 
     @State private var items: [WireReminderItem] = []
     @State private var note = ""
@@ -1351,11 +1358,13 @@ struct Wave7RemindersSheet: View {
             Form {
                 Section {
                     TextField(anchored != nil ? "Note (anchored to a message)" : "Note", text: $note)
+                        .listRowBackground(rowFill)
                     TextField("When - \"in 30m\", \"tomorrow\", \"2026-01-20 09:00\"", text: $whenText)
+                        .listRowBackground(rowFill)
                     if let error {
-                        Text(error).font(.footnote).foregroundStyle(.red)
+                        Text(error).font(.footnote).foregroundStyle(.red).listRowBackground(rowFill)
                     }
-                    Button("Set reminder") {
+                    Button(creating ? "Setting reminder…" : "Set reminder") {
                         let nowMs = Int64(Date().timeIntervalSince1970) * 1000
                         let parsed = PulseWave7Logic.parseReminderTime(whenText, nowEpochMs: nowMs)
                         var resolvedIso: String?
@@ -1390,15 +1399,16 @@ struct Wave7RemindersSheet: View {
                         }
                     }
                     .disabled(creating)
+                    .listRowBackground(rowFill)
                 } footer: {
                     Text("Local alerts require notification permission. Server changes are confirmed when online.")
                 }
                 if loadFailed {
-                    Section { Text("Could not refresh reminders. Showing the last available list.").foregroundStyle(.red) }
+                    Section { Text("Could not refresh reminders. Showing the last available list.").foregroundStyle(.red).listRowBackground(rowFill) }
                 } else if !loaded {
-                    Section { ProgressView("Loading reminders…") }
+                    Section { ProgressView("Loading reminders…").listRowBackground(rowFill) }
                 } else if items.isEmpty {
-                    Section { Text("No reminders yet.").foregroundStyle(.secondary) }
+                    Section { Text("No reminders yet.").foregroundStyle(.secondary).listRowBackground(rowFill) }
                 }
                 ForEach(items, id: \.id) { item in
                     Section {
@@ -1409,25 +1419,32 @@ struct Wave7RemindersSheet: View {
                                     .lineLimit(1)
                                 Text(subtitle(item))
                                     .font(.caption)
-                                    .foregroundStyle(isDue(item) ? PulseTheme.color(named: "emerald") : Color.secondary)
+                                    .foregroundStyle(isDue(item) ? dueInk : Color.secondary)
                             }
                             Spacer()
                             if item.messageId != nil, item.firedAt == nil {
                                 // R7 - "View" = the web's jump action label
                                 // (due-toast :231); fired rows stay inert
                                 // exactly like web `disabled={fired}`.
-                                Button { onJump(item) } label: { Text("View").foregroundStyle(PulseTheme.color(named: "emerald")) }
+                                Button { onJump(item) } label: { Text("View").foregroundStyle(accent) }
                                     .buttonStyle(.borderless)
                             }
                             if item.firedAt == nil {
-                                Button { onResolve(item.id) } label: { Image(systemName: "checkmark").foregroundStyle(PulseTheme.color(named: "emerald")) }
+                                Button { onResolve(item.id) } label: { Image(systemName: "checkmark").foregroundStyle(accent) }
                                     .buttonStyle(.borderless)
+                                    .accessibilityLabel("Mark reminder handled")
                             }
-                            Button { onDelete(item.id) } label: { Image(systemName: "xmark").foregroundStyle(.red) }
+                            Button(role: .destructive) { onDelete(item.id) } label: { Image(systemName: "xmark").foregroundStyle(.red) }
                                 .buttonStyle(.borderless)
+                                .accessibilityLabel("Delete reminder")
                         }
+                        .listRowBackground(rowFill)
                     }
                 }
+            }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .background {
+                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
             }
             .navigationTitle("Reminders")
             .navigationBarTitleDisplayMode(.inline)
@@ -1441,6 +1458,8 @@ struct Wave7RemindersSheet: View {
                 }
             }
         }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(accent)
     }
 
     private func isDue(_ item: WireReminderItem) -> Bool {
