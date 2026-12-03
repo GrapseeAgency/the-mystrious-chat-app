@@ -33,6 +33,7 @@ type server struct {
  kdf chan struct{}
  uploads chan struct{}
  streams chan struct{}
+ accountEventHub accountEventHub
 }
 
 type apiError struct { Status int; Message string }
@@ -386,6 +387,7 @@ func main(){
   for i:=0;i<4;i++{go s.runNativePushWorker(stop)}
   for i:=0;i<2;i++{go s.runNativeReadPushWorker(stop)}
  }
+ go s.accountEventHub.listen(stop, dsn)
  go s.runNativeScheduleWorker(stop)
  go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()

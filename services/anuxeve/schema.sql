@@ -242,6 +242,17 @@ CREATE TABLE IF NOT EXISTS account_events(
 ALTER TABLE account_events DROP CONSTRAINT IF EXISTS account_events_account_id_fkey;
 CREATE INDEX IF NOT EXISTS account_events_owner_seq_idx ON account_events(account_id,seq DESC);
 CREATE INDEX IF NOT EXISTS account_events_created_idx ON account_events(created_at);
+
+-- Invalidation is delivered only after commit. The stable digest is for
+-- internal fanout, never an authorization token; clients receive no payload data.
+CREATE OR REPLACE FUNCTION anuxeve_notify_account_refresh() RETURNS trigger LANGUAGE plpgsql AS $refresh$
+BEGIN
+ PERFORM pg_notify('anuxeve_account_refresh_v1', encode(sha256(convert_to(NEW.account_id, 'UTF8')), 'hex'));
+ RETURN NULL;
+END $refresh$;
+DROP TRIGGER IF EXISTS anuxeve_account_refresh_notify ON account_events;
+CREATE TRIGGER anuxeve_account_refresh_notify AFTER INSERT ON account_events
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_notify_account_refresh();
 CREATE OR REPLACE FUNCTION anuxeve_room_event() RETURNS trigger LANGUAGE plpgsql AS $anuxeve$
 DECLARE room_key text;
 BEGIN
