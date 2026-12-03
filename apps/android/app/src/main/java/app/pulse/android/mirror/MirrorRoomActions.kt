@@ -838,11 +838,17 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, onViewOnce: 
             .padding(horizontal = 12.dp, vertical = 8.dp)) {
             Text(threadAuthorLabel(message), color = if (mine) MirrorArt.Ink else MirrorArt.TextSoft,
                 fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            val canOpen = message.viewOnce && !mine && !message.isDeleted && message.viewedAt == null && message.imagePath != null
-            Text(if (canOpen) "View-once photo · Tap to open" else if (message.viewOnce && message.viewedAt != null) "Photo opened" else threadMessageLabel(message),
-                color = if (mine) MirrorArt.Ink else MirrorArt.Text,
-                fontSize = 13.sp, lineHeight = 17.sp,
-                modifier = Modifier.clickable(enabled = canOpen, onClick = onViewOnce))
+            val canOpen = message.viewOnce && !mine && !message.isDeleted && message.viewedAt == null && message.imagePath != null &&
+                (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false)
+            val ink = if (mine) MirrorArt.Ink else MirrorArt.Text
+            val effect = interactiveMessageEffect(message)
+            if (effect != null) {
+                AnuxeveInteractiveMessage(message.id, message.body, effect == "magic", ink, mine)
+            } else {
+                Text(if (canOpen) "View-once photo · Tap to open" else if (message.viewOnce && message.viewedAt != null) "Photo opened" else threadMessageLabel(message),
+                    color = ink, fontSize = 13.sp, lineHeight = 17.sp,
+                    modifier = Modifier.clickable(enabled = canOpen, onClick = onViewOnce))
+            }
         }
     }
 }

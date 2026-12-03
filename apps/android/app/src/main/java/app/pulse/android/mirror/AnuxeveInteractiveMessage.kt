@@ -14,6 +14,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.provider.Settings
+import app.pulse.domain.model.Message
+import app.pulse.protocol.EffectPayloadDto
+import kotlinx.serialization.json.Json
 
 /** Visual-only reveal; the message still uses ordinary text transport. */
 @Composable
@@ -41,4 +44,12 @@ internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,co
             Text("Cover again",color=color,fontSize=12.sp,modifier=Modifier.clickable{revealed=false}.padding(vertical=8.dp))
         }
     }
+}
+
+internal fun interactiveMessageEffect(message: Message): String? {
+    if (message.kind != Message.Kind.TEXT || message.isDeleted || message.viewOnce ||
+        (message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true)) return null
+    val raw = message.payload ?: return null
+    return runCatching { Json.decodeFromString(EffectPayloadDto.serializer(), raw).effect }
+        .getOrNull()?.takeIf { it == "magic" || it == "explosive" }
 }

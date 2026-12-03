@@ -4,6 +4,7 @@ import app.pulse.domain.model.Message
 
 internal fun threadMessageLabel(message: Message): String = when {
     message.isDeleted -> "Message deleted"
+    message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true -> "Message expired"
     message.viewOnce -> "View-once message"
     else -> message.body.ifBlank { "(media)" }
 }
