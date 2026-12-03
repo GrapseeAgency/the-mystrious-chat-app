@@ -2718,6 +2718,12 @@ private struct MessageInfoSheet: View {
     var viewerId: String? = nil
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var rowBackground: Color? { seasonal ? PulseTheme.emberChrome : nil }
+    private var detailAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
 
     @EnvironmentObject private var session: PulseSession
     @State private var proofRefresh = PulseCoalescedRefresh()
@@ -2761,7 +2767,12 @@ private struct MessageInfoSheet: View {
                 } else {
                     Text("This message is no longer available in this room.")
                         .foregroundStyle(.secondary)
+                        .listRowBackground(rowBackground)
                 }
+            }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .background {
+                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
             }
             .navigationTitle("Message info")
             .navigationBarTitleDisplayMode(.inline)
@@ -2771,6 +2782,8 @@ private struct MessageInfoSheet: View {
                 }
             }
         }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(detailAccent)
         .presentationDetents([.medium])
         .task(id: session.sessionGeneration) {
             // Bounded fallback for lost socket/push hints, only while Info is open.
@@ -2800,7 +2813,9 @@ private struct MessageInfoSheet: View {
         Section("Message") {
             Text(message.deletedAt != nil ? "Message deleted" : message.content.isEmpty ? "Media message" : message.content)
                 .font(.subheadline)
+                .listRowBackground(rowBackground)
             LabeledContent(message.id.hasPrefix("local_") ? "Queued" : "Sent", value: PulseFormat.listStamp(message.createdAt))
+                .listRowBackground(rowBackground)
             if message.editedAt != nil {
                 HStack {
                     Text("Edited")
@@ -2810,6 +2825,7 @@ private struct MessageInfoSheet: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                .listRowBackground(rowBackground)
             }
         }
         let split = receipts(for: message)
@@ -2819,9 +2835,10 @@ private struct MessageInfoSheet: View {
                 Text("No read receipts yet")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .listRowBackground(rowBackground)
             }
             ForEach(split.seenBy, id: \.id) { member in
-                receiptRow(member, seen: true)
+                receiptRow(member, seen: true).listRowBackground(rowBackground)
             }
         } header: {
             Text(seenTitle)
@@ -2833,9 +2850,10 @@ private struct MessageInfoSheet: View {
                 Text(split.allConfirmed ? "Everyone has seen this message" : "No recipient information")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .listRowBackground(rowBackground)
             }
             ForEach(split.deliveredTo, id: \.id) { member in
-                receiptRow(member, seen: false)
+                receiptRow(member, seen: false).listRowBackground(rowBackground)
             }
         } header: {
             Text("No read confirmation · \(split.deliveredTo.count)")
@@ -2848,7 +2866,7 @@ private struct MessageInfoSheet: View {
                     HStack(spacing: 8) {
                         Image(systemName: PulseReactionId.normalize(group.emoji).symbolName)
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(PulseTheme.emberGlowTop)
+                            .foregroundStyle(detailAccent)
                         Text(PulseReactionId.normalize(group.emoji).label)
                             .font(.subheadline)
                         Text("\(group.count)")
@@ -2856,6 +2874,7 @@ private struct MessageInfoSheet: View {
                             .foregroundStyle(.secondary)
                         Spacer()
                     }
+                    .listRowBackground(rowBackground)
                 }
             }
         }
@@ -2883,7 +2902,8 @@ private struct MessageInfoSheet: View {
             }
             Spacer()
             Image(systemName: seen ? "checkmark.circle.fill" : "checkmark.circle")
-                .foregroundStyle(seen ? PulseTheme.emberGlowTop : PulseTheme.textTertiary)
+                .foregroundStyle(seen ? detailAccent : Color.secondary)
+                .accessibilityHidden(true)
         }
     }
 }

@@ -1083,37 +1083,37 @@ internal fun MirrorMessageInfoPanel(
             item {
                 Text(
                     "${if (message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) "Queued" else "Sent"} ${MirrorRoomStamp(message.createdAt)}",
-                    color = MirrorArt.TextSoft, fontSize = 12.sp,
+                    color = BotanicalChrome.text, fontSize = 12.sp,
                 )
-                if (message.editedAt != null) Text("Edited", color = MirrorArt.Dim, fontSize = 11.sp)
+                if (message.editedAt != null) Text("Edited", color = BotanicalChrome.muted, fontSize = 11.sp)
                 Spacer(Modifier.height(10.dp))
-                Text("Seen by · ${readers.seenBy.size}", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                if (readers.seenBy.isEmpty()) Text("No read receipts yet", color = MirrorArt.Faint, fontSize = 12.sp)
+                Text("Seen by · ${readers.seenBy.size}", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                if (readers.seenBy.isEmpty()) Text("No read receipts yet", color = BotanicalChrome.muted, fontSize = 12.sp)
             }
             items(readers.seenBy, key = { "seen-${it.id}" }) { MirrorInfoReceiptRow(it, confirmed = true) }
             item {
                 Spacer(Modifier.height(10.dp))
-                Text("No read confirmation · ${readers.unconfirmed.size}", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("No read confirmation · ${readers.unconfirmed.size}", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 if (readers.unconfirmed.isEmpty()) Text(
                     if (readers.seenBy.isEmpty()) "No recipient information" else "Everyone has seen this message",
-                    color = MirrorArt.Faint, fontSize = 12.sp,
+                    color = BotanicalChrome.muted, fontSize = 12.sp,
                 )
             }
             items(readers.unconfirmed, key = { "unknown-${it.id}" }) { MirrorInfoReceiptRow(it, confirmed = false) }
             item {
                 Spacer(Modifier.height(10.dp))
-                Text("Reactions", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                if (message.reactions.isEmpty()) Text("No reactions yet", color = MirrorArt.Faint, fontSize = 12.sp)
+                Text("Reactions", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                if (message.reactions.isEmpty()) Text("No reactions yet", color = BotanicalChrome.muted, fontSize = 12.sp)
             }
             for ((emoji, hits) in message.reactions.groupBy { it.emoji }) {
                 item(key = "reaction-$emoji") {
                     val names = hits.mapNotNull { hit -> members.firstOrNull { it.id == hit.userId }?.name }
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        MirrorPhosphorIcon(MirrorReactions.glyphOf(emoji), tint = MirrorArt.Accent2, modifier = Modifier.size(18.dp))
+                        MirrorPhosphorIcon(MirrorReactions.glyphOf(emoji), tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
                         Column {
-                            Text("${names.size} reacted", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                            Text(names.joinToString(", ").ifBlank { "Unknown" }, color = MirrorArt.Dim,
+                            Text("${names.size} reacted", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Text(names.joinToString(", ").ifBlank { "Unknown" }, color = BotanicalChrome.muted,
                                 fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }
@@ -1125,12 +1125,18 @@ internal fun MirrorMessageInfoPanel(
 
 @Composable
 private fun MirrorInfoReceiptRow(member: ConversationMember, confirmed: Boolean) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(member.name, color = MirrorArt.Text, fontSize = 13.sp,
+    val shape = RoundedCornerShape(10.dp)
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 2.dp)
+            .background(BotanicalChrome.field, shape)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(member.name, color = BotanicalChrome.text, fontSize = 13.sp,
             modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(if (confirmed) "Read confirmed" else "No read confirmation",
-            color = if (confirmed) MirrorArt.Accent2 else MirrorArt.Dim, fontSize = 11.sp)
+            color = if (confirmed) BotanicalChrome.accent else BotanicalChrome.muted, fontSize = 11.sp)
     }
 }
 

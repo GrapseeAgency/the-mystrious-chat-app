@@ -48,6 +48,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -426,7 +428,12 @@ internal fun MessageInfoSheet(
 
     // Section 13 item 11 - audited, NOT protected: delivery metadata only
     // (timestamps/reactions/reader names), never the message body or attachment.
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
         Text(
             "Message info",
             fontSize = 17.sp,
@@ -531,7 +538,10 @@ private fun MemberRow(member: ConversationMember, check: Boolean) {
             overflow = TextOverflow.Ellipsis,
         )
         if (check) {
-            PulseCheckCheck(tint = PulsePalette.Emerald, modifier = Modifier.size(16.dp))
+            PulseCheckCheck(
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(16.dp).semantics { contentDescription = "Read confirmed" },
+            )
         } else {
             Icon(PulseIcons.Clock, contentDescription = "No read confirmation", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
         }
