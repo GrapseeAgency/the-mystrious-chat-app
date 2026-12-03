@@ -59,7 +59,7 @@ struct ReportPanelView: View {
                 .padding(16)
                 .padding(.bottom, 24)
             }
-            .background(PulseTheme.pageWash.ignoresSafeArea())
+            .seasonalSubpage()
             .navigationTitle("Report")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

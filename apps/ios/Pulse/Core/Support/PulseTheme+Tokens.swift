@@ -886,3 +886,27 @@ struct PulseSeasonalBackdrop: View {
         .allowsHitTesting(false)
     }
 }
+
+
+/// Authored subpages share the seasonal backdrop and a readable dark
+/// foreground. Non-seasonal appearances retain the previous page wash.
+private struct SeasonalSubpageModifier: ViewModifier {
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var currentScheme
+
+    func body(content: Content) -> some View {
+        let seasonal = [PulseUiThemeId.glass, .sakura, .birch].contains(theme)
+        content
+            .background {
+                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
+                else { PulseTheme.pageWash.ignoresSafeArea() }
+            }
+            .environment(\.colorScheme, seasonal ? .dark : currentScheme)
+    }
+}
+
+extension View {
+    func seasonalSubpage() -> some View {
+        modifier(SeasonalSubpageModifier())
+    }
+}

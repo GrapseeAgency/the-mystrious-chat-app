@@ -104,7 +104,7 @@ struct UserPageView: View {
             .padding(14)
             .padding(.bottom, 24)
         }
-        .background(PulseTheme.pageWash.ignoresSafeArea())
+        .seasonalSubpage()
     }
 
     // hero

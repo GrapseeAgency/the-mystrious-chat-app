@@ -65,7 +65,7 @@ struct RoomInfoSheet: View {
                     }
                 }
             }
-            .background(PulseTheme.pageWash.ignoresSafeArea())
+            .seasonalSubpage()
             .navigationTitle("Chat info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -100,7 +100,7 @@ struct GroupInfoView: View {
                     }
                 }
             }
-            .background(PulseTheme.pageWash.ignoresSafeArea())
+            .seasonalSubpage()
             .navigationTitle("Group info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

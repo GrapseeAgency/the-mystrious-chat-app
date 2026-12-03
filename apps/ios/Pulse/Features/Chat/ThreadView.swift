@@ -153,7 +153,7 @@ struct ThreadView: View {
                     Text("This thread is no longer available. Your draft is kept.").font(.footnote).padding()
                 } else { composer }
             }
-            .background(PulseTheme.pageWash.ignoresSafeArea())
+            .seasonalSubpage()
             .navigationTitle(scopeUnread.map { $0 > 0 ? "Thread · \($0) unread" : "Thread" } ?? "Thread")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.ultraThinMaterial, for: .navigationBar)

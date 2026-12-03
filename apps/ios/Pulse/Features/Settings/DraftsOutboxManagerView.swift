@@ -36,25 +36,22 @@ struct DraftsOutboxManagerView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .top) {
-                PulseTheme.pageWash
-                    .ignoresSafeArea()
-                ScrollView {
-                    VStack(spacing: 14) {
-                        if let loadError {
-                            Text(loadError).font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
-                            Button("Retry loading saved messages") { reload() }
-                        }
-                        if let actionNotice { Text(actionNotice).font(.footnote).foregroundStyle(PulseTheme.titleOnPanel) }
-                        recoveryCard
-                        draftsCard
-                        outboxCard
+            ScrollView {
+                VStack(spacing: 14) {
+                    if let loadError {
+                        Text(loadError).font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
+                        Button("Retry loading saved messages") { reload() }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 8)
-                    .padding(.bottom, 28)
+                    if let actionNotice { Text(actionNotice).font(.footnote).foregroundStyle(PulseTheme.titleOnPanel) }
+                    recoveryCard
+                    draftsCard
+                    outboxCard
                 }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 28)
             }
+            .seasonalSubpage()
             .navigationTitle("Drafts & outbox")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -331,9 +328,16 @@ struct DraftsOutboxManagerView: View {
         .accessibilityLabel(label)
     }
 
+    private var seasonalPanel: AnyShapeStyle {
+        switch PulseTheme.activeUiTheme {
+        case .glass, .sakura, .birch: return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.90))
+        default: return AnyShapeStyle(Material.ultraThinMaterial)
+        }
+    }
+
     private var rowPanel: some View {
         RoundedRectangle(cornerRadius: 12, style: .continuous)
-            .fill(.ultraThinMaterial)
+            .fill(seasonalPanel)
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .strokeBorder(systemScheme == .dark ? Color.white.opacity(0.10) : PulseTheme.zinc(200).opacity(0.7), lineWidth: 1),
@@ -342,7 +346,7 @@ struct DraftsOutboxManagerView: View {
 
     private var cardPanel: some View {
         RoundedRectangle(cornerRadius: 18, style: .continuous)
-            .fill(.ultraThinMaterial)
+            .fill(seasonalPanel)
             .overlay(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .strokeBorder(systemScheme == .dark ? Color.white.opacity(0.10) : PulseTheme.zinc(200).opacity(0.7), lineWidth: 1),

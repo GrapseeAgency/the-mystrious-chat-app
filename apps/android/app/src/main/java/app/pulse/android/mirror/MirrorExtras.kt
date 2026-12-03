@@ -1129,15 +1129,39 @@ private fun MirrorListScaffold(title: String, content: androidx.compose.foundati
 /** Honest empty state shared by the tab pages. */
 @Composable
 internal fun MirrorEmptyState(title: String, body: String) {
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    val artwork = when (theme) {
+        app.pulse.ui.PulseUiTheme.GLASS -> app.pulse.android.R.drawable.maple_canopy
+        app.pulse.ui.PulseUiTheme.SAKURA -> app.pulse.android.R.drawable.yoshino_canopy
+        app.pulse.ui.PulseUiTheme.BIRCH -> app.pulse.android.R.drawable.birch_canopy
+        else -> null
+    }
     Column(
         Modifier
             .fillMaxWidth()
             .padding(top = 64.dp, start = 32.dp, end = 32.dp, bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(title, color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        if (artwork != null) {
+            Box(
+                Modifier.size(36.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(theme.accentDark.copy(alpha = 0.11f))
+                    .border(1.dp, theme.accentDark.copy(alpha = 0.27f), RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(artwork),
+                    contentDescription = null,
+                    modifier = Modifier.size(31.dp),
+                    alpha = 0.88f,
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+        }
+        Text(title, color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(6.dp))
-        Text(body, color = MirrorArt.Faint, fontSize = 13.sp, textAlign = TextAlign.Center)
+        Text(body, color = if (artwork != null) BotanicalChrome.muted else MirrorArt.Faint, fontSize = 13.sp, textAlign = TextAlign.Center)
     }
 }
 

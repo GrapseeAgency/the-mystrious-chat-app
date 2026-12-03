@@ -21,32 +21,29 @@ struct BlockedListView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .top) {
-                PulseTheme.pageWash
-                    .ignoresSafeArea()
-                ScrollView {
-                    LazyVStack(spacing: 8) {
-                        if let errorText {
-                            Text(errorText).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
-                            Button("Retry list") { reload() }.disabled(busyId != nil)
-                        }
-                        if loading && blocks.isEmpty {
-                            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .fill(PulseTheme.glassFill)
-                                .frame(height: 96)
-                        } else if blocks.isEmpty && errorText == nil {
-                            emptyCard
-                        } else {
-                            ForEach(blocks) { account in
-                                row(account)
-                            }
-                        }
-                        Color.clear.frame(height: 16)
+            ScrollView {
+                LazyVStack(spacing: 8) {
+                    if let errorText {
+                        Text(errorText).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                        Button("Retry list") { reload() }.disabled(busyId != nil)
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.top, 10)
+                    if loading && blocks.isEmpty {
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .fill(PulseTheme.glassFill)
+                            .frame(height: 96)
+                    } else if blocks.isEmpty && errorText == nil {
+                        emptyCard
+                    } else {
+                        ForEach(blocks) { account in
+                            row(account)
+                        }
+                    }
+                    Color.clear.frame(height: 16)
                 }
+                .padding(.horizontal, 12)
+                .padding(.top, 10)
             }
+            .seasonalSubpage()
             .navigationTitle("Blocked accounts")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -66,13 +63,20 @@ struct BlockedListView: View {
         .onDisappear { retire() }
     }
 
+    private var seasonalPanel: AnyShapeStyle {
+        switch PulseTheme.activeUiTheme {
+        case .glass, .sakura, .birch: return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.90))
+        default: return AnyShapeStyle(Material.ultraThinMaterial)
+        }
+    }
+
     private var emptyCard: some View {
         VStack(spacing: 10) {
             Image(systemName: "hand.raised")
                 .font(.system(size: 26, weight: .light))
                 .foregroundStyle(PulseTheme.textTertiary)
                 .frame(width: 64, height: 64)
-                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(.ultraThinMaterial))
+                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(seasonalPanel))
             Text("Nobody is blocked. Blocked accounts cannot message you in direct chats.")
                 .font(.system(size: 12.5))
                 .foregroundStyle(PulseTheme.textSecondary)
@@ -81,7 +85,7 @@ struct BlockedListView: View {
         }
         .padding(.vertical, 30)
         .frame(maxWidth: .infinity)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.ultraThinMaterial))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(seasonalPanel))
     }
 
     private func row(_ account: WireBlockedAccount) -> some View {
@@ -126,7 +130,7 @@ struct BlockedListView: View {
             .disabled(busyId != nil)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.ultraThinMaterial))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(seasonalPanel))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(account.name ?? "Account"), \(blockedStamp(account.blockedAt) ?? "blocked"), unblock button")

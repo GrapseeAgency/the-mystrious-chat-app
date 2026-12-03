@@ -27,7 +27,7 @@ struct ForwardSheet: View {
                 if let errorText { Text(errorText).font(.caption).foregroundStyle(.red).padding(.horizontal, 14) }
                 content
             }
-            .background(PulseTheme.pageWash.ignoresSafeArea())
+            .seasonalSubpage()
             .navigationTitle("Forward")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.ultraThinMaterial, for: .navigationBar)

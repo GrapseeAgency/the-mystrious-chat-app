@@ -429,7 +429,7 @@ internal fun MirrorSettingsScreen(
                         Modifier
                             .size(40.dp)
                             .clip(CircleShape)
-                            .background(SubPageInk.GlassPill)
+                            .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
                             .border(1.dp, SubPageInk.PanelBorder, CircleShape)
                             .clickable { section = null },
                         contentAlignment = Alignment.Center,
@@ -440,7 +440,7 @@ internal fun MirrorSettingsScreen(
                         Modifier
                             .size(36.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0x14E5A33C)),
+                            .background(BotanicalChrome.control(Color(0x14E5A33C), 0x26F2AAC8, 0x26B7D6C6)),
                         contentAlignment = Alignment.Center,
                     ) {
                         MirrorPhosphorIcon(def.glyph, tint = SubPageInk.Amber400, modifier = Modifier.size(18.dp))

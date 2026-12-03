@@ -123,7 +123,7 @@ struct SafetySheetView: View {
                 .padding(16)
                 .padding(.bottom, 28)
             }
-            .background(PulseTheme.pageWash.ignoresSafeArea())
+            .seasonalSubpage()
             .navigationTitle("Safety number")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

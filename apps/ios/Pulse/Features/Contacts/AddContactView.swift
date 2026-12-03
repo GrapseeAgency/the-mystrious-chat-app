@@ -47,7 +47,7 @@ struct AddContactView: View {
                 list
             }
         }
-        .background(PulseTheme.pageWash.ignoresSafeArea())
+        .seasonalSubpage()
         .navigationTitle("Add contact")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search name or @handle")
