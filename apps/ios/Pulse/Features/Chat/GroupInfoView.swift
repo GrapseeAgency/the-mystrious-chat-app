@@ -642,7 +642,10 @@ struct GroupInfoView: View {
 
 
     private func memberRow(_ member: WireConversationMember, detail: WireConversationSummary) -> some View {
-        Button {
+        let seasonal = prefs.uiTheme.seasonalAppearance != nil
+        let adminFill = seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald
+        let adminInk = seasonal ? PulseTheme.emberGlowTop : PulseTheme.emeraldDeep
+        return Button {
             guard isAdmin, member.id != viewerId else { return }
             PulseHaptics.tap()
             if member.role == "admin" {
@@ -678,8 +681,8 @@ struct GroupInfoView: View {
                     .font(.caption2.weight(.bold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
-                    .background(Capsule().fill(member.role == "admin" ? PulseTheme.emerald.opacity(0.15) : Color.secondary.opacity(0.10)))
-                    .foregroundStyle(member.role == "admin" ? PulseTheme.emeraldDeep : PulseTheme.textSecondary)
+                    .background(Capsule().fill(member.role == "admin" ? adminFill.opacity(0.15) : Color.secondary.opacity(0.10)))
+                    .foregroundStyle(member.role == "admin" ? adminInk : PulseTheme.textSecondary)
                 // kick affordance - admins can remove NON-admin members
                 // (kicking admins is rejected server-side; web hides it too)
                 if isAdmin, member.role != "admin", member.id != viewerId {
@@ -971,6 +974,10 @@ struct GroupMemberAddSheet: View {
     var onAdded: (Int) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
     @State private var users: [WireUser] = []
     @State private var picked: Set<String> = []
     @State private var query = ""
@@ -1001,7 +1008,7 @@ struct GroupMemberAddSheet: View {
             Group {
                 switch phase {
                 case .loading:
-                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    ProgressView("Loading contacts").frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .failed(let message):
                     VStack {
                         ContentUnavailableCompat(title: "Can't load contacts", systemImage: "wifi.exclamationmark", note: message)
@@ -1009,9 +1016,14 @@ struct GroupMemberAddSheet: View {
                     }
                 case .ready:
                     if candidates.isEmpty {
-                        ContentUnavailableCompat(title: "No one to add", systemImage: "person.2", note: "Everyone on this Pulse is already in the group.")
+                        if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            ContentUnavailableCompat(title: "No one to add", systemImage: "person.2", note: "Everyone on this Pulse is already in the group.")
+                        } else {
+                            ContentUnavailableCompat(title: "No matching contacts", systemImage: "magnifyingglass", note: "Try another name or handle.")
+                        }
                     } else {
                         List(candidates) { user in
+                            let isSelected = picked.contains(user.id)
                             Button {
                                 if picked.contains(user.id) {
                                     picked.remove(user.id)
@@ -1029,16 +1041,25 @@ struct GroupMemberAddSheet: View {
                                         }
                                     }
                                     Spacer()
-                                    Image(systemName: picked.contains(user.id) ? "checkmark.circle.fill" : "circle")
+                                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                                         .font(.system(size: 20))
-                                        .foregroundStyle(picked.contains(user.id) ? PulseTheme.emerald : PulseTheme.textTertiary)
+                                        .foregroundStyle(isSelected ? accent : Color.secondary)
+                                        .accessibilityHidden(true)
                                 }
                             }
                             .buttonStyle(.plain)
+                            .accessibilityAddTraits(isSelected ? .isSelected : [])
+                            .listRowBackground(seasonal
+                                ? (isSelected ? accent.opacity(0.11) : PulseTheme.emberChrome)
+                                : nil)
                         }
                         .listStyle(.plain)
+                        .scrollContentBackground(seasonal ? .hidden : .automatic)
                     }
                 }
+            }
+            .background {
+                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
             }
             .disabled(adding)
             .navigationTitle("Add members")
@@ -1063,6 +1084,8 @@ struct GroupMemberAddSheet: View {
                 }
             }
         }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(accent)
         .presentationDetents([.medium, .large])
         .task {
             guard !Task.isCancelled else { return }

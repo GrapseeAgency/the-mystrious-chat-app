@@ -47,6 +47,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -3092,6 +3093,11 @@ private fun InfoAddMembersOverlay(
     var pending by remember { mutableStateOf(false) }
     var errorText by remember { mutableStateOf("") }
 
+    val accent = BotanicalChrome.accent
+    val accentInk = app.pulse.ui.pulseInkOnAccent(accent)
+    val accentWash = accent.copy(alpha = 0.09f)
+    val actionSurface = BotanicalChrome.sheet.copy(alpha = 1f)
+    val canAdd = selected.isNotEmpty() && !pending
     val query = draft.trim().lowercase(Locale.getDefault())
     val candidates = remember(directory, existingIds, query) {
         directory
@@ -3124,7 +3130,7 @@ private fun InfoAddMembersOverlay(
     Box(
         Modifier
             .fillMaxSize()
-            .background(MirrorArt.Bg)
+            .background(actionSurface)
             .statusBarsPadding(),
     ) {
         Column(Modifier.fillMaxSize()) {
@@ -3143,26 +3149,26 @@ private fun InfoAddMembersOverlay(
                     Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(if (backPressed) MirrorArt.White7 else MirrorArt.Chip)
-                        .border(1.dp, MirrorArt.Hairline, CircleShape)
+                        .background(if (backPressed) BotanicalChrome.field else BotanicalChrome.panel)
+                        .border(1.dp, BotanicalChrome.border, CircleShape)
                         .clickable(interactionSource = backInteraction, indication = null, onClick = onClose),
                     contentAlignment = Alignment.Center,
                 ) {
-                    MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(20.dp))
+                    MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(20.dp))
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Add members", color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Text("People already on this Pulse", color = MirrorArt.Faint, fontSize = 11.sp)
+                    Text("Add members", color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("People already on this Pulse", color = BotanicalChrome.muted, fontSize = 11.sp)
                 }
                 Box(
                     Modifier
                         .clip(CircleShape)
-                        .background(if (selected.isNotEmpty()) InfoInk.AmberPress else MirrorArt.White7)
+                        .background(if (selected.isNotEmpty()) accent.copy(alpha = 0.16f) else BotanicalChrome.field)
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                 ) {
                     Text(
                         "${selected.size} selected",
-                        color = if (selected.isNotEmpty()) MirrorArt.Accent2 else MirrorArt.Faint,
+                        color = if (selected.isNotEmpty()) accent else BotanicalChrome.muted,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -3177,23 +3183,23 @@ private fun InfoAddMembersOverlay(
                             .fillMaxWidth()
                             .heightIn(min = 40.dp)
                             .clip(CircleShape)
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, CircleShape)
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, CircleShape)
                             .padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LSearch", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
                         Box(Modifier.weight(1f)) {
                             if (draft.isEmpty()) {
-                                Text("Search people", color = MirrorArt.Faint, fontSize = 14.sp)
+                                Text("Search people", color = BotanicalChrome.muted, fontSize = 14.sp)
                             }
                             BasicTextField(
                                 value = draft,
                                 onValueChange = { if (it.length <= 40) draft = it },
                                 singleLine = true,
-                                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                                cursorBrush = SolidColor(MirrorArt.Accent2),
+                                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp),
+                                cursorBrush = SolidColor(accent),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -3205,7 +3211,7 @@ private fun InfoAddMembersOverlay(
                                     .clickable(onClick = { draft = "" }),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                MirrorLucideIcon("LX", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+                                MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp))
                             }
                         }
                     }
@@ -3241,18 +3247,18 @@ private fun InfoAddMembersOverlay(
                                 Modifier
                                     .size(56.dp)
                                     .clip(RoundedCornerShape(16.dp))
-                                    .background(MirrorArt.White7),
+                                    .background(BotanicalChrome.field),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                MirrorLucideIcon("LUsersRound", tint = MirrorArt.Faint, modifier = Modifier.size(24.dp))
+                                MirrorLucideIcon("LUsersRound", tint = BotanicalChrome.muted, modifier = Modifier.size(24.dp))
                             }
                             Text(
                                 "Could not load the directory",
-                                color = MirrorArt.TextSoft,
+                                color = BotanicalChrome.text,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
-                            Text("Check your connection.", color = MirrorArt.Faint, fontSize = 12.sp)
+                            Text("Check your connection.", color = BotanicalChrome.muted, fontSize = 12.sp)
                         }
                     }
                     candidates.isEmpty() -> {
@@ -3267,24 +3273,24 @@ private fun InfoAddMembersOverlay(
                                 Modifier
                                     .size(56.dp)
                                     .clip(RoundedCornerShape(16.dp))
-                                    .background(InfoInk.AmberSoft),
+                                    .background(accentWash),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 MirrorLucideIcon(
                                     if (query.isNotEmpty()) "LSearchX" else "LUsersRound",
-                                    tint = MirrorArt.Accent2,
+                                    tint = accent,
                                     modifier = Modifier.size(24.dp),
                                 )
                             }
                             Text(
                                 if (query.isNotEmpty()) "No people match \u201C$query\u201D" else "Everyone is already here",
-                                color = MirrorArt.TextSoft,
+                                color = BotanicalChrome.text,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
                             Text(
                                 if (query.isNotEmpty()) "Try a different name or @handle." else "Every account on this Pulse is already in this group.",
-                                color = MirrorArt.Faint,
+                                color = BotanicalChrome.muted,
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp,
                             )
@@ -3303,17 +3309,19 @@ private fun InfoAddMembersOverlay(
                                             .clip(RoundedCornerShape(16.dp))
                                             .background(
                                                 when {
-                                                    isSelected -> Color(0x14FFB86B)
+                                                    isSelected -> accentWash
                                                     pressed -> InfoInk.Press
                                                     else -> Color.Transparent
                                                 },
                                             )
-                                            .clickable(interactionSource = interaction, indication = null) {
-                                                selected = if (isSelected) {
-                                                    selected - user.id
-                                                } else {
-                                                    selected + user.id
-                                                }
+                                            .toggleable(
+                                                value = isSelected,
+                                                interactionSource = interaction,
+                                                indication = null,
+                                                enabled = !pending,
+                                                role = androidx.compose.ui.semantics.Role.Checkbox,
+                                            ) { checked ->
+                                                selected = if (checked) selected + user.id else selected - user.id
                                             }
                                             .padding(horizontal = 8.dp, vertical = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
@@ -3332,7 +3340,7 @@ private fun InfoAddMembersOverlay(
                                         Column(Modifier.weight(1f)) {
                                             Text(
                                                 user.name,
-                                                color = MirrorArt.Text,
+                                                color = BotanicalChrome.text,
                                                 fontSize = 14.sp,
                                                 fontWeight = FontWeight.SemiBold,
                                                 maxLines = 1,
@@ -3340,7 +3348,7 @@ private fun InfoAddMembersOverlay(
                                             )
                                             Text(
                                                 if (user.handle.isNotBlank()) "@${user.handle}" else (user.bio?.takeIf { it.isNotBlank() } ?: "Member"),
-                                                color = MirrorArt.Faint,
+                                                color = BotanicalChrome.muted,
                                                 fontSize = 11.sp,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
@@ -3350,10 +3358,10 @@ private fun InfoAddMembersOverlay(
                                             Modifier
                                                 .size(28.dp)
                                                 .clip(CircleShape)
-                                                .background(if (isSelected) MirrorArt.Accent else Color.Transparent)
+                                                .background(if (isSelected) accent else Color.Transparent)
                                                 .border(
                                                     1.dp,
-                                                    if (isSelected) MirrorArt.Accent else MirrorArt.Hairline,
+                                                    if (isSelected) accent else BotanicalChrome.border,
                                                     CircleShape,
                                                 ),
                                             contentAlignment = Alignment.Center,
@@ -3361,7 +3369,7 @@ private fun InfoAddMembersOverlay(
                                             if (isSelected) {
                                                 MirrorLucideIcon(
                                                     "LCheck",
-                                                    tint = Color.White,
+                                                    tint = accentInk,
                                                     modifier = Modifier.size(16.dp),
                                                     strokeWidth = 3f,
                                                 )
@@ -3383,7 +3391,7 @@ private fun InfoAddMembersOverlay(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color(0x000D0906), Color(0x990D0906), Color(0xF00D0906)),
+                        listOf(actionSurface.copy(alpha = 0f), actionSurface.copy(alpha = 0.78f), actionSurface),
                     ),
                 )
                 .navigationBarsPadding()
@@ -3403,23 +3411,23 @@ private fun InfoAddMembersOverlay(
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
                     .clip(CircleShape)
-                    .background(if (selected.isNotEmpty() && !pending) MirrorArt.Accent else MirrorArt.White7)
+                    .background(if (canAdd) accent else BotanicalChrome.field)
                     .border(
                         1.dp,
-                        if (selected.isNotEmpty() && !pending) Color.Transparent else MirrorArt.Hairline,
+                        if (canAdd) Color.Transparent else BotanicalChrome.border,
                         CircleShape,
                     )
-                    .clickable(enabled = selected.isNotEmpty() && !pending, onClick = ::submit)
+                    .clickable(enabled = canAdd, onClick = ::submit)
                     .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             ) {
                 if (pending) {
-                    InfoSpinner(Color.White, Modifier.size(16.dp))
+                    InfoSpinner(BotanicalChrome.muted, Modifier.size(16.dp))
                 } else {
                     MirrorLucideIcon(
                         "LUserRoundPlus",
-                        tint = if (selected.isNotEmpty()) Color.White else MirrorArt.Faint,
+                        tint = if (canAdd) accentInk else BotanicalChrome.muted,
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -3430,7 +3438,7 @@ private fun InfoAddMembersOverlay(
                         selected.size == 1 -> "Add 1 member"
                         else -> "Add ${selected.size} members"
                     },
-                    color = if (selected.isEmpty()) MirrorArt.Faint else Color.White,
+                    color = if (canAdd) accentInk else BotanicalChrome.muted,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -3457,6 +3465,8 @@ private fun InfoMemberRow(
     onDemote: () -> Unit,
     onRemove: () -> Unit,
 ) {
+    val accent = BotanicalChrome.accent
+    val accentWash = accent.copy(alpha = 0.09f)
     Row(
         Modifier
             .fillMaxWidth()
@@ -3480,7 +3490,7 @@ private fun InfoMemberRow(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     member.name,
-                    color = MirrorArt.Text,
+                    color = BotanicalChrome.text,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -3488,10 +3498,10 @@ private fun InfoMemberRow(
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (member.role == "admin") {
-                    MirrorLucideIcon("LCrown", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
+                    MirrorLucideIcon("LCrown", tint = accent, modifier = Modifier.size(12.dp))
                 }
                 if (isMe) {
-                    Text("(you)", color = MirrorArt.Faint, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                    Text("(you)", color = BotanicalChrome.muted, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                 }
             }
             val subtitle = buildString {
@@ -3502,7 +3512,7 @@ private fun InfoMemberRow(
             }
             Text(
                 subtitle,
-                color = MirrorArt.Faint,
+                color = BotanicalChrome.muted,
                 fontSize = 11.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -3517,7 +3527,7 @@ private fun InfoMemberRow(
                     Modifier
                         .heightIn(min = 28.dp)
                         .clip(CircleShape)
-                        .background(if (promotePressed) InfoInk.AmberPress else MirrorArt.White7)
+                        .background(if (promotePressed) accent.copy(alpha = 0.16f) else BotanicalChrome.field)
                         .clickable(
                             interactionSource = promoteInteraction,
                             indication = null,
@@ -3529,13 +3539,13 @@ private fun InfoMemberRow(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     if (rolePendingHere) {
-                        InfoSpinner(MirrorArt.Faint, Modifier.size(12.dp))
+                        InfoSpinner(BotanicalChrome.muted, Modifier.size(12.dp))
                     } else {
-                        MirrorLucideIcon("LCrown", tint = MirrorArt.Faint, modifier = Modifier.size(12.dp))
+                        MirrorLucideIcon("LCrown", tint = BotanicalChrome.muted, modifier = Modifier.size(12.dp))
                     }
                     Text(
                         "Make admin",
-                        color = MirrorArt.TextSoft,
+                        color = BotanicalChrome.text,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -3546,7 +3556,7 @@ private fun InfoMemberRow(
                     Modifier
                         .heightIn(min = 28.dp)
                         .clip(CircleShape)
-                        .background(if (demoteArmed) InfoInk.Rose15 else InfoInk.AmberSoft)
+                        .background(if (demoteArmed) InfoInk.Rose15 else accentWash)
                         .clickable(
                             interactionSource = demoteInteraction,
                             indication = null,
@@ -3558,13 +3568,13 @@ private fun InfoMemberRow(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (rolePendingHere) {
-                            InfoSpinner(MirrorArt.Faint, Modifier.size(12.dp))
+                            InfoSpinner(BotanicalChrome.muted, Modifier.size(12.dp))
                         } else {
-                            MirrorLucideIcon("LCrown", tint = if (demoteArmed) InfoInk.Rose else MirrorArt.Accent2, modifier = Modifier.size(12.dp))
+                            MirrorLucideIcon("LCrown", tint = if (demoteArmed) InfoInk.Rose else accent, modifier = Modifier.size(12.dp))
                         }
                         Text(
                             if (demoteArmed) "Dismiss?" else "Admin",
-                            color = if (demoteArmed) InfoInk.Rose else MirrorArt.Accent2,
+                            color = if (demoteArmed) InfoInk.Rose else accent,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -3576,13 +3586,13 @@ private fun InfoMemberRow(
                     Modifier
                         .heightIn(min = 28.dp)
                         .clip(CircleShape)
-                        .background(InfoInk.AmberSoft)
+                        .background(accentWash)
                         .padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    MirrorLucideIcon("LCrown", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
-                    Text("Admin", color = MirrorArt.Accent2, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    MirrorLucideIcon("LCrown", tint = accent, modifier = Modifier.size(12.dp))
+                    Text("Admin", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -3615,7 +3625,7 @@ private fun InfoMemberRow(
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    MirrorLucideIcon("LUserRoundMinus", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                    MirrorLucideIcon("LUserRoundMinus", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
                 }
             }
         }
