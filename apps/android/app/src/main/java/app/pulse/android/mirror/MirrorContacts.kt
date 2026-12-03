@@ -125,8 +125,8 @@ internal fun MirrorContacts(
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(SubPageInk.Panel)
-                .border(1.dp, SubPageInk.PanelBorder),
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
+                .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE)),
         ) {
             Row(
                 Modifier
@@ -152,8 +152,8 @@ internal fun MirrorContacts(
                     Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(SubPageInk.GlassPill)
-                        .border(1.dp, SubPageInk.PanelBorder, CircleShape)
+                        .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
+                        .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
                         .clickable(onClick = onNewGroup),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -164,8 +164,8 @@ internal fun MirrorContacts(
                     Modifier
                         .heightIn(min = 40.dp)
                         .clip(CircleShape)
-                        .background(SubPageInk.GlassPill)
-                        .border(1.dp, SubPageInk.PanelBorder, CircleShape)
+                        .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
+                        .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
                         .clickable(onClick = onAdd)
                         .padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -229,8 +229,8 @@ internal fun MirrorContacts(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                             .clip(RoundedCornerShape(24.dp))
-                            .background(SubPageInk.Panel)
-                            .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
+                            .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
+                            .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(24.dp))
                             .clickable(onClick = onGoProfile)
                             .padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -279,8 +279,8 @@ internal fun MirrorContacts(
                                     .padding(horizontal = 12.dp, vertical = 4.dp)
                                     .heightIn(min = 28.dp)
                                     .clip(CircleShape)
-                                    .background(SubPageInk.Panel)
-                                    .border(1.dp, SubPageInk.PanelBorder, CircleShape)
+                                    .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
+                                    .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
                                     .padding(horizontal = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),

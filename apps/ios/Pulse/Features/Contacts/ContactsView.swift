@@ -222,7 +222,7 @@ struct ContactsView: View {
         .foregroundStyle(.secondary)
         .padding(.horizontal, 12)
         .padding(.vertical, 3)
-        .background(Capsule().fill(.ultraThinMaterial))
+        .background(Capsule().fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
         .frame(maxWidth: .infinity, alignment: .leading)
         .onAppear {
             // Live active-letter tracking while scrolling (web
@@ -246,13 +246,13 @@ struct ContactsView: View {
                     Text(letter)
                         .font(.system(size: 9, weight: .bold, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(activeLetter == letter ? PulseTheme.emberOnline : Color.secondary)
+                        .foregroundStyle(activeLetter == letter ? PulseTheme.emberGlowTop : Color.secondary)
                         .frame(width: 20, height: 17)
                         .background {
-                            // The active letter's emerald bubble (web
+                            // The active letter's selection (web
                             // layoutId="contacts-rail-bubble" analog).
                             if activeLetter == letter {
-                                Capsule().fill(PulseTheme.emberOnline.opacity(0.18))
+                                Capsule().fill(PulseTheme.emberGlowTop.opacity(0.18))
                             }
                         }
                         .contentShape(Rectangle())
@@ -260,7 +260,7 @@ struct ContactsView: View {
                 }
             }
             .padding(.vertical, 6)
-            .background(Capsule().fill(.ultraThinMaterial))
+            .background(Capsule().fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
             // Gesture scope = the capsule strip ONLY - the full-width
             // frames below are pure layout and must stay swipe/tap
             // transparent to the rows beneath.
@@ -736,6 +736,10 @@ struct AnuxeveGlobalChatPanel:View{
     }else if error==nil{ProgressView()}else{Button("Retry"){revision+=1}}
    }
   }
+  .padding(.vertical, 10)
+  .padding(.horizontal, 12)
+  .emberCard(radius: 18)
+  .tint(PulseTheme.accent)
   .task(id:"\(session.sessionGeneration):\(opened):\(before):\(revision):\(intent != nil)"){
    guard opened,intent==nil else{return}
    let epoch=session.sessionGeneration,api=session.api
