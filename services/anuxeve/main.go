@@ -15,6 +15,7 @@ import (
  "strings"
  "syscall"
  "time"
+ "unicode/utf8"
 
  _ "github.com/jackc/pgx/v5/stdlib"
 )
@@ -43,6 +44,72 @@ func respond(w http.ResponseWriter,status int,data any){
  w.WriteHeader(status)
  _ = json.NewEncoder(w).Encode(data)
 }
+// nativeRenameGroup serves the metadata route already used by both native
+// clients. The Go backend currently supports name updates only.
+func (s *server) nativeRenameGroup(w http.ResponseWriter, r *http.Request) error {
+ owner, err := s.actor(r)
+ if err != nil {
+  return err
+ }
+ room := r.PathValue("room")
+ if !nativeGroupID(room) {
+  return fail(http.StatusNotFound, "Group unavailable.")
+ }
+ var input struct {
+  RequesterID string          `json:"requesterId"`
+  Name        *string         `json:"name"`
+  Broadcast   json.RawMessage `json:"broadcast"`
+  Photo       json.RawMessage `json:"photo"`
+  Screen      json.RawMessage `json:"screenPrivacy"`
+ }
+ if err := decode(w, r, &input); err != nil {
+  return err
+ }
+ if input.RequesterID != owner {
+  return fail(http.StatusForbidden, "Account mismatch.")
+ }
+ if len(input.Broadcast) != 0 || len(input.Photo) != 0 || len(input.Screen) != 0 {
+  return fail(http.StatusUnprocessableEntity, "Only group name changes are supported on this server.")
+ }
+ if input.Name == nil {
+  return fail(http.StatusBadRequest, "Enter a group name.")
+ }
+ name := strings.TrimSpace(*input.Name)
+ if name == "" || utf8.RuneCountInString(name) > 60 || strings.ContainsRune(name, '\x00') {
+  return fail(http.StatusBadRequest, "Group names must contain 1 to 60 characters.")
+ }
+
+ ctx := r.Context()
+ tx, err := s.db.BeginTx(ctx, nil)
+ if err != nil {
+  return err
+ }
+ defer tx.Rollback()
+
+ if err := lockNativeGroup(ctx, tx, r, owner, room, false); err != nil {
+  return err
+ }
+ var role string
+ if err := tx.QueryRowContext(ctx, "SELECT role FROM native_group_members WHERE room_id=$1 AND account_id=$2 AND left_at IS NULL", room, owner).Scan(&role); err != nil {
+  return err
+ }
+ if role != "admin" {
+  return fail(http.StatusForbidden, "Group admin required.")
+ }
+ if _, err := tx.ExecContext(ctx, "UPDATE rooms SET group_name=$2, changed_at=now() WHERE id=$1 AND group_name IS DISTINCT FROM $2", room, name); err != nil {
+  return err
+ }
+ conversation, err := nativeSummary(ctx, tx, room, owner)
+ if err != nil {
+  return err
+ }
+ if err := tx.Commit(); err != nil {
+  return err
+ }
+ respond(w, http.StatusOK, map[string]any{"conversation": conversation})
+ return nil
+}
+
 func errorResponse(w http.ResponseWriter,err error){
  var e apiError
  if errors.As(err,&e){respond(w,e.Status,map[string]string{"error":e.Message});return}
@@ -121,6 +188,7 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/conversations/{room}/members/{peer}",s.nativeGroupMembers)
  route(m,"DELETE /api/conversations/{room}/members/{peer}",s.nativeGroupMembers)
  route(m,"GET /api/conversations/{room}",s.nativeRoom)
+ route(m,"PATCH /api/conversations/{room}",s.nativeRenameGroup)
  route(m,"PATCH /api/messages/{message}",s.nativeEdit)
  route(m,"DELETE /api/messages/{message}",s.nativeDelete)
  route(m,"GET /api/anuxeve/dm-deletion/{room}",s.nativeRetirementRead)
