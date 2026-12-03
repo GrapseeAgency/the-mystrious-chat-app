@@ -768,7 +768,7 @@ private fun MgrWebhooksSection(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(MgrInk.Glass)
+                    .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535))
                     .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                     .padding(6.dp),
             ) {
@@ -1026,7 +1026,7 @@ private fun MgrLeaderboardSection(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(MgrInk.Glass)
+                .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                 .padding(6.dp),
         ) {
@@ -1155,7 +1155,7 @@ private fun MgrLeaderboardDrawer(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(Color(0xF21C1610))
+                .background(BotanicalChrome.sheet)
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .clickable(enabled = false) {}
                 .navigationBarsPadding()
@@ -1352,7 +1352,7 @@ private fun MgrTournamentSection(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(MgrInk.Glass)
+                .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                 .padding(6.dp),
         ) {
@@ -1502,7 +1502,7 @@ private fun MgrMembersCard(
                 .fillMaxWidth()
                 .heightIn(max = 320.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(MgrInk.Glass)
+                .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                 .padding(6.dp)
                 .verticalScroll(rememberScrollState()),
@@ -1717,7 +1717,7 @@ private fun MgrDmBody(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(MgrInk.Glass)
+                .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
                 .padding(14.dp),
         ) {
@@ -1877,7 +1877,7 @@ private fun MgrModalShell(onClose: () -> Unit, content: @Composable androidx.com
                 .padding(horizontal = 20.dp)
                 .widthIn(max = 340.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(MgrInk.Panel)
+                .background(BotanicalChrome.control(MgrInk.Panel, 0xFF211824, 0xFF172425))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(20.dp))
                 .clickable(enabled = false) {}
                 .padding(20.dp),
@@ -1991,7 +1991,7 @@ private fun MgrAddModal(
                 .fillMaxWidth()
                 .heightIn(min = 120.dp, max = 260.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(MgrInk.Glass)
+                .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
                 .padding(6.dp)
                 .verticalScroll(rememberScrollState()),
@@ -2172,11 +2172,11 @@ private fun MgrSkeleton() {
                     .alpha(alpha)
                     .size(72.dp)
                     .clip(RoundedCornerShape(22.dp))
-                    .background(MgrInk.Glass),
+                    .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)),
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.alpha(alpha).fillMaxWidth(0.66f).height(20.dp).clip(RoundedCornerShape(8.dp)).background(MgrInk.Glass))
-                Box(Modifier.alpha(alpha).fillMaxWidth(0.33f).height(14.dp).clip(RoundedCornerShape(7.dp)).background(MgrInk.Glass))
+                Box(Modifier.alpha(alpha).fillMaxWidth(0.66f).height(20.dp).clip(RoundedCornerShape(8.dp)).background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)))
+                Box(Modifier.alpha(alpha).fillMaxWidth(0.33f).height(14.dp).clip(RoundedCornerShape(7.dp)).background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)))
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -2188,7 +2188,7 @@ private fun MgrSkeleton() {
                         .weight(1f)
                         .height(72.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MgrInk.Glass),
+                        .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)),
                 )
             }
         }
@@ -2201,10 +2201,10 @@ private fun MgrSkeleton() {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Box(Modifier.alpha(alpha).size(44.dp).clip(CircleShape).background(MgrInk.Glass))
+                Box(Modifier.alpha(alpha).size(44.dp).clip(CircleShape).background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.alpha(alpha).fillMaxWidth(0.5f).height(14.dp).clip(RoundedCornerShape(7.dp)).background(MgrInk.Glass))
-                    Box(Modifier.alpha(alpha).fillMaxWidth(0.33f).height(12.dp).clip(RoundedCornerShape(6.dp)).background(MgrInk.Glass))
+                    Box(Modifier.alpha(alpha).fillMaxWidth(0.5f).height(14.dp).clip(RoundedCornerShape(7.dp)).background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)))
+                    Box(Modifier.alpha(alpha).fillMaxWidth(0.33f).height(12.dp).clip(RoundedCornerShape(6.dp)).background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)))
                 }
             }
         }
@@ -2228,11 +2228,11 @@ private fun MgrSkeletonRows(rows: Int, circle: Boolean) {
                         .alpha(alpha)
                         .size(if (circle) 30.dp else 36.dp)
                         .clip(if (circle) CircleShape else RoundedCornerShape(10.dp))
-                        .background(MgrInk.Glass),
+                        .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)),
                 )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.alpha(alpha).fillMaxWidth(0.5f).height(13.dp).clip(RoundedCornerShape(6.dp)).background(MgrInk.Glass))
-                    Box(Modifier.alpha(alpha).fillMaxWidth(0.33f).height(11.dp).clip(RoundedCornerShape(6.dp)).background(MgrInk.Glass))
+                    Box(Modifier.alpha(alpha).fillMaxWidth(0.5f).height(13.dp).clip(RoundedCornerShape(6.dp)).background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)))
+                    Box(Modifier.alpha(alpha).fillMaxWidth(0.33f).height(11.dp).clip(RoundedCornerShape(6.dp)).background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535)))
                 }
             }
         }

@@ -1,5 +1,23 @@
 import SwiftUI
 
+/// Shared icon, selection and action roles for every native dock layout.
+private enum DockSeasonInk {
+    static var soft: Color { pick(PulseTheme.amber400, "#F2AAC8", "#B7D6C6") }
+    static var selected: Color { pick(PulseTheme.amber500, "#D78EAF", "#A8C6B7") }
+    // Filled actions keep darker tones because their symbols are white.
+    static var action: Color { pick(PulseTheme.amber600, "#9C426E", "#476E62") }
+    static var action2: Color { pick(PulseTheme.orange600, "#643353", "#35576A") }
+
+    private static func pick(_ fallback: Color, _ cherry: String, _ birch: String) -> Color {
+        switch PulseTheme.activeUiTheme {
+        case .sakura: return PulseUiThemeColor(hex: cherry).color
+        case .birch: return PulseUiThemeColor(hex: birch).color
+        default: return fallback
+        }
+    }
+}
+
+
 // ─────────────────────────────────────────────────────────────
 // R4-A item 3 - the navigation architectures (R14 5-b: all 13 web idioms).
 // Web ground truth: src/lib/nav-registry.ts (:50-64 meta - labels/hints
@@ -286,7 +304,7 @@ struct FloatingTopDock: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(maxWidth: .infinity, minHeight: 52)
             .background {
                 if isActive {
@@ -294,12 +312,12 @@ struct FloatingTopDock: View {
                     // 16% -> 5% + amber-400/25 inset ring.
                     RoundedRectangle(cornerRadius: 22, style: .continuous)
                         .fill(LinearGradient(
-                            colors: [PulseTheme.amber400.opacity(0.16), PulseTheme.amber400.opacity(0.05)],
+                            colors: [DockSeasonInk.soft.opacity(0.16), DockSeasonInk.soft.opacity(0.05)],
                             startPoint: .top, endPoint: .bottom,
                         ))
                         .overlay(
                             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                                .strokeBorder(PulseTheme.amber400.opacity(0.25), lineWidth: 1),
+                                .strokeBorder(DockSeasonInk.soft.opacity(0.25), lineWidth: 1),
                         )
                 }
             }
@@ -419,7 +437,7 @@ struct PillNavDock: View {
                     // layoutId "nav-pill-fill" (:650) - amber-600 -> orange-600.
                     Capsule()
                         .fill(LinearGradient(
-                            colors: [PulseTheme.amber600, PulseTheme.orange600],
+                            colors: [DockSeasonInk.action, DockSeasonInk.action2],
                             startPoint: .leading, endPoint: .trailing,
                         ))
                         .matchedGeometryEffect(id: "pulse-nav-pill-fill", in: fillNamespace)
@@ -525,13 +543,13 @@ struct BottomBarDock: View {
                     .font(.system(size: 10, weight: .semibold))
                     .lineLimit(1)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .top) {
                 if isActive {
                     // web "nav-bottombar-dot" (:703) - top-center amber-500 tick.
                     Capsule()
-                        .fill(PulseTheme.amber500)
+                        .fill(DockSeasonInk.selected)
                         .frame(width: 32, height: 3)
                         .offset(y: -3)
                 }
@@ -625,17 +643,17 @@ struct TabBarDock: View {
                     .font(.system(size: 10, weight: isActive ? .semibold : .medium))
                     .lineLimit(1)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
                 if isActive {
                     // web "nav-tabbar-squircle" (:744 dark) - rounded-2xl
                     // amber-400/10 fill + amber-500/25 inset ring.
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(PulseTheme.amber400.opacity(0.10))
+                        .fill(DockSeasonInk.soft.opacity(0.10))
                         .overlay(
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .strokeBorder(PulseTheme.amber500.opacity(0.25), lineWidth: 1),
+                                .strokeBorder(DockSeasonInk.selected.opacity(0.25), lineWidth: 1),
                         )
                 }
             }
@@ -720,7 +738,7 @@ struct FloatingTabBarDock: View {
                     .font(.system(size: 10, weight: .semibold))
                     .lineLimit(1)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(maxWidth: .infinity, minHeight: 54)
             .background {
                 if isActive {
@@ -733,7 +751,7 @@ struct FloatingTabBarDock: View {
                         ))
                         .overlay(
                             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .strokeBorder(PulseTheme.amber500.opacity(0.30), lineWidth: 1),
+                                .strokeBorder(DockSeasonInk.selected.opacity(0.30), lineWidth: 1),
                         )
                 }
             }
@@ -801,10 +819,10 @@ struct RailDock: View {
                 .frame(width: 36, height: 36)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(
                     LinearGradient(
-                        colors: [PulseTheme.amber400, PulseTheme.orange600],
+                        colors: [DockSeasonInk.soft, DockSeasonInk.action2],
                         startPoint: .topLeading, endPoint: .bottomTrailing,
                     )))
-                .shadow(color: PulseTheme.amber500.opacity(0.45), radius: 8, y: 3)
+                .shadow(color: DockSeasonInk.selected.opacity(0.45), radius: 8, y: 3)
                 
                 .padding(.bottom, 10)
                 .accessibilityHidden(true)
@@ -870,7 +888,7 @@ struct RailDock: View {
                     .font(.system(size: 9, weight: .semibold))
                     .lineLimit(1)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(width: 56)
             .padding(.vertical, 10)
             .overlay(alignment: .leading) {
@@ -878,7 +896,7 @@ struct RailDock: View {
                     // web "nav-rail-bar" (:959) - left amber-500 edge
                     // indicator; RailNav wears NO pill fill, tint + bar only.
                     Capsule()
-                        .fill(PulseTheme.amber500)
+                        .fill(DockSeasonInk.selected)
                         .frame(width: 4, height: 28)
                         .offset(x: -10)
                 }
@@ -965,7 +983,7 @@ struct IslandDock: View {
             Image(systemName: activeItem.filled)
                 .font(.system(size: 22, weight: .semibold))
                 // web :1082 dark truth - the closed-pill icon is amber-400.
-                .foregroundStyle(PulseTheme.amber400)
+                .foregroundStyle(DockSeasonInk.soft)
                 .overlay(alignment: .topTrailing) {
                     if activeItem.tab == PulseNavDestinations.chats.tab {
                         PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
@@ -1014,17 +1032,17 @@ struct IslandDock: View {
                     .foregroundStyle(PulseTheme.zinc(300))
                     .lineLimit(1)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(maxWidth: .infinity, minHeight: 46)
             .background {
                 if isActive {
                     // web "nav-island-pill" (:1041) - amber-500/18 fill
                     // + amber-500/30 inset ring.
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(PulseTheme.amber500.opacity(0.18))
+                        .fill(DockSeasonInk.selected.opacity(0.18))
                         .overlay(
                             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .strokeBorder(PulseTheme.amber500.opacity(0.30), lineWidth: 1),
+                                .strokeBorder(DockSeasonInk.selected.opacity(0.30), lineWidth: 1),
                         )
                 }
             }
@@ -1127,10 +1145,10 @@ struct FloatingDockDock: View {
                     }
                 Text(item.label)
                     .font(.system(size: 9.5, weight: isActive ? .bold : .medium))
-                    .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+                    .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
                     .lineLimit(1)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(minWidth: 48)
             .background {
                 if isActive {
@@ -1138,12 +1156,12 @@ struct FloatingDockDock: View {
                     // vertical wash + amber-500/40 inset ring.
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(LinearGradient(
-                            colors: [PulseTheme.amber500.opacity(0.25), PulseTheme.amber500.opacity(0.08)],
+                            colors: [DockSeasonInk.selected.opacity(0.25), DockSeasonInk.selected.opacity(0.08)],
                             startPoint: .top, endPoint: .bottom,
                         ))
                         .overlay(
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .strokeBorder(PulseTheme.amber500.opacity(0.40), lineWidth: 1),
+                                .strokeBorder(DockSeasonInk.selected.opacity(0.40), lineWidth: 1),
                         )
                 }
             }
@@ -1204,10 +1222,10 @@ struct CommandBarDock: View {
                 .frame(width: 28, height: 28)
                 .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(
                     LinearGradient(
-                        colors: [PulseTheme.amber400, PulseTheme.orange600],
+                        colors: [DockSeasonInk.soft, DockSeasonInk.action2],
                         startPoint: .topLeading, endPoint: .bottomTrailing,
                     )))
-                .shadow(color: PulseTheme.amber500.opacity(0.45), radius: 6, y: 2)
+                .shadow(color: DockSeasonInk.selected.opacity(0.45), radius: 6, y: 2)
                 .padding(.trailing, 6)
                 .accessibilityHidden(true)
 
@@ -1248,14 +1266,14 @@ struct CommandBarDock: View {
         } label: {
             Text(item.label)
                 .font(.system(size: 12, weight: isActive ? .bold : .medium))
-                .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+                .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
                 .padding(.horizontal, 10)
                 .frame(minHeight: 36)
                 .overlay(alignment: .bottom) {
                     if isActive {
                         // web "nav-cmd-underline" (:894) - amber-500 bar.
                         Capsule()
-                            .fill(PulseTheme.amber500)
+                            .fill(DockSeasonInk.selected)
                             .frame(height: 2.5)
                             .padding(.horizontal, 8)
                             .offset(y: 2)
@@ -1356,7 +1374,7 @@ struct RadialDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 20, weight: .semibold))
                     // web :1136 - the active leaf icon is amber-600.
-                    .foregroundStyle(isActive ? PulseTheme.amber600 : Color.white)
+                    .foregroundStyle(isActive ? DockSeasonInk.action : Color.white)
                     .overlay(alignment: .topTrailing) {
                         if item.tab == PulseNavDestinations.chats.tab {
                             PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
@@ -1415,7 +1433,7 @@ struct RadialDock: View {
             .padding(.horizontal, 20)
             // web RadialNav FAB (:1157) - amber-400 -> orange-600 gradient.
             .background(Capsule().fill(LinearGradient(
-                colors: [PulseTheme.amber400, PulseTheme.orange600],
+                colors: [DockSeasonInk.soft, DockSeasonInk.action2],
                 startPoint: .topLeading, endPoint: .bottomTrailing,
             )))
         }
@@ -1462,7 +1480,7 @@ struct GestureDock: View {
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(PulseTheme.textSecondary)
             Capsule()
-                .fill(switcherOpen ? PulseTheme.amber500 : PulseTheme.zinc(600))
+                .fill(switcherOpen ? DockSeasonInk.selected : PulseTheme.zinc(600))
                 .frame(width: switcherOpen ? 64 : 96, height: 6)
                 
                 .frame(width: 220, height: 34, alignment: .center)
@@ -1546,7 +1564,7 @@ struct GestureDock: View {
             HStack(spacing: 10) {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+                    .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
                     .frame(width: 22)
                 Text(item.label)
                     .font(.system(size: 14, weight: .medium))
@@ -1629,19 +1647,19 @@ struct ContextualDock: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
             }
-            .foregroundStyle(isActive ? PulseTheme.amber400 : PulseTheme.zinc(400))
+            .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
             .frame(maxWidth: .infinity, minHeight: 50)
             .background {
                 if isActive {
                     // web CapsuleTab :169 dark truth - amber-400 wash + ring.
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .fill(LinearGradient(
-                            colors: [PulseTheme.amber400.opacity(0.16), PulseTheme.amber400.opacity(0.05)],
+                            colors: [DockSeasonInk.soft.opacity(0.16), DockSeasonInk.soft.opacity(0.05)],
                             startPoint: .top, endPoint: .bottom,
                         ))
                         .overlay(
                             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .strokeBorder(PulseTheme.amber400.opacity(0.25), lineWidth: 1),
+                                .strokeBorder(DockSeasonInk.soft.opacity(0.25), lineWidth: 1),
                         )
                 }
             }
@@ -1679,7 +1697,7 @@ struct ContextualDock: View {
             .background(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .fill(LinearGradient(
-                        colors: [PulseTheme.amber500, PulseTheme.orange600],
+                        colors: [DockSeasonInk.selected, DockSeasonInk.action2],
                         startPoint: .topLeading, endPoint: .bottomTrailing,
                     )),
             )
