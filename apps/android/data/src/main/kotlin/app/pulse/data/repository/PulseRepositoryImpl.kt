@@ -501,6 +501,7 @@ class PulseRepositoryImpl constructor(
     @Volatile private var goLiveMode=false
     private val directCallReady=MutableStateFlow(false)
     private val groupCallReady=MutableStateFlow(false)
+    @Volatile private var goGroupCallTransport: GoGroupCallTransport? = null
     @Volatile private var goCallIceJson:String?=null
     private val goCallSendMutex=Mutex()
     private val observedLiveRooms=java.util.concurrent.ConcurrentHashMap<String,Int>()
@@ -538,6 +539,28 @@ class PulseRepositoryImpl constructor(
         }
         if(!current()||!goLiveMode)return
         scope.launch { runGoCallTransport(owner,epoch) }
+        api.boundGroupCallClient()?.let { client ->
+            fun groupSessionCurrent() = current() && goLiveMode && api.groupCallBindingMatches(client)
+            val bridge = GoGroupCallTransport(client, owner,
+                current = ::groupSessionCurrent,
+                available = { foregroundProcess() && goCallIceJson != null },
+                ready = { value -> if (current()) groupCallReady.value = value },
+                deliver = { signal -> if (groupSessionCurrent()) eventsBus.emit(PulseEvent.GroupCallSignal(signal)) })
+            synchronized(this@PulseRepositoryImpl) {
+                if (groupSessionCurrent()) goGroupCallTransport = bridge
+            }
+            scope.launch {
+                try { bridge.run() }
+                finally {
+                    synchronized(this@PulseRepositoryImpl) {
+                        if (goGroupCallTransport === bridge) {
+                            goGroupCallTransport = null
+                            groupCallReady.value = false
+                        }
+                    }
+                }
+            }
+        }
         var fingerprint:String?=null
         var nextFull=0L
         var nextHintRepair=0L
@@ -730,7 +753,7 @@ class PulseRepositoryImpl constructor(
         conversationSnapshots.clear()
         readStateRevisions.clear()
         socket.disconnect()
-        goLiveMode=false;observedLiveRooms.clear()
+        goLiveMode=false;goGroupCallTransport=null;observedLiveRooms.clear()
         directCallReady.value=false;groupCallReady.value=false;goCallIceJson=null
         scope.coroutineContext.cancelChildren()
         pumpStarted = false
@@ -1596,6 +1619,7 @@ class PulseRepositoryImpl constructor(
     override fun observeCallConnected(): Flow<Boolean> = directCallReady.asStateFlow()
     override fun observeGroupCallConnected(): Flow<Boolean> = groupCallReady.asStateFlow()
     override fun callIceServersJson(): String? = if(goLiveMode)goCallIceJson else null
+    override fun requiresGroupCallRelay(): Boolean = goLiveMode
 
     override fun events(): Flow<PulseEvent> = eventsBus.asSharedFlow()
 
@@ -5890,6 +5914,10 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun emitGroupCall(signal: app.pulse.domain.model.GroupCallSignalOut) {
+        if (goLiveMode) {
+            checkNotNull(goGroupCallTransport) { "Group call transport is not ready." }.send(signal)
+            return
+        }
         val sender = if (signal.event == app.pulse.protocol.GroupCallEvents.JOIN) signal.user?.id else signal.from
         check(viewerId != null && sender == viewerId && socket.isJoined) { "Realtime is not ready for this group call." }
         when (signal.event) {
@@ -5929,6 +5957,9 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun postGroupCallRing(conversationId: String, kind: CallKind, callId: String): Result<Unit> {
+        if (goLiveMode) return runCatching {
+            checkNotNull(goGroupCallTransport).ring(conversationId, callId)
+        }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
         val id = viewerId ?: return Result.failure(IllegalStateException("No viewer identity"))
         return when (val r = api.postGroupCallRing(conversationId, id, kind.wire, callId)) {
             is PulseResult.Success -> Result.success(Unit)
@@ -5937,6 +5968,9 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun probeGroupCallState(conversationId: String): Result<GroupCallProbe?> {
+        if (goLiveMode) return runCatching {
+            checkNotNull(goGroupCallTransport).probe(conversationId)
+        }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
         val owner = viewerId ?: return Result.failure(IllegalStateException("No viewer identity"))
         return when (val r = api.groupCallState(conversationId, owner)) {
             is PulseResult.Success -> Result.success(

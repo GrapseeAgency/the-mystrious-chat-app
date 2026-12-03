@@ -1,6 +1,6 @@
 # Native group calls on the Go gateway
 
-The Go/PostgreSQL transport is separate from the existing Socket.IO group calls. It does not change legacy clients or publish a native group-call readiness flag. Android/iOS adapter wiring and background ringing are still required before turning the Go group-call UI on.
+The Go/PostgreSQL transport is separate from the existing Socket.IO group calls. Android and iOS use this foreground transport only for the Go gateway, after confirmed authenticated rings access and usable TURN configuration. The existing Socket.IO path remains for legacy gateways. Background ringing is not implemented on this transport.
 
 ## Version 1 contract
 
@@ -15,3 +15,5 @@ Authenticated routes are scoped to a native group ID:
 Every admission is session-bound, including the sender and recipient of each stored signal. Cancel receipts fence late requests, the active call has at most eight participants, and the room lock serializes signaling and membership reconciliation. A revoked session, removed member, blocked room or expired lease cannot keep receiving signals. Fresh writes require relay configuration; clients must likewise gate call readiness on the authenticated TURN configuration endpoint and use its relay settings.
 
 The schema is an explicit rollout step. Source landing neither applies the schema nor proves device media connectivity, ringing, or background delivery.
+
+The native adapters check the account, room, call, admission and peer admission versions before delivering signals. A replaced peer is disconnected before renegotiation; Go group calls use relay-only ICE rather than falling back to a public STUN server.

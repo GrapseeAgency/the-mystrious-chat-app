@@ -294,6 +294,7 @@ interface PulseRepository {
     fun observeGroupCallConnected(): Flow<Boolean> = observeConnected()
     /** Ephemeral account-owned ICE configuration; null preserves legacy manifest behavior. */
     fun callIceServersJson(): String? = null
+    fun requiresGroupCallRelay(): Boolean = false
 
     // Wave 8 - session tokens + user preferences
 

@@ -17,6 +17,7 @@ data class GroupCallMember(
     val name: String = "Someone",
     val color: String = "emerald",
     val avatar: String? = null,
+    val participantVersion: String? = null,
 )
 
 /**

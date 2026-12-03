@@ -646,6 +646,13 @@ class GroupCallEngine @Inject constructor(
      * get my offer, higher-id peers will offer me.
      */
     private fun applyRoster(roster: List<GroupCallMember>, rosterConvId: String, callId: String) {
+        val previous = _snapshot.value.members.associateBy { it.id }
+        for (peer in roster) {
+            val version = previous[peer.id]?.participantVersion
+            if (peer.id != meId && version != null && peer.participantVersion != null && version != peer.participantVersion) {
+                closePeer(peer.id)
+            }
+        }
         _snapshot.value = _snapshot.value.copy(members = roster, ongoingMembers = roster)
 
         val plan = GroupCallMesh.planRoster(meId, roster.map { it.id }, peers.keys)
@@ -852,7 +859,9 @@ class GroupCallEngine @Inject constructor(
         peers[peerId]?.let { return it }
         ensureFactory()
         val factoryNow = factory ?: error("no peer connection factory")
-        val rtcConfig = PeerConnection.RTCConfiguration(iceServers()).apply {
+        val relayOnly = callRepository?.requiresGroupCallRelay() == true
+        val rtcConfig = PeerConnection.RTCConfiguration(iceServers(relayOnly)).apply {
+            if (relayOnly) iceTransportsType = PeerConnection.IceTransportsType.RELAY
             sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN
             continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY
         }
@@ -873,8 +882,8 @@ class GroupCallEngine @Inject constructor(
      * ICE servers - the same deployment-manifest override the 1:1 engine
      * uses ([PulseEndpoints.iceServersJson]); built-in Google STUN otherwise.
      */
-    private fun iceServers(): List<PeerConnection.IceServer> {
-        val raw = PulseEndpoints.iceServersJson
+    private fun iceServers(relayOnly: Boolean): List<PeerConnection.IceServer> {
+        val raw = if (relayOnly) checkNotNull(callRepository?.callIceServersJson()) else PulseEndpoints.iceServersJson
         if (raw.isNotBlank()) {
             runCatching {
                 val arr = JSONArray(raw)
@@ -896,6 +905,7 @@ class GroupCallEngine @Inject constructor(
                 if (servers.isNotEmpty()) return servers
             }.onFailure { Log.w(TAG, "manifest ice parse failed; keeping built-in STUN", it) }
         }
+        check(!relayOnly) { "The gateway did not provide TURN servers." }
         return listOf(
             PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer(),
             PeerConnection.IceServer.builder("stun:stun1.l.google.com:19302").createIceServer(),

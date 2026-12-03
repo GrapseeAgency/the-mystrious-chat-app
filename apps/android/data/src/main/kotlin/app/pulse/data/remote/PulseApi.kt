@@ -1577,6 +1577,50 @@ class PulseApi(
             },
         )
 
+    /** A call lease must never use a subsequent account's credentials. */
+    internal fun boundGroupCallClient(): PulseApi? {
+        val origin = recoveryGateway().takeIf { it.isNotBlank() } ?: return null
+        val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return null
+        return PulseApi(http, { token }, { invalid ->
+            if (bearerToken() == token && recoveryGateway() == origin) onAuthInvalid(invalid)
+        }, { origin })
+    }
+
+    internal fun groupCallBindingMatches(bound: PulseApi): Boolean =
+        bearerToken() == bound.bearerToken() && recoveryGateway() == bound.recoveryGateway()
+
+    private fun goGroupPath(room: String, action: String) =
+        "/api/v2/native-group-calls/${anuxeveQuery(room)}/$action"
+
+    internal suspend fun goGroupState(owner: String, room: String): PulseResult<GoGroupState> =
+        get(goGroupPath(room, "state")) { raw ->
+            val result = PulseJson.decodeFromString(GoGroupStateReceipt.serializer(), raw)
+            if (result.ownerId != owner || result.version != 1) {
+                throw kotlinx.serialization.SerializationException("Group call state owner was not confirmed")
+            }
+            result.state.verify(room)
+        }
+
+    internal suspend fun goGroupRings(owner: String): PulseResult<GoGroupRings> =
+        get("/api/v2/native-group-calls/rings") {
+            PulseJson.decodeFromString(GoGroupRings.serializer(), it).verify(owner)
+        }
+
+    internal suspend fun goGroupFeed(owner: String, room: String, call: String, attempt: String, after: Long): PulseResult<GoGroupFeed> =
+        get(goGroupPath(room, "feed") + "?callId=${anuxeveQuery(call)}&joinAttemptId=${anuxeveQuery(attempt)}&after=$after") {
+            PulseJson.decodeFromString(GoGroupFeed.serializer(), it).verify(owner, room, call, attempt, after)
+        }
+
+    internal suspend fun goGroupSend(owner: String, room: String, call: String, attempt: String, event: String, body: JsonObject): PulseResult<GoGroupAck> =
+        post(goGroupPath(room, "signals"), body) {
+            PulseJson.decodeFromString(GoGroupAck.serializer(), it).verify(owner, room, call, attempt, event)
+        }
+
+    internal suspend fun goGroupRing(owner: String, room: String, call: String, attempt: String): PulseResult<GoGroupAck> =
+        post(goGroupPath(room, "ring"), buildJsonObject { put("callId", call); put("joinAttemptId", attempt) }) {
+            PulseJson.decodeFromString(GoGroupAck.serializer(), it).verify(owner, room, call, attempt, null)
+        }
+
     /**
      * GET /api/group-call-state?conversationId= - probe for an ONGOING group
      * call (late room open). A versioned viewer/room receipt distinguishes
