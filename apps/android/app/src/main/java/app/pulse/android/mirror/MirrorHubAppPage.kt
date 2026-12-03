@@ -1,5 +1,8 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.LocalPulseUiTheme
+import app.pulse.ui.pulseInkOnAccent
+import app.pulse.ui.seasonalModalBase
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -220,14 +223,14 @@ private fun MirrorHubAppContent(
     }
 
     val chromeAccent = BotanicalChrome.accent
-    val actionInk = app.pulse.ui.pulseInkOnAccent(chromeAccent)
+    val actionInk = pulseInkOnAccent(chromeAccent)
     val secondaryInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     Column(
         Modifier
             .fillMaxSize()
             .then(botanicalSurface(
-                app.pulse.ui.LocalPulseUiTheme.current,
-                Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page)),
+                LocalPulseUiTheme.current,
+                Modifier.background(seasonalModalBase(SubPageInk.Page)),
             ))
             .statusBarsPadding(),
     ) {
@@ -289,7 +292,7 @@ private fun MirrorHubAppContent(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .background(app.pulse.ui.seasonalModalBase(SubPageInk.Page))
+                    .background(seasonalModalBase(SubPageInk.Page))
                     .padding(horizontal = 8.dp),
             ) {
                 tabLabels.forEachIndexed { index, label ->
@@ -928,8 +931,8 @@ private fun MirrorHubAppUnknown(appId: Int, onBack: () -> Unit) {
         Modifier
             .fillMaxSize()
             .then(botanicalSurface(
-                app.pulse.ui.LocalPulseUiTheme.current,
-                Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page)),
+                LocalPulseUiTheme.current,
+                Modifier.background(seasonalModalBase(SubPageInk.Page)),
             ))
             .statusBarsPadding(),
     ) {
@@ -1445,7 +1448,7 @@ private fun HubAppConnectorsPanel(
     val installed = status?.installed == true
     // viewer connect-state card (web 798-843)
     val accent = BotanicalChrome.accent
-    val actionInk = app.pulse.ui.pulseInkOnAccent(accent)
+    val actionInk = pulseInkOnAccent(accent)
     val secondaryInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     Column(
         Modifier
