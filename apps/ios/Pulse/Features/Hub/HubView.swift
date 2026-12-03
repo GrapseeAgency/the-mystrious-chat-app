@@ -590,6 +590,11 @@ struct HubView: View {
     // is inactive. The subscription only exists while the logs surface is
     // mounted, so nothing leaks after the sheet closes.
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var hubAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
     @State private var logsTicker = Timer.publish(every: 12, on: .main, in: .common).autoconnect()
 
     init(session: PulseSession, onOpenRoom: ((WireConversationSummary) -> Void)? = nil) {
@@ -615,12 +620,8 @@ struct HubView: View {
                 }
                 .padding(.horizontal, 18)
             }
-            .background(
-                // PULSE EMBER (EMB-I): sunset ground, subtree pinned dark.
-                PulseSeasonalBackdrop().ignoresSafeArea()
-            )
-            .environment(\.colorScheme, .dark)
-            .tint(.white)
+            .seasonalSubpage()
+            .tint(hubAccent)
         }
         .overlay(alignment: .bottom) {
             if let toast = vm.toast {
@@ -644,11 +645,7 @@ struct HubView: View {
         .sheet(item: $surface) { s in
             NavigationStack {
                 surfaceBody(s)
-                    .background {
-                        if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
-                            PulseSeasonalBackdrop().ignoresSafeArea()
-                        }
-                    }
+                    .modifier(HubSeasonalCollection())
             }
         }
         .sheet(item: Binding(
@@ -742,16 +739,27 @@ struct HubView: View {
         ]
         return LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
             ForEach(all, id: \.0) { label, sub, s in
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(label).font(.subheadline.weight(.semibold))
-                    Text(sub).font(.caption).foregroundStyle(.secondary)
+                Button {
+                    surface = s
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(label).font(.subheadline.weight(.semibold))
+                            .foregroundStyle(PulseTheme.titleOnPanel)
+                        Text(sub).font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .background {
+                        RoundedRectangle(cornerRadius: 16)
+                            .fill(PulseTheme.seasonalSurfaceMaterial(.thinMaterial))
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 16)
+                            .strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1)
+                            .allowsHitTesting(false)
+                    }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(14)
-                .background {
-                    RoundedRectangle(cornerRadius: 16).fill(Color(uiColor: .secondarySystemBackground))
-                }
-                .onTapGesture { surface = s }
+                .buttonStyle(PulseButtonStyle())
             }
         }
     }
@@ -790,6 +798,20 @@ struct HubView: View {
             HubAppsList(catalog: catalog, installs: vm.installs, myAppsOnly: true, loading: vm.appsLoading, failedReads: vm.installStateFailed, onRetry: { vm.loadMyApps(catalog) }) { app in
                 expandedApp = app
             }
+        }
+    }
+}
+
+private struct HubSeasonalCollection: ViewModifier {
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if botanicalTheme.seasonalAppearance != nil {
+            content.scrollContentBackground(.hidden)
+                .seasonalSubpage()
+                .tint(PulseTheme.emberGlowTop)
+        } else {
+            content
         }
     }
 }

@@ -1630,7 +1630,7 @@ private fun MirrorHubCategoryContent(
     Column(
         Modifier
             .fillMaxSize()
-            .background(SubPageInk.Page)
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page))))
             .statusBarsPadding(),
     ) {
         // HubSubHeader (hub-primitives.tsx:129): glass-deep h-14, 40dp back pill
@@ -1638,23 +1638,23 @@ private fun MirrorHubCategoryContent(
             Modifier
                 .fillMaxWidth()
                 .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
-                .border(1.dp, SubPageInk.PanelBorder)
+                .border(1.dp, BotanicalChrome.border)
                 .padding(start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
                 Modifier
-                    .size(40.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
-                    .background(Color(0x14FFFFFF))
+                    .background(BotanicalChrome.field)
                     .mirrorPressClick(onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onBack()
                     }),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LChevronLeft", tint = SubPageInk.Zinc300, modifier = Modifier.size(19.dp))
+                MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(19.dp))
             }
             Column(Modifier.weight(1f)) {
                 Text(
@@ -1668,7 +1668,7 @@ private fun MirrorHubCategoryContent(
                 if (category != null) {
                     Text(
                         "${apps.size} platform${if (apps.size == 1) "" else "s"} in the matrix",
-                        color = SubPageInk.Zinc500,
+                        color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
@@ -1677,7 +1677,7 @@ private fun MirrorHubCategoryContent(
                 } else if (isMine) {
                     Text(
                         "${apps.size} connected",
-                        color = SubPageInk.Zinc500,
+                        color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
@@ -1729,7 +1729,7 @@ private fun MirrorHubCategoryContent(
                     )
                     Text(
                         if (meta != null) "Category · ${meta.slug}" else "Live from your Pulse installs",
-                        color = SubPageInk.Zinc500,
+                        color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp,
@@ -1775,7 +1775,7 @@ private fun MirrorHubCategoryContent(
                         HubSkeletonDots()
                         Text(
                             "Checking your connections…",
-                            color = SubPageInk.Zinc500,
+                            color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                         )
@@ -1890,7 +1890,7 @@ private fun HubCategoryAppRow(
             }
             Text(
                 HubCatalog.appTagline(app),
-                color = SubPageInk.Zinc500,
+                color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
@@ -2030,7 +2030,7 @@ private fun HubCategoryStateCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
-            .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(24.dp))
             .padding(horizontal = 24.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -2039,10 +2039,10 @@ private fun HubCategoryStateCard(
             Modifier
                 .size(56.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0x1AF59E0B)),
+                .background(BotanicalChrome.accent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon(glyph, tint = SubPageInk.Amber500, modifier = Modifier.size(28.dp))
+            MirrorLucideIcon(glyph, tint = BotanicalChrome.accent, modifier = Modifier.size(28.dp))
         }
         Text(
             title,
@@ -2052,7 +2052,7 @@ private fun HubCategoryStateCard(
         )
         Text(
             body,
-            color = SubPageInk.Zinc500,
+            color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
             fontSize = 12.sp,
             lineHeight = 16.sp,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -2060,7 +2060,7 @@ private fun HubCategoryStateCard(
         if (actionLabel != null) {
             Box(
                 Modifier
-                    .heightIn(min = 36.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
                     .border(1.dp, SubPageInk.PanelBorder, CircleShape)
                     .mirrorPressClick(onClick = {
