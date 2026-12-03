@@ -120,6 +120,71 @@ public struct PulseAPIClient: Sendable {
             throw Failure(kind:.validation,message:"Call signal not acknowledged.")
         }
     }
+    /// Account-bound invalidations only. All state comes from the normal
+    /// authenticated snapshot, even when the stream requests a refresh.
+    func anuxeveRefreshStream(onRefresh: @MainActor @Sendable () -> Void) async -> Bool {
+        struct Frame: Decodable { let ownerId: String; let kind: String }
+        guard let token = authToken, !token.isEmpty, !userId.isEmpty else { return false }
+        let address = url("/api/v2/events")
+        var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 9)
+        request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        let started = ProcessInfo.processInfo.systemUptime
+        var confirmed = false
+        do {
+            let (body, response) = try await session.bytes(for: Self.authorized(request, token: token))
+            guard let http = response as? HTTPURLResponse, http.url == address,
+                  http.statusCode == 200, http.mimeType == "text/event-stream" else { return false }
+            var line = Data()
+            var received = 0
+            var event: String?
+            var data: Data?
+            for try await byte in body {
+                received += 1
+                guard received <= 128 * 1024 else { return false }
+                if received % 256 == 1 {
+                    try Task.checkCancellation()
+                    guard ProcessInfo.processInfo.systemUptime - started < 27 else { break }
+                }
+                if byte != 10 {
+                    guard line.count < 1024 else { return false }
+                    line.append(byte)
+                    continue
+                }
+                if line.last == 13 { line.removeLast() }
+                guard let field = String(data: line, encoding: .utf8) else { return false }
+                line.removeAll(keepingCapacity: true)
+                if field.isEmpty {
+                    let kind = event
+                    let payload = data
+                    event = nil
+                    data = nil
+                    guard let kind, let payload, kind == "refresh" || kind == "closed" else { continue }
+                    let frame = try decoder.decode(Frame.self, from: payload)
+                    guard frame.ownerId == userId, frame.kind == kind else { return false }
+                    try Task.checkCancellation()
+                    if kind == "closed" {
+                        await onRefresh()
+                        break
+                    }
+                    // A connection welcome doesn't demand a second full sync.
+                    if confirmed { await onRefresh() }
+                    confirmed = true
+                } else if field.hasPrefix("event:") {
+                    guard event == nil else { return false }
+                    let value = field.dropFirst(6)
+                    event = String(value.first == " " ? value.dropFirst() : value)
+                } else if field.hasPrefix("data:") {
+                    guard data == nil else { return false }
+                    let value = field.dropFirst(5)
+                    data = Data((value.first == " " ? value.dropFirst() : value).utf8)
+                }
+            }
+        } catch {
+            // Polling stays available when a gateway cannot stream.
+        }
+        return confirmed
+    }
+
     func anuxeveLive()async throws->AnuxeveLiveSnapshot{
         let r:AnuxeveLiveSnapshot=try await get("/api/v2/native-live")
         guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Live session not confirmed.")}

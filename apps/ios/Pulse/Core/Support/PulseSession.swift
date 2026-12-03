@@ -877,6 +877,7 @@ public final class PulseSession: ObservableObject {
     public func setForeground(_ active: Bool) {
         let changed = isForeground != active
         isForeground = active
+        if !active { stopNativeRefreshStream() }
         if changed {
             readReceiptTask?.cancel()
             readGate.restartDwell(now: ProcessInfo.processInfo.systemUptime)
@@ -1138,6 +1139,14 @@ public final class PulseSession: ObservableObject {
     private var goLiveMode=false
     var usesGoRealtime: Bool { goLiveMode }
     private var nativeLiveTask:Task<Void,Never>?
+    private var nativeRefreshStream: Task<Void, Never>?
+    private var nativeRefreshPending = false
+
+    private func stopNativeRefreshStream() {
+        nativeRefreshStream?.cancel()
+        nativeRefreshStream = nil
+        nativeRefreshPending = false
+    }
     private var nativeCallTask:Task<Void,Never>?
     private var nativeCallSendTail:Task<Void,Never>?
     private var nativeCallSendEpoch=UUID()
@@ -1456,6 +1465,7 @@ public final class PulseSession: ObservableObject {
         // Keep the rejected credential on the bound client (fail closed).
         // Clearing it and retrying header-less bypasses legacy server auth.
         socket?.disconnect()
+        stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport()
         outbox?.stop()
@@ -1484,6 +1494,7 @@ public final class PulseSession: ObservableObject {
         voiceRooms?.leaveSpace()
         PulsePushNotifications.deactivate()
         generation = UUID()
+        stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil;goLiveMode=false
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport();nativeCallMedia=nil
         sessionCancellables.removeAll()
@@ -1733,10 +1744,32 @@ public final class PulseSession: ObservableObject {
         var fingerprint: String?
         var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
         var failures=0
+        defer {
+            if generation == epoch { stopNativeRefreshStream() }
+        }
         while current() && goLiveMode{
             if !isForeground{
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
                 do{try await Task.sleep(nanoseconds:2_000_000_000)}catch{return};continue
+            }
+            if nativeRefreshStream == nil {
+                nativeRefreshStream = Task { [weak self] in
+                    var retry: UInt64 = 1_000_000_000
+                    while !Task.isCancelled {
+                        guard self?.generation == epoch, self?.isForeground == true else { return }
+                        let started = ProcessInfo.processInfo.systemUptime
+                        let confirmed = await client.anuxeveRefreshStream { [weak self] in
+                            guard let self, !Task.isCancelled, generation == epoch,
+                                  viewer?.id == owner, isForeground else { return }
+                            nativeRefreshPending = true
+                        }
+                        let stable = confirmed && ProcessInfo.processInfo.systemUptime - started >= 12
+                        if stable { retry = 1_000_000_000 }
+                        let jitter = UInt64.random(in: 250_000_000...750_000_000)
+                        do { try await Task.sleep(nanoseconds: retry + jitter) } catch { return }
+                        if !stable { retry = min(retry * 2, 30_000_000_000) }
+                    }
+                }
             }
             do{
                 let live=try await client.anuxeveLive()
@@ -1765,7 +1798,13 @@ public final class PulseSession: ObservableObject {
                     signals.send(.privateFeedsChanged(userId:owner))
                     fingerprint=live.fingerprint;nextFull=now+(moreRetirements ? 2 : 30)
                 }
-                try await Task.sleep(nanoseconds:2_000_000_000)
+                // Bound burst-driven snapshot reads while preserving the
+                // existing foreground presence/typing and reconnect cadence.
+                for _ in 0..<4 {
+                    try await Task.sleep(nanoseconds: 500_000_000)
+                    if !isForeground || nativeRefreshPending { break }
+                }
+                nativeRefreshPending = false
             }catch{
                 guard current() else{return}
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
