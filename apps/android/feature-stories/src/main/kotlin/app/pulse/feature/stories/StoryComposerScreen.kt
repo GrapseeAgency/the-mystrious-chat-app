@@ -72,14 +72,14 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.cancelChildren
 
-private enum class PhotoFilter(val label:String) {
+enum class PhotoFilter(val label:String) {
     ORIGINAL("Original"), WARM("Warm"), COOL("Cool"), MONO("Mono")
 }
 
-private enum class PhotoSticker(val label:String){NONE("None"),STAR("Star"),HEART("Heart"),MOON("Moon")}
-private data class StickerPlacement(val x:Float=1f,val y:Float=1f,val size:Float=.09f)
+enum class PhotoSticker(val label:String){NONE("None"),STAR("Star"),HEART("Heart"),MOON("Moon")}
+data class StickerPlacement(val x:Float=1f,val y:Float=1f,val size:Float=.09f)
 
-private suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker:PhotoSticker,placement:StickerPlacement):String = withContext(Dispatchers.Default) {
+suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker:PhotoSticker,placement:StickerPlacement):String = withContext(Dispatchers.Default) {
     if(filter==PhotoFilter.ORIGINAL&&sticker==PhotoSticker.NONE)return@withContext source
     val bytes=android.util.Base64.decode(source.substringAfter(','),android.util.Base64.DEFAULT)
     val original=BitmapFactory.decodeByteArray(bytes,0,bytes.size) ?: error("Could not decode photo")

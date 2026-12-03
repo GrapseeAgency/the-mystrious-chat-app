@@ -5,6 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import app.pulse.feature.stories.PhotoFilter
+import app.pulse.feature.stories.PhotoSticker
+import app.pulse.feature.stories.StickerPlacement
+import app.pulse.feature.stories.renderStoryFilter
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -824,6 +828,11 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     var videoSticker by remember { mutableStateOf("none") }
     var videoFilter by remember { mutableStateOf("original") }
     var preview by remember { mutableStateOf<ByteArray?>(null) }
+    var originalPhoto by remember { mutableStateOf<String?>(null) }
+    var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
+    var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
+    var stickerPlacement by remember { mutableStateOf(StickerPlacement()) }
+    var placementDraft by remember { mutableStateOf(StickerPlacement()) }
     var photoJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var pickerOwner by remember { mutableStateOf<String?>(null) }
     var canPickVideo by remember { mutableStateOf(false) }
@@ -855,6 +864,11 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     if (!ownsDraft()) return@launch
                     // Preview the exact compressed upload, not a mutable/provider URI read again.
                     preview = android.util.Base64.decode(dataUrl.substringAfter(','), android.util.Base64.DEFAULT)
+                    originalPhoto = dataUrl
+                    photoFilter = PhotoFilter.ORIGINAL
+                    photoSticker = PhotoSticker.NONE
+                    stickerPlacement = StickerPlacement()
+                    placementDraft = stickerPlacement
                     cs = cs.withImage(path).withUploading(false)
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
                 } catch (failure: Exception) {
@@ -889,6 +903,38 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
             }
         }
     }
+    fun applyPhotoEdit(
+        filter: PhotoFilter = photoFilter,
+        sticker: PhotoSticker = photoSticker,
+        placement: StickerPlacement = stickerPlacement,
+    ) {
+        val source = originalPhoto ?: return
+        if (!ownsDraft() || cs.mode != ComposerState.Mode.PHOTO || cs.uploading || cs.posting ||
+            (filter == photoFilter && sticker == photoSticker && placement == stickerPlacement)) return
+        cs = cs.withUploading(true).copy(error = null)
+        photoJob = actionScope.launch {
+            try {
+                val rendered = renderStoryFilter(source, filter, sticker, placement)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!ownsDraft() || cs.mode != ComposerState.Mode.PHOTO || originalPhoto != source) return@launch
+                val path = account.uploadMedia(rendered).getOrThrow()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!ownsDraft() || cs.mode != ComposerState.Mode.PHOTO || originalPhoto != source) return@launch
+                preview = android.util.Base64.decode(rendered.substringAfter(','), android.util.Base64.DEFAULT)
+                photoFilter = filter
+                photoSticker = sticker
+                stickerPlacement = placement
+                placementDraft = placement
+                cs = cs.withImage(path).withUploading(false)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (ownsDraft() && cs.mode == ComposerState.Mode.PHOTO) {
+                    cs = cs.withUploading(false).withError("Couldn’t apply that edit. Your previous photo is kept.")
+                }
+            }
+        }
+    }
     MirrorSheet(title = "New status", onDismiss = { cancelPhoto(); onDismiss() }) {
         MirrorSheetScroll {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -912,7 +958,16 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                         catch (_: Exception) { pickerOwner = null; cs = cs.withError("The video picker couldn’t open. Try again.") }
                     }.padding(vertical = 8.dp))
                 if (cs.mode == ComposerState.Mode.PHOTO && (cs.imagePath != null || cs.uploading)) Text("Remove photo", color = MirrorArt.Dim,
-                    modifier = Modifier.clickable(enabled = !cs.posting) { cancelPhoto(); preview = null; cs = cs.withImage(null) }.padding(vertical = 8.dp))
+                    modifier = Modifier.clickable(enabled = !cs.posting) {
+                        cancelPhoto()
+                        preview = null
+                        originalPhoto = null
+                        photoFilter = PhotoFilter.ORIGINAL
+                        photoSticker = PhotoSticker.NONE
+                        stickerPlacement = StickerPlacement()
+                        placementDraft = stickerPlacement
+                        cs = cs.withImage(null)
+                    }.padding(vertical = 8.dp))
             }
             Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(18.dp))
                 .background(if (cs.mode == ComposerState.Mode.TEXT) Brush.verticalGradient(MirrorArt.avatarGradient(cs.background)) else SolidColor(MirrorArt.Chip)),
@@ -957,6 +1012,43 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                         label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
                 }
                 if (!cs.posting) androidx.compose.runtime.key(storyMusic) { app.pulse.feature.stories.StoryMusicPreview(storyMusic) }
+            }
+            if (cs.mode == ComposerState.Mode.PHOTO && originalPhoto != null) {
+                val enabled = !cs.uploading && !cs.posting
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PhotoFilter.entries.forEach { filter ->
+                        androidx.compose.material3.FilterChip(selected = filter == photoFilter, enabled = enabled,
+                            onClick = { applyPhotoEdit(filter = filter) }, label = { Text(filter.label) })
+                    }
+                }
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PhotoSticker.entries.forEach { sticker ->
+                        androidx.compose.material3.FilterChip(selected = sticker == photoSticker, enabled = enabled,
+                            onClick = { applyPhotoEdit(sticker = sticker) },
+                            label = { Text(if (sticker == PhotoSticker.NONE) "No sticker" else sticker.label) })
+                    }
+                }
+                if (photoSticker != PhotoSticker.NONE) {
+                    listOf(
+                        Triple("Horizontal position", placementDraft.x, 0f..1f),
+                        Triple("Vertical position", placementDraft.y, 0f..1f),
+                        Triple("Sticker size", placementDraft.size, 0.04f..0.18f),
+                    ).forEachIndexed { index, (label, value, range) ->
+                        Text(label, color = MirrorArt.Dim, fontSize = 12.sp)
+                        androidx.compose.material3.Slider(value = value, enabled = enabled, valueRange = range,
+                            onValueChange = { valueNow ->
+                                placementDraft = when (index) {
+                                    0 -> placementDraft.copy(x = valueNow)
+                                    1 -> placementDraft.copy(y = valueNow)
+                                    else -> placementDraft.copy(size = valueNow)
+                                }
+                            })
+                    }
+                    androidx.compose.material3.TextButton(
+                        enabled = enabled && placementDraft != stickerPlacement,
+                        onClick = { applyPhotoEdit(placement = placementDraft) },
+                    ) { Text("Apply placement") }
+                }
             }
             if (cs.mode == ComposerState.Mode.VIDEO) {
                 app.pulse.feature.stories.VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { videoFilter = it })
