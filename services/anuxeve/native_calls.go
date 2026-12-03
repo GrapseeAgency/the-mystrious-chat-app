@@ -71,6 +71,10 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
   if presence=="dnd"||presence=="invisible"{return fail(409,"This contact is not accepting calls.")}
   var occupied bool
   if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM direct_calls WHERE state IN ('ringing','active') AND expires_at>now() AND (caller_id IN ($1,$2) OR callee_id IN ($1,$2)))",owner,peer).Scan(&occupied);err!=nil{return err};if occupied{return fail(409,"A participant is already in a call.")}
+  for _,participant:=range []string{owner,peer}{
+   groupBusy,err:=activeNativeGroupCall(ctx,tx,participant);if err!=nil{return err}
+   if groupBusy{return fail(409,"A participant is already in a call.")}
+  }
   if _,err=tx.ExecContext(ctx,"INSERT INTO direct_calls(id,room_id,caller_id,callee_id,client_id,mode,state,offer,expires_at,native_caller_session) VALUES($1,$2,$3,$4,$1,$5,'ringing',$6,now()+interval '60 seconds',$7)",p.CallID,p.RoomID,owner,peer,p.Kind,p.SDP,token);err!=nil{return err}
   caller,callee,room,kind,state=owner,peer,p.RoomID,p.Kind,"ringing";callerSession=&token
  }else if err!=nil{return err}

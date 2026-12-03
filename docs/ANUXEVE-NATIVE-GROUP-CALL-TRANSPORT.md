@@ -1,0 +1,15 @@
+# Native group calls on the Go gateway
+
+The Go/PostgreSQL transport is separate from the existing Socket.IO group calls. It does not change legacy clients or publish a native group-call readiness flag. Android/iOS adapter wiring and incoming ringing are still required before turning the Go group-call UI on.
+
+## Version 1 contract
+
+Authenticated routes are scoped to a native group ID:
+
+- `GET /api/v2/native-group-calls/{room}/state` returns `ownerId`, `version`, and a privacy-filtered `state` with call ID, mode, start time, host and join-ordered members. An authorized empty state has an empty call ID and no members. Unauthorized or revoked membership is not reported as an empty state.
+- `POST /api/v2/native-group-calls/{room}/signals` accepts `gcall:join`, `gcall:leave`, `gcall:offer`, `gcall:answer`, and `gcall:ice`. All writes use the client's current `joinAttemptId` and `kind`. An invite join supplies `expectedCallId` so an ended call cannot be silently replaced. A leave can cancel an in-flight join without a call ID. Other writes require a call ID, target account, and the `recipientVersion` from that account's current roster row.
+- `GET /api/v2/native-group-calls/{room}/feed?callId=…&joinAttemptId=…&after=…` renews the exact device admission and returns authoritative state plus ordered, private peer signals. Start at zero for a new admission. Apply only a confirmed owner, attempt, room and call; when `hasMore` is true, drain another page immediately. A 410 ends this local admission. Treat a new `participantVersion` as a different media peer even if the account ID is unchanged.
+
+Every admission is session-bound, including the sender and recipient of each stored signal. Cancel receipts fence late requests, the active call has at most eight participants, and the room lock serializes signaling and membership reconciliation. A revoked session, removed member, blocked room or expired lease cannot keep receiving signals. Fresh writes require relay configuration; clients must likewise gate call readiness on the authenticated TURN configuration endpoint and use its relay settings.
+
+The schema is an explicit rollout step. Source landing neither applies the schema nor proves device media connectivity, ringing, or background delivery.

@@ -935,3 +935,61 @@ CREATE TABLE IF NOT EXISTS native_priority_contacts (
  PRIMARY KEY(account_id,peer_id),
  CHECK(account_id<>peer_id)
 );
+
+-- Native multi-device group call signaling. Raw session tokens are never stored.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_group_calls (
+ id text PRIMARY KEY,
+ room_id text NOT NULL UNIQUE REFERENCES rooms(id) ON DELETE CASCADE,
+ kind text NOT NULL CHECK(kind IN ('voice','video')),
+ started_at timestamptz NOT NULL DEFAULT now(),
+ expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS native_group_call_expiry_idx ON native_group_calls(expires_at);
+CREATE TABLE IF NOT EXISTS native_group_call_members (
+ call_id text NOT NULL REFERENCES native_group_calls(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ attempt_id text NOT NULL,
+ session_hash text NOT NULL REFERENCES sessions(token_hash) ON DELETE CASCADE,
+ joined_at timestamptz NOT NULL DEFAULT now(),
+ seen_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(call_id,account_id),
+ UNIQUE(call_id,account_id,attempt_id)
+);
+CREATE INDEX IF NOT EXISTS native_group_call_account_idx ON native_group_call_members(account_id,seen_at);
+-- Attempt receipts survive the call. A canceled or retired attempt cannot
+-- recreate a call when a delayed join request arrives.
+CREATE TABLE IF NOT EXISTS native_group_call_attempts (
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ session_hash text NOT NULL REFERENCES sessions(token_hash) ON DELETE CASCADE,
+ attempt_id text NOT NULL,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ call_id text NOT NULL DEFAULT '',
+ expected_call_id text NOT NULL DEFAULT '',
+ kind text NOT NULL CHECK(kind IN ('voice','video')),
+ canceled bool NOT NULL DEFAULT false,
+ expires_at timestamptz NOT NULL,
+ PRIMARY KEY(account_id,session_hash,attempt_id)
+);
+CREATE INDEX IF NOT EXISTS native_group_call_attempt_expiry_idx ON native_group_call_attempts(expires_at);
+CREATE TABLE IF NOT EXISTS native_group_call_signals (
+ seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ call_id text NOT NULL,
+ sender_id text NOT NULL,
+ sender_attempt text NOT NULL,
+ recipient_id text NOT NULL,
+ recipient_attempt text NOT NULL,
+ event text NOT NULL CHECK(event IN ('gcall:offer','gcall:answer','gcall:ice')),
+ digest text NOT NULL,
+ payload jsonb NOT NULL,
+ expires_at timestamptz NOT NULL,
+ CHECK(sender_id<>recipient_id),
+ UNIQUE(call_id,sender_id,sender_attempt,recipient_id,recipient_attempt,digest),
+ FOREIGN KEY(call_id,sender_id,sender_attempt)
+   REFERENCES native_group_call_members(call_id,account_id,attempt_id) ON DELETE CASCADE,
+ FOREIGN KEY(call_id,recipient_id,recipient_attempt)
+   REFERENCES native_group_call_members(call_id,account_id,attempt_id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS native_group_call_feed_idx ON native_group_call_signals(call_id,recipient_id,recipient_attempt,seq);
+CREATE INDEX IF NOT EXISTS native_group_call_signal_expiry_idx ON native_group_call_signals(expires_at);
+COMMIT;
