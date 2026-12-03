@@ -285,6 +285,7 @@ internal fun MirrorSettingsScreen(
     val quietEnd by session.quietEnd.collectAsState()
     val listFilter by session.chatsListFilter.collectAsState()
     val uiTheme by session.uiTheme.collectAsState()
+    val appearanceSaveFailed by session.appearanceSaveFailed.collectAsState()
     val navStyle by session.navStyle.collectAsState()
     val darkOverride by session.darkOverride.collectAsState()
     val draftSnapshots by repository.observeDrafts().collectAsState(initial = emptyMap())
@@ -466,6 +467,7 @@ internal fun MirrorSettingsScreen(
                         SettingsSection.Appearance -> AppearanceSection(
                             darkOverride = darkOverride,
                             uiTheme = uiTheme,
+                            appearanceSaveFailed = appearanceSaveFailed,
                             navStyle = navStyle,
                             fxMode = prefs.fxWebglMode,
                             onColorMode = { value -> session.setDarkOverride(value) },
@@ -1250,6 +1252,7 @@ private val NAV_HINTS = mapOf(
 private fun AppearanceSection(
     darkOverride: String,
     uiTheme: String,
+    appearanceSaveFailed: Boolean,
     navStyle: PulseNavStyle,
     fxMode: String,
     onColorMode: (String) -> Unit,
@@ -1289,6 +1292,14 @@ private fun AppearanceSection(
             value = themeMeta.second,
             onClick = { onMenu("ui-theme") },
         )
+        if (appearanceSaveFailed) {
+            Text(
+                "Couldn't save the theme. Your previous choice is still active.",
+                color = SubPageInk.Rose400,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(8.dp),
+            )
+        }
         if (uiTheme != PulseUiTheme.GLASS.id) {
             androidx.compose.material3.TextButton(onClick = onRestoreAppearance) {
                 Text("Restore Autumn", color = BotanicalChrome.accent)

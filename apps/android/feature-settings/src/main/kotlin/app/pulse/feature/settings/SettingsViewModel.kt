@@ -324,8 +324,22 @@ class SettingsViewModel @Inject constructor(
     }
 
     /** R2-C item 3 - design-language swap; the shell re-reads it live. */
+    private val _appearanceSaveFailed = MutableStateFlow(false)
+    val appearanceSaveFailed: StateFlow<Boolean> = _appearanceSaveFailed
+    private var appearanceWriteVersion = 0L
+
     fun setUiTheme(value: String) {
-        viewModelScope.launch { prefs.setUiTheme(value) }
+        val version = ++appearanceWriteVersion
+        _appearanceSaveFailed.value = false
+        viewModelScope.launch {
+            try {
+                prefs.setUiTheme(value)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (version == appearanceWriteVersion) _appearanceSaveFailed.value = true
+            }
+        }
     }
 
     /** R4-B item 3 - navigation-style swap; the shell re-reads it live. */

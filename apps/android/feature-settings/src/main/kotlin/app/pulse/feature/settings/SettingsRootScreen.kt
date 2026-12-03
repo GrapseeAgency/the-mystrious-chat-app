@@ -34,6 +34,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -89,6 +93,7 @@ import app.pulse.ui.PulseAvatar
 import app.pulse.ui.EmberPalette
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.PulsePalette
+import app.pulse.ui.PulseUiTheme
 import app.pulse.ui.PulseWallpaper
 import app.pulse.ui.LocalPulseUiTheme
 import app.pulse.ui.emberBackdrop
@@ -529,16 +534,8 @@ private val WALLPAPERS = PulseWallpaper.TOKENS
 private val FX_MODE_ROW_1 = listOf("aurora" to "Aurora", "caustics" to "Caustics", "mesh" to "Mesh")
 private val FX_MODE_ROW_2 = listOf("stars" to "Stars", "liquid" to "Liquid", "off" to "Off")
 
-/** R2-C item 3 - the five design languages (web UI_THEMES) as picker rows. */
-private val UI_THEME_ROW_1 = listOf(
-    "glass" to "Glass",
-    "kinetic" to "Kinetic",
-    "minimal" to "Minimal",
-)
-private val UI_THEME_ROW_2 = listOf(
-    "dynamic" to "Dynamic",
-    "aero" to "Aero",
-)
+private fun displayThemeName(theme: PulseUiTheme): String =
+    if (theme == PulseUiTheme.GLASS) "Autumn" else theme.label
 
 /**
  * R4-B item 3 / R14 - ALL 13 navigation architectures with the web
@@ -569,41 +566,57 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
     val fxMode by viewModel.fxMode.collectAsStateWithLifecycle()
     // R2-C item 3 - the selected design language.
     val uiTheme by viewModel.uiTheme.collectAsStateWithLifecycle()
-    val uiThemeMeta = app.pulse.ui.PulseUiTheme.fromId(uiTheme)
+    val uiThemeMeta = PulseUiTheme.fromId(uiTheme)
+    val appearanceSaveFailed by viewModel.appearanceSaveFailed.collectAsStateWithLifecycle()
     // R4-B item 3 - the selected navigation architecture.
     val navStyle by viewModel.navStyle.collectAsStateWithLifecycle()
     SectionScaffold("Appearance", onBack) {
-        // R2-C item 3 - the design-language picker (web ui-theme.ts five
-        // languages; value strings ride the SAME `pulse.uiTheme.v2` key the
-        // web persists, so a native pick and a web pick stay in step locally).
-        Text("Design language", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            UI_THEME_ROW_1.forEachIndexed { index, (id, name) ->
-                SegmentedButton(
-                    selected = uiThemeMeta.id == id,
-                    onClick = { viewModel.setUiTheme(id) },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = UI_THEME_ROW_1.size),
-                    colors = emberSegmentedColors(),
-                ) { Text(name, fontSize = 12.5.sp, maxLines = 1) }
-            }
-        }
-        Spacer(Modifier.height(6.dp))
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            UI_THEME_ROW_2.forEachIndexed { index, (id, name) ->
-                SegmentedButton(
-                    selected = uiThemeMeta.id == id,
-                    onClick = { viewModel.setUiTheme(id) },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = UI_THEME_ROW_2.size),
-                    colors = emberSegmentedColors(),
-                ) { Text(name, fontSize = 12.5.sp, maxLines = 1) }
-            }
-        }
         Text(
-            uiThemeMeta.label + " - " + uiThemeMeta.detail,
-            fontSize = 11.sp,
-            color = Color.White.copy(alpha = 0.5f),
-            modifier = Modifier.padding(top = 4.dp),
+            "App theme",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(top = 12.dp, bottom = 6.dp),
         )
+        Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            PulseUiTheme.entries.forEach { theme ->
+                val selected = theme == uiThemeMeta
+                val shape = RoundedCornerShape(12.dp)
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(shape)
+                        .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer)
+                        .selectable(selected = selected, role = Role.RadioButton) { viewModel.setUiTheme(theme.id) }
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        Modifier.size(32.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Brush.verticalGradient(listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark))),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(Modifier.size(12.dp).clip(CircleShape)
+                            .background(Brush.horizontalGradient(listOf(theme.accentDark, theme.accent2Dark))))
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text(displayThemeName(theme), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
+                        if (selected) {
+                            Text(theme.detail, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                        }
+                    }
+                    RadioButton(selected = selected, onClick = null)
+                }
+            }
+        }
+        if (appearanceSaveFailed) {
+            Text("Couldn't save the theme. Your previous choice is still active.", color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+        }
+        if (uiThemeMeta != PulseUiTheme.GLASS) {
+            TextButton(onClick = { viewModel.setUiTheme(PulseUiTheme.GLASS.id) }) { Text("Restore Autumn") }
+        }
+        Text("Saved on this device. Chat wallpapers stay separate.", style = MaterialTheme.typography.bodySmall)
         // R4-B item 3 / R14 - the navigation-architecture picker (web
         // nav-registry.ts labels/hints verbatim, now ALL 13 styles): 2-column
         // card grid, selection ring like the wallpaper swatches. The value
