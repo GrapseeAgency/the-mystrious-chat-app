@@ -271,14 +271,21 @@ struct PeerTile: View {
 /// Small on/off pill used by toggles across the room surfaces.
 struct TogglePill: View {
     let on: Bool
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var activeFill: Color {
+        seasonal ? PulseTheme.emberGlowTop.opacity(0.18) : PulseTheme.emerald500
+    }
+    private var activeInk: Color { seasonal ? PulseTheme.emberGlowTop : .white }
 
     var body: some View {
         Text(on ? "On" : "Off")
             .font(.caption2.weight(.bold))
-            .foregroundStyle(on ? .white : PulseTheme.textTertiary)
+            .foregroundStyle(on ? activeInk : PulseTheme.textSecondary)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .background(Capsule().fill(on ? PulseTheme.emerald500 : PulseTheme.chipFill))
+            .background(Capsule().fill(on ? activeFill : PulseTheme.chipFill))
     }
 }
 

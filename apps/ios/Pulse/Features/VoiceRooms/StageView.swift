@@ -53,12 +53,17 @@ struct StageView: View {
         }
     }
 
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var stageAccent: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.amber500 : PulseTheme.emberGlowTop
+    }
+
     // header
 
     private var header: some View {
         HStack(spacing: 8) {
             Image(systemName: "crown.fill")
-                .foregroundStyle(PulseTheme.amber500)
+                .foregroundStyle(stageAccent)
             Text("Stage")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(PulseTheme.titleOnPanel)
@@ -99,7 +104,7 @@ struct StageView: View {
 
     private var syncingCard: some View {
         HStack(spacing: 8) {
-            ProgressView().controlSize(.small)
+            ProgressView().tint(stageAccent).controlSize(.small)
             Text("Syncing stage…")
                 .font(.footnote)
                 .foregroundStyle(PulseTheme.textTertiary)
@@ -115,7 +120,7 @@ struct StageView: View {
         HStack(spacing: 12) {
             RowAvatar(name: host.name ?? "Host", colorName: host.color, photoPath: nil, size: 52)
                 .overlay(
-                    Circle().strokeBorder(PulseTheme.amber500.opacity(0.9), lineWidth: 2),
+                    Circle().strokeBorder(stageAccent.opacity(0.9), lineWidth: 2),
                 )
             VStack(alignment: .leading, spacing: 2) {
                 Text(host.name ?? "Host")
@@ -133,11 +138,11 @@ struct StageView: View {
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(PulseTheme.amber500.opacity(0.14)),
+                .fill(stageAccent.opacity(0.14)),
         )
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(PulseTheme.amber500.opacity(0.55), lineWidth: 1),
+                .strokeBorder(stageAccent.opacity(0.55), lineWidth: 1),
         )
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Host \(host.name ?? "")")

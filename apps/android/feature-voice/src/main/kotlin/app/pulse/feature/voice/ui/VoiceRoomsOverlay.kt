@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -21,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -31,7 +31,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.pulse.feature.voice.VoiceRoomsEngine
 import app.pulse.feature.voice.vm.VoiceRoomsViewModel
+import app.pulse.ui.LocalPulseUiTheme
 import app.pulse.ui.PulsePalette
+import app.pulse.ui.isPulseDarkTheme
+import app.pulse.ui.pulseTabBackdrop
 
 /**
  * Wave 5 - the single overlay host for all three room surfaces (the
@@ -52,13 +55,13 @@ fun VoiceRoomsOverlay(vm: VoiceRoomsViewModel) {
         if (voice.joined || stage.joined) {
             Box(Modifier.fillMaxSize().statusBarsPadding()) {
                 Surface(modifier = Modifier.align(Alignment.TopCenter).padding(8.dp),
-                    shape = RoundedCornerShape(16.dp), color = PulsePalette.Emerald) {
+                    shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
                     Row(Modifier.padding(12.dp)) {
-                        Text("Live room · open", color = Color.White, modifier = Modifier.clickable {
+                        Text("Live room · open", color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable {
                             if (stage.joined) vm.openStage(stage.conversationId) else vm.openVoice(voice.conversationId)
                         })
                         Spacer(Modifier.width(24.dp))
-                        Text("Leave", color = Color.White, modifier = Modifier.clickable { vm.leaveAll() })
+                        Text("Leave", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clickable { vm.leaveAll() })
                     }
                 }
             }
@@ -66,12 +69,14 @@ fun VoiceRoomsOverlay(vm: VoiceRoomsViewModel) {
         return
     }
     val open = surface ?: return
+    val dark = isPulseDarkTheme()
     BackHandler { vm.closeSurface() }
 
     Column(
         Modifier
             .fillMaxSize()
-            .background(Color(0xF5121212))
+            .background(MaterialTheme.colorScheme.background)
+            .then(if (dark) Modifier.pulseTabBackdrop(LocalPulseUiTheme.current) else Modifier)
             .semantics { contentDescription = "Voice rooms overlay" },
     ) {
         RoomKindSwitcher(open, vm)
@@ -107,14 +112,15 @@ private fun RoomKindSwitcher(open: VoiceRoomsEngine.OpenSurface, vm: VoiceRoomsV
             }
             Surface(
                 shape = RoundedCornerShape(999.dp),
-                color = if (active) PulsePalette.Emerald else Color(0xFF27272A),
-                contentColor = if (active) Color.White else Color(0xFFA1A1AA),
+                color = if (active) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = if (active) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
+                    .heightIn(min = 44.dp)
                     .semantics {
                         contentDescription = "Switch to the $label surface"
                         stateDescription = if (active) "Active surface" else "Inactive surface"
                     }
-                    .clickable(enabled = !active) {
+                    .clickable(enabled = !active, role = Role.Button) {
                         when (kind) {
                             VoiceRoomsEngine.RoomKind.VOICE -> vm.openVoice(open.conversationId)
                             VoiceRoomsEngine.RoomKind.STAGE -> vm.openStage(open.conversationId)
@@ -126,7 +132,7 @@ private fun RoomKindSwitcher(open: VoiceRoomsEngine.OpenSurface, vm: VoiceRoomsV
                     label,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp),
                 )
             }
             Spacer(Modifier.width(8.dp))

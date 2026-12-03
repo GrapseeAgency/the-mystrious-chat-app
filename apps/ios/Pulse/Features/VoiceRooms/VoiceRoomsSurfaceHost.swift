@@ -173,6 +173,7 @@ struct VoiceRoomSurface: View {
 /// @ObservedObject so the header re-renders on room state changes even
 /// though the parent only observes the session.
 struct VoiceRoomChatEntry: View {
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @ObservedObject var model: VoiceRoomSessionModel
     let conversationId: String
 
@@ -202,10 +203,10 @@ struct VoiceRoomChatEntry: View {
                         Text("Voice · \(liveCount) live")
                             .font(.caption.weight(.semibold))
                     }
-                    .foregroundStyle(PulseTheme.emerald600)
+                    .foregroundStyle(botanicalTheme.seasonalAppearance == nil ? PulseTheme.emerald600 : PulseTheme.accent)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 4)
-                    .background(Capsule().fill(PulseTheme.emerald500.opacity(0.15)))
+                    .background(Capsule().fill((botanicalTheme.seasonalAppearance == nil ? PulseTheme.emerald500 : PulseTheme.emberGlowTop).opacity(0.15)))
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel("Voice room live with \(liveCount) people - reopen")

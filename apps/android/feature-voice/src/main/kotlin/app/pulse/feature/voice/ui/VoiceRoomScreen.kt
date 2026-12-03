@@ -319,8 +319,8 @@ private fun ControlsRow(
         Spacer(Modifier.weight(1f))
         Surface(
             shape = RoundedCornerShape(999.dp),
-            color = if (captionsOn) PulsePalette.Emerald else MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = if (captionsOn) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (captionsOn) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = if (captionsOn) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .size(48.dp)
                 .clickable(onClick = onToggleCaptions)

@@ -184,7 +184,7 @@ private fun StageRoster(
                 onClick = vm::claimHost,
                 modifier = Modifier.fillMaxWidth().height(48.dp).semantics { contentDescription = "Claim the empty host seat" },
             ) {
-                Icon(PulseIcons.Star, contentDescription = null, Modifier.size(18.dp), tint = PulsePalette.Amber)
+                Icon(PulseIcons.Star, contentDescription = null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onPrimary)
                 Spacer(Modifier.width(8.dp))
                 Text("Claim host")
             }
@@ -194,12 +194,12 @@ private fun StageRoster(
             PersonTile(
                 name = host.name,
                 glowing = host.id in state.speakingIds,
-                tileColor = PulsePalette.Amber,
+                tileColor = MaterialTheme.colorScheme.primary,
                 leading = {
                     Icon(
                         PulseIcons.Star,
                         contentDescription = "Host",
-                        tint = PulsePalette.Amber,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp),
                     )
                 },

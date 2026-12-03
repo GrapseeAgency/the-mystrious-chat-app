@@ -249,13 +249,13 @@ private fun SpaceMap(
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .background(PulsePalette.Emerald.copy(alpha = 0.14f), CircleShape),
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f), CircleShape),
                 )
                 Box(
                     Modifier
                         .size(20.dp)
-                        .border(2.dp, PulsePalette.Emerald, CircleShape)
-                        .background(PulsePalette.Emerald, CircleShape),
+                        .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape)
+                        .background(MaterialTheme.colorScheme.primary, CircleShape),
                 )
             }
         }
