@@ -53,13 +53,34 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  }
  receipts:=[]string{}
  if deleted==nil{
-  rows,e:=tx.QueryContext(ctx,"SELECT o.account_id FROM message_observations o WHERE o.message_id=$1 AND o.source<>'migrated' AND (NOT EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=(SELECT room_id FROM messages WHERE id=$1) AND g.account_id=o.account_id AND g.left_at IS NOT NULL)) AND (o.account_id=$2 OR (coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true))) ORDER BY o.account_id",m.ID,owner)
-  if e!=nil{return nil,e};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};receipts=append(receipts,membershipID(room,id))};e=rows.Err();rows.Close();if e!=nil{return nil,e}
+  receipts,err=nativeMessageReceipts(ctx,tx,room,owner,m.ID)
+  if err!=nil{return nil,err}
  }
  updated:=m.CreatedAt;if m.EditedAt!=nil{updated=*m.EditedAt};if deleted!=nil{updated=*deleted}
  var sendClientID any
  if m.SenderID==owner&&clientIDRE.MatchString(m.ClientID){sendClientID=m.ClientID}
  return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":[]any{},"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
+}
+// Shared by timeline and exact Info snapshots so the two never disagree
+// about migrated observations, departed members or read-receipt privacy.
+func nativeMessageReceipts(ctx context.Context, tx *sql.Tx, room, owner, id string) ([]string, error) {
+ rows, err := tx.QueryContext(ctx, `SELECT o.account_id FROM message_observations o
+  JOIN messages m ON m.id=o.message_id JOIN rooms r ON r.id=m.room_id
+  WHERE r.id=$1 AND o.message_id=$3 AND o.source IN ('visible','all')
+   AND ((r.group_name IS NULL AND o.account_id IN (r.low_id,r.high_id))
+    OR EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=r.id AND g.account_id=o.account_id AND g.left_at IS NULL))
+   AND (o.account_id=$2 OR (coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true)
+    AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)))
+  ORDER BY o.account_id`, room, owner, id)
+ if err != nil { return nil, err }
+ defer rows.Close()
+ receipts := []string{}
+ for rows.Next() {
+  var account string
+  if err := rows.Scan(&account); err != nil { return nil, err }
+  receipts = append(receipts, membershipID(room, account))
+ }
+ return receipts, rows.Err()
 }
 type unreadProjection struct{Count int64;First *string;Expirations []map[string]any;Manual bool}
 func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjection,error){

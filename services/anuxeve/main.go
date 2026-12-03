@@ -236,6 +236,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/conversations/{room}/messages",s.nativeSend)
  route(m,"GET /api/conversations/{room}/read-intent",s.nativeReadIntent)
  route(m,"GET /api/conversations/{room}/read-state",s.nativeReadState)
+ route(m,"GET /api/messages/{message}/read-state",s.nativeMessageReadState)
  route(m,"POST /api/conversations/{room}/read-state",s.nativeMarkRead)
  route(m,"PATCH /api/conversations/{room}/mark-unread",s.nativeMarkUnread)
  route(m,"PATCH /api/conversations/{room}/pin",s.pinConversation)

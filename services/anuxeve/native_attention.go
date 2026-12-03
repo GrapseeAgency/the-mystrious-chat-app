@@ -44,6 +44,39 @@ func(s *server) nativeReadState(w http.ResponseWriter,r *http.Request)error{
  if err!=nil{return err};p,err:=unreadFor(ctx,tx,room,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"readStateVersion":1,"conversationId":room,"userId":owner,"threadId":nil,"topicId":nil,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"manualUnread":p.Manual});return nil
 }
+// nativeMessageReadState returns exactly the proof the native Info surfaces
+// request. Missing, expired, revoked and foreign messages are indistinguishable.
+func (s *server) nativeMessageReadState(w http.ResponseWriter, r *http.Request) error {
+ owner, err := s.actor(r)
+ if err != nil { return err }
+ q := r.URL.Query()
+ room, id := q.Get("conversationId"), r.PathValue("message")
+ if q.Get("userId") == "" || !nativeHistoryID(room) || !nativeHistoryID(id) {
+  return fail(http.StatusBadRequest, "Specify a message, conversation and viewer.")
+ }
+ if err := nativeUser(r, owner); err != nil { return err }
+ ctx := r.Context()
+ tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly:true, Isolation:sql.LevelRepeatableRead})
+ if err != nil { return err }
+ defer tx.Rollback()
+ if err := validSession(ctx, tx, r, owner); err != nil { return err }
+ var available bool
+ if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM messages m JOIN rooms r ON r.id=m.room_id WHERE r.id=$1 AND m.id=$3 AND "+nativeRoomVisible("$2")+" AND "+liveMessage+")", room, owner, id).Scan(&available); err != nil {
+  return err
+ }
+ receipts := []string{}
+ if available {
+  receipts, err = nativeMessageReceipts(ctx, tx, room, owner, id)
+  if err != nil { return err }
+ }
+ if err := tx.Commit(); err != nil { return err }
+ respond(w, http.StatusOK, map[string]any{
+  "messageReadStateVersion":1,"conversationId":room,"userId":owner,"messageId":id,
+  "messageAvailable":available,"readByMembershipIds":receipts,
+ })
+ return nil
+}
+
 func(s *server) nativeMarkRead(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  var b struct{UserID string `json:"userId"`;Mode string `json:"mode"`;MessageID *string `json:"messageId,omitempty"`;ReadIntent string `json:"readIntent"`}
