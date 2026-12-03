@@ -252,7 +252,7 @@ struct SavedLibraryView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(.thinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial())
     }
 
     @ViewBuilder

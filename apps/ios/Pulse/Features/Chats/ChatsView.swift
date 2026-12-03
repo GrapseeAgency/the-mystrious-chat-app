@@ -2799,7 +2799,7 @@ private struct ArchivedPageView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial)
+        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
         .overlay(alignment: .bottom) {
             Rectangle().fill(PulseTheme.hairlinePanel).frame(height: 1)
         }

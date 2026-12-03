@@ -1435,7 +1435,7 @@ private struct HubAppDetailSheet: View {
                         color: PulseTheme.color(named: person.color),
                         size: 26,
                     )
-                    .overlay(Circle().strokeBorder(Color(.systemBackground), lineWidth: 2))
+                    .overlay(Circle().strokeBorder(seasonal ? PulseTheme.emberChrome : Color(.systemBackground), lineWidth: 2))
                 }
                 let extra = max(0, installs - min(people.count, 6))
                 if extra > 0 {
@@ -1445,7 +1445,7 @@ private struct HubAppDetailSheet: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 26, height: 26)
                         .background(Circle().fill(detailQuietFill))
-                        .overlay(Circle().strokeBorder(Color(.systemBackground), lineWidth: 2))
+                        .overlay(Circle().strokeBorder(seasonal ? PulseTheme.emberChrome : Color(.systemBackground), lineWidth: 2))
                 }
             }
             .accessibilityElement(children: .ignore)

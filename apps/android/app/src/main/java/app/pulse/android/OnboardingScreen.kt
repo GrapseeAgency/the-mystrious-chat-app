@@ -15,7 +15,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -221,7 +220,7 @@ private fun OnboardingHero() {
 @Composable
 private fun Wordmark() {
     val theme = app.pulse.ui.LocalPulseUiTheme.current
-    val dark = isSystemInDarkTheme()
+    val dark = app.pulse.ui.isPulseDarkTheme()
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
@@ -275,7 +274,7 @@ private fun ConnectStep(
                         "Clear",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
-                        color = if (isSystemInDarkTheme()) Zinc400 else Zinc600,
+                        color = if (app.pulse.ui.isPulseDarkTheme()) Zinc400 else Zinc600,
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .clickable {
@@ -302,7 +301,7 @@ private fun ConnectStep(
                     "Chat lives on a live server - offline Pulse keeps drafts only.",
                 fontSize = 11.5.sp,
                 lineHeight = 15.sp,
-                color = if (isSystemInDarkTheme()) Zinc400 else Zinc500,
+                color = if (app.pulse.ui.isPulseDarkTheme()) Zinc400 else Zinc500,
             )
         }
 
@@ -567,7 +566,7 @@ private fun FieldLabel(text: String) {
 
 @Composable
 private fun NoticeLine(text: String, tone: NoticeTone) {
-    val dark = isSystemInDarkTheme()
+    val dark = app.pulse.ui.isPulseDarkTheme()
     val color = when (tone) {
         NoticeTone.EMERALD -> if (dark) Emerald400 else Emerald600
         NoticeTone.AMBER -> if (dark) Amber400 else Amber600
@@ -585,7 +584,7 @@ private fun NoticeLine(text: String, tone: NoticeTone) {
 /** amber "taken" line with the optional Use-@suggestion pill (web parity). */
 @Composable
 private fun TakenLine(text: String, suggestion: String?, onUse: (String) -> Unit) {
-    val dark = isSystemInDarkTheme()
+    val dark = app.pulse.ui.isPulseDarkTheme()
     val amberText = if (dark) Amber400 else Amber600
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -681,7 +680,7 @@ private fun PulseTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     onGo: () -> Unit = {},
 ) {
-    val dark = isSystemInDarkTheme()
+    val dark = app.pulse.ui.isPulseDarkTheme()
     var focused by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
 
@@ -813,7 +812,7 @@ private fun PulseLoginButton(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
-    val dark = isSystemInDarkTheme()
+    val dark = app.pulse.ui.isPulseDarkTheme()
     val interaction = rememberPressSource()
     Button(
         onClick = onClick,
@@ -871,7 +870,7 @@ private fun PulseGhostButton(text: String, enabled: Boolean, onClick: () -> Unit
 /** dashed zinc tip card - the web footer, copy adapted for the native app. */
 @Composable
 private fun TipCard() {
-    val dark = isSystemInDarkTheme()
+    val dark = app.pulse.ui.isPulseDarkTheme()
     Row(
         Modifier
             .fillMaxWidth()

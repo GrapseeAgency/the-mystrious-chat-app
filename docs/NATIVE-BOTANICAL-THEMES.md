@@ -30,3 +30,10 @@ Copy the resulting transparent PNG into the Android drawable and iOS asset set f
 ### Autumn direction
 
 Use sugar maple's ochre, burnt orange, and occasional red rather than a uniform orange wash. The [National Park Service explains the variation](https://www.nps.gov/articles/the-rise-and-fall-of-foliage.htm), and the [Arnold Arboretum records lobe silhouettes and autumn timing](https://arboretum.harvard.edu/stories/marginalia/). Reserve the canopy for peripheral atmosphere; read text against an opaque base or a distinct elevated material. Preserve badges, status colors, and system focus cues. See [Apple's contrast and adaptive color guidance](https://developer.apple.com/design/human-interface-guidelines/color) and [Android's native color-role guidance](https://developer.android.com/codelabs/jetpack-compose-theming).
+
+
+### Theme roles on authored surfaces
+
+Autumn resolves warm ink, parchment foregrounds and ochre accents at the app theme boundary. Elevation is a set of material colors, not an additional copy of the artwork. Filled Android controls choose their label ink by relative luminance; this does not claim a complete contrast audit. In iOS, root tint comes from the persisted appearance, while the seasonal background and reusable material layers follow that same selection. Android onboarding follows the app's effective light/dark setting.
+
+Sources: [W3C contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [Material 3 surface roles](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme). Device appearance, accessibility and route coverage still need the final review.
