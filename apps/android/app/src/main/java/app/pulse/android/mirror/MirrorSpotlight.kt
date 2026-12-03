@@ -120,15 +120,15 @@ private fun spotClearRecents(context: Context) {
 }
 
 /** Web Highlight (spotlight.tsx:127): the matched slice turns amber semibold. */
-private fun spotHighlight(text: String, query: String): AnnotatedString {
+private fun spotHighlight(text: String, query: String, accent: Color): AnnotatedString {
     val q = query.trim()
     if (q.isEmpty()) return AnnotatedString(text)
-    val idx = text.lowercase().indexOf(q.lowercase())
+    val idx = text.indexOf(q, ignoreCase = true)
     if (idx < 0) return AnnotatedString(text)
     val end = (idx + q.length).coerceAtMost(text.length)
     return buildAnnotatedString {
         append(text.substring(0, idx))
-        withStyle(SpanStyle(color = SubPageInk.Amber400, fontWeight = FontWeight.SemiBold)) {
+        withStyle(SpanStyle(color = accent, fontWeight = FontWeight.SemiBold)) {
             append(text.substring(idx, end))
         }
         append(text.substring(end))
@@ -189,12 +189,15 @@ private fun SpotStagger(index: Int, key: String, content: @Composable () -> Unit
 }
 
 /** Section header (web spotlight.tsx:498-500): 10.5px bold uppercase tracking. */
+private val spotlightSecondary: Color
+    @Composable get() = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
+
 @Composable
 private fun SpotSection(label: String, content: @Composable () -> Unit) {
     Column(Modifier.padding(top = 10.dp)) {
         Text(
             label.uppercase(),
-            color = SubPageInk.Zinc500,
+            color = spotlightSecondary,
             fontSize = 10.5.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.2.sp,
@@ -440,25 +443,25 @@ internal fun MirrorSpotlightOverlay(
                     .fillMaxWidth(0.92f) // web w-[92%]
                     .widthIn(max = 448.dp) // web max-w-md
                     .clip(RoundedCornerShape(24.dp))
-                    .background(Color(0xF518181B)) // zinc-900 glass card
-                    .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp)),
+                    .background(BotanicalChrome.sheet)
+                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(24.dp)),
             ) {
                 // input row (web spotlight.tsx:459-477): search glyph + borderless field
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .background(Color(0x0DFFFFFF))
+                        .background(BotanicalChrome.field)
                         .height(48.dp)
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    MirrorLucideIcon("LSearch", tint = SubPageInk.Zinc500, modifier = Modifier.size(18.dp))
+                    MirrorLucideIcon("LSearch", tint = spotlightSecondary, modifier = Modifier.size(18.dp))
                     Box(Modifier.weight(1f)) {
                         if (query.isEmpty()) {
                             Text(
                                 "Search chats, people, messages…",
-                                color = SubPageInk.Zinc500,
+                                color = spotlightSecondary,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
                                 maxLines = 1,
@@ -474,7 +477,7 @@ internal fun MirrorSpotlightOverlay(
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
                             ),
-                            cursorBrush = SolidColor(SubPageInk.Amber500),
+                            cursorBrush = SolidColor(BotanicalChrome.accent),
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -482,7 +485,7 @@ internal fun MirrorSpotlightOverlay(
                         val spin = rememberInfiniteRotation()
                         MirrorLucideIcon(
                             "LLoaderCircle",
-                            tint = SubPageInk.Amber500,
+                            tint = BotanicalChrome.accent,
                             modifier = Modifier
                                 .size(16.dp)
                                 .graphicsLayer { rotationZ = spin },
@@ -507,7 +510,7 @@ internal fun MirrorSpotlightOverlay(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                MirrorLucideIcon("LSearchX", tint = SubPageInk.Zinc600, modifier = Modifier.size(28.dp))
+                                MirrorLucideIcon("LSearchX", tint = spotlightSecondary, modifier = Modifier.size(28.dp))
                                 Text(
                                     "No results for \u201C$q\u201D",
                                     color = SubPageInk.Zinc400,
@@ -516,7 +519,7 @@ internal fun MirrorSpotlightOverlay(
                                 )
                                 Text(
                                     "Try a different name or phrase.",
-                                    color = SubPageInk.Zinc500,
+                                    color = spotlightSecondary,
                                     fontSize = 12.sp,
                                 )
                             }
@@ -524,7 +527,7 @@ internal fun MirrorSpotlightOverlay(
                         q.length == 1 -> {
                             Text(
                                 "Keep typing to search inside messages…",
-                                color = SubPageInk.Zinc500,
+                                color = spotlightSecondary,
                                 fontSize = 12.sp,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                 modifier = Modifier
@@ -603,7 +606,7 @@ internal fun MirrorSpotlightOverlay(
                                     val spin = rememberInfiniteRotation()
                                     MirrorLucideIcon(
                                         "LLoaderCircle",
-                                        tint = SubPageInk.Amber500,
+                                        tint = BotanicalChrome.accent,
                                         modifier = Modifier
                                             .size(16.dp)
                                             .graphicsLayer { rotationZ = spin },
@@ -611,7 +614,7 @@ internal fun MirrorSpotlightOverlay(
                                     Spacer(Modifier.width(8.dp))
                                     Text(
                                         "Searching messages…",
-                                        color = SubPageInk.Zinc500,
+                                        color = spotlightSecondary,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Medium,
                                     )
@@ -625,13 +628,13 @@ internal fun MirrorSpotlightOverlay(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .background(Color(0x0DFFFFFF))
+                        .background(BotanicalChrome.field)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         "\u2191\u2193 navigate   \u21B5 open",
-                        color = SubPageInk.Zinc500,
+                        color = spotlightSecondary,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.weight(1f),
@@ -639,7 +642,7 @@ internal fun MirrorSpotlightOverlay(
                     if (recents.isNotEmpty()) {
                         Text(
                             "Clear recents",
-                            color = SubPageInk.Zinc500,
+                            color = spotlightSecondary,
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
@@ -675,7 +678,7 @@ private fun SpotRowSurface(onClick: () -> Unit, content: @Composable androidx.co
 
 @Composable
 private fun SpotRecentContent(text: String) {
-    SpotGlyphTile("LClock", SubPageInk.Zinc500, Color(0x12FFFFFF))
+    SpotGlyphTile("LClock", spotlightSecondary, BotanicalChrome.field)
     Text(
         text,
         color = SubPageInk.Zinc100,
@@ -688,7 +691,7 @@ private fun SpotRecentContent(text: String) {
 
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.SpotActionContent(action: SpotAction) {
-    SpotGlyphTile(action.glyph, SubPageInk.Amber500, Color(0x1AF59E0B))
+    SpotGlyphTile(action.glyph, BotanicalChrome.accent, BotanicalChrome.accent.copy(alpha = 0.14f))
     Column(Modifier.weight(1f)) {
         Text(
             action.label,
@@ -700,7 +703,7 @@ private fun androidx.compose.foundation.layout.RowScope.SpotActionContent(action
         )
         Text(
             action.hint,
-            color = SubPageInk.Zinc500,
+            color = spotlightSecondary,
             fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -710,6 +713,8 @@ private fun androidx.compose.foundation.layout.RowScope.SpotActionContent(action
 
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.SpotChatContent(chat: SpotChat, query: String) {
+    val accent = BotanicalChrome.accent
+    val secondaryInk = spotlightSecondary
     MirrorAvatar(
         name = chat.title,
         color = chat.conv.accentColor,
@@ -724,7 +729,7 @@ private fun androidx.compose.foundation.layout.RowScope.SpotChatContent(chat: Sp
     Column(Modifier.weight(1f)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                spotHighlight(chat.title, query),
+                spotHighlight(chat.title, query, accent),
                 color = SubPageInk.Zinc50,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
@@ -735,18 +740,20 @@ private fun androidx.compose.foundation.layout.RowScope.SpotChatContent(chat: Sp
             if (chat.unread > 0) SpotUnreadBadge(chat.unread)
         }
         Text(
-            spotHighlight(chat.subtitle ?: "", query),
-            color = SubPageInk.Zinc400,
+            spotHighlight(chat.subtitle ?: "", query, accent),
+            color = secondaryInk,
             fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }
-    MirrorLucideIcon("LMessageCircle", tint = SubPageInk.Zinc600, modifier = Modifier.size(16.dp))
+    MirrorLucideIcon("LMessageCircle", tint = spotlightSecondary, modifier = Modifier.size(16.dp))
 }
 
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.SpotPersonContent(user: User, query: String) {
+    val accent = BotanicalChrome.accent
+    val secondaryInk = spotlightSecondary
     MirrorAvatar(
         name = user.name,
         color = user.color,
@@ -760,7 +767,7 @@ private fun androidx.compose.foundation.layout.RowScope.SpotPersonContent(user: 
     )
     Column(Modifier.weight(1f)) {
         Text(
-            spotHighlight(user.name, query),
+            spotHighlight(user.name, query, accent),
             color = SubPageInk.Zinc50,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
@@ -771,27 +778,29 @@ private fun androidx.compose.foundation.layout.RowScope.SpotPersonContent(user: 
             if (user.handle.isNotEmpty()) {
                 buildAnnotatedString {
                     append("@")
-                    append(spotHighlight(user.handle, query))
+                    append(spotHighlight(user.handle, query, accent))
                 }
             } else {
                 AnnotatedString("Pulse user")
             },
-            color = SubPageInk.Zinc400,
+            color = secondaryInk,
             fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }
-    MirrorLucideIcon("LUserRound", tint = SubPageInk.Zinc600, modifier = Modifier.size(16.dp))
+    MirrorLucideIcon("LUserRound", tint = spotlightSecondary, modifier = Modifier.size(16.dp))
 }
 
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.SpotMessageContent(hit: MessageHit, query: String) {
-    SpotGlyphTile("LMessagesSquare", SubPageInk.Amber400, Color(0x12FFFFFF))
+    val accent = BotanicalChrome.accent
+    val secondaryInk = spotlightSecondary
+    SpotGlyphTile("LMessagesSquare", BotanicalChrome.accent, BotanicalChrome.field)
     Column(Modifier.weight(1f)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                spotHighlight(hit.conversationName, query),
+                spotHighlight(hit.conversationName, query, accent),
                 color = SubPageInk.Zinc50,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
@@ -801,7 +810,7 @@ private fun androidx.compose.foundation.layout.RowScope.SpotMessageContent(hit: 
             )
             Text(
                 spotStamp(hit.createdAt),
-                color = SubPageInk.Zinc500,
+                color = spotlightSecondary,
                 fontSize = 10.5.sp,
             )
         }
@@ -812,12 +821,12 @@ private fun androidx.compose.foundation.layout.RowScope.SpotMessageContent(hit: 
         }
         Text(
             buildAnnotatedString {
-                withStyle(SpanStyle(color = SubPageInk.Zinc500)) {
+                withStyle(SpanStyle(color = secondaryInk)) {
                     append(hit.senderName + ": ")
                 }
-                append(spotHighlight(body, query))
+                append(spotHighlight(body, query, accent))
             },
-            color = SubPageInk.Zinc400,
+            color = secondaryInk,
             fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

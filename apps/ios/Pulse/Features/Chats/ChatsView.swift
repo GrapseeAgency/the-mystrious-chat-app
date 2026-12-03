@@ -641,6 +641,12 @@ struct ChatsView: View {
 
     /// R14 5-b - the resolved dark verdict for the spotlight theme toggle
     /// (web resolvedTheme parity).
+    @Environment(\.pulseBotanicalTheme) private var spotlightTheme
+
+    private var spotlightAccent: Color {
+        spotlightTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
+
     private var spotlightIsDark: Bool {
         prefs.appearance == "dark" || (prefs.appearance == "system" && colorScheme == .dark)
     }
@@ -660,7 +666,7 @@ struct ChatsView: View {
             HStack(spacing: 10) {
                 Image(systemName: icon)
                     .font(.system(size: 14))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(spotlightAccent)
                     .frame(width: 22)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(label)
@@ -676,6 +682,7 @@ struct ChatsView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -750,7 +757,7 @@ struct ChatsView: View {
                             HStack(spacing: 10) {
                                 Image(systemName: "clock.arrow.circlepath")
                                     .font(.system(size: 14))
-                                    .foregroundStyle(PulseTheme.textTertiary)
+                                    .foregroundStyle(spotlightAccent)
                                 Text(pair.element)
                                     .font(.system(size: 14))
                                     .foregroundStyle(PulseTheme.titleOnWash)
@@ -839,7 +846,7 @@ struct ChatsView: View {
                         HStack(spacing: 8) {
                             ProgressView()
                                 .controlSize(.small)
-                                .tint(PulseTheme.accent)
+                                .tint(spotlightAccent)
                             Text("Searching messages…")
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(PulseTheme.textTertiary)
@@ -850,7 +857,7 @@ struct ChatsView: View {
                         VStack(spacing: 8) {
                             Text(error).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
                             Button("Retry message search") { viewModel.searchTextChanged(viewModel.query, session: session) }
-                                .tint(PulseTheme.accent)
+                                .tint(spotlightAccent)
                         }.padding(.vertical, 20)
                     } else if let hits = viewModel.serverHits, !hits.isEmpty {
                         SectionHeader(label: "MESSAGES", count: viewModel.serverTotal ?? hits.count)
@@ -883,7 +890,7 @@ struct ChatsView: View {
                             Spacer()
                             Button("Search older history") { viewModel.searchPage(older: true, session: session) }
                                 .disabled(viewModel.serverSearching || !viewModel.searchHasOlder)
-                        }.font(.footnote).tint(PulseTheme.accent).padding()
+                        }.font(.footnote).tint(spotlightAccent).padding()
                     }
                 } else if viewModel.deferredQuery.count == 1 {
                     Text("Keep typing to search inside messages…")
@@ -2030,19 +2037,20 @@ private struct SearchMessageRowView: View {
     }
 }
 
-/// ≤64-char clip window with the match highlighted (emerald mark).
+/// Bounded snippet window with the current theme's match color.
 /// Highlighted message snippet shared by the chats search AND the Wave 1
 /// in-room search panel (internal so ChatRoomView can reuse the rhythm).
 struct HighlightedSnippet: View {
     let content: String
     let query: String
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var matchInk: Color {
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+    }
 
     var body: some View {
-        let lower = content.lowercased()
-        let q = query.lowercased()
-        let idx = q.isEmpty ? -1 : (lower.range(of: q)?.lowerBound).map { lower.distance(from: lower.startIndex, to: $0) } ?? -1
-        // (recomputed below - kept simple and total)
-        let window = Self.window(content: content, query: q)
+        let window = Self.window(content: content, query: query.lowercased())
         return HStack(spacing: 0) {
             if window.clippedHead {
                 Text("…").foregroundStyle(PulseTheme.zinc(300))
@@ -2051,10 +2059,10 @@ struct HighlightedSnippet: View {
                 Text(window.body[window.body.startIndex..<match.lowerBound])
                 Text(window.body[match.lowerBound..<match.upperBound])
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(matchInk)
                     .background(
                         RoundedRectangle(cornerRadius: 3)
-                            .fill(PulseTheme.emerald500.opacity(0.20)),
+                            .fill(matchInk.opacity(0.18)),
                     )
                 Text(window.body[match.upperBound..<window.body.endIndex])
             } else {
@@ -2068,7 +2076,7 @@ struct HighlightedSnippet: View {
         .foregroundStyle(PulseTheme.textSecondary)
         .lineLimit(1)
         .accessibilityLabel(content)
-        .animation(nil, value: idx)
+        .animation(nil, value: query)
     }
 
     struct Window {
