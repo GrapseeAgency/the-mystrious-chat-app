@@ -840,14 +840,14 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
 
 @Composable
 private fun AnuxeveLivingTree(tree: app.pulse.protocol.AnuxeveTreeDto) {
-    AnuxeveTreeDrawing(tree.treeStyle, tree.stage, tree.blossoms, tree.birds)
+    AnuxeveTreeDrawing(tree.treeStyle, tree.stage, tree.blossoms, tree.birds, tree.foliage)
     Text("${tree.treeStyle.replaceFirstChar { it.uppercase() }} · Growth stage ${tree.stage+1} of 6 · ${tree.friends} connections · ${tree.stories} active stories",
         color=MirrorArt.Text, fontSize=13.sp)
     Text("${tree.recentMessages} messages this week. Only visible to you.", color=MirrorArt.TextSoft,fontSize=12.sp)
 }
 
 @Composable
-internal fun AnuxeveTreeDrawing(style: String, stage: Int, blossoms: Int, birds: Int) {
+internal fun AnuxeveTreeDrawing(style: String, stage: Int, blossoms: Int, birds: Int, foliage: Int?) {
     Canvas(Modifier.fillMaxWidth().height(168.dp).clip(RoundedCornerShape(14.dp))) {
         val w = size.width; val h = size.height; val unit = minOf(w/360f,h/168f)
         fun at(x:Float,y:Float)=Offset(x*w/360f,y*h/168f)
@@ -874,17 +874,21 @@ internal fun AnuxeveTreeDrawing(style: String, stage: Int, blossoms: Int, birds:
             "pine"->listOf(180f to 24f,180f to 41f,162f to 58f,198f to 58f,145f to 78f,215f to 78f,180f to 72f,127f to 100f,233f to 100f,151f to 112f,209f to 112f,180f to 100f)
             else->listOf(88f to 87f,113f to 64f,148f to 49f,180f to 34f,212f to 50f,245f to 68f,268f to 91f,151f to 92f,207f to 89f,179f to 72f,112f to 106f,245f to 110f)
         }
-        leaves.take(2+stage*2).forEachIndexed { i,(x,y) ->
+        val density = (foliage ?: 100).coerceIn(0, 100)
+        val clusterCount = ((2 + stage * 2) * density + 50) / 100
+        val leafScale = 0.60f + density * 0.004f
+        val clusterUnit = unit * leafScale
+        leaves.take(clusterCount).forEachIndexed { i,(x,y) ->
             val p=at(x,y)
             if(style=="pine"){
-                val r=(17+stage)*unit
+                val r=(17+stage)*clusterUnit
                 val triangle=androidx.compose.ui.graphics.Path().apply {
-                    moveTo(p.x,p.y-r);lineTo(p.x+r,p.y+10*unit);lineTo(p.x-r,p.y+10*unit);close()
+                    moveTo(p.x,p.y-r);lineTo(p.x+r,p.y+10*clusterUnit);lineTo(p.x-r,p.y+10*clusterUnit);close()
                 }
                 drawPath(triangle,if(i%2==0)Color(0xFF679789) else Color(0xFF426C64))
             }else{
                 val willow=style=="willow"
-                val rx=((if(willow)10 else 18)+stage)*unit;val ry=((if(willow)22 else 13)+stage)*unit
+                val rx=((if(willow)10 else 18)+stage)*clusterUnit;val ry=((if(willow)22 else 13)+stage)*clusterUnit
                 val tint=if(willow){if(i%2==0)Color(0xFFABC28A) else Color(0xFF799764)}else{if(i%2==0)Color(0xFF87AA79) else Color(0xFF638E6A)}
                 drawOval(tint,topLeft=Offset(p.x-rx,p.y-ry),size=androidx.compose.ui.geometry.Size(2*rx,2*ry))
             }

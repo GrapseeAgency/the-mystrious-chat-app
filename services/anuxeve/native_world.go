@@ -5,6 +5,7 @@ import(
  "database/sql"
  "math"
  "net/http"
+ "time"
 )
 type worldExtras struct{TreeOverride *string;MusicVisibility,SceneVisibility string}
 func readWorldExtras(ctx context.Context,tx *sql.Tx,owner,visibility string)(worldExtras,error){
@@ -92,18 +93,20 @@ type nativeSharedGrowth struct{
  Stage int `json:"stage"`
  Blossoms int `json:"blossoms"`
  Birds int `json:"birds"`
+ Foliage int `json:"foliage"`
 }
 
 func readSharedGrowth(ctx context.Context,tx *sql.Tx,viewer,subject,style string,x worldExtras,tier membershipView)(*nativeSharedGrowth,error){
  low,high,err:=pair(viewer,subject)
  if err!=nil{return nil,err}
  var stories,birds int
- err=tx.QueryRowContext(ctx,`SELECT
-  (SELECT count(*) FROM stories s WHERE s.author_id=$2 AND `+storyAllowed+`),
-  (SELECT count(*) FROM connections c WHERE c.low_id=$3 AND c.high_id=$4 AND c.state='accepted')`,
-  viewer,subject,low,high).Scan(&stories,&birds)
+ var latest sql.NullTime
+ var clock time.Time
+ err=tx.QueryRowContext(ctx,`SELECT count(*),max(s.created_at),now(),
+  (SELECT count(*) FROM connections c WHERE c.low_id=$3 AND c.high_id=$4 AND c.state='accepted')
+  FROM stories s WHERE s.author_id=$2 AND `+storyAllowed, viewer,subject,low,high).Scan(&stories,&latest,&clock,&birds)
  if err!=nil{return nil,err}
  if tier.Premium&&x.TreeOverride!=nil{style=*x.TreeOverride}
  stage:=min(5,int(math.Log2(float64(1+min(10,stories)*3+min(1,birds)*2))))
- return &nativeSharedGrowth{Style:style,Stage:stage,Blossoms:min(8,stories),Birds:min(1,birds)},nil
+ return &nativeSharedGrowth{Style:style,Stage:stage,Blossoms:min(8,stories),Birds:min(1,birds),Foliage:treeFoliage(clock,latest)},nil
 }

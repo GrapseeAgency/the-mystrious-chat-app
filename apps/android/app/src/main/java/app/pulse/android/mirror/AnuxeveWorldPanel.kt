@@ -97,7 +97,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   if(loaded.scene!="classic")Box(Modifier.fillMaxWidth().height(116.dp)){AnuxeveProfileScene(loaded.scene)}
   loaded.growth?.let { growth ->
    Text("Living tree",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)
-   AnuxeveTreeDrawing(growth.treeStyle,growth.stage,growth.blossoms,growth.birds)
+   AnuxeveTreeDrawing(growth.treeStyle,growth.stage,growth.blossoms,growth.birds,growth.foliage)
    Text("The tree reflects stories shared with you.",color=MirrorArt.TextSoft)
   }
   if(own||loaded.music!="none")Text("Profile music",style=MaterialTheme.typography.titleMedium,color=MirrorArt.Text)

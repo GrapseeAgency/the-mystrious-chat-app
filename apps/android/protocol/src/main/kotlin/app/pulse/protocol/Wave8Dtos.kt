@@ -200,7 +200,7 @@ data class AnuxeveConnectionDto(val peerId: String, val name: String, val userna
 @Serializable
 data class AnuxeveConnectionsDto(val ownerId: String, val connections: List<AnuxeveConnectionDto>, val nextCursor: String?)
 @Serializable
-data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int, val birds: Int, val friends: Int, val stories: Int, val recentMessages: Int, val treeStyle:String = "oak")
+data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int, val birds: Int, val friends: Int, val stories: Int, val recentMessages: Int, val treeStyle:String = "oak", val foliage:Int? = null)
 
 object AnuxeveSocialWire {
     private val states = setOf("none", "incoming", "outgoing", "connected")
@@ -222,7 +222,8 @@ object AnuxeveSocialWire {
     fun tree(value: AnuxeveTreeDto, owner: String): AnuxeveTreeDto {
         if (value.ownerId != owner || value.treeStyle !in setOf("oak","willow","pine") || value.stage !in 0..5 || value.blossoms !in 0..8 || value.birds !in 0..6 ||
             minOf(value.friends, value.stories, value.recentMessages) < 0 ||
-            value.blossoms != minOf(8,value.stories) || value.birds != minOf(6,value.friends))
+            value.blossoms != minOf(8,value.stories) || value.birds != minOf(6,value.friends) ||
+            (value.foliage ?: 100) !in 0..100)
             throw kotlinx.serialization.SerializationException("Living tree was not confirmed")
         return value
     }
@@ -368,8 +369,8 @@ data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,v
  fun valid()=(treeOverride==null||treeOverride in setOf("oak","willow","pine"))&&signupTree in setOf("oak","willow","pine")&&music in setOf("none","dawn","tide","starlight")&&musicVisibility in setOf("private","connections")&&revision>=0&&(scene==null||scene.valid())
 }
 @Serializable
-data class AnuxeveSharedGrowth(val treeStyle:String,val stage:Int,val blossoms:Int,val birds:Int){
- fun valid()=treeStyle in setOf("oak","willow","pine")&&stage in 0..5&&blossoms in 0..8&&birds in 0..1
+data class AnuxeveSharedGrowth(val treeStyle:String,val stage:Int,val blossoms:Int,val birds:Int,val foliage:Int?=null){
+ fun valid()=treeStyle in setOf("oak","willow","pine")&&stage in 0..5&&blossoms in 0..8&&birds in 0..1&&(foliage?:100) in 0..100
 }
 @Serializable
 data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null){

@@ -1142,6 +1142,7 @@ struct AnuxevePeerPanel: View {
 private struct AnuxeveTreeCanvas: View {
     let treeStyle: String
     let stage: Int, blossoms: Int, birds: Int
+    let foliage: Int?
     var body: some View {
         Canvas { context,size in
             let w=size.width,h=size.height,s=min(w/360,h/168)
@@ -1184,16 +1185,19 @@ private struct AnuxeveTreeCanvas: View {
             default:positions=[(88,87),(113,64),(148,49),(180,34),(212,50),(245,68),(268,91),(151,92),(207,89),(179,72),(112,106),(245,110)]
             }
             let leaves=positions.map{pt($0.0,$0.1)}
-            for (i,p) in leaves.prefix(2+stage*2).enumerated() {
+            let density = min(100, max(0, foliage ?? 100))
+            let clusterCount = ((2 + stage * 2) * density + 50) / 100
+            let leafScale = 0.60 + CGFloat(density) * 0.004
+            for (i,p) in leaves.prefix(clusterCount).enumerated() {
                 if style=="pine"{
-                    let r=CGFloat(17+stage)*s
+                    let r=CGFloat(17+stage)*s*leafScale
                     var triangle=Path();triangle.move(to:CGPoint(x:p.x,y:p.y-r))
-                    triangle.addLine(to:CGPoint(x:p.x+r,y:p.y+10*s));triangle.addLine(to:CGPoint(x:p.x-r,y:p.y+10*s));triangle.closeSubpath()
+                    triangle.addLine(to:CGPoint(x:p.x+r,y:p.y+10*s*leafScale));triangle.addLine(to:CGPoint(x:p.x-r,y:p.y+10*s*leafScale));triangle.closeSubpath()
                     context.fill(triangle,with:.color(i%2==0 ? Color(red:0.40,green:0.59,blue:0.54):Color(red:0.26,green:0.42,blue:0.39)))
                 }else{
                     let willow=style=="willow"
                     let tint:Color=willow ? (i%2==0 ? Color(red:0.67,green:0.76,blue:0.54):Color(red:0.47,green:0.59,blue:0.39)) : (i%2==0 ? Color(red:0.53,green:0.67,blue:0.47):Color(red:0.39,green:0.56,blue:0.42))
-                    context.fill(oval(p,CGFloat((willow ? 10:18)+stage),CGFloat((willow ? 22:13)+stage)),with:.color(tint))
+                    context.fill(oval(p,CGFloat((willow ? 10:18)+stage)*leafScale,CGFloat((willow ? 22:13)+stage)*leafScale),with:.color(tint))
                 }
             }
             for p in leaves.prefix(blossoms) {context.fill(oval(CGPoint(x:p.x+4*s,y:p.y-4*s),5,5),with:.color(Color(red:0.945,green:0.76,blue:0.65)))}
@@ -1218,7 +1222,7 @@ struct AnuxeveSocialPanel: View {
         VStack(alignment:.leading,spacing:10) {
             if let tree {
                 Text("Your living tree · \((tree.treeStyle ?? "oak").capitalized)").font(.headline)
-                AnuxeveTreeCanvas(treeStyle:tree.treeStyle ?? "oak",stage:tree.stage,blossoms:tree.blossoms,birds:tree.birds)
+                AnuxeveTreeCanvas(treeStyle:tree.treeStyle ?? "oak",stage:tree.stage,blossoms:tree.blossoms,birds:tree.birds,foliage:tree.foliage)
                 Text("Growth stage \(tree.stage+1) of 6 · \(tree.friends) connections · \(tree.stories) active stories").font(.subheadline)
                 Text("\(tree.recentMessages) messages this week. Only visible to you.").font(.caption).foregroundStyle(.secondary)
             }
@@ -1502,7 +1506,7 @@ struct AnuxeveWorldPanel:View{
     if let scene=r.scene,scene != "classic"{AnuxeveProfileScene(theme:scene).frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))}
     if let growth=r.growth {
      Text("Living tree").font(.headline)
-     AnuxeveTreeCanvas(treeStyle:growth.treeStyle,stage:growth.stage,blossoms:growth.blossoms,birds:growth.birds)
+     AnuxeveTreeCanvas(treeStyle:growth.treeStyle,stage:growth.stage,blossoms:growth.blossoms,birds:growth.birds,foliage:growth.foliage)
      Text("The tree reflects stories shared with you.").font(.caption).foregroundStyle(.secondary)
     }
     if own || r.music != "none" { Text("Profile music").font(.headline) }

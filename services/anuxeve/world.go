@@ -13,19 +13,30 @@ import (
 
 func (s *server) tree(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ if named:=r.URL.Query().Get("ownerId");named!=""&&named!=owner{return fail(403,"Account mismatch.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- var style string;var messages,stories,friends int
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var style string;var messages,stories,friends int;var latestStory sql.NullTime;var clock time.Time
  err=tx.QueryRowContext(ctx,`SELECT a.tree_style,
  (SELECT count(*) FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.sender_id=a.id AND m.created_at>now()-interval '7 days' AND r.retired_at IS NULL AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())),
- (SELECT count(*) FROM stories s WHERE s.author_id=a.id AND s.expires_at>now()),
+ activity.story_count,activity.latest_story,now(),
  (SELECT count(*) FROM connections c WHERE c.state='accepted' AND (c.low_id=a.id OR c.high_id=a.id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocker=c.high_id AND b.blocked=c.low_id)))
- FROM accounts a WHERE a.id=$1`,owner).Scan(&style,&messages,&stories,&friends)
+ FROM accounts a CROSS JOIN LATERAL (SELECT count(*) AS story_count,max(created_at) AS latest_story FROM stories WHERE author_id=a.id AND expires_at>now()) activity WHERE a.id=$1`,owner).Scan(&style,&messages,&stories,&latestStory,&clock,&friends)
  if err!=nil{return err}
  m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};if m.Premium{var override *string;err=tx.QueryRowContext(ctx,"SELECT (SELECT tree_override FROM profile_expression WHERE account_id=$1)",owner).Scan(&override);if err!=nil{return err};if override!=nil{style=*override}}
  if err=tx.Commit();err!=nil{return err}
  stage:=min(5,int(math.Log2(float64(1+min(100,messages)+min(10,stories)*3+min(20,friends)*2))))
- respond(w,200,map[string]any{"ownerId":owner,"treeStyle":style,"stage":stage,"blossoms":min(8,stories),"birds":min(6,friends),"recentMessages":messages,"stories":stories,"friends":friends});return nil
+ respond(w,200,map[string]any{"ownerId":owner,"treeStyle":style,"stage":stage,"blossoms":min(8,stories),"birds":min(6,friends),"recentMessages":messages,"stories":stories,"friends":friends,"foliage":treeFoliage(clock,latestStory)});return nil
 }
+// Foliage is independent of permanent bird count. Fade toward winter over
+// a story's day and transmit only the visual state, not the post timestamp.
+func treeFoliage(clock time.Time, latest sql.NullTime) int {
+ if !latest.Valid { return 35 }
+ age:=max(time.Duration(0),clock.Sub(latest.Time))
+ // Quantize to small steps so UI updates remain stable between refreshes.
+ return max(35,100-5*int(age/(2*time.Hour)))
+}
+
 type node struct{ID string `json:"id"`;Caption string `json:"caption"`;Background string `json:"background"`;ExpiresAt time.Time `json:"expiresAt"`;CreatedAt time.Time `json:"createdAt"`;MediaType *string `json:"mediaType,omitempty"`}
 type edge struct{LowID string `json:"lowId"`;HighID string `json:"highId"`}
 const storyAllowed=`s.expires_at>now() AND (s.author_id=$1 OR (s.visibility IN ('connections','close') AND (s.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=s.author_id AND f.peer_id=$1)) AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$1 AND c.high_id=s.author_id) OR (c.high_id=$1 AND c.low_id=s.author_id))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=s.author_id) OR (b.blocked=$1 AND b.blocker=s.author_id))))`

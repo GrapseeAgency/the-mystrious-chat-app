@@ -1108,7 +1108,8 @@ public struct PulseAPIClient: Sendable {
         do {
             let tree: AnuxeveTree = try await get("/api/anuxeve/tree?ownerId=\(q(userId))")
             guard tree.ownerId == userId, ["oak","willow","pine"].contains(tree.treeStyle ?? "oak"), (0...5).contains(tree.stage), min(tree.friends,tree.stories,tree.recentMessages) >= 0,
-                  tree.blossoms == min(8,tree.stories), tree.birds == min(6,tree.friends)
+                  tree.blossoms == min(8,tree.stories), tree.birds == min(6,tree.friends),
+                  (0...100).contains(tree.foliage ?? 100)
             else { throw Failure(kind:.validation,message:"Living tree was not confirmed.") }
             return tree
         } catch let failure as Failure where failure.kind == .notFound { return nil }
@@ -3716,8 +3717,9 @@ public struct AnuxeveConnections: Decodable, Sendable {
 public struct AnuxeveTree: Decodable, Sendable {
     let ownerId: String, stage: Int, blossoms: Int, birds: Int, friends: Int, stories: Int, recentMessages: Int
     let treeStyle:String?
-    init(ownerId:String,stage:Int,blossoms:Int,birds:Int,friends:Int,stories:Int,recentMessages:Int,treeStyle:String?=nil){
-        self.ownerId=ownerId;self.stage=stage;self.blossoms=blossoms;self.birds=birds;self.friends=friends;self.stories=stories;self.recentMessages=recentMessages;self.treeStyle=treeStyle
+    let foliage: Int?
+    init(ownerId:String,stage:Int,blossoms:Int,birds:Int,friends:Int,stories:Int,recentMessages:Int,treeStyle:String?=nil,foliage:Int?=nil){
+        self.ownerId=ownerId;self.stage=stage;self.blossoms=blossoms;self.birds=birds;self.friends=friends;self.stories=stories;self.recentMessages=recentMessages;self.treeStyle=treeStyle;self.foliage=foliage
     }
 }
 
@@ -3874,9 +3876,11 @@ public struct AnuxeveWorldSettings:Decodable,Sendable,Equatable{
 public struct AnuxeveSharedGrowth: Decodable, Sendable {
  let treeStyle: String
  let stage: Int, blossoms: Int, birds: Int
+ let foliage: Int?
  var valid: Bool {
   ["oak","willow","pine"].contains(treeStyle) && (0...5).contains(stage) &&
-  (0...8).contains(blossoms) && (0...1).contains(birds)
+  (0...8).contains(blossoms) && (0...1).contains(birds) &&
+  (0...100).contains(foliage ?? 100)
  }
 }
 public struct AnuxeveWorldReceipt:Decodable,Sendable{
