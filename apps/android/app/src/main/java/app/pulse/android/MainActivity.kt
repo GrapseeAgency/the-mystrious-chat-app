@@ -867,7 +867,7 @@ private fun AppLockGate(
     Box(
         Modifier
             .fillMaxSize()
-            .background(if (dark) Color(0xF509090B) else Color(0xF5FAFAFA))
+            .background(app.pulse.ui.seasonalModalBase(if (dark) Color(0xF509090B) else Color(0xF5FAFAFA), dark))
             .statusBarsPadding()
             .padding(28.dp),
         contentAlignment = Alignment.Center,
@@ -876,7 +876,10 @@ private fun AppLockGate(
             Icon(
                 PulseIcons.Lock,
                 contentDescription = "Pulse is locked",
-                tint = PulsePalette.Emerald,
+                tint = when (val theme = app.pulse.ui.LocalPulseUiTheme.current) {
+                    app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH -> theme.accent(dark)
+                    else -> PulsePalette.Emerald
+                },
                 modifier = Modifier.size(44.dp),
             )
             Spacer(Modifier.height(16.dp))

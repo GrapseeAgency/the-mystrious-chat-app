@@ -49,21 +49,25 @@ struct CallView: View {
     var body: some View {
         ZStack {
             // Ambient emerald wash - web overlay gradient parity.
-            LinearGradient(
-                colors: [Color.black, PulseTheme.zinc(925), Color.black],
-                startPoint: .top,
-                endPoint: .bottom,
-            )
-            .overlay(
-                RadialGradient(
-                    colors: [PulseTheme.emerald.opacity(0.28), .clear],
-                    center: .top,
-                    startRadius: 40,
-                    endRadius: 520,
+            if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+                PulseSeasonalBackdrop().ignoresSafeArea()
+            } else {
+                LinearGradient(
+                    colors: [Color.black, PulseTheme.zinc(925), Color.black],
+                    startPoint: .top,
+                    endPoint: .bottom,
                 )
-                .allowsHitTesting(false)
-            )
-            .ignoresSafeArea()
+                .overlay(
+                    RadialGradient(
+                        colors: [PulseTheme.emerald.opacity(0.28), .clear],
+                        center: .top,
+                        startRadius: 40,
+                        endRadius: 520,
+                    )
+                    .allowsHitTesting(false)
+                )
+                .ignoresSafeArea()
+            }
 
             // Wave R1-W2D - REAL remote video full-bleed behind the UI
             // (renders only when the peer's m=video track actually arrives).
@@ -95,6 +99,13 @@ struct CallView: View {
                 LocalVideoPipLayer(engine: engine)
             }
         }
+    }
+
+    private var callCardMaterial: AnyShapeStyle {
+        if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+            return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.94))
+        }
+        return AnyShapeStyle(Material.ultraThinMaterial)
     }
 
     // identity + status
@@ -172,7 +183,7 @@ struct CallView: View {
         .padding(18)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(.ultraThinMaterial)
+                .fill(callCardMaterial)
                 .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.white.opacity(0.08)))
         )
         .frame(maxWidth: 320)
@@ -193,7 +204,7 @@ struct CallView: View {
         .padding(.vertical, 12)
         .background(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(.ultraThinMaterial)
+                .fill(callCardMaterial)
         )
         .padding(.top, 22)
     }

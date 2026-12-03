@@ -48,21 +48,25 @@ struct GroupCallView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color.black, PulseTheme.zinc(925), Color.black],
-                startPoint: .top,
-                endPoint: .bottom,
-            )
-            .overlay(
-                RadialGradient(
-                    colors: [PulseTheme.emerald.opacity(0.28), .clear],
-                    center: .top,
-                    startRadius: 40,
-                    endRadius: 520,
+            if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+                PulseSeasonalBackdrop().ignoresSafeArea()
+            } else {
+                LinearGradient(
+                    colors: [Color.black, PulseTheme.zinc(925), Color.black],
+                    startPoint: .top,
+                    endPoint: .bottom,
                 )
-                .allowsHitTesting(false)
-            )
-            .ignoresSafeArea()
+                .overlay(
+                    RadialGradient(
+                        colors: [PulseTheme.emerald.opacity(0.28), .clear],
+                        center: .top,
+                        startRadius: 40,
+                        endRadius: 520,
+                    )
+                    .allowsHitTesting(false)
+                )
+                .ignoresSafeArea()
+            }
 
             VStack(spacing: 0) {
                 header
@@ -81,6 +85,13 @@ struct GroupCallView: View {
                 }
             }
         }
+    }
+
+    private var callCardMaterial: AnyShapeStyle {
+        if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+            return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.94))
+        }
+        return AnyShapeStyle(Material.ultraThinMaterial)
     }
 
     // header (title · status · member count)
@@ -298,7 +309,7 @@ struct GroupCallView: View {
         .padding(18)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(.ultraThinMaterial)
+                .fill(callCardMaterial)
                 .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.white.opacity(0.08)))
         )
         .frame(maxWidth: 320)
@@ -331,7 +342,7 @@ struct GroupCallView: View {
         .padding(18)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(.ultraThinMaterial)
+                .fill(callCardMaterial)
                 .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.white.opacity(0.08)))
         )
         .frame(maxWidth: 320)

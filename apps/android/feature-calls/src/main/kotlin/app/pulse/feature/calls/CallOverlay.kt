@@ -1,6 +1,8 @@
 package app.pulse.feature.calls
 
 import app.pulse.ui.PulseIcons
+import app.pulse.ui.seasonalModalBase
+import app.pulse.ui.seasonalControlSurface
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -84,7 +86,7 @@ fun CallOverlay(vm: CallViewModel) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xE6121212))
+            .background(seasonalModalBase(Color(0xE6121212)))
             .semantics { contentDescription = "Call screen" },
     ) {
         // Remote video - full-bleed behind everything (web object-cover parity);
@@ -306,11 +308,13 @@ private fun CallButton(
     tint: Color = Color.White,
     onClick: () -> Unit,
 ) {
+    val neutral = container == Color(0xFF3F3F46)
+    val surface = if (neutral) seasonalControlSurface(container) else container
     IconButton(
         onClick = onClick,
         modifier = Modifier
             .size(72.dp)
-            .background(container, CircleShape)
+            .background(surface, CircleShape)
             .semantics { contentDescription = description },
     ) {
         Icon(icon, contentDescription = null, tint = tint)

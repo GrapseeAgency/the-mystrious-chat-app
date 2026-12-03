@@ -1,6 +1,8 @@
 package app.pulse.feature.calls
 
 import app.pulse.ui.PulseIcons
+import app.pulse.ui.seasonalModalBase
+import app.pulse.ui.seasonalControlSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -88,7 +90,7 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xD9000000))
+            .background(seasonalModalBase(Color(0xD9000000)))
             .semantics { contentDescription = "Group call" },
     ) {
         Column(Modifier.fillMaxSize()) {
@@ -166,7 +168,7 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
                     GroupCallButton(
                         icon = if (snapshot.micEnabled) PulseIcons.Mic else PulseIcons.MicOff,
                         description = if (snapshot.micEnabled) "Mute mic" else "Unmute mic",
-                        container = if (snapshot.micEnabled) Color(0x26FFFFFF) else Color.White,
+                        container = if (snapshot.micEnabled) seasonalControlSurface(Color(0x26FFFFFF)) else Color.White,
                         tint = if (snapshot.micEnabled) Color.White else Color.Black,
                     ) { vm.toggleMic() }
                     Spacer(Modifier.width(18.dp))
@@ -180,7 +182,7 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
                     GroupCallButton(
                         icon = if (snapshot.cameraEnabled) PulseIcons.Video else PulseIcons.VideoSlash,
                         description = if (snapshot.cameraEnabled) "Turn camera off" else "Turn camera on",
-                        container = if (snapshot.cameraEnabled) Color(0x26FFFFFF) else Color.White,
+                        container = if (snapshot.cameraEnabled) seasonalControlSurface(Color(0x26FFFFFF)) else Color.White,
                         tint = if (snapshot.cameraEnabled) Color.White else Color.Black,
                         enabled = snapshot.kind == CallKind.VIDEO,
                     ) { vm.toggleCamera() }
@@ -272,7 +274,7 @@ private fun ParticipantGrid(
                         .aspectRatio(3f / 4f)
                         .clip(RoundedCornerShape(24.dp))
                         .border(1.dp, Color(0x40FFFFFF), RoundedCornerShape(24.dp))
-                        .background(Color(0x0DFFFFFF)),
+                        .background(seasonalControlSurface(Color(0x0DFFFFFF))),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text("Connecting…", color = Color(0x99FFFFFF), fontSize = 12.sp)
@@ -300,7 +302,7 @@ private fun ParticipantTile(
             .aspectRatio(3f / 4f)
             .clip(RoundedCornerShape(24.dp))
             .border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(24.dp))
-            .background(Color(0x0DFFFFFF)),
+            .background(seasonalControlSurface(Color(0x0DFFFFFF))),
     ) {
         content()
         Row(

@@ -298,6 +298,27 @@ enum class PulseUiTheme(
 /** Current design language - provided by [PulseTheme], read by any surface. */
 val LocalPulseUiTheme = staticCompositionLocalOf { PulseUiTheme.GLASS }
 
+/** App-owned modal chrome. Leaves media and system-owned UI alone. */
+@Composable
+fun seasonalModalBase(fallback: Color, dark: Boolean = true): Color {
+    val theme = LocalPulseUiTheme.current
+    return when (theme) {
+        PulseUiTheme.GLASS, PulseUiTheme.SAKURA, PulseUiTheme.BIRCH -> theme.pageBase(dark)
+        else -> fallback
+    }
+}
+
+/** Neutral call controls inherit the theme without swapping live/end states. */
+@Composable
+fun seasonalControlSurface(fallback: Color): Color {
+    val theme = LocalPulseUiTheme.current
+    return when (theme) {
+        PulseUiTheme.GLASS, PulseUiTheme.SAKURA, PulseUiTheme.BIRCH -> theme.panelBgDark
+        else -> fallback
+    }
+}
+
+
 private val Ink = Color(0xFF09090B)
 
 private fun onAccent(color: Color): Color =

@@ -12,7 +12,7 @@ The illustration is newly drawn. No site photographs or models are redistributed
 
 ## Release boundary
 
-Do not add Winter Snow until all three existing choices pass a device review. Compare the main tabs, room and thread, composer, sheets, profile, settings, calls and media controls on both platforms; include dark and light system settings, large text, reduced motion and an existing per-room wallpaper. Treat system-owned UI and media shown in its own colors as intentional exceptions. This is a source implementation checkpoint, not an app-wide verification result.
+Finish the full Autumn source pass first, then Cherry Blossom and Silver Birch. Add Winter Snow fourth; run device review after implementation rather than interrupting the source pass. Compare the main tabs, room and thread, composer, sheets, profile, settings, calls and media controls on both platforms; include dark and light system settings, large text, reduced motion and an existing per-room wallpaper. Treat system-owned UI and media shown in its own colors as intentional exceptions. This is a source implementation checkpoint, not an app-wide verification result.
 
 ### Reproducing the three stills
 
@@ -25,3 +25,8 @@ blender -b -t 8 --python render-canopy.py -- /tmp/canopy.glb /tmp/canopy.png
 python pack-canopy.py /tmp/canopy.png /tmp/canopy-mobile.png
 ```
 Copy the resulting transparent PNG into the Android drawable and iOS asset set for the species. These authoring tools are separate from the app builds.
+
+
+### Autumn direction
+
+Use sugar maple's ochre, burnt orange, and occasional red rather than a uniform orange wash. The [National Park Service explains the variation](https://www.nps.gov/articles/the-rise-and-fall-of-foliage.htm), and the [Arnold Arboretum records lobe silhouettes and autumn timing](https://arboretum.harvard.edu/stories/marginalia/). Reserve the canopy for peripheral atmosphere; read text against an opaque base or a distinct elevated material. Preserve badges, status colors, and system focus cues. See [Apple's contrast and adaptive color guidance](https://developer.apple.com/design/human-interface-guidelines/color) and [Android's native color-role guidance](https://developer.android.com/codelabs/jetpack-compose-theming).
