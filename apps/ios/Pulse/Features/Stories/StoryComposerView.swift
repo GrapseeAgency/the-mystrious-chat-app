@@ -35,6 +35,7 @@ struct StoryComposerView: View {
     @State private var canPickVideo = false
     @StateObject private var operations = PulseRoomOperations()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     var body: some View {
         ZStack {
@@ -43,48 +44,54 @@ struct StoryComposerView: View {
 
             VStack(spacing: 12) {
                 header
-                modePills.disabled(cs.posting)
-                stage.disabled(cs.posting)
-                captionRow.disabled(cs.posting)
-                HStack {
-                    Picker("Soundtrack", selection: $music) {
-                        ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { Text($0.capitalized).tag($0) }
-                    }.tint(.white)
-                    Spacer()
-                    if !cs.posting { StoryMusicPreview(track: music).id(music) }
-                }.disabled(cs.posting)
-                if cs.mode == .video {
-                    Picker("Video filter", selection: $videoFilter) {
-                        ForEach(["original", "warm", "cool", "mono"], id: \.self) { Text($0.capitalized).tag($0) }
-                    }.pickerStyle(.segmented).disabled(cs.posting)
-                    HStack {
-                        Picker("Video sticker", selection: $videoSticker) {
-                            ForEach(["none", "star", "heart", "moon"], id: \.self) {
-                                Text($0.capitalized).tag($0)
+                ScrollView {
+                    VStack(spacing: 12) {
+                        modePills.disabled(cs.posting)
+                        stage.frame(minHeight: 210, idealHeight: 260, maxHeight: 320).disabled(cs.posting)
+                        captionRow.disabled(cs.posting)
+                        HStack {
+                            Picker("Soundtrack", selection: $music) {
+                                ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { Text($0.capitalized).tag($0) }
+                            }.tint(editorAccent)
+                            Spacer()
+                            if !cs.posting { StoryMusicPreview(track: music).id(music) }
+                        }.disabled(cs.posting)
+                        if cs.mode == .video {
+                            Picker("Video filter", selection: $videoFilter) {
+                                ForEach(["original", "warm", "cool", "mono"], id: \.self) { Text($0.capitalized).tag($0) }
+                            }.pickerStyle(.segmented).disabled(cs.posting)
+                            HStack {
+                                Picker("Video sticker", selection: $videoSticker) {
+                                    ForEach(["none", "star", "heart", "moon"], id: \.self) {
+                                        Text($0.capitalized).tag($0)
+                                    }
+                                }.pickerStyle(.segmented)
+                                VideoStoryStickerArtwork(sticker: videoSticker).frame(width: 42, height: 42)
+                            }.disabled(cs.posting)
+                        }
+                        if cs.mode == .text { swatches.disabled(cs.posting) }
+                        else if cs.mode == .photo, originalPhoto != nil {
+                            filterPicker.disabled(cs.posting || cs.uploading)
+                            Picker("Sticker",selection:Binding(get:{photoSticker},set:{applyFilter(photoFilter,sticker:$0)})){
+                                ForEach(StoryPhotoSticker.allCases,id:\.self){Text($0.rawValue.capitalized).tag($0)}
+                            }.pickerStyle(.segmented).disabled(cs.posting || cs.uploading).accessibilityLabel("Photo sticker")
+                            if photoSticker != .none{
+                                VStack(alignment:.leading,spacing:4){
+                                    Text("Sticker placement").font(.caption.bold())
+                                    HStack{Text("Horizontal").font(.caption);Slider(value:$placementDraft.x,in:0...1).accessibilityLabel("Horizontal")}
+                                    HStack{Text("Vertical").font(.caption);Slider(value:$placementDraft.y,in:0...1).accessibilityLabel("Vertical")}
+                                    HStack{Text("Size").font(.caption);Slider(value:$placementDraft.size,in:0.04...0.18).accessibilityLabel("Size")}
+                                    HStack{Button("Reset"){placementDraft=StoryStickerPlacement()}.buttonStyle(.bordered);Button("Apply"){applyFilter(photoFilter,sticker:photoSticker,requested:placementDraft)}.buttonStyle(.borderedProminent).disabled(placementDraft==placement)}
+                                    if placementDraft != placement{Text("Apply to update the published photo.").font(.caption)}
+                                }.disabled(cs.posting||cs.uploading)
                             }
-                        }.pickerStyle(.segmented)
-                        VideoStoryStickerArtwork(sticker: videoSticker).frame(width: 42, height: 42)
-                    }.disabled(cs.posting)
-                }
-                if cs.mode == .text { swatches.disabled(cs.posting) }
-                else if cs.mode == .photo, originalPhoto != nil {
-                    filterPicker.disabled(cs.posting || cs.uploading)
-                    Picker("Sticker",selection:Binding(get:{photoSticker},set:{applyFilter(photoFilter,sticker:$0)})){
-                        ForEach(StoryPhotoSticker.allCases,id:\.self){Text($0.rawValue.capitalized).tag($0)}
-                    }.pickerStyle(.segmented).disabled(cs.posting || cs.uploading).accessibilityLabel("Photo sticker")
-                    if photoSticker != .none{
-                        VStack(alignment:.leading,spacing:4){
-                            Text("Sticker placement").font(.caption.bold())
-                            HStack{Text("Horizontal").font(.caption);Slider(value:$placementDraft.x,in:0...1).accessibilityLabel("Horizontal")}
-                            HStack{Text("Vertical").font(.caption);Slider(value:$placementDraft.y,in:0...1).accessibilityLabel("Vertical")}
-                            HStack{Text("Size").font(.caption);Slider(value:$placementDraft.size,in:0.04...0.18).accessibilityLabel("Size")}
-                            HStack{Button("Reset"){placementDraft=StoryStickerPlacement()}.buttonStyle(.bordered);Button("Apply"){applyFilter(photoFilter,sticker:photoSticker,requested:placementDraft)}.buttonStyle(.borderedProminent).disabled(placementDraft==placement)}
-                            if placementDraft != placement{Text("Apply to update the published photo.").font(.caption)}
-                        }.disabled(cs.posting||cs.uploading)
+                        }
+                        if let error = cs.error { errorBanner(error) }
                     }
+                    .padding(.bottom, 12)
                 }
-                if let error = cs.error { errorBanner(error) }
-                Spacer(minLength: 0)
+                .scrollDismissesKeyboard(.interactively)
+                .tint(editorAccent)
             }
             .padding(14)
         }
@@ -115,7 +122,7 @@ struct StoryComposerView: View {
     // Apply the app theme to editor controls only, never to the status
     // background authored by the account or its media preview.
     private var seasonalEditor: Bool {
-        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
+        botanicalTheme.seasonalAppearance != nil
     }
 
     private var editorAccent: Color {
@@ -142,7 +149,7 @@ struct StoryComposerView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 38, height: 38)
+                    .frame(width: 44, height: 44)
                     .background(Circle().fill(editorPill))
             }
             .accessibilityLabel("Close composer")
@@ -163,7 +170,7 @@ struct StoryComposerView: View {
                         .font(.system(size: 14, weight: .bold))
                 }
                 .padding(.horizontal, 16)
-                .padding(.vertical, 8)
+                .frame(minHeight: 44)
                 .background(Capsule().fill(cs.canPost ? editorAccent : editorPill))
                 .foregroundStyle(cs.canPost ? editorAccentInk : .white)
             }
@@ -209,9 +216,11 @@ struct StoryComposerView: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(active ? editorAccentInk : .white)
                 .padding(.horizontal, 14)
-                .padding(.vertical, 7)
+                .frame(minHeight: 44)
                 .background(Capsule().fill(active ? editorAccent : Color.clear))
         }
+        .buttonStyle(PulseButtonStyle())
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 
     // stage
@@ -347,27 +356,27 @@ struct StoryComposerView: View {
     }
 
     private var swatches: some View {
-        HStack(spacing: 10) {
-            ForEach(StoryPalette.keys, id: \.self) { key in
-                let selected = key == cs.background
-                Button {
-                    PulseHaptics.tap()
-                    cs = cs.withBackground(key)
-                } label: {
-                    Circle()
-                        .fill(StoryPalette.gradient(for: key))
-                        .frame(width: 34, height: 34)
-                        .overlay(
-                            Circle().strokeBorder(
-                                selected ? Color.white : Color.white.opacity(0.25),
-                                lineWidth: selected ? 2.5 : 1,
-                            )
-                        )
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(StoryPalette.keys, id: \.self) { key in
+                    let selected = key == cs.background
+                    Button {
+                        PulseHaptics.tap()
+                        cs = cs.withBackground(key)
+                    } label: {
+                        Circle()
+                            .fill(StoryPalette.gradient(for: key))
+                            .frame(width: 34, height: 34)
+                            .overlay(Circle().strokeBorder(selected ? Color.white : Color.white.opacity(0.25), lineWidth: selected ? 2.5 : 1))
+                            .frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(PulseButtonStyle())
+                    .accessibilityLabel("Background \(key)")
+                    .accessibilityAddTraits(selected ? .isSelected : [])
                 }
-                .accessibilityLabel("Background \(key)")
             }
+            .padding(.horizontal, 2)
         }
-        .frame(maxWidth: .infinity)
     }
 
     private func errorBanner(_ message: String) -> some View {

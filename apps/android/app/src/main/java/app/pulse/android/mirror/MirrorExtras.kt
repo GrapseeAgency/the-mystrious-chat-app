@@ -944,11 +944,13 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     }
     MirrorSheet(title = "New status", onDismiss = { cancelPhoto(); onDismiss() }) {
         MirrorSheetScroll {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text("Text", color = if (cs.mode == ComposerState.Mode.TEXT) BotanicalChrome.accent else BotanicalChrome.muted,
-                    modifier = Modifier.clickable(enabled = !cs.posting) { cancelPhoto(); cs = cs.withMode(ComposerState.Mode.TEXT) }.padding(vertical = 8.dp))
+                    modifier = Modifier.semantics { this.selected = cs.mode == ComposerState.Mode.TEXT }
+                        .clickable(enabled = !cs.posting, role = Role.Button) { cancelPhoto(); cs = cs.withMode(ComposerState.Mode.TEXT) }.padding(vertical = 12.dp))
                 Text(if (cs.imagePath == null) "Choose photo" else "Change photo", color = if (cs.mode == ComposerState.Mode.PHOTO) BotanicalChrome.accent else BotanicalChrome.muted,
-                    modifier = Modifier.clickable(enabled = !cs.posting) {
+                    modifier = Modifier.semantics { this.selected = cs.mode == ComposerState.Mode.PHOTO }
+                        .clickable(enabled = !cs.posting, role = Role.Button) {
                         cancelPhoto()
                         cs = cs.withMode(ComposerState.Mode.PHOTO)
                         pickerOwner = owner
@@ -956,15 +958,16 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                         catch (_: Exception) { pickerOwner = null; cs = cs.withError("The photo picker couldn't open. Try again.") }
                     }.padding(vertical = 8.dp))
                 if (canPickVideo) Text(if (cs.videoPath == null) "Video" else "Change video",
-                    color = if (cs.mode == ComposerState.Mode.VIDEO) MirrorArt.Accent else MirrorArt.Dim,
-                    modifier = Modifier.clickable(enabled = !cs.posting) {
+                    color = if (cs.mode == ComposerState.Mode.VIDEO) BotanicalChrome.accent else BotanicalChrome.muted,
+                    modifier = Modifier.semantics { this.selected = cs.mode == ComposerState.Mode.VIDEO }
+                        .clickable(enabled = !cs.posting, role = Role.Button) {
                         cancelPhoto()
                         cs = cs.withMode(ComposerState.Mode.VIDEO)
                         pickerOwner = owner
                         try { videoPicker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly)) }
                         catch (_: Exception) { pickerOwner = null; cs = cs.withError("The video picker couldn’t open. Try again.") }
                     }.padding(vertical = 8.dp))
-                if (cs.mode == ComposerState.Mode.PHOTO && (cs.imagePath != null || cs.uploading)) Text("Remove photo", color = MirrorArt.Dim,
+                if (cs.mode == ComposerState.Mode.PHOTO && (cs.imagePath != null || cs.uploading)) Text("Remove photo", color = SubPageInk.Rose400,
                     modifier = Modifier.clickable(enabled = !cs.posting) {
                         cancelPhoto()
                         preview = null
@@ -977,7 +980,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     }.padding(vertical = 8.dp))
             }
             Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(18.dp))
-                .background(if (cs.mode == ComposerState.Mode.TEXT) Brush.verticalGradient(MirrorArt.avatarGradient(cs.background)) else SolidColor(MirrorArt.Chip)),
+                .background(if (cs.mode == ComposerState.Mode.TEXT) Brush.verticalGradient(MirrorArt.avatarGradient(cs.background)) else SolidColor(BotanicalChrome.field)),
                 contentAlignment = Alignment.Center) {
                 if (cs.mode == ComposerState.Mode.PHOTO) {
                     preview?.let { bytes -> coil.compose.AsyncImage(model = bytes, contentDescription = "Selected status photo",
@@ -1071,10 +1074,10 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
             }
             Text("${cs.caption.length}/${ComposerState.CAPTION_MAX}", color = MirrorArt.Dim, fontSize = 11.sp,
                 modifier = Modifier.align(Alignment.End).padding(top = 6.dp))
-            cs.error?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp)) }
+            cs.error?.let { Text(it, color = SubPageInk.Rose400, fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp)) }
             Spacer(Modifier.height(14.dp))
             Box(Modifier.fillMaxWidth().height(50.dp).clip(RoundedCornerShape(14.dp))
-                .background(if (cs.canPost) BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6) else BotanicalChrome.field)
+                .background(if (cs.canPost) BotanicalChrome.accent else BotanicalChrome.field)
                 .clickable(enabled = cs.canPost && ownsDraft()) {
                     val submitted = cs
                     val music = storyMusic
@@ -1099,7 +1102,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                         } finally { if (ownsDraft()) cs = cs.withPosting(false) }
                     }
                 }, contentAlignment = Alignment.Center) {
-                Text(if (cs.posting) "Sharing…" else "Share status", color = if (cs.canPost) MirrorArt.OnBubbleOut else MirrorArt.Dim,
+                Text(if (cs.posting) "Sharing…" else "Share status", color = if (cs.canPost) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.muted,
                     fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
