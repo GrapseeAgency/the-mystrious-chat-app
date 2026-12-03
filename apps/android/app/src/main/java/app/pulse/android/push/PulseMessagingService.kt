@@ -129,7 +129,9 @@ class PulseMessagingService : FirebaseMessagingService() {
                 // rings in-app from the realtime event; a second OS banner would be
                 // duplicate attention on the same device.
                 val goGroup = kind == "gcall" && data["attentionSource"] == "go-group-v1"
-                if (goGroup) {
+                val goDirect = kind == "call" && data["attentionSource"] == "go-direct-v1"
+                if (goGroup || goDirect) {
+                    if (data["callId"].isNullOrBlank() || deadline == null) return
                     val stamp = PushOriginGate.normalize(data["origin"])
                     if (recipient != owner || stamp == null ||
                         stamp != PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl)) return
@@ -144,7 +146,11 @@ class PulseMessagingService : FirebaseMessagingService() {
                 }
                 val handledInApp = app.pulse.android.notify.IncomingAttention.foreground && runCatching {
                     kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(500) {
-                        (if (goGroup) repository.observeGroupCallConnected() else repository.observeConnected()).first()
+                        (when {
+                            goGroup -> repository.observeGroupCallConnected()
+                            goDirect -> repository.observeCallConnected()
+                            else -> repository.observeConnected()
+                        }).first()
                     } == true }
                 }.getOrDefault(false)
                 if (handledInApp) return

@@ -31,15 +31,22 @@ func (s *server) queueNativeGroupRingPush(ctx context.Context, tx *sql.Tx, call 
 	return err
 }
 
-func (s *server) claimGroupRingPush(ctx context.Context) (nativeGroupRingPushJob, error) {
+func nativeRingQueue(direct bool) string {
+	if direct {
+		return "native_direct_ring_push_outbox"
+	}
+	return "native_group_ring_push_outbox"
+}
+
+func (s *server) claimNativeRingPush(ctx context.Context, direct bool) (nativeGroupRingPushJob, error) {
 	var job nativeGroupRingPushJob
 	err := s.db.QueryRowContext(ctx, `WITH next AS (
- SELECT q.call_id,q.device_id FROM native_group_ring_push_outbox q
+ SELECT q.call_id,q.device_id FROM `+nativeRingQueue(direct)+` q
  JOIN native_push_devices d ON d.id=q.device_id
  WHERE q.next_attempt_at<=now() AND q.expires_at>now() AND q.attempts<3
  AND (($1 AND d.platform='android') OR ($2 AND d.platform='ios'))
  ORDER BY q.next_attempt_at,q.call_id,q.device_id LIMIT 1 FOR UPDATE OF q SKIP LOCKED
- ) UPDATE native_group_ring_push_outbox q SET attempts=q.attempts+1,next_attempt_at=now()+interval '18 seconds'
+ ) UPDATE `+nativeRingQueue(direct)+` q SET attempts=q.attempts+1,next_attempt_at=now()+interval '18 seconds'
  FROM next WHERE q.call_id=next.call_id AND q.device_id=next.device_id
  RETURNING q.call_id,q.device_id,q.attempts`, s.push.firebase != nil, s.push.apple != nil).
 		Scan(&job.call, &job.device, &job.attempt)
@@ -77,7 +84,7 @@ func (s *server) deliverGroupRingPush(ctx context.Context, job nativeGroupRingPu
 		Scan(&n.platform, &n.environment, &digest, &ciphertext, &revision, &n.room, &n.callID, &n.callMode,
 			&n.recipient, &n.expiresAt, &n.sound, &start, &end, &zone)
 	if errors.Is(err, sql.ErrNoRows) {
-		return s.finishGroupRingPush(ctx, job, false)
+		return s.finishNativeRingPush(ctx, job, false, false)
 	}
 	if err != nil {
 		return err
@@ -85,12 +92,12 @@ func (s *server) deliverGroupRingPush(ctx context.Context, job nativeGroupRingPu
 	if start != nil && end != nil && zone != nil {
 		hours := nativeDeviceQuietHours{StartMinute: *start, EndMinute: *end, TimeZone: *zone}
 		if hours.active(time.Now()) {
-			return s.finishGroupRingPush(ctx, job, false)
+			return s.finishNativeRingPush(ctx, job, false, false)
 		}
 	}
 	token, ok := s.openNativePushToken(ciphertext, digest)
 	if !ok {
-		return s.finishGroupRingPush(ctx, job, false)
+		return s.finishNativeRingPush(ctx, job, false, false)
 	}
 	n.token = token
 	result := s.push.sendMessage(ctx, n)
@@ -99,27 +106,31 @@ func (s *server) deliverGroupRingPush(ctx context.Context, job nativeGroupRingPu
 			return err
 		}
 	}
-	return s.finishGroupRingPush(ctx, job, result.retry)
+	return s.finishNativeRingPush(ctx, job, result.retry, false)
 }
 
-func (s *server) finishGroupRingPush(ctx context.Context, job nativeGroupRingPushJob, retry bool) error {
+func (s *server) finishNativeRingPush(ctx context.Context, job nativeGroupRingPushJob, retry, direct bool) error {
 	if retry && job.attempt < 3 {
-		_, err := s.db.ExecContext(ctx, `UPDATE native_group_ring_push_outbox
+		_, err := s.db.ExecContext(ctx, `UPDATE `+nativeRingQueue(direct)+`
  SET next_attempt_at=now()+interval '2 seconds' WHERE call_id=$1 AND device_id=$2 AND attempts=$3`,
 			job.call, job.device, job.attempt)
 		return err
 	}
-	_, err := s.db.ExecContext(ctx, "DELETE FROM native_group_ring_push_outbox WHERE call_id=$1 AND device_id=$2 AND attempts=$3",
+	_, err := s.db.ExecContext(ctx, "DELETE FROM "+nativeRingQueue(direct)+" WHERE call_id=$1 AND device_id=$2 AND attempts=$3",
 		job.call, job.device, job.attempt)
 	return err
 }
 
-func (s *server) runNativeGroupRingPushWorker(ctx context.Context) {
+func (s *server) runNativeRingPushWorker(ctx context.Context, direct bool) {
 	for ctx.Err() == nil {
 		c, cancel := context.WithTimeout(ctx, 15*time.Second)
-		job, err := s.claimGroupRingPush(c)
+		job, err := s.claimNativeRingPush(c, direct)
 		if err == nil {
-			err = s.deliverGroupRingPush(c, job)
+			if direct {
+				err = s.deliverDirectRingPush(c, job)
+			} else {
+				err = s.deliverGroupRingPush(c, job)
+			}
 		}
 		cancel()
 		if err == nil {
@@ -127,7 +138,7 @@ func (s *server) runNativeGroupRingPushWorker(ctx context.Context) {
 		}
 		wait := 500 * time.Millisecond
 		if !errors.Is(err, sql.ErrNoRows) && ctx.Err() == nil {
-			log.Print("native group ring push queue temporarily unavailable")
+			log.Print("native call ring push queue temporarily unavailable")
 			wait = 3 * time.Second
 		}
 		select {

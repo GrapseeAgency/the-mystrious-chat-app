@@ -145,7 +145,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// RootView assigns - receives the deep link parsed from the tapped
     /// notification (reminder taps produce PulseDeepLink.room).
     @MainActor var handlesForegroundMessage: ((String) -> Bool)?
-    @MainActor var handlesForegroundGroupRing: ((String) -> Bool)?
+    @MainActor var handlesForegroundNativeRing: ((String, Bool) -> Bool)?
     @MainActor var foregroundCanonicalMessage: ((String, String?, Bool) -> UNNotificationPresentationOptions)?
 
     @MainActor public var onDeepLink: ((PulseDeepLink) -> Void)?
@@ -211,14 +211,16 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                     completionHandler([])
                     return
                 }
-                if kind == "gcall", info["attentionSource"] as? String == "go-group-v1" {
+                let nativeGroup = kind == "gcall" && info["attentionSource"] as? String == "go-group-v1"
+                let nativeDirect = kind == "call" && info["attentionSource"] as? String == "go-direct-v1"
+                if nativeGroup || nativeDirect {
                     guard info["recipientUserId"] as? String == recipient,
                           let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
                           stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase) else {
                         completionHandler([])
                         return
                     }
-                    completionHandler(self.handlesForegroundGroupRing?(recipient) == true ? [] : [.banner, .list, .sound])
+                    completionHandler(self.handlesForegroundNativeRing?(recipient, nativeGroup) == true ? [] : [.banner, .list, .sound])
                     return
                 }
                 if kind == "message", info["recipientUserId"] as? String == recipient,
@@ -264,7 +266,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
             return
         }
         let userInfo = response.notification.request.content.userInfo
-        if userInfo["attentionSource"] as? String == "go-group-v1" {
+        if ["go-group-v1", "go-direct-v1"].contains(userInfo["attentionSource"] as? String ?? "") {
             guard let expires = userInfo["expiresAt"] as? String, PulseRemediationLogic.isAlive(expires) else {
                 completionHandler()
                 return

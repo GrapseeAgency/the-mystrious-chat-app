@@ -178,11 +178,13 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   "recipientUserId":n.recipient,"origin":p.origin,"expiresAt":nativeStamp(n.expiresAt),
   "title":"Anuxeve","body":"New message","attentionSource":"go-snapshot-v1"}
  if n.priority{data["priorityContact"]="true"}
- if n.kind=="gcall"{
+ if oneOf(n.kind,"gcall","call"){
   if n.quiet{return nativePushResult{}}
-  data=map[string]string{"kind":"gcall","conversationId":n.room,"callId":n.callID,"callKind":n.callMode,
+  body,source:="Incoming call","go-direct-v1"
+  if n.kind=="gcall"{body,source="Incoming group call","go-group-v1"}
+  data=map[string]string{"kind":n.kind,"conversationId":n.room,"callId":n.callID,"callKind":n.callMode,
    "recipientUserId":n.recipient,"origin":p.origin,"expiresAt":nativeStamp(n.expiresAt),
-   "title":"Anuxeve","body":"Incoming group call","attentionSource":"go-group-v1"}
+   "title":"Anuxeve","body":body,"attentionSource":source}
  }
  if n.kind=="read-state"{
   data=map[string]string{"kind":"read-state","conversationId":n.room,"recipientUserId":n.recipient,"origin":p.origin}
@@ -193,7 +195,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   auth,err:=p.apple.bearer()
   if err!=nil{return nativePushResult{retry:true}}
   aps:=map[string]any{"alert":map[string]string{"title":data["title"],"body":data["body"]},"content-available":1,"category":"PULSE_MSG"}
-  if n.kind=="gcall"{delete(aps,"category");delete(aps,"content-available")}
+  if oneOf(n.kind,"gcall","call"){delete(aps,"category");delete(aps,"content-available")}
   if n.sound{aps["sound"]="default"}
   pushType,priority:="alert","10"
   if n.quiet&&!n.priority||n.kind=="read-state"{
@@ -216,6 +218,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   req.Header.Set("apns-expiration","0")
   collapse:=n.message
   if n.kind=="gcall"{collapse="g:"+n.callID}
+  if n.kind=="call"{hashed:=sha256.Sum256([]byte(n.callID));collapse="d:"+base64.RawURLEncoding.EncodeToString(hashed[:])}
   if n.kind=="read-state"{
    hashed:=sha256.Sum256([]byte(n.room))
    collapse="r:"+base64.RawURLEncoding.EncodeToString(hashed[:])
@@ -223,7 +226,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   req.Header.Set("apns-collapse-id",collapse)
   return p.pushRequest(req,true)
  case "android":
-  if n.kind!="read-state"&&n.kind!="gcall"{
+  if !oneOf(n.kind,"read-state","gcall","call"){
    data["messageSound"]=strconv.FormatBool(n.sound)
    data["messageVibration"]=strconv.FormatBool(n.vibrate)
   }

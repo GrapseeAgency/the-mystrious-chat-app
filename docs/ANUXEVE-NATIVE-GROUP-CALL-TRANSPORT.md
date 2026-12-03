@@ -19,3 +19,5 @@ The schema is an explicit rollout step. Source landing neither applies the schem
 The native adapters check the account, room, call, admission and peer admission versions before delivering signals. A replaced peer is disconnected before renegotiation; Go group calls use relay-only ICE rather than falling back to a public STUN server.
 
 Background alerts carry the call identity and deadline, not caller metadata. Android uses the existing call notification surface; iOS uses a standard APNs alert and opens the room on tap, not a PushKit VoIP call while suspended. The client still has to obtain a current group-call receipt before joining. The server rechecks the host's current admission, the recipient's membership and device revision, Do Not Disturb, room mute and the device quiet window immediately before provider delivery.
+
+The native direct-call offer also records a short-lived device alert job in its own queue. Delivery rechecks that the call is still unanswered, both sessions are valid, the Spark remains accepted, the room is not blocked or muted, and quiet hours and presence permit a ring. Legacy calls never enqueue these Go-native alerts.

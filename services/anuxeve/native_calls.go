@@ -109,6 +109,7 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
  }
  raw,err=json.Marshal(clean);if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO native_call_signals(call_id,sender_id,recipient_id,event,digest,payload) VALUES($1,$2,$3,$4,$5,$6::jsonb)",p.CallID,owner,peer,b.Event,digest,string(raw));err!=nil{return err}
+ if b.Event=="call:offer"{if err=s.queueNativeDirectRingPush(ctx,tx,p.CallID);err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"callId":p.CallID,"event":b.Event,"accepted":true});return nil
 }
 
