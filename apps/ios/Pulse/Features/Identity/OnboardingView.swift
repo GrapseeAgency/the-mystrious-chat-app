@@ -330,6 +330,7 @@ struct OnboardingView: View {
     @StateObject private var viewModel: OnboardingViewModel
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var glowUp = false
     /// guards the one-shot ?login= auto-lookup (web deepLinkHandled parity)
     @State private var deepLinkHandled = false
@@ -411,7 +412,7 @@ struct OnboardingView: View {
             // pin the dark values so the screen is scheme-independent.
             PulseSeasonalBackdrop().ignoresSafeArea()
         )
-        .tint(.white)
+        .tint(onboardingSeasonal ? onboardingAction : .white)
         .animation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.87), value: viewModel.step)
         .onAppear {
             handleDeepLinkLogin()
@@ -668,7 +669,7 @@ struct OnboardingView: View {
     }
 
     private var onboardingSeasonal: Bool {
-        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
+        botanicalTheme.seasonalAppearance != nil
     }
     private var onboardingAction: Color {
         onboardingSeasonal ? PulseTheme.emberGlowTop : emerald600
@@ -711,7 +712,7 @@ struct OnboardingView: View {
         } label: {
             HStack(spacing: 6) {
                 if viewModel.signingIn {
-                    ProgressView().controlSize(.mini).tint(.white)
+                    ProgressView().controlSize(.mini).tint(onboardingAction)
                 } else {
                     Image(systemName: "rectangle.portrait.and.arrow.right")
                         .font(.system(size: 13, weight: .semibold))
@@ -754,7 +755,7 @@ struct OnboardingView: View {
                 } label: {
                     HStack(spacing: 6) {
                         if viewModel.confirming {
-                            ProgressView().controlSize(.mini).tint(.white)
+                            ProgressView().controlSize(.mini).tint(onboardingActionInk)
                         }
                         Text(viewModel.confirming ? "Signing in…" : "Log in")
                             .font(.system(size: 14, weight: .semibold))

@@ -339,6 +339,7 @@ private struct RoomContent: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var composerFocused = false
     // Section 15 item 7 - main-river prepend preservation (ThreadView's
     // anchored-scroll contract ported to the river): scrollPosition + a
@@ -484,11 +485,12 @@ private struct RoomContent: View {
     /// Web CONV_TINT_META glow colors - emerald/rose/amber/violet/teal.
     static func convTintColor(named tint: String) -> Color {
         switch tint {
+        case "emerald": return Color(red: 16.0 / 255, green: 185.0 / 255, blue: 129.0 / 255)
         case "rose": return Color(red: 0.96, green: 0.25, blue: 0.37)
         case "amber": return Color(red: 0.96, green: 0.62, blue: 0.04)
         case "violet": return Color(red: 0.55, green: 0.36, blue: 0.97)
         case "teal": return Color(red: 0.08, green: 0.72, blue: 0.65)
-        default: return PulseTheme.emberGlowTop
+        default: return .clear
         }
     }
 
@@ -559,11 +561,10 @@ private struct RoomContent: View {
             chatBodyPart20
             chatBodyPart21
         }
-        // EMB-I - the room is an ember surface: the subtree scheme pins
-        // dark so every adaptive token resolves onto the warm ground, and
-        // the tint goes white so toolbar chrome renders white (spec).
+        // The dark room chrome carries app controls; the conversation's
+        // independent wallpaper and tint remain in the backdrop layer.
         .environment(\.colorScheme, .dark)
-        .tint(.white)
+        .tint(botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop)
     }
 
     @ViewBuilder

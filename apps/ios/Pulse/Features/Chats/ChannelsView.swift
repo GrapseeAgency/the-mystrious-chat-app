@@ -16,6 +16,13 @@ struct ChannelsView: View {
     var onOpenConversation: (WireConversationSummary) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var actionInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
+    private var actionFill: AnyShapeStyle {
+        seasonal ? AnyShapeStyle(PulseTheme.emberGlowTop) : AnyShapeStyle(PulseTheme.brandGradient)
+    }
 
     @State private var channels: [WireChannelSummary] = []
     @State private var loading = true
@@ -359,15 +366,15 @@ struct ChannelsView: View {
             } label: {
                 Group {
                     if busyId == "creating" {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(actionInk)
                     } else {
                         Text("Create channel")
                             .font(.system(size: 14, weight: .bold))
                     }
                 }
                 .frame(maxWidth: .infinity, minHeight: 46)
-                .background(RoundedRectangle(cornerRadius: 14).fill(PulseTheme.brandGradient))
-                .foregroundStyle(.white)
+                .background(RoundedRectangle(cornerRadius: 14).fill(actionFill))
+                .foregroundStyle(actionInk)
             }
             .buttonStyle(PulseButtonStyle())
             .disabled(actionTask != nil || photoBusy)

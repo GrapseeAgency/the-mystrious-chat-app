@@ -1612,14 +1612,14 @@ internal fun MirrorRoom(
         roomWallpaper == "dusk" -> Color(0x1AF59E0B)
         roomWallpaper == "forest" -> Color(0x21059669)
         roomWallpaper == "mono" -> Color.Transparent
-        else -> Color(0x0EF59E0B)
+        else -> BotanicalChrome.accent.copy(alpha = 0.055f)
     }
     val glowBottom = when (roomWallpaper) {
         "aurora" -> Color(0x178B5CF6)
         "dusk" -> Color(0x17F43F5E)
         "forest" -> Color(0x1284CC16)
         "mono" -> Color.Transparent
-        else -> Color(0x0A14B8A6)
+        else -> Color.Transparent
     }
 
     MirrorRoomContentBoundary {
