@@ -1334,6 +1334,14 @@ private struct HubAppDetailSheet: View {
 
     private var seasonal: Bool { [PulseUiThemeId.glass, .sakura, .birch].contains(season) }
 
+    private var detailAccent: Color {
+        seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent
+    }
+
+    private var detailActionInk: Color {
+        seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white
+    }
+
     private var detailQuietFill: Color {
         seasonal ? PulseTheme.emberChrome.opacity(0.84) : Color(uiColor: .secondarySystemBackground)
     }
@@ -1373,6 +1381,7 @@ private struct HubAppDetailSheet: View {
                 }
             }
             .environment(\.colorScheme, seasonal ? .dark : appDetailScheme)
+            .tint(detailAccent)
             .navigationTitle(currentApp.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
@@ -1415,7 +1424,7 @@ private struct HubAppDetailSheet: View {
                         .background(Capsule().fill(detailQuietFill))
                 }
             }
-            .foregroundStyle(tab == id ? PulseTheme.emberGlowBottom : Color.secondary)
+            .foregroundStyle(tab == id ? detailAccent : Color.secondary)
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
         }
@@ -1423,7 +1432,7 @@ private struct HubAppDetailSheet: View {
         .overlay(alignment: .bottom) {
             if tab == id {
                 Capsule()
-                    .fill(PulseTheme.emberGlowBottom)
+                    .fill(detailAccent)
                     .frame(width: 44, height: 2.5)
                     .offset(y: 1)
             }
@@ -1438,9 +1447,9 @@ private struct HubAppDetailSheet: View {
     private var iconTile: some View {
         Text(String(currentApp.name.prefix(1)))
             .font(.title3.weight(.bold))
-            .foregroundStyle(.white)
+            .foregroundStyle(detailActionInk)
             .frame(width: 48, height: 48)
-            .background(PulseTheme.emberGlowBottom, in: Circle())
+            .background(detailAccent, in: Circle())
     }
 
     /// Web InstallerStack (:102-125) - up to 6 most-recent installer
@@ -1495,7 +1504,7 @@ private struct HubAppDetailSheet: View {
                     Text("\(installs)")
                         .font(.system(size: 24, weight: .black, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(PulseTheme.emberGlowBottom)
+                        .foregroundStyle(detailAccent)
                         .contentTransition(.numericText())
                         .animation(.default, value: installs)
                     Text("member\(installs == 1 ? "" : "s") connected")
@@ -1526,9 +1535,9 @@ private struct HubAppDetailSheet: View {
             .padding(.vertical, 11)
             .background(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(installed ? PulseTheme.emberGlowBottom.opacity(0.12) : PulseTheme.emberGlowBottom),
+                    .fill(installed ? detailAccent.opacity(0.12) : detailAccent),
             )
-            .foregroundStyle(installed ? PulseTheme.emberGlowBottom : (seasonal ? PulseTheme.emberChrome : .white))
+            .foregroundStyle(installed ? detailAccent : detailActionInk)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(installed ? "Disconnect from \(currentApp.name)" : "Connect to \(currentApp.name)")
@@ -1586,7 +1595,7 @@ private struct HubAppDetailSheet: View {
                     // Web: "Connected on {formatDay}" (per-viewer truth).
                     Text("Connected on \(PulseFormat.hubDayStamp(stamp))")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(PulseTheme.emberGlowBottom)
+                        .foregroundStyle(detailAccent)
                 }
                 HStack(spacing: 8) {
                     connectButton
@@ -1596,7 +1605,7 @@ private struct HubAppDetailSheet: View {
             .padding(14)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                    .fill(detailQuietFill),
             )
 
             // Real matrix fields (web OverviewPanel labels).
@@ -1615,7 +1624,7 @@ private struct HubAppDetailSheet: View {
             Text(label)
                 .font(.system(size: 11, weight: .semibold))
                 .textCase(.uppercase)
-                .foregroundStyle(accent ? PulseTheme.emberGlowBottom : Color.secondary)
+                .foregroundStyle(accent ? detailAccent : Color.secondary)
             Text(value)
                 .font(.system(size: 13.5, weight: .medium))
         }
@@ -1623,7 +1632,7 @@ private struct HubAppDetailSheet: View {
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                .fill(detailQuietFill),
         )
     }
 
@@ -1656,9 +1665,9 @@ private struct HubAppDetailSheet: View {
                                 VStack(spacing: 5) {
                                     Text(String(relatedApp.name.prefix(1)))
                                         .font(.system(size: 17, weight: .bold))
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(detailActionInk)
                                         .frame(width: 40, height: 40)
-                                        .background(PulseTheme.emberGlowBottom, in: Circle())
+                                        .background(detailAccent, in: Circle())
                                     Text(relatedApp.name)
                                         .font(.system(size: 11.5, weight: .bold))
                                         .foregroundStyle(PulseTheme.titleOnPanel)
@@ -1672,7 +1681,7 @@ private struct HubAppDetailSheet: View {
                                 .padding(.vertical, 12)
                                 .background(
                                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                        .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                                        .fill(detailQuietFill),
                                 )
                             }
                             .buttonStyle(.plain)
@@ -1714,8 +1723,8 @@ private struct HubAppDetailSheet: View {
                             .font(.system(size: 13, weight: .bold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 11)
-                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(PulseTheme.emberGlowBottom))
-                            .foregroundStyle(.white)
+                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(detailAccent))
+                            .foregroundStyle(detailActionInk)
                     }
                     .buttonStyle(.plain)
                 }
@@ -1723,7 +1732,7 @@ private struct HubAppDetailSheet: View {
                 .padding(16)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                        .fill(detailQuietFill),
                 )
             } else if let state = community, let conversation = state.conversation {
                 let memberCount = state.memberCount ?? conversation.members.count
@@ -1743,15 +1752,15 @@ private struct HubAppDetailSheet: View {
                             .font(.system(size: 10, weight: .bold))
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
-                            .background(Capsule().fill(state.joined == true ? PulseTheme.emberGlowBottom.opacity(0.12) : Color(uiColor: .secondarySystemBackground)))
-                            .foregroundStyle(state.joined == true ? PulseTheme.emberGlowBottom : Color.secondary)
+                            .background(Capsule().fill(state.joined == true ? detailAccent.opacity(0.12) : Color(uiColor: .secondarySystemBackground)))
+                            .foregroundStyle(state.joined == true ? detailAccent : Color.secondary)
                     }
                     communityButton
                 }
                 .padding(14)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                        .fill(detailQuietFill),
                 )
 
                 // Real participant roster, ≤8 rows (web CommunityPanel).
@@ -1779,7 +1788,7 @@ private struct HubAppDetailSheet: View {
                             if member.role == "admin" {
                                 Label("Admin", systemImage: "crown.fill")
                                     .font(.system(size: 9.5, weight: .bold))
-                                    .foregroundStyle(PulseTheme.emberGlowBottom)
+                                    .foregroundStyle(detailAccent)
                             }
                         }
                         .padding(.horizontal, 12)
@@ -1791,7 +1800,7 @@ private struct HubAppDetailSheet: View {
                 }
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                        .fill(detailQuietFill),
                 )
             }
         }
@@ -1805,9 +1814,9 @@ private struct HubAppDetailSheet: View {
             HStack(spacing: 10) {
                 Text(String(currentApp.name.prefix(1)))
                     .font(.headline.weight(.bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(detailActionInk)
                     .frame(width: 36, height: 36)
-                    .background(PulseTheme.emberGlowBottom, in: Circle())
+                    .background(detailAccent, in: Circle())
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Your connection")
                         .font(.system(size: 13, weight: .bold))
@@ -1824,9 +1833,9 @@ private struct HubAppDetailSheet: View {
                         .padding(.horizontal, 14)
                         .padding(.vertical, 9)
                         .background(
-                            Capsule().fill(installed ? PulseTheme.emberGlowBottom.opacity(0.12) : PulseTheme.emberGlowBottom),
+                            Capsule().fill(installed ? detailAccent.opacity(0.12) : detailAccent),
                         )
-                        .foregroundStyle(installed ? PulseTheme.emberGlowBottom : Color.white)
+                        .foregroundStyle(installed ? detailAccent : detailActionInk)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(installed ? "Disconnect from \(currentApp.name)" : "Connect to \(currentApp.name)")
@@ -1835,7 +1844,7 @@ private struct HubAppDetailSheet: View {
             .padding(14)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                    .fill(detailQuietFill),
             )
 
             if vm.installStateFailed.contains(appId) {
@@ -1860,7 +1869,7 @@ private struct HubAppDetailSheet: View {
                 .padding(16)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                        .fill(detailQuietFill),
                 )
             } else {
                 let people = installState?.installers ?? []
@@ -1875,7 +1884,7 @@ private struct HubAppDetailSheet: View {
                         Text("\(installs)")
                             .font(.system(size: 12, weight: .black, design: .rounded))
                             .monospacedDigit()
-                            .foregroundStyle(PulseTheme.emberGlowBottom)
+                            .foregroundStyle(detailAccent)
                             .contentTransition(.numericText())
                             .animation(.default, value: installs)
                     }
@@ -1927,7 +1936,7 @@ private struct HubAppDetailSheet: View {
                 }
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                        .fill(detailQuietFill),
                 )
             }
         }
@@ -1952,7 +1961,7 @@ private struct HubAppDetailSheet: View {
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                .fill(detailQuietFill),
         )
         .accessibilityLabel(label)
     }
@@ -1975,7 +1984,7 @@ private struct HubAppDetailSheet: View {
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemBackground).opacity(0.5)),
+                .fill(detailQuietFill),
         )
         .accessibilityElement(children: .contain)
     }

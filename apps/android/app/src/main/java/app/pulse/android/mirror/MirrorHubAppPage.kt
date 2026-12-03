@@ -55,6 +55,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -217,6 +219,9 @@ private fun MirrorHubAppContent(
         else joinCommunity()
     }
 
+    val chromeAccent = BotanicalChrome.accent
+    val actionInk = app.pulse.ui.pulseInkOnAccent(chromeAccent)
+    val secondaryInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     Column(
         Modifier
             .fillMaxSize()
@@ -232,23 +237,23 @@ private fun MirrorHubAppContent(
             Modifier
                 .fillMaxWidth()
                 .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
-                .border(1.dp, SubPageInk.PanelBorder)
+                .border(1.dp, BotanicalChrome.border)
                 .padding(start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
                 Modifier
-                    .size(40.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
-                    .background(Color(0x14FFFFFF))
+                    .background(BotanicalChrome.field)
                     .mirrorPressClick(onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onBack()
                     }),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LChevronLeft", tint = SubPageInk.Zinc300, modifier = Modifier.size(19.dp))
+                MirrorLucideIcon("LChevronLeft", tint = chromeAccent, modifier = Modifier.size(19.dp))
             }
             Column(Modifier.weight(1f)) {
                 Text(
@@ -261,7 +266,7 @@ private fun MirrorHubAppContent(
                 )
                 Text(
                     app.category,
-                    color = SubPageInk.Zinc500,
+                    color = secondaryInk,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
@@ -298,6 +303,7 @@ private fun MirrorHubAppContent(
                         Modifier
                             .weight(1f)
                             .heightIn(min = 44.dp)
+                            .semantics { this.selected = selected }
                             .mirrorPressClick(onClick = {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 tab = index
@@ -308,7 +314,7 @@ private fun MirrorHubAppContent(
                     ) {
                         Text(
                             label,
-                            color = if (selected) SubPageInk.Amber400 else SubPageInk.Zinc500,
+                            color = if (selected) chromeAccent else secondaryInk,
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -345,7 +351,7 @@ private fun MirrorHubAppContent(
                     .height(2.5.dp)
                     .clip(CircleShape)
                     .background(
-                        Brush.horizontalGradient(listOf(SubPageInk.Amber400, SubPageInk.Amber600)),
+                        Brush.horizontalGradient(listOf(chromeAccent.copy(alpha = 0.58f), chromeAccent)),
                     ),
             )
             Box(
@@ -522,7 +528,7 @@ private fun MirrorHubAppContent(
                                                 }
                                                 Text(
                                                     "member" + if (installs == 1) "" else "s" + " connected",
-                                                    color = SubPageInk.Zinc500,
+                                                    color = secondaryInk,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Medium,
                                                 )
@@ -601,11 +607,11 @@ private fun MirrorHubAppContent(
                                             .then(
                                                 if (installed) {
                                                     Modifier
-                                                        .background(Color(0x1AF59E0B))
-                                                        .border(1.dp, Color(0x66F59E0B), RoundedCornerShape(12.dp))
+                                                        .background(chromeAccent.copy(alpha = 0.14f))
+                                                        .border(1.dp, chromeAccent.copy(alpha = 0.42f), RoundedCornerShape(12.dp))
                                                 } else {
                                                     Modifier
-                                                        .background(Brush.horizontalGradient(listOf(SubPageInk.Amber600, Color(0xFFB45309))))
+                                                        .background(chromeAccent)
                                                 },
                                             )
                                             .mirrorPressClick(enabled = !busy, onClick = { toggleConnect() })
@@ -614,31 +620,31 @@ private fun MirrorHubAppContent(
                                         horizontalArrangement = Arrangement.Center,
                                     ) {
                                         if (busy) {
-                                            MirrorLucideIcon("LLoaderCircle", tint = if (installed) SubPageInk.Amber400 else Color.White, modifier = Modifier.size(16.dp))
+                                            MirrorLucideIcon("LLoaderCircle", tint = if (installed) chromeAccent else actionInk, modifier = Modifier.size(16.dp))
                                             Spacer(Modifier.width(6.dp))
                                             Text(
                                                 if (installed) "Disconnecting" else "Connecting",
-                                                color = if (installed) SubPageInk.Amber400 else Color.White,
+                                                color = if (installed) chromeAccent else actionInk,
                                                 fontSize = 13.sp,
                                                 fontWeight = FontWeight.Bold,
                                             )
                                         } else if (installed) {
                                             HubPingDot()
                                             Spacer(Modifier.width(6.dp))
-                                            MirrorLucideIcon("LCheck", tint = SubPageInk.Amber400, modifier = Modifier.size(16.dp))
+                                            MirrorLucideIcon("LCheck", tint = chromeAccent, modifier = Modifier.size(16.dp))
                                             Spacer(Modifier.width(2.dp))
                                             Text(
                                                 "Connected",
-                                                color = SubPageInk.Amber400,
+                                                color = chromeAccent,
                                                 fontSize = 13.sp,
                                                 fontWeight = FontWeight.Bold,
                                             )
                                         } else {
-                                            MirrorLucideIcon("LPlus", tint = Color.White, modifier = Modifier.size(16.dp))
+                                            MirrorLucideIcon("LPlus", tint = actionInk, modifier = Modifier.size(16.dp))
                                             Spacer(Modifier.width(6.dp))
                                             Text(
                                                 "Connect",
-                                                color = Color.White,
+                                                color = actionInk,
                                                 fontSize = 13.sp,
                                                 fontWeight = FontWeight.Bold,
                                             )
@@ -710,7 +716,7 @@ private fun MirrorHubAppContent(
                                                 ) {
                                                     Text(
                                                         app.name,
-                                                        color = SubPageInk.Zinc500,
+                                                        color = secondaryInk,
                                                         fontSize = 11.sp,
                                                         fontWeight = FontWeight.Bold,
                                                         letterSpacing = 1.sp,
@@ -778,7 +784,7 @@ private fun MirrorHubAppContent(
                         ) {
                             Text(
                                 "What it ships",
-                                color = SubPageInk.Zinc500,
+                                color = secondaryInk,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 letterSpacing = 1.6.sp,
@@ -824,7 +830,7 @@ private fun MirrorHubAppContent(
                                 ) {
                                     Text(
                                         "More in " + app.category.substringBefore(" /"),
-                                        color = SubPageInk.Zinc500,
+                                        color = secondaryInk,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         letterSpacing = 1.6.sp,
@@ -878,7 +884,7 @@ private fun MirrorHubAppContent(
                                             )
                                             Text(
                                                 "#" + r.n.toString().padStart(3, '0'),
-                                                color = SubPageInk.Zinc500,
+                                                color = secondaryInk,
                                                 fontSize = 9.5.sp,
                                                 fontWeight = FontWeight.SemiBold,
                                             )
@@ -1438,12 +1444,15 @@ private fun HubAppConnectorsPanel(
 ) {
     val installed = status?.installed == true
     // viewer connect-state card (web 798-843)
+    val accent = BotanicalChrome.accent
+    val actionInk = app.pulse.ui.pulseInkOnAccent(accent)
+    val secondaryInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
-            .border(1.dp, if (installed) Color(0x66F59E0B) else SubPageInk.PanelBorder, RoundedCornerShape(16.dp))
+            .border(1.dp, if (installed) accent.copy(alpha = 0.42f) else SubPageInk.PanelBorder, RoundedCornerShape(16.dp))
             .padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1467,7 +1476,7 @@ private fun HubAppConnectorsPanel(
                         installed && !status?.installedAt.isNullOrBlank() -> "Connected on " + hubAppFormatDay(status?.installedAt)
                         else -> "Not connected yet"
                     },
-                    color = SubPageInk.Zinc500,
+                    color = secondaryInk,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
@@ -1479,30 +1488,30 @@ private fun HubAppConnectorsPanel(
                     .heightIn(min = 44.dp)
                     .widthIn(min = 108.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (installed) Color(0x1AF59E0B) else SubPageInk.Amber600)
-                    .border(1.dp, if (installed) Color(0x66F59E0B) else Color.Transparent, RoundedCornerShape(12.dp))
+                    .background(if (installed) accent.copy(alpha = 0.14f) else accent)
+                    .border(1.dp, if (installed) accent.copy(alpha = 0.42f) else Color.Transparent, RoundedCornerShape(12.dp))
                     .mirrorPressClick(enabled = !busy, onClick = onToggle)
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
                 if (busy) {
-                    MirrorLucideIcon("LLoaderCircle", tint = if (installed) SubPageInk.Amber400 else Color.White, modifier = Modifier.size(16.dp))
+                    MirrorLucideIcon("LLoaderCircle", tint = if (installed) accent else actionInk, modifier = Modifier.size(16.dp))
                 } else if (installed) {
-                    MirrorLucideIcon("LCheck", tint = SubPageInk.Amber400, modifier = Modifier.size(15.dp))
+                    MirrorLucideIcon("LCheck", tint = accent, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(
                         "Connected",
-                        color = SubPageInk.Amber400,
+                        color = accent,
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
                     )
                 } else {
-                    MirrorLucideIcon("LPlus", tint = Color.White, modifier = Modifier.size(15.dp))
+                    MirrorLucideIcon("LPlus", tint = actionInk, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(
                         "Connect",
-                        color = Color.White,
+                        color = actionInk,
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -1544,7 +1553,7 @@ private fun HubAppConnectorsPanel(
                 ) {
                     Text(
                         "Connected members",
-                        color = SubPageInk.Zinc500,
+                        color = secondaryInk,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.6.sp,
@@ -1552,7 +1561,7 @@ private fun HubAppConnectorsPanel(
                     )
                     Text(
                         status.installs.toString(),
-                        color = SubPageInk.Amber400,
+                        color = accent,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Black,
                     )
@@ -1590,7 +1599,7 @@ private fun HubAppConnectorsPanel(
                             )
                             Text(
                                 u.username?.let { "@" + it } ?: "Pulse member",
-                                color = SubPageInk.Zinc500,
+                                color = secondaryInk,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium,
                                 maxLines = 1,
@@ -1600,7 +1609,7 @@ private fun HubAppConnectorsPanel(
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
                                 "connected",
-                                color = SubPageInk.Zinc500,
+                                color = secondaryInk,
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Medium,
                             )
@@ -1621,7 +1630,7 @@ private fun HubAppConnectorsPanel(
                     Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0x0DFFFFFF)))
                     Text(
                         "+" + extra + " more connected",
-                        color = SubPageInk.Zinc500,
+                        color = secondaryInk,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center,
@@ -1692,12 +1701,12 @@ private fun HubAppStateCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
-            .border(1.dp, Color(0x2EFFFFFF), RoundedCornerShape(16.dp))
+            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        MirrorLucideIcon(glyph, tint = SubPageInk.Zinc400, modifier = Modifier.size(20.dp))
+        MirrorLucideIcon(glyph, tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
         Text(
             title,
             color = SubPageInk.Zinc100,
@@ -1707,7 +1716,7 @@ private fun HubAppStateCard(
         )
         Text(
             body,
-            color = SubPageInk.Zinc500,
+            color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
@@ -1716,13 +1725,13 @@ private fun HubAppStateCard(
         if (actionLabel != null) {
             Box(
                 Modifier
-                    .heightIn(min = 36.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
                     .border(1.dp, SubPageInk.PanelBorder, CircleShape)
                     .mirrorPressClick(onClick = onAction)
                     .padding(horizontal = 18.dp, vertical = 8.dp),
             ) {
-                Text(actionLabel, color = SubPageInk.Zinc300, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(actionLabel, color = BotanicalChrome.accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
