@@ -30,6 +30,11 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var settingsAccent: Color { seasonal ? PulseTheme.emberGlowTop : .white }
+
 
     @State private var probing = false
     @State private var probeResult: ProbeResult?
@@ -109,7 +114,7 @@ struct SettingsView: View {
                 }
                 .environment(\.colorScheme, .dark)
             }
-            .tint(.white)
+            .tint(settingsAccent)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -342,7 +347,7 @@ struct SettingsView: View {
                     Text("System").tag("system")
                 }
                 .pickerStyle(.segmented)
-                .tint(.white)
+                .tint(settingsAccent)
             }
             .padding(.vertical, 4)
 
@@ -610,7 +615,7 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .tint(.white)
+                .tint(settingsAccent)
             }
             .padding(.vertical, 4)
 
@@ -627,7 +632,7 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .tint(.white)
+                .tint(settingsAccent)
             }
             .padding(.vertical, 4)
 
@@ -644,7 +649,7 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .tint(.white)
+                .tint(settingsAccent)
             }
             .padding(.vertical, 4)
 
@@ -1062,14 +1067,17 @@ struct SettingsView: View {
 
     /// Web StatTile twin: icon over the value over the label.
     private func footprintTile(icon: String, value: Int?, label: String) -> some View {
-        VStack(spacing: 3) {
+        let valueLabel = value.map { String($0) } ?? "Unavailable"
+        return VStack(spacing: 3) {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(PulseTheme.emberGlowTop)
-            Text("\(value ?? 0)")
+            Text(valueLabel)
                 .font(.system(size: 17, weight: .black, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(.white)
+                .foregroundStyle(PulseTheme.titleOnPanel)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             Text(label)
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
@@ -1082,7 +1090,7 @@ struct SettingsView: View {
                 .fill(Color.white.opacity(0.05)),
         )
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label): \(value ?? 0)")
+        .accessibilityLabel("\(label): \(valueLabel)")
     }
 
     @ViewBuilder
@@ -1105,9 +1113,9 @@ struct SettingsView: View {
                 Image(systemName: "arrow.clockwise")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .rotationEffect(.degrees(footprintLoading ? 360 : 0))
-                    .animation(footprintLoading ? .linear(duration: 0.9).repeatForever(autoreverses: false) : .default, value: footprintLoading)
-                    .frame(width: 30, height: 30)
+                    .rotationEffect(.degrees(footprintLoading && !systemReduceMotion ? 360 : 0))
+                    .animation(systemReduceMotion ? nil : footprintLoading ? .linear(duration: 0.9).repeatForever(autoreverses: false) : .default, value: footprintLoading)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -1352,7 +1360,7 @@ struct SettingsView: View {
                 }
                 .accessibilityLabel("Retry unconfirmed settings")
                     .font(.system(size: 11.5, weight: .medium))
-                    .foregroundStyle(PulseTheme.emberOnline)
+                    .foregroundStyle(settingsAccent)
                     .padding(.top, 2)
             }
         }
@@ -1362,20 +1370,20 @@ struct SettingsView: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// PULSE EMBER (EMB-I) - the row glyph: a plain white 80% symbol (the
-    /// old accent tile is gone), shared by every row primitive.
+    /// App settings share one glyph role across all nested sections.
     private func emberTileIcon(_ name: String) -> some View {
         Image(systemName: name)
             .font(.system(size: 14, weight: .medium))
-            .foregroundStyle(Color.white.opacity(0.80))
+            .foregroundStyle(seasonal ? settingsAccent : Color.white.opacity(0.80))
             .frame(width: 24)
+            .accessibilityHidden(true)
     }
 
     private var cardPanel: some View {
-        // PULSE EMBER (EMB-I) - section card: white 5% fill, 16pt radius,
-        // no rim (the ember card language from the reference screens).
-        RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .fill(Color.white.opacity(0.05))
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        return shape
+            .fill(seasonal ? PulseTheme.emberChrome.opacity(0.88) : Color.white.opacity(0.05))
+            .overlay(shape.strokeBorder(seasonal ? PulseTheme.hairlinePanel : .clear, lineWidth: 1))
     }
 
     private func settingsRow(icon: String, label: String, value: String) -> some View {
@@ -1449,7 +1457,7 @@ struct SettingsView: View {
                 onChange(newValue)
             }))
             .labelsHidden()
-            .tint(.white)
+            .tint(settingsAccent)
             .fixedSize()
         }
         .frame(minHeight: 44)

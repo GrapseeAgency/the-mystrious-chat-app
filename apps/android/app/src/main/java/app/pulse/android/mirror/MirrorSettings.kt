@@ -17,6 +17,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -356,7 +357,7 @@ internal fun MirrorSettingsScreen(
                     Column(Modifier.weight(1f).padding(start = 4.dp)) {
                         Text(
                             "PULSE",
-                            color = SubPageInk.Zinc500,
+                            color = settingsSecondaryInk,
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.4.sp,
@@ -405,7 +406,7 @@ internal fun MirrorSettingsScreen(
                     }
                     Text(
                         "Pulse v$SETTINGS_VERSION - every control here is live.",
-                        color = SubPageInk.Zinc500,
+                        color = settingsSecondaryInk,
                         fontSize = 11.sp,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
@@ -570,12 +571,15 @@ internal fun MirrorSettingsScreen(
 
 // root + shared building blocks
 
+private val settingsSecondaryInk: Color
+    @Composable get() = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
+
 @Composable
 private fun SettingsGroup(label: String, content: @Composable () -> Unit) {
     Column(Modifier.padding(bottom = 18.dp)) {
         Text(
             label.uppercase(),
-            color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
+            color = settingsSecondaryInk,
             fontSize = 10.5.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.4.sp,
@@ -613,7 +617,7 @@ private fun settingsRootRow(def: SettingsSection, hints: Map<SettingsSection, St
             Text(def.label, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             Text(
                 hints[def] ?: "",
-                color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
+                color = settingsSecondaryInk,
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -643,9 +647,10 @@ private fun SettingsIconTile(glyph: String, phosphor: Boolean = false) {
 @Composable
 private fun SettingsStatusBadge(tone: String, text: String) {
     val (bg, fg) = when (tone) {
-        "ok", "warn" -> Color(0x1AF59E0B) to SubPageInk.Amber400
+        "ok" -> BotanicalChrome.accent.copy(alpha = 0.14f) to BotanicalChrome.accent
+        "warn" -> Color(0x1AF59E0B) to SubPageInk.Amber400
         "off" -> Color(0x1AF43F5E) to SubPageInk.Rose400
-        else -> Color(0x14FFFFFF) to SubPageInk.Zinc400
+        else -> BotanicalChrome.field to settingsSecondaryInk
     }
     Box(
         Modifier
@@ -675,7 +680,7 @@ private fun SettingsStaticRow(
         Column(Modifier.weight(1f)) {
             Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             if (caption.isNotBlank()) {
-                Text(caption, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
+                Text(caption, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
             }
         }
         trailing?.invoke()
@@ -697,12 +702,15 @@ private fun SettingsToggleRow(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (pressed) Color.White.copy(alpha = 0.04f) else Color.Transparent)
-            .clickable(
+            .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.09f) else Color.Transparent)
+            .toggleable(
+                value = checked,
                 interactionSource = interaction,
                 indication = null,
                 enabled = enabled,
-            ) { onCheckedChange(!checked) }
+                role = Role.Switch,
+                onValueChange = onCheckedChange,
+            )
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -710,19 +718,20 @@ private fun SettingsToggleRow(
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
             Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            Text(description, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
+            Text(description, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
         }
-        SettingsSwitch(checked = checked, enabled = enabled, onChange = onCheckedChange)
+        SettingsSwitch(checked = checked, enabled = enabled)
     }
 }
 
 /** Minimal glass switch - 40x22dp track, sliding 18dp knob (web Switch geometry). */
 @Composable
-private fun SettingsSwitch(checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+private fun SettingsSwitch(checked: Boolean, enabled: Boolean) {
+    val accent = BotanicalChrome.accent
     val track = when {
-        !enabled -> Color(0x26FFFFFF)
-        checked -> BotanicalChrome.control(SubPageInk.Amber500, 0xFFF2AAC8, 0xFFB7D6C6)
-        else -> Color(0x33FFFFFF)
+        checked && enabled -> accent
+        checked -> accent.copy(alpha = 0.45f)
+        else -> BotanicalChrome.field
     }
     Row(
         Modifier
@@ -730,7 +739,7 @@ private fun SettingsSwitch(checked: Boolean, enabled: Boolean = true, onChange: 
             .height(22.dp)
             .clip(CircleShape)
             .background(track)
-            .clickable(enabled = enabled) { onChange(!checked) }
+            .border(1.dp, if (checked && enabled) accent else BotanicalChrome.border, CircleShape)
             .padding(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -739,7 +748,7 @@ private fun SettingsSwitch(checked: Boolean, enabled: Boolean = true, onChange: 
             Modifier
                 .size(18.dp)
                 .clip(CircleShape)
-                .background(if (checked) Color(0xFF20150C) else Color.White),
+                .background(if (checked && enabled) app.pulse.ui.pulseInkOnAccent(accent) else BotanicalChrome.text.copy(alpha = if (enabled) 0.88f else 0.52f)),
         )
         if (!checked) Spacer(Modifier.weight(1f))
     }
@@ -771,7 +780,7 @@ private fun SettingsPickerRow(
             if (caption.isNotBlank()) {
                 Text(
                     caption,
-                    color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
+                    color = settingsSecondaryInk,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     maxLines = 2,
@@ -810,7 +819,7 @@ private fun SettingsPickerBlock(
             Column(Modifier.weight(1f)) {
                 Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 if (caption.isNotBlank()) {
-                    Text(caption, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
+                    Text(caption, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
                 }
             }
         }
@@ -885,7 +894,7 @@ private fun SettingsActionRow(
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
             Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            Text(caption, color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2), fontSize = 12.sp, lineHeight = 16.sp)
+            Text(caption, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
         }
         Box(
             Modifier
@@ -908,7 +917,7 @@ private fun SettingsActionRow(
 private fun SettingsFooterNote(text: String) {
     Text(
         text,
-        color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
+        color = settingsSecondaryInk,
         fontSize = 11.5.sp,
         lineHeight = 17.sp,
         modifier = Modifier
@@ -1114,13 +1123,13 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
                 }
                 Text(
                     if (!user?.handle.isNullOrBlank()) "@${user?.handle}" else "No handle yet",
-                    color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
+                    color = settingsSecondaryInk,
                     fontSize = 12.5.sp,
                 )
                 if (statusLine.isNotBlank()) {
                     Text(
                         statusLine,
-                        color = SubPageInk.Zinc600,
+                        color = settingsSecondaryInk,
                         fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -1133,7 +1142,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
                             .withZone(java.time.ZoneId.systemDefault()).format(parsed)
                         Text(
                             "Member since $stamp",
-                            color = SubPageInk.Zinc600,
+                            color = settingsSecondaryInk,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(top = 2.dp),
@@ -1164,7 +1173,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
                 Text("User ID", color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     viewerId.ifBlank { "-" },
-                    color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
+                    color = settingsSecondaryInk,
                     fontSize = 11.5.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1422,19 +1431,24 @@ private fun ChatSection(
                                 .background(Brush.linearGradient(w.colors))
                                 .border(
                                     1.dp,
-                                    if (selected) SubPageInk.Amber500 else Color(0x1AFFFFFF),
+                                    if (selected) BotanicalChrome.accent else BotanicalChrome.border,
                                     RoundedCornerShape(10.dp),
                                 ),
                             contentAlignment = Alignment.Center,
                         ) {
                             if (selected) {
-                                MirrorLucideIcon("LCheck", tint = SubPageInk.Amber400, modifier = Modifier.size(16.dp))
+                                Box(
+                                    Modifier.size(24.dp).clip(CircleShape).background(BotanicalChrome.accent),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    MirrorLucideIcon("LCheck", tint = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent), modifier = Modifier.size(14.dp))
+                                }
                             }
                         }
                         Spacer(Modifier.height(4.dp))
                         Text(
                             w.label,
-                            color = if (selected) SubPageInk.Amber400 else SubPageInk.Zinc500,
+                            color = if (selected) BotanicalChrome.accent else settingsSecondaryInk,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -1798,32 +1812,31 @@ private fun PrivacySection(
                     when {
                         !showBlocked && blockError != null -> "Could not confirm blocked accounts"
                         !blocksLoaded -> "Open to review blocked accounts"
-                        blocks.isEmpty() -> "No blocked accounts"
-                        loadingBlocks -> "Loading..."
+                        loadingBlocks -> "Loading…"
                         blocks.isEmpty() -> "No blocked accounts"
                         blocks.size == 1 -> "1 account blocked"
                         else -> "${blocks.size} accounts blocked"
                     },
-                    color = SubPageInk.Zinc500,
+                    color = settingsSecondaryInk,
                     fontSize = 12.sp,
                 )
             }
             MirrorLucideIcon(
                 "LChevronDown",
-                tint = SubPageInk.Zinc500,
+                tint = settingsSecondaryInk,
                 modifier = Modifier.size(16.dp),
             )
         }
         if (showBlocked) {
             if (blockError != null) {
-                Text(blockError!!, color = SubPageInk.Zinc500, fontSize = 12.sp)
+                Text(blockError!!, color = settingsSecondaryInk, fontSize = 12.sp)
                 androidx.compose.material3.TextButton(enabled = busyId == null && !loadingBlocks,
                     onClick = { actionScope.launch { reloadBlocks() } }) { Text("Retry list") }
             }
             if (blocks.isEmpty() && blockError == null) {
                 Text(
                     if (loadingBlocks) "Loading..." else "Nobody is blocked. Blocked accounts cannot message you in direct chats.",
-                    color = SubPageInk.Zinc500,
+                    color = settingsSecondaryInk,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
@@ -1866,7 +1879,7 @@ private fun PrivacySection(
                             }
                             Text(
                                 if (stamp != null) "Blocked $stamp" else "Blocked",
-                                color = SubPageInk.Zinc600,
+                                color = settingsSecondaryInk,
                                 fontSize = 11.sp,
                             )
                         }
@@ -2067,7 +2080,7 @@ private fun DataSection(
     ) {
         Text(
             "YOUR FOOTPRINT",
-            color = SubPageInk.Zinc500,
+            color = settingsSecondaryInk,
             fontSize = 10.5.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.4.sp,
@@ -2091,7 +2104,7 @@ private fun DataSection(
                 SettingsIconTile("LDatabase")
                 Column(Modifier.weight(1f)) {
                     Text("Live counts", color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Straight from the Pulse database.", color = SubPageInk.Zinc500, fontSize = 12.sp)
+                    Text("Straight from the Pulse database.", color = settingsSecondaryInk, fontSize = 12.sp)
                 }
                 Box(
                     Modifier
@@ -2102,7 +2115,7 @@ private fun DataSection(
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    MirrorLucideIcon("LRefreshCw", tint = SubPageInk.Zinc500, modifier = Modifier.size(16.dp))
+                    MirrorLucideIcon("LRefreshCw", tint = settingsSecondaryInk, modifier = Modifier.size(16.dp))
                 }
             }
             when {
@@ -2118,7 +2131,7 @@ private fun DataSection(
                 loading -> {
                     Text(
                         "Loading your footprint...",
-                        color = SubPageInk.Zinc500,
+                        color = settingsSecondaryInk,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(bottom = 4.dp),
                     )
@@ -2158,8 +2171,8 @@ private fun DataSection(
 
     SettingsGroup("Local data") {
         if (armed != null) Text("Tap Confirm to permanently remove the selected local data. An in-flight send may still arrive.",
-            color = SubPageInk.Zinc500, fontSize = 12.sp)
-        actionError?.let { Text(it, color = SubPageInk.Zinc500, fontSize = 12.sp) }
+            color = settingsSecondaryInk, fontSize = 12.sp)
+        actionError?.let { Text(it, color = settingsSecondaryInk, fontSize = 12.sp) }
         SettingsActionRow(
             glyph = "LFileText",
             title = "Composer drafts",
@@ -2252,13 +2265,13 @@ private fun AboutSection() {
             }
             Column(Modifier.weight(1f)) {
                 Text("Pulse", color = SubPageInk.Zinc50, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("Real-time chat with a built-in economy", color = SubPageInk.Zinc500, fontSize = 12.sp)
+                Text("Real-time chat with a built-in economy", color = settingsSecondaryInk, fontSize = 12.sp)
             }
             SettingsStatusBadge("info", "v$SETTINGS_VERSION")
         }
         Text(
             "Chats, groups, topics, threads, polls, games, red packets, voice rooms, stages and the Hub economy all run on the real Pulse API with zero mock data - and every control in these settings is backed by live state.",
-            color = SubPageInk.Zinc500,
+            color = settingsSecondaryInk,
             fontSize = 12.5.sp,
             lineHeight = 18.sp,
             modifier = Modifier.padding(top = 12.dp),
@@ -2307,7 +2320,7 @@ private fun AboutSection() {
                 Text("GitHub repository", color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "GrapseeAgency/the-mystrious-chat-app",
-                    color = SubPageInk.Zinc500,
+                    color = settingsSecondaryInk,
                     fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -2328,7 +2341,7 @@ private fun AboutSection() {
         Text("Made with Pulse", color = SubPageInk.Zinc300, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         Text(
             "Version $SETTINGS_VERSION · chats, hub economy and settings sync live",
-            color = SubPageInk.Zinc600,
+            color = settingsSecondaryInk,
             fontSize = 11.sp,
         )
     }
