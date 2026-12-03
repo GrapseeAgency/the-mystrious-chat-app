@@ -540,7 +540,6 @@ class PulseRepositoryImpl constructor(
         if(!current()||!goLiveMode)return
         scope.launch { runGoCallTransport(owner,epoch) }
         var fingerprint:String?=null
-        var deletionCursor=""
         var nextFull=0L
         var nextHeartbeat=0L
         var failures=0
@@ -576,7 +575,7 @@ class PulseRepositoryImpl constructor(
                 try{
                     // Retirement proof precedes inbox/history merging. Never
                     // infer deletion from a missing inbox item or failed GET.
-                    deletionCursor=reconcileDmReceiptPage(owner,epoch,deletionCursor)
+                    val moreRetirements = reconcileDmReceiptPage(owner, epoch)
                     requireConversationOwner(owner,epoch)
                     inboxRefreshVersion.incrementAndGet()
                     val inbox=refreshConversations()
@@ -588,7 +587,10 @@ class PulseRepositoryImpl constructor(
                     requireConversationOwner(owner,epoch)
                     fetchSettings()
                     eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                    if(inbox.isSuccess&&roomsOK){fingerprint=snapshot.fingerprint;nextFull=now+30_000}
+                    if(inbox.isSuccess&&roomsOK){
+                        fingerprint=snapshot.fingerprint
+                        nextFull = now + (if (moreRetirements) 2_000L else 30_000L)
+                    }
                     if(reconnected)flushOutbox()
                 }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){Log.w(TAG,"Go reconciliation deferred",e)}
             }
@@ -763,10 +765,9 @@ class PulseRepositoryImpl constructor(
             // poller storm. The existing syncFrom window re-checks edits AND
             // tombstones across the whole cached range (not just new rows).
             launch {
-                var deletionCursor=""
                 var cursor = 0
                 while (viewerId == userId && attachmentSession == savedEpoch) {
-                    deletionCursor=reconcileDmReceiptPage(userId,savedEpoch,deletionCursor)
+                    reconcileDmReceiptPage(userId, savedEpoch)
                     // Section-5 "Old Android expiry loss": rooms still holding a
                     // malformed-deadline row are visited FIRST so the next
                     // authoritative fetch rebuilds the poisoned value instead
@@ -6694,22 +6695,49 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Link not confirmed"))
         }
     }
-    private suspend fun reconcileDmReceiptPage(owner:String,epoch:String,after:String):String {
-        requireConversationOwner(owner,epoch)
-        return when(val page=api.anuxeveDmReceipts(owner,after)){
-            is PulseResult.Success->{
-                requireConversationOwner(owner,epoch)
-                try{
-                    for(receipt in page.value.receipts){
+    // Live and periodic recovery share one sweep and checkpoint. A page may
+    // replay after a crash, but cannot be skipped before every purge commits.
+    private val retirementSweepMutex = Mutex()
+    private suspend fun reconcileDmReceiptPage(owner: String, epoch: String): Boolean = retirementSweepMutex.withLock {
+        val gateway = api.recoveryGateway()
+        val go = goLiveMode
+        val key = "retirement-receipts:v1|" + recoveryKey(owner, gateway, go, "")
+        fun currentGateway(): Boolean {
+            requireConversationOwner(owner, epoch)
+            return api.recoveryGateway() == gateway && goLiveMode == go
+        }
+        try {
+            if (!currentGateway()) return@withLock false
+            val after = wave7Dao.get(key)?.json.orEmpty()
+            val response = api.anuxeveDmReceipts(owner, after)
+            if (!currentGateway()) return@withLock false
+            when (response) {
+                is PulseResult.Success -> {
+                    for (receipt in response.value.receipts) {
                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                        requireConversationOwner(owner,epoch)
-                        retireDm(receipt,owner,epoch)
+                        if (!currentGateway()) return@withLock false
+                        retireDm(receipt, owner, epoch)
                     }
-                    page.value.nextCursor.orEmpty()
-                }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
-                catch(error:Exception){Log.w(TAG,"Retirement receipt reconciliation deferred",error);after}
+                    if (!currentGateway()) return@withLock false
+                    val next = response.value.nextCursor
+                    // Receipts are ordered by room ID, not commit sequence.
+                    // Revisit the start after each full pass for late retirements.
+                    if (next == null) wave7Dao.delete(key)
+                    else wave7Dao.upsert(Wave7CacheEntity(key, next, System.currentTimeMillis()))
+                    if (!currentGateway()) return@withLock false
+                    next != null
+                }
+                is PulseResult.Failure -> {
+                    if (go && after.isNotEmpty() && response.status == 400 &&
+                        response.message == "Invalid retirement cursor.") wave7Dao.delete(key)
+                    false
+                }
             }
-            is PulseResult.Failure->after
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Log.w(TAG, "Retirement receipt reconciliation deferred", error)
+            false
         }
     }
     private fun retiredDmKey(room:String)="anuxeve-retired-dm:v1|"+room

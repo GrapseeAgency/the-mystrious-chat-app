@@ -274,6 +274,52 @@ public final class PulseSession: ObservableObject {
         requestSavedSync()
         retiredDmEvents.send(receipt.conversationId)
     }
+    private var retirementSweepFlights = Set<String>()
+
+    private func reconcileRetirementPage(owner: String, epoch: UUID, client: PulseAPIClient) async throws -> Bool {
+        guard generation == epoch, viewer?.id == owner, ready, isForeground, let store else {
+            throw CancellationError()
+        }
+        let go = goLiveMode
+        let gateway = client.baseURL.absoluteString
+        let key = "retirement-receipts:v1|" + (try store.recoveryCheckpointKey(
+            owner: owner, gateway: gateway + (go ? "|go" : "|legacy"), conversationId: ""
+        ))
+        let flight = epoch.uuidString + "|" + key
+        guard retirementSweepFlights.insert(flight).inserted else { return false }
+        defer { retirementSweepFlights.remove(flight) }
+        func checkScope() throws {
+            try Task.checkCancellation()
+            guard generation == epoch, viewer?.id == owner, ready, isForeground,
+                  api.baseURL.absoluteString == gateway, goLiveMode == go else { throw CancellationError() }
+        }
+        let after = try store.loadWave7Cache(key: key)?.json ?? ""
+        let page: AnuxeveDmReceiptPage?
+        do {
+            page = try await client.anuxeveDmReceipts(after: after)
+        } catch let failure as PulseAPIClient.Failure where go && !after.isEmpty &&
+            failure.status == 400 && failure.message == "Invalid retirement cursor." {
+            try checkScope()
+            try store.deleteWave7Cache(key: key)
+            return false
+        }
+        try checkScope()
+        guard let page else { return false }
+        for receipt in page.receipts {
+            try checkScope()
+            try acceptDmRetirement(receipt, epoch: epoch)
+        }
+        try checkScope()
+        // Purges are durable and idempotent; a crash before this write replays
+        // the page. A complete pass wraps to catch IDs retired out of order.
+        guard let next = page.nextCursor else {
+            try store.deleteWave7Cache(key: key)
+            return false
+        }
+        try store.saveWave7Cache(key: key, json: next, updatedAt: Int64(Date().timeIntervalSince1970 * 1000))
+        return true
+    }
+
     func reconcileDmRetirement(_ room:String) async{
         guard ready,let owner=viewer?.id else{return}
         let epoch=generation,client=api
@@ -458,17 +504,13 @@ public final class PulseSession: ObservableObject {
         })
         savedSyncTimer?.cancel()
         savedSyncTimer = Task { [weak self] in
-            var deletionCursor=""
             while !Task.isCancelled {
                 guard let self, self.generation == epoch else { return }
                 self.requestSavedSync()
                 self.requestComposerSync()
                 if self.ready && self.isForeground{
                     do{
-                        if let page=try await self.api.anuxeveDmReceipts(after:deletionCursor),!Task.isCancelled,self.generation==epoch{
-                            for receipt in page.receipts{try self.acceptDmRetirement(receipt,epoch:epoch)}
-                            deletionCursor=page.nextCursor ?? ""
-                        }
+                        _ = try await self.reconcileRetirementPage(owner: owner, epoch: epoch, client: self.api)
                     }catch{/* Retain the cursor and retry without treating network errors as deletion. */}
                 }
                 do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
@@ -1674,7 +1716,7 @@ public final class PulseSession: ObservableObject {
         }
         guard current(),goLiveMode else{return}
         nativeCallTask=Task{[weak self] in await self?.runNativeCallTransport(owner:owner,epoch:epoch)}
-        var fingerprint:String?,deletionCursor=""
+        var fingerprint: String?
         var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
         var failures=0
         while current() && goLiveMode{
@@ -1697,11 +1739,7 @@ public final class PulseSession: ObservableObject {
                     flushPendingSettings();flushPendingProfilePatches();requestSavedSync();flushOutbox()
                 }
                 if reconnected || live.fingerprint != fingerprint || now>=nextFull{
-                    if let page=try await client.anuxeveDmReceipts(after:deletionCursor){
-                        guard current(),isForeground else{continue}
-                        for receipt in page.receipts{try acceptDmRetirement(receipt,epoch:epoch)}
-                        deletionCursor=page.nextCursor ?? ""
-                    }
+                    let moreRetirements = try await reconcileRetirementPage(owner: owner, epoch: epoch, client: client)
                     guard current(),isForeground else{continue}
                     // Existing mounted surfaces consume the refresh tick. The
                     // headless merge also repairs durable cached edits/deletions.
@@ -1711,7 +1749,7 @@ public final class PulseSession: ObservableObject {
                     guard current(),isForeground else{continue}
                     realtimeRefreshTick+=1;noteInboxChanged();refreshOwnProfile()
                     signals.send(.privateFeedsChanged(userId:owner))
-                    fingerprint=live.fingerprint;nextFull=now+30
+                    fingerprint=live.fingerprint;nextFull=now+(moreRetirements ? 2 : 30)
                 }
                 try await Task.sleep(nanoseconds:2_000_000_000)
             }catch{
