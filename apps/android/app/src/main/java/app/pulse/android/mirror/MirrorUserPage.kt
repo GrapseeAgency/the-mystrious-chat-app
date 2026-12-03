@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -527,27 +528,30 @@ internal fun MirrorUserPage(
                             Row(
                                 Modifier.fillMaxWidth().padding(top = 8.dp).height(44.dp)
                                     .clip(RoundedCornerShape(16.dp))
-                                    .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
-                                    .background(MirrorArt.White7)
+                                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
+                                    .background(BotanicalChrome.field)
                                     .clickable(enabled = !reportBusy) { reportOpen = !reportOpen }
                                     .padding(horizontal = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                             ) {
-                                MirrorLucideIcon("LFlag", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-                                Text("Report $firstName", color = MirrorArt.Accent2, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                MirrorLucideIcon("LFlag", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
+                                Text("Report $firstName", color = BotanicalChrome.accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                             }
                             if (reportOpen) {
                                 Column(
                                     Modifier.fillMaxWidth().padding(top = 8.dp)
-                                        .clip(RoundedCornerShape(16.dp)).background(MirrorArt.White7).padding(10.dp),
+                                        .clip(RoundedCornerShape(16.dp)).background(BotanicalChrome.field).padding(10.dp),
                                 ) {
                                     if (reportDone) {
-                                        Text("Report sent. Thank you for keeping Pulse safe.", color = MirrorArt.Dim, fontSize = 12.sp)
+                                        Text("Report sent. Thank you for keeping Pulse safe.", color = BotanicalChrome.muted, fontSize = 12.sp)
                                     } else {
+                                        val canSubmitReport = reportReason != null && !reportBusy
+                                        val accent = BotanicalChrome.accent
+                                        val actionInk = app.pulse.ui.pulseInkOnAccent(accent)
                                         Text(
                                             "Why are you reporting $firstName?",
-                                            color = MirrorArt.Text, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                            color = BotanicalChrome.text, fontSize = 12.sp, fontWeight = FontWeight.Bold,
                                         )
                                         Spacer(Modifier.height(6.dp))
                                         // web ReportPanel REASONS verbatim
@@ -562,28 +566,28 @@ internal fun MirrorUserPage(
                                             val active = reportReason == reason.first
                                             Row(
                                                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                                                    .background(if (active) MirrorArt.ChipActive else Color.Transparent)
-                                                    .clickable(enabled = !reportBusy) { reportReason = reason.first }
+                                                    .background(if (active) BotanicalChrome.accent.copy(alpha = 0.15f) else Color.Transparent)
+                                                    .selectable(selected = active, enabled = !reportBusy, role = androidx.compose.ui.semantics.Role.RadioButton) { reportReason = reason.first }
                                                     .padding(horizontal = 8.dp, vertical = 6.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
                                             ) {
-                                                Text(reason.second, color = if (active) MirrorArt.Text else MirrorArt.TextSoft, fontSize = 12.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
+                                                Text(reason.second, color = if (active) accent else BotanicalChrome.text, fontSize = 12.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
                                             }
                                         }
                                         androidx.compose.foundation.text.BasicTextField(
                                             value = reportDetails,
                                             enabled = !reportBusy,
                                             onValueChange = { if (it.length <= 500) reportDetails = it },
-                                            textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 12.sp),
-                                            cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent2),
+                                            textStyle = androidx.compose.ui.text.TextStyle(color = BotanicalChrome.text, fontSize = 12.sp),
+                                            cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
                                             decorationBox = { inner ->
                                                 Box(
                                                     Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                                                        .background(MirrorArt.White10)
+                                                        .background(BotanicalChrome.field)
                                                         .padding(horizontal = 8.dp, vertical = 8.dp),
                                                 ) {
                                                     if (reportDetails.isBlank()) {
-                                                        Text("Extra details (optional)", color = MirrorArt.Faint, fontSize = 12.sp)
+                                                        Text("Extra details (optional)", color = BotanicalChrome.muted, fontSize = 12.sp)
                                                     }
                                                     inner()
                                                 }
@@ -593,8 +597,8 @@ internal fun MirrorUserPage(
                                         Row(
                                             Modifier.fillMaxWidth().padding(top = 8.dp).height(40.dp)
                                                 .clip(RoundedCornerShape(12.dp))
-                                                .background(if (reportReason != null && !reportBusy) MirrorArt.Accent else MirrorArt.White10)
-                                                .clickable(enabled = reportReason != null && !reportBusy) {
+                                                .background(if (canSubmitReport) accent else BotanicalChrome.field)
+                                                .clickable(enabled = canSubmitReport) {
                                                     val chosen = reportReason ?: return@clickable
                                                     val epoch = ownerEpoch ?: return@clickable
                                                     if (repository.attachmentSessionKey() != epoch) return@clickable
@@ -623,7 +627,7 @@ internal fun MirrorUserPage(
                                         ) {
                                             Text(
                                                 if (reportBusy) "Sending..." else "Send report",
-                                                color = if (reportReason != null) Color.White else MirrorArt.Faint,
+                                                color = if (canSubmitReport) actionInk else BotanicalChrome.muted,
                                                 fontSize = 12.sp, fontWeight = FontWeight.Bold,
                                             )
                                         }

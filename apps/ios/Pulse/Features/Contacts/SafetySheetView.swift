@@ -110,6 +110,8 @@ struct SafetySheetView: View {
     let peer: WireConversationMember
     @StateObject private var model = SafetyBadgeModel()
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
 
     var body: some View {
         NavigationStack {
@@ -179,7 +181,7 @@ struct SafetySheetView: View {
                             .font(.system(size: 15, weight: .semibold, design: .monospaced))
                             .foregroundStyle(PulseTheme.titleOnPanel)
                             .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(PulseTheme.glassFill))
+                            .background(RoundedRectangle(cornerRadius: 12).fill(seasonal ? PulseTheme.emberBubbleIncoming : PulseTheme.glassFill))
                             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
                             .accessibilityLabel("Digits \(group)")
                     }
@@ -199,7 +201,7 @@ struct SafetySheetView: View {
     @ViewBuilder
     private var actionButtons: some View {
         if model.loading && currentState == nil {
-            ProgressView().padding(.vertical, 10)
+            ProgressView("Loading account code").padding(.vertical, 10)
         } else if currentState == nil {
             Button("Retry account comparison") { Task { await model.load(force: true) } }
         } else if verified {
@@ -219,9 +221,13 @@ struct SafetySheetView: View {
             } label: {
                 Text("Mark as verified")
                     .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(seasonal ? PulseTheme.emberChrome : Color.white)
                     .frame(maxWidth: .infinity, minHeight: 46)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(PulseTheme.brandGradient))
+                    .background {
+                        let shape = RoundedRectangle(cornerRadius: 14)
+                        if seasonal { shape.fill(PulseTheme.emberGlowTop) }
+                        else { shape.fill(PulseTheme.brandGradient) }
+                    }
             }
             .buttonStyle(PulseButtonStyle())
             .disabled(model.pending || model.loading)
@@ -229,7 +235,7 @@ struct SafetySheetView: View {
         if model.isConfigured(epoch: session.sessionGeneration, peer: peer.id), let error = model.errorText {
             Text(error)
                 .font(.system(size: 11.5))
-                .foregroundStyle(PulseTheme.amber600)
+                .foregroundStyle(seasonal ? PulseTheme.amber : PulseTheme.amber600)
                 .multilineTextAlignment(.center)
             if currentState != nil {
                 Button("Retry account comparison") { Task { await model.load(force: true) } }

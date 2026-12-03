@@ -4859,18 +4859,20 @@ private fun MirrorRoomSafetySheet(
     }
 
     MirrorSheet(title = "Safety number", onDismiss = onDismiss) {
+        val actionFill = BotanicalChrome.accent
+        val actionInk = app.pulse.ui.pulseInkOnAccent(actionFill)
         MirrorSheetScroll {
             errorText?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
             when {
                 failed -> Text(
-                    "Could not load the safety number",
+                    "Could not load the safety number. Tap to retry.",
                     color = MirrorArt.Red, fontSize = 12.sp,
                     modifier = Modifier.fillMaxWidth().clickable { reloadKey++ }.padding(vertical = 16.dp),
                     textAlign = TextAlign.Center,
                 )
                 state == null -> Text(
                     "Loading...",
-                    color = MirrorArt.Faint, fontSize = 12.sp,
+                    color = BotanicalChrome.muted, fontSize = 12.sp,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
                     textAlign = TextAlign.Center,
                 )
@@ -4878,17 +4880,20 @@ private fun MirrorRoomSafetySheet(
                     val loaded = state!!
                     Text(
                         "This code compares public account IDs, not device encryption keys. A matching code or checkmark does not prove end-to-end encryption.",
-                        color = MirrorArt.Dim, fontSize = 12.sp, lineHeight = 17.sp,
+                        color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 17.sp,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                     )
                     Text(
                         loaded.safetyNumber,
-                        color = MirrorArt.Text,
+                        color = BotanicalChrome.text,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         lineHeight = 20.sp,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(top = 4.dp)
+                            .background(BotanicalChrome.field, RoundedCornerShape(12.dp))
+                            .padding(vertical = 10.dp),
                     )
                     Row(
                         Modifier.fillMaxWidth().padding(top = 6.dp),
@@ -4896,29 +4901,29 @@ private fun MirrorRoomSafetySheet(
                     ) {
                         Row(
                             Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(14.dp))
-                                .background(if (loaded.verified) MirrorArt.White7 else MirrorArt.Accent)
+                                .background(if (loaded.verified) BotanicalChrome.field else actionFill)
                                 .clickable(enabled = !busy && !loaded.verified) { toggle(true) }
                                 .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         ) {
-                            MirrorLucideIcon("LShieldCheck", tint = if (loaded.verified) MirrorArt.Accent2 else Color.White, modifier = Modifier.size(16.dp))
+                            MirrorLucideIcon("LShieldCheck", tint = if (loaded.verified) MirrorArt.Accent2 else actionInk, modifier = Modifier.size(16.dp))
                             Text(
                                 if (loaded.verified) "Verified" else "Verify",
-                                color = if (loaded.verified) MirrorArt.Accent2 else Color.White,
+                                color = if (loaded.verified) MirrorArt.Accent2 else actionInk,
                                 fontSize = 12.sp, fontWeight = FontWeight.Bold,
                             )
                         }
                         Row(
                             Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(14.dp))
-                                .background(MirrorArt.White7)
+                                .background(BotanicalChrome.field)
                                 .clickable(enabled = !busy && loaded.verified) { toggle(false) }
                                 .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         ) {
-                            MirrorLucideIcon("LEyeOff", tint = MirrorArt.Dim, modifier = Modifier.size(16.dp))
-                            Text("Unverify", color = MirrorArt.TextSoft, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            MirrorLucideIcon("LEyeOff", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
+                            Text("Unverify", color = BotanicalChrome.text, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }

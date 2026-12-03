@@ -10,6 +10,11 @@ struct ReportPanelView: View {
     var onDone: () -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.amber500 }
+    private var warningInk: Color { seasonal ? PulseTheme.amber : PulseTheme.amber600 }
+    private var canSubmit: Bool { !reason.isEmpty && !pending && details.utf16.count <= Self.detailsMax }
 
     /// Wire reasons - the exact values POST /api/users/[id]/report accepts.
     static let reasons: [(key: String, label: String)] = [
@@ -82,7 +87,7 @@ struct ReportPanelView: View {
         VStack(alignment: .leading, spacing: 6) {
             Label("Report \(reported.name)", systemImage: "flag.fill")
                 .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(PulseTheme.amber600)
+                .foregroundStyle(warningInk)
             Text("Tell us what's happening. Reports are private - \(firstName) will not be notified.")
                 .font(.system(size: 12.5))
                 .foregroundStyle(PulseTheme.textSecondary)
@@ -93,7 +98,7 @@ struct ReportPanelView: View {
             if let hint {
                 Text(hint)
                     .font(.system(size: 11.5, weight: .medium))
-                    .foregroundStyle(PulseTheme.amber600)
+                    .foregroundStyle(warningInk)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -123,12 +128,13 @@ struct ReportPanelView: View {
             HStack(spacing: 10) {
                 ZStack {
                     Circle()
-                        .strokeBorder(active ? PulseTheme.amber500 : PulseTheme.zinc(300), lineWidth: 1.5)
+                        .strokeBorder(active ? accent : PulseTheme.hairlineStrong, lineWidth: 1.5)
                     if active {
-                        Circle().fill(PulseTheme.amber500).padding(3)
+                        Circle().fill(accent).padding(3)
                     }
                 }
                 .frame(width: 16, height: 16)
+                .accessibilityHidden(true)
                 Text(option.label)
                     .font(.system(size: 12.5, weight: .semibold))
                     .foregroundStyle(PulseTheme.textPrimary)
@@ -138,16 +144,18 @@ struct ReportPanelView: View {
             .frame(minHeight: 40)
             .background(
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(active ? PulseTheme.amber500.opacity(0.15) : PulseTheme.rowFill),
+                    .fill(active ? accent.opacity(0.15) : rowFill),
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .strokeBorder(active ? PulseTheme.amber500.opacity(0.5) : PulseTheme.hairlineSoft, lineWidth: 1),
+                    .strokeBorder(active ? accent.opacity(0.5) : PulseTheme.hairlineSoft, lineWidth: 1),
             )
         }
         .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel("\(option.label)\(active ? ", selected" : "")")
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
+
+    private var rowFill: Color { seasonal ? PulseTheme.emberBubbleIncoming : PulseTheme.rowFill }
 
     private var detailsField: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -157,8 +165,9 @@ struct ReportPanelView: View {
                 axis: .vertical,
             )
             .lineLimit(3...6)
+            .tint(accent)
             .padding(12)
-            .background(RoundedRectangle(cornerRadius: 12).fill(PulseTheme.rowFill))
+            .background(RoundedRectangle(cornerRadius: 12).fill(rowFill))
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(PulseTheme.hairlineSoft, lineWidth: 1))
             Text("\(details.utf16.count)/\(Self.detailsMax)")
                 .font(.system(size: 11))
@@ -167,23 +176,25 @@ struct ReportPanelView: View {
     }
 
     private var submitButton: some View {
-        Button {
+        let fill = canSubmit ? (seasonal ? accent : PulseTheme.amber600) : rowFill
+        let ink = canSubmit ? (seasonal ? PulseTheme.emberChrome : Color.white) : PulseTheme.textSecondary
+        return Button {
             submit()
         } label: {
             Group {
                 if pending {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(ink).accessibilityLabel("Sending report")
                 } else {
                     Text("Send report")
                         .font(.system(size: 14, weight: .bold))
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 46)
-            .background(RoundedRectangle(cornerRadius: 14).fill(reason.isEmpty || pending ? PulseTheme.zinc(300) : PulseTheme.amber600))
-            .foregroundStyle(.white)
+            .background(RoundedRectangle(cornerRadius: 14).fill(fill))
+            .foregroundStyle(ink)
         }
         .buttonStyle(PulseButtonStyle())
-        .disabled(reason.isEmpty || pending || details.utf16.count > Self.detailsMax)
+        .disabled(!canSubmit)
     }
 
     // actions
