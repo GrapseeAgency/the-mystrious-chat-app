@@ -20,7 +20,13 @@ struct ShareInSheet: View {
     @State private var failureText: String?
     @Environment(\.pulseBotanicalTheme) private var season
 
-    private var seasonal: Bool { [PulseUiThemeId.glass, .sakura, .birch].contains(season) }
+    private var seasonal: Bool { season.seasonalAppearance != nil }
+
+    private var rowMaterial: Color? { seasonal ? PulseTheme.emberChrome : nil }
+
+    private var pendingRowMaterial: Color? {
+        seasonal ? PulseTheme.emberGlowTop.opacity(0.16) : nil
+    }
 
     var body: some View {
         NavigationStack {
@@ -33,6 +39,7 @@ struct ShareInSheet: View {
             .background {
                 if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
             }
+            .tint(seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent)
             .interactiveDismissDisabled(sendingTo != nil)
             .navigationTitle("Share to Pulse")
             .navigationBarTitleDisplayMode(.inline)
@@ -54,11 +61,12 @@ struct ShareInSheet: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
-                .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome) : nil)
+                .listRowBackground(rowMaterial)
             if let failureText {
                 Text(failureText)
                     .font(.footnote)
                     .foregroundStyle(.red)
+                    .listRowBackground(rowMaterial)
             }
         }
     }
@@ -69,16 +77,18 @@ struct ShareInSheet: View {
                 Text("No conversations yet - create one from the Chats tab.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .listRowBackground(rowMaterial)
             } else {
                 ForEach(conversations, id: \.id) { conversation in
                     Button {
                         deliverTo(conversation)
                     } label: {
                         ShareInRowLabel(conversation: conversation, viewerId: viewerId,
-                                        busy: sendingTo == conversation.id)
+                                        busy: sendingTo == conversation.id,
+                                        busyTint: seasonal ? PulseTheme.emberGlowTop : nil)
                     }
                     .disabled(sendingTo != nil)
-                    .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome) : nil)
+                    .listRowBackground(sendingTo == conversation.id ? pendingRowMaterial : rowMaterial)
                 }
             }
         } header: {
@@ -95,7 +105,7 @@ struct ShareInSheet: View {
                     .frame(maxWidth: .infinity)
             }
             .disabled(sendingTo != nil)
-            .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome) : nil)
+            .listRowBackground(rowMaterial)
         }
     }
 
@@ -126,6 +136,7 @@ private struct ShareInRowLabel: View {
     let conversation: WireConversationSummary
     let viewerId: String?
     let busy: Bool
+    let busyTint: Color?
 
     var body: some View {
         HStack(spacing: 12) {
@@ -153,6 +164,8 @@ private struct ShareInRowLabel: View {
             Spacer()
             if busy {
                 ProgressView()
+                    .tint(busyTint)
+                    .accessibilityLabel("Queueing share")
             }
         }
     }

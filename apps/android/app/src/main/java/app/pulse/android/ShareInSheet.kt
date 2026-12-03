@@ -1,5 +1,7 @@
 package app.pulse.android
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,11 +9,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -27,6 +31,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -37,7 +43,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.repository.PulseRepository
+import app.pulse.ui.LocalPulseUiTheme
 import app.pulse.ui.PulseAvatar
+import app.pulse.ui.PulseUiTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -131,12 +139,14 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
     LaunchedEffect(current) { if (!current) onDismiss() }
     if (!current) return
 
+    val colors = MaterialTheme.colorScheme
+    val theme = LocalPulseUiTheme.current
+    val seasonal = theme == PulseUiTheme.GLASS || theme == PulseUiTheme.SAKURA || theme == PulseUiTheme.BIRCH
+    val sending = progress is ShareInViewModel.Progress.Sending
+    val rowShape = RoundedCornerShape(14.dp)
     ModalBottomSheet(
-        containerColor = when (app.pulse.ui.LocalPulseUiTheme.current) {
-            app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH ->
-                MaterialTheme.colorScheme.surface
-            else -> MaterialTheme.colorScheme.surfaceContainerLow
-        },
+        containerColor = if (seasonal) colors.surface else colors.surfaceContainerLow,
+        contentColor = colors.onSurface,
         onDismissRequest = { if (progress !is ShareInViewModel.Progress.Sending) onDismiss() },
         sheetState = rememberModalBottomSheetState(
             confirmValueChange = { value ->
@@ -163,8 +173,13 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
                 Text(
                     failure.message,
                     fontSize = 12.5.sp,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(bottom = 8.dp),
+                    color = if (seasonal) colors.onErrorContainer else colors.error,
+                    modifier = if (seasonal) Modifier
+                        .padding(bottom = 8.dp)
+                        .fillMaxWidth()
+                        .background(colors.errorContainer, rowShape)
+                        .padding(12.dp)
+                    else Modifier.padding(bottom = 8.dp),
                 )
             }
             if (conversations.isEmpty()) {
@@ -172,16 +187,28 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
                     "No conversations yet - create one from the Chats tab.",
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 18.dp),
+                    modifier = (if (seasonal) Modifier.fillMaxWidth().background(colors.surfaceContainer, rowShape)
+                        .border(1.dp, colors.outlineVariant, rowShape).padding(horizontal = 12.dp)
+                    else Modifier).padding(vertical = 18.dp),
                 )
             } else {
-                LazyColumn(Modifier.height(340.dp)) {
+                LazyColumn(
+                    modifier = Modifier.weight(1f, fill = false).heightIn(max = 340.dp),
+                    verticalArrangement = Arrangement.spacedBy(if (seasonal) 6.dp else 0.dp),
+                ) {
                     items(conversations, key = { it.id }) { conversation ->
-                        val busy = sendingTo == conversation.id && progress is ShareInViewModel.Progress.Sending
+                        val busy = sendingTo == conversation.id && sending
+                        val rowFill = if (busy) colors.secondaryContainer else colors.surfaceContainer
+                        val rowInk = if (busy) colors.onSecondaryContainer else colors.onSurface
                         Row(
                             Modifier
                                 .fillMaxWidth()
-                                .clickable(enabled = progress !is ShareInViewModel.Progress.Sending) {
+                                .heightIn(min = 48.dp)
+                                .then(if (seasonal) Modifier.clip(rowShape)
+                                    .background(rowFill)
+                                    .border(1.dp, if (busy) colors.secondary else colors.outlineVariant, rowShape)
+                                else Modifier)
+                                .clickable(enabled = !sending, role = Role.Button) {
                                     if (progress is ShareInViewModel.Progress.Sending) return@clickable
                                     sendingTo = conversation.id
                                     progress = ShareInViewModel.Progress.Sending
@@ -211,7 +238,7 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
                                         }
                                     }
                                 }
-                                .padding(vertical = 10.dp),
+                                .padding(horizontal = if (seasonal) 10.dp else 0.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             PulseAvatar(
@@ -222,20 +249,26 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
                             )
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(conversation.title, fontSize = 14.5.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                                Text(conversation.title, fontSize = 14.5.sp, fontWeight = FontWeight.Medium,
+                                    color = if (seasonal) rowInk else colors.onSurface, maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis)
                                 conversation.lastMessagePreview?.let { preview ->
                                     Text(
                                         preview,
                                         fontSize = 12.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        color = if (seasonal && busy) rowInk else colors.onSurfaceVariant,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                             }
-                            if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            if (busy) {
+                                Spacer(Modifier.width(8.dp))
+                                CircularProgressIndicator(Modifier.size(18.dp),
+                                    color = if (seasonal) rowInk else colors.primary, strokeWidth = 2.dp)
+                            }
                         }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                        if (!seasonal) HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.35f))
                     }
                 }
             }
@@ -244,11 +277,13 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = progress !is ShareInViewModel.Progress.Sending) { onRemoved() }
+                    .heightIn(min = 48.dp)
+                    .clickable(enabled = !sending, role = Role.Button) { onRemoved() }
                     .padding(vertical = 12.dp),
                 horizontalArrangement = Arrangement.Center,
             ) {
-                Text("Remove this share", fontSize = 13.sp, color = MaterialTheme.colorScheme.error)
+                Text("Remove this share", fontSize = 13.sp,
+                    color = if (sending) colors.onSurfaceVariant else colors.error)
             }
         }
     }
