@@ -42,9 +42,10 @@ func nativeHistoryPositionOf(m message) *nativeHistoryPosition {
 // messages. The canonical projector strips all content and media from tombstones.
 const nativeHistoryFilter = "m.room_id=$1 AND (m.expires_at IS NULL OR m.expires_at>now())"
 const nativeHistoryTuple = `(m.created_at,m.id COLLATE "C")`
-const nativeHistoryBoundary = `($2::timestamptz,$3::text COLLATE "C")`
+const nativeHistoryBoundary = `($3::timestamptz,$4::text COLLATE "C")`
+const nativeHistoryThread = " AND m.native_parent_id IS NOT DISTINCT FROM NULLIF($2::text,'')"
 
-func nativeHistorySide(ctx context.Context, tx *sql.Tx, room string, pos *nativeHistoryPosition, older, inclusive bool, limit int) ([]message, error) {
+func nativeHistorySide(ctx context.Context, tx *sql.Tx, room, thread string, pos *nativeHistoryPosition, older, inclusive bool, limit int) ([]message, error) {
  out := make([]message, 0, limit)
  if limit == 0 {
   return out, nil
@@ -55,8 +56,8 @@ func nativeHistorySide(ctx context.Context, tx *sql.Tx, room string, pos *native
  } else if inclusive {
   comparison = ">="
  }
- query := "SELECT "+messageColumns+" FROM messages m WHERE "+nativeHistoryFilter
- args := []any{room}
+ query := "SELECT "+messageColumns+" FROM messages m WHERE "+nativeHistoryFilter+nativeHistoryThread
+ args := []any{room,thread}
  if pos != nil {
   query += " AND "+nativeHistoryTuple+comparison+nativeHistoryBoundary
   args = append(args, pos.CreatedAt, pos.ID)
@@ -74,13 +75,13 @@ func nativeHistorySide(ctx context.Context, tx *sql.Tx, room string, pos *native
  return out, rows.Err()
 }
 
-func nativeHistoryHasSide(ctx context.Context, tx *sql.Tx, room string, pos *nativeHistoryPosition, older bool) (bool, error) {
+func nativeHistoryHasSide(ctx context.Context, tx *sql.Tx, room, thread string, pos *nativeHistoryPosition, older bool) (bool, error) {
  if pos == nil { return false, nil }
  comparison := ">"
  if older { comparison = "<" }
  var hasSide bool
- err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM messages m WHERE "+nativeHistoryFilter+
-  " AND "+nativeHistoryTuple+comparison+nativeHistoryBoundary+")", room, pos.CreatedAt, pos.ID).Scan(&hasSide)
+ err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM messages m WHERE "+nativeHistoryFilter+nativeHistoryThread+
+  " AND "+nativeHistoryTuple+comparison+nativeHistoryBoundary+")", room, thread, pos.CreatedAt, pos.ID).Scan(&hasSide)
  return hasSide, err
 }
 
@@ -94,7 +95,8 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
  room := r.PathValue("room")
  if !nativeHistoryID(room) { return fail(http.StatusBadRequest, "Invalid conversation identity.") }
  q := r.URL.Query()
- if q.Has("threadId") { return fail(http.StatusConflict, "Thread history is not supported on this gateway.") }
+ thread := q.Get("threadId")
+ if q.Has("threadId") && !nativeCursorID.MatchString(thread) { return fail(400,"Invalid thread identity.") }
  limit := 60
  if q.Has("limit") {
   limit, err = strconv.Atoi(q.Get("limit"))
@@ -128,7 +130,26 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
  if err = tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM rooms r WHERE r.id=$1 AND "+nativeRoomVisible("$2")+")", room, owner).Scan(&allowed); err != nil {
   return err
  }
- if !allowed { return fail(http.StatusNotFound, "Conversation unavailable.") }
+ if !allowed {
+  if thread != "" { return threadAccess() }
+  return fail(http.StatusNotFound, "Conversation unavailable.")
+ }
+
+ var parent message
+ var rootWire, wireThread any
+ if anchorID != "" && thread == "" {
+  var scope *string
+  err = tx.QueryRowContext(ctx,"SELECT native_parent_id FROM messages WHERE room_id=$1 AND id=$2",room,anchorID).Scan(&scope)
+  if err != nil && !errors.Is(err,sql.ErrNoRows) { return err }
+  if scope != nil { thread = *scope }
+ }
+ if thread != "" {
+  parent,err = availableThreadRoot(ctx,tx,room,thread)
+  if err != nil { return err }
+  rootWire,err = nativeMessage(ctx,tx,room,owner,parent)
+  if err != nil { return err }
+  wireThread = thread
+ }
 
  var items []message
  var anchor message
@@ -138,7 +159,7 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
   pos := center
   split := limit/2
   if anchorID != "" {
-   anchor, err = scanMessage(tx.QueryRowContext(ctx, "SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND id=$2", room, anchorID))
+   anchor, err = scanMessage(tx.QueryRowContext(ctx, "SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND id=$2 AND native_parent_id IS NOT DISTINCT FROM NULLIF($3::text,'')", room, anchorID, thread))
    if errors.Is(err, sql.ErrNoRows) { return fail(http.StatusNotFound, "Message not found in this conversation.") }
    if err != nil { return err }
    if anchor.DeletedAt != nil || (anchor.ExpiresAt != nil && !anchor.ExpiresAt.After(time.Now())) {
@@ -148,19 +169,19 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
    wireAnchor = anchor.ID
    split = (limit-1)/2
   }
-  left, err := nativeHistorySide(ctx, tx, room, pos, true, false, split)
+  left, err := nativeHistorySide(ctx, tx, room, thread, pos, true, false, split)
   if err != nil { return err }
   slices.Reverse(left)
   items = left
   if anchorID != "" { items = append(items, anchor) }
-  right, err := nativeHistorySide(ctx, tx, room, pos, false, anchorID == "", limit-len(items))
+  right, err := nativeHistorySide(ctx, tx, room, thread, pos, false, anchorID == "", limit-len(items))
   if err != nil { return err }
   items = append(items, right...)
  case after != nil:
-  items, err = nativeHistorySide(ctx, tx, room, after, false, false, limit)
+  items, err = nativeHistorySide(ctx, tx, room, thread, after, false, false, limit)
   if err != nil { return err }
  default:
-  items, err = nativeHistorySide(ctx, tx, room, before, true, false, limit)
+  items, err = nativeHistorySide(ctx, tx, room, thread, before, true, false, limit)
   if err != nil { return err }
   slices.Reverse(items)
  }
@@ -173,9 +194,9 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
   if pivot == nil { pivot = center }
   olderCursor, newerCursor = pivot, pivot
  }
- hasOlder, err := nativeHistoryHasSide(ctx, tx, room, olderCursor, true)
+ hasOlder, err := nativeHistoryHasSide(ctx, tx, room, thread, olderCursor, true)
  if err != nil { return err }
- hasNewer, err := nativeHistoryHasSide(ctx, tx, room, newerCursor, false)
+ hasNewer, err := nativeHistoryHasSide(ctx, tx, room, thread, newerCursor, false)
  if err != nil { return err }
  out := make([]map[string]any, 0, len(items))
  for _, m := range items {
@@ -186,9 +207,10 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
  if anchorID != "" && anchor.ExpiresAt != nil && !anchor.ExpiresAt.After(time.Now()) {
   return fail(http.StatusGone, "Message is no longer available.")
  }
+ if thread != "" && !nativeThreadRootAlive(parent,time.Now()) { return threadGone() }
  if err = tx.Commit(); err != nil { return err }
  respond(w, http.StatusOK, map[string]any{
-  "messageWindowVersion":1,"conversationId":room,"anchorId":wireAnchor,"threadId":nil,"parent":nil,
+  "messageWindowVersion":1,"conversationId":room,"anchorId":wireAnchor,"threadId":wireThread,"parent":rootWire,
   "messages":out,"hasOlder":hasOlder,"hasNewer":hasNewer,"olderCursor":olderCursor,"newerCursor":newerCursor,
  })
  return nil

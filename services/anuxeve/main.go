@@ -143,6 +143,8 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
 }
 
 func errorResponse(w http.ResponseWriter,err error){
+ var thread nativeThreadError
+ if errors.As(err,&thread){respond(w,thread.status,map[string]string{"error":thread.message,"code":thread.code});return}
  var slow nativeSlowModeError
  if errors.As(err, &slow) {
   w.Header().Set("Retry-After", strconv.Itoa(slow.seconds))
@@ -150,6 +152,10 @@ func errorResponse(w http.ResponseWriter,err error){
   return
  }
  var pgError interface{ SQLState() string }
+ if errors.As(err, &pgError) && pgError.SQLState() == "PTG01" {
+  respond(w,410,map[string]string{"error":"This thread is no longer available.","code":"thread_gone"})
+  return
+ }
  if errors.As(err, &pgError) && pgError.SQLState() == "PAB01" {
   respond(w, http.StatusForbidden, map[string]string{"error": "Only admins can post in this group."})
   return
@@ -249,6 +255,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}/topics",s.nativeTopics)
  route(m,"POST /api/conversations/{room}/topics",s.nativeCreateTopic)
  route(m,"DELETE /api/topics/{topic}",s.nativeRetireTopic)
+ route(m,"GET /api/messages/{message}/thread-page",s.nativeThreadPage)
  route(m,"GET /api/conversations/{room}/message-window",s.nativeMessageWindow)
  route(m,"GET /api/conversations/{room}/export-page",s.nativeExportPage)
  route(m,"POST /api/conversations/{room}/messages",s.nativeSend)
@@ -341,7 +348,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL AND to_regprocedure('anuxeve_guard_thread_reply()') IS NOT NULL AND to_regprocedure('anuxeve_retire_thread_replies()') IS NOT NULL").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)

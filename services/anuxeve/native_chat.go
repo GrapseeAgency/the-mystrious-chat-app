@@ -31,12 +31,12 @@ func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error
 func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
  sender,err:=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}
  body:=m.Body;kind:="text";var payload,image,file,audio,reply any;var name,size,duration any
- var topicID *string
+ var topicID,parentID *string
  deleted:=m.DeletedAt
  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now())&&deleted==nil{deleted=m.ExpiresAt}
  if deleted!=nil{
   body="Deleted message";m.PinnedAt=nil;m.PinnedBy=nil
-  if err=tx.QueryRowContext(ctx,"SELECT t.id FROM messages m LEFT JOIN native_group_topics t ON t.id=m.native_topic_id AND t.room_id=m.room_id AND t.retired_at IS NULL WHERE m.id=$1",m.ID).Scan(&topicID);err!=nil{return nil,err}
+  if err=tx.QueryRowContext(ctx,"SELECT t.id,m.native_parent_id FROM messages m LEFT JOIN native_group_topics t ON t.id=m.native_topic_id AND t.room_id=m.room_id AND t.retired_at IS NULL WHERE m.id=$1",m.ID).Scan(&topicID,&parentID);err!=nil{return nil,err}
  }else{
   if m.Effect!="none"{
    raw, err := json.Marshal(map[string]string{"effect":m.Effect})
@@ -44,7 +44,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
    payload=string(raw)
   }
   var nativeKind,upload,replyID,rich *string;var ms *int64
-  if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1),native_rich_payload::text,(SELECT t.id FROM native_group_topics t WHERE t.id=messages.native_topic_id AND t.room_id=messages.room_id AND t.retired_at IS NULL) FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload,&rich,&topicID);err!=nil{return nil,err}
+  if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1),native_rich_payload::text,(SELECT t.id FROM native_group_topics t WHERE t.id=messages.native_topic_id AND t.room_id=messages.room_id AND t.retired_at IS NULL),native_parent_id FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload,&rich,&topicID,&parentID);err!=nil{return nil,err}
   if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID);if err!=nil{return nil,err}}
   if nativeKind!=nil{kind=*nativeKind};duration=ms
   if rich!=nil&&oneOf(kind,"sticker","location"){payload=*rich}
@@ -72,7 +72,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  }
  var sendClientID any
  if m.SenderID==owner&&clientIDRE.MatchString(m.ClientID){sendClientID=m.ClientID}
- return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"topicId":topicID,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":reactions,"poll":poll,"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
+ return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"topicId":topicID,"parentId":parentID,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":reactions,"poll":poll,"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
 }
 // Shared by timeline and exact Info snapshots so the two never disagree
 // about migrated observations, departed members or read-receipt privacy.
@@ -101,11 +101,14 @@ func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjectio
  return unreadForTopic(ctx,tx,room,owner,"")
 }
 func unreadForTopic(ctx context.Context,tx *sql.Tx,room,owner,topic string)(unreadProjection,error){
+ return unreadForScope(ctx,tx,room,owner,topic,"")
+}
+func unreadForScope(ctx context.Context,tx *sql.Tx,room,owner,topic,thread string)(unreadProjection,error){
  p:=unreadProjection{Expirations:[]map[string]any{}}
- err:=tx.QueryRowContext(ctx,"SELECT count(*),(array_agg(m.id ORDER BY m.created_at,m.id))[1] FROM messages m WHERE m.room_id=$1 AND ($3='' OR m.native_topic_id=$3) AND "+unreadMessage,room,owner,topic).Scan(&p.Count,&p.First);if err!=nil{return p,err}
- rows,err:=tx.QueryContext(ctx,"SELECT m.expires_at,count(*) FROM messages m WHERE m.room_id=$1 AND ($3='' OR m.native_topic_id=$3) AND "+unreadMessage+" AND m.expires_at IS NOT NULL GROUP BY m.expires_at ORDER BY m.expires_at",room,owner,topic);if err!=nil{return p,err}
+ err:=tx.QueryRowContext(ctx,"SELECT count(*),(array_agg(m.id ORDER BY m.created_at,m.id))[1] FROM messages m WHERE m.room_id=$1 AND ($3='' OR m.native_topic_id=$3) AND ($4='' OR m.native_parent_id=$4) AND "+unreadMessage,room,owner,topic,thread).Scan(&p.Count,&p.First);if err!=nil{return p,err}
+ rows,err:=tx.QueryContext(ctx,"SELECT m.expires_at,count(*) FROM messages m WHERE m.room_id=$1 AND ($3='' OR m.native_topic_id=$3) AND ($4='' OR m.native_parent_id=$4) AND "+unreadMessage+" AND m.expires_at IS NOT NULL GROUP BY m.expires_at ORDER BY m.expires_at",room,owner,topic,thread);if err!=nil{return p,err}
  for rows.Next(){var at time.Time;var count int64;if err=rows.Scan(&at,&count);err!=nil{rows.Close();return p,err};p.Expirations=append(p.Expirations,map[string]any{"expiresAt":nativeStamp(at),"count":count})};err=rows.Err();rows.Close();if err!=nil{return p,err}
- if topic!=""{return p,nil}
+ if topic!=""||thread!=""{return p,nil}
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
 }
 func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){

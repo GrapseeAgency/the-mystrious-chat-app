@@ -692,3 +692,46 @@ CREATE TABLE IF NOT EXISTS native_call_signals(
 CREATE INDEX IF NOT EXISTS native_call_signal_feed ON native_call_signals(recipient_id,seq);
 CREATE INDEX IF NOT EXISTS native_call_signal_expiry ON native_call_signals(expires_at);
 COMMIT;
+
+-- Thread replies share the room of a top-level root. The root's earlier
+-- deadline bounds every reply, including attachment and search visibility.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_parent_id text REFERENCES messages(id) ON DELETE CASCADE;
+CREATE INDEX IF NOT EXISTS messages_native_thread_order ON messages(room_id,native_parent_id,created_at,id COLLATE "C") WHERE native_parent_id IS NOT NULL;
+
+CREATE OR REPLACE FUNCTION anuxeve_guard_thread_reply() RETURNS trigger LANGUAGE plpgsql AS $thread$
+DECLARE root messages%ROWTYPE;
+BEGIN
+ IF NEW.native_parent_id IS NULL THEN RETURN NEW; END IF;
+ SELECT * INTO root FROM messages
+ WHERE id=NEW.native_parent_id AND room_id=NEW.room_id AND native_parent_id IS NULL
+ FOR SHARE;
+ IF NOT FOUND OR root.deleted_at IS NOT NULL OR (root.expires_at IS NOT NULL AND root.expires_at<=clock_timestamp()) THEN
+  RAISE EXCEPTION 'Thread root unavailable' USING ERRCODE='PTG01';
+ END IF;
+ NEW.native_topic_id := root.native_topic_id;
+ NEW.expires_at := least(NEW.expires_at,root.expires_at);
+ RETURN NEW;
+END $thread$;
+DROP TRIGGER IF EXISTS anuxeve_thread_reply_guard ON messages;
+-- Sort after the room expiry trigger, which may set a stricter per-room TTL.
+CREATE TRIGGER anuxeve_thread_reply_guard BEFORE INSERT ON messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_thread_reply();
+
+CREATE OR REPLACE FUNCTION anuxeve_retire_thread_replies() RETURNS trigger LANGUAGE plpgsql AS $thread$
+BEGIN
+ IF NEW.native_parent_id IS NULL AND OLD.deleted_at IS NULL AND NEW.deleted_at IS NOT NULL
+    AND (NEW.expires_at IS NULL OR NEW.expires_at>NEW.deleted_at) THEN
+  WITH gone AS (
+   UPDATE messages SET body='Deleted message',effect='none', deleted_at=NEW.deleted_at,
+    edited_at=NEW.deleted_at,revision=revision+1,file_name=NULL,media_type=NULL,media_size=NULL,
+    pinned_at=NULL,pinned_by=NULL
+   WHERE native_parent_id=NEW.id AND room_id=NEW.room_id AND deleted_at IS NULL
+   RETURNING id
+  )
+  DELETE FROM message_media USING gone WHERE message_media.message_id=gone.id;
+ END IF;
+ RETURN NEW;
+END $thread$;
+DROP TRIGGER IF EXISTS anuxeve_thread_reply_retirement ON messages;
+CREATE TRIGGER anuxeve_thread_reply_retirement AFTER UPDATE OF deleted_at ON messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_retire_thread_replies();

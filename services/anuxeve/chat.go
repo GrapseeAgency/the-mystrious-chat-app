@@ -57,7 +57,7 @@ func (s *server) messages(w http.ResponseWriter,r *http.Request)error{
  before:=r.URL.Query().Get("before")
  var at time.Time;var key string
  if before!=""{parts:=strings.SplitN(before,"|",2);if len(parts)!=2||len(parts[1])!=32{return fail(400,"Invalid cursor.")};at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid cursor.")};key=parts[1]}
- rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND (expires_at IS NULL OR expires_at>now()) AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT $4",room,key,at,limit+1)
+ rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND native_parent_id IS NULL AND (expires_at IS NULL OR expires_at>now()) AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT $4",room,key,at,limit+1)
  if err!=nil{return err};items:=[]message{}
  for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
  var next any;if len(items)>limit{items=items[:limit];m:=items[limit-1];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}

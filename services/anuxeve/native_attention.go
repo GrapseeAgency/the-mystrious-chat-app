@@ -33,7 +33,8 @@ func(s *server) nativeReadIntent(w http.ResponseWriter,r *http.Request)error{
 }
 func(s *server) nativeReadState(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room");q:=r.URL.Query()
- if q.Has("threadId"){return fail(409,"Thread read state is not yet available.")}
+ thread:=q.Get("threadId")
+ if q.Has("threadId")&&(!nativeCursorID.MatchString(thread)||q.Has("topicId")||q.Has("messageId")){return fail(400,"Choose a valid thread read scope.")}
  topic:=q.Get("topicId")
  if q.Has("topicId")&&(!nativeCursorID.MatchString(topic)||q.Has("messageId")){return fail(400,"Choose a valid topic read scope.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
@@ -44,10 +45,11 @@ func(s *server) nativeReadState(w http.ResponseWriter,r *http.Request)error{
   respond(w,200,map[string]any{"notificationStateVersion":1,"conversationId":room,"userId":owner,"messageId":id,"messageUnread":unread});return nil
  }
  if err!=nil{return err}
- var topicID any
+ var topicID,threadID any
+ if thread!=""{if _,err=availableThreadRoot(ctx,tx,room,thread);err!=nil{return err};threadID=thread}
  if topic!=""{if err=requireNativeTopic(ctx,tx,room,topic);err!=nil{return err};topicID=topic}
- p,err:=unreadForTopic(ctx,tx,room,owner,topic);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"readStateVersion":1,"conversationId":room,"userId":owner,"threadId":nil,"topicId":topicID,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"manualUnread":p.Manual});return nil
+ p,err:=unreadForScope(ctx,tx,room,owner,topic,thread);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"readStateVersion":1,"conversationId":room,"userId":owner,"threadId":threadID,"topicId":topicID,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"manualUnread":p.Manual});return nil
 }
 // nativeMessageReadState returns exactly the proof the native Info surfaces
 // request. Missing, expired, revoked and foreign messages are indistinguishable.
