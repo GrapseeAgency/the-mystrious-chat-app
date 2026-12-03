@@ -232,6 +232,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/anuxeve/dm-deletion/{room}",s.nativeRetirementWrite)
  route(m,"GET /api/anuxeve/dm-deletion/receipts",s.nativeRetirementReceipts)
  route(m,"GET /api/conversations/{room}/messages",s.nativeMessages)
+ route(m,"GET /api/conversations/{room}/message-window",s.nativeMessageWindow)
  route(m,"POST /api/conversations/{room}/messages",s.nativeSend)
  route(m,"GET /api/conversations/{room}/read-intent",s.nativeReadIntent)
  route(m,"GET /api/conversations/{room}/read-state",s.nativeReadState)

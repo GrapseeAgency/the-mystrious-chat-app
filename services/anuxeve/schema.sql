@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS messages(
  UNIQUE(room_id,sender_id,client_id)
 );
 CREATE INDEX IF NOT EXISTS messages_room_idx ON messages(room_id,created_at DESC,id DESC);
+CREATE INDEX IF NOT EXISTS messages_native_history_idx ON messages(room_id,created_at DESC,id COLLATE "C" DESC);
 CREATE TABLE IF NOT EXISTS room_reads(
  room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
