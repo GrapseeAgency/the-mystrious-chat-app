@@ -112,6 +112,24 @@ struct StoryComposerView: View {
         }
     }
 
+    // Apply the app theme to editor controls only, never to the status
+    // background authored by the account or its media preview.
+    private var seasonalEditor: Bool {
+        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme)
+    }
+
+    private var editorAccent: Color {
+        seasonalEditor ? PulseTheme.emberGlowTop : StoryPalette.pair(for: "emerald").1
+    }
+
+    private var editorAccentInk: Color {
+        seasonalEditor ? PulseTheme.emberChrome : .white
+    }
+
+    private var editorPill: Color {
+        seasonalEditor ? PulseTheme.emberChrome.opacity(0.86) : Color.white.opacity(0.10)
+    }
+
     // header
 
     private var header: some View {
@@ -125,7 +143,7 @@ struct StoryComposerView: View {
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 38, height: 38)
-                    .background(Circle().fill(Color.white.opacity(0.10)))
+                    .background(Circle().fill(editorPill))
             }
             .accessibilityLabel("Close composer")
 
@@ -139,15 +157,15 @@ struct StoryComposerView: View {
             } label: {
                 HStack(spacing: 8) {
                     if cs.posting {
-                        ProgressView().tint(.white).controlSize(.small)
+                        ProgressView().tint(cs.canPost ? editorAccentInk : .white).controlSize(.small)
                     }
                     Text("Post")
                         .font(.system(size: 14, weight: .bold))
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(Capsule().fill(cs.canPost ? StoryPalette.pair(for: "emerald").1 : Color.white.opacity(0.14)))
-                .foregroundStyle(.white)
+                .background(Capsule().fill(cs.canPost ? editorAccent : editorPill))
+                .foregroundStyle(cs.canPost ? editorAccentInk : .white)
             }
             .disabled(!cs.canPost)
             .accessibilityLabel("Post status")
@@ -179,7 +197,7 @@ struct StoryComposerView: View {
                 }
             }
         }
-        .background(Capsule().fill(Color.white.opacity(0.10)))
+        .background(Capsule().fill(editorPill))
     }
 
     private func modePill(_ label: String, systemImage: String, active: Bool, action: @escaping () -> Void) -> some View {
@@ -189,10 +207,10 @@ struct StoryComposerView: View {
         } label: {
             Label(label, systemImage: systemImage)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(active ? editorAccentInk : .white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
-                .background(Capsule().fill(active ? StoryPalette.pair(for: "emerald").1 : Color.clear))
+                .background(Capsule().fill(active ? editorAccent : Color.clear))
         }
     }
 
@@ -307,9 +325,9 @@ struct StoryComposerView: View {
             )
             .font(.system(size: 15))
             .foregroundStyle(.white)
-            .tint(.white)
+            .tint(seasonalEditor ? editorAccent : .white)
             .padding(12)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.white.opacity(0.10)))
+            .background(RoundedRectangle(cornerRadius: 14).fill(editorPill))
 
             let remaining = StoryComposerState.captionMax - cs.caption.utf16.count
             Text("\(remaining)")

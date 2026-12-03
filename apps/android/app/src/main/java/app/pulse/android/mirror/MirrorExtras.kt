@@ -938,9 +938,9 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     MirrorSheet(title = "New status", onDismiss = { cancelPhoto(); onDismiss() }) {
         MirrorSheetScroll {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text("Text", color = if (cs.mode == ComposerState.Mode.TEXT) MirrorArt.Accent else MirrorArt.Dim,
+                Text("Text", color = if (cs.mode == ComposerState.Mode.TEXT) BotanicalChrome.accent else BotanicalChrome.muted,
                     modifier = Modifier.clickable(enabled = !cs.posting) { cancelPhoto(); cs = cs.withMode(ComposerState.Mode.TEXT) }.padding(vertical = 8.dp))
-                Text(if (cs.imagePath == null) "Choose photo" else "Change photo", color = if (cs.mode == ComposerState.Mode.PHOTO) MirrorArt.Accent else MirrorArt.Dim,
+                Text(if (cs.imagePath == null) "Choose photo" else "Change photo", color = if (cs.mode == ComposerState.Mode.PHOTO) BotanicalChrome.accent else BotanicalChrome.muted,
                     modifier = Modifier.clickable(enabled = !cs.posting) {
                         cancelPhoto()
                         cs = cs.withMode(ComposerState.Mode.PHOTO)
@@ -993,7 +993,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
             }
             Spacer(Modifier.height(12.dp))
             if (cs.mode != ComposerState.Mode.TEXT) {
-                Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MirrorArt.Chip).padding(12.dp)) {
+                Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(BotanicalChrome.field).padding(12.dp)) {
                     BasicTextField(value = cs.caption, onValueChange = { if (!cs.posting) cs = cs.withCaption(it) }, enabled = !cs.posting,
                         textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp), cursorBrush = SolidColor(MirrorArt.Accent), modifier = Modifier.fillMaxWidth())
                     if (cs.caption.isEmpty()) Text("Add a caption (optional)", color = MirrorArt.Dim, fontSize = 14.sp)
@@ -1067,7 +1067,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
             cs.error?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp)) }
             Spacer(Modifier.height(14.dp))
             Box(Modifier.fillMaxWidth().height(50.dp).clip(RoundedCornerShape(14.dp))
-                .background(if (cs.canPost) MirrorArt.Accent else MirrorArt.Chip)
+                .background(if (cs.canPost) BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6) else BotanicalChrome.field)
                 .clickable(enabled = cs.canPost && ownsDraft()) {
                     val submitted = cs
                     val music = storyMusic
