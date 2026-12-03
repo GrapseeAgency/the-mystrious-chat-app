@@ -1983,9 +1983,9 @@ class PulseApi(
         post("/api/anuxeve/support",buildJsonObject{
             put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId);put("subject",input.subject);put("category",input.category);put("body",input.body)
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,input.ticketId.ifBlank{null}).also{r->
-            require(r.ticket!=null)
-            if(input.action=="close")require(r.ticket.state=="closed")
-            if(input.action=="create")require(r.ticket.subject==input.subject&&r.ticket.category==input.category)
+            val ticket=requireNotNull(r.ticket)
+            if(input.action=="close")require(ticket.state=="closed")
+            if(input.action=="create")require(ticket.subject==input.subject&&ticket.category==input.category)
             if(input.action!="close")require(r.messages.any{m->m.role=="user"&&m.body==input.body})
         }}
     suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
