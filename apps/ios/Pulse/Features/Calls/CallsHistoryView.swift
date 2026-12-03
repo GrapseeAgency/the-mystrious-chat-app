@@ -21,6 +21,9 @@ struct CallsHistoryView: View {
     /// parity: the consumer closes the sheet and routes into the chat.
     var onOpenConversation: ((String) -> Void)? = nil
 
+    @State private var loading = true
+    @State private var refreshTicket = UUID()
+    @State private var ownerEpoch: UUID?
     @State private var rows: [CallLogEntry] = []
     @State private var loadError: String?
     @State private var redialBusyId: String?
@@ -28,36 +31,49 @@ struct CallsHistoryView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if rows.isEmpty && loadError == nil {
-                    ProgressView("Loading calls…")
+                if ownerEpoch != session.sessionGeneration || (loading && rows.isEmpty) {
+                    ProgressView("Loading calls…").tint(PulseTheme.emberGlowTop)
+                } else if rows.isEmpty, let loadError {
+                    VStack(spacing: 12) {
+                        Label("Could not load calls", systemImage: "phone.badge.clock").font(.headline)
+                        Text(loadError).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                            .multilineTextAlignment(.center)
+                        Button("Retry") { Task { await refresh() } }
+                    }
+                    .padding(20)
+                    .modifier(PulseBotanicalPanelChrome())
                 } else if rows.isEmpty {
                     ContentUnavailableCompat(
                         title: "No calls yet",
                         systemImage: "phone.badge.clock",
-                        note: loadError ?? "Calls you make and take will show up here.",
+                        note: "Calls you make and take will show up here.",
                     )
                 } else {
-                    List(rows) { row in
-                        CallHistoryRow(
-                            row: row,
-                            redialBusy: redialBusyId == row.id,
-                            onOpen: {
-                                PulseHaptics.tap()
-                                onOpenConversation?(row.conversationId)
-                            },
-                            onRedial: { redial(row) },
-                        )
+                    List {
+                        if let loadError {
+                            Text(loadError).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                        }
+                        ForEach(rows) { row in
+                            CallHistoryRow(
+                                row: row,
+                                redialBusy: redialBusyId == row.id,
+                                onOpen: {
+                                    guard ownerEpoch == session.sessionGeneration else { return }
+                                    PulseHaptics.tap()
+                                    onOpenConversation?(row.conversationId)
+                                },
+                                onRedial: { redial(row) },
+                            )
+                            .listRowBackground(PulseTheme.emberChrome.opacity(0.78))
+                            .listRowSeparatorTint(PulseTheme.hairlinePanel)
+                        }
                     }
                     .listStyle(.insetGrouped)
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(
-                // PULSE EMBER (EMB-I): sunset ground, subtree pinned dark.
-                PulseSeasonalBackdrop().ignoresSafeArea()
-            )
-            .environment(\.colorScheme, .dark)
-            .tint(.white)
+            .seasonalSubpage()
+            .tint(PulseTheme.emberGlowTop)
             .navigationTitle("Calls")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -65,29 +81,38 @@ struct CallsHistoryView: View {
                     Button("Done") { dismiss() }
                 }
             }
-            .refreshable { await refresh(showErrors: true) }
-            .task { await refresh(showErrors: false) }
+            .refreshable { await refresh() }
+            .task(id: session.sessionGeneration) { await refresh() }
         }
     }
 
     /// Cache first (instant paint), then the server (truth) - the store
     /// prunes rows the endpoint no longer lists.
-    private func refresh(showErrors: Bool) async {
+    @MainActor private func refresh() async {
+        let epoch = session.sessionGeneration, ticket = UUID()
+        if ownerEpoch != epoch {
+            rows = []; loadError = nil; redialBusyId = nil
+            ownerEpoch = epoch
+        }
+        refreshTicket = ticket
+        loading = true
+        defer { if refreshTicket == ticket { loading = false } }
         if let store = session.store, let cached = try? store.callLog() {
             rows = cached
         }
-        guard let viewer = session.viewer else { return }
+        guard let viewer = session.viewer, let store = session.store else {
+            loadError = "Call history is not available for this session."
+            return
+        }
         do {
             let items = try await session.api.callHistory(userId: viewer.id)
-            try session.store?.syncCallLog(from: items)
-            if let cached = try? session.store?.callLog() {
-                rows = cached
-            }
+            guard !Task.isCancelled, session.sessionGeneration == epoch, refreshTicket == ticket, session.store === store else { return }
+            try store.syncCallLog(from: items)
+            rows = try store.callLog()
             loadError = nil
         } catch {
-            if showErrors {
-                loadError = ChatsViewModel.describe(error)
-            }
+            guard !Task.isCancelled, session.sessionGeneration == epoch, refreshTicket == ticket else { return }
+            loadError = ChatsViewModel.describe(error)
         }
     }
 
@@ -95,7 +120,7 @@ struct CallsHistoryView: View {
     /// (conversation id + denormalized peer + voice/video kind), so no
     /// conversation fetch is required. Missing engine → honest toast.
     private func redial(_ row: CallLogEntry) {
-        guard redialBusyId == nil else { return }
+        guard ownerEpoch == session.sessionGeneration, redialBusyId == nil else { return }
         guard let engine = session.callEngine else {
             session.toasts.show("Calls aren't ready yet - try again in a moment")
             return
@@ -105,9 +130,10 @@ struct CallsHistoryView: View {
         let peer = CallPeer(id: row.peerId, name: row.peerName, color: row.peerColor, avatar: row.peerAvatar)
         engine.startOutgoing(to: peer, conversationId: row.conversationId, kind: CallKind(wireValue: row.kind))
         // The overlay owns the call from here; clear the spinner either way.
+        let epoch = session.sessionGeneration
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 1_200_000_000)
-            redialBusyId = nil
+            if session.sessionGeneration == epoch, redialBusyId == row.id { redialBusyId = nil }
         }
     }
 }
@@ -121,61 +147,60 @@ private struct CallHistoryRow: View {
     var onRedial: () -> Void = {}
 
     var body: some View {
-        Button(action: onOpen) {
-            HStack(spacing: 12) {
-                ZStack {
-                    Circle()
-                        .fill(PulseTheme.emberOnline.opacity(0.14))
-                        .frame(width: 40, height: 40)
-                    Text(initials)
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(PulseTheme.emberOnline)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(row.peerName)
-                        .font(.system(size: 15, weight: .medium))
-                        .lineLimit(1)
-                    HStack(spacing: 4) {
-                        Image(systemName: directionIcon)
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(tint)
-                        Text(label)
+        HStack(spacing: 8) {
+            Button(action: onOpen) {
+                HStack(spacing: 12) {
+                    ZStack {
+                        Circle()
+                            .fill(PulseTheme.emberGlowTop.opacity(0.14))
+                            .frame(width: 40, height: 40)
+                        Text(initials)
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(PulseTheme.emberGlowTop)
+                    }
+                    .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(row.peerName)
+                            .font(.system(size: 15, weight: .medium))
+                            .lineLimit(1)
+                        Label(label, systemImage: directionIcon)
                             .font(.system(size: 12))
                             .foregroundStyle(tint)
                     }
+                    Spacer(minLength: 0)
                 }
-                Spacer()
-                if row.peerId.isEmpty {
-                    Image(systemName: "phone")
-                        .font(.system(size: 13))
-                        .foregroundStyle(.secondary)
-                } else {
-                    // Redial affordance - the arrow shows the call direction
-                    // history; the button dials the same peer again.
-                    Button {
-                        onRedial()
-                    } label: {
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(row.peerName), \(label)")
+
+            if row.peerId.isEmpty {
+                Image(systemName: "phone")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            } else {
+                Button(action: onRedial) {
+                    Group {
                         if redialBusy {
-                            ProgressView().controlSize(.small)
+                            ProgressView().tint(PulseTheme.emberGlowTop).controlSize(.small)
                         } else {
                             Image(systemName: "phone.arrow.up.right.fill")
                                 .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(PulseTheme.emberOnline)
-                                .frame(width: 34, height: 34)
-                                .background(Circle().fill(PulseTheme.emberOnline.opacity(0.12)))
+                                .foregroundStyle(PulseTheme.emberGlowTop)
                         }
                     }
-                    .buttonStyle(.plain)
-                    .disabled(redialBusy)
-                    .accessibilityLabel("Redial \(row.peerName)")
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(PulseTheme.emberGlowTop.opacity(0.12)))
                 }
+                .buttonStyle(.borderless)
+                .disabled(redialBusy)
+                .accessibilityLabel(redialBusy ? "Starting call" : "Redial \(row.peerName)")
             }
-            .padding(.vertical, 2)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .padding(.vertical, 2)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(row.peerName), \(label) - tap to reopen the chat")
     }
 
     private var initials: String {

@@ -53,8 +53,6 @@ struct ChannelsView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                PulseTheme.pageWash
-                    .ignoresSafeArea()
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 8) {
                         switch mode {
@@ -67,6 +65,8 @@ struct ChannelsView: View {
                     .padding(.top, 10)
                 }
             }
+            .seasonalSubpage()
+            .tint(PulseTheme.emberGlowTop)
             .navigationTitle(mode == .create ? "New channel" : "Channels")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -165,7 +165,7 @@ struct ChannelsView: View {
             }
             .padding(.vertical, 26)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.ultraThinMaterial))
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
         } else if !resolved.isEmpty {
             if !subscribed.isEmpty {
                 sectionHeader("Subscribed", count: subscribed.count)
@@ -259,7 +259,7 @@ struct ChannelsView: View {
                         .frame(width: 64).frame(minHeight: 32)
                         .background(Capsule().fill(PulseTheme.glassFill))
                         .overlay(Capsule().strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
-                        .foregroundStyle(PulseTheme.accent)
+                        .foregroundStyle(PulseTheme.emberGlowTop)
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel("Open \(channel.name ?? "channel")")
@@ -275,13 +275,13 @@ struct ChannelsView: View {
                     }
                 }
                 .buttonStyle(.bordered)
-                .tint(PulseTheme.accent)
+                .tint(PulseTheme.emberGlowTop)
                 .disabled(busy)
                 .accessibilityLabel("Subscribe to \(channel.name ?? "channel")")
             }
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.ultraThinMaterial))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
         .contextMenu {
             if isSubscribed {
@@ -324,7 +324,7 @@ struct ChannelsView: View {
                         } else {
                             Text(photoPath == nil ? "Add photo" : "Change photo")
                                 .font(.system(size: 12.5, weight: .semibold))
-                                .foregroundStyle(PulseTheme.accent)
+                                .foregroundStyle(PulseTheme.emberGlowTop)
                         }
                     }
                     Text("Square works best - cropped to 512.")
@@ -376,7 +376,7 @@ struct ChannelsView: View {
                 .foregroundStyle(PulseTheme.textSecondary)
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.ultraThinMaterial))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
         .disabled(busyId == "creating")
     }

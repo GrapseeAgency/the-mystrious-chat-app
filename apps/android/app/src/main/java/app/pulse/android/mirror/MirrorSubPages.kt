@@ -350,7 +350,7 @@ internal fun MirrorCallsPage(
     ) {
         when {
             log == null && errorText == null -> SubPageSkeletonRows(rows = 4)
-            log == null -> MirrorSubPageEmpty(
+            errorText != null && entries.isEmpty() -> MirrorSubPageEmpty(
                 icon = "LPhone",
                 title = "Could not load calls",
                 copy = errorText ?: "Something went wrong. Tap refresh to retry.",
@@ -402,8 +402,9 @@ private fun MirrorCallLogRow(entry: CallLogEntry, onPress: () -> Unit) {
         else -> "Incoming"
     }
     val kindNoun = if (entry.kind == app.pulse.domain.model.CallKind.VIDEO) "video call" else "voice call"
-    val accentTint = if (missed) SubPageInk.Rose400 else SubPageInk.Amber400
-    val chipBg = if (missed) Color(0x1AF43F5E) else Color(0x1AF59E0B)
+    val accentTint = if (missed) SubPageInk.Rose400 else BotanicalChrome.accent
+    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
+    val chipBg = accentTint.copy(alpha = 0.14f)
 
     Row(
         Modifier
@@ -452,28 +453,28 @@ private fun MirrorCallLogRow(entry: CallLogEntry, onPress: () -> Unit) {
                 }
                 Text(
                     "$verb $kindNoun",
-                    color = if (missed) SubPageInk.Rose400 else SubPageInk.Zinc400,
+                    color = if (missed) SubPageInk.Rose400 else secondary,
                     fontSize = 12.sp,
                     fontWeight = if (missed) FontWeight.Medium else FontWeight.Normal,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (entry.kind == app.pulse.domain.model.CallKind.VIDEO) {
-                    MirrorLucideIcon("LVideo", tint = SubPageInk.Zinc500, modifier = Modifier.size(14.dp))
+                    MirrorLucideIcon("LVideo", tint = secondary, modifier = Modifier.size(14.dp))
                 }
             }
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(
                 callStamp(entry.startedAt),
-                color = SubPageInk.Zinc500,
+                color = secondary,
                 fontSize = 11.sp,
             )
             if (!missed && entry.durationSec > 0) {
                 Spacer(Modifier.height(2.dp))
                 Text(
                     callDurationLabel(entry.durationSec),
-                    color = SubPageInk.Zinc500,
+                    color = secondary,
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.Medium,
                 )
@@ -608,6 +609,8 @@ private fun MirrorChannelRow(
     onPress: () -> Unit,
     onSubscribe: () -> Unit,
 ) {
+    val accent = BotanicalChrome.accent
+    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     Row(
         Modifier
             .fillMaxWidth()
@@ -622,11 +625,11 @@ private fun MirrorChannelRow(
                 Modifier
                     .size(44.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(SubPageInk.Panel)
-                    .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(16.dp)),
+                    .background(BotanicalChrome.field)
+                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp)),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LRadio", tint = SubPageInk.Amber400, modifier = Modifier.size(20.dp))
+                MirrorLucideIcon("LRadio", tint = accent, modifier = Modifier.size(20.dp))
             }
             if (channel.unread) {
                 Box(
@@ -649,7 +652,7 @@ private fun MirrorChannelRow(
             )
             Text(
                 channel.description ?: channel.preview ?: "No description yet",
-                color = SubPageInk.Zinc400,
+                color = secondary,
                 fontSize = 11.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -659,10 +662,10 @@ private fun MirrorChannelRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                MirrorLucideIcon("LUsers", tint = SubPageInk.Zinc500, modifier = Modifier.size(12.dp))
+                MirrorLucideIcon("LUsers", tint = secondary, modifier = Modifier.size(12.dp))
                 Text(
                     if (channel.memberCount == 1) "1 subscriber" else "${channel.memberCount} subscribers",
-                    color = SubPageInk.Zinc500,
+                    color = secondary,
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.Medium,
                 )
@@ -671,29 +674,29 @@ private fun MirrorChannelRow(
         if (channel.isSubscribed) {
             Box(
                 Modifier
-                    .heightIn(min = 32.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
-                    .background(SubPageInk.GlassPill)
-                    .border(1.dp, SubPageInk.PanelBorder, CircleShape)
-                    .clickable(onClick = onPress)
+                    .background(accent.copy(alpha = 0.12f))
+                    .border(1.dp, BotanicalChrome.border, CircleShape)
+                    .clickable(role = Role.Button, onClick = onPress)
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("Open", color = SubPageInk.Amber400, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text("Open", color = accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
         } else {
             Box(
                 Modifier
-                    .heightIn(min = 32.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
-                    .background(SubPageInk.Amber500)
-                    .clickable(enabled = !busy, onClick = onSubscribe)
+                    .background(accent.copy(alpha = if (busy) 0.56f else 1f))
+                    .clickable(enabled = !busy, role = Role.Button, onClick = onSubscribe)
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    if (busy) "…" else "Subscribe",
-                    color = Color.White,
+                    if (busy) "Joining…" else "Subscribe",
+                    color = if (busy) BotanicalChrome.text else app.pulse.ui.pulseInkOnAccent(accent),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -713,7 +716,7 @@ private fun SubPageSkeletonRows(rows: Int = 2) {
                     .padding(horizontal = 8.dp)
                     .height(64.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(SubPageInk.Panel),
+                    .background(BotanicalChrome.field),
             )
             if (index != rows - 1) Spacer(Modifier.height(8.dp))
         }
@@ -896,7 +899,7 @@ internal fun MirrorMentionsPage(
                         .padding(horizontal = 8.dp)
                         .height(64.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(SubPageInk.Panel),
+                        .background(BotanicalChrome.field),
                 )
                 Spacer(Modifier.height(8.dp))
                 Box(
@@ -905,7 +908,7 @@ internal fun MirrorMentionsPage(
                         .padding(horizontal = 8.dp)
                         .height(64.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(SubPageInk.Panel),
+                        .background(BotanicalChrome.field),
                 )
             }
             list.isEmpty() && errorText == null -> MirrorSubPageEmpty(
@@ -949,6 +952,8 @@ internal fun MirrorMentionsPage(
 private fun MirrorMentionRow(mention: MentionItem, onPress: () -> Unit) {
     val authorName = mention.authorName.ifBlank { "Unknown" }
     val where = mention.conversationName ?: "Direct message"
+    val accent = BotanicalChrome.accent
+    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
 
     Row(
         Modifier
@@ -989,13 +994,13 @@ private fun MirrorMentionRow(mention: MentionItem, onPress: () -> Unit) {
                     } else {
                         val end = idx + token.length
                         append(mention.snippet.substring(0, idx))
-                        withStyle(SpanStyle(color = SubPageInk.Amber400, fontWeight = FontWeight.SemiBold)) {
+                        withStyle(SpanStyle(color = accent, fontWeight = FontWeight.SemiBold)) {
                             append(mention.snippet.substring(idx, end))
                         }
                         append(mention.snippet.substring(end))
                     }
                 },
-                color = SubPageInk.Zinc400,
+                color = secondary,
                 fontSize = 13.sp,
                 lineHeight = 17.sp,
                 maxLines = 2,
@@ -1006,10 +1011,10 @@ private fun MirrorMentionRow(mention: MentionItem, onPress: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                MirrorLucideIcon("LAtSign", tint = SubPageInk.Amber400.copy(alpha = 0.7f), modifier = Modifier.size(12.dp))
+                MirrorLucideIcon("LAtSign", tint = accent.copy(alpha = 0.7f), modifier = Modifier.size(12.dp))
                 Text(
                     where,
-                    color = SubPageInk.Zinc500,
+                    color = secondary,
                     fontSize = 11.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1019,7 +1024,7 @@ private fun MirrorMentionRow(mention: MentionItem, onPress: () -> Unit) {
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 mentionStamp(mention.createdAt),
-                color = SubPageInk.Zinc500,
+                color = secondary,
                 fontSize = 11.sp,
             )
             MirrorLucideIcon("LChevronRight", tint = SubPageInk.Zinc600, modifier = Modifier.size(16.dp))
