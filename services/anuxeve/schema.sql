@@ -811,3 +811,46 @@ CREATE TABLE IF NOT EXISTS native_push_read_outbox (
 CREATE INDEX IF NOT EXISTS native_push_read_outbox_ready_idx ON native_push_read_outbox(next_attempt_at,room_id,device_id);
 CREATE INDEX IF NOT EXISTS native_push_read_outbox_device_idx ON native_push_read_outbox(device_id);
 CREATE INDEX IF NOT EXISTS native_push_read_outbox_expiry_idx ON native_push_read_outbox(expires_at);
+
+-- Owner-scoped composer state. Empty drafts keep their revision to prevent
+-- an offline edit from overwriting a later clear.
+CREATE TABLE IF NOT EXISTS native_composer_drafts(
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ root_id text NOT NULL DEFAULT '',
+ joined_at timestamptz NOT NULL,
+ draft text NOT NULL CHECK(octet_length(draft)<=8000),
+ revision bigint NOT NULL CHECK(revision>0),
+ PRIMARY KEY(room_id,account_id,root_id)
+);
+CREATE INDEX IF NOT EXISTS native_composer_drafts_root_idx ON native_composer_drafts(root_id) WHERE root_id<>'';
+CREATE TABLE IF NOT EXISTS native_composer_operations(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ kind text NOT NULL CHECK(kind IN ('draft','edit')),
+ target_id text NOT NULL,
+ root_id text NOT NULL,
+ request_digest text NOT NULL,
+ revision text NOT NULL,
+ outcome text NOT NULL CHECK(outcome IN ('applied','conflict')),
+ PRIMARY KEY(account_id,client_id)
+);
+CREATE OR REPLACE FUNCTION native_clear_retired_composers() RETURNS trigger LANGUAGE plpgsql AS $composer$
+BEGIN
+ IF TG_TABLE_NAME='messages' THEN
+  IF NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL THEN
+   DELETE FROM native_composer_drafts WHERE room_id=NEW.room_id AND root_id=NEW.id;
+  END IF;
+ ELSE
+  IF NEW.left_at IS NOT NULL AND OLD.left_at IS NULL THEN
+   DELETE FROM native_composer_drafts WHERE room_id=NEW.room_id AND account_id=NEW.account_id;
+  END IF;
+ END IF;
+ RETURN NEW;
+END $composer$;
+DROP TRIGGER IF EXISTS native_composer_root_retired ON messages;
+CREATE TRIGGER native_composer_root_retired AFTER UPDATE OF deleted_at ON messages
+ FOR EACH ROW EXECUTE FUNCTION native_clear_retired_composers();
+DROP TRIGGER IF EXISTS native_composer_member_left ON native_group_members;
+CREATE TRIGGER native_composer_member_left AFTER UPDATE OF left_at ON native_group_members
+ FOR EACH ROW EXECUTE FUNCTION native_clear_retired_composers();

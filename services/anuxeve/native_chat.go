@@ -134,9 +134,15 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  if err==nil{last,err=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return nil,err}}else if !errors.Is(err,sql.ErrNoRows){return nil,err}
  var pinned,muted,archived *time.Time
  if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2),(SELECT muted_until FROM native_room_mutes WHERE room_id=$1 AND account_id=$2 AND muted_until>now()),(SELECT archived_at FROM native_room_archives WHERE room_id=$1 AND account_id=$2)",room,owner).Scan(&pinned,&muted,&archived);err!=nil{return nil,err}
+ var draft *string
+ if err=tx.QueryRowContext(ctx,`SELECT (SELECT d.draft FROM native_composer_drafts d
+  JOIN rooms r ON r.id=d.room_id
+  LEFT JOIN native_group_members g ON g.room_id=r.id AND g.account_id=d.account_id AND g.left_at IS NULL
+  WHERE d.room_id=$1 AND d.account_id=$2 AND d.root_id=''
+    AND d.joined_at=CASE WHEN r.group_name IS NULL THEN r.created_at ELSE g.joined_at END)`,room,owner).Scan(&draft);err!=nil{return nil,err}
  var photo any
  if photoID!=nil&&photoMediaType!=nil{photo="/api/uploads/"+*photoID+"."+nativeMediaExt(*photoMediaType)}
- return map[string]any{"photo":photo,"pinnedAt":pinned,"archivedAt":archived,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"photo":photo,"pinnedAt":pinned,"archivedAt":archived,"myDraft":draft,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
