@@ -120,17 +120,32 @@ internal fun MirrorUserPage(
             val result = owned.blockState(userId)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (repository.attachmentSessionKey() != epoch) return@LaunchedEffect
-            result.onSuccess { blocked = it; blockKnown = true }
+            result.onSuccess {
+                blocked = it
+                blockKnown = true
+                if (it) {
+                    profile = null
+                    loadFailed = true
+                }
+            }
         } finally {
             if (repository.attachmentSessionKey() == epoch) blockBusy = false
         }
         while (repository.attachmentSessionKey()==epoch) {
             delay(15_000)
+            if (blockBusy) continue
+            if (blocked) {
+                val state = owned.blockState(userId).getOrNull()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (repository.attachmentSessionKey() != epoch) return@LaunchedEffect
+                if (blockBusy || state != false) continue
+                blocked = false
+            }
             val fresh=owned.userProfile(userId).getOrNull()
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if(repository.attachmentSessionKey()!=epoch) return@LaunchedEffect
-            if(fresh!=null) profile=fresh
-            else profile=profile?.copy(lastSeenIso=null,availability=null)
+            profile = if (blocked) null else fresh
+            loadFailed = profile == null
         }
     }
 
@@ -149,6 +164,16 @@ internal fun MirrorUserPage(
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (repository.attachmentSessionKey() != epoch) return@launch
                 blocked = confirmed; blockKnown = true
+                if (confirmed) {
+                    profile = null
+                    loadFailed = true
+                } else if (desired == false) {
+                    val fresh = owned.userProfile(userId).getOrNull()
+                    if (repository.attachmentSessionKey() == epoch && !blocked) {
+                        profile = fresh
+                        loadFailed = profile == null
+                    }
+                }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -191,11 +216,16 @@ internal fun MirrorUserPage(
                     Spacer(Modifier.height(12.dp))
                     Text("Profile unavailable", color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Text(
-                        "This Pulse member does not exist (or is no longer here).",
+                        if (blockKnown && blocked) "You blocked this account." else "Profile access could not be confirmed.",
                         color = MirrorArt.Dim, fontSize = 12.sp, textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                     Spacer(Modifier.height(16.dp))
+                    if (blockKnown && blocked) {
+                        androidx.compose.material3.TextButton(onClick = { changeBlock(false) }, enabled = !blockBusy) {
+                            Text("Unblock")
+                        }
+                    }
                     MirrorUserBackButton(onDismiss)
                 }
             }
@@ -260,14 +290,17 @@ internal fun MirrorUserPage(
                             ) {
                                 Box(
                                     Modifier.size(8.dp).clip(CircleShape)
-                                        .background(if (online) MirrorArt.PresenceOnline else MirrorArt.PresenceOffline),
+                                        .background(if (online && user.availability != "offline") MirrorArt.PresenceOnline else MirrorArt.PresenceOffline),
                                 )
                                 Text(
                                     text = run {
                                         val seenIso = user.lastSeenIso
                                         when {
-                                            online -> when(user.availability){"dnd"->"Do not disturb";"away"->"Away";else->"Online now"}
+                                            seenIso != null && user.availability == "dnd" -> "Do not disturb"
+                                            seenIso != null && user.availability == "away" -> "Away"
+                                            online && user.availability != "offline" -> "Online now"
                                             !seenIso.isNullOrBlank() -> userActiveAgoLabel(seenIso, nowTick)
+                                            user.availability == "offline" -> "Offline"
                                             else -> "Last seen hidden"
                                         }
                                     },

@@ -35,23 +35,40 @@ struct UserPageView: View {
 
     @State private var messageTask: Task<Void, Never>?
     @State private var blockTask: Task<Void, Never>?
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var model = UserPageModel()
 
     var body: some View {
         Group {
-            if let user = model.user ?? initial {
+            if !model.isConfigured(epoch: session.sessionGeneration, target: userId) {
+                ProgressView("Loading profile…")
+            } else if let user = model.user, !model.blocked {
                 content(user)
+            } else if model.blockKnown && model.blocked {
+                VStack(spacing: 16) {
+                    ContentUnavailableCompat(title: "Profile unavailable", systemImage: "person.slash", note: "You blocked this account.")
+                    Button("Unblock") {
+                        blockTask?.cancel()
+                        blockTask = Task { await model.toggleBlock() }
+                    }
+                    .disabled(model.blockBusy)
+                }
             } else if let error = model.errorText {
                 ContentUnavailableCompat(title: "Profile unavailable", systemImage: "person.slash", note: error)
             } else {
                 ProgressView("Loading profile…")
             }
         }
-        .navigationTitle(model.user?.name ?? initial?.name ?? "Profile")
+        .navigationTitle(model.user?.name ?? "Profile")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: "\(session.sessionGeneration)-\(userId)") {
+        .task(id: "\(session.sessionGeneration)-\(userId)-\(scenePhase)") {
+            guard scenePhase == .active else { return }
             model.configure(session: session, userId: userId)
             await model.load()
+            while !Task.isCancelled {
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+                await model.refreshProfile()
+            }
         }
         .onDisappear { messageTask?.cancel(); blockTask?.cancel() }
         .onChange(of: session.sessionGeneration) { _, _ in messageTask?.cancel(); blockTask?.cancel() }
@@ -144,16 +161,20 @@ struct UserPageView: View {
 
     private func presencePill(_ user: WireUser) -> some View {
         let label: String
-        if online && user.lastSeenAt != nil {
-            label = user.availability == "dnd" ? "Do not disturb" : user.availability == "away" ? "Away" : "Online now"
+        if user.lastSeenAt != nil && user.availability == "dnd" {
+            label = "Do not disturb"
+        } else if user.lastSeenAt != nil && user.availability == "away" {
+            label = "Away"
+        } else if online && user.lastSeenAt != nil && user.availability != "offline" {
+            label = "Online now"
         } else if let lastSeen = user.lastSeenAt {
             label = PulseFormat.rowTime(lastSeen)
         } else {
-            label = "Last seen hidden"
+            label = user.availability == "offline" ? "Offline" : "Last seen hidden"
         }
         return HStack(spacing: 6) {
             Circle()
-                .fill(online ? PulseTheme.emerald : PulseTheme.presenceOffline)
+                .fill(online && user.lastSeenAt != nil && user.availability != "offline" ? PulseTheme.emerald : PulseTheme.presenceOffline)
             Text(label)
                 .font(.system(size: 11, weight: .bold, design: .default))
                 .textCase(.uppercase)
@@ -408,6 +429,10 @@ final class UserPageModel: ObservableObject {
     private var blockRevision: UInt = 0
     private var profileRevision = UUID()
 
+    func isConfigured(epoch: UUID, target: String) -> Bool {
+        configuredEpoch == epoch && userId == target
+    }
+
     func configure(session: PulseSession, userId: String) {
         guard configuredEpoch != session.sessionGeneration || self.userId != userId else { return }
         configuredEpoch = session.sessionGeneration
@@ -426,18 +451,9 @@ final class UserPageModel: ObservableObject {
         func isCurrent() -> Bool {
             !Task.isCancelled && session.sessionGeneration == epoch && userId == target && profileRevision == profileTicket
         }
-        if user == nil {
-            do {
-                let fresh = try await api.user(target)
-                guard isCurrent() else { return }
-                user = fresh
-                errorText = nil
-            } catch {
-                guard isCurrent() else { return }
-                errorText = ChatsViewModel.describe(error)
-            }
-        }
-        if stats == nil {
+        await refreshProfile()
+        guard isCurrent() else { return }
+        if stats == nil && user != nil {
             do {
                 let fresh = try await api.userStats(target)
                 guard isCurrent() else { return }
@@ -454,9 +470,36 @@ final class UserPageModel: ObservableObject {
             if blockTicket == blockRevision { blocked = state; blockKnown = true }
         }
         guard isCurrent() else { return }
-        if sharedRooms.isEmpty, let mine = try? await api.conversations() {
+        if user != nil, sharedRooms.isEmpty, let mine = try? await api.conversations() {
             guard isCurrent() else { return }
             sharedRooms = mine.filter { $0.isGroup && $0.members.contains(where: { $0.id == target }) }
+        }
+    }
+
+    func refreshProfile(allowDuringConfirmedChange: Bool = false) async {
+        guard let session, configuredEpoch == session.sessionGeneration, !blockBusy || allowDuringConfirmedChange else { return }
+        let api = session.api, epoch = session.sessionGeneration, target = userId, ticket = profileRevision
+        if blocked {
+            let state = try? await api.blockState(target: target)
+            guard !Task.isCancelled, isConfigured(epoch: epoch, target: target),
+                  session.sessionGeneration == epoch, profileRevision == ticket, !blockBusy, state == false else { return }
+            blocked = false
+        }
+        func isCurrent() -> Bool {
+            !Task.isCancelled && configuredEpoch == epoch && session.sessionGeneration == epoch &&
+            userId == target && profileRevision == ticket && !blocked
+        }
+        do {
+            let fresh = try await api.user(target)
+            guard isCurrent() else { return }
+            user = fresh
+            errorText = nil
+        } catch {
+            guard isCurrent() else { return }
+            user = nil
+            stats = nil
+            sharedRooms = []
+            errorText = "Profile access could not be confirmed."
         }
     }
 
@@ -512,6 +555,15 @@ final class UserPageModel: ObservableObject {
             else { try await api.block(userId: target, clientId: intent.clientId, intentAt: stamp) }
             guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
             blocked = !wasBlocked
+            profileRevision = UUID()
+            if blocked {
+                user = nil
+                stats = nil
+                sharedRooms = []
+            } else {
+                await refreshProfile(allowDuringConfirmedChange: true)
+            }
+            guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
             PulseHaptics.success()
             session.toasts.show("\(wasBlocked ? "Unblocked" : "Blocked") \(user?.name ?? "account")")
             if let fresh = try? await api.blockState(target: target) {

@@ -28,13 +28,28 @@ func nativeProfileView(ctx context.Context,tx *sql.Tx,viewer,subject string)(map
  }
  if !full{about="";cover=nil;icon=nil;status=nil;active=nil;showSeen=false}
  var availability any
- if showSeen&&presence!="invisible"{availability=presence}else{active=nil}
+ online:=false
+ if showSeen&&presence!="invisible"{
+  availability="offline"
+  if active!=nil{
+   age:=time.Since(*active)
+   online=age>=0&&age<45*time.Second
+   if age>=0&&age<5*time.Minute{
+    switch{
+    case presence=="dnd":availability="dnd"
+    case presence=="away"||!online:availability="away"
+    default:availability="available"
+    }
+   }
+  }
+ }else{active=nil}
  m,err:=membershipAt(ctx,tx,subject);if err!=nil{return nil,0,err}
- return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar,"coverImage":cover,"about":about,"bio":about,"createdAt":created,"lastSeenAt":active,"lastSeen":active,"availability":availability,"statusEmoji":icon,"statusText":status,"verified":m.Badge!="none","badge":m.Badge,"online":active!=nil&&time.Since(*active)<45*time.Second},rev,nil
+ return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar,"coverImage":cover,"about":about,"bio":about,"createdAt":created,"lastSeenAt":active,"lastSeen":active,"availability":availability,"statusEmoji":icon,"statusText":status,"verified":m.Badge!="none","badge":m.Badge,"online":online},rev,nil
 }
 func (s *server) nativeProfileRead(w http.ResponseWriter,r *http.Request)error{
  viewer,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,viewer);err!=nil{return err}
  u,rev,err:=nativeProfileView(ctx,tx,viewer,r.PathValue("peer"));if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"user":u,"revision":rev});return nil
 }
