@@ -223,6 +223,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/communities/{community}/messages",s.communityMessages)
  route(m,"POST /api/v2/communities/{community}/messages",s.communitySend)
  route(m,"GET /api/conversations",s.nativeInbox)
+ route(m,"GET /api/search",s.nativeSearch)
  route(m,"POST /api/conversations",s.nativeCreateRoom)
  route(m,"POST /api/conversations/create-v2",s.nativeCreateRoom)
  route(m,"POST /api/conversations/{room}/members",s.nativeGroupMembers)
