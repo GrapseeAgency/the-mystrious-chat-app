@@ -1019,6 +1019,14 @@ interface PulseRepository {
     suspend fun anuxeveGlobalAction(action:app.pulse.protocol.AnuxeveGlobalAction):Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
     suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?> = Result.success(null)
     suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
+    suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> =
+        Result.failure(UnsupportedOperationException("Voice bio unavailable"))
+    suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> =
+        Result.failure(UnsupportedOperationException("Voice bio unavailable"))
+    suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long): Result<app.pulse.protocol.NativeVoiceBio> =
+        Result.failure(UnsupportedOperationException("Voice bio unavailable"))
+    suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip): Result<ByteArray> =
+        Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
     suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings):Result<app.pulse.protocol.AnuxeveWorldReceipt> = Result.failure(UnsupportedOperationException("Profile world unavailable"))
     suspend fun anuxeveSupport(ticketId:String?=null):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))

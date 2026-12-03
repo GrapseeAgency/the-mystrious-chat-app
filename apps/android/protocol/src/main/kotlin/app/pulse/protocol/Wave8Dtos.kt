@@ -488,3 +488,27 @@ data class AnuxeveNativeCallFeed(val ownerId:String,val version:Int,val nextCurs
         return this
     }
 }
+
+
+@Serializable
+data class NativeVoiceBioClip(val path: String, val durationMs: Int) {
+    fun validFor(subject: String): Boolean {
+        val prefix = "/api/uploads/voice-bio/$subject/"
+        return path.startsWith(prefix) && path.removePrefix(prefix).matches(Regex("[0-9a-f]{32}")) &&
+            durationMs in 500..15000
+    }
+}
+@Serializable
+data class NativeVoiceBioSettings(val revision: Long, val visibility: String, val canRecord: Boolean, val hasRecording: Boolean)
+@Serializable
+data class NativeVoiceBio(
+    val voiceBioVersion: Int, val viewerId: String, val subjectId: String,
+    val clip: NativeVoiceBioClip? = null, val settings: NativeVoiceBioSettings? = null,
+) {
+    fun confirmed(owner: String, subject: String): NativeVoiceBio {
+        require(voiceBioVersion == 1 && viewerId == owner && subjectId == subject && (clip?.validFor(subject) ?: true))
+        require(if (owner == subject) settings != null && settings.revision >= 0 &&
+            settings.visibility in setOf("private", "connections") else settings == null && clip != null)
+        return this
+    }
+}

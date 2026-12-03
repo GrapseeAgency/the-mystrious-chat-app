@@ -75,6 +75,7 @@ struct ProfileView: View {
                         statsRow
                         if let owner=session.viewer?.id{
                             AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)
+                            NativeVoiceBioPanel(session: session, subject: owner)
                             AnuxeveWorldPanel(session:session,subject:owner,onScene:{worldScene=$0}).id(session.sessionGeneration)
                             AnuxeveCirclesPanel(session:session,owner:owner).id(session.sessionGeneration)
                         }

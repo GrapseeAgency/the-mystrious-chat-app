@@ -902,3 +902,15 @@ ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_view_session_hash text;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_view_grant_until timestamptz;
 CREATE INDEX IF NOT EXISTS native_one_time_photo_grants_idx ON messages(native_view_grant_until)
  WHERE native_view_grant_until IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS native_voice_bios (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ asset_id text UNIQUE,
+ payload bytea,
+ duration_ms int,
+ visibility text NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','connections')),
+ revision bigint NOT NULL CHECK(revision > 0),
+ CHECK((asset_id IS NULL)=(payload IS NULL) AND (asset_id IS NULL)=(duration_ms IS NULL)),
+ CHECK(payload IS NULL OR octet_length(payload) BETWEEN 16044 AND 480044),
+ CHECK(duration_ms IS NULL OR duration_ms BETWEEN 500 AND 15000)
+);

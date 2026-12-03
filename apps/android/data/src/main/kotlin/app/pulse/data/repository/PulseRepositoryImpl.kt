@@ -6783,6 +6783,27 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Circle save not confirmed"))}
     }
+    override suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch = attachmentSession
+        val result = api.nativeVoiceBio(owner, subject)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner, epoch)
+        return anuxevePreview(result)
+    }
+    override suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> =
+        ownedAccountRequest(typedFailure = true) { api.uploadMedia(dataUrl, clientKey) }.mapCatching { result ->
+            requireNotNull(result.filePath).also { path ->
+                require(path.removePrefix("/api/uploads/").matches(Regex("[0-9a-f]{32}\\.wav")))
+            }
+        }
+    override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
+        ownedAccountRequest(typedFailure = true) { owner ->
+            api.saveNativeVoiceBio(owner, path, keep, visibility, revision)
+        }
+    override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
+        ownedAccountRequest(typedFailure = true) { api.nativeVoiceBioBytes(subject, clip) }
+
     override suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession;val result=api.anuxeveWorld(owner,subject)

@@ -374,6 +374,7 @@ internal fun MirrorProfile(
                 }
 
                 AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
+                NativeVoiceBioPanel(repository, viewerId, viewerId, Modifier.padding(horizontal = 20.dp))
                 AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp),onScene={worldScene=it})
                 AnuxeveCirclesPanel(repository,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))

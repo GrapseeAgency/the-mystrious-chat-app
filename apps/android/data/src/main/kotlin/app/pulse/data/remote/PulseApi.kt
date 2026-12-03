@@ -1775,6 +1775,52 @@ class PulseApi(
         post("/api/anuxeve/story-circles",buildJsonObject{
           put("mode",mode);put("revision",revision);put("peerIds",JsonArray(peerIds.map{JsonPrimitive(it)}))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet())}}
+    suspend fun nativeVoiceBio(owner: String, subject: String): PulseResult<app.pulse.protocol.NativeVoiceBio> =
+        get("/api/anuxeve/voice-bio/" + anuxeveQuery(subject)) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, subject)
+        }
+    suspend fun saveNativeVoiceBio(owner: String, path: String?, keep: Boolean, visibility: String, revision: Long): PulseResult<app.pulse.protocol.NativeVoiceBio> =
+        patch("/api/anuxeve/voice-bio/" + anuxeveQuery(owner), buildJsonObject {
+            put("userId", owner); put("filePath", path?.let { JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull)
+            put("keepCurrent", keep); put("visibility", visibility); put("expectedRevision", revision)
+        }) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, owner)
+        }
+    suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip): PulseResult<ByteArray> {
+        val limit = 480_044
+        if (!Regex("[A-Za-z0-9_-]{1,128}").matches(subject) || !clip.validFor(subject)) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio address could not be verified.")
+        }
+        if (gateway().isBlank()) return offlineFailure
+        return try {
+            http.prepareGet(url(clip.path)) { authHeader(); timeout { requestTimeoutMillis = 15_000 } }.execute { res ->
+                if (!res.status.isSuccess()) {
+                    return@execute failureOf(res.status.value, res.bodyAsText(), res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
+                }
+                if (res.status.value != 200 || res.headers[HttpHeaders.ContentType]?.substringBefore(';') != "audio/wav" ||
+                    (res.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > limit) {
+                    return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid voice bio audio.")
+                }
+                val sink = java.io.ByteArrayOutputStream()
+                val channel = res.bodyAsChannel()
+                val scratch = ByteArray(8192)
+                while (true) {
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    val n = channel.readAvailable(scratch, 0, scratch.size)
+                    if (n < 0) break
+                    if (sink.size() + n > limit) return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio is too large.")
+                    sink.write(scratch, 0, n)
+                }
+                if (sink.size() < 16_044) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio is incomplete.")
+                else PulseResult.Success(sink.toByteArray())
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, error.message)
+        }
+    }
+
     suspend fun anuxeveWorld(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
         get("/api/anuxeve/profile-world/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,subject)}
     suspend fun anuxeveWorldSave(owner:String,settings:app.pulse.protocol.AnuxeveWorldSettings):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =

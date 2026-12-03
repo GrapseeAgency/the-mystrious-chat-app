@@ -115,7 +115,11 @@ final class VoiceRecorder {
     /// Configures the session (playAndRecord so the player keeps working),
     /// builds the AAC recorder and starts metering. Throws on TCC/session
     /// failure - the caller toasts honestly.
-    func start() throws {
+    func start() throws { try start(profileClip: false) }
+
+    func startProfileClip() throws { try start(profileClip: true) }
+
+    private func start(profileClip: Bool) throws {
         guard recorder == nil else { return }
         guard PulseAudioOwnership.shared.acquire(ownershipToken) else {
             throw NSError(domain: "PulseAudio", code: 1, userInfo: [NSLocalizedDescriptionKey: "Leave your call or live room before recording."])
@@ -126,10 +130,18 @@ final class VoiceRecorder {
         defer { if !started { releaseSession() } }
         try audio.setCategory(.playAndRecord, mode: .default)
         try audio.setActive(true)
+        let fileExtension = profileClip ? "wav" : "m4a"
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("voice-\(UUID().uuidString).m4a")
+            .appendingPathComponent("voice-\(UUID().uuidString).\(fileExtension)")
         defer { if !started { try? FileManager.default.removeItem(at: url) } }
-        let settings: [String: Any] = [
+        let settings: [String: Any] = profileClip ? [
+            AVFormatIDKey: kAudioFormatLinearPCM,
+            AVSampleRateKey: 16000,
+            AVNumberOfChannelsKey: 1,
+            AVLinearPCMBitDepthKey: 16,
+            AVLinearPCMIsBigEndianKey: false,
+            AVLinearPCMIsFloatKey: false,
+        ] : [
             AVFormatIDKey: kAudioFormatMPEG4AAC,
             AVSampleRateKey: 44100,
             AVNumberOfChannelsKey: 1,
@@ -140,8 +152,11 @@ final class VoiceRecorder {
         let recorder = try AVAudioRecorder(url: url, settings: settings)
         // D31 - metering feeds the live hold-to-record waveform bars.
         recorder.isMeteringEnabled = true
-        guard recorder.record() else {
+        guard (profileClip ? recorder.record(forDuration: 15) : recorder.record()) else {
             throw VoiceRecorderError.startFailed
+        }
+        if profileClip {
+            try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: url.path)
         }
         self.recorder = recorder
         fileURL = url

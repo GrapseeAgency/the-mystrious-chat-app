@@ -495,6 +495,7 @@ internal fun MirrorUserPage(
                         }
                         if (!isSelf && blockKnown && !blocked) {
                             AnuxeveMembershipPanel(repository,viewerId,userId)
+                            NativeVoiceBioPanel(repository, viewerId, userId)
                             AnuxeveWorldPanel(repository,viewerId,userId)
                             AnuxeveExpressionPanel(repository,viewerId,userId)
                             AnuxevePeerControl(repository, viewerId, userId)

@@ -1116,6 +1116,46 @@ public struct PulseAPIClient: Sendable {
         guard r.confirmed(userId),r.mode==mode,r.revision==revision+1,Set(r.selected.map{$0.id})==Set(peerIds) else{throw Failure(kind:.validation,message:"Circle save not confirmed.")}
         return r
     }
+    func nativeVoiceBioBytes(subject: String, clip: NativeVoiceBioReceipt.Clip) async throws -> Data {
+        guard subject.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
+              clip.valid(subject: subject), let token = authToken, !token.isEmpty else { throw CocoaError(.coderInvalidValue) }
+        let address = url(clip.path)
+        let request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token))
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
+              http.mimeType == "audio/wav", http.expectedContentLength <= 480044 else { throw CocoaError(.fileReadUnknown) }
+        var audio = Data()
+        for try await byte in bytes {
+            guard audio.count < 480044 else { throw CocoaError(.fileReadCorruptFile) }
+            audio.append(byte)
+            if (audio.count & 0x3fff) == 0 { try Task.checkCancellation() }
+        }
+        try Task.checkCancellation()
+        guard audio.count >= 16044 else { throw CocoaError(.fileReadCorruptFile) }
+        return audio
+    }
+
+    func nativeVoiceBio(subject: String) async throws -> NativeVoiceBioReceipt? {
+        do {
+            let receipt: NativeVoiceBioReceipt = try await get("/api/anuxeve/voice-bio/\(q(subject))")
+            guard receipt.isConfirmed(viewer: userId, subject: subject) else { throw CocoaError(.coderInvalidValue) }
+            return receipt
+        } catch let failure as Failure where failure.status == 404 {
+            return nil
+        }
+    }
+
+    func saveNativeVoiceBio(path: String?, keep: Bool, visibility: String, revision: Int) async throws -> NativeVoiceBioReceipt {
+        let payload: [String: Any] = [
+            "userId": userId, "filePath": path.map { $0 as Any } ?? NSNull(),
+            "keepCurrent": keep, "visibility": visibility, "expectedRevision": revision
+        ]
+        let raw = try await patchRaw("/api/anuxeve/voice-bio/\(q(userId))", body: payload)
+        let receipt = try decoder.decode(NativeVoiceBioReceipt.self, from: raw)
+        guard receipt.isConfirmed(viewer: userId, subject: userId) else { throw CocoaError(.coderInvalidValue) }
+        return receipt
+    }
+
     public func anuxeveWorld(subject:String) async throws -> AnuxeveWorldReceipt? {
         do{
             let result:AnuxeveWorldReceipt=try await get("/api/anuxeve/profile-world/\(q(subject))")
@@ -3873,5 +3913,35 @@ struct AnuxeveNativeCallFeed:Decodable,Sendable{
             last=s.seq
         }
         return nextCursor==last
+    }
+}
+
+
+struct NativeVoiceBioReceipt: Decodable, Sendable {
+    struct Clip: Decodable, Sendable, Equatable {
+        let path: String
+        let durationMs: Int
+        func valid(subject: String) -> Bool {
+            let prefix = "/api/uploads/voice-bio/\(subject)/"
+            return path.hasPrefix(prefix) && (500...15000).contains(durationMs) &&
+                String(path.dropFirst(prefix.count)).range(of: "^[a-f0-9]{32}$", options: .regularExpression) != nil
+        }
+    }
+    struct Settings: Decodable, Sendable {
+        let revision: Int
+        let visibility: String
+        let canRecord: Bool
+        let hasRecording: Bool
+    }
+    let voiceBioVersion: Int
+    let viewerId: String
+    let subjectId: String
+    let clip: Clip?
+    let settings: Settings?
+    func isConfirmed(viewer: String, subject: String) -> Bool {
+        guard voiceBioVersion == 1, viewerId == viewer, subjectId == subject, clip?.valid(subject: subject) ?? true else { return false }
+        if viewer != subject { return settings == nil && clip != nil }
+        guard let settings else { return false }
+        return settings.revision >= 0 && ["private", "connections"].contains(settings.visibility)
     }
 }
