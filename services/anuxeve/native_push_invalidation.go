@@ -10,8 +10,22 @@ import (
 
 // Controls are coalesced per device and room; a new mark-read or deletion
 // arriving while a worker is sending keeps its own generation and retry lease.
+// Former direct participants can receive a deletion-control wake about their
+// own old room. This never reopens that room or allows access to its content.
+const nativeRetiredPushScope = "r.retired_at IS NOT NULL AND r.group_name IS NULL AND d.account_id IN (r.low_id,r.high_id)"
+
 func(s *server) queueNativeReadPush(ctx context.Context,tx *sql.Tx,room,owner string)error{
+ return s.queueNativeReadPushScoped(ctx,tx,room,owner,false)
+}
+
+func(s *server) queueNativeRoomRetirementPush(ctx context.Context,tx *sql.Tx,room string)error{
+ return s.queueNativeReadPushScoped(ctx,tx,room,"",true)
+}
+
+func(s *server) queueNativeReadPushScoped(ctx context.Context,tx *sql.Tx,room,owner string,retirement bool)error{
  if s.push==nil{return nil}
+ scope:=nativeRoomVisible("d.account_id")
+ if retirement{scope=nativeRetiredPushScope}
  generation,err:=randomHex(16)
  if err!=nil{return err}
  _,err=tx.ExecContext(ctx,`INSERT INTO native_push_read_outbox(room_id,device_id,device_revision,generation,expires_at)
@@ -26,7 +40,7 @@ func(s *server) queueNativeReadPush(ctx context.Context,tx *sql.Tx,room,owner st
  JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
  WHERE r.id=$1 AND d.read_state_hints=1 AND se.revoked_at IS NULL AND se.expires_at>now()
  AND (($4 AND d.platform='android') OR ($5 AND d.platform='ios' AND d.apns_environment IS NOT NULL))
- AND `+nativeRoomVisible("d.account_id")+`
+ AND `+scope+`
  ON CONFLICT(room_id,device_id) DO UPDATE SET device_revision=excluded.device_revision,
    generation=excluded.generation,expires_at=excluded.expires_at,attempts=0,
    next_attempt_at=least(native_push_read_outbox.next_attempt_at,excluded.next_attempt_at)`,
@@ -65,7 +79,7 @@ func(s *server) sendNativeReadPush(ctx context.Context,job nativeReadPushJob)err
   JOIN rooms r ON r.id=q.room_id JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
   WHERE q.room_id=$1 AND q.device_id=$2 AND q.generation=$3 AND q.attempts=$4 AND q.expires_at>now()
     AND d.read_state_hints=1 AND se.revoked_at IS NULL AND se.expires_at>now()
-    AND `+nativeRoomVisible("d.account_id"),job.room,job.device,job.generation,job.attempt).
+    AND (`+nativeRoomVisible("d.account_id")+" OR ("+nativeRetiredPushScope+"))",job.room,job.device,job.generation,job.attempt).
   Scan(&notice.platform,&notice.environment,&tokenID,&encrypted,&revision,&notice.room,&notice.recipient,&notice.expiresAt)
  if errors.Is(err,sql.ErrNoRows){return s.finishNativeReadPush(ctx,job,false)}
  if err!=nil{return err}

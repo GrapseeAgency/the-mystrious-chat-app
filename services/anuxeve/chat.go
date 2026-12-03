@@ -104,6 +104,6 @@ func (s *server) retireRoom(w http.ResponseWriter,r *http.Request)error{
  var b struct{Confirm bool `json:"confirmBoth"`};if err=decode(w,r,&b);err!=nil{return err};if !b.Confirm{return fail(400,"Confirm deletion for both participants.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,true);err!=nil{return err}
- if err=retireLockedRoom(ctx,tx,room);err!=nil{return err}
+ if err=s.retireLockedRoom(ctx,tx,room);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"retired":true});return nil
 }

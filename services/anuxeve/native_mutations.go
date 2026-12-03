@@ -39,11 +39,11 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
  v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"message":v});return nil
 }
 
-func retireLockedRoom(ctx context.Context,tx *sql.Tx,room string)error{
+func(s *server) retireLockedRoom(ctx context.Context,tx *sql.Tx,room string)error{
  for _,q:=range []string{"DELETE FROM messages WHERE room_id=$1","DELETE FROM room_reads WHERE room_id=$1","DELETE FROM room_typing WHERE room_id=$1","DELETE FROM room_attention WHERE room_id=$1","DELETE FROM room_pins WHERE room_id=$1","DELETE FROM native_room_archives WHERE room_id=$1","DELETE FROM native_room_mutes WHERE room_id=$1","UPDATE direct_calls SET state='ended',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE room_id=$1 AND state IN ('ringing','active')","UPDATE rooms SET retired_at=now(),retirement_revision=retirement_revision+1 WHERE id=$1"}{
   if _,err:=tx.ExecContext(ctx,q,room);err!=nil{return err}
  }
- return nil
+ return s.queueNativeRoomRetirementPush(ctx,tx,room)
 }
 type nativeRetirement struct{Low,High string;Updated time.Time;Revision int64;Retired *time.Time}
 func retirementSnapshot(ctx context.Context,tx *sql.Tx,owner,room string)(nativeRetirement,error){
@@ -71,7 +71,7 @@ func(s *server) nativeRetirementWrite(w http.ResponseWriter,r *http.Request)erro
  v,err=retirementSnapshot(ctx,tx,owner,room);if err!=nil{return err}
  if v.Retired==nil{
   if !v.Updated.Equal(at)||v.Revision!=*b.MetadataRev{return fail(409,"Conversation changed. Review again before deleting.")}
-  if err=retireLockedRoom(ctx,tx,room);err!=nil{return err}
+  if err=s.retireLockedRoom(ctx,tx,room);err!=nil{return err}
   v,err=retirementSnapshot(ctx,tx,owner,room);if err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err};respond(w,200,retirementReceipt(v,owner,room));return nil
