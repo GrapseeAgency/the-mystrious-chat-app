@@ -174,8 +174,8 @@ internal fun MirrorMessageActionPanel(
             Modifier
                 .widthIn(max = 260.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xF21C1610))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
                 .clickable(enabled = false) {}
                 .padding(vertical = 6.dp)
                 .verticalScroll(rememberScrollState())
@@ -195,10 +195,10 @@ internal fun MirrorMessageActionPanel(
                         Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(if (active) Color(0x26FFB23D) else Color.Transparent)
+                            .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
                             .border(
                                 1.dp,
-                                if (active) Color(0x73FFB23D) else Color.Transparent,
+                                if (active) BotanicalChrome.selectionRing else Color.Transparent,
                                 CircleShape,
                             )
                             .mirrorPressClick(onClick = {

@@ -274,6 +274,25 @@ internal object BotanicalChrome {
         else -> tint
     }
 
+    // App-owned composer chrome. On-media overlays intentionally keep
+    // their independent black/white contrast and never use these colors.
+    val composerField: Color
+        @Composable get() = when (app.pulse.ui.LocalPulseUiTheme.current) {
+            app.pulse.ui.PulseUiTheme.GLASS -> Color(0xE62A2019)
+            else -> field
+        }
+    val composerFocus: Color
+        @Composable get() = control(Color(0x73FFB86B), 0x89F2AAC8, 0x89B7D6C6)
+    val composerRim: Color
+        @Composable get() = when (app.pulse.ui.LocalPulseUiTheme.current) {
+            app.pulse.ui.PulseUiTheme.GLASS -> Color(0x4D957C6C)
+            else -> border
+        }
+    val selectionLow: Color
+        @Composable get() = control(Color(0x26FFB86B), 0x2CF2AAC8, 0x2CB7D6C6)
+    val selectionRing: Color
+        @Composable get() = control(Color(0x73FFB86B), 0x73F2AAC8, 0x73B7D6C6)
+
     val fab: Brush
         @Composable get() {
             val theme = app.pulse.ui.LocalPulseUiTheme.current

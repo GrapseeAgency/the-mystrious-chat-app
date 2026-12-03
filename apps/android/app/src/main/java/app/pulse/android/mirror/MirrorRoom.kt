@@ -2149,6 +2149,7 @@ internal fun MirrorRoom(
                     emptyList()
                 }
             }
+            val composerFocusColor = BotanicalChrome.composerFocus
             fun insertMention(name: String) {
                 val text = draftValue.text
                 val caret = draftValue.selection.end.coerceIn(0, text.length)
@@ -2173,8 +2174,8 @@ internal fun MirrorRoom(
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 12.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MirrorArt.White7)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                        .background(BotanicalChrome.composerField)
+                        .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
                         .padding(horizontal = 12.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -2202,8 +2203,8 @@ internal fun MirrorRoom(
                             .weight(1f)
                             .heightIn(min = 48.dp)
                             .clip(CircleShape)
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, CircleShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -2242,8 +2243,8 @@ internal fun MirrorRoom(
                         Modifier
                             .size(44.dp)
                             .clip(CircleShape)
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, CircleShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
                             .mirrorPressClick(onClick = { sendRecording() }),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -2258,8 +2259,8 @@ internal fun MirrorRoom(
                         Modifier
                             .padding(horizontal = 12.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(Color(0xF21C1610))
-                            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
+                            .background(BotanicalChrome.sheet)
+                            .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(14.dp))
                             .padding(6.dp),
                     ) {
                         for ((index, name) in mentionSuggestion.withIndex()) {
@@ -2267,7 +2268,7 @@ internal fun MirrorRoom(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(if (index == 0) MirrorArt.ChipActive else Color.Transparent)
+                                    .background(if (index == 0) BotanicalChrome.selectionLow else Color.Transparent)
                                     .clickable { insertMention(name) }
                                     .padding(horizontal = 8.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -2301,15 +2302,15 @@ internal fun MirrorRoom(
                             .weight(1f)
                             .heightIn(min = 48.dp)
                             .clip(CircleShape)
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, CircleShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
                             // web focus hairline: ring-2 ring-inset ring-accent/45 over
                             // the WHOLE pill (R64 fix - the old drawCircle painted a
                             // floating circle INSIDE the pill instead of the inset ring).
                             .drawBehind {
                                 if (composerFocused) {
                                     drawRoundRect(
-                                        color = Color(0x73FF7A3D), // accent /45
+                                        color = composerFocusColor,
                                         cornerRadius = CornerRadius(size.height / 2f, size.height / 2f),
                                         style = Stroke(width = 2.dp.toPx()),
                                     )
@@ -2324,7 +2325,7 @@ internal fun MirrorRoom(
                             Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(if (trayOpen) MirrorArt.White10 else Color.Transparent)
+                                .background(if (trayOpen) BotanicalChrome.selectionLow else Color.Transparent)
                                 .clickable { trayOpen = !trayOpen },
                             contentAlignment = Alignment.Center,
                         ) {
@@ -2349,7 +2350,7 @@ internal fun MirrorRoom(
                                     fontSize = 15.sp,
                                     lineHeight = 20.sp,
                                 ),
-                                cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
+                                cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                                 keyboardActions = KeyboardActions(onSend = { sendNow() }),
                                 modifier = Modifier
@@ -2393,8 +2394,8 @@ internal fun MirrorRoom(
                             .size(44.dp)
                             .graphicsLayer { rotationZ = fabRotation }
                             .clip(CircleShape)
-                            .background(MirrorArt.White7)
-                            .border(1.dp, MirrorArt.Hairline, CircleShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
                             .mirrorPressClick(onClick = {
                                 if (hasText) {
                                     sendNow()
@@ -2445,8 +2446,8 @@ internal fun MirrorRoom(
                         // web: max-h-[min(58vh,440px)] overflow-y-auto rounded-3xl
                         .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.58f, 440f).dp)
                         .clip(RoundedCornerShape(24.dp))
-                        .background(Color(0xCC1C1610)) // bg-[#1c1610]/80
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(24.dp))
+                        .background(BotanicalChrome.sheet)
+                        .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(24.dp))
                         .verticalScroll(rememberScrollState())
                         .padding(10.dp)
                         .clickable(enabled = false) {},
@@ -3160,7 +3161,7 @@ private fun MirrorTrayGroup(title: String, tiles: List<MirrorTrayTileSpec>) {
         letterSpacing = 1.4.sp,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(Color.White.copy(alpha = 0.06f))
+            .background(BotanicalChrome.composerField)
             .padding(horizontal = 8.dp, vertical = 2.dp), // web px-2 py-0.5 chip
     )
     Spacer(Modifier.height(6.dp))
@@ -3185,8 +3186,8 @@ private fun MirrorTrayTile(spec: MirrorTrayTileSpec, modifier: Modifier = Modifi
             .fillMaxWidth()
             .alpha(if (spec.enabled) 1f else 0.4f) // web disabled:opacity-40 - whole tile
             .clip(RoundedCornerShape(16.dp))
-            .background(Color.White.copy(alpha = 0.05f))
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+            .background(BotanicalChrome.composerField)
+            .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
             .clickable(enabled = spec.enabled, onClick = spec.onClick)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -3204,7 +3205,7 @@ private fun MirrorTrayTile(spec: MirrorTrayTileSpec, modifier: Modifier = Modifi
         Column {
             Text(
                 spec.label,
-                color = MirrorArt.Text,
+                color = BotanicalChrome.text,
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -3212,7 +3213,7 @@ private fun MirrorTrayTile(spec: MirrorTrayTileSpec, modifier: Modifier = Modifi
             )
             Text(
                 spec.help,
-                color = MirrorArt.Faint,
+                color = BotanicalChrome.faint,
                 fontSize = 10.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
