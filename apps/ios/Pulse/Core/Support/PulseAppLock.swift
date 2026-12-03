@@ -193,10 +193,15 @@ public final class PulseAppLock: ObservableObject {
 struct PulseAppLockView: View {
     @ObservedObject private var lock = PulseAppLock.shared
     @Environment(\.colorScheme) private var lockAppearance
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var unlockAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var unlockInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
 
     var body: some View {
         ZStack {
-            if PulseTheme.activeUiTheme.seasonalAppearance != nil {
+            if seasonal {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             } else {
                 PulseTheme.pageWash.ignoresSafeArea()
@@ -205,7 +210,8 @@ struct PulseAppLockView: View {
             VStack(spacing: 18) {
                 Image(systemName: "faceid")
                     .font(.system(size: 56, weight: .light))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(unlockAccent)
+                    .accessibilityHidden(true)
                 Text("Pulse is locked")
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(PulseTheme.titleOnPanel)
@@ -226,11 +232,10 @@ struct PulseAppLockView: View {
                 } label: {
                     Label("Unlock", systemImage: "lock.open")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(PulseTheme.activeUiTheme.seasonalAppearance != nil
-                            ? PulseTheme.onAccent : Color.white)
+                        .foregroundStyle(unlockInk)
                         .padding(.horizontal, 28)
                         .frame(minHeight: 46)
-                        .background(Capsule().fill(PulseTheme.brandGradient))
+                        .background(Capsule().fill(unlockAccent))
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -243,17 +248,16 @@ struct PulseAppLockView: View {
                     } label: {
                         Text("Turn off App lock")
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(PulseTheme.amber)
+                            .foregroundStyle(PulseTheme.rose500)
                             .padding(.horizontal, 20)
-                            .frame(minHeight: 40)
+                            .frame(minHeight: 44)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Turn off App lock")
                 }
             }
         }
-        .environment(\.colorScheme, PulseTheme.activeUiTheme.seasonalAppearance != nil
-                     ? .dark : lockAppearance)
+        .environment(\.colorScheme, seasonal ? .dark : lockAppearance)
         .task {
             // Auto-prompt once the cover is up - the user asked for the
             // lock; asking again on every return IS the feature.

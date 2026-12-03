@@ -654,7 +654,7 @@ fun PulseRoot(
         val seasonal = app.pulse.android.mirror.botanicalAppearance(uiTheme) != null
         val pageGround = Modifier.pulseUiThemePageBackground(uiTheme, dark)
         val shellGround = if (seasonal) {
-            app.pulse.android.mirror.botanicalSurface(uiTheme, pageGround)
+            app.pulse.android.mirror.botanicalSurface(uiTheme, pageGround, dark = dark)
         } else {
             pageGround
         }
@@ -862,6 +862,13 @@ private fun AppLockGate(
     val backoffUntilMs by appLock.backoffUntilMs.collectAsStateWithLifecycle()
     val unlockImpossible by appLock.unlockImpossible.collectAsStateWithLifecycle()
     val dark = isPulseDarkTheme()
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    val seasonal = app.pulse.android.mirror.botanicalAppearance(theme) != null
+    // The lock owns an opaque surface. Do not blend with the obscured app.
+    val lockBase = app.pulse.ui.seasonalModalBase(if (dark) Color(0xFF09090B) else Color(0xFFFAFAFA), dark)
+        .copy(alpha = 1f)
+    val lockGround = Modifier.background(lockBase)
+    val decoratedLock = if (seasonal) app.pulse.android.mirror.botanicalSurface(theme, lockGround, dark = dark) else lockGround
     var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
     // Live countdown while the post-failure backoff runs.
     LaunchedEffect(backoffUntilMs) {
@@ -876,7 +883,7 @@ private fun AppLockGate(
     Box(
         Modifier
             .fillMaxSize()
-            .background(app.pulse.ui.seasonalModalBase(if (dark) Color(0xF509090B) else Color(0xF5FAFAFA), dark))
+            .then(decoratedLock)
             .statusBarsPadding()
             .padding(28.dp),
         contentAlignment = Alignment.Center,
@@ -885,7 +892,7 @@ private fun AppLockGate(
             Icon(
                 PulseIcons.Lock,
                 contentDescription = "Pulse is locked",
-                tint = when (val theme = app.pulse.ui.LocalPulseUiTheme.current) {
+                tint = when (theme) {
                     app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH -> theme.accent(dark)
                     else -> PulsePalette.Emerald
                 },
@@ -896,38 +903,42 @@ private fun AppLockGate(
                 "Pulse is locked",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = if (dark) Color.White else Color(0xFF18181B),
+                color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(Modifier.height(6.dp))
             Text(
                 "Unlock with your fingerprint, face, or screen lock.",
                 fontSize = 13.sp,
-                color = if (dark) Color(0xFFA1A1AA) else Color(0xFF71717A),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             notice?.let { message ->
                 Spacer(Modifier.height(14.dp))
                 Text(
                     message,
                     fontSize = 13.sp,
-                    color = if (unlockImpossible || backingOff) Color(0xFFB91C1C) else MaterialTheme.colorScheme.error,
+                    color = MaterialTheme.colorScheme.error,
                 )
             }
             Spacer(Modifier.height(22.dp))
             when {
                 // The device has NO credential to verify with - no prompt can
                 // ever succeed, so the gate offers the honest way out instead.
-                unlockImpossible -> Button(onClick = { appLock.disableWithoutCredentials() }) {
+                unlockImpossible -> androidx.compose.material3.TextButton(
+                    onClick = { appLock.disableWithoutCredentials() },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) {
                     Text("Turn off App lock")
                 }
                 // Max attempts (or a system lockout) - wait out the backoff.
                 backingOff -> {
                     val secondsLeft = ((backoffUntilMs - nowMs) / 1000).coerceAtLeast(0)
-                    Button(onClick = {}, enabled = false) {
+                    Button(onClick = {}, enabled = false, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text("Try again in ${secondsLeft + 1}s")
                     }
                 }
                 // Normal path: re-present the system prompt.
-                else -> Button(onClick = onRequestUnlock) { Text("Unlock") }
+                else -> Button(onClick = onRequestUnlock, modifier = Modifier.heightIn(min = 48.dp)) { Text("Unlock") }
             }
         }
     }

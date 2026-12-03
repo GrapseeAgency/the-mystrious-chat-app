@@ -197,7 +197,11 @@ internal fun botanicalAppearance(theme: app.pulse.ui.PulseUiTheme): BotanicalApp
 // Stills authored in Three.js and rendered offline. No live 3D, timers,
 // WebView, downloads, or input handling. Preserve the original Autumn fill.
 @Composable
-internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier): Modifier {
+internal fun botanicalSurface(
+    theme: app.pulse.ui.PulseUiTheme,
+    autumn: Modifier,
+    dark: Boolean = true,
+): Modifier {
     val appearance = botanicalAppearance(theme) ?: return autumn
     val classic = appearance.preserveAutumnGround
     val artwork = ImageBitmap.imageResource(appearance.drawable)
@@ -205,12 +209,14 @@ internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier
         val w = size.width
         val h = size.height
         val u = minOf(w, h)
+        val pageBase = theme.pageBase(dark)
+        val pageTop = if (dark) theme.pageBaseDarkTop ?: pageBase else Color.White
         val base = if (classic) null else Brush.verticalGradient(
-            listOf(theme.pageBaseDarkTop ?: theme.pageBaseDark, theme.pageBaseDark),
+            listOf(pageTop, pageBase),
             endY = h.coerceAtLeast(1f),
         )
         val mist = if (classic) null else Brush.radialGradient(
-            listOf(theme.accentDark.copy(alpha = .13f), Color.Transparent),
+            listOf(theme.accent(dark).copy(alpha = .13f), Color.Transparent),
             center = Offset(w * .25f, h * .08f),
             radius = (maxOf(w, h) * .57f).coerceAtLeast(1f),
         )
