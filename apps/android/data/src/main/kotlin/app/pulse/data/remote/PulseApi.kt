@@ -354,6 +354,93 @@ class PulseApi(
                 s.sdpMLineIndex?.let{put("sdpMLineIndex",it)};s.reason?.let{put("reason",it)};s.durationSec?.let{put("durationSec",it)}
             })
         }){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["callId"]==JsonPrimitive(s.callId)&&r["event"]==JsonPrimitive(s.event)&&r["accepted"]==JsonPrimitive(true))}
+    /**
+     * Subscribe with an immutable credential and origin. Stream frames are only
+     * invalidations; the caller always re-reads an authenticated snapshot.
+     * The bounded decoder never allocates from a peer-supplied length.
+     */
+    internal suspend fun anuxeveRefreshStream(owner: String, onRefresh: () -> Unit): Boolean {
+        val origin = recoveryGateway()
+        val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return false
+        if (origin.isBlank()) return false
+        var confirmed = false
+        try {
+            http.prepareGet("$origin/api/v2/events") {
+                header(HttpHeaders.Authorization, "Bearer $token")
+                header(HttpHeaders.Accept, "text/event-stream")
+                timeout {
+                    requestTimeoutMillis = 27_000
+                    socketTimeoutMillis = 9_000
+                }
+            }.execute { response ->
+                if (response.status.value != 200 ||
+                    !response.headers[HttpHeaders.ContentType]?.substringBefore(';').orEmpty()
+                        .trim().equals("text/event-stream", ignoreCase = true)
+                ) return@execute
+                val body = response.bodyAsChannel()
+                val input = ByteArray(1024)
+                val line = ByteArray(1024)
+                var length = 0
+                var bytes = 0
+                var event: String? = null
+                var data: String? = null
+                while (bearerToken() == token && recoveryGateway() == origin) {
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    val n = body.readAvailable(input, 0, input.size)
+                    if (n < 0) return@execute
+                    bytes += n
+                    if (bytes > 128 * 1024) return@execute
+                    for (i in 0 until n) {
+                        if (input[i] != 10.toByte()) {
+                            if (length == line.size) return@execute
+                            line[length++] = input[i]
+                            continue
+                        }
+                        val field = line.decodeToString(0, length).removeSuffix("\r")
+                        length = 0
+                        when {
+                            field.isEmpty() -> {
+                                val kind = event
+                                val raw = data
+                                event = null
+                                data = null
+                                if (raw == null || (kind != "refresh" && kind != "closed")) continue
+                                val payload = PulseJson.parseToJsonElement(raw) as? JsonObject ?: return@execute
+                                if (payload["ownerId"] != JsonPrimitive(owner) ||
+                                    payload["kind"] != JsonPrimitive(kind) ||
+                                    bearerToken() != token || recoveryGateway() != origin
+                                ) return@execute
+                                if (kind == "closed") {
+                                    // Let the normal snapshot authorization path decide
+                                    // whether the current session actually needs sign-in.
+                                    onRefresh()
+                                    return@execute
+                                }
+                                // Skip the initial hint of each bounded connection:
+                                // the repository already performs eager and periodic reads.
+                                if (confirmed) onRefresh()
+                                confirmed = true
+                            }
+                            field.startsWith("event:") -> {
+                                if (event != null) return@execute
+                                event = field.substringAfter(':').removePrefix(" ")
+                            }
+                            field.startsWith("data:") -> {
+                                if (data != null) return@execute
+                                data = field.substringAfter(':').removePrefix(" ")
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Polling remains intact for older gateways and network/proxy failures.
+        }
+        return confirmed
+    }
+
     suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =
         get("/api/v2/native-live"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
     suspend fun anuxevePresence(owner:String):PulseResult<Unit> =

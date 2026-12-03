@@ -543,61 +543,92 @@ class PulseRepositoryImpl constructor(
         var nextHeartbeat=0L
         var failures=0
         var oldTypers=emptyList<app.pulse.protocol.AnuxeveLiveTyper>()
-        while(current()){
-            if(!foregroundProcess()){
-                connectedFlow.value=false;onlineIds.value=emptySet()
-                oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
-                oldTypers=emptyList();fingerprint=null
-                delay(3_000);continue
-            }
-            val result=api.anuxeveLive(owner)
-            if(!current())return
-            if(result is PulseResult.Failure){
-                connectedFlow.value=false;onlineIds.value=emptySet();fingerprint=null
-                oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
-                oldTypers=emptyList()
-                if(result.kind==PulseResult.Failure.Kind.AUTH)return
-                failures=(failures+1).coerceAtMost(5)
-                delay(maxOf((1_000L shl failures).coerceAtMost(30_000L),(result.retryAfter?:0).toLong()*1000));continue
-            }
-            val snapshot=when(result){is PulseResult.Success->result.value;is PulseResult.Failure->continue}
-            val reconnected=!connectedFlow.value
-            connectedFlow.value=true;onlineIds.value=snapshot.onlineIds.toSet();failures=0
-            val now=android.os.SystemClock.elapsedRealtime()
-            if(now>=nextHeartbeat){api.anuxevePresence(owner);nextHeartbeat=now+15_000}
-            if(!current())return
-            oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
-            snapshot.typers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,true))}
-            oldTypers=snapshot.typers
-            if(reconnected){readStateRevisions.reconnected();scheduleSettingsRetry()}
-            if(reconnected||snapshot.fingerprint!=fingerprint||now>=nextFull){
-                try{
-                    // Retirement proof precedes inbox/history merging. Never
-                    // infer deletion from a missing inbox item or failed GET.
-                    val moreRetirements = reconcileDmReceiptPage(owner, epoch)
-                    requireConversationOwner(owner,epoch)
-                    inboxRefreshVersion.incrementAndGet()
-                    val inbox=refreshConversations()
-                    var roomsOK=true
-                    for(room in observedLiveRooms.keys.toList().sorted().take(12)){
-                        requireConversationOwner(owner,epoch)
-                        if (!dmRetired(room)) {
-                            if (refreshMessagesWindow(room, limit = 200, pageBudget = 6).isFailure) roomsOK = false
-                            requireConversationOwner(owner, epoch)
-                            if (room.startsWith("g_") && !dmRetired(room) && refreshTopics(room).isFailure) roomsOK = false
+        val hints = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+        val worker = CoroutineScope(kotlinx.coroutines.currentCoroutineContext())
+        var stream: Job? = null
+        try {
+            while(current()){
+                if(!foregroundProcess()){
+                    stream?.cancel()
+                    stream = null
+                    hints.tryReceive()
+                    connectedFlow.value=false;onlineIds.value=emptySet()
+                    oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
+                    oldTypers=emptyList();fingerprint=null
+                    delay(3_000);continue
+                }
+                if (stream?.isActive != true) {
+                    stream = worker.launch {
+                        var reconnectDelay = 1_000L
+                        while (current() && foregroundProcess()) {
+                            val started = android.os.SystemClock.elapsedRealtime()
+                            val confirmed = api.anuxeveRefreshStream(owner) {
+                                if (current() && foregroundProcess()) hints.trySend(Unit)
+                            }
+                            if (!current() || !foregroundProcess()) break
+                            val held = android.os.SystemClock.elapsedRealtime() - started
+                            val stable = confirmed && held >= 12_000L
+                            if (stable) reconnectDelay = 1_000L
+                            delay(reconnectDelay + kotlin.random.Random.nextLong(250L, 750L))
+                            if (!stable) reconnectDelay = (reconnectDelay * 2).coerceAtMost(30_000L)
                         }
                     }
-                    requireConversationOwner(owner,epoch)
-                    fetchSettings()
-                    eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                    if(inbox.isSuccess&&roomsOK){
-                        fingerprint=snapshot.fingerprint
-                        nextFull = now + (if (moreRetirements) 2_000L else 30_000L)
-                    }
-                    if(reconnected)flushOutbox()
-                }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){Log.w(TAG,"Go reconciliation deferred",e)}
+                }
+                val result=api.anuxeveLive(owner)
+                if(!current())return
+                if(result is PulseResult.Failure){
+                    connectedFlow.value=false;onlineIds.value=emptySet();fingerprint=null
+                    oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
+                    oldTypers=emptyList()
+                    if(result.kind==PulseResult.Failure.Kind.AUTH)return
+                    failures=(failures+1).coerceAtMost(5)
+                    delay(maxOf((1_000L shl failures).coerceAtMost(30_000L),(result.retryAfter?:0).toLong()*1000));continue
+                }
+                val snapshot=when(result){is PulseResult.Success->result.value;is PulseResult.Failure->continue}
+                val reconnected=!connectedFlow.value
+                connectedFlow.value=true;onlineIds.value=snapshot.onlineIds.toSet();failures=0
+                val now=android.os.SystemClock.elapsedRealtime()
+                if(now>=nextHeartbeat){api.anuxevePresence(owner);nextHeartbeat=now+15_000}
+                if(!current())return
+                oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
+                snapshot.typers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,true))}
+                oldTypers=snapshot.typers
+                if(reconnected){readStateRevisions.reconnected();scheduleSettingsRetry()}
+                if(reconnected||snapshot.fingerprint!=fingerprint||now>=nextFull){
+                    try{
+                        // Retirement proof precedes inbox/history merging. Never
+                        // infer deletion from a missing inbox item or failed GET.
+                        val moreRetirements = reconcileDmReceiptPage(owner, epoch)
+                        requireConversationOwner(owner,epoch)
+                        inboxRefreshVersion.incrementAndGet()
+                        val inbox=refreshConversations()
+                        var roomsOK=true
+                        for(room in observedLiveRooms.keys.toList().sorted().take(12)){
+                            requireConversationOwner(owner,epoch)
+                            if (!dmRetired(room)) {
+                                if (refreshMessagesWindow(room, limit = 200, pageBudget = 6).isFailure) roomsOK = false
+                                requireConversationOwner(owner, epoch)
+                                if (room.startsWith("g_") && !dmRetired(room) && refreshTopics(room).isFailure) roomsOK = false
+                            }
+                        }
+                        requireConversationOwner(owner,epoch)
+                        fetchSettings()
+                        eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                        if(inbox.isSuccess&&roomsOK){
+                            fingerprint=snapshot.fingerprint
+                            nextFull = now + (if (moreRetirements) 2_000L else 30_000L)
+                        }
+                        if(reconnected)flushOutbox()
+                    }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){Log.w(TAG,"Go reconciliation deferred",e)}
+                }
+                // Preserve the periodic presence/typing read and cap wakeups
+                // from bursty invalidations. A lost hint only delays the next read.
+                delay(500)
+                kotlinx.coroutines.withTimeoutOrNull(1_500) { hints.receive() }
             }
-            delay(2_000)
+        } finally {
+            stream?.cancel()
+            hints.cancel()
         }
     }
 
