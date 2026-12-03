@@ -2286,7 +2286,8 @@ private struct RoomContent: View {
             PulseComposerInput(text: $viewModel.draft,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: viewModel.editingTarget != nil ? "Edit message" : "Type here", session: session,
-                textColor: .white, placeholderColor: UIColor.white.withAlphaComponent(0.40))
+                textColor: UIColor(PulseTheme.emberText),
+                placeholderColor: UIColor(PulseTheme.emberDim))
             .padding(.vertical, 9)
             .onChange(of: viewModel.draft) { _, _ in viewModel.draftChanged(session: session) }
             .disabled(viewModel.staged != nil)
@@ -2322,7 +2323,7 @@ private struct RoomContent: View {
         .padding(.trailing, 8)
         .frame(minHeight: 52)
         .background(Capsule().fill(PulseTheme.emberChrome.opacity(0.92)))
-        .overlay(Capsule().strokeBorder(Color.white.opacity(0.08), lineWidth: 1))
+        .overlay(Capsule().strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)), lineWidth: 1))
     }
 
     /// D31 - the ALWAYS-MOUNTED trailing composer slot. EMB-I visuals: the
@@ -2330,24 +2331,27 @@ private struct RoomContent: View {
     /// (or arrow while recording); the voice-idle state is a dark circle
     /// with a white mic. State machine + gesture are untouched.
     private var voiceSendSlot: some View {
-        ZStack {
+        let idleMic = viewModel.canStartVoiceRecording && !viewModel.isRecording
+        let seasonal = PulseTheme.activeUiTheme.seasonalAppearance != nil
+        let ink: Color = seasonal ? (idleMic ? PulseTheme.emberGlowTop : PulseTheme.emberChrome) : .white
+        return ZStack {
             Image(systemName: viewModel.isRecording
                 ? "arrow.up"
                 : (viewModel.canStartVoiceRecording ? "mic.fill" : "paperplane.fill"))
                 .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ink)
                 .frame(width: 48, height: 48)
                 .background(
                     Circle().fill(
-                        viewModel.canStartVoiceRecording && !viewModel.isRecording
-                            ? AnyShapeStyle(Color.white.opacity(0.08))
+                        idleMic
+                            ? AnyShapeStyle(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)))
                             : AnyShapeStyle(PulseTheme.emberSignalGradient),
                     ),
                 )
                 .overlay(Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
                 .gesture(holdGesture)
             if viewModel.sendingVoice && !viewModel.isRecording {
-                ProgressView().tint(.white)
+                ProgressView().tint(ink)
             }
         }
         .accessibilityLabel(
@@ -3580,7 +3584,7 @@ struct BubbleView: View {
                         if group.count > 1 {
                             Text("\(group.count)")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(Color.white.opacity(0.55))
+                                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                         }
                     }
                     .padding(.horizontal, 7)
@@ -3588,8 +3592,8 @@ struct BubbleView: View {
                     // EMB-I - glass circle chips: white 10% + white 12% ring.
                     .background(
                         Capsule()
-                            .fill(Color.white.opacity(0.10))
-                            .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1)),
+                            .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.10)))
+                            .overlay(Capsule().strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1)),
                     )
                     .contentShape(Capsule())
                 }
