@@ -150,6 +150,9 @@ internal fun MirrorNewChatSheet(
         } finally { if (ticket == directoryTicket) directoryLoading = false }
     }
 
+    val accent = BotanicalChrome.accent
+    val inkOnAccent = app.pulse.ui.pulseInkOnAccent(accent)
+    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     MirrorSheet(title = if (mode == "dm") "New chat" else "New channel", onDismiss = onDismiss) {
         Row(
             Modifier
@@ -161,14 +164,15 @@ internal fun MirrorNewChatSheet(
                 Box(
                     Modifier
                         .clip(CircleShape)
-                        .background(if (mode == value) MirrorArt.ChipActive else MirrorArt.White7)
+                        .background(if (mode == value) accent.copy(alpha = 0.18f) else BotanicalChrome.field)
+                        .semantics { this.selected = mode == value }
                         .border(1.dp, if (mode == value) MirrorArt.Hairline else Color.Transparent, CircleShape)
                         .mirrorPressClick(onClick = { if (busy == null) mode = value })
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                 ) {
                     Text(
                         label,
-                        color = if (mode == value) MirrorArt.Text else MirrorArt.Dim,
+                        color = if (mode == value) MirrorArt.Text else secondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -181,18 +185,18 @@ internal fun MirrorNewChatSheet(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(MirrorArt.White7)
+                        .background(BotanicalChrome.field)
                         .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                 ) {
                     Box(Modifier.weight(1f)) {
-                        if (channelName.isBlank()) Text("Channel name", color = MirrorArt.Faint, fontSize = 13.sp)
+                        if (channelName.isBlank()) Text("Channel name", color = secondary, fontSize = 13.sp)
                         BasicTextField(
                             value = channelName,
                             onValueChange = { if (it.length <= 48) channelName = it },
                             singleLine = true,
-                            textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                            cursorBrush = SolidColor(MirrorArt.Accent),
+                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                            cursorBrush = SolidColor(accent),
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -201,17 +205,17 @@ internal fun MirrorNewChatSheet(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(MirrorArt.White7)
+                        .background(BotanicalChrome.field)
                         .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                 ) {
                     Box(Modifier.weight(1f)) {
-                        if (channelDesc.isBlank()) Text("Purpose (optional)", color = MirrorArt.Faint, fontSize = 13.sp)
+                        if (channelDesc.isBlank()) Text("Purpose (optional)", color = secondary, fontSize = 13.sp)
                         BasicTextField(
                             value = channelDesc,
                             onValueChange = { if (it.length <= 140) channelDesc = it },
-                            textStyle = TextStyle(color = MirrorArt.Text, fontSize = 13.sp),
-                            cursorBrush = SolidColor(MirrorArt.Accent),
+                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                            cursorBrush = SolidColor(accent),
                             maxLines = 2,
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -222,7 +226,7 @@ internal fun MirrorNewChatSheet(
                     Modifier
                         .align(Alignment.End)
                         .clip(CircleShape)
-                        .background(MirrorArt.Accent)
+                        .background(accent)
                         .mirrorPressClick(enabled = busy == null, onClick = {
                             if (channelName.isBlank()) {
                                 channelError = "Give the channel a name"
@@ -247,7 +251,7 @@ internal fun MirrorNewChatSheet(
                 ) {
                     Text(
                         if (busy == "channel") "Creating..." else "Create channel",
-                        color = Color(0xFF20150C),
+                        color = inkOnAccent,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -259,30 +263,30 @@ internal fun MirrorNewChatSheet(
                 .fillMaxWidth()
                 .height(40.dp)
                 .clip(CircleShape)
-                .background(MirrorArt.White7)
+                .background(BotanicalChrome.field)
                 .border(1.dp, MirrorArt.Hairline, CircleShape)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+            MirrorLucideIcon("LSearch", tint = secondary, modifier = Modifier.size(16.dp))
             Box(Modifier.weight(1f)) {
-                if (query.isBlank()) Text("Search people…", color = MirrorArt.Faint, fontSize = 14.sp)
+                if (query.isBlank()) Text("Search people…", color = secondary, fontSize = 14.sp)
                 BasicTextField(
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
-                    textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                    cursorBrush = SolidColor(MirrorArt.Accent),
+                    textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp),
+                    cursorBrush = SolidColor(accent),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
         Spacer(Modifier.height(8.dp))
-        if (directoryLoading) Text("Loading people…", color = MirrorArt.TextSoft, fontSize = 12.sp)
-        directoryError?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp,
+        if (directoryLoading) Text("Loading people…", color = secondary, fontSize = 12.sp)
+        directoryError?.let { Text(it, color = accent, fontSize = 12.sp,
             modifier = Modifier.clickable { directoryRetry++ }.padding(8.dp)) }
-        actionError?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp, modifier = Modifier.padding(8.dp)) }
+        actionError?.let { Text(it, color = accent, fontSize = 12.sp, modifier = Modifier.padding(8.dp)) }
         if (users.isEmpty() && !directoryLoading && directoryError == null) {
             MirrorEmptyState("No people found", "Invite someone to Pulse and they will appear here.")
         }
@@ -327,14 +331,14 @@ internal fun MirrorNewChatSheet(
                         Column(Modifier.weight(1f)) {
                             Text(
                                 if (busy == user.id) "Opening chat…" else user.name,
-                                color = MirrorArt.Text,
+                                color = BotanicalChrome.text,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             if (user.handle.isNotBlank()) {
-                                Text("@${user.handle}", color = MirrorArt.Faint, fontSize = 12.sp)
+                                Text("@${user.handle}", color = secondary, fontSize = 12.sp)
                             }
                         }
                     }

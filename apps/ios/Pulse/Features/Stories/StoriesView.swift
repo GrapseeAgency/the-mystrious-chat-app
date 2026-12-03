@@ -10,6 +10,9 @@ struct StoriesView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var accent: Color { botanicalTheme.seasonalAppearance == nil ? PulseTheme.emeraldDeep : PulseTheme.emberGlowTop }
 
     private enum Phase: Equatable {
         case loading
@@ -35,9 +38,6 @@ struct StoriesView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                PulseTheme.pageWash
-                    .ignoresSafeArea()
-
                 switch phase {
                 case .loading:
                     VStack(spacing: 14) {
@@ -49,38 +49,41 @@ struct StoriesView: View {
                     .padding(.top, 12)
 
                 case .failed(let message):
-                    Spacer()
-                    ContentUnavailableCompat(title: "Can't load stories", systemImage: "wifi.exclamationmark", note: message)
-                    Button("Retry") {
-                        phase = .loading
-                        Task { await load() }
+                    VStack(spacing: 14) {
+                        ContentUnavailableCompat(title: "Can't load stories", systemImage: "wifi.exclamationmark", note: message)
+                        Button("Retry") {
+                            phase = .loading
+                            Task { await load() }
+                        }
+                        .buttonStyle(PulseButtonStyle())
+                        .foregroundStyle(accent)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(PulseTheme.emeraldDeep)
-                    Spacer()
+                    .padding(16)
 
                 case .loaded:
-                    if (model?.groups ?? []).isEmpty {
-                        Spacer()
-                        ContentUnavailableCompat(
-                            title: "No stories yet",
-                            systemImage: "sparkles",
-                            note: "Rings light up the moment someone posts. Share the first one.",
-                        )
-                        Spacer()
-                    } else {
-                        ScrollView {
-                            LazyVStack(spacing: 0) {
-                                addStatusRow
+                    ScrollView {
+                        LazyVStack(spacing: 0) {
+                            addStatusRow
+                            if (model?.groups ?? []).isEmpty {
+                                ContentUnavailableCompat(
+                                    title: "No stories yet",
+                                    systemImage: "sparkles",
+                                    note: "Share the first one.",
+                                )
+                                .padding(.top, 24)
+                            } else {
                                 ForEach(Array((model?.groups ?? []).enumerated()), id: \.offset) { _, group in
                                     storyRow(group)
                                 }
                             }
-                            .padding(.vertical, 8)
                         }
+                        .padding(.vertical, 8)
                     }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .seasonalSubpage()
+            .tint(accent)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -125,17 +128,17 @@ struct StoriesView: View {
             HStack(spacing: 14) {
                 ZStack {
                     Circle()
-                        .fill(PulseTheme.emerald.opacity(0.14))
+                        .fill(accent.opacity(0.14))
                         .frame(width: 56, height: 56)
                     Image(systemName: "plus")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundStyle(PulseTheme.emeraldDeep)
+                        .foregroundStyle(accent)
                 }
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Add status")
                         .font(.system(size: 15.5, weight: .semibold))
                         .foregroundStyle(PulseTheme.titleOnWash)
-                    Text("Text or a photo - visible for 24 hours")
+                    Text("Text, photo, or video · visible for 24 hours")
                         .font(.system(size: 12.5, weight: .medium))
                         .foregroundStyle(.secondary)
                 }
@@ -207,10 +210,10 @@ struct StoriesView: View {
     private func chip(_ text: String, icon: String) -> some View {
         Label(text, systemImage: icon)
             .font(.system(size: 11, weight: .bold))
-            .foregroundStyle(PulseTheme.emeraldDeep)
+            .foregroundStyle(accent)
             .padding(.horizontal, 9)
             .padding(.vertical, 4)
-            .background(Capsule().fill(PulseTheme.emerald.opacity(0.14)))
+            .background(Capsule().fill(accent.opacity(0.14)))
     }
 
     private func ring(for group: WireStoryGroup) -> StoryRingCell.Ring {
@@ -221,14 +224,14 @@ struct StoriesView: View {
     private var skeletonRow: some View {
         HStack(spacing: 14) {
             Circle()
-                .fill(PulseTheme.zinc(systemScheme == .dark ? 800 : 200))
+                .fill(PulseTheme.glassFill)
                 .frame(width: 56, height: 56)
             VStack(alignment: .leading, spacing: 8) {
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(PulseTheme.zinc(systemScheme == .dark ? 800 : 200))
+                    .fill(PulseTheme.glassFill)
                     .frame(width: 120, height: 12)
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(PulseTheme.zinc(systemScheme == .dark ? 800 : 200))
+                    .fill(PulseTheme.glassFill)
                     .frame(width: 64, height: 10)
             }
             Spacer()
@@ -238,8 +241,6 @@ struct StoriesView: View {
     }
 
     // data
-
-    @Environment(\.colorScheme) private var systemScheme
 
     private func load() async {
         guard let model else {

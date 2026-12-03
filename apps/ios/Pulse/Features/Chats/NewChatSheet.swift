@@ -36,12 +36,14 @@ struct NewChatSheet: View {
         }
     }
 
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var actionAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.emeraldDeep }
+    private var actionInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
+
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                PulseTheme.pageWash
-                    .ignoresSafeArea()
-
                 VStack(spacing: 0) {
                     modeSegment
                         .padding(.horizontal, 16)
@@ -85,6 +87,8 @@ struct NewChatSheet: View {
                 }
                 .disabled(creating)
             }
+            .seasonalSubpage()
+            .tint(actionAccent)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -109,7 +113,7 @@ struct NewChatSheet: View {
             ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
         }
         .pickerStyle(.segmented)
-        .tint(PulseTheme.emerald)
+        .tint(actionAccent)
         .onChange(of: mode) { _, new in
             PulseHaptics.tap()
             if new == .direct { picked.removeAll() }
@@ -127,15 +131,17 @@ struct NewChatSheet: View {
                 Button {
                     query = ""
                 } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(actionAccent)
+                        .frame(minWidth: 44, minHeight: 44)
                 }
+                .accessibilityLabel("Clear contact search")
             }
         }
         .padding(10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(PulseTheme.zinc(200).opacity(0.6), lineWidth: 1)
+                .strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1)
         )
     }
 
@@ -189,7 +195,7 @@ struct NewChatSheet: View {
                 if mode == .group {
                     Image(systemName: isPicked ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 22, weight: .medium))
-                        .foregroundStyle(isPicked ? PulseTheme.emerald : PulseTheme.zinc(300))
+                        .foregroundStyle(isPicked ? actionAccent : PulseTheme.textTertiary)
                         .animation(reduceMotion ? nil : .pulse(.pulseSnappy, reduceMotion: reduceMotion), value: isPicked)
                 } else {
                     Image(systemName: "chevron.right")
@@ -269,8 +275,8 @@ struct NewChatSheet: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .background(Capsule().fill(PulseTheme.emerald.opacity(0.14)))
-        .foregroundStyle(PulseTheme.emeraldDeep)
+        .background(Capsule().fill(actionAccent.opacity(0.14)))
+        .foregroundStyle(actionAccent)
     }
 
     private var groupNameField: some View {
@@ -279,10 +285,10 @@ struct NewChatSheet: View {
             .font(.system(size: 15, weight: .medium))
             .padding(.horizontal, 14)
             .frame(height: 46)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(PulseTheme.zinc(200).opacity(0.6), lineWidth: 1)
+                    .strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1)
             )
     }
 
@@ -292,7 +298,7 @@ struct NewChatSheet: View {
         } label: {
             Group {
                 if creating {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(actionInk)
                 } else {
                     Text("Create")
                         .font(.system(size: 15, weight: .bold))
@@ -300,7 +306,7 @@ struct NewChatSheet: View {
             }
             .frame(width: 104, height: 46)
             .background(createButtonFill)
-            .foregroundStyle(.white)
+            .foregroundStyle(canCreateGroup ? actionInk : PulseTheme.textSecondary)
         }
         .disabled(!canCreateGroup || creating)
     }
@@ -309,18 +315,18 @@ struct NewChatSheet: View {
         RoundedRectangle(cornerRadius: 14, style: .continuous)
             .fill(
                 canCreateGroup
-                    ? AnyShapeStyle(PulseTheme.brandGradient)
-                    : AnyShapeStyle(PulseTheme.zinc(300))
+                    ? (seasonal ? AnyShapeStyle(actionAccent) : AnyShapeStyle(PulseTheme.brandGradient))
+                    : AnyShapeStyle(PulseTheme.chipFill)
             )
     }
 
     private var composerPanel: some View {
         Rectangle()
-            .fill(.ultraThinMaterial)
+            .fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
             .ignoresSafeArea()
             .overlay(alignment: .top) {
                 Rectangle()
-                    .fill(PulseTheme.zinc(200).opacity(0.6))
+                    .fill(PulseTheme.hairlinePanel)
                     .frame(height: 1)
             }
     }
