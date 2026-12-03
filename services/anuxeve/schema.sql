@@ -538,6 +538,16 @@ CREATE TABLE IF NOT EXISTS native_group_members(
 );
 CREATE INDEX IF NOT EXISTS native_group_member_account ON native_group_members(account_id,room_id) WHERE left_at IS NULL;
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_broadcast boolean NOT NULL DEFAULT false;
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_slow_mode_seconds integer NOT NULL DEFAULT 0
+ CHECK(group_slow_mode_seconds IN (0,5,10,30,60,300));
+CREATE TABLE IF NOT EXISTS native_group_send_times(
+ room_id text NOT NULL,
+ account_id text NOT NULL,
+ last_sent_at timestamptz NOT NULL,
+ PRIMARY KEY(room_id,account_id),
+ FOREIGN KEY(room_id,account_id) REFERENCES native_group_members(room_id,account_id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS messages_room_sender_created_idx ON messages(room_id,sender_id,created_at DESC);
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_screen_privacy boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS native_room_screen_privacy(
  room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,

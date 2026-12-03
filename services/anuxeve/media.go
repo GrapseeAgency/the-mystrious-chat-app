@@ -82,6 +82,7 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
   if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil
  }
  if !errors.Is(err,sql.ErrNoRows){return err}
+ if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{return err}
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err}
  if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted. Resets at midnight UTC.")}
  id,err:=randomHex(16);if err!=nil{return err}

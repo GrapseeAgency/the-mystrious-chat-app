@@ -92,8 +92,8 @@ func unreadFor(ctx context.Context,tx *sql.Tx,room,owner string)(unreadProjectio
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
 }
 func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){
- var low,high,groupName,photoID,photoMediaType *string;var created,updated time.Time;var broadcast,screenPrivacy,myScreenPrivacy bool;var ttlSeconds int
- err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,group_screen_privacy,p.id,p.media_type,r.native_expiry_seconds,COALESCE((SELECT enabled FROM native_room_screen_privacy p WHERE p.room_id=r.id AND p.account_id=$2),true),created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r LEFT JOIN native_group_photos p ON p.room_id=r.id WHERE r.id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&screenPrivacy,&photoID,&photoMediaType,&ttlSeconds,&myScreenPrivacy,&created,&updated)
+ var low,high,groupName,photoID,photoMediaType *string;var created,updated time.Time;var broadcast,screenPrivacy,myScreenPrivacy bool;var ttlSeconds,slowModeSeconds int
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,group_screen_privacy,p.id,p.media_type,r.native_expiry_seconds,r.group_slow_mode_seconds,COALESCE((SELECT enabled FROM native_room_screen_privacy p WHERE p.room_id=r.id AND p.account_id=$2),true),created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r LEFT JOIN native_group_photos p ON p.room_id=r.id WHERE r.id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&screenPrivacy,&photoID,&photoMediaType,&ttlSeconds,&slowModeSeconds,&myScreenPrivacy,&created,&updated)
  if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Conversation unavailable.")};if err!=nil{return nil,err}
  members:=[]map[string]any{}
  roles:=map[string]string{};ids:=[]string{}
@@ -116,7 +116,7 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  if err=tx.QueryRowContext(ctx,"SELECT (SELECT pinned_at FROM room_pins WHERE room_id=$1 AND account_id=$2)",room,owner).Scan(&pinned);err!=nil{return nil,err}
  var photo any
  if photoID!=nil&&photoMediaType!=nil{photo="/api/uploads/"+*photoID+"."+nativeMediaExt(*photoMediaType)}
- return map[string]any{"photo":photo,"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"slowModeSeconds":0,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"photo":photo,"pinnedAt":pinned,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()

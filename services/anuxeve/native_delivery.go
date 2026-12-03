@@ -61,6 +61,7 @@ func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
   var stored,legacy *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT native_request_digest,request_digest,coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&stored,&legacy,&expiry);err!=nil{return err}
   if stored!=nil{if *stored!=digest{return fail(409,"Send identity already used.")}}else if b.Kind!="text"||b.ReplyToID!=nil||old.FileName!=nil||(legacy!=nil&&*legacy!=messageDigest(b.Content,effect,expiry))||(legacy==nil&&(old.Body!=b.Content||old.Effect!=effect)){return fail(409,"Send identity already used.")}
  }else if errors.Is(err,sql.ErrNoRows){
+  if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{return err}
   if b.ReplyToID!=nil{var yes bool;if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM messages m WHERE room_id=$1 AND id=$2 AND "+liveMessage+")",room,*b.ReplyToID).Scan(&yes);err!=nil{return err};if !yes{return fail(409,"Quoted message unavailable.")}}
   p,e:=readChatPrefs(ctx,tx,owner);if e!=nil{return e};id,e:=randomHex(16);if e!=nil{return e}
   var filename,kind *string;var size *int64;var bytes []byte;var mediaDigest string

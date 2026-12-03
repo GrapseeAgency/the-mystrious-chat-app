@@ -91,6 +91,7 @@ func (s *server) send(w http.ResponseWriter,r *http.Request)error{
   var stored *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT request_digest,coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&stored,&expiry);err!=nil{return err}
   if old.FileName!=nil||expiry!=b.ExpirySeconds||(stored!=nil&&*stored!=messageDigest(b.Body,b.Effect,b.ExpirySeconds))||(stored==nil&&(old.Body!=b.Body||old.Effect!=b.Effect)){return fail(409,"Send identity already used.")};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil}
  if !errors.Is(err,sql.ErrNoRows){return err}
+ if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{return err}
  id,err:=randomHex(16);if err!=nil{return err}
  m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,request_digest) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8) RETURNING "+messageColumns,id,room,owner,b.ClientID,b.Body,b.Effect,b.ExpirySeconds,messageDigest(b.Body,b.Effect,b.ExpirySeconds)));if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,201,map[string]any{"roomId":room,"message":m});return nil
