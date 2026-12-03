@@ -174,18 +174,28 @@ internal object MirrorArt {
     }
 }
 
+/** One artwork definition for the appearance picker and all native surfaces. */
+internal data class BotanicalAppearance(
+    val title: String,
+    val drawable: Int,
+    val edgeOpacity: Float,
+    val preserveAutumnGround: Boolean = false,
+)
+
+internal fun botanicalAppearance(theme: app.pulse.ui.PulseUiTheme): BotanicalAppearance? = when (theme) {
+    app.pulse.ui.PulseUiTheme.GLASS -> BotanicalAppearance("Autumn", R.drawable.maple_canopy, .26f, true)
+    app.pulse.ui.PulseUiTheme.SAKURA -> BotanicalAppearance("Cherry Blossom", R.drawable.yoshino_canopy, .33f)
+    app.pulse.ui.PulseUiTheme.BIRCH -> BotanicalAppearance("Silver Birch", R.drawable.birch_canopy, .24f)
+    else -> null
+}
+
 // Stills authored in Three.js and rendered offline. No live 3D, timers,
 // WebView, downloads, or input handling. Preserve the original Autumn fill.
 @Composable
 internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier): Modifier {
-    val palette = when (theme) {
-        app.pulse.ui.PulseUiTheme.GLASS -> Triple(R.drawable.maple_canopy, .26f, true)
-        app.pulse.ui.PulseUiTheme.SAKURA -> Triple(R.drawable.yoshino_canopy, .33f, false)
-        app.pulse.ui.PulseUiTheme.BIRCH -> Triple(R.drawable.birch_canopy, .24f, false)
-        else -> return autumn
-    }
-    val (resource, opacity, classic) = palette
-    val artwork = ImageBitmap.imageResource(resource)
+    val appearance = botanicalAppearance(theme) ?: return autumn
+    val classic = appearance.preserveAutumnGround
+    val artwork = ImageBitmap.imageResource(appearance.drawable)
     val canvas = Modifier.drawWithCache {
         val w = size.width
         val h = size.height
@@ -208,7 +218,7 @@ internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier
                 image = artwork,
                 dstOffset = IntOffset((w-artWidth*.84f).toInt(),(-artHeight*.27f).toInt()),
                 dstSize = IntSize(artWidth,artHeight),
-                alpha = opacity,
+                alpha = appearance.edgeOpacity,
             )
         }
     }

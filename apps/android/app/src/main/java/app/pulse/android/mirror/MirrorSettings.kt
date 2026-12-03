@@ -71,7 +71,6 @@ import app.pulse.domain.repository.PulseRepository
 import app.pulse.domain.push.PulsePushStatus
 import app.pulse.protocol.PulseNavStyle
 import app.pulse.protocol.WirePulsePrefs
-import app.pulse.android.R
 import app.pulse.android.SessionViewModel
 import app.pulse.ui.PulseUiTheme
 import kotlinx.coroutines.CoroutineScope
@@ -472,6 +471,7 @@ internal fun MirrorSettingsScreen(
                             onColorMode = { value -> session.setDarkOverride(value) },
                             onFxMode = { savePrefs(WirePulsePrefs(fxWebglMode = it)) },
                             onMenu = { pickerMenu = it },
+                            onRestoreAppearance = { session.setUiTheme(PulseUiTheme.GLASS.id) },
                         )
                         SettingsSection.Chat -> ChatSection(
                             prefs = prefs,
@@ -925,12 +925,7 @@ private data class MirrorSettingsMenuRow(
 @Composable
 private fun ThemeMaterialPreview(theme: PulseUiTheme) {
     val shape = RoundedCornerShape(8.dp)
-    val resource = when (theme) {
-        PulseUiTheme.GLASS -> R.drawable.maple_canopy
-        PulseUiTheme.SAKURA -> R.drawable.yoshino_canopy
-        PulseUiTheme.BIRCH -> R.drawable.birch_canopy
-        else -> null
-    }
+    val resource = botanicalAppearance(theme)?.drawable
     Box(
         Modifier.size(width = 46.dp, height = 34.dp)
             .clip(shape)
@@ -1202,7 +1197,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
 // APPEARANCE
 
 private fun themeDisplayName(theme: PulseUiTheme): String =
-    if (theme == PulseUiTheme.GLASS) "Autumn" else theme.label
+    botanicalAppearance(theme)?.title ?: theme.label
 
 private val UI_THEMES = app.pulse.ui.PulseUiTheme.entries.map { theme ->
     val glyph = when (theme) {
@@ -1262,6 +1257,7 @@ private fun AppearanceSection(
     // R91 - the picker popups hoisted to the overlay root; the rows only
     // request which menu to open (web settings-screen.tsx:2020).
     onMenu: (String) -> Unit,
+    onRestoreAppearance: () -> Unit,
 ) {
     val themeMeta = UI_THEMES.firstOrNull { it.first == uiTheme } ?: UI_THEMES[0]
     val navMeta = NAV_STYLES.firstOrNull { it.first == navStyle } ?: NAV_STYLES[0]
@@ -1293,6 +1289,11 @@ private fun AppearanceSection(
             value = themeMeta.second,
             onClick = { onMenu("ui-theme") },
         )
+        if (uiTheme != PulseUiTheme.GLASS.id) {
+            androidx.compose.material3.TextButton(onClick = onRestoreAppearance) {
+                Text("Restore Autumn", color = BotanicalChrome.accent)
+            }
+        }
         SettingsFooterNote(
             "App appearance is saved on this device. It does not change your per-chat wallpapers.",
         )

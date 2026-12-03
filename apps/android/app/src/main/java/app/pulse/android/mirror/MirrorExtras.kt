@@ -1130,12 +1130,7 @@ private fun MirrorListScaffold(title: String, content: androidx.compose.foundati
 @Composable
 internal fun MirrorEmptyState(title: String, body: String) {
     val theme = app.pulse.ui.LocalPulseUiTheme.current
-    val artwork = when (theme) {
-        app.pulse.ui.PulseUiTheme.GLASS -> app.pulse.android.R.drawable.maple_canopy
-        app.pulse.ui.PulseUiTheme.SAKURA -> app.pulse.android.R.drawable.yoshino_canopy
-        app.pulse.ui.PulseUiTheme.BIRCH -> app.pulse.android.R.drawable.birch_canopy
-        else -> null
-    }
+    val artwork = botanicalAppearance(theme)?.drawable
     Column(
         Modifier
             .fillMaxWidth()

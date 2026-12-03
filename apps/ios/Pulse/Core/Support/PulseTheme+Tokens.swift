@@ -841,6 +841,28 @@ public enum PulseUiTheme {
     }
 }
 
+/// Single native artwork registry. The same record drives the production
+/// backdrop and the Appearance picker, independent of room wallpapers.
+struct PulseSeasonalAppearance {
+    let title: String
+    let assetName: String
+    let edgeOpacity: Double
+    let topHex: String?
+}
+
+extension PulseUiThemeId {
+    var seasonalAppearance: PulseSeasonalAppearance? {
+        switch self {
+        case .glass: return .init(title: "Autumn", assetName: "MapleCanopy", edgeOpacity: 0.26, topHex: nil)
+        case .sakura: return .init(title: "Cherry Blossom", assetName: "YoshinoCanopy", edgeOpacity: 0.33, topHex: "#2A2032")
+        case .birch: return .init(title: "Silver Birch", assetName: "BirchCanopy", edgeOpacity: 0.24, topHex: "#263738")
+        default: return nil
+        }
+    }
+
+    var appearanceTitle: String { seasonalAppearance?.title ?? PulseUiTheme.meta(for: self).label }
+}
+
 private struct PulseBotanicalThemeKey: EnvironmentKey {
     static let defaultValue: PulseUiThemeId = .glass
 }
@@ -856,21 +878,12 @@ extension EnvironmentValues {
 struct PulseSeasonalBackdrop: View {
     @Environment(\.pulseBotanicalTheme) private var theme
 
-    private var artwork: (name: String, opacity: Double)? {
-        switch theme {
-        case .glass: return ("MapleCanopy", 0.26)
-        case .sakura: return ("YoshinoCanopy", 0.33)
-        case .birch: return ("BirchCanopy", 0.24)
-        default: return nil
-        }
-    }
-
     var body: some View {
         ZStack {
-            if theme == .sakura || theme == .birch {
+            if let topHex = theme.seasonalAppearance?.topHex {
                 let tokens = PulseUiTheme.tokens(for: theme, dark: true)
                 LinearGradient(colors: [
-                    PulseUiThemeColor(hex: theme == .sakura ? "#2A2032" : "#263738").color,
+                    PulseUiThemeColor(hex: topHex).color,
                     tokens.pageBg.color,
                 ], startPoint: .top, endPoint: .bottom)
                 RadialGradient(colors: [tokens.accent.color.opacity(0.13), .clear],
@@ -878,16 +891,16 @@ struct PulseSeasonalBackdrop: View {
             } else {
                 Rectangle().fill(PulseTheme.emberBackdrop)
             }
-            if let artwork {
+            if let artwork = theme.seasonalAppearance {
                 GeometryReader { proxy in
                     let width = min(proxy.size.width, proxy.size.height) * 0.75
                     let height = width * (600.0 / 720.0)
-                    Image(artwork.name)
+                    Image(artwork.assetName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: width, height: height)
                         .offset(x: proxy.size.width - width * 0.84, y: -height * 0.27)
-                        .opacity(artwork.opacity)
+                        .opacity(artwork.edgeOpacity)
                 }
                 .clipped()
             }
@@ -905,7 +918,7 @@ private struct SeasonalSubpageModifier: ViewModifier {
     @Environment(\.colorScheme) private var currentScheme
 
     func body(content: Content) -> some View {
-        let seasonal = [PulseUiThemeId.glass, .sakura, .birch].contains(theme)
+        let seasonal = theme.seasonalAppearance != nil
         content
             .background {
                 if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }

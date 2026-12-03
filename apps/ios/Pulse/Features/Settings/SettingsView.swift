@@ -362,6 +362,22 @@ struct SettingsView: View {
                         uiThemeSwatch(themeMeta)
                     }
                 }
+                HStack(spacing: 8) {
+                    Text("Saved on this device. Chat wallpapers stay separate.")
+                        .font(.caption2)
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
+                    Spacer(minLength: 8)
+                    if prefs.uiTheme != PulseUiTheme.defaultId {
+                        Button("Restore Autumn") {
+                            PulseHaptics.tap()
+                            prefs.setUiTheme(PulseUiTheme.defaultId)
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(PulseTheme.emberGlowTop)
+                        .frame(minHeight: 44)
+                        .accessibilityHint("Changes only the app appearance on this device.")
+                    }
+                }
             }
             .padding(.vertical, 4)
 
@@ -460,14 +476,8 @@ struct SettingsView: View {
     /// wallpaper swatches.
     private func uiThemeSwatch(_ themeMeta: PulseUiThemeMeta) -> some View {
         let selected = prefs.uiTheme == themeMeta.id
-        let label = themeMeta.id == .glass ? "Autumn" : themeMeta.label
-        let artwork: String?
-        switch themeMeta.id {
-        case .glass: artwork = "MapleCanopy"
-        case .sakura: artwork = "YoshinoCanopy"
-        case .birch: artwork = "BirchCanopy"
-        default: artwork = nil
-        }
+        let label = themeMeta.id.appearanceTitle
+        let artwork = themeMeta.id.seasonalAppearance?.assetName
         let first = PulseUiThemeColor(hex: themeMeta.swatch.first ?? "#10b981").color
         let second = PulseUiThemeColor(hex: themeMeta.swatch.count > 1 ? themeMeta.swatch[1] : themeMeta.swatch.first ?? "#0ea5e9").color
         return Button {
