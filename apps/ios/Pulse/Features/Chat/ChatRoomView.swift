@@ -1451,7 +1451,7 @@ private struct RoomContent: View {
                 .accessibilityLabel("Mention \(member.name)")
             }
         }
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.regularMaterial))
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.regularMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
         .shadow(color: .black.opacity(0.10), radius: 12, y: 4)
         .padding(.horizontal, 12)
@@ -1461,12 +1461,14 @@ private struct RoomContent: View {
 
     // ── room search (server q= + local window filter, jump on tap) ──
     private var roomSearchPanel: some View {
-        VStack(spacing: 0) {
+        let seasonal = PulseTheme.activeUiTheme.seasonalAppearance != nil
+        return VStack(spacing: 0) {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(seasonal ? PulseTheme.emberGlowTop : Color.secondary)
                 TextField("Search this chat", text: $searchQuery)
                     .textFieldStyle(.plain)
+                    .tint(PulseTheme.emberGlowTop)
                     .autocorrectionDisabled()
                     .submitLabel(.search)
                     .onSubmit { viewModel.searchInRoom(searchQuery, session: session) }
@@ -1497,8 +1499,10 @@ private struct RoomContent: View {
                                 .lineLimit(2)
                         }
                     }
+                    .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome.opacity(0.94)) : nil)
                 }
                 .listStyle(.plain)
+                .scrollContentBackground(seasonal ? .hidden : .automatic)
                 .frame(maxHeight: 220)
             }
         }
@@ -1550,7 +1554,8 @@ private struct RoomContent: View {
     }
 
     private var pinsList: some View {
-        NavigationStack {
+        let seasonal = PulseTheme.activeUiTheme.seasonalAppearance != nil
+        return NavigationStack {
             List(viewModel.pins, id: \.id) { pin in
                 Button {
                     pinsOpen = false
@@ -1567,8 +1572,11 @@ private struct RoomContent: View {
                             .lineLimit(2)
                     }
                 }
+                .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome.opacity(0.88)) : nil)
             }
             .listStyle(.plain)
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .seasonalSubpage()
             .navigationTitle("Pinned messages")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
