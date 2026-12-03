@@ -358,7 +358,7 @@ struct MirrorRootView: View {
 
     var body: some View {
         ZStack {
-            if [PulseUiThemeId.glass, .sakura, .birch].contains(prefs.uiTheme) {
+            if prefs.uiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             } else {
                 LinearGradient(colors: [MirrorArt.sceneTop, MirrorArt.sceneMid, MirrorArt.bg], startPoint: .top, endPoint: .bottom)

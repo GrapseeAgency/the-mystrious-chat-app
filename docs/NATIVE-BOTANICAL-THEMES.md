@@ -52,3 +52,42 @@ Track both reachable shells separately; matching the artwork in the picker is no
 | Stories, sharing and Hub | MirrorExtras, ShareInSheet, MirrorHub and MirrorHubAppPage | StoryComposerView, StoryViewerView, ShareInSheet, HubView |
 
 Final review follows the real app routes with the native default appearance, light and dark settings, large text, and an existing chat wallpaper. Include first launch and restart, selecting another preset and restoring Autumn while a draft is open, portrait/landscape, loading/empty/error cases, and native system bars. Do not reinterpret fixed moderation colors, unread markers, system consent prompts, user-selected colors or real photos/video as theme defects. The visual state of a view-once attachment must not be changed to make the theme more visible.
+
+
+### Reachability and acceptance
+
+The source review follows the actual app roots, rather than counting every unused
+Compose implementation as a second shipping shell.
+
+- **Android:** `MainActivity` mounts `MirrorRoot` for signed-in accounts. Its
+  children are the home and Spotlight, contacts and discovery, Notifications and
+  Spark requests, calls, profile and the settings/Hub routes. Chat room, media,
+  share-in, app lock, incoming calls and the session-owned Voice/Stage/Space
+  overlays are separately presented and can bypass tab chrome. The classic
+  `ChatRoomScreen`, `CallsView`, and `SettingsRootScreen` are not mounted from
+  the active root. Shared feature-module controls still count when a live
+  route imports them.
+- **iOS:** `RootView` has the standard tab shell and the Settings-enabled
+  `MirrorRootView` audit shell. Both are reachable. Root owns the lock, invite,
+  share-in, saved, stories, and call presentations regardless of the shell.
+  Follow room-local sheets and viewers from **both** room implementations;
+  inspecting the inbox alone does not establish room coverage.
+
+| Reachable family | Source coverage to trace before signing off |
+| --- | --- |
+| Startup, identity, lock | Cold load, recovery, onboarding, account switch, lock and permission prompts |
+| Dock, Home, Spotlight | Dock variants, unread and selection, recents, results, empty/failed searches, archive, folders |
+| Contacts and Notifications | Discovery, directory, profile navigation, unread rows, Spark pending/failed/empty/paged states |
+| Rooms and conversation tools | Header, jump, history, replies, threads, scheduled, reminders, roles, invites, menus, polls, games, boards, stickers, affordances on protected content |
+| Composer and media | Idle, focus, pending/disabled/failed/retry, captions, recorded voice, attachment previews, story edit and publish, native share-in |
+| Profile, privacy, settings | Visitor and owner, appearance/restore, per-room overrides, editor, audience, voice bio, membership, destructive confirmation, offline settings |
+| Calls and live rooms | Incoming, active, ended/error, voice and video, controls in their selected/disabled states, Voice/Stage/Space |
+| Hub | Catalogue, app and category details, community, connectors, balance and recovery states |
+
+A route passes the **source** gate when its base, app-owned controls and states
+use the active native theme or have a documented exception. It is not enough
+that a parent supplies the background. Keep wallpaper tint, user photos and
+aura art, drawn ink, real media, call/presence/destructive semantics, and
+system-owned consent or navigation UI independent. The shell uses the same
+artwork registry as Appearance, with optional ambient effects kept subdued.
+Do not mark the device gate passed from code review or a successful push.

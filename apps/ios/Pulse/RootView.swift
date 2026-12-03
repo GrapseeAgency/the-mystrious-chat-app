@@ -98,12 +98,12 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            if prefs.uiTheme == .sakura || prefs.uiTheme == .birch {
+            if prefs.uiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
-            } else {
-                AmbientFieldView(mode: prefs.ambientMode, dark: isDark)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            AmbientFieldView(mode: prefs.ambientMode, dark: isDark)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .opacity(prefs.uiTheme.seasonalAppearance == nil ? 1 : 0.20)
 
             authenticatedShell
 

@@ -68,6 +68,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -650,19 +651,19 @@ fun PulseRoot(
     val onboarding = hydrated && viewerId == null
 
     PulseTheme(darkTheme = dark, uiTheme = uiTheme) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                // R2-C item 3 - the design-language page backdrop (aurora
-                // radials for glass, ink-linear for kinetic, …) sits behind
-                // the ambient FX field like the web .ui-root.
-                .pulseUiThemePageBackground(uiTheme, dark),
-        ) {
+        val seasonal = app.pulse.android.mirror.botanicalAppearance(uiTheme) != null
+        val pageGround = Modifier.pulseUiThemePageBackground(uiTheme, dark)
+        val shellGround = if (seasonal) {
+            app.pulse.android.mirror.botanicalSurface(uiTheme, pageGround)
+        } else {
+            pageGround
+        }
+        Box(Modifier.fillMaxSize().then(shellGround)) {
             AmbientField(
                 mode = FxMode.from(fxRaw),
                 dark = dark,
                 reducedMotion = reduced,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().alpha(if (seasonal) 0.20f else 1f),
             )
 
             if (!hydrated) {
