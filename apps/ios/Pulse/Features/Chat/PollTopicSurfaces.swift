@@ -167,6 +167,11 @@ struct PollBuilderSheet: View {
     @ObservedObject var session: PulseSession
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var rowFill: Color? { seasonal ? PulseTheme.emberChrome : nil }
     @State private var question = ""
     @State private var options: [String] = ["", ""]
 
@@ -194,9 +199,11 @@ struct PollBuilderSheet: View {
                                 question = String(value.prefix(Self.questionLimit))
                             }
                         }
+                        .listRowBackground(rowFill)
                     Text("\(question.count)/\(Self.questionLimit)")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
+                        .listRowBackground(rowFill)
                 } header: {
                     Text("Question")
                 }
@@ -215,9 +222,10 @@ struct PollBuilderSheet: View {
                                         .foregroundStyle(.red)
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("Remove option")
+                                .accessibilityLabel("Remove option \(index + 1)")
                             }
                         }
+                        .listRowBackground(rowFill)
                     }
                     if options.count < Self.maxOptions {
                         Button {
@@ -225,12 +233,17 @@ struct PollBuilderSheet: View {
                         } label: {
                             Label("Add option", systemImage: "plus.circle")
                         }
+                        .listRowBackground(rowFill)
                     }
                 } header: {
                     Text("Options")
                 } footer: {
                     Text("Single choice - voting closes when you end the poll.")
                 }
+            }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .background {
+                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
             }
             .navigationTitle("New poll")
             .navigationBarTitleDisplayMode(.inline)
@@ -250,6 +263,8 @@ struct PollBuilderSheet: View {
                 }
             }
         }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent)
         .presentationDetents([.medium, .large])
     }
 }

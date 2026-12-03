@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -58,6 +59,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -873,6 +876,8 @@ internal fun MirrorPollBuilderSheet(
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     MirrorSheet(title = "New poll", onDismiss = onDismiss) {
+        val accent = BotanicalChrome.accent
+        val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MirrorSheetInput(value = question, placeholder = "Ask a question", max = 140, onValue = { if (!busy) question = it })
             for ((index, option) in options.withIndex()) {
@@ -890,10 +895,11 @@ internal fun MirrorPollBuilderSheet(
                             Modifier
                                 .size(30.dp)
                                 .clip(CircleShape)
-                                .mirrorPressClick(enabled = !busy, onClick = { options = options.filterIndexed { i, _ -> i != index } }),
+                                .mirrorPressClick(enabled = !busy, onClick = { options = options.filterIndexed { i, _ -> i != index } })
+                                .semantics { contentDescription = "Remove option ${index + 1}" },
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(14.dp))
+                            MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp))
                         }
                     }
                 }
@@ -901,7 +907,7 @@ internal fun MirrorPollBuilderSheet(
             if (options.size < 6) {
                 Text(
                     "+ Add another option",
-                    color = MirrorArt.Accent2,
+                    color = accent,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier
@@ -914,7 +920,7 @@ internal fun MirrorPollBuilderSheet(
                 Box(
                     Modifier
                         .clip(CircleShape)
-                        .background(MirrorArt.Accent)
+                        .background(if (busy) BotanicalChrome.field else accent)
                         .mirrorPressClick(enabled = !busy, onClick = {
                             val clean = options.map { it.trim() }.filter { it.isNotEmpty() }
                             if (question.isBlank() || clean.size < 2) {
@@ -937,7 +943,12 @@ internal fun MirrorPollBuilderSheet(
                         })
                         .padding(horizontal = 18.dp, vertical = 9.dp),
                 ) {
-                    Text("Post poll", color = Color(0xFF20150C), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        if (busy) "Submitting…" else "Post poll",
+                        color = if (busy) BotanicalChrome.muted else onAccent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
                 }
             }
         }
@@ -972,6 +983,8 @@ internal fun MirrorStickerSheet(
     )
     var pack by remember { mutableStateOf(packs.first().first) }
     MirrorSheet(title = "Stamps", onDismiss = onDismiss) {
+        val accent = BotanicalChrome.accent
+        val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(
                 Modifier
@@ -983,12 +996,12 @@ internal fun MirrorStickerSheet(
                     Box(
                         Modifier
                             .clip(CircleShape)
-                            .background(if (pack == name) MirrorArt.ChipActive else MirrorArt.White7)
-                            .border(1.dp, if (pack == name) MirrorArt.Hairline else Color.Transparent, CircleShape)
-                            .mirrorPressClick(onClick = { pack = name })
+                            .background(if (pack == name) accent else BotanicalChrome.field)
+                            .border(1.dp, if (pack == name) BotanicalChrome.border else Color.Transparent, CircleShape)
+                            .selectable(selected = pack == name, role = androidx.compose.ui.semantics.Role.Tab, onClick = { pack = name })
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                     ) {
-                        Text(name, color = if (pack == name) MirrorArt.Text else MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text(name, color = if (pack == name) onAccent else BotanicalChrome.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -1001,12 +1014,13 @@ internal fun MirrorStickerSheet(
                                 Modifier
                                     .size(58.dp)
                                     .clip(RoundedCornerShape(14.dp))
-                                    .background(MirrorArt.White7)
-                                    .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
-                                    .mirrorPressClick(onClick = { onPick(item, pack) }),
+                                    .background(BotanicalChrome.field)
+                                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
+                                    .mirrorPressClick(onClick = { onPick(item, pack) })
+                                    .semantics { contentDescription = "Send $item stamp from $pack" },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                MirrorLucideIcon(glyphs[item] ?: "LStar", tint = MirrorArt.Accent2, modifier = Modifier.size(26.dp))
+                                MirrorLucideIcon(glyphs[item] ?: "LStar", tint = accent, modifier = Modifier.size(26.dp))
                             }
                         }
                     }
@@ -1046,11 +1060,13 @@ internal fun MirrorLocationSheet(
         if (last != null) fix = last else error = "No location fix available - enable location and retry"
     }
     MirrorSheet(title = "Share location", onDismiss = onDismiss) {
+        val accent = BotanicalChrome.accent
+        val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (fix != null) {
                 Text(
                     "Lat %.5f  -  Lng %.5f".format(fix!!.latitude, fix!!.longitude),
-                    color = MirrorArt.TextSoft,
+                    color = BotanicalChrome.text,
                     fontSize = 13.sp,
                 )
                 MirrorSheetInput(value = label, placeholder = "Label this place (optional)", max = 80, onValue = { label = it })
@@ -1059,13 +1075,18 @@ internal fun MirrorLocationSheet(
             Box(
                 Modifier
                     .clip(CircleShape)
-                    .background(MirrorArt.Accent)
+                    .background(if (fix == null) BotanicalChrome.field else accent)
                     .mirrorPressClick(enabled = fix != null, onClick = {
                         onSend(fix!!.latitude, fix!!.longitude, label.trim())
                     })
                     .padding(horizontal = 18.dp, vertical = 9.dp),
             ) {
-                Text("Send my location", color = Color(0xFF20150C), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    "Send my location",
+                    color = if (fix == null) BotanicalChrome.muted else onAccent,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
             }
         }
     }

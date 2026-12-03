@@ -434,13 +434,18 @@ struct StickerPickerSheet: View {
     let onPick: (_ emoji: String, _ pack: String) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
     @AppStorage("pulse.sticker-recents.v1") private var recentsRaw = ""
     @State private var packIndex = 0
 
     var body: some View {
         VStack(spacing: 10) {
             Capsule()
-                .fill(Color.secondary.opacity(0.4))
+                .fill(seasonal ? PulseTheme.hairlineStrong : Color.secondary.opacity(0.4))
                 .frame(width: 36, height: 4)
                 .padding(.top, 8)
             if !recents.isEmpty {
@@ -468,10 +473,10 @@ struct StickerPickerSheet: View {
                     } label: {
                         Image(systemName: pack.badge)
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(index == packIndex ? PulseTheme.onAccent : PulseTheme.textSecondary)
+                            .foregroundStyle(index == packIndex ? (seasonal ? PulseTheme.emberChrome : PulseTheme.onAccent) : PulseTheme.textSecondary)
                             .frame(width: 40, height: 30)
                             .background(
-                                Capsule().fill(index == packIndex ? PulseTheme.accent : PulseTheme.glassFill),
+                                Capsule().fill(index == packIndex ? accent : (seasonal ? PulseTheme.emberBubbleIncoming : PulseTheme.glassFill)),
                             )
                             .overlay(Capsule().strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
                     }
@@ -495,6 +500,10 @@ struct StickerPickerSheet: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
+        .background {
+            if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
+        }
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
         .presentationDetents([.medium, .large])
     }
 
@@ -695,6 +704,12 @@ struct LocationShareSheet: View {
     var onConfirm: (Double, Double, String) -> Void = { _, _, _ in }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var rowFill: Color? { seasonal ? PulseTheme.emberChrome : nil }
     @StateObject private var fix = LocationFixModel()
     @State private var label = ""
 
@@ -711,25 +726,29 @@ struct LocationShareSheet: View {
                         } label: {
                             Label("Locate me", systemImage: "location.fill")
                         }
+                        .listRowBackground(rowFill)
                     case .locating:
                         HStack(spacing: 8) {
                             ProgressView().controlSize(.small)
                             Text("Finding your location…").foregroundStyle(.secondary)
                         }
+                        .listRowBackground(rowFill)
                     case .ready:
                         if let lat = fix.lat, let lng = fix.lng {
                             VStack(alignment: .leading, spacing: 4) {
                                 Label(PulseRemediationLogic.coordinateText(lat: lat, lng: lng), systemImage: "location.fill")
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(PulseTheme.emerald)
+                                    .foregroundStyle(seasonal ? accent : PulseTheme.emerald)
                                 Button("Refresh fix") { fix.requestFix() }
                                     .font(.caption)
                             }
+                            .listRowBackground(rowFill)
                         }
                     case .denied:
                         Label("Location access is off - enable it in Settings to share a pin", systemImage: "location.slash")
                             .font(.footnote)
                             .foregroundStyle(.red)
+                            .listRowBackground(rowFill)
                     case .failed:
                         VStack(alignment: .leading, spacing: 4) {
                             Label("Couldn't get a fix - try again", systemImage: "location.slash")
@@ -738,11 +757,13 @@ struct LocationShareSheet: View {
                             Button("Retry") { fix.requestFix() }
                                 .font(.caption.weight(.semibold))
                         }
+                        .listRowBackground(rowFill)
                     }
                 }
                 Section("Label") {
                     TextField("Label", text: $label, prompt: Text(Self.defaultLabel))
                         .textInputAutocapitalization(.sentences)
+                        .listRowBackground(rowFill)
                 }
                 if fix.status == .ready, fix.lat != nil, fix.lng != nil {
                     Section {
@@ -755,10 +776,15 @@ struct LocationShareSheet: View {
                                 .font(.subheadline.weight(.bold))
                         }
                         .disabled(fix.status != .ready)
+                        .listRowBackground(rowFill)
                     } footer: {
                         Text("Sends a map pin to this chat. Your coordinates ride the message.")
                     }
                 }
+            }
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .background {
+                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
             }
             .navigationTitle("Share location")
             .navigationBarTitleDisplayMode(.inline)
@@ -771,7 +797,9 @@ struct LocationShareSheet: View {
                 if fix.status == .idle { fix.requestFix() }
             }
         }
-        .presentationDetents([.medium])
+        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
+        .tint(accent)
+        .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
     }
 

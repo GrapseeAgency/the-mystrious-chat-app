@@ -322,7 +322,12 @@ internal fun StickerPickerSheet(
     val recents = remember { StickerRecents.load(context) }
     val active = STAMP_PACKS[packIndex.coerceIn(0, STAMP_PACKS.lastIndex)]
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 18.dp)) {
             if (recents.isNotEmpty()) {
                 Text(
@@ -348,27 +353,27 @@ internal fun StickerPickerSheet(
                 }
             }
             Row(
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 STAMP_PACKS.forEachIndexed { index, pack ->
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = if (index == packIndex) {
-                            EmberPalette.Amber.copy(alpha = 0.16f)
+                            MaterialTheme.colorScheme.primaryContainer
                         } else {
                             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                         },
                         modifier = Modifier
                             .weight(1f)
-                            .clickable { packIndex = index }
+                            .selectable(selected = index == packIndex, role = Role.Tab) { packIndex = index }
                             .semantics { contentDescription = "${pack.name} pack" },
                     ) {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 6.dp)) {
                             Icon(
                                 pack.badge,
                                 contentDescription = null,
-                                tint = if (index == packIndex) EmberPalette.Amber else MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = if (index == packIndex) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(17.dp),
                             )
                         }
@@ -1178,13 +1183,18 @@ internal fun LocationShareSheet(
 ) {
     var label by remember { mutableStateOf("") }
     val ready = fix.lat != null && fix.lng != null
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 26.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     PulseIcons.MapPin,
                     contentDescription = null,
-                    tint = PulsePalette.Emerald,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(8.dp))
@@ -1211,7 +1221,7 @@ internal fun LocationShareSheet(
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         TextButton(onClick = onOpenSettings) { Text("Open Settings") }
                         TextButton(onClick = onRetry) {
-                            Text("Retry", color = PulsePalette.Emerald, fontWeight = FontWeight.SemiBold)
+                            Text("Retry", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -1232,13 +1242,13 @@ internal fun LocationShareSheet(
                     )
                     Spacer(Modifier.height(10.dp))
                     TextButton(onClick = onRetry) {
-                        Text("Retry", color = PulsePalette.Emerald, fontWeight = FontWeight.SemiBold)
+                        Text("Retry", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 ready -> {
                     if (fix.locating) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(Modifier.size(11.dp), strokeWidth = 1.5.dp, color = PulsePalette.Emerald)
+                            CircularProgressIndicator(Modifier.size(11.dp), strokeWidth = 1.5.dp, color = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.width(7.dp))
                             Text(
                                 "Refreshing the fix…",
@@ -1252,7 +1262,7 @@ internal fun LocationShareSheet(
                         Icon(
                             PulseIcons.MapPin,
                             contentDescription = null,
-                            tint = PulsePalette.Emerald,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(17.dp),
                         )
                         Spacer(Modifier.width(7.dp))
@@ -1260,7 +1270,7 @@ internal fun LocationShareSheet(
                             coordinateText(fix.lat ?: 0.0, fix.lng ?: 0.0),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = PulsePalette.Emerald,
+                            color = MaterialTheme.colorScheme.primary,
                         )
                     }
                     Spacer(Modifier.height(10.dp))
@@ -1273,7 +1283,8 @@ internal fun LocationShareSheet(
                     Spacer(Modifier.height(12.dp))
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = PulsePalette.Emerald,
+                        color = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
@@ -1287,7 +1298,7 @@ internal fun LocationShareSheet(
                     ) {
                         Text(
                             "Send location",
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
@@ -1302,7 +1313,7 @@ internal fun LocationShareSheet(
                     )
                 }
                 else -> Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    CircularProgressIndicator(Modifier.size(15.dp), strokeWidth = 2.dp, color = PulsePalette.Emerald)
+                    CircularProgressIndicator(Modifier.size(15.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(10.dp))
                     Text(
                         "Finding your location…",
