@@ -296,6 +296,10 @@ struct ReactionPickerSheet: View {
     let onPick: (PulseReactionId) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -306,7 +310,7 @@ struct ReactionPickerSheet: View {
             Text("React")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
-            HStack(spacing: 6) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 44, maximum: 48), spacing: 4)], spacing: 4) {
                 ForEach(PulseReactionId.allCases, id: \.self) { reaction in
                     Button {
                         PulseHaptics.tap()
@@ -315,9 +319,9 @@ struct ReactionPickerSheet: View {
                     } label: {
                         Image(systemName: reaction.symbolName)
                             .font(.system(size: 17, weight: .medium))
-                            .foregroundStyle(PulseTheme.accent)
-                            .frame(width: 40, height: 40)
-                            .background(Circle().fill(PulseTheme.accent.opacity(0.10)))
+                            .foregroundStyle(accent)
+                            .frame(width: 44, height: 44)
+                            .background(Circle().fill(accent.opacity(0.14)))
                     }
                     .buttonStyle(PulseButtonStyle())
                     .accessibilityLabel("React with \(reaction.label)")
@@ -326,7 +330,9 @@ struct ReactionPickerSheet: View {
             .padding(.horizontal, 12)
             .padding(.bottom, 18)
         }
-        .presentationDetents([.height(180)])
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .modifier(PulseBotanicalPanelChrome())
+        .presentationDetents([.height(200), .medium])
     }
 }
 
@@ -347,6 +353,11 @@ struct WhoReactedSheet: View {
     @State private var actionTask: Task<Void, Never>?
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var onAccent: Color { seasonal ? PulseTheme.emberChrome : PulseTheme.onAccent }
 
     private var reaction: PulseReactionId { PulseReactionId.normalize(emoji) }
 
@@ -362,7 +373,7 @@ struct WhoReactedSheet: View {
             HStack(spacing: 6) {
                 Image(systemName: reaction.symbolName)
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(PulseTheme.accent)
+                    .foregroundStyle(accent)
                 Text(group?.count == 1 ? "1 reaction" : "\(group?.count ?? 0) reactions")
                     .font(.subheadline.weight(.bold))
             }
@@ -379,9 +390,11 @@ struct WhoReactedSheet: View {
                         }
                     }
                     .padding(.vertical, 1)
+                    .listRowBackground(seasonal ? AnyView(PulseTheme.emberChrome) : nil)
                 }
             }
             .listStyle(.plain)
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
             if let errorText {
                 Text(errorText).font(.caption).foregroundStyle(.red).padding(.horizontal, 14)
             }
@@ -410,14 +423,15 @@ struct WhoReactedSheet: View {
                         .font(.subheadline.weight(.bold))
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(RoundedRectangle(cornerRadius: 14).fill(PulseTheme.accent))
-                .foregroundStyle(PulseTheme.onAccent)
+                .background(RoundedRectangle(cornerRadius: 14).fill(accent))
+                .foregroundStyle(onAccent)
             }
             .buttonStyle(PulseButtonStyle())
             .disabled(viewerId == nil || updating)
             .padding(.horizontal, 14)
             .padding(.bottom, 14)
         }
+        .scheduleSeasonalBackdrop(seasonal)
         .presentationDetents([.medium, .large])
         .onChange(of: session.sessionGeneration) { _ in actionTask?.cancel(); dismiss() }
         .onDisappear { actionTask?.cancel(); onClosed() }
@@ -819,6 +833,11 @@ struct QuickPhrasesSheet: View {
     var onChanged: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var rowBackground: AnyView? { seasonal ? AnyView(PulseTheme.emberChrome) : nil }
     @State private var phrases: [WireQuickPhrase] = []
     @State private var draft = ""
     @State private var busy = false
@@ -842,6 +861,7 @@ struct QuickPhrasesSheet: View {
                             Text(phrase.text)
                                 .font(.subheadline)
                         }
+                        .listRowBackground(rowBackground)
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
                                 delete(phrase)
@@ -851,7 +871,11 @@ struct QuickPhrasesSheet: View {
                         }
                     }
                     if loading && phrases.isEmpty {
-                        ProgressView().frame(maxWidth: .infinity).padding(.vertical, 16)
+                        ProgressView("Loading quick phrases…").tint(accent).frame(maxWidth: .infinity).padding(.vertical, 16)
+                            .listRowBackground(rowBackground)
+                    } else if phrases.isEmpty && loadError == nil {
+                        Text("No saved phrases yet.").foregroundStyle(PulseTheme.textSecondary)
+                            .listRowBackground(rowBackground)
                     }
                 } header: {
                     Text("Quick phrases")
@@ -863,16 +887,21 @@ struct QuickPhrasesSheet: View {
                     TextField("Type a phrase…", text: $draft, axis: .vertical)
                         .lineLimit(1...3)
                         .textInputAutocapitalization(.sentences)
+                        .listRowBackground(rowBackground)
                     Button {
                         add()
                     } label: {
                         Label("Add phrase", systemImage: "plus.circle.fill")
                     }
                     .disabled(!canAdd)
+                    .listRowBackground(rowBackground)
                 }
             }
             .disabled(busy)
             .listStyle(.insetGrouped)
+            .scrollContentBackground(seasonal ? .hidden : .automatic)
+            .scheduleSeasonalBackdrop(seasonal)
+            .tint(accent)
             .navigationTitle("Quick phrases")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

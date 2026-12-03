@@ -3728,6 +3728,8 @@ private fun MirrorPhraseManager(
     onDismiss: () -> Unit,
 ) {
     var draft by remember { mutableStateOf("") }
+    val accent = BotanicalChrome.accent
+    val canSave = draft.isNotBlank() && phrases.size < 12
     Box(
         Modifier
             .fillMaxSize()
@@ -3750,7 +3752,7 @@ private fun MirrorPhraseManager(
             ) {
                 Text(
                     "QUICK PHRASES",
-                    color = MirrorArt.Faint,
+                    color = BotanicalChrome.muted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.2.sp,
@@ -3758,7 +3760,7 @@ private fun MirrorPhraseManager(
                 )
                 Text(
                     "${phrases.size}/12",
-                    color = MirrorArt.Faint,
+                    color = BotanicalChrome.muted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -3784,7 +3786,7 @@ private fun MirrorPhraseManager(
                             Modifier
                                 .size(24.dp)
                                 .clip(CircleShape)
-                                .clickable { onDelete(phrase.id) },
+                                .clickable(role = Role.Button, onClickLabel = "Delete phrase") { onDelete(phrase.id) },
                             contentAlignment = Alignment.Center,
                         ) {
                             MirrorLucideIcon("LX", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
@@ -3794,7 +3796,7 @@ private fun MirrorPhraseManager(
                 if (phrases.isEmpty()) {
                     Text(
                         "No phrases yet - save the lines you send often, then tap them above the composer.",
-                        color = MirrorArt.Faint,
+                        color = BotanicalChrome.muted,
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
@@ -3811,18 +3813,18 @@ private fun MirrorPhraseManager(
                         .weight(1f)
                         .height(32.dp)
                         .clip(CircleShape)
-                        .background(MirrorArt.White7)
+                        .background(BotanicalChrome.field)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     if (draft.isBlank()) {
-                        Text("Add a phrase…", color = MirrorArt.Faint, fontSize = 12.5.sp)
+                        Text("Add a phrase…", color = BotanicalChrome.muted, fontSize = 12.5.sp)
                     }
                     BasicTextField(
                         value = draft,
                         onValueChange = { draft = it },
                         textStyle = TextStyle(color = MirrorArt.Text, fontSize = 12.5.sp),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(accent),
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 1,
                     )
@@ -3831,8 +3833,8 @@ private fun MirrorPhraseManager(
                     Modifier
                         .height(32.dp)
                         .clip(CircleShape)
-                        .background(MirrorArt.Accent)
-                        .clickable {
+                        .background(if (canSave) accent else BotanicalChrome.field)
+                        .clickable(enabled = canSave, role = Role.Button) {
                             val text = draft.trim()
                             if (text.isNotEmpty()) {
                                 onAdd(text)
@@ -3842,7 +3844,7 @@ private fun MirrorPhraseManager(
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Save", color = Color.White, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Save", color = if (canSave) app.pulse.ui.pulseInkOnAccent(accent) else BotanicalChrome.muted, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
