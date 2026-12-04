@@ -21,6 +21,31 @@ class AnuxeveSocialWireTest {
         assertThrows(SerializationException::class.java) { AnuxeveSocialWire.page(page.copy(nextCursor="b"),"a","") }
         assertThrows(SerializationException::class.java) { AnuxeveSocialWire.page(page,"a","b") }
     }
+    @Test fun oneShotReceiptMustMatchSignalAndExactRevision() {
+        val receipt = AnuxevePairDto("a", "b", "connected", 4, "flare", true, "spark",
+            AnuxeveAutoAcceptRuleDto("off", 0))
+        assertEquals(receipt, AnuxeveSocialWire.pair(receipt, "a", "b", "flare", 3))
+        assertThrows(SerializationException::class.java) { AnuxeveSocialWire.pair(receipt, "a", "b", "spark", 3) }
+        assertThrows(SerializationException::class.java) { AnuxeveSocialWire.pair(receipt, "a", "b", "flare", 2) }
+        assertThrows(SerializationException::class.java) {
+            AnuxeveSocialWire.pair(receipt.copy(autoAcceptRule = null), "a", "b", "flare", 3)
+        }
+        assertThrows(SerializationException::class.java) {
+            AnuxeveSocialWire.pair(receipt.copy(autoAcceptRule = AnuxeveAutoAcceptRuleDto("spark", 0)), "a", "b")
+        }
+    }
+
+    @Test fun rulePageValidatesOwnerOrderAndCursor() {
+        val row = AnuxeveAutoAcceptEntryDto("b", "B", "b", "spark", 1)
+        val page = AnuxeveAutoAcceptPageDto("a", listOf(row), null)
+        assertEquals(page, page.confirmed("a", ""))
+        assertThrows(IllegalArgumentException::class.java) { page.confirmed("c", "") }
+        assertThrows(IllegalArgumentException::class.java) { page.confirmed("a", "b") }
+        assertThrows(IllegalArgumentException::class.java) { page.copy(nextCursor = "b").confirmed("a", "") }
+        assertThrows(IllegalArgumentException::class.java) { page.copy(rules = listOf(row, row)).confirmed("a", "") }
+        assertThrows(IllegalArgumentException::class.java) { page.copy(rules = listOf(row.copy(signal = "off"))).confirmed("a", "") }
+    }
+
     @Test fun treeRejectsFabricatedAndForeignCounters() {
         val t=AnuxeveTreeDto("a",2,1,2,2,1,10)
         assertEquals(t,AnuxeveSocialWire.tree(t,"a"))
