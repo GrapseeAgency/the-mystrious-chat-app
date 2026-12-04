@@ -360,6 +360,7 @@ struct RoomInfoSheet: View {
 @MainActor
 private struct AnuxeveDmDeletionSection:View{
     @ObservedObject var session:PulseSession
+    @Environment(\.scenePhase) private var scenePhase
     let room:String
     @State private var receipt:AnuxeveDmDeletion?
     @State private var armed:AnuxeveDmDeletion?
@@ -384,7 +385,12 @@ private struct AnuxeveDmDeletionSection:View{
         }
         // A stable invisible host maintains the status task even before the first response.
         Color.clear.frame(height:0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
-            .task(id:"\(session.sessionGeneration):\(room):\(retry):\(intent != nil)"){
+            .task(id:"\(session.sessionGeneration):\(room):\(retry):\(intent != nil):\(scenePhase)"){
+                guard scenePhase == .active else {
+                    armed=nil
+                    if intent==nil{receipt=nil}
+                    return
+                }
                 guard intent==nil else{return}
                 let epoch=session.sessionGeneration,api=session.api
                 while !Task.isCancelled && session.sessionGeneration==epoch{
@@ -406,7 +412,12 @@ private struct AnuxeveDmDeletionSection:View{
                     let result=try await api.anuxeveDeleteDm(snapshot)
                     guard owns(epoch,api) else{return}
                     try session.acceptDmRetirement(result,epoch:epoch)
-                }catch{if owns(epoch,api){self.error="Deletion not confirmed. Refresh before trying again."}}
+                }catch{
+                    if owns(epoch,api){
+                        receipt=nil
+                        self.error=(error as? PulseAPIClient.Failure)?.message ?? "Deletion not confirmed. Refresh before trying again."
+                    }
+                }
             }
     }
     private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{

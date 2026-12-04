@@ -1212,10 +1212,21 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveDeleteDm(_ snapshot:AnuxeveDmDeletion) async throws -> AnuxeveDmDeletion{
         guard snapshot.confirmed(owner:userId,room:snapshot.conversationId),snapshot.state=="active",snapshot.eligible==true,
               let at=snapshot.updatedAt,let revision=snapshot.metadataRev else{throw Failure(kind:.validation,message:"Refresh deletion status.")}
-        let data=try await postRaw("/api/anuxeve/dm-deletion/\(q(snapshot.conversationId))",body:["confirm":"delete-for-both","updatedAt":at,"metadataRev":revision])
-        let result=try decoder.decode(AnuxeveDmDeletion.self,from:data)
-        guard result.confirmed(owner:userId,room:snapshot.conversationId),result.state=="deleted" else{throw Failure(kind:.validation,message:"Deletion not confirmed.")}
-        return result
+        do {
+            let data=try await postRaw("/api/anuxeve/dm-deletion/\(q(snapshot.conversationId))",body:["confirm":"delete-for-both","updatedAt":at,"metadataRev":revision])
+            let result=try decoder.decode(AnuxeveDmDeletion.self,from:data)
+            guard result.confirmed(owner:userId,room:snapshot.conversationId),result.state=="deleted" else{throw Failure(kind:.validation,message:"Deletion not confirmed.")}
+            return result
+        } catch {
+            // A submitted operation can commit even if its response is lost.
+            // Read the same room's receipt once; never resend deletion here.
+            try Task.checkCancellation()
+            if let status = (error as? Failure)?.status, [400, 401, 403, 404].contains(status) { throw error }
+            let observed = try? await anuxeveDmDeletion(room: snapshot.conversationId)
+            try Task.checkCancellation()
+            if let observed, observed.state == "deleted" { return observed }
+            throw error
+        }
     }
     public func anuxeveGlobalPage(before:String) async throws -> AnuxeveGlobalPage? {
         do{

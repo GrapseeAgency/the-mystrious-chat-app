@@ -6863,9 +6863,12 @@ class PulseRepositoryImpl constructor(
         if(dmRetired(room))return
         conversationSnapshots.invalidate(room)
         inboxRefreshVersion.incrementAndGet()
-        messageCacheMutex.withLock{
-            database.withTransaction{
+        val purged=messageCacheMutex.withLock{
+            val committed=database.withTransaction{
                 requireConversationOwner(owner,epoch)
+                // A foreground confirmation and background sweep can deliver
+                // the same receipt; only the first local purge publishes it.
+                if(dmRetired(room))return@withTransaction false
                 wave7Dao.upsert(app.pulse.data.local.Wave7CacheEntity(retiredDmKey(room),requireNotNull(receipt.deletedAt),System.currentTimeMillis()))
                 // Remove cached rows and pending sends from the retired room.
                 savedDao.deleteForRetiredDm(room)
@@ -6879,9 +6882,12 @@ class PulseRepositoryImpl constructor(
                 composerJournal.purgeRetiredRoom(owner,room)
                 conversationDao.delete(room)
                 requireConversationOwner(owner,epoch)
+                true
             }
-            messageCacheChanges.value=messageEventClock.incrementAndGet()
+            if(committed)messageCacheChanges.value=messageEventClock.incrementAndGet()
+            committed
         }
+        if(!purged)return
         eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
         scheduleConversationsRefresh()
     }
@@ -6904,7 +6910,20 @@ class PulseRepositoryImpl constructor(
                 retireDm(response.value,owner,epoch)
                 Result.success(response.value)
             }
-            is PulseResult.Failure->Result.failure(IllegalStateException(response.message?:"Deletion not confirmed."))
+            is PulseResult.Failure -> {
+                // A lost or unreadable response does not mean the deletion failed.
+                // Never resend a destructive action here. Read its authenticated receipt.
+                requireConversationOwner(owner, epoch)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                val observed = when (response.status) {
+                    400, 401, 403, 404 -> null
+                    else -> anuxeveDmDeletion(snapshot.conversationId).getOrNull()
+                }
+                requireConversationOwner(owner, epoch)
+                val retired = observed?.takeIf { it.state == "deleted" }
+                if (retired != null) Result.success(retired)
+                else Result.failure(IllegalStateException(response.message ?: "Deletion not confirmed."))
+            }
         }
     }
     override suspend fun anuxeveGlobalPage(before:String):Result<app.pulse.protocol.AnuxeveGlobalPage?>{

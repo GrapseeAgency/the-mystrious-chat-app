@@ -22,8 +22,14 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
     var busy by remember(bound,room){mutableStateOf(false)}
     var retry by remember(bound,room){mutableStateOf(0)}
     val scope=rememberCoroutineScope()
+    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     fun owns()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
-    LaunchedEffect(bound,room,retry,busy){
+    LaunchedEffect(bound,room,retry,busy,lifecycle){
+        if(lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED){
+            armed=null
+            if(!busy)status=null
+            return@LaunchedEffect
+        }
         if(busy)return@LaunchedEffect
         while(owns()){
             val result=bound.anuxeveDmDeletion(room)
@@ -63,8 +69,12 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
                             val result=bound.anuxeveDeleteDm(snapshot)
                             currentCoroutineContext().ensureActive()
                             if(!owns())return@launch
-                            result.fold(onSuccess={status=it;onDeleted()},onFailure={error=it.message;armed=null})
-                        }finally{busy=false}
+                            result.fold(onSuccess={status=it;onDeleted()},onFailure={error=it.message;armed=null;status=null})
+                        }catch(cancelled:kotlinx.coroutines.CancellationException){
+                            throw cancelled
+                        }catch(failure:Exception){
+                            if(owns()){error="Deletion status couldn’t be confirmed. Refresh before retrying.";armed=null;status=null}
+                        }finally{if(owns())busy=false}
                     }
                 },enabled=!busy,colors=ButtonDefaults.buttonColors(containerColor=MaterialTheme.colorScheme.error),modifier=Modifier.weight(1f)){Text(if(busy)"Deleting…" else "Delete for both")}
             }
