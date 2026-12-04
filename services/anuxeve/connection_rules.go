@@ -145,3 +145,65 @@ func blockConnectionRules(ctx context.Context, tx *sql.Tx, low, high string) err
 		ELSE connection_accept_rules.revision END`, low, high)
 	return err
 }
+
+type connectionRuleListItem struct {
+	PeerID   string `json:"peerId"`
+	Name     string `json:"name"`
+	Username string `json:"username"`
+	connectionRule
+}
+
+const connectionRuleListQuery = `
+ SELECT rule.peer_id,a.name,a.username,rule.signal,rule.revision
+ FROM connection_accept_rules rule JOIN accounts a ON a.id=rule.peer_id
+ WHERE rule.owner_id=$1 AND rule.signal<>'off' AND rule.peer_id COLLATE "C">$2
+  AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=rule.peer_id) OR (b.blocked=$1 AND b.blocker=rule.peer_id))
+ ORDER BY rule.peer_id COLLATE "C" LIMIT 51
+`
+
+func (s *server) connectionRules(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.actor(r)
+	if err != nil {
+		return err
+	}
+	after := r.URL.Query().Get("after")
+	if len(after) > 128 {
+		return fail(400, "Invalid auto-accept page.")
+	}
+	ctx := r.Context()
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err = validSession(ctx, tx, r, owner); err != nil {
+		return err
+	}
+	rows, err := tx.QueryContext(ctx, connectionRuleListQuery, owner, after)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	items := []connectionRuleListItem{}
+	for rows.Next() {
+		var item connectionRuleListItem
+		if err = rows.Scan(&item.PeerID, &item.Name, &item.Username, &item.Signal, &item.Revision); err != nil {
+			return err
+		}
+		items = append(items, item)
+	}
+	if err = rows.Err(); err != nil {
+		return err
+	}
+	var next *string
+	if len(items) > 50 {
+		items = items[:50]
+		next = &items[49].PeerID
+	}
+	if err = tx.Commit(); err != nil {
+		return err
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	respond(w, http.StatusOK, map[string]any{"ownerId": owner, "rules": items, "nextCursor": next})
+	return nil
+}

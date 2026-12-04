@@ -206,6 +206,20 @@ data class AnuxeveAutoAcceptRuleDto(val signal: String, val revision: Long) {
 @Serializable
 data class AnuxeveAutoAcceptRuleReceiptDto(val ownerId: String, val peerId: String, val rule: AnuxeveAutoAcceptRuleDto)
 @Serializable
+data class AnuxeveAutoAcceptEntryDto(val peerId: String, val name: String, val username: String, val signal: String, val revision: Long)
+@Serializable
+data class AnuxeveAutoAcceptPageDto(val ownerId: String, val rules: List<AnuxeveAutoAcceptEntryDto>, val nextCursor: String?) {
+    fun confirmed(owner: String, after: String): AnuxeveAutoAcceptPageDto {
+        val peers = rules.map { it.peerId }
+        require(owner.isNotBlank() && ownerId == owner && rules.size <= 50 &&
+            peers.all { it.isNotBlank() && it != owner && it > after } &&
+            peers.zipWithNext().all { (first, second) -> first < second } &&
+            rules.all { it.signal in setOf("spark", "flare") && it.revision > 0 } &&
+            (nextCursor == null || (rules.size == 50 && nextCursor == peers.last())))
+        return this
+    }
+}
+@Serializable
 data class AnuxeveConnectionDto(
     val peerId: String, val name: String, val username: String?, val state: String, val revision: Long,
     val signalKind: String? = null,

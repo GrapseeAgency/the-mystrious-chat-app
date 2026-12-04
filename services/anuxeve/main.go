@@ -232,6 +232,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/anuxeve/connections/{peer}",s.connection)
  route(m,"POST /api/anuxeve/connections/{peer}",s.changeConnection)
  route(m,"POST /api/anuxeve/connections/{peer}/auto-accept",s.setConnectionRule)
+ route(m,"GET /api/anuxeve/connection-auto-accept",s.connectionRules)
  route(m,"GET /api/users/{peer}/block",s.nativeBlock)
  route(m,"POST /api/users/{peer}/block",s.nativeBlock)
  route(m,"DELETE /api/users/{peer}/block",s.nativeBlock)

@@ -55,6 +55,7 @@ func TestConnectionPostgres(t *testing.T) {
 	route(mux, "GET /api/anuxeve/connections/{peer}", s.connection)
 	route(mux, "POST /api/anuxeve/connections/{peer}", s.changeConnection)
 	route(mux, "POST /api/anuxeve/connections/{peer}/auto-accept", s.setConnectionRule)
+	route(mux, "GET /api/anuxeve/connection-auto-accept", s.connectionRules)
 	route(mux, "GET /api/anuxeve/connections/incoming-count", s.incomingConnectionCount)
 	route(mux, "POST /api/v2/blocks/{peer}", s.block)
 	route(mux, "DELETE /api/v2/blocks/{peer}", s.unblock)
@@ -238,6 +239,26 @@ func TestConnectionPostgres(t *testing.T) {
 		return call(actor, http.MethodPost, "/"+peer+"?autoAcceptReceipt=1", fmt.Sprintf(`{"action":%q,"revision":%d}`, signal, revision), 200)
 	}
 	rule("test_d", "test_e", "flare", 0, 200)
+
+	listRules := func(actor string, expected int) []any {
+		req := httptest.NewRequest("GET", "/api/anuxeve/connection-auto-accept?ownerId=test_d", nil).WithContext(ctx)
+		req.Header.Set("Authorization", "Bearer "+actor)
+		resp := httptest.NewRecorder()
+		mux.ServeHTTP(resp, req)
+		var result map[string]any
+		if resp.Code != 200 || json.Unmarshal(resp.Body.Bytes(), &result) != nil {
+			t.Fatalf("rule listing: %d %s", resp.Code, resp.Body.String())
+		}
+		check(result, "ownerId", actor)
+		items := result["rules"].([]any)
+		if len(items) != expected {
+			t.Fatalf("rule list by %s: got %d, want %d", actor, len(items), expected)
+		}
+		return items
+	}
+	check(listRules("test_d", 1)[0].(map[string]any), "peerId", "test_e")
+	check(listRules("test_d", 1)[0].(map[string]any), "signal", "flare")
+	listRules("test_e", 0)
 	check(call("test_e", "GET", "/test_d", "", 200)["autoAcceptRule"].(map[string]any), "signal", "off")
 	check(send("test_e", "test_d", "spark", 0), "state", "outgoing")
 	mutate("test_e", "test_d", "cancel", 1, 200)
@@ -248,6 +269,7 @@ func TestConnectionPostgres(t *testing.T) {
 	check(accepted, "revision", float64(5))
 	check(accepted, "signalKind", "flare")
 	check(call("test_d", "GET", "/test_e", "", 200)["autoAcceptRule"].(map[string]any), "signal", "off")
+	listRules("test_d", 0)
 	mutate("test_e", "test_d", "remove", 5, 200)
 	check(send("test_e", "test_d", "flare", 6), "state", "outgoing") // one-shot grant was consumed
 	rule("test_d", "test_a", "spark", 0, 200)

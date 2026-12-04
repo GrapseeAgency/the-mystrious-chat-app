@@ -796,6 +796,7 @@ struct SettingsView: View {
     private var privacyCard: some View {
         settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
             ConnectionSignalPreferencesView(session: session).id(session.sessionGeneration)
+            ConnectionAutoAcceptSettingsView(session: session).id(session.sessionGeneration)
             if let owner = session.viewer?.id {
                 AnuxeveCirclesPanel(session: session, owner: owner).id(session.sessionGeneration)
             }
@@ -1671,6 +1672,86 @@ private struct AnuxeveSecurityPanel:View{
    }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};data=nil;armed=false;revoke=false;notice="Session state not confirmed. Refresh to retry."}
   }
  }
+}
+
+@MainActor
+private struct ConnectionAutoAcceptSettingsView: View {
+    @ObservedObject var session: PulseSession
+    @State private var expanded = false
+    @State private var page: AnuxeveAutoAcceptPage?
+    @State private var after = ""
+    @State private var reload = 0
+    @State private var loading = false
+    @State private var revoking: AnuxeveAutoAcceptEntry?
+    @State private var error: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            DisclosureGroup("Auto-accept rules", isExpanded: $expanded) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Set up a one-time rule from someone’s profile. Only you can see your rules.")
+                        .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                    if loading { ProgressView("Checking rules…") }
+                    if !loading, error == nil, page?.rules.isEmpty == true { Text("No active rules on this page.").font(.caption) }
+                    ForEach(page?.rules ?? []) { row in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(row.name.isEmpty ? row.username : row.name)
+                                Text("@\(row.username) · Next \(connectionSignalName(row.signal))").font(.caption)
+                            }
+                            Spacer()
+                            Button("Turn off") { revoking = row }.disabled(loading || revoking != nil || error != nil)
+                                .accessibilityLabel("Turn off auto-accept for \(row.name.isEmpty ? row.username : row.name)")
+                        }
+                    }
+                    if let error { Text(error).font(.caption).foregroundStyle(.red) }
+                    HStack {
+                        Button("Refresh") { reload += 1 }.disabled(loading || revoking != nil)
+                        if !after.isEmpty {
+                            Button("First page") { page = nil; after = "" }.disabled(loading || revoking != nil)
+                        }
+                        if let next = page?.nextCursor {
+                            Button("Next page") { page = nil; after = next }.disabled(loading || revoking != nil || error != nil)
+                        }
+                    }.font(.caption)
+                }
+            }.disabled(revoking != nil)
+        }
+        .task(id: "\(expanded):\(after):\(reload)") {
+            let api = session.api, epoch = session.sessionGeneration
+            guard expanded, owns(api, epoch) else { return }
+            loading = true
+            defer { if session.sessionGeneration == epoch { loading = false } }
+            await refresh(api, epoch)
+        }
+        .task(id: revoking?.peerId) {
+            guard let row = revoking else { return }
+            let api = session.api, epoch = session.sessionGeneration
+            guard owns(api, epoch) else { return }
+            defer { if session.sessionGeneration == epoch { revoking = nil } }
+            let receipt = try? await api.setAnuxeveAutoAcceptRule(peer: row.peerId, signal: "off", revision: row.revision)
+            guard owns(api, epoch) else { return }
+            await refresh(api, epoch)
+            if owns(api, epoch), receipt == nil, page?.rules.contains(where: { $0.peerId == row.peerId }) == true {
+                error = "Revocation not confirmed. Refresh and retry."
+            }
+        }
+    }
+
+    private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId
+    }
+
+    private func refresh(_ api: PulseAPIClient, _ epoch: UUID) async {
+        do {
+            let result = try await api.anuxeveAutoAcceptRules(after: after)
+            guard owns(api, epoch) else { return }
+            page = result
+            error = result == nil ? "Auto-accept management is unavailable on this server." : nil
+        } catch {
+            if owns(api, epoch) { self.error = "Couldn’t refresh auto-accept rules." }
+        }
+    }
 }
 
 @MainActor

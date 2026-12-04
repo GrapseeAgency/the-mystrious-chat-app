@@ -79,6 +79,8 @@ CREATE TABLE IF NOT EXISTS connection_accept_rules(
  PRIMARY KEY(owner_id,peer_id),
  CHECK(owner_id<>peer_id)
 );
+CREATE INDEX IF NOT EXISTS connection_accept_rules_active_idx
+ ON connection_accept_rules(owner_id,peer_id COLLATE "C") WHERE signal<>'off';
 CREATE TABLE IF NOT EXISTS rooms(
  id text PRIMARY KEY,
  low_id text NOT NULL REFERENCES accounts(id),

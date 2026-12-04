@@ -1863,6 +1863,11 @@ class PulseApi(
         post(anuxevePairPath(owner,peer) + "&autoAcceptReceipt=1",buildJsonObject { put("action",action); put("revision",revision) }) {
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer,action,revision)
         }
+    suspend fun anuxeveAutoAcceptRules(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptPageDto> =
+        get("/api/anuxeve/connection-auto-accept?after=" + anuxeveQuery(after)) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAutoAcceptPageDto.serializer(), it).confirmed(owner, after)
+        }
+
     suspend fun setAnuxeveAutoAcceptRule(owner: String, peer: String, signal: String, revision: Long): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptRuleDto> =
         post("/api/anuxeve/connections/" + anuxeveQuery(peer) + "/auto-accept", buildJsonObject {
             put("signal", signal)

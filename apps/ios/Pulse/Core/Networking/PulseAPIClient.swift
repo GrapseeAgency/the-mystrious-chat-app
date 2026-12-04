@@ -1081,6 +1081,20 @@ public struct PulseAPIClient: Sendable {
         let data = try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1", body: ["action":action,"revision":revision])
         return try decoder.decode(AnuxevePair.self,from:data).confirm(owner:userId,peer:peer,action:action,prior:revision)
     }
+    public func anuxeveAutoAcceptRules(after: String) async throws -> AnuxeveAutoAcceptPage? {
+        do {
+            let page: AnuxeveAutoAcceptPage = try await get("/api/anuxeve/connection-auto-accept?after=\(q(after))")
+            let peers = page.rules.map(\.peerId)
+            guard !userId.isEmpty, page.ownerId == userId, peers.count <= 50,
+                  peers.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
+                  Set(peers).count == peers.count, peers == peers.sorted(),
+                  page.rules.allSatisfy({ ["spark", "flare"].contains($0.signal) && $0.revision > 0 }),
+                  page.nextCursor == nil || (peers.count == 50 && page.nextCursor == peers.last) else {
+                throw Failure(kind: .validation, message: "Auto-accept page was not confirmed.")
+            }
+            return page
+        } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
     public func setAnuxeveAutoAcceptRule(peer: String, signal: String, revision: Int) async throws -> AnuxeveAutoAcceptRule {
         struct Receipt: Decodable { let ownerId: String; let peerId: String; let rule: AnuxeveAutoAcceptRule }
         let data = try await postRaw("/api/anuxeve/connections/\(q(peer))/auto-accept", body: ["signal": signal, "revision": revision])
@@ -3845,6 +3859,19 @@ public struct AnuxeveConnectionPreferences: Decodable, Sendable {
         }
         return self
     }
+}
+public struct AnuxeveAutoAcceptPage: Decodable, Sendable {
+    let ownerId: String
+    let rules: [AnuxeveAutoAcceptEntry]
+    let nextCursor: String?
+}
+public struct AnuxeveAutoAcceptEntry: Decodable, Identifiable, Sendable {
+    let peerId: String
+    let name: String
+    let username: String
+    let signal: String
+    let revision: Int
+    public var id: String { peerId }
 }
 public struct AnuxeveAutoAcceptRule: Decodable, Sendable {
     let signal: String
