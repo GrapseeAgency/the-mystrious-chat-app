@@ -3171,6 +3171,7 @@ class PulseRepositoryImpl constructor(
                 requireConversationOwner(owner, epoch)
                 database.withTransaction {
                     val current = messageDao.byId(messageId)?.toDomain()
+                    if (current != null) check(!dmRetired(current.conversationId)) { "Conversation retired." }
                     if (saved) check(current != null && savedMessageVisible(current) && !messageId.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) { "Refresh this message before saving it." }
                     val headKey = "saved-head:v1|$owner|$messageId"
                     val prior = wave7Dao.get(headKey)?.json?.let { wave7Dao.get(savedIntentPrefix(owner, messageId) + it) }?.let(::decodeSavedIntent)
@@ -5737,17 +5738,19 @@ class PulseRepositoryImpl constructor(
                                     runCatching { java.time.Instant.parse(it.savedAt) }.isSuccess &&
                                     (it.revision?.let { version -> app.pulse.protocol.validSavedRevision(version) } != false)
                             }) { "Invalid saved page identities" }
-                            cacheFetchedMessagesLocked(response.value.items.map { it.message.toDomain() }, watermark)
-                            response.value.items.forEach { item ->
+                            // An in-flight library request may predate a confirmed room retirement.
+                            val visibleItems = items.filterNot { dmRetired(it.message.conversationId) }
+                            cacheFetchedMessagesLocked(visibleItems.map { it.message.toDomain() }, watermark)
+                            visibleItems.forEach { item ->
                                 if (item.revision != null) acceptSavedState(owner, app.pulse.protocol.SavedStateReceiptDto(
                                     2, owner, item.message.id, true, item.savedAt, item.revision, visible = true))
                                 else if (wave7Dao.lastSavedIntent(savedIntentPrefix(owner, item.message.id)) == null) savedDao.upsertAll(listOf(item.toSavedEntity()))
                             }
-                            val index = app.pulse.protocol.SavedPageIndexDto(response.value.items.map { it.message.id }, cursor, response.value.nextCursor, hasMore)
+                            val index = app.pulse.protocol.SavedPageIndexDto(visibleItems.map { it.message.id }, cursor, response.value.nextCursor, hasMore)
                             wave7Dao.upsert(Wave7CacheEntity(savedPageKey(owner, cursor), app.pulse.protocol.PulseJson.encodeToString(app.pulse.protocol.SavedPageIndexDto.serializer(), index), System.currentTimeMillis()))
                             requireConversationOwner(owner, epoch)
                             Result.success(app.pulse.domain.model.FeedPage(
-                                savedDao.page(response.value.items.map { it.message.id }, false).map { it.toDomain() }.filter { savedMessageVisible(it.message) },
+                                savedDao.page(visibleItems.map { it.message.id }, false).map { it.toDomain() }.filter { savedMessageVisible(it.message) },
                                 response.value.nextCursor, hasMore))
                         }
                     }
@@ -6920,6 +6923,25 @@ class PulseRepositoryImpl constructor(
     private fun retiredDmKey(room:String)="anuxeve-retired-dm:v1|"+room
     private suspend fun dmRetired(room:String)=
         app.pulse.domain.model.PulseDemo.isDemoConversation(room) || wave7Dao.get(retiredDmKey(room))!=null
+    private suspend fun purgeRetiredSavedIntents(owner: String, room: String) {
+        val prefix = savedIntentPrefix(owner)
+        var after = ""
+        while (true) {
+            val keys = wave7Dao.savedVersionKeys(prefix, after)
+            for (key in keys) {
+                val row = wave7Dao.get(key) ?: continue
+                val intent = runCatching { decodeSavedIntent(row) }.getOrNull() ?: continue
+                if (intent.owner != owner) continue
+                val target = intent.conversationId.ifEmpty { messageDao.byId(intent.messageId)?.conversationId.orEmpty() }
+                if (target == room) {
+                    wave7Dao.delete(key)
+                    wave7Dao.delete("saved-head:v1|$owner|${intent.messageId}")
+                }
+            }
+            if (keys.size < 100) break
+            after = keys.last()
+        }
+    }
     private suspend fun retireDm(receipt:app.pulse.protocol.AnuxeveDmDeletion,owner:String,epoch:String){
         requireConversationOwner(owner,epoch)
         require(receipt.state=="deleted"&&receipt.viewerId==owner)
@@ -6939,6 +6961,7 @@ class PulseRepositoryImpl constructor(
                 database.attachmentDraftDao().deleteForRetiredDm(room)
                 attachmentConsumptionDao.deleteForRetiredDm(room)
                 purgeRetiredLocalEdits(owner,room)
+                purgeRetiredSavedIntents(owner,room)
                 outboxDao.deleteForRetiredDm(room)
                 messageDao.deleteForRetiredDm(room)
                 topicDao.deleteByConversation(room)

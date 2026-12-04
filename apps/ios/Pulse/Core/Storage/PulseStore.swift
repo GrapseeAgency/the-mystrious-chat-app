@@ -634,6 +634,7 @@ public final class PulseStore: Sendable {
                 try db.execute(sql: "DELETE FROM wave7Cache WHERE key=?", arguments: [key])
             }
             try acknowledgeRetiredDraftCheckpoint(db, scope: room)
+            try Self.purgeRetiredSavedIntents(db,owner:receipt.viewerId,room:room)
             for table in ["savedMessages","outbox","message","topics","draft","stagedAttachment","attachmentReceipt"]{
                 try db.execute(sql:"DELETE FROM "+table+" WHERE conversationId=?",arguments:[room])
             }
@@ -1407,6 +1408,7 @@ public final class PulseStore: Sendable {
             if replacingSnapshot { try db.execute(sql: "DELETE FROM savedMessages") }
             var accepted: [String] = []
             for item in savedItems {
+                if try Self.dmRetired(db, item.message.conversationId) { continue }
                 if !preservingMessageIds.contains(item.message.id), messageSnapshotVersions.accepts(item.message.id, request: snapshotRequest) {
                     try Self.writeMessage(item.message, db: db)
                     accepted.append(item.message.id)
@@ -2407,6 +2409,7 @@ extension PulseStore {
     func enqueueSavedIntent(owner: String, message: WireChatMessage, saved: Bool) throws {
         let request = beginSavedSnapshot()
         try dbQueue.write { db in
+            guard try !Self.dmRetired(db, message.conversationId) else { throw CocoaError(.userCancelled) }
             let prefix = Self.savedPrefix(owner, message.id)
             let head = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key=?", arguments: ["saved-head:v1|\(owner)|\(message.id)"])
             let previous = try head.flatMap { id in try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key=?", arguments: [prefix + id]) }
@@ -2431,6 +2434,26 @@ extension PulseStore {
         let formatter = ISO8601DateFormatter(); formatter.formatOptions = [.withInternetDateTime,.withFractionalSeconds]
         return formatter.string(from: Date())
     }
+    private static func purgeRetiredSavedIntents(_ db: Database, owner: String, room: String) throws {
+        let prefix = savedPrefix(owner)
+        var after = ""
+        while true {
+            let rows = try Row.fetchAll(db, sql: """
+                SELECT key,json FROM wave7Cache WHERE key>? AND substr(key,1,length(?))=? ORDER BY key LIMIT 100
+                """, arguments: [after,prefix,prefix])
+            for row in rows {
+                let key: String = row["key"], json: String = row["json"]
+                after = key
+                guard let intent = try? JSONDecoder().decode(PulseSavedIntent.self,from:Data(json.utf8)),
+                      (try? intent.validate(owner:owner,rowKey:key)) != nil,
+                      intent.conversationId == room else { continue }
+                try db.execute(sql: "DELETE FROM wave7Cache WHERE key IN (?,?)",
+                               arguments: [key,"saved-head:v1|\(owner)|\(intent.messageId)"])
+            }
+            if rows.count < 100 { break }
+        }
+    }
+
     func pendingSaved(owner: String) throws -> [PulseSavedIntent] {
         try dbQueue.write { db in
             let prefix = Self.savedPrefix(owner)
@@ -2441,6 +2464,11 @@ extension PulseStore {
                 do {
                     let intent = try JSONDecoder().decode(PulseSavedIntent.self, from: Data(json.utf8))
                     try intent.validate(owner: owner, rowKey: key)
+                    if try Self.dmRetired(db,intent.conversationId) {
+                        try db.execute(sql: "DELETE FROM wave7Cache WHERE key IN (?,?)",
+                                       arguments: [key,"saved-head:v1|\(owner)|\(intent.messageId)"])
+                        continue
+                    }
                     intents.append(intent)
                 } catch {
                     // Retain unreadable bytes and pending status, but do not let
