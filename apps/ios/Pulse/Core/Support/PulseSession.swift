@@ -41,6 +41,20 @@ public final class PulseSession: ObservableObject {
     /// deliveries). Features subscribe; later waves consume more cases.
     @Published public private(set) var realtimeRefreshTick = 0
 
+    @Published private(set) var incomingSparkCount = 0
+
+    func observeIncomingSparkCount() async {
+        let epoch = sessionGeneration, client = api
+        guard let owner = viewer?.id, owner == client.userId, ready else { return }
+        while !Task.isCancelled, sessionGeneration == epoch, viewer?.id == owner {
+            let tick = realtimeRefreshTick
+            let count = try? await client.anuxeveIncomingSparkCount()
+            guard !Task.isCancelled, sessionGeneration == epoch, viewer?.id == owner else { return }
+            incomingSparkCount = count ?? 0
+            do { try await waitForConnectionRefresh(since: tick) } catch { return }
+        }
+    }
+
     /// Foreground connection views follow the same account invalidations as
     /// chat. Delayed fallback repairs a lost hint without opening another stream.
     func waitForConnectionRefresh(since tick: Int) async throws {
@@ -1505,6 +1519,7 @@ public final class PulseSession: ObservableObject {
     /// (it belongs to the store, not the session) and flushes again once a
     /// new identity starts.
     public func stop() {
+        incomingSparkCount = 0
         // Task 5-d - the viewer becomes nil here (the ONLY identity-teardown
         // path): the push registry row (token → THIS viewer) must not
         // outlive it. Fire-and-forget DELETE /api/push/register { token } +

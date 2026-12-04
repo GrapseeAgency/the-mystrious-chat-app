@@ -400,7 +400,7 @@ struct MirrorRootView: View {
                     Spacer()
                     // R106 - the FAB is live: land on Chats and open the
                     // real New chat sheet (the same surface as the kebab).
-                    MirrorDock(tab: $tab, unread: model.totalUnread, onFab: {
+                    MirrorDock(tab: $tab, unread: model.totalUnread, incomingSparks: session.incomingSparkCount, onFab: {
                         tab = 0
                         homeSheet = .newChat
                     })
@@ -1646,6 +1646,7 @@ enum MirrorSince {
 struct MirrorDock: View {
     @Binding var tab: Int
     let unread: Int
+    let incomingSparks: Int
     let onFab: () -> Void
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
@@ -1663,7 +1664,7 @@ struct MirrorDock: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("New chat")
-                MirrorDockItem(icon:"bell",label:"Alerts",active:tab==2,badge:0){tab=2}
+                MirrorDockItem(icon:"bell",label:"Alerts",active:tab==2,badge:incomingSparks){tab=2}
                 MirrorDockItem(icon: "person.crop.circle", label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
             }
             .frame(height: 64)
@@ -1690,7 +1691,7 @@ struct MirrorDockItem: View {
                 ZStack(alignment: .topTrailing) {
                     Image(systemName: icon).font(.system(size: 20)).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
                     if badge > 0 {
-                        Text("\(min(badge, 9))")
+                        Text(badge > 9 ? "9+" : "\(badge)")
                             .font(.system(size: 10, weight: .bold)).foregroundColor(.white)
                             .frame(width: 18, height: 18).background(LinearGradient(colors: [MirrorArt.badgeTop, MirrorArt.badgeDeep], startPoint: .leading, endPoint: .trailing))
                             .clipShape(Circle())
@@ -1709,6 +1710,7 @@ struct MirrorDockItem: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(active ? .isSelected : [])
+        .accessibilityValue(badge == 0 ? "" : label == "Alerts" ? "\(badge) pending Spark requests" : "\(badge) unread chats")
     }
 }
 

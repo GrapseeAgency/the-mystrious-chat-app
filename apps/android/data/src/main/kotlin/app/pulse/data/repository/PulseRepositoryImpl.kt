@@ -6710,14 +6710,28 @@ class PulseRepositoryImpl constructor(
     }
     override suspend fun anuxeveChange(peerId: String, action: String, revision: Long): Result<app.pulse.protocol.AnuxevePairDto> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch = attachmentSession
         return when (val result = api.anuxeveChange(owner,peerId,action,revision)) {
-            is PulseResult.Success -> Result.success(result.value)
+            is PulseResult.Success -> {
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Account changed")
+                eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                Result.success(result.value)
+            }
             is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Connection changed. Refresh and retry."))
         }
     }
     override suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         return anuxevePreview(api.anuxeveConnections(owner,after))
+    }
+    override suspend fun anuxeveIncomingSparkCount(): Result<Int?> {
+        val owner = viewerId ?: return Result.success(null)
+        val epoch = attachmentSession
+        val response = anuxevePreview(api.anuxeveIncomingSparkCount(owner))
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Account changed")
+        return response
     }
     override suspend fun anuxeveIncomingSparks(after:String):Result<app.pulse.protocol.AnuxeveConnectionsDto?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))

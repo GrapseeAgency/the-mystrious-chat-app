@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.Role
@@ -59,6 +60,7 @@ internal fun MirrorDock(
     onCalls: () -> Unit,
     onFab: () -> Unit,
     modifier: Modifier = Modifier,
+    incomingSparks: Int = 0,
 ) {
     Row(
         modifier.navigationBarsPadding().padding(horizontal=8.dp,vertical=8.dp)
@@ -80,7 +82,7 @@ internal fun MirrorDock(
                 )
             }
         }
-        MirrorDockItem(MirrorTab.Hub,"PBellRinging","Alerts",activeTab==MirrorTab.Hub,0,onTab,Modifier.weight(1f))
+        MirrorDockItem(MirrorTab.Hub,"PBellRinging","Alerts",activeTab==MirrorTab.Hub,incomingSparks,onTab,Modifier.weight(1f))
         MirrorDockItem(MirrorTab.Profile,"PProfile","Profile",activeTab==MirrorTab.Profile,0,onTab,Modifier.weight(1f))
     }
 }
@@ -125,7 +127,11 @@ private fun MirrorDockItem(
             .heightIn(min = 54.dp)
             .clip(CircleShape)
             .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
-            .semantics { selected = active; role = Role.Tab }
+            .semantics {
+                selected = active
+                role = Role.Tab
+                if (badge > 0) stateDescription = if (tab == MirrorTab.Hub) "$badge pending Spark requests" else "$badge unread chats"
+            }
             .mirrorPressClick(onClick = { onTab(tab) }),
         contentAlignment = Alignment.Center,
     ) {

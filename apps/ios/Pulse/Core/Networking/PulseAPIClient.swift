@@ -1093,6 +1093,16 @@ public struct PulseAPIClient: Sendable {
             return page
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
+    public func anuxeveIncomingSparkCount() async throws -> Int? {
+        struct Receipt: Decodable { let ownerId: String; let pendingCount: Int }
+        do {
+            let result: Receipt = try await get("/api/anuxeve/connections/incoming-count?ownerId=\(q(userId))")
+            guard !userId.isEmpty, result.ownerId == userId, result.pendingCount >= 0 else {
+                throw Failure(kind: .validation, message: "Spark count not confirmed.")
+            }
+            return result.pendingCount
+        } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
     public func anuxeveIncomingSparks(after:String) async throws -> AnuxeveConnections?{
         do{
             let page:AnuxeveConnections=try await get("/api/anuxeve/connections?filter=incoming&ownerId=\(q(userId))&after=\(q(after))")

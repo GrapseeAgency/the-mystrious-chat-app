@@ -1867,6 +1867,12 @@ class PulseApi(
         get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
             app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after)
         }
+    suspend fun anuxeveIncomingSparkCount(owner: String): PulseResult<Int> =
+        get("/api/anuxeve/connections/incoming-count?ownerId=" + anuxeveQuery(owner)) {
+            val badge = PulseJson.decodeFromString(app.pulse.protocol.AnuxeveIncomingCountDto.serializer(), it)
+            require(owner.isNotBlank() && badge.ownerId == owner && badge.pendingCount >= 0)
+            badge.pendingCount
+        }
     suspend fun anuxeveIncomingSparks(owner:String,after:String):PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
         get("/api/anuxeve/connections?filter=incoming&ownerId="+anuxeveQuery(owner)+"&after="+anuxeveQuery(after)){
             app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after).also{page->require(page.connections.all{it.state=="incoming"})}

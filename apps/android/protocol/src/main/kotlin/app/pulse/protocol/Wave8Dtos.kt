@@ -198,6 +198,8 @@ data class AnuxevePairDto(val ownerId: String, val peerId: String, val state: St
 @Serializable
 data class AnuxeveConnectionDto(val peerId: String, val name: String, val username: String?, val state: String, val revision: Long)
 @Serializable
+data class AnuxeveIncomingCountDto(val ownerId: String, val pendingCount: Int)
+@Serializable
 data class AnuxeveConnectionsDto(val ownerId: String, val connections: List<AnuxeveConnectionDto>, val nextCursor: String?)
 @Serializable
 data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int, val birds: Int, val friends: Int, val stories: Int, val recentMessages: Int, val treeStyle:String = "oak", val foliage:Int? = null)

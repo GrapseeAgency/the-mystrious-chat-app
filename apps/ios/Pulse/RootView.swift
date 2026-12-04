@@ -113,6 +113,9 @@ struct RootView: View {
 
             ParticleOverlayView(bus: session.particles)
         }
+        .task(id: "\(session.sessionGeneration):\(session.ready):\(scenePhase)") {
+            if scenePhase == .active, session.ready { await session.observeIncomingSparkCount() }
+        }
         .environment(\.pulseBotanicalTheme, prefs.uiTheme)
         .tint(PulseTheme.accent(for: prefs.uiTheme))
         // R17 Neo - rounded system type everywhere the theme does not set an
@@ -696,6 +699,7 @@ struct RootView: View {
             onStories: { storiesOpen = true },
             // R50-c - Hub joins the dock menu (tab jump, same as the dock tab).
             onHub: { switchTab(.hub) },
+            incomingSparks: session.incomingSparkCount,
         )
     }
 

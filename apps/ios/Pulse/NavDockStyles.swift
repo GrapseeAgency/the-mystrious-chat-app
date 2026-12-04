@@ -93,6 +93,15 @@ struct PulseDockContext {
     // R50-c - the profile More-menu parity: Hub joins the dock menu on every
     // nav style (the user audit: the three dots only had Settings).
     var onHub: () -> Void = {}
+    var incomingSparks = 0
+
+    func badgeCount(for tab: PulseTab) -> Int {
+        switch tab {
+        case .chats: return unread
+        case .hub: return incomingSparks
+        default: return 0
+        }
+    }
 }
 
 // ── shared unread badge (web UnreadBadge :105-122) ──────────
@@ -103,6 +112,7 @@ struct PulseNavBadge: View {
     let count: Int
     let dark: Bool
     let reduceMotion: Bool
+    var pendingSparks = false
     @State private var popScale: CGFloat = 0.4
 
     var body: some View {
@@ -116,7 +126,7 @@ struct PulseNavBadge: View {
                     .background(Capsule().fill(PulseTheme.emberRed))
                     .overlay(Capsule().strokeBorder(PulseTheme.emberDotRing, lineWidth: 2))
                     .scaleEffect(popScale)
-                    .accessibilityLabel("\(count) unread chats")
+                    .accessibilityLabel(pendingSparks ? "\(count) pending Spark requests" : "\(count) unread chats")
             }
         }
         .onAppear {
@@ -294,8 +304,8 @@ struct FloatingTopDock: View {
                     .scaleEffect(isActive ? 1.08 : 1)
                     .offset(y: isActive ? -1 : 0)
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 10, y: -6)
                         }
                     }
@@ -420,8 +430,8 @@ struct PillNavDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 17, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 8, y: -6)
                         }
                     }
@@ -534,8 +544,8 @@ struct BottomBarDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 22, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 10, y: -6)
                         }
                     }
@@ -634,8 +644,8 @@ struct TabBarDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 21, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 10, y: -6)
                         }
                     }
@@ -729,8 +739,8 @@ struct FloatingTabBarDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 21, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 10, y: -6)
                         }
                     }
@@ -879,8 +889,8 @@ struct RailDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 20, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 8, y: -6)
                         }
                     }
@@ -985,8 +995,8 @@ struct IslandDock: View {
                 // web :1082 dark truth - the closed-pill icon is amber-400.
                 .foregroundStyle(DockSeasonInk.soft)
                 .overlay(alignment: .topTrailing) {
-                    if activeItem.tab == PulseNavDestinations.chats.tab {
-                        PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                    if context.badgeCount(for: activeItem.tab) > 0 {
+                        PulseNavBadge(count: context.badgeCount(for: activeItem.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: activeItem.tab == .hub)
                             .offset(x: 8, y: -6)
                     }
                 }
@@ -1022,8 +1032,8 @@ struct IslandDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 20, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 8, y: -6)
                         }
                     }
@@ -1138,8 +1148,8 @@ struct FloatingDockDock: View {
                     // rest stay dock-sized (web hover-magnify parity).
                     .scaleEffect(isActive ? 1.3 : 1.0)
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 10, y: -6)
                         }
                     }
@@ -1280,8 +1290,8 @@ struct CommandBarDock: View {
                     }
                 }
                 .overlay(alignment: .topTrailing) {
-                    if item.tab == PulseNavDestinations.chats.tab {
-                        PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                    if context.badgeCount(for: item.tab) > 0 {
+                        PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                             .offset(x: 8, y: 2)
                     }
                 }
@@ -1376,8 +1386,8 @@ struct RadialDock: View {
                     // web :1136 - the active leaf icon is amber-600.
                     .foregroundStyle(isActive ? DockSeasonInk.action : Color.white)
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 8, y: -6)
                         }
                     }
@@ -1570,8 +1580,8 @@ struct GestureDock: View {
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(PulseTheme.zinc(300))
                 Spacer()
-                if item.tab == PulseNavDestinations.chats.tab {
-                    PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                if context.badgeCount(for: item.tab) > 0 {
+                    PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
@@ -1637,8 +1647,8 @@ struct ContextualDock: View {
                 Image(systemName: isActive ? item.filled : item.icon)
                     .font(.system(size: 20, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
-                        if item.tab == PulseNavDestinations.chats.tab {
-                            PulseNavBadge(count: context.unread, dark: context.dark, reduceMotion: context.reduceMotion)
+                        if context.badgeCount(for: item.tab) > 0 {
+                            PulseNavBadge(count: context.badgeCount(for: item.tab), dark: context.dark, reduceMotion: context.reduceMotion, pendingSparks: item.tab == .hub)
                                 .offset(x: 8, y: -6)
                         }
                     }

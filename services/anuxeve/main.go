@@ -226,6 +226,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/anuxeve/global-chat",s.globalRead)
  route(m,"POST /api/anuxeve/global-chat",s.globalAction)
  route(m,"GET /api/anuxeve/connections",s.connections)
+ route(m,"GET /api/anuxeve/connections/incoming-count",s.incomingConnectionCount)
  route(m,"GET /api/anuxeve/connections/{peer}",s.connection)
  route(m,"POST /api/anuxeve/connections/{peer}",s.changeConnection)
  route(m,"GET /api/users/{peer}/block",s.nativeBlock)

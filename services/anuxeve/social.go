@@ -133,6 +133,24 @@ func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next});return nil
 }
+// Only the recipient gets a count, with the same block filtering as the inbox.
+func (s *server) incomingConnectionCount(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err}
+ ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var count int64
+ err=tx.QueryRowContext(ctx,`SELECT count(*) FROM (
+  SELECT high_id AS peer FROM connections WHERE low_id=$1 AND state='pending' AND requester=high_id
+  UNION ALL
+  SELECT low_id AS peer FROM connections WHERE high_id=$1 AND state='pending' AND requester=low_id
+ ) incoming WHERE NOT EXISTS (
+  SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=incoming.peer) OR (b.blocked=$1 AND b.blocker=incoming.peer)
+ )`,owner).Scan(&count)
+ if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,map[string]any{"ownerId":owner,"pendingCount":count});return nil
+}
 func (s *server) block(w http.ResponseWriter,r *http.Request)error{return s.setBlock(w,r,true)}
 func (s *server) unblock(w http.ResponseWriter,r *http.Request)error{return s.setBlock(w,r,false)}
 func (s *server) setBlock(w http.ResponseWriter,r *http.Request,value bool)error{

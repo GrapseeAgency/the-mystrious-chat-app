@@ -1,6 +1,8 @@
 package app.pulse.android.mirror
 
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -129,6 +131,22 @@ internal fun MirrorRoot(
     val conversations by repository.observeConversations().collectAsStateWithLifecycle(initialValue = emptyList())
     val presence by repository.observePresence().collectAsStateWithLifecycle(initialValue = emptySet())
     val lifecycleOwner = LocalLifecycleOwner.current
+    val sparkEpoch = repository.attachmentSessionKey()
+    val sparkOwner = viewerId
+    val sparkRepository = remember(repository, sparkOwner, sparkEpoch) { repository.boundToCurrentAccount() }
+    var incomingSparks by remember(sparkRepository, sparkOwner, sparkEpoch) { mutableStateOf(0) }
+    val dockLifecycle by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    LaunchedEffect(sparkRepository, sparkOwner, sparkEpoch, dockLifecycle) {
+        fun owns() = sparkOwner != null && sparkEpoch != null && sparkRepository.viewerId == sparkOwner &&
+            repository.attachmentSessionKey() == sparkEpoch && repository.viewerId == sparkOwner
+        if (dockLifecycle != androidx.lifecycle.Lifecycle.State.RESUMED || !owns()) return@LaunchedEffect
+        sparkRepository.connectionRefreshes().takeWhile { owns() }.collect {
+            val receipt = sparkRepository.anuxeveIncomingSparkCount()
+            currentCoroutineContext().ensureActive()
+            if (owns()) incomingSparks = receipt.getOrNull() ?: 0
+            delay(1500)
+        }
+    }
     var tab by rememberSaveable { mutableStateOf(MirrorTab.Chats) }
     var openRoom by remember { mutableStateOf<Conversation?>(null) }
     var closingRoomId by remember(viewerId) { mutableStateOf<String?>(null) }
@@ -687,6 +705,7 @@ internal fun MirrorRoot(
                 MirrorDock(
                     activeTab = tab,
                     unread = activeConversations.sumOf { it.badgeUnreadCount },
+                    incomingSparks = incomingSparks,
                     // R90 - a dock tab press dismisses the calls/channels
                     // sub-pages: on web the dock floats above the sub-page and
                     // every slot navigates; before this round the sub-page
