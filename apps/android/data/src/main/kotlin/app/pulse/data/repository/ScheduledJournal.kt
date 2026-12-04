@@ -21,6 +21,34 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
     private fun ack(key: String) = key.replaceFirst("composer-schedule:","composer-schedule-ack:")
     private fun head(command: ScheduledCommandDto) = "composer-schedule-head:v1|${command.owner}|${command.conversationId}"
     private fun referenceKey(owner: String, scheduledId: String) = "composer-schedule-reference:v1|$owner|$scheduledId"
+    private suspend fun retired(room: String): Boolean =
+        room.isNotEmpty() && dao.get("anuxeve-retired-dm:v1|$room") != null
+
+    /** Called in the same transaction as the room's permanent tombstone. */
+    suspend fun purgeRetiredRoom(owner: String, room: String) = db.withTransaction {
+        val scopes = listOf(prefix(owner), held(prefix(owner)), ack(prefix(owner)),
+            "composer-schedule-reference:v1|$owner|")
+        for (scope in scopes) {
+            var after = ""
+            while (true) {
+                val keys = dao.savedVersionKeys(scope, after)
+                for (id in keys) {
+                    val row = dao.get(id) ?: continue
+                    val matches = if (scope == ack(prefix(owner))) {
+                        val value = runCatching { PulseJson.decodeFromString(ScheduledCommandAckDto.serializer(), row.json) }.getOrNull()
+                        value != null && value.owner == owner && value.item?.conversationId == room
+                    } else {
+                        val value = runCatching { PulseJson.decodeFromString(ScheduledCommandDto.serializer(), row.json) }.getOrNull()
+                        value != null && value.owner == owner && value.conversationId == room
+                    }
+                    if (matches) dao.delete(id)
+                }
+                if (keys.size < 100) break
+                after = keys.last()
+            }
+        }
+        dao.delete("composer-schedule-head:v1|$owner|$room")
+    }
     private suspend fun releaseHead(owner: String, scheduledId: String, cancelled: Boolean = false) {
         val row = dao.get(referenceKey(owner,scheduledId)) ?: return
         val reference = PulseJson.decodeFromString(ScheduledCommandDto.serializer(),row.json)
@@ -51,6 +79,7 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
             (row.key == key(it) || row.key == held(key(it)))) { "Unreadable scheduled operation" }
     }
     suspend fun stage(command: ScheduledCommandDto) = db.withTransaction {
+        check(!retired(command.conversationId)) { "Conversation retired" }
         val key = key(command)
         dao.get(ack(key))?.let { receipt(it,command); return@withTransaction }
         val prior = (dao.get(key) ?: dao.get(held(key)))?.let(::decode)
@@ -63,8 +92,9 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
         dao.upsert(Wave7CacheEntity(key,encode(command.copy(notice=null)),dao.nextSavedOrder(prefix(command.owner))))
         dao.delete(held(key))
     }
-    suspend fun result(command: ScheduledCommandDto): ScheduledItemDto? = dao.get(ack(key(command)))?.let {
-        receipt(it,command).item?.copy(content=command.text)
+    suspend fun result(command: ScheduledCommandDto): ScheduledItemDto? = db.withTransaction {
+        if (retired(command.conversationId)) return@withTransaction null
+        dao.get(ack(key(command)))?.let { receipt(it,command).item?.copy(content=command.text) }
     }
     suspend fun cancelled(command: ScheduledCommandDto): Boolean = dao.get(ack(key(command)))?.let { receipt(it,command).kind == "cancel" } == true
     /** Server acceptance does not prove that its composer/draft was consumed. */
@@ -88,6 +118,10 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
                 val command = try { decode(row) } catch (_: Exception) {
                     db.withTransaction { dao.upsert(row.copy(key=held(row.key))); dao.acknowledgeReadIntent(row.key,row.json) }; continue
                 }
+                if (retired(command.conversationId)) {
+                    purgeRetiredRoom(owner, command.conversationId)
+                    continue
+                }
                 try {
                     val result = if (command.kind == "create") when(val response = api.scheduleMessage(command.conversationId,owner,command.text,command.scheduledAt,command.clientId)) {
                         is PulseResult.Success -> PulseJson.encodeToString(ScheduledItemDto.serializer(),response.value)
@@ -98,7 +132,7 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
                     }
                     currentCoroutineContext().ensureActive(); if (!current()) break
                     db.withTransaction {
-                        if (dao.get(row.key)?.json != row.json) return@withTransaction
+                        if (retired(command.conversationId) || dao.get(row.key)?.json != row.json) return@withTransaction
                         val item = if (command.kind == "create") PulseJson.decodeFromString(ScheduledItemDto.serializer(),result).copy(content="") else null
                         val receipt = ScheduledCommandAckDto(owner=owner,clientId=command.clientId,kind=command.kind,requestHash=requestHash(command),item=item)
                         dao.upsert(Wave7CacheEntity(ack(row.key),PulseJson.encodeToString(ScheduledCommandAckDto.serializer(),receipt),System.currentTimeMillis()))

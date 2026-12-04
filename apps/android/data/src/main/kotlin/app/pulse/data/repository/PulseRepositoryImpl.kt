@@ -6880,6 +6880,7 @@ class PulseRepositoryImpl constructor(
                 draftDao.deleteForRetiredDm(room,"thread-draft:v1|"+room.length+":"+room+"|")
                 recordingJournalDao.cancelForRetiredDm(room,System.currentTimeMillis())
                 composerJournal.purgeRetiredRoom(owner,room)
+                scheduledJournal.purgeRetiredRoom(owner,room)
                 conversationDao.delete(room)
                 requireConversationOwner(owner,epoch)
                 true

@@ -656,6 +656,7 @@ public final class PulseStore: Sendable {
                     if entries.count<100{break}
                 }
             }
+            try Self.purgeRetiredSchedules(db, owner: receipt.viewerId, room: room)
             try db.execute(sql:"DELETE FROM conversation WHERE id=?",arguments:[room])
         }
     }
@@ -2827,7 +2828,38 @@ extension PulseStore {
               key == value.key || key == value.heldKey else { throw CocoaError(.coderInvalidValue) }
         return value
     }
+    private static func purgeRetiredSchedules(_ db: Database, owner: String, room: String) throws {
+        let types = ["composer-schedule", "composer-schedule-blocked", "composer-schedule-reference", "composer-schedule-ack"]
+        for type in types {
+            let prefix = "\(type):v1|\(owner)|"
+            var cursor = ""
+            while true {
+                let rows = try Row.fetchAll(db, sql: """
+                    SELECT key,json FROM wave7Cache WHERE substr(key,1,length(?))=? AND key>? ORDER BY key LIMIT 100
+                    """, arguments: [prefix,prefix,cursor])
+                for row in rows {
+                    let key: String = row["key"], json: String = row["json"]
+                    cursor = key
+                    let matches: Bool
+                    if type == "composer-schedule-ack" {
+                        let ack = try? JSONDecoder().decode(PulseScheduledCommandAck.self, from: Data(json.utf8))
+                        matches = ack?.owner == owner && ack?.item?.conversationId == room
+                    } else {
+                        let command = try? JSONDecoder().decode(PulseScheduledCommand.self, from: Data(json.utf8))
+                        matches = command?.owner == owner && command?.conversationId == room
+                    }
+                    if matches { try db.execute(sql: "DELETE FROM wave7Cache WHERE key=?", arguments: [key]) }
+                }
+                if rows.count < 100 { break }
+            }
+        }
+        try db.execute(sql: "DELETE FROM wave7Cache WHERE key=?", arguments: ["composer-schedule-head:v1|\(owner)|\(room)"])
+    }
+
     private static func putScheduledCommand(_ db: Database, command: PulseScheduledCommand, held: Bool = false) throws {
+        if !command.conversationId.isEmpty, try dmRetired(db,command.conversationId) {
+            throw CocoaError(.userCancelled)
+        }
         let json = String(decoding: try JSONEncoder().encode(command),as: UTF8.self)
         let prefix = "composer-schedule:v1|\(command.owner)|"
         let order = try Double.fetchOne(db,sql: "SELECT COALESCE(MAX(updatedAt),0)+1 FROM wave7Cache WHERE substr(key,1,length(?))=?",arguments: [prefix,prefix]) ?? 1
@@ -2836,6 +2868,7 @@ extension PulseStore {
     func stageScheduledCommand(_ command: PulseScheduledCommand) throws {
         guard composerOwner == nil || composerOwner == command.owner else { throw CocoaError(.coderInvalidValue) }
         try dbQueue.write { db in
+            if !command.conversationId.isEmpty, try Self.dmRetired(db,command.conversationId) { throw CocoaError(.userCancelled) }
             if let json = try String.fetchOne(db,sql: "SELECT json FROM wave7Cache WHERE key=?",arguments: [command.ackKey]) {
                 try JSONDecoder().decode(PulseScheduledCommandAck.self,from: Data(json.utf8)).validate(command); return
             }
@@ -2854,6 +2887,7 @@ extension PulseStore {
     }
     func scheduledCommandResult(_ command: PulseScheduledCommand) throws -> String? {
         try dbQueue.read { db in
+            if !command.conversationId.isEmpty, try Self.dmRetired(db,command.conversationId) { return nil }
             guard let json = try String.fetchOne(db,sql: "SELECT json FROM wave7Cache WHERE key=?",arguments: [command.ackKey]) else { return nil }
             let receipt = try JSONDecoder().decode(PulseScheduledCommandAck.self,from: Data(json.utf8)); try receipt.validate(command)
             if command.kind == "cancel" { return "cancelled" }
@@ -2876,13 +2910,19 @@ extension PulseStore {
             var commands: [PulseScheduledCommand] = []
             for row in rows {
                 let key: String = row["key"], json: String = row["json"]
-                do { if let value = try Self.scheduledCommand(db,key: key) { commands.append(value) } }
+                let decoded: PulseScheduledCommand?
+                do { decoded = try Self.scheduledCommand(db,key:key) }
                 catch {
                     let held = key.replacingOccurrences(of: "composer-schedule:",with: "composer-schedule-blocked:")
                     let order: Double = row["updatedAt"]
                     try db.execute(sql: "INSERT OR IGNORE INTO wave7Cache(key,json,updatedAt) VALUES(?,?,?)",arguments: [held,json,order])
                     try db.execute(sql: "DELETE FROM wave7Cache WHERE key=? AND json=?",arguments: [key,json])
+                    continue
                 }
+                guard let value = decoded else { continue }
+                if !value.conversationId.isEmpty, try Self.dmRetired(db,value.conversationId) {
+                    try Self.purgeRetiredSchedules(db,owner:owner,room:value.conversationId)
+                } else { commands.append(value) }
             }
             return commands
         }
@@ -2905,6 +2945,7 @@ extension PulseStore {
     }
     func finishScheduledCommand(_ command: PulseScheduledCommand, result: String) throws {
         try dbQueue.write { db in
+            if !command.conversationId.isEmpty, try Self.dmRetired(db,command.conversationId) { return }
             guard let current = try Self.scheduledCommand(db,key: command.key), current.sameInstructions(command) else { return }
             let item: WireScheduledItem?
             if command.kind == "create" {

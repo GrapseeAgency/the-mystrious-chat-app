@@ -3,6 +3,25 @@ import XCTest
 @testable import Pulse
 
 final class RetiredComposerRecoveryTests: XCTestCase {
+    func testRetirementDropsQueuedSchedulesWithoutTouchingOtherRooms() throws {
+        let owner = "owner"
+        let store = try PulseStore(owner: owner)
+        let old = PulseScheduledCommand(owner:owner,clientId:"original",kind:"create",conversationId:"retired-room",
+            text:"must not return",scheduledAt:"2026-12-04T18:00:00Z")
+        let other = PulseScheduledCommand(owner:owner,clientId:"unrelated",kind:"create",conversationId:"active-room",
+            text:"keep intact",scheduledAt:"2026-12-04T18:00:00Z")
+        try store.stageScheduledCommand(old)
+        try store.stageScheduledCommand(other)
+        try store.retireDm(AnuxeveDmDeletion(viewerId:owner,conversationId:"retired-room",state:"deleted",
+            updatedAt:nil,metadataRev:nil,eligible:nil,reason:nil,deletedAt:"2026-12-04T16:00:00Z"))
+
+        XCTAssertThrowsError(try store.stageScheduledCommand(old))
+        try store.finishScheduledCommand(old,result:"ignored late response")
+        XCTAssertNil(try store.scheduledCommandResult(old))
+        XCTAssertEqual(try store.scheduledCommandPage(owner:owner).map(\.clientId), ["unrelated"])
+        XCTAssertFalse(try store.composerRecoveryPage(owner:owner).items.contains { $0.conversationId == "retired-room" })
+    }
+
     func testRetirementSuppressesLateRecoveryWithoutDeletingUnrelatedDrafts() throws {
         let path = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".sqlite").path
         defer {

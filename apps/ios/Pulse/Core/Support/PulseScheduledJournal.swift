@@ -32,6 +32,7 @@ enum PulseScheduledReplay {
         for command in try store.scheduledCommandPage(owner: client.userId).prefix(25) {
             try Task.checkCancellation(); guard current() else { throw CancellationError() }
             guard try store.composerRetryAdmission.canRun(store: store) else { break }
+            if !command.conversationId.isEmpty, try store.isDmRetired(command.conversationId) { continue }
             do {
                 let result: String
                 if command.kind == "create" {
