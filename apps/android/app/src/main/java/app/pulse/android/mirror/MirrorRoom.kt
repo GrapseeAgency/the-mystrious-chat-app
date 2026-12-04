@@ -109,6 +109,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -4202,7 +4203,6 @@ private fun MirrorBubbleRow(
                                 MirrorVoiceNoteBubble(
                                     message = message,
                                     mine = mine,
-                                    filePath = message.audioPath!!,
                                 )
                             }
                             message.kind == Message.Kind.FILE && message.filePath != null -> {
@@ -5353,12 +5353,23 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, destination: Str
  * MediaPlayer playback path over the uploaded /api/uploads file.
  */
 @Composable
-private fun MirrorVoiceNoteBubble(message: Message, mine: Boolean, filePath: String) {
+private fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
     val vm: app.pulse.feature.chat.VoicePlaybackViewModel = androidx.hilt.navigation.compose.hiltViewModel()
     val state by vm.player.playback.collectAsStateWithLifecycle()
     val active = state?.takeIf { it.messageId == message.id }
     val playing = active?.playing == true
-    val positionMs = active?.positionMs?.toInt() ?: 0
+    val positionMs = active?.positionMs ?: 0L
+    val loading = active?.loading == true
+    val durationMs = active?.durationMs?.takeIf { it > 0L } ?: message.durationMs
+    val progress = if (durationMs != null && durationMs > 0L) {
+        (positionMs.toDouble() / durationMs).coerceIn(0.0, 1.0)
+    } else 0.0
+    val controlInk = if (mine) MirrorArt.Ink else BotanicalChrome.accent
+    val actionLabel = when {
+        loading -> "Cancel loading voice note"
+        playing -> "Pause voice note"
+        else -> "Play voice note"
+    }
     val lifecycle = LocalLifecycleOwner.current
     DisposableEffect(message.id, lifecycle) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
@@ -5382,41 +5393,52 @@ private fun MirrorVoiceNoteBubble(message: Message, mine: Boolean, filePath: Str
     ) {
         Box(
             Modifier
-                .size(34.dp)
+                .size(48.dp)
                 .clip(CircleShape)
-                .background(if (mine) Color(0x1A000000) else MirrorArt.White10)
-                .mirrorPressClick(onClick = { vm.player.toggle(message) }),
+                .semantics { contentDescription = actionLabel }
+                .clickable(role = Role.Button, onClick = { vm.player.toggle(message) }),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon(
-                if (playing) "LSquare" else "LPlay",
-                tint = if (mine) MirrorArt.Ink else MirrorArt.Text,
-                modifier = Modifier.size(15.dp),
-            )
+            Box(
+                Modifier.size(34.dp).clip(CircleShape)
+                    .background(if (mine) Color(0x1A000000) else BotanicalChrome.selectionLow),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (loading) {
+                    androidx.compose.material3.CircularProgressIndicator(
+                        modifier = Modifier.size(15.dp), color = controlInk, strokeWidth = 2.dp,
+                    )
+                } else {
+                    MirrorLucideIcon(
+                        if (playing) "LPause" else "LPlay", tint = controlInk, modifier = Modifier.size(15.dp),
+                    )
+                }
+            }
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             modifier = Modifier.height(26.dp),
         ) {
-            for (bar in bars) {
+            bars.forEachIndexed { index, bar ->
+                val played = (index + 1).toDouble() / bars.size <= progress
                 Box(
                     Modifier
                         .width(3.dp)
                         .height((10.dp.value * bar).dp.coerceAtLeast(4.dp))
                         .clip(CircleShape)
-                        .background(if (mine) MirrorArt.InkSoft else MirrorArt.Dim),
+                        .background(if (played) controlInk else if (mine) MirrorArt.InkFaint else BotanicalChrome.muted.copy(alpha = 0.48f)),
                 )
             }
         }
-        val totalSec = ((message.durationMs ?: 0L) / 1000L).toInt()
-        Text(
-            if (active?.loading == true) "Loading…"
-            else if (playing) "%d:%02d".format(positionMs / 60000, (positionMs / 1000) % 60)
-            else "%d:%02d".format(totalSec / 60, totalSec % 60),
-            color = if (mine) MirrorArt.InkSoft else MirrorArt.Dim,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Medium,
-        )
+        val seconds = if (active != null) positionMs / 1000L else durationMs?.div(1000L)
+        if (loading || seconds != null) {
+            Text(
+                if (loading) "Loading…" else (seconds ?: 0L).let { "%d:%02d".format(it / 60, it % 60) },
+                color = if (mine) MirrorArt.InkSoft else BotanicalChrome.muted,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Medium,
+            )
+        }
     }
 }

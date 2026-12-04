@@ -364,6 +364,14 @@ struct VoiceBubble: View {
     let onRateCycle: (() -> Void)?
     let onTranscribe: (() -> Void)?
 
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+
+    private var incomingInk: Color {
+        botanicalTheme.seasonalAppearance != nil ? PulseTheme.emberGlowTop : PulseTheme.emerald
+    }
+    private var playbackInk: Color { mine ? .white : incomingInk }
+    private var controlFill: Color { playbackInk.opacity(mine ? 0.18 : 0.12) }
+
     private var isPlaying: Bool { playback?.playing == true }
     private var progress: Double { playback?.progress ?? 0 }
 
@@ -394,21 +402,15 @@ struct VoiceBubble: View {
                 } label: {
                     Image(systemName: isPlaying ? "pause.fill" : "play.fill")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(mine ? Color.white : PulseTheme.emerald)
-                        .frame(width: 30, height: 30)
-                        .background(Circle().fill(mine ? Color.white.opacity(0.18) : PulseTheme.emerald.opacity(0.12)))
+                        .foregroundStyle(playbackInk)
+                        .frame(width: 32, height: 32)
+                        .background(Circle().fill(controlFill))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(PulseButtonStyle())
                 .disabled(onPlayToggle == nil)
                 .accessibilityLabel(isPlaying ? "Pause voice note" : "Play voice note")
-
-                HStack(spacing: 2) {
-                    ForEach(0..<26, id: \.self) { index in
-                        Capsule()
-                            .fill(barColor(played: Double(index + 1) / 26.0 <= progress))
-                            .frame(width: 2.5, height: bars[index])
-                    }
-                }
 
                 Spacer(minLength: 4)
 
@@ -423,15 +425,28 @@ struct VoiceBubble: View {
                 } label: {
                     Text(rateLabel)
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(mine ? Color.white : PulseTheme.emerald)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Capsule().fill(mine ? Color.white.opacity(0.18) : PulseTheme.emerald.opacity(0.12)))
+                        .foregroundStyle(playbackInk)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 5)
+                        .background(Capsule().fill(controlFill))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(PulseButtonStyle())
                 .disabled(onRateCycle == nil)
                 .accessibilityLabel("Playback speed")
+                .accessibilityValue(rateLabel)
             }
+            HStack(spacing: 2) {
+                ForEach(0..<26, id: \.self) { index in
+                    Capsule()
+                        .fill(barColor(played: Double(index + 1) / 26.0 <= progress))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: bars[index])
+                }
+            }
+            .frame(maxWidth: 168, minHeight: 20)
+            .accessibilityHidden(true)
             transcriptStrip
         }
     }
@@ -440,7 +455,7 @@ struct VoiceBubble: View {
         if mine {
             return Color.white.opacity(played ? 1.0 : 0.45)
         }
-        return played ? PulseTheme.emerald : PulseTheme.emerald.opacity(0.35)
+        return incomingInk.opacity(played ? 1.0 : 0.35)
     }
 
     @ViewBuilder
@@ -458,10 +473,12 @@ struct VoiceBubble: View {
             } label: {
                 Label("Transcribe", systemImage: "text.bubble")
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(mine ? Color.white : PulseTheme.emerald)
+                    .foregroundStyle(playbackInk)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Capsule().fill(mine ? Color.white.opacity(0.16) : PulseTheme.emerald.opacity(0.1)))
+                    .background(Capsule().fill(controlFill))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(PulseButtonStyle())
         }

@@ -934,6 +934,7 @@ internal object MirrorIconPaths {
             "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2",
         ),
         "LSquare" to listOf("M4 4h16v16H4z"),
+        "LPause" to listOf("M9 5v14", "M15 5v14"),
         // R74 - slash palette + cards glyphs (lucide v0.525, verbatim)
         "LVenetianMask" to listOf(
             "M18 11c-1.5 0-2.5.5-3 2",
