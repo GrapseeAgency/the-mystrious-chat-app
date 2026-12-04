@@ -352,16 +352,16 @@ struct SettingsView: View {
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 2 : 3), spacing: 10) {
                     ForEach(PulseUiTheme.allMeta(), id: \.id) { themeMeta in
                         uiThemeSwatch(themeMeta)
                     }
                 }
-                HStack(spacing: 8) {
+                settingsValueLayout {
                     Text("Saved on this device. Chat wallpapers stay separate.")
                         .font(.caption2)
                         .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    Spacer(minLength: 8)
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 8) }
                     if prefs.uiTheme != PulseUiTheme.defaultId {
                         Button("Restore Autumn") {
                             PulseHaptics.tap()
@@ -406,7 +406,7 @@ struct SettingsView: View {
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 2), spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2), spacing: 10) {
                     ForEach(PulseNavStyle.allCases, id: \.self) { style in
                         navStyleCard(style)
                     }
@@ -421,7 +421,8 @@ struct SettingsView: View {
                 Text("Background behind every chat room - currently \(prefs.wallpaper.label).")
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                HStack(spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8),
+                    count: dynamicTypeSize.isAccessibilitySize ? 2 : 4), spacing: 8) {
                     ForEach(PulseWallpaper.allCases, id: \.self) { token in
                         wallpaperSwatch(token)
                     }
@@ -518,10 +519,10 @@ struct SettingsView: View {
                     }
                 }
                 Text(label)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(selected ? PulseTheme.emberGlowTop : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .buttonStyle(.plain)

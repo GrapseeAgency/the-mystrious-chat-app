@@ -6,7 +6,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -302,6 +314,9 @@ val LocalPulseUiTheme = staticCompositionLocalOf { PulseUiTheme.GLASS }
 /** The account's Reduce Motion preference, combined with the system setting. */
 val LocalPulseReducedMotion = staticCompositionLocalOf { false }
 
+/** OS signal kept separate so Settings can explain what overrides the app switch. */
+val LocalPulseSystemReducedMotion = staticCompositionLocalOf { false }
+
 /** App-owned modal chrome. Leaves media and system-owned UI alone. */
 @Composable
 fun seasonalModalBase(fallback: Color, dark: Boolean = true): Color {
@@ -468,17 +483,36 @@ fun PulseTheme(
     reducedMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val systemReducedMotion = androidx.compose.runtime.remember(context) {
-        android.provider.Settings.Global.getFloat(
-            context.contentResolver,
-            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
-            1f,
-        ) == 0f
+    val resolver = androidx.compose.ui.platform.LocalContext.current.contentResolver
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val key = Settings.Global.ANIMATOR_DURATION_SCALE
+    fun readSystemReducedMotion(): Boolean =
+        runCatching { Settings.Global.getFloat(resolver, key, 1f) == 0f }.getOrDefault(false)
+
+    var systemReducedMotion by remember(resolver) { mutableStateOf(readSystemReducedMotion()) }
+    DisposableEffect(resolver, lifecycle) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                systemReducedMotion = readSystemReducedMotion()
+            }
+        }
+        val observing = runCatching {
+            resolver.registerContentObserver(Settings.Global.getUriFor(key), false, observer)
+        }.isSuccess
+        val resumeObserver = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) systemReducedMotion = readSystemReducedMotion()
+        }
+        lifecycle.addObserver(resumeObserver)
+        systemReducedMotion = readSystemReducedMotion()
+        onDispose {
+            lifecycle.removeObserver(resumeObserver)
+            if (observing) resolver.unregisterContentObserver(observer)
+        }
     }
     androidx.compose.runtime.CompositionLocalProvider(
         LocalPulseUiTheme provides uiTheme,
         LocalPulseReducedMotion provides (reducedMotion || systemReducedMotion),
+        LocalPulseSystemReducedMotion provides systemReducedMotion,
     ) {
         MaterialTheme(
             colorScheme = if (darkTheme) darkScheme(uiTheme) else lightScheme(uiTheme),

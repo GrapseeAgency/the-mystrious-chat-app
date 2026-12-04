@@ -2055,28 +2055,25 @@ private fun AccessibilitySection(
     onPrefs: (WirePulsePrefs) -> Unit,
     onHaptics: (Boolean) -> Unit,
 ) {
-    val context = LocalContext.current
-    // The honest Android signal for "reduce motion": the system animator scale.
-    val sysReduced = remember {
-        runCatching {
-            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-        }.getOrDefault(false)
-    }
+    val sysReduced = app.pulse.ui.LocalPulseSystemReducedMotion.current
+    val effectiveReduced = app.pulse.ui.LocalPulseReducedMotion.current
     SettingsGroup("Motion") {
         SettingsToggleRow(
             glyph = "LAccessibility",
             title = "Reduced motion",
-            description = "Calm the interface - instant transitions, no parallax or message effects.",
+            description = "Reduce decorative movement and show message effects without animation.",
             checked = prefs.reducedMotion,
             onCheckedChange = { onPrefs(WirePulsePrefs(reducedMotion = it)) },
         )
         SettingsStaticRow(
             glyph = "LMonitor",
             title = "System preference",
-            caption = if (sysReduced) "Your OS asks apps to reduce motion." else "Your OS has no motion restriction set.",
-            trailing = { SettingsStatusBadge(if (sysReduced) "info" else "ok", if (sysReduced) "Reduce" else "Full") },
+            caption = if (sysReduced) "Android has removed animations. This overrides the app switch."
+                else "Android has not turned off animations.",
+            trailing = { SettingsStatusBadge("info", if (sysReduced) "Reduced" else "Default") },
         )
     }
+    SettingsFooterNote(if (effectiveReduced) "Reduced motion is active." else "Decorative motion is allowed.")
     SettingsGroup("Touch feedback") {
         SettingsToggleRow(
             glyph = "LVibrate",

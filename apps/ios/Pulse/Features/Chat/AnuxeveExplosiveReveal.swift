@@ -2,10 +2,17 @@ import SwiftUI
 
 /// All graphemes remain available. Only the current small page animates,
 /// so long messages do not create thousands of simultaneous native views.
+@MainActor
 struct AnuxeveExplosiveReveal: View {
     let content: String
     let mine: Bool
-    @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+    private var reduced: Bool { systemReduced || appReduced }
+    private struct Arrival: Equatable {
+        let page: Int
+        let reduced: Bool
+    }
     @State private var opened = false
     @State private var reading: Bool
     @State private var pageIndex = 0
@@ -46,9 +53,9 @@ struct AnuxeveExplosiveReveal: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 5)], spacing: 5) {
                         ForEach(available, id: \.self) { index in
                             ExplosiveLetter(letter: String(page[index])) { _ = gathered.insert(index) }
-                                .offset(y: entered ? 0 : (index.isMultiple(of: 2) ? -15 : 15))
+                                .offset(y: entered || reduced ? 0 : (index.isMultiple(of: 2) ? -15 : 15))
                                 .rotationEffect(.degrees(entered || reduced ? 0 : Double(index % 5 - 2) * 9))
-                                .opacity(entered ? 1 : 0.45)
+                                .opacity(entered || reduced ? 1 : 0.45)
                         }
                     }
                     .id(pageIndex)
@@ -63,10 +70,11 @@ struct AnuxeveExplosiveReveal: View {
                 action("Read full message") { reading = true }
             }
         }
-        .task(id: opened && !reading ? pageIndex : -1) {
+        .task(id: Arrival(page: opened && !reading ? pageIndex : -1, reduced: reduced)) {
             guard opened, !reading, !reduced else { entered = true; return }
             entered = false
             do { try await Task.sleep(nanoseconds: 30_000_000) } catch { return }
+            guard !Task.isCancelled, !reduced else { return }
             withAnimation(.easeOut(duration: 0.24)) { entered = true }
         }
     }

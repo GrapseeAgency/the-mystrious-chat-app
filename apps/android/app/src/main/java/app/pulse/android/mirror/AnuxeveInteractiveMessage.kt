@@ -10,10 +10,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import android.provider.Settings
+import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.domain.model.Message
 import app.pulse.protocol.EffectPayloadDto
 import kotlinx.serialization.json.Json
@@ -22,8 +21,7 @@ import kotlinx.serialization.json.Json
 @Composable
 internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,color:Color,mine:Boolean){
     var revealed by remember(id,content){mutableStateOf(false)}
-    val context=LocalContext.current
-    val motion=remember(context){runCatching{Settings.Global.getFloat(context.contentResolver,Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f}.getOrDefault(false)}
+    val motion = !LocalPulseReducedMotion.current
     if (!magic) {
         AnuxeveExplosiveReveal(id, content, mine, motion, color)
         return

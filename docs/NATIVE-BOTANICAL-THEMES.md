@@ -138,3 +138,10 @@ Android now observes token state and checks the OS notification switch when
 returning from system settings, without claiming token readiness guarantees
 delivery. iOS exposes the system Settings handoff for a denied authorization.
 The platform clock and authorization UIs are intentional OS-owned exceptions.
+
+Accessibility source: Android watches the live system animation preference
+and exposes it separately from the account toggle. Message reveal effects on
+both apps respect either switch without removing the ability to read or gather
+letters. The iOS Appearance grids reflow at accessibility sizes instead of
+shrinking seasonal names. These source changes do not substitute for device
+checks of contrast, Dynamic Type, or system handoffs.
