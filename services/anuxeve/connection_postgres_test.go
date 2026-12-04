@@ -229,7 +229,23 @@ func TestConnectionPostgres(t *testing.T) {
 	send := func(actor, peer, signal string, revision int) map[string]any {
 		return call(actor, http.MethodPost, "/"+peer+"?autoAcceptReceipt=1", fmt.Sprintf(`{"action":%q,"revision":%d}`, signal, revision), 200)
 	}
+	eventsFor := func(owner string) int {
+		t.Helper()
+		var count int
+		if err := db.QueryRowContext(ctx, "SELECT count(*) FROM account_events WHERE account_id=$1", owner).Scan(&count); err != nil {
+			t.Fatal(err)
+		}
+		return count
+	}
+	dEvents, eEvents := eventsFor("test_d"), eventsFor("test_e")
 	rule("test_d", "test_e", "flare", 0, 200)
+	if eventsFor("test_d") != dEvents+1 || eventsFor("test_e") != eEvents {
+		t.Fatal("preapproval refresh must notify only its owner")
+	}
+	rule("test_d", "test_e", "flare", 0, 200)
+	if eventsFor("test_d") != dEvents+1 {
+		t.Fatal("replaying a rule save must not send a new refresh")
+	}
 
 	listRules := func(actor string, expected int) []any {
 		req := httptest.NewRequest("GET", "/api/anuxeve/connection-auto-accept?ownerId=test_d", nil).WithContext(ctx)
@@ -258,7 +274,11 @@ func TestConnectionPostgres(t *testing.T) {
 	mutate("test_e", "test_d", "cancel", 1, 200)
 	check(mutate("test_e", "test_d", "flare", 2, 200), "state", "outgoing") // legacy receipt stays compatible
 	mutate("test_e", "test_d", "cancel", 3, 200)
+	dEvents, eEvents = eventsFor("test_d"), eventsFor("test_e")
 	accepted := send("test_e", "test_d", "flare", 4)
+	if eventsFor("test_d") <= dEvents || eventsFor("test_e") <= eEvents {
+		t.Fatal("accepted request must refresh both accounts")
+	}
 	check(accepted, "state", "connected")
 	check(accepted, "revision", float64(5))
 	check(accepted, "signalKind", "flare")

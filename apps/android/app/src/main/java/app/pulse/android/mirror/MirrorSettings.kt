@@ -2015,6 +2015,7 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
     var saving by remember(bound, epoch) { mutableStateOf(false) }
     var error by remember(bound, epoch) { mutableStateOf<String?>(null) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     fun owns() = repository.viewerId == owner && bound.viewerId == owner && repository.attachmentSessionKey() == epoch
     suspend fun refresh(cursor: String) {
         val answer = bound.anuxeveAutoAcceptRules(cursor)
@@ -2025,11 +2026,15 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
             error = if (it == null) "Auto-accept management is unavailable on this server." else null
         }, onFailure = { error = "Couldn’t refresh auto-accept rules." })
     }
-    LaunchedEffect(bound, epoch, expanded, after, reload) {
-        if (!expanded || !owns()) return@LaunchedEffect
-        loading = true
-        error = null
-        try { refresh(after) } finally { if (owns()) loading = false }
+    LaunchedEffect(bound, epoch, expanded, after, reload, saving, lifecycle) {
+        if (!expanded || saving || !owns() ||
+            lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED) return@LaunchedEffect
+        val cursor = after
+        bound.connectionRefreshes().takeWhile { owns() }.collect {
+            loading = page == null
+            try { refresh(cursor) } finally { if (owns()) loading = false }
+            delay(1500)
+        }
     }
     if (!owns()) return
     SettingsGroup("Auto-accept rules") {

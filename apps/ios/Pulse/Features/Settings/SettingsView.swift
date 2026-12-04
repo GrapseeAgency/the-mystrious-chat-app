@@ -1677,6 +1677,7 @@ private struct AnuxeveSecurityPanel:View{
 @MainActor
 private struct ConnectionAutoAcceptSettingsView: View {
     @ObservedObject var session: PulseSession
+    @Environment(\.scenePhase) private var scenePhase
     @State private var expanded = false
     @State private var page: AnuxeveAutoAcceptPage?
     @State private var after = ""
@@ -1717,12 +1718,16 @@ private struct ConnectionAutoAcceptSettingsView: View {
                 }
             }.disabled(revoking != nil)
         }
-        .task(id: "\(expanded):\(after):\(reload)") {
+        .task(id: "\(expanded):\(after):\(reload):\(scenePhase):\(revoking != nil)") {
             let api = session.api, epoch = session.sessionGeneration
-            guard expanded, owns(api, epoch) else { return }
-            loading = true
-            defer { if session.sessionGeneration == epoch { loading = false } }
-            await refresh(api, epoch)
+            guard expanded, scenePhase == .active, revoking == nil, owns(api, epoch) else { return }
+            while owns(api, epoch), revoking == nil {
+                let tick = session.realtimeRefreshTick
+                loading = page == nil
+                await refresh(api, epoch)
+                if session.sessionGeneration == epoch { loading = false }
+                do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
+            }
         }
         .task(id: revoking?.peerId) {
             guard let row = revoking else { return }
