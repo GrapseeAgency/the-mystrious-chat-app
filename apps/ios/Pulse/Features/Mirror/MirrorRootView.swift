@@ -436,6 +436,32 @@ struct MirrorHomeView: View {
     @State private var kebabOpen = false
     @State private var optionsRow: MirrorViewModel.MirrorRow?
 
+    private var emptyInboxPanel: some View {
+        let hasQuery = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let title = hasQuery ? "No matching chats" : chip == 1 ? "No unread chats" : chip == 2 ? "No group chats" : "No chats here yet"
+        let detail = hasQuery ? "Try a different word or check the spelling."
+            : chip == 1 ? "You’re caught up."
+            : chip == 2 ? "Your group conversations will appear here."
+            : "Start a conversation to see it here."
+        return VStack(spacing: 6) {
+            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(MirrorArt.text)
+            Text(detail).font(.footnote).foregroundStyle(MirrorArt.textSoft)
+            if hasQuery || chip != 0 {
+                Button {
+                    if hasQuery { query = "" } else { chip = 0 }
+                } label: {
+                    Text(hasQuery ? "Clear search" : "Show all chats")
+                        .font(.footnote.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .modifier(PulseBotanicalPanelChrome())
+    }
+
     private var visibleRows: [MirrorViewModel.MirrorRow] {
         let base: [MirrorViewModel.MirrorRow]
         switch chip {
@@ -528,16 +554,9 @@ struct MirrorHomeView: View {
                             .onLongPressGesture(minimumDuration: 0.45) { optionsRow = row }
                     }
                     if visibleRows.isEmpty {
-                        VStack(spacing: 4) {
-                            Text(query.isEmpty ? "No chats here yet" : "No matches")
-                                .font(.system(size: 14, weight: .medium)).foregroundColor(MirrorArt.dim)
-                            Text(query.isEmpty ? "Your next great chat is one tap away. Find someone and break the ice."
-                                 : "Try a different word or check the spelling.")
-                                .font(.system(size: 12)).foregroundColor(MirrorArt.faint)
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 48)
+                        emptyInboxPanel
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 18)
                     }
                 }
                 .frame(maxWidth: 560)

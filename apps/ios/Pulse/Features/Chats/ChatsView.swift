@@ -559,22 +559,10 @@ struct ChatsView: View {
                     .id(viewModel.entranceGeneration)
 
                 if viewModel.visibleRows.isEmpty && !viewModel.activeRows.isEmpty {
-                    Text(filterEmptyCopy)
-                        .font(.system(size: 13))
-                        .foregroundStyle(PulseTheme.textTertiary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 32)
-                        .padding(.top, 40)
-                        .padding(.bottom, 16)
+                    inboxEmptyNotice(filterEmptyCopy)
                 }
                 if viewModel.activeRows.isEmpty && !viewModel.archivedRows.isEmpty {
-                    Text("Every chat is archived.\nNew messages bring chats back here.")
-                        .font(.system(size: 13))
-                        .foregroundStyle(PulseTheme.textTertiary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 32)
-                        .padding(.top, 40)
-                        .padding(.bottom, 16)
+                    inboxEmptyNotice("Every chat is archived.\nNew messages bring chats back here.")
                 }
 
                 Color.clear.frame(height: 24)
@@ -624,6 +612,17 @@ struct ChatsView: View {
             onPin: { viewModel.togglePin(row.conv, session: session) },
             onArchive: { viewModel.setArchived(row.conv, !row.isArchived, session: session) },
         )
+    }
+
+    private func inboxEmptyNotice(_ detail: String) -> some View {
+        Text(detail)
+            .font(.footnote)
+            .foregroundStyle(PulseTheme.emberLabelInk(fallback: PulseTheme.textTertiary))
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .modifier(PulseBotanicalPanelChrome())
+            .padding(.horizontal, 16)
+            .padding(.vertical, 18)
     }
 
     private var filterEmptyCopy: String {

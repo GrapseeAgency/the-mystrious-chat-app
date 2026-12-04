@@ -460,13 +460,17 @@ internal fun MirrorHome(
                 if (firstLoad && !searching && searchQuery.isBlank()) {
                     // R77 - web chats-skeleton.tsx parity: avatar + 1/3 + 2/3
                     // bars with the house alpha pulse (MirrorRoomCards idiom).
-                    val pulse = rememberInfiniteTransition(label = "homeSkel").animateFloat(
-                        initialValue = 0.45f,
-                        targetValue = 1f,
-                        animationSpec = infiniteRepeatable(tween(800), RepeatMode.Reverse),
-                        label = "homeSkelAlpha",
-                    )
-                    val skel = MirrorArt.White7.copy(alpha = pulse.value)
+                    val reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current
+                    val opacity = if (reducedMotion) 0.68f else {
+                        rememberInfiniteTransition(label = "homeSkel").animateFloat(
+                            initialValue = 0.45f,
+                            targetValue = 1f,
+                            animationSpec = infiniteRepeatable(tween(800), RepeatMode.Reverse),
+                            label = "homeSkelAlpha",
+                        ).value
+                    }
+                    val skelInk = BotanicalChrome.border
+                    val skel = skelInk.copy(alpha = skelInk.alpha * opacity)
                     Column(Modifier.widthIn(max = maxW).padding(horizontal = 12.dp)) {
                         repeat(5) { index ->
                             Row(
@@ -504,26 +508,48 @@ internal fun MirrorHome(
                         }
                     }
                 } else {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(top = 48.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        if (searchQuery.isBlank()) "No chats here yet" else "No matching chats",
-                        color = MirrorArt.Dim,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
-                    Text(
-                        if (searchQuery.isBlank()) "Your next great chat is one tap away. Find someone and break the ice."
-                        else "Try a different word or check the spelling.",
-                        color = MirrorArt.Faint,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(top = 4.dp, start = 32.dp, end = 32.dp),
-                    )
-                }
+                    val hasQuery = searchQuery.isNotBlank()
+                    val title = when {
+                        hasQuery -> "No matching chats"
+                        activeFolder != null -> "No chats in this folder"
+                        filter == MirrorFilter.Unread -> "No unread chats"
+                        filter == MirrorFilter.Groups -> "No group chats"
+                        else -> "No chats here yet"
+                    }
+                    val detail = when {
+                        hasQuery -> "Try a different word or check the spelling."
+                        activeFolder != null -> "Switch folders or clear this filter."
+                        filter == MirrorFilter.Unread -> "You’re caught up."
+                        filter == MirrorFilter.Groups -> "Your group conversations will appear here."
+                        else -> "Start a conversation to see it here."
+                    }
+                    val action = when {
+                        hasQuery -> "Clear search"
+                        activeFolder != null -> "Clear folder filter"
+                        filter != MirrorFilter.All -> "Show all chats"
+                        else -> null
+                    }
+                    val shape = RoundedCornerShape(18.dp)
+                    Column(
+                        Modifier.widthIn(max = maxW).fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp)
+                            .background(BotanicalChrome.field, shape).border(1.dp, BotanicalChrome.border, shape)
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(title, color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp, textAlign = TextAlign.Center)
+                        Text(detail, color = BotanicalChrome.muted, fontSize = 12.sp, textAlign = TextAlign.Center)
+                        if (action != null) {
+                            androidx.compose.material3.TextButton(onClick = {
+                                when {
+                                    hasQuery -> onSearchQuery("")
+                                    activeFolder != null -> onFolder(null)
+                                    else -> onFilter(MirrorFilter.All)
+                                }
+                            }) { Text(action, color = BotanicalChrome.accent, textAlign = TextAlign.Center) }
+                        }
+                    }
                 }
             }
         }
