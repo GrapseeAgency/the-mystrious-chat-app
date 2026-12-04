@@ -16,6 +16,12 @@ func (s *server) nativeBlock(w http.ResponseWriter,r *http.Request)error{
 func blockState(ctx context.Context,tx *sql.Tx,owner,peer string)(bool,error){
  var b bool;err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM blocks WHERE blocker=$1 AND blocked=$2)",owner,peer).Scan(&b);return b,err
 }
+const unblockRetiringConnection = `WITH removed AS (
+ DELETE FROM blocks WHERE blocker=$1 AND blocked=$2 RETURNING 1
+)
+UPDATE connections SET state='none', requester=NULL, revision=revision+1
+WHERE low_id=$3 AND high_id=$4 AND state<>'none' AND EXISTS (SELECT 1 FROM removed)`
+
 func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,native bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};peer:=r.PathValue("peer");ctx:=r.Context()
  low,high,err:=pair(owner,peer);if err!=nil{return err}
@@ -54,7 +60,12 @@ func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,
     if _,err=tx.ExecContext(ctx,"UPDATE connections SET state='none',requester=NULL,revision=revision+1 WHERE low_id=$1 AND high_id=$2 AND state<>'none'",low,high);err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"DELETE FROM close_friends WHERE (owner_id=$1 AND peer_id=$2) OR (owner_id=$2 AND peer_id=$1)",owner,peer);err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"DELETE FROM room_typing WHERE room_id IN (SELECT id FROM rooms WHERE low_id=$1 AND high_id=$2)",low,high);err!=nil{return err}
-   }else{if _,err=tx.ExecContext(ctx,"DELETE FROM blocks WHERE blocker=$1 AND blocked=$2",owner,peer);err!=nil{return err}}
+   }else{
+    // A historical or imported block may not have retired its connection.
+    // Only a real unblock retires that leftover pair; an already-unblocked
+    // replay must never remove a request created after the previous unblock.
+    if _,err=tx.ExecContext(ctx,unblockRetiringConnection,owner,peer,low,high);err!=nil{return err}
+   }
    if _,err=tx.ExecContext(ctx,"INSERT INTO block_watermarks(blocker,blocked,intent_at) VALUES($1,$2,$3) ON CONFLICT(blocker,blocked) DO UPDATE SET intent_at=excluded.intent_at",owner,peer,effective);err!=nil{return err}
   }
  }

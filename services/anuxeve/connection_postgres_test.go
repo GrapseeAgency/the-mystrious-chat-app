@@ -55,6 +55,8 @@ func TestConnectionPostgres(t *testing.T) {
 	route(mux, "GET /api/anuxeve/connections/{peer}", s.connection)
 	route(mux, "POST /api/anuxeve/connections/{peer}", s.changeConnection)
 	route(mux, "GET /api/anuxeve/connections/incoming-count", s.incomingConnectionCount)
+	route(mux, "POST /api/v2/blocks/{peer}", s.block)
+	route(mux, "DELETE /api/v2/blocks/{peer}", s.unblock)
 	const base = "/api/anuxeve/connections"
 	call := func(actor, method, path, payload string, status int) map[string]any {
 		t.Helper()
@@ -130,4 +132,33 @@ func TestConnectionPostgres(t *testing.T) {
 	}
 	call("test_a", http.MethodGet, "/test_b", "", 404)
 	mutate("test_b", "test_a", "accept", 8, 404)
+	block := func(actor, method, peer string, expected bool) {
+		t.Helper()
+		req := httptest.NewRequest(method, "/api/v2/blocks/"+peer, nil).WithContext(ctx)
+		req.Header.Set("Authorization", "Bearer "+actor)
+		out := httptest.NewRecorder()
+		mux.ServeHTTP(out, req)
+		var reply map[string]any
+		if out.Code != http.StatusOK || json.Unmarshal(out.Body.Bytes(), &reply) != nil {
+			t.Fatalf("%s blocked status: %d %s", method, out.Code, out.Body.String())
+		}
+		check(reply, "blocked", expected)
+	}
+	block("test_b", http.MethodDelete, "test_a", false)
+	cleared := call("test_b", http.MethodGet, "/test_a", "", 200)
+	check(cleared, "state", "none")
+	check(cleared, "revision", float64(9))
+	count("test_b", 0)
+	mutate("test_b", "test_a", "accept", 8, 409)
+
+	// Repeating an already-applied unblock does not cancel a newer request.
+	mutate("test_a", "test_b", "spark", 9, 200)
+	block("test_b", http.MethodDelete, "test_a", false)
+	count("test_b", 1)
+	block("test_b", http.MethodPost, "test_a", true)
+	count("test_b", 0)
+	block("test_b", http.MethodDelete, "test_a", false)
+	check(call("test_a", http.MethodGet, "/test_b", "", 200), "state", "none")
+	count("test_b", 0)
+
 }
