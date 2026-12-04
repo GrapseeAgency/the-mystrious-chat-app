@@ -1947,7 +1947,7 @@ class PulseApi(
             put("confirm","delete-for-both");put("updatedAt",requireNotNull(snapshot.updatedAt));put("metadataRev",requireNotNull(snapshot.metadataRev))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmDeletion.serializer(),it).confirmed(owner,snapshot.conversationId).also{r->require(r.state=="deleted")}}
     suspend fun anuxeveGlobalPage(owner:String,before:String):PulseResult<app.pulse.protocol.AnuxeveGlobalPage> =
-        get("/api/anuxeve/global-chat?before="+anuxeveQuery(before)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalPage.serializer(),it).confirmed(owner)}
+        get("/api/anuxeve/global-chat?before="+anuxeveQuery(before)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalPage.serializer(),it).confirmed(owner,before)}
     suspend fun anuxeveGlobalAction(owner:String,action:app.pulse.protocol.AnuxeveGlobalAction):PulseResult<app.pulse.protocol.AnuxeveGlobalReceipt> =
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}

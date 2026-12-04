@@ -20,6 +20,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var open by remember(bound,epoch){mutableStateOf(false)}
  var page by remember(bound,epoch){mutableStateOf<AnuxeveGlobalPage?>(null)}
  var before by remember(bound,epoch){mutableStateOf("")}
+ var newerCursors by remember(bound,epoch){mutableStateOf(emptyList<String>())}
  var pageError by remember(bound,epoch){mutableStateOf<String?>(null)}
  var actionError by remember(bound,epoch){mutableStateOf<String?>(null)}
  var busy by remember(bound,epoch){mutableStateOf(false)}
@@ -47,6 +48,17 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   }
  }
  fun navigate(cursor:String){before=cursor;page=null;pageError=null;report=null;remove=null}
+ fun latest(){newerCursors=emptyList();navigate("")}
+ fun older(cursor:String){
+  if(cursor==before)return
+  newerCursors=(newerCursors+before).takeLast(100)
+  navigate(cursor)
+ }
+ fun newer(){
+  val previous=newerCursors.lastOrNull()?:return latest()
+  newerCursors=newerCursors.dropLast(1)
+  navigate(previous)
+ }
  fun act(action:AnuxeveGlobalAction){
   if(busy||!current())return
   busy=true;notice=null;actionError=null
@@ -57,9 +69,9 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if(!current())return@launch
     r.fold(onSuccess={
      when(action.action){
-      "send"->{draft="";sendKey=null;navigate("");notice="Message sent."}
-      "leave"->{draft="";sendKey=null;navigate("")}
-      "join"->{navigate("")}
+      "send"->{draft="";sendKey=null;latest();notice="Message sent."}
+      "leave"->{draft="";sendKey=null;latest()}
+      "join"->{latest()}
       "report"->{notice="Report received.";report=null}
       "remove"->{
        val id=action.messageId
@@ -74,11 +86,15 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   }
  }
  Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  OutlinedButton(onClick={open=!open;if(!open){navigate("");actionError=null;notice=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
+  OutlinedButton(onClick={open=!open;if(!open){latest();actionError=null;notice=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
   if(open){
    pageError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    notice?.let{Text(it)}
+   if(before.isNotEmpty())Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    TextButton(onClick={latest()},enabled=!busy){Text("Latest")}
+    if(newerCursors.isNotEmpty())TextButton(onClick={newer()},enabled=!busy){Text("Newer messages")}
+   }
    val p=page
    if(p==null){if(pageError==null)CircularProgressIndicator() else TextButton(onClick={revision++}){Text("Retry feed")}}
    else if(!p.joined){
@@ -88,7 +104,6 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if(p.suspended)Text("Your access is suspended.")
    }else{
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text("Global Chat",modifier=Modifier.weight(1f));TextButton(onClick={act(AnuxeveGlobalAction("leave"))},enabled=!busy){Text("Leave")}}
-    if(before.isNotEmpty())TextButton(onClick={navigate("")},enabled=!busy){Text("Latest")}
     Column(Modifier.fillMaxWidth().heightIn(max=360.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
      if(p.messages.isEmpty())Text("No visible messages yet.")
      p.messages.reversed().forEach{m->
@@ -101,7 +116,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       }
      }
     }
-    p.nextCursor?.let{cursor->TextButton(onClick={navigate(cursor)},enabled=!busy){Text("Older messages")}}
+    p.nextCursor?.let{cursor->TextButton(onClick={older(cursor)},enabled=!busy){Text("Older messages")}}
     if(p.suspended)Text("Sending is suspended.")
     else{
      val content=AnuxeveGlobalText.trimmed(draft)

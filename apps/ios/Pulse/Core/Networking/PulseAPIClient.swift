@@ -1220,7 +1220,7 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveGlobalPage(before:String) async throws -> AnuxeveGlobalPage? {
         do{
             let page:AnuxeveGlobalPage=try await get("/api/anuxeve/global-chat?before=\(q(before))")
-            guard page.confirmed(owner:userId) else{throw Failure(kind:.validation,message:"Global Chat not confirmed.")}
+            guard page.confirmed(owner:userId,before:before) else{throw Failure(kind:.validation,message:"Global Chat not confirmed.")}
             return page
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
@@ -4067,9 +4067,11 @@ public struct AnuxeveGlobalPage:Decodable,Sendable{
   Self(viewerId:viewerId,joined:joined,suspended:suspended,rulesVersion:rulesVersion,
        messages:messages.filter{$0.id != id},nextCursor:nextCursor,canRemoveOwnMessages:canRemoveOwnMessages)
  }
- func confirmed(owner:String)->Bool{
+ func confirmed(owner:String,before:String="")->Bool{
   viewerId==owner && rulesVersion=="global-v1" && messages.count<=40 && messages.allSatisfy(\.valid) &&
-  Set(messages.map(\.id)).count==messages.count && (nextCursor==nil || (messages.count==40 && nextCursor?.hasSuffix("."+(messages.last?.id ?? ""))==true)) &&
+  Set(messages.map(\.id)).count==messages.count && (nextCursor==nil || (messages.count==40 && nextCursor != before &&
+       nextCursor?.range(of:#"^u?[0-9]{1,19}\.[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$"#,options:.regularExpression) != nil &&
+       nextCursor?.hasSuffix("."+(messages.last?.id ?? ""))==true)) &&
   ((joined && !suspended) || (messages.isEmpty && nextCursor==nil))
  }
 }

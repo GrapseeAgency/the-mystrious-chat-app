@@ -125,6 +125,8 @@ CREATE TABLE IF NOT EXISTS global_members(
  account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
  joined_at timestamptz NOT NULL DEFAULT now()
 );
+-- Prior Global Chat memberships were all granted under global-v1.
+ALTER TABLE global_members ADD COLUMN IF NOT EXISTS rules_version text NOT NULL DEFAULT 'global-v1';
 CREATE TABLE IF NOT EXISTS global_messages(
  id text PRIMARY KEY,author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
  client_id text NOT NULL,body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 1000),
@@ -132,6 +134,8 @@ CREATE TABLE IF NOT EXISTS global_messages(
  UNIQUE(author_id,client_id)
 );
 CREATE INDEX IF NOT EXISTS global_messages_page_idx ON global_messages(created_at DESC,id DESC);
+CREATE INDEX IF NOT EXISTS global_messages_visible_history_idx ON global_messages(created_at DESC,id COLLATE "C" DESC)
+ WHERE hidden_at IS NULL;
 CREATE INDEX IF NOT EXISTS global_messages_rate_idx ON global_messages(author_id,created_at);
 CREATE TABLE IF NOT EXISTS global_reports(
  message_id text NOT NULL REFERENCES global_messages(id) ON DELETE CASCADE,

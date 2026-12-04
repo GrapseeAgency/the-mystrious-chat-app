@@ -6,7 +6,6 @@ import (
  "errors"
  "net/http"
  "strings"
- "strconv"
  "time"
  "unicode/utf8"
 )
@@ -17,26 +16,8 @@ const globalVisible="m.hidden_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b W
 func scanGlobal(row scanner)(globalMessage,error){var m globalMessage;err:=row.Scan(&m.ID,&m.AuthorID,&m.Name,&m.Username,&m.Content,&m.CreatedAt);return m,err}
 func globalState(ctx context.Context,tx *sql.Tx,owner string)(bool,bool,error){
  var joined,suspended bool
- err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_members WHERE account_id=$1),EXISTS(SELECT 1 FROM global_suspensions WHERE account_id=$1 AND until_at>now())",owner).Scan(&joined,&suspended)
+ err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_members WHERE account_id=$1 AND rules_version=$2),EXISTS(SELECT 1 FROM global_suspensions WHERE account_id=$1 AND until_at>now())",owner,globalRules).Scan(&joined,&suspended)
  return joined,suspended,err
-}
-func (s *server) globalRead(w http.ResponseWriter,r *http.Request)error{
- w.Header().Set("Cache-Control","private, no-store")
- owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
- var at time.Time;var key string
- if before:=r.URL.Query().Get("before");before!=""{parts:=strings.SplitN(before,".",2);if len(parts)!=2||!uuidRE.MatchString(parts[1]){return fail(400,"Invalid cursor.")};ms,e:=strconv.ParseInt(parts[0],10,64);if e!=nil||ms<0||ms>time.Now().AddDate(1,0,0).UnixMilli(){return fail(400,"Invalid cursor.")};at=time.UnixMilli(ms);key=parts[1]}
- tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- joined,suspended,err:=globalState(ctx,tx,owner);if err!=nil{return err}
- items:=[]globalMessage{};var next any
- if joined&&!suspended{
-  rows,e:=tx.QueryContext(ctx,"SELECT "+globalColumns+" FROM global_messages m JOIN accounts a ON a.id=m.author_id WHERE "+globalVisible+" AND ($2='' OR (date_trunc('milliseconds',m.created_at),m.id)<($3,$2)) ORDER BY date_trunc('milliseconds',m.created_at) DESC,m.id DESC LIMIT 41",owner,key,at);if e!=nil{return e}
-  for rows.Next(){m,e:=scanGlobal(rows);if e!=nil{rows.Close();return e};items=append(items,m)}
-  err=rows.Err();rows.Close();if err!=nil{return err}
-  if len(items)>40{items=items[:40];m:=items[39];next=strconv.FormatInt(m.CreatedAt.UnixMilli(),10)+"."+m.ID}
- }
- if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"viewerId":owner,"joined":joined,"suspended":suspended,"rulesVersion":globalRules,"messages":items,"nextCursor":next,"canRemoveOwnMessages":true});return nil
 }
 func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
  w.Header().Set("Cache-Control","private, no-store")
@@ -51,7 +32,7 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
  case "join":
   if suspended{return fail(403,"Global Chat access suspended.")}
   if b.RulesVersion!=globalRules{return fail(409,"Read and accept the current rules.")}
-  if _,err=tx.ExecContext(ctx,"INSERT INTO global_members(account_id) VALUES($1) ON CONFLICT DO NOTHING",owner);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,"INSERT INTO global_members(account_id,rules_version) VALUES($1,$2) ON CONFLICT(account_id) DO UPDATE SET rules_version=excluded.rules_version,joined_at=now() WHERE global_members.rules_version<>excluded.rules_version",owner,globalRules);err!=nil{return err}
   reply["joined"]=true;reply["suspended"]=false;reply["rulesVersion"]=globalRules
  case "leave":
   if _,err=tx.ExecContext(ctx,"DELETE FROM global_members WHERE account_id=$1",owner);err!=nil{return err}

@@ -295,16 +295,20 @@ func TestConnectionPostgres(t *testing.T) {
 	rule("test_c", "test_e", "flare", 1, 409) // delayed pre-block intent cannot re-arm the grant
 	check(send("test_e", "test_c", "flare", 0), "state", "outgoing")
 	t.Run("Global Chat visibility and receipts", func(t *testing.T) {
-		testGlobalChatFlow(t, ctx, mux, fixtureToken)
+		testGlobalChatFlow(t, ctx, db, mux, fixtureToken)
 	})
 }
 
-func testGlobalChatFlow(t *testing.T, ctx context.Context, handler http.Handler, token func(string) string) {
+func testGlobalChatFlow(t *testing.T, ctx context.Context, db *sql.DB, handler http.Handler, token func(string) string) {
 	call := func(actor, method string, body map[string]string, status int) map[string]any {
 		t.Helper()
 		raw, err := json.Marshal(body)
 		if err != nil { t.Fatal(err) }
-		req := httptest.NewRequest(method, "/api/anuxeve/global-chat", strings.NewReader(string(raw))).WithContext(ctx)
+		path := "/api/anuxeve/global-chat"
+		if method == http.MethodGet && body["before"] != "" {
+			path += "?before=" + body["before"]
+		}
+		req := httptest.NewRequest(method, path, strings.NewReader(string(raw))).WithContext(ctx)
 		req.Header.Set("Authorization", "Bearer "+token(actor))
 		req.Header.Set("Content-Type", "application/json")
 		w := httptest.NewRecorder()
@@ -342,4 +346,45 @@ func testGlobalChatFlow(t *testing.T, ctx context.Context, handler http.Handler,
 	report["reason"] = "unsafe"
 	call(bob, http.MethodPost, report, http.StatusConflict)
 	call(alice, http.MethodPost, send, http.StatusGone)
+
+	historyID := func(i int) string { return fmt.Sprintf("c0000000-0000-4000-8000-0000000000%02d", i) }
+	stamp := time.Now().UTC().Truncate(time.Millisecond).Add(-24 * time.Hour)
+	for i := 1; i <= 42; i++ {
+		if _, err := db.ExecContext(ctx, `INSERT INTO global_messages(id,author_id,client_id,body,created_at)
+		 VALUES($1,$2,$3,'history',$5::timestamptz+(100-$4::int)*interval '1 microsecond')`,
+			historyID(i), alice, fmt.Sprintf("history-fixture-%d", i), i, stamp); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := db.ExecContext(ctx, `INSERT INTO global_messages(id,author_id,client_id,body,created_at,hidden_at)
+	 VALUES ('d0000000-0000-4000-8000-000000000001',$1,'hidden-fixture','hidden',now(),now()),
+	        ('d0000000-0000-4000-8000-000000000002','test_c','blocked-fixture','blocked',now(),NULL)`, alice); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.ExecContext(ctx, "INSERT INTO blocks(blocker,blocked) VALUES($1,'test_c')", bob); err != nil {
+		t.Fatal(err)
+	}
+	latest := call(bob, http.MethodGet, nil, http.StatusOK)
+	first := latest["messages"].([]any)
+	before := latest["nextCursor"].(string)
+	if len(first) != 40 || first[0].(map[string]any)["id"] != historyID(1) ||
+		first[39].(map[string]any)["id"] != historyID(40) || !strings.HasPrefix(before, "u") {
+		t.Fatal("latest history leaked an excluded author or sorted equal milliseconds incorrectly")
+	}
+	older := call(bob, http.MethodGet, map[string]string{"before": before}, http.StatusOK)
+	tail := older["messages"].([]any)
+	if len(tail) != 2 || tail[0].(map[string]any)["id"] != historyID(41) ||
+		tail[1].(map[string]any)["id"] != historyID(42) || older["nextCursor"] != nil {
+		t.Fatal("older history repeated or omitted a message")
+	}
+
+	if _, err := db.ExecContext(ctx, "UPDATE global_members SET rules_version='legacy-test' WHERE account_id=$1", bob); err != nil {
+		t.Fatal(err)
+	}
+	stale := call(bob, http.MethodGet, nil, http.StatusOK)
+	if stale["joined"] != false || len(stale["messages"].([]any)) != 0 || stale["nextCursor"] != nil {
+		t.Fatal("obsolete consent retained access to the feed")
+	}
+	call(bob, http.MethodPost, map[string]string{"action": "join", "rulesVersion": "legacy-test"}, http.StatusConflict)
+	call(bob, http.MethodPost, map[string]string{"action": "join", "rulesVersion": "global-v1"}, http.StatusOK)
 }

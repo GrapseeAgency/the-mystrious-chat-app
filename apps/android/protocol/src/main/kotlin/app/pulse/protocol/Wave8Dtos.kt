@@ -409,9 +409,11 @@ data class AnuxeveGlobalMessage(val id:String,val authorId:String,val name:Strin
 }
 @Serializable
 data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null,val canRemoveOwnMessages:Boolean=false){
- fun confirmed(owner:String):AnuxeveGlobalPage{
+ fun confirmed(owner:String,before:String=""):AnuxeveGlobalPage{
   require(viewerId==owner&&rulesVersion=="global-v1"&&messages.size<=40&&messages.all{it.valid()}&&messages.map{it.id}.distinct().size==messages.size)
-  require(nextCursor==null||(messages.size==40&&nextCursor.endsWith("."+messages.last().id)))
+  require(nextCursor==null||(messages.size==40&&nextCursor!=before&&
+      nextCursor.matches(Regex("u?[0-9]{1,19}\\.[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"))&&
+      nextCursor.endsWith("."+messages.last().id)))
   require((joined&&!suspended)||(messages.isEmpty()&&nextCursor==null))
   return this
  }
