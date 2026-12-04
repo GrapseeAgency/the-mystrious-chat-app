@@ -20,7 +20,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var open by remember(bound,epoch){mutableStateOf(false)}
  var page by remember(bound,epoch){mutableStateOf<AnuxeveGlobalPage?>(null)}
  var before by remember(bound,epoch){mutableStateOf("")}
- var error by remember(bound,epoch){mutableStateOf<String?>(null)}
+ var pageError by remember(bound,epoch){mutableStateOf<String?>(null)}
+ var actionError by remember(bound,epoch){mutableStateOf<String?>(null)}
  var busy by remember(bound,epoch){mutableStateOf(false)}
  var draft by remember(bound,epoch){mutableStateOf("")}
  var sendKey by remember(bound,epoch){mutableStateOf<String?>(null)}
@@ -28,21 +29,26 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var revision by remember(bound,epoch){mutableStateOf(0)}
  var notice by remember(bound,epoch){mutableStateOf<String?>(null)}
  val scope=rememberCoroutineScope()
+ val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
  fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
- LaunchedEffect(bound,epoch,open,before,revision,busy){
-  if(!open||busy)return@LaunchedEffect
+ LaunchedEffect(bound,epoch,open,before,revision,busy,lifecycle){
+  if(!open||busy||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
+  val cursor=before
   while(current()){
-   val r=bound.anuxeveGlobalPage(before)
+   val r=bound.anuxeveGlobalPage(cursor)
    currentCoroutineContext().ensureActive()
-   if(!current())return@LaunchedEffect
-   page=r.getOrNull();error=r.exceptionOrNull()?.message
-   if(page==null&&error==null)error="Global Chat is not available."
+   if(!current()||busy||before!=cursor)return@LaunchedEffect
+   page=r.getOrNull()
+   pageError=r.exceptionOrNull()?.message
+   if(page==null&&pageError==null)pageError="Global Chat is not available."
+   if(page?.joined!=true||page?.suspended==true)report=null
    delay(5000)
   }
  }
+ fun navigate(cursor:String){before=cursor;page=null;pageError=null;report=null}
  fun act(action:AnuxeveGlobalAction){
   if(busy||!current())return
-  busy=true;notice=null;error=null
+  busy=true;notice=null;actionError=null
   scope.launch{
    try{
     val r=bound.anuxeveGlobalAction(action)
@@ -50,23 +56,24 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if(!current())return@launch
     r.fold(onSuccess={
      when(action.action){
-      "send"->{draft="";sendKey=null;before=""}
-      "leave"->{page=null;draft="";sendKey=null;before=""}
-      "join"->{before=""}
+      "send"->{draft="";sendKey=null;navigate("");notice="Message sent."}
+      "leave"->{draft="";sendKey=null;navigate("")}
+      "join"->{navigate("")}
       "report"->{notice="Report received.";report=null}
      }
      revision++
-    },onFailure={error=it.message?:"Action not confirmed."})
+    },onFailure={actionError=it.message?:"Action not confirmed."})
    }finally{busy=false}
   }
  }
  Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  OutlinedButton(onClick={open=!open;if(!open){page=null;before="";report=null}},modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
+  OutlinedButton(onClick={open=!open;if(!open){navigate("");actionError=null;notice=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
   if(open){
-   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+   pageError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+   actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    notice?.let{Text(it)}
    val p=page
-   if(p==null){if(error==null)CircularProgressIndicator() else TextButton(onClick={revision++}){Text("Retry")}}
+   if(p==null){if(pageError==null)CircularProgressIndicator() else TextButton(onClick={revision++}){Text("Retry feed")}}
    else if(!p.joined){
     Text("Global Chat",style=MaterialTheme.typography.titleLarge)
     Text("Your display name, username and messages are visible to joined members. Do not share private information, harass others or post spam. Leaving does not erase published messages.")
@@ -74,7 +81,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if(p.suspended)Text("Your access is suspended.")
    }else{
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text("Global Chat",modifier=Modifier.weight(1f));TextButton(onClick={act(AnuxeveGlobalAction("leave"))},enabled=!busy){Text("Leave")}}
-    if(before.isNotEmpty())TextButton(onClick={before=""},enabled=!busy){Text("Latest")}
+    if(before.isNotEmpty())TextButton(onClick={navigate("")},enabled=!busy){Text("Latest")}
     Column(Modifier.fillMaxWidth().heightIn(max=360.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
      if(p.messages.isEmpty())Text("No visible messages yet.")
      p.messages.reversed().forEach{m->
@@ -86,18 +93,24 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       }
      }
     }
-    p.nextCursor?.let{cursor->TextButton(onClick={before=cursor},enabled=!busy){Text("Older messages")}}
+    p.nextCursor?.let{cursor->TextButton(onClick={navigate(cursor)},enabled=!busy){Text("Older messages")}}
     if(p.suspended)Text("Sending is suspended.")
     else{
-     OutlinedTextField(value=draft,onValueChange={draft=it.take(1000);sendKey=null},enabled=!busy,label={Text("Public message")},modifier=Modifier.fillMaxWidth())
-     Button(onClick={val key=sendKey?:UUID.randomUUID().toString().also{sendKey=it};act(AnuxeveGlobalAction("send",content=draft.trim(),clientId=key))},enabled=!busy&&draft.isNotBlank(),modifier=Modifier.fillMaxWidth()){Text(if(busy)"Confirming…" else "Send")}
+     val content=AnuxeveGlobalText.trimmed(draft)
+     OutlinedTextField(value=draft,onValueChange={
+      val clipped=AnuxeveGlobalText.clip(it)
+      if(AnuxeveGlobalText.trimmed(clipped)!=content){sendKey=null;actionError=null}
+      draft=clipped
+     },enabled=!busy,label={Text("Public message")},modifier=Modifier.fillMaxWidth(),
+       supportingText={Text("${AnuxeveGlobalText.count(draft)} / ${AnuxeveGlobalText.MAX_LENGTH}")})
+     Button(onClick={val key=sendKey?:UUID.randomUUID().toString().also{sendKey=it};act(AnuxeveGlobalAction("send",content=content,clientId=key))},enabled=!busy&&content.isNotEmpty(),modifier=Modifier.fillMaxWidth()){Text(if(busy)"Confirming…" else "Send")}
     }
    }
   }
  }
  report?.let{id->
   AlertDialog(onDismissRequest={if(!busy)report=null},title={Text("Report public message")},text={
-   Column{listOf("spam","harassment","unsafe","other").forEach{reason->TextButton(onClick={act(AnuxeveGlobalAction("report",messageId=id,reason=reason))},enabled=!busy){Text(reason.replaceFirstChar{it.uppercase()})}}}
+   Column{actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)};listOf("spam","harassment","unsafe","other").forEach{reason->TextButton(onClick={act(AnuxeveGlobalAction("report",messageId=id,reason=reason))},enabled=!busy){Text(reason.replaceFirstChar{it.uppercase()})}}}
   },confirmButton={},dismissButton={TextButton(onClick={report=null},enabled=!busy){Text("Cancel")}})
  }
 }

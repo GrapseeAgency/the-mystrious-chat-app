@@ -693,11 +693,13 @@ struct AnuxeveExplorePanel: View {
 @MainActor
 struct AnuxeveGlobalChatPanel:View{
  @ObservedObject var session:PulseSession
+ @Environment(\.scenePhase) private var scenePhase
  @State private var opened=false
  @State private var page:AnuxeveGlobalPage?
  @State private var before=""
  @State private var revision=0
- @State private var error:String?
+ @State private var pageError:String?
+ @State private var actionError:String?
  @State private var notice:String?
  @State private var draft=""
  @State private var sendKey:String?
@@ -706,10 +708,11 @@ struct AnuxeveGlobalChatPanel:View{
   VStack(alignment:.leading,spacing:12){
    Button(opened ? "Close Global Chat":"Global Chat"){
     opened.toggle()
-    if !opened{page=nil;before=""}
+    if !opened{navigate("");actionError=nil;notice=nil}
    }.disabled(intent != nil)
    if opened{
-    if let error{Text(error).font(.caption).foregroundStyle(.red)}
+    if let pageError{Text(pageError).font(.caption).foregroundStyle(.red)}
+    if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
     if let notice{Text(notice).font(.caption).foregroundStyle(.secondary)}
     if let p=page{
      if !p.joined{
@@ -719,7 +722,7 @@ struct AnuxeveGlobalChatPanel:View{
       if p.suspended{Text("Your access is suspended.")}
      }else{
       HStack{Text("Global Chat").font(.headline);Spacer();Button("Leave",role:.destructive){intent=AnuxeveGlobalAction(action:"leave")}.disabled(intent != nil)}
-      if !before.isEmpty{Button("Latest"){before=""}.disabled(intent != nil)}
+      if !before.isEmpty{Button("Latest"){navigate("")}.disabled(intent != nil)}
       ScrollView{
        LazyVStack(alignment:.leading,spacing:10){
         if p.messages.isEmpty{Text("No visible messages yet.").font(.caption)}
@@ -735,32 +738,38 @@ struct AnuxeveGlobalChatPanel:View{
         }
        }
       }.frame(maxHeight:360)
-      if let cursor=p.nextCursor{Button("Older messages"){before=cursor}.disabled(intent != nil)}
+      if let cursor=p.nextCursor{Button("Older messages"){navigate(cursor)}.disabled(intent != nil)}
       if p.suspended{Text("Sending is suspended.")}
       else{
-       TextField("Public message",text:Binding(get:{draft},set:{draft=String($0.prefix(1000));sendKey=nil}),axis:.vertical).textFieldStyle(.roundedBorder).disabled(intent != nil)
+       let content=AnuxeveGlobalText.trimmed(draft)
+       TextField("Public message",text:Binding(get:{draft},set:{
+        let clipped=AnuxeveGlobalText.clip($0)
+        if AnuxeveGlobalText.trimmed(clipped) != content {sendKey=nil;actionError=nil}
+        draft=clipped
+       }),axis:.vertical).textFieldStyle(.roundedBorder).disabled(intent != nil)
+       Text("\(AnuxeveGlobalText.count(draft)) / \(AnuxeveGlobalText.limit)").font(.caption)
        Button(intent==nil ? "Send":"Confirming…"){
         let key=sendKey ?? UUID().uuidString.lowercased();sendKey=key
-        intent=AnuxeveGlobalAction(action:"send",content:draft.trimmingCharacters(in:.whitespacesAndNewlines),clientId:key)
-       }.buttonStyle(.borderedProminent).disabled(intent != nil || draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+        intent=AnuxeveGlobalAction(action:"send",content:content,clientId:key)
+       }.buttonStyle(.borderedProminent).disabled(intent != nil || content.isEmpty)
       }
      }
-    }else if error==nil{ProgressView()}else{Button("Retry"){revision+=1}}
+    }else if pageError==nil{ProgressView()}else{Button("Retry feed"){revision+=1}}
    }
   }
   .padding(.vertical, 10)
   .padding(.horizontal, 12)
   .emberCard(radius: 18)
   .tint(PulseTheme.accent)
-  .task(id:"\(session.sessionGeneration):\(opened):\(before):\(revision):\(intent != nil)"){
-   guard opened,intent==nil else{return}
-   let epoch=session.sessionGeneration,api=session.api
-   while !Task.isCancelled && session.sessionGeneration==epoch{
+  .task(id:"\(session.sessionGeneration):\(opened):\(before):\(revision):\(intent != nil):\(scenePhase)"){
+   guard opened,intent==nil,scenePhase == .active else{return}
+   let epoch=session.sessionGeneration,api=session.api,cursor=before
+   while owns(epoch,api){
     do{
-     let r=try await api.anuxeveGlobalPage(before:before)
-     guard owns(epoch,api) else{return}
-     page=r;error=r==nil ? "Global Chat is not available.":nil
-    }catch{guard owns(epoch,api) else{return};page=nil;self.error="Global Chat unavailable."}
+     let r=try await api.anuxeveGlobalPage(before:cursor)
+     guard owns(epoch,api),intent==nil,before==cursor else{return}
+     page=r;pageError=r==nil ? "Global Chat is not available.":nil
+    }catch{guard owns(epoch,api),intent==nil,before==cursor else{return};page=nil;pageError="Global Chat unavailable."}
     do{try await Task.sleep(nanoseconds:5_000_000_000)}catch{return}
    }
   }
@@ -768,17 +777,23 @@ struct AnuxeveGlobalChatPanel:View{
    guard let action=intent else{return}
    let epoch=session.sessionGeneration,api=session.api
    defer{if owns(epoch,api){intent=nil}}
-   error=nil;notice=nil
+   actionError=nil;notice=nil
    do{
     _=try await api.anuxeveGlobalAction(action)
     guard owns(epoch,api) else{return}
-    if action.action=="send"||action.action=="leave"{draft="";sendKey=nil;before=""}
-    if action.action=="leave"{page=nil}
+    if action.action=="send"||action.action=="leave"{draft="";sendKey=nil;navigate("")}
+    if action.action=="join"{navigate("")}
+    if action.action=="send"{notice="Message sent."}
     if action.action=="report"{notice="Report received."}
     revision+=1
-   }catch{if owns(epoch,api){self.error="Action not confirmed. Retry the same request."}}
+   }catch{
+    if owns(epoch,api) {
+     actionError=(error as? PulseAPIClient.Failure)?.message ?? "Action not confirmed. Retry the same request."
+    }
+   }
   }
  }
+ private func navigate(_ cursor:String){before=cursor;page=nil;pageError=nil}
  private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
   !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
  }

@@ -21,10 +21,12 @@ func globalState(ctx context.Context,tx *sql.Tx,owner string)(bool,bool,error){
  return joined,suspended,err
 }
 func (s *server) globalRead(w http.ResponseWriter,r *http.Request)error{
+ w.Header().Set("Cache-Control","private, no-store")
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  var at time.Time;var key string
  if before:=r.URL.Query().Get("before");before!=""{parts:=strings.SplitN(before,".",2);if len(parts)!=2||!uuidRE.MatchString(parts[1]){return fail(400,"Invalid cursor.")};ms,e:=strconv.ParseInt(parts[0],10,64);if e!=nil||ms<0||ms>time.Now().AddDate(1,0,0).UnixMilli(){return fail(400,"Invalid cursor.")};at=time.UnixMilli(ms);key=parts[1]}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  joined,suspended,err:=globalState(ctx,tx,owner);if err!=nil{return err}
  items:=[]globalMessage{};var next any
  if joined&&!suspended{
@@ -37,6 +39,7 @@ func (s *server) globalRead(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"viewerId":owner,"joined":joined,"suspended":suspended,"rulesVersion":globalRules,"messages":items,"nextCursor":next});return nil
 }
 func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
+ w.Header().Set("Cache-Control","private, no-store")
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  var b struct{Action string `json:"action"`;RulesVersion string `json:"rulesVersion,omitempty"`;Content string `json:"content,omitempty"`;ClientID string `json:"clientId,omitempty"`;MessageID string `json:"messageId,omitempty"`;Reason string `json:"reason,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}
@@ -72,14 +75,19 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
  case "report":
   if !joined||suspended{return fail(403,"Global Chat access required.")}
   if !oneOf(b.Reason,"spam","harassment","unsafe","other")||!uuidRE.MatchString(b.MessageID){return fail(400,"Choose a report reason.")}
-  var exists bool
-  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_messages m WHERE m.id=$2 AND m.author_id<>$1 AND "+globalVisible+")",owner,b.MessageID).Scan(&exists);err!=nil{return err}
-  if !exists{return fail(404,"Message unavailable.")}
-  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_reports WHERE reporter_id=$1 AND message_id=$2)",owner,b.MessageID).Scan(&exists);err!=nil{return err}
-  if !exists{
-   var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM global_reports WHERE reporter_id=$1 AND created_at>now()-interval '1 hour'",owner).Scan(&count);err!=nil{return err};if count>=20{return fail(429,"Report limit reached.")}
-   if _,err=tx.ExecContext(ctx,"INSERT INTO global_reports(message_id,reporter_id,reason) VALUES($1,$2,$3)",b.MessageID,owner,b.Reason);err!=nil{return err}
+  var priorReason string
+  err=tx.QueryRowContext(ctx,"SELECT reason FROM global_reports WHERE reporter_id=$1 AND message_id=$2",owner,b.MessageID).Scan(&priorReason)
+  if err==nil{
+   if priorReason!=b.Reason{return fail(409,"A report was already submitted for this message.")}
+   reply["reportedId"]=b.MessageID
+   break
   }
+  if !errors.Is(err,sql.ErrNoRows){return err}
+  var visible bool
+  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_messages m WHERE m.id=$2 AND m.author_id<>$1 AND "+globalVisible+")",owner,b.MessageID).Scan(&visible);err!=nil{return err}
+  if !visible{return fail(404,"Message unavailable.")}
+  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM global_reports WHERE reporter_id=$1 AND created_at>now()-interval '1 hour'",owner).Scan(&count);err!=nil{return err};if count>=20{return fail(429,"Report limit reached.")}
+  if _,err=tx.ExecContext(ctx,"INSERT INTO global_reports(message_id,reporter_id,reason) VALUES($1,$2,$3)",b.MessageID,owner,b.Reason);err!=nil{return err}
   reply["reportedId"]=b.MessageID
  default:return fail(400,"Unsupported action.")
  }

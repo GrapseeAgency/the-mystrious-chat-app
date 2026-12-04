@@ -4035,17 +4035,37 @@ public struct AnuxeveMembership:Decodable,Sendable{
 }
 
 
+enum AnuxeveGlobalText {
+    static let limit = 1000
+    static func count(_ value: String) -> Int { value.unicodeScalars.count }
+    static func clip(_ value: String) -> String {
+        if count(value) <= limit { return value }
+        return String(String.UnicodeScalarView(value.unicodeScalars.prefix(limit)))
+    }
+    static func trimmed(_ value: String) -> String {
+        let scalars = value.unicodeScalars
+        var first = scalars.startIndex, last = scalars.endIndex
+        while first != last, scalars[first].properties.isWhitespace { scalars.formIndex(after: &first) }
+        while first != last {
+            let previous = scalars.index(before: last)
+            if !scalars[previous].properties.isWhitespace { break }
+            last = previous
+        }
+        return String(scalars[first..<last])
+    }
+}
+
 public struct AnuxeveGlobalMessage:Decodable,Sendable,Identifiable{
  public let id:String
  let authorId:String,name:String,username:String?,content:String,createdAt:String
- var valid:Bool{id.range(of:"^[a-f0-9-]{36}$",options:.regularExpression) != nil && !authorId.isEmpty && (1...1000).contains(content.utf16.count)}
+ var valid:Bool{id.range(of:"^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$",options:.regularExpression) != nil && !authorId.isEmpty && (1...AnuxeveGlobalText.limit).contains(AnuxeveGlobalText.count(content))}
 }
 public struct AnuxeveGlobalPage:Decodable,Sendable{
  let viewerId:String,joined:Bool,suspended:Bool,rulesVersion:String,messages:[AnuxeveGlobalMessage],nextCursor:String?
  func confirmed(owner:String)->Bool{
   viewerId==owner && rulesVersion=="global-v1" && messages.count<=40 && messages.allSatisfy(\.valid) &&
   Set(messages.map(\.id)).count==messages.count && (nextCursor==nil || (messages.count==40 && nextCursor?.hasSuffix("."+(messages.last?.id ?? ""))==true)) &&
-  (joined || (messages.isEmpty && nextCursor==nil))
+  ((joined && !suspended) || (messages.isEmpty && nextCursor==nil))
  }
 }
 public struct AnuxeveGlobalAction:Equatable,Sendable{
@@ -4058,7 +4078,7 @@ public struct AnuxeveGlobalReceipt:Decodable,Sendable{
   guard viewerId==owner else{return false}
   switch request.action{
    case "join","leave":return joined==(request.action=="join") && rulesVersion=="global-v1" && suspended != nil
-   case "send":return clientId==request.clientId && message?.valid==true && message?.authorId==owner && message?.content==request.content?.trimmingCharacters(in:.whitespacesAndNewlines)
+   case "send":return clientId==request.clientId && message?.valid==true && message?.authorId==owner && message?.content==request.content.map(AnuxeveGlobalText.trimmed)
    case "report":return reportedId==request.messageId
    default:return false
   }

@@ -388,16 +388,31 @@ data class AnuxeveMembership(val viewerId:String,val subjectId:String,val tier:S
 }
 
 
+/** Global Chat wire limits count Unicode code points, matching Go and PostgreSQL. */
+object AnuxeveGlobalText {
+    const val MAX_LENGTH = 1000
+    fun count(value: String): Int = Character.codePointCount(value, 0, value.length)
+    fun clip(value: String): String =
+        if (count(value) <= MAX_LENGTH) value else value.substring(0, Character.offsetByCodePoints(value, 0, MAX_LENGTH))
+
+    private fun whiteSpace(c: Char): Boolean =
+        c in '\u0009'..'\u000D' || c == ' ' || c == '\u0085' || c == '\u00A0' ||
+            c == '\u1680' || c in '\u2000'..'\u200A' || c == '\u2028' || c == '\u2029' ||
+            c == '\u202F' || c == '\u205F' || c == '\u3000'
+
+    fun trimmed(value: String): String = value.trim(::whiteSpace)
+}
+
 @Serializable
 data class AnuxeveGlobalMessage(val id:String,val authorId:String,val name:String,val username:String?=null,val content:String,val createdAt:String){
- fun valid()=id.matches(Regex("[a-f0-9-]{36}"))&&authorId.isNotBlank()&&content.length in 1..1000
+ fun valid()=id.matches(Regex("[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"))&&authorId.isNotBlank()&&AnuxeveGlobalText.count(content) in 1..AnuxeveGlobalText.MAX_LENGTH
 }
 @Serializable
 data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null){
  fun confirmed(owner:String):AnuxeveGlobalPage{
   require(viewerId==owner&&rulesVersion=="global-v1"&&messages.size<=40&&messages.all{it.valid()}&&messages.map{it.id}.distinct().size==messages.size)
   require(nextCursor==null||(messages.size==40&&nextCursor.endsWith("."+messages.last().id)))
-  require(joined||(messages.isEmpty()&&nextCursor==null))
+  require((joined&&!suspended)||(messages.isEmpty()&&nextCursor==null))
   return this
  }
 }
@@ -409,7 +424,7 @@ data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val
   require(viewerId==owner)
   when(request.action){
    "join","leave"->require(joined==(request.action=="join")&&rulesVersion=="global-v1"&&suspended!=null)
-   "send"->require(clientId==request.clientId&&message?.valid()==true&&message.authorId==owner&&message.content==request.content?.trim())
+   "send"->require(clientId==request.clientId&&message?.valid()==true&&message.authorId==owner&&message.content==request.content?.let(AnuxeveGlobalText::trimmed))
    "report"->require(reportedId==request.messageId)
    else->error("Unknown action")
   }
