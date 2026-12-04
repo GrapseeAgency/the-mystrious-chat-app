@@ -29,7 +29,13 @@ fun ComposerReceiptDto.validateComposer(intent: ComposerIntentDto, flight: Compo
 }
 
 @Serializable
-data class ComposerLocalEditDto(val text: String, val baseText: String, val baseEditedAt: String? = null, val revision: String = java.util.UUID.randomUUID().toString())
+data class ComposerLocalEditDto(
+    val text: String,
+    val baseText: String,
+    val baseEditedAt: String? = null,
+    val revision: String = java.util.UUID.randomUUID().toString(),
+    val conversationId: String? = null,
+)
 
 fun validateComposerReceipt(receipt: ComposerReceiptDto, intent: ComposerIntentDto) = receipt.validateComposer(intent)
 

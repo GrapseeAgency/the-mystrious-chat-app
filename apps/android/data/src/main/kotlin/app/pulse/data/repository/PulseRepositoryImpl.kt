@@ -2776,6 +2776,42 @@ class PulseRepositoryImpl constructor(
             wave7Dao.observeReadJournalCount("composer-schedule:v1|$owner|")) { drafts, schedules -> drafts + schedules > 0 }
     }
     private fun localEditKey(owner: String, id: String) = "composer-local-edit:v1|$owner|$id"
+    private suspend fun localEditRoom(
+        owner: String, key: String, value: app.pulse.protocol.ComposerLocalEditDto,
+    ): String? {
+        val prefix = localEditKey(owner, "")
+        if (!key.startsWith(prefix)) return null
+        val id = key.removePrefix(prefix).takeIf { it.isNotBlank() } ?: return null
+        val cached = messageDao.byId(id)
+        if (cached != null && cached.authorId != owner) return null
+        val room = value.conversationId ?: cached?.conversationId ?: return null
+        return room.takeIf { it.isNotBlank() && (cached == null || cached.conversationId == it) }
+    }
+
+    private suspend fun purgeRetiredLocalEdits(owner: String, room: String) {
+        val prefix = localEditKey(owner, "")
+        var cursor = ""
+        while (true) {
+            val keys = wave7Dao.savedVersionKeys(prefix, cursor)
+            for (key in keys) {
+                val row = wave7Dao.get(key) ?: continue
+                val value = runCatching {
+                    app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(), row.json)
+                }.getOrNull() ?: continue
+                if (localEditRoom(owner, key, value) != room) continue
+                runCatching { draftCheckpoints.read(key) }.getOrNull()?.let {
+                    wave7Dao.upsert(Wave7CacheEntity(draftCheckpoints.receiptKey(key), it.id, 0))
+                }
+                wave7Dao.delete(key)
+            }
+            if (keys.size < 100) break
+            cursor = keys.last()
+        }
+        draftWrites.editBuffers.keys.filter { it.startsWith(prefix) }.forEach { key ->
+            draftWrites.editBuffers.computeIfPresent(key) { _, edit -> edit.takeUnless { it.second.conversationId == room } }
+        }
+    }
+
     override fun stageEditDraft(message: Message, text: String) {
         val owner = viewerId ?: return
         if (message.authorId != owner || message.id.startsWith("local_")) return
@@ -2783,22 +2819,27 @@ class PulseRepositoryImpl constructor(
         val epoch = attachmentSession
         val revision = draftWrites.editVersions.getOrPut(key) { java.util.concurrent.atomic.AtomicLong() }.incrementAndGet()
         val buffered = draftWrites.editBuffers[key]?.second
-        val snapshot = app.pulse.protocol.ComposerLocalEditDto(text,buffered?.baseText ?: message.body,if (buffered != null) buffered.baseEditedAt else message.editedAt)
+        val snapshot = app.pulse.protocol.ComposerLocalEditDto(text,buffered?.baseText ?: message.body,
+            if (buffered != null) buffered.baseEditedAt else message.editedAt,conversationId=message.conversationId)
         draftWrites.editBuffers[key] = revision to snapshot
         draftWriteScope.launch {
             try { draftMutex.withLock {
                 if (draftWrites.editVersions[key]?.get() != revision) return@withLock
                 val previous = recoverableDraftCheckpoint(key)?.let { app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),it.text) }
                     ?: wave7Dao.get(key)?.let { app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),it.json) }
-                val local = app.pulse.protocol.ComposerLocalEditDto(text,previous?.baseText ?: snapshot.baseText,if (previous != null) previous.baseEditedAt else snapshot.baseEditedAt,snapshot.revision)
+                val local = snapshot.copy(baseText=previous?.baseText ?: snapshot.baseText,
+                    baseEditedAt=if (previous != null) previous.baseEditedAt else snapshot.baseEditedAt)
                 draftWrites.editBuffers.computeIfPresent(key) { _, current ->
                     if (current.first == revision) revision to local else current
                 }
                 val raw = app.pulse.protocol.PulseJson.encodeToString(app.pulse.protocol.ComposerLocalEditDto.serializer(),local)
-                val checkpoint = runCatching { draftCheckpoints.write(key,raw) }.getOrNull()
-                database.withTransaction {
+                val checkpoint = database.withTransaction {
+                    requireConversationOwner(owner,epoch)
+                    if (dmRetired(message.conversationId)) return@withTransaction null
+                    val disk = runCatching { draftCheckpoints.write(key,raw) }.getOrNull()
                     wave7Dao.upsert(Wave7CacheEntity(key,raw,System.currentTimeMillis()))
                     draftCheckpoints.read(key)?.let { wave7Dao.upsert(Wave7CacheEntity(draftCheckpoints.receiptKey(key),it.id,0)) }
+                    disk
                 }
                 checkpoint?.let { runCatching { draftCheckpoints.remove(key,it.id) } }
                 draftWrites.editBuffers.computeIfPresent(key) { _, value -> value.takeIf { it.first != revision } }
@@ -2816,11 +2857,17 @@ class PulseRepositoryImpl constructor(
         val owner = viewerId ?: return null
         val key = localEditKey(owner,messageId)
         return draftMutex.withLock {
-            draftWrites.editBuffers[key]?.second?.text ?: recoverableDraftCheckpoint(key)?.let {
-                app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),it.text).text
+            val local = draftWrites.editBuffers[key]?.second ?: recoverableDraftCheckpoint(key)?.let {
+                app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),it.text)
             } ?: wave7Dao.get(key)?.let {
-                app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),it.json).text
-            } ?: composerJournal.editText(owner,messageId)
+                app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),it.json)
+            }
+            if (local != null) {
+                val room = localEditRoom(owner, key, local) ?: return@withLock null
+                return@withLock local.text.takeUnless { dmRetired(room) }
+            }
+            val stored = messageDao.byId(messageId)?.takeIf { it.authorId == owner } ?: return@withLock null
+            if (dmRetired(stored.conversationId)) null else composerJournal.editText(owner,messageId)
         }
     }
     override suspend fun editMessage(messageId: String, content: String): Result<Message> {
@@ -2940,25 +2987,29 @@ class PulseRepositoryImpl constructor(
         pruneConsumedDraftCheckpoints()
         val pattern = owner.map { when(it) { '[' -> "[[]"; '*' -> "[*]"; '?' -> "[?]"; else -> it.toString() } }.joinToString("")
         val rows = wave7Dao.composerRecoveryPage(pattern,after ?: "")
-        val items = rows.take(100).map { row ->
+        val items = rows.take(100).mapNotNull { row ->
             val version = recoveryVersion(row.json)
             try {
                 when {
                     row.key.startsWith("composer-local-edit:") -> {
                         val value = app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),row.json)
                         val id = row.key.substringAfter("|$owner|")
-                        app.pulse.domain.model.ComposerRecoveryEntry(row.key,version,"Unsubmitted edit",id,messageDao.byId(id)?.conversationId ?: "",value.text,"Kept on this device. Reopen the message to edit; typing is never sent automatically.")
+                        val room = localEditRoom(owner, row.key, value) ?: return@mapNotNull null
+                        if (dmRetired(room)) return@mapNotNull null
+                        app.pulse.domain.model.ComposerRecoveryEntry(row.key,version,"Unsubmitted edit",id,room,value.text,"Kept on this device. Reopen the message to edit; typing is never sent automatically.")
                     }
                     row.key.startsWith("composer-schedule-ack:") -> {
                         val receipt = app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ScheduledCommandAckDto.serializer(),row.json)
                         check(receipt.owner == owner && receipt.version == 1)
                         val cancel = receipt.kind == "cancel" || receipt.cancelled
                         val value = receipt.item
+                        if (value != null && dmRetired(value.conversationId)) return@mapNotNull null
                         app.pulse.domain.model.ComposerRecoveryEntry(row.key,version,"Schedule receipt",value?.id ?: "",value?.conversationId ?: "",value?.content ?: "",if (cancel) "Cancellation was confirmed." else "Scheduled for ${value?.scheduledAt}. Check Scheduled messages for its current status.")
                     }
                     row.key.startsWith("composer-schedule") -> {
                         val value = app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ScheduledCommandDto.serializer(),row.json)
                         check(value.owner == owner)
+                        if (value.conversationId.isNotEmpty() && dmRetired(value.conversationId)) return@mapNotNull null
                         app.pulse.domain.model.ComposerRecoveryEntry(row.key,version,if (value.kind == "cancel") "Pending cancellation" else "Pending schedule",value.clientId,value.conversationId,value.text,
                             if (value.kind == "cancel") value.notice ?: "NOT cancelled yet. It may still send before cancellation arrives."
                             else "Original time: ${value.scheduledAt}. " + (value.notice ?: "Not confirmed. The original instructions will be retried."),canRetry=row.key.startsWith("composer-schedule-blocked:"))
@@ -2966,11 +3017,13 @@ class PulseRepositoryImpl constructor(
                     else -> {
                         val value = app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerIntentDto.serializer(),row.json)
                         check(value.owner == owner)
+                        if (dmRetired(value.conversationId)) return@mapNotNull null
                         app.pulse.domain.model.ComposerRecoveryEntry(row.key,version,if (value.kind == "edit") "Saved edit" else if (value.rootId != null) "Thread draft" else "Draft mirror",value.targetId,value.conversationId,value.text,
                             value.blocked ?: "Waiting for server confirmation.",canRetry=value.blocked != null,canReplace=value.blocked != null && value.flight == null)
                     }
                 }
-            } catch (_: Exception) { app.pulse.domain.model.ComposerRecoveryEntry(row.key,version,"Unreadable recovery","","","","Original recovery bytes are kept on this device. Nothing has been sent or discarded.") }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { app.pulse.domain.model.ComposerRecoveryEntry(row.key,version,"Unreadable recovery","","","","Original recovery bytes are kept on this device. Nothing has been sent or discarded.") }
         }
         Result.success(app.pulse.domain.model.ComposerRecoveryPage(items,rows.getOrNull(100)?.let { rows[99].key }))
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
@@ -4387,16 +4440,27 @@ class PulseRepositoryImpl constructor(
         if (page.snapshots.isEmpty() && cursor.isEmpty() && page.next.isEmpty()) return@withLock
         for (snapshot in page.snapshots) {
             val owner = reminderOwner?.userId ?: viewerId
-            if (owner != null && snapshot.scope.startsWith("composer-local-edit:v1|$owner|") &&
-                runCatching { app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),snapshot.text) }.isSuccess) {
-                database.withTransaction {
-                    if (draftCheckpoints.read(snapshot.scope)?.id == snapshot.id &&
-                        wave7Dao.get(draftCheckpoints.receiptKey(snapshot.scope))?.json != snapshot.id) {
-                        // Restore an unsubmitted snapshot, not an automatic send.
-                        wave7Dao.upsert(Wave7CacheEntity(snapshot.scope,snapshot.text,System.currentTimeMillis()))
-                        wave7Dao.upsert(Wave7CacheEntity(draftCheckpoints.receiptKey(snapshot.scope),snapshot.id,0))
-                    }
-                }
+            val ownerPrefix = owner?.let { localEditKey(it, "") }
+            val isEdit = ownerPrefix != null && snapshot.scope.startsWith(ownerPrefix)
+            database.withTransaction {
+                if (draftCheckpoints.read(snapshot.scope)?.id != snapshot.id ||
+                    wave7Dao.get(draftCheckpoints.receiptKey(snapshot.scope))?.json == snapshot.id) return@withTransaction
+                val room = if (isEdit && owner != null) {
+                    val value = runCatching {
+                        app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.ComposerLocalEditDto.serializer(),snapshot.text)
+                    }.getOrNull() ?: return@withTransaction
+                    localEditRoom(owner,snapshot.scope,value) ?: return@withTransaction
+                } else if (!snapshot.scope.startsWith("composer-")) {
+                    runCatching { app.pulse.domain.model.composerDraftScope(snapshot.scope).first }.getOrNull()
+                        ?: return@withTransaction
+                } else return@withTransaction
+                if (dmRetired(room)) {
+                    if (isEdit) wave7Dao.delete(snapshot.scope)
+                } else if (isEdit) {
+                    // Restore an unsubmitted snapshot, not an automatic send.
+                    wave7Dao.upsert(Wave7CacheEntity(snapshot.scope,snapshot.text,System.currentTimeMillis()))
+                } else return@withTransaction
+                wave7Dao.upsert(Wave7CacheEntity(draftCheckpoints.receiptKey(snapshot.scope),snapshot.id,0))
             }
             if (wave7Dao.get(draftCheckpoints.receiptKey(snapshot.scope))?.json == snapshot.id) {
                 draftCheckpoints.remove(snapshot.scope,snapshot.id)
@@ -6874,6 +6938,7 @@ class PulseRepositoryImpl constructor(
                 savedDao.deleteForRetiredDm(room)
                 database.attachmentDraftDao().deleteForRetiredDm(room)
                 attachmentConsumptionDao.deleteForRetiredDm(room)
+                purgeRetiredLocalEdits(owner,room)
                 outboxDao.deleteForRetiredDm(room)
                 messageDao.deleteForRetiredDm(room)
                 topicDao.deleteByConversation(room)
