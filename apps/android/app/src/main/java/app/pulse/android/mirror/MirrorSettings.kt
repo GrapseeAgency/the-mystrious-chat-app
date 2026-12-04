@@ -17,6 +17,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -57,8 +59,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -68,6 +68,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import app.pulse.domain.model.BlockedAccount
 import app.pulse.domain.model.UserStats
 import app.pulse.domain.repository.PulseRepository
@@ -296,17 +297,7 @@ internal fun MirrorSettingsScreen(
     val presence by repository.observePresence().collectAsState(initial = emptySet())
 
     var section by remember { mutableStateOf<SettingsSection?>(null) }
-    // R91 - the GlassMenu pickers hoist to the settings overlay root (web
-    // settings-screen.tsx:2020 mounts both popups above ALL scroll content;
-    // inline composition clipped the scrim to the section slice and docked
-    // the menu to the page bottom).
     var pickerMenu by remember { mutableStateOf<String?>(null) }
-    // R95 - back pops the picker first; only when it is closed does back
-    // fall through to the root contract, which closes the whole settings
-    // overlay (MirrorRoot.kt settingsOpen).
-    androidx.activity.compose.BackHandler(enabled = pickerMenu != null) {
-        pickerMenu = null
-    }
 
     fun savePrefs(patch: WirePulsePrefs) {
         val target = repository.boundToCurrentAccount()
@@ -526,11 +517,6 @@ internal fun MirrorSettingsScreen(
                 }
             }
         }
-        // R91 - the pickers render HERE: last sibling inside the settings Box,
-        // so the centered scrim covers the whole overlay (web MenuBackdrop
-        // settings-screen.tsx:656 absolute inset-0 z-40 items-center
-        // justify-center) instead of docking to the bottom of the scrolled
-        // Appearance section.
         when (pickerMenu) {
             "ui-theme" -> MirrorSettingsMenu(
                 title = "App theme",
@@ -842,42 +828,48 @@ private fun SettingsPillPicker(
     glyphFor: (String) -> String? = { null },
     onChange: (String) -> Unit,
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(CircleShape)
-            .background(BotanicalChrome.control(Color(0x14201A13), 0xEE36293B, 0xEE2B3B3C))
-            .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
-            .padding(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        for ((id, label) in options) {
-            val selected = value == id
-            val fg = if (selected) Color.White else SubPageInk.Zinc400
-            Row(
-                Modifier
-                    .weight(1f)
-                    .heightIn(min = 36.dp)
-                    .clip(CircleShape)
-                    .background(if (selected) BotanicalChrome.control(Color(0xB352525B), 0xD96E415D, 0xD948665F) else Color.Transparent)
-                    .clickable { onChange(id) }
-                    .padding(horizontal = 6.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                glyphFor(id)?.let { glyph ->
-                    MirrorLucideIcon(glyph, tint = fg, modifier = Modifier.size(14.dp))
-                    Spacer(Modifier.width(5.dp))
-                }
-                Text(
-                    label,
-                    color = fg,
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                )
+    val config = LocalConfiguration.current
+    val stacked = options.size > 4 || config.fontScale >= 1.3f || (config.screenWidthDp < 360 && options.size >= 3)
+    val shape = RoundedCornerShape(18.dp)
+    val group = Modifier.fillMaxWidth()
+        .clip(shape)
+        .background(BotanicalChrome.composerField)
+        .border(1.dp, BotanicalChrome.border, shape)
+        .padding(4.dp)
+        .selectableGroup()
+
+    val option: @Composable (String, String, Modifier) -> Unit = { id, label, modifier ->
+        val active = value == id
+        val fg = if (active) BotanicalChrome.text else BotanicalChrome.muted
+        Row(
+            modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
+                .selectable(selected = active, role = Role.RadioButton) { if (!active) onChange(id) }
+                .padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = if (stacked) Arrangement.Start else Arrangement.Center,
+        ) {
+            glyphFor(id)?.let { glyph ->
+                MirrorLucideIcon(glyph, tint = if (active) BotanicalChrome.accent else fg, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.width(5.dp))
             }
+            Text(label, color = fg, fontSize = 12.5.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
+            if (stacked && active) {
+                Spacer(Modifier.weight(1f))
+                MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
+            }
+        }
+    }
+
+    if (stacked) {
+        Column(group, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            options.forEach { (id, label) -> option(id, label, Modifier.fillMaxWidth()) }
+        }
+    } else {
+        Row(group, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            options.forEach { (id, label) -> option(id, label, Modifier.weight(1f)) }
         }
     }
 }
@@ -974,14 +966,7 @@ private fun MirrorSettingsMenu(
     onPick: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    Box(
-        Modifier
-            .fillMaxSize()
-            // R91 - web MenuBackdrop dark scrim: bg-zinc-950/45 (0x7309090B)
-            .background(Color(0x7309090B))
-            .clickable(onClick = onDismiss),
-        contentAlignment = Alignment.Center,
-    ) {
+    Dialog(onDismissRequest = onDismiss) {
         Column(
             Modifier
                 .width(width)
@@ -991,12 +976,12 @@ private fun MirrorSettingsMenu(
                 .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                 .verticalScroll(rememberScrollState())
                 .padding(6.dp)
-                .clickable(enabled = false) {},
+                .selectableGroup(),
         ) {
             Text(
                 title,
-                color = BotanicalChrome.faint,
-                fontSize = 10.sp,
+                color = BotanicalChrome.muted,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.4.sp,
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 4.dp),
@@ -1009,9 +994,19 @@ private fun MirrorSettingsMenu(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (pressed) Color.White.copy(alpha = 0.07f) else Color.Transparent)
-                        .then(if (row.appearance != null) Modifier.semantics { selected = active } else Modifier)
-                        .clickable(interactionSource = interaction, indication = null, role = Role.Button) { onPick(row.id) }
+                        .heightIn(min = 48.dp)
+                        .background(when {
+                            active -> BotanicalChrome.selectionLow
+                            pressed -> BotanicalChrome.accent.copy(alpha = 0.09f)
+                            else -> Color.Transparent
+                        })
+                        .selectable(
+                            selected = active,
+                            interactionSource = interaction,
+                            indication = null,
+                            role = Role.RadioButton,
+                            onClick = { onPick(row.id) },
+                        )
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1021,7 +1016,7 @@ private fun MirrorSettingsMenu(
                     } else {
                         MirrorLucideIcon(
                             row.glyph,
-                            tint = if (active) SubPageInk.Amber400 else MirrorArt.Dim,
+                            tint = if (active) BotanicalChrome.accent else BotanicalChrome.muted,
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -1033,7 +1028,7 @@ private fun MirrorSettingsMenu(
                         modifier = Modifier.weight(1f),
                     )
                     if (active) {
-                        MirrorLucideIcon("LCheck", tint = row.appearance?.accentDark ?: SubPageInk.Amber400, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
                     } else if (row.trailing.isNotEmpty()) {
                         Text(
                             row.trailing.uppercase(),

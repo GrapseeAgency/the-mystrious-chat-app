@@ -110,3 +110,12 @@ Shared Android picker rows and iOS static and linked settings rows now expose
 their current values in the active palette; larger text places the current
 value below the label where needed. This source work does not certify every
 child view, system interaction, or device size.
+
+The active Android Appearance dialogs (app theme and navigation) now use a
+native modal for focus, Back and outside dismissal, with seasonal rows and
+checked choices announced to accessibility services. Inline Android choices
+stack where space is tight. iOS app-owned color, bubble, density, chat-filter
+and availability choices use seasonal selection surfaces, multiline labels
+and accessibility selection traits. System time pickers and destructive
+confirmations remain OS-owned. Support forms and linked settings screens
+still require their own source review.

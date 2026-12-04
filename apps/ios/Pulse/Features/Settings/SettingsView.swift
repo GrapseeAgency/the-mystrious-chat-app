@@ -336,22 +336,10 @@ struct SettingsView: View {
 
     private var appearanceCard: some View {
         settingsCard(title: "Appearance", icon: "paintpalette.fill") {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Light / dark")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                Picker("Color mode", selection: Binding(
-                    get: { prefs.appearance },
-                    set: { prefs.setAppearance($0) },
-                )) {
-                    Text("Light").tag("light")
-                    Text("Dark").tag("dark")
-                    Text("System").tag("system")
-                }
-                .pickerStyle(.segmented)
-                .tint(settingsAccent)
-            }
-            .padding(.vertical, 4)
+            settingsChoices("Color mode", selection: Binding(
+                get: { prefs.appearance },
+                set: { prefs.setAppearance($0) }
+            ), options: [("light", "Light"), ("dark", "Dark"), ("system", "System")])
 
             // R2-D - the five locked design languages (web ui-theme.ts R25
             // parity; the selection persists under the web's exact
@@ -604,56 +592,20 @@ struct SettingsView: View {
                 isOn: showBlowReveal) { showBlowReveal = $0 }
             Text("Tap and swipe always remain available.").font(.caption).foregroundStyle(.secondary)
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Bubble corners")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                Picker("Bubble corner radius", selection: Binding(
-                    get: { prefs.bubbleRadius },
-                    set: { prefs.setBubbleRadius($0) },
-                )) {
-                    ForEach(PulseBubbleRadius.allCases, id: \.self) { token in
-                        Text(token.label).tag(token)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .tint(settingsAccent)
-            }
-            .padding(.vertical, 4)
+            settingsChoices("Bubble corners", selection: Binding(
+                get: { prefs.bubbleRadius },
+                set: { prefs.setBubbleRadius($0) }
+            ), options: PulseBubbleRadius.allCases.map { ($0, $0.label) })
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Message density")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                Picker("Message density", selection: Binding(
-                    get: { prefs.density },
-                    set: { prefs.setDensity($0) },
-                )) {
-                    ForEach(PulseDensity.allCases, id: \.self) { token in
-                        Text(token.label).tag(token)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .tint(settingsAccent)
-            }
-            .padding(.vertical, 4)
+            settingsChoices("Message density", selection: Binding(
+                get: { prefs.density },
+                set: { prefs.setDensity($0) }
+            ), options: PulseDensity.allCases.map { ($0, $0.label) })
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Default list filter")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                Picker("Default filter", selection: Binding(
-                    get: { prefs.chatsFilter },
-                    set: { prefs.setChatsFilter($0) },
-                )) {
-                    ForEach(PulsePrefs.ChatsFilter.allCases, id: \.self) { filter in
-                        Text(filterLabel(filter)).tag(filter)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .tint(settingsAccent)
-            }
-            .padding(.vertical, 4)
+            settingsChoices("Default list filter", selection: Binding(
+                get: { prefs.chatsFilter },
+                set: { prefs.setChatsFilter($0) }
+            ), options: PulsePrefs.ChatsFilter.allCases.map { ($0, filterLabel($0)) })
 
             Button {
                 PulseHaptics.tap()
@@ -833,12 +785,13 @@ struct SettingsView: View {
 
     private var privacyCard: some View {
         settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
-            Picker("Availability",selection:Binding(get:{prefs.presenceMode},set:{prefs.setPresenceMode($0)})){
-                Text("Available").tag("available")
-                Text("Away").tag("away")
-                Text("Do not disturb").tag("dnd")
-                Text("Invisible").tag("invisible")
-            }.pickerStyle(.menu)
+            settingsChoices("Availability", selection: Binding(
+                get: { prefs.presenceMode },
+                set: { prefs.setPresenceMode($0) }
+            ), options: [
+                ("available", "Available"), ("away", "Away"),
+                ("dnd", "Do not disturb"), ("invisible", "Invisible")
+            ], stacked: true)
             Text(prefs.presenceMode=="dnd" ? "Suppress incoming message alerts." : prefs.presenceMode=="invisible" ? "Hide last seen, online presence and typing." : prefs.presenceMode=="away" ? "Manually mark yourself away." : "Actual online presence depends on your connection and privacy.")
                 .font(.caption).foregroundStyle(.secondary)
             toggleRow(icon:"lock",title:"Private account",description:"Hide profile details and discovery listing outside accepted connections. Basic chat identity remains visible.",isOn:prefs.privateAccount){prefs.setPrivateAccount($0)}
@@ -1401,6 +1354,59 @@ struct SettingsView: View {
         return shape
             .fill(seasonal ? PulseTheme.emberChrome.opacity(0.88) : Color.white.opacity(0.05))
             .overlay(shape.strokeBorder(seasonal ? PulseTheme.hairlinePanel : .clear, lineWidth: 1))
+    }
+
+    private func settingsChoices<Value: Hashable>(
+        _ title: String,
+        selection: Binding<Value>,
+        options: [(Value, String)],
+        stacked: Bool = false
+    ) -> some View {
+        let useColumn = stacked || dynamicTypeSize >= .xxxLarge
+        let layout = useColumn
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 4))
+        return VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.72)))
+                .accessibilityAddTraits(.isHeader)
+            layout {
+                ForEach(options.indices, id: \.self) { index in
+                    let (value, label) = options[index]
+                    let active = selection.wrappedValue == value
+                    let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    Button {
+                        if !active { selection.wrappedValue = value }
+                    } label: {
+                        HStack(spacing: 5) {
+                            Text(label)
+                                .font(.subheadline.weight(active ? .semibold : .regular))
+                                .fixedSize(horizontal: false, vertical: true)
+                            if useColumn {
+                                Spacer(minLength: 4)
+                                if active {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(settingsAccent)
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                        }
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: .white))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .padding(.horizontal, 6)
+                        .background(shape.fill(active ? settingsAccent.opacity(0.16) : Color.clear))
+                        .overlay(shape.strokeBorder(active ? settingsAccent.opacity(0.56) : Color.clear))
+                        .contentShape(shape)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(active ? .isSelected : [])
+                }
+            }
+            .padding(4)
+            .background(RoundedRectangle(cornerRadius: 16).fill(seasonal ? PulseTheme.emberChrome : Color.white.opacity(0.07)))
+        }
+        .padding(.vertical, 4)
     }
 
     private var settingsValueLayout: AnyLayout {
