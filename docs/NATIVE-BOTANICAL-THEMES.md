@@ -91,3 +91,22 @@ aura art, drawn ink, real media, call/presence/destructive semantics, and
 system-owned consent or navigation UI independent. The shell uses the same
 artwork registry as Appearance, with optional ambient effects kept subdued.
 Do not mark the device gate passed from code review or a successful push.
+
+### Nested settings review map
+
+The shipping Settings entry points are Android `MirrorRoot → MirrorSettingsScreen`
+and iOS `RootView → SettingsView`. The iOS Settings sheet also owns the
+handoff to profile editing, blocked accounts, and drafts/outbox. These edges
+matter even when the app uses the alternate iOS inbox shell.
+
+| Destination family | Source ownership and remaining review |
+| --- | --- |
+| Account, privacy, support | Android Account and Privacy sections; iOS account/privacy cards, Security and Support panels, Blocked List. Check remote error and retry, semantic warning, and destructive confirmation separately from regular buttons. |
+| Appearance and chat | Android Appearance and Chat sections and picker menus; iOS appearance/chat cards and per-room appearance in the chat feature. Check persisted Restore Autumn and ensure local wallpaper remains independent. |
+| Notifications and accessibility | Android notifications/accessibility sections and time fields; iOS notifications/accessibility cards. Include authorization denied, overnight quiet hours, and app plus system motion settings. System prompts remain outside the palette. |
+| Real-time, storage, and about | Android Real-time, Data and About sections; iOS realtime/data/about and the drafts/outbox sheet. Check live/down/unknown, in-flight probes, local storage unavailable, retry and empty states. |
+
+Shared Android picker rows and iOS static and linked settings rows now expose
+their current values in the active palette; larger text places the current
+value below the label where needed. This source work does not certify every
+child view, system interaction, or device size.

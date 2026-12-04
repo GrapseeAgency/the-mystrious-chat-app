@@ -31,6 +31,7 @@ struct SettingsView: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
     private var settingsAccent: Color { seasonal ? PulseTheme.emberGlowTop : .white }
@@ -1386,51 +1387,66 @@ struct SettingsView: View {
             .overlay(shape.strokeBorder(seasonal ? PulseTheme.hairlinePanel : .clear, lineWidth: 1))
     }
 
-    private func settingsRow(icon: String, label: String, value: String) -> some View {
-        HStack(spacing: 10) {
-            emberTileIcon(icon)
-            Text(label)
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(.white)
-            Spacer()
-            Text(value)
-                .font(.system(size: 13.5, weight: .semibold, design: .rounded))
-                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                .lineLimit(1)
-                .truncationMode(.middle)
+    private var settingsValueLayout: AnyLayout {
+        if dynamicTypeSize.isAccessibilitySize {
+            return AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
         }
-        .frame(minHeight: 40)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(label): \(value)")
+        return AnyLayout(HStackLayout(spacing: 8))
     }
 
-    /// Row with caption under the label (web ToggleRow/PickerRow shape) -
-    /// used inside buttons so the whole row stays tappable.
-    private func settingsLinkRow(icon: String, label: String, caption: String, value: String) -> some View {
-        HStack(spacing: 10) {
+    private func settingsRow(icon: String, label: String, value: String) -> some View {
+        HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
             emberTileIcon(icon)
-            VStack(alignment: .leading, spacing: 1) {
+            settingsValueLayout {
                 Text(label)
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(.white)
-                Text(caption)
-                    .font(.system(size: 11.5))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(value)
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .multilineTextAlignment(.leading)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .truncationMode(.middle)
             }
-            Spacer()
-            Text(value)
-                .font(.system(size: 13, weight: .semibold, design: .rounded))
-                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-            Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(Color.white.opacity(0.30))
         }
         .frame(minHeight: 44)
         .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(label) - \(value)")
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(value)
+    }
+
+    /// Row with caption under the label; a large-text stack keeps the
+    /// current value readable without reducing the whole-row tap target.
+    private func settingsLinkRow(icon: String, label: String, caption: String, value: String) -> some View {
+        HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
+            emberTileIcon(icon)
+            settingsValueLayout {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.white)
+                    Text(caption)
+                        .font(.caption)
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(value)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(seasonal ? settingsAccent : Color.white.opacity(0.55))
+            }
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.30)))
+                .accessibilityHidden(true)
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityHint(caption)
+        .accessibilityValue(value)
     }
 
     private func toggleRow(

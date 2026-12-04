@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -764,12 +765,25 @@ private fun SettingsPickerRow(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
+    val stackValue = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+    val valueInk = BotanicalChrome.accent
+    val valueLabel: @Composable () -> Unit = {
+        Text(
+            value,
+            color = valueInk,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = if (stackValue) Int.MAX_VALUE else 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = if (stackValue) Modifier.padding(top = 3.dp) else Modifier.widthIn(max = 128.dp),
+        )
+    }
     Row(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (pressed) Color.White.copy(alpha = 0.07f) else Color.Transparent)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.09f) else Color.Transparent)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -783,19 +797,13 @@ private fun SettingsPickerRow(
                     color = settingsSecondaryInk,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    maxLines = 2,
+                    maxLines = if (stackValue) Int.MAX_VALUE else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            if (stackValue) valueLabel()
         }
-        Text(
-            value,
-            color = SubPageInk.Zinc400,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        if (!stackValue) valueLabel()
         MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.control(SubPageInk.Zinc600, 0xFFAA96A6, 0xFF8DA8A1), modifier = Modifier.size(16.dp))
     }
 }
