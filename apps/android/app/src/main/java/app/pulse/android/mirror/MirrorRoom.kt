@@ -1805,8 +1805,28 @@ internal fun MirrorRoom(
             ) {
                 item(key = "history-control") {
                     if (historyHasMore) {
-                        androidx.compose.material3.TextButton(onClick = { loadEarlierMessages() }, enabled = !loadingHistory) {
-                            Text(if (loadingHistory) "Loading earlier messages…" else "Load earlier messages")
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            Row(
+                                Modifier.heightIn(min = 48.dp)
+                                    .clip(CircleShape)
+                                    .background(BotanicalChrome.field)
+                                    .border(1.dp, BotanicalChrome.border, CircleShape)
+                                    .clickable(enabled = !loadingHistory, role = Role.Button) { loadEarlierMessages() }
+                                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                if (loadingHistory) {
+                                    androidx.compose.material3.CircularProgressIndicator(
+                                        modifier = Modifier.size(14.dp), color = BotanicalChrome.accent, strokeWidth = 2.dp,
+                                    )
+                                } else {
+                                    MirrorLucideIcon("LArrowUpFromLine", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
+                                }
+                                Text(if (loadingHistory) "Loading earlier messages…" else "Load earlier messages",
+                                    color = if (loadingHistory) BotanicalChrome.muted else BotanicalChrome.accent,
+                                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            }
                         }
                     }
                 }

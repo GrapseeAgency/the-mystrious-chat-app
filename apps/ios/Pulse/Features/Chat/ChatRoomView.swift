@@ -1607,6 +1607,34 @@ private struct RoomContent: View {
     }
 
     // ── messages ─────────────────────────────────────────────
+    private var historyAccent: Color {
+        botanicalTheme.seasonalAppearance != nil ? PulseTheme.emberGlowTop : PulseTheme.accent
+    }
+
+    private var historyPageControl: some View {
+        Button {
+            viewModel.loadOlder(session: session)
+        } label: {
+            HStack(spacing: 8) {
+                if viewModel.loadingOlder {
+                    ProgressView().controlSize(.small).tint(historyAccent).accessibilityHidden(true)
+                } else {
+                    Image(systemName: "chevron.up").accessibilityHidden(true)
+                }
+                Text(viewModel.loadingOlder ? "Loading earlier messages…" : "Load earlier messages")
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(historyAccent)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 44)
+            .background(Capsule().fill(PulseTheme.emberQuietFill(fallback: PulseTheme.rowFill)))
+            .overlay(Capsule().strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1).allowsHitTesting(false))
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(viewModel.loadingOlder)
+    }
+
     private var messagesList: some View {
         // R7 - cluster verdicts computed ONCE per river build (web buildItems
         // parity, chat-room.tsx:1367-1424): sender name renders on head rows
@@ -1625,12 +1653,11 @@ private struct RoomContent: View {
                     // compact tightens the river (web chat-room density parity).
                     LazyVStack(spacing: prefs.density.rowSpacing) {
                         if viewModel.hasMore {
-                            Button(viewModel.loadingOlder ? "Loading earlier messages…" : "Load earlier messages") {
-                                viewModel.loadOlder(session: session)
-                            }.disabled(viewModel.loadingOlder)
+                            historyPageControl
                         }
                         if viewModel.messages.isEmpty && viewModel.phase == .loading {
                             ProgressView("Loading messages…")
+                                .tint(historyAccent)
                                 .padding(.top, 40)
                         }
                         ForEach(Array(viewModel.messages.enumerated()), id: \.element.id) { index, message in

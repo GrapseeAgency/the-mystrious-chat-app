@@ -1935,8 +1935,7 @@ struct MirrorRoomView: View {
             .background(MirrorArt.bg.opacity(0.7))
 
             if let loadError {
-                Button("\(loadError) Tap to retry.") { refreshRevision &+= 1 }
-                    .font(.caption).foregroundStyle(MirrorArt.dim).padding(8)
+                roomReloadNotice(loadError)
             }
             if roomOperations.pending.contains("game-create") {
                 ProgressView("Confirming challenge…").font(.caption)
@@ -2718,6 +2717,30 @@ struct MirrorRoomView: View {
                 return false
             }
         })
+    }
+
+    private func roomReloadNotice(_ message: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label {
+                Text(message)
+                    .foregroundStyle(MirrorArt.text)
+            } icon: {
+                Image(systemName: "exclamationmark.circle")
+                    .foregroundStyle(.orange)
+                    .accessibilityHidden(true)
+            }
+            .font(.footnote)
+            Button { refreshRevision &+= 1 } label: {
+                Label("Retry loading messages", systemImage: "arrow.clockwise")
+                    .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(PulseBotanicalPanelChrome())
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
     }
 
     private func recoveredAttachmentPanel(fileName: String?) -> some View {
