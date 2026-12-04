@@ -24,6 +24,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -44,6 +46,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -79,9 +82,13 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -668,16 +675,14 @@ fun PulseRoot(
 
             if (!hydrated) {
                 val startupError by session.startupError.collectAsStateWithLifecycle()
-                if (startupError == null) {
-                    androidx.compose.material3.CircularProgressIndicator(Modifier.align(Alignment.Center))
-                } else {
-                    androidx.compose.foundation.layout.Column(Modifier.align(Alignment.Center).padding(24.dp)) {
-                        androidx.compose.material3.Text(startupError.orEmpty())
-                        androidx.compose.material3.TextButton(onClick = session::retryHydration) {
-                            androidx.compose.material3.Text("Retry")
-                        }
-                    }
-                }
+                StartupAccountPanel(
+                    modifier = Modifier.align(Alignment.Center),
+                    loadingTitle = "Opening your saved session…",
+                    errorTitle = "Couldn't open the app",
+                    error = startupError,
+                    actionLabel = "Retry",
+                    onAction = session::retryHydration,
+                )
             } else if (onboarding) {
                 OnboardingScreen(
                     sessionNotice = sessionNotice,
@@ -686,14 +691,14 @@ fun PulseRoot(
                     onApplyServerBase = { base -> session.setServerBase(base) },
                 )
             } else if (!accountReady) {
-                Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (sessionNotice == null) {
-                        androidx.compose.material3.CircularProgressIndicator()
-                    } else {
-                        Text(sessionNotice.orEmpty())
-                        androidx.compose.material3.TextButton(onClick = session::forgetViewer) { Text("Sign in again") }
-                    }
-                }
+                StartupAccountPanel(
+                    modifier = Modifier.align(Alignment.Center),
+                    loadingTitle = "Opening your account…",
+                    errorTitle = "Couldn't open your account",
+                    error = sessionNotice,
+                    actionLabel = "Sign in again",
+                    onAction = session::forgetViewer,
+                )
             } else {
                 // R76 - the native mirror IS the app on EVERY build: the
                 // WebView artboard shell is deleted (user directive - the app
@@ -841,6 +846,73 @@ fun PulseRoot(
             if (appLocked) {
                 AppLockGate(appLock = appLock, onRequestUnlock = onRequestUnlock)
             }
+        }
+    }
+}
+
+/** App-owned session gates remain themed even before the chat shell is mounted. */
+@Composable
+private fun StartupAccountPanel(
+    loadingTitle: String,
+    errorTitle: String,
+    error: String?,
+    actionLabel: String,
+    onAction: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(24.dp)
+    val reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current
+    Column(
+        modifier
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = 20.dp, vertical = 12.dp)
+            .widthIn(max = 360.dp)
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .clip(shape)
+            .background(colors.surfaceContainerHigh)
+            .border(1.dp, colors.outlineVariant, shape)
+            .padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            Modifier.size(48.dp).clip(CircleShape).background(colors.primary.copy(alpha = 0.13f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (error == null && !reducedMotion) {
+                androidx.compose.material3.CircularProgressIndicator(
+                    Modifier.size(23.dp), color = colors.primary, strokeWidth = 2.dp,
+                )
+            } else {
+                app.pulse.android.mirror.MirrorLucideIcon(
+                    if (error == null) "LLock" else "LRefreshCw",
+                    tint = if (error == null) colors.primary else colors.error,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
+        }
+        Text(
+            errorTitle.takeIf { error != null } ?: loadingTitle,
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.onSurface,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        if (error != null) {
+            Text(
+                error,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            androidx.compose.material3.TextButton(
+                onClick = onAction,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text(actionLabel, color = colors.primary) }
         }
     }
 }

@@ -145,3 +145,9 @@ both apps respect either switch without removing the ability to read or gather
 letters. The iOS Appearance grids reflow at accessibility sizes instead of
 shrinking seasonal names. These source changes do not substitute for device
 checks of contrast, Dynamic Type, or system handoffs.
+
+Entry source: Android startup storage and account restoration show labeled
+states on the active palette, with a static progress affordance under
+Reduce Motion. iOS styles both account restoration and the onboarding
+service check; the saved-credential error remains visible on the sign-in
+handoff. System credential and biometric prompts still use native OS UI.

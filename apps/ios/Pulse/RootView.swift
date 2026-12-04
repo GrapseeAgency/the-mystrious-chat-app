@@ -395,6 +395,57 @@ struct RootView: View {
             }
     }
 
+    private var accountStartupPanel: some View {
+        let error = session.startupError
+        let seasonal = prefs.uiTheme.seasonalAppearance != nil
+        let accent = seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent(for: prefs.uiTheme)
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return ViewThatFits(in: .vertical) {
+            accountStartupContent(error: error, accent: accent)
+            ScrollView {
+                accountStartupContent(error: error, accent: accent)
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: 360)
+        .background(shape.fill(PulseTheme.seasonalSurfaceMaterial()))
+        .overlay(shape.strokeBorder(PulseTheme.hairlineStrong).allowsHitTesting(false))
+        .padding(20)
+    }
+
+    private func accountStartupContent(error: String?, accent: Color) -> some View {
+        VStack(spacing: 10) {
+            ZStack {
+                Circle().fill(accent.opacity(0.13))
+                if error == nil && !reduceMotion && !prefs.reducedMotion {
+                    ProgressView().tint(accent)
+                } else {
+                    Image(systemName: error == nil ? "lock" : "exclamationmark.circle")
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(error == nil ? accent : Color.red)
+                }
+            }
+            .frame(width: 48, height: 48)
+            .accessibilityHidden(true)
+            Text(error == nil ? "Opening your account…" : "Couldn't open your account")
+                .font(.headline)
+                .foregroundStyle(PulseTheme.titleOnPanel)
+                .accessibilityAddTraits(.isHeader)
+            if let error {
+                Text(error)
+                    .font(.footnote)
+                    .foregroundStyle(PulseTheme.textSecondary)
+                Button("Retry") {
+                    if let viewer = prefs.viewer { session.start(as: viewer) }
+                }
+                .buttonStyle(.bordered)
+                .tint(accent)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+    }
+
     @ViewBuilder
     private var authenticatedShell: some View {
         // R105 - the mirror is now REACHABLE (the R59-documented
@@ -407,14 +458,7 @@ struct RootView: View {
         // owns no deep-link surface yet); durable messaging, calls overlay,
         // PiP overlays and the app-lock cover all keep working over it.
         if prefs.viewer != nil, !session.ready {
-            VStack(spacing: 16) {
-                if let error = session.startupError {
-                    Text(error).multilineTextAlignment(.center)
-                    Button("Retry") { if let viewer = prefs.viewer { session.start(as: viewer) } }
-                } else {
-                    ProgressView("Opening your account…")
-                }
-            }.padding()
+            accountStartupPanel
         } else if prefs.viewer != nil, mirrorAudit {
             // R105 - the artboard mirror shell (audit preview). Toasts keep
             // their host so connection/prefs feedback stays visible; the
@@ -559,6 +603,17 @@ struct RootView: View {
                 deepLinkLoginName: pendingLoginName,
                 onPicked: { didBootstrap = true },
             )
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let notice = session.startupError {
+                    Label(notice, systemImage: "exclamationmark.circle")
+                        .font(.footnote)
+                        .foregroundStyle(PulseTheme.titleOnPanel)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .modifier(PulseBotanicalPanelChrome())
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                }
+            }
         }
     }
 

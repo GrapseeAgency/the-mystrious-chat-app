@@ -370,10 +370,8 @@ struct OnboardingView: View {
                 AnuxeveProtectedOnboarding(session:session,prefs:prefs,onPicked:onPicked)
             } else if protectedMode == false {
                 legacyBody
-            } else if modeError {
-                VStack(spacing:16){Text("Account service unavailable.");Button("Retry"){modeRetry+=1}}
             } else {
-                ProgressView("Checking account service…")
+                accountServiceGate
             }
         }
         .task(id:modeRetry){
@@ -385,6 +383,35 @@ struct OnboardingView: View {
                 protectedMode=mode
             }catch {if !Task.isCancelled{modeError=true}}
         }
+    }
+
+    private var accountServiceGate: some View {
+        VStack(spacing: 10) {
+            if modeError {
+                Image(systemName: "exclamationmark.circle")
+                    .font(.title2).foregroundStyle(.red).accessibilityHidden(true)
+            } else if reduceMotion || prefs.reducedMotion {
+                Image(systemName: "lock")
+                    .font(.title2).foregroundStyle(onboardingAction).accessibilityHidden(true)
+            } else {
+                ProgressView().tint(onboardingAction).accessibilityHidden(true)
+            }
+            Text(modeError ? "Account service unavailable" : "Checking account service…")
+                .font(.headline)
+                .foregroundStyle(PulseTheme.titleOnPanel)
+                .accessibilityAddTraits(.isHeader)
+            if modeError {
+                Button("Retry") { modeRetry += 1 }
+                    .buttonStyle(.bordered)
+                    .tint(onboardingAction)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .padding(8)
+        .frame(maxWidth: .infinity)
+        .modifier(PulseBotanicalPanelChrome())
+        .frame(maxWidth: 360)
+        .padding(20)
     }
 
     private var legacyBody: some View {
