@@ -540,12 +540,15 @@ struct MirrorHomeView: View {
                         .padding(.horizontal, 12).padding(.bottom, 8)
                     }
 
-                    HStack(spacing: 6) {
-                        MirrorChipText(label: "All", active: chip == 0) { chip = 0 }
-                        MirrorChipCount(label: "Unread", count: model.totalUnread, active: chip == 1) { chip = 1 }
-                        MirrorChipText(label: "Groups", active: chip == 2) { chip = 2 }
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            MirrorChipText(label: "All", active: chip == 0) { chip = 0 }
+                            MirrorChipCount(label: "Unread", count: model.totalUnread, active: chip == 1) { chip = 1 }
+                            MirrorChipText(label: "Groups", active: chip == 2) { chip = 2 }
+                        }
+                        .padding(.horizontal, 12)
                     }
-                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .padding(.vertical, 6)
 
                     ForEach(visibleRows) { row in
                         MirrorRowView(row: row)
@@ -1090,13 +1093,17 @@ struct MirrorChipText: View {
             action?()
         } label: {
             Text(label)
-                .font(.system(size: 13, weight: .medium))
+                .font(.footnote.weight(.semibold))
                 .foregroundColor(active ? MirrorArt.text : MirrorArt.textSoft)
-                .padding(.horizontal, 14).padding(.vertical, 5)
+                .padding(.horizontal, 14).padding(.vertical, 6)
+                .frame(minHeight: 44)
+                .contentShape(Capsule())
                 .background(active ? MirrorArt.chipActive : MirrorArt.chip)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("\(label) filter")
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 
@@ -1111,17 +1118,25 @@ struct MirrorChipCount: View {
         } label: {
             HStack(spacing: 6) {
                 if count > 0 {
-                    Text("\(min(count, 99))")
-                        .font(.system(size: 11, weight: .bold)).foregroundColor(.white)
-                        .frame(width: 18, height: 18).background(MirrorArt.red).clipShape(Capsule())
+                    Text(count > 99 ? "99+" : "\(count)")
+                        .font(.caption2.weight(.bold)).foregroundColor(.white)
+                        .padding(.horizontal, 5)
+                        .frame(minWidth: 18, minHeight: 18)
+                        .background(MirrorArt.red).clipShape(Capsule())
+                        .accessibilityHidden(true)
                 }
-                Text(label).font(.system(size: 13, weight: .medium)).foregroundColor(active ? MirrorArt.text : MirrorArt.textSoft)
+                Text(label).font(.footnote.weight(.semibold)).foregroundColor(active ? MirrorArt.text : MirrorArt.textSoft)
             }
-            .padding(.horizontal, 14).padding(.vertical, 5)
+            .padding(.horizontal, 14).padding(.vertical, 6)
+            .frame(minHeight: 44)
+            .contentShape(Capsule())
             .background(active ? MirrorArt.chipActive : MirrorArt.chip)
             .clipShape(Capsule())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("\(label) filter")
+        .accessibilityValue(count > 0 ? "\(count) unread chats" : "")
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 

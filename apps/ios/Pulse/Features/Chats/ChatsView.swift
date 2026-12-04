@@ -1186,18 +1186,21 @@ private struct FilterChipsRow: View {
             HStack(spacing: 4) {
                 if key == .unread && unreadTotal > 0 && !active {
                     Text(unreadTotal > 99 ? "99+" : "\(unreadTotal)")
-                        .font(.system(size: 9, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 15, minHeight: 15)
                         .background(Capsule().fill(PulseTheme.emberRed))
+                        .accessibilityHidden(true)
                 }
                 Text(label)
             }
-            .font(.system(size: 13, weight: .semibold))
+            .font(.footnote.weight(.semibold))
             .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
             .padding(.horizontal, 12)
-            .frame(height: 32)
+            .padding(.vertical, 6)
+            .frame(minHeight: 44)
+            .contentShape(Capsule())
             .background(
                 Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
             )
@@ -1207,6 +1210,7 @@ private struct FilterChipsRow: View {
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(label) filter")
+        .accessibilityValue(key == .unread && unreadTotal > 0 ? "\(unreadTotal) unread chats" : "")
         .accessibilityAddTraits(active ? .isSelected : [])
     }
 }

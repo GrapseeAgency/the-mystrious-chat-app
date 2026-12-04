@@ -2,6 +2,8 @@ package app.pulse.android.mirror
 
 import app.pulse.domain.sync.isVisibleSearchHit
 import kotlinx.coroutines.flow.collect
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -384,10 +386,11 @@ internal fun MirrorHome(
                         }
                     }
 
-                    // Chip rail - web: px-3 pt-1.5 pb-2, gap-1.5, h-30 chips
+                    // Let system font scaling and long folder lists keep every chip reachable.
                     Row(
                         Modifier
                             .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
                             .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -776,12 +779,12 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
 
     Row(
         Modifier
-            .height(30.dp)
+            .heightIn(min = 48.dp)
             .clip(CircleShape)
             .background(fill)
             .semantics { selected = active }
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -827,12 +830,12 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
 
     Row(
         Modifier
-            .height(30.dp)
+            .heightIn(min = 48.dp)
             .clip(CircleShape)
             .background(fill)
             .semantics { selected = active }
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -844,7 +847,7 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 96.dp),
+            modifier = Modifier.widthIn(max = 152.dp),
         )
         if (folder.count > 0) {
             Box(
