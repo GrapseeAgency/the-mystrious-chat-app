@@ -40,30 +40,23 @@ func TestConnectionPostgres(t *testing.T) {
 	if _, err = db.ExecContext(ctx, string(schema)); err != nil {
 		t.Fatal(err)
 	}
+	fixtureToken := func(id string) string { return hashToken("connection-test:" + id) }
 	for _, id := range []string{"test_a", "test_b", "test_c", "test_d", "test_e"} {
 		if _, err = db.ExecContext(ctx, `INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style)
 			VALUES ($1,$1,$1,$2,'test fixture','1990-01-01','oak')`, id, id+"@example.invalid"); err != nil {
 			t.Fatal(err)
 		}
-		if _, err = db.ExecContext(ctx, `INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,now()+interval '1 hour')`, hashToken(id), id); err != nil {
+		if _, err = db.ExecContext(ctx, `INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,now()+interval '1 hour')`, hashToken(fixtureToken(id)), id); err != nil {
 			t.Fatal(err)
 		}
 	}
 	s := &server{db: db}
-	mux := http.NewServeMux()
-	route(mux, "GET /api/anuxeve/connections", s.connections)
-	route(mux, "GET /api/anuxeve/connections/{peer}", s.connection)
-	route(mux, "POST /api/anuxeve/connections/{peer}", s.changeConnection)
-	route(mux, "POST /api/anuxeve/connections/{peer}/auto-accept", s.setConnectionRule)
-	route(mux, "GET /api/anuxeve/connection-auto-accept", s.connectionRules)
-	route(mux, "GET /api/anuxeve/connections/incoming-count", s.incomingConnectionCount)
-	route(mux, "POST /api/v2/blocks/{peer}", s.block)
-	route(mux, "DELETE /api/v2/blocks/{peer}", s.unblock)
+	mux := s.routes()
 	const base = "/api/anuxeve/connections"
 	call := func(actor, method, path, payload string, status int) map[string]any {
 		t.Helper()
 		r := httptest.NewRequest(method, base+path, strings.NewReader(payload)).WithContext(ctx)
-		r.Header.Set("Authorization", "Bearer "+actor)
+		r.Header.Set("Authorization", "Bearer "+fixtureToken(actor))
 		r.Header.Set("Content-Type", "application/json")
 		w := httptest.NewRecorder()
 		mux.ServeHTTP(w, r)
@@ -137,7 +130,7 @@ func TestConnectionPostgres(t *testing.T) {
 	block := func(actor, method, peer string, expected bool) {
 		t.Helper()
 		req := httptest.NewRequest(method, "/api/v2/blocks/"+peer, nil).WithContext(ctx)
-		req.Header.Set("Authorization", "Bearer "+actor)
+		req.Header.Set("Authorization", "Bearer "+fixtureToken(actor))
 		out := httptest.NewRecorder()
 		mux.ServeHTTP(out, req)
 		var reply map[string]any
@@ -163,12 +156,10 @@ func TestConnectionPostgres(t *testing.T) {
 	check(call("test_a", http.MethodGet, "/test_b", "", 200), "state", "none")
 	count("test_b", 0)
 
-	route(mux, "GET /api/anuxeve/connection-preferences", s.getConnectionPreferences)
-	route(mux, "POST /api/anuxeve/connection-preferences", s.setConnectionPreferences)
 	pref := func(actor, method, body string, status int) map[string]any {
 		t.Helper()
 		r := httptest.NewRequest(method, "/api/anuxeve/connection-preferences", strings.NewReader(body)).WithContext(ctx)
-		r.Header.Set("Authorization", "Bearer "+actor)
+		r.Header.Set("Authorization", "Bearer "+fixtureToken(actor))
 		r.Header.Set("Content-Type", "application/json")
 		w := httptest.NewRecorder()
 		mux.ServeHTTP(w, r)
@@ -242,7 +233,7 @@ func TestConnectionPostgres(t *testing.T) {
 
 	listRules := func(actor string, expected int) []any {
 		req := httptest.NewRequest("GET", "/api/anuxeve/connection-auto-accept?ownerId=test_d", nil).WithContext(ctx)
-		req.Header.Set("Authorization", "Bearer "+actor)
+		req.Header.Set("Authorization", "Bearer "+fixtureToken(actor))
 		resp := httptest.NewRecorder()
 		mux.ServeHTTP(resp, req)
 		var result map[string]any
@@ -250,6 +241,9 @@ func TestConnectionPostgres(t *testing.T) {
 			t.Fatalf("rule listing: %d %s", resp.Code, resp.Body.String())
 		}
 		check(result, "ownerId", actor)
+		if resp.Header().Get("Cache-Control") != "private, no-store" {
+			t.Fatal("private rule list was cacheable")
+		}
 		items := result["rules"].([]any)
 		if len(items) != expected {
 			t.Fatalf("rule list by %s: got %d, want %d", actor, len(items), expected)
