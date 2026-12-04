@@ -36,7 +36,7 @@ func (s *server) globalRead(w http.ResponseWriter,r *http.Request)error{
   if len(items)>40{items=items[:40];m:=items[39];next=strconv.FormatInt(m.CreatedAt.UnixMilli(),10)+"."+m.ID}
  }
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"viewerId":owner,"joined":joined,"suspended":suspended,"rulesVersion":globalRules,"messages":items,"nextCursor":next});return nil
+ respond(w,200,map[string]any{"viewerId":owner,"joined":joined,"suspended":suspended,"rulesVersion":globalRules,"messages":items,"nextCursor":next,"canRemoveOwnMessages":true});return nil
 }
 func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
  w.Header().Set("Cache-Control","private, no-store")
@@ -72,6 +72,19 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
   id,e:=randomUUID();if e!=nil{return e}
   if _,err=tx.ExecContext(ctx,"INSERT INTO global_messages(id,author_id,client_id,body) VALUES($1,$2,$3,$4)",id,owner,b.ClientID,b.Content);err!=nil{return err}
   m,err:=scanGlobal(tx.QueryRowContext(ctx,"SELECT "+globalColumns+" FROM global_messages m JOIN accounts a ON a.id=m.author_id WHERE m.id=$1",id));if err!=nil{return err};reply["message"]=m;reply["clientId"]=b.ClientID;status=201
+ case "remove":
+  if !uuidRE.MatchString(b.MessageID){return fail(400,"Choose a message.")}
+  // Keep an immutable report target and idempotency key. Removing from the
+  // public feed must not erase evidence or revive the original send on a retry.
+  result,e:=tx.ExecContext(ctx,"UPDATE global_messages SET hidden_at=now() WHERE id=$1 AND author_id=$2 AND hidden_at IS NULL",b.MessageID,owner)
+  if e!=nil{return e}
+  count,e:=result.RowsAffected();if e!=nil{return e}
+  if count==0{
+   var owned bool
+   if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_messages WHERE id=$1 AND author_id=$2)",b.MessageID,owner).Scan(&owned);err!=nil{return err}
+   if !owned{return fail(404,"Message unavailable.")}
+  }
+  reply["removedId"]=b.MessageID
  case "report":
   if !joined||suspended{return fail(403,"Global Chat access required.")}
   if !oneOf(b.Reason,"spam","harassment","unsafe","other")||!uuidRE.MatchString(b.MessageID){return fail(400,"Choose a report reason.")}

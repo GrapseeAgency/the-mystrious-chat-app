@@ -4062,6 +4062,11 @@ public struct AnuxeveGlobalMessage:Decodable,Sendable,Identifiable{
 }
 public struct AnuxeveGlobalPage:Decodable,Sendable{
  let viewerId:String,joined:Bool,suspended:Bool,rulesVersion:String,messages:[AnuxeveGlobalMessage],nextCursor:String?
+ let canRemoveOwnMessages:Bool?
+ func removingMessage(_ id:String)->Self{
+  Self(viewerId:viewerId,joined:joined,suspended:suspended,rulesVersion:rulesVersion,
+       messages:messages.filter{$0.id != id},nextCursor:nextCursor,canRemoveOwnMessages:canRemoveOwnMessages)
+ }
  func confirmed(owner:String)->Bool{
   viewerId==owner && rulesVersion=="global-v1" && messages.count<=40 && messages.allSatisfy(\.valid) &&
   Set(messages.map(\.id)).count==messages.count && (nextCursor==nil || (messages.count==40 && nextCursor?.hasSuffix("."+(messages.last?.id ?? ""))==true)) &&
@@ -4073,13 +4078,14 @@ public struct AnuxeveGlobalAction:Equatable,Sendable{
  var content:String?=nil,clientId:String?=nil,messageId:String?=nil,reason:String?=nil,rulesVersion:String?=nil
 }
 public struct AnuxeveGlobalReceipt:Decodable,Sendable{
- let viewerId:String,joined:Bool?,suspended:Bool?,rulesVersion:String?,message:AnuxeveGlobalMessage?,clientId:String?,reportedId:String?
+ let viewerId:String,joined:Bool?,suspended:Bool?,rulesVersion:String?,message:AnuxeveGlobalMessage?,clientId:String?,reportedId:String?,removedId:String?
  func confirmed(owner:String,request:AnuxeveGlobalAction)->Bool{
   guard viewerId==owner else{return false}
   switch request.action{
    case "join","leave":return joined==(request.action=="join") && rulesVersion=="global-v1" && suspended != nil
    case "send":return clientId==request.clientId && message?.valid==true && message?.authorId==owner && message?.content==request.content.map(AnuxeveGlobalText.trimmed)
-   case "report":return reportedId==request.messageId
+   case "report":return reportedId != nil && reportedId==request.messageId
+   case "remove":return removedId != nil && removedId==request.messageId
    default:return false
   }
  }

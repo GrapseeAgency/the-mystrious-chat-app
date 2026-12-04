@@ -704,6 +704,7 @@ struct AnuxeveGlobalChatPanel:View{
  @State private var draft=""
  @State private var sendKey:String?
  @State private var intent:AnuxeveGlobalAction?
+ @State private var removeId:String?
  var body:some View{
   VStack(alignment:.leading,spacing:12){
    Button(opened ? "Close Global Chat":"Global Chat"){
@@ -732,6 +733,8 @@ struct AnuxeveGlobalChatPanel:View{
           Text(m.content).font(.subheadline)
           if m.authorId != session.viewer?.id{
            Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(intent != nil)
+          }else if p.canRemoveOwnMessages == true{
+           Button("Remove",role:.destructive){removeId=m.id;actionError=nil}.font(.caption).disabled(intent != nil)
           }
           Divider()
          }.frame(maxWidth:.infinity,alignment:.leading)
@@ -761,6 +764,16 @@ struct AnuxeveGlobalChatPanel:View{
   .padding(.horizontal, 12)
   .emberCard(radius: 18)
   .tint(PulseTheme.accent)
+  .confirmationDialog("Remove your public message?", isPresented: Binding(
+   get:{removeId != nil},set:{if !$0{removeId=nil}}
+  ), titleVisibility:.visible){
+   if let id=removeId{
+    Button("Remove",role:.destructive){intent=AnuxeveGlobalAction(action:"remove",messageId:id)}
+   }
+   Button("Cancel",role:.cancel){}
+  } message:{
+   Text("It will no longer be visible in Global Chat. Existing reports are retained.")
+  }
   .task(id:"\(session.sessionGeneration):\(opened):\(before):\(revision):\(intent != nil):\(scenePhase)"){
    guard opened,intent==nil,scenePhase == .active else{return}
    let epoch=session.sessionGeneration,api=session.api,cursor=before
@@ -785,6 +798,11 @@ struct AnuxeveGlobalChatPanel:View{
     if action.action=="join"{navigate("")}
     if action.action=="send"{notice="Message sent."}
     if action.action=="report"{notice="Report received."}
+    if action.action=="remove",let id=action.messageId{
+     page=page?.removingMessage(id)
+     removeId=nil
+     notice="Message removed from Global Chat."
+    }
     revision+=1
    }catch{
     if owns(epoch,api) {
@@ -793,7 +811,7 @@ struct AnuxeveGlobalChatPanel:View{
    }
   }
  }
- private func navigate(_ cursor:String){before=cursor;page=nil;pageError=nil}
+ private func navigate(_ cursor:String){before=cursor;page=nil;pageError=nil;removeId=nil}
  private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
   !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
  }

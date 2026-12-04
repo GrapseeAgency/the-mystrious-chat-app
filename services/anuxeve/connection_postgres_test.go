@@ -294,4 +294,52 @@ func TestConnectionPostgres(t *testing.T) {
 	block("test_e", http.MethodDelete, "test_c", false)
 	rule("test_c", "test_e", "flare", 1, 409) // delayed pre-block intent cannot re-arm the grant
 	check(send("test_e", "test_c", "flare", 0), "state", "outgoing")
+	t.Run("Global Chat visibility and receipts", func(t *testing.T) {
+		testGlobalChatFlow(t, ctx, mux, fixtureToken)
+	})
+}
+
+func testGlobalChatFlow(t *testing.T, ctx context.Context, handler http.Handler, token func(string) string) {
+	call := func(actor, method string, body map[string]string, status int) map[string]any {
+		t.Helper()
+		raw, err := json.Marshal(body)
+		if err != nil { t.Fatal(err) }
+		req := httptest.NewRequest(method, "/api/anuxeve/global-chat", strings.NewReader(string(raw))).WithContext(ctx)
+		req.Header.Set("Authorization", "Bearer "+token(actor))
+		req.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, req)
+		if w.Code != status || w.Header().Get("Cache-Control") != "private, no-store" {
+			t.Fatalf("%s by %s: got %d, want %d: %s", method, actor, w.Code, status, w.Body.String())
+		}
+		var result map[string]any
+		if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil { t.Fatal(err) }
+		return result
+	}
+	const alice, bob = "test_d", "test_e"
+	for _, actor := range []string{alice, bob} {
+		call(actor, http.MethodPost, map[string]string{"action":"join","rulesVersion":"global-v1"}, http.StatusOK)
+	}
+	send := map[string]string{"action":"send","content":strings.Repeat("🪶",1000),"clientId":"837ba4b1-5c9c-42d2-a2e0-edf4cfa900aa"}
+	posted := call(alice, http.MethodPost, send, http.StatusCreated)["message"].(map[string]any)
+	id := posted["id"].(string)
+	if got := call(bob, http.MethodGet, nil, http.StatusOK)["messages"].([]any); len(got)!=1 || got[0].(map[string]any)["id"]!=id {
+		t.Fatalf("expected the valid Unicode post: %v", got)
+	}
+	report := map[string]string{"action":"report","messageId":id,"reason":"spam"}
+	call(bob, http.MethodPost, report, http.StatusOK)
+	remove := map[string]string{"action":"remove","messageId":id}
+	call(bob, http.MethodPost, remove, http.StatusNotFound)
+	for i := 0; i < 2; i++ {
+		if receipt := call(alice, http.MethodPost, remove, http.StatusOK); receipt["removedId"] != id {
+			t.Fatalf("removal did not confirm the requested post: %v", receipt)
+		}
+	}
+	if got := call(bob, http.MethodGet, nil, http.StatusOK)["messages"].([]any);len(got)!=0 {
+		t.Fatal("removed message still visible")
+	}
+	call(bob, http.MethodPost, report, http.StatusOK)
+	report["reason"] = "unsafe"
+	call(bob, http.MethodPost, report, http.StatusConflict)
+	call(alice, http.MethodPost, send, http.StatusGone)
 }

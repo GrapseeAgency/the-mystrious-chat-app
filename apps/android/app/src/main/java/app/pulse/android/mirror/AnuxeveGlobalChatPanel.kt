@@ -26,6 +26,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var draft by remember(bound,epoch){mutableStateOf("")}
  var sendKey by remember(bound,epoch){mutableStateOf<String?>(null)}
  var report by remember(bound,epoch){mutableStateOf<String?>(null)}
+ var remove by remember(bound,epoch){mutableStateOf<String?>(null)}
  var revision by remember(bound,epoch){mutableStateOf(0)}
  var notice by remember(bound,epoch){mutableStateOf<String?>(null)}
  val scope=rememberCoroutineScope()
@@ -41,11 +42,11 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    page=r.getOrNull()
    pageError=r.exceptionOrNull()?.message
    if(page==null&&pageError==null)pageError="Global Chat is not available."
-   if(page?.joined!=true||page?.suspended==true)report=null
+   if(page?.joined!=true||page?.suspended==true){report=null;remove=null}
    delay(5000)
   }
  }
- fun navigate(cursor:String){before=cursor;page=null;pageError=null;report=null}
+ fun navigate(cursor:String){before=cursor;page=null;pageError=null;report=null;remove=null}
  fun act(action:AnuxeveGlobalAction){
   if(busy||!current())return
   busy=true;notice=null;actionError=null
@@ -60,6 +61,12 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       "leave"->{draft="";sendKey=null;navigate("")}
       "join"->{navigate("")}
       "report"->{notice="Report received.";report=null}
+      "remove"->{
+       val id=action.messageId
+       page=page?.let{it.copy(messages=it.messages.filterNot{message->message.id==id})}
+       remove=null
+       notice="Message removed from Global Chat."
+      }
      }
      revision++
     },onFailure={actionError=it.message?:"Action not confirmed."})
@@ -89,6 +96,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
        Text(m.name+(m.username?.let{" · @"+it}?:""),style=MaterialTheme.typography.labelMedium)
        Text(m.content,style=MaterialTheme.typography.bodyMedium)
        if(m.authorId!=owner)TextButton(onClick={report=m.id},enabled=!busy){Text("Report")}
+       else if(p.canRemoveOwnMessages)TextButton(onClick={remove=m.id;actionError=null},enabled=!busy){Text("Remove") }
        HorizontalDivider()
       }
      }
@@ -107,6 +115,14 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     }
    }
   }
+ }
+ remove?.let{id->
+  AlertDialog(onDismissRequest={if(!busy)remove=null},title={Text("Remove your public message?")},
+   text={Column{Text("It will no longer be visible in Global Chat. Existing reports are retained.")
+    actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+   }},
+   confirmButton={TextButton(onClick={act(AnuxeveGlobalAction("remove",messageId=id))},enabled=!busy){Text("Remove")}},
+   dismissButton={TextButton(onClick={remove=null},enabled=!busy){Text("Cancel")}})
  }
  report?.let{id->
   AlertDialog(onDismissRequest={if(!busy)report=null},title={Text("Report public message")},text={

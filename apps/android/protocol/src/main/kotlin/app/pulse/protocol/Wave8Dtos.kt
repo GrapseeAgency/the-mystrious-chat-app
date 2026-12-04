@@ -408,7 +408,7 @@ data class AnuxeveGlobalMessage(val id:String,val authorId:String,val name:Strin
  fun valid()=id.matches(Regex("[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"))&&authorId.isNotBlank()&&AnuxeveGlobalText.count(content) in 1..AnuxeveGlobalText.MAX_LENGTH
 }
 @Serializable
-data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null){
+data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null,val canRemoveOwnMessages:Boolean=false){
  fun confirmed(owner:String):AnuxeveGlobalPage{
   require(viewerId==owner&&rulesVersion=="global-v1"&&messages.size<=40&&messages.all{it.valid()}&&messages.map{it.id}.distinct().size==messages.size)
   require(nextCursor==null||(messages.size==40&&nextCursor.endsWith("."+messages.last().id)))
@@ -419,13 +419,14 @@ data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspende
 @Serializable
 data class AnuxeveGlobalAction(val action:String,val content:String?=null,val clientId:String?=null,val messageId:String?=null,val reason:String?=null,val rulesVersion:String?=null)
 @Serializable
-data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val suspended:Boolean?=null,val rulesVersion:String?=null,val message:AnuxeveGlobalMessage?=null,val clientId:String?=null,val reportedId:String?=null){
+data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val suspended:Boolean?=null,val rulesVersion:String?=null,val message:AnuxeveGlobalMessage?=null,val clientId:String?=null,val reportedId:String?=null,val removedId:String?=null){
  fun confirmed(owner:String,request:AnuxeveGlobalAction):AnuxeveGlobalReceipt{
   require(viewerId==owner)
   when(request.action){
    "join","leave"->require(joined==(request.action=="join")&&rulesVersion=="global-v1"&&suspended!=null)
    "send"->require(clientId==request.clientId&&message?.valid()==true&&message.authorId==owner&&message.content==request.content?.let(AnuxeveGlobalText::trimmed))
-   "report"->require(reportedId==request.messageId)
+   "report"->require(reportedId!=null&&reportedId==request.messageId)
+   "remove"->require(removedId!=null&&removedId==request.messageId)
    else->error("Unknown action")
   }
   return this
