@@ -27,6 +27,7 @@ struct PulseComposerLocalEdit: Codable, Sendable {
     let text: String
     let baseText: String
     let baseEditedAt: String?
+    var conversationId: String? = nil
 }
 struct PulseComposerReceipt: Codable, Sendable {
     let composerVersion: Int

@@ -5545,7 +5545,7 @@ final class RoomViewModel: ObservableObject {
             replyBeforeEdit = replyTarget
         }
         guard let session, session.sessionGeneration == readSessionGeneration, let owner = session.viewer?.id else { return }
-        let recovered = try? session.store?.recoveredComposerEdit(owner: owner,id: message.id)
+        let recovered = try? session.store?.recoveredComposerEdit(owner: owner,id: message.id,room:message.conversationId)
         editingTarget = message
         replyTarget = nil
         draft = recovered ?? message.content
