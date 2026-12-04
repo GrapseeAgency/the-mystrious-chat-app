@@ -107,15 +107,8 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  yes,err:=blocked(ctx,tx,owner,peer);if err!=nil{return err};if yes{return fail(404,"Connection unavailable.")}
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err}
  if change{
-  if b.Revision!=c.Revision{return fail(409,"Connection changed. Refresh and retry.")}
-  view:=c.view(owner)
-  switch{
-  case b.Action=="spark"&&view=="none":c.State="pending";c.Requester=&owner
-  case b.Action=="accept"&&view=="incoming":c.State="accepted"
-  case b.Action=="decline"&&view=="incoming",b.Action=="cancel"&&view=="outgoing",b.Action=="remove"&&view=="connected":c.State="none";c.Requester=nil
-  default:return fail(409,"Action unavailable.")
-  }
-  c.Revision++
+  c,err=connectionTransition(c,owner,b.Action,b.Revision)
+  if err!=nil{return err}
   if _,err=tx.ExecContext(ctx,"INSERT INTO connections(low_id,high_id,state,requester,revision) VALUES($1,$2,$3,$4,$5) ON CONFLICT(low_id,high_id) DO UPDATE SET state=excluded.state,requester=excluded.requester,revision=excluded.revision",low,high,c.State,c.Requester,c.Revision);err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err};respond(w,200,connectionReceipt(owner,peer,c));return nil

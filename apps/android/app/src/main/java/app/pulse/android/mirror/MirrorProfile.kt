@@ -849,7 +849,18 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (current()) result.fold(
                     { pair = it },
-                    { actionError = "Change not confirmed. We’ll check the latest connection before you try again."; readError = "Checking connection…" },
+                    {
+                        val observed = bound.anuxevePair(peer).getOrNull()
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        if (current() && observed != null &&
+                            app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(observed, action, revision)) {
+                            pair = observed
+                            actionError = null
+                        } else if (current()) {
+                            actionError = "The change wasn’t confirmed. Review the current connection before trying again."
+                            readError = "Checking connection…"
+                        }
+                    },
                 )
             } finally { if (current()) pending = null }
         }

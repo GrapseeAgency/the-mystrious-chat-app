@@ -209,10 +209,14 @@ object AnuxeveSocialWire {
     private val actions = mapOf("spark" to "outgoing", "accept" to "connected", "decline" to "none", "cancel" to "none", "remove" to "none")
     fun pair(value: AnuxevePairDto, owner: String, peer: String, action: String? = null, revision: Long? = null): AnuxevePairDto {
         if (owner.isBlank() || peer.isBlank() || owner == peer || value.ownerId != owner || value.peerId != peer ||
-            value.state !in states || value.revision < 0 || (action != null && (actions[action] != value.state || revision == null || value.revision != revision + 1)))
+            value.state !in states || value.revision < 0 || (action != null && (revision == null || !confirmsTransition(value, action, revision))))
             throw kotlinx.serialization.SerializationException("Connection receipt was not confirmed")
         return value
     }
+    /** A follow-up snapshot can prove the resulting state, not who triggered it. */
+    fun confirmsTransition(value: AnuxevePairDto, action: String, prior: Long): Boolean =
+        prior >= 0 && prior < Long.MAX_VALUE && value.revision == prior + 1 && actions[action] == value.state
+
     fun page(value: AnuxeveConnectionsDto, owner: String, after: String): AnuxeveConnectionsDto {
         val ids = value.connections.map { it.peerId }
         if (value.ownerId != owner || ids.size > 50 || ids.toSet().size != ids.size || ids.any { it.isBlank() || it == owner || it <= after } ||

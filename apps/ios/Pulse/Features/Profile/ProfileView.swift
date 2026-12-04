@@ -1188,8 +1188,14 @@ struct AnuxevePeerPanel: View {
                 pair = receipt
             } catch {
                 guard owns(client, generation) else { return }
-                readError = "Checking connection…"
-                actionError = "Change not confirmed. We’ll check the latest connection before you try again."
+                let observed = try? await client.anuxevePair(peer)
+                guard owns(client, generation) else { return }
+                if let observed, observed.confirmsTransition(action: intent.action, prior: intent.revision) {
+                    pair = observed
+                } else {
+                    readError = "Checking connection…"
+                    actionError = "The change wasn’t confirmed. Review the current connection before trying again."
+                }
             }
         }
     }

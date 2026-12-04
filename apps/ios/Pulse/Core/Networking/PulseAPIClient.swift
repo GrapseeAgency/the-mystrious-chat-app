@@ -3786,14 +3786,18 @@ public struct PulseAPIClient: Sendable {
 
 public struct AnuxevePair: Decodable, Sendable {
     let ownerId: String, peerId: String, state: String, revision: Int
-    func confirm(owner:String,peer:String,action:String? = nil,prior:Int? = nil) throws -> Self {
+    /// A fresh read can establish the resulting state without attributing the action.
+    func confirmsTransition(action: String, prior: Int) -> Bool {
         let next = ["spark":"outgoing","accept":"connected","decline":"none","cancel":"none","remove":"none"]
+        return prior >= 0 && prior < Int.max && revision == prior + 1 && next[action] == state
+    }
+    func confirm(owner:String,peer:String,action:String? = nil,prior:Int? = nil) throws -> Self {
         guard ownerId == owner, peerId == peer, owner != peer, !owner.isEmpty, !peer.isEmpty,
               ["none","incoming","outgoing","connected"].contains(state), revision >= 0 else {
             throw PulseAPIClient.Failure(kind:.validation,message:"Connection receipt was not confirmed.")
         }
         if let action {
-            guard let prior, prior < Int.max, revision == prior+1, next[action] == state else {
+            guard let prior, confirmsTransition(action: action, prior: prior) else {
                 throw PulseAPIClient.Failure(kind:.validation,message:"Connection change was not confirmed.")
             }
         }

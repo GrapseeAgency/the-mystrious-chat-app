@@ -1375,7 +1375,16 @@ struct AnuxeveNotificationsView:View{
                 }
                 confirmed = pending.action == "accept" ? "Ignited: you’re connected with \(pending.name)." : "Request declined."
             }catch{
-                if owns(epoch,api) {
+                guard owns(epoch,api) else { return }
+                let observed = try? await api.anuxevePair(pending.peer)
+                guard owns(epoch,api) else { return }
+                if let observed, observed.confirmsTransition(action: pending.action, prior: pending.revision) {
+                    if let page = sparks {
+                        sparks = AnuxeveConnections(ownerId: page.ownerId,
+                            connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
+                    }
+                    confirmed = pending.action == "accept" ? "Ignited: you’re connected with \(pending.name)." : "This request is no longer pending."
+                } else {
                     errorPeer = pending.peer
                     actionError = "Change not confirmed. The inbox is checking the latest request."
                     sparkError = "Checking the request…"

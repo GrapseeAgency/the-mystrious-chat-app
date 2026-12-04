@@ -132,8 +132,19 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                                 }
                                             },
                                             onFailure = {
-                                                actionError = entry.peerId to "Change not confirmed. The inbox is checking the latest request."
-                                                error = "Checking the request…"
+                                                val observed = bound.anuxevePair(entry.peerId).getOrNull()
+                                                currentCoroutineContext().ensureActive()
+                                                if (current() && observed != null &&
+                                                    app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(observed, action, entry.revision)) {
+                                                    page = page?.let { existing ->
+                                                        existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
+                                                    }
+                                                    confirmed = if (accept) "Ignited: you’re connected with ${entry.name}."
+                                                        else "This request is no longer pending."
+                                                } else if (current()) {
+                                                    actionError = entry.peerId to "Change not confirmed. The inbox is checking the latest request."
+                                                    error = "Checking the request…"
+                                                }
                                             },
                                         )
                                     } finally { pending = null }
