@@ -382,7 +382,11 @@ CREATE TRIGGER anuxeve_circle_events AFTER INSERT OR DELETE ON close_friends FOR
 -- clears stranded grants from older servers; it never restores story access.
 CREATE OR REPLACE FUNCTION anuxeve_retire_pair_circles() RETURNS trigger LANGUAGE plpgsql AS $anuxeve$
 BEGIN
- IF (OLD.state='accepted') = (NEW.state='accepted') THEN RETURN NULL; END IF;
+ IF TG_OP='INSERT' THEN
+  IF NEW.state<>'accepted' THEN RETURN NULL; END IF;
+ ELSIF (OLD.state='accepted') = (NEW.state='accepted') THEN
+  RETURN NULL;
+ END IF;
  WITH retired AS (
   DELETE FROM close_friends
   WHERE (owner_id=NEW.low_id AND peer_id=NEW.high_id)
@@ -396,7 +400,7 @@ BEGIN
  RETURN NULL;
 END $anuxeve$;
 DROP TRIGGER IF EXISTS anuxeve_retire_pair_circles ON connections;
-CREATE TRIGGER anuxeve_retire_pair_circles AFTER UPDATE OF state ON connections
+CREATE TRIGGER anuxeve_retire_pair_circles AFTER INSERT OR UPDATE OF state ON connections
 FOR EACH ROW EXECUTE FUNCTION anuxeve_retire_pair_circles();
 CREATE TABLE IF NOT EXISTS direct_calls(
  id text PRIMARY KEY,
