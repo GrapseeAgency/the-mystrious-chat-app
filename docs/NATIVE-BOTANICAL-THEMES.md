@@ -131,3 +131,10 @@ sheet distinguish loading, unconfirmed reads, and a confirmed empty list.
 The iOS drafts/outbox sheet separates a local recovery read failure from an
 empty recovery list. These surfaces retain their existing ownership checks
 and keep destructive actions distinct from regular controls.
+
+Notifications source: the quiet-hours controls use theme-aware containers
+and native time selection, with a stacked layout at larger text sizes.
+Android now observes token state and checks the OS notification switch when
+returning from system settings, without claiming token readiness guarantees
+delivery. iOS exposes the system Settings handoff for a denied authorization.
+The platform clock and authorization UIs are intentional OS-owned exceptions.

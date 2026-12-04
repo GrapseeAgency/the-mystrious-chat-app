@@ -39,11 +39,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -56,13 +56,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -314,7 +312,17 @@ internal fun MirrorSettingsScreen(
         else -> "None"
     }
     val themeLabel = themeDisplayName(PulseUiTheme.fromId(uiTheme))
-    val quietNow = isQuietHoursNow(quietHoursOn, quietStart, quietEnd)
+    var quietNow by remember(quietHoursOn, quietStart, quietEnd) {
+        mutableStateOf(isQuietHoursNow(quietHoursOn, quietStart, quietEnd))
+    }
+    LaunchedEffect(section, quietHoursOn, quietStart, quietEnd) {
+        if (section == SettingsSection.Notifications && quietHoursOn) {
+            while (true) {
+                quietNow = isQuietHoursNow(true, quietStart, quietEnd)
+                delay(30_000)
+            }
+        }
+    }
 
     val hints: Map<SettingsSection, String> = mapOf(
         SettingsSection.Account to (if (viewerId.isBlank()) "Signed out" else "Session"),
@@ -1589,7 +1597,7 @@ private fun NotificationsSection(
 
     SettingsGroup("Quiet hours") {
         Text("Choose priority contacts from their profiles. Chat mute and Do Not Disturb still apply.",
-            color = MirrorArt.TextSoft, fontSize = 12.sp)
+            color = settingsSecondaryInk, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp))
         SettingsToggleRow(
             glyph = "LMoonStar",
             title = "Quiet hours",
@@ -1598,14 +1606,17 @@ private fun NotificationsSection(
             onCheckedChange = onQuietOn,
         )
         if (quietHoursOn) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                QuietTimeField("From", quietStart, onQuietStart, Modifier.weight(1f))
-                QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.weight(1f))
+            val spacing = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
+            if (LocalConfiguration.current.fontScale >= 1.3f) {
+                Column(spacing, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    QuietTimeField("From", quietStart, onQuietStart, Modifier.fillMaxWidth())
+                    QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(spacing, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    QuietTimeField("From", quietStart, onQuietStart, Modifier.weight(1f))
+                    QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.weight(1f))
+                }
             }
             SettingsStaticRow(
                 glyph = "LMoonStar",
@@ -1650,77 +1661,103 @@ private fun NotificationsSection(
     }
 }
 
-/** Remote push - the honest FCM state (PulsePush publishes the real snapshot). */
+/** Device permission and transport readiness are distinct, not a delivery guarantee. */
 @Composable
 private fun RemotePushRow() {
-    val push = remember { PulsePushStatus.snapshot() }
+    val context = LocalContext.current
+    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val push by PulsePushStatus.changes.collectAsState()
+    val allowed = remember(context, lifecycle) {
+        androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
+    }
+    var handoffFailed by remember { mutableStateOf(false) }
     val caption = when {
-        !push.armed -> "Push is not configured in this build - credentials are missing."
-        !push.viewerBound -> "Armed - the token binds to your account on sign-in."
-        push.hasToken -> "This device receives pushes even with the app closed."
-        else -> "Registering this device with the server transport..."
+        !allowed -> "Android has turned off notifications for this app."
+        !push.armed -> "Remote push is not configured in this build."
+        !push.viewerBound -> "Sign in to connect this device to your account."
+        !push.hasToken -> "Waiting for the device notification token."
+        else -> "Device token available. Delivery also depends on the server and channel settings."
+    }
+    val label = when {
+        !allowed -> "Blocked"
+        !push.armed -> "Off"
+        !push.viewerBound || !push.hasToken -> "Pending"
+        else -> "Token ready"
     }
     SettingsStaticRow(
         glyph = "LBellRing",
         title = "Remote push",
         caption = caption,
-        trailing = {
-            SettingsStatusBadge(
-                when {
-                    push.armed && push.viewerBound && push.hasToken -> "ok"
-                    push.armed -> "warn"
-                    else -> "off"
-                },
-                when {
-                    push.armed && push.viewerBound && push.hasToken -> "On"
-                    push.armed -> "Pending"
-                    else -> "Off"
-                },
-            )
-        },
+        trailing = { SettingsStatusBadge(when (label) {
+            "Blocked", "Off" -> "off"
+            "Pending" -> "warn"
+            else -> "info"
+        }, label) },
     )
+    if (!allowed || push.armed) {
+        androidx.compose.material3.TextButton(
+            modifier = Modifier.padding(horizontal = 12.dp),
+            onClick = {
+                if (!allowed) {
+                    val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                    } else {
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.fromParts("package", context.packageName, null))
+                    }
+                    handoffFailed = runCatching { context.startActivity(intent) }.isFailure
+                } else {
+                    handoffFailed = false
+                    PulsePushStatus.requestResync()
+                }
+            },
+        ) {
+            Text(if (allowed) "Re-check remote push" else "Open notification settings", color = BotanicalChrome.accent)
+        }
+    }
+    if (handoffFailed && !allowed) {
+        Text("Open Android Settings to allow notifications.", color = settingsSecondaryInk,
+            modifier = Modifier.padding(horizontal = 12.dp), fontSize = 12.sp)
+    }
 }
 
-/** 'HH:MM' field with web time-input semantics - validated before it lands. */
+/** Native clock picker: only a confirmed, valid time reaches persisted preferences. */
 @Composable
 private fun QuietTimeField(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    var draft by remember(value) { mutableStateOf(value) }
-    val companionInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
-    Column(modifier) {
-        Text(
-            label.uppercase(),
-            color = companionInk,
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
-        )
-        Spacer(Modifier.height(4.dp))
-        BasicTextField(
-            value = draft,
-            onValueChange = { raw ->
-                val cleaned = raw.filter { it.isDigit() || it == ':' }.take(5)
-                draft = cleaned
-                if (Regex("^([01]?\\d|2[0-3]):[0-5]\\d$").matches(cleaned)) onChange(cleaned)
-            },
-            singleLine = true,
-            textStyle = TextStyle(
-                color = BotanicalChrome.text,
-                fontSize = 13.5.sp,
-                fontWeight = FontWeight.SemiBold,
-            ),
-            cursorBrush = SolidColor(BotanicalChrome.accent),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(BotanicalChrome.field)
-                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
-                .padding(horizontal = 12.dp, vertical = 12.dp),
-            decorationBox = { inner ->
-                if (draft.isBlank()) Text("22:00", color = companionInk, fontSize = 13.5.sp)
-                inner()
-            },
-        )
+    val context = LocalContext.current
+    var dialog by remember(context) { mutableStateOf<android.app.TimePickerDialog?>(null) }
+    DisposableEffect(context) {
+        onDispose { dialog?.dismiss() }
+    }
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier
+            .heightIn(min = 48.dp)
+            .clip(shape)
+            .background(BotanicalChrome.composerField)
+            .border(1.dp, BotanicalChrome.composerRim, shape)
+            .clickable(role = Role.Button) {
+                if (dialog?.isShowing != true) {
+                    val hour = value.substringBefore(':').toIntOrNull()?.coerceIn(0, 23) ?: 0
+                    val minute = value.substringAfter(':').toIntOrNull()?.coerceIn(0, 59) ?: 0
+                    val picker = android.app.TimePickerDialog(context, { _, h, m ->
+                        onChange(String.format(java.util.Locale.ROOT, "%02d:%02d", h, m))
+                    }, hour, minute, android.text.format.DateFormat.is24HourFormat(context))
+                    picker.setOnDismissListener { dialog = null }
+                    dialog = picker
+                    picker.show()
+                }
+            }
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(label, color = settingsSecondaryInk, fontSize = 12.sp)
+            Text(value, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        }
+        MirrorLucideIcon("LChevronDown", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
     }
 }
 

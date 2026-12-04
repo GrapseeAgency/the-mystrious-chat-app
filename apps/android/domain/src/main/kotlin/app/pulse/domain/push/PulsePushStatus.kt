@@ -1,5 +1,8 @@
 package app.pulse.domain.push
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
 /**
  * R9 - device-level remote-push status, rendered honestly by the Settings →
  * Notifications row (feature-settings). Lives in DOMAIN because the push
@@ -25,18 +28,18 @@ object PulsePushStatus {
         val checkedAtMs: Long = 0L,
     )
 
-    @Volatile
-    private var current: Snapshot = Snapshot(armed = false, hasToken = false, viewerBound = false)
+    private val current = MutableStateFlow(Snapshot(armed = false, hasToken = false, viewerBound = false))
+    val changes = current.asStateFlow()
 
     /** Set by :app at startup - re-runs the FCM registration sync. */
     @Volatile
     var resyncHook: (() -> Unit)? = null
 
     fun publish(snapshot: Snapshot) {
-        current = snapshot
+        current.value = snapshot
     }
 
-    fun snapshot(): Snapshot = current
+    fun snapshot(): Snapshot = current.value
 
     /** Fire the :app-side resync (no-op when the hook was never set). */
     fun requestResync() {

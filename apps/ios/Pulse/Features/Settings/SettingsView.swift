@@ -653,11 +653,13 @@ struct SettingsView: View {
                 prefs.setQuietHoursOn($0)
             }
             if prefs.quietHoursOn {
-                HStack(spacing: 12) {
+                let quietLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                    : AnyLayout(HStackLayout(spacing: 12))
+                quietLayout {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("From")
-                            .font(.system(size: 10.5, weight: .bold))
-                            .tracking(0.8)
+                            .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours start", selection: quietStartBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
@@ -665,8 +667,7 @@ struct SettingsView: View {
                     }
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Until")
-                            .font(.system(size: 10.5, weight: .bold))
-                            .tracking(0.8)
+                            .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours end", selection: quietEndBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
@@ -675,11 +676,13 @@ struct SettingsView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .modifier(PulseBotanicalPanelChrome())
-                settingsRow(
-                    icon: "moon.stars",
-                    label: "Window status",
-                    value: prefs.isQuietHoursNow ? "Active now" : "Idle",
-                )
+                TimelineView(.periodic(from: .now, by: 30)) { _ in
+                    settingsRow(
+                        icon: "moon.stars",
+                        label: "Window status",
+                        value: prefs.isQuietHoursNow ? "Active now" : "Idle"
+                    )
+                }
                 Text("\(prefs.quietStart) → \(prefs.quietEnd) - overnight windows are supported.")
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
@@ -714,15 +717,19 @@ struct SettingsView: View {
             // no gateway) surface VERBATIM - never a fake success.
             Divider().padding(.vertical, 4)
             Button {
-                PulsePushNotifications.activate()
+                if pushCenter.status == .permissionDenied {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                } else {
+                    PulsePushNotifications.activate()
+                }
             } label: {
                 HStack(spacing: 10) {
                     emberTileIcon("antenna.radiowaves.left.and.right")
                     VStack(alignment: .leading, spacing: 1) {
-                        HStack(spacing: 6) {
+                        settingsValueLayout {
                             Text("Remote push")
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundStyle(.white)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(PulseTheme.titleOnPanel)
                             Text(pushCenter.statusLabel)
                                 .font(.system(size: 10.5, weight: .bold))
                                 .tracking(0.6)
@@ -730,7 +737,8 @@ struct SettingsView: View {
                                 .foregroundStyle(pushCenter.status == .registered ? PulseTheme.emberOnline : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 2)
-                                .background(Capsule().fill(PulseTheme.emberOnline.opacity(0.10)))
+                                .background(Capsule().fill(pushCenter.status == .registered
+                                    ? PulseTheme.emberOnline.opacity(0.10) : settingsAccent.opacity(0.10)))
                         }
                         Text(pushCenter.statusNote)
                             .font(.system(size: 11.5))
@@ -738,16 +746,17 @@ struct SettingsView: View {
                             .multilineTextAlignment(.leading)
                     }
                     Spacer()
-                    Image(systemName: "arrow.clockwise")
+                    Image(systemName: pushCenter.status == .permissionDenied ? "arrow.up.right.square" : "arrow.clockwise")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 }
-                .frame(minHeight: 40)
+                .frame(minHeight: 44)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Remote push: \(pushCenter.statusLabel). \(pushCenter.statusNote)")
+            .accessibilityHint(pushCenter.status == .permissionDenied ? "Opens system settings." : "Checks notification registration.")
         }
     }
 
