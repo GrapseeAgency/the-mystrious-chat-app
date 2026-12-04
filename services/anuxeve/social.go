@@ -86,9 +86,24 @@ func (s *server) changeConnection(w http.ResponseWriter,r *http.Request)error{re
 func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
  var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`}
- if change{if err=decode(w,r,&b);err!=nil{return err}}
- ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- if err=lockAccounts(ctx,tx,low,high);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ if change{
+  if err=decode(w,r,&b);err!=nil{return err}
+  if b.Revision<0||!oneOf(b.Action,"spark","accept","decline","cancel","remove"){return fail(400,"Invalid connection action.")}
+ }
+ ctx:=r.Context()
+ var options *sql.TxOptions
+ if !change { options=&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead} }
+ tx,err:=s.db.BeginTx(ctx,options);if err!=nil{return err};defer tx.Rollback()
+ if change{
+  if err=lockAccounts(ctx,tx,low,high);err!=nil{return err}
+ }else{
+  // Profile refreshes must not acquire write locks on either account.
+  // Read existence, authentication and the pair at one consistent snapshot.
+  var exists bool
+  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM accounts WHERE id=$1)",peer).Scan(&exists);err!=nil{return err}
+  if !exists{return fail(404,"Connection unavailable.")}
+ }
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  yes,err:=blocked(ctx,tx,owner,peer);if err!=nil{return err};if yes{return fail(404,"Connection unavailable.")}
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err}
  if change{
@@ -107,11 +122,15 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
 }
 func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming"){return fail(400,"Invalid page.")}
- rows,err:=s.db.QueryContext(r.Context(),"SELECT a.id,a.name,a.username,c.state,c.requester,c.revision FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state<>'none' AND a.id COLLATE \"C\">$2 AND ($3='all' OR (c.state='pending' AND c.requester<>$1)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",owner,after,filter)
+ ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username,c.state,c.requester,c.revision FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state<>'none' AND a.id COLLATE \"C\">$2 AND ($3='all' OR (c.state='pending' AND c.requester<>$1)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",owner,after,filter)
  if err!=nil{return err};defer rows.Close()
  items:=[]map[string]any{}
  for rows.Next(){var id,name,username string;var c connectionRow;if err=rows.Scan(&id,&name,&username,&c.State,&c.Requester,&c.Revision);err!=nil{return err};items=append(items,map[string]any{"peerId":id,"name":name,"username":username,"state":c.view(owner),"revision":c.Revision})}
  if err=rows.Err();err!=nil{return err};var next any;if len(items)>50{items=items[:50];next=items[49]["peerId"]}
+ if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next});return nil
 }
 func (s *server) block(w http.ResponseWriter,r *http.Request)error{return s.setBlock(w,r,true)}

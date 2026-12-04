@@ -1215,9 +1215,15 @@ struct AnuxeveNotificationsView:View{
     @State private var roomError:String?
     @State private var sparkError:String?
     @State private var actionError:String?
+    @State private var errorPeer:String?
+    @State private var confirmed:String?
+    @State private var selectedProfile:AnuxeveConnection?
+    @State private var profileRoom:WireConversationSummary?
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var loading=true
     @State private var retry=0
-    private struct Intent:Equatable{let peer:String;let action:String;let revision:Int}
+    private struct Intent:Equatable{let peer:String;let action:String;let revision:Int;let name:String}
     @State private var intent:Intent?
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var notificationAccent: Color {
@@ -1228,6 +1234,62 @@ struct AnuxeveNotificationsView:View{
             VStack(alignment:.leading,spacing:16){
                 Text("Notifications").font(.largeTitle.bold())
                 Text("Unread conversations and pending requests").font(.subheadline).foregroundStyle(.secondary)
+                Text("Spark requests").font(.headline).accessibilityAddTraits(.isHeader)
+                if let confirmed {
+                    Label(confirmed, systemImage: "checkmark.circle")
+                        .foregroundStyle(notificationAccent)
+                        .modifier(PulseBotanicalPanelChrome())
+                }
+                if let sparkError {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(sparkError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                        Button("Retry Spark requests") { retry += 1 }
+                    }
+                    .modifier(PulseBotanicalPanelChrome())
+                }
+                else if loading{ProgressView("Loading Spark requests…").tint(notificationAccent)}
+                else if sparks?.connections.isEmpty != false{Text(sparks==nil ? "Spark requests are unavailable on this server.":"No pending requests on this page.").foregroundStyle(.secondary)}
+                ForEach(sparks?.connections ?? []){entry in
+                    VStack(alignment:.leading,spacing:8){
+                        Button {
+                            if session.viewer?.id == session.api.userId { selectedProfile = entry }
+                        } label: {
+                            Label(entry.name, systemImage: "person.crop.circle")
+                                .font(.subheadline.bold())
+                                .frame(minHeight: 44, alignment: .leading)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Opens profile.")
+                        if let username=entry.username{Text("@"+username).font(.caption).foregroundStyle(PulseTheme.textSecondary)}
+                        if errorPeer == entry.peerId, let actionError {
+                            Text(actionError).font(.caption).foregroundStyle(.red)
+                        }
+                        let layout = dynamicTypeSize.isAccessibilitySize
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                            : AnyLayout(HStackLayout(spacing: 8))
+                        layout {
+                            Button(intent?.peer == entry.peerId && intent?.action == "accept" ? "Saving…" : "Accept Spark") {
+                                intent = Intent(peer: entry.peerId, action: "accept", revision: entry.revision, name: entry.name)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(notificationAccent)
+                            Button(intent?.peer == entry.peerId && intent?.action == "decline" ? "Saving…" : "Decline") {
+                                intent = Intent(peer: entry.peerId, action: "decline", revision: entry.revision, name: entry.name)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(PulseTheme.rose500)
+                        }.disabled(intent != nil || sparkError != nil)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(PulseBotanicalPanelChrome())
+                }
+                if let actionError, sparks?.connections.contains(where: { $0.peerId == errorPeer }) != true {
+                    Text(actionError).font(.caption).foregroundStyle(.red)
+                }
+                HStack{
+                    if !after.isEmpty{Button("First page"){sparks=nil;after=""}.disabled(intent != nil)}
+                    if let next=sparks?.nextCursor{Button("Next page"){sparks=nil;after=next}.disabled(intent != nil)}
+                }
                 Text("Unread conversations").font(.headline)
                 if let roomError {
                     VStack(alignment: .leading, spacing: 8) {
@@ -1257,59 +1319,39 @@ struct AnuxeveNotificationsView:View{
                         .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
-                Text("Spark requests").font(.headline)
-                if let sparkError {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(sparkError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
-                        Button("Retry Spark requests") { retry += 1 }
-                    }
-                    .modifier(PulseBotanicalPanelChrome())
-                }
-                else if loading{ProgressView("Loading Spark requests…").tint(notificationAccent)}
-                else if sparks?.connections.isEmpty != false{Text(sparks==nil ? "Spark requests are unavailable on this server.":"No pending requests on this page.").foregroundStyle(.secondary)}
-                ForEach(sparks?.connections ?? []){entry in
-                    VStack(alignment:.leading,spacing:8){
-                        Text(entry.name).font(.subheadline.bold())
-                        if let username=entry.username{Text("@"+username).font(.caption).foregroundStyle(PulseTheme.textSecondary)}
-                        HStack{
-                            Button(intent?.peer == entry.peerId && intent?.action == "accept" ? "Saving…" : "Accept Spark") {
-                                intent = Intent(peer: entry.peerId, action: "accept", revision: entry.revision)
-                            }
-                            .buttonStyle(.bordered)
-                            .tint(notificationAccent)
-                            Button(intent?.peer == entry.peerId && intent?.action == "decline" ? "Saving…" : "Decline") {
-                                intent = Intent(peer: entry.peerId, action: "decline", revision: entry.revision)
-                            }
-                            .buttonStyle(.bordered)
-                            .tint(PulseTheme.rose500)
-                        }.disabled(intent != nil)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .modifier(PulseBotanicalPanelChrome())
-                }
-                if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
-                HStack{
-                    if !after.isEmpty{Button("First page"){sparks=nil;after=""}.disabled(intent != nil)}
-                    if let next=sparks?.nextCursor{Button("Next page"){sparks=nil;after=next}.disabled(intent != nil)}
-                }
             }.padding(20).padding(.bottom,90)
         }
         .seasonalSubpage()
         .tint(notificationAccent)
-        .task(id:"\(session.sessionGeneration):\(after):\(retry):\(intent != nil)"){
+        .sheet(item: $selectedProfile, onDismiss: {
+            if let room = profileRoom { profileRoom = nil; onOpenRoom(room) }
+        }) { entry in
+            NavigationStack {
+                UserPageView(initial: nil, userId: entry.peerId, session: session) { room in
+                    profileRoom = room
+                    selectedProfile = nil
+                }
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Done") { selectedProfile = nil }
+                    }
+                }
+            }
+        }
+        .task(id:"\(session.sessionGeneration):\(after):\(retry):\(intent != nil):\(scenePhase)"){
             let epoch=session.sessionGeneration,api=session.api
-            guard intent==nil else{return}
+            guard intent == nil, scenePhase == .active else { return }
             while owns(epoch,api){
+                do{
+                    let result=try await api.anuxeveIncomingSparks(after:after)
+                    guard owns(epoch,api) else{return}
+                    sparks=result;sparkError=nil
+                }catch{guard owns(epoch,api) else{return};sparkError="Could not refresh Spark requests."}
                 do{
                     let result=try await api.conversations()
                     guard owns(epoch,api) else{return}
                     rooms=result.filter{$0.isSelf != true && $0.badgeUnreadCount>0};roomError=nil
                 }catch{guard owns(epoch,api) else{return};rooms=[];roomError="Could not load conversations."}
-                do{
-                    let result=try await api.anuxeveIncomingSparks(after:after)
-                    guard owns(epoch,api) else{return}
-                    sparks=result;sparkError=nil
-                }catch{guard owns(epoch,api) else{return};sparks=nil;sparkError="Could not load Spark requests."}
                 loading=false
                 do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
             }
@@ -1318,12 +1360,22 @@ struct AnuxeveNotificationsView:View{
             guard let pending=intent else{return}
             let epoch=session.sessionGeneration,api=session.api
             defer{if owns(epoch,api){intent=nil}}
-            actionError=nil
+            actionError=nil;errorPeer=nil;confirmed=nil
             do{
                 _=try await api.anuxeveChange(pending.peer,action:pending.action,revision:pending.revision)
                 guard owns(epoch,api) else{return}
-                sparks=nil
-            }catch{if owns(epoch,api){actionError="Request change not confirmed. Refresh and retry."}}
+                if let page = sparks {
+                    sparks = AnuxeveConnections(ownerId: page.ownerId,
+                        connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
+                }
+                confirmed = pending.action == "accept" ? "Ignited: you’re connected with \(pending.name)." : "Request declined."
+            }catch{
+                if owns(epoch,api) {
+                    errorPeer = pending.peer
+                    actionError = "Change not confirmed. The inbox is checking the latest request."
+                    sparkError = "Checking the request…"
+                }
+            }
         }
     }
     private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{

@@ -90,6 +90,10 @@ struct UserPageView: View {
         ScrollView {
             VStack(spacing: 14) {
                 hero(user)
+                if session.viewer?.id != nil && session.viewer?.id != userId && model.blockKnown && !model.blocked {
+                    AnuxevePeerPanel(session: session, peer: userId)
+                        .id("\(session.sessionGeneration)-\(userId)")
+                }
                 statusAndBio(user)
                 statsGrid
                 roomsInCommon
@@ -103,8 +107,6 @@ struct UserPageView: View {
                         AnuxeveWorldPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-world")
                         AnuxeveExpressionPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-expression")
                     }
-                    AnuxevePeerPanel(session: session, peer: userId)
-                        .id("\(session.sessionGeneration)-\(userId)")
                 }
                 if model.reportOpen {
                     ReportPanelView(reported: user, session: session) {

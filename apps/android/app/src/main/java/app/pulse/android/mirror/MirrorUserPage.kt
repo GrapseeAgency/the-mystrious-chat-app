@@ -351,6 +351,9 @@ internal fun MirrorUserPage(
                         } else {
                             Text("No handle yet", color = secondaryInk, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                         }
+                        if (!isSelf && blockKnown && !blocked) {
+                            AnuxevePeerControl(repository, viewerId, userId)
+                        }
                         // status glyph + text
                         if (!user.statusEmoji.isNullOrBlank() || !user.statusText.isNullOrBlank()) {
                             Row(
@@ -508,7 +511,6 @@ internal fun MirrorUserPage(
                             NativeVoiceBioPanel(repository, viewerId, userId)
                             AnuxeveWorldPanel(repository,viewerId,userId)
                             AnuxeveExpressionPanel(repository,viewerId,userId)
-                            AnuxevePeerControl(repository, viewerId, userId)
                         }
                         // block / unblock + report (web danger rows)
                         if (!isSelf) {

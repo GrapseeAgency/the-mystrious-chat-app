@@ -25,19 +25,21 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     var after by remember(bound,epoch){mutableStateOf("")}
     var loading by remember(bound,epoch){mutableStateOf(true)}
     var error by remember(bound,epoch){mutableStateOf<String?>(null)}
-    var actionError by remember(bound,epoch){mutableStateOf<String?>(null)}
+    var actionError by remember(bound,epoch){mutableStateOf<Pair<String,String>?>(null)}
+    var confirmed by remember(bound,epoch){mutableStateOf<String?>(null)}
     var pending by remember(bound,epoch){mutableStateOf<Pair<String,String>?>(null)}
     val busy = pending != null
     var retry by remember(bound,epoch){mutableStateOf(0)}
     val scope=rememberCoroutineScope()
+    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
-    LaunchedEffect(bound,epoch,after,retry,busy){
-        if(busy)return@LaunchedEffect
+    LaunchedEffect(bound,epoch,after,retry,busy,lifecycle){
+        if(busy || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
         while(current()){
             val result=bound.anuxeveIncomingSparks(after)
             currentCoroutineContext().ensureActive()
             if(!current())return@LaunchedEffect
-            result.fold(onSuccess={page=it;error=null},onFailure={page=null;error=it.message?:"Could not load Spark requests."})
+            result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh Spark requests."})
             loading=false
             delay(15000)
         }
@@ -56,6 +58,102 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         item {
             Text("Notifications", style = MaterialTheme.typography.headlineMedium, color = BotanicalChrome.text)
             Text("Unread conversations and pending requests", color = supporting)
+        }
+        item { Text("Spark requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text) }
+        confirmed?.let { message ->
+            item { NotificationCard { Text(message, color = accent) } }
+        }
+        actionError?.let { (peer, message) ->
+            if (page?.connections?.none { it.peerId == peer } != false) {
+                item { NotificationCard { Text(message, color = SubPageInk.Rose400) } }
+            }
+        }
+        if (loading) item {
+            NotificationCard {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), color = accent, strokeWidth = 2.dp)
+                    Text("Loading Spark requests…", color = supporting)
+                }
+            }
+        }
+        if (error != null) item {
+            NotificationCard {
+                Text(error.orEmpty(), color = supporting)
+                TextButton(onClick = { retry++ }) { Text("Retry Spark requests", color = accent) }
+            }
+        }
+        if (!loading && error == null && page?.connections.isNullOrEmpty()) item {
+            NotificationCard {
+                Text(if (page == null) "Spark requests are unavailable on this server." else "No pending requests on this page.", color = supporting)
+            }
+        }
+        items(page?.connections.orEmpty(), key = { "spark:" + it.peerId }) { entry ->
+            NotificationCard {
+                TextButton(onClick = { if (current()) onOpenProfile(entry.peerId) }) {
+                    Text(entry.name, color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+                }
+                entry.username?.let { Text("@$it", color = supporting) }
+                actionError?.takeIf { it.first == entry.peerId }?.let { Text(it.second, color = SubPageInk.Rose400) }
+                val stack = androidx.compose.ui.platform.LocalConfiguration.current.fontScale >= 1.3f
+                val actions: @Composable () -> Unit = {
+                    listOf("accept" to "Accept Spark", "decline" to "Decline").forEach { (action, label) ->
+                        val sending = pending == (entry.peerId to action)
+                        val accept = action == "accept"
+                        val foreground = if (accept) accent else SubPageInk.Rose400
+                        OutlinedButton(
+                            enabled = !busy && error == null,
+                            modifier = Modifier.heightIn(min = 48.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = foreground),
+                            border = BorderStroke(1.dp, if (sending) foreground else BotanicalChrome.border),
+                            onClick = {
+                                if (!current() || busy || error != null) return@OutlinedButton
+                                pending = entry.peerId to action
+                                actionError = null
+                                confirmed = null
+                                scope.launch {
+                                    try {
+                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision)
+                                        currentCoroutineContext().ensureActive()
+                                        if (!current()) return@launch
+                                        result.fold(
+                                            onSuccess = {
+                                                confirmed = if (accept) "Ignited: you’re connected with ${entry.name}." else "Request declined."
+                                                page = page?.let { existing ->
+                                                    existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
+                                                }
+                                            },
+                                            onFailure = {
+                                                actionError = entry.peerId to "Change not confirmed. The inbox is checking the latest request."
+                                                error = "Checking the request…"
+                                            },
+                                        )
+                                    } finally { pending = null }
+                                }
+                            },
+                        ) {
+                            if (sending) {
+                                CircularProgressIndicator(modifier = Modifier.size(14.dp), color = foreground, strokeWidth = 2.dp)
+                                Spacer(Modifier.width(6.dp))
+                            }
+                            Text(if (sending) "Saving…" else label)
+                        }
+                    }
+                }
+                if (stack) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { actions() }
+                else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+            }
+        }
+        item {
+            Row {
+                if (after.isNotEmpty()) TextButton(enabled = !busy, onClick = { page = null; loading = true; after = "" }) {
+                    Text("First page", color = accent)
+                }
+                page?.nextCursor?.let { cursor ->
+                    TextButton(enabled = !busy, onClick = { page = null; loading = true; after = cursor }) {
+                        Text("Next page", color = accent)
+                    }
+                }
+            }
         }
         item { Text("Unread conversations", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text) }
         if (unread.isEmpty()) item {
@@ -87,86 +185,6 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                     )
                 }
                 MirrorLucideIcon("LChevronRight", tint = accent, modifier = Modifier.size(16.dp))
-            }
-        }
-        item { Text("Spark requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text) }
-        if (loading) item {
-            NotificationCard {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), color = accent, strokeWidth = 2.dp)
-                    Text("Loading Spark requests…", color = supporting)
-                }
-            }
-        }
-        if (error != null) item {
-            NotificationCard {
-                Text(error.orEmpty(), color = supporting)
-                TextButton(onClick = { retry++ }) { Text("Retry Spark requests", color = accent) }
-            }
-        }
-        if (!loading && error == null && page?.connections.isNullOrEmpty()) item {
-            NotificationCard {
-                Text(if (page == null) "Spark requests are unavailable on this server." else "No pending requests on this page.", color = supporting)
-            }
-        }
-        items(page?.connections.orEmpty(), key = { "spark:" + it.peerId }) { entry ->
-            NotificationCard {
-                TextButton(onClick = { if (current()) onOpenProfile(entry.peerId) }) {
-                    Text(entry.name, color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
-                }
-                entry.username?.let { Text("@$it", color = supporting) }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("accept" to "Accept Spark", "decline" to "Decline").forEach { (action, label) ->
-                        val sending = pending == (entry.peerId to action)
-                        val accept = action == "accept"
-                        val foreground = if (accept) accent else SubPageInk.Rose400
-                        OutlinedButton(
-                            enabled = !busy,
-                            modifier = Modifier.heightIn(min = 48.dp),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = foreground),
-                            border = BorderStroke(1.dp, if (sending) foreground else BotanicalChrome.border),
-                            onClick = {
-                                if (!current() || busy) return@OutlinedButton
-                                pending = entry.peerId to action
-                                actionError = null
-                                scope.launch {
-                                    try {
-                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision)
-                                        currentCoroutineContext().ensureActive()
-                                        if (!current()) return@launch
-                                        result.fold(
-                                            onSuccess = {
-                                                page = page?.let { existing ->
-                                                    existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
-                                                }
-                                            },
-                                            onFailure = { actionError = it.message ?: "Request change was not confirmed." },
-                                        )
-                                    } finally { pending = null }
-                                }
-                            },
-                        ) {
-                            if (sending) {
-                                CircularProgressIndicator(modifier = Modifier.size(14.dp), color = foreground, strokeWidth = 2.dp)
-                                Spacer(Modifier.width(6.dp))
-                            }
-                            Text(if (sending) "Saving…" else label)
-                        }
-                    }
-                }
-            }
-        }
-        item {
-            if (actionError != null) Text(actionError.orEmpty(), color = SubPageInk.Rose400)
-            Row {
-                if (after.isNotEmpty()) TextButton(enabled = !busy, onClick = { page = null; loading = true; after = "" }) {
-                    Text("First page", color = accent)
-                }
-                page?.nextCursor?.let { cursor ->
-                    TextButton(enabled = !busy, onClick = { page = null; loading = true; after = cursor }) {
-                        Text("Next page", color = accent)
-                    }
-                }
             }
         }
     }

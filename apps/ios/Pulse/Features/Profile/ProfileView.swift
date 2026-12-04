@@ -1107,52 +1107,117 @@ private struct AnuxeveActions: View {
     }
 }
 
+@MainActor
 struct AnuxevePeerPanel: View {
     @ObservedObject var session: PulseSession
     let peer: String
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var pair: AnuxevePair?
-    @State private var error: String?
-    @State private var action: String?
+    @State private var readError: String?
+    @State private var actionError: String?
+    @State private var pending: Intent?
+    @State private var retry = 0
+    @State private var removeRevision: Int?
+    private struct Intent: Equatable {
+        let action: String
+        let revision: Int
+    }
+    private var accent: Color { botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop }
     var body: some View {
-        VStack(alignment:.leading,spacing:8) {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(pair.map { $0.state == "none" ? "Spark connection" : anuxeveStateLabel($0.state) } ?? "Spark connection",
+                  systemImage: pair?.state == "connected" ? "checkmark.circle.fill" : "sparkle")
+                .font(.headline)
+                .foregroundStyle(PulseTheme.titleOnPanel)
+                .accessibilityAddTraits(.isHeader)
+            Text(detail).font(.subheadline).foregroundStyle(PulseTheme.textSecondary)
             if let pair {
-                AnuxeveActions(state:pair.state,busy:action != nil) { action=$0 }
+                ForEach(anuxeveActions(pair.state).map { $0.0 }, id: \.self) { action in
+                    let label = pending?.action == action ? "Saving…" : anuxeveActions(pair.state).first { $0.0 == action }?.1 ?? action
+                    if action == "spark" || action == "accept" {
+                        Button(label) { submit(action, pair.revision) }
+                            .buttonStyle(.borderedProminent).tint(accent)
+                            .disabled(pending != nil || readError != nil)
+                            .frame(minHeight: 44)
+                    } else {
+                        Button(label, role: .destructive) {
+                            if action == "remove" { removeRevision = pair.revision }
+                            else { submit(action, pair.revision) }
+                        }
+                        .buttonStyle(.bordered).disabled(pending != nil || readError != nil)
+                        .frame(minHeight: 44)
+                    }
+                }
             }
-            if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
+            if let readError {
+                Text(readError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                Button("Retry connection") { retry += 1 }
+                    .disabled(pending != nil).frame(minHeight: 44)
+            }
+            if let actionError { Text(actionError).font(.caption).foregroundStyle(PulseTheme.textSecondary) }
         }
-        .task(id:session.sessionGeneration) {
-            let generation=session.sessionGeneration, client=session.api
-            guard client.userId == session.viewer?.id else {return}
-            while !Task.isCancelled && session.sessionGeneration == generation {
-                if action == nil { await refresh(client,generation) }
-                try? await Task.sleep(nanoseconds:15_000_000_000)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(PulseBotanicalPanelChrome())
+        .confirmationDialog("Remove connection?", isPresented: Binding(
+            get: { removeRevision != nil },
+            set: { if !$0 { removeRevision = nil } }
+        ), titleVisibility: .visible) {
+            if let revision = removeRevision {
+                Button("Remove connection", role: .destructive) { submit("remove", revision) }
+            }
+            Button("Keep connection", role: .cancel) { removeRevision = nil }
+        }
+        .task(id: "\(session.sessionGeneration):\(peer):\(scenePhase):\(pending != nil):\(retry)") {
+            let generation = session.sessionGeneration, client = session.api
+            guard scenePhase == .active, pending == nil, owns(client, generation) else { return }
+            while owns(client, generation) {
+                await refresh(client, generation)
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
             }
         }
-        .task(id:action) {
-            guard let action, let pair else { return }
-            let generation=session.sessionGeneration,client=session.api
-            guard client.userId == session.viewer?.id else {return}
+        .task(id: pending) {
+            guard let intent = pending else { return }
+            let generation = session.sessionGeneration, client = session.api
+            guard owns(client, generation) else { return }
+            defer { if owns(client, generation) { pending = nil } }
             do {
-                _ = try await client.anuxeveChange(peer,action:action,revision:pair.revision)
-                guard !Task.isCancelled,session.sessionGeneration == generation else { return }
-                await refresh(client,generation)
+                let receipt = try await client.anuxeveChange(peer, action: intent.action, revision: intent.revision)
+                guard owns(client, generation) else { return }
+                pair = receipt
             } catch {
-                guard !Task.isCancelled,session.sessionGeneration == generation else { return }
-                await refresh(client,generation)
-                guard !Task.isCancelled,session.sessionGeneration == generation else { return }
-                self.error="Connection changed or unavailable. Refresh before retrying."
+                guard owns(client, generation) else { return }
+                readError = "Checking connection…"
+                actionError = "Change not confirmed. We’ll check the latest connection before you try again."
             }
-            if !Task.isCancelled && session.sessionGeneration == generation {self.action=nil}
         }
     }
-    @MainActor private func refresh(_ client:PulseAPIClient,_ generation:UUID) async {
+    private var detail: String {
+        switch pair?.state {
+        case "none": return "Send a connection request. They decide whether to accept."
+        case "incoming": return "This person sent you a Spark."
+        case "outgoing": return "Your request is waiting for a response."
+        case "connected": return "You’re connected."
+        default: return readError == nil ? "Checking connection…" : "No connection actions are available."
+        }
+    }
+    private func owns(_ client: PulseAPIClient, _ generation: UUID) -> Bool {
+        !Task.isCancelled && session.sessionGeneration == generation && session.viewer?.id == client.userId
+    }
+    private func submit(_ action: String, _ revision: Int) {
+        guard pending == nil, readError == nil, pair?.revision == revision else { return }
+        actionError = nil
+        pending = Intent(action: action, revision: revision)
+    }
+    private func refresh(_ client: PulseAPIClient, _ generation: UUID) async {
         do {
-            let value=try await client.anuxevePair(peer)
-            guard !Task.isCancelled,session.sessionGeneration == generation else {return}
-            pair=value;error=nil
+            let value = try await client.anuxevePair(peer)
+            guard owns(client, generation), pending == nil else { return }
+            pair = value
+            readError = value == nil ? "This connection is unavailable." : nil
         } catch {
-            guard !Task.isCancelled,session.sessionGeneration == generation else {return}
-            pair=nil;self.error="Connections unavailable."
+            guard owns(client, generation), pending == nil else { return }
+            readError = "Could not refresh the connection."
         }
     }
 }

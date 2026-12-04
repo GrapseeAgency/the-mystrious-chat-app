@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -805,43 +807,115 @@ private fun AnuxeveActionRows(state: String, busy: Boolean, onAction: (String) -
 @Composable
 internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer: String) {
     val epoch = repository.attachmentSessionKey()
-    val bound = remember(repository,owner,epoch) { repository.boundToCurrentAccount() }
-    var pair by remember(bound,owner,peer,epoch) { mutableStateOf<app.pulse.protocol.AnuxevePairDto?>(null) }
-    var error by remember(bound,owner,peer,epoch) { mutableStateOf<String?>(null) }
-    var busy by remember(bound,owner,peer,epoch) { mutableStateOf(false) }
+    val bound = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
+    var pair by remember(bound, peer, epoch) { mutableStateOf<app.pulse.protocol.AnuxevePairDto?>(null) }
+    var readError by remember(bound, peer, epoch) { mutableStateOf<String?>(null) }
+    var actionError by remember(bound, peer, epoch) { mutableStateOf<String?>(null) }
+    var pending by remember(bound, peer, epoch) { mutableStateOf<String?>(null) }
+    var retry by remember(bound, peer, epoch) { mutableStateOf(0) }
+    var removeRevision by remember(bound, peer, epoch) { mutableStateOf<Long?>(null) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
     suspend fun refresh() {
         if (!current()) return
         val result = bound.anuxevePair(peer)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!current()) return
-        result.fold({ pair = it; error = null }, { pair = null; error = it.message ?: "Connection unavailable" })
+        if (!current() || pending != null) return
+        result.fold(
+            { value ->
+                pair = value
+                readError = if (value == null) "This connection is unavailable." else null
+            },
+            { readError = "Could not refresh the connection." },
+        )
     }
-    LaunchedEffect(bound,owner,peer,epoch) {
-        while (true) {
-            if (!busy) refresh()
+    LaunchedEffect(bound, owner, peer, epoch, retry, pending, lifecycle) {
+        if (pending != null || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED) return@LaunchedEffect
+        while (current()) {
+            refresh()
             kotlinx.coroutines.delay(15_000)
         }
     }
-    val value = pair
+    fun submit(action: String, revision: Long) {
+        if (!current() || pending != null || readError != null || pair?.revision != revision) return
+        pending = action
+        actionError = null
+        scope.launch {
+            try {
+                val result = bound.anuxeveChange(peer, action, revision)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (current()) result.fold(
+                    { pair = it },
+                    { actionError = "Change not confirmed. We’ll check the latest connection before you try again."; readError = "Checking connection…" },
+                )
+            } finally { if (current()) pending = null }
+        }
+    }
+
     if (!current()) return
-    if (value != null || error != null) Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-        if (value != null) AnuxeveActionRows(value.state,busy) { action ->
-            if (!busy && current()) {
-                busy = true
-                scope.launch {
-                    try {
-                        val result = bound.anuxeveChange(peer,action,value.revision)
-                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                        if (!current()) return@launch
-                        refresh()
-                        result.exceptionOrNull()?.let { error = it.message ?: "Connection changed. Refresh and try again." }
-                    } finally { if (current()) busy = false }
+    val value = pair
+    val state = value?.state
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 8.dp).clip(shape)
+            .background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, shape).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MirrorLucideIcon(if (state == "connected") "LCheck" else "LSparkles", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
+            Text(if (state == null || state == "none") "Spark connection" else anuxeveLabel(state),
+                color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        }
+        Text(when (state) {
+            "none" -> "Send a connection request. They decide whether to accept."
+            "incoming" -> "This person sent you a Spark."
+            "outgoing" -> "Your request is waiting for a response."
+            "connected" -> "You’re connected."
+            else -> if (readError == null) "Checking connection…" else "No connection actions are available."
+        }, color = BotanicalChrome.muted, fontSize = 13.sp)
+        if (value != null) {
+            anuxeveActions(value.state).forEach { (action, label) ->
+                val enabled = pending == null && readError == null
+                if (action == "spark" || action == "accept") {
+                    androidx.compose.material3.Button(
+                        onClick = { submit(action, value.revision) },
+                        enabled = enabled,
+                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                            containerColor = BotanicalChrome.accent,
+                            contentColor = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent),
+                        ),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    ) { Text(if (pending == action) "Saving…" else label) }
+                } else {
+                    androidx.compose.material3.TextButton(
+                        onClick = { if (action == "remove") removeRevision = value.revision else submit(action, value.revision) },
+                        enabled = enabled,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { Text(if (pending == action) "Saving…" else label, color = if (enabled) SubPageInk.Rose400 else BotanicalChrome.muted) }
                 }
             }
         }
-        error?.let { Text(it, color = MirrorArt.TextSoft, fontSize = 12.sp) }
+        readError?.let { message ->
+            Text(message, color = BotanicalChrome.muted, fontSize = 12.sp)
+            androidx.compose.material3.TextButton(onClick = { retry++ }, enabled = pending == null) {
+                Text("Retry connection", color = BotanicalChrome.accent)
+            }
+        }
+        actionError?.let { Text(it, color = BotanicalChrome.muted, fontSize = 12.sp) }
+    }
+    removeRevision?.let { revision ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { removeRevision = null },
+            title = { Text("Remove connection?") },
+            text = { Text("You’ll no longer be connected to this person.") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { removeRevision = null; submit("remove", revision) }) {
+                    Text("Remove", color = SubPageInk.Rose400)
+                }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { removeRevision = null }) { Text("Keep connection") } },
+        )
     }
 }
 
