@@ -72,15 +72,19 @@ func validSession(ctx context.Context,tx *sql.Tx,r *http.Request,owner string)er
 func blocked(ctx context.Context,tx *sql.Tx,a,b string)(bool,error){
  var yes bool;err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM blocks WHERE (blocker=$1 AND blocked=$2) OR (blocked=$1 AND blocker=$2))",a,b).Scan(&yes);return yes,err
 }
-type connectionRow struct{State string;Requester *string;Revision int64}
+type connectionRow struct{State string;Requester *string;Revision int64;SignalKind string}
 func getConnection(ctx context.Context,tx *sql.Tx,low,high string)(connectionRow,error){
- var c connectionRow;err:=tx.QueryRowContext(ctx,"SELECT state,requester,revision FROM connections WHERE low_id=$1 AND high_id=$2",low,high).Scan(&c.State,&c.Requester,&c.Revision)
+ var c connectionRow;err:=tx.QueryRowContext(ctx,"SELECT state,requester,revision,signal_kind FROM connections WHERE low_id=$1 AND high_id=$2",low,high).Scan(&c.State,&c.Requester,&c.Revision,&c.SignalKind)
  if errors.Is(err,sql.ErrNoRows){return connectionRow{State:"none"},nil};return c,err
 }
 func (c connectionRow) view(owner string)string{
  if c.State=="accepted"{return "connected"};if c.State=="none"{return "none"};if c.Requester!=nil&&*c.Requester==owner{return "outgoing"};return "incoming"
 }
-func connectionReceipt(owner,peer string,c connectionRow)map[string]any{return map[string]any{"ownerId":owner,"peerId":peer,"state":c.view(owner),"revision":c.Revision}}
+func connectionReceipt(owner,peer string,c connectionRow)map[string]any{
+ result:=map[string]any{"ownerId":owner,"peerId":peer,"state":c.view(owner),"revision":c.Revision,"supportsFlare":true}
+ if c.State!="none"{result["signalKind"]=c.SignalKind}
+ return result
+}
 func (s *server) connection(w http.ResponseWriter,r *http.Request)error{return s.connectionAction(w,r,false)}
 func (s *server) changeConnection(w http.ResponseWriter,r *http.Request)error{return s.connectionAction(w,r,true)}
 func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change bool)error{
@@ -88,7 +92,7 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`}
  if change{
   if err=decode(w,r,&b);err!=nil{return err}
-  if b.Revision<0||!oneOf(b.Action,"spark","accept","decline","cancel","remove"){return fail(400,"Invalid connection action.")}
+  if b.Revision<0||!oneOf(b.Action,"spark","flare","accept","decline","cancel","remove"){return fail(400,"Invalid connection action.")}
  }
  ctx:=r.Context()
  var options *sql.TxOptions
@@ -109,19 +113,27 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  if change{
   c,err=connectionTransition(c,owner,b.Action,b.Revision)
   if err!=nil{return err}
-  if _,err=tx.ExecContext(ctx,"INSERT INTO connections(low_id,high_id,state,requester,revision) VALUES($1,$2,$3,$4,$5) ON CONFLICT(low_id,high_id) DO UPDATE SET state=excluded.state,requester=excluded.requester,revision=excluded.revision",low,high,c.State,c.Requester,c.Revision);err!=nil{return err}
+  if oneOf(b.Action,"spark","flare"){
+   recipient,readErr:=readConnectionPreferences(ctx,tx,peer);if readErr!=nil{return readErr}
+   if !recipient.allowsNewRequest(b.Action){return fail(409,"This connection request is unavailable.")}
+  }
+  if b.Action=="accept"{if err=checkConnectionCapacity(ctx,tx,owner,peer);err!=nil{return err}}
+  if _,err=tx.ExecContext(ctx,"INSERT INTO connections(low_id,high_id,state,requester,revision,signal_kind) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(low_id,high_id) DO UPDATE SET state=excluded.state,requester=excluded.requester,revision=excluded.revision,signal_kind=excluded.signal_kind",low,high,c.State,c.Requester,c.Revision,c.SignalKind);err!=nil{return err}
  }
- if err=tx.Commit();err!=nil{return err};respond(w,200,connectionReceipt(owner,peer,c));return nil
+ result:=connectionReceipt(owner,peer,c)
+ preferences,err:=readConnectionPreferences(ctx,tx,owner);if err!=nil{return err}
+ result["preferredSignal"]=preferences.Preferred
+ if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
 }
 func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming","outgoing"){return fail(400,"Invalid page.")}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username,c.state,c.requester,c.revision FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state<>'none' AND a.id COLLATE \"C\">$2 AND ($3='all' OR (c.state='pending' AND (($3='incoming' AND c.requester<>$1) OR ($3='outgoing' AND c.requester=$1)))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",owner,after,filter)
+ rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username,c.state,c.requester,c.revision,c.signal_kind FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state<>'none' AND a.id COLLATE \"C\">$2 AND ($3='all' OR (c.state='pending' AND (($3='incoming' AND c.requester<>$1) OR ($3='outgoing' AND c.requester=$1)))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",owner,after,filter)
  if err!=nil{return err};defer rows.Close()
  items:=[]map[string]any{}
- for rows.Next(){var id,name,username string;var c connectionRow;if err=rows.Scan(&id,&name,&username,&c.State,&c.Requester,&c.Revision);err!=nil{return err};items=append(items,map[string]any{"peerId":id,"name":name,"username":username,"state":c.view(owner),"revision":c.Revision})}
+ for rows.Next(){var id,name,username string;var c connectionRow;if err=rows.Scan(&id,&name,&username,&c.State,&c.Requester,&c.Revision,&c.SignalKind);err!=nil{return err};items=append(items,map[string]any{"peerId":id,"name":name,"username":username,"state":c.view(owner),"revision":c.Revision,"signalKind":c.SignalKind})}
  if err=rows.Err();err!=nil{return err};var next any;if len(items)>50{items=items[:50];next=items[49]["peerId"]}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")

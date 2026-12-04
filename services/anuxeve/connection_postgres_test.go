@@ -161,4 +161,73 @@ func TestConnectionPostgres(t *testing.T) {
 	check(call("test_a", http.MethodGet, "/test_b", "", 200), "state", "none")
 	count("test_b", 0)
 
+	route(mux, "GET /api/anuxeve/connection-preferences", s.getConnectionPreferences)
+	route(mux, "POST /api/anuxeve/connection-preferences", s.setConnectionPreferences)
+	pref := func(actor, method, body string, status int) map[string]any {
+		t.Helper()
+		r := httptest.NewRequest(method, "/api/anuxeve/connection-preferences", strings.NewReader(body)).WithContext(ctx)
+		r.Header.Set("Authorization", "Bearer "+actor)
+		r.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, r)
+		var result map[string]any
+		if w.Code != status || json.Unmarshal(w.Body.Bytes(), &result) != nil {
+			t.Fatalf("preference response: %d %s", w.Code, w.Body.String())
+		}
+		return result
+	}
+	check(pref("test_a", "GET", "", 200), "preferredSignal", "spark")
+	check(pref("test_a", "POST", `{"preferredSignal":"flare","revision":0}`, 200), "revision", float64(1))
+	check(pref("test_a", "POST", `{"preferredSignal":"flare","revision":0}`, 200), "revision", float64(1))
+	pref("test_a", "POST", `{"preferredSignal":"spark","revision":0}`, 409)
+	check(pref("test_c", "GET", "", 200), "preferredSignal", "spark")
+	check(call("test_a", "GET", "/test_c", "", 200), "preferredSignal", "flare")
+	check(pref("test_c", "POST", `{"acceptsFlare":false,"revision":0}`, 200), "acceptsFlare", false)
+	mutate("test_a", "test_c", "flare", 0, 409)
+	check(call("test_a", "GET", "/test_c", "", 200), "revision", float64(0))
+	check(pref("test_c", "POST", `{"acceptsFlare":true,"revision":1}`, 200), "acceptsFlare", true)
+
+	check(mutate("test_a", "test_c", "flare", 0, 200), "signalKind", "flare")
+	received := call("test_c", http.MethodGet, "?filter=incoming", "", 200)["connections"].([]any)
+	if len(received) != 1 {
+		t.Fatalf("expected a single received Flare, got %d", len(received))
+	}
+	check(received[0].(map[string]any), "signalKind", "flare")
+	check(mutate("test_c", "test_a", "accept", 1, 200), "signalKind", "flare")
+	check(call("test_a", http.MethodGet, "/test_c", "", 200), "signalKind", "flare")
+	// An owner's cap is never included in a receipt for someone else. Pending
+	// requests do not consume capacity, and a rejected accept leaves the request intact.
+	check(pref("test_a", "POST", `{"connectionLimit":1,"revision":1}`, 200), "connectionLimit", float64(1))
+	check(pref("test_b", "GET", "", 200), "connectionLimit", float64(0))
+	check(call("test_b", "GET", "/test_a", "", 200), "connectionLimit", nil)
+	prior := int(call("test_b", "GET", "/test_a", "", 200)["revision"].(float64))
+	mutate("test_a", "test_b", "spark", prior, 200)
+	mutate("test_b", "test_a", "accept", prior+1, 409)
+	check(call("test_b", "GET", "/test_a", "", 200), "state", "incoming")
+	check(call("test_b", "GET", "/test_a", "", 200), "revision", float64(prior+1))
+	check(call("test_c", "GET", "/test_a", "", 200), "state", "connected")
+	check(mutate("test_a", "test_c", "remove", 2, 200), "signalKind", nil)
+	check(mutate("test_b", "test_a", "accept", prior+1, 200), "state", "connected")
+
+	if _, err = db.ExecContext(ctx, "INSERT INTO close_friends(owner_id,peer_id) VALUES ('test_a','test_b'),('test_b','test_a')"); err != nil {
+		t.Fatal(err)
+	}
+	mutate("test_b", "test_a", "remove", prior+2, 200)
+	var hiddenCircleCount, advancedRevisions int
+	if err = db.QueryRowContext(ctx, "SELECT (SELECT count(*) FROM close_friends),(SELECT count(*) FROM circle_revisions WHERE revision=1)").Scan(&hiddenCircleCount, &advancedRevisions); err != nil {
+		t.Fatal(err)
+	}
+	if hiddenCircleCount != 0 || advancedRevisions != 2 {
+		t.Fatalf("disconnect left old audience grants or revisions: %d, %d", hiddenCircleCount, advancedRevisions)
+	}
+	// A stale grant written by an old server must not revive on re-accept.
+	if _, err = db.ExecContext(ctx, "INSERT INTO close_friends(owner_id,peer_id) VALUES ('test_a','test_b')"); err != nil {
+		t.Fatal(err)
+	}
+	mutate("test_a", "test_b", "spark", prior+3, 200)
+	mutate("test_b", "test_a", "accept", prior+4, 200)
+	if err = db.QueryRowContext(ctx, "SELECT count(*) FROM close_friends").Scan(&hiddenCircleCount); err != nil || hiddenCircleCount != 0 {
+		t.Fatalf("reconnect revived an old audience grant: %d, %v", hiddenCircleCount, err)
+	}
+
 }

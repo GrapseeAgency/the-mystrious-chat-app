@@ -77,6 +77,8 @@ import app.pulse.protocol.WirePulsePrefs
 import app.pulse.android.SessionViewModel
 import app.pulse.ui.PulseUiTheme
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 
@@ -1844,6 +1846,8 @@ private fun PrivacySection(
         )
     }
 
+    ConnectionSignalSettings(repository)
+    repository.viewerId?.let { owner -> AnuxeveCirclesPanel(repository, owner) }
     SettingsGroup("Safety") {
         Row(
             Modifier
@@ -1995,6 +1999,137 @@ private fun PrivacySection(
     SettingsFooterNote(
         "These sync to your Pulse account and are enforced server-side - hidden last-seen also hides your online status, hidden typing ends the relay before it reaches anyone, and blocked accounts cannot DM you.",
     )
+}
+
+@Composable
+private fun ConnectionSignalSettings(repository: PulseRepository) {
+    val owner = repository.viewerId
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
+    var receipt by remember(bound, owner, epoch) { mutableStateOf<app.pulse.protocol.AnuxeveConnectionPreferencesDto?>(null) }
+    var error by remember(bound, owner, epoch) { mutableStateOf<String?>(null) }
+    var unavailable by remember(bound, owner, epoch) { mutableStateOf(false) }
+    var busy by remember(bound, owner, epoch) { mutableStateOf(false) }
+    var retry by remember(bound, owner, epoch) { mutableStateOf(0) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    fun owns() = owner != null && epoch != null && repository.viewerId == owner &&
+        repository.attachmentSessionKey() == epoch && bound.viewerId == owner
+    suspend fun load() {
+        val result = bound.anuxeveConnectionPreferences()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!owns()) return
+        result.fold(
+            onSuccess = { observed ->
+                if (observed == null || observed.revision >= (receipt?.revision ?: -1)) {
+                    receipt = observed; unavailable = observed == null; error = null
+                }
+            },
+            onFailure = { error = "Could not check the preference." },
+        )
+    }
+    LaunchedEffect(bound, owner, epoch, retry, lifecycle) {
+        if (!owns() || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED) return@LaunchedEffect
+        bound.connectionRefreshes().takeWhile { owns() }.collect {
+            if (!busy) {
+                busy = true
+                try { load() } finally { if (owns()) busy = false }
+            }
+            delay(1500)
+        }
+    }
+    fun save(saved: app.pulse.protocol.AnuxeveConnectionPreferencesDto, preferred: String? = null, spark: Boolean? = null, flare: Boolean? = null, limit: Int? = null) {
+        if (!owns() || busy || receipt?.revision != saved.revision || saved.matches(preferred, spark, flare, limit)) return
+        busy = true
+        scope.launch {
+            try {
+                val result = bound.setAnuxeveConnectionPreferences(saved.revision, preferred, spark, flare, limit)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (owns()) {
+                    val accepted = result.getOrNull()
+                    if (accepted != null) receipt = accepted
+                    else {
+                        load()
+                        if (owns() && receipt?.matches(preferred, spark, flare, limit) != true) {
+                            error = "Change not confirmed. Refresh before trying again."
+                        }
+                    }
+                }
+            } finally { if (owns()) busy = false }
+        }
+    }
+    if (!owns()) return
+    SettingsGroup("Connections") {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Text("Preferred request", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+            Text("Shown first when you connect from a profile. This is private and does not send anything.", color = BotanicalChrome.muted, fontSize = 12.sp)
+            receipt?.let { saved ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("spark" to "Spark", "flare" to "Flare").forEach { (kind, label) ->
+                        androidx.compose.material3.FilterChip(
+                            selected = saved.preferredSignal == kind,
+                            enabled = !busy && error == null,
+                            colors = profileBotanicalChipColors(),
+                            label = { Text(label) },
+                            onClick = { save(saved, preferred = kind) },
+                        )
+                    }
+                }
+            }
+            receipt?.let { saved ->
+                Text("Incoming requests", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+                Text("Turning a request type off affects new requests only.", color = BotanicalChrome.muted, fontSize = 12.sp)
+                listOf("Spark" to saved.acceptsSpark, "Flare" to saved.acceptsFlare).forEach { (kind, checked) ->
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                            .toggleable(value = checked, enabled = !busy && error == null, role = Role.Switch) { enabled ->
+                                if (kind == "Spark") save(saved, spark = enabled) else save(saved, flare = enabled)
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("Allow $kind requests", Modifier.weight(1f), color = BotanicalChrome.text)
+                        androidx.compose.material3.Switch(checked = checked, onCheckedChange = null, enabled = !busy && error == null)
+                    }
+                }
+            }
+            receipt?.let { saved ->
+                saved.connectionLimit?.let { limit ->
+                    var input by remember(owner, epoch, limit) { mutableStateOf(limit.toString()) }
+                    val value = input.toIntOrNull()
+                    Text("Connection limit", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+                    Text("Applies to future connections. Existing connections stay in place. Set 0 for no limit.",
+                        color = BotanicalChrome.muted, fontSize = 12.sp)
+                    androidx.compose.material3.OutlinedTextField(
+                        value = input,
+                        onValueChange = { if (it.length <= 10 && it.all { digit -> digit in '0'..'9' }) input = it },
+                        enabled = !busy && error == null,
+                        singleLine = true,
+                        isError = value == null && input.isNotEmpty(),
+                        label = { Text("Maximum connections") },
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                            keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
+                        ),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (input.isNotEmpty() && value == null) {
+                        Text("Enter a smaller number.", color = SubPageInk.Rose400, fontSize = 12.sp)
+                    }
+                    androidx.compose.material3.TextButton(
+                        enabled = !busy && error == null && value != null && value != limit,
+                        onClick = { value?.let { save(saved, limit = it) } },
+                    ) { Text("Save limit", color = BotanicalChrome.accent) }
+                }
+            }
+            if (busy) Text("Checking preference…", color = BotanicalChrome.muted, fontSize = 12.sp)
+            if (unavailable) Text("Connection preferences are unavailable on this server.", color = BotanicalChrome.muted, fontSize = 12.sp)
+            error?.let {
+                Text(it, color = SubPageInk.Rose400, fontSize = 12.sp)
+                androidx.compose.material3.TextButton(enabled = !busy, onClick = { retry++ }) {
+                    Text("Refresh preference", color = BotanicalChrome.accent)
+                }
+            }
+        }
+    }
 }
 
 // REALTIME

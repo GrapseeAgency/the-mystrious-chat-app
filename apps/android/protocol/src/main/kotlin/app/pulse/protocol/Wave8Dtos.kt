@@ -194,9 +194,29 @@ fun WirePulsePrefs.selectSettingsFields(keys: Set<String>): WirePulsePrefs =
 
 /** Anuxeve preview receipts are strict, never default missing server fields. */
 @Serializable
-data class AnuxevePairDto(val ownerId: String, val peerId: String, val state: String, val revision: Long)
+data class AnuxevePairDto(
+    val ownerId: String, val peerId: String, val state: String, val revision: Long,
+    val signalKind: String? = null, val supportsFlare: Boolean = false, val preferredSignal: String? = null,
+)
 @Serializable
-data class AnuxeveConnectionDto(val peerId: String, val name: String, val username: String?, val state: String, val revision: Long)
+data class AnuxeveConnectionDto(
+    val peerId: String, val name: String, val username: String?, val state: String, val revision: Long,
+    val signalKind: String? = null,
+)
+@Serializable
+data class AnuxeveConnectionPreferencesDto(
+    val ownerId: String, val preferredSignal: String, val revision: Long,
+    val acceptsSpark: Boolean = true, val acceptsFlare: Boolean = true,
+    val connectionLimit: Int? = null,
+) {
+    fun matches(preferred: String?, spark: Boolean?, flare: Boolean?, limit: Int?): Boolean =
+        (preferred == null || preferredSignal == preferred) &&
+            (spark == null || acceptsSpark == spark) && (flare == null || acceptsFlare == flare) && (limit == null || connectionLimit == limit)
+    fun confirmed(owner: String): AnuxeveConnectionPreferencesDto {
+        require(owner.isNotBlank() && ownerId == owner && revision >= 0 && preferredSignal in setOf("spark", "flare") && (connectionLimit ?: 0) >= 0)
+        return this
+    }
+}
 @Serializable
 data class AnuxeveIncomingCountDto(val ownerId: String, val pendingCount: Int)
 @Serializable
@@ -206,21 +226,29 @@ data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int
 
 object AnuxeveSocialWire {
     private val states = setOf("none", "incoming", "outgoing", "connected")
-    private val actions = mapOf("spark" to "outgoing", "accept" to "connected", "decline" to "none", "cancel" to "none", "remove" to "none")
+    private val actions = mapOf("spark" to "outgoing", "flare" to "outgoing", "accept" to "connected", "decline" to "none", "cancel" to "none", "remove" to "none")
     fun pair(value: AnuxevePairDto, owner: String, peer: String, action: String? = null, revision: Long? = null): AnuxevePairDto {
         if (owner.isBlank() || peer.isBlank() || owner == peer || value.ownerId != owner || value.peerId != peer ||
-            value.state !in states || value.revision < 0 || (action != null && (revision == null || !confirmsTransition(value, action, revision))))
+            value.state !in states || value.revision < 0 || !validKind(value.signalKind) || !validKind(value.preferredSignal) ||
+            (value.state == "none" && value.signalKind != null) || (value.state != "none" && value.supportsFlare && value.signalKind == null) || (action != null && (revision == null || !confirmsTransition(value, action, revision))))
             throw kotlinx.serialization.SerializationException("Connection receipt was not confirmed")
         return value
     }
     /** A follow-up snapshot can prove the resulting state, not who triggered it. */
     fun confirmsTransition(value: AnuxevePairDto, action: String, prior: Long): Boolean =
-        prior >= 0 && prior < Long.MAX_VALUE && value.revision == prior + 1 && actions[action] == value.state
+        prior >= 0 && prior < Long.MAX_VALUE && value.revision == prior + 1 && actions[action] == value.state &&
+            when (action) {
+                "flare" -> value.signalKind == "flare"
+                "spark" -> value.signalKind == null || value.signalKind == "spark"
+                else -> true
+            }
+
+    private fun validKind(kind: String?): Boolean = kind == null || kind == "spark" || kind == "flare"
 
     fun page(value: AnuxeveConnectionsDto, owner: String, after: String): AnuxeveConnectionsDto {
         val ids = value.connections.map { it.peerId }
         if (value.ownerId != owner || ids.size > 50 || ids.toSet().size != ids.size || ids.any { it.isBlank() || it == owner || it <= after } ||
-            ids.zipWithNext().any { (a,b) -> a >= b } || value.connections.any { it.state !in states || it.state == "none" || it.revision < 1 } ||
+            ids.zipWithNext().any { (a,b) -> a >= b } || value.connections.any { it.state !in states || it.state == "none" || it.revision < 1 || !validKind(it.signalKind) } ||
             (value.nextCursor != null && (ids.size != 50 || value.nextCursor != ids.lastOrNull())))
             throw kotlinx.serialization.SerializationException("Connection page was not confirmed")
         return value

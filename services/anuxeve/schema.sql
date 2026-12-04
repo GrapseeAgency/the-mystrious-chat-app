@@ -58,6 +58,19 @@ CREATE TABLE IF NOT EXISTS connections(
  CHECK(low_id COLLATE "C" < high_id COLLATE "C"),
  CHECK((state='none' AND requester IS NULL) OR (state<>'none' AND requester IS NOT NULL AND requester IN (low_id,high_id)))
 );
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS preferred_connection_signal text NOT NULL DEFAULT 'spark'
+ CHECK (preferred_connection_signal IN ('spark','flare'));
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS connection_signal_revision bigint NOT NULL DEFAULT 0
+ CHECK (connection_signal_revision>=0);
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS accepts_spark_requests boolean NOT NULL DEFAULT true;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS accepts_flare_requests boolean NOT NULL DEFAULT true;
+-- Zero means unlimited. Changing the setting never deletes connections.
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS connection_limit integer NOT NULL DEFAULT 0
+ CHECK(connection_limit >= 0);
+CREATE INDEX IF NOT EXISTS connections_accepted_low_idx ON connections(low_id,high_id) WHERE state='accepted';
+CREATE INDEX IF NOT EXISTS connections_accepted_high_idx ON connections(high_id,low_id) WHERE state='accepted';
+ALTER TABLE connections ADD COLUMN IF NOT EXISTS signal_kind text NOT NULL DEFAULT 'spark'
+ CHECK (signal_kind IN ('spark','flare'));
 CREATE TABLE IF NOT EXISTS rooms(
  id text PRIMARY KEY,
  low_id text NOT NULL REFERENCES accounts(id),
@@ -357,6 +370,26 @@ BEGIN
 END $anuxeve$;
 DROP TRIGGER IF EXISTS anuxeve_circle_events ON close_friends;
 CREATE TRIGGER anuxeve_circle_events AFTER INSERT OR DELETE ON close_friends FOR EACH ROW EXECUTE FUNCTION anuxeve_circle_event();
+-- An explicit disconnect revokes both directional grants. Re-acceptance also
+-- clears stranded grants from older servers; it never restores story access.
+CREATE OR REPLACE FUNCTION anuxeve_retire_pair_circles() RETURNS trigger LANGUAGE plpgsql AS $anuxeve$
+BEGIN
+ IF (OLD.state='accepted') = (NEW.state='accepted') THEN RETURN NULL; END IF;
+ WITH retired AS (
+  DELETE FROM close_friends
+  WHERE (owner_id=NEW.low_id AND peer_id=NEW.high_id)
+     OR (owner_id=NEW.high_id AND peer_id=NEW.low_id)
+  RETURNING owner_id
+ )
+ INSERT INTO circle_revisions(owner_id,revision)
+ SELECT owner_id,1 FROM retired ORDER BY owner_id COLLATE "C"
+ ON CONFLICT(owner_id) DO UPDATE SET revision=circle_revisions.revision+1
+ WHERE circle_revisions.revision<9223372036854775807;
+ RETURN NULL;
+END $anuxeve$;
+DROP TRIGGER IF EXISTS anuxeve_retire_pair_circles ON connections;
+CREATE TRIGGER anuxeve_retire_pair_circles AFTER UPDATE OF state ON connections
+FOR EACH ROW EXECUTE FUNCTION anuxeve_retire_pair_circles();
 CREATE TABLE IF NOT EXISTS direct_calls(
  id text PRIMARY KEY,
  room_id text NOT NULL REFERENCES rooms(id),

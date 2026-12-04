@@ -783,24 +783,35 @@ internal fun AnuxeveProfileScene(theme:String="classic") {
 }
 
 
-private fun anuxeveActions(state: String): List<Pair<String,String>> = when (state) {
-    "none" -> listOf("spark" to "Spark")
-    "incoming" -> listOf("accept" to "Accept Spark","decline" to "Decline")
-    "outgoing" -> listOf("cancel" to "Cancel request")
+internal fun connectionSignalName(signal: String?) = if (signal == "flare") "Flare" else "Spark"
+internal fun connectionActionMessage(error: Throwable): String? = error.message?.takeIf {
+    it in setOf(
+        "Your connection limit has been reached. Change it in Settings or remove a connection.",
+        "This connection cannot be accepted right now.",
+        "This connection request is unavailable.",
+    )
+}
+internal fun connectionPendingName(signal: String?) = if (signal == "flare") "Flaring" else "Sparking"
+internal fun connectionAcceptedName(signal: String?) = if (signal == "flare") "Linked" else "Ignited"
+
+private fun anuxeveActions(state: String, kind: String? = null, supportsFlare: Boolean = false): List<Pair<String,String>> = when (state) {
+    "none" -> if (supportsFlare) listOf("spark" to "Spark", "flare" to "Flare") else listOf("spark" to "Spark")
+    "incoming" -> listOf("accept" to "Accept ${connectionSignalName(kind)}", "decline" to "Decline")
+    "outgoing" -> listOf("cancel" to "Withdraw ${connectionSignalName(kind)}")
     "connected" -> listOf("remove" to "Remove connection")
     else -> emptyList()
 }
-private fun anuxeveLabel(state: String) = when (state) {
-    "incoming" -> "Spark received"
-    "outgoing" -> "Sparking"
-    "connected" -> "Ignited"
+private fun anuxeveLabel(state: String, kind: String?) = when (state) {
+    "incoming" -> "${connectionSignalName(kind)} received"
+    "outgoing" -> connectionPendingName(kind)
+    "connected" -> connectionAcceptedName(kind)
     else -> "Not connected"
 }
 
 @Composable
-private fun AnuxeveActionRows(state: String, busy: Boolean, onAction: (String) -> Unit) {
-    Text(anuxeveLabel(state), color = MirrorArt.TextSoft, fontSize = 12.sp)
-    anuxeveActions(state).forEach { (action,label) ->
+private fun AnuxeveActionRows(state: String, kind: String?, busy: Boolean, onAction: (String) -> Unit) {
+    Text(anuxeveLabel(state, kind), color = MirrorArt.TextSoft, fontSize = 12.sp)
+    anuxeveActions(state, kind).forEach { (action,label) ->
         androidx.compose.material3.OutlinedButton(onClick = { onAction(action) }, enabled = !busy,
             modifier = Modifier.fillMaxWidth()) { Text(label, color = MirrorArt.Text) }
     }
@@ -849,7 +860,7 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (current()) result.fold(
                     { pair = it },
-                    {
+                    { failure ->
                         val observed = bound.anuxevePair(peer).getOrNull()
                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
                         if (current() && observed != null &&
@@ -857,7 +868,8 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
                             pair = observed
                             actionError = null
                         } else if (current()) {
-                            actionError = "The change wasn’t confirmed. Review the current connection before trying again."
+                            actionError = connectionActionMessage(failure)
+                                ?: "The change wasn’t confirmed. Review the current connection before trying again."
                             readError = "Checking connection…"
                         }
                     },
@@ -877,20 +889,21 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MirrorLucideIcon(if (state == "connected") "LCheck" else "LSparkles", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
-            Text(if (state == null || state == "none") "Spark connection" else anuxeveLabel(state),
+            Text(if (state == null || state == "none") "Connect" else anuxeveLabel(state, value?.signalKind),
                 color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
         Text(when (state) {
             "none" -> "Send a connection request. They decide whether to accept."
-            "incoming" -> "This person sent you a Spark."
+            "incoming" -> "This person sent you a ${connectionSignalName(value?.signalKind)}."
             "outgoing" -> "Your request is waiting for a response."
             "connected" -> "You’re connected."
             else -> if (readError == null) "Checking connection…" else "No connection actions are available."
         }, color = BotanicalChrome.muted, fontSize = 13.sp)
         if (value != null) {
-            anuxeveActions(value.state).forEach { (action, label) ->
+            anuxeveActions(value.state, value.signalKind, value.supportsFlare)
+                .sortedByDescending { it.first == value.preferredSignal }.forEach { (action, label) ->
                 val enabled = pending == null && readError == null
-                if (action == "spark" || action == "accept") {
+                if (action == "spark" || action == "flare" || action == "accept") {
                     androidx.compose.material3.Button(
                         onClick = { submit(action, value.revision) },
                         enabled = enabled,
@@ -1040,7 +1053,7 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MirrorArt.Panel).padding(12.dp)) {
                         Text(entry.name,color=MirrorArt.Text,fontWeight=FontWeight.SemiBold)
                         entry.username?.let { Text("@"+it,color=MirrorArt.TextSoft,fontSize=12.sp) }
-                        AnuxeveActionRows(entry.state,busy) { action ->
+                        AnuxeveActionRows(entry.state,entry.signalKind,busy) { action ->
                             if (!busy && current()) {
                                 busy=true
                                 scope.launch {

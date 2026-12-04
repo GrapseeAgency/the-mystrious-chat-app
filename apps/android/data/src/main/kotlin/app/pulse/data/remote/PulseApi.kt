@@ -1867,6 +1867,24 @@ class PulseApi(
         get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
             app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after)
         }
+    suspend fun anuxeveConnectionPreferences(owner: String): PulseResult<app.pulse.protocol.AnuxeveConnectionPreferencesDto> =
+        get("/api/anuxeve/connection-preferences") {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionPreferencesDto.serializer(), it).confirmed(owner)
+        }
+
+    suspend fun setAnuxeveConnectionPreferences(
+        owner: String, revision: Long, preferred: String?, spark: Boolean?, flare: Boolean?, limit: Int?,
+    ): PulseResult<app.pulse.protocol.AnuxeveConnectionPreferencesDto> =
+        post("/api/anuxeve/connection-preferences", buildJsonObject {
+            put("revision", revision)
+            preferred?.let { put("preferredSignal", it) }
+            spark?.let { put("acceptsSpark", it) }
+            flare?.let { put("acceptsFlare", it) }
+            limit?.let { put("connectionLimit", it) }
+        }) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionPreferencesDto.serializer(), it).confirmed(owner)
+                .also { require(it.matches(preferred, spark, flare, limit) && it.revision >= revision) }
+        }
     suspend fun anuxeveIncomingSparkCount(owner: String): PulseResult<Int> =
         get("/api/anuxeve/connections/incoming-count?ownerId=" + anuxeveQuery(owner)) {
             val badge = PulseJson.decodeFromString(app.pulse.protocol.AnuxeveIncomingCountDto.serializer(), it)

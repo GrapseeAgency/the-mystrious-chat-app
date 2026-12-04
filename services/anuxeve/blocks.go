@@ -19,7 +19,7 @@ func blockState(ctx context.Context,tx *sql.Tx,owner,peer string)(bool,error){
 const unblockRetiringConnection = `WITH removed AS (
  DELETE FROM blocks WHERE blocker=$1 AND blocked=$2 RETURNING 1
 )
-UPDATE connections SET state='none', requester=NULL, revision=revision+1
+UPDATE connections SET state='none', requester=NULL, signal_kind='spark', revision=revision+1
 WHERE low_id=$3 AND high_id=$4 AND state<>'none' AND EXISTS (SELECT 1 FROM removed)`
 
 func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,native bool)error{
@@ -57,7 +57,7 @@ func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,
   if !stale&&!replayed{
    if *desired{
     if _,err=tx.ExecContext(ctx,"INSERT INTO blocks(blocker,blocked) VALUES($1,$2) ON CONFLICT DO NOTHING",owner,peer);err!=nil{return err}
-    if _,err=tx.ExecContext(ctx,"UPDATE connections SET state='none',requester=NULL,revision=revision+1 WHERE low_id=$1 AND high_id=$2 AND state<>'none'",low,high);err!=nil{return err}
+    if _,err=tx.ExecContext(ctx,"UPDATE connections SET state='none',requester=NULL,signal_kind='spark',revision=revision+1 WHERE low_id=$1 AND high_id=$2 AND state<>'none'",low,high);err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"DELETE FROM close_friends WHERE (owner_id=$1 AND peer_id=$2) OR (owner_id=$2 AND peer_id=$1)",owner,peer);err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"DELETE FROM room_typing WHERE room_id IN (SELECT id FROM rooms WHERE low_id=$1 AND high_id=$2)",low,high);err!=nil{return err}
    }else{

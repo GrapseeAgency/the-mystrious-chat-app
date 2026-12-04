@@ -41,8 +41,8 @@ internal fun AnuxeveCirclesPanel(repository:PulseRepository,owner:String,modifie
    val r=data
    if(r==null&&error==null)CircularProgressIndicator(color=BotanicalChrome.accent)
    if(r!=null){
-    Text("Applies to every active story. Close friends must also share a conversation.",color=MirrorArt.TextSoft)
-    listOf("peers" to "Conversation peers","close" to "Close friends","private" to "Only me").forEach{(key,label)->
+    Text("The default applies to new stories. Changes to your close friends list also affect active close-friends stories.",color=MirrorArt.TextSoft)
+    listOf("peers" to "Connections","close" to "Close friends","private" to "Only me").forEach{(key,label)->
      Row{RadioButton(selected=mode==key,onClick={mode=key},enabled=!busy,colors=RadioButtonDefaults.colors(selectedColor=BotanicalChrome.accent,unselectedColor=BotanicalChrome.muted));Text(label,modifier=Modifier.padding(top=14.dp),color=MirrorArt.Text)}
     }
     Text("Close friends · ${selected.size}/100",color=MirrorArt.Text)
@@ -60,9 +60,9 @@ internal fun AnuxeveCirclesPanel(repository:PulseRepository,owner:String,modifie
      scope.launch{try{
       val result=bound.anuxeveCirclesSave(requestedMode,r.revision,ids)
       currentCoroutineContext().ensureActive();if(!current())return@launch
-      result.fold(onSuccess={data=it;mode=it.mode;selected=it.selected;after=""},onFailure={error=it.message?:"Save not confirmed."})
+      result.fold(onSuccess={data=it;mode=it.mode;selected=it.selected;after="";search=""},onFailure={error=it.message?:"Save not confirmed."})
      }finally{busy=false}}
-    },enabled=!busy){Text(if(busy)"Saving…" else "Save audience")}
+    },enabled=!busy&&error==null){Text(if(busy)"Saving…" else "Save audience")}
    }
    error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    TextButton(onClick={data=null;after="";error=null;request++},enabled=!busy){Text("Reload saved settings")}

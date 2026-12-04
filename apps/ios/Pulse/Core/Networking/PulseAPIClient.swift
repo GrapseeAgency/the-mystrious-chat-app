@@ -1087,11 +1087,31 @@ public struct PulseAPIClient: Sendable {
             let ids = page.connections.map(\.peerId)
             guard page.ownerId == userId, ids.count <= 50, Set(ids).count == ids.count,
                   ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
-                  ids == ids.sorted(), page.connections.allSatisfy({ ["incoming","outgoing","connected"].contains($0.state) && $0.revision > 0 }),
+                  ids == ids.sorted(), page.connections.allSatisfy({ ["incoming","outgoing","connected"].contains($0.state) && $0.revision > 0 && validConnectionSignal($0.signalKind) }),
                   page.nextCursor == nil || (ids.count == 50 && page.nextCursor == ids.last)
             else { throw Failure(kind:.validation,message:"Connection page was not confirmed.") }
             return page
         } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
+    public func anuxeveConnectionPreferences() async throws -> AnuxeveConnectionPreferences? {
+        do {
+            let result: AnuxeveConnectionPreferences = try await get("/api/anuxeve/connection-preferences")
+            return try result.confirm(owner: userId)
+        } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
+
+    public func setAnuxeveConnectionPreferences(revision: Int, signal: String?, spark: Bool?, flare: Bool?, limit: Int?) async throws -> AnuxeveConnectionPreferences {
+        var body: [String: Any] = ["revision": revision]
+        if let signal { body["preferredSignal"] = signal }
+        if let spark { body["acceptsSpark"] = spark }
+        if let flare { body["acceptsFlare"] = flare }
+        if let limit { body["connectionLimit"] = limit }
+        let data = try await postRaw("/api/anuxeve/connection-preferences", body: body)
+        let result = try decoder.decode(AnuxeveConnectionPreferences.self, from: data).confirm(owner: userId)
+        guard result.matches(signal: signal, spark: spark, flare: flare, limit: limit), result.revision >= revision else {
+            throw Failure(kind: .validation, message: "Connection preference not confirmed.")
+        }
+        return result
     }
     public func anuxeveIncomingSparkCount() async throws -> Int? {
         struct Receipt: Decodable { let ownerId: String; let pendingCount: Int }
@@ -1117,7 +1137,7 @@ public struct PulseAPIClient: Sendable {
             let ids = page.connections.map(\.peerId)
             guard page.ownerId == userId, ids.count <= 50, Set(ids).count == ids.count, ids == ids.sorted(),
                   ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
-                  page.connections.allSatisfy({ $0.state == direction && $0.revision > 0 }),
+                  page.connections.allSatisfy({ $0.state == direction && $0.revision > 0 && validConnectionSignal($0.signalKind) }),
                   page.nextCursor == nil || (ids.count == 50 && page.nextCursor == ids.last) else {
                 throw Failure(kind: .validation, message: "Spark requests not confirmed.")
             }
@@ -3794,16 +3814,46 @@ public struct PulseAPIClient: Sendable {
 }
 
 
+private func validConnectionSignal(_ value: String?) -> Bool {
+    value == nil || value == "spark" || value == "flare"
+}
+public struct AnuxeveConnectionPreferences: Decodable, Sendable {
+    let ownerId: String
+    let preferredSignal: String
+    let revision: Int
+    let acceptsSpark: Bool?
+    let acceptsFlare: Bool?
+    let connectionLimit: Int?
+    func matches(signal: String?, spark: Bool?, flare: Bool?, limit: Int?) -> Bool {
+        (signal == nil || signal == preferredSignal) &&
+            (spark == nil || spark == acceptsSpark) && (flare == nil || flare == acceptsFlare) && (limit == nil || limit == connectionLimit)
+    }
+    func confirm(owner: String) throws -> Self {
+        guard !owner.isEmpty, ownerId == owner, revision >= 0, ["spark", "flare"].contains(preferredSignal),
+              (0...Int(Int32.max)).contains(connectionLimit ?? 0) else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Connection preference not confirmed.")
+        }
+        return self
+    }
+}
 public struct AnuxevePair: Decodable, Sendable {
     let ownerId: String, peerId: String, state: String, revision: Int
+    let signalKind: String?
+    let supportsFlare: Bool?
+    let preferredSignal: String?
     /// A fresh read can establish the resulting state without attributing the action.
     func confirmsTransition(action: String, prior: Int) -> Bool {
-        let next = ["spark":"outgoing","accept":"connected","decline":"none","cancel":"none","remove":"none"]
-        return prior >= 0 && prior < Int.max && revision == prior + 1 && next[action] == state
+        let next = ["spark":"outgoing","flare":"outgoing","accept":"connected","decline":"none","cancel":"none","remove":"none"]
+        guard prior >= 0, prior < Int.max, revision == prior + 1, next[action] == state else { return false }
+        if action == "flare" { return signalKind == "flare" }
+        if action == "spark" { return signalKind == nil || signalKind == "spark" }
+        return true
     }
     func confirm(owner:String,peer:String,action:String? = nil,prior:Int? = nil) throws -> Self {
         guard ownerId == owner, peerId == peer, owner != peer, !owner.isEmpty, !peer.isEmpty,
-              ["none","incoming","outgoing","connected"].contains(state), revision >= 0 else {
+              ["none","incoming","outgoing","connected"].contains(state), revision >= 0,
+              validConnectionSignal(signalKind), validConnectionSignal(preferredSignal), state != "none" || signalKind == nil,
+              state == "none" || supportsFlare != true || signalKind != nil else {
             throw PulseAPIClient.Failure(kind:.validation,message:"Connection receipt was not confirmed.")
         }
         if let action {
@@ -3816,6 +3866,7 @@ public struct AnuxevePair: Decodable, Sendable {
 }
 public struct AnuxeveConnection: Decodable, Identifiable, Sendable {
     let peerId: String, name: String, username: String?, state: String, revision: Int
+    let signalKind: String?
     public var id: String { peerId }
 }
 public struct AnuxeveConnections: Decodable, Sendable {

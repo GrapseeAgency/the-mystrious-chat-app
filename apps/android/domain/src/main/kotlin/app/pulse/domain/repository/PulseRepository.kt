@@ -1015,6 +1015,8 @@ interface PulseRepository {
     suspend fun anuxevePair(peerId: String): Result<app.pulse.protocol.AnuxevePairDto?> = Result.success(null)
     suspend fun anuxeveChange(peerId: String, action: String, revision: Long): Result<app.pulse.protocol.AnuxevePairDto> = Result.failure(UnsupportedOperationException("Connections unavailable"))
     suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
+    suspend fun anuxeveConnectionPreferences(): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> = Result.success(null)
+    suspend fun setAnuxeveConnectionPreferences(revision: Long, preferred: String? = null, spark: Boolean? = null, flare: Boolean? = null, limit: Int? = null): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> = Result.success(null)
     suspend fun anuxeveIncomingSparkCount(): Result<Int?> = Result.success(null)
     suspend fun anuxeveOutgoingSparks(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
     suspend fun anuxeveIncomingSparks(after:String):Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)

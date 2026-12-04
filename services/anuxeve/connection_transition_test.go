@@ -72,3 +72,18 @@ func TestConnectionCountRequiresAuthentication(t *testing.T) {
 		t.Fatalf("expected 401, got %d", out.Code)
 	}
 }
+
+func TestFlarePreservesSignalThroughAcceptance(t *testing.T) {
+	pending, err := connectionTransition(connectionRow{State: "none"}, "a", "flare", 0)
+	if err != nil || pending.SignalKind != "flare" || pending.view("b") != "incoming" {
+		t.Fatal("wrong Flare pending state")
+	}
+	accepted, err := connectionTransition(pending, "b", "accept", 1)
+	if err != nil || accepted.SignalKind != "flare" || accepted.view("a") != "connected" {
+		t.Fatal("Flare did not survive acceptance")
+	}
+	removed, err := connectionTransition(accepted, "a", "remove", 2)
+	if err != nil || removed.Requester != nil || removed.SignalKind != "spark" || removed.State != "none" {
+		t.Fatal("removal retained previous signal")
+	}
+}

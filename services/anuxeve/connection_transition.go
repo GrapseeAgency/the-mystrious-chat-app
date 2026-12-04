@@ -10,9 +10,10 @@ func connectionTransition(c connectionRow, owner, action string, prior int64) (c
 		return c, fail(409, "Connection changed. Refresh and retry.")
 	}
 	switch view := c.view(owner); {
-	case action == "spark" && view == "none":
+	case oneOf(action, "spark", "flare") && view == "none":
 		c.State = "pending"
 		c.Requester = &owner
+		c.SignalKind = action
 	case action == "accept" && view == "incoming":
 		c.State = "accepted"
 	case action == "decline" && view == "incoming",
@@ -20,6 +21,7 @@ func connectionTransition(c connectionRow, owner, action string, prior int64) (c
 		action == "remove" && view == "connected":
 		c.State = "none"
 		c.Requester = nil
+		c.SignalKind = "spark"
 	default:
 		return c, fail(409, "Action unavailable.")
 	}

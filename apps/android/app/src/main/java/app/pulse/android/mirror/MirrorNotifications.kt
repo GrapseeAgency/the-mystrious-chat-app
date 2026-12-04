@@ -123,12 +123,13 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                     Text(entry.name, color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
                 }
                 entry.username?.let { Text("@$it", color = supporting) }
-                if (outgoing) Text("Sparking · waiting for a response", color = supporting)
+                if (outgoing) Text("${connectionPendingName(entry.signalKind)} · waiting for a response", color = supporting)
+                else Text("${connectionSignalName(entry.signalKind)} received", color = supporting)
                 actionError?.takeIf { it.first == entry.peerId }?.let { Text(it.second, color = SubPageInk.Rose400) }
                 val stack = androidx.compose.ui.platform.LocalConfiguration.current.fontScale >= 1.3f
                 val actions: @Composable () -> Unit = {
-                    val choices = if (outgoing) listOf("cancel" to "Withdraw Spark")
-                        else listOf("accept" to "Accept Spark", "decline" to "Decline")
+                    val choices = if (outgoing) listOf("cancel" to "Withdraw ${connectionSignalName(entry.signalKind)}")
+                        else listOf("accept" to "Accept ${connectionSignalName(entry.signalKind)}", "decline" to "Decline")
                     choices.forEach { (action, label) ->
                         val sending = pending == (entry.peerId to action)
                         val accept = action == "accept"
@@ -150,12 +151,12 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                         if (!current()) return@launch
                                         result.fold(
                                             onSuccess = {
-                                                confirmed = if (accept) "Ignited: you’re connected with ${entry.name}." else if (action == "cancel") "Request withdrawn." else "Request declined."
+                                                confirmed = if (accept) "${connectionAcceptedName(entry.signalKind)}: you’re connected with ${entry.name}." else if (action == "cancel") "Request withdrawn." else "Request declined."
                                                 page = page?.let { existing ->
                                                     existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
                                                 }
                                             },
-                                            onFailure = {
+                                            onFailure = { failure ->
                                                 val observed = bound.anuxevePair(entry.peerId).getOrNull()
                                                 currentCoroutineContext().ensureActive()
                                                 if (current() && observed != null &&
@@ -163,10 +164,11 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                                     page = page?.let { existing ->
                                                         existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
                                                     }
-                                                    confirmed = if (accept) "Ignited: you’re connected with ${entry.name}."
+                                                    confirmed = if (accept) "${connectionAcceptedName(entry.signalKind)}: you’re connected with ${entry.name}."
                                                         else "This request is no longer pending."
                                                 } else if (current()) {
-                                                    actionError = entry.peerId to "Change not confirmed. The inbox is checking the latest request."
+                                                    actionError = entry.peerId to (connectionActionMessage(failure)
+                                                        ?: "Change not confirmed. The inbox is checking the latest request.")
                                                     error = "Checking the request…"
                                                 }
                                             },

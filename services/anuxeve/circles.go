@@ -2,6 +2,7 @@ package main
 import(
  "context"
  "database/sql"
+ "math"
  "net/http"
 )
 type circleState struct{
@@ -23,7 +24,8 @@ func readCircles(ctx context.Context,tx *sql.Tx,owner string)(circleState,error)
 func (s *server) circles(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- c,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,c);return nil
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ c,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,c);return nil
 }
 func (s *server) saveCircles(w http.ResponseWriter,r *http.Request)error{return s.updateCircles(w,r,false)}
 func (s *server) nativeSaveCircles(w http.ResponseWriter,r *http.Request)error{return s.updateCircles(w,r,true)}
@@ -36,7 +38,7 @@ func (s *server) updateCircles(w http.ResponseWriter,r *http.Request,native bool
  if b.Revision<0||len(b.Selected)>100{return fail(400,"Choose up to 100 close friends.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- old,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if old.Revision!=b.Revision{return fail(409,"Circle changed. Refresh and retry.")}
+ old,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if old.Revision!=b.Revision||old.Revision==math.MaxInt64{return fail(409,"Circle changed. Refresh and retry.")}
  receipts:=old.Receipts;if b.Receipts!=nil{receipts=*b.Receipts};visibility:=old.DefaultVisibility;if b.DefaultVisibility!=""{visibility=b.DefaultVisibility}
  seen:=map[string]bool{}
  for _,id:=range b.Selected{
@@ -50,15 +52,16 @@ func (s *server) updateCircles(w http.ResponseWriter,r *http.Request,native bool
  if _,err=tx.ExecContext(ctx,"INSERT INTO circle_revisions(owner_id,revision) VALUES($1,$2) ON CONFLICT(owner_id) DO UPDATE SET revision=excluded.revision",owner,b.Revision+1);err!=nil{return err}
  if receipts!=old.Receipts{if err=stampWebSettings(ctx,tx,owner,[]string{"storyViewReceipts"});err!=nil{return err}}
  next,err:=readCircles(ctx,tx,owner);if err!=nil{return err};var payload any=next;if native{payload,err=nativeCirclePayload(ctx,tx,next,"","");if err!=nil{return err}}
- if err=tx.Commit();err!=nil{return err};respond(w,200,payload);return nil
+ if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,payload);return nil
 }
 
 func (s *server) nativeCircles(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  search,after:=r.URL.Query().Get("search"),r.URL.Query().Get("after");if len(search)>256||len(after)>128{return fail(400,"Invalid contact page.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  c,err:=readCircles(ctx,tx,owner);if err!=nil{return err}
- p,err:=nativeCirclePayload(ctx,tx,c,search,after);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil
+ p,err:=nativeCirclePayload(ctx,tx,c,search,after);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,p);return nil
 }
 func nativeCirclePayload(ctx context.Context,tx *sql.Tx,c circleState,search,after string)(map[string]any,error){
  selected:=[]map[string]string{}

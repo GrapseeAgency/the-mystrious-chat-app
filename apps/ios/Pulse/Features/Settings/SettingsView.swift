@@ -795,6 +795,10 @@ struct SettingsView: View {
 
     private var privacyCard: some View {
         settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
+            ConnectionSignalPreferencesView(session: session).id(session.sessionGeneration)
+            if let owner = session.viewer?.id {
+                AnuxeveCirclesPanel(session: session, owner: owner).id(session.sessionGeneration)
+            }
             settingsChoices("Availability", selection: Binding(
                 get: { prefs.presenceMode },
                 set: { prefs.setPresenceMode($0) }
@@ -1667,6 +1671,141 @@ private struct AnuxeveSecurityPanel:View{
    }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};data=nil;armed=false;revoke=false;notice="Session state not confirmed. Refresh to retry."}
   }
  }
+}
+
+@MainActor
+private struct ConnectionSignalPreferencesView: View {
+    @ObservedObject var session: PulseSession
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var receipt: AnuxeveConnectionPreferences?
+    private struct Change: Equatable {
+        var signal: String? = nil
+        var spark: Bool? = nil
+        var flare: Bool? = nil
+        var limit: Int? = nil
+    }
+    @State private var pending: Change?
+    @State private var retry = 0
+    @State private var loading = true
+    @State private var unavailable = false
+    @State private var error: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Preferred connection request").font(.subheadline.weight(.semibold))
+            Text("Shown first when you connect from a profile. This is private and does not send anything.")
+                .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+            if let receipt {
+                Picker("Preferred connection request", selection: Binding(
+                    get: { receipt.preferredSignal },
+                    set: { if pending == nil, $0 != receipt.preferredSignal { pending = Change(signal: $0) } }
+                )) {
+                    Text("Spark").tag("spark")
+                    Text("Flare").tag("flare")
+                }
+                .pickerStyle(.segmented).disabled(loading || pending != nil || error != nil)
+                if let spark = receipt.acceptsSpark, let flare = receipt.acceptsFlare {
+                    Text("Incoming requests").font(.subheadline.weight(.semibold))
+                    Toggle("Allow Spark requests", isOn: Binding(
+                        get: { spark },
+                        set: { if pending == nil, $0 != spark { pending = Change(spark: $0) } }
+                    )).disabled(loading || pending != nil || error != nil)
+                    Toggle("Allow Flare requests", isOn: Binding(
+                        get: { flare },
+                        set: { if pending == nil, $0 != flare { pending = Change(flare: $0) } }
+                    )).disabled(loading || pending != nil || error != nil)
+                    Text("Turning a request type off affects new requests only.").font(.caption)
+                }
+                if let limit = receipt.connectionLimit {
+                    ConnectionLimitEditor(limit: limit, disabled: loading || pending != nil || error != nil) {
+                        if pending == nil { pending = Change(limit: $0) }
+                    }.id("\(receipt.ownerId):\(limit)")
+                }
+            }
+            if loading || pending != nil { ProgressView("Checking preference…") }
+            if unavailable { Text("Connection preferences are unavailable on this server.").font(.caption) }
+            if let error {
+                Text(error).font(.caption).foregroundStyle(.red)
+                Button("Refresh preference") { retry += 1 }.disabled(loading || pending != nil)
+            }
+        }
+        .task(id: "\(retry):\(scenePhase):\(pending != nil)") {
+            let api = session.api, epoch = session.sessionGeneration
+            guard scenePhase == .active, pending == nil, owns(api, epoch) else { return }
+            while owns(api, epoch), pending == nil {
+                let tick = session.realtimeRefreshTick
+                loading = true
+                await read(api, epoch)
+                if owns(api, epoch) { loading = false }
+                do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
+            }
+        }
+        .task(id: pending) {
+            let api = session.api, epoch = session.sessionGeneration
+            guard owns(api, epoch), let pending, let receipt else { return }
+            defer { if owns(api, epoch) { self.pending = nil } }
+            do {
+                let accepted = try await api.setAnuxeveConnectionPreferences(revision: receipt.revision, signal: pending.signal, spark: pending.spark, flare: pending.flare, limit: pending.limit)
+                guard owns(api, epoch) else { return }
+                self.receipt = accepted
+            } catch {
+                guard owns(api, epoch) else { return }
+                await read(api, epoch)
+                guard owns(api, epoch), self.receipt?.matches(signal: pending.signal, spark: pending.spark, flare: pending.flare, limit: pending.limit) != true else { return }
+                self.error = "Change not confirmed. Refresh before trying again."
+            }
+        }
+    }
+    private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId
+    }
+    private func read(_ api: PulseAPIClient, _ epoch: UUID) async {
+        do {
+            let result = try await api.anuxeveConnectionPreferences()
+            guard owns(api, epoch) else { return }
+            if result == nil || (result?.revision ?? -1) >= (receipt?.revision ?? -1) {
+                receipt = result; unavailable = result == nil; error = nil
+            }
+        } catch {
+            if owns(api, epoch) { self.error = "Could not check the preference." }
+        }
+    }
+}
+
+private struct ConnectionLimitEditor: View {
+    let limit: Int
+    let disabled: Bool
+    let save: (Int) -> Void
+    @State private var text: String
+
+    init(limit: Int, disabled: Bool, save: @escaping (Int) -> Void) {
+        self.limit = limit
+        self.disabled = disabled
+        self.save = save
+        _text = State(initialValue: String(limit))
+    }
+
+    var body: some View {
+        let value = Int32(text).map { Int($0) }
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Connection limit").font(.subheadline.weight(.semibold))
+            Text("Applies to future connections. Existing connections stay in place. Set 0 for no limit.")
+                .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+            TextField("Maximum connections", text: Binding(
+                get: { text },
+                set: { candidate in
+                    if candidate.count <= 10 && candidate.utf8.allSatisfy({ (48...57).contains($0) }) {
+                        text = candidate
+                    }
+                }
+            )).keyboardType(.numberPad).textFieldStyle(.roundedBorder).disabled(disabled)
+            if !text.isEmpty && value == nil {
+                Text("Enter a smaller number.").font(.caption).foregroundStyle(.red)
+            }
+            Button("Save limit") { if let value { save(value) } }
+                .disabled(disabled || value == nil || value == limit)
+        }
+    }
 }
 
 @MainActor

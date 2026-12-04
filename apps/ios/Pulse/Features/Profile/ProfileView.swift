@@ -1074,32 +1074,47 @@ struct AnuxeveProfileScene: View {
 }
 
 
-private func anuxeveActions(_ state:String) -> [(String,String)] {
+func connectionSignalName(_ signal: String?) -> String { signal == "flare" ? "Flare" : "Spark" }
+func connectionActionMessage(_ error: Error) -> String? {
+    guard let failure = error as? PulseAPIClient.Failure,
+          let message = failure.message else { return nil }
+    switch message {
+    case "Your connection limit has been reached. Change it in Settings or remove a connection.": return message
+    case "This connection cannot be accepted right now.": return message
+    case "This connection request is unavailable.": return message
+    default: return nil
+    }
+}
+func connectionPendingName(_ signal: String?) -> String { signal == "flare" ? "Flaring" : "Sparking" }
+func connectionAcceptedName(_ signal: String?) -> String { signal == "flare" ? "Linked" : "Ignited" }
+
+private func anuxeveActions(_ state:String, kind: String? = nil, supportsFlare: Bool = false) -> [(String,String)] {
     switch state {
-    case "none": return [("spark","Spark")]
-    case "incoming": return [("accept","Accept Spark"),("decline","Decline")]
-    case "outgoing": return [("cancel","Cancel request")]
+    case "none": return supportsFlare ? [("spark","Spark"), ("flare","Flare")] : [("spark","Spark")]
+    case "incoming": return [("accept","Accept \(connectionSignalName(kind))"),("decline","Decline")]
+    case "outgoing": return [("cancel","Withdraw \(connectionSignalName(kind))")]
     case "connected": return [("remove","Remove connection")]
     default: return []
     }
 }
-private func anuxeveStateLabel(_ state:String) -> String {
+private func anuxeveStateLabel(_ state:String, kind: String?) -> String {
     switch state {
-    case "incoming": return "Spark received"
-    case "outgoing": return "Sparking"
-    case "connected": return "Ignited"
+    case "incoming": return "\(connectionSignalName(kind)) received"
+    case "outgoing": return connectionPendingName(kind)
+    case "connected": return connectionAcceptedName(kind)
     default: return "Not connected"
     }
 }
 private struct AnuxeveActions: View {
     let state: String
+    let kind: String?
     let busy: Bool
     let run: (String)->Void
     var body: some View {
         VStack(alignment:.leading,spacing:6) {
-            Text(anuxeveStateLabel(state)).font(.caption).foregroundStyle(.secondary)
-            ForEach(anuxeveActions(state).map { $0.0 },id:\.self) { action in
-                Button(anuxeveActions(state).first { $0.0 == action }?.1 ?? action) { run(action) }.buttonStyle(.bordered).disabled(busy)
+            Text(anuxeveStateLabel(state, kind: kind)).font(.caption).foregroundStyle(.secondary)
+            ForEach(anuxeveActions(state, kind: kind).map { $0.0 },id:\.self) { action in
+                Button(anuxeveActions(state, kind: kind).first { $0.0 == action }?.1 ?? action) { run(action) }.buttonStyle(.bordered).disabled(busy)
                     .frame(minHeight:44)
             }
         }
@@ -1126,16 +1141,18 @@ struct AnuxevePeerPanel: View {
     private var accent: Color { botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(pair.map { $0.state == "none" ? "Spark connection" : anuxeveStateLabel($0.state) } ?? "Spark connection",
+            Label(pair.map { $0.state == "none" ? "Connect" : anuxeveStateLabel($0.state, kind: $0.signalKind) } ?? "Connect",
                   systemImage: pair?.state == "connected" ? "checkmark.circle.fill" : "sparkle")
                 .font(.headline)
                 .foregroundStyle(PulseTheme.titleOnPanel)
                 .accessibilityAddTraits(.isHeader)
             Text(detail).font(.subheadline).foregroundStyle(PulseTheme.textSecondary)
             if let pair {
-                ForEach(anuxeveActions(pair.state).map { $0.0 }, id: \.self) { action in
-                    let label = pending?.action == action ? "Saving…" : anuxeveActions(pair.state).first { $0.0 == action }?.1 ?? action
-                    if action == "spark" || action == "accept" {
+                let choices = anuxeveActions(pair.state, kind: pair.signalKind, supportsFlare: pair.supportsFlare == true)
+                let ordered = choices.filter { $0.0 == pair.preferredSignal } + choices.filter { $0.0 != pair.preferredSignal }
+                ForEach(ordered.map { $0.0 }, id: \.self) { action in
+                    let label = pending?.action == action ? "Saving…" : choices.first { $0.0 == action }?.1 ?? action
+                    if action == "spark" || action == "flare" || action == "accept" {
                         Button(label) { submit(action, pair.revision) }
                             .buttonStyle(.borderedProminent).tint(accent)
                             .disabled(pending != nil || readError != nil)
@@ -1194,7 +1211,7 @@ struct AnuxevePeerPanel: View {
                     pair = observed
                 } else {
                     readError = "Checking connection…"
-                    actionError = "The change wasn’t confirmed. Review the current connection before trying again."
+                    actionError = connectionActionMessage(error) ?? "The change wasn’t confirmed. Review the current connection before trying again."
                 }
             }
         }
@@ -1202,7 +1219,7 @@ struct AnuxevePeerPanel: View {
     private var detail: String {
         switch pair?.state {
         case "none": return "Send a connection request. They decide whether to accept."
-        case "incoming": return "This person sent you a Spark."
+        case "incoming": return "This person sent you a \(connectionSignalName(pair?.signalKind))."
         case "outgoing": return "Your request is waiting for a response."
         case "connected": return "You’re connected."
         default: return readError == nil ? "Checking connection…" : "No connection actions are available."
@@ -1323,7 +1340,7 @@ struct AnuxeveSocialPanel: View {
                     VStack(alignment:.leading,spacing:6) {
                         Text(entry.name).font(.subheadline.bold())
                         if let username=entry.username {Text("@"+username).font(.caption).foregroundStyle(.secondary)}
-                        AnuxeveActions(state:entry.state,busy:intent != nil) {
+                        AnuxeveActions(state:entry.state,kind:entry.signalKind,busy:intent != nil) {
                             intent=Intent(peer:entry.peerId,action:$0,revision:entry.revision)
                         }
                     }.padding(10).frame(maxWidth:.infinity,alignment:.leading)
@@ -1683,7 +1700,7 @@ struct AnuxeveWorldPanel:View{
 }
 
 @MainActor
-private struct AnuxeveCirclesPanel:View{
+struct AnuxeveCirclesPanel:View{
  @ObservedObject var session:PulseSession
  let owner:String
  @State private var data:AnuxeveCircles?
@@ -1699,15 +1716,15 @@ private struct AnuxeveCirclesPanel:View{
    Button{expanded.toggle()}label:{HStack{Text("Story audience & close friends").font(.headline);Spacer();Image(systemName:expanded ? "chevron.up":"chevron.down")}}.buttonStyle(.plain).accessibilityValue(expanded ? "Expanded" : "Collapsed")
    if expanded{
     if let data{
-     Text("Applies to every active story. Close friends must also share a conversation.").font(.caption).foregroundStyle(.secondary)
-     Picker("Story audience",selection:$mode){Text("Conversation peers").tag("peers");Text("Close friends").tag("close");Text("Only me").tag("private")}.pickerStyle(.menu)
+     Text("The default applies to new stories. Changes to your close friends list also affect active close-friends stories.").font(.caption).foregroundStyle(.secondary)
+     Picker("Story audience",selection:$mode){Text("Connections").tag("peers");Text("Close friends").tag("close");Text("Only me").tag("private")}.pickerStyle(.menu)
      Text("Close friends · \(selected.count)/100").font(.subheadline.weight(.semibold))
      ForEach(selected){p in HStack{Text(p.name);Spacer();Button("Remove"){selected.removeAll{$0.id==p.id}}.font(.caption)}}
      TextField("Search accepted connections",text:$search).textFieldStyle(.roundedBorder)
      Button("Search"){after="";request+=1}
      ForEach(candidates.filter{p in !selected.contains(where:{$0.id==p.id})}){p in HStack{Text(p.name);Spacer();Button("Add"){if selected.count<100{selected.append(p)}}.disabled(selected.count>=100)}}
      if let cursor=data.nextCursor{Button("More connections"){after=cursor;request+=1}}
-     Button(busy ? "Saving…" : "Save audience"){save()}.buttonStyle(.borderedProminent).disabled(busy)
+     Button(busy ? "Saving…" : "Save audience"){save()}.buttonStyle(.borderedProminent).disabled(busy || !error.isEmpty)
      Button("Reload saved settings"){after="";self.data=nil;request+=1}
     }else if error.isEmpty{ProgressView()}
     if !error.isEmpty{Text(error).font(.caption).foregroundStyle(.red);Button("Retry"){request+=1}}
@@ -1737,7 +1754,7 @@ private struct AnuxeveCirclesPanel:View{
    do{
     let r=try await api.anuxeveCirclesSave(mode:requestedMode,revision:data.revision,peerIds:ids)
     guard session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
-    self.data=r;mode=r.mode;selected=r.selected;candidates=r.candidates;after="";error=""
+    self.data=r;mode=r.mode;selected=r.selected;candidates=r.candidates;after="";search="";error=""
    }catch{if session.sessionGeneration==epoch{self.error="Save not confirmed. Reload before retrying."}}
   }
  }

@@ -1228,7 +1228,7 @@ struct AnuxeveNotificationsView:View{
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var loading=true
     @State private var retry=0
-    private struct Intent:Equatable{let peer:String;let action:String;let revision:Int;let name:String}
+    private struct Intent:Equatable{let peer:String;let action:String;let revision:Int;let name:String;let signalKind:String?}
     @State private var intent:Intent?
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var notificationAccent: Color {
@@ -1279,7 +1279,8 @@ struct AnuxeveNotificationsView:View{
                         .buttonStyle(.plain)
                         .accessibilityHint("Opens profile.")
                         if let username=entry.username{Text("@"+username).font(.caption).foregroundStyle(PulseTheme.textSecondary)}
-                        if outgoing { Text("Sparking · waiting for a response").font(.caption).foregroundStyle(PulseTheme.textSecondary) }
+                        Text(outgoing ? "\(connectionPendingName(entry.signalKind)) · waiting for a response" : "\(connectionSignalName(entry.signalKind)) received")
+                            .font(.caption).foregroundStyle(PulseTheme.textSecondary)
                         if errorPeer == entry.peerId, let actionError {
                             Text(actionError).font(.caption).foregroundStyle(.red)
                         }
@@ -1288,18 +1289,18 @@ struct AnuxeveNotificationsView:View{
                             : AnyLayout(HStackLayout(spacing: 8))
                         layout {
                             if outgoing {
-                                Button(intent?.peer == entry.peerId && intent?.action == "cancel" ? "Saving…" : "Withdraw Spark") {
-                                    intent = Intent(peer: entry.peerId, action: "cancel", revision: entry.revision, name: entry.name)
+                                Button(intent?.peer == entry.peerId && intent?.action == "cancel" ? "Saving…" : "Withdraw \(connectionSignalName(entry.signalKind))") {
+                                    intent = Intent(peer: entry.peerId, action: "cancel", revision: entry.revision, name: entry.name, signalKind: entry.signalKind)
                                 }
                                 .buttonStyle(.bordered).tint(PulseTheme.rose500)
                             } else {
-                                Button(intent?.peer == entry.peerId && intent?.action == "accept" ? "Saving…" : "Accept Spark") {
-                                    intent = Intent(peer: entry.peerId, action: "accept", revision: entry.revision, name: entry.name)
+                                Button(intent?.peer == entry.peerId && intent?.action == "accept" ? "Saving…" : "Accept \(connectionSignalName(entry.signalKind))") {
+                                    intent = Intent(peer: entry.peerId, action: "accept", revision: entry.revision, name: entry.name, signalKind: entry.signalKind)
                                 }
                                 .buttonStyle(.bordered)
                                 .tint(notificationAccent)
                                 Button(intent?.peer == entry.peerId && intent?.action == "decline" ? "Saving…" : "Decline") {
-                                    intent = Intent(peer: entry.peerId, action: "decline", revision: entry.revision, name: entry.name)
+                                    intent = Intent(peer: entry.peerId, action: "decline", revision: entry.revision, name: entry.name, signalKind: entry.signalKind)
                                 }
                                 .buttonStyle(.bordered)
                                 .tint(PulseTheme.rose500)
@@ -1400,7 +1401,7 @@ struct AnuxeveNotificationsView:View{
                     sparks = AnuxeveConnections(ownerId: page.ownerId,
                         connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
                 }
-                confirmed = pending.action == "accept" ? "Ignited: you’re connected with \(pending.name)." : pending.action == "cancel" ? "Request withdrawn." : "Request declined."
+                confirmed = pending.action == "accept" ? "\(connectionAcceptedName(pending.signalKind)): you’re connected with \(pending.name)." : pending.action == "cancel" ? "Request withdrawn." : "Request declined."
             }catch{
                 guard owns(epoch,api) else { return }
                 let observed = try? await api.anuxevePair(pending.peer)
@@ -1410,10 +1411,10 @@ struct AnuxeveNotificationsView:View{
                         sparks = AnuxeveConnections(ownerId: page.ownerId,
                             connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
                     }
-                    confirmed = pending.action == "accept" ? "Ignited: you’re connected with \(pending.name)." : "This request is no longer pending."
+                    confirmed = pending.action == "accept" ? "\(connectionAcceptedName(pending.signalKind)): you’re connected with \(pending.name)." : "This request is no longer pending."
                 } else {
                     errorPeer = pending.peer
-                    actionError = "Change not confirmed. The inbox is checking the latest request."
+                    actionError = connectionActionMessage(error) ?? "Change not confirmed. The inbox is checking the latest request."
                     sparkError = "Checking the request…"
                 }
             }
