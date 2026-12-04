@@ -14,8 +14,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.repository.PulseRepository
+import app.pulse.domain.repository.PulseEvent
 import app.pulse.protocol.AnuxeveConnectionsDto
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.takeWhile
 
 @Composable
 internal fun MirrorNotifications(repository:PulseRepository,owner:String,conversations:List<Conversation>,onOpenRoom:(String)->Unit,onOpenProfile:(String)->Unit){
@@ -35,13 +44,13 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
     LaunchedEffect(bound,epoch,after,retry,busy,lifecycle){
         if(busy || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
-        while(current()){
+        bound.connectionRefreshes().takeWhile { current() }.collect {
             val result=bound.anuxeveIncomingSparks(after)
             currentCoroutineContext().ensureActive()
-            if(!current())return@LaunchedEffect
+            if(!current())return@collect
             result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh Spark requests."})
             loading=false
-            delay(15000)
+            delay(1500)
         }
     }
     val unread = conversations.filter { !it.isSelf && (it.unreadCount > 0 || it.myManualUnread) }
@@ -189,6 +198,17 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         }
     }
 }
+
+/** Rare catch-up if a gateway has no invalidation stream; coalesce bursts. */
+internal fun PulseRepository.connectionRefreshes(): Flow<Unit> = merge(
+    flow {
+        while (true) {
+            emit(Unit)
+            delay(15_000)
+        }
+    },
+    events().filter { it == PulseEvent.PrivateFeedsChanged }.map { Unit },
+).conflate()
 
 @Composable
 private fun NotificationCard(content: @Composable ColumnScope.() -> Unit) {

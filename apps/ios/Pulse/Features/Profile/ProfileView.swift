@@ -1172,8 +1172,9 @@ struct AnuxevePeerPanel: View {
             let generation = session.sessionGeneration, client = session.api
             guard scenePhase == .active, pending == nil, owns(client, generation) else { return }
             while owns(client, generation) {
+                let tick = session.realtimeRefreshTick
                 await refresh(client, generation)
-                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+                do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
             }
         }
         .task(id: pending) {

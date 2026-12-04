@@ -50,6 +50,8 @@ import app.pulse.domain.repository.PulseRepository
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
 
 /**
@@ -832,9 +834,9 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     }
     LaunchedEffect(bound, owner, peer, epoch, retry, pending, lifecycle) {
         if (pending != null || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED) return@LaunchedEffect
-        while (current()) {
+        bound.connectionRefreshes().takeWhile { current() }.collect {
             refresh()
-            kotlinx.coroutines.delay(15_000)
+            kotlinx.coroutines.delay(1500)
         }
     }
     fun submit(action: String, revision: Long) {

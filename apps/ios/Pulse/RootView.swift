@@ -1287,8 +1287,8 @@ struct AnuxeveNotificationsView:View{
                     Text(actionError).font(.caption).foregroundStyle(.red)
                 }
                 HStack{
-                    if !after.isEmpty{Button("First page"){sparks=nil;after=""}.disabled(intent != nil)}
-                    if let next=sparks?.nextCursor{Button("Next page"){sparks=nil;after=next}.disabled(intent != nil)}
+                    if !after.isEmpty{Button("First page"){sparks=nil;loading=true;after=""}.disabled(intent != nil)}
+                    if let next=sparks?.nextCursor{Button("Next page"){sparks=nil;loading=true;after=next}.disabled(intent != nil)}
                 }
                 Text("Unread conversations").font(.headline)
                 if let roomError {
@@ -1342,18 +1342,19 @@ struct AnuxeveNotificationsView:View{
             let epoch=session.sessionGeneration,api=session.api
             guard intent == nil, scenePhase == .active else { return }
             while owns(epoch,api){
+                let tick = session.realtimeRefreshTick
                 do{
                     let result=try await api.anuxeveIncomingSparks(after:after)
                     guard owns(epoch,api) else{return}
                     sparks=result;sparkError=nil
                 }catch{guard owns(epoch,api) else{return};sparkError="Could not refresh Spark requests."}
+                loading=false
                 do{
                     let result=try await api.conversations()
                     guard owns(epoch,api) else{return}
                     rooms=result.filter{$0.isSelf != true && $0.badgeUnreadCount>0};roomError=nil
                 }catch{guard owns(epoch,api) else{return};rooms=[];roomError="Could not load conversations."}
-                loading=false
-                do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+                do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
             }
         }
         .task(id:intent){

@@ -40,6 +40,16 @@ public final class PulseSession: ObservableObject {
     /// link:preview, translation:added, conversation:updated, outbox
     /// deliveries). Features subscribe; later waves consume more cases.
     @Published public private(set) var realtimeRefreshTick = 0
+
+    /// Foreground connection views follow the same account invalidations as
+    /// chat. Delayed fallback repairs a lost hint without opening another stream.
+    func waitForConnectionRefresh(since tick: Int) async throws {
+        for check in 0..<15 {
+            try await Task.sleep(nanoseconds: 1_000_000_000)
+            if check > 0, realtimeRefreshTick != tick { return }
+        }
+    }
+
     /// Live total unread feeding the dock badge (Chats view model writes it).
     @Published public var dockUnreadCount = 0 {
         didSet { PulsePushNotifications.setUnreadBadge(dockUnreadCount) }
