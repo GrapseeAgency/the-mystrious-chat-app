@@ -15,6 +15,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveMembership
 import kotlinx.coroutines.delay
@@ -145,19 +147,30 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   var body by remember{mutableStateOf("")}
   var category by remember{mutableStateOf("help")}
   var pending by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportWrite?>(null)}
+  var readFailed by remember{mutableStateOf(false)}
+  var loadTarget by remember{mutableStateOf<String?>(null)}
   var confirmClose by remember{mutableStateOf(false)}
   val scope=rememberCoroutineScope()
   fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
   suspend fun load(id:String?){
    if(!current()||busy)return
-   busy=true;error=null
-   try{val r=bound.anuxeveSupport(id);currentCoroutineContext().ensureActive();if(current()){r.onSuccess{data=it;body="";pending=null}.onFailure{error="Support unavailable. Retry."}}}finally{busy=false}
+   busy=true;error=null;readFailed=false;loadTarget=id
+   try{
+    val result=bound.anuxeveSupport(id)
+    currentCoroutineContext().ensureActive()
+    if(current())result.onSuccess{
+     if(data?.ticket?.id!=it.ticket?.id){body="";pending=null}
+     data=it
+    }.onFailure{
+     readFailed=true;error="Couldn't load support. Your draft is unchanged."
+    }
+   }finally{busy=false}
   }
   fun submit(action:String){
    if(busy||!current())return
    val draft=app.pulse.protocol.AnuxeveSupportWrite(action=action,ticketId=data?.ticket?.id?:"",subject=if(action=="create")subject.trim()else "",category=category,body=if(action=="close")""else body.trim())
    val input=pending?.takeIf{it.copy(clientId="")==draft}?:draft.copy(clientId=java.util.UUID.randomUUID().toString())
-   pending=input;busy=true;error=null
+   pending=input;busy=true;error=null;readFailed=false
    scope.launch{
     try{val r=bound.anuxeveSupportWrite(input);currentCoroutineContext().ensureActive();if(current()){r.onSuccess{data=it;pending=null;body="";subject=""}.onFailure{error="Request not confirmed. Retry the same request."}}}finally{busy=false}
    }
@@ -170,28 +183,60 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   ){
    Text("Support",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
    Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
-   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+   error?.let{
+    Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
+   }
+   val fieldColors=OutlinedTextFieldDefaults.colors(
+    focusedTextColor=BotanicalChrome.text,unfocusedTextColor=BotanicalChrome.text,
+    focusedContainerColor=BotanicalChrome.composerField,unfocusedContainerColor=BotanicalChrome.composerField,
+    disabledContainerColor=BotanicalChrome.composerField,disabledTextColor=BotanicalChrome.muted,
+    cursorColor=BotanicalChrome.accent,focusedBorderColor=BotanicalChrome.accent,
+    unfocusedBorderColor=BotanicalChrome.composerRim,disabledBorderColor=BotanicalChrome.border,
+    focusedLabelColor=BotanicalChrome.accent,unfocusedLabelColor=BotanicalChrome.muted,
+    disabledLabelColor=BotanicalChrome.muted,
+   )
+   val actionColors=ButtonDefaults.buttonColors(
+    containerColor=BotanicalChrome.accent,
+    contentColor=app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent),
+    disabledContainerColor=BotanicalChrome.field,disabledContentColor=BotanicalChrome.muted,
+   )
+   val linkColors=ButtonDefaults.textButtonColors(contentColor=BotanicalChrome.accent,disabledContentColor=BotanicalChrome.muted)
    val ticket=data?.ticket
    if(ticket==null){
-    data?.tickets?.forEach{t->TextButton(enabled=!busy,onClick={scope.launch{load(t.id)}}){Text(t.subject+" · "+t.state)}}
+    data?.tickets?.forEach{t->TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(t.id)}}){Text(t.subject+" · "+t.state)}}
     if(data!=null){
      listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy,colors=profileBotanicalChipColors())}}}
-     OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy,modifier=Modifier.fillMaxWidth())
-     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Details")},enabled=!busy,minLines=3,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&subject.isNotBlank()&&body.isNotBlank(),onClick={submit("create")}){Text("Submit request")}
+     OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Details")},enabled=!busy,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     Button(enabled=!busy&&subject.isNotBlank()&&body.isNotBlank(),colors=actionColors,onClick={submit("create")}){Text("Submit request")}
     }
    }else{
-    TextButton(enabled=!busy,onClick={scope.launch{load(null)}}){Text("Back to requests")}
+    TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Back to requests")}
     Text(ticket.subject,color=BotanicalChrome.text);Text(ticket.state+" · "+listOf("Standard","Elite priority","Legacy priority")[ticket.priority],color=BotanicalChrome.muted)
     data?.messages?.forEach{m->Text(if(m.role=="staff")"Support team" else "You",style=MaterialTheme.typography.labelMedium,color=BotanicalChrome.muted);Text(m.body,color=BotanicalChrome.text)}
     if(ticket.state=="open"){
-     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Reply")},enabled=!busy,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&body.isNotBlank(),onClick={submit("reply")}){Text("Send reply")}
-     TextButton(enabled=!busy,onClick={confirmClose=true}){Text("Close request",color=MaterialTheme.colorScheme.error)}
+     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Reply")},enabled=!busy,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     Button(enabled=!busy&&body.isNotBlank(),colors=actionColors,onClick={submit("reply")}){Text("Send reply")}
+     TextButton(enabled=!busy,colors=linkColors,onClick={confirmClose=true}){Text("Close request",color=MaterialTheme.colorScheme.error)}
     }
    }
-   if(busy)CircularProgressIndicator(Modifier.size(20.dp),color=BotanicalChrome.accent)else TextButton(onClick={scope.launch{load(ticket?.id)}}){Text("Refresh support")}
+   if(busy){
+    Row(horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically){
+     CircularProgressIndicator(Modifier.size(18.dp),color=BotanicalChrome.accent,strokeWidth=2.dp)
+     Text(if(data==null)"Loading support…" else "Updating support…",color=BotanicalChrome.muted)
+    }
+   }else{
+    TextButton(colors=linkColors,onClick={scope.launch{load(if(readFailed)loadTarget else ticket?.id)}}){
+     Text(if(readFailed)"Retry loading support" else "Refresh support")
+    }
+   }
   }
-  if(confirmClose&&current())AlertDialog(onDismissRequest={confirmClose=false},title={Text("Close this request?")},text={Text("You will no longer be able to reply to this thread.")},confirmButton={TextButton(onClick={confirmClose=false;submit("close")}){Text("Close")}},dismissButton={TextButton(onClick={confirmClose=false}){Text("Cancel")}})
+  if(confirmClose&&current())AlertDialog(
+   onDismissRequest={confirmClose=false},containerColor=BotanicalChrome.sheet,
+   titleContentColor=BotanicalChrome.text,textContentColor=BotanicalChrome.muted,
+   title={Text("Close this request?")},text={Text("You will no longer be able to reply to this thread.")},
+   confirmButton={TextButton(onClick={confirmClose=false;submit("close")}){Text("Close request",color=MaterialTheme.colorScheme.error)}},
+   dismissButton={TextButton(onClick={confirmClose=false}){Text("Cancel",color=BotanicalChrome.accent)}},
+  )
  }
 }

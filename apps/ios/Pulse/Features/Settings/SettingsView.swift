@@ -1668,9 +1668,16 @@ private struct AnuxeveSupportPanel:View{
  @State private var busy=false
  @State private var error:String?
  @State private var confirmClose=false
+ @State private var failedRead=false
+ @State private var loadTarget:String?
+ @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+ @FocusState private var focused: Field?
+ private enum Field:Hashable{case subject,details,reply}
+ private var accent:Color{botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop}
+ private var seasonal:Bool{botanicalTheme.seasonalAppearance != nil}
  var body:some View{
   VStack(alignment:.leading,spacing:10){
-   Text("Support").font(.headline)
+   Text("Support").font(.headline).accessibilityAddTraits(.isHeader)
    Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.").font(.caption).foregroundStyle(.secondary)
    if let error{Text(error).font(.caption).foregroundStyle(.red)}
    if let ticket=data?.ticket{
@@ -1679,38 +1686,68 @@ private struct AnuxeveSupportPanel:View{
     Text(ticket.state.capitalized+" · "+["Standard","Elite priority","Legacy priority"][ticket.priority]).font(.caption)
     ForEach(data?.messages ?? []){m in VStack(alignment:.leading,spacing:3){Text(m.role=="staff" ? "Support team":"You").font(.caption).foregroundStyle(.secondary);Text(m.body).font(.subheadline)}}
     if ticket.state=="open"{
-     TextField("Reply",text:$message,axis:.vertical).lineLimit(2...5).textFieldStyle(.roundedBorder).disabled(busy)
-     Button("Send reply"){Task{await write("reply")}}.disabled(busy||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.count>2000)
+     supportField("Reply",field:.reply){TextField("Reply",text:$message,axis:.vertical).lineLimit(2...5).focused($focused,equals:.reply)}
+     Button("Send reply"){Task{await write("reply")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.count>2000)
      Button("Close request",role:.destructive){confirmClose=true}.disabled(busy)
     }
    }else{
     ForEach(data?.tickets ?? []){t in Button(t.subject+" · "+t.state){Task{await load(t.id)}}.disabled(busy)}
     if data != nil{
      Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy)
-     TextField("Subject",text:$subject).textFieldStyle(.roundedBorder).disabled(busy)
-     TextField("Details",text:$message,axis:.vertical).lineLimit(3...6).textFieldStyle(.roundedBorder).disabled(busy)
-     Button("Submit request"){Task{await write("create")}}.disabled(busy||subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.count>120||message.count>2000)
+     supportField("Subject",field:.subject){TextField("Subject",text:$subject).focused($focused,equals:.subject)}
+     supportField("Details",field:.details){TextField("Details",text:$message,axis:.vertical).lineLimit(3...6).focused($focused,equals:.details)}
+     Button("Submit request"){Task{await write("create")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy||subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.count>120||message.count>2000)
     }
    }
-   if busy{ProgressView("Updating support request…")}else{Button("Refresh support"){Task{await load(data?.ticket?.id)}}}
+   if busy{
+    ProgressView(data == nil ? "Loading support…" : "Updating support…").tint(accent)
+   }else{
+    Button(failedRead ? "Retry loading support" : "Refresh support"){Task{await load(failedRead ? loadTarget : data?.ticket?.id)}}
+   }
   }
   .frame(maxWidth:.infinity,alignment:.leading)
   .modifier(PulseBotanicalPanelChrome())
   .task(id:session.sessionGeneration){await load(nil)}
   .confirmationDialog("Close this support request?",isPresented:$confirmClose,titleVisibility:.visible){Button("Close request",role:.destructive){Task{await write("close")}}}
  }
+ private func supportField<Content:View>(_ label:String,field:Field,@ViewBuilder content:()->Content)->some View{
+  let shape=RoundedRectangle(cornerRadius:12,style:.continuous)
+  return VStack(alignment:.leading,spacing:4){
+   Text(label).font(.caption.weight(.semibold))
+    .foregroundStyle(PulseTheme.emberLabelInk(fallback:PulseTheme.textSecondary))
+    .accessibilityHidden(true)
+   content()
+    .textFieldStyle(.plain)
+    .tint(accent)
+    .foregroundStyle(PulseTheme.titleOnPanel)
+    .padding(10)
+    .frame(minHeight:44)
+    .background(shape.fill(seasonal ? PulseTheme.emberQuietFill(fallback:.clear) : Color.secondary.opacity(0.1)))
+    .overlay(shape.strokeBorder(focused==field ? accent : PulseTheme.hairlineStrong).allowsHitTesting(false))
+  }
+  .disabled(busy)
+ }
  private func load(_ id:String?)async{
   guard !busy,let owner=session.viewer?.id else{return}
-  busy=true;error=nil;let epoch=session.sessionGeneration,api=session.api
+  busy=true;error=nil;failedRead=false;loadTarget=id
+  let epoch=session.sessionGeneration,api=session.api
   defer{busy=false}
-  do{let r=try await api.anuxeveSupport(ticketId:id);guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return};data=r;message="";pending=nil}catch{if !Task.isCancelled,session.sessionGeneration==epoch{self.error="Support unavailable. Retry."}}
+  do{
+   let receipt=try await api.anuxeveSupport(ticketId:id)
+   guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
+   if data?.ticket?.id != receipt.ticket?.id{message="";pending=nil;focused=nil}
+   data=receipt
+  }catch{
+   guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
+   failedRead=true;self.error="Couldn't load support. Your draft is unchanged."
+  }
  }
  private func write(_ action:String)async{
   guard !busy,let owner=session.viewer?.id else{return}
   var draft=AnuxeveSupportWrite(action:action,ticketId:data?.ticket?.id ?? "",subject:action=="create" ? subject.trimmingCharacters(in:.whitespacesAndNewlines):"",category:category,body:action=="close" ? "":message.trimmingCharacters(in:.whitespacesAndNewlines))
   if var p=pending{let id=p.clientId;p.clientId="";if p==draft{draft.clientId=id}}
   if draft.clientId.isEmpty{draft.clientId=UUID().uuidString}
-  pending=draft;busy=true;error=nil;let epoch=session.sessionGeneration,api=session.api
+  pending=draft;busy=true;error=nil;failedRead=false;let epoch=session.sessionGeneration,api=session.api
   defer{busy=false}
   do{let r=try await api.anuxeveSupportWrite(draft);guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return};data=r;pending=nil;subject="";message=""}catch{if !Task.isCancelled,session.sessionGeneration==epoch{self.error="Request not confirmed. Retry the same request."}}
  }

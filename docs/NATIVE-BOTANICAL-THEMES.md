@@ -119,3 +119,8 @@ and availability choices use seasonal selection surfaces, multiline labels
 and accessibility selection traits. System time pickers and destructive
 confirmations remain OS-owned. Support forms and linked settings screens
 still require their own source review.
+
+The Android and iOS support forms now theme app-owned text entry, primary
+actions, and loading states. Failed list/thread reads keep the visible draft
+and retry the same destination; successful refreshes of the same ticket do
+not discard an unconfirmed request. Destructive close stays visually distinct.
