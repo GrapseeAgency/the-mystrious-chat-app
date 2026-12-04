@@ -807,11 +807,17 @@ CREATE TABLE IF NOT EXISTS native_push_devices (
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
  session_hash text NOT NULL REFERENCES sessions(token_hash) ON DELETE CASCADE,
  platform text NOT NULL CHECK(platform IN ('android','ios')),
- apns_environment text CHECK(platform='ios' AND apns_environment IN ('sandbox','production')),
+ apns_environment text,
  read_state_hints int NOT NULL CHECK(read_state_hints IN (0,1)),
  revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
  updated_at timestamptz NOT NULL DEFAULT now()
 );
+-- The former unnamed cross-column check rejected Android rows even when
+-- the APNs environment was NULL. Only iOS can set a nonnull APNs environment.
+ALTER TABLE native_push_devices DROP CONSTRAINT IF EXISTS native_push_devices_check;
+ALTER TABLE native_push_devices DROP CONSTRAINT IF EXISTS native_push_devices_apns_platform_check;
+ALTER TABLE native_push_devices ADD CONSTRAINT native_push_devices_apns_platform_check
+ CHECK(apns_environment IS NULL OR (platform='ios' AND apns_environment IN ('sandbox','production')));
 CREATE INDEX IF NOT EXISTS native_push_devices_session_idx ON native_push_devices(session_hash);
 CREATE INDEX IF NOT EXISTS native_push_devices_account_idx ON native_push_devices(account_id);
 
