@@ -99,6 +99,7 @@ struct SettingsView: View {
 
                 ScrollView {
                     VStack(spacing: 14) {
+                        settingsSyncNotice
                         accountCard
                         appearanceCard
                         chatCard
@@ -983,11 +984,14 @@ struct SettingsView: View {
             .disabled(probing)
 
             if let probeResult {
-                Text(probeText)
-                    .font(.system(size: 12.5, weight: .medium))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .transition(.opacity)
+                switch probeResult {
+                case .ok(let detail):
+                    settingsStatusNotice(detail, icon: "checkmark.circle", statusInk: PulseTheme.emberOnline)
+                        .modifier(PulseBotanicalPanelChrome())
+                case .fail(let detail):
+                    settingsStatusNotice(detail, icon: "exclamationmark.triangle", statusInk: .orange)
+                        .modifier(PulseBotanicalPanelChrome())
+                }
             }
 
             settingsRow(
@@ -998,14 +1002,6 @@ struct SettingsView: View {
             Text("Studio capture with echo cancellation, noise suppression and auto gain. Quality presets are not configurable yet.")
                 .font(.system(size: 11.5))
                 .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-        }
-    }
-
-    private var probeText: String {
-        switch probeResult {
-        case .ok(let detail): return detail
-        case .fail(let detail): return detail
-        case nil: return ""
         }
     }
 
@@ -1183,7 +1179,10 @@ struct SettingsView: View {
 
             Divider().padding(.vertical, 4)
 
-            if let localStorageError { Text(localStorageError).font(.footnote).foregroundStyle(PulseTheme.emberGlowTop) }
+            if let localStorageError {
+                settingsStatusNotice(localStorageError, icon: "exclamationmark.triangle", statusInk: .orange)
+                    .modifier(PulseBotanicalPanelChrome())
+            }
             Button {
                 PulseHaptics.tap()
                 draftsOutboxOpen = true
@@ -1352,23 +1351,40 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 content()
             }
-            // Wave 8 - the honest sync hint: optimistic toggles stay local
-            // when the PATCH can't reach the server (server value wins on
-            // the next successful fetch instead).
-            if let note = prefs.lastSyncNote {
-                Button { prefs.retryPendingSettings() } label: {
-                    Label(note, systemImage: "icloud.slash")
-                }
-                .accessibilityLabel("Retry unconfirmed settings")
-                    .font(.system(size: 11.5, weight: .medium))
-                    .foregroundStyle(settingsAccent)
-                    .padding(.top, 2)
-            }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(cardPanel)
         .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder
+    private var settingsSyncNotice: some View {
+        if let note = prefs.lastSyncNote {
+            VStack(alignment: .leading, spacing: 4) {
+                settingsStatusNotice(note, icon: "icloud.slash", statusInk: .orange)
+                Button { prefs.retryPendingSettings() } label: {
+                    Label("Retry unconfirmed settings", systemImage: "arrow.clockwise")
+                        .font(.footnote.weight(.semibold))
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .modifier(PulseBotanicalPanelChrome())
+        }
+    }
+
+    private func settingsStatusNotice(_ message: String, icon: String, statusInk: Color) -> some View {
+        Label {
+            Text(message)
+                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.72)))
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: icon).foregroundStyle(statusInk).accessibilityHidden(true)
+        }
+        .font(.footnote)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// App settings share one glyph role across all nested sections.

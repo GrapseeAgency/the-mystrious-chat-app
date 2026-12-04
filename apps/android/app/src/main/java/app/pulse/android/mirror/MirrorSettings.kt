@@ -39,6 +39,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -75,8 +76,6 @@ import app.pulse.protocol.PulseNavStyle
 import app.pulse.protocol.WirePulsePrefs
 import app.pulse.android.SessionViewModel
 import app.pulse.ui.PulseUiTheme
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
@@ -2038,10 +2037,9 @@ private fun DataSection(
     outbox: Int,
     onOpenHub: () -> Unit,
 ) {
-    var stats by remember { mutableStateOf<UserStats?>(null) }
-    var loading by remember { mutableStateOf(true) }
-    var failed by remember { mutableStateOf(false) }
-    val context = LocalContext.current
+    var stats by remember(repository, viewerId) { mutableStateOf<UserStats?>(null) }
+    var loading by remember(repository, viewerId) { mutableStateOf(true) }
+    var failed by remember(repository, viewerId) { mutableStateOf(false) }
 
     val actionRepository = remember(repository, viewerId) { repository.boundToCurrentAccount() }
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -2071,12 +2069,19 @@ private fun DataSection(
     suspend fun loadStats() {
         loading = true
         failed = false
-        val result = runCatching { repository.userStats(viewerId) }.getOrNull()?.getOrNull()
-        stats = result
-        failed = result == null
-        loading = false
+        try {
+            val result = actionRepository.userStats(viewerId).getOrThrow()
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            stats = result
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            failed = true
+        } finally {
+            loading = false
+        }
     }
-    LaunchedEffect(viewerId) {
+    LaunchedEffect(actionRepository, viewerId) {
         if (viewerId.isNotBlank()) loadStats()
         else loading = false
     }
@@ -2098,8 +2103,8 @@ private fun DataSection(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(SubPageInk.Panel)
-                .border(1.dp, SubPageInk.PanelBorder, RoundedCornerShape(24.dp))
+                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
+                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(24.dp))
                 .padding(12.dp),
         ) {
             Row(
@@ -2116,14 +2121,20 @@ private fun DataSection(
                 }
                 Box(
                     Modifier
-                        .size(36.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .clickable {
-                            CoroutineScope(Dispatchers.IO).launch { loadStats() }
+                        .background(BotanicalChrome.field)
+                        .clickable(enabled = !loading && viewerId.isNotBlank(), role = Role.Button) {
+                            if (!loading) actionScope.launch { loadStats() }
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    MirrorLucideIcon("LRefreshCw", tint = settingsSecondaryInk, modifier = Modifier.size(16.dp))
+                    if (loading) {
+                        CircularProgressIndicator(Modifier.size(16.dp), color = BotanicalChrome.accent, strokeWidth = 2.dp)
+                    } else {
+                        MirrorLucideIcon("LRefreshCw", tint = BotanicalChrome.accent,
+                            modifier = Modifier.size(16.dp), description = "Refresh footprint")
+                    }
                 }
             }
             when {
@@ -2144,7 +2155,7 @@ private fun DataSection(
                         modifier = Modifier.padding(bottom = 4.dp),
                     )
                 }
-                failed || stats == null -> {
+                stats == null -> {
                     Text(
                         "Couldn't load your stats.",
                         color = SubPageInk.Zinc400,
@@ -2155,6 +2166,11 @@ private fun DataSection(
                 }
                 else -> {
                     val s = stats!!
+                    if (failed) {
+                        Text("Couldn’t refresh your stats. Showing the last loaded counts.",
+                            color = settingsSecondaryInk, fontSize = 12.sp,
+                            modifier = Modifier.padding(bottom = 8.dp))
+                    }
                     Row(
                         Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
