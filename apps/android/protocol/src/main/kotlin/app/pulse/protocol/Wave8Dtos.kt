@@ -197,7 +197,14 @@ fun WirePulsePrefs.selectSettingsFields(keys: Set<String>): WirePulsePrefs =
 data class AnuxevePairDto(
     val ownerId: String, val peerId: String, val state: String, val revision: Long,
     val signalKind: String? = null, val supportsFlare: Boolean = false, val preferredSignal: String? = null,
+    val autoAcceptRule: AnuxeveAutoAcceptRuleDto? = null,
 )
+@Serializable
+data class AnuxeveAutoAcceptRuleDto(val signal: String, val revision: Long) {
+    fun valid() = revision >= 0 && signal in setOf("off", "spark", "flare") && (signal == "off" || revision > 0)
+}
+@Serializable
+data class AnuxeveAutoAcceptRuleReceiptDto(val ownerId: String, val peerId: String, val rule: AnuxeveAutoAcceptRuleDto)
 @Serializable
 data class AnuxeveConnectionDto(
     val peerId: String, val name: String, val username: String?, val state: String, val revision: Long,
@@ -229,14 +236,15 @@ object AnuxeveSocialWire {
     private val actions = mapOf("spark" to "outgoing", "flare" to "outgoing", "accept" to "connected", "decline" to "none", "cancel" to "none", "remove" to "none")
     fun pair(value: AnuxevePairDto, owner: String, peer: String, action: String? = null, revision: Long? = null): AnuxevePairDto {
         if (owner.isBlank() || peer.isBlank() || owner == peer || value.ownerId != owner || value.peerId != peer ||
-            value.state !in states || value.revision < 0 || !validKind(value.signalKind) || !validKind(value.preferredSignal) ||
+            value.state !in states || value.revision < 0 || !validKind(value.signalKind) || !validKind(value.preferredSignal) || value.autoAcceptRule?.valid() == false ||
             (value.state == "none" && value.signalKind != null) || (value.state != "none" && value.supportsFlare && value.signalKind == null) || (action != null && (revision == null || !confirmsTransition(value, action, revision))))
             throw kotlinx.serialization.SerializationException("Connection receipt was not confirmed")
         return value
     }
     /** A follow-up snapshot can prove the resulting state, not who triggered it. */
     fun confirmsTransition(value: AnuxevePairDto, action: String, prior: Long): Boolean =
-        prior >= 0 && prior < Long.MAX_VALUE && value.revision == prior + 1 && actions[action] == value.state &&
+        prior >= 0 && prior < Long.MAX_VALUE && value.revision == prior + 1 && (actions[action] == value.state ||
+            (action in setOf("spark", "flare") && value.state == "connected" && value.autoAcceptRule != null && value.signalKind == action)) &&
             when (action) {
                 "flare" -> value.signalKind == "flare"
                 "spark" -> value.signalKind == null || value.signalKind == "spark"

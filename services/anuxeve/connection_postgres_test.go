@@ -40,7 +40,7 @@ func TestConnectionPostgres(t *testing.T) {
 	if _, err = db.ExecContext(ctx, string(schema)); err != nil {
 		t.Fatal(err)
 	}
-	for _, id := range []string{"test_a", "test_b", "test_c"} {
+	for _, id := range []string{"test_a", "test_b", "test_c", "test_d", "test_e"} {
 		if _, err = db.ExecContext(ctx, `INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style)
 			VALUES ($1,$1,$1,$2,'test fixture','1990-01-01','oak')`, id, id+"@example.invalid"); err != nil {
 			t.Fatal(err)
@@ -54,6 +54,7 @@ func TestConnectionPostgres(t *testing.T) {
 	route(mux, "GET /api/anuxeve/connections", s.connections)
 	route(mux, "GET /api/anuxeve/connections/{peer}", s.connection)
 	route(mux, "POST /api/anuxeve/connections/{peer}", s.changeConnection)
+	route(mux, "POST /api/anuxeve/connections/{peer}/auto-accept", s.setConnectionRule)
 	route(mux, "GET /api/anuxeve/connections/incoming-count", s.incomingConnectionCount)
 	route(mux, "POST /api/v2/blocks/{peer}", s.block)
 	route(mux, "DELETE /api/v2/blocks/{peer}", s.unblock)
@@ -230,4 +231,31 @@ func TestConnectionPostgres(t *testing.T) {
 		t.Fatalf("reconnect revived an old audience grant: %d, %v", hiddenCircleCount, err)
 	}
 
+	rule := func(actor, peer, signal string, revision, status int) map[string]any {
+		return call(actor, http.MethodPost, "/"+peer+"/auto-accept", fmt.Sprintf(`{"signal":%q,"revision":%d}`, signal, revision), status)
+	}
+	send := func(actor, peer, signal string, revision int) map[string]any {
+		return call(actor, http.MethodPost, "/"+peer+"?autoAcceptReceipt=1", fmt.Sprintf(`{"action":%q,"revision":%d}`, signal, revision), 200)
+	}
+	rule("test_d", "test_e", "flare", 0, 200)
+	check(call("test_e", "GET", "/test_d", "", 200)["autoAcceptRule"].(map[string]any), "signal", "off")
+	check(send("test_e", "test_d", "spark", 0), "state", "outgoing")
+	mutate("test_e", "test_d", "cancel", 1, 200)
+	check(mutate("test_e", "test_d", "flare", 2, 200), "state", "outgoing") // legacy receipt stays compatible
+	mutate("test_e", "test_d", "cancel", 3, 200)
+	accepted := send("test_e", "test_d", "flare", 4)
+	check(accepted, "state", "connected")
+	check(accepted, "revision", float64(5))
+	check(accepted, "signalKind", "flare")
+	check(call("test_d", "GET", "/test_e", "", 200)["autoAcceptRule"].(map[string]any), "signal", "off")
+	mutate("test_e", "test_d", "remove", 5, 200)
+	check(send("test_e", "test_d", "flare", 6), "state", "outgoing") // one-shot grant was consumed
+	rule("test_d", "test_a", "spark", 0, 200)
+	check(send("test_a", "test_d", "spark", 0), "state", "outgoing") // sender is already at capacity
+	rule("test_c", "test_e", "flare", 0, 200)
+	block("test_e", http.MethodPost, "test_c", true)
+	rule("test_c", "test_e", "flare", 1, 404)
+	block("test_e", http.MethodDelete, "test_c", false)
+	rule("test_c", "test_e", "flare", 1, 409) // delayed pre-block intent cannot re-arm the grant
+	check(send("test_e", "test_c", "flare", 0), "state", "outgoing")
 }

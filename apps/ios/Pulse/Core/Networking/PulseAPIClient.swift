@@ -1078,8 +1078,18 @@ public struct PulseAPIClient: Sendable {
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
     public func anuxeveChange(_ peer: String, action: String, revision: Int) async throws -> AnuxevePair {
-        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))", body: ["action":action,"revision":revision])
+        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1", body: ["action":action,"revision":revision])
         return try decoder.decode(AnuxevePair.self,from:data).confirm(owner:userId,peer:peer,action:action,prior:revision)
+    }
+    public func setAnuxeveAutoAcceptRule(peer: String, signal: String, revision: Int) async throws -> AnuxeveAutoAcceptRule {
+        struct Receipt: Decodable { let ownerId: String; let peerId: String; let rule: AnuxeveAutoAcceptRule }
+        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))/auto-accept", body: ["signal": signal, "revision": revision])
+        let result = try decoder.decode(Receipt.self, from: data)
+        guard !userId.isEmpty, !peer.isEmpty, userId != peer, result.ownerId == userId, result.peerId == peer,
+              result.rule.isValid, result.rule.signal == signal, result.rule.revision >= revision else {
+            throw Failure(kind: .validation, message: "Auto-accept was not confirmed.")
+        }
+        return result.rule
     }
     public func anuxeveConnections(after: String) async throws -> AnuxeveConnections? {
         do {
@@ -3836,15 +3846,23 @@ public struct AnuxeveConnectionPreferences: Decodable, Sendable {
         return self
     }
 }
+public struct AnuxeveAutoAcceptRule: Decodable, Sendable {
+    let signal: String
+    let revision: Int
+    var isValid: Bool { revision >= 0 && ["off", "spark", "flare"].contains(signal) && (signal == "off" || revision > 0) }
+}
 public struct AnuxevePair: Decodable, Sendable {
     let ownerId: String, peerId: String, state: String, revision: Int
     let signalKind: String?
     let supportsFlare: Bool?
     let preferredSignal: String?
+    var autoAcceptRule: AnuxeveAutoAcceptRule?
     /// A fresh read can establish the resulting state without attributing the action.
     func confirmsTransition(action: String, prior: Int) -> Bool {
         let next = ["spark":"outgoing","flare":"outgoing","accept":"connected","decline":"none","cancel":"none","remove":"none"]
-        guard prior >= 0, prior < Int.max, revision == prior + 1, next[action] == state else { return false }
+        let acceptedSend = ["spark", "flare"].contains(action) && state == "connected" &&
+            autoAcceptRule != nil && signalKind == action
+        guard prior >= 0, prior < Int.max, revision == prior + 1, next[action] == state || acceptedSend else { return false }
         if action == "flare" { return signalKind == "flare" }
         if action == "spark" { return signalKind == nil || signalKind == "spark" }
         return true
@@ -3852,7 +3870,8 @@ public struct AnuxevePair: Decodable, Sendable {
     func confirm(owner:String,peer:String,action:String? = nil,prior:Int? = nil) throws -> Self {
         guard ownerId == owner, peerId == peer, owner != peer, !owner.isEmpty, !peer.isEmpty,
               ["none","incoming","outgoing","connected"].contains(state), revision >= 0,
-              validConnectionSignal(signalKind), validConnectionSignal(preferredSignal), state != "none" || signalKind == nil,
+              validConnectionSignal(signalKind), validConnectionSignal(preferredSignal), autoAcceptRule?.isValid != false,
+              state != "none" || signalKind == nil,
               state == "none" || supportsFlare != true || signalKind != nil else {
             throw PulseAPIClient.Failure(kind:.validation,message:"Connection receipt was not confirmed.")
         }

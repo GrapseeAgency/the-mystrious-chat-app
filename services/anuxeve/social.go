@@ -116,14 +116,22 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
   if oneOf(b.Action,"spark","flare"){
    recipient,readErr:=readConnectionPreferences(ctx,tx,peer);if readErr!=nil{return readErr}
    if !recipient.allowsNewRequest(b.Action){return fail(409,"This connection request is unavailable.")}
+   if r.URL.Query().Get("autoAcceptReceipt")=="1"{
+    auto,capErr:=mayAutoAccept(ctx,tx,owner,peer,b.Action);if capErr!=nil{return capErr}
+    if auto{c.State="accepted"}
+   }
   }
   if b.Action=="accept"{if err=checkConnectionCapacity(ctx,tx,owner,peer);err!=nil{return err}}
+  if c.State=="accepted"{if err=clearConnectionRules(ctx,tx,low,high);err!=nil{return err}}
   if _,err=tx.ExecContext(ctx,"INSERT INTO connections(low_id,high_id,state,requester,revision,signal_kind) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(low_id,high_id) DO UPDATE SET state=excluded.state,requester=excluded.requester,revision=excluded.revision,signal_kind=excluded.signal_kind",low,high,c.State,c.Requester,c.Revision,c.SignalKind);err!=nil{return err}
  }
  result:=connectionReceipt(owner,peer,c)
  preferences,err:=readConnectionPreferences(ctx,tx,owner);if err!=nil{return err}
  result["preferredSignal"]=preferences.Preferred
- if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
+ ownRule,err:=readConnectionRule(ctx,tx,owner,peer);if err!=nil{return err}
+ result["autoAcceptRule"]=ownRule
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store");respond(w,200,result);return nil
 }
 func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming","outgoing"){return fail(400,"Invalid page.")}

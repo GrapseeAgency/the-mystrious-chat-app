@@ -827,6 +827,7 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     var pending by remember(bound, peer, epoch) { mutableStateOf<String?>(null) }
     var retry by remember(bound, peer, epoch) { mutableStateOf(0) }
     var removeRevision by remember(bound, peer, epoch) { mutableStateOf<Long?>(null) }
+    var showAutoAccept by remember(bound, peer, epoch) { mutableStateOf(false) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
@@ -878,6 +879,33 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
         }
     }
 
+    fun setRule(signal: String, revision: Long) {
+        if (!current() || pending != null || readError != null ||
+            pair?.autoAcceptRule?.revision != revision) return
+        pending = "auto-accept"
+        actionError = null
+        scope.launch {
+            try {
+                val changed = bound.setAnuxeveAutoAcceptRule(peer, signal, revision).getOrNull()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!current()) return@launch
+                if (changed != null) {
+                    pair = pair?.copy(autoAcceptRule = changed)
+                    showAutoAccept = false
+                } else {
+                    val observed = bound.anuxevePair(peer).getOrNull()
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if (!current()) return@launch
+                    if (observed != null) pair = observed
+                    val currentRule = observed?.autoAcceptRule
+                    if (currentRule != null && currentRule.signal == signal &&
+                        currentRule.revision >= revision) showAutoAccept = false
+                    else actionError = "Auto-accept wasn’t confirmed. Check the current rule before retrying."
+                }
+            } finally { if (current()) pending = null }
+        }
+    }
+
     if (!current()) return
     val value = pair
     val state = value?.state
@@ -922,6 +950,18 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
                 }
             }
         }
+        value?.autoAcceptRule?.let { rule ->
+            if (state == "none" || rule.signal != "off") {
+                androidx.compose.material3.TextButton(
+                    onClick = { showAutoAccept = true },
+                    enabled = pending == null && readError == null,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(if (rule.signal == "off") "Auto-accept from this person"
+                        else "Auto-accept: ${connectionSignalName(rule.signal)}", color = BotanicalChrome.accent)
+                }
+            }
+        }
         readError?.let { message ->
             Text(message, color = BotanicalChrome.muted, fontSize = 12.sp)
             androidx.compose.material3.TextButton(onClick = { retry++ }, enabled = pending == null) {
@@ -929,6 +969,38 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
             }
         }
         actionError?.let { Text(it, color = BotanicalChrome.muted, fontSize = 12.sp) }
+    }
+    val rule = value?.autoAcceptRule
+    if (showAutoAccept && rule != null) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { if (pending == null) showAutoAccept = false },
+            title = { Text("Auto-accept from this person") },
+            text = {
+                Column {
+                    Text("Choose one future request to accept automatically. This is private and does not send a request. Your limits still apply.")
+                    if (state == "none") {
+                        listOf("spark", "flare").forEach { signal ->
+                            androidx.compose.material3.TextButton(
+                                enabled = pending == null && readError == null && rule.signal != signal,
+                                onClick = { setRule(signal, rule.revision) },
+                            ) { Text("Accept next ${connectionSignalName(signal)}") }
+                        }
+                    }
+                    if (rule.signal != "off") {
+                        androidx.compose.material3.TextButton(
+                            enabled = pending == null && readError == null,
+                            onClick = { setRule("off", rule.revision) },
+                        ) { Text("Turn off auto-accept") }
+                    }
+                    actionError?.let { Text(it, color = SubPageInk.Rose400) }
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(enabled = pending == null, onClick = { showAutoAccept = false }) {
+                    Text("Close")
+                }
+            },
+        )
     }
     removeRevision?.let { revision ->
         androidx.compose.material3.AlertDialog(

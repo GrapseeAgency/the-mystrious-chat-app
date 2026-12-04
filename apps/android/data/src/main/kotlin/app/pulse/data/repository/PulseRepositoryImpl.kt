@@ -6721,6 +6721,15 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Connection changed. Refresh and retry."))
         }
     }
+    override suspend fun setAnuxeveAutoAcceptRule(peerId: String, signal: String, revision: Long): Result<app.pulse.protocol.AnuxeveAutoAcceptRuleDto?> {
+        val owner = viewerId ?: return Result.success(null)
+        val epoch = attachmentSession
+        val result = anuxevePreview(api.setAnuxeveAutoAcceptRule(owner, peerId, signal, revision))
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Account changed")
+        if (result.getOrNull() != null) eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+        return result
+    }
     override suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         return anuxevePreview(api.anuxeveConnections(owner,after))

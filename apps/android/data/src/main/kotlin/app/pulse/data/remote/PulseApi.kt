@@ -1860,8 +1860,18 @@ class PulseApi(
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
         }
     suspend fun anuxeveChange(owner: String, peer: String, action: String, revision: Long): PulseResult<app.pulse.protocol.AnuxevePairDto> =
-        post(anuxevePairPath(owner,peer),buildJsonObject { put("action",action); put("revision",revision) }) {
+        post(anuxevePairPath(owner,peer) + "&autoAcceptReceipt=1",buildJsonObject { put("action",action); put("revision",revision) }) {
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer,action,revision)
+        }
+    suspend fun setAnuxeveAutoAcceptRule(owner: String, peer: String, signal: String, revision: Long): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptRuleDto> =
+        post("/api/anuxeve/connections/" + anuxeveQuery(peer) + "/auto-accept", buildJsonObject {
+            put("signal", signal)
+            put("revision", revision)
+        }) {
+            val result = PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAutoAcceptRuleReceiptDto.serializer(), it)
+            require(owner.isNotBlank() && peer.isNotBlank() && owner != peer && result.ownerId == owner && result.peerId == peer &&
+                result.rule.valid() && result.rule.signal == signal && result.rule.revision >= revision)
+            result.rule
         }
     suspend fun anuxeveConnections(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
         get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {

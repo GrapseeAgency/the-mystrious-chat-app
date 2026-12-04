@@ -71,6 +71,14 @@ CREATE INDEX IF NOT EXISTS connections_accepted_low_idx ON connections(low_id,hi
 CREATE INDEX IF NOT EXISTS connections_accepted_high_idx ON connections(high_id,low_id) WHERE state='accepted';
 ALTER TABLE connections ADD COLUMN IF NOT EXISTS signal_kind text NOT NULL DEFAULT 'spark'
  CHECK (signal_kind IN ('spark','flare'));
+CREATE TABLE IF NOT EXISTS connection_accept_rules(
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ peer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ signal text NOT NULL CHECK(signal IN ('off','spark','flare')),
+ revision bigint NOT NULL CHECK(revision>0),
+ PRIMARY KEY(owner_id,peer_id),
+ CHECK(owner_id<>peer_id)
+);
 CREATE TABLE IF NOT EXISTS rooms(
  id text PRIMARY KEY,
  low_id text NOT NULL REFERENCES accounts(id),

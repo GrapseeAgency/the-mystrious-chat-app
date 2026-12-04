@@ -1134,6 +1134,7 @@ struct AnuxevePeerPanel: View {
     @State private var pending: Intent?
     @State private var retry = 0
     @State private var removeRevision: Int?
+    @State private var showAutoAccept = false
     private struct Intent: Equatable {
         let action: String
         let revision: Int
@@ -1167,6 +1168,11 @@ struct AnuxevePeerPanel: View {
                     }
                 }
             }
+            if let rule = pair?.autoAcceptRule, pair?.state == "none" || rule.signal != "off" {
+                Button(rule.signal == "off" ? "Auto-accept from this person" : "Auto-accept: \(connectionSignalName(rule.signal))") {
+                    showAutoAccept = true
+                }.disabled(pending != nil || readError != nil).frame(minHeight: 44)
+            }
             if let readError {
                 Text(readError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
                 Button("Retry connection") { retry += 1 }
@@ -1176,6 +1182,21 @@ struct AnuxevePeerPanel: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .modifier(PulseBotanicalPanelChrome())
+        .confirmationDialog("Auto-accept from this person", isPresented: $showAutoAccept, titleVisibility: .visible) {
+            if let rule = pair?.autoAcceptRule {
+                if pair?.state == "none" {
+                    ForEach(["spark", "flare"].filter { $0 != rule.signal }, id: \.self) { signal in
+                        Button("Accept next \(connectionSignalName(signal))") { setRule(signal, rule.revision) }
+                    }
+                }
+                if rule.signal != "off" {
+                    Button("Turn off auto-accept") { setRule("off", rule.revision) }
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Choose one future request to accept automatically. This is private and does not send a request. Your limits still apply.")
+        }
         .confirmationDialog("Remove connection?", isPresented: Binding(
             get: { removeRevision != nil },
             set: { if !$0 { removeRevision = nil } }
@@ -1200,6 +1221,13 @@ struct AnuxevePeerPanel: View {
             guard owns(client, generation) else { return }
             defer { if owns(client, generation) { pending = nil } }
             do {
+                if intent.action.hasPrefix("auto:") {
+                    let signal = String(intent.action.dropFirst(5))
+                    let rule = try await client.setAnuxeveAutoAcceptRule(peer: peer, signal: signal, revision: intent.revision)
+                    guard owns(client, generation) else { return }
+                    pair?.autoAcceptRule = rule
+                    return
+                }
                 let receipt = try await client.anuxeveChange(peer, action: intent.action, revision: intent.revision)
                 guard owns(client, generation) else { return }
                 pair = receipt
@@ -1207,6 +1235,15 @@ struct AnuxevePeerPanel: View {
                 guard owns(client, generation) else { return }
                 let observed = try? await client.anuxevePair(peer)
                 guard owns(client, generation) else { return }
+                if intent.action.hasPrefix("auto:") {
+                    if let observed { pair = observed }
+                    guard let current = observed?.autoAcceptRule, current.signal == String(intent.action.dropFirst(5)),
+                          current.revision >= intent.revision else {
+                        actionError = "Auto-accept wasn’t confirmed. Check the current rule before retrying."
+                        return
+                    }
+                    return
+                }
                 if let observed, observed.confirmsTransition(action: intent.action, prior: intent.revision) {
                     pair = observed
                 } else {
@@ -1215,6 +1252,12 @@ struct AnuxevePeerPanel: View {
                 }
             }
         }
+    }
+    private func setRule(_ signal: String, _ revision: Int) {
+        guard pending == nil, readError == nil, pair?.autoAcceptRule?.revision == revision,
+              signal == "off" || pair?.state == "none" else { return }
+        actionError = nil
+        pending = Intent(action: "auto:" + signal, revision: revision)
     }
     private var detail: String {
         switch pair?.state {

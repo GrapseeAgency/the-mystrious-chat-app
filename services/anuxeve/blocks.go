@@ -58,6 +58,7 @@ func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,
    if *desired{
     if _,err=tx.ExecContext(ctx,"INSERT INTO blocks(blocker,blocked) VALUES($1,$2) ON CONFLICT DO NOTHING",owner,peer);err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"UPDATE connections SET state='none',requester=NULL,signal_kind='spark',revision=revision+1 WHERE low_id=$1 AND high_id=$2 AND state<>'none'",low,high);err!=nil{return err}
+    if err=blockConnectionRules(ctx,tx,low,high);err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"DELETE FROM close_friends WHERE (owner_id=$1 AND peer_id=$2) OR (owner_id=$2 AND peer_id=$1)",owner,peer);err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"DELETE FROM room_typing WHERE room_id IN (SELECT id FROM rooms WHERE low_id=$1 AND high_id=$2)",low,high);err!=nil{return err}
    }else{
