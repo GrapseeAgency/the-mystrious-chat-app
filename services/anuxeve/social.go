@@ -114,16 +114,17 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  if err=tx.Commit();err!=nil{return err};respond(w,200,connectionReceipt(owner,peer,c));return nil
 }
 func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
- owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming"){return fail(400,"Invalid page.")}
+ owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming","outgoing"){return fail(400,"Invalid page.")}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username,c.state,c.requester,c.revision FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state<>'none' AND a.id COLLATE \"C\">$2 AND ($3='all' OR (c.state='pending' AND c.requester<>$1)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",owner,after,filter)
+ rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username,c.state,c.requester,c.revision FROM connections c JOIN accounts a ON a.id=CASE WHEN c.low_id=$1 THEN c.high_id ELSE c.low_id END WHERE (c.low_id=$1 OR c.high_id=$1) AND c.state<>'none' AND a.id COLLATE \"C\">$2 AND ($3='all' OR (c.state='pending' AND (($3='incoming' AND c.requester<>$1) OR ($3='outgoing' AND c.requester=$1)))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY a.id COLLATE \"C\" LIMIT 51",owner,after,filter)
  if err!=nil{return err};defer rows.Close()
  items:=[]map[string]any{}
  for rows.Next(){var id,name,username string;var c connectionRow;if err=rows.Scan(&id,&name,&username,&c.State,&c.Requester,&c.Revision);err!=nil{return err};items=append(items,map[string]any{"peerId":id,"name":name,"username":username,"state":c.view(owner),"revision":c.Revision})}
  if err=rows.Err();err!=nil{return err};var next any;if len(items)>50{items=items[:50];next=items[49]["peerId"]}
  if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next});return nil
 }
 // Only the recipient gets a count, with the same block filtering as the inbox.

@@ -1873,9 +1873,17 @@ class PulseApi(
             require(owner.isNotBlank() && badge.ownerId == owner && badge.pendingCount >= 0)
             badge.pendingCount
         }
-    suspend fun anuxeveIncomingSparks(owner:String,after:String):PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
-        get("/api/anuxeve/connections?filter=incoming&ownerId="+anuxeveQuery(owner)+"&after="+anuxeveQuery(after)){
-            app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after).also{page->require(page.connections.all{it.state=="incoming"})}
+    suspend fun anuxeveIncomingSparks(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
+        anuxevePendingSparks(owner, after, "incoming")
+
+    suspend fun anuxeveOutgoingSparks(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
+        anuxevePendingSparks(owner, after, "outgoing")
+
+    private suspend fun anuxevePendingSparks(owner: String, after: String, direction: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
+        get("/api/anuxeve/connections?filter=" + direction + "&ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
+            app.pulse.protocol.AnuxeveSocialWire.page(
+                PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(), it), owner, after,
+            ).also { page -> require(page.connections.all { entry -> entry.state == direction }) }
         }
     suspend fun anuxeveTree(owner: String): PulseResult<app.pulse.protocol.AnuxeveTreeDto> =
         get("/api/anuxeve/tree?ownerId=" + anuxeveQuery(owner)) {

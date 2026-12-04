@@ -32,6 +32,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
     var page by remember(bound,epoch){mutableStateOf<AnuxeveConnectionsDto?>(null)}
     var after by remember(bound,epoch){mutableStateOf("")}
+    var outgoing by remember(bound,epoch){mutableStateOf(false)}
     var loading by remember(bound,epoch){mutableStateOf(true)}
     var error by remember(bound,epoch){mutableStateOf<String?>(null)}
     var actionError by remember(bound,epoch){mutableStateOf<Pair<String,String>?>(null)}
@@ -42,12 +43,14 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     val scope=rememberCoroutineScope()
     val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
-    LaunchedEffect(bound,epoch,after,retry,busy,lifecycle){
+    LaunchedEffect(bound,epoch,after,retry,busy,lifecycle,outgoing){
         if(busy || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
-        bound.connectionRefreshes().takeWhile { current() }.collect {
-            val result=bound.anuxeveIncomingSparks(after)
+        val cursor = after
+        val sent = outgoing
+        bound.connectionRefreshes().takeWhile { current() && cursor == after && sent == outgoing }.collect {
+            val result = if (sent) bound.anuxeveOutgoingSparks(cursor) else bound.anuxeveIncomingSparks(cursor)
             currentCoroutineContext().ensureActive()
-            if(!current())return@collect
+            if (!current() || cursor != after || sent != outgoing || busy) return@collect
             result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh Spark requests."})
             loading=false
             delay(1500)
@@ -68,7 +71,25 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
             Text("Notifications", style = MaterialTheme.typography.headlineMedium, color = BotanicalChrome.text)
             Text("Unread conversations and pending requests", color = supporting)
         }
-        item { Text("Spark requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text) }
+        item {
+            Text("Spark requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(false to "Received", true to "Sent").forEach { (sent, title) ->
+                    FilterChip(
+                        selected = outgoing == sent,
+                        enabled = !busy,
+                        onClick = {
+                            if (outgoing != sent) {
+                                page = null; after = ""; loading = true; error = null
+                                actionError = null; confirmed = null; outgoing = sent
+                            }
+                        },
+                        label = { Text(title) },
+                        colors = profileBotanicalChipColors(),
+                    )
+                }
+            }
+        }
         confirmed?.let { message ->
             item { NotificationCard { Text(message, color = accent) } }
         }
@@ -93,7 +114,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         }
         if (!loading && error == null && page?.connections.isNullOrEmpty()) item {
             NotificationCard {
-                Text(if (page == null) "Spark requests are unavailable on this server." else "No pending requests on this page.", color = supporting)
+                Text(if (page == null) "Spark requests are unavailable on this server." else if (outgoing) "No sent requests awaiting a response on this page." else "No received requests on this page.", color = supporting)
             }
         }
         items(page?.connections.orEmpty(), key = { "spark:" + it.peerId }) { entry ->
@@ -102,10 +123,13 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                     Text(entry.name, color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
                 }
                 entry.username?.let { Text("@$it", color = supporting) }
+                if (outgoing) Text("Sparking · waiting for a response", color = supporting)
                 actionError?.takeIf { it.first == entry.peerId }?.let { Text(it.second, color = SubPageInk.Rose400) }
                 val stack = androidx.compose.ui.platform.LocalConfiguration.current.fontScale >= 1.3f
                 val actions: @Composable () -> Unit = {
-                    listOf("accept" to "Accept Spark", "decline" to "Decline").forEach { (action, label) ->
+                    val choices = if (outgoing) listOf("cancel" to "Withdraw Spark")
+                        else listOf("accept" to "Accept Spark", "decline" to "Decline")
+                    choices.forEach { (action, label) ->
                         val sending = pending == (entry.peerId to action)
                         val accept = action == "accept"
                         val foreground = if (accept) accent else SubPageInk.Rose400
@@ -126,7 +150,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                         if (!current()) return@launch
                                         result.fold(
                                             onSuccess = {
-                                                confirmed = if (accept) "Ignited: you’re connected with ${entry.name}." else "Request declined."
+                                                confirmed = if (accept) "Ignited: you’re connected with ${entry.name}." else if (action == "cancel") "Request withdrawn." else "Request declined."
                                                 page = page?.let { existing ->
                                                     existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
                                                 }

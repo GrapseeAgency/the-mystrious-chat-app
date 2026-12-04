@@ -98,6 +98,15 @@ func TestConnectionPostgres(t *testing.T) {
 		t.Fatalf("wrong pending-list size: %d", len(list))
 	}
 	check(list[0].(map[string]any), "peerId", "test_a")
+	sent := call("test_a", http.MethodGet, "?filter=outgoing", "", 200)["connections"].([]any)
+	if len(sent) != 1 {
+		t.Fatalf("wrong sent-list size: %d", len(sent))
+	}
+	check(sent[0].(map[string]any), "peerId", "test_b")
+	if len(call("test_b", http.MethodGet, "?filter=outgoing", "", 200)["connections"].([]any)) != 0 {
+		t.Fatal("recipient could see incoming request in the sent list")
+	}
+
 	mutate("test_a", "test_b", "accept", 1, 409)
 	mutate("test_c", "test_a", "accept", 0, 409)
 	check(mutate("test_b", "test_a", "accept", 1, 200), "state", "connected")
