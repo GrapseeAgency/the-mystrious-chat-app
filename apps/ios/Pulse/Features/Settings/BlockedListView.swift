@@ -9,6 +9,7 @@ struct BlockedListView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var actionAccent: Color {
         botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
@@ -29,19 +30,29 @@ struct BlockedListView: View {
             ScrollView {
                 LazyVStack(spacing: 8) {
                     if let errorText {
-                        Text(errorText).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
-                        Button("Retry list") { reload() }.disabled(busyId != nil)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label(errorText, systemImage: "exclamationmark.circle")
+                                .font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
+                            Button("Retry list") { reload() }
+                                .buttonStyle(.bordered)
+                                .disabled(loading || busyId != nil)
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(RoundedRectangle(cornerRadius: 16).fill(seasonalPanel))
                     }
-                    if loading && blocks.isEmpty {
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .fill(PulseTheme.glassFill)
-                            .frame(height: 96)
-                    } else if blocks.isEmpty && errorText == nil {
+                    if loading {
+                        ProgressView("Loading blocked accounts…")
+                            .tint(actionAccent)
+                            .foregroundStyle(PulseTheme.titleOnPanel)
+                            .padding(16)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 16).fill(seasonalPanel))
+                    }
+                    if blocks.isEmpty && !loading && errorText == nil {
                         emptyCard
                     } else {
-                        ForEach(blocks) { account in
-                            row(account)
-                        }
+                        ForEach(blocks) { account in row(account) }
                     }
                     Color.clear.frame(height: 16)
                 }
@@ -96,7 +107,10 @@ struct BlockedListView: View {
     }
 
     private func row(_ account: WireBlockedAccount) -> some View {
-        HStack(spacing: 12) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
             RowAvatar(
                 name: account.name ?? "Account",
                 colorName: account.color,
@@ -105,9 +119,9 @@ struct BlockedListView: View {
             )
             VStack(alignment: .leading, spacing: 2) {
                 Text(account.name ?? "Account")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(PulseTheme.titleOnPanel)
-                    .lineLimit(1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                 HStack(spacing: 6) {
                     if let username = account.username, !username.isEmpty {
                         Text("@\(username)")
@@ -121,7 +135,7 @@ struct BlockedListView: View {
                     }
                 }
             }
-            Spacer()
+            if !dynamicTypeSize.isAccessibilitySize { Spacer() }
             Button {
                 unblock(account)
             } label: {
@@ -130,7 +144,8 @@ struct BlockedListView: View {
                         .accessibilityLabel("Unblocking account")
                 } else {
                     Text("Unblock")
-                        .font(.system(size: 12.5, weight: .bold))
+                        .font(.footnote.weight(.bold))
+                        .frame(minHeight: 32)
                 }
             }
             .buttonStyle(.bordered)

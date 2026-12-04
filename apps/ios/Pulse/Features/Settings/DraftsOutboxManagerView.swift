@@ -31,6 +31,7 @@ struct DraftsOutboxManagerView: View {
     @State private var loadedOwner: UUID?
     @State private var draftRevisions: [String: UInt64] = [:]
     @State private var loadError: String?
+    @State private var recoveryError: String?
     @State private var recovery: [PulseComposerRecovery] = []
     @State private var recoveryCursor: String?
     @State private var recoveryConfirmation: PulseComposerRecovery?
@@ -44,8 +45,14 @@ struct DraftsOutboxManagerView: View {
             ScrollView {
                 VStack(spacing: 14) {
                     if let loadError {
-                        Text(loadError).font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
-                        Button("Retry loading saved messages") { reload() }
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label(loadError, systemImage: "exclamationmark.circle")
+                                .font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
+                            Button("Retry loading saved messages") { reload() }.buttonStyle(.bordered)
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(cardPanel)
                     }
                     if let actionNotice { Text(actionNotice).font(.footnote).foregroundStyle(PulseTheme.titleOnPanel) }
                     recoveryCard
@@ -82,7 +89,7 @@ struct DraftsOutboxManagerView: View {
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             snapshotFence.invalidate(); recoveryConfirmationTicket = nil
-            drafts = []; queued = []; recovery = []; recoveryCursor = nil; recoveryConfirmation = nil
+            drafts = []; queued = []; recovery = []; recoveryCursor = nil; recoveryConfirmation = nil; recoveryError = nil
             conversationNames = [:]; draftRevisions = [:]; loadedOwner = nil; actionNotice = nil
             dismiss()
         }
@@ -91,7 +98,14 @@ struct DraftsOutboxManagerView: View {
     private var recoveryCard: some View {
         let ticket = snapshotFence.ticket
         return settingsCard(title: "Composer recovery",icon: "arrow.clockwise",count: recovery.count) {
-            Button("Refresh recovery") { reloadRecovery() }
+            if let recoveryError {
+                Label(recoveryError, systemImage: "exclamationmark.circle")
+                    .font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
+            } else if recovery.isEmpty {
+                emptyNote("No local composer recovery copies.")
+            }
+            Button(recoveryError == nil ? "Refresh recovery" : "Retry loading recovery") { reloadRecovery() }
+                .buttonStyle(.bordered)
             ForEach(recovery) { row in
                 VStack(alignment: .leading,spacing: 6) {
                     Text(row.kind).font(.subheadline.weight(.semibold))
@@ -112,12 +126,16 @@ struct DraftsOutboxManagerView: View {
         }
     }
     private func reloadRecovery(more: Bool = false) {
-        guard let store = ownedStore(), let owner = session.viewer?.id else { return }
+        guard let store = ownedStore(), let owner = session.viewer?.id else {
+            recoveryError = "Composer recovery is unavailable in this session."
+            return
+        }
         do {
             let page = try store.composerRecoveryPage(owner: owner,after: more ? recoveryCursor : nil)
             snapshotFence.invalidate()
             recovery = (more ? recovery : []) + page.items; recoveryCursor = page.nextCursor
-        } catch { actionNotice = "Recovery could not be loaded. Original text has not been discarded." }
+            recoveryError = nil
+        } catch { recoveryError = "Recovery could not be loaded. Original text has not been discarded." }
     }
     private func performRecovery(_ row: PulseComposerRecovery, action: String, ticket: UUID) {
         guard ownedStore(ticket: ticket) != nil else { return }
@@ -312,8 +330,8 @@ struct DraftsOutboxManagerView: View {
 
     private func emptyNote(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 12.5))
-            .foregroundStyle(.secondary)
+            .font(.footnote)
+            .foregroundStyle(PulseTheme.emberLabelInk(fallback: PulseTheme.textSecondary))
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 8)
     }
@@ -394,7 +412,7 @@ struct DraftsOutboxManagerView: View {
         let epoch = session.sessionGeneration
         if loadedOwner != epoch {
             drafts = []; queued = []; conversationNames = [:]; draftRevisions = [:]
-            recovery = []; recoveryCursor = nil; recoveryConfirmation = nil; actionNotice = nil
+            recovery = []; recoveryCursor = nil; recoveryConfirmation = nil; recoveryError = nil; actionNotice = nil
         }
         loadedOwner = epoch
         reloadRecovery()

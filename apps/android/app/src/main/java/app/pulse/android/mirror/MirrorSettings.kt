@@ -53,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
@@ -826,10 +827,11 @@ private fun SettingsPillPicker(
     value: String,
     options: List<Pair<String, String>>,
     glyphFor: (String) -> String? = { null },
+    alwaysStack: Boolean = false,
     onChange: (String) -> Unit,
 ) {
     val config = LocalConfiguration.current
-    val stacked = options.size > 4 || config.fontScale >= 1.3f || (config.screenWidthDp < 360 && options.size >= 3)
+    val stacked = alwaysStack || options.size > 4 || config.fontScale >= 1.3f || (config.screenWidthDp < 360 && options.size >= 3)
     val shape = RoundedCornerShape(18.dp)
     val group = Modifier.fillMaxWidth()
         .clip(shape)
@@ -1763,15 +1765,22 @@ private fun PrivacySection(
     LaunchedEffect(repository, ownerEpoch, showBlocked) { if (showBlocked) reloadBlocks() }
 
     SettingsGroup("Visibility") {
-        Column(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-            Text("Availability",color=MirrorArt.Text,fontWeight=FontWeight.SemiBold,fontSize=14.sp)
-            listOf("available" to "Available","away" to "Away","dnd" to "Do not disturb","invisible" to "Invisible").forEach{(mode,label)->
-                Row(Modifier.fillMaxWidth().heightIn(min=48.dp).clickable{onPrefs(WirePulsePrefs(presenceMode=mode))},verticalAlignment=Alignment.CenterVertically){
-                    androidx.compose.material3.RadioButton(selected=prefs.presenceMode==mode,onClick={onPrefs(WirePulsePrefs(presenceMode=mode))})
-                    Text(label,color=MirrorArt.Text,fontSize=14.sp)
-                }
-            }
-            Text(when(prefs.presenceMode){"dnd"->"Suppress incoming message alerts.";"invisible"->"Hide last seen, online presence and typing.";"away"->"Manually mark yourself away.";else->"Actual online presence depends on your connection and privacy."},color=MirrorArt.Text.copy(alpha=.7f),fontSize=12.sp)
+        SettingsPickerBlock(
+            glyph = "LEye",
+            title = "Availability",
+            caption = when (prefs.presenceMode) {
+                "dnd" -> "Suppress incoming message alerts."
+                "invisible" -> "Hide last seen, online presence and typing."
+                "away" -> "Manually mark yourself away."
+                else -> "Actual online presence depends on your connection and privacy."
+            },
+        ) {
+            SettingsPillPicker(
+                value = prefs.presenceMode,
+                options = listOf("available" to "Available", "away" to "Away", "dnd" to "Do not disturb", "invisible" to "Invisible"),
+                alwaysStack = true,
+                onChange = { onPrefs(WirePulsePrefs(presenceMode = it)) },
+            )
         }
         SettingsToggleRow(glyph="LEye",title="Private account",description="Hide profile details and discovery listing outside accepted connections. Basic chat identity remains visible.",checked=prefs.privateAccount,onCheckedChange={onPrefs(WirePulsePrefs(privateAccount=it))})
         SettingsToggleRow(glyph="LEye",title="Story view receipts",description="Let story authors see when you view their stories.",checked=prefs.storyViewReceipts,onCheckedChange={onPrefs(WirePulsePrefs(storyViewReceipts=it))})
@@ -1802,19 +1811,20 @@ private fun PrivacySection(
         Row(
             Modifier
                 .fillMaxWidth()
-                .clickable { showBlocked = !showBlocked }
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button) { showBlocked = !showBlocked }
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SettingsIconTile("LBan")
             Column(Modifier.weight(1f)) {
-                Text("Blocked accounts", color = SubPageInk.Zinc50, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("Blocked accounts", color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     when {
                         !showBlocked && blockError != null -> "Could not confirm blocked accounts"
-                        !blocksLoaded -> "Open to review blocked accounts"
                         loadingBlocks -> "Loading…"
+                        !blocksLoaded -> "Open to review blocked accounts"
                         blocks.isEmpty() -> "No blocked accounts"
                         blocks.size == 1 -> "1 account blocked"
                         else -> "${blocks.size} accounts blocked"
@@ -1826,18 +1836,32 @@ private fun PrivacySection(
             MirrorLucideIcon(
                 "LChevronDown",
                 tint = settingsSecondaryInk,
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(16.dp).rotate(if (showBlocked) 180f else 0f),
             )
         }
         if (showBlocked) {
-            if (blockError != null) {
-                Text(blockError!!, color = settingsSecondaryInk, fontSize = 12.sp)
-                androidx.compose.material3.TextButton(enabled = busyId == null && !loadingBlocks,
-                    onClick = { actionScope.launch { reloadBlocks() } }) { Text("Retry list") }
+            blockError?.let { message ->
+                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
+                    Text(message, color = SubPageInk.Rose400, fontSize = 12.sp)
+                    androidx.compose.material3.TextButton(enabled = busyId == null && !loadingBlocks,
+                        onClick = { actionScope.launch { reloadBlocks() } }) {
+                        Text("Retry list", color = BotanicalChrome.accent)
+                    }
+                }
             }
-            if (blocks.isEmpty() && blockError == null) {
+            if (loadingBlocks || (!blocksLoaded && blockError == null)) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CircularProgressIndicator(Modifier.size(16.dp), color = BotanicalChrome.accent, strokeWidth = 2.dp)
+                    Text("Loading blocked accounts…", color = settingsSecondaryInk, fontSize = 12.sp)
+                }
+            }
+            if (blocks.isEmpty() && blocksLoaded && !loadingBlocks && blockError == null) {
                 Text(
-                    if (loadingBlocks) "Loading..." else "Nobody is blocked. Blocked accounts cannot message you in direct chats.",
+                    "Nobody is blocked. Blocked accounts cannot message you in direct chats.",
                     color = settingsSecondaryInk,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
@@ -1850,7 +1874,9 @@ private fun PrivacySection(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                            .profileSeasonalPanel()
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
@@ -1867,10 +1893,10 @@ private fun PrivacySection(
                         Column(Modifier.weight(1f)) {
                             Text(
                                 account.name,
-                                color = SubPageInk.Zinc100,
+                                color = BotanicalChrome.text,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             val stamp = account.blockedAtIso?.let { iso ->
@@ -1888,8 +1914,10 @@ private fun PrivacySection(
                         Box(
                             Modifier
                                 .clip(CircleShape)
-                                .border(1.dp, SubPageInk.PanelBorder, CircleShape)
-                                .clickable(enabled = busyId == null) {
+                                .heightIn(min = 48.dp)
+                                .background(BotanicalChrome.selectionLow)
+                                .border(1.dp, BotanicalChrome.selectionRing, CircleShape)
+                                .clickable(enabled = busyId == null, role = Role.Button) {
                                     val epoch = ownerEpoch ?: return@clickable
                                     if (repository.attachmentSessionKey() != epoch) return@clickable
                                     val owned = repository.boundToCurrentAccount()
@@ -1912,11 +1940,12 @@ private fun PrivacySection(
                                         }
                                     }
                                 }
-                                .padding(horizontal = 14.dp, vertical = 6.dp),
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                if (busyId == account.id) "..." else "Unblock",
-                                color = SubPageInk.Zinc100,
+                                if (busyId == account.id) "Unblocking…" else "Unblock",
+                                color = if (busyId == null) BotanicalChrome.accent else BotanicalChrome.muted,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )

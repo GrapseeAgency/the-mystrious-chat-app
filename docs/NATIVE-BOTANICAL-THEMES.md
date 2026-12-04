@@ -124,3 +124,10 @@ The Android and iOS support forms now theme app-owned text entry, primary
 actions, and loading states. Failed list/thread reads keep the visible draft
 and retry the same destination; successful refreshes of the same ticket do
 not discard an unconfirmed request. Destructive close stays visually distinct.
+
+Privacy and local recovery source: Android Availability now uses a single
+accessible selection per option; its blocked-account list and the iOS linked
+sheet distinguish loading, unconfirmed reads, and a confirmed empty list.
+The iOS drafts/outbox sheet separates a local recovery read failure from an
+empty recovery list. These surfaces retain their existing ownership checks
+and keep destructive actions distinct from regular controls.
