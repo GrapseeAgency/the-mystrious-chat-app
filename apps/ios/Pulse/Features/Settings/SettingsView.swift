@@ -1309,7 +1309,7 @@ struct SettingsView: View {
         settingsCard(title: "Support", icon: "questionmark.circle") {
             AnuxeveOfflineHelpCenter()
             if session.viewer?.id != nil {
-                AnuxeveSupportPanel(session: session).id(session.sessionGeneration)
+                AnuxeveSupportPanel(session: session).id("\(session.sessionGeneration):\(session.api.baseURL)")
             } else {
                 Text("Sign in to contact support or report an issue.").font(.footnote).foregroundStyle(.secondary)
             }
@@ -2199,7 +2199,8 @@ private struct AnuxeveOfflineHelpCenter: View {
 private struct AnuxeveSupportPanel:View{
  @ObservedObject var session:PulseSession
  @State private var data:AnuxeveSupportReceipt?
- @State private var subject="",message="",category="help"
+ @State private var subject="",requestMessage="",category="help"
+ @State private var replyDrafts:[String:String]=[:]
  @State private var unresolved:AnuxeveSupportOperation?
  @State private var journalReady=false
  @State private var confirmForget=false
@@ -2252,9 +2253,19 @@ private struct AnuxeveSupportPanel:View{
     Text(ticket.subject).font(.subheadline.weight(.semibold))
     Text(ticket.state.capitalized+" · "+["Standard","Elite priority","Legacy priority"][ticket.priority]).font(.caption)
     ForEach(data?.messages ?? []){m in VStack(alignment:.leading,spacing:3){Text(m.role=="staff" ? "Support team":"You").font(.caption).foregroundStyle(.secondary);Text(m.body).font(.subheadline)}}
+    if !subject.isEmpty || !requestMessage.isEmpty {
+     Text("Your new request draft is kept while you browse.").font(.caption).foregroundStyle(.secondary)
+    }
     if ticket.state=="open"{
-     supportField("Reply",field:.reply){TextField("Reply",text:$message,axis:.vertical).lineLimit(2...5).focused($focused,equals:.reply)}
-     Button("Send reply"){Task{await write("reply")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy || !canConfirmMessages || message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.count>2000)
+     let reply=replyDrafts[ticket.id] ?? ""
+     supportField("Reply",field:.reply){
+      TextField("Reply",text:Binding(get:{replyDrafts[ticket.id] ?? ""},set:{value in
+       guard !busy,unresolved==nil,data?.ticket?.id==ticket.id,data?.ticket?.state=="open" else{return}
+       replyDrafts[ticket.id]=value.isEmpty ? nil : value
+      }),axis:.vertical).lineLimit(2...5).focused($focused,equals:.reply)
+     }
+     Button("Send reply"){Task{await write("reply",replyTo:ticket.id)}}.buttonStyle(.borderedProminent).tint(accent)
+      .disabled(busy || !canConfirmMessages || reply.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||reply.unicodeScalars.count>2000)
      if let revision=ticket.closeReview,!closeNeedsRefresh,data?.staff==false{
       Button("Close request",role:.destructive){
        guard let owner=session.viewer?.id,scenePhase == .active,session.ready else{return}
@@ -2290,16 +2301,16 @@ private struct AnuxeveSupportPanel:View{
      }
      Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy || unresolved != nil)
      supportField("Subject",field:.subject){TextField("Subject",text:$subject).focused($focused,equals:.subject)}
-     supportField("Details",field:.details){TextField("Details",text:$message,axis:.vertical).lineLimit(3...6).focused($focused,equals:.details)}
+     supportField("Details",field:.details){TextField("Details",text:$requestMessage,axis:.vertical).lineLimit(3...6).focused($focused,equals:.details)}
      Button(category == "issue" ? "Review issue report" : "Submit request"){
       if category == "issue",let owner=session.viewer?.id {
        focused=nil
        issueReview=IssueReview(owner:owner,gateway:session.api.baseURL,epoch:session.sessionGeneration,
                                subject:subject.trimmingCharacters(in:.whitespacesAndNewlines),
-                               message:message.trimmingCharacters(in:.whitespacesAndNewlines))
+                               message:requestMessage.trimmingCharacters(in:.whitespacesAndNewlines))
       }else{Task{await write("create")}}
      }.buttonStyle(.borderedProminent).tint(accent)
-      .disabled(busy || !canConfirmMessages || subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.unicodeScalars.count>120||message.unicodeScalars.count>2000)
+      .disabled(busy || !canConfirmMessages || subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||requestMessage.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.unicodeScalars.count>120||requestMessage.unicodeScalars.count>2000)
     }
    }
    if busy{
@@ -2370,7 +2381,8 @@ private struct AnuxeveSupportPanel:View{
   do{
    let receipt=try await api.anuxeveSupport(ticketId:id,cursor:cursor)
    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
-   if data?.ticket?.id != receipt.ticket?.id{message="";focused=nil}
+   if data?.ticket?.id != receipt.ticket?.id{focused=nil}
+   if let ticket=receipt.ticket,ticket.state=="closed"{replyDrafts.removeValue(forKey:ticket.id)}
    data=receipt;confirmClose=false;closeReview=nil;closeNeedsRefresh=false
   }catch{
    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
@@ -2397,7 +2409,7 @@ private struct AnuxeveSupportPanel:View{
     error="Close not confirmed. Refresh the request and review it before trying again."
     return
    }
-   data=receipt;message="";focused=nil
+   data=receipt;replyDrafts.removeValue(forKey:review.ticket);focused=nil
   }catch{
    guard !Task.isCancelled,current() else{return}
    closeNeedsRefresh=true
@@ -2416,19 +2428,33 @@ private struct AnuxeveSupportPanel:View{
  private func sameAccount(_ journal:PulseSupportOperationJournal,_ epoch:UUID)->Bool{
   session.ready&&session.sessionGeneration==epoch&&session.viewer?.id==journal.owner&&session.api.baseURL==journal.gateway
  }
- private func write(_ action:String,report:IssueReview?=nil)async{
+ private func clearSentDraft(_ reference:AnuxeveSupportOperation){
+  if reference.action=="create"{subject="";requestMessage=""}
+  else if reference.action=="reply"{replyDrafts.removeValue(forKey:reference.ticketId)}
+ }
+ private func write(_ action:String,report:IssueReview?=nil,replyTo:String?=nil)async{
   guard !busy,canConfirmMessages,let journal=recoveryJournal() else{return}
   let epoch=session.sessionGeneration,api=session.api
   if action=="create",category=="issue"{
    guard let report,data?.ticket==nil,report.owner==journal.owner,report.gateway==journal.gateway,report.epoch==epoch,
          report.subject==subject.trimmingCharacters(in:.whitespacesAndNewlines),
-         report.message==message.trimmingCharacters(in:.whitespacesAndNewlines) else{return}
+         report.message==requestMessage.trimmingCharacters(in:.whitespacesAndNewlines) else{return}
   }else if report != nil{return}
-  let reference=AnuxeveSupportOperation(action:action,clientId:UUID().uuidString,ticketId:action=="reply" ? (data?.ticket?.id ?? "") : "")
+  let outboundBody:String
+  if action=="reply"{
+   guard let replyTo,data?.ticket?.id==replyTo,data?.ticket?.state=="open" else{return}
+   outboundBody=(replyDrafts[replyTo] ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
+  }else{
+   guard data?.ticket==nil,!subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
+         subject.unicodeScalars.count<=120 else{return}
+   outboundBody=report?.message ?? requestMessage.trimmingCharacters(in:.whitespacesAndNewlines)
+  }
+  guard !outboundBody.isEmpty,outboundBody.unicodeScalars.count<=2000 else{return}
+  let reference=AnuxeveSupportOperation(action:action,clientId:UUID().uuidString,ticketId:replyTo ?? "")
   guard reference.valid else{return}
   let input=AnuxeveSupportWrite(action:action,ticketId:reference.ticketId,clientId:reference.clientId,
    subject:action=="create" ? (report?.subject ?? subject.trimmingCharacters(in:.whitespacesAndNewlines)) : "",category:category,
-   body:report?.message ?? message.trimmingCharacters(in:.whitespacesAndNewlines),messageReceiptVersion:1)
+   body:outboundBody,messageReceiptVersion:1)
   busy=true;error=nil;failedRead=false
   defer{busy=false}
   do{
@@ -2437,7 +2463,7 @@ private struct AnuxeveSupportPanel:View{
    guard !Task.isCancelled,sameAccount(journal,epoch),scenePhase == .active else{return}
    let receipt=try await api.anuxeveSupportWrite(input)
    guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
-   data=receipt;message="";subject="";focused=nil
+   data=receipt;clearSentDraft(reference);focused=nil
    do{try journal.remove(reference);unresolved=nil}
    catch{self.error="The send was accepted, but tracking couldn’t be cleared. Check the last send."}
   }catch{
@@ -2464,7 +2490,7 @@ private struct AnuxeveSupportPanel:View{
    }
    guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
    try journal.remove(reference)
-   data=receipt;unresolved=nil;message="";subject="";focused=nil;error="Last send confirmed."
+   data=receipt;unresolved=nil;clearSentDraft(reference);focused=nil;error="Last send confirmed."
   }catch{
    if !Task.isCancelled,sameAccount(journal,epoch){self.error="Couldn’t check the last send. No message was resent."}
   }

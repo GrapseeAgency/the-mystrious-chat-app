@@ -237,7 +237,8 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   var busy by remember{mutableStateOf(false)}
   var error by remember{mutableStateOf<String?>(null)}
   var subject by remember{mutableStateOf("")}
-  var body by remember{mutableStateOf("")}
+  var requestBody by remember{mutableStateOf("")}
+  val replyDrafts=remember{mutableStateMapOf<String,String>()}
   var category by remember{mutableStateOf("help")}
   var unresolved by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportOperation?>(null)}
   var journalReady by remember{mutableStateOf(false)}
@@ -259,7 +260,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     currentCoroutineContext().ensureActive()
     if(current())result.onSuccess{
      closeReview=null;closeNeedsRefresh=false
-     if(data?.ticket?.id!=it.ticket?.id){body=""}
+     it.ticket?.takeIf{ticket->ticket.state=="closed"}?.let{ticket->replyDrafts.remove(ticket.id)}
      data=it
     }.onFailure{
      readFailed=true;error="Couldn't load support. Your draft is unchanged."
@@ -274,16 +275,28 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
    catch(_:Exception){if(current())journalReady=false}
   }
+  fun clearSentDraft(reference:app.pulse.protocol.AnuxeveSupportOperation){
+   if(reference.action=="create"){subject="";requestBody=""}
+   else if(reference.action=="reply"){replyDrafts.remove(reference.ticketId)}
+  }
   fun submit(action:String, report:SupportIssueReview?=null){
    if(busy||!current()||!journalReady||unresolved!=null||data?.messageReceiptVersion!=1||data?.recoveryVersion!=1||
       !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
    if(action=="create"&&category=="issue"){
-    if(report==null||data?.ticket!=null||subject.trim()!=report.subject||body.trim()!=report.body)return
+    if(report==null||data?.ticket!=null||subject.trim()!=report.subject||requestBody.trim()!=report.body)return
    }else if(report!=null)return
    val reference=app.pulse.protocol.AnuxeveSupportOperation(action,java.util.UUID.randomUUID().toString(),
       if(action=="reply")data?.ticket?.id ?: return else "")
+   val outboundBody=if(action=="create"){
+    if(data?.ticket!=null||subject.isBlank())return
+    report?.body ?: requestBody.trim()
+   }else{
+    if(data?.ticket?.state!="open")return
+    replyDrafts[reference.ticketId].orEmpty().trim()
+   }
+   if(outboundBody.isEmpty())return
    val input=app.pulse.protocol.AnuxeveSupportWrite(action=action,ticketId=reference.ticketId,clientId=reference.clientId,
-      subject=if(action=="create")report?.subject ?: subject.trim() else "",category=category,body=report?.body ?: body.trim(),messageReceiptVersion=1)
+      subject=if(action=="create")report?.subject ?: subject.trim() else "",category=category,body=outboundBody,messageReceiptVersion=1)
    busy=true;error=null;readFailed=false
    scope.launch{
     try{
@@ -295,7 +308,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      currentCoroutineContext().ensureActive()
      if(!current())return@launch
      if(receipt==null){error="Send not confirmed. Check the last send before trying again.";return@launch}
-     data=receipt;body="";subject=""
+     data=receipt;clearSentDraft(reference)
      try{
       bound.forgetAnuxeveSupportPending(reference)
       if(current())unresolved=null
@@ -330,7 +343,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       return@launch
      }
      bound.forgetAnuxeveSupportPending(reference)
-     if(current()){data=receipt;unresolved=null;body="";subject="";error="Last send confirmed."}
+     if(current()){data=receipt;unresolved=null;clearSentDraft(reference);error="Last send confirmed."}
     }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
     catch(_:Exception){if(current())error="Couldn’t check the last send. No message was resent."}
     finally{busy=false}
@@ -364,7 +377,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      val receipt=result.getOrNull()
      if(receipt!=null&&receipt.ownerId==owner&&!receipt.staff&&receipt.ticket?.let{it.id==review.ticket&&it.state=="closed"}==true&&
         receipt.closedFromReview==review.version&&receipt.closeClientId==input.clientId){
-      data=receipt;body=""
+      data=receipt;replyDrafts.remove(review.ticket)
      }else{
       closeNeedsRefresh=true
       error="Close not confirmed. Refresh the request and review it before trying again."
@@ -439,18 +452,28 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      }
      listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy&&unresolved==null,colors=profileBotanicalChipColors())}}}
      OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy&&unresolved==null,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&canConfirmMessages&&subject.isNotBlank()&&body.isNotBlank(),colors=actionColors,onClick={
-      if(category=="issue")issueReview=SupportIssueReview(subject.trim(),body.trim()) else submit("create")
+     OutlinedTextField(value=requestBody,onValueChange={if(it.length<=2000)requestBody=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     Button(enabled=!busy&&canConfirmMessages&&subject.isNotBlank()&&requestBody.isNotBlank(),colors=actionColors,onClick={
+      if(category=="issue")issueReview=SupportIssueReview(subject.trim(),requestBody.trim()) else submit("create")
      }){Text(if(category=="issue") "Review issue report" else "Submit request")}
     }
    }else{
     TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Back to requests")}
     Text(ticket.subject,color=BotanicalChrome.text);Text(ticket.state+" · "+listOf("Standard","Elite priority","Legacy priority")[ticket.priority],color=BotanicalChrome.muted)
     data?.messages?.forEach{m->Text(if(m.role=="staff")"Support team" else "You",style=MaterialTheme.typography.labelMedium,color=BotanicalChrome.muted);Text(m.body,color=BotanicalChrome.text)}
+    if(subject.isNotBlank()||requestBody.isNotBlank()){
+     Text("Your new request draft is kept while you browse.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    }
     if(ticket.state=="open"){
-     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Reply")},enabled=!busy,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&canConfirmMessages&&body.isNotBlank(),colors=actionColors,onClick={submit("reply")}){Text("Send reply")}
+     val reply=replyDrafts[ticket.id].orEmpty()
+     OutlinedTextField(value=reply,onValueChange={
+      if(it.length<=2000&&current()&&data?.ticket?.id==ticket.id&&data?.ticket?.state=="open"&&!busy&&unresolved==null){
+       if(it.isEmpty())replyDrafts.remove(ticket.id) else replyDrafts[ticket.id]=it
+      }
+     },label={Text("Reply")},enabled=!busy&&unresolved==null,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     Button(enabled=!busy&&canConfirmMessages&&reply.isNotBlank(),colors=actionColors,onClick={
+      if(data?.ticket?.id==ticket.id)submit("reply")
+     }){Text("Send reply")}
      val revision=ticket.closeReview
      if(revision!=null&&!closeNeedsRefresh&&data?.staff==false){
       TextButton(enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED),colors=linkColors,
