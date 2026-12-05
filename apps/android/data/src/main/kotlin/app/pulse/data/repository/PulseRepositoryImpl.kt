@@ -1348,6 +1348,7 @@ class PulseRepositoryImpl constructor(
                         }
                         is PulseSocketClient.Signal.Typing -> {
                             if (connectedFlow.value && signal.conversationId.isNotBlank() &&
+                                !signal.conversationId.startsWith("g_") &&
                                 signal.userId.isNotBlank() && signal.userId != viewerId) {
                                 eventsBus.tryEmit(PulseEvent.Typing(signal.conversationId, signal.userId, signal.userName, signal.isTyping))
                             }

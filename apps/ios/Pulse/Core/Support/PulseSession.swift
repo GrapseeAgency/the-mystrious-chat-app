@@ -2670,6 +2670,7 @@ public final class PulseSession: ObservableObject {
             // re-join VR-8, stage resync ST-8, space attempts FIX #5).
             voiceRooms?.handle(signal)
         case .typing(let conversationId, let userId, let userName, let isTyping):
+            guard !conversationId.hasPrefix("g_") else { return }
             registerTyping(conversationId: conversationId, userId: userId, userName: userName, isTyping: isTyping)
         case .messageNew(let conversationId, let raw):
             let committed = cacheMessage(from: raw, conversationId: conversationId)
