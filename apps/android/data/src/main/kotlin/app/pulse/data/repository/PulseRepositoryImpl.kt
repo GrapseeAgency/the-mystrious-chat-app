@@ -5648,7 +5648,8 @@ class PulseRepositoryImpl constructor(
     }.map { Unit }
 
     override suspend fun unblockReviewed(userId: String, blockedAt: String): Result<Unit> =
-        ownedAccountRequest(typedFailure = true) { owner -> api.unblockReviewed(userId, owner, blockedAt) }.map { Unit }
+        boundBlockedAccounts()?.unblockReviewed(userId, blockedAt)
+            ?: Result.failure(IllegalStateException("Reopen blocked accounts before unblocking."))
 
     override suspend fun unblock(userId: String): Result<Unit> = section8Intent("unblock", userId) { owner, receipt ->
         api.unblockUser(userId, owner, receipt.clientId, java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
@@ -8324,13 +8325,28 @@ class PulseRepositoryImpl constructor(
     override suspend fun blockState(userId: String): Result<Boolean> =
         ownedPeerRequest { api.blockState(userId, it) }.map { it.blocked }
 
-    override suspend fun blockedAccounts(): Result<List<BlockedAccount>> =
-        ownedPeerRequest { api.blockedAccounts(it) }.map { page ->
-            page.blocks.map {
-                BlockedAccount(id = it.id, name = it.name, handle = it.username,
-                    avatar = it.avatar, color = it.color, blockedAtIso = it.blockedAt)
-            }
+    override fun boundBlockedAccounts(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundBlockedAccounts(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun unblockReviewed(userId: String, blockedAt: String): Result<Unit> =
+                signedGatewayResult(inSignedGateway(binding) { it.unblockReviewed(userId, owner, blockedAt) }).map { Unit }
+            override suspend fun blockedPage(cursor: String?): Result<app.pulse.domain.model.FeedPage<BlockedAccount>> =
+                signedGatewayResult(inSignedGateway(binding) { it.blockedAccounts(owner, cursor) }).map { page ->
+                    val accounts = page.blocks.map {
+                        BlockedAccount(id = it.id, name = it.name, handle = it.username,
+                            avatar = it.avatar, color = it.color, blockedAtIso = it.blockedAt)
+                    }
+                    app.pulse.domain.model.FeedPage(accounts, page.nextCursor, page.hasMore == true)
+                }
         }
+    }
+
+    override suspend fun blockedAccounts(): Result<List<BlockedAccount>> =
+        boundBlockedAccounts()?.blockedPage(null)?.map { it.items }
+            ?: Result.failure(IllegalStateException("Blocked accounts unavailable."))
 
     override suspend fun myReportReasons(userId: String): Result<List<String>> =
         ownedPeerRequest { api.reportReasons(userId, it) }.map { page -> page.reasons.map { it.reason } }

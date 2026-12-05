@@ -2853,10 +2853,10 @@ class PulseApi(
         }
 
     /** GET /api/users/{id}/blocks?userId= - self-service list (403 otherwise). */
-    suspend fun blockedAccounts(ownerId: String): PulseResult<BlockedPageDto> =
+    suspend fun blockedAccounts(ownerId: String, cursor: String? = null): PulseResult<BlockedPageDto> =
         get(
-            "/api/users/" + java.net.URLEncoder.encode(ownerId, "UTF-8") + "/blocks?userId=" +
-                java.net.URLEncoder.encode(ownerId, "UTF-8"),
+            "/api/users/" + anuxeveQuery(ownerId) + "/blocks?userId=" + anuxeveQuery(ownerId) +
+                "&limit=50" + (cursor?.let { "&cursor=" + anuxeveQuery(it) } ?: ""),
         ) {
             val raw = PulseJson.parseToJsonElement(it) as? JsonObject
                 ?: throw kotlinx.serialization.SerializationException("Blocked accounts envelope is missing")
@@ -2864,8 +2864,13 @@ class PulseApi(
             if (raw["blockListVersion"] != JsonPrimitive(1) || raw["userId"] != JsonPrimitive(ownerId) ||
                 raw["blocks"] !is JsonArray || page.blocks.any { row -> row.id.isBlank() || row.id == ownerId ||
                     runCatching { java.time.Instant.parse(row.blockedAt) }.isFailure } ||
-                page.blocks.map { row -> row.id }.distinct().size != page.blocks.size)
+                page.blocks.map { row -> row.id }.distinct().size != page.blocks.size || page.blocks.size > 50)
                 throw kotlinx.serialization.SerializationException("Blocked accounts were not confirmed for this owner")
+            val tail = page.blocks.lastOrNull()?.let { "${it.blockedAt}|${it.id}" }
+            val firstLegacy = cursor == null && raw["pageCursor"] == null
+            require(firstLegacy || raw["pageCursor"] == JsonPrimitive(cursor.orEmpty())) { "This block page was not confirmed." }
+            require(page.hasMore == (page.nextCursor != null) && (page.nextCursor == null ||
+                page.nextCursor == tail && page.blocks.size == 50 && page.nextCursor != cursor)) { "Invalid block continuation." }
             page
         }
 

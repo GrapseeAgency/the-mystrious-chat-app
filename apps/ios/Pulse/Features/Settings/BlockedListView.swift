@@ -20,7 +20,13 @@ struct BlockedListView: View {
     @State private var loading = true
     @State private var busyId: String?
     @State private var errorText: String?
-    @State private var surfaceEpoch: UUID?
+    @State private var reviewedScope: PulseProfileSignedScope?
+    @State private var nextPage: String?
+
+    private var scope: PulseProfileSignedScope? {
+        guard scenePhase == .active, session.isForeground, session.ready, let owner = session.viewer?.id else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: owner, subject: owner)
+    }
     @State private var readTicket = UUID()
     @State private var actionTicket = UUID()
     @State private var readTask: Task<Void, Never>?
@@ -52,10 +58,15 @@ struct BlockedListView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(RoundedRectangle(cornerRadius: 16).fill(seasonalPanel))
                     }
-                    if blocks.isEmpty && !loading && errorText == nil {
+                    if scope != nil && reviewedScope == scope && blocks.isEmpty && !loading && errorText == nil {
                         emptyCard
-                    } else {
+                    } else if scope != nil && reviewedScope == scope {
                         ForEach(blocks) { account in row(account) }
+                        if let nextPage {
+                            Button("Load more blocked accounts") { reload(after: nextPage) }
+                                .buttonStyle(.bordered)
+                                .disabled(loading || busyId != nil || errorText != nil)
+                        }
                     }
                     Color.clear.frame(height: 16)
                 }
@@ -82,16 +93,13 @@ struct BlockedListView: View {
         } message: {
             Text("This removes only the block you reviewed. It won’t restore an old connection.")
         }
-        .onChange(of: scenePhase) { _, next in
-            if next != .active { confirmationOpen = false; reviewedUnblock = nil }
-        }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .task(id: session.sessionGeneration) {
+        .task(id: scope) {
+            guard !Task.isCancelled else { return }
             retire()
-            surfaceEpoch = session.sessionGeneration
-            blocks = []; errorText = nil
-            reload()
+            reviewedScope = scope
+            if reviewedScope != nil { reload() }
         }
         .onDisappear { retire() }
     }
@@ -186,52 +194,71 @@ struct BlockedListView: View {
         return "Blocked \(formatter.string(from: date))"
     }
 
-    private func owns(_ epoch: UUID) -> Bool {
-        !Task.isCancelled && surfaceEpoch == epoch && session.sessionGeneration == epoch
+    private func owns(_ original: PulseProfileSignedScope) -> Bool {
+        !Task.isCancelled && reviewedScope == original && scope == original
     }
 
     private func retire() {
-        surfaceEpoch = nil
+        reviewedScope = nil
         readTicket = UUID(); actionTicket = UUID()
         readTask?.cancel(); actionTask?.cancel()
         readTask = nil; actionTask = nil; busyId = nil
+        blocks = []; nextPage = nil; errorText = nil; loading = false
+        confirmationOpen = false; reviewedUnblock = nil
     }
 
-    private func reload() {
-        guard let epoch = surfaceEpoch, owns(epoch), busyId == nil else { return }
-        let api = session.api, ticket = UUID()
+    private func reload(after cursor: String? = nil) {
+        guard let original = reviewedScope, owns(original), busyId == nil,
+              cursor == nil || (!loading && cursor == nextPage) else { return }
+        let client = session.api, ticket = UUID()
         readTask?.cancel(); readTicket = ticket; loading = true
         readTask = Task { @MainActor in
-            defer { if owns(epoch), readTicket == ticket { loading = false; readTask = nil } }
+            defer { if owns(original), readTicket == ticket { loading = false; readTask = nil } }
             do {
-                let fresh = try await api.blockedAccounts()
-                guard owns(epoch), readTicket == ticket else { return }
-                blocks = fresh; errorText = nil
+                let page = try await client.blockedPage(after: cursor)
+                guard owns(original), readTicket == ticket else { return }
+                if cursor != nil {
+                    let previous = Set(blocks.map(\.id))
+                    guard page.blocks.allSatisfy({ !previous.contains($0.id) }) else {
+                        errorText = "The blocked list changed. Refresh it before continuing."
+                        return
+                    }
+                }
+                blocks = cursor == nil ? page.blocks : blocks + page.blocks
+                nextPage = page.nextCursor
+                errorText = nil
             } catch {
-                guard owns(epoch), readTicket == ticket else { return }
+                guard owns(original), readTicket == ticket else { return }
                 errorText = "Could not refresh blocked accounts. " + ChatsViewModel.describe(error)
             }
         }
     }
 
     private func unblock(_ account: WireBlockedAccount) {
-        guard let epoch = surfaceEpoch, owns(epoch), busyId == nil, scenePhase == .active,
+        guard let original = reviewedScope, owns(original), busyId == nil, !loading,
               let blockedAt = account.blockedAt, blocks.contains(where: { $0.id == account.id && $0.blockedAt == blockedAt }) else { return }
-        let api = session.api, ticket = UUID()
-        // Claim synchronously at the tap, and invalidate any pre-write list read.
+        let client = session.api, ticket = UUID()
         busyId = account.id; actionTicket = ticket
         readTicket = UUID(); readTask?.cancel(); loading = false
         actionTask = Task { @MainActor in
-            defer { if owns(epoch), actionTicket == ticket { busyId = nil; actionTask = nil } }
+            var refresh = false
+            defer {
+                if owns(original), actionTicket == ticket {
+                    busyId = nil; actionTask = nil
+                    if refresh { reload() }
+                }
+            }
+            guard owns(original), actionTicket == ticket else { return }
             do {
-                try await api.unblockReviewed(userId: account.id, blockedAt: blockedAt)
-                guard owns(epoch), actionTicket == ticket else { return }
-                blocks.removeAll { $0.id == account.id }
+                try await client.unblockReviewed(userId: account.id, blockedAt: blockedAt)
+                guard owns(original), actionTicket == ticket else { return }
+                blocks.removeAll { $0.id == account.id && $0.blockedAt == blockedAt }
+                nextPage = nil; refresh = true
                 errorText = nil
                 PulseHaptics.success()
                 session.toasts.show("Account unblocked")
             } catch {
-                guard owns(epoch), actionTicket == ticket else { return }
+                guard owns(original), actionTicket == ticket else { return }
                 errorText = "Unblock was not confirmed. " + ChatsViewModel.describe(error)
             }
         }

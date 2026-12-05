@@ -1246,7 +1246,7 @@ public struct PulseAPIClient: Sendable {
     }
     public func unblockReviewed(userId target: String, blockedAt: String) async throws {
         let data = try await postRaw("/api/users/\(q(target))/block-review",
-            body: ["userId": userId, "blockedAt": blockedAt])
+            body: ["userId": userId, "blockedAt": blockedAt], rejectsRedirects: true)
         struct Review: Decodable { let reviewedBlockedAt: String }
         let review = try decoder.decode(Review.self, from: data)
         guard review.reviewedBlockedAt == blockedAt else {
@@ -1971,15 +1971,33 @@ public struct PulseAPIClient: Sendable {
         return try confirmedBlock(try await send(request), target: target)
     }
 
-    public func blockedAccounts() async throws -> [WireBlockedAccount] {
-        struct Page: Decodable { let blockListVersion: Int; let userId: String; let blocks: [WireBlockedAccount] }
-        let page: Page = try await get("/api/users/\(q(userId))/blocks?userId=\(q(userId))")
-        guard page.blockListVersion == 1, page.userId == userId,
+    struct BlockedPage: Decodable, Sendable {
+        let blockListVersion: Int
+        let userId: String
+        let blocks: [WireBlockedAccount]
+        let nextCursor: String?
+        let hasMore: Bool
+        let pageCursor: String?
+    }
+
+    func blockedPage(after cursor: String?) async throws -> BlockedPage {
+        let path = "/api/users/\(q(userId))/blocks?userId=\(q(userId))&limit=50" +
+            (cursor.map { "&cursor=" + q($0) } ?? "")
+        let page: BlockedPage = try await get(path, rejectsRedirects: true)
+        let tail = page.blocks.last.flatMap { row in row.blockedAt.map { $0 + "|" + row.id } }
+        guard page.blockListVersion == 1, page.userId == userId, page.blocks.count <= 50,
+              page.pageCursor == (cursor ?? "") || (cursor == nil && page.pageCursor == nil),
               Set(page.blocks.map(\.id)).count == page.blocks.count,
-              page.blocks.allSatisfy({ !$0.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.id != userId && PulseFormat.date($0.blockedAt) != nil }) else {
-            throw Failure(kind: .server, message: "Blocked accounts were not confirmed for this owner.")
+              page.blocks.allSatisfy({ !$0.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.id != userId && PulseFormat.date($0.blockedAt) != nil }),
+              page.hasMore == (page.nextCursor != nil),
+              page.nextCursor.map({ $0 == tail && $0 != cursor && page.blocks.count == 50 }) ?? true else {
+            throw Failure(kind: .server, message: "This blocked accounts page was not confirmed.")
         }
-        return page.blocks
+        return page
+    }
+
+    public func blockedAccounts() async throws -> [WireBlockedAccount] {
+        try await blockedPage(after: nil).blocks
     }
 
     /// GET /api/users/{id}/report?userId={viewer} - MY prior submissions

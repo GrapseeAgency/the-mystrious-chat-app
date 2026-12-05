@@ -51,6 +51,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -1835,37 +1836,59 @@ private fun PrivacySection(
     onPrefs: (WirePulsePrefs) -> Unit,
 ) {
     val ownerEpoch = repository.attachmentSessionKey()
+    val blockedGateway = remember(repository, ownerEpoch) { repository.boundBlockedAccounts() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    fun visible() = ownerEpoch != null && blockedGateway?.attachmentSessionKey() == ownerEpoch &&
+        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     var blocks by remember(repository, ownerEpoch) { mutableStateOf<List<BlockedAccount>>(emptyList()) }
     var loadingBlocks by remember(repository, ownerEpoch) { mutableStateOf(false) }
     var blocksLoaded by remember(repository, ownerEpoch) { mutableStateOf(false) }
+    var blocksNext by remember(repository, ownerEpoch) { mutableStateOf<String?>(null) }
     var blockError by remember(repository, ownerEpoch) { mutableStateOf<String?>(null) }
     var showBlocked by remember(repository, ownerEpoch) { mutableStateOf(false) }
     var busyId by remember(repository, ownerEpoch) { mutableStateOf<String?>(null) }
     var unblockReview by remember(repository, ownerEpoch) { mutableStateOf<BlockedAccount?>(null) }
     var readTicket by remember(repository, ownerEpoch) { mutableStateOf(java.util.UUID.randomUUID()) }
+    var unblockTicket by remember(repository, ownerEpoch) { mutableStateOf(java.util.UUID.randomUUID()) }
 
-    suspend fun reloadBlocks() {
-        val epoch = ownerEpoch ?: return
-        if (repository.attachmentSessionKey() != epoch || busyId != null) return
-        val owned = repository.boundToCurrentAccount()
+    suspend fun reloadBlocks(cursor: String? = null) {
+        val owned = blockedGateway ?: return
+        if (!visible() || busyId != null || cursor != null && loadingBlocks || !showBlocked) return
         val ticket = java.util.UUID.randomUUID()
         readTicket = ticket; loadingBlocks = true
         try {
-            val fresh = owned.blockedAccounts().getOrThrow()
+            val fresh = owned.blockedPage(cursor).getOrThrow()
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (repository.attachmentSessionKey() != epoch || readTicket != ticket) return
-            blocks = fresh; blocksLoaded = true; blockError = null
+            if (!visible() || !showBlocked || readTicket != ticket) return
+            if (cursor != null) check(fresh.items.none { row -> blocks.any { it.id == row.id } }) { "The list changed." }
+            blocks = if (cursor == null) fresh.items else blocks + fresh.items
+            blocksNext = fresh.nextCursor; blocksLoaded = true; blockError = null
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (error: Exception) {
-            if (repository.attachmentSessionKey() == epoch && readTicket == ticket)
+            if (visible() && readTicket == ticket)
                 blockError = "Could not refresh blocked accounts. Please retry."
         } finally {
-            if (repository.attachmentSessionKey() == epoch && readTicket == ticket) loadingBlocks = false
+            if (visible() && readTicket == ticket) loadingBlocks = false
         }
     }
-    LaunchedEffect(repository, ownerEpoch, showBlocked) { if (showBlocked) reloadBlocks() }
+    LaunchedEffect(blockedGateway, showBlocked, lifecycle) {
+        if (!showBlocked) {
+            readTicket = java.util.UUID.randomUUID(); unblockTicket = java.util.UUID.randomUUID(); busyId = null; loadingBlocks = false; unblockReview = null
+            blocks = emptyList(); blocksLoaded = false; blocksNext = null
+        } else lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) { reloadBlocks() }
+    }
+    DisposableEffect(blockedGateway, lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                readTicket = java.util.UUID.randomUUID(); unblockTicket = java.util.UUID.randomUUID(); busyId = null; unblockReview = null; loadingBlocks = false
+                blocks = emptyList(); blocksLoaded = false; blocksNext = null; blockError = null
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
 
     val locationContext = LocalContext.current
     val locationAllowed by remember(locationContext) { ChatLocationPrivacy.state(locationContext) }.collectAsState()
@@ -2047,6 +2070,11 @@ private fun PrivacySection(
             }
         }
     }
+    if (showBlocked && blocksNext != null) {
+        androidx.compose.material3.TextButton(enabled = !loadingBlocks && busyId == null && blockError == null,
+            onClick = { val next = blocksNext; if (next != null) actionScope.launch { reloadBlocks(next) } }
+        ) { Text(if (loadingBlocks) "Loading…" else "Load more blocked accounts") }
+    }
     unblockReview?.let { selected ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { unblockReview = null },
@@ -2055,27 +2083,32 @@ private fun PrivacySection(
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
                     unblockReview = null
-                    val epoch = ownerEpoch ?: return@TextButton
+                    val owned = blockedGateway ?: return@TextButton
                     val stamp = selected.blockedAtIso ?: return@TextButton
-                    if (repository.attachmentSessionKey() != epoch || busyId != null ||
+                    if (!visible() || !showBlocked || busyId != null ||
                         blocks.none { it.id == selected.id && it.blockedAtIso == stamp }) return@TextButton
-                    val owned = repository.boundToCurrentAccount()
-                    busyId = selected.id
+                    val mutation = java.util.UUID.randomUUID()
+                    unblockTicket = mutation; busyId = selected.id
                     readTicket = java.util.UUID.randomUUID(); loadingBlocks = false
                     actionScope.launch {
+                        var refresh = false
                         try {
+                            if (!visible() || !showBlocked || unblockTicket != mutation) return@launch
                             owned.unblockReviewed(selected.id, stamp).getOrThrow()
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                            if (repository.attachmentSessionKey() != epoch) return@launch
-                            blocks = blocks.filterNot { it.id == selected.id }
+                            if (!visible() || !showBlocked || unblockTicket != mutation) return@launch
+                            blocks = blocks.filterNot { it.id == selected.id && it.blockedAtIso == stamp }; blocksNext = null; refresh = true
                             blockError = null
                         } catch (cancelled: kotlinx.coroutines.CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            if (repository.attachmentSessionKey() == epoch)
+                            if (visible() && showBlocked && unblockTicket == mutation)
                                 blockError = "Unblock was not confirmed. Refresh the list before trying again."
                         } finally {
-                            if (repository.attachmentSessionKey() == epoch) busyId = null
+                            if (unblockTicket == mutation) {
+                                busyId = null
+                                if (refresh && visible() && showBlocked) reloadBlocks()
+                            }
                         }
                     }
                 }) { Text("Unblock") }

@@ -1279,6 +1279,10 @@ interface PulseRepository {
     suspend fun blockState(userId: String): Result<Boolean>
 
     /** GET /api/users/{id}/blocks?userId= - the viewer's own list (newest first). */
+    fun boundBlockedAccounts(): PulseRepository? = null
+    suspend fun blockedPage(cursor: String?): Result<app.pulse.domain.model.FeedPage<BlockedAccount>> =
+        Result.failure(IllegalStateException("Blocked accounts unavailable."))
+
     suspend fun blockedAccounts(): Result<List<BlockedAccount>>
 
     /** GET /api/users/{id}/report?userId= - THIS viewer's prior reason keys (hint). */

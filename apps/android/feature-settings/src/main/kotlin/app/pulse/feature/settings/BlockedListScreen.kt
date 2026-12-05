@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -61,72 +62,82 @@ class BlockedListViewModel @Inject constructor(
         val rows: List<app.pulse.domain.model.BlockedAccount> = emptyList(),
         val error: Boolean = false,
         val busyId: String? = null,
+        val next: String? = null,
     )
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
 
-    private var ownerEpoch: String? = repo.attachmentSessionKey()
+    private val owned = repo.boundBlockedAccounts()
     private var readTicket = java.util.UUID.randomUUID()
     private var actionTicket = java.util.UUID.randomUUID()
+    private var visible = false
 
-    init { refresh() }
+    private fun current() = visible && owned?.attachmentSessionKey() != null
 
-    private fun owner(): String? {
-        val epoch = repo.attachmentSessionKey()
-        if (epoch != ownerEpoch) {
-            ownerEpoch = epoch; readTicket = java.util.UUID.randomUUID(); actionTicket = java.util.UUID.randomUUID()
-            _state.value = State()
-        }
-        return epoch
+    fun appear() {
+        visible = true
+        refresh()
     }
 
-    fun refresh() {
-        val epoch = owner() ?: return
-        if (_state.value.busyId != null) return
-        val owned = repo.boundToCurrentAccount()
+    fun disappear() {
+        visible = false
+        readTicket = java.util.UUID.randomUUID(); actionTicket = java.util.UUID.randomUUID()
+        _state.value = State()
+    }
+
+    fun refresh() = read(null)
+    fun more() { _state.value.next?.let(::read) }
+    private fun read(cursor: String?) {
+        val scoped = owned
+        if (scoped == null || !current()) { _state.value = State(loading = false, error = true); return }
+        if (_state.value.busyId != null || cursor != null && _state.value.loading) return
         val ticket = java.util.UUID.randomUUID()
         readTicket = ticket
         _state.value = _state.value.copy(loading = true)
         viewModelScope.launch {
             try {
-                val rows = owned.blockedAccounts().getOrThrow()
+                val page = scoped.blockedPage(cursor).getOrThrow()
                 coroutineContext.ensureActive()
-                if (repo.attachmentSessionKey() != epoch || readTicket != ticket) return@launch
-                _state.value = _state.value.copy(rows = rows, error = false)
-            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (repo.attachmentSessionKey() == epoch && readTicket == ticket)
-                    _state.value = _state.value.copy(error = true)
+                if (!current() || readTicket != ticket) return@launch
+                val prior = _state.value.rows
+                if (cursor != null) check(page.items.none { row -> prior.any { it.id == row.id } }) { "The list changed; refresh it." }
+                _state.value = _state.value.copy(rows = if (cursor == null) page.items else prior + page.items,
+                    next = page.nextCursor, error = false)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                if (current() && readTicket == ticket) _state.value = _state.value.copy(error = true)
             } finally {
-                if (repo.attachmentSessionKey() == epoch && readTicket == ticket)
-                    _state.value = _state.value.copy(loading = false)
+                if (current() && readTicket == ticket) _state.value = _state.value.copy(loading = false)
             }
         }
     }
 
     fun unblock(id: String, reviewedAt: String) {
-        val epoch = owner() ?: return
-        if (_state.value.busyId != null || _state.value.rows.none { it.id == id && it.blockedAtIso == reviewedAt }) return
-        val owned = repo.boundToCurrentAccount()
+        val scoped = owned ?: return
+        if (!current() || _state.value.busyId != null || _state.value.loading ||
+            _state.value.rows.none { it.id == id && it.blockedAtIso == reviewedAt }) return
         val ticket = java.util.UUID.randomUUID()
         actionTicket = ticket; readTicket = java.util.UUID.randomUUID()
-        _state.value = _state.value.copy(busyId = id, loading = false)
+        _state.value = _state.value.copy(busyId = id)
         viewModelScope.launch {
+            var shouldRefresh = false
             try {
-                owned.unblockReviewed(id, reviewedAt).getOrThrow()
+                if (!current() || actionTicket != ticket) return@launch
+                scoped.unblockReviewed(id, reviewedAt).getOrThrow()
                 coroutineContext.ensureActive()
-                if (repo.attachmentSessionKey() != epoch || actionTicket != ticket) return@launch
-                _state.value = _state.value.copy(rows = _state.value.rows.filterNot { it.id == id }, error = false)
-            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (repo.attachmentSessionKey() == epoch && actionTicket == ticket)
-                    _state.value = _state.value.copy(error = true)
+                if (!current() || actionTicket != ticket) return@launch
+                _state.value = _state.value.copy(rows = _state.value.rows.filterNot { it.id == id && it.blockedAtIso == reviewedAt },
+                    error = false, next = null)
+                shouldRefresh = true
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                if (current() && actionTicket == ticket) _state.value = _state.value.copy(error = true)
             } finally {
-                if (repo.attachmentSessionKey() == epoch && actionTicket == ticket)
+                if (current() && actionTicket == ticket) {
                     _state.value = _state.value.copy(busyId = null)
+                    if (shouldRefresh) refresh()
+                }
             }
         }
     }
@@ -141,6 +152,18 @@ fun BlockedListScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     var confirmation by androidx.compose.runtime.remember {
         androidx.compose.runtime.mutableStateOf<app.pulse.domain.model.BlockedAccount?>(null)
+    }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(viewModel, lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            when (event) {
+                androidx.lifecycle.Lifecycle.Event.ON_RESUME -> viewModel.appear()
+                androidx.lifecycle.Lifecycle.Event.ON_PAUSE -> { confirmation = null; viewModel.disappear() }
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); viewModel.disappear() }
     }
     confirmation?.let { selected ->
         androidx.compose.material3.AlertDialog(
@@ -176,6 +199,7 @@ fun BlockedListScreen(
                         state.loading -> "Loading…"
                         state.error -> "Could not confirm blocked accounts"
                         state.rows.isEmpty() -> "No blocked accounts"
+                        state.next != null -> "${state.rows.size} blocked accounts loaded"
                         else -> "${state.rows.size} account" + if (state.rows.size == 1) " blocked" else "s blocked"
                     },
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -233,6 +257,11 @@ fun BlockedListScreen(
                                 shape = RoundedCornerShape(999.dp),
                             ) { Text("Unblock") }
                         }
+                    }
+                }
+                if (state.next != null) item {
+                    TextButton(enabled = !state.loading && state.busyId == null && !state.error, onClick = viewModel::more) {
+                        Text(if (state.loading) "Loading…" else "Load more")
                     }
                 }
             }

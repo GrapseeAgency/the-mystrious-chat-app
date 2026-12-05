@@ -107,6 +107,8 @@ data class BlockedAccountDto(
 @Serializable
 data class BlockedPageDto(
     val blocks: List<BlockedAccountDto> = emptyList(),
+    val nextCursor: String? = null,
+    val hasMore: Boolean? = null,
 )
 
 /** POST /api/users/{id}/report → 201 { reported } / 200 { reported, updated }. */

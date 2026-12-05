@@ -110,7 +110,8 @@ func (s *server) nativeBlocks(w http.ResponseWriter,r *http.Request)error{
  var at time.Time;var key string
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- if cursor:=r.URL.Query().Get("cursor");cursor!=""{
+ cursor:=r.URL.Query().Get("cursor")
+ if cursor!=""{
   parts:=strings.SplitN(cursor,"|",2);if len(parts)!=2||parts[1]==""||len(parts[1])>128{return fail(400,"Invalid block cursor.")};key=parts[1];at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid block cursor.")}
   var found bool;if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM blocks WHERE blocker=$1 AND blocked=$2 AND created_at=$3)",owner,key,at).Scan(&found);err!=nil{return err};if !found{return fail(400,"Unknown cursor.")}
  }
@@ -121,5 +122,5 @@ func (s *server) nativeBlocks(w http.ResponseWriter,r *http.Request)error{
  if len(items)>limit{items=items[:limit];last:=items[limit-1];next=last["blockedAt"].(string)+"|"+last["id"].(string)}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
- respond(w,200,map[string]any{"blockListVersion":1,"userId":owner,"blocks":items,"nextCursor":next,"hasMore":next!=nil});return nil
+ respond(w,200,map[string]any{"blockListVersion":1,"userId":owner,"blocks":items,"pageCursor":cursor,"nextCursor":next,"hasMore":next!=nil});return nil
 }
