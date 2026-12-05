@@ -4096,7 +4096,7 @@ class PulseRepositoryImpl constructor(
     override suspend fun uploadStoryPhoto(dataUrl: String, clientKey: String): Result<String> =
         boundStoryComposer()?.uploadStoryPhoto(dataUrl, clientKey) ?: storyScopeUnavailable()
 
-    private suspend fun uploadBoundStoryPhoto(scope: StoryComposerBinding, dataUrl: String, clientKey: String): Result<String> {
+    private suspend fun uploadBoundStoryPhoto(scope: SignedGatewayBinding, dataUrl: String, clientKey: String): Result<String> {
         val prefix = "data:image/jpeg;base64,"
         if (!dataUrl.startsWith(prefix) || dataUrl.length > prefix.length + 4_500_000 ||
             !clientKey.matches(Regex("[a-zA-Z0-9_-]{16,128}"))) {
@@ -4108,7 +4108,7 @@ class PulseRepositoryImpl constructor(
             return Result.failure(invalid)
         }
         val owner = scope.account.owner
-        return when (val response = inStoryComposer(scope) { it.uploadMedia(dataUrl, clientKey) }) {
+        return when (val response = inSignedGateway(scope) { it.uploadMedia(dataUrl, clientKey) }) {
             is PulseResult.Success -> runCatching {
                 val receipt = response.value
                 receipt.receipt?.let { proof ->
@@ -5675,48 +5675,52 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> = createStoryWithMusic(caption, background, imagePath, "none")
 
-    private class StoryComposerBinding(val account: app.pulse.domain.push.PushRegistrationScope, val credential: String)
+    private class SignedGatewayBinding(val account: app.pulse.domain.push.PushRegistrationScope, val credential: String)
 
-    private fun storyComposerCurrent(scope: StoryComposerBinding): Boolean =
+    private fun signedGatewayCurrent(scope: SignedGatewayBinding): Boolean =
         pushRegistrationScope() == scope.account && sessionTokenStore.cached == scope.credential
 
     private fun <T> storyScopeUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen the composer on the original signed-in story gateway."))
 
-    private suspend fun <T> inStoryComposer(scope: StoryComposerBinding, request: suspend (PulseApi) -> PulseResult<T>): PulseResult<T> {
-        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "The original story session ended.")
+    private suspend fun <T> inSignedGateway(scope: SignedGatewayBinding, request: suspend (PulseApi) -> PulseResult<T>): PulseResult<T> {
+        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "The original signed-in gateway changed.")
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!storyComposerCurrent(scope)) return unavailable
-        val response = api.withBoundGateway(scope.account.gateway, scope.credential, { storyComposerCurrent(scope) }, request)
+        if (!signedGatewayCurrent(scope)) return unavailable
+        val response = api.withBoundGateway(scope.account.gateway, scope.credential, { signedGatewayCurrent(scope) }, request)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        return if (storyComposerCurrent(scope)) response else unavailable
+        return if (signedGatewayCurrent(scope)) response else unavailable
+    }
+
+    private fun captureSignedGateway(): SignedGatewayBinding? {
+        val account = pushRegistrationScope() ?: return null
+        val credential = sessionTokenStore.cached?.takeIf { it.isNotBlank() } ?: return null
+        return SignedGatewayBinding(account, credential).takeIf(::signedGatewayCurrent)
     }
 
     override fun boundStoryComposer(): PulseRepository? {
-        val account = pushRegistrationScope() ?: return null
-        val credential = sessionTokenStore.cached?.takeIf { it.isNotBlank() } ?: return null
-        val binding = StoryComposerBinding(account, credential)
-        if (!storyComposerCurrent(binding)) return null
+        val binding = captureSignedGateway() ?: return null
+        val account = binding.account
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? =
-                account.epoch.takeIf { storyComposerCurrent(binding) }
+                account.epoch.takeIf { signedGatewayCurrent(binding) }
 
-            override fun boundStoryComposer(): PulseRepository? = this.takeIf { storyComposerCurrent(binding) }
+            override fun boundStoryComposer(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
 
             override suspend fun supportsVideoStories(): Boolean =
-                when (val response = inStoryComposer(binding) { PulseResult.Success(it.supportsVideoStories()) }) {
+                when (val response = inSignedGateway(binding) { PulseResult.Success(it.supportsVideoStories()) }) {
                     is PulseResult.Success -> response.value
                     is PulseResult.Failure -> false
                 }
 
             override suspend fun storyPublicationAudience(): Result<app.pulse.protocol.StoryAudienceReview?> =
-                anuxevePreview(inStoryComposer(binding) { it.storyPublicationAudience(account.owner) })
+                anuxevePreview(inSignedGateway(binding) { it.storyPublicationAudience(account.owner) })
 
             override suspend fun uploadStoryPhoto(dataUrl: String, clientKey: String): Result<String> =
                 uploadBoundStoryPhoto(binding, dataUrl, clientKey)
 
             override suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
-                when (val response = inStoryComposer(binding) { it.uploadStoryVideo(account.owner, bytes, clientId) }) {
+                when (val response = inSignedGateway(binding) { it.uploadStoryVideo(account.owner, bytes, clientId) }) {
                     is PulseResult.Success -> Result.success(response.value)
                     is PulseResult.Failure -> Result.failure(
                         if (response.provesStoryUploadExpiry(account.owner, clientId, "video/mp4", bytes)) StoryUploadExpired()
@@ -5790,13 +5794,13 @@ class PulseRepositoryImpl constructor(
         boundStoryComposer()?.publishStoryWithAudience(caption, background, imagePath, music, videoPath, videoSticker, videoFilter, audience)
             ?: storyScopeUnavailable()
 
-    private suspend fun publishStoryMedia(scope: StoryComposerBinding, caption: String, background: String?, imagePath: String?, music: String,
+    private suspend fun publishStoryMedia(scope: SignedGatewayBinding, caption: String, background: String?, imagePath: String?, music: String,
         videoPath: String?, videoSticker: String = "none", videoFilter: String = "original",
         audience: app.pulse.protocol.StoryAudienceReview? = null): Result<StoryItem> {
         val owner = scope.account.owner
         if (audience != null && !audience.confirmed(owner)) return Result.failure(IllegalStateException("Review the story audience again."))
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!storyComposerCurrent(scope)) return storyScopeUnavailable()
+        if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         // Section 9 item 1: the publication identity is journaled BEFORE the
         // wire; every retry (lost ACK, process death between acceptance and
         // the cache refresh - item 4) replays the SAME clientId and converges
@@ -5821,11 +5825,11 @@ class PulseRepositoryImpl constructor(
         } catch (failure: Exception) {
             return Result.failure(IllegalStateException("Could not save this publication. Nothing was posted.", failure))
         }
-        val response = inStoryComposer(scope) { client ->
+        val response = inSignedGateway(scope) { client ->
             client.postStory(owner, caption, background, imagePath, intent.clientId, music, videoPath,
                 videoSticker, videoFilter, audience)
         }
-        if (!storyComposerCurrent(scope)) return storyScopeUnavailable()
+        if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         return when (val r = response) {
             is PulseResult.Success -> {
                 val dto = r.value.story
@@ -7863,42 +7867,93 @@ class PulseRepositoryImpl constructor(
     override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long) =
         ownedAccountRequest(typedFailure = true) { owner -> api.setNativePriorityContact(owner, peer, enabled, revision, connectionRevision) }
 
-    override suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch = attachmentSession
-        val result = api.nativeVoiceBio(owner, subject)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner, epoch)
-        return anuxevePreview(result)
-    }
-    override suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> =
-        ownedAccountRequest(typedFailure = true) { api.uploadMedia(dataUrl, clientKey) }.mapCatching { result ->
-            requireNotNull(result.filePath).also { path ->
-                require(path.removePrefix("/api/uploads/").matches(Regex("[0-9a-f]{32}\\.wav")))
-            }
-        }
-    override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
-        ownedAccountRequest(typedFailure = true) { owner ->
-            api.saveNativeVoiceBio(owner, path, keep, visibility, revision)
-        }
-    override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
-        ownedAccountRequest(typedFailure = true) { api.nativeVoiceBioBytes(subject, clip) }
+    private fun <T> profileAudioUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))
 
-    override suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch = attachmentSession
-        val result = api.profileSoundtrack(owner, subject)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner, epoch)
-        return anuxevePreview(result)
+    private fun <T> profileAudioResult(response: PulseResult<T>): Result<T> = when (response) {
+        is PulseResult.Success -> Result.success(response.value)
+        is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
     }
-    override suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long) =
-        ownedAccountRequest(typedFailure=true) { owner -> api.updateProfileSoundtrackVisibility(owner,visibility,revision) }
+
+    override fun boundProfileAudio(): PulseRepository? {
+        val scope = captureSignedGateway() ?: return null
+        val owner = scope.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? =
+                scope.account.epoch.takeIf { signedGatewayCurrent(scope) }
+
+            override fun boundProfileAudio(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
+
+            override suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> =
+                anuxevePreview(inSignedGateway(scope) { it.nativeVoiceBio(owner, subject) })
+
+            override suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
+                anuxevePreview(inSignedGateway(scope) { it.profileSoundtrack(owner, subject) })
+
+            override suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> {
+                val prefix = "data:audio/wav;base64,"
+                if (!dataUrl.startsWith(prefix) || dataUrl.length > prefix.length + 640_060 ||
+                    !clientKey.matches(Regex("[a-zA-Z0-9_-]{16,128}"))) {
+                    return Result.failure(IllegalArgumentException("Choose a valid, short profile recording."))
+                }
+                val bytes = try {
+                    android.util.Base64.decode(dataUrl.substring(prefix.length), android.util.Base64.DEFAULT)
+                } catch (invalid: IllegalArgumentException) {
+                    return Result.failure(invalid)
+                }
+                if (bytes.size !in 16_044..480_044) {
+                    return Result.failure(IllegalArgumentException("Choose a valid, short profile recording."))
+                }
+                return profileAudioResult(inSignedGateway(scope) { it.uploadMedia(dataUrl, clientKey) }).mapCatching { result ->
+                    check(result.receipt?.matches(owner, clientKey, "audio/wav", bytes) == true) {
+                        "The profile audio upload was not confirmed."
+                    }
+                    requireNotNull(result.filePath).also { path ->
+                        require(path.removePrefix("/api/uploads/").matches(Regex("[0-9a-f]{32}\\.wav")))
+                    }
+                }
+            }
+
+            override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
+                profileAudioResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner, path, keep, visibility, revision) })
+
+            override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
+                profileAudioResult(inSignedGateway(scope) { it.nativeVoiceBioBytes(subject, clip) })
+
+            override suspend fun updateProfileSoundtrackVisibility(visibility: String, revision: Long) =
+                profileAudioResult(inSignedGateway(scope) { it.updateProfileSoundtrackVisibility(owner, visibility, revision) })
+
+            override suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long) =
+                profileAudioResult(inSignedGateway(scope) { it.saveProfileSoundtrack(owner, path, visibility, revision) })
+
+            override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
+                profileAudioResult(inSignedGateway(scope) { it.profileSoundtrackBytes(subject, clip) })
+        }
+    }
+
+    override suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> =
+        boundProfileAudio()?.nativeVoiceBio(subject) ?: profileAudioUnavailable()
+
+    override suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> =
+        boundProfileAudio()?.stageNativeVoiceBio(dataUrl, clientKey) ?: profileAudioUnavailable()
+
+    override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
+        boundProfileAudio()?.saveNativeVoiceBio(path, keep, visibility, revision) ?: profileAudioUnavailable()
+
+    override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
+        boundProfileAudio()?.nativeVoiceBioBytes(subject, clip) ?: profileAudioUnavailable()
+
+    override suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
+        boundProfileAudio()?.profileSoundtrack(subject) ?: profileAudioUnavailable()
+
+    override suspend fun updateProfileSoundtrackVisibility(visibility: String, revision: Long) =
+        boundProfileAudio()?.updateProfileSoundtrackVisibility(visibility, revision) ?: profileAudioUnavailable()
 
     override suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long) =
-        ownedAccountRequest(typedFailure = true) { owner -> api.saveProfileSoundtrack(owner, path, visibility, revision) }
+        boundProfileAudio()?.saveProfileSoundtrack(path, visibility, revision) ?: profileAudioUnavailable()
+
     override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
-        ownedAccountRequest(typedFailure = true) { api.profileSoundtrackBytes(subject, clip) }
+        boundProfileAudio()?.profileSoundtrackBytes(subject, clip) ?: profileAudioUnavailable()
 
     override suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))

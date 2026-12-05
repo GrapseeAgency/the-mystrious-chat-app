@@ -39,7 +39,8 @@ private const val voiceRate = 16000
 private const val maximumFrames = 15 * voiceRate
 
 @SuppressLint("MissingPermission")
-private suspend fun recordIntro(stop: AtomicBoolean): ByteArray = withContext(Dispatchers.IO) {
+private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteArray = withContext(Dispatchers.IO) {
+    if (!owns()) throw CancellationException("Profile recording scope changed")
     val ownership = UUID.randomUUID().toString()
     check(AudioOwnership.shared.acquireExclusive(ownership)) { "Audio is in use." }
     var input: AudioRecord? = null
@@ -52,11 +53,13 @@ private suspend fun recordIntro(stop: AtomicBoolean): ByteArray = withContext(Di
         check(recorder.state == AudioRecord.STATE_INITIALIZED && recorder.sampleRate == voiceRate)
         val frames = ShortArray(maximumFrames)
         var count = 0
+        if (!owns()) throw CancellationException("Profile recording scope changed")
         recorder.startRecording()
         check(recorder.recordingState == AudioRecord.RECORDSTATE_RECORDING)
         val limit = SystemClock.elapsedRealtime() + 15_000
         while (!stop.get() && count < frames.size && SystemClock.elapsedRealtime() < limit) {
             currentCoroutineContext().ensureActive()
+            if (!owns()) throw CancellationException("Profile recording scope changed")
             val read = if (Build.VERSION.SDK_INT >= 23)
                 recorder.read(frames, count, minOf(1024, frames.size - count), AudioRecord.READ_NON_BLOCKING)
             else recorder.read(frames, count, minOf(256, frames.size - count))
@@ -64,6 +67,7 @@ private suspend fun recordIntro(stop: AtomicBoolean): ByteArray = withContext(Di
             count += read
             if (read == 0) delay(15)
         }
+        if (!owns()) throw CancellationException("Profile recording scope changed")
         check(count >= voiceRate / 2) { "Record at least half a second." }
         val wav = ByteBuffer.allocate(44 + count * 2).order(ByteOrder.LITTLE_ENDIAN)
         wav.put("RIFF".toByteArray()).putInt(36 + count * 2).put("WAVEfmt ".toByteArray())
@@ -77,7 +81,10 @@ private suspend fun recordIntro(stop: AtomicBoolean): ByteArray = withContext(Di
     }
 }
 
-internal suspend fun playCanonicalProfileAudio(outputLease:ProfileAudioOutput,bytes: ByteArray, activitySession: String? = null) = withContext(Dispatchers.IO) {
+internal suspend fun playCanonicalProfileAudio(
+    outputLease: ProfileAudioOutput, bytes: ByteArray, activitySession: String? = null, owns: () -> Boolean,
+) = withContext(Dispatchers.IO) {
+    if (!owns()) return@withContext
     check(bytes.size in 16_044..480_044 && bytes.size % 2 == 0)
     val wave = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
     check(String(bytes, 0, 4, Charsets.US_ASCII) == "RIFF" && String(bytes, 36, 4, Charsets.US_ASCII) == "data" &&
@@ -92,8 +99,14 @@ internal suspend fun playCanonicalProfileAudio(outputLease:ProfileAudioOutput,by
         output = track
         check(track.state == AudioTrack.STATE_INITIALIZED && track.write(frames, 0, frames.size) == frames.size)
         currentCoroutineContext().ensureActive()
+        if (!owns()) return@withContext
         outputLease.start(track,activitySession)
-        delay((bytes.size - 44) * 1000L / (2 * voiceRate) + 200L)
+        val end = SystemClock.elapsedRealtime() + (bytes.size - 44) * 1000L / (2 * voiceRate) + 200L
+        while (owns()) {
+            val remaining = end - SystemClock.elapsedRealtime()
+            if (remaining <= 0) break
+            delay(minOf(remaining, 100L))
+        }
     } finally {
         outputLease.close()
         output?.let { runCatching { it.stop() }; runCatching { it.release() } }
@@ -103,12 +116,12 @@ internal suspend fun playCanonicalProfileAudio(outputLease:ProfileAudioOutput,by
 @Composable
 internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, subject: String, modifier: Modifier = Modifier) {
     val epoch = repository.attachmentSessionKey()
-    val bound = remember(repository, viewer, epoch) { repository.boundToCurrentAccount() }
+    val bound = remember(repository, viewer, subject, epoch) { repository.boundProfileAudio() } ?: return
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     val own = viewer == subject
-    fun owns() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == viewer
+    fun owns() = epoch != null && repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey() == epoch && bound.viewerId == viewer
 
     var receipt by remember(bound, subject, epoch) { mutableStateOf<NativeVoiceBio?>(null) }
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
@@ -146,7 +159,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         stopRecording.set(false); error = null; candidate = null; uploadKey = null; candidateRevision = null
         recording = scope.launch {
             try {
-                val result = recordIntro(stopRecording)
+                val result = recordIntro(stopRecording, ::owns)
                 if (owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     candidate = result
                     candidateRevision = settings.revision
@@ -173,7 +186,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 withProfileAudioOutput(context){output->
                     val bytes=local ?: bound.nativeVoiceBioBytes(subject,checkNotNull(clip)).getOrThrow()
                     if(owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-                        (clip==null || receipt?.clip==clip))playCanonicalProfileAudio(output,bytes)
+                        (clip==null || receipt?.clip==clip))playCanonicalProfileAudio(output, bytes, owns = ::owns)
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (owns()) error = "This recording couldn’t be played." }
@@ -193,8 +206,10 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         mutationVersion++
         mutation = scope.launch {
             try {
+                if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                 val path = local?.let { bytes ->
                     val dataUrl = withContext(Dispatchers.Default) { "data:audio/wav;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP) }
+                    if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                     bound.stageNativeVoiceBio(dataUrl,checkNotNull(key)).getOrThrow()
                 }
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch

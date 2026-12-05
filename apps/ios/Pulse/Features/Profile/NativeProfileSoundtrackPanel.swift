@@ -7,12 +7,14 @@ struct NativeProfileSoundtrackPanel: View {
     @ObservedObject var session: PulseSession
     let subject: String
     @Environment(\.scenePhase) private var scenePhase
+    @State private var loadGeneration = UUID()
+    @State private var reviewedScope: PulseProfileAudioScope?
     @State private var receipt: ProfileSoundtrackReceipt?
     @State private var candidate: Data?
     @State private var uploadKey: String?
     @State private var visibility = "private"
     @State private var pickerOpen = false
-    @State private var pickerEpoch: UUID?
+    @State private var pickerScope: PulseProfileAudioScope?
     @State private var removalRevision: Int?
     @State private var receiptFence = UUID()
     @State private var error: String?
@@ -23,15 +25,21 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var playing = false
     @State private var previewing = false
 
+    private var audioScope: PulseProfileAudioScope? {
+        PulseProfileAudioScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
+    }
+
+    private var hasCurrentReview: Bool { reviewedScope != nil && reviewedScope == audioScope }
+
     private var own: Bool { session.viewer?.id == subject }
     private func current(_ epoch: UUID, api: PulseAPIClient) -> Bool {
-        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId &&
-            session.api.baseURL == api.baseURL
+        guard !Task.isCancelled, let scope = PulseProfileAudioScope(epoch, api, viewer: session.viewer?.id, subject: subject) else { return false }
+        return audioScope == scope
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let receipt, receipt.clip != nil || receipt.settings?.canUpload == true || receipt.settings?.hasRecording == true {
+            if hasCurrentReview, let receipt, receipt.clip != nil || receipt.settings?.canUpload == true || receipt.settings?.hasRecording == true {
                 Text("Custom profile audio").font(.headline)
                 if let clip = receipt.clip {
                     Button(playing ? "Stop audio" : playback != nil ? "Cancel loading" : "Play custom audio") {
@@ -43,7 +51,7 @@ struct NativeProfileSoundtrackPanel: View {
                         Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds. It’s prepared on this device. Upload only audio you have permission to share.")
                             .font(.caption).foregroundStyle(.secondary)
                         Button(candidate == nil ? "Choose WAV" : "Replace selected file") {
-                            pickerEpoch = session.sessionGeneration
+                            pickerScope = audioScope
                             pickerOpen = true
                         }.disabled(action != nil)
                         Picker("Who can hear it", selection: $visibility) {
@@ -87,11 +95,11 @@ struct NativeProfileSoundtrackPanel: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .fileImporter(isPresented: $pickerOpen, allowedContentTypes: [.wav]) { result in
-            guard let epoch = pickerEpoch, epoch == session.sessionGeneration, own,
+            guard let picked = pickerScope, picked == audioScope, hasCurrentReview, own,
                   action == nil, receipt?.settings?.canUpload == true else { return }
-            pickerEpoch = nil
+            pickerScope = nil
             switch result {
-            case .success(let url): importFile(url, epoch: epoch)
+            case .success(let url): importFile(url, epoch: picked.epoch)
             case .failure: error = "The file couldn’t be selected."
             }
         }
@@ -104,7 +112,7 @@ struct NativeProfileSoundtrackPanel: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: { _ in Text("This removes the file from your profile.") }
-        .task(id: "\(session.sessionGeneration):\(subject):\(scenePhase)") {
+        .task(id: "\(loadGeneration):\(subject):\(scenePhase)") {
             let epoch = session.sessionGeneration, api = session.api
             guard scenePhase == .active else { return }
             while current(epoch, api) {
@@ -117,8 +125,7 @@ struct NativeProfileSoundtrackPanel: View {
             if value != .active { removalRevision = nil; stopPlayback() }
         }
         .onDisappear { reset() }
-        .onChange(of: session.sessionGeneration) { _, _ in reset() }
-        .onChange(of: subject) { _, _ in reset() }
+        .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
     }
 
     private func refresh(_ epoch: UUID, api: PulseAPIClient) async {
@@ -131,6 +138,7 @@ struct NativeProfileSoundtrackPanel: View {
             visibility = next?.settings?.visibility ?? "private"
         }
         receipt = next
+        reviewedScope = audioScope
     }
 
     private func importFile(_ url: URL, epoch: UUID) {
@@ -168,7 +176,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func save(_ settings:ProfileSoundtrackReceipt.Settings,remove:Bool=false,sharingOnly:Bool=false,onlyMe:Bool=false,reviewedRevision:Int?=nil) {
         let desired=remove || onlyMe ? "private" : visibility
-        guard own,action==nil,scenePhase == .active else{return}
+        guard hasCurrentReview,own,action==nil,scenePhase == .active else{return}
         if remove, reviewedRevision != settings.revision { return }
         if sharingOnly{guard settings.hasRecording,desired=="private" || settings.canUpload else{return}}
         else if !remove && !settings.canUpload{return}
@@ -190,7 +198,7 @@ struct NativeProfileSoundtrackPanel: View {
                     let path:String?
                     if remove{path=nil}
                     else if let selected,let key{
-                        path=try await api.uploadMedia(dataUrl:"data:audio/wav;base64,"+selected.base64EncodedString(),clientKey:key)
+                        path=try await api.stageProfileAudio(selected, clientKey: key)
                     }else{return}
                     guard current(epoch,api),scenePhase == .active else{return}
                     next=try await api.saveProfileSoundtrack(path:path,visibility:desired,revision:settings.revision)
@@ -206,7 +214,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func audition(_ bytes: Data) {
         let api = session.api, epoch = session.sessionGeneration
-        guard own, scenePhase == .active, playback == nil, action == nil else { return }
+        guard hasCurrentReview, own, scenePhase == .active, playback == nil, action == nil else { return }
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
         playbackLease=lease
         previewing = true
@@ -234,7 +242,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func play(_ clip: ProfileSoundtrackReceipt.Clip) {
         let api = session.api, epoch = session.sessionGeneration
-        guard scenePhase == .active, playback == nil, action == nil else { return }
+        guard hasCurrentReview, scenePhase == .active, playback == nil, action == nil else { return }
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
         playbackLease=lease
         error = nil
@@ -270,7 +278,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func reset() {
         stopPlayback(); action?.cancel(); action = nil
-        receipt = nil; candidate = nil; uploadKey = nil; pickerEpoch = nil
+        receipt = nil; reviewedScope = nil; candidate = nil; uploadKey = nil; pickerScope = nil
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
     }

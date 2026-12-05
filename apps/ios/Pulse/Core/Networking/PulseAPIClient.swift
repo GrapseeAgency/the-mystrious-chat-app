@@ -1579,7 +1579,7 @@ public struct PulseAPIClient: Sendable {
 
     func profileSoundtrack(subject: String) async throws -> ProfileSoundtrackReceipt? {
         do {
-            let receipt: ProfileSoundtrackReceipt = try await get("/api/anuxeve/profile-soundtrack/\(q(subject))")
+            let receipt: ProfileSoundtrackReceipt = try await get("/api/anuxeve/profile-soundtrack/\(q(subject))", rejectsRedirects: true)
             guard receipt.confirmed(viewer: userId, subject: subject) else { throw CocoaError(.coderInvalidValue) }
             return receipt
         } catch let failure as Failure where failure.status == 404 { return nil }
@@ -1588,7 +1588,7 @@ public struct PulseAPIClient: Sendable {
     func updateProfileSoundtrackVisibility(_ visibility:String,revision:Int) async throws -> ProfileSoundtrackReceipt{
         let data=try await patchRaw("/api/anuxeve/profile-soundtrack/\(q(userId))/visibility",body:[
             "userId":userId,"visibility":visibility,"expectedRevision":revision
-        ])
+        ], rejectsRedirects: true)
         let receipt=try decoder.decode(ProfileSoundtrackReceipt.self,from:data)
         guard receipt.confirmed(viewer:userId,subject:userId),let settings=receipt.settings,
               settings.hasRecording,settings.visibility==visibility,(revision...revision+1).contains(settings.revision) else{
@@ -1600,7 +1600,7 @@ public struct PulseAPIClient: Sendable {
     func saveProfileSoundtrack(path: String?, visibility: String, revision: Int) async throws -> ProfileSoundtrackReceipt {
         let body: [String: Any] = ["userId": userId, "filePath": path.map { $0 as Any } ?? NSNull(),
                                    "visibility": visibility, "expectedRevision": revision]
-        let data = try await patchRaw("/api/anuxeve/profile-soundtrack/\(q(userId))", body: body)
+        let data = try await patchRaw("/api/anuxeve/profile-soundtrack/\(q(userId))", body: body, rejectsRedirects: true)
         let receipt = try decoder.decode(ProfileSoundtrackReceipt.self, from: data)
         guard receipt.confirmed(viewer: userId, subject: userId), let settings = receipt.settings,
               (revision...(revision + 1)).contains(settings.revision), settings.visibility == visibility else {
@@ -1624,7 +1624,7 @@ public struct PulseAPIClient: Sendable {
         guard let token = authToken, !token.isEmpty else { throw CocoaError(.coderInvalidValue) }
         let address = url(path)
         let request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
-        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token))
+        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect())
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
               http.mimeType == "audio/wav", http.expectedContentLength <= 480044 else { throw CocoaError(.fileReadUnknown) }
         var audio = Data()
@@ -1664,9 +1664,26 @@ public struct PulseAPIClient: Sendable {
         return value
     }
 
+    func stageProfileAudio(_ data: Data, clientKey: String) async throws -> String {
+        guard (16_044...480_044).contains(data.count), authToken?.isEmpty == false,
+              clientKey.range(of: "^[A-Za-z0-9_-]{16,128}$", options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Choose a valid, short profile recording.")
+        }
+        let response = try await postRaw("/api/uploads", body: [
+            "dataUrl": "data:audio/wav;base64," + data.base64EncodedString(), "clientKey": clientKey
+        ], timeoutCap: 20, rejectsRedirects: true)
+        let result = try decoder.decode(WireUploadResult.self, from: response)
+        guard result.receipt != nil, let path = result.filePath,
+              path.range(of: #"^(/api/uploads/)?[0-9a-f]{32}\.wav$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "The profile audio upload was not confirmed.")
+        }
+        try validateScopedUpload(result, bytes: data, mime: "audio/wav", clientKey: clientKey)
+        return path
+    }
+
     func nativeVoiceBio(subject: String) async throws -> NativeVoiceBioReceipt? {
         do {
-            let receipt: NativeVoiceBioReceipt = try await get("/api/anuxeve/voice-bio/\(q(subject))")
+            let receipt: NativeVoiceBioReceipt = try await get("/api/anuxeve/voice-bio/\(q(subject))", rejectsRedirects: true)
             guard receipt.isConfirmed(viewer: userId, subject: subject) else { throw CocoaError(.coderInvalidValue) }
             return receipt
         } catch let failure as Failure where failure.status == 404 {
@@ -1679,7 +1696,7 @@ public struct PulseAPIClient: Sendable {
             "userId": userId, "filePath": path.map { $0 as Any } ?? NSNull(),
             "keepCurrent": keep, "visibility": visibility, "expectedRevision": revision
         ]
-        let raw = try await patchRaw("/api/anuxeve/voice-bio/\(q(userId))", body: payload)
+        let raw = try await patchRaw("/api/anuxeve/voice-bio/\(q(userId))", body: payload, rejectsRedirects: true)
         let receipt = try decoder.decode(NativeVoiceBioReceipt.self, from: raw)
         guard revision < Int.max, receipt.isConfirmed(viewer: userId, subject: userId),
               let settings = receipt.settings, settings.visibility == visibility,
@@ -2309,12 +2326,12 @@ public struct PulseAPIClient: Sendable {
         return health?.service == "anuxeve-go" && health?.nativeVideoStoriesVersion == 1
     }
 
-    private func validateStoryUpload(_ result:WireUploadResult, bytes:Data, mime:String, clientKey:String) throws {
+    private func validateScopedUpload(_ result:WireUploadResult, bytes:Data, mime:String, clientKey:String) throws {
         guard let receipt=result.receipt else{return} // older gateway: strict legacy file-path validation still applies
         let digest=SHA256.hash(data:bytes).map{String(format:"%02x",$0)}.joined()
         guard receipt.version==1,receipt.ownerId==userId,receipt.clientKey==clientKey,
               receipt.mediaType==mime,receipt.digest==digest else{
-            throw Failure(kind:.server,message:"Story upload did not match the request.")
+            throw Failure(kind:.server,message:"The upload did not match the request.")
         }
     }
 
@@ -2326,7 +2343,7 @@ public struct PulseAPIClient: Sendable {
             "dataUrl":"data:image/jpeg;base64,"+jpeg.base64EncodedString(),"clientKey":clientKey
         ],timeoutCap:20,rejectsRedirects:true)
         let result=try decoder.decode(WireUploadResult.self,from:raw)
-        try validateStoryUpload(result,bytes:jpeg,mime:"image/jpeg",clientKey:clientKey)
+        try validateScopedUpload(result,bytes:jpeg,mime:"image/jpeg",clientKey:clientKey)
         guard let path=result.filePath else{throw Failure(kind:.server,message:"Story photo upload not confirmed.")}
         return try PulseAvatarImage.managedPath(path)
     }
@@ -2340,7 +2357,7 @@ public struct PulseAPIClient: Sendable {
             "dataUrl": "data:video/mp4;base64," + bytes.base64EncodedString()
         ], timeoutCap: 45, rejectsRedirects: true)
         let receipt = try decoder.decode(WireUploadResult.self, from: data)
-        try validateStoryUpload(receipt,bytes:bytes,mime:"video/mp4",clientKey:clientKey)
+        try validateScopedUpload(receipt,bytes:bytes,mime:"video/mp4",clientKey:clientKey)
         guard let path = receipt.filePath, path.range(of: #"^[a-f0-9]{32}\.mp4$"#, options: .regularExpression) != nil else {
             throw Failure(kind: .validation, message: "Video upload was not confirmed.")
         }
@@ -4333,12 +4350,12 @@ public struct PulseAPIClient: Sendable {
         return try await send(request, timeoutCap: timeoutCap, rejectsRedirects: rejectsRedirects)
     }
 
-    private func patchRaw(_ path: String, body: [String: Any]) async throws -> Data {
+    private func patchRaw(_ path: String, body: [String: Any], rejectsRedirects: Bool = false) async throws -> Data {
         var request = URLRequest(url: url(path))
         request.httpMethod = "PATCH"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
-        return try await send(request)
+        return try await send(request, rejectsRedirects: rejectsRedirects)
     }
 
     /// Wave 6 - PUT with a JSON body (folder membership full-replace).
@@ -4397,7 +4414,7 @@ public struct PulseAPIClient: Sendable {
         var request = Self.authorized(request, token: authToken)
         // Fail fast - an unreachable gateway must never spin for a minute.
         request.timeoutInterval = min(request.timeoutInterval, timeoutCap)
-        let (data, response) = try await session.data(for: request, delegate: rejectsRedirects ? GlobalChatNoRedirect() : nil)
+        let (data, response) = try await session.data(for: request, delegate: rejectsRedirects ? SignedGatewayNoRedirect() : nil)
         guard let http = response as? HTTPURLResponse else { throw Failure(kind: .network, message: nil) }
         guard (200..<300).contains(http.statusCode) else {
             var kind = Self.kind(for: http.statusCode)
@@ -4469,7 +4486,7 @@ public struct PulseAPIClient: Sendable {
 }
 
 
-private final class GlobalChatNoRedirect: NSObject, URLSessionTaskDelegate {
+private final class SignedGatewayNoRedirect: NSObject, URLSessionTaskDelegate {
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
         completionHandler(nil)

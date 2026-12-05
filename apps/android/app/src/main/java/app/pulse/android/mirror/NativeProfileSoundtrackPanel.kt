@@ -51,12 +51,12 @@ private suspend fun readSoundtrack(context: Context, uri: Uri): ByteArray {
 @Composable
 internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: String, subject: String) {
     val epoch = repository.attachmentSessionKey()
-    val bound = remember(repository, viewer, epoch) { repository.boundToCurrentAccount() }
+    val bound = remember(repository, viewer, subject, epoch) { repository.boundProfileAudio() } ?: return
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     val own = viewer == subject
-    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == viewer
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey() == epoch && bound.viewerId == viewer
     fun foreground() = current() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     var receipt by remember(bound, subject, epoch) { mutableStateOf<ProfileSoundtrack?>(null) }
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
@@ -82,7 +82,7 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
         previewing = true
         error = null
         playback = scope.launch {
-            try { withProfileAudioOutput(context){output->playCanonicalProfileAudio(output,bytes)} }
+            try { withProfileAudioOutput(context){output->playCanonicalProfileAudio(output, bytes, owns = ::current)} }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (current()) error = "The local preview couldn’t play." }
             finally {
@@ -206,7 +206,7 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                             val bytes=bound.profileSoundtrackBytes(subject,clip).getOrThrow()
                             if(foreground() && receipt?.clip==clip){
                                 playing=true
-                                playCanonicalProfileAudio(output,bytes,activitySession=epoch)
+                                playCanonicalProfileAudio(output, bytes, activitySession = epoch, owns = ::current)
                             }
                         }
                     } catch (cancelled: CancellationException) { throw cancelled }

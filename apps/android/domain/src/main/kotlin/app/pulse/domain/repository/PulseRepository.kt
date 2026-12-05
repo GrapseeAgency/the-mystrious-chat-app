@@ -317,6 +317,9 @@ interface PulseRepository {
     /** Freeze a Story draft's account, gateway and credential for all composer operations. */
     fun boundStoryComposer(): PulseRepository? = null
 
+    /** Bind private audio review, capture/import, upload and playback to one signed-in gateway. */
+    fun boundProfileAudio(): PulseRepository? = null
+
     /** Observed rows must retain the account that produced them, including across router switches. */
     fun observeAccountRepository(): Flow<PulseRepository> = kotlinx.coroutines.flow.flowOf(boundToCurrentAccount())
 
