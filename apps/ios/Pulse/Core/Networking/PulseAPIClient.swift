@@ -370,11 +370,16 @@ public struct PulseAPIClient: Sendable {
         let data = try await send(request, rejectsRedirects: rejectsRedirects)
         // Older deployments do not echo the scope. Their replies still must
         // come from this signed transport and pass endpoint-specific validation.
+        _ = try confirmRoomReadScope(data, conversationId: conversationId)
+        return data
+    }
+
+    private func confirmRoomReadScope(_ data: Data, conversationId: String) throws -> Bool {
         let scope = try decoder.decode(RoomReadScope.self, from: data)
         guard !scope.carriesScope || (scope.version == 1 && scope.ownerId == userId && scope.conversationId == conversationId) else {
             throw Failure(kind: .validation, message: "The response belongs to a different account or conversation.")
         }
-        return data
+        return scope.carriesScope
     }
 
     public func messageWindow(conversationId: String, anchorId: String? = nil, threadId: String? = nil,
@@ -3201,36 +3206,55 @@ public struct PulseAPIClient: Sendable {
         return page.items ?? []
     }
 
-    /// GET /api/conversations/{id}/topics?userId= - the topic rail
-    /// (participant-guarded; General is NOT a row).
-    public func topics(conversationId: String, userId: String) async throws -> [WireTopic] {
-        let page: WireTopicsPage = try await get("/api/conversations/\(conversationId)/topics?userId=\(userId)")
-        return page.topics ?? []
+    private func validTopic(_ topic: WireTopic) -> Bool {
+        !topic.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        topic.id.utf8.count <= 128 && !topic.id.hasPrefix("local_") &&
+        !topic.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    /// POST /api/conversations/{id}/topics {userId, name, emoji?} - create
-    /// (1..32 chars) or case-insensitive dedupe into the existing row
-    /// (200 dedupe / 201 create - both answer { topic }).
-    public func createTopic(
-        conversationId: String,
-        userId: String,
-        name: String,
-        emoji: String?
-    ) async throws -> WireTopic {
+    /// Only a complete signed rail can replace the current cache.
+    public func topics(conversationId: String, userId: String) async throws -> [WireTopic] {
+        struct TopicPage: Decodable {
+            let topics: [WireTopic]
+            let historyScopeVersion: Int?
+            let complete: Bool?
+        }
+        guard userId == self.userId else { throw CancellationError() }
+        let data = try await signedRoomRead("/api/conversations/\(q(conversationId))/topics?userId=\(q(userId))", conversationId: conversationId)
+        let page = try decoder.decode(TopicPage.self, from: data)
+        guard page.historyScopeVersion == nil || page.complete == true,
+              page.topics.allSatisfy(validTopic),
+              Set(page.topics.map(\.id)).count == page.topics.count else {
+            throw Failure(kind: .validation, message: "A complete topic list was not confirmed.")
+        }
+        return page.topics
+    }
+
+    public func createTopic(conversationId: String, userId: String, name: String, emoji: String?) async throws -> WireTopic {
+        guard userId == self.userId, authToken?.isEmpty == false else { throw CancellationError() }
         var body: [String: Any] = ["userId": userId, "name": name]
         if let emoji { body["emoji"] = emoji }
-        let data = try await postRaw("/api/conversations/\(conversationId)/topics", body: body)
-        return try WireTopicEnvelope.extract(from: data)
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/topics", body: body, rejectsRedirects: true)
+        _ = try confirmRoomReadScope(data, conversationId: conversationId)
+        let topic = try WireTopicEnvelope.extract(from: data)
+        guard validTopic(topic) else { throw Failure(kind: .validation, message: "Topic creation was not confirmed.") }
+        return topic
     }
 
-    /// DELETE /api/topics/{id}?userId= - hard-delete a topic (creator/admin
-    /// only). Filed messages drop back to General server-side (SetNull);
-    /// → { ok: true } - the status code is the contract, the body the verdict.
-    public func deleteTopic(topicId: String, userId: String) async throws {
-        let query = userId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? userId
-        var request = URLRequest(url: url("/api/topics/\(topicId)?userId=\(query)"))
+    /// A retired topic's messages stay in General. Only explicit success may
+    /// remove the reviewed topic from the locally cached rail.
+    public func retireTopic(conversationId: String, topicId: String, userId: String) async throws {
+        struct Receipt: Decodable { let topicId: String; let ok: Bool }
+        guard userId == self.userId, authToken?.isEmpty == false else { throw CancellationError() }
+        var request = URLRequest(url: url("/api/topics/\(q(topicId))?userId=\(q(userId))&conversationId=\(q(conversationId))"),
+                                 cachePolicy: .reloadIgnoringLocalCacheData)
         request.httpMethod = "DELETE"
-        _ = try await send(request)
+        let data = try await send(request, rejectsRedirects: true)
+        let scoped = try confirmRoomReadScope(data, conversationId: conversationId)
+        let receipt = try decoder.decode(Receipt.self, from: data)
+        guard scoped, receipt.ok, receipt.topicId == topicId else {
+            throw Failure(kind: .validation, message: "Topic removal was not confirmed.")
+        }
     }
 
     // calls (W3-b - Wave 3 native calls)

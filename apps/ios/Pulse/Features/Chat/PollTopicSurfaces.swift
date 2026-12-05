@@ -334,8 +334,10 @@ struct TopicBar: View {
     let activeTopicId: String?
     let onSelect: (String?) -> Void
     let onCreate: (String, String) -> Void
+    let onRetire: (WireTopic) -> Void
 
     @State private var creating = false
+    @State private var topicToRetire: WireTopic?
     @State private var draftName = ""
     @State private var draftIcon = PulseTopicIconId.fallback.rawValue
 
@@ -374,6 +376,11 @@ struct TopicBar: View {
                         } action: {
                             onSelect(topic.id)
                         }
+                        .contextMenu {
+                            if topic.canRetire == true {
+                                Button("Remove topic", role: .destructive) { topicToRetire = topic }
+                            }
+                        }
                     }
                     Button {
                         withAnimation(.pulse(.pulseSnappy, reduceMotion: PulseMotion.reduceMotion)) { creating.toggle() }
@@ -398,6 +405,13 @@ struct TopicBar: View {
             Divider()
         }
         .background(PulseTheme.seasonalSurfaceMaterial())
+        .confirmationDialog("Remove topic?", isPresented: Binding(
+            get: { topicToRetire != nil }, set: { if !$0 { topicToRetire = nil } }
+        ), titleVisibility: .visible, presenting: topicToRetire) { topic in
+            Button("Remove topic", role: .destructive) { onRetire(topic) }
+        } message: { topic in
+            Text("Messages in \(topic.name) will stay in General.")
+        }
     }
 
     private func chip<Content: View>(active: Bool, @ViewBuilder content: () -> Content, action: @escaping () -> Void) -> some View {

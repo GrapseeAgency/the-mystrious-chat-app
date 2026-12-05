@@ -624,6 +624,7 @@ private struct RoomContent: View {
                     onCreate: { name, emoji in
                         viewModel.createTopic(name: name, emoji: emoji, session: session)
                     },
+                    onRetire: { viewModel.retireTopic($0, session: session) },
                 )
             }
     }
@@ -7049,7 +7050,7 @@ final class RoomViewModel: ObservableObject {
     /// read back (the cached rail renders even when the next fetch fails).
     private var topicsReadRevision = UUID()
     func loadTopics(session: PulseSession) {
-        guard isGroupRoom, let viewer = session.viewer else { return }
+        guard isGroupRoom, !topicMutationRunning, let viewer = session.viewer else { return }
         let epoch = session.sessionGeneration
         let client = session.api, store = session.store
         let revision = UUID()
@@ -7058,12 +7059,17 @@ final class RoomViewModel: ObservableObject {
             guard let self else { return }
             do {
                 let fresh = try await client.topics(conversationId: conversationId, userId: viewer.id)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, topicsReadRevision == revision else { return }
-                try? store?.upsert(topics: fresh, conversationId: conversationId)
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), topicsReadRevision == revision else { return }
+                if let store {
+                    guard try !store.isDmRetired(conversationId) else { return }
+                    try store.upsert(topics: fresh, conversationId: conversationId)
+                } else {
+                    topics = fresh
+                }
             } catch {
                 // Offline - the cached rail below still renders.
             }
-            guard !Task.isCancelled, session.sessionGeneration == epoch, topicsReadRevision == revision else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), topicsReadRevision == revision else { return }
             if let store {
                 topics = (try? store.topics(conversationId: conversationId)) ?? topics
             }
@@ -7122,22 +7128,48 @@ final class RoomViewModel: ObservableObject {
         }
     }
 
-    /// Create → refresh rail → auto-activate (web toast parity).
+    private var topicMutationRunning = false
+
     func createTopic(name: String, emoji: String, session: PulseSession) {
-        guard isGroupRoom, let viewer = session.viewer else { return }
+        mutateTopicRail(session: session) { client, owner, epoch, store in
+            let topic = try await client.createTopic(conversationId: self.conversationId,
+                userId: owner, name: name, emoji: emoji)
+            guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            self.setActiveTopic(topic.id, session: session)
+            session.toasts.show("Filing to \(topic.name)")
+        }
+    }
+
+    func retireTopic(_ topic: WireTopic, session: PulseSession) {
+        guard topics.contains(where: { $0.id == topic.id && $0.canRetire == true }) else { return }
+        mutateTopicRail(session: session) { client, owner, epoch, store in
+            try await client.retireTopic(conversationId: self.conversationId, topicId: topic.id, userId: owner)
+            guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            try store?.removeTopicFromRail(topic.id, conversationId: self.conversationId)
+            self.topics.removeAll { $0.id == topic.id }
+            if self.activeTopicId == topic.id { self.setActiveTopic(nil, session: session, feedback: false) }
+            session.toasts.show("Topic removed. Its messages are in General.")
+        }
+    }
+
+    private func mutateTopicRail(session: PulseSession,
+        action: @escaping @MainActor (PulseAPIClient, String, UUID, PulseStore?) async throws -> Void) {
+        guard isGroupRoom, !topicMutationRunning, session.isForeground, let owner = session.viewer?.id else { return }
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        topicMutationRunning = true
+        topicsReadRevision = UUID()
         Task { [weak self] in
             guard let self else { return }
+            defer {
+                self.topicMutationRunning = false
+                if session.ownsSignedRoomRead(client, generation: epoch, store: store) { self.loadTopics(session: session) }
+            }
             do {
-                let topic = try await session.api.createTopic(
-                    conversationId: conversationId,
-                    userId: viewer.id,
-                    name: name,
-                    emoji: emoji,
-                )
-                self.loadTopics(session: session)
-                self.setActiveTopic(topic.id, session: session)
-                session.toasts.show("Filing to \(emoji) \(topic.name) - next send lands there")
+                // Refresh once if confirmation is lost. Never resend a write.
+                try await action(client, owner, epoch, store)
             } catch {
+                guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 session.toasts.show(Self.describe(error))
             }
         }

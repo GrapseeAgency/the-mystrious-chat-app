@@ -2111,47 +2111,69 @@ class PulseApi(
             PulseJson.decodeFromString(SavedPageDto.serializer(), it)
         }
 
-    /** GET /api/conversations/{id}/topics?userId= → { topics: [...] } (lastMessageAt desc, General NOT a row). */
+    private fun validTopicId(id: String): Boolean =
+        id.isNotBlank() && id.length <= 128 && !id.startsWith("local_")
+
+    /** Only an explicit complete rail can replace previously cached topics. */
     suspend fun topics(conversationId: String, userId: String): PulseResult<TopicsPageDto> =
         get(
-            "/api/conversations/$conversationId/topics?userId=" +
+            "/api/conversations/${roomReadPath(conversationId)}/topics?userId=" +
                 java.net.URLEncoder.encode(userId, "UTF-8"),
+            fresh = true,
         ) {
-            PulseJson.decodeFromString(TopicsPageDto.serializer(), it)
+            val raw = scopedRoomRead(it, conversationId, userId)
+            val rows = raw["topics"] as? kotlinx.serialization.json.JsonArray
+                ?: throw kotlinx.serialization.SerializationException("Missing topic list")
+            if (raw.containsKey("historyScopeVersion") && raw["complete"] != JsonPrimitive(true)) {
+                throw kotlinx.serialization.SerializationException("A complete topic list was not confirmed")
+            }
+            val topics = rows.map { row -> PulseJson.decodeFromJsonElement(TopicDto.serializer(), row) }
+            if (topics.any { topic -> !validTopicId(topic.id) || topic.name.isBlank() } ||
+                topics.map { topic -> topic.id }.toSet().size != topics.size) {
+                throw kotlinx.serialization.SerializationException("Invalid or duplicate topics")
+            }
+            TopicsPageDto(topics)
         }
 
-    /**
-     * POST /api/conversations/{id}/topics {userId, name, emoji?} - 200 existing
-     * (case-insensitive dedupe) / 201 new; both carry { topic }.
-     */
+    /** 200 dedupe and 201 creation both return the committed topic. */
     suspend fun createTopic(conversationId: String, userId: String, name: String, emoji: String?): PulseResult<TopicDto> =
         post(
-            "/api/conversations/$conversationId/topics",
+            "/api/conversations/${roomReadPath(conversationId)}/topics",
             buildJsonObject {
                 put("userId", userId)
                 put("name", name)
                 if (!emoji.isNullOrBlank()) put("emoji", emoji)
             },
         ) {
-            PulseJson.decodeFromString(
-                TopicDto.serializer(),
-                PulseJson.parseToJsonElement(it).unwrapOrRoot("topic").toString(),
-            )
+            val raw = scopedRoomRead(it, conversationId, userId)
+            PulseJson.decodeFromJsonElement(TopicDto.serializer(), raw.unwrapOrRoot("topic")).also { topic ->
+                if (!validTopicId(topic.id) || topic.name.isBlank()) {
+                    throw kotlinx.serialization.SerializationException("Topic creation was not confirmed")
+                }
+            }
         }
 
-    /** DELETE /api/topics/{id}?userId= → { ok: true } (creator/admin only - query-param identity). */
-    suspend fun deleteTopic(topicId: String, userId: String): PulseResult<OkDto> {
+    /** Retirement is accepted only on explicit success, never from HTTP status alone. */
+    suspend fun deleteTopic(topicId: String, userId: String, conversationId: String = ""): PulseResult<OkDto> {
         if (gateway().isBlank()) return offlineFailure
+        if (conversationId.isBlank()) return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Reopen the original topic.")
         return try {
-            val res = http.delete(
-                url("/api/topics/$topicId?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")),
-            )
+            val res = http.delete(url("/api/topics/${roomReadPath(topicId)}?userId=" +
+                java.net.URLEncoder.encode(userId, "UTF-8") + "&conversationId=" +
+                java.net.URLEncoder.encode(conversationId, "UTF-8"))) { authHeader() }
             val text = res.bodyAsText()
             if (res.status.isSuccess()) {
-                PulseResult.Success(runCatching { PulseJson.decodeFromString(OkDto.serializer(), text) }.getOrDefault(OkDto(ok = true)))
+                val raw = scopedRoomRead(text, conversationId, userId)
+                if (raw["ok"] != JsonPrimitive(true) ||
+                    (raw.containsKey("historyScopeVersion") && raw["topicId"] != JsonPrimitive(topicId))) {
+                    throw kotlinx.serialization.SerializationException("Topic retirement was not confirmed")
+                }
+                PulseResult.Success(OkDto(ok = true))
             } else {
                 failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
             }
+        } catch (e: kotlinx.serialization.SerializationException) {
+            PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, e.message)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, e.message)

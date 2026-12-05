@@ -1592,6 +1592,13 @@ public final class PulseStore: Sendable {
         }
     }
 
+    func removeTopicFromRail(_ topicId: String, conversationId: String) throws {
+        try dbQueue.write { db in
+            try db.execute(sql: "DELETE FROM topics WHERE id = ? AND conversationId = ?",
+                           arguments: [topicId, conversationId])
+        }
+    }
+
     /// Cached topics for one room, newest activity first (server ORDER BY).
     public func topics(conversationId: String) throws -> [WireTopic] {
         try dbQueue.read { db in
@@ -1611,7 +1618,7 @@ public final class PulseStore: Sendable {
            let topic = try? JSONDecoder().decode(WireTopic.self, from: Data(raw.utf8)), topic.id == id {
             // JSON adds read metadata; normalized structural SQL fields remain
             // authoritative (including the existing nil-emoji -> chat default).
-            return WireTopic(unreadCount: topic.unreadCount, firstUnreadMessageId: topic.firstUnreadMessageId,
+            return WireTopic(canRetire: topic.canRetire, unreadCount: topic.unreadCount, firstUnreadMessageId: topic.firstUnreadMessageId,
                 unreadExpirations: topic.unreadExpirations, id: id, name: name,
                 emoji: row["emoji"], lastMessageAt: row["lastMessageAt"], messageCount: row["messageCount"])
                 .removingExpiredUnread()

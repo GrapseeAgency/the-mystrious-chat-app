@@ -7077,51 +7077,107 @@ class PulseRepositoryImpl constructor(
     override suspend fun unsaveMessage(messageId: String): Result<Boolean> = setMessageSaved(messageId, false)
 
     private val topicRefreshTickets = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicLong>()
+    private val topicMutationLocks = java.util.concurrent.ConcurrentHashMap<String, Mutex>()
     private val topicCacheMutex = Mutex()
+    private class SupersededTopicSnapshot : IllegalStateException()
+
+    private fun topicClock(room: String) =
+        topicRefreshTickets.computeIfAbsent(room) { java.util.concurrent.atomic.AtomicLong() }
+
     override suspend fun refreshTopics(conversationId: String): Result<Unit> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        val clock = topicRefreshTickets.getOrPut(conversationId) { java.util.concurrent.atomic.AtomicLong() }
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        return refreshBoundTopics(conversationId, binding)
+    }
+
+    private suspend fun refreshBoundTopics(room: String, binding: SignedGatewayBinding): Result<Unit> {
+        val clock = topicClock(room)
         val ticket = clock.incrementAndGet()
+        fun requireSnapshot() {
+            requireSignedRoomRead(binding)
+            if (clock.get() != ticket) throw SupersededTopicSnapshot()
+        }
         return try {
-            when (val response = api.topics(conversationId, owner)) {
+            val response = inSignedGateway(binding) { it.topics(room, binding.account.owner) }
+            requireSnapshot()
+            when (response) {
                 is PulseResult.Success -> topicCacheMutex.withLock {
-                    requireConversationOwner(owner, epoch)
-                    kotlin.coroutines.coroutineContext.ensureActive()
-                    if (clock.get() != ticket) return@withLock Result.success(Unit)
                     val topics = response.value.topics
                     database.withTransaction {
-                        topicDao.upsertAll(topics.map { TopicEntity.from(conversationId, it.toDomain()) })
+                        requireSnapshot()
+                        kotlin.coroutines.coroutineContext.ensureActive()
+                        if (dmRetired(room)) return@withTransaction
+                        topicDao.upsertAll(topics.map { TopicEntity.from(room, it.toDomain()) })
                         val keep = topics.map { it.id }.toSet()
-                        topicDao.all(conversationId).filter { it.id !in keep }.forEach { topicDao.deleteById(it.id) }
+                        topicDao.all(room).filter { it.id !in keep }.forEach { topicDao.deleteById(it.id) }
+                        requireSnapshot()
+                        kotlin.coroutines.coroutineContext.ensureActive()
                     }
                     Result.success(Unit)
                 }
                 is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
             }
-        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
+        } catch (_: SupersededTopicSnapshot) {
+            Result.success(Unit) // a newer read or mutation owns the rail
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Result.failure(error)
+        }
     }
 
     override fun observeTopics(conversationId: String): Flow<List<Topic>> =
         topicDao.observeFor(conversationId).map { rows -> rows.map { it.toDomain() } }.withTopicUnreadExpiry()
 
-    override suspend fun createTopic(conversationId: String, name: String, emoji: String): Result<Topic> =
-        when (val r = api.createTopic(conversationId, viewerId ?: "", name, emoji)) {
-            is PulseResult.Success -> {
-                refreshTopics(conversationId) // counts + ordering reconcile from truth
-                Result.success(r.value.toDomain())
+    private suspend fun <T> mutateTopic(room: String, action: suspend (SignedGatewayBinding) -> Result<T>): Result<T> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        return topicMutationLocks.computeIfAbsent(room) { Mutex() }.withLock {
+            requireSignedRoomRead(binding)
+            val clock = topicClock(room)
+            clock.incrementAndGet()
+            try {
+                val result = action(binding)
+                requireSignedRoomRead(binding)
+                result
+            } finally {
+                clock.incrementAndGet()
+                if (signedGatewayCurrent(binding)) {
+                    // Even an interrupted acknowledgement can follow a commit.
+                    // Reconcile once from the original gateway; never repeat the write.
+                    scope.launch { refreshBoundTopics(room, binding) }
+                }
             }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+        }
+    }
+
+    override suspend fun createTopic(conversationId: String, name: String, emoji: String): Result<Topic> =
+        mutateTopic(conversationId) { binding ->
+            when (val reply = inSignedGateway(binding) { it.createTopic(conversationId, binding.account.owner, name, emoji) }) {
+                is PulseResult.Success -> Result.success(reply.value.toDomain())
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(reply))
+            }
         }
 
     override suspend fun deleteTopic(conversationId: String, topicId: String): Result<Unit> =
-        when (val r = api.deleteTopic(topicId, viewerId ?: "")) {
-            is PulseResult.Success -> {
-                topicDao.deleteById(topicId)
-                refreshTopics(conversationId)
-                Result.success(Unit)
+        mutateTopic(conversationId) { binding ->
+            if (topicDao.all(conversationId).none { it.id == topicId }) {
+                return@mutateTopic Result.failure(IllegalStateException("Refresh this chat before removing a topic."))
             }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+            when (val reply = inSignedGateway(binding) { it.deleteTopic(topicId, binding.account.owner, conversationId) }) {
+                is PulseResult.Success -> {
+                    // Invalidate again before the confirmed local removal so a
+                    // read that began mid-action cannot add the retired topic back.
+                    topicClock(conversationId).incrementAndGet()
+                    topicCacheMutex.withLock {
+                        database.withTransaction {
+                            requireSignedRoomRead(binding)
+                            if (topicDao.all(conversationId).any { it.id == topicId }) topicDao.deleteById(topicId)
+                            requireSignedRoomRead(binding)
+                        }
+                    }
+                    Result.success(Unit)
+                }
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(reply))
+            }
         }
 
     // Wave 3: native 1:1 calls - history cache + single-writer queue

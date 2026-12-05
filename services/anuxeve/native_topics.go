@@ -29,21 +29,24 @@ type nativeTopicSummary struct{
  UnreadCount int64 `json:"unreadCount"`
  FirstUnread *string `json:"firstUnreadMessageId"`
  UnreadExpirations []map[string]any `json:"unreadExpirations"`
+ CanRetire bool `json:"canRetire"`
 }
 
 func nativeTopicSummaries(ctx context.Context,tx *sql.Tx,room,owner,only string)([]nativeTopicSummary,error){
- rows,err:=tx.QueryContext(ctx,`SELECT t.id,t.name,t.emoji,greatest(t.created_at,coalesce(a.last_at,t.created_at)),a.total
+ rows,err:=tx.QueryContext(ctx,`SELECT t.id,t.name,t.emoji,greatest(t.created_at,coalesce(a.last_at,t.created_at)),a.total,
+  EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=t.room_id AND g.account_id=$3
+    AND g.left_at IS NULL AND (g.role='admin' OR t.created_by=$3))
   FROM native_group_topics t LEFT JOIN LATERAL(
    SELECT max(m.created_at) AS last_at,count(*) AS total FROM messages m WHERE m.room_id=t.room_id
     AND m.native_topic_id=t.id AND `+liveMessage+`
   ) a ON true WHERE t.room_id=$1 AND t.retired_at IS NULL AND ($2='' OR t.id=$2)
-  ORDER BY greatest(t.created_at,coalesce(a.last_at,t.created_at)) DESC,t.id COLLATE "C"`,room,only)
+  ORDER BY greatest(t.created_at,coalesce(a.last_at,t.created_at)) DESC,t.id COLLATE "C"`,room,only,owner)
  if err!=nil{return nil,err};defer rows.Close()
  topics:=[]nativeTopicSummary{}
  for rows.Next(){
   var t nativeTopicSummary
   var at time.Time
-  if err=rows.Scan(&t.ID,&t.Name,&t.Emoji,&at,&t.MessageCount);err!=nil{return nil,err}
+  if err=rows.Scan(&t.ID,&t.Name,&t.Emoji,&at,&t.MessageCount,&t.CanRetire);err!=nil{return nil,err}
   t.LastMessageAt=nativeStamp(at)
   topics=append(topics,t)
  }
@@ -60,6 +63,7 @@ func nativeTopicSummaries(ctx context.Context,tx *sql.Tx,room,owner,only string)
 }
 
 func(s *server) nativeTopics(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  if err=nativeUser(r,owner);err!=nil{return err}
  room:=r.PathValue("room")
@@ -73,11 +77,12 @@ func(s *server) nativeTopics(w http.ResponseWriter,r *http.Request)error{
  if !allowed{return fail(http.StatusNotFound,"Conversation unavailable.")}
  topics,err:=nativeTopicSummaries(ctx,tx,room,owner,"");if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- respond(w,http.StatusOK,map[string]any{"topics":topics})
+ respond(w,http.StatusOK,map[string]any{"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"complete":true,"topics":topics})
  return nil
 }
 
 func(s *server) nativeCreateTopic(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  room:=r.PathValue("room")
  if !nativeGroupID(room)||!nativeHistoryID(room){return fail(http.StatusBadRequest,"Topics require a group.")}
@@ -112,11 +117,12 @@ func(s *server) nativeCreateTopic(w http.ResponseWriter,r *http.Request)error{
  rows,err:=nativeTopicSummaries(ctx,tx,room,owner,id);if err!=nil{return err}
  if len(rows)!=1{return fail(http.StatusNotFound,"Topic unavailable.")}
  if err=tx.Commit();err!=nil{return err}
- respond(w,status,map[string]any{"topic":rows[0]})
+ respond(w,status,map[string]any{"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"topic":rows[0]})
  return nil
 }
 
 func(s *server) nativeRetireTopic(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  id:=r.PathValue("topic")
  if !nativeCursorID.MatchString(id){return fail(http.StatusBadRequest,"Invalid topic identity.")}
@@ -133,6 +139,7 @@ func(s *server) nativeRetireTopic(w http.ResponseWriter,r *http.Request)error{
  err=tx.QueryRowContext(ctx,"SELECT r.id FROM native_group_topics t JOIN rooms r ON r.id=t.room_id WHERE t.id=$1 AND "+nativeRoomVisible("$2"),id,owner).Scan(&room)
  if errors.Is(err,sql.ErrNoRows){return fail(http.StatusNotFound,"Topic unavailable.")}
  if err!=nil{return err}
+ if values,provided:=r.URL.Query()["conversationId"];provided&&(len(values)!=1||values[0]!=room){return fail(http.StatusNotFound,"Topic unavailable.")}
  if err=lockNativeGroup(ctx,tx,r,owner,room,false);err!=nil{return err}
  var authorized bool
  err=tx.QueryRowContext(ctx,`SELECT coalesce(t.created_by=$2,false) OR g.role='admin'
@@ -150,6 +157,6 @@ func(s *server) nativeRetireTopic(w http.ResponseWriter,r *http.Request)error{
   if _,err=tx.ExecContext(ctx,"UPDATE rooms SET changed_at=now() WHERE id=$1",room);err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err}
- respond(w,http.StatusOK,map[string]any{"ok":true})
+ respond(w,http.StatusOK,map[string]any{"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"topicId":id,"ok":true})
  return nil
 }

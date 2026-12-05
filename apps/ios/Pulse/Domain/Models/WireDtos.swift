@@ -570,6 +570,7 @@ public struct WireSavedPage: Codable, Hashable, Sendable {
 /// Zulip-style topic. "General" is NOT a row - it is the unfiltered room;
 /// only real Topic rows ride this shape.
 public struct WireTopic: Codable, Hashable, Sendable, Identifiable {
+    public var canRetire: Bool? = nil
     public var unreadCount: Int? = nil
     public var firstUnreadMessageId: String? = nil
     public var unreadExpirations: [WireUnreadExpiration]? = nil
