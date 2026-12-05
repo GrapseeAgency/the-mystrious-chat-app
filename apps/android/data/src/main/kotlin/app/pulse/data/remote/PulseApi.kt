@@ -666,12 +666,20 @@ class PulseApi(
         ) { raw ->
             app.pulse.protocol.decodeMessageSend(raw).also { receipt ->
                 val message = requireNotNull(receipt.message)
-                message.sendClientId?.let { confirmed ->
-                    require(confirmed == clientId && message.senderId == senderId &&
+                val requestedExplosive = payload != null && payload.size == 1 &&
+                    payload["effect"] == JsonPrimitive("explosive")
+                val confirmedExplosive = app.pulse.protocol.PulseWave7Logic.isExplosiveLettersPayload(message.payload.objectPayloadText())
+                if (message.sendClientId != null || requestedExplosive || confirmedExplosive) {
+                    require(message.sendClientId == clientId && message.senderId == senderId &&
                         message.conversationId == conversationId && message.id.isNotBlank() &&
                         !message.id.startsWith("local_")) {
                         "Send receipt was not confirmed; retry with the same identity"
                     }
+                }
+                require(requestedExplosive == confirmedExplosive &&
+                    (!requestedExplosive || message.kind == "text" && message.deletedAt == null &&
+                        message.mask == null && message.viewOnce != true)) {
+                    "Explosive Letters delivery was not confirmed; retry with the same identity"
                 }
             }
         }

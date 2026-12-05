@@ -1969,10 +1969,11 @@ class PulseRepositoryImpl constructor(
                             } else if (received != null || canonical.mask != null) {
                                 continue
                             }
+                            if (!matchesExplosiveLettersDelivery(queued.wirePayload, saved, wire.toDomain(), canonical)) continue
                             outboxDao.deleteByClientId(clientId)
                             messageDao.deleteById(localId)
                             attachmentConsumptionDao.deleteOutcome(clientId, "queued")
-                            settled.add(Triple(clientId,canonical,local.toDomain()))
+                            settled.add(Triple(clientId,canonical,saved))
                         }
                         requireScope()
                         if (next == null) wave7Dao.delete(key)
@@ -4805,6 +4806,20 @@ class PulseRepositoryImpl constructor(
     private fun maskStartHeld(): Result<Message> = Result.failure(OutboxDeliveryException(
         OutboxFailureClass.ROOM_RETRY, "Confirm the pending mask change in this chat before sending."))
 
+    private fun matchesExplosiveLettersDelivery(
+        queuedPayload: String?, local: Message?, received: Message, canonical: Message = received,
+    ): Boolean {
+        fun carries(message: Message?) = app.pulse.protocol.PulseWave7Logic.isExplosiveLettersPayload(message?.payload)
+        val queued = app.pulse.protocol.PulseWave7Logic.isExplosiveLettersPayload(queuedPayload ?: local?.payload)
+        if (!queued && !carries(local) && !carries(received) && !carries(canonical)) return true
+        if (!queued || local == null || !carries(local) || received.id != canonical.id ||
+            received.id.isBlank() || received.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) return false
+        return listOf(received, canonical).all {
+            carries(it) && it.kind == Message.Kind.TEXT && !it.isDeleted && !it.viewOnce && it.mask == null &&
+                it.conversationId == local.conversationId && it.authorId == local.authorId
+        }
+    }
+
     private suspend fun commitSendAcknowledgement(clientId: String, real: Message, room: String,
         owner: String, epoch: String): Message {
         check(real.conversationId == room && real.authorId == owner && !real.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
@@ -4823,6 +4838,12 @@ class PulseRepositoryImpl constructor(
                     }
                 }
                 val accepted = app.pulse.domain.sync.retainAcknowledgedReadState(messageDao.byId(real.id)?.toDomain(), real)
+                val queued = outboxDao.byClientId(clientId)
+                if (queued != null || local != null) {
+                    check(matchesExplosiveLettersDelivery(queued?.wirePayload, local, real, accepted)) {
+                        "The saved Explosive Letters effect does not match the delivery acknowledgement."
+                    }
+                }
                 messageDao.upsertAll(listOf(MessageEntity.from(accepted, reactionsJsonOf(accepted))))
                 messageDao.deleteById(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
                 outboxDao.deleteByClientId(clientId)

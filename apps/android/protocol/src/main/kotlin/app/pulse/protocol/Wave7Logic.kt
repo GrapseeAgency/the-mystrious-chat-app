@@ -1,6 +1,8 @@
 package app.pulse.protocol
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * Wave 7 - pure, UI-free logic kernels (Collaboration & Hub).
@@ -120,6 +122,13 @@ object PulseWave7Logic {
         if (payload.isNullOrBlank()) return null
         val decoded = runCatching { PulseJson.decodeFromString(EffectPayloadDto.serializer(), payload) }.getOrNull() ?: return null
         return decoded.takeIf { it.effect in EFFECT_NAMES }
+    }
+
+    /** A delivery proof must match the same single-field payload accepted by Go. */
+    fun isExplosiveLettersPayload(payload: String?): Boolean {
+        if (payload.isNullOrEmpty() || payload.length > 2048) return false
+        val objectValue = runCatching { json.parseToJsonElement(payload) as? JsonObject }.getOrNull()
+        return objectValue != null && objectValue.size == 1 && objectValue["effect"] == JsonPrimitive("explosive")
     }
 
     /** Presentation only. Never replace the full message body in storage. */

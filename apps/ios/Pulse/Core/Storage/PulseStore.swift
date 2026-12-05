@@ -838,6 +838,8 @@ public final class PulseStore: Sendable {
                     } else if received.mask != nil || message.mask != nil {
                         continue
                     }
+                    guard Self.matchesExplosiveLettersDelivery(intent: intent, local: local,
+                                                               received: received, canonical: message) else { continue }
                     try Self.retireDeliveredOutbox(clientId: clientId, db: db)
                     confirmed.append((clientId, message))
                 }
@@ -1123,12 +1125,35 @@ public final class PulseStore: Sendable {
         }
     }
 
+    private static func matchesExplosiveLettersDelivery(intent: PulseOutboxForward?, local: WireChatMessage?,
+                                                         received: WireChatMessage, canonical: WireChatMessage) -> Bool {
+        let queued = WireChatMessage.isExplosiveLettersPayload(intent?.payload ?? local?.payload)
+        let localEffect = WireChatMessage.isExplosiveLettersPayload(local?.payload)
+        if !queued && !localEffect && !WireChatMessage.isExplosiveLettersPayload(received.payload) &&
+            !WireChatMessage.isExplosiveLettersPayload(canonical.payload) { return true }
+        guard queued, localEffect, let local, received.id == canonical.id,
+              !received.id.isEmpty, !received.id.hasPrefix("local_"),
+              received.sendClientId.map({ "local_" + $0 }) == local.id else { return false }
+        return [received, canonical].allSatisfy {
+            $0.confirmsExplosiveLetters && $0.conversationId == local.conversationId && $0.senderId == local.senderId
+        }
+    }
+
     /// The acknowledgement is one SQLite transaction, never three independent writes.
     /// Return the committed row: a faster read receipt must survive UI delivery too.
     @discardableResult
     public func resolveDelivery(clientId: String, message: WireChatMessage) throws -> WireChatMessage {
         try dbQueue.write { db in
+            let queued = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ?", arguments: [clientId])
+            let local = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: ["local_" + clientId])
+                .flatMap(Self.messageRow(from:))
             let retained = try Self.writeAcknowledgedMessage(message, db: db)
+            if queued != nil || local != nil {
+                guard Self.matchesExplosiveLettersDelivery(intent: PulseOutboxForward.decode(queued?.payloadJson),
+                                                           local: local, received: message, canonical: retained) else {
+                    throw PulseAPIClient.Failure(kind: .server, message: "The saved Explosive Letters do not match the delivery receipt.")
+                }
+            }
             try Self.retireDeliveredOutbox(clientId: clientId, db: db)
             messageSnapshotVersions.note([message.id])
             return retained

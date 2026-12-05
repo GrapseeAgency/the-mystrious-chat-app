@@ -52,6 +52,17 @@ extension WireChatMessage {
         return (displayAuthorName, viewOnce == true ? "View-once message" : expiresAt != nil ? "Disappearing message" : magicGesturePreview ?? (content.isEmpty ? "Sent an attachment" : content))
     }
 
+    static func isExplosiveLettersPayload(_ payload: String?) -> Bool {
+        guard let payload, payload.utf8.count <= 2048,
+              let value = try? JSONSerialization.jsonObject(with: Data(payload.utf8)) as? [String: Any] else { return false }
+        return value.count == 1 && (value["effect"] as? String) == "explosive"
+    }
+
+    var confirmsExplosiveLetters: Bool {
+        kind == "text" && deletedAt == nil && viewOnce != true && mask == nil &&
+            Self.isExplosiveLettersPayload(payload)
+    }
+
     var magicGesturePreview: String? {
         kind == "text" && (payload?.utf8.count ?? 0) <= 2048 &&
             PulseRemediationLogic.effectOfPayload(payload) == "magic" ? "Magic message" : nil

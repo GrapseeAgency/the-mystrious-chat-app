@@ -579,12 +579,18 @@ public struct PulseAPIClient: Sendable {
         if anon == true { body["anon"] = true }
         let data = try await postRaw("/api/conversations/\(conversationId)/messages", body: body)
         let receipt = try WireMessageEnvelope.extractSendResult(from: data)
-        if let confirmed = receipt.message.sendClientId {
-            guard confirmed == clientId, receipt.message.senderId == userId,
+        let requestedExplosive = payload?.count == 1 && (payload?["effect"] as? String) == "explosive"
+        let returnedExplosive = WireChatMessage.isExplosiveLettersPayload(receipt.message.payload)
+        if receipt.message.sendClientId != nil || requestedExplosive || returnedExplosive {
+            guard receipt.message.sendClientId == clientId, receipt.message.senderId == userId,
                   receipt.message.conversationId == conversationId,
                   !receipt.message.id.isEmpty, !receipt.message.id.hasPrefix("local_") else {
                 throw Failure(kind: .server, message: "Send receipt was not confirmed. Retry with the same identity.")
             }
+        }
+        guard requestedExplosive == returnedExplosive,
+              !requestedExplosive || receipt.message.confirmsExplosiveLetters else {
+            throw Failure(kind: .server, message: "Explosive Letters delivery was not confirmed. Retry with the same identity.")
         }
         return receipt
     }
