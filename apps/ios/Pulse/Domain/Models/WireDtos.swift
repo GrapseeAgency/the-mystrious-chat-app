@@ -935,6 +935,15 @@ public struct WireStoryViewersPage: Codable, Sendable {
     // Section 9 item 2: (createdAt,userId) keyset continuation for owner sheets.
     public let nextCursor: String?
     public let hasMore: Bool?
+    let scope: StoryViewersScope?
+
+    struct StoryViewersScope: Codable, Sendable {
+        let version: Int
+        let ownerId: String
+        let storyId: String
+        let cursor: String
+        let limit: Int
+    }
 }
 
 /// GET /api/folders?userId= - Signal/Beeper chat folders.

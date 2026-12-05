@@ -652,6 +652,16 @@ data class StoryViewersDto(
     // Section 9 item 2: (createdAt,userId) keyset continuation for owner sheets.
     val nextCursor: String? = null,
     val hasMore: Boolean = false,
+    val scope: StoryViewersScopeDto? = null,
+)
+
+@Serializable
+data class StoryViewersScopeDto(
+    val version: Int,
+    val ownerId: String,
+    val storyId: String,
+    val cursor: String,
+    val limit: Int,
 )
 
 // Wave 2 messaging depth - polls / link previews / saved / topics / ASR

@@ -315,5 +315,6 @@ func (s *server) nativeStoryViewers(w http.ResponseWriter,r *http.Request)error{
  more:=len(items)>limit;var next any;if more{items=items[:limit];v:=items[len(items)-1];next=nativeCursor(v["viewedAt"].(time.Time),v["userId"].(string))}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
- respond(w,200,map[string]any{"viewers":items,"hasMore":more,"nextCursor":next});return nil
+ scope:=map[string]any{"version":1,"ownerId":owner,"storyId":id,"cursor":r.URL.Query().Get("cursor"),"limit":limit}
+ respond(w,200,map[string]any{"viewers":items,"hasMore":more,"nextCursor":next,"scope":scope});return nil
 }

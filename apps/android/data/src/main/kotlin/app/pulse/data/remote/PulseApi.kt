@@ -1468,10 +1468,17 @@ class PulseApi(
             "&limit=" + limit
         if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
         return get(url) {
+            val root = PulseJson.parseToJsonElement(it).jsonObject
+            if (root["viewers"] !is kotlinx.serialization.json.JsonArray)
+                throw kotlinx.serialization.SerializationException("Viewers list missing")
             val page = PulseJson.decodeFromString(StoryViewersDto.serializer(), it)
-            if (page.viewers.any { row -> row.userId.isBlank() } || page.viewers.map { row -> row.userId }.distinct().size != page.viewers.size)
+            val scope = page.scope
+            if ("scope" in root && (scope == null || scope.version != 1 || scope.ownerId != requesterId ||
+                    scope.storyId != storyId || scope.cursor != cursor.orEmpty() || scope.limit != limit))
+                throw kotlinx.serialization.SerializationException("Viewers page did not match this request")
+            if (page.viewers.size > limit || page.viewers.any { row -> row.userId.isBlank() } || page.viewers.map { row -> row.userId }.distinct().size != page.viewers.size)
                 throw kotlinx.serialization.SerializationException("Invalid viewers list")
-            if (page.hasMore && page.nextCursor.isNullOrBlank())
+            if (page.hasMore && (page.nextCursor.isNullOrBlank() || page.nextCursor == cursor))
                 throw kotlinx.serialization.SerializationException("Viewers page missing its cursor")
             page
         }

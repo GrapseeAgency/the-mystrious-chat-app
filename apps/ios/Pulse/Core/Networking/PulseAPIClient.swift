@@ -2336,12 +2336,18 @@ public struct PulseAPIClient: Sendable {
         var path = "/api/stories/\(id)/view?requesterId=\(Self.queryEncoded(userId))&limit=\(limit)"
         if let cursor { path += "&cursor=\(Self.queryEncoded(cursor))" }
         let page: WireStoryViewersPage = try await get(path, as: WireStoryViewersPage.self)
-        guard let viewers = page.viewers,
+        if let scope = page.scope {
+            guard scope.version == 1, scope.ownerId == userId, scope.storyId == id,
+                  scope.cursor == (cursor ?? ""), scope.limit == limit else {
+                throw Failure(kind: .server, message: "Viewers page did not match this request.")
+            }
+        }
+        guard let viewers = page.viewers, viewers.count <= limit,
               viewers.allSatisfy({ !($0.userId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
               Set(viewers.compactMap(\.userId)).count == viewers.count else {
             throw Failure(kind: .server, message: "The gateway did not return a valid viewers list.")
         }
-        if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
+        if page.hasMore == true && ((page.nextCursor ?? "").isEmpty || page.nextCursor == cursor) {
             throw Failure(kind: .server, message: "The gateway did not return a viewers cursor.")
         }
         return page
