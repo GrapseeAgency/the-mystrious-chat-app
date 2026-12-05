@@ -2052,6 +2052,14 @@ class ChatRoomViewModel @Inject constructor(
         } catch (_: Exception) { null }
     }
 
+    suspend fun eventHistory(cursor: String?): app.pulse.protocol.EventsPageDto? {
+        val epoch = repo.attachmentSessionKey() ?: return null
+        val owned = repo.boundToCurrentAccount()
+        val page = owned.eventsPage(conversationId, cursor).getOrNull()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        return page.takeIf { repo.attachmentSessionKey() == epoch }
+    }
+
     private val roomResourceActions = mutableSetOf<Pair<String, String>>()
     private suspend fun confirmedRoomAction(key: String, operation: suspend (PulseRepository) -> String?): Boolean {
         val epoch = repo.attachmentSessionKey() ?: return false

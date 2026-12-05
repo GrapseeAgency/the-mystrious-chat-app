@@ -2224,6 +2224,7 @@ fun ChatRoomScreen(
                 viewerId = viewerId ?: "",
                 isAdmin = viewModel.isAdmin(),
                 load = { viewModel.events(viewModel.conversationId) },
+                loadHistory = { viewModel.eventHistory(it) },
                 onCreate = { title, iso, desc, loc -> viewModel.createEvent(title, iso, desc, loc) },
                 onRsvp = { eventId, status -> viewModel.rsvp(eventId, status) },
                 onCheckin = { eventId -> viewModel.checkin(eventId) },

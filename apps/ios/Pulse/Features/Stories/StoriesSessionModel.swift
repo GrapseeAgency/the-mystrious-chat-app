@@ -161,6 +161,8 @@ public final class StoriesSessionModel: ObservableObject {
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "event-create":
+                guard intent.payload["_gateway"] == api.baseURL.absoluteString, api.authToken != nil,
+                      session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { continue }
                 do {
                     _ = try await api.createEventCore(conversationId: intent.targetId,
                         title: intent.payload["title"] ?? "",
@@ -168,10 +170,11 @@ public final class StoriesSessionModel: ObservableObject {
                         description: intent.payload["description"],
                         location: intent.payload["location"],
                         clientId: intent.clientId)
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
-                } catch let failure as PulseAPIClient.Failure where failure.kind == .validation {
-                    guard ownsSession, !Task.isCancelled else { return }
+                } catch let failure as PulseAPIClient.Failure where [400,403,404].contains(failure.status ?? 0) ||
+                    failure.status == 410 && failure.code == "calendar_creation_gone" && failure.receiptClientId == intent.clientId {
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break } // transport-class: keep for the next flush
             case "task-create":

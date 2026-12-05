@@ -592,6 +592,7 @@ fun EventsSheet(
     viewerId: String,
     isAdmin: Boolean,
     load: suspend () -> List<GroupEventDto>?,
+    loadHistory: suspend (String?) -> app.pulse.protocol.EventsPageDto?,
     onCreate: suspend (title: String, startsAtIso: String, description: String?, location: String?) -> Boolean,
     onRsvp: suspend (eventId: String, status: String) -> Boolean,
     onCheckin: suspend (eventId: String) -> Boolean,
@@ -611,12 +612,25 @@ fun EventsSheet(
     var busy by remember { mutableStateOf(false) }
     var loaded by remember { mutableStateOf(false) }
     var draftRevision by remember { mutableStateOf(0L) }
+    var historyPath by remember { mutableStateOf<List<String?>?>(null) }
+    var moreHistory by remember { mutableStateOf<String?>(null) }
+    var toDelete by remember { mutableStateOf<GroupEventDto?>(null) }
+    fun changeHistory(path: List<String?>?) {
+        historyPath = path; events = emptyList(); moreHistory = null; loaded = false; error = null; toDelete = null
+    }
     suspend fun refresh() {
         val ticket = refreshGate.beginRead() ?: return
-        val page = load()
-        if (!refreshGate.accepts(ticket)) return
-        if (page != null) { events = page; loaded = true }
-        else error = "Couldn't refresh events. Showing the last available list."
+        val path = historyPath
+        val historyPage = if (path != null) loadHistory(path.last()) else null
+        val page = if (path == null) load() else historyPage?.events
+        if (!refreshGate.accepts(ticket) || historyPath != path) return
+        if (page != null) {
+            events = page; loaded = true; moreHistory = historyPage?.nextCursor
+            if (error == "Could not open this group's events. Retrying…") error = null
+        } else {
+            events = emptyList(); moreHistory = null; loaded = false; toDelete = null
+            error = "Could not open this group's events. Retrying…"
+        }
     }
     fun mutate(operation: suspend () -> Boolean, accepted: () -> Unit = {}) {
         if (busy) return
@@ -630,13 +644,38 @@ fun EventsSheet(
             refresh()
         }
     }
-    LaunchedEffect(conversationId, viewerId) { while (true) { refresh(); delay(4_000); nowMs = System.currentTimeMillis() } }
+    LaunchedEffect(conversationId, viewerId, historyPath) { while (true) { refresh(); delay(4_000); nowMs = System.currentTimeMillis() } }
 
+    toDelete?.let { event ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { toDelete = null },
+            title = { Text("Delete this event?") },
+            text = { Text(event.title) },
+            confirmButton = {
+                TextButton(enabled = !busy && events.any { it.id == event.id }, onClick = {
+                    toDelete = null
+                    mutate({ onDelete(event.id) })
+                }) { Text("Delete event") }
+            },
+            dismissButton = { TextButton(onClick = { toDelete = null }) { Text("Cancel") } },
+        )
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Column(Modifier.padding(horizontal = 18.dp).verticalScroll(rememberScrollState())) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Events", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
                 TextButton(onClick = { creating = !creating }) { Text(if (creating) "Close" else "+ New") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(enabled = !busy, onClick = { changeHistory(if (historyPath == null) listOf(null) else null) }) {
+                    Text(if (historyPath == null) "Event history" else "Back to calendar")
+                }
+                historyPath?.takeIf { it.size > 1 }?.let { path ->
+                    TextButton(enabled = !busy, onClick = { changeHistory(path.dropLast(1)) }) { Text("Newer") }
+                }
+                moreHistory?.let { edge ->
+                    TextButton(enabled = !busy, onClick = { historyPath?.let { changeHistory(it + edge) } }) { Text("Older") }
+                }
             }
             if (creating) {
                 OutlinedTextField(value = title, onValueChange = { draftRevision++; title = it.take(120) }, label = { Text("Event title") }, modifier = Modifier.fillMaxWidth())
@@ -671,7 +710,7 @@ fun EventsSheet(
             }
             error?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 13.sp) }
             if (events.isEmpty()) {
-                Text(if (loaded) "No events yet - schedule the first one." else "Loading events…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(if (loaded) "No events on this page." else if (error == null) "Loading events…" else "", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             events.forEach { e ->
                 val counts = e.counts ?: EventCountsDto()
@@ -692,7 +731,7 @@ fun EventsSheet(
                                 contentDescription = "Delete event",
                                 tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier
-                                    .clickable(enabled = !busy) { mutate({ onDelete(e.id) }) }
+                                    .clickable(enabled = !busy) { toDelete = e }
                                     .padding(4.dp)
                                     .size(16.dp),
                             )
@@ -721,11 +760,11 @@ fun EventsSheet(
                             ) { Text("$label ${countOf(counts, s)}", fontSize = 12.sp) }
                         }
                     }
-                    if (e.myStatus != null && e.myStatus != "no" && inWindow) {
+                    val checkedIn = e.rsvps.any { it.userId == viewerId && it.checkedInAt != null }
+                    if (checkedIn || (e.myStatus != null && e.myStatus != "no" && inWindow)) {
                         Spacer(Modifier.height(6.dp))
-                        val checkedIn = e.rsvps.any { it.userId == viewerId && it.checkedInAt != null }
                         Button(onClick = { mutate({ onCheckin(e.id) }) }, enabled = !busy && !checkedIn, modifier = Modifier.fillMaxWidth()) {
-                            Text(if (checkedIn) "Checked in" else "Check in · +15 XP")
+                            Text(if (checkedIn) "Checked in" else if (e.id.startsWith("ge_")) "Check in" else "Check in · +15 XP")
                         }
                     }
                 }

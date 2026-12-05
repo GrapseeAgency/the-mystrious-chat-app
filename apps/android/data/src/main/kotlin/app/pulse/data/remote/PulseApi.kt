@@ -3565,22 +3565,44 @@ class PulseApi(
 
     /** GET /api/conversations/{id}/events?userId= - upcoming asc then past desc, merged ≤50. */
     suspend fun events(conversationId: String, userId: String): PulseResult<EventsPageDto> =
-        get("/api/conversations/$conversationId/events?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
-            PulseJson.decodeFromString(EventsPageDto.serializer(), it)
+        get("/api/conversations/${anuxeveQuery(conversationId)}/events?userId=${anuxeveQuery(userId)}", fresh = true) {
+            decodeCalendarPage(it, conversationId, userId, 50, null)
         }
 
     /** Section 10 item 2: bounded event-history page (limit 1..60, newest
      * created first). Continuation contract: hasMore implies a nextCursor. */
     suspend fun eventsPage(conversationId: String, userId: String, limit: Int, cursor: String?): PulseResult<EventsPageDto> {
-        var url = "/api/conversations/$conversationId/events?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
+        var url = "/api/conversations/${anuxeveQuery(conversationId)}/events?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
             "&limit=" + limit
         if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(url) {
-            val page = PulseJson.decodeFromString(EventsPageDto.serializer(), it)
-            if (page.hasMore && page.nextCursor.isNullOrBlank())
-                throw kotlinx.serialization.SerializationException("Event history page missing its cursor")
-            page
+        return get(url, fresh = true) { decodeCalendarPage(it, conversationId, userId, limit, cursor) }
+    }
+
+    private val nativeCalendarID = Regex("ge_[0-9a-f]{32}")
+    private val nativeCalendarRoom = Regex("g_[A-Za-z0-9_-]{1,126}")
+
+    private fun calendarProof(raw: String, room: String, owner: String): JsonObject {
+        val envelope = PulseJson.parseToJsonElement(raw).jsonObject
+        check(envelope["calendarVersion"] == JsonPrimitive(1) && envelope["ownerId"] == JsonPrimitive(owner) &&
+            envelope["conversationId"] == JsonPrimitive(room)) { "Calendar did not confirm the signed account and group." }
+        return envelope
+    }
+
+    private fun decodeCalendarPage(raw: String, room: String, owner: String, limit: Int, before: String?): EventsPageDto {
+        val page = PulseJson.decodeFromString(EventsPageDto.serializer(), raw)
+        if (page.hasMore && (page.nextCursor.isNullOrBlank() || page.nextCursor == before)) {
+            throw kotlinx.serialization.SerializationException("Invalid calendar continuation")
         }
+        if (nativeCalendarRoom.matches(room)) {
+            val proof = calendarProof(raw, room, owner)
+            val rows = proof["events"] as? JsonArray
+            check(rows != null && rows.size == page.events.size && page.events.size <= limit &&
+                page.events.distinctBy { it.id }.size == page.events.size && page.eventsRev >= 0 &&
+                page.events.all { nativeCalendarID.matches(it.id) && it.title.isNotBlank() &&
+                    runCatching { java.time.Instant.parse(it.startsAt) }.isSuccess } &&
+                rows.all { it.jsonObject["conversationId"] == JsonPrimitive(room) }) { "Invalid group calendar page." }
+        }
+        return page
     }
 
     /** POST /api/conversations/{id}/events { userId, title, startsAt, description?, location? }. */
@@ -3594,7 +3616,7 @@ class PulseApi(
         clientId: String? = null,
     ): PulseResult<GroupEventDto> =
         post(
-            "/api/conversations/$conversationId/events",
+            "/api/conversations/${anuxeveQuery(conversationId)}/events",
             buildJsonObject {
                 put("userId", userId)
                 put("title", title)
@@ -3606,8 +3628,15 @@ class PulseApi(
                 if (clientId != null) put("clientId", clientId)
             },
         ) { raw ->
+            if (nativeCalendarRoom.matches(conversationId)) {
+                val proof = calendarProof(raw, conversationId, userId)
+                check(clientId != null && proof["clientId"] == JsonPrimitive(clientId) &&
+                    proof["event"]?.jsonObject?.get("conversationId") == JsonPrimitive(conversationId)) {
+                    "Event operation was not confirmed."
+                }
+            }
             eventOf(raw).also { event ->
-                require(event.id.isNotBlank() && event.title == title.trim() && event.createdById == userId &&
+                require((!nativeCalendarRoom.matches(conversationId) || nativeCalendarID.matches(event.id)) && event.id.isNotBlank() && event.title == title.trim() && event.createdById == userId &&
                     java.time.Instant.parse(event.startsAt) == java.time.Instant.parse(startsAtIso)) {
                     "Event creation was not confirmed."
                 }
@@ -3617,6 +3646,7 @@ class PulseApi(
     /** DELETE /api/events/{id}?userId= - creator OR group admin. */
     suspend fun deleteEvent(eventId: String, userId: String): PulseResult<OkDto> =
         deleteWithQuery("/api/events/" + java.net.URLEncoder.encode(eventId, "UTF-8"), userId) {
+            confirmCalendarActionRoom(eventId, it)
             val receipt = PulseJson.decodeFromString(app.pulse.protocol.EventDeleteReceiptDto.serializer(), it)
             require(receipt.eventReceiptVersion == 1 && receipt.eventId == eventId && receipt.userId == userId && receipt.ok) {
                 "Event deletion was not confirmed."
@@ -3627,6 +3657,7 @@ class PulseApi(
     /** POST /api/events/{id}/rsvp { userId, status: going|maybe|no } → { rsvp, counts }. */
     suspend fun rsvpEvent(eventId: String, userId: String, status: String): PulseResult<RsvpResultDto> =
         post("/api/events/" + java.net.URLEncoder.encode(eventId, "UTF-8") + "/rsvp", jsonOf("userId" to userId, "status" to status)) {
+            confirmCalendarActionRoom(eventId, it)
             PulseJson.decodeFromString(RsvpResultDto.serializer(), it).also { receipt ->
                 val rsvp = receipt.rsvp
                 require(receipt.eventReceiptVersion == 1 && receipt.eventId == eventId && receipt.userId == userId &&
@@ -3638,15 +3669,27 @@ class PulseApi(
             }
         }
 
+    private fun confirmCalendarActionRoom(event: String, raw: String) {
+        if (nativeCalendarID.matches(event)) {
+            val room = PulseJson.parseToJsonElement(raw).jsonObject["conversationId"] as? JsonPrimitive
+            check(room != null && nativeCalendarRoom.matches(room.content)) { "Event group was not confirmed." }
+        }
+    }
+
     /** POST /api/events/{id}/checkin { userId } - window +15 XP; 409 outside window is a real failure. */
     suspend fun checkinEvent(eventId: String, userId: String): PulseResult<CheckinResultDto> =
         post("/api/events/" + java.net.URLEncoder.encode(eventId, "UTF-8") + "/checkin", jsonOf("userId" to userId)) {
             PulseJson.decodeFromString(CheckinResultDto.serializer(), it).also { receipt ->
                 val stamp = receipt.checkIn
-                require(receipt.eventReceiptVersion == 1 && receipt.eventId == eventId && receipt.userId == userId &&
+                val validReward = when (receipt.eventReceiptVersion) {
+                    1 -> !nativeCalendarID.matches(eventId) && receipt.xpAwarded != receipt.alreadyCheckedIn
+                    2 -> !receipt.xpAwarded && Regex("ge_[0-9a-f]{32}").matches(eventId) &&
+                        receipt.conversationId?.let { Regex("g_[A-Za-z0-9_-]{1,126}").matches(it) } == true
+                    else -> false
+                }
+                require(validReward && receipt.eventId == eventId && receipt.userId == userId &&
                     stamp != null && stamp.id.isNotBlank() && stamp.eventId == eventId && stamp.userId == userId &&
-                    stamp.status in listOf("going", "maybe", "no") && receipt.checkedInCount > 0 &&
-                    receipt.xpAwarded != receipt.alreadyCheckedIn) { "Your attendance was not confirmed." }
+                    stamp.status in listOf("going", "maybe", "no") && receipt.checkedInCount > 0) { "Your attendance was not confirmed." }
                 java.time.Instant.parse(requireNotNull(stamp?.checkedInAt))
             }
         }

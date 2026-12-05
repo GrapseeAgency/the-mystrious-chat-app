@@ -1306,17 +1306,47 @@ private struct RoomContent: View {
         }
         .sheet(isPresented: $wave7.eventsOpen) {
             let roomAPI = session.api
+            let epoch = session.sessionGeneration
+            let room = conversation.id
+            let current = {
+                !Task.isCancelled && session.sessionGeneration == epoch &&
+                    session.viewer?.id == roomAPI.userId && session.api.baseURL == roomAPI.baseURL &&
+                    session.api.authToken == roomAPI.authToken && roomAPI.authToken?.isEmpty == false
+            }
             Wave7EventsSheet(
                 conversationId: conversation.id,
                 viewerId: session.viewer?.id ?? "",
                 isAdmin: false,
-                loadEvents: { try? await roomAPI.events(conversationId: conversation.id).events },
-                onCreate: { title, iso, desc, loc in
-                    await wave7.createEvent(api: roomAPI, conversationId: conversation.id, title: title, startsAtIso: iso, description: desc, location: loc)
+                loadEvents: {
+                    guard current() else { return nil }
+                    let page = try? await roomAPI.events(conversationId: room)
+                    return current() ? page : nil
                 },
-                onRsvp: { eventId, status in await wave7.rsvp(api: roomAPI, eventId: eventId, status: status) },
-                onCheckin: { eventId in await wave7.checkin(api: roomAPI, eventId: eventId) },
-                onDelete: { eventId in await wave7.deleteEvent(api: roomAPI, eventId: eventId) },
+                loadHistory: { cursor in
+                    guard current() else { return nil }
+                    let page = try? await roomAPI.eventsPage(conversationId: room, limit: 20, cursor: cursor)
+                    return current() ? page : nil
+                },
+                onCreate: { title, iso, desc, loc in
+                    guard current() else { return false }
+                    let accepted = await wave7.createEvent(api: roomAPI, conversationId: room, title: title, startsAtIso: iso, description: desc, location: loc)
+                    return current() && accepted
+                },
+                onRsvp: { eventId, status in
+                    guard current() else { return false }
+                    let accepted = await wave7.rsvp(api: roomAPI, eventId: eventId, status: status)
+                    return current() && accepted
+                },
+                onCheckin: { eventId in
+                    guard current() else { return false }
+                    let accepted = await wave7.checkin(api: roomAPI, eventId: eventId)
+                    return current() && accepted
+                },
+                onDelete: { eventId in
+                    guard current() else { return false }
+                    let accepted = await wave7.deleteEvent(api: roomAPI, eventId: eventId)
+                    return current() && accepted
+                },
             )
             .id("\(session.sessionGeneration):\(conversation.id)")
         }

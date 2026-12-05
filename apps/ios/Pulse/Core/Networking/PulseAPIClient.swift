@@ -3367,8 +3367,56 @@ public struct PulseAPIClient: Sendable {
     // MARK: events
 
     /// GET /api/conversations/{id}/events?userId= - upcoming asc then past desc, ≤50.
+    private func isNativeCalendarRoom(_ id: String) -> Bool {
+        id.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil
+    }
+    private func isNativeCalendarEvent(_ id: String) -> Bool {
+        id.range(of: #"^ge_[0-9a-f]{32}$"#, options: .regularExpression) != nil
+    }
+
+    private struct NativeCalendarRoomProof: Decodable {
+        let calendarVersion: Int
+        let ownerId: String
+        let conversationId: String
+        let clientId: String?
+        struct Item: Decodable { let conversationId: String }
+        let events: [Item]?
+        let event: Item?
+    }
+    private func verifyCalendar(_ data: Data, room: String, operation: String? = nil) throws {
+        guard isNativeCalendarRoom(room) else { return }
+        let proof = try decoder.decode(NativeCalendarRoomProof.self, from: data)
+        guard proof.calendarVersion == 1, proof.ownerId == userId, proof.conversationId == room,
+              operation.map({ proof.clientId == $0 && proof.event?.conversationId == room })
+                ?? (proof.events?.allSatisfy({ $0.conversationId == room }) == true) else {
+            throw Failure(kind: .validation, message: "Calendar receipt did not match this signed-in group.")
+        }
+    }
+    private func verifyNativeEventRoom(_ data: Data, eventId: String) throws {
+        guard isNativeCalendarEvent(eventId) else { return }
+        struct Proof: Decodable { let conversationId: String }
+        let proof = try decoder.decode(Proof.self, from: data)
+        guard isNativeCalendarRoom(proof.conversationId) else {
+            throw Failure(kind: .validation, message: "The event's group was not confirmed.")
+        }
+    }
+    private func loadCalendar(_ path: String, room: String, limit: Int, before: String?) async throws -> WireEventsPage {
+        var request = URLRequest(url: url(path))
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        let bytes = try await send(request, rejectsRedirects: true)
+        try verifyCalendar(bytes, room: room)
+        let page = try decoder.decode(WireEventsPage.self, from: bytes)
+        if (page.hasMore == true && ((page.nextCursor ?? "").isEmpty || page.nextCursor == before)) ||
+            (isNativeCalendarRoom(room) && (page.events.count > limit ||
+                Set(page.events.map(\.id)).count != page.events.count ||
+                !page.events.allSatisfy({ isNativeCalendarEvent($0.id) && $0.startsAt.flatMap(PulseFormat.date) != nil }))) {
+            throw Failure(kind: .server, message: "Invalid group calendar page.")
+        }
+        return page
+    }
     public func events(conversationId: String) async throws -> WireEventsPage {
-        try await get("/api/conversations/\(q(conversationId))/events?userId=\(q(userId))")
+        try await loadCalendar("/api/conversations/\(q(conversationId))/events?userId=\(q(userId))",
+            room: conversationId, limit: 50, before: nil)
     }
 
     /// POST /api/conversations/{id}/events { userId, title, startsAt, description?, location? } → { event }.
@@ -3380,14 +3428,22 @@ public struct PulseAPIClient: Sendable {
         var eventPayload: [String: String] = ["title": title, "startsAtIso": startsAtIso]
         if let description { eventPayload["description"] = description }
         if let location { eventPayload["location"] = location }
-        let intent = await PulseSection8Journal.shared.enqueue(owner: userId, kind: "event-create", targetId: conversationId, payload: eventPayload)
+        eventPayload["_gateway"] = baseURL.absoluteString
+        guard authToken?.isEmpty == false,
+              let intent = await PulseSection8Journal.shared.enqueueOrReuseEvent(owner: userId, room: conversationId, payload: eventPayload) else {
+            throw Failure(kind: .validation, message: "Could not save this event request on the signed-in gateway.")
+        }
+        try Task.checkCancellation()
         do {
             let event = try await createEventCore(conversationId: conversationId, title: title, startsAtIso: startsAtIso,
                 description: description, location: location, clientId: intent.clientId)
+            try Task.checkCancellation()
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             return event
-        } catch let failure as Failure where failure.kind == .notFound || failure.kind == .forbidden {
-            await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId) // permanent refusal
+        } catch let failure as Failure where [400,403,404].contains(failure.status ?? 0) ||
+            failure.status == 410 && failure.code == "calendar_creation_gone" && failure.receiptClientId == intent.clientId {
+            try Task.checkCancellation()
+            await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId) // explicit refusal
             throw failure
         }
     }
@@ -3398,9 +3454,13 @@ public struct PulseAPIClient: Sendable {
         if let description { body["description"] = description }
         if let location { body["location"] = location }
         if let clientId { body["clientId"] = clientId }
-        let data = try await postRaw("/api/conversations/\(q(conversationId))/events", body: body)
+        if isNativeCalendarRoom(conversationId) && clientId == nil {
+            throw Failure(kind: .validation, message: "This native event is missing its saved request identity.")
+        }
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/events", body: body, rejectsRedirects: true)
+        try verifyCalendar(data, room: conversationId, operation: clientId)
         guard let event = try envelope(WireEventEnvelope.self, from: data).event,
-              !event.id.isEmpty, event.title == title.trimmingCharacters(in: .whitespacesAndNewlines), event.createdById == userId,
+              !event.id.isEmpty, (!isNativeCalendarRoom(conversationId) || isNativeCalendarEvent(event.id)), event.title == title.trimmingCharacters(in: .whitespacesAndNewlines), event.createdById == userId,
               let expected = PulseFormat.date(startsAtIso), event.startsAt.flatMap(PulseFormat.date) == expected else {
             throw Failure(kind: .validation, message: "Event creation was not confirmed.")
         }
@@ -3411,18 +3471,15 @@ public struct PulseAPIClient: Sendable {
     public func eventsPage(conversationId: String, limit: Int, cursor: String?) async throws -> WireEventsPage {
         var path = "/api/conversations/\(q(conversationId))/events?userId=\(q(userId))&limit=\(limit)"
         if let cursor { path += "&cursor=\(q(cursor))" }
-        let page: WireEventsPage = try await get(path)
-        if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
-            throw Failure(kind: .server, message: "The gateway did not return an event-history cursor.")
-        }
-        return page
+        return try await loadCalendar(path, room: conversationId, limit: limit, before: cursor)
     }
 
     /// DELETE /api/events/{id}?userId= - creator OR group admin.
     public func deleteEvent(_ eventId: String) async throws {
         var request = URLRequest(url: url("/api/events/\(q(eventId))?userId=\(q(userId))"))
         request.httpMethod = "DELETE"
-        let data = try await send(request)
+        let data = try await send(request, rejectsRedirects: true)
+        try verifyNativeEventRoom(data, eventId: eventId)
         struct Receipt: Decodable { let eventReceiptVersion: Int; let eventId: String; let userId: String; let ok: Bool }
         let receipt = try decoder.decode(Receipt.self, from: data)
         guard receipt.eventReceiptVersion == 1, receipt.eventId == eventId, receipt.userId == userId, receipt.ok else {
@@ -3431,7 +3488,8 @@ public struct PulseAPIClient: Sendable {
     }
 
     public func rsvpEvent(_ eventId: String, status: String) async throws -> WireRsvpResult {
-        let data = try await postRaw("/api/events/\(q(eventId))/rsvp", body: ["userId": userId, "status": status])
+        let data = try await postRaw("/api/events/\(q(eventId))/rsvp", body: ["userId": userId, "status": status], rejectsRedirects: true)
+        try verifyNativeEventRoom(data, eventId: eventId)
         let receipt = try envelope(WireRsvpResult.self, from: data)
         guard receipt.eventReceiptVersion == 1, receipt.eventId == eventId, receipt.userId == userId,
               receipt.rsvp?.id?.isEmpty == false, receipt.rsvp?.eventId == eventId,
@@ -3445,13 +3503,16 @@ public struct PulseAPIClient: Sendable {
     }
 
     public func checkinEvent(_ eventId: String) async throws -> WireCheckinResult {
-        let data = try await postRaw("/api/events/\(q(eventId))/checkin", body: ["userId": userId])
+        let data = try await postRaw("/api/events/\(q(eventId))/checkin", body: ["userId": userId], rejectsRedirects: true)
         let receipt = try envelope(WireCheckinResult.self, from: data)
-        guard receipt.eventReceiptVersion == 1, receipt.eventId == eventId, receipt.userId == userId,
+        let legacyReward = !isNativeCalendarEvent(eventId) && receipt.eventReceiptVersion == 1 && receipt.xpAwarded != receipt.alreadyCheckedIn
+        let nativeAttendance = receipt.eventReceiptVersion == 2 && receipt.xpAwarded == false &&
+            eventId.range(of: #"^ge_[0-9a-f]{32}$"#, options: .regularExpression) != nil &&
+            receipt.conversationId?.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil
+        guard legacyReward || nativeAttendance, receipt.eventId == eventId, receipt.userId == userId,
               let stamp = receipt.checkIn, stamp.id?.isEmpty == false, stamp.eventId == eventId, stamp.userId == userId,
               ["going", "maybe", "no"].contains(stamp.status ?? ""), stamp.checkedInAt.flatMap(PulseFormat.date) != nil,
-              let count = receipt.checkedInCount, count > 0, let awarded = receipt.xpAwarded,
-              let already = receipt.alreadyCheckedIn, awarded != already else {
+              let count = receipt.checkedInCount, count > 0, receipt.xpAwarded != nil, receipt.alreadyCheckedIn != nil else {
             throw Failure(kind: .validation, message: "Your attendance was not confirmed.")
         }
         return receipt

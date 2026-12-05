@@ -291,6 +291,7 @@ data class CheckinResultDto(
     val xpAwarded: Boolean,
     val checkedInCount: Int,
     val alreadyCheckedIn: Boolean,
+    val conversationId: String? = null,
 )
 
 @Serializable

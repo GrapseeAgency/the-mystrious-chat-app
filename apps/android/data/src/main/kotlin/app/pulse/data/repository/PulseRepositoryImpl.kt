@@ -426,13 +426,24 @@ class PulseRepositoryImpl constructor(
                 // Section 10: durable creation identities replay to the SAME
                 // server row (events, tasks, kanban, reminders, packets).
                 "event-create" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    api.createEvent(intent.targetId, owner,
-                        (body["title"] as kotlinx.serialization.json.JsonPrimitive).content,
-                        (body["startsAtIso"] as kotlinx.serialization.json.JsonPrimitive).content,
-                        (body["description"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["location"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        intent.clientId)
+                    val binding = captureSignedGateway() ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                    if (binding.account.owner != owner || binding.account.epoch != epoch ||
+                        (body["_gateway"] as? JsonPrimitive)?.content != binding.account.gateway) continue
+                    val title = (body["title"] as? JsonPrimitive)?.content ?: continue
+                    val date = (body["startsAtIso"] as? JsonPrimitive)?.content ?: continue
+                    val result = inSignedGateway(binding) {
+                        it.createEvent(intent.targetId, owner, title, date,
+                            (body["description"] as? JsonPrimitive)?.content, (body["location"] as? JsonPrimitive)?.content,
+                            intent.clientId)
+                    }
+                    if (!signedGatewayCurrent(binding)) return
+                    if (result is PulseResult.Failure && result.status == 410 &&
+                        result.code == "calendar_creation_gone" && result.receiptClientId == intent.clientId) {
+                        section8Journal.confirm(owner, intent.clientId)
+                        continue
+                    }
+                    result
                 }
                 "task-create" -> {
                     val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
@@ -7362,52 +7373,52 @@ class PulseRepositoryImpl constructor(
     override suspend fun deleteKanbanCard(cardId: String): Result<Unit> =
         ownedAccountRequest { api.deleteKanbanCard(cardId, it) }.map { Unit }
 
-    override suspend fun events(conversationId: String): Result<EventsPageDto> =
-        when (val r = api.events(conversationId, viewerId ?: "")) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+    private suspend fun <T> signedCalendarRequest(request: suspend (PulseApi, String) -> PulseResult<T>): Result<T> {
+        val binding = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Return to the signed-in group calendar."))
+        return signedGatewayResult(inSignedGateway(binding) { request(it, binding.account.owner) })
+    }
 
-    override suspend fun createEvent(conversationId: String, title: String, startsAtIso: String, description: String?, location: String?): Result<GroupEventDto> {
-        // Section 10 item 1: journaled event-creation identity.
-        val intent = runCatching {
-            section8Journal.enqueue(viewerId ?: "", "event-create", conversationId,
-                kotlinx.serialization.json.buildJsonObject {
-                    put("title", kotlinx.serialization.json.JsonPrimitive(title))
-                    put("startsAtIso", kotlinx.serialization.json.JsonPrimitive(startsAtIso))
-                    if (description != null) put("description", kotlinx.serialization.json.JsonPrimitive(description))
-                    if (location != null) put("location", kotlinx.serialization.json.JsonPrimitive(location))
-                })
-        }.getOrNull()
-        return when (val r = api.createEvent(conversationId, viewerId ?: "", title, startsAtIso, description, location, intent?.clientId)) {
-            is PulseResult.Success -> {
-                intent?.let { section8Journal.confirm(viewerId ?: "", it.clientId) }
-                Result.success(r.value)
-            }
-            is PulseResult.Failure -> {
-                if (r.kind in PERMANENT_SECTION8_FAILURES) intent?.let { section8Journal.confirm(viewerId ?: "", it.clientId) }
-                Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-            }
+    override suspend fun events(conversationId: String): Result<EventsPageDto> =
+        signedCalendarRequest { client, owner -> client.events(conversationId, owner) }
+
+    override suspend fun eventsPage(conversationId: String, cursor: String?): Result<EventsPageDto> =
+        signedCalendarRequest { client, owner -> client.eventsPage(conversationId, owner, 20, cursor) }
+
+    override suspend fun createEvent(conversationId: String, title: String, startsAtIso: String,
+        description: String?, location: String?): Result<GroupEventDto> {
+        val binding = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Return to the signed-in group calendar."))
+        val owner = binding.account.owner
+        val payload = buildJsonObject {
+            put("_gateway", binding.account.gateway)
+            put("title", title.trim())
+            put("startsAtIso", startsAtIso)
+            description?.trim()?.takeIf { it.isNotEmpty() }?.let { put("description", it) }
+            location?.trim()?.takeIf { it.isNotEmpty() }?.let { put("location", it) }
         }
+        val intent = try { section8Journal.enqueueOrReuseEvent(owner, conversationId, payload) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (e: Exception) { return Result.failure(e) }
+        val reply = inSignedGateway(binding) {
+            it.createEvent(conversationId, owner, title.trim(), startsAtIso, description, location, intent.clientId)
+        }
+        if (signedGatewayCurrent(binding) && (reply is PulseResult.Success ||
+            reply is PulseResult.Failure && (reply.status in setOf(400, 403, 404) ||
+                reply.status == 410 && reply.code == "calendar_creation_gone" && reply.receiptClientId == intent.clientId))) {
+            section8Journal.confirm(owner, intent.clientId)
+        }
+        return signedGatewayResult(reply)
     }
 
     override suspend fun deleteEvent(eventId: String): Result<Unit> =
-        when (val r = api.deleteEvent(eventId, viewerId ?: "")) {
-            is PulseResult.Success -> Result.success(Unit)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        signedCalendarRequest { client, owner -> client.deleteEvent(eventId, owner) }.map { Unit }
 
     override suspend fun rsvpEvent(eventId: String, status: String): Result<RsvpResultDto> =
-        when (val r = api.rsvpEvent(eventId, viewerId ?: "", status)) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        signedCalendarRequest { client, owner -> client.rsvpEvent(eventId, owner, status) }
 
     override suspend fun checkinEvent(eventId: String): Result<CheckinResultDto> =
-        when (val r = api.checkinEvent(eventId, viewerId ?: "")) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        signedCalendarRequest { client, owner -> client.checkinEvent(eventId, owner) }
 
     override suspend fun reminders(dueOnly: Boolean): Result<RemindersPageDto> =
         when (val r = api.reminders(viewerId ?: "", dueOnly)) {

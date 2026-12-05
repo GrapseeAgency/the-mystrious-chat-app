@@ -1218,7 +1218,8 @@ struct Wave7EventsSheet: View {
     let conversationId: String
     let viewerId: String
     let isAdmin: Bool
-    let loadEvents: () async -> [WireGroupEvent]?
+    let loadEvents: () async -> WireEventsPage?
+    let loadHistory: (String?) async -> WireEventsPage?
     let onCreate: (String, String, String?, String?) async -> Bool
     let onRsvp: (String, String) async -> Bool
     let onCheckin: (String) async -> Bool
@@ -1240,19 +1241,36 @@ struct Wave7EventsSheet: View {
 
     @State private var loaded = false
     @State private var loadFailed = false
+    @State private var historyPath: [String?]?
+    @State private var nextHistory: String?
+    @State private var canManage = false
+    @State private var toDelete: WireGroupEvent?
+
+    private func changeHistory(_ path: [String?]?) {
+        historyPath = path; events = []; loaded = false; loadFailed = false
+        nextHistory = nil; canManage = false; toDelete = nil
+    }
+
     private func refresh() async {
         guard let ticket = operations.beginRead() else { return }
-        let page = await loadEvents()
-        guard operations.accepts(ticket) else { return }
-        if let page { events = page; loaded = true; loadFailed = false }
-        else { loadFailed = true }
+        let path = historyPath
+        let page: WireEventsPage?
+        if let path { page = await loadHistory(path.last ?? nil) }
+        else { page = await loadEvents() }
+        guard !Task.isCancelled, operations.accepts(ticket), path == historyPath else { return }
+        if let page {
+            events = page.events; loaded = true; loadFailed = false
+            nextHistory = page.nextCursor; canManage = page.canManageEvents ?? isAdmin
+        } else {
+            events = []; loaded = false; loadFailed = true; nextHistory = nil; canManage = false; toDelete = nil
+        }
     }
 
     var body: some View {
         NavigationStack {
             Form {
                 if loadFailed {
-                    Section { Text(loaded ? "Could not refresh. Keeping the last confirmed data; retrying." : "Could not load this room. Retrying.").foregroundStyle(.secondary) }
+                    Section { Text("Could not open this group’s events. Retrying.").foregroundStyle(.secondary) }
                 } else if !loaded {
                     Section { ProgressView("Loading…") }
                 }
@@ -1285,8 +1303,20 @@ struct Wave7EventsSheet: View {
                         .disabled(operations.pending.contains("create"))
                     }
                 }
+                Section {
+                    Button(historyPath == nil ? "Event history" : "Back to calendar") {
+                        changeHistory(historyPath == nil ? [nil] : nil)
+                    }
+                    if let path = historyPath, path.count > 1 {
+                        Button("Newer") { changeHistory(Array(path.dropLast())) }
+                    }
+                    if let path = historyPath, let next = nextHistory {
+                        Button("Older") { changeHistory(path + [next]) }
+                    }
+                }
+                .disabled(!operations.pending.isEmpty)
                 if loaded && events.isEmpty {
-                    Section { Text("No events yet - schedule the first one.").foregroundStyle(.secondary) }
+                    Section { Text("No events on this page.").foregroundStyle(.secondary) }
                 }
                 ForEach(events, id: \.id) { event in
                     Section {
@@ -1294,8 +1324,9 @@ struct Wave7EventsSheet: View {
                             Text(event.title ?? "")
                                 .font(.subheadline.weight(.semibold))
                             Spacer()
-                            if event.createdById == viewerId || isAdmin {
-                                Button { operations.run(key: event.id, operation: { await onDelete(event.id) }) } label: { Image(systemName: "xmark").foregroundStyle(.red) }
+                            if event.createdById == viewerId || canManage {
+                                Button { toDelete = event } label: { Image(systemName: "xmark").foregroundStyle(.red) }
+                                    .accessibilityLabel("Delete event")
                                     .buttonStyle(.borderless)
                             }
                         }
@@ -1323,13 +1354,29 @@ struct Wave7EventsSheet: View {
                                 .accessibilityAddTraits(selected ? .isSelected : [])
                             }
                         }
-                        if let my = event.myStatus, my != "no", inWindow(event) {
-                            Button("Check in · +15 XP") { operations.run(key: event.id, operation: { await onCheckin(event.id) }) }
-                                .buttonStyle(.borderedProminent)
+                        let checkedIn = event.rsvps?.contains(where: { $0.userId == viewerId && $0.checkedInAt != nil }) == true
+                        if checkedIn {
+                            Label("Checked in", systemImage: "checkmark.circle")
+                        } else if let my = event.myStatus, my != "no", inWindow(event) {
+                            Button(event.id.hasPrefix("ge_") ? "Check in" : "Check in · +15 XP") {
+                                operations.run(key: event.id, operation: { await onCheckin(event.id) })
+                            }
+                            .buttonStyle(.borderedProminent)
                         }
                     }
                     .disabled(operations.pending.contains(event.id))
                 }
+            }
+            .confirmationDialog("Delete this event?", isPresented: Binding(
+                get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }
+            ), presenting: toDelete) { event in
+                Button("Delete event", role: .destructive) {
+                    guard events.contains(where: { $0.id == event.id }) else { return }
+                    operations.run(key: event.id, operation: { await onDelete(event.id) })
+                }
+                Button("Cancel", role: .cancel) { toDelete = nil }
+            } message: { event in
+                Text(event.title ?? "This event")
             }
             .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("Events")
@@ -1338,7 +1385,7 @@ struct Wave7EventsSheet: View {
             .task(id: operations.settledRevision) {
                 if operations.settledRevision > 0 { await refresh() }
             }
-            .task {
+            .task(id: historyPath) {
                 while !Task.isCancelled {
                     await refresh()
                     do { try await Task.sleep(nanoseconds: 4_000_000_000) } catch { return }

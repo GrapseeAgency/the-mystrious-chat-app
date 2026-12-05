@@ -356,15 +356,25 @@ private fun MirrorEventsContent(
     var notice by remember { mutableStateOf<String?>(null) }
 
     var draftRevision by remember { mutableStateOf(0L) }
+    var historyPath by remember { mutableStateOf<List<String?>?>(null) }
+    var moreHistory by remember { mutableStateOf<String?>(null) }
+    fun changeHistory(path: List<String?>?) {
+        historyPath = path; events = null; moreHistory = null; offline = false
+        if (path != null) pastOpen = true
+    }
     suspend fun refreshEvents() {
         val ticket = refreshGate.beginRead() ?: return
-        val result = roomRequest { repository.events(conversationId) }
-        if (!refreshGate.accepts(ticket)) return
+        val path = historyPath
+        val result = roomRequest {
+            if (path == null) repository.events(conversationId)
+            else repository.eventsPage(conversationId, path.last())
+        }
+        if (!refreshGate.accepts(ticket) || historyPath != path) return
         val page = result.getOrNull()
-        if (page == null) offline = true
-        else { events = page.events; offline = false }
+        if (page == null) { offline = true; events = null; moreHistory = null }
+        else { events = page.events; moreHistory = page.nextCursor; offline = false }
     }
-    LaunchedEffect(conversationId) {
+    LaunchedEffect(conversationId, viewerId, historyPath) {
         while (isActive) { refreshEvents(); delay(EVENTS_POLL_MS) }
     }
     LaunchedEffect(Unit) {
@@ -434,7 +444,7 @@ private fun MirrorEventsContent(
     val list = events
     val upcoming = (list ?: emptyList()).filter { parseIsoMs(it.startsAt) >= nowMs }
     val past = (list ?: emptyList()).filter { parseIsoMs(it.startsAt) < nowMs }
-    val statusLine = if (offline) "Reconnecting…" else "${upcoming.size} upcoming · live"
+    val statusLine = if (offline) "Could not open the calendar · retrying" else if (historyPath != null) "Event history" else "${upcoming.size} upcoming · live"
 
     MirrorSheet(title = "Events", onDismiss = onDismiss) {
         BoardHeaderRow(
@@ -444,6 +454,19 @@ private fun MirrorEventsContent(
         )
         Spacer(Modifier.height(12.dp))
         MirrorSheetScroll {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                val canNavigate = !creating && !deleteBusy && !rsvpBusy && !checkinBusy
+                androidx.compose.material3.TextButton(enabled = canNavigate,
+                    onClick = { changeHistory(if (historyPath == null) listOf(null) else null) }) {
+                    Text(if (historyPath == null) "Event history" else "Back to calendar")
+                }
+                historyPath?.takeIf { it.size > 1 }?.let { path ->
+                    androidx.compose.material3.TextButton(enabled = canNavigate, onClick = { changeHistory(path.dropLast(1)) }) { Text("Newer") }
+                }
+                moreHistory?.let { edge ->
+                    androidx.compose.material3.TextButton(enabled = canNavigate, onClick = { historyPath?.let { changeHistory(it + edge) } }) { Text("Older") }
+                }
+            }
             // create form (web form card)
             Column(
                 Modifier
@@ -678,9 +701,10 @@ private fun MirrorEventRow(
     val creatorName = event.createdByName
     val myCheckedInAt = event.rsvps.firstOrNull { it.userId == viewerId }?.checkedInAt
     val windowOpen = startsAtMs - CHECKIN_OPEN_BEFORE_MS <= nowMs && nowMs <= startsAtMs + CHECKIN_CLOSE_AFTER_MS
-    val canCheckIn = windowOpen && event.myStatus == "going" && myCheckedInAt == null
+    val checkInEligible = event.myStatus == "going" || event.myStatus == "maybe"
+    val canCheckIn = windowOpen && checkInEligible && myCheckedInAt == null
     val showCheckinHint =
-        !windowOpen && myCheckedInAt == null && event.myStatus == "going" && nowMs < startsAtMs - CHECKIN_OPEN_BEFORE_MS
+        !windowOpen && myCheckedInAt == null && checkInEligible && nowMs < startsAtMs - CHECKIN_OPEN_BEFORE_MS
     val hereCount = event.rsvps.count { it.checkedInAt != null }
     val going = event.rsvps.filter { it.status == "going" }
     val zoned = runCatching {

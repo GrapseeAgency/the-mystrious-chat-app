@@ -175,6 +175,7 @@ public struct WireGroupEvent: Codable, Hashable, Sendable {
 }
 
 public struct WireEventsPage: Codable, Sendable {
+    public var canManageEvents: Bool? = nil
     // Section 10 items 2/3: per-room revision + bounded history continuation.
     public var eventsRev: Int? = nil
     public var hasMore: Bool? = nil
@@ -210,6 +211,7 @@ public struct WireCheckinResult: Codable, Sendable {
     public let xpAwarded: Bool?
     public let checkedInCount: Int?
     public let alreadyCheckedIn: Bool?
+    public let conversationId: String?
 }
 
 // MARK: - Reminders (F-RO-06)

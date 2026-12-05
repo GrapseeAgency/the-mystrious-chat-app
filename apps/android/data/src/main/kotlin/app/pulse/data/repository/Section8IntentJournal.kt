@@ -80,6 +80,16 @@ internal class Section8IntentJournal(
             }
         }
 
+    private val calendarWrites = kotlinx.coroutines.sync.Mutex()
+
+    suspend fun enqueueOrReuseEvent(owner: String, room: String, payload: JsonObject): Section8Intent =
+        calendarWrites.withLock {
+            pending(owner).firstOrNull {
+                it.kind == "event-create" && it.targetId == room &&
+                    runCatching { Json.parseToJsonElement(it.payload) == payload }.getOrDefault(false)
+            } ?: enqueue(owner, "event-create", room, payload)
+        }
+
     suspend fun enqueue(owner: String, kind: String, targetId: String, payload: JsonObject): Section8Intent {
         val intent = Section8Intent(
             kind = kind,

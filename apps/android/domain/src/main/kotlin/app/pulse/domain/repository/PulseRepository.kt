@@ -1411,6 +1411,8 @@ interface PulseRepository {
 
     /** GET events - upcoming asc then past desc, ≤50. */
     suspend fun events(conversationId: String): Result<EventsPageDto>
+    suspend fun eventsPage(conversationId: String, cursor: String?): Result<EventsPageDto> =
+        Result.failure(UnsupportedOperationException("Event history is unavailable."))
 
     /** POST event (creator does NOT auto-RSVP). */
     suspend fun createEvent(conversationId: String, title: String, startsAtIso: String, description: String?, location: String?): Result<GroupEventDto>

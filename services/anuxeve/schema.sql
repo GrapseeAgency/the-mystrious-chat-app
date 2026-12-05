@@ -1370,3 +1370,43 @@ DROP TRIGGER IF EXISTS anuxeve_record_group_call_admission ON native_group_call_
 CREATE TRIGGER anuxeve_record_group_call_admission AFTER INSERT ON native_group_call_members
  FOR EACH ROW EXECUTE FUNCTION anuxeve_record_group_call_admission();
 COMMIT;
+
+-- Signed native calendar. Operation tombstones retain identity without retaining
+-- deleted descriptions, locations, or attendee lists.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_group_calendar_events (
+ id text PRIMARY KEY,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ creator_id text REFERENCES accounts(id) ON DELETE SET NULL,
+ title text NOT NULL CHECK(char_length(title) BETWEEN 1 AND 120),
+ description text NOT NULL CHECK(char_length(description)<=1000),
+ location text NOT NULL CHECK(char_length(location)<=200),
+ starts_at timestamptz NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS native_group_calendar_start_idx ON native_group_calendar_events(room_id,starts_at,id);
+CREATE INDEX IF NOT EXISTS native_group_calendar_history_idx ON native_group_calendar_events(room_id,created_at DESC,id DESC);
+CREATE TABLE IF NOT EXISTS native_group_calendar_operations (
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ event_id text NOT NULL UNIQUE,
+ request_digest text NOT NULL,
+ PRIMARY KEY(account_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS native_group_calendar_operations_room_idx ON native_group_calendar_operations(room_id);
+CREATE TABLE IF NOT EXISTS native_group_calendar_rsvps (
+ event_id text NOT NULL REFERENCES native_group_calendar_events(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ id text NOT NULL UNIQUE,
+ status text NOT NULL CHECK(status IN ('going','maybe','no')),
+ checked_in_at timestamptz,
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(event_id,account_id)
+);
+CREATE INDEX IF NOT EXISTS native_group_calendar_rsvps_account_idx ON native_group_calendar_rsvps(account_id);
+CREATE TABLE IF NOT EXISTS native_group_calendar_revisions (
+ room_id text PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+ rev bigint NOT NULL CHECK(rev>0)
+);
+COMMIT;
