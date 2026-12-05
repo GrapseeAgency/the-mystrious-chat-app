@@ -1737,7 +1737,7 @@ public struct PulseAPIClient: Sendable {
 
     public func anuxeveWorld(subject:String) async throws -> AnuxeveWorldReceipt? {
         do{
-            let result:AnuxeveWorldReceipt=try await get("/api/anuxeve/profile-world/\(q(subject))")
+            let result:AnuxeveWorldReceipt=try await get("/api/anuxeve/profile-world/\(q(subject))", rejectsRedirects: true)
             guard result.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
@@ -1751,7 +1751,8 @@ public struct PulseAPIClient: Sendable {
             if let atmosphere=scene.atmosphere { options["atmosphere"]=atmosphere }
             body["scene"]=options
         }
-        let data=try await postRaw("/api/anuxeve/profile-world/\(q(userId))",body:body)
+        guard settings.revision < Int.max else { throw Failure(kind:.validation,message:"Profile world revision unavailable.") }
+        let data=try await postRaw("/api/anuxeve/profile-world/\(q(userId))",body:body,rejectsRedirects:true)
         let result=try decoder.decode(AnuxeveWorldReceipt.self,from:data)
         guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene,
               settings.adaptiveMusic==nil || next.adaptiveMusic==settings.adaptiveMusic else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}

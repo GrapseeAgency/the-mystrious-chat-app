@@ -69,13 +69,14 @@ private fun ambientSamples(track:String,atmosphere:String,work:CoroutineContext)
 internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier,onScene:((String)->Unit)?=null,
  onAtmosphere:((String)->Unit)?=null){
  val epoch=repository.attachmentSessionKey()
- val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
+ val bound=remember(repository,viewer,subject,epoch){repository.boundProfileWorld()} ?: return
  val context=LocalContext.current
  var receipt by remember(bound,subject,epoch){mutableStateOf<AnuxeveWorldReceipt?>(null)}
  var draft by remember(bound,subject,epoch){mutableStateOf<AnuxeveWorldSettings?>(null)}
  var error by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var busy by remember(bound,subject,epoch){mutableStateOf(false)}
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
+ var readFence by remember(bound,subject,epoch){mutableStateOf(0L)}
  var playing by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var playbackProgress by remember(bound,subject,epoch){mutableStateOf<Float?>(null)}
  var audibleTrack by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
@@ -86,24 +87,30 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  var autoplay by remember(viewer){mutableStateOf(audioPrefs.getBoolean(autoplayKey,false))}
  val scope=rememberCoroutineScope()
  val own=viewer==subject
- fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==viewer
+ fun current()=epoch!=null&&bound.attachmentSessionKey()==epoch&&bound.viewerId==viewer
  val lifecycle=LocalLifecycleOwner.current.lifecycle
  DisposableEffect(lifecycle,bound,subject,epoch){
   val observer=LifecycleEventObserver{_,event->
    if(event==Lifecycle.Event.ON_PAUSE){
-    playing=null;receipt=null;playbackProgress=null;audibleTrack=null
+    readFence++
+    playing=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null
+    onScene?.invoke("classic");onAtmosphere?.invoke("natural")
    }
   }
   lifecycle.addObserver(observer)
-  onDispose{lifecycle.removeObserver(observer)}
+  onDispose{
+   lifecycle.removeObserver(observer)
+   onScene?.invoke("classic");onAtmosphere?.invoke("natural")
+  }
  }
  LaunchedEffect(bound,subject,epoch,retry,busy,lifecycle){
   if(busy)return@LaunchedEffect
   lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
    while(current()){
+    val fence=readFence
     val response=bound.anuxeveWorld(subject)
     currentCoroutineContext().ensureActive()
-    if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@repeatOnLifecycle
+    if(!current()||readFence!=fence||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@repeatOnLifecycle
     val fresh=response.getOrNull()
     if(fresh?.music!=playing||fresh?.adaptiveMusic!=receipt?.adaptiveMusic||
        (fresh?.sceneAtmosphere?:"natural")!=(receipt?.sceneAtmosphere?:"natural"))playing=null
@@ -280,10 +287,13 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
      Text("Access changed. Saving applies only the options still available.",color=BotanicalChrome.muted)
     }
     Button(onClick={
-     if(!current()||busy||save==null)return@Button
-     busy=true;error=null;playing=null
+     if(!current()||busy||save==null||receipt?.settings?.revision!=save.revision||
+        !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@Button
+     readFence++;busy=true;error=null;playing=null
      scope.launch{
       try{
+       if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
+          receipt?.settings?.revision!=save.revision)return@launch
        val result=bound.anuxeveWorldSave(save)
        currentCoroutineContext().ensureActive();if(!current())return@launch
        result.fold(onSuccess={

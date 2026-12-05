@@ -7994,18 +7994,25 @@ class PulseRepositoryImpl constructor(
     override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
         boundProfileAudio()?.profileSoundtrackBytes(subject, clip) ?: profileAudioUnavailable()
 
-    override suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession;val result=api.anuxeveWorld(owner,subject)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return anuxevePreview(result)
+    override fun boundProfileWorld(): PulseRepository? {
+        val scope = captureSignedGateway() ?: return null
+        val owner = scope.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = scope.account.epoch.takeIf { signedGatewayCurrent(scope) }
+            override fun boundProfileWorld(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
+            override suspend fun anuxeveWorld(subject: String): Result<app.pulse.protocol.AnuxeveWorldReceipt?> =
+                anuxevePreview(inSignedGateway(scope) { it.anuxeveWorld(owner, subject) })
+            override suspend fun anuxeveWorldSave(settings: app.pulse.protocol.AnuxeveWorldSettings) =
+                signedGatewayResult(inSignedGateway(scope) { it.anuxeveWorldSave(owner, settings) })
+        }
     }
-    override suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings):Result<app.pulse.protocol.AnuxeveWorldReceipt>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession;val result=api.anuxeveWorldSave(owner,settings)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Profile world not confirmed"))}
-    }
+
+    override suspend fun anuxeveWorld(subject: String): Result<app.pulse.protocol.AnuxeveWorldReceipt?> =
+        boundProfileWorld()?.anuxeveWorld(subject) ?: Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))
+
+    override suspend fun anuxeveWorldSave(settings: app.pulse.protocol.AnuxeveWorldSettings): Result<app.pulse.protocol.AnuxeveWorldReceipt> =
+        boundProfileWorld()?.anuxeveWorldSave(settings) ?: Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))
+
     override suspend fun anuxeveSupport(ticketId:String?,cursor:String?):Result<app.pulse.protocol.AnuxeveSupportReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

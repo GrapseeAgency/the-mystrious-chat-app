@@ -320,6 +320,9 @@ interface PulseRepository {
     /** Bind private audio review, capture/import, upload and playback to one signed-in gateway. */
     fun boundProfileAudio(): PulseRepository? = null
 
+    /** Use one account, gateway and credential for profile world review and changes. */
+    fun boundProfileWorld(): PulseRepository? = null
+
     /** Pin discovery settings, browse results and boost consent to one signed-in server. */
     fun boundExplore(): PulseRepository? = null
 

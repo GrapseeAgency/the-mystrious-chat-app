@@ -1928,6 +1928,17 @@ enum AnuxeveAmbient{
 }
 @MainActor
 struct AnuxeveWorldPanel:View{
+ private struct SaveIntent: Equatable {
+  let id = UUID()
+  let scope: PulseProfileAudioScope
+  let settings: AnuxeveWorldSettings
+ }
+ private struct ReadKey: Equatable {
+  let scope: PulseProfileAudioScope?
+  let retry: Int
+  let saving: Bool
+  let phase: ScenePhase
+ }
  @ObservedObject var session:PulseSession
  let subject:String
  var onScene:((String)->Void)?=nil
@@ -1935,7 +1946,8 @@ struct AnuxeveWorldPanel:View{
  @Environment(\.scenePhase) private var scenePhase
  @State private var receipt:AnuxeveWorldReceipt?
  @State private var draft:AnuxeveWorldSettings?
- @State private var intent:AnuxeveWorldSettings?
+ @State private var intent:SaveIntent?
+ @State private var reviewedScope:PulseProfileAudioScope?
  @State private var playing:String?
  @State private var player:AVAudioPlayer?
  @State private var audioLease:PulseProfilePlaybackLease?
@@ -1947,14 +1959,20 @@ struct AnuxeveWorldPanel:View{
  @State private var error:String?
  @State private var retry=0
  private var own:Bool{session.viewer?.id==subject}
+ private var presentationScope:PulseProfileAudioScope?{
+  PulseProfileAudioScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:subject)
+ }
+ private var hasCurrentReview:Bool{
+  reviewedScope != nil && reviewedScope == presentationScope && scenePhase == .active
+ }
  private var autoplayKey:String?{session.viewer.map{"anuxeve.profile-audio.autoplay." + $0.id}}
  private var showsContent: Bool {
-  guard let receipt else { return own && error != nil }
+  guard hasCurrentReview, let receipt else { return own && error != nil }
   return own || error != nil || receipt.growth != nil || receipt.music != "none" || (receipt.scene ?? "classic") != "classic"
  }
  var body:some View{
   VStack(alignment:.leading,spacing:10){
-   if let r=receipt{
+   if hasCurrentReview, let r=receipt{
     if let scene=r.scene, scene != "classic" || (!own && r.growth != nil) {
      AnuxeveProfileScene(theme:scene, allowsMotion:onScene == nil, atmosphere:r.sceneAtmosphere ?? "natural").frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))
     }
@@ -2041,8 +2059,8 @@ struct AnuxeveWorldPanel:View{
        Text("Access changed. Saving applies only the options still available.").font(.caption)
       }
       Button(intent==nil ? "Save profile world":"Saving…"){
-       guard let save else{return}
-       playing=nil;intent=save
+       guard let save, let scope=presentationScope, reviewedScope==scope, scenePhase == .active else{return}
+       playing=nil;intent=SaveIntent(scope:scope,settings:save)
       }.buttonStyle(.borderedProminent).disabled(save==nil)
      }
     }
@@ -2052,38 +2070,42 @@ struct AnuxeveWorldPanel:View{
   .frame(maxWidth:.infinity,alignment:.leading)
   .modifier(PulseBotanicalPanelChrome(showsContent: showsContent))
   .disabled(intent != nil)
-  .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil):\(scenePhase)"){
-   guard !Task.isCancelled,intent==nil,scenePhase == .active else{return}
+  .task(id:ReadKey(scope:presentationScope,retry:retry,saving:intent != nil,phase:scenePhase)){
+   guard !Task.isCancelled,intent==nil,scenePhase == .active, let scope=presentationScope else{return}
    let epoch=session.sessionGeneration,api=session.api
-   while !Task.isCancelled && session.sessionGeneration==epoch{
+   while owns(epoch,api),presentationScope==scope{
+
     do{
      let r=try await api.anuxeveWorld(subject:subject)
-     guard owns(epoch,api),scenePhase == .active else{return}
+     guard owns(epoch,api),presentationScope==scope,scenePhase == .active,intent==nil else{return}
      if r?.music != playing || r?.adaptiveMusic != receipt?.adaptiveMusic ||
         (r?.sceneAtmosphere ?? "natural") != (receipt?.sceneAtmosphere ?? "natural"){playing=nil}
-     receipt=r;onScene?(r?.scene ?? "classic");onAtmosphere?(r?.sceneAtmosphere ?? "natural")
-    }catch{guard owns(epoch,api),scenePhase == .active else{return};receipt=nil;onScene?("classic");onAtmosphere?("natural");playing=nil;self.error="Profile world unavailable."}
+     reviewedScope=scope;receipt=r;error=nil;onScene?(r?.scene ?? "classic");onAtmosphere?(r?.sceneAtmosphere ?? "natural")
+    }catch{guard owns(epoch,api),presentationScope==scope,scenePhase == .active,intent==nil else{return};reviewedScope=nil;receipt=nil;onScene?("classic");onAtmosphere?("natural");playing=nil;self.error="Profile world unavailable."}
     do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
    }
   }
-  .task(id:intent){
+  .task(id:intent?.id){
    guard let d=intent else{return}
+   defer{if intent?.id==d.id{intent=nil}}
    let epoch=session.sessionGeneration,api=session.api
-   defer{if owns(epoch,api){intent=nil}}
+   guard owns(epoch,api),presentationScope==d.scope,hasCurrentReview,
+         receipt?.settings?.revision==d.settings.revision else{return}
    error=nil
    do{
-    let r=try await api.anuxeveWorldSave(d)
-    guard owns(epoch,api) else{return}
-    draft=nil
-    if scenePhase == .active{receipt=r;onScene?(r.scene ?? "classic");onAtmosphere?(r.sceneAtmosphere ?? "natural")}
+    let r=try await api.anuxeveWorldSave(d.settings)
+    guard owns(epoch,api),presentationScope==d.scope,scenePhase == .active,intent?.id==d.id else{return}
+    draft=nil;receipt=r;onScene?(r.scene ?? "classic");onAtmosphere?(r.sceneAtmosphere ?? "natural")
    }
-   catch{if owns(epoch,api){self.error="Settings not confirmed. Cancel and refresh before retrying."}}
+   catch{if owns(epoch,api),presentationScope==d.scope,scenePhase == .active,intent?.id==d.id{
+    self.error="Settings not confirmed. Cancel and refresh before retrying."
+   }}
   }
   .task(id:autoplayKey){
    autoplay=autoplayKey.map{UserDefaults.standard.bool(forKey:$0)} ?? false
   }
   .task(id:"\(session.sessionGeneration):\(subject):\(autoplay):\(scenePhase):\(receipt?.music ?? "")"){
-   guard !own,autoplay,!autoStarted,playing==nil,scenePhase == .active,
+   guard hasCurrentReview,!own,autoplay,!autoStarted,playing==nil,scenePhase == .active,
          let track=receipt?.music,track != "none" else{return}
    let audio=AVAudioSession.sharedInstance()
    guard !audio.isOtherAudioPlaying,!audio.secondaryAudioShouldBeSilencedHint else{return}
@@ -2091,7 +2113,7 @@ struct AnuxeveWorldPanel:View{
   }
   .task(id:playing){
    playbackProgress=nil;audibleTrack=nil
-   guard let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
+   guard hasCurrentReview, let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
    let epoch=session.sessionGeneration,api=session.api
    let soft=softPlayback
    let audioSession=AVAudioSession.sharedInstance()
@@ -2135,13 +2157,18 @@ struct AnuxeveWorldPanel:View{
   .modifier(PulseProfileOutputProtection(stop:stopAmbient))
   .onChange(of:scenePhase){_,phase in
    if phase != .active{
-    receipt=nil;stopAmbient()
-    onScene?("classic");onAtmosphere?("natural")
+    resetPresentation()
    }
   }
-  .onChange(of:subject){_,_ in stopAmbient();receipt=nil;autoStarted=false}
-  .onChange(of:session.sessionGeneration){_,_ in stopAmbient();receipt=nil;autoStarted=false}
-  .onDisappear{stopAmbient();onScene?("classic");onAtmosphere?("natural")}
+  .onChange(of:presentationScope){_,next in
+   if reviewedScope != next{resetPresentation()}
+   autoStarted=false
+  }
+  .onDisappear{resetPresentation()}
+ }
+ private func resetPresentation(){
+  reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil
+  stopAmbient();onScene?("classic");onAtmosphere?("natural")
  }
  private func stopAmbient(){
   if playing != nil || audioLease != nil{autoStarted=true}
@@ -2149,7 +2176,10 @@ struct AnuxeveWorldPanel:View{
   if let audioLease{session.endProfileActivityAudio(audioLease.id);audioLease.finish()}
   audioLease=nil
  }
- private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{!Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId && session.api.baseURL==api.baseURL}
+ private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
+  guard !Task.isCancelled, let scoped=PulseProfileAudioScope(epoch,api,viewer:session.viewer?.id,subject:subject) else{return false}
+  return scoped==presentationScope
+ }
 }
 
 @MainActor
