@@ -5,6 +5,7 @@ import (
  "database/sql"
  "errors"
  "net/http"
+ "strconv"
  "strings"
  "unicode/utf8"
 )
@@ -56,12 +57,20 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  handlesOnly:=strings.HasPrefix(rawQuery,"@")
  q:=strings.ToLower(strings.TrimSpace(strings.TrimPrefix(rawQuery,"@")))
  rawRegion:=r.URL.Query().Get("inRegion");filterRegion:=normalizeDiscoveryRegion(rawRegion)
+ rawRevision:=r.URL.Query().Get("expectedDiscoveryRevision")
+ expectedRevision:=int64(-1)
+ if rawRevision!=""{
+  expected,parseErr:=strconv.ParseInt(rawRevision,10,64)
+  if parseErr!=nil||expected<0{return fail(400,"Invalid discovery revision.")}
+  expectedRevision=expected
+ }
  if !oneOf(scope,"global","region")||len(after)>128||len(requestedQuery)>512||len(q)>128||
    (filterRegion!=""&&(scope!="global"||!validRegion(filterRegion))){return fail(400,"Invalid discovery query.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,id);err!=nil{return err}
  var mode string;var region *string;var private bool;var revision int64
  if err=tx.QueryRowContext(ctx,"SELECT discovery,region,private_account,discovery_revision FROM accounts WHERE id=$1",id).Scan(&mode,&region,&private,&revision);err!=nil{return err}
+ if expectedRevision>=0&&(expectedRevision!=revision||mode!=scope){return fail(409,"Discovery settings changed. Refresh before continuing.")}
  if private||mode=="off"||(scope=="region"&&mode!="region"){return fail(403,"Enable the matching discovery setting.")}
  rows,err:=tx.QueryContext(ctx,"SELECT "+userColumns+` FROM accounts a
   WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3)

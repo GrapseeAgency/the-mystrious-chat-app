@@ -175,7 +175,10 @@ internal fun AnuxeveExplorePanel(repository:PulseRepository,owner:String,onProfi
                     if(featured.isNotEmpty()){
                         Text("Worldwide spotlights",style=MaterialTheme.typography.titleSmall)
                         result.spotlights.forEach{p->
-                            TextButton(onClick={if(current())onProfile(p.id)},modifier=Modifier.fillMaxWidth()){
+                            TextButton(onClick={
+                                if(current()&&liveBrowse!=null&&pageIdentity==liveBrowse&&page===result&&
+                                    lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))onProfile(p.id)
+                            },modifier=Modifier.fillMaxWidth()){
                                 Text(p.name+(p.username?.let{" · @$it"}?:""))
                             }
                         }
@@ -189,7 +192,10 @@ internal fun AnuxeveExplorePanel(repository:PulseRepository,owner:String,onProfi
                         }
                     }
                     result.people.filterNot{it.id in featured}.forEach{p->
-                        TextButton(onClick={if(current()&&browse!=null&&pageIdentity==browse)onProfile(p.id)},
+                        TextButton(onClick={
+                                if(current()&&liveBrowse!=null&&pageIdentity==liveBrowse&&page===result&&
+                                    lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))onProfile(p.id)
+                            },
                             modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
                             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),
                                 verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){

@@ -2562,7 +2562,8 @@ class PulseApi(
         }
     suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> =
         get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+
-            (inRegion?.let { "&inRegion="+anuxeveQuery(it) } ?: "")){
+            (inRegion?.let { "&inRegion="+anuxeveQuery(it) } ?: "")+
+            (proofRevision?.let { "&expectedDiscoveryRevision="+it } ?: "")){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).also { r->
                 val proof=r.proof
                 require(proofRevision==null||proof!=null)

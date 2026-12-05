@@ -1808,7 +1808,8 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?=nil,proofRevision:Int?=nil) async throws -> AnuxeveDiscoveryPage{
         let region = inRegion.map { "&inRegion=" + q($0) } ?? ""
-        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)")
+        let revision = proofRevision.map { "&expectedDiscoveryRevision=\($0)" } ?? ""
+        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)\(revision)")
         if let proof=page.proof {
             guard proof.version==1,proof.query.utf8.elementsEqual(query.utf8),proof.after.utf8.elementsEqual(after.utf8),
                   proof.revision>=0,proofRevision==nil || proof.revision==proofRevision

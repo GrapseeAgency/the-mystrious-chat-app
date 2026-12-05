@@ -730,7 +730,10 @@ struct AnuxeveExplorePanel: View {
                                 if !featured.isEmpty {
                                     Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
                                     ForEach(featured){p in
-                                        Button(p.name+(p.username.map{" · @"+$0} ?? "")){onProfile(p)}
+                                        Button(p.name+(p.username.map{" · @"+$0} ?? "")){
+                                            if let request, browseKey==request,pageIdentity==request,
+                                               let latest=self.page?.spotlights?.first(where:{$0.id==p.id}) {onProfile(latest)}
+                                        }
                                             .buttonStyle(.borderless)
                                     }
                                 }
@@ -742,7 +745,10 @@ struct AnuxeveExplorePanel: View {
                                     }
                                 }
                                 ForEach(page.people.filter{!featuredIDs.contains($0.id)}){p in
-                                    Button{onProfile(p)}label:{
+                                    Button{
+                                        if let request,browseKey==request,pageIdentity==request,
+                                           let latest=self.page?.people.first(where:{$0.id==p.id}) {onProfile(latest)}
+                                    }label:{
                                         HStack{
                                             PulseAvatar(name:p.name,color:PulseTheme.color(named:p.color),photoURL:PulseTheme.photoURL(p.avatar),size:36)
                                             VStack(alignment:.leading){Text(p.name);if let username=p.username{Text("@"+username).font(.caption).foregroundStyle(.secondary)}}
@@ -806,7 +812,13 @@ struct AnuxeveExplorePanel: View {
                 page=result;pageError=nil;pageIdentity=request
             }catch{
                 guard current(request.epoch,client),browseKey==request else{return}
-                page=nil;pageError="Couldn’t load people for this search.";pageIdentity=request
+                page=nil
+                if let failure=error as? PulseAPIClient.Failure,failure.status==409 {
+                    pageError="Discovery settings changed. Refresh settings before continuing."
+                    pageIdentity=request
+                    return
+                }
+                pageError="Couldn’t load people for this search.";pageIdentity=request
             }
             do{try await Task.sleep(for:.seconds(15))}catch{return}
         }
