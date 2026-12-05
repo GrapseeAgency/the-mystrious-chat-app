@@ -1894,7 +1894,7 @@ private fun PrivacySection(
             )
         }
         SettingsToggleRow(glyph="LEye",title="Private account",description="Hide profile details and discovery listing outside accepted connections. Basic chat identity remains visible.",checked=prefs.privateAccount,onCheckedChange={onPrefs(WirePulsePrefs(privateAccount=it))})
-        SettingsToggleRow(glyph="LEye",title="Story view receipts",description="Let story authors see when you view their stories.",checked=prefs.storyViewReceipts,onCheckedChange={onPrefs(WirePulsePrefs(storyViewReceipts=it))})
+        SettingsToggleRow(glyph="LEye",title="Story view receipts",description="Share new views with story authors. Views you make while this is off aren't sent to authors.",checked=prefs.storyViewReceipts,onCheckedChange={onPrefs(WirePulsePrefs(storyViewReceipts=it))})
         SettingsToggleRow(
             glyph = "LEye",
             title = "Last seen & online",

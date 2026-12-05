@@ -576,7 +576,7 @@ struct StoryViewerView: View {
                             } else if let error = stories.viewersError {
                                 Text(error).font(.system(size: 13)).foregroundStyle(.secondary).multilineTextAlignment(.center).padding()
                             } else {
-                                Text(viewersCursor == nil ? "No views yet" : "No visible viewers on this page")
+                                Text(viewersCursor == nil ? "No shared views yet" : "No visible viewers on this page")
                                     .font(.system(size: 13, weight: .medium))
                                     .foregroundStyle(.secondary)
                             }

@@ -69,7 +69,7 @@ fun StoryViewerWindow(storyId: String, account: PulseRepository, ownerEpoch: Str
             Text(error ?: "Loading viewers…", color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (error != null) TextButton(onClick = { error = null; retry++ }) { Text("Retry viewers") }
         } else if (shown.items.isEmpty()) {
-            Text(if (cursor == null) "No views yet" else "No visible viewers on this page")
+            Text(if (cursor == null) "No shared views yet" else "No visible viewers on this page")
         } else {
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 330.dp)) {
                 items(shown.items, key = { it.userId }) { item ->

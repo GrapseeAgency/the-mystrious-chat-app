@@ -296,8 +296,7 @@ func (s *server) nativeStoryViewed(w http.ResponseWriter,r *http.Request)error{
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var author string
  err=tx.QueryRowContext(ctx,"SELECT author_id FROM stories s WHERE s.id=$2 AND "+storyAllowed,owner,id).Scan(&author);if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err}
- var receipts bool;if err=tx.QueryRowContext(ctx,"SELECT story_receipts FROM accounts WHERE id=$1",owner).Scan(&receipts);err!=nil{return err}
- if author!=owner{if _,err=tx.ExecContext(ctx,"INSERT INTO story_views(story_id,viewer_id) VALUES($1,$2) ON CONFLICT DO NOTHING",id,owner);err!=nil{return err}}
+ receipts,err:=recordSharedStoryView(ctx,tx,id,owner,author);if err!=nil{return err}
  count,_,err:=nativeCount(ctx,tx,id,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"viewReceiptVersion":1,"viewerId":owner,"storyId":id,"viewCount":count,"receiptVisible":receipts,"owner":author==owner});return nil
