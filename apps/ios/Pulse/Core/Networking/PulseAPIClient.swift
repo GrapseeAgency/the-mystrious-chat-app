@@ -1610,12 +1610,14 @@ public struct PulseAPIClient: Sendable {
         return value
     }
 
-    func setNativePriorityContact(peer: String, enabled: Bool, revision: Int) async throws -> NativePriorityContactReceipt {
+    func setNativePriorityContact(peer: String, enabled: Bool, revision: Int, connectionRevision: Int) async throws -> NativePriorityContactReceipt {
         let raw = try await patchRaw("/api/anuxeve/priority-contacts/\(q(peer))", body: [
-            "userId": userId, "enabled": enabled, "expectedRevision": revision
+            "userId": userId, "enabled": enabled, "expectedRevision": revision,
+            "expectedConnectionRevision": connectionRevision
         ])
         let value = try decoder.decode(NativePriorityContactReceipt.self, from: raw)
-        guard value.confirmed(owner: userId, peer: peer), value.enabled == enabled else {
+        guard value.confirmed(owner: userId, peer: peer), value.enabled == enabled,
+              value.connectionRevision == connectionRevision else {
             throw CocoaError(.coderInvalidValue)
         }
         return value
@@ -5077,6 +5079,7 @@ struct NativeVoiceBioReceipt: Decodable, Sendable {
 
 struct NativePriorityListEntry:Decodable,Sendable,Identifiable{
     let peerId:String,name:String,username:String,revision:Int
+    let connectionRevision:Int?
     var id:String{peerId}
     var label:String{name.isEmpty ? (username.isEmpty ? "Contact" : "@"+username) : name}
 }
@@ -5087,7 +5090,8 @@ struct NativePriorityListReceipt:Decodable,Sendable{
     func confirmed(owner:String,cursor:String?)->Bool{
         priorityVersion==1 && userId==owner && after==(cursor ?? "") && entries.count<=30 &&
         Set(entries.map(\.peerId)).count==entries.count &&
-        entries.allSatisfy{$0.peerId != owner && $0.peerId != after && $0.revision>0 && $0.peerId.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil} &&
+        entries.allSatisfy{$0.peerId != owner && $0.peerId != after && $0.revision>0 &&
+            ($0.connectionRevision.map { $0 > 0 } ?? true) && $0.peerId.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil} &&
         (next==nil || (entries.count==30 && next==entries.last?.peerId))
     }
 }
@@ -5097,7 +5101,9 @@ struct NativePriorityContactReceipt: Decodable, Sendable {
     let userId: String, peerId: String
     let revision: Int
     let eligible: Bool, enabled: Bool
+    let connectionRevision:Int?
     func confirmed(owner: String, peer: String) -> Bool {
-        priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible)
+        priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible) &&
+            (connectionRevision.map { eligible && $0 > 0 } ?? true)
     }
 }

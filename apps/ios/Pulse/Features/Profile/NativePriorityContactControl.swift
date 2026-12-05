@@ -14,10 +14,13 @@ struct NativePriorityContactControl: View {
         VStack(alignment: .leading, spacing: 6) {
             if let state = receipt, state.eligible, state.userId == session.viewer?.id, state.peerId == peer {
                 Toggle("Priority contact", isOn: Binding(get: { state.enabled }, set: { apply($0, state: state) }))
-                    .disabled(request != nil)
+                    .disabled(request != nil || state.connectionRevision == nil || scenePhase != .active)
                 Text("Direct alerts can come through Quiet Hours. Chat mute and Do Not Disturb still apply.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if state.connectionRevision == nil {
+                    Text("This server can show priority settings but cannot change them.").font(.caption).foregroundStyle(.secondary)
+                }
                 if let message {
                     Text(message).font(.caption).foregroundStyle(.secondary)
                 }
@@ -45,7 +48,9 @@ struct NativePriorityContactControl: View {
     }
 
     private func apply(_ enabled: Bool, state: NativePriorityContactReceipt) {
-        guard request == nil, state.eligible, enabled != state.enabled else { return }
+        guard request == nil, scenePhase == .active, state.eligible, enabled != state.enabled,
+              let connectionRevision=state.connectionRevision, receipt?.connectionRevision==connectionRevision,
+              receipt?.revision==state.revision, receipt?.peerId==state.peerId else { return }
         let api = session.api, epoch = session.sessionGeneration
         let ticket = UUID()
         generation = ticket
@@ -53,7 +58,8 @@ struct NativePriorityContactControl: View {
         request = Task {
             defer { if generation == ticket { request = nil } }
             do {
-                let accepted = try await api.setNativePriorityContact(peer: peer, enabled: enabled, revision: state.revision)
+                guard owns(api,epoch),scenePhase == .active else{return}
+                let accepted = try await api.setNativePriorityContact(peer: peer, enabled: enabled, revision: state.revision, connectionRevision: connectionRevision)
                 if owns(api, epoch) && generation == ticket { receipt = accepted }
             } catch {
                 guard owns(api, epoch), generation == ticket else { return }
@@ -101,7 +107,7 @@ struct NativePriorityContactsPanel:View{
                         Text(page.after.isEmpty ? "No priority contacts." : "No more priority contacts.").font(.caption)
                     }
                     ForEach(page.entries){entry in
-                        Button("Remove "+entry.label){reviewed=entry;confirming=true}.disabled(busy)
+                        Button("Remove "+entry.label){reviewed=entry;confirming=true}.disabled(busy || entry.connectionRevision == nil)
                     }
                     if let next=page.next{
                         Button("Next contacts"){Task{await load(next)}}.disabled(busy)
@@ -145,11 +151,12 @@ struct NativePriorityContactsPanel:View{
     }
     private func remove(_ entry:NativePriorityListEntry)async{
         let api=session.api,epoch=session.sessionGeneration,ticket=visibility
-        guard !busy,current(api,epoch,ticket),page?.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision})==true else{return}
+        guard !busy,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
+              page?.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&$0.connectionRevision==connectionRevision})==true else{return}
         page=nil;reviewed=nil;error=nil;busy=true
         defer{busy=false}
         do{
-            _=try await api.setNativePriorityContact(peer:entry.peerId,enabled:false,revision:entry.revision)
+            _=try await api.setNativePriorityContact(peer:entry.peerId,enabled:false,revision:entry.revision,connectionRevision:connectionRevision)
         }catch{
             if current(api,epoch,ticket){self.error="Removal wasn’t confirmed. Refresh before trying again."}
             return

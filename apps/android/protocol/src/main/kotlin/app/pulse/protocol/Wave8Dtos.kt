@@ -757,7 +757,7 @@ data class NativeVoiceBio(
 
 
 @Serializable
-data class NativePriorityListEntry(val peerId:String,val name:String,val username:String,val revision:Long)
+data class NativePriorityListEntry(val peerId:String,val name:String,val username:String,val revision:Long,val connectionRevision:Long?=null)
 
 @Serializable
 data class NativePriorityList(
@@ -768,7 +768,8 @@ data class NativePriorityList(
         val id=Regex("[A-Za-z0-9_-]{1,128}")
         require(priorityVersion==1&&userId==owner&&after==cursor.orEmpty()&&entries.size<=30)
         require(entries.map{it.peerId}.toSet().size==entries.size)
-        require(entries.all{it.peerId!=owner&&it.peerId!=after&&id.matches(it.peerId)&&it.revision>0})
+        require(entries.all{it.peerId!=owner&&it.peerId!=after&&id.matches(it.peerId)&&it.revision>0&&
+            (it.connectionRevision==null||it.connectionRevision>0)})
         require(next==null||(entries.size==30&&next==entries.lastOrNull()?.peerId))
         return this
     }
@@ -777,10 +778,11 @@ data class NativePriorityList(
 @Serializable
 data class NativePriorityContact(
     val priorityVersion: Int, val userId: String, val peerId: String, val revision: Long,
-    val eligible: Boolean, val enabled: Boolean,
+    val eligible: Boolean, val enabled: Boolean, val connectionRevision:Long?=null,
 ) {
     fun confirmed(owner: String, peer: String): NativePriorityContact {
-        require(priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible))
+        require(priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible) &&
+            (connectionRevision == null || eligible && connectionRevision > 0))
         return this
     }
 }

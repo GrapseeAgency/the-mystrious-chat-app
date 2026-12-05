@@ -36,11 +36,15 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
  if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
  enabled=enabled&&eligible&&boundRevision==relation.Revision
  if write{
-  var b struct{Owner string `json:"userId"`;Enabled *bool `json:"enabled"`;Expected *int64 `json:"expectedRevision"`}
+  var b struct{Owner string `json:"userId"`;Enabled *bool `json:"enabled"`;Expected *int64 `json:"expectedRevision"`;Connection *int64 `json:"expectedConnectionRevision"`}
   if err=decode(w,r,&b);err!=nil{return err}
   if b.Owner!=owner{return fail(403,"Account mismatch.")}
   if b.Enabled==nil||b.Expected==nil||*b.Expected<0{return fail(400,"Choose a priority state and its current revision.")}
   if *b.Enabled&&!eligible{return fail(403,"Only active connections can be priority contacts.")}
+  if *b.Enabled&&b.Connection==nil{return fail(400,"Refresh the connection before giving it priority.")}
+  if b.Connection!=nil&&(!eligible||*b.Connection<=0||*b.Connection!=relation.Revision){
+   return fail(409,"The connection changed. Refresh and review before updating priority.")
+  }
   if *b.Enabled!=enabled{
    if *b.Expected!=revision||revision>=math.MaxInt64-1{return fail(409,"The priority setting changed. Refresh and retry.")}
    revision++
@@ -53,8 +57,10 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
   }
  }
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"priorityVersion":1,"userId":owner,"peerId":peer,"revision":revision,
-  "eligible":eligible,"enabled":enabled})
+ w.Header().Set("Cache-Control","private, no-store")
+ out:=map[string]any{"priorityVersion":1,"userId":owner,"peerId":peer,"revision":revision,"eligible":eligible,"enabled":enabled}
+ if eligible{out["connectionRevision"]=relation.Revision}
+ respond(w,200,out)
  return nil
 }
 
@@ -63,6 +69,7 @@ type nativePriorityListEntry struct {
  Name string `json:"name"`
  Username string `json:"username"`
  Revision int64 `json:"revision"`
+ ConnectionRevision int64 `json:"connectionRevision"`
 }
 
 func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)error{
@@ -74,7 +81,7 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  const pageSize=30
- rows,err:=tx.QueryContext(ctx,`SELECT p.peer_id,a.name,a.username,p.revision
+ rows,err:=tx.QueryContext(ctx,`SELECT p.peer_id,a.name,a.username,p.revision,p.connection_revision
   FROM native_priority_contacts p JOIN accounts a ON a.id=p.peer_id
   WHERE p.account_id=$1 AND p.enabled AND ($2='' OR p.peer_id>$2)
    AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND c.revision=p.connection_revision
@@ -86,7 +93,7 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  entries:=make([]nativePriorityListEntry,0,pageSize+1)
  for rows.Next(){
   var item nativePriorityListEntry
-  if err=rows.Scan(&item.PeerID,&item.Name,&item.Username,&item.Revision);err!=nil{return err}
+  if err=rows.Scan(&item.PeerID,&item.Name,&item.Username,&item.Revision,&item.ConnectionRevision);err!=nil{return err}
   entries=append(entries,item)
  }
  if err=rows.Err();err!=nil{return err}
@@ -94,6 +101,7 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  var next any
  if len(entries)>pageSize{entries=entries[:pageSize];next=entries[len(entries)-1].PeerID}
  if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"priorityVersion":1,"userId":owner,"after":after,"entries":entries,"next":next})
  return nil
 }

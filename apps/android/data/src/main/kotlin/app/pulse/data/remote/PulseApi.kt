@@ -2357,11 +2357,13 @@ class PulseApi(
         get("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer)) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it).confirmed(owner, peer)
         }
-    suspend fun setNativePriorityContact(owner: String, peer: String, enabled: Boolean, revision: Long): PulseResult<app.pulse.protocol.NativePriorityContact> =
+    suspend fun setNativePriorityContact(owner: String, peer: String, enabled: Boolean, revision: Long, connectionRevision: Long): PulseResult<app.pulse.protocol.NativePriorityContact> =
         patch("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer),
-            jsonOf("userId" to owner, "enabled" to enabled, "expectedRevision" to revision)) {
+            jsonOf("userId" to owner, "enabled" to enabled, "expectedRevision" to revision, "expectedConnectionRevision" to connectionRevision)) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it)
-                .confirmed(owner, peer).also { state -> require(state.enabled == enabled) }
+                .confirmed(owner, peer).also { state ->
+                    require(state.enabled == enabled && state.connectionRevision == connectionRevision)
+                }
         }
     suspend fun nativeVoiceBio(owner: String, subject: String): PulseResult<app.pulse.protocol.NativeVoiceBio> =
         get("/api/anuxeve/voice-bio/" + anuxeveQuery(subject)) {

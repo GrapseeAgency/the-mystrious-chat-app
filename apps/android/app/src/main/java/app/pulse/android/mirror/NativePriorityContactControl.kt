@@ -56,20 +56,25 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
             Text("Priority contact", color = MirrorArt.Text, style = MaterialTheme.typography.titleSmall)
             Text("Direct alerts can come through Quiet Hours. Chat mute and Do Not Disturb still apply.",
                 color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
+            if (state.connectionRevision == null) Text("This server can show priority settings but cannot change them.",
+                color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
             if (error) Text("The priority setting wasn’t confirmed.", color = MaterialTheme.colorScheme.error)
         }
         Switch(
             checked = state.enabled,
-            enabled = job == null,
+            enabled = job == null && state.connectionRevision != null,
             modifier = Modifier.semantics { contentDescription = "Priority contact" },
             onCheckedChange = { enabled ->
-                if (owns() && enabled != state.enabled && job == null) {
+                val connectionRevision = state.connectionRevision ?: return@Switch
+                if (owns() && receipt == state && enabled != state.enabled && job == null &&
+                    lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     generation++
                     val ticket = generation
                     error = false
                     job = scope.launch {
                         try {
-                            val accepted = bound.setNativePriorityContact(peer, enabled, state.revision).getOrThrow()
+                            if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
+                            val accepted = bound.setNativePriorityContact(peer, enabled, state.revision, connectionRevision).getOrThrow()
                             if (owns() && ticket == generation) receipt = accepted
                         } catch (cancelled: CancellationException) {
                             throw cancelled
@@ -128,12 +133,14 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             scope.launch{try{fetch(after,ticket)}finally{busy=false}}
         }
         fun remove(entry:NativePriorityListEntry){
+            val connectionRevision=entry.connectionRevision ?: return
             if(!active()||busy||page?.entries?.contains(entry)!=true)return
             busy=true;error=null;reviewed=null;page=null
             val ticket=visibility
             scope.launch{
                 try{
-                    val result=bound.setNativePriorityContact(entry.peerId,false,entry.revision)
+                    if(!active()||visibility!=ticket)return@launch
+                    val result=bound.setNativePriorityContact(entry.peerId,false,entry.revision,connectionRevision)
                     currentCoroutineContext().ensureActive()
                     if(active()&&visibility==ticket){
                         if(result.isSuccess)fetch(null,ticket)
@@ -159,7 +166,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                     if(snapshot.entries.isEmpty())Text(if(snapshot.after.isEmpty())"No priority contacts." else "No more priority contacts.",color=MirrorArt.TextSoft)
                     snapshot.entries.forEach{entry->
                         val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
-                        TextButton(enabled=!busy,onClick={if(active())reviewed=entry}){Text("Remove $label")}
+                        TextButton(enabled=!busy&&entry.connectionRevision!=null,onClick={if(active())reviewed=entry}){Text("Remove $label")}
                     }
                     snapshot.next?.let{next->TextButton(enabled=!busy,onClick={load(next)}){Text("Next contacts")}}
                 }

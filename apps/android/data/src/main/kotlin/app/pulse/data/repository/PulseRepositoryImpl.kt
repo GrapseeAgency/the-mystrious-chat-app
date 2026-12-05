@@ -7696,8 +7696,8 @@ class PulseRepositoryImpl constructor(
     override suspend fun nativePriorityContact(peer: String) =
         ownedAccountRequest(typedFailure = true) { owner -> api.nativePriorityContact(owner, peer) }
 
-    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long) =
-        ownedAccountRequest(typedFailure = true) { owner -> api.setNativePriorityContact(owner, peer, enabled, revision) }
+    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long) =
+        ownedAccountRequest(typedFailure = true) { owner -> api.setNativePriorityContact(owner, peer, enabled, revision, connectionRevision) }
 
     override suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
