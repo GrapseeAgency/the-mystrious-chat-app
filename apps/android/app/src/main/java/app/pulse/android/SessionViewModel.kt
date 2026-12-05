@@ -124,10 +124,13 @@ class SessionViewModel @Inject constructor(
         // Observe both durable queues across hydration and account changes.
         // Empty-to-pending edges append work without cancelling a running delivery.
         viewModelScope.launch {
-            kotlinx.coroutines.flow.combine(repo.observeOutbox(), repo.observePendingReads(), repo.observePendingSaved(), repo.observePendingComposer()) { entries, reads, saved, composer ->
-                composer || saved || reads || entries.any { it.failureReason == null }
+            kotlinx.coroutines.flow.combine(
+                repo.observeOutbox(), repo.observePendingReads(), repo.observePendingSaved(),
+                repo.observePendingComposer(), sessionTokenStore.invalidated,
+            ) { entries, reads, saved, composer, rejected ->
+                !rejected && (composer || saved || reads || entries.any { it.failureReason == null })
             }.distinctUntilChanged().collect { pending ->
-                if (pending) OutboxWorker.enqueue(appContext)
+                if (pending && !sessionTokenStore.invalidated.value) OutboxWorker.enqueue(appContext)
             }
         }
     }

@@ -36,6 +36,10 @@ class OutboxWorker(
         return try {
             val prefs = graph.prefs()
             val repo = graph.pulseRepository()
+            val tokens = graph.tokens()
+            // Ending this wake never drains the durable queues. A fresh
+            // credential re-arms them through the session observer.
+            if (tokens.invalidated.value) return Result.success()
             // Capture one account repository for this entire wake. An
             // asynchronous lane must never bind to the replacement account.
             var bound: PulseRepository? = null
@@ -44,7 +48,8 @@ class OutboxWorker(
                 val target = bound ?: return null
                 val epoch = boundEpoch ?: return null
                 return target.takeIf {
-                    repo.boundToCurrentAccount() === target &&
+                    !tokens.invalidated.value &&
+                        repo.boundToCurrentAccount() === target &&
                         target.attachmentSessionKey() == epoch &&
                         target.viewerId != null
                 }
@@ -59,12 +64,14 @@ class OutboxWorker(
                 override suspend fun serverBase(): String? = prefs.serverBase.first()
                 override fun recipientUserId(): String? = inputData.getString("recipientUserId")
                 override fun readStateRoom(): String? = inputData.getString("readStateRoom")
-                override suspend fun loadToken(): String? = graph.tokens().load()
-                override fun cachedToken(): String? = graph.tokens().cached
+                override suspend fun loadToken(): String? =
+                    if (tokens.invalidated.value) null else tokens.load()
+                override fun cachedToken(): String? =
+                    tokens.cached.takeUnless { tokens.invalidated.value }
                 override suspend fun applyPersistedBase() { graph.endpoints().applyPersisted() }
                 override fun applyBase(base: String) = app.pulse.core.PulseEndpoints.applyBase(base)
                 override suspend fun startBackgroundIfIdle(owner: String): Boolean {
-                    if (!repo.startBackgroundIfIdle(owner)) return false
+                    if (tokens.invalidated.value || !repo.startBackgroundIfIdle(owner)) return false
                     val target = repo.boundToCurrentAccount()
                     if (target.viewerId != owner) return false
                     boundEpoch = target.attachmentSessionKey() ?: return false
@@ -84,9 +91,9 @@ class OutboxWorker(
                         applicationContext, requireTarget(),
                     ) { currentTarget() != null && stillOwner() }
             }).run()
-            when (verdict) {
-                OutboxColdFlush.Verdict.Success -> Result.success()
-                OutboxColdFlush.Verdict.Retry -> Result.retry()
+            when {
+                tokens.invalidated.value || verdict == OutboxColdFlush.Verdict.Success -> Result.success()
+                else -> Result.retry()
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
