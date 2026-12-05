@@ -1589,3 +1589,27 @@ CREATE TABLE IF NOT EXISTS native_folder_create_ops (
  PRIMARY KEY(account_id,client_id)
 );
 COMMIT;
+-- Native Mentions. The recipient is fixed when the message is sent; later
+-- changes to account names must never claim somebody else's historical text.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_message_mentions (
+ recipient_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ message_id text NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
+ sent_at timestamptz NOT NULL,
+ PRIMARY KEY(recipient_id,message_id)
+);
+CREATE INDEX IF NOT EXISTS native_mention_feed_idx
+ ON native_message_mentions(recipient_id,sent_at DESC,message_id COLLATE "C" DESC);
+CREATE INDEX IF NOT EXISTS native_mention_message_idx ON native_message_mentions(message_id);
+CREATE OR REPLACE FUNCTION native_retire_edited_mentions() RETURNS trigger LANGUAGE plpgsql AS $native_mention_retire$
+BEGIN
+ IF NEW.deleted_at IS NOT NULL OR NEW.edited_at IS DISTINCT FROM OLD.edited_at THEN
+  DELETE FROM native_message_mentions WHERE message_id=NEW.id;
+ END IF;
+ RETURN NEW;
+END
+$native_mention_retire$;
+DROP TRIGGER IF EXISTS native_retire_edited_mentions ON messages;
+CREATE TRIGGER native_retire_edited_mentions AFTER UPDATE OF edited_at,deleted_at ON messages
+ FOR EACH ROW EXECUTE FUNCTION native_retire_edited_mentions();
+COMMIT;

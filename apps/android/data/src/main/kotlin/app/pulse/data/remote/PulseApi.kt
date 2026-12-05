@@ -1877,12 +1877,29 @@ class PulseApi(
     /** GET /api/mentions?userId=&limit=50 - @mention feed (count consumer). */
     suspend fun mentions(userId: String, cursor: String? = null): PulseResult<MentionsPageDto> =
         get(
-            "/api/mentions?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") + "&limit=50" + feedCursorQuery(cursor),
+            "/api/mentions?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") + "&limit=50" + feedCursorQuery(cursor), fresh = true,
         ) {
             val root = PulseJson.parseToJsonElement(it) as? JsonObject
-            if (root?.get("items") !is kotlinx.serialization.json.JsonArray)
+                ?: throw kotlinx.serialization.SerializationException("Mention feed is missing")
+            if (root["items"] !is kotlinx.serialization.json.JsonArray)
                 throw kotlinx.serialization.SerializationException("Mention feed is missing")
+            if (root["nativeMentions"] == JsonPrimitive(true)) require(root["userId"] == JsonPrimitive(userId))
+            else root["userId"]?.let { owner -> require(owner == JsonPrimitive(userId)) }
             PulseJson.decodeFromString(MentionsPageDto.serializer(), it)
+        }
+
+    suspend fun verifyMention(userId: String, room: String, message: String): PulseResult<Boolean> =
+        get("/api/mentions/" + anuxeveQuery(message) + "?userId=" + anuxeveQuery(userId) +
+            "&roomId=" + anuxeveQuery(room), fresh = true) {
+            val root = PulseJson.parseToJsonElement(it).jsonObject
+            require(root["feedPageVersion"] == JsonPrimitive(1) && root["nativeMentions"] == JsonPrimitive(true) &&
+                root["userId"] == JsonPrimitive(userId) && root["conversationId"] == JsonPrimitive(room) &&
+                root["messageId"] == JsonPrimitive(message))
+            when (root["available"]) {
+                JsonPrimitive(true) -> true
+                JsonPrimitive(false) -> false
+                else -> throw kotlinx.serialization.SerializationException("Mention availability was not confirmed.")
+            }
         }
 
     /**

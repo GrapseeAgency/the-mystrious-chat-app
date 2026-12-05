@@ -6410,14 +6410,47 @@ class PulseRepositoryImpl constructor(
     override suspend fun folders(): Result<List<FolderSummary>> =
         boundFolders()?.folders() ?: Result.failure(IllegalStateException("Reopen folders."))
 
-    override suspend fun mentions(): Result<List<MentionItem>> =
-        ownedPeerRequest { owner -> api.mentions(owner) }.map { page ->
-            page.items.map { m ->
-                MentionItem(messageId = m.messageId, conversationId = m.conversationId,
-                    conversationName = m.conversationName, authorName = m.author?.name ?: "",
-                    snippet = m.snippet, createdAt = m.createdAt, expiresAt = m.expiresAt)
-            }.filter { it.isVisible() }
+    override fun boundMentions(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            private val nativeFeed = java.util.concurrent.atomic.AtomicReference<Boolean?>(null)
+
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundMentions(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+
+            override suspend fun verifyMention(room: String, message: String): Result<Boolean> =
+                when (nativeFeed.get()) {
+                    true -> signedGatewayResult(inSignedGateway(binding) { it.verifyMention(owner, room, message) })
+                    false -> signedGatewayResult(inSignedGateway(binding) {
+                        it.messageWindow(room, message, null, null, null)
+                    }).map { page -> page.messages.any { row ->
+                        row.id == message && row.conversationId == room && row.deletedAt == null &&
+                            row.viewOnce != true &&
+                            (row.expiresAt == null || app.pulse.domain.sync.messageExpiryEpochMs(row.expiresAt)
+                                ?.let { it > System.currentTimeMillis() } == true)
+                    } }
+                    null -> Result.failure(IllegalStateException("Review the current Mentions feed before opening a message."))
+                }
+
+            override suspend fun mentions(): Result<List<MentionItem>> = mentionsPage(null).map { it.items }
+
+            override suspend fun mentionsPage(cursor: String?): Result<app.pulse.domain.model.FeedPage<MentionItem>> =
+                signedGatewayResult(inSignedGateway(binding) { it.mentions(owner, cursor) }).mapCatching { page ->
+                    val hasMore = validateFeedPage(page.feedPageVersion, page.hasMore, page.nextCursor, cursor)
+                    require(page.items.size <= 50 && page.items.map { it.messageId }.toSet().size == page.items.size &&
+                        page.items.all { it.messageId.isNotBlank() && it.conversationId.isNotBlank() }) {
+                        "Invalid mention page size or duplicate identities."
+                    }
+                    nativeFeed.set(page.nativeMentions == true)
+                    app.pulse.domain.model.FeedPage(page.items.map { m ->
+                        MentionItem(m.messageId, m.conversationId, m.conversationName, m.author?.name.orEmpty(), m.snippet, m.createdAt, m.expiresAt)
+                    }.filter { it.isVisible() }, page.nextCursor, hasMore)
+                }
         }
+    }
+
+    override suspend fun mentions(): Result<List<MentionItem>> = mentionsPage(null).map { it.items }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     override fun observeMentionBadge(): Flow<Int?> = app.pulse.domain.sync.mentionBadgeFlow(
@@ -6429,13 +6462,7 @@ class PulseRepositoryImpl constructor(
     )
 
     override suspend fun mentionsPage(cursor: String?): Result<app.pulse.domain.model.FeedPage<MentionItem>> =
-        ownedPeerRequest { owner -> api.mentions(owner, cursor) }.mapCatching { page ->
-            val hasMore = validateFeedPage(page.feedPageVersion, page.hasMore, page.nextCursor, cursor)
-            require(page.items.size <= 100 && page.items.map { it.messageId }.toSet().size == page.items.size && page.items.all { it.messageId.isNotBlank() && it.conversationId.isNotBlank() }) { "Invalid mention page size or duplicate identities" }
-            app.pulse.domain.model.FeedPage(page.items.map { m ->
-                MentionItem(m.messageId, m.conversationId, m.conversationName, m.author?.name ?: "", m.snippet, m.createdAt, m.expiresAt)
-            }.filter { it.isVisible() }, page.nextCursor, hasMore)
-        }
+        boundMentions()?.mentionsPage(cursor) ?: Result.failure(IllegalStateException("Reopen Mentions on the original signed-in gateway."))
 
     override suspend fun searchMessages(query: String): Result<List<MessageHit>> = searchMessagePage(query, null).map { it.items }
 

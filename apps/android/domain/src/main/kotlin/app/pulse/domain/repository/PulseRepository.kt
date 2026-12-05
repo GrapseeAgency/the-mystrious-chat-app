@@ -595,6 +595,9 @@ interface PulseRepository {
     fun observeSearchPage(query: String, cursor: String?): Flow<Result<app.pulse.domain.model.FeedPage<MessageHit>>> =
         kotlinx.coroutines.flow.flow { emit(searchMessagePage(query, cursor)) }
     fun observeMentionBadge(): Flow<Int?> = kotlinx.coroutines.flow.flow { emit(mentions().getOrNull()?.size) }
+    fun boundMentions(): PulseRepository? = null
+    suspend fun verifyMention(room: String, message: String): Result<Boolean> =
+        Result.failure(UnsupportedOperationException("Could not confirm this mention."))
     suspend fun mentionsPage(cursor: String?): Result<app.pulse.domain.model.FeedPage<MentionItem>> =
         mentions().map { app.pulse.domain.model.FeedPage(it, null, false) }
 

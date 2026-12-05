@@ -74,8 +74,11 @@ func(s *server) deliverNativeSchedule(ctx context.Context,id,room,owner string)e
  if err!=nil{return err}
  // Internal idempotency key cannot collide with a caller-chosen operation.
  client:="scheduled_"+s.composerDigest("dispatch",id)
- if _,err=tx.ExecContext(ctx,`INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,native_kind)
-  VALUES($1,$2,$3,$4,$5,'none',$6,CASE WHEN $6=0 THEN NULL ELSE now()+make_interval(secs=>$6) END,'text')`,messageID,room,owner,client,body,prefs.ExpirySeconds);err!=nil{return err}
+ msg,err:=scanMessage(tx.QueryRowContext(ctx,`INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,native_kind)
+  VALUES($1,$2,$3,$4,$5,'none',$6,CASE WHEN $6=0 THEN NULL ELSE now()+make_interval(secs=>$6) END,'text') RETURNING `+messageColumns,
+  messageID,room,owner,client,body,prefs.ExpirySeconds))
+ if err!=nil{return err}
+ if err=captureNativeMentions(ctx,tx,owner,room,msg);err!=nil{return err}
  if err=nativeRestoreArchivedRecipients(ctx,tx,room,owner);err!=nil{return err}
  if err=s.queueNativeMessagePush(ctx,tx,messageID,room);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,`UPDATE native_scheduled_messages SET sent_at=clock_timestamp(),body='' WHERE id=$1`,id);err!=nil{return err}

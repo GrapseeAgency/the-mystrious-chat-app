@@ -106,13 +106,30 @@ class MentionsViewModel @Inject constructor(
     }
     private var generation = 0L
     private var feedEpoch: String? = null
-    fun canOpen(item: MentionItem): Boolean = feedEpoch != null && feedEpoch == repo.attachmentSessionKey() && item.isVisible()
+    private var feedAccount: PulseRepository? = null
+    fun canOpen(item: MentionItem): Boolean = feedEpoch != null && feedEpoch == repo.attachmentSessionKey() &&
+        feedAccount?.attachmentSessionKey() == feedEpoch && item.isVisible()
+    private var openRequest: kotlinx.coroutines.Job? = null
+    fun open(item: MentionItem, foreground: () -> Boolean, navigate: () -> Unit) {
+        val account = feedAccount ?: return
+        if (!foreground() || !canOpen(item) || item !in _state.value.items) return
+        openRequest?.cancel()
+        openRequest = viewModelScope.launch {
+            val result = account.verifyMention(item.conversationId, item.messageId)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (!foreground() || account !== feedAccount || !canOpen(item) || item !in _state.value.items) return@launch
+            if (result.getOrNull() == true) navigate()
+            else {
+                _state.value = _state.value.copy(items = _state.value.items.filterNot { it.messageId == item.messageId }, error = true)
+            }
+        }
+    }
     init {
         refresh()
         viewModelScope.launch {
             while (true) {
                 kotlinx.coroutines.delay(1000)
-                _state.value = if (feedEpoch != repo.attachmentSessionKey()) State(loading = false)
+                _state.value = if (feedEpoch != repo.attachmentSessionKey() || feedAccount?.attachmentSessionKey() != feedEpoch) State(loading = false)
                     else _state.value.copy(items = _state.value.items.filter { it.isVisible() })
             }
         }
@@ -120,15 +137,20 @@ class MentionsViewModel @Inject constructor(
 
     fun refresh() {
         val epoch = repo.attachmentSessionKey()
-        val account = repo.boundToCurrentAccount()
+        val account = repo.boundMentions()
+        if (feedAccount?.attachmentSessionKey() != epoch) { cursor = null; nextCursor = null; previous.clear(); _state.value = State() }
+        feedAccount = account
         if (feedEpoch != epoch) { _state.value = State(); feedEpoch = epoch; cursor = null; nextCursor = null; previous.clear() }
         val request = ++generation
         loading?.cancel()
         _state.value = _state.value.copy(loading = true, previous = previous.isNotEmpty(), error = false)
         loading = viewModelScope.launch {
-            val result = account.mentionsPage(cursor)
+            val result = account?.mentionsPage(cursor) ?: Result.failure(IllegalStateException("Sign in again to open Mentions."))
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (request != generation || epoch == null || repo.attachmentSessionKey() != epoch) return@launch
+            if (request != generation) return@launch
+            if (epoch == null || repo.attachmentSessionKey() != epoch || account?.attachmentSessionKey() != epoch) {
+                _state.value = State(loading = false, error = true); return@launch
+            }
             if ((result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.status == 400) {
                 cursor = null; nextCursor = null; previous.clear()
             }
@@ -148,6 +170,7 @@ fun MentionsScreen(
     onOpenRoom: (String, String) -> Unit,
     viewModel: MentionsViewModel = hiltViewModel(),
 ) {
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Column(
@@ -197,7 +220,11 @@ fun MentionsScreen(
 
             else -> LazyColumn(Modifier.fillMaxSize()) {
                 items(state.items, key = { it.messageId }) { item ->
-                    MentionRow(item = item, onClick = { if (viewModel.canOpen(item)) onOpenRoom(item.conversationId, item.messageId) })
+                    MentionRow(item = item, onClick = {
+                        viewModel.open(item, { lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) }) {
+                            onOpenRoom(item.conversationId, item.messageId)
+                        }
+                    })
                 }
                 item { Spacer(Modifier.height(24.dp)) }
             }

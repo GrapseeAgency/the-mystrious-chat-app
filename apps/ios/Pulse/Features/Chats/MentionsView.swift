@@ -11,6 +11,7 @@ struct MentionsView: View {
     var onOpenConversation: (WireConversationSummary, String) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var entries: [WireMentionEntry] = []
     @State private var loading = true
@@ -21,6 +22,8 @@ struct MentionsView: View {
     @State private var previous: [String?] = []
     @State private var loadTicket: UUID?
     @State private var ownerEpoch: UUID?
+    @State private var reviewedAPI: PulseAPIClient?
+    @State private var nativeFeed = false
     @State private var openingTicket: UUID?
     @State private var openingTask: Task<Void, Never>?
 
@@ -94,8 +97,8 @@ struct MentionsView: View {
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .task(id: "\(session.sessionGeneration):\(reloadTick)") {
-            await load()
+        .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(scenePhase):\(reloadTick)") {
+            if scenePhase == .active { await load() }
         }
         // Independent of transport: a stalled refresh must not extend a preview's lifetime.
         .task(id: session.sessionGeneration) {
@@ -105,10 +108,25 @@ struct MentionsView: View {
             }
         }
         .onDisappear { openingTicket = nil; openingTask?.cancel(); openingTask = nil }
-        .onChange(of: session.sessionGeneration) { _, _ in
-            if ownerEpoch != session.sessionGeneration { entries = []; errorText = nil; cursor = nil; nextCursor = nil; previous = [] }
-            openingTicket = nil; openingTask?.cancel(); openingTask = nil
+        .onChange(of: session.sessionGeneration) { _, _ in resetScope(); reloadTick += 1 }
+        .onChange(of: session.api.baseURL) { _, _ in resetScope(); reloadTick += 1 }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { resetScope() } }
+        .onChange(of: session.inboxRefreshTick) { _, _ in
+            guard scenePhase == .active, !loading, openingTask == nil else { return }
+            reloadTick += 1
         }
+    }
+
+    @MainActor private func resetScope() {
+        entries = []; errorText = nil; cursor = nil; nextCursor = nil; previous = []
+        ownerEpoch = nil; reviewedAPI = nil; nativeFeed = false; loadTicket = nil; loading = true
+        openingTicket = nil; openingTask?.cancel(); openingTask = nil
+    }
+
+    @MainActor private func current(_ api: PulseAPIClient, epoch: UUID) -> Bool {
+        !Task.isCancelled && scenePhase == .active && session.sessionGeneration == epoch &&
+            session.viewer?.id == api.userId && session.api.baseURL == api.baseURL &&
+            session.api.authToken == api.authToken && api.authToken?.isEmpty == false
     }
 
     private var emptyCard: some View {
@@ -153,18 +171,21 @@ struct MentionsView: View {
 
     @MainActor private func load() async {
         let epoch = session.sessionGeneration, client = session.api, ticket = UUID()
-        if ownerEpoch != epoch { entries = []; ownerEpoch = epoch }
+        if ownerEpoch != epoch || reviewedAPI?.authToken != client.authToken || reviewedAPI?.baseURL != client.baseURL {
+            resetScope(); ownerEpoch = epoch
+        }
         loadTicket = ticket
         loading = true
         defer { if loadTicket == ticket { loading = false; loadTicket = nil } }
         do {
             let page = try await client.mentionPage(cursor: cursor)
-            guard !Task.isCancelled, session.sessionGeneration == epoch, loadTicket == ticket else { return }
+            guard current(client, epoch: epoch), loadTicket == ticket else { return }
+            reviewedAPI = client; nativeFeed = page.nativeMentions == true
             entries = (page.items ?? []).filter { $0.isVisible() }; nextCursor = page.nextCursor; errorText = nil
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, loadTicket == ticket else { return }
+            guard current(client, epoch: epoch), loadTicket == ticket else { return }
+            entries = []; nextCursor = nil; reviewedAPI = nil
             if let failure = error as? PulseAPIClient.Failure {
-                if [401, 403, 404].contains(failure.status ?? 0) { entries = [] }
                 if failure.status == 400 { entries = []; cursor = nil; nextCursor = nil; previous = [] }
             }
             errorText = "Could not refresh mentions. Please try again."
@@ -172,8 +193,10 @@ struct MentionsView: View {
     }
 
     @MainActor private func open(_ entry: WireMentionEntry) {
-        guard ownerEpoch == session.sessionGeneration, entry.isVisible(), let conversationId = entry.conversationId, let messageId = entry.messageId else { return }
-        let epoch = session.sessionGeneration, client = session.api, ticket = UUID()
+        guard let epoch = ownerEpoch, let client = reviewedAPI, current(client, epoch: epoch),
+              entries.contains(entry), entry.isVisible(), let conversationId = entry.conversationId,
+              let messageId = entry.messageId else { return }
+        let ticket = UUID(), requiresProof = nativeFeed
         openingTask?.cancel(); openingTicket = ticket
         session.noteRoomNavigationIntent()
         let navigation = session.roomNavigationGeneration
@@ -181,13 +204,29 @@ struct MentionsView: View {
         openingTask = Task { @MainActor in
             defer { if openingTicket == ticket { openingTicket = nil; openingTask = nil } }
             do {
+                let available: Bool
+                if requiresProof {
+                    available = try await client.verifyMention(conversationID: conversationId, messageID: messageId)
+                } else {
+                    let window = try await client.messageWindow(conversationId: conversationId, anchorId: messageId, rejectsRedirects: true)
+                    available = window.messages.contains {
+                        $0.id == messageId && $0.conversationId == conversationId && $0.deletedAt == nil &&
+                            $0.viewOnce != true && PulseRemediationLogic.isAlive($0.expiresAt)
+                    }
+                }
+                guard openingTicket == ticket, current(client, epoch: epoch), session.roomNavigationGeneration == navigation else { return }
+                if !available {
+                    entries.removeAll { $0.id == messageId }
+                    session.toasts.show("That mention is no longer available")
+                    return
+                }
                 let room = try await client.conversationDetail(id: conversationId, userId: client.userId)
-                guard !Task.isCancelled, openingTicket == ticket, session.sessionGeneration == epoch, session.roomNavigationGeneration == navigation, entry.isVisible() else { return }
+                guard openingTicket == ticket, current(client, epoch: epoch), session.roomNavigationGeneration == navigation, entry.isVisible() else { return }
                 openingTicket = nil; openingTask = nil
                 dismiss()
                 onOpenConversation(room, messageId)
             } catch {
-                guard !Task.isCancelled, openingTicket == ticket, session.sessionGeneration == epoch else { return }
+                guard openingTicket == ticket, current(client, epoch: epoch) else { return }
                 session.toasts.show("That chat isn't available right now")
             }
         }

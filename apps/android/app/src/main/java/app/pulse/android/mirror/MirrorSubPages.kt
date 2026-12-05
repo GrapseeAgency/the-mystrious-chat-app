@@ -845,7 +845,10 @@ internal fun MirrorMentionsPage(
     onClose: () -> Unit,
 ) {
     val epoch = repository.attachmentSessionKey()
-    val account = remember(repository, epoch) { repository.boundToCurrentAccount() }
+    val account = remember(repository, epoch) { repository.boundMentions() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var openRequest by remember(repository, epoch) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     var items by remember(epoch) { mutableStateOf<List<MentionItem>?>(null) }
     var errorText by remember(epoch) { mutableStateOf<String?>(null) }
     var cursor by remember(epoch) { mutableStateOf<String?>(null) }
@@ -858,14 +861,16 @@ internal fun MirrorMentionsPage(
         while (true) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) }
     }
     LaunchedEffect(repository, epoch, tick, cursor) {
-        if (epoch == null) return@LaunchedEffect
+        if (epoch == null || account == null) { loading = false; errorText = "Sign in again to open Mentions."; items = emptyList(); return@LaunchedEffect }
         while (true) {
             loading = true
             val result = account.mentionsPage(cursor)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (repository.attachmentSessionKey() != epoch) return@LaunchedEffect
+            if (repository.attachmentSessionKey() != epoch || account.attachmentSessionKey() != epoch) {
+                items = emptyList(); loading = false; return@LaunchedEffect
+            }
             result.fold(onSuccess = { items = it.items; next = it.nextCursor; errorText = null }, onFailure = {
-                if (items == null || (it as? app.pulse.domain.model.PulseApiException)?.status in listOf(401, 403, 404)) items = emptyList()
+                items = emptyList(); next = null
                 if ((it as? app.pulse.domain.model.PulseApiException)?.status == 400) { cursor = null; next = null; previous = emptyList(); items = emptyList() }
                 errorText = it.message ?: "Could not load mentions."
             })
@@ -928,7 +933,25 @@ internal fun MirrorMentionsPage(
                         for (mention in list) {
                             MirrorMentionRow(
                                 mention = mention,
-                                onPress = { if (mention.isVisible() && repository.attachmentSessionKey() == epoch) onOpenConv(mention.conversationId, mention.messageId) },
+                                onPress = {
+                                    if (mention.isVisible() && epoch != null && repository.attachmentSessionKey() == epoch &&
+                                        account != null && account.attachmentSessionKey() == epoch &&
+                                        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                                        openRequest?.cancel()
+                                        openRequest = scope.launch {
+                                            val result = account.verifyMention(mention.conversationId, mention.messageId)
+                                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                                            if (repository.attachmentSessionKey() != epoch || account.attachmentSessionKey() != epoch ||
+                                                !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@launch
+                                            if (result.getOrNull() == true && mention.isVisible() && items?.contains(mention) == true) {
+                                                onOpenConv(mention.conversationId, mention.messageId)
+                                            } else {
+                                                items = items.orEmpty().filterNot { it.messageId == mention.messageId }
+                                                errorText = "That mention is no longer available. Refresh to try again."
+                                            }
+                                        }
+                                    }
+                                },
                             )
                         }
                     }

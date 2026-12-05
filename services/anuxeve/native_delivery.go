@@ -151,6 +151,9 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
    if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,bytes,mediaDigest);err!=nil{return err}
    if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET message_id=$2,payload=NULL WHERE id=$1",uploadID,id);err!=nil{return err}
   }
+  if b.Kind=="text"&&b.MaskSessionID==nil&&!b.ViewOnce&&b.TopicID==nil{
+   if err=captureNativeMentions(ctx,tx,owner,room,old);err!=nil{return err}
+  }
   if err=nativeRestoreArchivedRecipients(ctx,tx,room,owner);err!=nil{return err}
   if err=s.queueNativeMessagePush(ctx,tx,id,room);err!=nil{return err};status=201
  }else{return err}

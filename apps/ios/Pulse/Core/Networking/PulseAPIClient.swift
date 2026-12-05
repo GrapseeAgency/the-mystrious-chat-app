@@ -325,7 +325,7 @@ public struct PulseAPIClient: Sendable {
     /// wire shape without network.
     public func messageWindow(conversationId: String, anchorId: String? = nil, threadId: String? = nil,
                               before: WireMessageWindowPosition? = nil, after: WireMessageWindowPosition? = nil,
-                              center: WireMessageWindowPosition? = nil) async throws -> WireMessageWindow {
+                              center: WireMessageWindowPosition? = nil, rejectsRedirects: Bool = false) async throws -> WireMessageWindow {
         var query = URLComponents()
         query.queryItems = [("messageId", anchorId), ("threadId", threadId),
             ("before", before?.createdAt), ("beforeId", before?.id),
@@ -333,7 +333,7 @@ public struct PulseAPIClient: Sendable {
                 value.map { URLQueryItem(name: key, value: $0) }
             }
         let page: WireMessageWindow
-        do { page = try await get("/api/conversations/\(conversationId)/message-window?\(query.percentEncodedQuery ?? "")") }
+        do { page = try await get("/api/conversations/\(conversationId)/message-window?\(query.percentEncodedQuery ?? "")", rejectsRedirects: rejectsRedirects) }
         catch let failure as Failure {
             if threadId != nil, [403, 404, 410].contains(failure.status ?? 0) {
                 let expected = failure.status == 403 ? "thread_access" : failure.status == 404 ? "thread_missing" : "thread_gone"
@@ -2110,24 +2110,58 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
-    public func mentionPage(cursor: String? = nil) async throws -> WireMentionEntriesPage {
-        let page: WireMentionEntriesPage = try await get("/api/mentions?userId=\(q(userId))&limit=50" + (cursor.map { "&cursor=\(q($0))" } ?? ""))
+    private func readMentions(limit: Int, cursor: String?) async throws -> WireMentionEntriesPage {
+        guard authToken?.isEmpty == false, (1...100).contains(limit) else {
+            throw Failure(kind: .validation, message: "Sign in to open Mentions.")
+        }
+        let path = "/api/mentions?userId=\(q(userId))&limit=\(limit)" + (cursor.map { "&cursor=\(q($0))" } ?? "")
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WireMentionEntriesPage.self, from: data)
+        guard (page.nativeMentions != true || page.userId == userId),
+              (page.userId == nil || page.userId == userId) else {
+            throw Failure(kind: .validation, message: "Mention feed was not confirmed for this account.")
+        }
         try validateFeedPage(version: page.feedPageVersion, more: page.hasMore, next: page.nextCursor, cursor: cursor)
-        guard page.items != nil else { throw Failure(kind: .server, message: "Mention feed is missing.") }
-        guard let rows = page.items, rows.count <= 100, Set(rows.map(\.id)).count == rows.count,
-              rows.allSatisfy({ !$0.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !($0.conversationId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+        guard let rows = page.items, rows.count <= limit, Set(rows.map(\.id)).count == rows.count,
+              rows.allSatisfy({ !$0.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+                  !($0.conversationId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
             throw Failure(kind: .validation, message: "Invalid mention page identities.")
         }
         try Task.checkCancellation()
         return page
     }
 
+    public func mentionPage(cursor: String? = nil) async throws -> WireMentionEntriesPage {
+        try await readMentions(limit: 50, cursor: cursor)
+    }
+
+    func verifyMention(conversationID: String, messageID: String) async throws -> Bool {
+        struct Proof: Decodable {
+            let feedPageVersion: Int
+            let nativeMentions: Bool
+            let userId: String
+            let conversationId: String
+            let messageId: String
+            let available: Bool
+        }
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
+        let path = "/api/mentions/\(q(messageID))?userId=\(q(userId))&roomId=\(q(conversationID))"
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        let proof = try decoder.decode(Proof.self, from: data)
+        guard proof.feedPageVersion == 1, proof.nativeMentions, proof.userId == userId,
+              proof.conversationId == conversationID, proof.messageId == messageID else {
+            throw Failure(kind: .validation, message: "Mention availability was not confirmed.")
+        }
+        try Task.checkCancellation()
+        return proof.available
+    }
+
     /// Full feed: transport failures are not an authoritative empty result.
     public func mentions(limit: Int = 50) async throws -> [WireMentionEntry] {
-        let page: WireMentionEntriesPage = try await get("/api/mentions?userId=\(q(userId))&limit=\(limit)")
-        guard let items = page.items else { throw Failure(kind: .server, message: "Mention feed is missing.") }
-        try Task.checkCancellation()
-        return items.filter { $0.isVisible() }
+        let page = try await readMentions(limit: limit, cursor: nil)
+        return (page.items ?? []).filter { $0.isVisible() }
     }
 
     /// GET /api/channels?userId=[&mine=1] - the broadcast directory

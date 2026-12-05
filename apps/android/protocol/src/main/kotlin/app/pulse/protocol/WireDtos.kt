@@ -532,6 +532,7 @@ data class MentionDto(
 
 @Serializable
 data class MentionsPageDto(
+    val nativeMentions: Boolean? = null,
     val items: List<MentionDto>,
     val feedPageVersion: Int? = null,
     val nextCursor: String? = null,

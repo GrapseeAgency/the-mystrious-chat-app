@@ -194,6 +194,8 @@ public struct WireMentionEntry: Codable, Hashable, Sendable, Identifiable {
 }
 
 public struct WireMentionEntriesPage: Codable, Sendable {
+    public let userId: String?
+    public let nativeMentions: Bool?
     public let items: [WireMentionEntry]?
     public let feedPageVersion: Int?
     public let nextCursor: String?

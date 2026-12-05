@@ -3290,14 +3290,14 @@ final class ChatsViewModel: ObservableObject {
             }
             do {
                 let snapshot = try await PulseMentionBadgeSnapshot.load { try await api.mentionPage(cursor: $0) }
-                guard !Task.isCancelled, self.mentionBadgeActive, session.sessionGeneration == epoch, self.mentionBadgeTicket == ticket else { return }
+                guard !Task.isCancelled, self.mentionBadgeActive, session.sessionGeneration == epoch, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken, self.mentionBadgeTicket == ticket else { return }
                 self.mentionCount = snapshot.count; self.mentionBadgeDeadline = snapshot.expiresAt
                 if let deadline = snapshot.expiresAt {
                     self.mentionBadgeExpiryTask = Task { [weak self, weak session] in
                         while !Task.isCancelled, Date() < deadline {
                             do { try await Task.sleep(nanoseconds: UInt64(max(0.001, min(1, deadline.timeIntervalSinceNow)) * 1_000_000_000)) } catch { return }
                         }
-                        guard !Task.isCancelled, let self, let session, session.sessionGeneration == epoch, self.mentionBadgeTicket == ticket else { return }
+                        guard !Task.isCancelled, let self, let session, session.sessionGeneration == epoch, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken, self.mentionBadgeTicket == ticket else { return }
                         self.invalidateMentionBadge(session: session)
                     }
                 }
