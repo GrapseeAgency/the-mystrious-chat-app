@@ -5429,14 +5429,31 @@ class PulseApi(
      * PATCH /api/conversations/{id}/screen-privacy { userId, on } - R42 the
      * per-VIEWER veil flag → { ok, screenPrivacy }.
      */
+    suspend fun setReviewedRoomScreenPrivacy(room: String, owner: String, expected: Boolean, on: Boolean): PulseResult<ConversationSummaryDto> =
+        patch("/api/conversations/${roomReadPath(room)}/screen-privacy/room",
+            jsonOf("userId" to owner, "expected" to expected, "on" to on)) { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Room privacy response is missing")
+            val proof = root["roomPrivacyReceipt"] as? JsonObject ?: error("Room privacy receipt is missing")
+            require(proof["version"] == JsonPrimitive(1) && proof["userId"] == JsonPrimitive(owner) &&
+                proof["conversationId"] == JsonPrimitive(room) && proof["previous"] == JsonPrimitive(expected) &&
+                proof["current"] == JsonPrimitive(on)) { "Room screen security receipt did not match" }
+            val fields = root["conversation"] as? JsonObject ?: error("Room detail is missing")
+            require(fields["screenPrivacy"] == JsonPrimitive(on))
+            PulseJson.decodeFromString(ConversationSummaryDto.serializer(), fields.toString()).also {
+                require(it.id == room && it.members.any { member -> member.id == owner })
+            }
+        }
+
     suspend fun setMyScreenPrivacy(conversationId: String, userId: String, on: Boolean): PulseResult<ScreenPrivacyAckDto> =
         patch(
             "/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8") + "/screen-privacy",
             jsonOf("userId" to userId, "on" to on),
         ) {
-            val body = PulseJson.parseToJsonElement(it) as? JsonObject
+            val body = PulseJson.parseToJsonElement(it) as? JsonObject ?: error("Personal screen privacy response is missing")
             val result = PulseJson.decodeFromString(ScreenPrivacyAckDto.serializer(), it)
-            if (!result.ok || body?.get("screenPrivacy") != JsonPrimitive(on)) {
+            if (!result.ok || body["screenPrivacy"] != JsonPrimitive(on) ||
+                (body.containsKey("privacyReceiptVersion") && (body["privacyReceiptVersion"] != JsonPrimitive(1) ||
+                    body["conversationId"] != JsonPrimitive(conversationId) || body["userId"] != JsonPrimitive(userId)))) {
                 throw kotlinx.serialization.SerializationException("Personal screen privacy was not confirmed")
             }
             result

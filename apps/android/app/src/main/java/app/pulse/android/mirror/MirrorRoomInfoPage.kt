@@ -834,7 +834,8 @@ internal fun MirrorRoomInfoPage(
         }
     }
 
-    fun changeScreenPrivacy(on: Boolean, personal: Boolean, retry: Boolean = false) {
+    fun changeScreenPrivacy(on: Boolean, personal: Boolean, retry: Boolean = false, reviewed: Boolean? = null) {
+        if (!personal && reviewed == null) return
         val target = repository.boundToCurrentAccount()
         val ticket = privacyGate.beginWrite() ?: return
         if (target.viewerId != viewerId || target.attachmentSessionKey() != ticket.owner) {
@@ -849,7 +850,7 @@ internal fun MirrorRoomInfoPage(
                     if (target.viewerId != viewerId || target.attachmentSessionKey() != ticket.owner) throw CancellationException("Account changed")
                     if (personal && retry) target.retryPersonalScreenPrivacy(conversationId)
                     else if (personal) target.setMyScreenPrivacy(conversationId, on)
-                    else target.setScreenPrivacy(conversationId, on)
+                    else target.setScreenPrivacy(conversationId, on, checkNotNull(reviewed))
                 }
                 currentCoroutineContext().ensureActive()
                 if (!privacyGate.isCurrent(ticket)) return@launch
@@ -869,7 +870,7 @@ internal fun MirrorRoomInfoPage(
     }
 
     fun setMyScreenPrivacy(on: Boolean) = changeScreenPrivacy(on, personal = true)
-    fun setEveryoneScreenPrivacy(on: Boolean) = changeScreenPrivacy(on, personal = false)
+    fun setEveryoneScreenPrivacy(on: Boolean, reviewed: Boolean) = changeScreenPrivacy(on, personal = false, reviewed = reviewed)
 
     fun commitSlowMode(seconds: Int, reviewed: Int) {
         val epoch = repository.attachmentSessionKey() ?: return
@@ -1589,36 +1590,38 @@ internal fun MirrorRoomInfoPage(
                                 )
                             }
 
-                            // d. SCREEN SECURITY FOR EVERYONE - the room-wide flag
-                            InfoPressableRow {
-                                if (everyonePrivacyLocal ?: m.screenPrivacy) {
-                                    MirrorLucideIcon("LShieldCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-                                } else {
-                                    MirrorLucideIcon("LEyeOff", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
-                                }
-                                Spacer(Modifier.width(12.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        "Screen security for everyone",
-                                        color = MirrorArt.Text,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
+                            if (conversation?.isSelf != true && !conversationId.startsWith("s_")) {
+                                // d. SCREEN SECURITY FOR EVERYONE - the room-wide flag
+                                InfoPressableRow {
+                                    if (everyonePrivacyLocal ?: m.screenPrivacy) {
+                                        MirrorLucideIcon("LShieldCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
+                                    } else {
+                                        MirrorLucideIcon("LEyeOff", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                                    }
+                                    Spacer(Modifier.width(12.dp))
+                                    Column(Modifier.weight(1f)) {
+                                        Text(
+                                            "Screen security for everyone",
+                                            color = MirrorArt.Text,
+                                            fontSize = 14.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        Text(
+                                            "Applies to every member of this chat",
+                                            color = MirrorArt.Faint,
+                                            fontSize = 11.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                    InfoSwitch(
+                                        checked = everyonePrivacyLocal ?: m.screenPrivacy,
+                                        onCheckedChange = { setEveryoneScreenPrivacy(it, m.screenPrivacy) },
+                                        enabled = everyonePrivacyLocal == null,
                                     )
-                                    Text(
-                                        "Applies to every member of this chat",
-                                        color = MirrorArt.Faint,
-                                        fontSize = 11.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
                                 }
-                                InfoSwitch(
-                                    checked = everyonePrivacyLocal ?: m.screenPrivacy,
-                                    onCheckedChange = ::setEveryoneScreenPrivacy,
-                                    enabled = everyonePrivacyLocal == null,
-                                )
                             }
 
                             // e. SLOW MODE (groups only)

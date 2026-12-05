@@ -229,19 +229,24 @@ struct RoomInfoSheet: View {
                 }
                 .accessibilityLabel("Screen security for you")
                 ScreenPrivacySyncNotice(prefs: prefs, room: conversation.id)
-                Toggle(isOn: Binding(
-                    get: { detail.screenPrivacy ?? false },
-                    set: { setRoomScreenPrivacy($0) },
-                )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
-                            .font(.subheadline.weight(.medium))
-                        Text("Applies to every member of this chat")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                if detail.isSelf != true {
+                    Toggle(isOn: Binding(
+                        get: { detail.screenPrivacy ?? false },
+                        set: { next in
+                            if let reviewed = detail.screenPrivacy { setRoomScreenPrivacy(next, reviewed: reviewed) }
+                        },
+                    )) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
+                                .font(.subheadline.weight(.medium))
+                            Text("Applies to every member of this chat")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                    .disabled(detail.screenPrivacy == nil || mutationGate.isBusy)
+                    .accessibilityLabel("Screen security for everyone")
                 }
-                .accessibilityLabel("Screen security for everyone")
             }
 
             // R2-D - theme + safety-number entries (web "Manage chat"
@@ -347,9 +352,9 @@ struct RoomInfoSheet: View {
         prefs.setScreenPrivacy(conversationId: conversation.id, on: on)
     }
 
-    private func setRoomScreenPrivacy(_ on: Bool) {
-        mutate(request: { api, owner in
-            try await api.patchConversation(conversation.id, requesterId: owner, screenPrivacy: on)
+    private func setRoomScreenPrivacy(_ on: Bool, reviewed: Bool) {
+        mutate(request: { api, _ in
+            try await api.setReviewedRoomScreenPrivacy(conversation.id, expected: reviewed, on: on)
         }, apply: { fresh in
             try acceptDetail(fresh)
             session.toasts.show(fresh.screenPrivacy == true ? "Screen security on" : "Screen security off")

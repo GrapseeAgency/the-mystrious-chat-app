@@ -360,7 +360,9 @@ struct GroupInfoView: View {
                 ScreenPrivacySyncNotice(prefs: prefs, room: conversation.id)
                 Toggle(isOn: Binding(
                     get: { detail.screenPrivacy ?? false },
-                    set: { setRoomScreenPrivacy($0) },
+                    set: { next in
+                        if let reviewed = detail.screenPrivacy { setRoomScreenPrivacy(next, reviewed: reviewed) }
+                    },
                 )) {
                     VStack(alignment: .leading, spacing: 2) {
                         Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
@@ -370,7 +372,7 @@ struct GroupInfoView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                .disabled(detail == nil)
+                .disabled(detail.screenPrivacy == nil || busy)
                 .accessibilityLabel("Screen security for everyone")
             }
 
@@ -1039,9 +1041,9 @@ struct GroupInfoView: View {
         prefs.setScreenPrivacy(conversationId: conversation.id, on: on)
     }
 
-    private func setRoomScreenPrivacy(_ on: Bool) {
-        mutate(request: { api, owner in
-            try await api.patchConversation(conversation.id, requesterId: owner, screenPrivacy: on)
+    private func setRoomScreenPrivacy(_ on: Bool, reviewed: Bool) {
+        mutate(request: { api, _ in
+            try await api.setReviewedRoomScreenPrivacy(conversation.id, expected: reviewed, on: on)
         }, apply: { fresh in try acceptDetail(fresh) })
     }
 

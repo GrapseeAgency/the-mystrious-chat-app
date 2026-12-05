@@ -1479,17 +1479,22 @@ public final class PulseSession: ObservableObject {
     private let settingsWrites = PulseSettingsWriteQueue()
     private func sendScreenPrivacy(_ ticket: PulseScreenPrivacyTicket) {
         guard let owner = viewer?.id, prefs?.viewer?.id == owner, api.userId == owner else { return }
-        let client = api, epoch = generation
+        let client = api, epoch = generation, accountStore = store
+        guard ownsSignedRoomRead(client, generation: epoch, store: accountStore) else {
+            prefs?.noteScreenPrivacyFailure(ticket)
+            return
+        }
         settingsWrites.enqueue { [weak self] in
-            guard let self, !Task.isCancelled, self.generation == epoch,
-                  self.viewer?.id == owner, let prefs = self.prefs, prefs.viewer?.id == owner else { return }
+            guard let self, !Task.isCancelled,
+                  self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
+                  let prefs = self.prefs, prefs.viewer?.id == owner else { return }
             do {
                 guard try prefs.currentScreenPrivacy(ticket, api: client) else { return }
                 let confirmed = try await client.setMyScreenPrivacy(ticket.room, on: ticket.on)
-                guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner else { return }
+                guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
                 try prefs.acknowledgeScreenPrivacy(ticket, on: confirmed)
             } catch {
-                guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner else { return }
+                guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
                 prefs.noteScreenPrivacyFailure(ticket)
             }
         }

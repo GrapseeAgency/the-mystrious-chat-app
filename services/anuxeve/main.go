@@ -407,6 +407,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/invite/{code}/join",s.nativeGroupInviteOpen)
  route(m,"PATCH /api/conversations/{room}",s.nativeUpdateGroupMetadata)
  route(m,"PATCH /api/conversations/{room}/screen-privacy",s.nativeSetScreenPrivacy)
+ route(m,"PATCH /api/conversations/{room}/screen-privacy/room",s.nativeReviewedRoomScreenPrivacy)
  route(m,"PATCH /api/conversations/{room}/disappearing",s.nativeSetDisappearing)
  route(m,"PATCH /api/conversations/{room}/slow-mode",s.nativeSetSlowMode)
  route(m,"PATCH /api/conversations/{room}/mute",s.nativeRoomMute)

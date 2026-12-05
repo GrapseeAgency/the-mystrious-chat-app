@@ -897,6 +897,8 @@ interface PulseRepository {
 
     /** PATCH /api/conversations/{id} { screenPrivacy } - any participant may toggle. */
     suspend fun setScreenPrivacy(conversationId: String, on: Boolean): Result<Unit>
+    suspend fun setScreenPrivacy(conversationId: String, on: Boolean, reviewed: Boolean): Result<Unit> =
+        Result.failure(IllegalStateException("Review the current room screen-security setting."))
 
     // R2-A - round-2 parity (automations · webhooks · recap · privacy · photo)
 

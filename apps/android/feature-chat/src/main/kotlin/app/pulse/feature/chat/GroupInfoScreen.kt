@@ -582,14 +582,15 @@ class GroupInfoViewModel @Inject constructor(
         }
     }
 
-    fun setRoomPrivacy(on: Boolean) {
+    fun setRoomPrivacy(on: Boolean, reviewed: Boolean) {
+        val epoch = repo.attachmentSessionKey() ?: return
         viewModelScope.launch {
-            repo.setScreenPrivacy(conversationId, on)
-                .onSuccess {
-                    notify(if (on) "Screen security on" else "Screen security off")
-                    load()
-                }
+            if (repo.attachmentSessionKey() != epoch) return@launch
+            val result = repo.setScreenPrivacy(conversationId, on, reviewed)
+            if (repo.attachmentSessionKey() != epoch) return@launch
+            result.onSuccess { notify(if (on) "Screen security on" else "Screen security off") }
                 .onFailure { notify(it.message ?: "Could not update screen security", isError = true) }
+            load()
         }
     }
 
@@ -913,7 +914,8 @@ fun GroupInfoScreen(
                             }
                             Switch(
                                 checked = meta?.screenPrivacy == true,
-                                onCheckedChange = { viewModel.setRoomPrivacy(it) },
+                                enabled = meta != null,
+                                onCheckedChange = { on -> meta?.let { viewModel.setRoomPrivacy(on, it.screenPrivacy) } },
                             )
                         }
                     }

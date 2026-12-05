@@ -5816,15 +5816,48 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    func setReviewedRoomScreenPrivacy(_ room: String, expected: Bool, on: Bool) async throws -> WireConversationSummary {
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in again.")
+        }
+        struct Receipt: Decodable {
+            let version: Int
+            let userId: String, conversationId: String
+            let previous: Bool, current: Bool
+        }
+        struct Envelope: Decodable {
+            let conversation: WireConversationSummary
+            let roomPrivacyReceipt: Receipt
+        }
+        let data = try await patchRaw("/api/conversations/\(q(room))/screen-privacy/room",
+            body: ["userId": userId, "expected": expected, "on": on], rejectsRedirects: true)
+        guard let result = try? decoder.decode(Envelope.self, from: data),
+              result.roomPrivacyReceipt.version == 1, result.roomPrivacyReceipt.userId == userId,
+              result.roomPrivacyReceipt.conversationId == room, result.roomPrivacyReceipt.previous == expected,
+              result.roomPrivacyReceipt.current == on, result.conversation.id == room,
+              result.conversation.members.contains(where: { $0.id == userId }),
+              result.conversation.screenPrivacy == on else {
+            throw Failure(kind: .server, message: "Room screen security couldn't be confirmed. Refresh chat info.")
+        }
+        return result.conversation
+    }
+
     /// PATCH /api/conversations/{id}/screen-privacy { userId, on }
     /// → the viewer's personal veil flag (participant-only, R42).
     public func setMyScreenPrivacy(_ conversationId: String, on: Bool) async throws -> Bool {
         let data = try await patchRaw(
             "/api/conversations/\(q(conversationId))/screen-privacy",
-            body: ["userId": userId, "on": on],
-        )
-        let result = try envelope(WireScreenPrivacyResult.self, from: data)
-        guard result.ok == true, result.screenPrivacy == on else {
+            body: ["userId": userId, "on": on], rejectsRedirects: true)
+        struct Receipt: Decodable {
+            let ok: Bool
+            let screenPrivacy: Bool
+            let privacyReceiptVersion: Int?
+            let userId: String?, conversationId: String?
+        }
+        guard let result = try? decoder.decode(Receipt.self, from: data),
+              result.ok, result.screenPrivacy == on,
+              result.privacyReceiptVersion == nil || (result.privacyReceiptVersion == 1 &&
+                result.userId == userId && result.conversationId == conversationId) else {
             throw Failure(kind: .server, message: "Screen privacy couldn't be confirmed on the server. Your local preference is kept.")
         }
         return on

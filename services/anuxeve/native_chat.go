@@ -294,6 +294,7 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
 // nativeSetScreenPrivacy writes only the authenticated viewer's personal
 // veil preference. It never changes the conversation-wide group setting.
 func (s *server) nativeSetScreenPrivacy(w http.ResponseWriter, r *http.Request) error {
+ privateNativeMessageResponse(w)
  owner, err := s.actor(r)
  if err != nil {
   return err
@@ -332,6 +333,40 @@ func (s *server) nativeSetScreenPrivacy(w http.ResponseWriter, r *http.Request) 
  if err := tx.Commit(); err != nil {
   return err
  }
- respond(w, http.StatusOK, map[string]any{"ok": true, "screenPrivacy": *input.On})
+ respond(w, http.StatusOK, map[string]any{"ok": true, "screenPrivacy": *input.On, "privacyReceiptVersion": 1,
+  "conversationId": room, "userId": owner})
+ return nil
+}
+
+// Reviewed shared veil for visible direct chats and groups. The persisted flag
+// is already projected in nativeSummary for both; a personal setting is separate.
+func (s *server) nativeReviewedRoomScreenPrivacy(w http.ResponseWriter,r *http.Request) error {
+ privateNativeMessageResponse(w)
+ owner,err:=s.actor(r);if err!=nil{return err}
+ room,ctx:=r.PathValue("room"),r.Context()
+ if !nativeHistoryID(room)||nativeNotebookID(room){return fail(http.StatusNotFound,"Conversation unavailable.")}
+ var input struct {
+  UserID string `json:"userId"`
+  Previous *bool `json:"expected"`
+  On *bool `json:"on"`
+ }
+ if err=decode(w,r,&input);err!=nil{return err}
+ if input.UserID!=owner{return fail(http.StatusForbidden,"Account mismatch.")}
+ if input.Previous==nil||input.On==nil{return fail(http.StatusBadRequest,"Review the current room screen-security setting.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err}
+ defer tx.Rollback()
+ if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ var current bool
+ if err=tx.QueryRowContext(ctx,"SELECT group_screen_privacy FROM rooms WHERE id=$1",room).Scan(&current);err!=nil{return err}
+ if current!=*input.Previous{return fail(http.StatusConflict,"Room screen security changed. Review the current setting before updating it.")}
+ if current!=*input.On {
+  // The existing rooms trigger notifies direct participants and current group members.
+  if _,err=tx.ExecContext(ctx,"UPDATE rooms SET group_screen_privacy=$2,changed_at=now() WHERE id=$1",room,*input.On);err!=nil{return err}
+ }
+ summary,err:=nativeSummary(ctx,tx,room,owner);if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,http.StatusOK,map[string]any{"conversation":summary,"roomPrivacyReceipt":map[string]any{
+  "version":1,"userId":owner,"conversationId":room,"previous":current,"current":*input.On,
+ }})
  return nil
 }

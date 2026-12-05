@@ -2975,7 +2975,7 @@ class PulseRepositoryImpl constructor(
                 }
                 val original = checkNotNull(binding)
                 requireSignedRoomRead(original)
-                val watermark = messageEventClock.get()
+                val watermark = messageFetchFence()
                 val response = inSignedGateway(original, send)
                 requireSignedRoomRead(original)
                 when (response) {
@@ -4744,9 +4744,8 @@ class PulseRepositoryImpl constructor(
         conversationId: String,
         name: String? = null,
         broadcast: Boolean? = null,
-        screenPrivacy: Boolean? = null,
     ): Result<Unit> = withRoomMutation(conversationId) { owner, epoch ->
-        when (val r = api.patchConversation(conversationId, owner, name = name, broadcast = broadcast, screenPrivacy = screenPrivacy)) {
+        when (val r = api.patchConversation(conversationId, owner, name = name, broadcast = broadcast)) {
             is PulseResult.Success -> {
                 requireConversationOwner(owner, epoch)
                 cacheConversation(r.value, owner, epoch)
@@ -4763,7 +4762,20 @@ class PulseRepositoryImpl constructor(
         patchGroupMeta(conversationId, broadcast = broadcast)
 
     override suspend fun setScreenPrivacy(conversationId: String, on: Boolean): Result<Unit> =
-        patchGroupMeta(conversationId, screenPrivacy = on)
+        Result.failure(IllegalStateException("Review the current room screen-security setting."))
+
+    override suspend fun setScreenPrivacy(conversationId: String, on: Boolean, reviewed: Boolean): Result<Unit> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to change room screen security."))
+        return withRoomMutation(conversationId, binding) { owner, epoch ->
+            when (val response = inSignedGateway(binding) { it.setReviewedRoomScreenPrivacy(conversationId, owner, reviewed, on) }) {
+                is PulseResult.Success -> {
+                    cacheConversation(response.value, owner, epoch, binding = binding)
+                    Result.success(Unit)
+                }
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
+            }
+        }
+    }
 
     // R2-A - round-2 parity (automations · webhooks · recap · privacy · photo)
 
@@ -4776,6 +4788,7 @@ class PulseRepositoryImpl constructor(
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
         fun owns() = viewerId == owner && attachmentSession == epoch
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         return roomPrivacyWrites.submit(
             prepare = {
@@ -4787,13 +4800,14 @@ class PulseRepositoryImpl constructor(
             send = { ticket ->
                 requireConversationOwner(owner, epoch)
                 if (ticket == null || !prefsLocalStore.roomPrivacy.current(ticket)) Result.success(Unit)
-                else withRoomMutation(room) { _, _ ->
-                    requireConversationOwner(owner, epoch)
+                else if (binding == null) Result.failure(IllegalStateException(
+                    "Your local screen-security choice is kept. Sign in and retry syncing it."))
+                else withRoomMutation(room, binding) { _, _ ->
                     if (!prefsLocalStore.roomPrivacy.current(ticket)) Result.success(Unit)
-                    else when (val response = api.setMyScreenPrivacy(room, owner, ticket.on)) {
+                    else when (val response = inSignedGateway(binding) { it.setMyScreenPrivacy(room, owner, ticket.on) }) {
                         is PulseResult.Success -> {
-                            requireConversationOwner(owner, epoch)
-                            prefsLocalStore.roomPrivacy.acknowledge(ticket, ticket.on, ::owns)
+                            requireSignedRoomRead(binding)
+                            prefsLocalStore.roomPrivacy.acknowledge(ticket, ticket.on) { signedGatewayCurrent(binding) }
                             Result.success(Unit)
                         }
                         is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
@@ -5494,7 +5508,7 @@ class PulseRepositoryImpl constructor(
     }
 
     private suspend fun commitSendAcknowledgement(clientId: String, real: Message, room: String,
-        owner: String, epoch: String, binding: SignedGatewayBinding? = null, startedAt: Long? = null): Message {
+        owner: String, epoch: String, binding: SignedGatewayBinding? = null, startedAt: MessageFetchFence? = null): Message {
         fun requireScope() {
             requireConversationOwner(owner, epoch)
             if (binding != null) requireSignedRoomRead(binding)
@@ -5517,7 +5531,7 @@ class PulseRepositoryImpl constructor(
                 val prior = messageDao.byId(real.id)?.toDomain()
                 check(prior == null || prior.conversationId == room) { "Delivery conflicts with an existing room identity." }
                 val retainedProjection = if (startedAt != null && prior != null && prior.authorId == owner &&
-                    prior.mask == null && real.mask == null && (messageEventRevisions[real.id] ?: 0L) > startedAt &&
+                    prior.mask == null && real.mask == null && !acceptsMessageSnapshot(real.id, startedAt) &&
                     !real.isDeleted) prior else real
                 val accepted = app.pulse.domain.sync.retainAcknowledgedReadState(prior,
                     app.pulse.domain.sync.mergeMessageState(prior, retainedProjection))
@@ -5596,9 +5610,10 @@ class PulseRepositoryImpl constructor(
             val epoch = binding.account.epoch
             val original = this@PulseRepositoryImpl
             val scoped = object : PulseRepository by original {
-                var watermark = 0L
+                var watermark: MessageFetchFence? = null
                 override suspend fun attemptOutboxSend(entry: OutboxEntry): Result<Message> {
-                    watermark = messageEventClock.get()
+                    requireSignedRoomRead(binding)
+                    watermark = messageFetchFence()
                     return original.attemptOutboxSend(entry, binding)
                 }
                 override suspend fun resolveOutboxDelivery(entry: OutboxEntry, real: Message) {
