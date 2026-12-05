@@ -101,6 +101,7 @@ class VoiceRoomsEngine @Inject constructor(
 
     private val _captionsEnabled = MutableStateFlow(false)
     val captionsEnabled: StateFlow<Boolean> = _captionsEnabled.asStateFlow()
+    fun canGenerateCaptions(): Boolean = sessionRepo.canGenerateLiveRoomCaptions()
 
     private val _connected = MutableStateFlow(false)
     val connected: StateFlow<Boolean> = _connected.asStateFlow()
@@ -146,6 +147,22 @@ class VoiceRoomsEngine @Inject constructor(
                 when (event) {
                     is PulseEvent.VoiceRoster -> onVoiceRoster(event.payload)
                     is PulseEvent.VoicePtt -> onVoicePtt(event.payload)
+                    is PulseEvent.VoiceTransmitDenied -> if (activeAudioRoom() == event.conversationId) {
+                        cancelPtt()
+                        _audioIssue.value = "Talking wasn't confirmed. Release and press again when connected."
+                    }
+                    is PulseEvent.LiveRoomUnavailable -> {
+                        val cid = event.conversationId
+                        val current = _surface.value
+                        if (activeAudioRoom() == cid || spaceMachine.state.value.conversationId == cid) {
+                            leaveAll()
+                            if (current?.conversationId == cid) _surface.value = current
+                            val message = "Couldn't verify this live room. Try joining again."
+                            _audioIssue.value = message
+                            if (current?.kind == RoomKind.VOICE) voiceMachine.dispatch(VoiceRoomStateMachine.Event.Failed(message))
+                            if (current?.kind == RoomKind.SPACE) spaceMachine.dispatch(SpaceBoardStateMachine.Event.Failed(cid, message))
+                        }
+                    }
                     is PulseEvent.VoiceChunk -> {
                         if (_connected.value && voiceMachine.state.value.roster.any { it.id == event.payload.userId } &&
                             acceptsRoomAudio(activeAudioRoom(), event.payload.conversationId, identity.id, event.payload.userId)) {
@@ -164,7 +181,7 @@ class VoiceRoomsEngine @Inject constructor(
         }
         // Relay connection truth → all three machines (VR-8 / ST-8 / SP-5).
         scope.launch {
-            repo.observeConnected().collect { onConnection(it && ownsAccount()) }
+            repo.observeRoomRelayConnected().collect { onConnection(it && ownsAccount()) }
         }
         // Caption TTL sweep - 1s cadence, 7s TTL (VR-7).
         scope.launch {
@@ -196,7 +213,7 @@ class VoiceRoomsEngine @Inject constructor(
         }
         audio.onTransmitEnd = {
             scope.launch {
-                if (ownsSession() && _microphoneEnabled.value) {
+                if (ownsSession() && _microphoneEnabled.value && canGenerateCaptions()) {
                     when (val offer = captions.onTransmitEnd(_captionsEnabled.value)) {
                         is CaptionWindowAccumulator.Offer.Window -> transcribeWindow(offer.samples)
                         else -> Unit
@@ -239,7 +256,7 @@ class VoiceRoomsEngine @Inject constructor(
             if (ownsAccount()) scope.launch {
                 val api = sessionRepo
                 val boundEpoch = sessionEpoch
-                val connectedNow = api.observeConnected().first()
+                val connectedNow = api.observeRoomRelayConnected().first()
                 if (ownsAccount(api, boundEpoch)) onConnection(connectedNow)
             }
             lastVoiceResyncMs = 0
@@ -251,6 +268,12 @@ class VoiceRoomsEngine @Inject constructor(
     /** Opens the voice room surface - membership itself needs an explicit Join (VR-1). */
     private fun canOpenAudioRoom(cid: String): Boolean {
         if (!ownsAccount() || cid.isBlank()) return false
+        val spatial = spaceMachine.state.value
+        if (spatial.status in setOf(SpaceBoardStateMachine.Status.JOINING, SpaceBoardStateMachine.Status.CONNECTED) &&
+            spatial.conversationId != cid) {
+            _audioIssue.value = "Leave the current space before joining a different live room."
+            return false
+        }
         val owned = seats.roomId
         if (owned == null || owned == cid) return true
         _audioIssue.value = "Leave your current live room first."
@@ -278,6 +301,10 @@ class VoiceRoomsEngine @Inject constructor(
     /** Opening the space joins on connect (SP-1) - the machine gates the emit. */
     fun openSpace(conversationId: String) {
         if (!ownsAccount() || conversationId.isBlank()) return
+        if (seats.roomId?.let { it != conversationId } == true) {
+            _audioIssue.value = "Leave the current voice room before joining a different space."
+            return
+        }
         val old = spaceMachine.state.value
         if (old.status != SpaceBoardStateMachine.Status.IDLE && old.conversationId != conversationId) leaveSpace(old.conversationId)
         if (old.status != SpaceBoardStateMachine.Status.IDLE && old.conversationId == conversationId) {
@@ -293,6 +320,16 @@ class VoiceRoomsEngine @Inject constructor(
         _surface.value = OpenSurface(conversationId, RoomKind.SPACE)
         spaceMachine.dispatch(SpaceBoardStateMachine.Event.JoinRequested(conversationId, identity.id))
         if (_connected.value) dispatchSpaceConnected(conversationId)
+        else {
+            val api = sessionRepo; val epoch = sessionEpoch; val generation = spaceGeneration
+            scope.launch {
+                if (api.observeConnected().first() && ownsSpace(api, epoch, generation, conversationId)) {
+                    // An explicit retry may probe while its prior live-room
+                    // admission is unavailable; no optimistic roster is shown.
+                    dispatchSpaceConnected(conversationId)
+                }
+            }
+        }
     }
 
     /** Surface close: voice membership SURVIVES (VR-1); stage/space leave (ST-7/SP-1). */
@@ -388,11 +425,16 @@ class VoiceRoomsEngine @Inject constructor(
 
     fun cancelMicrophoneRequest() = seats.cancelPermission()
     fun requestMicrophone(conversationId: String): Long? {
-        if (_surface.value?.conversationId != conversationId || seats.roomId != conversationId) return null
+        if (_surface.value?.conversationId != conversationId || seats.roomId != conversationId ||
+            voiceMachine.state.value.status != VoiceRoomStateMachine.Status.JOINED || !_connected.value) return null
         return seats.requestMicrophone()
     }
     fun resolveMicrophone(ticket: Long, granted: Boolean) {
-        if (!ownsAccount() || !seats.acceptsPermission(ticket)) return
+        if (!ownsAccount() || !seats.acceptsPermission(ticket) || !_connected.value ||
+            voiceMachine.state.value.status != VoiceRoomStateMachine.Status.JOINED) {
+            seats.cancelPermission()
+            return
+        }
         if (seats.resolveMicrophone(ticket, granted)) {
             _microphoneEnabled.value = true
             _audioIssue.value = null
@@ -786,7 +828,8 @@ class VoiceRoomsEngine @Inject constructor(
         val api = sessionRepo
         scope.launch {
             try {
-                if (cid.isNullOrBlank() || userId.isBlank() || ticket != audioGeneration || captionTicket != captionGeneration) return@launch
+                if (!canGenerateCaptions() || cid.isNullOrBlank() || userId.isBlank() ||
+                    ticket != audioGeneration || captionTicket != captionGeneration) return@launch
                 val audioBase64 = WavEncoder.toBase64(samples)
                 val transcript = runCatching {
                     api.transcribeVoice(cid, userId, audioBase64)

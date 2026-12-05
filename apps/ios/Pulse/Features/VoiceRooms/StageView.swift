@@ -19,6 +19,9 @@ struct StageView: View {
         ScrollView {
             VStack(spacing: 16) {
                 header
+                if let issue = model.liveRoomIssue {
+                    Text(issue).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                }
                 if !model.stage.joined {
                     joinCard
                 } else if model.stage.syncing {
@@ -68,7 +71,7 @@ struct StageView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(PulseTheme.titleOnPanel)
             Spacer()
-            if model.stage.joined {
+            if model.stage.joined && !model.stage.syncing {
                 HStack(spacing: 4) {
                     Image(systemName: "headphones")
                         .font(.caption2)

@@ -25,6 +25,7 @@ class VoiceRoomsViewModel @Inject constructor(
     val surface: StateFlow<VoiceRoomsEngine.OpenSurface?> = engine.surface
     val captions: StateFlow<List<VoiceRoomsEngine.VoiceCaption>> = engine.captionList
     val captionsEnabled: StateFlow<Boolean> = engine.captionsEnabled
+    fun canGenerateCaptions() = engine.canGenerateCaptions()
     val audioIssue = engine.audioIssue
     val microphoneEnabled = engine.microphoneEnabled
     fun leaveAll() = engine.leaveAll()

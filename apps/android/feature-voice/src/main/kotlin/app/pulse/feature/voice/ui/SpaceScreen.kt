@@ -64,6 +64,7 @@ fun SpaceScreen(
     onClose: () -> Unit,
 ) {
     val state by vm.spaceState.collectAsStateWithLifecycle()
+    val roomIssue by vm.audioIssue.collectAsStateWithLifecycle()
 
     Column(
         Modifier
@@ -110,6 +111,9 @@ fun SpaceScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
+        roomIssue?.let { issue ->
+            Text(issue, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
 
         when (state.status) {
             SpaceBoardStateMachine.Status.ERROR -> {

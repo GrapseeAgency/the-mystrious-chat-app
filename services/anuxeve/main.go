@@ -35,6 +35,7 @@ type server struct {
  uploads chan struct{}
  streams chan struct{}
  accountEventHub accountEventHub
+ roomRelay nativeRoomRelay
 }
 
 type apiError struct { Status int; Message string }
@@ -272,6 +273,8 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/native-group-calls/{room}/feed",s.nativeGroupCallFeed)
  route(m,"POST /api/v2/native-group-calls/{room}/ring",s.nativeGroupCallRing)
  route(m,"GET /api/v2/native-group-calls/rings",s.nativeGroupCallRings)
+ route(m,"POST /api/v2/native-rooms/{room}/intent",s.nativeRoomRelayIntent)
+ route(m,"GET /api/v2/native-rooms/{room}/feed",s.nativeRoomRelayFeed)
  route(m,"GET /api/calls",s.nativeCallHistory)
  route(m,"GET /api/v2/calls/groups",s.nativeGroupCallHistory)
  route(m,"GET /api/conversations/{room}/events",s.nativeGroupCalendar)
@@ -569,6 +572,8 @@ func main(){
   }
  }
  go s.accountEventHub.listen(stop, dsn)
+ go s.roomRelay.sweep(stop)
+ go s.roomRelay.runLease(stop,db)
  go s.runNativeScheduleWorker(stop)
  go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()

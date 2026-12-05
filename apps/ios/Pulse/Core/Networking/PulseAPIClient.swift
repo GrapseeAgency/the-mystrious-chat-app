@@ -3280,11 +3280,13 @@ public struct PulseAPIClient: Sendable {
     /// 422 → .validation, 502 → .server, 413 (window too large) → status
     /// preserved on Failure for honest copy.
     public func transcribeVoice(conversationId: String, requesterId: String, audioBase64: String) async throws -> WireVoiceTranscriptResult {
+        guard authToken?.isEmpty == false, requesterId == userId else {
+            throw Failure(kind: .auth, message: "Sign in to the original voice room.")
+        }
         let data = try await postRaw(
             "/api/voice/transcribe",
             body: ["conversationId": conversationId, "requesterId": requesterId, "audioBase64": audioBase64],
-            timeoutCap: 60,
-        )
+            timeoutCap: 60, rejectsRedirects: true)
         return try decoder.decode(WireVoiceTranscriptResult.self, from: data)
     }
 
@@ -3612,6 +3614,32 @@ public struct PulseAPIClient: Sendable {
 
     // The Go gateway uses an account-bound, room-scoped transport; legacy
     // Socket.IO and its HTTP probe keep their original endpoints.
+    func goRoomCommand(room: String, attempt: String, instance: String?, name: String, order: Int,
+                       fields: [String: Any]) async throws -> GoRoomAck {
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        var body = fields
+        body["attempt"] = attempt; body["event"] = name; body["order"] = order
+        if let instance { body["instance"] = instance }
+        let data = try await postRaw("/api/v2/native-rooms/\(q(room))/intent", body: body, rejectsRedirects: true)
+        guard let ack = try? decoder.decode(GoRoomAck.self, from: data), ack.version == 1, ack.ownerId == userId,
+              ack.conversationId == room, ack.attempt == attempt, ack.event == name, ack.order == order,
+              ack.instance.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil,
+              instance == nil || instance == ack.instance else {
+            throw Failure(kind: .server, message: "The live room did not confirm this action.")
+        }
+        return ack
+    }
+
+    func goRoomFeed(room: String, attempt: String, instance: String, after: Int, revision: Int, skipBacklog: Bool) async throws -> GoRoomPage {
+        let page: GoRoomPage = try await signedFreshRead("/api/v2/native-rooms/\(q(room))/feed" +
+            "?attempt=\(q(attempt))&instance=\(q(instance))&after=\(after)&revision=\(revision)" +
+            (skipBacklog ? "&fresh=1" : ""))
+        guard page.confirmed(owner: userId, room: room, join: attempt, process: instance, after: after, since: revision) else {
+            throw Failure(kind: .server, message: "This live room update was not confirmed.")
+        }
+        return page
+    }
+
     private func goGroupPath(_ room: String, _ action: String) -> String {
         "/api/v2/native-group-calls/\(q(room))/\(action)"
     }

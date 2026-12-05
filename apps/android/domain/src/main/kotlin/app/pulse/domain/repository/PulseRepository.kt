@@ -149,6 +149,9 @@ sealed interface PulseEvent {
     data class VoiceRoster(val payload: VoiceRosterPayload) : PulseEvent
     /** S→C voice:ptt - push-to-talk latch (echoed to the sender too). */
     data class VoicePtt(val payload: VoicePttPayload) : PulseEvent
+    /** A signed room transport did not accept this device's PTT admission. */
+    data class VoiceTransmitDenied(val conversationId: String) : PulseEvent
+    data class LiveRoomUnavailable(val conversationId: String) : PulseEvent
     /** S→C voice:chunk - one 250ms PCM frame from a peer (never from self). */
     data class VoiceChunk(val payload: VoiceChunkPayload) : PulseEvent
     /** S→C voice:transcript - an ephemeral live caption. */
@@ -356,6 +359,8 @@ interface PulseRepository {
 
     /** Live relay connection truth - false = the offline banner tells the truth. */
     fun observeConnected(): Flow<Boolean>
+    fun observeRoomRelayConnected(): Flow<Boolean> = observeConnected()
+    fun canGenerateLiveRoomCaptions(): Boolean = true
 
     /** Call readiness includes authenticated signaling and usable relay credentials. */
     fun observeCallConnected(): Flow<Boolean> = observeConnected()

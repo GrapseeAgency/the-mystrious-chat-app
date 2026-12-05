@@ -38,11 +38,24 @@ public final class VoiceRoomSessionModel: ObservableObject {
     @Published public private(set) var surface: Surface?
     /// VR-7 - captions toggle, persisted (PulsePrefs.voiceCaptionsKey).
     @Published public private(set) var captionsEnabled: Bool
+    @Published private(set) var captionPermissionChanged = false
+    private let captioner = PulseDeviceRoomCaptioner()
+    private var captionTask: Task<Void, Never>?
+    private var captionRun = UUID()
+
+    var canGenerateRoomCaptions: Bool {
+        !session.roomCaptionsUseDeviceRecognition || (captioner.supported && captioner.authorized)
+    }
+    var canAskForDeviceCaptions: Bool {
+        session.roomCaptionsUseDeviceRecognition && captioner.supported && captioner.permissionUndetermined
+    }
+
     /// VR-10 - honest mic issue banner (denied / busy / absent); the
     /// room still joins and listens.
     @Published public private(set) var micIssue: String?
     @Published public private(set) var microphoneReady = false
     @Published public private(set) var audioIssue: String?
+    @Published public private(set) var liveRoomIssue: String?
     @Published public private(set) var requestingMicrophone = false
 
     public static let captionTtlMs: Double = 7000
@@ -139,6 +152,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
         audioGeneration = UUID()
         cancelPendingMicrophoneRequest()
         accumulator.clear()
+        cancelCaptionGeneration()
         audioJoinTask?.cancel()
         audioJoinTask = nil
     }
@@ -228,15 +242,28 @@ public final class VoiceRoomSessionModel: ObservableObject {
 
     public func joinVoice(conversationId: String) {
         guard ownsSession, !conversationId.isEmpty else { return }
+        if session.roomCaptionsUseDeviceRecognition, space.joined, spaceConversationId != conversationId {
+            liveRoomIssue = "Leave the current space before joining a different live room."
+            return
+        }
         if voice.status == .joined, voice.conversationId == conversationId {
             voice.userJoinedVoice = true
             open(.voice)
             return
         }
         guard voice.status == .idle || voice.status == .error else { return }
+        liveRoomIssue = nil
         voice.beginJoin(conversationId: conversationId)
         open(.voice)
         invalidateAudioAttempt()
+        if session.roomCaptionsUseDeviceRecognition {
+            // Joining is a listen-only admission. Opening the microphone is
+            // a different explicit control and still does not start PTT.
+            microphoneReady = false; micIssue = nil
+            installAudioCallbacks()
+            emitVoiceJoin()
+            return
+        }
         let ticket = audioGeneration
         let epoch = session.sessionGeneration
         audioJoinTask = Task { [weak self] in
@@ -287,6 +314,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     /// not joined, disconnected or mic-denied (honest, never fake).
     public var mayUseMicrophone: Bool {
         guard ownsSession, voice.status == .joined else { return false }
+        if session.roomCaptionsUseDeviceRecognition && (!session.isForeground || !voice.connected) { return false }
         if stage.joined, stage.conversationId == voice.conversationId { return stage.canSpeak }
         return voice.userJoinedVoice
     }
@@ -304,9 +332,10 @@ public final class VoiceRoomSessionModel: ObservableObject {
         guard voice.status == .joined else { return }
         if on {
             guard canTransmit, !voice.transmitting else { return }
+            liveRoomIssue = nil
             voice.transmitting = true
             engine.setGate(transmitting: true, muted: voice.micMuted)
-            if captionsEnabled {
+            if captionsEnabled && canGenerateRoomCaptions {
                 accumulator.setEnabled(true)
             }
             emitVoicePtt(on: true)
@@ -318,6 +347,26 @@ public final class VoiceRoomSessionModel: ObservableObject {
 
     /// Release path: gate OFF first (no further samples), then the
     /// proportional partial flush + caption tail (VR-4/VR-7).
+    func nativeRoomUnavailable(_ room: String) {
+        guard ownsSession, room == surfaceConversationId || room == voice.conversationId || room == spaceConversationId else { return }
+        let onDisplay = surface
+        let message = "Couldn't verify this live room. Try joining again."
+        if stage.conversationId == room { leaveStage() }
+        if voice.conversationId == room { leaveVoice() }
+        if spaceConversationId == room { leaveSpace() }
+        surface = onDisplay
+        surfaceConversationId = onDisplay == nil ? nil : room
+        liveRoomIssue = message
+        if onDisplay == .voice { voice.fail(message) }
+        if onDisplay == .space { space.fail(message) }
+    }
+
+    func rejectNativeTransmit(room: String) {
+        guard ownsSession, voice.conversationId == room else { return }
+        if voice.transmitting { stopTransmitting(emitPttOff: true) }
+        liveRoomIssue = "Talking wasn't confirmed. Release and press again when connected."
+    }
+
     private func stopTransmitting(emitPttOff: Bool) {
         voice.transmitting = false
         engine.setGate(transmitting: false, muted: voice.micMuted)
@@ -349,12 +398,27 @@ public final class VoiceRoomSessionModel: ObservableObject {
     }
 
     public func setCaptions(_ enabled: Bool) {
-        if enabled != captionsEnabled { captionGeneration = UUID() }
+        if enabled != captionsEnabled { cancelCaptionGeneration() }
         captionsEnabled = enabled
         defaults.set(enabled, forKey: PulsePrefs.voiceCaptionsKey)
-        if !enabled {
-            accumulator.clear() // clear-on-off
+        if enabled && canAskForDeviceCaptions { grantDeviceCaptionsFromToggle() }
+        if !enabled { accumulator.clear() }
+    }
+
+    func grantDeviceCaptionsFromToggle() {
+        guard captionsEnabled, canAskForDeviceCaptions else { return }
+        let epoch = session.sessionGeneration
+        captioner.authorizeFromToggle { [weak self] _ in
+            guard let self, self.session.sessionGeneration == epoch else { return }
+            self.captionPermissionChanged.toggle()
+            // The permission callback never starts capture or opens a PTT gate.
         }
+    }
+
+    private func cancelCaptionGeneration() {
+        captionGeneration = UUID(); captionRun = UUID()
+        captionTask?.cancel(); captionTask = nil
+        captioner.cancel()
     }
 
     /// VR-10 - the mic banner's "Try again": re-run permission + engine
@@ -384,6 +448,10 @@ public final class VoiceRoomSessionModel: ObservableObject {
         voice.applyRoster(roster)
 
         let containsMe = (roster.peers ?? []).contains { $0.id == viewerId }
+        if session.roomCaptionsUseDeviceRecognition, containsMe {
+            liveRoomIssue = nil
+            if !engine.isSessionActive { audioIssue = engine.startPlayback() }
+        }
         guard !containsMe else { return }
         // VR-8 - joined but absent: rate-limited re-join (2 s).
         let now = nowMs()
@@ -424,7 +492,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     }
 
     private func handleCapturedSamples(_ samples: [Int16]) {
-        guard voice.transmitting, captionsEnabled else { return }
+        guard voice.transmitting, captionsEnabled, canGenerateRoomCaptions else { return }
         if let window = accumulator.feed(samples) {
             startTranscription(window: window)
         }
@@ -433,42 +501,51 @@ public final class VoiceRoomSessionModel: ObservableObject {
     // captions pipeline (VR-7)
 
     private func startTranscription(window: [Int16]) {
-        guard let conversationId = voice.conversationId, !window.isEmpty else {
-            accumulator.endFlush()
+        guard captionTask == nil, let conversationId = voice.conversationId, let store = session.store, !window.isEmpty,
+              canGenerateRoomCaptions, captionsEnabled else {
+            if captionTask == nil { accumulator.endFlush() }
             return
         }
-        let wav = WavEncoder.base64Wav(samples: window)
-        let requesterId = viewerId
-        let captionTicket = captionGeneration
-        let ticket = audioGeneration
-        let epoch = session.sessionGeneration
-        let api = session.api
-        Task { [weak self] in
+        let local = session.roomCaptionsUseDeviceRecognition
+        let requesterId = viewerId, captionTicket = captionGeneration, ticket = audioGeneration
+        let epoch = session.sessionGeneration, api = session.api
+        let run = UUID()
+        captionRun = run
+        captionTask = Task { [weak self, weak store] in
             guard let self else { return }
-            defer { if self.audioGeneration == ticket && self.captionGeneration == captionTicket { self.accumulator.endFlush() } }
-            guard self.audioGeneration == ticket, self.captionGeneration == captionTicket, self.captionsEnabled else { return }
-            do {
-                let result = try await api.transcribeVoice(
-                    conversationId: conversationId,
-                    requesterId: requesterId,
-                    audioBase64: wav,
-                )
-                guard self.audioGeneration == ticket, self.captionGeneration == captionTicket, self.session.sessionGeneration == epoch,
-                      self.voice.conversationId == conversationId, self.voice.connected,
-                      self.captionsEnabled else { return }
-                let text = String(result.transcript.prefix(280))
-                guard !text.isEmpty else { return } // honest silence
-                let now = self.nowMs()
-                guard now - self.lastTranscriptEmitMs >= Self.transcriptSpacingMs else { return }
-                self.lastTranscriptEmitMs = now
-                self.emitRoom(.voiceTranscript, VoiceRoomWire.voiceTranscript(
-                    conversationId: conversationId,
-                    userId: requesterId,
-                    text: text,
-                ))
-            } catch {
-                // Failures = honest silence; the window is never retried.
+            defer {
+                if self.captionRun == run {
+                    self.captionTask = nil
+                    self.accumulator.endFlush()
+                }
             }
+            guard let store else { return }
+            func current() -> Bool {
+                !Task.isCancelled && self.audioGeneration == ticket && self.captionGeneration == captionTicket &&
+                    self.voice.conversationId == conversationId && self.voice.connected && self.captionsEnabled &&
+                    self.session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
+                    self.session.roomCaptionsUseDeviceRecognition == local && self.session.isForeground
+            }
+            guard current() else { return }
+            let transcript: String?
+            if local {
+                transcript = await self.captioner.transcribe(window)
+            } else {
+                let wav = WavEncoder.base64Wav(samples: window)
+                transcript = (try? await api.transcribeVoice(conversationId: conversationId,
+                    requesterId: requesterId, audioBase64: wav))?.transcript
+            }
+            guard current(), let transcript else { return }
+            var text = ""
+            for scalar in transcript.trimmingCharacters(in: .whitespacesAndNewlines).unicodeScalars.prefix(280) {
+                text.unicodeScalars.append(scalar)
+            }
+            guard !text.isEmpty else { return }
+            let now = self.nowMs()
+            guard now - self.lastTranscriptEmitMs >= Self.transcriptSpacingMs else { return }
+            self.lastTranscriptEmitMs = now
+            self.emitRoom(.voiceTranscript, VoiceRoomWire.voiceTranscript(conversationId: conversationId,
+                userId: requesterId, text: text))
         }
     }
 
@@ -494,6 +571,11 @@ public final class VoiceRoomSessionModel: ObservableObject {
 
     public func joinStage(conversationId: String) {
         guard ownsSession, !conversationId.isEmpty, !stage.joined else { return }
+        if session.roomCaptionsUseDeviceRecognition, space.joined, spaceConversationId != conversationId {
+            liveRoomIssue = "Leave the current space before joining a different stage."
+            return
+        }
+        liveRoomIssue = nil
         guard voice.conversationId == nil || voice.conversationId == conversationId else {
             session.toasts.show("Leave your other voice room before joining this stage.")
             return
@@ -506,9 +588,9 @@ public final class VoiceRoomSessionModel: ObservableObject {
             micIssue = nil
             installAudioCallbacks()
             audioIssue = engine.startPlayback()
-            voice.markJoined()
+            if !session.roomCaptionsUseDeviceRecognition { voice.markJoined() }
         }
-        if voice.status == .joining {
+        if voice.status == .joining && !session.roomCaptionsUseDeviceRecognition {
             invalidateAudioAttempt()
             installAudioCallbacks()
             voice.markJoined()
@@ -627,7 +709,13 @@ public final class VoiceRoomSessionModel: ObservableObject {
 
     public func joinSpace(conversationId: String) {
         guard ownsSession, !conversationId.isEmpty else { return }
+        if session.roomCaptionsUseDeviceRecognition, let room = voice.conversationId,
+           room != conversationId, voice.status == .joined || voice.status == .joining {
+            liveRoomIssue = "Leave the current voice room before joining a different space."
+            return
+        }
         if space.joined, spaceConversationId == conversationId { open(.space); return }
+        liveRoomIssue = nil
         if space.joined { leaveSpace() }
         spaceGeneration = UUID()
         space.beginJoin()
@@ -796,6 +884,8 @@ public final class VoiceRoomSessionModel: ObservableObject {
             }
             for peer in voice.roster { engine.resetPeer(peer.id) }
             voice.playback = [:]
+            cancelCaptionGeneration()
+            accumulator.clear()
             captions = []
             space.noteDisconnected() // FIX #5 - attempts → honest error
         }

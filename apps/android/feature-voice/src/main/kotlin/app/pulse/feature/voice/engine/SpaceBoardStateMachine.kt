@@ -66,6 +66,7 @@ class SpaceBoardStateMachine(
         /** Reconnect bookkeeping - honest ERROR after the budget (SP-5, FIX #5). */
         data object FlushMove : Event
         data object ReconnectAttempt : Event
+        data class Failed(val conversationId: String, val message: String) : Event
         data object Disconnected : Event
         data object Left : Event
     }
@@ -176,6 +177,7 @@ class SpaceBoardStateMachine(
             }
         }
 
+        is Event.Failed -> State(status = Status.ERROR, conversationId = event.conversationId, error = event.message)
         is Event.ReconnectAttempt -> current
 
         is Event.Left -> State()

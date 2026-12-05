@@ -56,7 +56,7 @@ internal class AccountRepositoryRouter(
                             // not a synthetic null that would erase restored drafts.
                             if (!initial) when (method.name) {
                                 "events" -> Unit
-                                "observeConnected", "observeCallConnected", "observeGroupCallConnected", "observePendingSettings", "observePendingReads", "observePendingSaved", "observePendingComposer" -> emit(false)
+                                "observeConnected", "observeRoomRelayConnected", "observeCallConnected", "observeGroupCallConnected", "observePendingSettings", "observePendingReads", "observePendingSaved", "observePendingComposer" -> emit(false)
                                 "observeThreadAccessDenied" -> emit(true)
                                 "observeReadStateRevision" -> emit(0L)
                                 "observePersonalScreenPrivacy" -> emit(app.pulse.domain.model.PersonalScreenPrivacy())

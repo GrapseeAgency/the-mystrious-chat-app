@@ -20,6 +20,9 @@ struct SpaceView: View {
         ScrollView {
             VStack(spacing: 16) {
                 statusStrip
+                if let issue = model.liveRoomIssue {
+                    Text(issue).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                }
                 mapCard
                 nearbyRail
                 controls

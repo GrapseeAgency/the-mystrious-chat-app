@@ -103,7 +103,7 @@ fun VoiceRoomScreen(
                 )
             }
 
-            !state.joined -> {
+            !state.joined || state.status == VoiceRoomStateMachine.Status.JOINING -> {
                 Column(
                     Modifier.fillMaxWidth().weight(1f),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -155,6 +155,10 @@ fun VoiceRoomScreen(
                 if (captionsOn) {
                     Spacer(Modifier.height(12.dp))
                     CaptionStrip(captions)
+                    if (!vm.canGenerateCaptions()) {
+                        Text("Listening only: show captions shared by other speakers.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
 
                 Spacer(Modifier.height(16.dp))
@@ -183,7 +187,7 @@ fun VoiceRoomScreen(
 
         Spacer(Modifier.weight(1f))
         Text(
-            "Hold to talk · tap to latch · streamed live in 250 ms chunks and never recorded or stored",
+            "Hold to talk · tap to latch · audio is streamed live and not saved",
             fontSize = 11.sp,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

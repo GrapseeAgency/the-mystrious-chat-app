@@ -64,6 +64,7 @@ fun StageScreen(
     onClose: () -> Unit,
 ) {
     val state by vm.stageState.collectAsStateWithLifecycle()
+    val roomIssue by vm.audioIssue.collectAsStateWithLifecycle()
     val relayConnected by vm.connected.collectAsStateWithLifecycle()
 
     Column(
@@ -92,7 +93,7 @@ fun StageScreen(
                     color = if (relayConnected) PulsePalette.Emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (state.joined) {
+            if (state.firstStateArrived) {
                 Surface(
                     shape = RoundedCornerShape(999.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant,
@@ -107,13 +108,16 @@ fun StageScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
+        roomIssue?.let { issue ->
+            Text(issue, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
 
         when {
             state.status == StageRoomStateMachine.Status.ENDED -> {
                 EndedPanel(onClose = onClose, modifier = Modifier.weight(1f))
             }
 
-            !state.joined -> {
+            !state.joined || !state.firstStateArrived -> {
                 Column(
                     Modifier.fillMaxWidth().weight(1f),
                     horizontalAlignment = Alignment.CenterHorizontally,

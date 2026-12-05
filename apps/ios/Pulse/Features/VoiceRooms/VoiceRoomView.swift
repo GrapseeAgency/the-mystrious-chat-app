@@ -15,6 +15,9 @@ struct VoiceRoomView: View {
         ScrollView {
             VStack(spacing: 16) {
                 statusStrip
+                if let issue = model.liveRoomIssue {
+                    Text(issue).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                }
                 if let issue = model.micIssue {
                     micIssueStrip(issue)
                 }
@@ -136,6 +139,16 @@ struct VoiceRoomView: View {
             .buttonStyle(PulseButtonStyle())
             .accessibilityLabel("Live captions")
             .accessibilityValue(model.captionsEnabled ? "On" : "Off")
+
+            if model.captionsEnabled && !model.canGenerateRoomCaptions {
+                Text("You can read captions shared by other speakers. This device isn't generating them.")
+                    .font(.caption)
+                    .foregroundStyle(PulseTheme.textSecondary)
+                if model.canAskForDeviceCaptions {
+                    Button("Enable on-device captions") { model.grantDeviceCaptionsFromToggle() }
+                        .font(.caption.weight(.semibold))
+                }
+            }
 
             if model.captionsEnabled, !model.captions.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {

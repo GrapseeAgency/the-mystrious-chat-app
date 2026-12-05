@@ -2416,6 +2416,22 @@ class PulseApi(
     internal fun authenticatedBindingMatches(bound: PulseApi): Boolean =
         bearerToken() == bound.bearerToken() && recoveryGateway() == bound.recoveryGateway()
 
+    internal suspend fun goRoomCommand(room: String, owner: String, attempt: String, instance: String?,
+        event: String, order: Long, fields: JsonObject): PulseResult<GoRoomAck> =
+        post("/api/v2/native-rooms/${roomReadPath(room)}/intent", buildJsonObject {
+            for ((key, value) in fields) put(key, value)
+            put("event", event); put("attempt", attempt); put("order", order)
+            if (instance != null) put("instance", instance)
+        }) {
+            PulseJson.decodeFromString(GoRoomAck.serializer(), it).confirmed(owner, room, attempt, instance, event, order)
+        }
+
+    internal suspend fun goRoomFeed(room: String, owner: String, attempt: String, instance: String, after: Long, revision: Long, skipBacklog: Boolean): PulseResult<GoRoomPage> =
+        get("/api/v2/native-rooms/${roomReadPath(room)}/feed?attempt=$attempt&instance=$instance&after=$after&revision=$revision" +
+            (if (skipBacklog) "&fresh=1" else ""), fresh = true) {
+            PulseJson.decodeFromString(GoRoomPage.serializer(), it).confirmed(owner, room, attempt, instance, after, revision)
+        }
+
     private fun goGroupPath(room: String, action: String) =
         "/api/v2/native-group-calls/${anuxeveQuery(room)}/$action"
 

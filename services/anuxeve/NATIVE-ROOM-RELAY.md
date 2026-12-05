@@ -1,0 +1,33 @@
+# Native live-room transport
+
+The Android and iOS apps use the signed native gateway for Voice Rooms, Stage,
+and Spatial Spaces once that gateway is selected. Legacy sessions still use
+their existing relay. The native bridge never tries the legacy relay after a
+native request fails.
+
+A native lease identifies one authorized account/session, room and client
+attempt. Playback and board state come from confirmed current participants.
+Speaking requires a separate explicit foreground push-to-talk intent. Stage
+listeners can receive audio but cannot send until approved by the current
+host. Demotion closes a speaker's transmit gate. The receiving roster and
+audio frames are scoped to the exact participant incarnation. Expiry,
+authorization failure, network loss and process restart do not re-arm a mic.
+Rejoining fetches a fresh roster rather than playing missed audio.
+
+The relay keeps only short-lived working state in the gateway process. PCM,
+captions, stage roles and positions are not written to the database or logs.
+Database access proves the current credential, room visibility and the
+gateway's exclusive relay lease. The existing single-gateway deployment
+requires no new schema, service, or credential for room transport. Additional
+gateway replicas reject live-room traffic unless they own the lease; do not
+split these endpoints across replicas without routing them to the lease owner.
+An ownership change retires previous admissions. Admission, polls, PCM sizes,
+buffer lifetimes, and database concurrency are bounded independently.
+
+On iOS, caption creation on the native gateway uses only the device's
+on-device speech recognizer, with an explicit captions opt-in and the system
+speech permission. The recognizer consumes PCM from the existing push-to-talk
+capture and cannot open the microphone itself. Unsupported iPhones and Android
+clients can display captions shared by other speakers. No new remote
+recognizer is configured for the native gateway, and the clients do not send
+caption audio to the legacy service from a native room.

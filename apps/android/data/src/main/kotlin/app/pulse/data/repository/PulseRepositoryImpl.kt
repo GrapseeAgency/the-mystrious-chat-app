@@ -670,6 +670,9 @@ class PulseRepositoryImpl constructor(
         android.app.ActivityManager.getMyMemoryState(info)
         return info.importance==android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
     }
+    @Volatile private var goRoomRelay: GoRoomRelay? = null
+    private val roomRelayHealth = MutableStateFlow<Boolean?>(null)
+
     private suspend fun runNativeTransport(owner:String,epoch:String){
         val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
         fun current() = signedGatewayCurrent(binding)
@@ -696,6 +699,27 @@ class PulseRepositoryImpl constructor(
         }
         if(!current()||!goLiveMode)return
         scope.launch { runGoCallTransport(owner,epoch) }
+        scope.launch {
+            inSignedGateway(binding) { client ->
+                val relay = GoRoomRelay(client, owner, current = { current() && goLiveMode },
+                    available = { foregroundProcess() },
+                    readiness = { connected -> if (current()) roomRelayHealth.value = connected },
+                    deliver = { event -> if (current() && foregroundProcess()) eventsBus.emit(event) })
+                synchronized(this@PulseRepositoryImpl) {
+                    if (current() && goLiveMode) goRoomRelay = relay
+                }
+                try { relay.run() }
+                finally {
+                    synchronized(this@PulseRepositoryImpl) {
+                        if (goRoomRelay === relay) {
+                            goRoomRelay = null
+                            roomRelayHealth.value = false
+                        }
+                    }
+                }
+                PulseResult.Success(Unit)
+            }
+        }
         scope.launch {
             inSignedGateway(binding) { client ->
                 fun groupSessionCurrent() = current() && goLiveMode
@@ -991,6 +1015,7 @@ class PulseRepositoryImpl constructor(
         readStateRevisions.clear()
         socket.disconnect()
         goLiveMode=false;goGroupCallTransport=null;observedLiveRooms.clear();nativeTypingLanes.clear()
+        goRoomRelay=null;roomRelayHealth.value=null
         directCallBinding=null;directCallReady.value=false;groupCallReady.value=false;goCallIceJson=null
         scope.coroutineContext.cancelChildren()
         pumpStarted = false
@@ -2030,6 +2055,12 @@ class PulseRepositoryImpl constructor(
     override fun observePresence(): Flow<Set<String>> = onlineIds.asStateFlow()
 
     override fun observeConnected(): Flow<Boolean> = connectedFlow.asStateFlow()
+    override fun canGenerateLiveRoomCaptions(): Boolean = !goLiveMode
+
+    override fun observeRoomRelayConnected(): Flow<Boolean> =
+        kotlinx.coroutines.flow.combine(connectedFlow, roomRelayHealth) { session, rooms -> session && rooms != false }
+            .distinctUntilChanged()
+
     override fun observeCallConnected(): Flow<Boolean> = directCallReady.asStateFlow()
     override fun observeGroupCallConnected(): Flow<Boolean> = groupCallReady.asStateFlow()
     override fun callIceServersJson(): String? = if(goLiveMode)goCallIceJson else null
@@ -7908,81 +7939,98 @@ class PulseRepositoryImpl constructor(
     // Same contract as emitCall: disconnected/offline = silent no-op (the
     // engines re-join on the next connect); these NEVER throw.
 
+    private suspend fun dispatchGoRoom(room: String, event: String, fields: kotlinx.serialization.json.JsonObject =
+        kotlinx.serialization.json.JsonObject(emptyMap())): Boolean {
+        if (!goLiveMode) return false
+        goRoomRelay?.submit(room, event, fields)
+        return true // never fall back to an unrelated relay after selecting Go
+    }
+
     override suspend fun emitVoiceJoin(conversationId: String, user: PulseVoiceUser) {
         if (user.id != viewerId) return
-        socket.emitVoiceJoin(conversationId, user)
+        if (!dispatchGoRoom(conversationId, "voice:join")) socket.emitVoiceJoin(conversationId, user)
     }
 
     override suspend fun emitVoiceLeave(conversationId: String) {
-        socket.emitVoiceLeave(conversationId)
+        if (!dispatchGoRoom(conversationId, "voice:leave")) socket.emitVoiceLeave(conversationId)
     }
 
     override suspend fun emitVoicePtt(conversationId: String, userId: String, on: Boolean) {
         if (userId != viewerId) return
-        socket.emitVoicePtt(conversationId, userId, on)
+        if (!dispatchGoRoom(conversationId, "voice:ptt", buildJsonObject { put("on", on) }))
+            socket.emitVoicePtt(conversationId, userId, on)
     }
 
     override suspend fun emitVoiceChunk(conversationId: String, userId: String, seq: Long, data: String) {
-        if (userId != viewerId) return
-        socket.emitVoiceChunk(conversationId, userId, seq, data)
+        if (userId != viewerId || data.length !in 4..10668) return
+        if (!dispatchGoRoom(conversationId, "voice:chunk", buildJsonObject { put("seq", seq); put("data", data) }))
+            socket.emitVoiceChunk(conversationId, userId, seq, data)
     }
 
     override suspend fun emitVoiceTranscript(conversationId: String, userId: String, text: String) {
         if (userId != viewerId) return
-        socket.emitVoiceTranscript(conversationId, userId, text)
+        if (!dispatchGoRoom(conversationId, "voice:transcript", buildJsonObject { put("text", text) }))
+            socket.emitVoiceTranscript(conversationId, userId, text)
     }
 
     override suspend fun emitStageJoin(conversationId: String, user: PulseVoiceUser, asHost: Boolean) {
         if (user.id != viewerId) return
-        socket.emitStageJoin(conversationId, user, asHost)
+        if (!dispatchGoRoom(conversationId, "stage:join", buildJsonObject { put("asHost", asHost) }))
+            socket.emitStageJoin(conversationId, user, asHost)
     }
 
     override suspend fun emitStageHand(conversationId: String, userId: String, raised: Boolean) {
         if (userId != viewerId) return
-        socket.emitStageHand(conversationId, userId, raised)
+        if (!dispatchGoRoom(conversationId, "stage:hand", buildJsonObject { put("on", raised) }))
+            socket.emitStageHand(conversationId, userId, raised)
     }
 
     override suspend fun emitStageApprove(conversationId: String, byUserId: String, targetUserId: String) {
         if (byUserId != viewerId) return
-        socket.emitStageApprove(conversationId, byUserId, targetUserId)
+        if (!dispatchGoRoom(conversationId, "stage:approve", buildJsonObject { put("target", targetUserId) }))
+            socket.emitStageApprove(conversationId, byUserId, targetUserId)
     }
 
     override suspend fun emitStageMute(conversationId: String, byUserId: String, targetUserId: String) {
         if (byUserId != viewerId) return
-        socket.emitStageMute(conversationId, byUserId, targetUserId)
+        if (!dispatchGoRoom(conversationId, "stage:mute", buildJsonObject { put("target", targetUserId) }))
+            socket.emitStageMute(conversationId, byUserId, targetUserId)
     }
 
     override suspend fun emitStageEnd(conversationId: String, byUserId: String) {
         if (byUserId != viewerId) return
-        socket.emitStageEnd(conversationId, byUserId)
+        if (!dispatchGoRoom(conversationId, "stage:end")) socket.emitStageEnd(conversationId, byUserId)
     }
 
     override suspend fun emitStageLeave(conversationId: String) {
-        socket.emitStageLeave(conversationId)
+        if (!dispatchGoRoom(conversationId, "stage:leave")) socket.emitStageLeave(conversationId)
     }
 
     override suspend fun emitSpaceJoin(conversationId: String, user: PulseVoiceUser) {
         if (user.id != viewerId) return
-        socket.emitSpaceJoin(conversationId, user)
+        if (!dispatchGoRoom(conversationId, "space:join")) socket.emitSpaceJoin(conversationId, user)
     }
 
     override suspend fun emitSpaceMove(conversationId: String, x: Double, y: Double) {
-        socket.emitSpaceMove(conversationId, x, y)
+        if (!x.isFinite() || !y.isFinite()) return
+        if (!dispatchGoRoom(conversationId, "space:move", buildJsonObject { put("x", x); put("y", y) }))
+            socket.emitSpaceMove(conversationId, x, y)
     }
 
     override suspend fun emitSpaceLeave(conversationId: String) {
-        socket.emitSpaceLeave(conversationId)
+        if (!dispatchGoRoom(conversationId, "space:leave")) socket.emitSpaceLeave(conversationId)
     }
 
     override suspend fun transcribeVoice(
         conversationId: String,
         requesterId: String,
         audioBase64: String,
-    ): Result<VoiceTranscriptResultDto> =
-        when (val r = api.transcribeVoice(conversationId, requesterId, audioBase64)) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+    ): Result<VoiceTranscriptResultDto> {
+        if (goLiveMode) return Result.failure(IllegalStateException("Live captions are unavailable on this gateway."))
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == requesterId }
+            ?: return Result.failure(IllegalStateException("Sign in to the original voice room."))
+        return signedGatewayResult(inSignedGateway(binding) { it.transcribeVoice(conversationId, requesterId, audioBase64) })
+    }
 
     // Wave 7 - collaboration & hub
 

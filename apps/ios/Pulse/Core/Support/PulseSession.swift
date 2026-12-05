@@ -1009,6 +1009,7 @@ public final class PulseSession: ObservableObject {
     public func setForeground(_ active: Bool) {
         let changed = isForeground != active
         isForeground = active
+        if changed { nativeRoomRelay?.foregroundChanged(active) }
         if !active {
             stopCallAlertReconciliation()
             profileActivityAudio = nil; lastForegroundInteraction = nil
@@ -1671,6 +1672,7 @@ public final class PulseSession: ObservableObject {
         nativeLiveTask?.cancel();nativeLiveTask=nil
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport()
         nativeGroupTransport?.stop()
+        nativeRoomRelay?.stop(); nativeRoomRelay = nil
         outbox?.stop()
         connected = false
         onlineUserIds.removeAll()
@@ -1706,6 +1708,7 @@ public final class PulseSession: ObservableObject {
         nativeLiveTask?.cancel();nativeLiveTask=nil;goLiveMode=false
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport();nativeCallMedia=nil
         nativeGroupTransport?.stop();nativeGroupTransport=nil
+        nativeRoomRelay?.stop();nativeRoomRelay=nil
         sessionCancellables.removeAll()
         savedRefresh.cancel(); savedSyncTimer?.cancel(); savedSyncTimer = nil
         composerSyncTicket = UUID(); composerSyncTask?.cancel(); composerSyncTask = nil
@@ -1974,6 +1977,18 @@ public final class PulseSession: ObservableObject {
         nativeCallTask=Task{[weak self] in await self?.runNativeCallTransport(owner:owner,epoch:epoch)}
         nativeCallMedia?.nativeGroupRelayRequired = true
         nativeGroupTransport?.start()
+        let rooms = PulseGoRoomRelay(client: client, current: { [weak self, weak accountStore] in
+            guard let self, let accountStore else { return false }
+            return self.goLiveMode && self.ownsSignedRoomRead(client, generation: epoch, store: accountStore)
+        }, foreground: { [weak self] in self?.isForeground == true },
+           connection: { [weak self] ready in self?.voiceRooms?.handle(.connectionState(ready)) },
+           emit: { [weak self] event in self?.handle(event) },
+           transmitDenied: { [weak self] room in self?.voiceRooms?.rejectNativeTransmit(room: room) },
+           roomUnavailable: { [weak self] room in self?.voiceRooms?.nativeRoomUnavailable(room) })
+        nativeRoomRelay = rooms
+        defer {
+            if nativeRoomRelay === rooms { rooms.stop(); nativeRoomRelay = nil }
+        }
         var fingerprint: String?
         var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
         var activityRevision:Int64=0
@@ -1986,6 +2001,7 @@ public final class PulseSession: ObservableObject {
         while current() && goLiveMode{
             if !isForeground{
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
+                rooms.chatConnection(false)
                 nextHeartbeat=0;publishedProfileAudio=false;activityRevision=0
                 do{try await Task.sleep(nanoseconds:2_000_000_000)}catch{return};continue
             }
@@ -2014,6 +2030,7 @@ public final class PulseSession: ObservableObject {
                 guard current(),isForeground else{continue}
                 let reconnected = !connected
                 connected=true;failures=0;onlineUserIds=Set(live.onlineIds)
+                rooms.chatConnection(true)
                 typers=[:]
                 for t in live.typers{registerTyping(conversationId:t.roomId,userId:t.userId,userName:t.name,isTyping:true)}
                 let now=ProcessInfo.processInfo.systemUptime
@@ -2084,6 +2101,7 @@ public final class PulseSession: ObservableObject {
             }catch{
                 guard current() else{return}
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
+                rooms.chatConnection(false)
                 nextHeartbeat=0;activityRevision=0
                 if let failure=error as? PulseAPIClient.Failure,failure.kind == .auth{noteAuthFailure(failure.message);return}
                 failures=min(failures+1,5)
@@ -2194,8 +2212,15 @@ public final class PulseSession: ObservableObject {
     /// The rooms owner's emit funnel - the socket is session-owned
     /// (mirrors emitCallSignal). Payloads come from the pure
     /// VoiceRoomWire builders (unit-tested).
+    private var nativeRoomRelay: PulseGoRoomRelay?
+    var roomCaptionsUseDeviceRecognition: Bool { goLiveMode }
+
     public func emitRoomSignal(event: String, payload: [String: Any]) {
-        socket?.emitRoomSignal(event: event, payload: payload)
+        if goLiveMode {
+            nativeRoomRelay?.enqueue(event, raw: payload)
+        } else {
+            socket?.emitRoomSignal(event: event, payload: payload)
+        }
     }
 
     /// The engine's signaling sender funnels here (the socket is session-owned).
