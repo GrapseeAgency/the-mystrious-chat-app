@@ -241,6 +241,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   val replyDrafts=remember{mutableStateMapOf<String,String>()}
   var category by remember{mutableStateOf("help")}
   var unresolved by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportOperation?>(null)}
+  var draftOperation by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportOperation?>(null)}
   var journalReady by remember{mutableStateOf(false)}
   var confirmForget by remember{mutableStateOf(false)}
   var readFailed by remember{mutableStateOf(false)}
@@ -302,13 +303,13 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     try{
      bound.recordAnuxeveSupportPending(reference)
      if(!current())return@launch
-     unresolved=reference
+     draftOperation=reference;unresolved=reference
      if(!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
      val receipt=bound.anuxeveSupportWrite(input).getOrNull()
      currentCoroutineContext().ensureActive()
      if(!current())return@launch
      if(receipt==null){error="Send not confirmed. Check the last send before trying again.";return@launch}
-     data=receipt;clearSentDraft(reference)
+     data=receipt;clearSentDraft(reference);draftOperation=null
      try{
       bound.forgetAnuxeveSupportPending(reference)
       if(current())unresolved=null
@@ -343,7 +344,11 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       return@launch
      }
      bound.forgetAnuxeveSupportPending(reference)
-     if(current()){data=receipt;unresolved=null;clearSentDraft(reference);error="Last send confirmed."}
+     if(current()){
+      data=receipt;unresolved=null
+      if(draftOperation==reference){clearSentDraft(reference);draftOperation=null}
+      error="Last send confirmed."
+     }
     }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
     catch(_:Exception){if(current())error="Couldn’t check the last send. No message was resent."}
     finally{busy=false}
@@ -355,7 +360,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    scope.launch{
     try{
      bound.forgetAnuxeveSupportPending(reference)
-     if(current()){unresolved=null;error="Stopped tracking the last send on this device."}
+     if(current()){unresolved=null;if(draftOperation==reference)draftOperation=null;error="Stopped tracking the last send on this device."}
     }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
     catch(_:Exception){if(current())error="Couldn’t stop tracking the last send."}
     finally{busy=false}

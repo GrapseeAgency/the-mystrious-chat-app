@@ -2202,6 +2202,7 @@ private struct AnuxeveSupportPanel:View{
  @State private var subject="",requestMessage="",category="help"
  @State private var replyDrafts:[String:String]=[:]
  @State private var unresolved:AnuxeveSupportOperation?
+ @State private var draftOperation:AnuxeveSupportOperation?
  @State private var journalReady=false
  @State private var confirmForget=false
  @State private var busy=false
@@ -2459,11 +2460,11 @@ private struct AnuxeveSupportPanel:View{
   defer{busy=false}
   do{
    try journal.record(reference)
-   unresolved=reference
+   draftOperation=reference;unresolved=reference
    guard !Task.isCancelled,sameAccount(journal,epoch),scenePhase == .active else{return}
    let receipt=try await api.anuxeveSupportWrite(input)
    guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
-   data=receipt;clearSentDraft(reference);focused=nil
+   data=receipt;clearSentDraft(reference);draftOperation=nil;focused=nil
    do{try journal.remove(reference);unresolved=nil}
    catch{self.error="The send was accepted, but tracking couldn’t be cleared. Check the last send."}
   }catch{
@@ -2490,7 +2491,9 @@ private struct AnuxeveSupportPanel:View{
    }
    guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
    try journal.remove(reference)
-   data=receipt;unresolved=nil;clearSentDraft(reference);focused=nil;error="Last send confirmed."
+   data=receipt;unresolved=nil;focused=nil
+   if draftOperation==reference{clearSentDraft(reference);draftOperation=nil}
+   error="Last send confirmed."
   }catch{
    if !Task.isCancelled,sameAccount(journal,epoch){self.error="Couldn’t check the last send. No message was resent."}
   }
@@ -2498,7 +2501,9 @@ private struct AnuxeveSupportPanel:View{
  private func forgetLastSend(_ reference:AnuxeveSupportOperation){
   guard !busy,unresolved==reference,scenePhase == .active,let journal=recoveryJournal() else{return}
   do{
-   try journal.remove(reference);unresolved=nil;error="Stopped tracking the last send on this device."
+   try journal.remove(reference);unresolved=nil
+   if draftOperation==reference{draftOperation=nil}
+   error="Stopped tracking the last send on this device."
   }catch{self.error="Couldn’t stop tracking the last send."}
  }
 }
