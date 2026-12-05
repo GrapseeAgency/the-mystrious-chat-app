@@ -231,11 +231,11 @@ func (s *server) nativeStoryUploadRead(w http.ResponseWriter,r *http.Request)err
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var kind string;var data []byte
- err=tx.QueryRowContext(ctx,"SELECT media_type,payload FROM native_story_uploads WHERE id=$2 AND owner_id=$1 AND story_id IS NULL AND expires_at>now() AND payload IS NOT NULL",owner,id).Scan(&kind,&data)
+ err=tx.QueryRowContext(ctx,"SELECT media_type,payload FROM native_story_uploads WHERE id=$2 AND owner_id=$1 AND story_id IS NULL AND message_id IS NULL AND expires_at>clock_timestamp() AND payload IS NOT NULL",owner,id).Scan(&kind,&data)
  if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM native_story_uploads n JOIN stories s ON s.id=n.story_id JOIN story_media m ON m.story_id=s.id WHERE n.id=$2 AND "+storyAllowed,owner,id).Scan(&kind,&data)}
  if errors.Is(err,sql.ErrNoRows){kind,data,err=profileMediaRead(ctx,tx,owner,id,raw)}
  if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT p.media_type,p.payload FROM native_group_photos p JOIN rooms r ON r.id=p.room_id WHERE p.id=$2 AND r.group_name IS NOT NULL AND "+nativeRoomVisible("$1"),owner,id).Scan(&kind,&data)}
- if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT m.media_type,a.payload FROM native_story_uploads n JOIN messages m ON m.id=n.message_id JOIN message_media a ON a.message_id=m.id JOIN rooms r ON r.id=m.room_id WHERE n.id=$2 AND NOT m.native_view_once AND "+nativeRoomVisible("$1")+" AND "+liveMessage,owner,id).Scan(&kind,&data)}
+ if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT m.media_type,a.payload FROM native_story_uploads n JOIN messages m ON m.id=n.message_id JOIN message_media a ON a.message_id=m.id JOIN rooms r ON r.id=m.room_id WHERE n.id=$2 AND "+nativeRoomVisible("$1")+" AND "+nativeLiveOrdinaryAttachment,owner,id).Scan(&kind,&data)}
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");if raw!=id+"."+nativeMediaExt(kind){return fail(404,"Attachment unavailable.")};w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox");if strings.HasPrefix(kind,"application/")||strings.HasPrefix(kind,"text/"){w.Header().Set("Content-Disposition","attachment")};w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
