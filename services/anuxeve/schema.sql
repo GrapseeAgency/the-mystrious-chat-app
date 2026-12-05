@@ -1410,3 +1410,32 @@ CREATE TABLE IF NOT EXISTS native_group_calendar_revisions (
  rev bigint NOT NULL CHECK(rev>0)
 );
 COMMIT;
+-- Owner-only reminder journal. Never copy message text or media bytes.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_reminders (
+ id text PRIMARY KEY,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ message_id text,
+ note text NOT NULL DEFAULT '' CHECK(char_length(note)<=280),
+ remind_at timestamptz NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ fired_at timestamptz,
+ cancelled_at timestamptz,
+ CHECK(cancelled_at IS NULL OR note='')
+);
+CREATE INDEX IF NOT EXISTS native_reminder_list_idx
+ ON native_reminders(account_id,remind_at,id) WHERE cancelled_at IS NULL;
+CREATE INDEX IF NOT EXISTS native_reminder_due_idx
+ ON native_reminders(account_id,remind_at,id) WHERE cancelled_at IS NULL AND fired_at IS NULL;
+CREATE INDEX IF NOT EXISTS native_reminder_room_idx ON native_reminders(room_id);
+CREATE TABLE IF NOT EXISTS native_reminder_operations (
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ reminder_id text NOT NULL UNIQUE,
+ request_digest text NOT NULL,
+ PRIMARY KEY(account_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS native_reminder_operations_room_idx ON native_reminder_operations(room_id);
+COMMIT;

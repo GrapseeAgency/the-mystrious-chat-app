@@ -3694,18 +3694,47 @@ class PulseApi(
             }
         }
 
+    private val nativePersonalReminder = Regex("rem_[0-9a-f]{32}")
+    private fun reminderProof(raw: String, owner: String): JsonObject {
+        val root = PulseJson.parseToJsonElement(raw).jsonObject
+        check(root["reminderVersion"] == JsonPrimitive(1) && root["ownerId"] == JsonPrimitive(owner)) {
+            "Reminder was not confirmed for this signed-in account."
+        }
+        return root
+    }
+
     /** GET /api/reminders?userId=[&due=1] - due = remindAt ≤ now && firedAt null. */
     suspend fun reminders(userId: String, dueOnly: Boolean): PulseResult<RemindersPageDto> {
         val base = "/api/reminders?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") + if (dueOnly) "&due=1" else ""
         var cursor: String? = null
         val seen = mutableSetOf<String>()
         val items = linkedMapOf<String, ReminderItemDto>()
+        var nativeSnapshot: Boolean? = null
         do {
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             val suffix = cursor?.let { "&cursor=" + java.net.URLEncoder.encode(it, "UTF-8") }.orEmpty()
-            when (val page = get(base + suffix) { PulseJson.decodeFromString(RemindersPageDto.serializer(), it) }) {
+            when (val page = get(base + suffix, fresh = true) { raw ->
+                val decoded = PulseJson.decodeFromString(RemindersPageDto.serializer(), raw)
+                val root = PulseJson.parseToJsonElement(raw).jsonObject
+                if (root.containsKey("reminderVersion") || decoded.items.any { nativePersonalReminder.matches(it.id) }) {
+                    check(reminderProof(raw, userId)["dueOnly"] == JsonPrimitive(dueOnly) &&
+                        root["items"] is JsonArray && decoded.items.size <= 40 &&
+                        decoded.items.distinctBy { it.id }.size == decoded.items.size &&
+                        decoded.items.all {
+                            nativePersonalReminder.matches(it.id) && it.conversation.id == it.conversationId &&
+                                it.snippet == null && runCatching { java.time.Instant.parse(it.remindAt) }.isSuccess &&
+                                (!dueOnly || it.firedAt == null)
+                        }) { "Invalid signed reminder page." }
+                }
+                decoded
+            }) {
                 is PulseResult.Failure -> return page // never adopt a partial list as complete
                 is PulseResult.Success -> {
+                    val isNative = page.value.reminderVersion == 1
+                    if (nativeSnapshot != null && nativeSnapshot != isNative) {
+                        return PulseResult.Failure(PulseResult.Failure.Kind.SERVER, "Reminder scope changed while paging")
+                    }
+                    nativeSnapshot = isNative
                     page.value.items.forEach { items[it.id] = it }
                     cursor = page.value.nextCursor
                     if (cursor != null && (!seen.add(cursor!!) || seen.size > 1000)) {
@@ -3714,7 +3743,7 @@ class PulseApi(
                 }
             }
         } while (cursor != null)
-        return PulseResult.Success(RemindersPageDto(items.values.toList()))
+        return PulseResult.Success(RemindersPageDto(items.values.toList(), reminderVersion = 1.takeIf { nativeSnapshot == true }))
     }
 
     /** POST /api/reminders { userId, conversationId, messageId?, note?, remindAt } → { item }. */
@@ -3738,21 +3767,46 @@ class PulseApi(
                 if (clientId != null) put("clientId", clientId)
             },
         ) {
-            PulseJson.decodeFromString(
+            val item = PulseJson.decodeFromString(
                 ReminderItemDto.serializer(),
                 PulseJson.parseToJsonElement(it).unwrapOrRoot("item").toString(),
             )
+            if (nativePersonalReminder.matches(item.id)) {
+                val proof = reminderProof(it, userId)
+                check(clientId != null && proof["clientId"] == JsonPrimitive(clientId) &&
+                    proof["conversationId"] == JsonPrimitive(conversationId) && item.conversationId == conversationId &&
+                    proof["reviewedMessageId"] == JsonPrimitive(messageId.orEmpty()) &&
+                    (item.messageId == null || item.messageId == messageId) &&
+                    item.note == note.orEmpty().trim() && item.snippet == null &&
+                    java.time.Instant.parse(item.remindAt) == java.time.Instant.parse(remindAtIso)) {
+                    "Reminder creation did not confirm the reviewed request."
+                }
+            }
+            item
         }
 
     /** PATCH /api/reminders/{id} { userId } - owner-only resolve; the due loop calls this after the nudge. */
     suspend fun resolveReminder(reminderId: String, userId: String): PulseResult<ReminderResolveDto> =
         patch("/api/reminders/" + java.net.URLEncoder.encode(reminderId, "UTF-8"), jsonOf("userId" to userId)) {
-            PulseJson.decodeFromString(ReminderResolveDto.serializer(), it)
+            if (nativePersonalReminder.matches(reminderId)) {
+                val proof = reminderProof(it, userId)
+                check(proof["reminderId"] == JsonPrimitive(reminderId) && proof["state"] == JsonPrimitive("resolved"))
+            }
+            PulseJson.decodeFromString(ReminderResolveDto.serializer(), it).also { ack ->
+                if (nativePersonalReminder.matches(reminderId)) {
+                    check(ack.ok && runCatching { java.time.Instant.parse(ack.firedAt) }.isSuccess)
+                }
+            }
         }
 
     /** DELETE /api/reminders/{id} { userId } - owner-only cancel. */
     suspend fun deleteReminder(reminderId: String, userId: String): PulseResult<OkDto> =
         deleteWithBody("/api/reminders/" + java.net.URLEncoder.encode(reminderId, "UTF-8"), userId) {
+            if (nativePersonalReminder.matches(reminderId)) {
+                val proof = reminderProof(it, userId)
+                check(proof["reminderId"] == JsonPrimitive(reminderId) && proof["state"] == JsonPrimitive("cancelled") &&
+                    proof["ok"] == JsonPrimitive(true))
+            }
             PulseJson.decodeFromString(OkDto.serializer(), it)
         }
 

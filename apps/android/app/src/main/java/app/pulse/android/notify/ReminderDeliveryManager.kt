@@ -33,9 +33,9 @@ class ReminderDeliveryManager @Inject constructor(
     private val ledger = context.getSharedPreferences("reminder-delivery-v1", Context.MODE_PRIVATE)
     // SharedPreferences mutates its memory cache even when commit() fails.
     // Keep only confirmed writes visible to the delivery policy.
-    private val confirmed = ledger.all.mapNotNull { (key, value) ->
+    private val confirmed = java.util.concurrent.ConcurrentHashMap(ledger.all.mapNotNull { (key, value) ->
         (value as? String)?.let { runCatching { ReminderDeliveryGate.State.valueOf(it) }.getOrNull() }?.let { key to it }
-    }.toMap().toMutableMap()
+    }.toMap())
     private val gate = ReminderDeliveryGate(object : ReminderDeliveryGate.Store {
         override fun read(key: String) = confirmed[key]
         override fun write(key: String, state: ReminderDeliveryGate.State) {
@@ -63,7 +63,7 @@ class ReminderDeliveryManager @Inject constructor(
             gate.settleRemote(key(owner, reminder.id)) { ReminderNotifier.cancelWork(context, key(owner, reminder.id)) }
             return@withContext
         }
-        if (!isSelected(owner)) return@withContext
+        if (!isSelected(owner) || reminder.id.startsWith("rem_") && reminder.conversationId.isBlank()) return@withContext
         val at = PulseTime.epochMs(reminder.remindAt)
         if (at <= 0L) return@withContext
         gate.schedule(key(owner, reminder.id)) {
@@ -79,10 +79,29 @@ class ReminderDeliveryManager @Inject constructor(
         if (at > System.currentTimeMillis()) return@withContext ReminderDeliveryGate.Verdict.RETRY
         val selected = isSelected(owner)
         gate.deliver(key(owner, reminder.id), currentOwner = { selected }, post = {
+            val personal = reminder.id.startsWith("rem_")
             ReminderNotifier.show(context, key(owner, reminder.id), reminder.id,
-                reminder.note.ifBlank { "Reminder" }, reminder.snippet ?: reminder.conversation.name,
+                if (personal) "Reminder" else reminder.note.ifBlank { "Reminder" },
+                if (personal) "You have a personal reminder." else reminder.snippet ?: reminder.conversation.name,
                 reminder.conversationId.ifBlank { null }, reminder.messageId)
         })
+    }
+
+    private val absentNative = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    override suspend fun reconcileNative(owner: ReminderOwner, items: List<ReminderItemDto>) = withContext(Dispatchers.IO) {
+        if (!isSelected(owner)) return@withContext
+        val namespace = AccountStorageKey.namespace(owner.origin, owner.userId) + ":"
+        val visible = items.filter { it.id.startsWith("rem_") && it.conversationId.isNotBlank() && it.firedAt == null }
+            .mapTo(mutableSetOf()) { key(owner, it.id) }
+        for (entry in confirmed.keys) {
+            if (!entry.startsWith(namespace + "rem_")) continue
+            if (entry in visible) absentNative.remove(entry)
+            else if (!absentNative.add(entry) && isSelected(owner)) {
+                // Two complete snapshots tolerate an in-flight create that was not on the first page.
+                gate.disarm(entry) { ReminderNotifier.cancel(context, entry, entry.removePrefix(namespace)) }
+            }
+        }
     }
 
     override suspend fun finish(owner: ReminderOwner, id: String) = withContext(NonCancellable + Dispatchers.IO) {

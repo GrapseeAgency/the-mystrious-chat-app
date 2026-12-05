@@ -1356,14 +1356,27 @@ private struct RoomContent: View {
         chatBodyStyled9
         .sheet(isPresented: $wave7.remindersOpen) {
             let reminderAPI = session.api
+            let epoch = session.sessionGeneration
+            let current = {
+                !Task.isCancelled && session.sessionGeneration == epoch &&
+                    session.viewer?.id == reminderAPI.userId && session.api.baseURL == reminderAPI.baseURL &&
+                    session.api.authToken == reminderAPI.authToken && reminderAPI.authToken?.isEmpty == false
+            }
             Wave7RemindersSheet(
-                loadReminders: { try? await reminderAPI.reminders(dueOnly: false).items },
-                onCreate: { note, iso, anchored in
-                    await wave7.createReminder(api: reminderAPI, conversationId: conversation.id, note: note, remindAtIso: iso, anchored: anchored)
+                loadReminders: {
+                    guard current() else { return nil }
+                    let loaded = try? await reminderAPI.reminders(dueOnly: false).items
+                    return current() ? loaded : nil
                 },
-                onResolve: { id in wave7.resolveReminder(api: reminderAPI, id: id) },
-                onDelete: { id in wave7.deleteReminder(api: reminderAPI, id: id) },
+                onCreate: { note, iso, anchored in
+                    guard current() else { return false }
+                    let created = await wave7.createReminder(api: reminderAPI, conversationId: conversation.id, note: note, remindAtIso: iso, anchored: anchored)
+                    return current() && created
+                },
+                onResolve: { id in if current() { wave7.resolveReminder(api: reminderAPI, id: id) } },
+                onDelete: { id in if current() { wave7.deleteReminder(api: reminderAPI, id: id) } },
                 onJump: { item in
+                    guard current() else { return }
                     // R7 - web onReminderJump parity (chat-room.tsx:1093-1103):
                     // close the sheet first; a reminder anchored in THIS room
                     // jumps + flashes, another room navigates there with the
@@ -1386,6 +1399,7 @@ private struct RoomContent: View {
                 },
                 anchored: wave7.reminderAnchor,
             )
+            .id("\(epoch):\(conversation.id)")
         }
         .onChange(of: wave7.remindersOpen) { _, open in
             // R30-b - the header badge re-syncs after create/resolve/delete

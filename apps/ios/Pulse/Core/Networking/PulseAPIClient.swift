@@ -3519,6 +3519,29 @@ public struct PulseAPIClient: Sendable {
     }
 
     // MARK: reminders
+    private func isNativePersonalReminder(_ id: String) -> Bool {
+        id.range(of: #"^rem_[0-9a-f]{32}$"#, options: .regularExpression) != nil
+    }
+
+    private struct NativeReminderProof: Decodable {
+        let reminderVersion: Int
+        let ownerId: String
+        let dueOnly: Bool?
+        let conversationId: String?
+        let clientId: String?
+        let reviewedMessageId: String?
+        let reminderId: String?
+        let state: String?
+        let ok: Bool?
+    }
+
+    private func verifiedReminderProof(_ bytes: Data) throws -> NativeReminderProof {
+        let proof = try decoder.decode(NativeReminderProof.self, from: bytes)
+        guard proof.reminderVersion == 1, proof.ownerId == userId else {
+            throw Failure(kind: .validation, message: "Reminder was not confirmed for this signed-in account.")
+        }
+        return proof
+    }
 
     /// GET /api/reminders?userId=[&due=1] - due = remindAt ≤ now && firedAt null.
     public func reminders(dueOnly: Bool) async throws -> WireRemindersPage {
@@ -3527,27 +3550,56 @@ public struct PulseAPIClient: Sendable {
         var seen = Set<String>()
         var ids = Set<String>()
         var items: [WireReminderItem] = []
+        var native: Bool?
         repeat {
             try Task.checkCancellation()
-            let page: WireRemindersPage = try await get(base + (cursor.map { "&cursor=\(q($0))" } ?? ""))
+            let path = base + (cursor.map { "&cursor=\(q($0))" } ?? "")
+            var request = URLRequest(url: url(path))
+            request.cachePolicy = .reloadIgnoringLocalCacheData
+            let bytes = try await send(request, rejectsRedirects: true)
+            let page = try decoder.decode(WireRemindersPage.self, from: bytes)
+            let fields = try JSONSerialization.jsonObject(with: bytes) as? [String: Any]
+            let nativePage = fields?["reminderVersion"] != nil || page.items.contains(where: { isNativePersonalReminder($0.id) })
+            guard native == nil || native == nativePage else {
+                throw Failure(kind: .validation, message: "Reminder scope changed while paging.")
+            }
+            native = nativePage
+            if nativePage {
+                let proof = try verifiedReminderProof(bytes)
+                guard proof.dueOnly == dueOnly, page.items.count <= 40,
+                      Set(page.items.map(\.id)).count == page.items.count,
+                      page.items.allSatisfy({ row in
+                          isNativePersonalReminder(row.id) && row.conversation?.id == row.conversationId &&
+                          row.snippet == nil && row.remindAt.flatMap(PulseFormat.date) != nil &&
+                          (!dueOnly || row.firedAt == nil)
+                      }) else { throw Failure(kind: .validation, message: "Invalid signed reminder page.") }
+            }
             try Task.checkCancellation()
             items.append(contentsOf: page.items.filter { ids.insert($0.id).inserted })
             cursor = page.nextCursor
             if let cursor, !seen.insert(cursor).inserted || seen.count > 1000 { throw URLError(.badServerResponse) }
         } while cursor != nil
-        return WireRemindersPage(items: items)
+        return WireRemindersPage(items: items, reminderVersion: native == true ? 1 : nil)
     }
 
     /// POST /api/reminders { userId, conversationId, messageId?, note?, remindAt } → { item }.
     public func createReminder(conversationId: String, messageId: String?, note: String?, remindAtIso: String) async throws -> WireReminderItem {
-        // Section 10 item 11: journaled reminder identity.
-        let intent = await PulseSection8Journal.shared.enqueue(owner: userId, kind: "reminder-create", targetId: conversationId,
-            payload: ["messageId": messageId ?? "", "note": note ?? "", "remindAtIso": remindAtIso])
+        let payload = ["messageId": messageId ?? "", "note": note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "",
+            "remindAtIso": remindAtIso, "_gateway": baseURL.absoluteString]
+        guard authToken?.isEmpty == false,
+              let intent = await PulseSection8Journal.shared.enqueueOrReuseReminder(owner: userId, room: conversationId, payload: payload) else {
+            throw Failure(kind: .validation, message: "Could not save this reminder request.")
+        }
         do {
-            let item = try await createReminderCore(conversationId: conversationId, messageId: messageId, note: note, remindAtIso: remindAtIso, clientId: intent.clientId)
+            try Task.checkCancellation()
+            let item = try await createReminderCore(conversationId: conversationId, messageId: messageId, note: note,
+                remindAtIso: remindAtIso, clientId: intent.clientId)
+            try Task.checkCancellation()
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             return item
-        } catch let failure as Failure where failure.kind == .notFound || failure.kind == .forbidden {
+        } catch let failure as Failure where [400,403,404].contains(failure.status ?? 0) ||
+            failure.status == 410 && failure.code == "reminder_creation_gone" && failure.receiptClientId == intent.clientId {
+            try Task.checkCancellation()
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             throw failure
         }
@@ -3559,9 +3611,22 @@ public struct PulseAPIClient: Sendable {
         if let messageId { body["messageId"] = messageId }
         if let note { body["note"] = note }
         if let clientId { body["clientId"] = clientId }
-        let data = try await postRaw("/api/reminders", body: body)
-        if let page = try? envelope(WireReminderEnvelope.self, from: data), let item = page.item { return item }
-        return try envelope(WireReminderItem.self, from: data)
+        let data = try await postRaw("/api/reminders", body: body, rejectsRedirects: true)
+        let item: WireReminderItem
+        if let page = try? envelope(WireReminderEnvelope.self, from: data), let nested = page.item { item = nested }
+        else { item = try envelope(WireReminderItem.self, from: data) }
+        if isNativePersonalReminder(item.id) {
+            let proof = try verifiedReminderProof(data)
+            guard let clientId, proof.clientId == clientId, proof.conversationId == conversationId,
+                  item.conversationId == conversationId, proof.reviewedMessageId == (messageId ?? ""),
+                  item.messageId == nil || item.messageId == messageId,
+                  item.note == (note ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
+                  item.snippet == nil, let expected = PulseFormat.date(remindAtIso),
+                  item.remindAt.flatMap(PulseFormat.date) == expected else {
+                throw Failure(kind: .validation, message: "Reminder creation did not confirm the reviewed request.")
+            }
+        }
+        return item
     }
 
     /// Section 10 item 10: bounded stroke page (limit 1..500) - boards past
@@ -3578,13 +3643,33 @@ public struct PulseAPIClient: Sendable {
 
     /// PATCH /api/reminders/{id} { userId } - owner-only resolve.
     public func resolveReminder(_ reminderId: String) async throws -> WireReminderResolve {
-        let data = try await patchRaw("/api/reminders/\(q(reminderId))", body: ["userId": userId])
-        return try envelope(WireReminderResolve.self, from: data)
+        let data = try await patchRaw("/api/reminders/\(q(reminderId))", body: ["userId": userId], rejectsRedirects: true)
+        let result = try envelope(WireReminderResolve.self, from: data)
+        if isNativePersonalReminder(reminderId) {
+            let proof = try verifiedReminderProof(data)
+            guard proof.reminderId == reminderId, proof.state == "resolved", proof.ok == true,
+                  result.firedAt.flatMap(PulseFormat.date) != nil else {
+                throw Failure(kind: .validation, message: "Reminder resolution was not confirmed.")
+            }
+        }
+        return result
     }
 
     /// DELETE /api/reminders/{id} { userId } - owner-only cancel.
     public func deleteReminder(_ reminderId: String) async throws {
-        try await deleteRaw("/api/reminders/\(q(reminderId))", body: ["userId": userId])
+        if !isNativePersonalReminder(reminderId) {
+            try await deleteRaw("/api/reminders/\(q(reminderId))", body: ["userId": userId])
+            return
+        }
+        var request = URLRequest(url: url("/api/reminders/\(q(reminderId))"))
+        request.httpMethod = "DELETE"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["userId": userId])
+        let bytes = try await send(request, rejectsRedirects: true)
+        let proof = try verifiedReminderProof(bytes)
+        guard proof.reminderId == reminderId, proof.state == "cancelled", proof.ok == true else {
+            throw Failure(kind: .validation, message: "Reminder cancellation was not confirmed.")
+        }
     }
 
     // MARK: games

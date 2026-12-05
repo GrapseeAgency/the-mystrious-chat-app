@@ -33,7 +33,8 @@ public enum PulseReminderNotifications {
     /// room (web reminder-tap parity); nil keeps the notification tapless.
     public static func schedule(reminderId: String, note: String, remindAtEpochMs: Int64, conversationId: String? = nil, ownerId: String? = nil, messageId: String? = nil) {
         let content = UNMutableNotificationContent()
-        content.title = note.isEmpty ? "Reminder" : String(note.prefix(64))
+        let nativePersonal = reminderId.hasPrefix("rem_")
+        content.title = nativePersonal || note.isEmpty ? "Reminder" : String(note.prefix(64))
         content.body = "Reminder"
         content.sound = .default
         content.userInfo = Self.userInfo(reminderId: reminderId, conversationId: conversationId, messageId: messageId, ownerId: ownerId)
@@ -41,7 +42,7 @@ public enum PulseReminderNotifications {
         // ("Reply" text-input action → PulseQuickReplyCoordinator). Tapless
         // postings stay tapless - a Reply control without a routable room
         // would be a dead control.
-        if PulseQuickReply.applies(toConversationId: conversationId), ownerId?.isEmpty == false {
+        if !nativePersonal, PulseQuickReply.applies(toConversationId: conversationId), ownerId?.isEmpty == false {
             content.categoryIdentifier = PulseQuickReply.categoryId
         }
 
@@ -96,12 +97,13 @@ public enum PulseReminderNotifications {
         guard !Task.isCancelled else { return false }
         if delivered.contains(where: { $0.request.identifier == identifier }) { return true }
         let content = UNMutableNotificationContent()
-        content.title = note.isEmpty ? "Reminder" : String(note.prefix(64))
-        content.body = String(body.prefix(178))
+        let nativePersonal = reminderId.hasPrefix("rem_")
+        content.title = nativePersonal || note.isEmpty ? "Reminder" : String(note.prefix(64))
+        content.body = nativePersonal ? "You have a personal reminder." : String(body.prefix(178))
         content.sound = .default
         content.userInfo = Self.userInfo(reminderId: reminderId, conversationId: conversationId, messageId: messageId, ownerId: ownerId)
         // R10-b - same category stamp as schedule() (see above).
-        if PulseQuickReply.applies(toConversationId: conversationId), ownerId?.isEmpty == false {
+        if !nativePersonal, PulseQuickReply.applies(toConversationId: conversationId), ownerId?.isEmpty == false {
             content.categoryIdentifier = PulseQuickReply.categoryId
         }
         let request = UNNotificationRequest(
@@ -402,6 +404,35 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
 @MainActor
 enum PulseReminderDelivery {
     private static var flights: [String: UUID] = [:]
+    private static var absentNative = Set<String>()
+
+    static func reconcileNative(ownerId: String, items: [WireReminderItem], current: () -> Bool) async {
+        guard current() else { return }
+        let center = UNUserNotificationCenter.current()
+        let pending = await center.pendingNotificationRequests()
+        guard current() else { return }
+        let prefix = "pulse-reminder:\(ownerId.utf8.count):\(ownerId):rem_"
+        let visible = items.filter { $0.id.hasPrefix("rem_") && $0.conversationId?.isEmpty == false && $0.firedAt == nil }
+        let confirmed = Set(visible.map { PulseReminderNotifications.notificationID(reminderId: $0.id, ownerId: ownerId) })
+        let pendingKeys = Set(pending.map(\.identifier))
+        for id in pendingKeys where id.hasPrefix(prefix) {
+            if confirmed.contains(id) { absentNative.remove(id) }
+            else if !absentNative.insert(id).inserted {
+                center.removePendingNotificationRequests(withIdentifiers: [id])
+            }
+        }
+        absentNative = absentNative.filter { !$0.hasPrefix(prefix) || pendingKeys.contains($0) }
+        for item in visible {
+            guard current() else { return }
+            let id = PulseReminderNotifications.notificationID(reminderId: item.id, ownerId: ownerId)
+            guard !pendingKeys.contains(id), let date = item.remindAt.flatMap(PulseFormat.date), date > Date(),
+                  !UserDefaults.standard.bool(forKey: key(ownerId, item.id)),
+                  UserDefaults.standard.string(forKey: key(ownerId, item.id)) != "finished" else { continue }
+            PulseReminderNotifications.schedule(reminderId: item.id, note: "", remindAtEpochMs: Int64(date.timeIntervalSince1970 * 1000),
+                conversationId: item.conversationId, ownerId: ownerId, messageId: item.messageId)
+        }
+    }
+
     static func ownerKey(_ api: PulseAPIClient) -> String {
         let origin = api.baseURL.absoluteString
         return "\(origin.utf8.count):\(origin):\(api.userId)"

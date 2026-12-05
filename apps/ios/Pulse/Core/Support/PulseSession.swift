@@ -1755,25 +1755,40 @@ public final class PulseSession: ObservableObject {
                     continue
                 }
                 let api = self.api
-                if let due = try? await api.reminders(dueOnly: true).items, !due.isEmpty {
-                    guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == viewer.id else { return }
+                let current = {
+                    !Task.isCancelled && self.generation == epoch && self.viewer?.id == viewer.id &&
+                        self.api.baseURL == api.baseURL && self.api.authToken == api.authToken
+                }
+                let native = self.usesGoRealtime
+                let response = try? await api.reminders(dueOnly: !native)
+                guard current() else { return }
+                if native, let response, response.reminderVersion == 1 {
+                    await PulseReminderDelivery.reconcileNative(ownerId: PulseReminderDelivery.ownerKey(api),
+                        items: response.items, current: current)
+                }
+                if let due = response?.items.filter({ item in
+                    guard native else { return true }
+                    return item.firedAt == nil && item.conversationId?.isEmpty == false &&
+                        item.remindAt.flatMap(PulseFormat.date).map { $0 <= Date() } == true
+                }), !due.isEmpty {
+                    guard current() else { return }
                     for item in due {
                         let note = (item.note?.isEmpty == false) ? item.note! : "Reminder"
                         let body = item.snippet ?? item.conversation?.name ?? ""
                         // R2-D - the conversationId rides the userInfo so the
                         // tap deep-links into the room (web reminder parity).
-                        guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == viewer.id else { return }
+                        guard current() else { return }
                         let deliveryOwner = PulseReminderDelivery.ownerKey(api)
                         let queued = await PulseReminderDelivery.queueOnce(ownerId: deliveryOwner, reminderId: item.id,
                             retract: { PulseReminderNotifications.cancel(reminderId: item.id, ownerId: deliveryOwner) }) {
                             let accepted = await PulseReminderNotifications.showNow(reminderId: item.id, note: note, body: body, conversationId: item.conversationId, ownerId: deliveryOwner, messageId: item.messageId)
-                            guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == viewer.id else {
+                            guard current() else {
                                 if accepted { PulseReminderNotifications.cancel(reminderId: item.id, ownerId: deliveryOwner) }
                                 return false
                             }
                             return accepted
                         }
-                        guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == viewer.id else { return }
+                        guard current() else { return }
                         if queued { _ = try? await api.resolveReminder(item.id) }
                     }
                 }

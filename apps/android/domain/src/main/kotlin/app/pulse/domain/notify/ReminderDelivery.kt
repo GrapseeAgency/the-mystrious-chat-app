@@ -8,6 +8,7 @@ data class ReminderOwner(val userId: String, val origin: String)
 interface ReminderEffects {
     suspend fun schedule(owner: ReminderOwner, reminder: ReminderItemDto)
     suspend fun finish(owner: ReminderOwner, id: String)
+    suspend fun reconcileNative(owner: ReminderOwner, items: List<ReminderItemDto>) = Unit
 
     object None : ReminderEffects {
         override suspend fun schedule(owner: ReminderOwner, reminder: ReminderItemDto) = Unit
@@ -19,7 +20,7 @@ interface ReminderEffects {
  * Store writes must be durable before returning. OS acceptance is not proof of
  * human delivery. No network or suspend callbacks run while holding this lock. */
 class ReminderDeliveryGate(private val store: Store) {
-    enum class State { ARMED, ACCEPTED, FINISHED }
+    enum class State { ARMED, ACCEPTED, FINISHED, SUSPENDED }
     enum class Verdict { ACCEPTED, BLOCKED, RETRY }
     interface Store {
         fun read(key: String): State?
@@ -40,7 +41,7 @@ class ReminderDeliveryGate(private val store: Store) {
     @Synchronized fun deliver(key: String, currentOwner: () -> Boolean, post: () -> Boolean): Verdict {
         if (!currentOwner()) return Verdict.BLOCKED
         when (store.read(key)) {
-            State.FINISHED -> return Verdict.BLOCKED
+            State.FINISHED, State.SUSPENDED -> return Verdict.BLOCKED
             State.ACCEPTED -> return Verdict.ACCEPTED
             else -> Unit
         }
@@ -58,6 +59,11 @@ class ReminderDeliveryGate(private val store: Store) {
         store.write(key, State.FINISHED)
         acceptedInMemory.remove(key)
         cancelPending()
+    }
+
+    @Synchronized fun disarm(key: String, cancel: () -> Unit) {
+        if (store.read(key) == State.ARMED) store.write(key, State.SUSPENDED)
+        cancel()
     }
 
     @Synchronized fun finish(key: String, cancel: () -> Unit) {

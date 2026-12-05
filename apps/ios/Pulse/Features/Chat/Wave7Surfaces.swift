@@ -317,9 +317,10 @@ final class Wave7RoomActions: ObservableObject {
                     note: note,
                     remindAtIso: remindAtIso,
                 )
+                try Task.checkCancellation()
                 // Tier 1 - schedule the local fire (offline-capable); the
                 // conversationId rides the userInfo so the tap opens the room.
-                if let iso = item.remindAt {
+                if item.firedAt == nil, item.conversationId?.isEmpty == false, let iso = item.remindAt {
                     let ms = Self.epochMs(from: iso)
                     if let ms {
                         PulseReminderNotifications.requestAuthorization()
@@ -328,7 +329,8 @@ final class Wave7RoomActions: ObservableObject {
                 }
                 toast("Reminder set")
                 return true
-            } catch {
+            } catch is CancellationError { return false }
+            catch {
                 toast(describe(error), isError: true)
                 return false
             }
@@ -344,7 +346,7 @@ final class Wave7RoomActions: ObservableObject {
     func deleteReminder(api: PulseAPIClient, id: String) {
         confirmedMutation(key: "reminder:\(id)", success: "Reminder canceled", operation: {
             do { try await api.deleteReminder(id) }
-            catch let error as PulseAPIClient.Failure where error.kind == .notFound {
+            catch let error as PulseAPIClient.Failure where error.kind == .notFound && !id.hasPrefix("rem_") {
                 // A lost successful DELETE response is safe to reconcile as absent.
             }
         }, onSuccess: { self.finishReminder(api: api, id: id) })

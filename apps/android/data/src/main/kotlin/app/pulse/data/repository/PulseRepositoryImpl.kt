@@ -462,12 +462,22 @@ class PulseRepositoryImpl constructor(
                         intent.clientId)
                 }
                 "reminder-create" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    api.createReminder(owner, intent.targetId,
-                        (body["messageId"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["note"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["remindAtIso"] as kotlinx.serialization.json.JsonPrimitive).content,
-                        intent.clientId)
+                    val binding = captureSignedGateway() ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                    if (binding.account.owner != owner || binding.account.epoch != epoch ||
+                        (body["_gateway"] as? JsonPrimitive)?.content != binding.account.gateway) continue
+                    val time = (body["remindAtIso"] as? JsonPrimitive)?.content ?: continue
+                    val result = inSignedGateway(binding) {
+                        it.createReminder(owner, intent.targetId, (body["messageId"] as? JsonPrimitive)?.content,
+                            (body["note"] as? JsonPrimitive)?.content, time, intent.clientId)
+                    }
+                    if (!signedGatewayCurrent(binding)) return
+                    if (result is PulseResult.Failure && result.status == 410 &&
+                        result.code == "reminder_creation_gone" && result.receiptClientId == intent.clientId) {
+                        section8Journal.confirm(owner, intent.clientId)
+                        continue
+                    }
+                    result
                 }
                 "redpacket-create" -> api.createRedPacket(owner, intent.targetId,
                     (kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).jsonObject["total"] as kotlinx.serialization.json.JsonPrimitive).content.toLong(),
@@ -7420,70 +7430,87 @@ class PulseRepositoryImpl constructor(
     override suspend fun checkinEvent(eventId: String): Result<CheckinResultDto> =
         signedCalendarRequest { client, owner -> client.checkinEvent(eventId, owner) }
 
-    override suspend fun reminders(dueOnly: Boolean): Result<RemindersPageDto> =
-        when (val r = api.reminders(viewerId ?: "", dueOnly)) {
-            is PulseResult.Success -> {
-                if (!dueOnly) runCatching {
-                    cachePut("reminders:${viewerId ?: "anon"}", PulseJson.encodeToString(RemindersPageDto.serializer(), r.value))
-                }
-                reminderOwner?.let { owner ->
-                    for (item in r.value.items) reminderEffects.schedule(owner, item)
-                }
-                Result.success(r.value)
+    override suspend fun reminders(dueOnly: Boolean): Result<RemindersPageDto> {
+        val binding = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Return to the signed-in reminders account."))
+        val local = reminderOwner
+        val result = signedGatewayResult(inSignedGateway(binding) { it.reminders(binding.account.owner, dueOnly) })
+        if (signedGatewayCurrent(binding)) result.onSuccess { page ->
+            if (!dueOnly) runCatching {
+                cachePut("reminders:${binding.account.owner}", PulseJson.encodeToString(RemindersPageDto.serializer(), page))
             }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+            if (local != null && reminderOwner == local) {
+                for (item in page.items) {
+                    if (!signedGatewayCurrent(binding)) break
+                    reminderEffects.schedule(local, item)
+                }
+                if (!dueOnly && page.reminderVersion == 1 && signedGatewayCurrent(binding)) {
+                    reminderEffects.reconcileNative(local, page.items)
+                }
+            }
         }
+        return result
+    }
 
-    override suspend fun createReminder(conversationId: String, messageId: String?, note: String?, remindAtIso: String): Result<ReminderItemDto> {
-        // Section 10 item 11: journaled reminder identity.
-        val intent = runCatching {
-            section8Journal.enqueue(viewerId ?: "", "reminder-create", conversationId,
-                kotlinx.serialization.json.buildJsonObject {
-                    if (messageId != null) put("messageId", kotlinx.serialization.json.JsonPrimitive(messageId))
-                    if (note != null) put("note", kotlinx.serialization.json.JsonPrimitive(note))
-                    put("remindAtIso", kotlinx.serialization.json.JsonPrimitive(remindAtIso))
-                })
-        }.getOrNull()
-        return when (val r = api.createReminder(viewerId ?: "", conversationId, messageId, note, remindAtIso, intent?.clientId)) {
-            is PulseResult.Success -> {
-                intent?.let { section8Journal.confirm(viewerId ?: "", it.clientId) }
-                reminderOwner?.let { reminderEffects.schedule(it, r.value) }
-                Result.success(r.value)
+    override suspend fun createReminder(conversationId: String, messageId: String?, note: String?,
+        remindAtIso: String): Result<ReminderItemDto> {
+        val binding = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Return to the signed-in reminders account."))
+        val owner = binding.account.owner
+        val local = reminderOwner
+        val payload = buildJsonObject {
+            put("_gateway", binding.account.gateway)
+            messageId?.takeIf { it.isNotBlank() }?.let { put("messageId", it) }
+            note?.trim()?.takeIf { it.isNotEmpty() }?.let { put("note", it) }
+            put("remindAtIso", remindAtIso)
+        }
+        val intent = try { section8Journal.enqueueOrReuseReminder(owner, conversationId, payload) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (e: Exception) { return Result.failure(e) }
+        val reply = inSignedGateway(binding) {
+            it.createReminder(owner, conversationId, messageId, note, remindAtIso, intent.clientId)
+        }
+        if (signedGatewayCurrent(binding)) {
+            if (reply is PulseResult.Success || reply is PulseResult.Failure && (reply.status in setOf(400,403,404) ||
+                reply.status == 410 && reply.code == "reminder_creation_gone" && reply.receiptClientId == intent.clientId)) {
+                section8Journal.confirm(owner, intent.clientId)
             }
-            is PulseResult.Failure -> {
-                if (r.kind in PERMANENT_SECTION8_FAILURES) intent?.let { section8Journal.confirm(viewerId ?: "", it.clientId) }
-                Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+            if (reply is PulseResult.Success && local != null && reminderOwner == local && signedGatewayCurrent(binding)) {
+                reminderEffects.schedule(local, reply.value)
             }
+        }
+        return signedGatewayResult(reply)
+    }
+
+    private suspend fun resolveSignedReminder(reminderId: String, finishAlert: Boolean): Result<ReminderResolveDto> {
+        val binding = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Return to the signed-in reminders account."))
+        val local = reminderOwner
+        val reply = inSignedGateway(binding) { it.resolveReminder(reminderId, binding.account.owner) }
+        return signedGatewayResult(reply).mapCatching { ack ->
+            check(ack.ok) { "Invalid reminder acknowledgement" }
+            if (finishAlert && signedGatewayCurrent(binding) && local != null && reminderOwner == local) {
+                reminderEffects.finish(local, reminderId)
+            }
+            ack
         }
     }
 
     override suspend fun resolveReminder(reminderId: String): Result<ReminderResolveDto> =
-        when (val r = api.resolveReminder(reminderId, viewerId ?: "")) {
-            is PulseResult.Success -> {
-                if (!r.value.ok) Result.failure(IllegalStateException("Invalid reminder acknowledgement"))
-                else {
-                    reminderOwner?.let { reminderEffects.finish(it, reminderId) }
-                    Result.success(r.value)
-                }
-            }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        resolveSignedReminder(reminderId, true)
 
-    override suspend fun deleteReminder(reminderId: String): Result<Unit> =
-        when (val r = api.deleteReminder(reminderId, viewerId ?: "")) {
-            is PulseResult.Success -> {
-                reminderOwner?.let { reminderEffects.finish(it, reminderId) }
-                Result.success(Unit)
-            }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+    override suspend fun deleteReminder(reminderId: String): Result<Unit> {
+        val binding = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Return to the signed-in reminders account."))
+        val local = reminderOwner
+        return signedGatewayResult(inSignedGateway(binding) { it.deleteReminder(reminderId, binding.account.owner) }).mapCatching {
+            check(it.ok) { "Invalid reminder cancellation" }
+            if (signedGatewayCurrent(binding) && local != null && reminderOwner == local) reminderEffects.finish(local, reminderId)
         }
+    }
 
     override suspend fun acknowledgeReminderDelivery(reminderId: String): Result<ReminderResolveDto> =
-        when (val r = api.resolveReminder(reminderId, viewerId ?: "")) {
-            is PulseResult.Success -> if (r.value.ok) Result.success(r.value)
-                else Result.failure(IllegalStateException("Invalid reminder acknowledgement"))
-            is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
-        }
+        resolveSignedReminder(reminderId, false)
 
     override fun reminderDeliveryOwner(): app.pulse.domain.notify.ReminderOwner? = reminderOwner
 

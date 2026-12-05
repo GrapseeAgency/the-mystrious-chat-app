@@ -2234,29 +2234,32 @@ fun ChatRoomScreen(
         }
     }
     if (viewModel.remindersOpen) {
-        RemindersSheet(
-            viewerId = viewerId ?: "",
-            load = { viewModel.reminders() },
-            onCreate = { note, iso, anchor -> viewModel.createReminder(note, iso, anchor) },
-            onResolve = { id -> viewModel.resolveReminder(id) },
-            onDelete = { id -> viewModel.deleteReminder(id) },
-            // R7 item 4 - web REMINDER_JUMP_EVENT parity (reminders-sheet.tsx
-            // jump()): dismiss the sheet, then jump to the anchored message -
-            // this room's engine (flash + bounded expansion) or another room
-            // via the jump-payload nav route.
-            onJump = { r ->
-                viewModel.remindersOpen = false
-                val mid = r.messageId
-                when {
-                    mid.isNullOrBlank() -> {}
-                    r.conversationId == viewModel.conversationId -> viewModel.jumpTo(mid)
-                    else -> onJumpToRoom(r.conversationId, mid)
-                }
-            },
-            anchoredMessageId = viewModel.reminderAnchor.value,
-            onDismiss = { viewModel.remindersOpen = false },
-        )
+        androidx.compose.runtime.key(viewerId, viewModel.conversationId) {
+            RemindersSheet(
+                viewerId = viewerId ?: "",
+                load = { viewModel.reminders() },
+                onCreate = { note, iso, anchor -> viewModel.createReminder(note, iso, anchor) },
+                onResolve = { id -> viewModel.resolveReminder(id) },
+                onDelete = { id -> viewModel.deleteReminder(id) },
+                // R7 item 4 - web REMINDER_JUMP_EVENT parity (reminders-sheet.tsx
+                // jump()): dismiss the sheet, then jump to the anchored message -
+                // this room's engine (flash + bounded expansion) or another room
+                // via the jump-payload nav route.
+                onJump = { r ->
+                    viewModel.remindersOpen = false
+                    val mid = r.messageId
+                    when {
+                        mid.isNullOrBlank() -> {}
+                        r.conversationId == viewModel.conversationId -> viewModel.jumpTo(mid)
+                        else -> onJumpToRoom(r.conversationId, mid)
+                    }
+                },
+                anchoredMessageId = viewModel.reminderAnchor.value,
+                onDismiss = { viewModel.remindersOpen = false },
+            )
+        }
     }
+
     if (viewModel.leaderboardOpen) {
         LeaderboardSheet(
             loadRoom = { viewModel.leaderboard(viewModel.conversationId) },

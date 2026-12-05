@@ -341,7 +341,8 @@ class MainActivity : FragmentActivity() {
                                 for (item in items) {
                                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                     val at = app.pulse.core.time.PulseTime.epochMs(item.remindAt)
-                                    if (item.firedAt != null || at <= 0 || at > System.currentTimeMillis()) continue
+                                    if (item.firedAt != null || at <= 0 || at > System.currentTimeMillis() ||
+                                        item.id.startsWith("rem_") && item.conversationId.isBlank()) continue
                                     if (reminderDelivery.deliver(owner, item) == app.pulse.domain.notify.ReminderDeliveryGate.Verdict.ACCEPTED) {
                                         bound.acknowledgeReminderDelivery(item.id)
                                     }

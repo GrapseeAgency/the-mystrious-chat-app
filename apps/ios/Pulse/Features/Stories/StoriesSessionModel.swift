@@ -202,16 +202,19 @@ public final class StoriesSessionModel: ObservableObject {
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "reminder-create":
+                guard intent.payload["_gateway"] == api.baseURL.absoluteString, api.authToken != nil,
+                      session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { continue }
                 do {
                     _ = try await api.createReminderCore(conversationId: intent.targetId,
                         messageId: intent.payload["messageId"].flatMap { $0.isEmpty ? nil : $0 },
                         note: intent.payload["note"].flatMap { $0.isEmpty ? nil : $0 },
                         remindAtIso: intent.payload["remindAtIso"] ?? "",
                         clientId: intent.clientId)
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
-                } catch let failure as PulseAPIClient.Failure where failure.kind == .validation || failure.kind == .notFound {
-                    guard ownsSession, !Task.isCancelled else { return }
+                } catch let failure as PulseAPIClient.Failure where [400,403,404].contains(failure.status ?? 0) ||
+                    failure.status == 410 && failure.code == "reminder_creation_gone" && failure.receiptClientId == intent.clientId {
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "redpacket-create":

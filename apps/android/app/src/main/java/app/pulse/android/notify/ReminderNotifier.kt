@@ -146,9 +146,12 @@ object ReminderNotifier {
 
     fun schedule(context: Context, owner: ReminderOwner, reminder: ReminderItemDto, at: Long) {
         val key = "${app.pulse.data.local.AccountStorageKey.namespace(owner.origin, owner.userId)}:${reminder.id}"
+        val scheduled = if (reminder.id.startsWith("rem_")) reminder.copy(
+            note = "", snippet = null, conversation = reminder.conversation.copy(name = ""),
+        ) else reminder
         val data = Data.Builder()
             .putString("owner", owner.userId).putString("origin", owner.origin)
-            .putString("reminder", PulseJson.encodeToString(ReminderItemDto.serializer(), reminder))
+            .putString("reminder", PulseJson.encodeToString(ReminderItemDto.serializer(), scheduled))
             .build()
         val request = OneTimeWorkRequestBuilder<ReminderWorker>()
             .setInitialDelay((at - System.currentTimeMillis()).coerceAtLeast(0), TimeUnit.MILLISECONDS)

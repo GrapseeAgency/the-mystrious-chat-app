@@ -320,7 +320,9 @@ data class ReminderItemDto(
 )
 
 @Serializable
-data class RemindersPageDto(val items: List<ReminderItemDto> = emptyList(), val nextCursor: String? = null)
+data class RemindersPageDto(
+    val items: List<ReminderItemDto> = emptyList(), val nextCursor: String? = null, val reminderVersion: Int? = null,
+)
 
 // Quick phrases (F-MS-29) - GET/POST/DELETE /api/users/{id}/phrases
 
