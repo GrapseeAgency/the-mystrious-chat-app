@@ -2451,6 +2451,7 @@ private fun AccessibilitySection(
             SettingsPillPicker(value=sensitivity.sensitivity.wire,options=listOf("light" to "Light","standard" to "Standard","firm" to "Firm"),
                 glyphFor={"LAccessibility"},onChange={MagicGestureDeviceSettings.setSensitivity(device,MagicGestureSensitivity.from(it))})
         }
+        app.pulse.ui.media.MagicGestureSwipePractice(Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
     }
     SettingsGroup("Contrast"){
         val systemContrast=app.pulse.ui.LocalPulseSystemHighContrast.current

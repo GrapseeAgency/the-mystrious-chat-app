@@ -7243,10 +7243,7 @@ struct AnuxeveInteractiveMessage: View {
                     }.buttonStyle(.plain)
                     .accessibilityLabel("Reveal Magic message")
                     .accessibilityHint("Tap to read the message.")
-                    .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded {
-                        let horizontal = abs($0.translation.width)
-                        if showSwipe, horizontal >= sensitivity.swipeDistance, horizontal > 1.25 * abs($0.translation.height) { reveal() }
-                    }, including: showSwipe && revealPhase == .active ? .all : .subviews)
+                    .magicRevealSwipe(enabled: showSwipe && revealPhase == .active, sensitivity: sensitivity, reveal: reveal)
                     .disabled(revealPhase != .active)
                     if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal) }
                     if showBlow { AnuxeveBlowReveal(reveal: reveal) }

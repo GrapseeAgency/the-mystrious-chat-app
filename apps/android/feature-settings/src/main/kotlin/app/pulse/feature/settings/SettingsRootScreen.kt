@@ -1348,6 +1348,7 @@ fun AccessibilitySection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             }
         }
         Text("Changes swipe and shake strength only. Tap and microphone behavior stay the same.",style=MaterialTheme.typography.bodySmall)
+        app.pulse.ui.media.MagicGestureSwipePractice()
         if(textSizeError)Text("Couldn't save text size.",color=MaterialTheme.colorScheme.error)
 
         RowToggle(

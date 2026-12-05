@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// Reveal controls are device-local because sensor hardware and microphone
 /// permission are granted on this device, not by another signed-in device.
@@ -37,5 +37,56 @@ enum MagicInputLease {
         guard owns(id) else { return }
         owner = nil
         cancelOwner = nil
+    }
+}
+
+private struct MagicRevealSwipe: ViewModifier {
+    let enabled: Bool
+    let sensitivity: MagicGestureSensitivity
+    let reveal: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { value in
+                let horizontal = abs(value.translation.width)
+                if enabled, horizontal >= sensitivity.swipeDistance,
+                   horizontal > 1.25 * abs(value.translation.height) { reveal() }
+            }, including: enabled ? .all : .subviews)
+            // A preference change cancels an existing drag rather than
+            // completing it with a threshold different from the one reviewed.
+            .id("\(enabled):\(sensitivity.rawValue)")
+    }
+}
+
+extension View {
+    func magicRevealSwipe(enabled: Bool, sensitivity: MagicGestureSensitivity, reveal: @escaping () -> Void) -> some View {
+        modifier(MagicRevealSwipe(enabled: enabled, sensitivity: sensitivity, reveal: reveal))
+    }
+}
+
+struct MagicGestureSwipePractice: View {
+    @AppStorage(MagicGestureDeviceSettings.swipe) private var swipe = true
+    @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityValue = "standard"
+    @State private var revealed = false
+
+    private var sensitivity: MagicGestureSensitivity {
+        MagicGestureSensitivity(rawValue: sensitivityValue) ?? .standard
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Practice on this device. No motion sensor or microphone is used.")
+                .font(.caption).foregroundStyle(.secondary)
+            Button { revealed.toggle() } label: {
+                Text(revealed ? "Revealed · Tap to reset" : (swipe ? "Practice reveal · Swipe or tap" : "Swipe is off · Tap to practice"))
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(.horizontal, 12)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .magicRevealSwipe(enabled: swipe && !revealed, sensitivity: sensitivity) { revealed = true }
+        }
+        .onChange(of: swipe) { _, _ in revealed = false }
+        .onChange(of: sensitivity) { _, _ in revealed = false }
     }
 }

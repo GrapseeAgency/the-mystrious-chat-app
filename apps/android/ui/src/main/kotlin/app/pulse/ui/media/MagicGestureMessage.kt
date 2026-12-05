@@ -41,19 +41,10 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
     val reveal: () -> Unit = { if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) revealed = true }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!active || !revealed) {
-            val swipe = if (active && gestures.swipe) Modifier.pointerInput(id, content, gestures.sensitivity) {
-                val threshold = gestures.sensitivity.swipeDp.dp.toPx()
-                var distance = 0f
-                detectHorizontalDragGestures(
-                    onDragStart = { distance = 0f },
-                    onDragCancel = { distance = 0f },
-                    onDragEnd = { if (abs(distance) >= threshold) reveal() },
-                ) { change, delta -> change.consume(); distance += delta }
-            } else Modifier
             Column(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .border(1.dp, color.copy(alpha = .25f), RoundedCornerShape(12.dp))
                 .clickable(enabled = active, role = Role.Button, onClickLabel = "Reveal message", onClick = reveal)
-                .then(swipe).padding(12.dp)) {
+                .magicRevealSwipe(id, content, active && gestures.swipe, gestures.sensitivity, reveal).padding(12.dp)) {
                 Text("✧ Magic reveal", color = color, fontSize = 14.sp)
                 Column(Modifier.width(104.dp).blur(3.dp).padding(vertical = 7.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -70,5 +61,52 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
             Text("Cover again", color = color, fontSize = 12.sp, modifier = Modifier.heightIn(min = 48.dp)
                 .clickable(role = Role.Button) { revealed = false }.padding(vertical = 12.dp))
         }
+    }
+}
+
+private fun Modifier.magicRevealSwipe(
+    id: String,
+    content: String,
+    enabled: Boolean,
+    sensitivity: MagicGestureSensitivity,
+    onReveal: () -> Unit,
+): Modifier {
+    if (!enabled) return this
+    return pointerInput(id, content, sensitivity) {
+        val threshold = sensitivity.swipeDp.dp.toPx()
+        var distance = 0f
+        detectHorizontalDragGestures(
+            onDragStart = { distance = 0f },
+            onDragCancel = { distance = 0f },
+            onDragEnd = { if (abs(distance) >= threshold) onReveal() },
+        ) { change, delta -> change.consume(); distance += delta }
+    }
+}
+
+/** Local practice uses the same swipe recognizer as a covered message. */
+@Composable
+fun MagicGestureSwipePractice(modifier: Modifier = Modifier) {
+    val options by MagicGestureDeviceSettings.observe()
+    var revealed by remember(options.swipe, options.sensitivity) { mutableStateOf(false) }
+    val reveal: () -> Unit = { revealed = true }
+    val accent = androidx.compose.material3.MaterialTheme.colorScheme.onSurface
+    val shape = RoundedCornerShape(12.dp)
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("Practice on this device. No motion sensor or microphone is used.", fontSize = 12.sp, color = accent)
+        Text(
+            when {
+                revealed -> "Revealed · Tap to reset"
+                options.swipe -> "Practice reveal · Swipe or tap"
+                else -> "Swipe is off · Tap to practice"
+            },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .border(1.dp, accent.copy(alpha = .6f), shape)
+                .clickable(role = Role.Button, onClickLabel = if (revealed) "Reset practice" else "Reveal practice") {
+                    revealed = !revealed
+                }
+                .magicRevealSwipe("practice", "", options.swipe && !revealed, options.sensitivity, reveal)
+                .padding(12.dp),
+            color = accent,
+        )
     }
 }

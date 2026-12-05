@@ -1060,6 +1060,7 @@ struct SettingsView: View {
                 options:[("light","Light"),("standard","Standard"),("firm","Firm")])
             Text("Changes swipe and shake strength only. Tap and microphone behavior stay the same.")
                 .font(.caption).foregroundStyle(.secondary)
+            MagicGestureSwipePractice()
             toggleRow(icon: "accessibility", title: "Reduced motion", description: "Calm the interface - instant transitions, no ambient particles or message effects.", isOn: prefs.reducedMotion) {
                 prefs.setReducedMotion($0)
             }
