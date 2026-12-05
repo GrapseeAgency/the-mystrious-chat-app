@@ -160,6 +160,71 @@ private data class SupportCloseReview(
  val ticket: String, val version: String, val subject: String,
 )
 
+private data class HelpCenterArticle(
+ val id: String, val title: String, val category: String, val keywords: String, val answer: String,
+) {
+ val searchWords = helpCenterWords("$title $category $keywords $answer")
+}
+
+private val helpCenterNonWords = Regex("[^\\p{L}\\p{N}]+")
+private val helpCenterDiacritics = Regex("\\p{M}+")
+
+private fun helpCenterWords(text: String): List<String> =
+ java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD)
+  .replace(helpCenterDiacritics, "").lowercase(java.util.Locale.ROOT)
+  .split(helpCenterNonWords).filter { it.isNotBlank() }
+
+private val helpCenterArticles = listOf(
+ HelpCenterArticle("password", "Reset a forgotten password", "Account", "login sign in recover email otp code", "On the sign-in screen, choose Forgot password? Enter the recovery code there. Never send a recovery code or password to support."),
+ HelpCenterArticle("drafts", "Find drafts and queued messages", "Chat", "offline pending outbox retry unsent discard", "Open Settings → Chat → Drafts & outbox. Review a saved draft or queued send before discarding it. A send already in progress may still arrive."),
+ HelpCenterArticle("timer", "Set an auto-delete timer", "Chat", "disappearing message expiry retention delete", "Open Settings → Chat → Auto-delete timer and choose a chat to review its setting. Changes apply to new messages; they do not reset earlier messages."),
+ HelpCenterArticle("audience", "Review your story audience", "Connections", "starlink stories visibility privacy close friends circle audience", "Open Settings → Connections → Story audience & close friends to review the default and manage your circle. Check the audience shown in the Story composer before posting."),
+ HelpCenterArticle("requests", "Manage Spark and Flare requests", "Connections", "pending follow followers approval auto accept rules cap limit", "Open Settings → Connections to review which requests you allow, active auto-accept rules, and your connection limit. Lowering the limit keeps existing connections."),
+ HelpCenterArticle("notifications", "Use quiet hours", "Notifications", "mute notifications sound vibration night do not disturb dnd", "Open Settings → Notifications → Quiet hours to choose the time window. Device notification permissions and alert settings still apply."),
+ HelpCenterArticle("blocked", "Review blocked accounts", "Privacy", "block unblock safety direct chat", "Open Settings → Privacy & Security → Blocked accounts to review the list. Blocking prevents the account from messaging you in direct chats."),
+ HelpCenterArticle("voice", "Use voice to navigate chats", "Accessibility", "voice access voice control speech labels numbers dictate accessibility talk hands free", "Open Settings → Accessibility → Voice controls for device setup and chat command names. Anuxeve does not listen for commands."),
+ HelpCenterArticle("cache", "Clear the image cache", "Data & Storage", "storage disk downloaded photos images network space clear cache", "Open Settings → Data & Storage → Cache management → Clear image cache. This clears replaceable image copies, not messages, drafts, or saved files."),
+)
+
+@Composable
+private fun AnuxeveOfflineHelpCenter(expanded: Boolean, onToggle: () -> Unit) {
+ TextButton(onClick = onToggle) {
+  Text(if (expanded) "Close Help Center" else "Help Center")
+ }
+ if (!expanded) return
+ // Search state belongs to the open panel only, and is never sent or saved.
+ var query by remember { mutableStateOf("") }
+ val results = remember(query) {
+  val words = helpCenterWords(query).distinct()
+  if (words.isEmpty()) helpCenterArticles else helpCenterArticles.filter { article ->
+   words.all { word -> article.searchWords.any { it.startsWith(word) } }
+  }
+ }
+ Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+  Text("Search guides on this device. No internet connection needed.", style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+  OutlinedTextField(
+   value = query,
+   onValueChange = { query = it.take(120) },
+   label = { Text("Search help") },
+   singleLine = true,
+   modifier = Modifier.fillMaxWidth(),
+  )
+  if (query.isNotEmpty()) TextButton(onClick = { query = "" }) { Text("Clear search") }
+  if (results.isEmpty()) {
+   Text("No guides match. Try a shorter search, or contact support below.",
+    style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted,
+    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+  }
+  results.forEach { article -> key(article.id) {
+   Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Text(article.category, style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.accent)
+    Text(article.title, style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
+    Text(article.answer, style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+   }
+  } }
+ }
+}
+
 @Composable
 internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifier:Modifier=Modifier){
  val epoch=repository.attachmentSessionKey()
@@ -315,20 +380,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    verticalArrangement=Arrangement.spacedBy(8.dp),
   ){
    Text("Support",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
-   TextButton(onClick = { helpOpen = !helpOpen }) {
-    Text(if (helpOpen) "Close Help Center" else "Help Center")
-   }
-   if (helpOpen) {
-    listOf(
-     "Reset your password" to "Choose Forgot password on the sign-in screen. Use the code from your inbox on the recovery screen. Never send a code or password to support.",
-     "Review drafts and queued sends" to "Open Settings → Chat to review drafts and queued messages before clearing or retrying them.",
-     "Review story visibility" to "Open Settings → Privacy → Story audience & close friends. Review who can see your story before you post.",
-     "Manage downloaded images" to "Open Settings → Data & Storage. Clearing the image cache does not delete your messages or saved files.",
-    ).forEach { (question, answer) ->
-     Text(question, style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
-     Text(answer, style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
-    }
-   }
+   AnuxeveOfflineHelpCenter(helpOpen) { helpOpen = !helpOpen }
    Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    error?.let{
     Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})

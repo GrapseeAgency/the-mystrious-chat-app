@@ -101,7 +101,7 @@ struct StoryComposerView: View {
         VStack(alignment: .leading, spacing: 5) {
             if let storyAudience {
                 Text("Audience: \(storyAudience.label)").font(.subheadline.weight(.semibold))
-                Text("Change the default in Anuxeve Settings → Privacy → Story audience & close friends.")
+                Text("Change the default in Anuxeve Settings → Connections → Story audience & close friends.")
                     .font(.footnote).foregroundStyle(.secondary)
                 Button("Refresh audience") { refreshAudience() }.disabled(cs.posting)
             } else if audienceUnavailable {

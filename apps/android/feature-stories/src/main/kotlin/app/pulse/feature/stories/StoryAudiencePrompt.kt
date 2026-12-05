@@ -63,7 +63,7 @@ fun StoryAudiencePrompt(state: StoryAudiencePromptState, enabled: Boolean) {
         when {
             reviewed != null -> {
                 Text("Audience: ${reviewed.label}", style = MaterialTheme.typography.titleSmall)
-                Text("To change the default, go to Settings → Privacy → Story audience & close friends.",
+                Text("To change the default, go to Settings → Connections → Story audience & close friends.",
                     style = MaterialTheme.typography.bodySmall)
                 TextButton(enabled = enabled, onClick = state::refresh) { Text("Refresh audience") }
             }

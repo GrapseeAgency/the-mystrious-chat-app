@@ -1307,26 +1307,12 @@ struct SettingsView: View {
 
     private var supportCard: some View {
         settingsCard(title: "Support", icon: "questionmark.circle") {
-            DisclosureGroup("Help Center") {
-                VStack(alignment: .leading, spacing: 9) {
-                    help("Reset your password", "Choose Forgot password on the sign-in screen. Enter the recovery code there. Never send a code or password to support.")
-                    help("Review drafts and queued sends", "Open Settings → Data & Storage and choose Review. Check drafts and queued messages before deleting or retrying them.")
-                    help("Review story visibility", "Open Settings → Privacy → Story audience & close friends. Review who can see your story before you post.")
-                    help("Clear the network cache", "Open Settings → Data & Storage. This does not delete your messages, drafts, or saved files.")
-                }.padding(.vertical, 6)
-            }
+            AnuxeveOfflineHelpCenter()
             if session.viewer?.id != nil {
                 AnuxeveSupportPanel(session: session).id(session.sessionGeneration)
             } else {
                 Text("Sign in to contact support or report an issue.").font(.footnote).foregroundStyle(.secondary)
             }
-        }
-    }
-
-    private func help(_ title: String, _ answer: String) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(title).font(.subheadline.weight(.semibold))
-            Text(answer).font(.footnote).foregroundStyle(.secondary)
         }
     }
 
@@ -2128,6 +2114,84 @@ private struct ConnectionLimitEditor: View {
             Button("Save limit") { if let value { save(value) } }
                 .disabled(disabled || value == nil || value == limit)
         }
+    }
+}
+
+private struct AnuxeveOfflineHelpCenter: View {
+    private struct Article: Identifiable {
+        let id: String
+        let title: String
+        let category: String
+        let answer: String
+        let searchWords: [String]
+
+        init(_ id: String, _ title: String, _ category: String, _ keywords: String, _ answer: String) {
+            self.id = id
+            self.title = title
+            self.category = category
+            self.answer = answer
+            self.searchWords = AnuxeveOfflineHelpCenter.words("\(title) \(category) \(keywords) \(answer)")
+        }
+    }
+
+    @State private var expanded = false
+    @State private var query = ""
+
+    nonisolated private static func words(_ value: String) -> [String] {
+        value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+            .components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { !$0.isEmpty }
+    }
+
+    private static let articles: [Article] = [
+        Article("password", "Reset a forgotten password", "Account", "login sign in recover email otp code", "On the sign-in screen, choose Forgot password? Enter the recovery code there. Never send a recovery code or password to support."),
+        Article("drafts", "Find drafts and queued messages", "Chat", "offline pending outbox retry unsent discard", "Open Settings → Chat → Drafts & outbox. Review a saved draft or queued send before discarding it. A send already in progress may still arrive."),
+        Article("timer", "Set an auto-delete timer", "Chat", "disappearing message expiry retention delete", "Open Settings → Chat → Auto-delete timer and choose a chat to review its setting. Changes apply to new messages; they do not reset earlier messages."),
+        Article("audience", "Review your story audience", "Connections", "starlink stories visibility privacy close friends circle audience", "Open Settings → Connections → Story audience & close friends to review the default and manage your circle. Check the audience shown in the Story composer before posting."),
+        Article("requests", "Manage Spark and Flare requests", "Connections", "pending follow followers approval auto accept rules cap limit", "Open Settings → Connections to review which requests you allow, active auto-accept rules, and your connection limit. Lowering the limit keeps existing connections."),
+        Article("notifications", "Use quiet hours", "Notifications", "mute notifications sound vibration night do not disturb dnd", "Open Settings → Notifications → Quiet hours to choose the time window. Device notification permissions and alert settings still apply."),
+        Article("blocked", "Review blocked accounts", "Privacy", "block unblock safety direct chat", "Open Settings → Privacy & Security → Blocked accounts to review the list. Blocking prevents the account from messaging you in direct chats."),
+        Article("voice", "Use voice to navigate chats", "Accessibility", "voice access voice control speech labels numbers dictate accessibility talk hands free", "Open Settings → Accessibility → Voice controls for device setup and chat command names. Anuxeve does not listen for commands."),
+        Article("cache", "Clear the network cache", "Data & Storage", "storage disk downloaded photos images network space clear cache", "Open Settings → Data & Storage → Clear network cache. This clears replaceable network responses, not chats, drafts, or saved attachments."),
+    ]
+
+    private var results: [Article] {
+        let words = Set(Self.words(query))
+        guard !words.isEmpty else { return Self.articles }
+        return Self.articles.filter { article in
+            words.allSatisfy { word in article.searchWords.contains { $0.hasPrefix(word) } }
+        }
+    }
+
+    var body: some View {
+        DisclosureGroup("Help Center", isExpanded: $expanded) {
+            if expanded {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Search guides on this device. No internet connection needed.")
+                        .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                    TextField("Search help", text: Binding(get: { query }, set: { query = String($0.prefix(120)) }))
+                        .textFieldStyle(.roundedBorder)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    if !query.isEmpty { Button("Clear search") { query = "" } }
+                    let matches = results
+                    if matches.isEmpty {
+                        Text("No guides match. Try a shorter search, or contact support below.")
+                            .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                    }
+                    ForEach(matches) { article in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(article.category).font(.caption2).foregroundStyle(PulseTheme.textSecondary)
+                            Text(article.title).font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                            Text(article.answer).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                        }
+                    }
+                }
+                .padding(.vertical, 6)
+            }
+        }
+        // The Help Center never saves the query or sends it to support.
+        .onChange(of: expanded) { _, isOpen in if !isOpen { query = "" } }
     }
 }
 
