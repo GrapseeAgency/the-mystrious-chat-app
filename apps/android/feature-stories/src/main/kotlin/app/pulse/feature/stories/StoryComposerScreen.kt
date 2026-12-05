@@ -176,12 +176,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     val context = LocalContext.current
     val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
+    val previewAudio = rememberStoryAudioPrivacy()
     val canPostDraft=when(cs.mode){
         ComposerState.Mode.PHOTO -> draftPhoto!=null&&!cs.uploading&&!cs.posting
         ComposerState.Mode.VIDEO -> draftVideo!=null&&!cs.uploading&&!cs.posting
         ComposerState.Mode.TEXT -> cs.canPost
     }
     val session = remember { storiesVm.composerSession() }
+    fun mayPreviewMusic() = session != null && storiesVm.acceptsComposer(session) && !cs.uploading && !cs.posting
     val audience = rememberStoryAudiencePrompt(session?.owner) {
         session?.let { storiesVm.storyAudience(it) } ?: Result.failure(IllegalStateException("Sign in first."))
     }
@@ -192,6 +194,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.PHOTO && session != null) {
+            previewAudio.stopPreview()
             photoJob?.cancel()
             cs = cs.withUploading(true)
             photoJob = scope.launch {
@@ -216,6 +219,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
 
     val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.VIDEO && session != null && canPickVideo) {
+            previewAudio.stopPreview()
             photoJob?.cancel()
             cs = cs.withUploading(true)
             photoJob = scope.launch {
@@ -239,6 +243,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     fun applyFilter(next:PhotoFilter,sticker:PhotoSticker=photoSticker,requested:StickerPlacement=placement){
         val original=originalPhoto ?: return
         if(session==null||cs.posting||cs.uploading||(next==photoFilter&&sticker==photoSticker&&requested==placement))return
+        previewAudio.stopPreview()
         photoJob?.cancel()
         cs=cs.withUploading(true)
         photoJob=scope.launch {
@@ -267,6 +272,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         val selectedMusic = music
         val selectedSticker = if (submitted.mode == ComposerState.Mode.VIDEO) videoSticker else "none"
         val selectedFilter = if (submitted.mode == ComposerState.Mode.VIDEO) videoFilter else "original"
+        previewAudio.stopPreview()
         cs = cs.withPosting(true)
         scope.launch {
             try {
@@ -314,7 +320,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         .size(38.dp)
                         .clip(CircleShape)
                         .background(Zinc800)
-                        .clickable { scope.coroutineContext.cancelChildren(); onClose() },
+                        .clickable { previewAudio.stopPreview(); scope.coroutineContext.cancelChildren(); onClose() },
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(PulseIcons.X, contentDescription = "Close composer", tint = Color.White, modifier = Modifier.size(20.dp))
@@ -357,12 +363,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
             ) {
                 ModePill("Text", PulseIcons.Pencil, cs.mode == ComposerState.Mode.TEXT) {
                     if (!cs.posting) {
+                        previewAudio.stopPreview()
                         photoJob?.cancel()
                         cs = cs.withUploading(false).withMode(ComposerState.Mode.TEXT)
                     }
                 }
                 ModePill("Photo", PulseIcons.Camera, cs.mode == ComposerState.Mode.PHOTO) {
                     if (!cs.posting) {
+                        previewAudio.stopPreview()
                         photoJob?.cancel()
                         cs = cs.withUploading(false).withMode(ComposerState.Mode.PHOTO)
                         photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -371,6 +379,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 if (canPickVideo) {
                     ModePill("Video", PulseIcons.Camera, cs.mode == ComposerState.Mode.VIDEO) {
                         if (!cs.posting) {
+                            previewAudio.stopPreview()
                             photoJob?.cancel()
                             cs = cs.withUploading(false).withMode(ComposerState.Mode.VIDEO)
                             videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
@@ -470,6 +479,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                                     color = Color.White)
                             }
                             androidx.compose.material3.TextButton(onClick = {
+                                previewAudio.stopPreview()
                                 videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
                             }, enabled = !cs.posting) { Text(if (draftVideo == null) "Choose video" else "Replace video") }
                         }
@@ -510,9 +520,13 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
 
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
                 listOf("none", "dawn", "tide", "starlight").forEach { track ->
-                    FilterChip(selected = music == track, onClick = { music = track }, enabled = !cs.posting, label = { Text(track.replaceFirstChar { it.uppercase() }) })
+                    FilterChip(selected = music == track, onClick = {
+                        if (music != track) { previewAudio.stopPreview(); music = track }
+                    }, enabled = mayPreviewMusic(), label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
                 }
-                if (!cs.posting) androidx.compose.runtime.key(music) { StoryMusicPreview(music) }
+                if (mayPreviewMusic()) androidx.compose.runtime.key(music, cs.mode, draftPhoto, draftVideo) {
+                    StoryMusicPreview(music, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
+                }
             }
             if (cs.mode == ComposerState.Mode.VIDEO) {
                 VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { videoFilter = it })

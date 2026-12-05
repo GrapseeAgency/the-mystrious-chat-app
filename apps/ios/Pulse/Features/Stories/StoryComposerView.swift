@@ -34,6 +34,7 @@ struct StoryComposerView: View {
     @State private var showingVideoPreview = false
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var mutedPreviewAudio=StoryAudioPrivacy()
+    @StateObject private var soundtrackPreviewAudio=StoryAudioPrivacy()
     @State private var localPreview: UIImage?
     @State private var draftPhoto:LocalStoryPhoto?
     private struct LocalStoryPhoto{
@@ -136,13 +137,7 @@ struct StoryComposerView: View {
                         modePills.disabled(cs.posting)
                         stage.frame(minHeight: 210, idealHeight: 260, maxHeight: 320).disabled(cs.posting)
                         captionRow.disabled(cs.posting)
-                        HStack {
-                            Picker("Soundtrack", selection: $music) {
-                                ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { Text($0.capitalized).tag($0) }
-                            }.tint(editorAccent)
-                            Spacer()
-                            if !cs.posting { StoryMusicPreview(track: music).id(music) }
-                        }.disabled(cs.posting)
+                        soundtrackEditor
                         if cs.mode == .video {
                             Picker("Video filter", selection: $videoFilter) {
                                 ForEach(["original", "warm", "cool", "mono"], id: \.self) { Text($0.capitalized).tag($0) }
@@ -209,14 +204,39 @@ struct StoryComposerView: View {
                 audienceUnavailable=true;audienceGateway=nil
             }
         }
-        .onDisappear { operations.stop() }
-        .onChange(of: cs.mode) { _, _ in showingVideoPreview = false }
+        .modifier(StoryAudioProtection(privacy: soundtrackPreviewAudio))
+        .onDisappear { soundtrackPreviewAudio.silence(); operations.stop() }
+        .onChange(of: cs.mode) { _, _ in soundtrackPreviewAudio.silence(); showingVideoPreview = false }
         .onChange(of: cs.posting) { _, posting in if posting { showingVideoPreview = false } }
         .onChange(of:session.sessionGeneration){_,_ in closeRetiredDraft()}
         .onChange(of:session.api.baseURL){_,_ in closeRetiredDraft()}
     }
 
+    private var soundtrackEditor: some View {
+        let generation = session.sessionGeneration
+        let gateway = session.api.baseURL
+        func mayPreview() -> Bool {
+            session.sessionGeneration == generation && session.api.baseURL == gateway &&
+                session.viewer != nil && scenePhase == .active && !pickerPresent && !cs.posting && !cs.uploading
+        }
+        return HStack {
+            Picker("Soundtrack", selection: Binding(get: { music }, set: { track in
+                if music != track { soundtrackPreviewAudio.silence(); music = track }
+            })) {
+                ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { track in
+                    Text(track == "none" ? "No music" : track.capitalized).tag(track)
+                }
+            }.tint(editorAccent)
+            Spacer()
+            if mayPreview() {
+                StoryMusicPreview(track: music, audioPrivacy: soundtrackPreviewAudio, draftPlaybackAllowed: mayPreview)
+                    .id("\(generation)|\(music)|\(draftPhoto?.uploadKey ?? "")|\(draftVideo?.uploadKey ?? "")")
+            }
+        }.disabled(!mayPreview())
+    }
+
     private func closeRetiredDraft(){
+        soundtrackPreviewAudio.silence()
         operations.stop()
         pickerOwner=nil;pickerPresent=false;photoItem=nil
         cs=StoryComposerState();draftVideo=nil;showingVideoPreview=false
@@ -249,6 +269,7 @@ struct StoryComposerView: View {
         HStack(spacing: 10) {
             Button {
                 pickerOwner = nil
+                soundtrackPreviewAudio.silence()
                 operations.stop()
                 onClose()
             } label: {
@@ -404,6 +425,7 @@ struct StoryComposerView: View {
                             Button("Play video preview") { showingVideoPreview = true }.buttonStyle(.borderedProminent)
                         }
                         Button(draftVideo == nil ? "Choose video" : "Replace video") {
+                            soundtrackPreviewAudio.silence()
                             pickerOwner = session.sessionGeneration
                             pickerPresent = true
                         }
@@ -513,6 +535,7 @@ struct StoryComposerView: View {
 
     private func cancelImageImport() {
         guard !cs.posting else { return }
+        soundtrackPreviewAudio.silence()
         pickerOwner = nil
         operations.stop()
         cs = cs.withUploading(false)
@@ -532,6 +555,7 @@ struct StoryComposerView: View {
             !Task.isCancelled && session.sessionGeneration==generation &&
                 session.viewer?.id==api.userId && session.api.baseURL==api.baseURL
         }
+        soundtrackPreviewAudio.silence()
         cs=cs.withPosting(true)
         operations.run(key:"publish",operation:{
             guard current(),scenePhase == .active else{if current(){cs=cs.withPosting(false)};return false}

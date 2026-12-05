@@ -883,7 +883,7 @@ final class StoryAudioPrivacy:ObservableObject {
 }
 
 /// Respond only to output loss, not an explicit system route override.
-private struct StoryAudioProtection:ViewModifier {
+struct StoryAudioProtection:ViewModifier {
     let privacy:StoryAudioPrivacy?
     @Environment(\.scenePhase) private var phase
     func body(content:Content)->some View{
@@ -1088,6 +1088,7 @@ struct StoryMusicPreview: View {
     let track: String?
     var mixWithVideo = false
     var audioPrivacy:StoryAudioPrivacy?=nil
+    var draftPlaybackAllowed: (() -> Bool)? = nil
     var onAudible: (Bool) -> Void = { _ in }
     @StateObject private var localPrivacy=StoryAudioPrivacy()
     @State private var releaseMusicAudio:(()->Void)?
@@ -1097,17 +1098,27 @@ struct StoryMusicPreview: View {
     @State private var job: Task<Void,Never>?
     @State private var playing = false
     @State private var failed = false
+
+    private var mayPlay: Bool { phase == .active && privacy.watching && (draftPlaybackAllowed?() ?? true) }
+    private func title(_ track: String) -> String {
+        let isDraft = draftPlaybackAllowed != nil
+        if playing { return isDraft ? "Stop preview" : "Stop music" }
+        if failed { return isDraft ? "Retry preview" : "Retry sound" }
+        return (isDraft ? "Preview " : "Play ") + track.capitalized
+    }
+
     var body: some View {
         if let track, ["dawn", "tide", "starlight"].contains(track) {
             Button {
                 if playing { stop(); return }
+                guard mayPlay else { return }
                 guard let release=privacy.claim({stop()}) else{failed=true;return}
                 releaseMusicAudio=release
                 playing = true; failed = false
                 job = Task {
                     let wav = await Task.detached(priority: .userInitiated) { AnuxeveAmbient.wav(track,duration:5) }.value
                     guard !Task.isCancelled else{return}
-                    guard playing,phase == .active,privacy.watching else{stop();return}
+                    guard playing, mayPlay else { stop(); return }
                     do {
                         let next = try AVAudioPlayer(data: wav)
                         if mixWithVideo { next.numberOfLoops = -1 }
@@ -1121,11 +1132,11 @@ struct StoryMusicPreview: View {
                     } catch is CancellationError {} catch { failed = true; stop() }
                 }
             } label: {
-                Label(playing ? "Stop music" : failed ? "Retry sound" : "Play " + track.capitalized, systemImage: playing ? "speaker.slash" : "music.note")
+                Label(title(track), systemImage: playing ? "speaker.slash" : "music.note")
                     .font(.caption.weight(.semibold)).foregroundStyle(.white)
                     .padding(.horizontal,12).padding(.vertical,8).background(Capsule().fill(Color.black.opacity(0.5)))
             }.buttonStyle(.plain)
-            .disabled(!privacy.watching)
+            .disabled(!playing && !mayPlay)
             .modifier(StoryAudioProtection(privacy:audioPrivacy == nil ? localPrivacy:nil))
             .onDisappear { stop() }
             .onChange(of: phase) { _, next in if next != .active { stop() } }

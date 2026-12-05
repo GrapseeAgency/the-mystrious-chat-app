@@ -858,6 +858,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     val owner = remember { repository.attachmentSessionKey() }
     val account = remember { repository.boundToCurrentAccount() }
     val context = androidx.compose.ui.platform.LocalContext.current
+    val previewAudio = app.pulse.feature.stories.rememberStoryAudioPrivacy()
     var cs by remember { mutableStateOf(ComposerState()) }
     var storyMusic by remember { mutableStateOf("none") }
     var videoSticker by remember { mutableStateOf("none") }
@@ -879,6 +880,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     var pickerOwner by remember { mutableStateOf<String?>(null) }
     var canPickVideo by remember { mutableStateOf(false) }
     fun ownsDraft() = owner != null && repository.attachmentSessionKey() == owner
+    fun mayPreviewMusic() = ownsDraft() && pickerOwner == null && !cs.posting && !cs.uploading
     val audience = app.pulse.feature.stories.rememberStoryAudiencePrompt(owner) {
         if (ownsDraft()) account.storyPublicationAudience()
         else Result.failure(IllegalStateException("The story session changed."))
@@ -890,6 +892,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
         }
     }
     fun cancelPhoto() {
+        previewAudio.stopPreview()
         pickerOwner = null
         photoJob?.cancel(); photoJob = null
         cs = cs.withUploading(false)
@@ -954,6 +957,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
         val source = originalPhoto ?: return
         if (!ownsDraft() || cs.mode != ComposerState.Mode.PHOTO || cs.uploading || cs.posting ||
             (filter == photoFilter && sticker == photoSticker && placement == stickerPlacement)) return
+        previewAudio.stopPreview()
         cs = cs.withUploading(true).copy(error = null)
         photoJob = actionScope.launch {
             try {
@@ -1056,11 +1060,13 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("none", "dawn", "tide", "starlight").forEach { track ->
-                    androidx.compose.material3.FilterChip(selected = storyMusic == track, enabled = !cs.posting,
-                        onClick = { storyMusic = track },
+                    androidx.compose.material3.FilterChip(selected = storyMusic == track, enabled = mayPreviewMusic(),
+                        onClick = { if (storyMusic != track) { previewAudio.stopPreview(); storyMusic = track } },
                         label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
                 }
-                if (!cs.posting) androidx.compose.runtime.key(storyMusic) { app.pulse.feature.stories.StoryMusicPreview(storyMusic) }
+                if (mayPreviewMusic()) androidx.compose.runtime.key(storyMusic, cs.mode, draftPhoto, draftVideo) {
+                    app.pulse.feature.stories.StoryMusicPreview(storyMusic, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
+                }
             }
             if (cs.mode == ComposerState.Mode.PHOTO && originalPhoto != null) {
                 val enabled = !cs.uploading && !cs.posting
@@ -1126,6 +1132,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     val music = storyMusic
                     val sticker = videoSticker
                     val filter = videoFilter
+                    previewAudio.stopPreview()
                     cs = cs.withPosting(true).copy(error = null)
                     actionScope.launch {
                         try {

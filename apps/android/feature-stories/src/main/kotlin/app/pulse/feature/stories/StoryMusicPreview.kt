@@ -21,6 +21,7 @@ import kotlin.math.sin
 /** Explicit original ambient audio. Video playback can loop the motif without taking a second audio focus lease. */
 @Composable
 fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivacy:StoryAudioPrivacy?=null,
+                      draftPlaybackAllowed: (() -> Boolean)? = null,
                       onAudible: (Boolean) -> Unit = {}) {
     val frequencies = when(track) {
         "dawn" -> doubleArrayOf(130.8128,164.8138,195.9977,261.6256)
@@ -34,9 +35,19 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
     var playing by remember(track) { mutableStateOf(false) }
     var failed by remember(track) { mutableStateOf(false) }
     val onPlayback by rememberUpdatedState(onAudible)
+    val allowed by rememberUpdatedState(draftPlaybackAllowed)
+    fun mayPlay() = privacy.watching && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+        (allowed?.invoke() ?: true)
     LaunchedEffect(playing, track, lifecycle, mixWithVideo) {
-        if (!playing) return@LaunchedEffect
+        if (!playing || !mayPlay()) {
+            playing = false
+            return@LaunchedEffect
+        }
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (!playing || !mayPlay()) {
+                playing = false
+                return@repeatOnLifecycle
+            }
             var output: AudioTrack? = null
             val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
             fun silence(){
@@ -67,7 +78,7 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
                     }
                 }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if(!playing||!privacy.watching)return@repeatOnLifecycle
+                if (!playing || !mayPlay()) return@repeatOnLifecycle
                 val format = AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
                 val player = AudioTrack(attributes, format, samples.size * 2, AudioTrack.MODE_STATIC,
@@ -75,6 +86,7 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
                 output = player
                 check(player.write(samples,0,samples.size) == samples.size)
                 if (mixWithVideo) check(player.setLoopPoints(0, samples.size, -1) == AudioTrack.SUCCESS)
+                if (!playing || !mayPlay()) return@repeatOnLifecycle
                 player.play()
                 check(player.playState == AudioTrack.PLAYSTATE_PLAYING)
                 onPlayback(true)
@@ -91,5 +103,17 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
             }
         }
     }
-    TextButton(onClick = { failed = false; playing = !playing }, enabled=privacy.watching) { Text(if (playing) "Stop" else if (failed) "Retry sound" else "Play music") }
+    TextButton(
+        onClick = {
+            if (playing || mayPlay()) { failed = false; playing = !playing }
+        },
+        enabled = playing || mayPlay(),
+    ) {
+        Text(when {
+            playing -> if (draftPlaybackAllowed != null) "Stop preview" else "Stop"
+            failed -> if (draftPlaybackAllowed != null) "Retry preview" else "Retry sound"
+            draftPlaybackAllowed != null -> "Preview music"
+            else -> "Play music"
+        })
+    }
 }

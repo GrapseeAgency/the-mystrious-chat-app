@@ -47,6 +47,8 @@ class StoryAudioPrivacy internal constructor() {
         }
     }
 
+    fun stopPreview() { silence() }
+
     internal fun silence() {
         videoSilenced=true
         val stops=active.values.toList()
