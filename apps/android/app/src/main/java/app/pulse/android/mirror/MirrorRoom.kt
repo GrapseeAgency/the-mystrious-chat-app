@@ -807,19 +807,20 @@ internal fun MirrorRoom(
         // media additionally stays SecureOn through the lightbox's own policy).
         app.pulse.feature.chat.ImageLightbox(message = granted, secure = screenPrivacyOn, onDismiss = { viewOnceGrant = null })
     }
-    fun voteOnPoll(pollId: String, optionId: String, maskHeld: Boolean) {
-        if (maskHeld) {
-            sendError = "End your mask before voting."
-            return
-        }
-        val owner = repository.viewerId
-        val epoch = repository.attachmentSessionKey()
+    val pollEpoch = repository.attachmentSessionKey()
+    val reviewedPolls = remember(repository, groupId, viewerId, pollEpoch) { repository.boundPolls() }
+    fun updatePoll(message: Message, option: String?, maskHeld: Boolean) {
+        if (maskHeld) { sendError = "End your mask before updating a poll."; return }
+        val bound = reviewedPolls ?: return
+        if (message.conversationId != groupId || bound.attachmentSessionKey() != pollEpoch || pollEpoch == null) return
         historyScope.launch {
-            if (!roomActionsLive.get() || owner == null || repository.viewerId != owner || repository.attachmentSessionKey() != epoch) return@launch
+            if (!roomActionsLive.get() || bound.attachmentSessionKey() != pollEpoch) return@launch
             try {
-                repository.votePoll(pollId, optionId).getOrThrow()
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (roomActionsLive.get()) sendError = error.message ?: "Your vote was not confirmed."
+                bound.mutateReviewedPoll(message, option).getOrThrow()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+              catch (error: Exception) {
+                if (roomActionsLive.get() && bound.attachmentSessionKey() == pollEpoch)
+                    sendError = error.message ?: "Poll update not confirmed."
             }
         }
     }
@@ -2426,11 +2427,10 @@ internal fun MirrorRoom(
                                 maskQuoteAuthorName = maskAttribution.quoteAuthor(entry.message),
                                 onOpenMenu = { actionFor = entry.message },
                                 onViewOnce = { openViewOnce(entry.message) },
-                                onVote = { optionId ->
-                                    entry.message.poll?.let { poll ->
-                                        voteOnPoll(poll.id, optionId, maskHoldsComposer())
-                                    }
-                                },
+                                onVote = { option -> updatePoll(entry.message, option, maskHoldsComposer()) },
+                                onClosePoll = if (entry.message.authorId == viewerId) {
+                                    { updatePoll(entry.message, null, maskHoldsComposer()) }
+                                } else null,
                                 onToggleReaction = { messageId, emoji ->
                                     if (messageId == entry.message.id) toggleReaction(entry.message, emoji, maskHoldsComposer())
                                 },
@@ -4515,6 +4515,7 @@ private fun MirrorBubbleRow(
     onOpenMenu: () -> Unit,
     onViewOnce: () -> Unit,
     onVote: (String) -> Unit,
+    onClosePoll: (() -> Unit)? = null,
     onToggleReaction: (String, String) -> Unit,
     // R74 - swipe-to-reply trigger + the effect-origin registration
     onReply: () -> Unit = {},
@@ -4785,6 +4786,7 @@ private fun MirrorBubbleRow(
                                     mine = mine,
                                     viewerId = viewerId,
                                     onVote = onVote,
+                                    onClose = onClosePoll,
                                 )
                             }
                             message.kind == Message.Kind.STICKER -> {

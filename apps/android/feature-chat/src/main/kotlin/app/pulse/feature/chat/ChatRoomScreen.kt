@@ -3617,8 +3617,8 @@ private fun MessageRow(
     translating: Boolean = false,
     translatedText: String? = null,
     onTranscribe: (String) -> Unit,
-    onVotePoll: (String, String) -> Unit,
-    onClosePoll: (String) -> Unit,
+    onVotePoll: (Message, String) -> Unit,
+    onClosePoll: (Message) -> Unit,
     onConsumeViewOnce: (Message) -> Unit,
     onLongPress: (() -> Unit)?,
     onQuoteClick: (String) -> Unit,
@@ -3872,8 +3872,8 @@ private fun MessageRow(
                             message = message,
                             viewerId = viewerId,
                             mine = mine,
-                            onVote = onVotePoll,
-                            onClose = onClosePoll,
+                            onVote = { _, option -> onVotePoll(message, option) },
+                            onClose = { onClosePoll(message) },
                         )
                     },
                 )

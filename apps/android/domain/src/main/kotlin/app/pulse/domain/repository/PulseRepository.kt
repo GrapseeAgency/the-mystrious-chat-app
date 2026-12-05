@@ -1028,6 +1028,10 @@ interface PulseRepository {
     suspend fun createPoll(conversationId: String, question: String, options: List<String>): Result<Message>
 
     /** POST /api/polls/{id}/vote {userId, optionId} → fresh tally row (upserted). */
+    fun boundPolls(): PulseRepository? = null
+    suspend fun mutateReviewedPoll(reviewed: Message, optionId: String?): Result<Message> =
+        Result.failure(IllegalStateException("Poll unavailable."))
+
     suspend fun votePoll(pollId: String, optionId: String): Result<Message>
 
     /** POST /api/polls/{id}/close {userId} - creator-only; freezes the tally (upserted). */

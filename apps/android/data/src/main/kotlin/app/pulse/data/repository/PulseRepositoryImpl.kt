@@ -6471,50 +6471,86 @@ class PulseRepositoryImpl constructor(
 
     private val pollActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
-    override suspend fun votePoll(pollId: String, optionId: String): Result<Message> = mutateOwnedPoll(pollId, optionId)
-    override suspend fun closePoll(pollId: String): Result<Message> = mutateOwnedPoll(pollId, null)
+    override fun boundPolls(): PulseRepository? {
+        val scope = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = scope.account.epoch.takeIf { signedGatewayCurrent(scope) }
+            override fun boundPolls(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
+            override suspend fun mutateReviewedPoll(reviewed: Message, optionId: String?): Result<Message> =
+                applyReviewedPoll(scope, reviewed, optionId)
+        }
+    }
 
-    private suspend fun mutateOwnedPoll(pollId: String, optionId: String?): Result<Message> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        if (!pollActions.add(pollId)) return Result.failure(IllegalStateException("This poll is still updating."))
+    override suspend fun votePoll(pollId: String, optionId: String): Result<Message> =
+        cachedPollAction(pollId, optionId)
+
+    override suspend fun closePoll(pollId: String): Result<Message> = cachedPollAction(pollId, null)
+
+    private suspend fun cachedPollAction(pollId: String, option: String?): Result<Message> {
+        val scope = boundPolls() ?: return Result.failure(IllegalStateException("Poll unavailable."))
+        val cached = messageDao.byId(pollId)?.toDomain()
+            ?: return Result.failure(IllegalStateException("Open the poll again before updating it."))
+        return scope.mutateReviewedPoll(cached, option)
+    }
+
+    private suspend fun applyReviewedPoll(scope: SignedGatewayBinding, reviewed: Message, option: String?): Result<Message> {
+        val owner = scope.account.owner
+        val epoch = scope.account.epoch
+        val poll = reviewed.poll ?: return Result.failure(IllegalStateException("Poll unavailable."))
+        fun live(row: Message) = !row.isDeleted && !row.id.startsWith("local_") &&
+            (row.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+        fun definition(value: app.pulse.domain.model.PollInfo?) =
+            value?.options?.map { Triple(it.id, it.text, it.position) }
+        fun sameReview(row: Message) = row.id == reviewed.id && row.conversationId == reviewed.conversationId &&
+            row.authorId == reviewed.authorId && row.topicId == reviewed.topicId && row.threadRootId == reviewed.threadRootId &&
+            row.poll?.id == poll.id && row.poll?.question == poll.question && definition(row.poll) == definition(poll)
+        fun eligible(row: Message) = live(row) && sameReview(row) && row.poll?.closed == false &&
+            (if (option == null) row.authorId == owner else row.poll?.pickFor(owner) == null && poll.options.any { it.id == option })
+        if (!signedGatewayCurrent(scope) || !eligible(reviewed) || poll.id != reviewed.id ||
+            poll.options.size !in 2..6 || poll.options.map { it.id }.toSet().size != poll.options.size) {
+            return Result.failure(IllegalStateException("Refresh this poll before updating it."))
+        }
+        if (!pollActions.add(poll.id)) return Result.failure(IllegalStateException("This poll is still updating."))
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
-            requireConversationOwner(owner, epoch)
+            val cached = messageDao.byId(reviewed.id)?.toDomain()
+            check(cached != null && eligible(cached)) { "This poll changed. Refresh before updating it." }
             val watermark = messageEventClock.get()
-            val response = if (optionId == null) api.closePoll(pollId, owner) else api.votePoll(pollId, owner, optionId)
-            requireConversationOwner(owner, epoch)
+            val response = inSignedGateway(scope) {
+                it.mutateReviewedPoll(reviewed.conversationId, reviewed.id, poll.id, owner, option)
+            }
+            check(signedGatewayCurrent(scope)) { "The original signed-in gateway changed." }
             val incoming = when (response) {
                 is PulseResult.Failure -> return Result.failure(apiExceptionOf(response))
                 is PulseResult.Success -> response.value.toDomain()
             }
-            val poll = checkNotNull(incoming.poll) { "Poll response is missing." }
-            check(!incoming.isDeleted && poll.id == pollId &&
-                (if (optionId == null) poll.closed && incoming.authorId == owner else poll.pickFor(owner) == optionId)) {
-                "The poll update was not confirmed."
-            }
+            check(live(incoming) && sameReview(incoming) &&
+                (if (option == null) incoming.poll?.closed == true && incoming.authorId == owner
+                 else incoming.poll?.pickFor(owner) == option)) { "The exact poll change was not confirmed." }
             val retained = messageCacheMutex.withLock {
                 database.withTransaction {
                     requireConversationOwner(owner, epoch)
                     kotlin.coroutines.coroutineContext.ensureActive()
-                    val current = messageDao.byId(incoming.id)?.toDomain()
-                    check(current == null || current.conversationId == incoming.conversationId) { "Poll returned an unrelated message." }
-                    val newer = (messageEventRevisions[incoming.id] ?: 0L) > watermark
-                    val accepted = if (newer && current != null) {
-                        // A confirmed close may freeze only the poll field without
-                        // rolling a newer edit/reaction back to this HTTP snapshot.
-                        if (incoming.poll?.closed == true && !current.isDeleted) current.copy(poll = incoming.poll) else current
-                    } else incoming
-                    val retained = app.pulse.domain.sync.retainAcknowledgedReadState(current, accepted)
-                    messageDao.upsertAll(listOf(MessageEntity.from(retained, reactionsJsonOf(retained))))
-                    messageEventRevisions[incoming.id] = messageEventClock.incrementAndGet()
-                    requireConversationOwner(owner, epoch)
-                    checkNotNull(messageDao.byId(incoming.id)).toDomain()
+                    check(signedGatewayCurrent(scope)) { "The original signed-in gateway changed." }
+                    val current = checkNotNull(messageDao.byId(reviewed.id)?.toDomain()) { "This poll is no longer available." }
+                    check(live(current) && sameReview(current)) { "This poll is no longer available." }
+                    val newer = (messageEventRevisions[reviewed.id] ?: 0L) > watermark
+                    val accepted = when {
+                        !newer && current.poll?.closed != true -> incoming
+                        option == null && current.poll?.closed == false -> current.copy(poll = current.poll?.copy(closed = true))
+                        else -> current
+                    }
+                    val kept = app.pulse.domain.sync.retainAcknowledgedReadState(current, accepted)
+                    messageDao.upsertAll(listOf(MessageEntity.from(kept, reactionsJsonOf(kept))))
+                    messageEventRevisions[reviewed.id] = messageEventClock.incrementAndGet()
+                    check(signedGatewayCurrent(scope)) { "The original signed-in gateway changed." }
+                    kept
                 }.also { messageCacheChanges.value = messageEventClock.get() }
             }
-            requireConversationOwner(owner, epoch)
             return Result.success(retained)
-        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { return Result.failure(error) } finally { pollActions.remove(pollId) }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (error: Exception) { return Result.failure(error) }
+        finally { pollActions.remove(poll.id) }
     }
 
     override suspend fun unfurlMessage(messageId: String) {

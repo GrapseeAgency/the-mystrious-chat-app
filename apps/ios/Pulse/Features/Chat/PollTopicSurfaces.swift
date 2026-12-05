@@ -157,6 +157,60 @@ struct PollCard: View {
     }
 }
 
+@MainActor
+struct MirrorReviewedPoll: View {
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    let mine: Bool
+    let onUpdate: ((WireChatMessage) -> Void)?
+    @Environment(\.scenePhase) private var phase
+    @State private var reviewed: PulseProfileSignedScope?
+    @State private var operation: Task<Void, Never>?
+    @State private var ticket: UUID?
+
+    private var scope: PulseProfileSignedScope? {
+        guard phase == .active, session.isForeground, message.deletedAt == nil,
+              PulseRemediationLogic.isAlive(message.expiresAt), !message.hasUnrevealedMask else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
+                                       subject: message.conversationId)
+    }
+
+    var body: some View {
+        if let poll = message.poll {
+            let enabled = reviewed != nil && reviewed == scope && operation == nil && onUpdate != nil
+            PollCard(poll: poll, mine: mine, viewerId: session.viewer?.id,
+                     onVote: enabled ? { update($0) } : nil,
+                     onClose: enabled && mine ? { update(nil) } : nil)
+                .onAppear { reviewed = scope }
+                .onChange(of: scope) { _, next in cancel(); reviewed = next }
+                .onDisappear { cancel(); reviewed = nil }
+        }
+    }
+
+    private func update(_ option: String?) {
+        guard operation == nil, let reviewed, reviewed == scope else { return }
+        let id = UUID()
+        ticket = id
+        operation = Task {
+            defer { if ticket == id { operation = nil; ticket = nil } }
+            guard !Task.isCancelled, scope == reviewed, ticket == id else { return }
+            do {
+                let confirmed = try await session.updatePoll(message, optionId: option, presentation: reviewed)
+                guard !Task.isCancelled, scope == reviewed, ticket == id else { return }
+                onUpdate?(confirmed)
+            } catch is CancellationError {
+                return
+            } catch {
+                if !Task.isCancelled, scope == reviewed, ticket == id {
+                    session.toasts.show((error as? PulseAPIClient.Failure)?.message ?? "Poll update not confirmed.")
+                }
+            }
+        }
+    }
+
+    private func cancel() { operation?.cancel(); operation = nil; ticket = nil }
+}
+
 // poll builder
 
 /// Attach-menu "New Poll" sheet - question ≤140 chars, 2–6 option rows with

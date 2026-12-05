@@ -1870,6 +1870,13 @@ class PulseApi(
             jsonOf("userId" to userId, "optionId" to optionId),
         ) { messageOf(it) }
 
+    suspend fun mutateReviewedPoll(room: String, message: String, poll: String, user: String, option: String?): PulseResult<ChatMessageDto> =
+        post("/api/polls/${anuxeveQuery(poll)}/" + (if (option == null) "close" else "vote"), buildJsonObject {
+            put("userId", user)
+            put("review", buildJsonObject { put("roomId", room); put("messageId", message) })
+            option?.let { put("optionId", it) }
+        }) { messageOf(it) }
+
     /** POST /api/polls/{id}/close {userId} → { message } (creator-only; freezes the tally). */
     suspend fun closePoll(pollId: String, userId: String): PulseResult<ChatMessageDto> =
         post("/api/polls/$pollId/close", jsonOf("userId" to userId)) { messageOf(it) }

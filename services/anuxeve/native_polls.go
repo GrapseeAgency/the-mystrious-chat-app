@@ -108,17 +108,26 @@ func(s *server) nativeClosePoll(w http.ResponseWriter,r *http.Request)error{retu
 func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing bool)error{
  owner,err:=s.actor(r);if err!=nil{return err}
  id:=r.PathValue("poll")
- var input struct{Owner string `json:"userId"`; Option *string `json:"optionId,omitempty"`}
+ var input struct{
+  Owner string `json:"userId"`
+  Option *string `json:"optionId,omitempty"`
+  Review *struct{
+   Room string `json:"roomId"`
+   Message string `json:"messageId"`
+  } `json:"review,omitempty"`
+ }
  if err=decode(w,r,&input);err!=nil{return err}
  if input.Owner!=owner{return fail(http.StatusForbidden,"Account mismatch.")}
  if !nativeHistoryID(id)||(!closing&&(input.Option==nil||!nativeHistoryID(*input.Option)))||(closing&&input.Option!=nil){
   return fail(http.StatusBadRequest,"Invalid poll action.")
  }
+ if input.Review!=nil&&(!nativeHistoryID(input.Review.Room)||input.Review.Message!=id){return fail(http.StatusBadRequest,"Invalid reviewed poll.")}
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var room string
  err=tx.QueryRowContext(ctx,"SELECT r.id FROM native_message_polls p JOIN messages m ON m.id=p.message_id JOIN rooms r ON r.id=m.room_id WHERE p.message_id=$1 AND "+nativeRoomVisible("$2"),id,owner).Scan(&room)
  if errors.Is(err,sql.ErrNoRows){return fail(http.StatusNotFound,"Poll unavailable.")}
  if err!=nil{return err}
+ if input.Review!=nil&&input.Review.Room!=room{return fail(http.StatusNotFound,"Poll unavailable in this conversation.")}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  if err=requireUnmaskedGroupAction(ctx,tx,room,owner);err!=nil{return err}
  msg,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND id=$2 FOR UPDATE",room,id))
@@ -134,6 +143,14 @@ func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing
   if err=tx.QueryRowContext(ctx,"SELECT p.closed_at IS NOT NULL,EXISTS(SELECT 1 FROM native_poll_options o WHERE o.message_id=p.message_id AND o.id=$2) FROM native_message_polls p WHERE p.message_id=$1",id,*input.Option).Scan(&closed,&belongs);err!=nil{return err}
   if closed{return fail(http.StatusBadRequest,"This poll has ended; votes are frozen.")}
   if !belongs{return fail(http.StatusBadRequest,"That option does not belong to this poll.")}
+  if input.Review!=nil {
+   var voted string
+   e:=tx.QueryRowContext(ctx,"SELECT option_id FROM native_poll_votes WHERE message_id=$1 AND account_id=$2",id,owner).Scan(&voted)
+   if e!=nil&&!errors.Is(e,sql.ErrNoRows){return e}
+   // A second device may have cast the first vote after this card was read.
+   // The reviewed native action cannot silently replace that earlier ballot.
+   if e==nil&&voted!=*input.Option{return fail(http.StatusConflict,"You already voted. Refresh this poll.")}
+  }
   write,err=tx.ExecContext(ctx,`INSERT INTO native_poll_votes(message_id,account_id,option_id)
    VALUES($1,$2,$3) ON CONFLICT(message_id,account_id) DO UPDATE SET option_id=EXCLUDED.option_id
    WHERE native_poll_votes.option_id IS DISTINCT FROM EXCLUDED.option_id`,id,owner,*input.Option)
@@ -146,6 +163,8 @@ func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing
  wire,err:=nativeMessage(ctx,tx,room,owner,msg);if err!=nil{return err}
  if msg.ExpiresAt!=nil&&!msg.ExpiresAt.After(time.Now()){return fail(http.StatusGone,"Poll no longer available.")}
  if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Vary","Authorization")
  respond(w,http.StatusOK,map[string]any{"message":wire})
  return nil
 }

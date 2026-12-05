@@ -1190,9 +1190,10 @@ internal fun MirrorPollBubble(
     mine: Boolean,
     viewerId: String,
     onVote: (optionId: String) -> Unit,
+    onClose: (() -> Unit)? = null,
 ) {
-    val total = poll.options.maxOf { it.voteCount }.coerceAtLeast(0)
-    val sum = poll.options.sumOf { it.voteCount }.coerceAtLeast(1)
+    val sum = poll.options.sumOf { it.voteCount }.coerceAtLeast(0)
+    val ownPick = poll.pickFor(viewerId)
     Column {
         Text(
             poll.question,
@@ -1203,7 +1204,7 @@ internal fun MirrorPollBubble(
         Spacer(Modifier.height(6.dp))
         for (option in poll.options) {
             val picked = option.votedBy.contains(viewerId)
-            val fraction = option.voteCount.toFloat() / sum.toFloat()
+            val fraction = if (sum > 0) (option.voteCount.toFloat() / sum).coerceIn(0f, 1f) else 0f
             Column(Modifier.padding(vertical = 3.dp)) {
                 Row(
                     Modifier
@@ -1215,7 +1216,7 @@ internal fun MirrorPollBubble(
                                 else -> if (mine) Color(0x0D000000) else Color(0x0FFFFFFF)
                             },
                         )
-                        .mirrorPressClick(enabled = !picked, onClick = { onVote(option.id) })
+                        .mirrorPressClick(enabled = !poll.closed && ownPick == null, onClick = { onVote(option.id) })
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -1243,11 +1244,12 @@ internal fun MirrorPollBubble(
             }
         }
         Text(
-            "$sum votes",
+            if (poll.closed) "Voting closed · $sum votes" else "$sum votes",
             color = if (mine) MirrorArt.InkSoft else MirrorArt.Faint,
             fontSize = 10.sp,
             modifier = Modifier.padding(top = 2.dp),
         )
+        if (mine && !poll.closed && onClose != null) TextButton(onClick = onClose) { Text("End poll") }
     }
 }
 

@@ -2706,6 +2706,17 @@ public struct PulseAPIClient: Sendable {
         return message
     }
 
+    func mutateReviewedPoll(_ reviewed: WireChatMessage, option: String?) async throws -> WireChatMessage {
+        guard let poll = reviewed.poll, poll.id == reviewed.id, !reviewed.id.hasPrefix("local_") else {
+            throw Failure(kind: .validation, message: "Poll unavailable.")
+        }
+        var body: [String: Any] = ["userId":userId, "review":["roomId":reviewed.conversationId,"messageId":reviewed.id]]
+        if let option { body["optionId"] = option }
+        let action = option == nil ? "close" : "vote"
+        let raw = try await postRaw("/api/polls/\(q(poll.id))/\(action)", body: body, rejectsRedirects: true)
+        return try WireMessageEnvelope.extract(from: raw)
+    }
+
     /// POST /api/messages/{id}/unfurl {userId} - attach an Open-Graph
     /// preview. → { message: ChatMessage | null } - null is VALID (nothing
     /// link-ish / host unreachable), hence the lenient extract. The link

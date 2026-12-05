@@ -218,12 +218,10 @@ private struct RoomMessageRow: View {
         onVoiceRateCycle: { viewModel.cycleVoiceRate() },
         onTranscribe: { viewModel.transcribeVoice(message, session: session) },
         onPollVote: { optionId in
-            viewModel.votePoll(pollID: message.poll?.id ?? "", optionID: optionId, session: session)
+            viewModel.updatePoll(message, optionID: optionId, session: session)
         },
         onPollClose: {
-            if let pollId = message.poll?.id {
-                viewModel.closePoll(pollID: pollId, session: session)
-            }
+            viewModel.updatePoll(message, optionID: nil, session: session)
         },
         onViewOnceOpen: onViewOnce,
         wave7: wave7,
@@ -3587,8 +3585,8 @@ struct BubbleView: View {
                 poll: poll,
                 mine: mine,
                 viewerId: viewerId,
-                onVote: { optionId in onPollVote?(optionId) },
-                onClose: { onPollClose?() },
+                onVote: onPollVote,
+                onClose: onPollClose,
             )
         } else {
             // Poll row whose card payload is missing (degraded cache row).
@@ -4538,7 +4536,7 @@ final class RoomViewModel: ObservableObject {
     private var voicePlaybackObservation: AnyCancellable?
     private let playback = PrivateChatVoicePlayback()
     @Published private(set) var voicePlaybackDisplay: VoicePlaybackManager.PlaybackState?
-    private let initialVoiceScope: PulseProfileSignedScope?
+    private let initialSignedRoomScope: PulseProfileSignedScope?
 
     var canSend: Bool {
         if staged != nil { return true }
@@ -4622,7 +4620,7 @@ final class RoomViewModel: ObservableObject {
         self.readVisitID = readVisitID
         self.conversationId = conversation.id
         self.readSessionGeneration = session.sessionGeneration
-        self.initialVoiceScope = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: conversation.id)
+        self.initialSignedRoomScope = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: conversation.id)
         self.draftJournal = session.store.map { PulseDraftJournal(store: $0, conversationId: conversation.id) }
         self.session = session
         self.isGroupRoom = conversation.isGroup
@@ -6840,7 +6838,7 @@ final class RoomViewModel: ObservableObject {
     // ── Wave 2 voice playback (spec §1 rows 12/13) ───────
 
     func toggleVoicePlayback(_ message: WireChatMessage, session: PulseSession) {
-        guard let scope = initialVoiceScope, let source = PrivateChatVoicePlayback.source(message, session),
+        guard let scope = initialSignedRoomScope, let source = PrivateChatVoicePlayback.source(message, session),
               source.scope == scope else { playback.stop(); return }
         playback.toggle(message, session: session, presented: source, rate: voiceRate)
     }
@@ -6904,31 +6902,22 @@ final class RoomViewModel: ObservableObject {
         return enqueueRich(kind: "poll", content: question, payload: ["question": question, "options": choices], session: session)
     }
 
-    func votePoll(pollID: String, optionID: String, session: PulseSession) {
-        guard !optionID.isEmpty else { return }
-        updatePoll(pollID: pollID, optionID: optionID, session: session)
-    }
-
-    func closePoll(pollID: String, session: PulseSession) {
-        updatePoll(pollID: pollID, optionID: nil, session: session)
-    }
-
-    private func updatePoll(pollID: String, optionID: String?, session: PulseSession) {
+    func updatePoll(_ reviewed: WireChatMessage, optionID: String?, session: PulseSession) {
         guard !maskTransmissionHeld else { errorText = "End your mask before updating a poll."; return }
-        guard !pollID.isEmpty, session.sessionGeneration == readSessionGeneration else { return }
+        guard reviewed.conversationId == conversationId, let presentation = initialSignedRoomScope else { return }
         let epoch = session.sessionGeneration
         Task { [weak self] in
-            guard let self, !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard let self, !Task.isCancelled, session.sessionGeneration == epoch,
+                  session.ownsRoomReadVisit(conversationId: conversationId, entryID: readVisitID) else { return }
             do {
-                let message = try await session.updatePoll(conversationId: conversationId, pollId: pollID, optionId: optionID)
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
-                guard message.conversationId == conversationId else {
-                    throw PulseAPIClient.Failure(kind: .validation, message: "Poll returned another conversation.")
-                }
-                if let retained = try session.store?.message(id: message.id) { withAnimation { self.upsert(retained) } }
-                if optionID == nil { session.toasts.show("Voting closed - results are final") }
+                let message = try await session.updatePoll(reviewed, optionId: optionID, presentation: presentation)
+                guard !Task.isCancelled, session.sessionGeneration == epoch,
+                      session.ownsRoomReadVisit(conversationId: conversationId, entryID: readVisitID) else { return }
+                withAnimation { self.upsert(message) }
+                if optionID == nil { session.toasts.show("Voting closed. Results are final.") }
             } catch is CancellationError { return } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, session.sessionGeneration == epoch,
+                      session.ownsRoomReadVisit(conversationId: conversationId, entryID: readVisitID) else { return }
                 errorText = Self.describe(error)
             }
         }

@@ -131,6 +131,7 @@ class ChatRoomViewModel @Inject constructor(
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
     private val gifPlaybackRepository = repo.boundChatGif()
     private val documentRepository = repo.boundChatDocuments()
+    private val pollsRepository = repo.boundPolls()
     private var documentJob: kotlinx.coroutines.Job? = null
 
     fun roomPresenceSession():String?=repo.attachmentSessionKey()
@@ -1704,25 +1705,18 @@ class ChatRoomViewModel @Inject constructor(
         catch (error: Exception) { if (repo.attachmentSessionKey() == epoch) notify(error.message ?: "Couldn't queue the poll", isError = true); false }
     }
 
-    /** Explicit single-choice selection; server owns open/closed availability. */
-    fun votePoll(pollId: String, optionId: String) {
-        val owner = repo.viewerId
-        val epoch = repo.attachmentSessionKey()
-        viewModelScope.launch {
-            if (owner == null || repo.viewerId != owner || repo.attachmentSessionKey() != epoch) return@launch
-            repo.votePoll(pollId, optionId)
-                .onFailure { notify(it.message ?: "Couldn't record your vote", isError = true) }
-        }
-    }
+    fun votePoll(message: Message, optionId: String) = updateReviewedPoll(message, optionId)
+    fun closePoll(message: Message) = updateReviewedPoll(message, null)
 
-    fun closePoll(pollId: String) {
-        val owner = repo.viewerId
-        val epoch = repo.attachmentSessionKey()
+    private fun updateReviewedPoll(message: Message, option: String?) {
+        val bound = pollsRepository ?: return
+        val epoch = bound.attachmentSessionKey() ?: return
+        if (message.conversationId != conversationId || messages.value.none { it.id == message.id && !it.isDeleted }) return
         viewModelScope.launch {
-            if (owner == null || repo.viewerId != owner || repo.attachmentSessionKey() != epoch) return@launch
-            repo.closePoll(pollId)
-                .onSuccess { notify("Voting closed - results are final") }
-                .onFailure { notify(it.message ?: "Couldn't close the poll", isError = true) }
+            if (bound.attachmentSessionKey() != epoch) return@launch
+            bound.mutateReviewedPoll(message, option)
+                .onSuccess { if (option == null && bound.attachmentSessionKey() == epoch) notify("Voting closed. Results are final.") }
+                .onFailure { if (bound.attachmentSessionKey() == epoch) notify(it.message ?: "Poll update not confirmed.", isError = true) }
         }
     }
 

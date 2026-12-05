@@ -519,6 +519,19 @@ public struct WirePoll: Codable, Hashable, Sendable {
         guard let viewerId else { return nil }
         return (options ?? []).first { $0.votedBy?.contains(viewerId) == true }?.id
     }
+
+    func sameDefinition(as other: Self) -> Bool {
+        guard id == other.id, question == other.question, let first = options, let second = other.options,
+              (2...6).contains(first.count), first.count == second.count,
+              Set(first.map(\.id)).count == first.count else { return false }
+        return zip(first, second).allSatisfy { pair in
+            pair.0.id == pair.1.id && pair.0.text == pair.1.text && pair.0.position == pair.1.position
+        }
+    }
+
+    func withClosedTallyRetained() -> Self {
+        Self(id: id, question: question, closed: true, options: options, totalVotes: totalVotes, myOptionId: myOptionId)
+    }
 }
 
 /// Open-Graph preview inside message.linkPreview (all string|null on the

@@ -817,35 +817,49 @@ public final class PulseSession: ObservableObject {
 
     private var pollActions: [String: UUID] = [:]
 
-    public func updatePoll(conversationId: String, pollId: String, optionId: String?) async throws -> WireChatMessage {
+    func updatePoll(_ reviewed: WireChatMessage, optionId: String?, presentation: PulseProfileSignedScope) async throws -> WireChatMessage {
         try Task.checkCancellation()
-        guard ready, let viewer, let store, !pollId.isEmpty, pollActions[pollId] == nil else {
-            throw PulseAPIClient.Failure(kind: .validation, message: "This poll is unavailable or still updating.")
+        let unavailable = PulseAPIClient.Failure(kind: .validation, message: "Refresh this poll before updating it.")
+        guard ready, isForeground, let viewer, let store, let poll = reviewed.poll,
+              poll.id == reviewed.id, poll.sameDefinition(as: poll), pollActions[poll.id] == nil else { throw unavailable }
+        let room = reviewed.conversationId
+        func scopeCurrent() -> Bool {
+            isForeground && PulseProfileSignedScope(sessionGeneration, api, viewer: self.viewer?.id, subject: room) == presentation
         }
-        let ticket = UUID(), epoch = sessionGeneration, client = api, revision = messageRevision
-        pollActions[pollId] = ticket
-        defer { if pollActions[pollId] == ticket { pollActions.removeValue(forKey: pollId) } }
-        let incoming: WireChatMessage
-        if let optionId { incoming = try await client.votePoll(pollId: pollId, userId: viewer.id, optionId: optionId) }
-        else { incoming = try await client.closePoll(pollId: pollId, userId: viewer.id) }
+        func matches(_ row: WireChatMessage) -> Bool {
+            row.id == reviewed.id && row.conversationId == room && row.senderId == reviewed.senderId &&
+                row.parentId == reviewed.parentId && row.topicId == reviewed.topicId &&
+                row.deletedAt == nil && PulseRemediationLogic.isAlive(row.expiresAt) &&
+                (row.poll?.sameDefinition(as: poll) ?? false)
+        }
+        func canAct(_ row: WireChatMessage) -> Bool {
+            guard matches(row), row.poll?.closed == false else { return false }
+            if let optionId { return row.poll?.pickFor(viewer.id) == nil && poll.options?.contains(where: { $0.id == optionId }) == true }
+            return row.senderId == viewer.id
+        }
+        guard scopeCurrent(), !reviewed.id.hasPrefix("local_"), canAct(reviewed),
+              let before = try store.message(id: reviewed.id), canAct(before) else { throw unavailable }
+        if let parent = reviewed.parentId, threadAccessDenied(rootId: parent) { throw unavailable }
+        let ticket = UUID(), client = api, revision = messageRevision
+        pollActions[poll.id] = ticket
+        defer { if pollActions[poll.id] == ticket { pollActions.removeValue(forKey: poll.id) } }
+        let incoming = try await client.mutateReviewedPoll(reviewed, option: optionId)
         try Task.checkCancellation()
-        guard sessionGeneration == epoch, self.viewer?.id == viewer.id else { throw CancellationError() }
-        guard incoming.conversationId == conversationId else {
-            throw PulseAPIClient.Failure(kind: .validation, message: "Poll returned another conversation.")
+        guard scopeCurrent(), let current = try store.message(id: reviewed.id), matches(current) else { throw CancellationError() }
+        if let parent = reviewed.parentId, threadAccessDenied(rootId: parent) { throw CancellationError() }
+        guard matches(incoming),
+              optionId.map({ incoming.poll?.pickFor(viewer.id) == $0 }) ??
+                (incoming.poll?.closed == true && incoming.senderId == viewer.id) else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "The exact poll change was not confirmed.")
         }
-        if let current = try store.message(id: incoming.id), current.conversationId != incoming.conversationId {
-            throw PulseAPIClient.Failure(kind: .validation, message: "Poll returned another conversation.")
-        }
-        if acceptsSyncMessage(incoming.id, startedAt: revision) {
+        if acceptsSyncMessage(incoming.id, startedAt: revision), current.poll?.closed != true {
             try recordMessageMutation(incoming)
-        } else if incoming.poll?.closed == true, var current = try store.message(id: incoming.id), current.deletedAt == nil {
-            // Closure is monotonic, but do not rewind other fields from a newer event.
-            current.poll = incoming.poll
-            try recordMessageMutation(current)
+        } else if optionId == nil, let open = current.poll, open.closed != true {
+            var final = current
+            final.poll = open.withClosedTallyRetained()
+            try recordMessageMutation(final)
         }
-        guard let retained = try store.message(id: incoming.id) else {
-            throw PulseAPIClient.Failure(kind: .notFound, message: "This poll is no longer available.")
-        }
+        guard let retained = try store.message(id: reviewed.id), matches(retained) else { throw unavailable }
         return retained
     }
 

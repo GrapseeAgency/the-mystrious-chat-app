@@ -2335,7 +2335,12 @@ struct MirrorRoomView: View {
                                     onRequestDelete: message.senderId==session.viewer?.id && message.deletedAt==nil &&
                                         !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
                                         ? {deleteOwnTarget=message.id} : nil,
-                                    gifSession: session
+                                    gifSession: session,
+                                    onPollUpdate: { revised in
+                                        if session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) {
+                                            acceptCarrier(revised)
+                                        }
+                                    }
                                 )
                                 .modifier(RoomDeliveryInk(cue:message.allowsOrdinaryRoomMotion ?
                                     deliveryMotion.cue(for:message.id,scope:motionScope):nil))
@@ -3722,6 +3727,7 @@ struct MirrorBubble: View {
     var viewOnceBusy = false
     var onRequestDelete:(()->Void)? = nil
     var gifSession: PulseSession? = nil
+    var onPollUpdate: ((WireChatMessage) -> Void)? = nil
 
     private var receiptStatus: String {
         if message.id.hasPrefix("local_") { return "Queued" }
@@ -3845,6 +3851,12 @@ struct MirrorBubble: View {
                             }
                         } else if let label = PulseAttachmentDelivery.pendingLabel(message) {
                             Label(label, systemImage: "arrow.up.doc")
+                        } else if message.kind == "poll", let poll = message.poll {
+                            if let gifSession {
+                                MirrorReviewedPoll(session: gifSession, message: message, mine: mine, onUpdate: onPollUpdate)
+                            } else {
+                                PollCard(poll: poll, mine: mine, viewerId: nil, onVote: nil, onClose: nil)
+                            }
                         } else if message.kind == "image", let imagePath = message.imagePath {
                             if let gif=AnuxeveGIF.uploadPath(imagePath), message.viewOnce != true {
                                 if let gifSession {
