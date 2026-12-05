@@ -81,7 +81,16 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         self.magicCovered = valid && magicCovered == true ? true : nil
         self.rawContent = !valid || deleted == true ? "" : viewOnce == true ? "View-once message" :
             self.magicCovered == true ? "Magic message" : content
-        self.rawSenderName = !valid ? "Reply" : deleted == true ? "Unavailable message" : senderName
+        if !valid {
+            self.rawSenderName = "Reply"
+        } else if deleted == true {
+            self.rawSenderName = "Unavailable message"
+        } else if maskSessionId != nil && self.maskRevealAppliedAt == nil {
+            self.rawSenderName = senderName.range(of: #"^Mask [0-9a-f]{16}$"#, options: .regularExpression) != nil
+                ? senderName : "Masked sender"
+        } else {
+            self.rawSenderName = senderName
+        }
     }
 
     public func presentation(at now: Date = Date()) -> (senderName: String, content: String) {
@@ -153,9 +162,18 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
             maskRevealAppliedAt: proof.revealedAt, magicCovered: magicCovered)
     }
 
+    static let allowStoredMaskReveal = CodingUserInfoKey(rawValue: "pulse.local-store.mask-quote-reveal")!
     private enum CodingKeys: String, CodingKey { case id, content, senderName, deleted, quoteVersion, expiresAt, viewOnce, sourceEditedAt, sourceRootId, maskSessionId, maskRevealAppliedAt, magicCovered }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
+        // Only the local store decoder may restore this cache-side marker.
+        // An HTTP or socket snippet is not the exact-pair reveal receipt.
+        let storedReveal: String?
+        if decoder.userInfo[Self.allowStoredMaskReveal] as? Bool == true {
+            storedReveal = try c.decodeIfPresent(String.self, forKey: .maskRevealAppliedAt)
+        } else {
+            storedReveal = nil
+        }
         self.init(id: try c.decode(String.self, forKey: .id),
                   content: try c.decode(String.self, forKey: .content),
                   senderName: try c.decode(String.self, forKey: .senderName),
@@ -166,7 +184,7 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
                   sourceEditedAt: try c.decodeIfPresent(String.self, forKey: .sourceEditedAt),
                   sourceRootId: try c.decodeIfPresent(String.self, forKey: .sourceRootId),
                   maskSessionId: try c.decodeIfPresent(String.self, forKey: .maskSessionId),
-                  maskRevealAppliedAt: try c.decodeIfPresent(String.self, forKey: .maskRevealAppliedAt),
+                  maskRevealAppliedAt: storedReveal,
                   magicCovered: try c.decodeIfPresent(Bool.self, forKey: .magicCovered))
     }
     public func encode(to encoder: Encoder) throws {

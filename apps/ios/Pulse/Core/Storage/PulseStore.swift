@@ -367,7 +367,7 @@ public final class PulseStore: Sendable {
                 guard let last = rows.last, let lastID: String = last["id"] else { break }
                 for row in rows {
                     guard let id: String = row["id"], let wire: String = row["wireJson"] else { continue }
-                    let decoded = try? JSONDecoder().decode(WireChatMessage.self, from: Data(wire.utf8))
+                    let decoded = try? Self.decodeStoredMessage(Data(wire.utf8))
                     let expiry: TimeInterval?
                     if let decoded { expiry = PulseRemediationLogic.expiryEpoch(decoded.expiresAt) }
                     else { expiry = -Double.greatestFiniteMagnitude }
@@ -918,7 +918,7 @@ public final class PulseStore: Sendable {
                 guard let last = rows.last, let lastID: String = last["id"] else { break }
                 for row in rows {
                     guard let id: String = row["id"], let wire: String = row["wireJson"],
-                          var message = try? JSONDecoder().decode(WireChatMessage.self, from: Data(wire.utf8)),
+                          var message = try? Self.decodeStoredMessage(Data(wire.utf8)),
                           var quote = message.replyTo else { continue }
                     guard quote.quoteVersion == 1, quote.deleted != true else { continue }
                     quote = WireReplySnippet(id: quote.id, content: "", senderName: "Unavailable message",
@@ -1378,12 +1378,18 @@ public final class PulseStore: Sendable {
         return snapshot
     }
 
+    private static func decodeStoredMessage(_ data: Data) throws -> WireChatMessage {
+        let decoder = JSONDecoder()
+        decoder.userInfo[WireReplySnippet.allowStoredMaskReveal] = true
+        return try decoder.decode(WireChatMessage.self, from: data)
+    }
+
     /// Full authoritative envelope for new rows; column fallback only for
     /// legacy local operations preserved by the privacy-cache migration.
     private static func messageRow(from row: Row) -> WireChatMessage? {
         if let wire: String = row["wireJson"] {
             // Corrupt full envelopes must not fall back to missing privacy flags.
-            return (try? JSONDecoder().decode(WireChatMessage.self, from: Data(wire.utf8)))
+            return (try? Self.decodeStoredMessage(Data(wire.utf8)))
                 .map { incoming in
                     var safe = PulseMessageMerge.merge(nil, incoming: incoming, fromTrustedCache: true)
                     // Legacy column-only terminal writes must also constrain

@@ -1,8 +1,16 @@
 package app.pulse.domain.sync
 
 import app.pulse.domain.model.Message
+import app.pulse.domain.model.QuoteBounds
 
 data class QuotePreview(val senderName: String, val content: String)
+
+private val approvedMaskAlias = Regex("^Mask [0-9a-f]{16}$")
+
+private fun QuoteBounds.safeAuthor(author: String?): String {
+    if (maskSessionId == null || maskRevealAppliedAt != null) return author ?: "Reply"
+    return author?.takeIf(approvedMaskAlias::matches) ?: "Masked sender"
+}
 
 /** Legacy snippets have neither anonymous attribution nor an expiry witness. */
 fun Message.visibleQuote(nowMillis: Long = System.currentTimeMillis()): QuotePreview? {
@@ -11,7 +19,7 @@ fun Message.visibleQuote(nowMillis: Long = System.currentTimeMillis()): QuotePre
     if (bounds?.version != 1) return QuotePreview("Reply", "Quoted message unavailable")
     if (bounds.deleted || bounds.expiresAtEpochMs?.let { it <= nowMillis } == true)
         return QuotePreview("Unavailable message", "Quoted message unavailable")
-    return QuotePreview(replyToAuthor ?: "Reply", if (bounds.viewOnce) "View-once message" else if (bounds.magicCovered) "Magic message" else replyToBody.orEmpty())
+    return QuotePreview(bounds.safeAuthor(replyToAuthor), if (bounds.viewOnce) "View-once message" else if (bounds.magicCovered) "Magic message" else replyToBody.orEmpty())
 }
 
 /** Clear sensitive derived fields, retaining the source id for navigation. */
@@ -21,11 +29,13 @@ fun Message.redactQuote(nowMillis: Long = System.currentTimeMillis()): Message {
     if (bounds?.version != 1) return copy(replyToBody = "", replyToAuthor = "Reply")
     if (bounds.deleted || bounds.expiresAtEpochMs?.let { it <= nowMillis } == true)
         return copy(replyToBody = "", replyToAuthor = "Unavailable message", quoteBounds = bounds.copy(deleted = true))
-    return when {
-        bounds.viewOnce -> copy(replyToBody = "View-once message")
-        bounds.magicCovered -> copy(replyToBody = "Magic message")
-        else -> this
+    val author = if (bounds.maskSessionId != null) bounds.safeAuthor(replyToAuthor) else replyToAuthor
+    val body = when {
+        bounds.viewOnce -> "View-once message"
+        bounds.magicCovered -> "Magic message"
+        else -> replyToBody
     }
+    return if (replyToAuthor == author && replyToBody == body) this else copy(replyToAuthor = author, replyToBody = body)
 }
 
 /** A cached source may tighten a server quote, never certify a legacy snippet
