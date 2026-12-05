@@ -125,6 +125,26 @@ func nativeUploadReceipt(owner,key,kind,digest,path string)map[string]any{
   "version":1,"ownerId":owner,"clientKey":key,"mediaType":kind,"digest":digest,
  }}
 }
+// The caller already holds the owner's lock and compared the key, MIME and digest.
+// A claimed WAV no longer has staging bytes, but an exact still-owned attachment
+// can replay the upload receipt. This never returns media or changes visibility.
+func nativeCurrentProfileAudioUpload(ctx context.Context, tx *sql.Tx, owner, asset string) (bool, error) {
+ var voice, soundtrack, current bool
+ err:=tx.QueryRowContext(ctx,`SELECT to_regclass('native_voice_bios') IS NOT NULL,
+   to_regclass('native_profile_soundtracks') IS NOT NULL`).Scan(&voice,&soundtrack)
+ if err!=nil{return false,err}
+ if voice{
+  err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM native_voice_bios
+    WHERE account_id=$1 AND asset_id=$2 AND payload IS NOT NULL)`,owner,asset).Scan(&current)
+  if err!=nil||current{return current,err}
+ }
+ if soundtrack{
+  err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM native_profile_soundtracks
+    WHERE account_id=$1 AND asset_id=$2 AND payload IS NOT NULL)`,owner,asset).Scan(&current)
+ }
+ return current,err
+}
+
 func (s *server) nativeStoryUpload(w http.ResponseWriter,r *http.Request)error{return s.nativeUploadMedia(w,r,false)}
 func (s *server) nativeStoryVideoUpload(w http.ResponseWriter,r *http.Request)error{return s.nativeUploadMedia(w,r,true)}
 func (s *server) nativeUploadMedia(w http.ResponseWriter,r *http.Request,storyVideo bool)error{
@@ -146,10 +166,22 @@ func (s *server) nativeUploadMedia(w http.ResponseWriter,r *http.Request,storyVi
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var prior,oldDigest,oldKind string;var usable,unusedExpired bool
  err=tx.QueryRowContext(ctx,"SELECT id,digest,media_type,((expires_at>now() AND (payload IS NOT NULL OR story_id IS NOT NULL)) OR EXISTS(SELECT 1 FROM profile_media p WHERE p.id=u.id AND p.owner_id=$1) OR EXISTS(SELECT 1 FROM native_group_photos p JOIN rooms r ON r.id=p.room_id WHERE p.id=u.id AND p.owner_id=$1 AND r.retired_at IS NULL) OR EXISTS(SELECT 1 FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.id=u.message_id AND r.retired_at IS NULL AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())))," + nativeUnusedExpiredStoryUpload + " FROM native_story_uploads u WHERE owner_id=$1 AND client_key=$2",owner,b.ClientKey).Scan(&prior,&oldDigest,&oldKind,&usable,&unusedExpired)
- if err==nil{if oldDigest!=digest||oldKind!=kind{return fail(409,"Upload identity already used.")};if !usable{
-  if unusedExpired{return nativeStoryUploadExpired{owner:owner,path:prior+"."+ext,uploadKey:b.ClientKey,digest:digest,mediaType:kind}}
-  return fail(410,"Photo expired.")
- };if err=tx.Commit();err!=nil{return err};p:=prior+"."+ext;w.Header().Set("Cache-Control","private, no-store");respond(w,200,nativeUploadReceipt(owner,b.ClientKey,kind,digest,p));return nil}
+ if err==nil{
+  if oldDigest!=digest||oldKind!=kind{return fail(409,"Upload identity already used.")}
+  if !usable&&kind=="audio/wav"{
+   usable,err=nativeCurrentProfileAudioUpload(ctx,tx,owner,prior)
+   if err!=nil{return err}
+  }
+  if !usable{
+   if unusedExpired{return nativeStoryUploadExpired{owner:owner,path:prior+"."+ext,uploadKey:b.ClientKey,digest:digest,mediaType:kind}}
+   return fail(410,"Attachment expired.")
+  }
+  if err=tx.Commit();err!=nil{return err}
+  p:=prior+"."+ext
+  w.Header().Set("Cache-Control","private, no-store")
+  respond(w,200,nativeUploadReceipt(owner,b.ClientKey,kind,digest,p))
+  return nil
+ }
  if !errors.Is(err,sql.ErrNoRows){return err}
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err};if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted.")}
  id,err:=randomHex(16);if err!=nil{return err}
