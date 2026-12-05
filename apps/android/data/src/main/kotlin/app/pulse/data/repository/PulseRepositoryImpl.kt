@@ -5728,6 +5728,12 @@ class PulseRepositoryImpl constructor(
                     )
                 }
 
+            override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> =
+                downloadBoundStoryVideo(binding, storyId, videoPath)
+
+            override suspend fun markStoryViewed(storyId: String): Result<Int> =
+                markBoundStoryViewed(binding, storyId)
+
             override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> =
                 createStoryWithMusic(caption, background, imagePath, "none")
 
@@ -5752,18 +5758,22 @@ class PulseRepositoryImpl constructor(
     override suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
         boundStoryComposer()?.uploadStoryVideo(bytes, clientId) ?: storyScopeUnavailable()
 
-    override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> {
+    override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> =
+        boundStoryComposer()?.downloadStoryVideo(storyId, videoPath) ?: storyScopeUnavailable()
+
+    private suspend fun downloadBoundStoryVideo(scope: SignedGatewayBinding, storyId: String, videoPath: String): Result<String> {
         var target: File? = null
         return try {
-            val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-            val epoch = attachmentSession
             withContext(Dispatchers.IO) {
-                val bytes = ownedAccountRequest(typedFailure = true) { api.downloadStoryVideo(storyId, videoPath) }.getOrThrow()
-                requireConversationOwner(owner, epoch)
+                val bytes = when (val response = inSignedGateway(scope) { it.downloadStoryVideo(storyId, videoPath) }) {
+                    is PulseResult.Success -> response.value
+                    is PulseResult.Failure -> throw apiExceptionOf(response)
+                }
+                if (!signedGatewayCurrent(scope)) throw kotlinx.coroutines.CancellationException("Story playback scope changed")
                 val file = File.createTempFile("story-video-", ".mp4", context.cacheDir)
                 target = file
                 file.writeBytes(bytes)
-                requireConversationOwner(owner, epoch)
+                if (!signedGatewayCurrent(scope)) throw kotlinx.coroutines.CancellationException("Story playback scope changed")
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 Result.success(file.absolutePath)
             }
@@ -5858,23 +5868,27 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun markStoryViewed(storyId: String): Result<Int> {
-        val scope = pushRegistrationScope() ?: return Result.failure(IllegalStateException("No active story session"))
-        val owner = scope.owner
+    override suspend fun markStoryViewed(storyId: String): Result<Int> =
+        boundStoryComposer()?.markStoryViewed(storyId) ?: storyScopeUnavailable()
+
+    private suspend fun markBoundStoryViewed(scope: SignedGatewayBinding, storyId: String): Result<Int> {
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
+        val owner = scope.account.owner
         // Section 9 item 9: the view mark is journaled BEFORE the wire and the
         // row leaves ONLY on a confirmed ack (or a permanent refusal - the
         // story expired/vanished), so dismissal and process death replay the
         // same idempotent mark later instead of losing the seen-state.
         val intent = try {
             section8Journal.enqueue(owner, "story-view", storyId, kotlinx.serialization.json.buildJsonObject {
-                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.gateway))
+                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.account.gateway))
             })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { null }
-        val receipt = inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
+        val receipt = inSignedGateway(scope) {
             it.markStoryViewed(storyId, owner)
         }
-        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
+        if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         val result = when (receipt) {
             is PulseResult.Success -> Result.success(receipt.value.viewCount)
             is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
@@ -5887,7 +5901,7 @@ class PulseRepositoryImpl constructor(
                 if (kind in setOf("NOT_FOUND", "FORBIDDEN", "VALIDATION")) section8Journal.confirm(owner, intent.clientId)
             }
         }
-        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
+        if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         result.getOrNull()?.let { count ->
             try { storySnapshots.viewed("stories:$owner", storyId, count) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Exception) {
                 android.util.Log.w("PulseStories", "Confirmed view could not be persisted in the story cache")

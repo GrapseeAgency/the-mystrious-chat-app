@@ -108,6 +108,7 @@ fun StoryViewerScreen(
 @Composable
 private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, storiesVm: StoriesViewModel) {
     val session = remember { storiesVm.composerSession() }
+    val playbackSession = remember { storiesVm.boundComposerSession() }
     val groups by storiesVm.groups.collectAsStateWithLifecycle()
     val flags by storiesVm.flags.collectAsStateWithLifecycle()
     val machine = remember(startUserId) { StoryViewerStateMachine(startUserId) }
@@ -188,14 +189,16 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         if (blocked || session == null) return@LaunchedEffect
         val selected=state.current?.story ?: return@LaunchedEffect
         if(selected.id!=mark.storyId)return@LaunchedEffect
-        if((selected.isVideo||selected.kind=="video")&&videoReadyId!=mark.storyId)return@LaunchedEffect
+        val video = selected.isVideo || selected.kind == "video"
+        if (video && videoReadyId != mark.storyId) return@LaunchedEffect
+        val targetSession = (if (video) playbackSession else session) ?: return@LaunchedEffect
         if(requiresStoryPhoto(selected)&&(!photoVisible||!photoReady))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val latest=machine.state.value.current?.story
-            if(!storiesVm.acceptsComposer(session)||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
+            if(!storiesVm.acceptsComposer(targetSession)||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 viewersOpen||constellationTarget!=null||confirmDelete||deleting||deleteError!=null||
                 (selected.expiresAtEpochMs>0 && selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
-            val result = storiesVm.markViewed(mark.storyId, session)
+            val result = storiesVm.markViewed(mark.storyId, targetSession)
             currentCoroutineContext().ensureActive()
             result.fold(onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },
                 onFailure = { machine.on(StoryViewerInput.ViewMarkFailed(mark.storyId)) })
@@ -282,17 +285,17 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                 CircularProgressIndicator(color = Color.White.copy(alpha = 0.6f))
             }
 
-            current.story.isVideo && session != null -> androidx.compose.runtime.key(current.story.id) {
+            current.story.isVideo && playbackSession != null -> androidx.compose.runtime.key(current.story.id) {
                 VideoStoryStage(current.story, lifecycle, state.paused || blocked, audioPrivacy=audioPrivacy,
-                    owns = { storiesVm.acceptsComposer(session) },
-                    load = { storiesVm.downloadStoryVideo(current.story.id, requireNotNull(current.story.videoPath), session).getOrThrow() },
+                    owns = { storiesVm.acceptsComposer(playbackSession) },
+                    load = { storiesVm.downloadStoryVideo(current.story.id, requireNotNull(current.story.videoPath), playbackSession).getOrThrow() },
                     onProgress = { point, playing ->
-                        if (storiesVm.acceptsComposer(session) && machine.state.value.current?.story?.id == current.story.id) {
+                        if (storiesVm.acceptsComposer(playbackSession) && machine.state.value.current?.story?.id == current.story.id) {
                             videoProgress = point
                             if (playing) videoReadyId = current.story.id
                         }
                     }, onFinish = {
-                        if (storiesVm.acceptsComposer(session) && machine.state.value.current?.story?.id == current.story.id && !blocked) {
+                        if (storiesVm.acceptsComposer(playbackSession) && machine.state.value.current?.story?.id == current.story.id && !blocked) {
                             machine.on(StoryViewerInput.TapNext)
                         }
                     })
@@ -794,6 +797,14 @@ private fun StoryVideoPlayback(
                 }
             } finally {
                 pauseVideo()
+                if (!ownsCurrent()) {
+                    runCatching { engine?.setVolume(0f, 0f) }
+                    original?.stopPlayback()
+                    filtered?.close()
+                    local?.let { java.io.File(it).delete() }
+                    local = null
+                    unavailable = true
+                }
             }
         }
     }

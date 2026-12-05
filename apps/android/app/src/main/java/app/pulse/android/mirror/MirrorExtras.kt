@@ -514,6 +514,9 @@ internal fun MirrorStoryViewer(
 private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepository, onDismiss: () -> Unit, playbackEnabled: Boolean, onDeleted: (String) -> Unit) {
     val owner = remember { repository.attachmentSessionKey() }
     val account = remember { repository.boundToCurrentAccount() }
+    val videoAccount = remember(repository, owner) { repository.boundStoryComposer() }
+    fun ownsVideo() = owner != null && repository.attachmentSessionKey() == owner &&
+        videoAccount?.attachmentSessionKey() == owner
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     var confirmDelete by remember { mutableStateOf<String?>(null) }
     var viewersFor by remember { mutableStateOf<String?>(null) }
@@ -578,15 +581,19 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     LaunchedEffect(machine,state.pendingMark,canPlay,lifecycle,videoReadyId,photoReady,photoVisible,story?.imagePath) {
         val mark = state.pendingMark ?: return@LaunchedEffect
         val selected=story ?: return@LaunchedEffect
-        if(!canPlay||selected.id!=mark.storyId||((selected.isVideo||selected.kind=="video")&&videoReadyId!=mark.storyId)||
+        val video = selected.isVideo || selected.kind == "video"
+        if(!canPlay||selected.id!=mark.storyId||(video && videoReadyId!=mark.storyId)||
             (needsPhoto&&(!photoVisible||!photoReady)))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val latest=machine.state.value.current?.story
             if(owner==null||repository.attachmentSessionKey()!=owner||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 (selected.expiresAtEpochMs>0&&selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
-            val result = account.markStoryViewed(mark.storyId)
+            val markAccount = if (video) {
+                videoAccount?.takeIf { ownsVideo() } ?: return@repeatOnLifecycle
+            } else account
+            val result = markAccount.markStoryViewed(mark.storyId)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (repository.attachmentSessionKey() != owner) return@repeatOnLifecycle
+            if (repository.attachmentSessionKey() != owner || (video && !ownsVideo())) return@repeatOnLifecycle
             result.fold(
                 onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },
                 onFailure = { machine.on(StoryViewerInput.ViewMarkFailed(mark.storyId)) },
@@ -629,19 +636,19 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 app.pulse.feature.stories.VideoStoryStage(
                     story, lifecycle, !canPlay || state.paused, showCaption = false,
                     showSoundtrackControl = false, soundtrackAudible = soundtrackAudible, audioPrivacy=audioPrivacy,
-                    owns = { owner != null && repository.attachmentSessionKey() == owner },
+                    owns = { ownsVideo() },
                     load = {
-                        if (owner == null || repository.attachmentSessionKey() != owner) throw kotlinx.coroutines.CancellationException("Story account changed")
-                        account.downloadStoryVideo(story.id, requireNotNull(story.videoPath)).getOrThrow()
+                        val bound = videoAccount?.takeIf { ownsVideo() } ?: throw IllegalStateException("Story playback session changed")
+                        bound.downloadStoryVideo(story.id, requireNotNull(story.videoPath)).getOrThrow()
                     },
                     onProgress = { point, playing ->
-                        if (owner != null && repository.attachmentSessionKey() == owner && machine.state.value.current?.story?.id == story.id) {
+                        if (ownsVideo() && machine.state.value.current?.story?.id == story.id) {
                             videoProgress = point
                             if (playing) videoReadyId = story.id
                         }
                     },
                     onFinish = {
-                        if (owner != null && repository.attachmentSessionKey() == owner && canPlay && machine.state.value.current?.story?.id == story.id) {
+                        if (ownsVideo() && canPlay && machine.state.value.current?.story?.id == story.id) {
                             machine.on(StoryViewerInput.TapNext)
                         }
                     },

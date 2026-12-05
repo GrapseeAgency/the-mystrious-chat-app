@@ -2372,7 +2372,7 @@ public struct PulseAPIClient: Sendable {
         let address = url(path)
         var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
         request.setValue("video/mp4", forHTTPHeaderField: "Accept")
-        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token))
+        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect())
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.mimeType == "video/mp4",
               http.url == address, http.expectedContentLength <= Int64(Self.storyVideoLimit) else {
             throw Failure(kind: .server, message: "Video is unavailable.", status: (response as? HTTPURLResponse)?.statusCode)

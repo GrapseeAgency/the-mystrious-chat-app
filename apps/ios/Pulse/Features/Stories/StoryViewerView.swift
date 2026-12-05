@@ -20,6 +20,7 @@ struct StoryViewerView: View {
     @StateObject private var audioPrivacy=StoryAudioPrivacy()
     @StateObject private var operations = PulseRoomOperations()
     @State private var ownerEpoch: UUID
+    @State private var ownerAPI: PulseAPIClient
     @State private var deleteError: String?
     @Environment(\.scenePhase) private var scenePhase
     @State private var viewersStoryId: String?
@@ -48,12 +49,19 @@ struct StoryViewerView: View {
         self.onClose = onClose
         _machine = StateObject(wrappedValue: StoryViewerMachine(startUserId: startUserId))
         _ownerEpoch = State(initialValue: session.sessionGeneration)
+        _ownerAPI = State(initialValue: session.api)
     }
 
-    private var playbackBlocked: Bool { scenePhase != .active || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
+    private var ownsPresentation: Bool {
+        session.sessionGeneration == ownerEpoch && session.viewer?.id == ownerAPI.userId &&
+            session.api.baseURL == ownerAPI.baseURL && session.api.authToken == ownerAPI.authToken &&
+            ownerAPI.authToken?.isEmpty == false
+    }
+
+    private var playbackBlocked: Bool { !ownsPresentation || scenePhase != .active || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
     private var currentPhoto:PhotoKey?{
         guard let current=machine.state.current,needsPhoto(current),let path=current.story.imagePath,!path.isEmpty else{return nil}
-        return PhotoKey(story:current.id,path:path,account:ownerEpoch,attempt:photoAttempt,gateway:session.api.baseURL)
+        return PhotoKey(story:current.id,path:path,account:ownerEpoch,attempt:photoAttempt,gateway:ownerAPI.baseURL)
     }
     private func authorizedPhotoURL(_ key:PhotoKey)->URL?{
         let base=key.gateway.absoluteString.hasSuffix("/") ? String(key.gateway.absoluteString.dropLast()) : key.gateway.absoluteString
@@ -94,7 +102,7 @@ struct StoryViewerView: View {
         ZStack {
             Color.black.ignoresSafeArea()
 
-            if let current = machine.state.current {
+            if ownsPresentation, let current = machine.state.current {
                 stage(for: current)
                     .offset(y: dragY)
                     .opacity(1 - Double(min(0.5, max(0, dragY / 600))))
@@ -172,7 +180,9 @@ struct StoryViewerView: View {
             if needsPhoto(active) && !photoReady{return}
             await markViewed(mark)
         }
-        .onChange(of: session.sessionGeneration) { _, _ in operations.stop(); onClose() }
+        .onChange(of: ownsPresentation) { _, owns in
+            if !owns { operations.stop(); holdTask?.cancel(); resetPhoto(); onClose() }
+        }
         .onChange(of: machine.state.dismissed) { _, dismissed in
             if dismissed { onClose() }
         }
@@ -218,16 +228,24 @@ struct StoryViewerView: View {
         if current.story.kind == "video" {
             ZStack(alignment: .bottom) {
                 if let path = current.story.videoPath {
-                    let api = session.api
+                    let api = ownerAPI
                     StoryVideoStage(storyID: current.id, paused: playbackBlocked || machine.state.paused,
                                     soundtrack: current.story.music, videoSticker: current.story.videoSticker,
                                     videoFilter: current.story.videoFilter,audioPrivacy:audioPrivacy,
-                                    load: { try await api.downloadStoryVideo(id: current.id, path: path) }) { fraction, playing in
-                        guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id else { return }
+                                    load: {
+                                        guard ownsPresentation, !Task.isCancelled else { throw CancellationError() }
+                                        let file = try await api.downloadStoryVideo(id: current.id, path: path)
+                                        guard ownsPresentation, !Task.isCancelled else {
+                                            try? FileManager.default.removeItem(at: file)
+                                            throw CancellationError()
+                                        }
+                                        return file
+                                    }) { fraction, playing in
+                        guard ownsPresentation, machine.state.current?.id == current.id else { return }
                         videoProgress = fraction
                         if playing { videoReadyID = current.id }
                     } onFinish: {
-                        guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id, !playbackBlocked else { return }
+                        guard ownsPresentation, machine.state.current?.id == current.id, !playbackBlocked else { return }
                         machine.tapNext()
                     }
                     .id(current.id)
@@ -524,11 +542,11 @@ struct StoryViewerView: View {
     // view marking (D6)
 
     private func markViewed(_ mark: StoryViewerMachine.PendingMark) async {
-        guard !Task.isCancelled,session.sessionGeneration==ownerEpoch,!playbackBlocked,
+        guard !Task.isCancelled,ownsPresentation,!playbackBlocked,
               let visible=machine.state.current,visible.id==mark.storyId,
               PulseFormat.date(visible.story.expiresAt).map({$0>Date()}) == true,
               !needsPhoto(visible)||photoReady else{return}
-        let api = session.api
+        let api = ownerAPI
         // Section 9 item 9: the mark is journaled BEFORE the wire and the row
         // leaves ONLY on a confirmed ack (or a permanent refusal), so the
         // retry lifetime outlives this viewer's dismissal AND process death.
@@ -543,18 +561,18 @@ struct StoryViewerView: View {
             let receipt = try await api.markStoryViewed(id: mark.storyId)
             // The API call guarantees a non-negative viewCount before returning.
             let count = receipt.viewCount ?? 0
-            guard !Task.isCancelled,session.sessionGeneration==ownerEpoch,session.api.baseURL==api.baseURL else{return}
+            guard !Task.isCancelled,ownsPresentation else{return}
             journal.confirm(owner:api.userId,clientId:intent.clientId)
             stories.markViewedLocally(storyId: mark.storyId, viewCount: count)
             machine.viewMarkOk(storyId: mark.storyId, viewCount: count)
         } catch let failure as PulseAPIClient.Failure
               where failure.kind == .notFound || failure.kind == .forbidden || failure.kind == .validation {
-            guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
+            guard !Task.isCancelled, ownsPresentation else { return }
             // The story expired/vanished: retire the tombstone honestly.
             journal.confirm(owner: api.userId, clientId: intent.clientId)
             machine.viewMarkFailed(storyId: mark.storyId)
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
+            guard !Task.isCancelled, ownsPresentation else { return }
             // Failure is not a receipt: keep retry bookkeeping in the viewer,
             // rather than publishing a successful view into the shared feed.
             machine.viewMarkFailed(storyId: mark.storyId)
