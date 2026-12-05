@@ -22,12 +22,18 @@ func nativeMaskSchemaReady(ctx context.Context, db *sql.DB) (bool, error) {
 		EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_mask_sessions')
 		  AND attname='reveal_audience' AND atttypid='jsonb'::regtype AND attnotnull AND NOT attisdropped)
 		AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_mask_messages')
-		  AND tgname='anuxeve_mask_binding_guard' AND tgenabled IN ('O','A') AND NOT tgisinternal)
+		  AND tgname='anuxeve_mask_binding_guard' AND tgenabled IN ('O','A') AND NOT tgisinternal
+		  AND tgfoid=to_regprocedure('anuxeve_check_mask_binding()')
+		  AND tgtype = (1 | 2 | 4 | 16)) -- row, before insert/update
 		AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_group_members')
-		  AND tgname='anuxeve_mask_membership_end' AND tgenabled IN ('O','A') AND NOT tgisinternal)
+		  AND tgname='anuxeve_mask_membership_end' AND tgenabled IN ('O','A') AND NOT tgisinternal
+		  AND tgfoid=to_regprocedure('anuxeve_end_mask_on_group_membership_change()')
+		  AND tgtype = (1 | 8 | 16)) -- row, after delete/update
 		AND EXISTS (SELECT 1 FROM pg_index WHERE indrelid=to_regclass('native_mask_sessions')
-		  AND indexrelid=to_regclass('native_mask_one_active') AND indisunique AND indisvalid AND indisready
-		  AND indpred IS NOT NULL)`).Scan(&ready)
+		  AND indexrelid=to_regclass('native_mask_one_active') AND indisunique AND indimmediate AND indisvalid AND indisready
+		  AND indnatts=2 AND pg_get_indexdef(indexrelid,1,true)='room_id'
+		  AND pg_get_indexdef(indexrelid,2,true)='owner_id'
+		  AND trim(both '()' from pg_get_expr(indpred,indrelid))='ended_at IS NULL')`).Scan(&ready)
 	return ready, err
 }
 
