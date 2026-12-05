@@ -1555,11 +1555,9 @@ public final class PulseSession: ObservableObject {
         }
     }
 
-    /// Wave 8 - the server rejected our session token (API 401 with
-    /// "Session token is invalid or has been rotated." or join:error).
-    /// Reaction: clear the Keychain token, drop it from future requests
-    /// AND socket joins (token-less is accepted - degraded honest mode),
-    /// surface re-login. No forced onboarding (offline-first stays).
+    /// The server rejected the active credential. Stop authenticated live
+    /// activity and clear transient hints, without discarding offline drafts
+    /// or falling back to a token-less connection.
     public func noteAuthFailure(_ message: String? = nil) {
         // Keep the rejected credential on the bound client (fail closed).
         // Clearing it and retrying header-less bypasses legacy server auth.
@@ -1570,6 +1568,8 @@ public final class PulseSession: ObservableObject {
         nativeGroupTransport?.stop()
         outbox?.stop()
         connected = false
+        onlineUserIds.removeAll()
+        typers.removeAll()
         toasts.show(message ?? "Session expired. Pending messages are kept until you sign in again.")
         authRejectedTick += 1
     }
@@ -2423,7 +2423,7 @@ public final class PulseSession: ObservableObject {
     }
 
     public func isOnline(_ userId: String) -> Bool {
-        onlineUserIds.contains(userId)
+        connected && onlineUserIds.contains(userId)
     }
 
     /// Surfaces call this after inbox mutations (DM create, archive, …).
