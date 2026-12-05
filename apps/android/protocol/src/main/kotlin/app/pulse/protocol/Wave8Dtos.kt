@@ -229,7 +229,7 @@ data class AnuxeveConnectionDto(
 @Serializable
 data class AnuxeveConnectionPreferencesDto(
     val ownerId: String, val preferredSignal: String, val revision: Long,
-    val acceptsSpark: Boolean = true, val acceptsFlare: Boolean = true,
+    val acceptsSpark: Boolean? = null, val acceptsFlare: Boolean? = null,
     val connectionLimit: Int? = null,
     val activeConnections: Long? = null,
 ) {

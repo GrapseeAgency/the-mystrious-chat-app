@@ -2216,6 +2216,7 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
     var error by remember(bound, owner, epoch) { mutableStateOf<String?>(null) }
     var unavailable by remember(bound, owner, epoch) { mutableStateOf(false) }
     var busy by remember(bound, owner, epoch) { mutableStateOf(false) }
+    var saving by remember(bound, owner, epoch) { mutableStateOf(false) }
     var retry by remember(bound, owner, epoch) { mutableStateOf(0) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var foregroundStamp by remember(bound, owner, epoch) { mutableStateOf(0L) }
@@ -2260,11 +2261,17 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
     }
     fun save(saved: app.pulse.protocol.AnuxeveConnectionPreferencesDto, preferred: String? = null, spark: Boolean? = null, flare: Boolean? = null, limit: Int? = null) {
         if (!owns() || !isResumed() || busy || error != null ||
-            receipt?.revision != saved.revision || saved.matches(preferred, spark, flare, limit)) return
+            receipt?.revision != saved.revision ||
+            (spark != null && saved.acceptsSpark == null) ||
+            (flare != null && saved.acceptsFlare == null) ||
+            (limit != null && saved.connectionLimit == null) ||
+            saved.matches(preferred, spark, flare, limit)) return
         val stamp = foregroundStamp
         busy = true
+        saving = true
         scope.launch {
             try {
+                if (!owns() || !isResumed() || stamp != foregroundStamp) return@launch
                 val result = bound.setAnuxeveConnectionPreferences(saved.revision, preferred, spark, flare, limit)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (owns() && isResumed() && stamp == foregroundStamp) {
@@ -2279,6 +2286,7 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
                 }
             } finally {
                 if (owns()) {
+                    saving = false
                     busy = false
                     if (stamp != foregroundStamp) retry++
                 }
@@ -2305,8 +2313,17 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
             }
             receipt?.let { saved ->
                 Text("Incoming requests", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
-                Text("Turning a request type off affects new requests only.", color = BotanicalChrome.muted, fontSize = 12.sp)
-                listOf("Spark" to saved.acceptsSpark, "Flare" to saved.acceptsFlare).forEach { (kind, checked) ->
+                val supported = listOfNotNull(
+                    saved.acceptsSpark?.let { "Spark" to it },
+                    saved.acceptsFlare?.let { "Flare" to it },
+                )
+                if (supported.size < 2) {
+                    Text("Some incoming request settings aren't available on this server.", color = BotanicalChrome.muted, fontSize = 12.sp)
+                }
+                if (supported.isNotEmpty()) {
+                    Text("Turning a request type off affects new requests only.", color = BotanicalChrome.muted, fontSize = 12.sp)
+                }
+                supported.forEach { (kind, checked) ->
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             .toggleable(value = checked, enabled = !busy && error == null, role = Role.Switch) { enabled ->
@@ -2360,7 +2377,8 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
                     ) { Text("Save limit", color = BotanicalChrome.accent) }
                 }
             }
-            if (busy) Text("Checking preference…", color = BotanicalChrome.muted, fontSize = 12.sp)
+            if (busy) Text(if (saving) "Waiting for server confirmation…" else "Checking preference…",
+                color = BotanicalChrome.muted, fontSize = 12.sp)
             if (unavailable) Text("Connection preferences are unavailable on this server.", color = BotanicalChrome.muted, fontSize = 12.sp)
             error?.let {
                 Text(it, color = SubPageInk.Rose400, fontSize = 12.sp)

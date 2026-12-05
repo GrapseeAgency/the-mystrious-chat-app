@@ -1988,16 +1988,23 @@ private struct ConnectionSignalPreferencesView: View {
                     Text("Flare").tag("flare")
                 }
                 .pickerStyle(.segmented).disabled(loading || pending != nil || error != nil)
-                if let spark = receipt.acceptsSpark, let flare = receipt.acceptsFlare {
-                    Text("Incoming requests").font(.subheadline.weight(.semibold))
+                Text("Incoming requests").font(.subheadline.weight(.semibold))
+                if receipt.acceptsSpark == nil || receipt.acceptsFlare == nil {
+                    Text("Some incoming request settings aren't available on this server.").font(.caption)
+                }
+                if let spark = receipt.acceptsSpark {
                     Toggle("Allow Spark requests", isOn: Binding(
                         get: { spark },
                         set: { queue(Change(spark: $0), from: receipt) }
                     )).disabled(loading || pending != nil || error != nil)
+                }
+                if let flare = receipt.acceptsFlare {
                     Toggle("Allow Flare requests", isOn: Binding(
                         get: { flare },
                         set: { queue(Change(flare: $0), from: receipt) }
                     )).disabled(loading || pending != nil || error != nil)
+                }
+                if receipt.acceptsSpark != nil || receipt.acceptsFlare != nil {
                     Text("Turning a request type off affects new requests only.").font(.caption)
                 }
                 if let limit = receipt.connectionLimit {
@@ -2006,7 +2013,8 @@ private struct ConnectionSignalPreferencesView: View {
                     }.id("\(receipt.ownerId):\(receipt.revision):\(limit)")
                 }
             }
-            if loading || pending != nil { ProgressView("Checking preference…") }
+            if pending != nil { ProgressView("Waiting for server confirmation…") }
+            else if loading { ProgressView("Checking preference…") }
             if unavailable { Text("Connection preferences are unavailable on this server.").font(.caption) }
             if let error {
                 Text(error).font(.caption).foregroundStyle(.red)
@@ -2056,6 +2064,9 @@ private struct ConnectionSignalPreferencesView: View {
     private func queue(_ change: Change, from reviewed: AnuxeveConnectionPreferences) {
         guard scenePhase == .active, session.viewer?.id == reviewed.ownerId, pending == nil, !loading, error == nil,
               receipt?.revision == reviewed.revision,
+              change.spark == nil || reviewed.acceptsSpark != nil,
+              change.flare == nil || reviewed.acceptsFlare != nil,
+              change.limit == nil || reviewed.connectionLimit != nil,
               !reviewed.matches(signal: change.signal, spark: change.spark, flare: change.flare, limit: change.limit) else { return }
         pending = ReviewedChange(revision: reviewed.revision, change: change)
     }
