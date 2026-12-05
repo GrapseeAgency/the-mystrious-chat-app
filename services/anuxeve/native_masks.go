@@ -21,17 +21,36 @@ func nativeMaskSchemaReady(ctx context.Context, db *sql.DB) (bool, error) {
 	err := db.QueryRowContext(ctx, `SELECT
 		EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_mask_sessions')
 		  AND attname='reveal_audience' AND atttypid='jsonb'::regtype AND attnotnull AND NOT attisdropped)
-		AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_mask_messages')
-		  AND tgname='anuxeve_mask_binding_guard' AND tgenabled IN ('O','A') AND NOT tgisinternal
-		  AND tgfoid=to_regprocedure('anuxeve_check_mask_binding()')
-		  AND tgtype = (1 | 2 | 4 | 16)) -- row, before insert/update
-		AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_group_members')
-		  AND tgname='anuxeve_mask_membership_end' AND tgenabled IN ('O','A') AND NOT tgisinternal
-		  AND tgfoid=to_regprocedure('anuxeve_end_mask_on_group_membership_change()')
-		  AND tgtype = (1 | 8 | 16)) -- row, after delete/update
+		AND EXISTS (SELECT 1 FROM pg_trigger t WHERE t.tgrelid=to_regclass('native_mask_messages')
+		  AND t.tgname='anuxeve_mask_binding_guard' AND t.tgenabled IN ('O','A') AND NOT t.tgisinternal
+		  AND t.tgfoid=to_regprocedure('anuxeve_check_mask_binding()')
+		  AND t.tgtype = (1 | 2 | 4 | 16) -- row, before insert/update
+		  AND t.tgqual IS NULL AND t.tgnargs=0 AND cardinality(t.tgattr::smallint[])=0)
+		AND EXISTS (SELECT 1 FROM pg_trigger t WHERE t.tgrelid=to_regclass('native_group_members')
+		  AND t.tgname='anuxeve_mask_membership_end' AND t.tgenabled IN ('O','A') AND NOT t.tgisinternal
+		  AND t.tgfoid=to_regprocedure('anuxeve_end_mask_on_group_membership_change()')
+		  AND t.tgtype = (1 | 8 | 16) -- row, after delete/update
+		  AND t.tgqual IS NULL AND t.tgnargs=0
+		  AND ARRAY(SELECT a.attname::text FROM pg_attribute a
+		    WHERE a.attrelid=t.tgrelid AND NOT a.attisdropped AND a.attnum=ANY(t.tgattr::smallint[])
+		    ORDER BY a.attname::text)=ARRAY['joined_at','left_at']::text[])
+		AND EXISTS (SELECT 1 FROM pg_constraint c JOIN pg_attribute a
+		  ON a.attrelid=c.conrelid AND a.attname='message_id' AND NOT a.attisdropped
+		  WHERE c.conrelid=to_regclass('native_mask_messages') AND c.contype='p'
+		  AND c.convalidated AND c.conkey=ARRAY[a.attnum])
+		AND NOT EXISTS (
+		  SELECT 1 FROM (VALUES ('message_id','messages','c'), ('session_id','native_mask_sessions','r'))
+		    AS expected(local_column,target_name,delete_action)
+		  WHERE NOT EXISTS (SELECT 1 FROM pg_constraint c
+		    JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attname::text=expected.local_column AND NOT a.attisdropped
+		    JOIN pg_attribute b ON b.attrelid=c.confrelid AND b.attname='id' AND NOT b.attisdropped
+		    WHERE c.conrelid=to_regclass('native_mask_messages') AND c.contype='f'
+		      AND c.confrelid=to_regclass(expected.target_name)
+		      AND c.confdeltype::text=expected.delete_action AND c.convalidated AND NOT c.condeferrable
+		      AND c.conkey=ARRAY[a.attnum] AND c.confkey=ARRAY[b.attnum]))
 		AND EXISTS (SELECT 1 FROM pg_index WHERE indrelid=to_regclass('native_mask_sessions')
 		  AND indexrelid=to_regclass('native_mask_one_active') AND indisunique AND indimmediate AND indisvalid AND indisready
-		  AND indnatts=2 AND pg_get_indexdef(indexrelid,1,true)='room_id'
+		  AND indnatts=2 AND indnkeyatts=2 AND pg_get_indexdef(indexrelid,1,true)='room_id'
 		  AND pg_get_indexdef(indexrelid,2,true)='owner_id'
 		  AND trim(both '()' from pg_get_expr(indpred,indrelid))='ended_at IS NULL')`).Scan(&ready)
 	return ready, err
