@@ -402,7 +402,7 @@ class PulseApi(
         }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){null}
     }
     suspend fun anuxeveCallConfig(owner:String):PulseResult<String?> =
-        get("/api/v2/calls/config"){raw->
+        get("/api/v2/calls/config", fresh = true){raw->
             val r=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallConfig.serializer(),raw)
             require(r.ownerId==owner)
             if(!r.available){require(r.iceServers.isEmpty());null}else{
@@ -412,7 +412,7 @@ class PulseApi(
             }
         }
     internal suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):PulseResult<Long?> =
-        get("/api/v2/native-call-alerts/${alert.callId}?kind=${alert.kind}&roomId=${alert.roomId}"){raw->
+        get("/api/v2/native-call-alerts/${alert.callId}?kind=${alert.kind}&roomId=${alert.roomId}", fresh = true){raw->
             val parsed=PulseJson.parseToJsonElement(raw).jsonObject
             fun field(key:String)=(parsed[key] as? JsonPrimitive)?.takeIf{it.isString}?.content
             val expiry=field("expiresAt")
@@ -432,7 +432,7 @@ class PulseApi(
         }
 
     suspend fun anuxeveCallFeed(owner:String,after:Long):PulseResult<app.pulse.protocol.AnuxeveNativeCallFeed> =
-        get("/api/v2/native-calls/feed?after="+after){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(),it).confirmed(owner,after)}
+        get("/api/v2/native-calls/feed?after="+after, fresh = true){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(),it).confirmed(owner,after)}
     suspend fun anuxeveCallSend(owner:String,s:app.pulse.domain.model.CallSignalOut):PulseResult<Unit> =
         post("/api/v2/native-calls/signals",buildJsonObject{
             put("event",s.event);put("payload",buildJsonObject{

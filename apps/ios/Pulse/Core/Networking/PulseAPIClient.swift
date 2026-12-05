@@ -161,8 +161,16 @@ public struct PulseAPIClient: Sendable {
             return root["service"] as? String=="anuxeve-go"
         }catch{return nil}
     }
+    private func nativeCallRead<T: Decodable>(_ path: String) async throws -> T {
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        return try decoder.decode(T.self, from: data)
+    }
+
     func anuxeveCallConfig()async throws->[PulseIceServer]?{
-        let r:AnuxeveNativeCallConfig=try await get("/api/v2/calls/config")
+        let r:AnuxeveNativeCallConfig=try await nativeCallRead("/api/v2/calls/config")
         guard r.ownerId==userId else{throw Failure(kind:.validation,message:"Call configuration owner mismatch.")}
         if !r.available{
             guard r.iceServers.isEmpty else{throw Failure(kind:.validation,message:"Invalid call availability.")}
@@ -193,7 +201,7 @@ public struct PulseAPIClient: Sendable {
         }
         func unavailable()->Failure {Failure(kind:.validation,message:"Call alert unavailable.")}
         guard alert.validFor(owner:userId,gateway:baseURL.absoluteString) else{throw unavailable()}
-        let receipt:Receipt=try await get("/api/v2/native-call-alerts/\(q(alert.callId))?kind=\(q(alert.kind))&roomId=\(q(alert.roomId))")
+        let receipt:Receipt=try await nativeCallRead("/api/v2/native-call-alerts/\(q(alert.callId))?kind=\(q(alert.kind))&roomId=\(q(alert.roomId))")
         try Task.checkCancellation()
         let now=Date()
         guard receipt.version==1,receipt.ownerId==userId,receipt.conversationId==alert.roomId,
@@ -208,12 +216,13 @@ public struct PulseAPIClient: Sendable {
     }
 
     func anuxeveCallFeed(after:Int64)async throws->AnuxeveNativeCallFeed{
-        let r:AnuxeveNativeCallFeed=try await get("/api/v2/native-calls/feed?after="+String(after))
+        let r:AnuxeveNativeCallFeed=try await nativeCallRead("/api/v2/native-calls/feed?after="+String(after))
         guard r.confirmed(userId,after:after) else{throw Failure(kind:.validation,message:"Call feed not confirmed.")}
         return r
     }
     func anuxeveCallSend(event:String,payload:[String:Any])async throws{
-        let data=try await postRaw("/api/v2/native-calls/signals",body:["event":event,"payload":payload])
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw("/api/v2/native-calls/signals", body: ["event":event,"payload":payload], rejectsRedirects: true)
         let r=try JSONDecoder().decode(AnuxeveNativeCallAck.self,from:data)
         guard r.ownerId==userId,r.event==event,r.callId==payload["callId"] as? String,r.accepted else{
             throw Failure(kind:.validation,message:"Call signal not acknowledged.")
@@ -6478,6 +6487,7 @@ struct AnuxeveNativeCallSignal:Decodable,Sendable{
 }
 struct AnuxeveNativeCallFeed:Decodable,Sendable{
     let ownerId:String,version:Int,nextCursor:Int64,signals:[AnuxeveNativeCallSignal],active:[AnuxeveNativeCallPayload]
+    let activeComplete: Bool?
     func confirmed(_ owner:String,after:Int64)->Bool{
         guard ownerId==owner,version==1,signals.count<=100,active.count<=10,
               Set(active.map{$0.callId}).count==active.count,active.allSatisfy({$0.valid(owner)}) else{return false}

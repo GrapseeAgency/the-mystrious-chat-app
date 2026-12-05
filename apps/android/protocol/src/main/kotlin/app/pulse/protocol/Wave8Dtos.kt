@@ -750,7 +750,7 @@ data class AnuxeveNativeCallPayload(
 @kotlinx.serialization.Serializable
 data class AnuxeveNativeCallSignal(val seq:Long,val event:String,val payload:AnuxeveNativeCallPayload)
 @kotlinx.serialization.Serializable
-data class AnuxeveNativeCallFeed(val ownerId:String,val version:Int,val nextCursor:Long,val signals:List<AnuxeveNativeCallSignal>,val active:List<AnuxeveNativeCallPayload>){
+data class AnuxeveNativeCallFeed(val ownerId:String,val version:Int,val nextCursor:Long,val signals:List<AnuxeveNativeCallSignal>,val active:List<AnuxeveNativeCallPayload>,val activeComplete:Boolean?=null){
     fun confirmed(owner:String,after:Long):AnuxeveNativeCallFeed{
         require(ownerId==owner&&version==1&&signals.size<=100&&active.size<=10&&active.map{it.callId}.distinct().size==active.size&&active.all{it.valid(owner)})
         var last=after

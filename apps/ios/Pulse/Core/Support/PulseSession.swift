@@ -1273,6 +1273,7 @@ public final class PulseSession: ObservableObject {
     private var nativeCallSendEpoch=UUID()
     private var nativeCallPending=0
     @Published private var nativeCallReady=false
+    private var nativeCallBoundClient: PulseAPIClient?
     private var nativeCallMedia:PulseRTCMediaProvider?
     private var cancellables: Set<AnyCancellable> = []
     private var sessionCancellables: Set<AnyCancellable> = []
@@ -2172,17 +2173,30 @@ public final class PulseSession: ObservableObject {
     private func loseNativeCallTransport(){
         let wasReady=nativeCallReady
         nativeCallReady=false
+        nativeCallBoundClient = nil
         nativeCallSendEpoch=UUID()
         nativeCallSendTail?.cancel();nativeCallSendTail=nil;nativeCallPending=0
         if wasReady{callEngine?.handleSocketDisconnected()}
     }
 
     private func runNativeCallTransport(owner:String,epoch:UUID)async{
-        let client=api
-        func current()->Bool{!Task.isCancelled && generation==epoch && viewer?.id==owner && goLiveMode}
+        let client = api, accountStore = store
+        func current() -> Bool {
+            !Task.isCancelled && goLiveMode && client.userId == owner &&
+                ownsSignedRoomRead(client, generation: epoch, store: accountStore)
+        }
         var cursor:Int64=0
         var active:[String:AnuxeveNativeCallPayload]=[:],retired=Set<String>()
-        var nextConfig:TimeInterval=0,failures=0
+        var nextConfig: TimeInterval = 0, lastFeedAt: TimeInterval?
+        var failures = 0
+        func toleratesInterruption(_ error: Error) -> Bool {
+            guard nativeCallReady, !active.isEmpty, let lastFeedAt,
+                  ProcessInfo.processInfo.systemUptime - lastFeedAt < 8 else { return false }
+            if let failure = error as? PulseAPIClient.Failure {
+                return failure.kind == .network || failure.status == 429 || (failure.status ?? 0) >= 500
+            }
+            return error is URLError
+        }
         defer{if generation==epoch{loseNativeCallTransport();nativeCallMedia?.nativeIceServers=nil}}
         while current(){
             if !isForeground{
@@ -2195,6 +2209,7 @@ public final class PulseSession: ObservableObject {
                 if now>=nextConfig{
                     let config=try await client.anuxeveCallConfig()
                     guard current() else{return}
+                    guard isForeground else { continue }
                     nativeCallMedia?.nativeIceServers=config
                     nextConfig=now+(config==nil ? 60 : 1800)
                     if config==nil{loseNativeCallTransport();retired.formUnion(active.keys);active=[:]}
@@ -2204,8 +2219,12 @@ public final class PulseSession: ObservableObject {
                 }
                 let page=try await client.anuxeveCallFeed(after:cursor)
                 guard current(),isForeground else{continue}
+                lastFeedAt = ProcessInfo.processInfo.systemUptime
+                nativeCallBoundClient = client
                 nativeCallReady=true;failures=0
-                let latest=Dictionary(uniqueKeysWithValues:page.active.map{($0.callId,$0)})
+                let complete = page.activeComplete ?? (page.active.count < 10)
+                let received = Dictionary(uniqueKeysWithValues: page.active.map { ($0.callId, $0) })
+                let latest = complete ? received : active.merging(received) { _, newer in newer }
                 let terminal=Set(page.signals.filter{["call:reject","call:cancel","call:hangup"].contains($0.event)}.map{$0.payload.callId})
                 for signal in page.signals{
                     if !retired.contains(signal.payload.callId){handle(.callSignal(event:signal.event,raw:signal.payload.raw))}
@@ -2218,15 +2237,18 @@ public final class PulseSession: ObservableObject {
                     retired.insert(id)
                 }
                 if Set(active.keys) != Set(latest.keys) || !terminal.isEmpty{realtimeRefreshTick+=1}
-                active=latest
+                active = latest.filter { !terminal.contains($0.key) }
                 if retired.count>2048{retired.formIntersection(latest.keys)}
                 try await Task.sleep(nanoseconds:page.signals.count==100 ? 100_000_000 : (latest.isEmpty ? 2_000_000_000 : 750_000_000))
             }catch{
                 guard current() else{return}
-                retired.formUnion(active.keys);active=[:];loseNativeCallTransport()
                 if let f=error as? PulseAPIClient.Failure,f.kind == .auth{noteAuthFailure();return}
-                failures=min(failures+1,5)
-                let wait=max(min(30,1<<failures),(error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
+                let wait = max(min(30, 1 << min(failures + 1, 5)), (error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
+                if !toleratesInterruption(error) || failures > 0 ||
+                    ProcessInfo.processInfo.systemUptime - (lastFeedAt ?? 0) + Double(wait) >= 8 {
+                    retired.formUnion(active.keys); active = [:]; loseNativeCallTransport()
+                }
+                failures = min(failures + 1, 5)
                 do{try await Task.sleep(nanoseconds:UInt64(wait)*1_000_000_000)}catch{return}
             }
         }
@@ -2239,20 +2261,25 @@ public final class PulseSession: ObservableObject {
         guard ["call:offer","call:answer","call:ice","call:reject","call:cancel","call:hangup"].contains(event),
               let owner=viewer?.id,payload["from"] as? String==owner,let callId=payload["callId"] as? String,
               nativeCallPending<256 else{return false}
-        let epoch=generation,sendEpoch=nativeCallSendEpoch,client=api,prior=nativeCallSendTail
+        let epoch=generation,sendEpoch=nativeCallSendEpoch,client=api,prior=nativeCallSendTail,accountStore=store
+        guard let admitted = nativeCallBoundClient, admitted.baseURL == client.baseURL,
+              admitted.authToken == client.authToken,
+              ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return false }
         nativeCallPending+=1
         nativeCallSendTail=Task{[weak self] in
             await prior?.value
-            guard let self,self.generation==epoch,self.nativeCallSendEpoch==sendEpoch,self.nativeCallReady,!Task.isCancelled else{return}
-            defer{if self.nativeCallSendEpoch==sendEpoch{self.nativeCallPending-=1}}
+            guard let self else { return }
+            defer { if self.nativeCallSendEpoch == sendEpoch { self.nativeCallPending -= 1 } }
+            guard !Task.isCancelled, self.nativeCallSendEpoch == sendEpoch, self.nativeCallReady, self.goLiveMode,
+                  self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
             do{
                 try await client.anuxeveCallSend(event:event,payload:payload)
-                if self.generation==epoch,self.nativeCallSendEpoch==sendEpoch,
+                if self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),self.nativeCallSendEpoch==sendEpoch,
                    ["call:answer","call:reject","call:cancel","call:hangup"].contains(event){
                     self.reconcileCallAlerts()
                 }
             }catch{
-                guard self.generation==epoch,self.nativeCallSendEpoch==sendEpoch else{return}
+                guard self.ownsSignedRoomRead(client, generation: epoch, store: accountStore), self.nativeCallSendEpoch == sendEpoch else { return }
                 if let f=error as? PulseAPIClient.Failure,f.kind == .auth{self.noteAuthFailure();return}
                 self.callEngine?.handleNativeSignalFailure(callId:callId)
                 self.loseNativeCallTransport()

@@ -623,6 +623,7 @@ class PulseRepositoryImpl constructor(
     private var selfHealJob: Job? = null
     @Volatile private var goLiveMode=false
     private val directCallReady=MutableStateFlow(false)
+    @Volatile private var directCallBinding: SignedGatewayBinding? = null
     private val groupCallReady=MutableStateFlow(false)
     @Volatile private var goGroupCallTransport: GoGroupCallTransport? = null
     @Volatile private var goCallIceJson:String?=null
@@ -848,14 +849,23 @@ class PulseRepositoryImpl constructor(
     }
 
     private suspend fun runGoCallTransport(owner:String,epoch:String){
-        fun current()=viewerId==owner&&attachmentSession==epoch&&!sessionTokenStore.invalidated.value&&goLiveMode
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
+        fun current() = signedGatewayCurrent(binding) && goLiveMode
         var cursor=0L
         var active=emptyMap<String,app.pulse.protocol.AnuxeveNativeCallPayload>()
         val retired=mutableSetOf<String>()
         var nextConfig=0L
         var failures=0
+        var lastFeedAt = -1L
+        fun toleratesInterruption(failure: PulseResult.Failure): Boolean {
+            val status = failure.status
+            return directCallReady.value && active.isNotEmpty() && lastFeedAt >= 0L &&
+                android.os.SystemClock.elapsedRealtime() - lastFeedAt < 8_000L &&
+                (failure.kind == PulseResult.Failure.Kind.NETWORK || status == 429 || (status != null && status >= 500))
+        }
         suspend fun deliver(event:String,p:app.pulse.protocol.AnuxeveNativeCallPayload){
-            requireConversationOwner(owner,epoch)
+            requireSignedRoomRead(binding)
+            if (!goLiveMode) throw kotlinx.coroutines.CancellationException("Call signaling retired")
             eventsBus.emit(PulseEvent.CallSignal(app.pulse.domain.model.CallSignalData(
                 event=event,callId=p.callId,conversationId=p.conversationId,from=p.from,to=p.to,
                 kind=CallKind.of(p.kind),sdp=p.sdp,candidate=p.candidate,sdpMid=p.sdpMid,
@@ -863,6 +873,7 @@ class PulseRepositoryImpl constructor(
                 callerName=p.callerName,callerColor=p.callerColor,callerAvatar=p.callerAvatar)))
         }
         fun loseTransport(){
+            directCallBinding = null
             directCallReady.value=false
             retired.addAll(active.keys);active=emptyMap()
         }
@@ -874,15 +885,20 @@ class PulseRepositoryImpl constructor(
                 }
                 val now=android.os.SystemClock.elapsedRealtime()
                 if(now>=nextConfig){
-                    when(val config=api.anuxeveCallConfig(owner)){
+                    when(val config=inSignedGateway(binding) { it.anuxeveCallConfig(owner) }){
                         is PulseResult.Success -> {
                             if(!current())return
+                            if (!foregroundProcess()) continue
                             goCallIceJson=config.value
                             nextConfig=now+if(config.value==null)60_000L else 1_800_000L
                             if(config.value==null)loseTransport()
                         }
                         is PulseResult.Failure -> {
                             if(!current())return
+                            if (toleratesInterruption(config)) {
+                                nextConfig = now + maxOf(1_000L, (config.retryAfter ?: 0).toLong() * 1000)
+                                continue
+                            }
                             loseTransport();goCallIceJson=null;nextConfig=0L
                             if(config.kind==PulseResult.Failure.Kind.AUTH)return
                             delay(maxOf(5_000L,(config.retryAfter?:0).toLong()*1000));continue
@@ -890,12 +906,16 @@ class PulseRepositoryImpl constructor(
                     }
                 }
                 if(goCallIceJson==null){delay(5_000);continue}
-                when(val response=api.anuxeveCallFeed(owner,cursor)){
+                when(val response=inSignedGateway(binding) { it.anuxeveCallFeed(owner, cursor) }){
                     is PulseResult.Success -> {
                         if(!current())return
+                        if (!foregroundProcess()) continue
                         val page=response.value
+                        lastFeedAt = android.os.SystemClock.elapsedRealtime()
+                        directCallBinding = binding
                         directCallReady.value=true;failures=0
-                        val latest=page.active.associateBy{it.callId}
+                        val complete = page.activeComplete ?: (page.active.size < 10)
+                        val latest = (if (complete) emptyMap() else active) + page.active.associateBy { it.callId }
                         val terminal=page.signals.filter{it.event in setOf("call:reject","call:cancel","call:hangup")}.map{it.payload.callId}.toSet()
                         for(signal in page.signals){
                             if(signal.payload.callId !in retired)deliver(signal.event,signal.payload)
@@ -909,20 +929,24 @@ class PulseRepositoryImpl constructor(
                             }
                         }
                         if(active.keys!=latest.keys || terminal.isNotEmpty())refreshCallLog()
-                        active=latest
+                        active = latest - terminal
                         if(retired.size>2048){retired.retainAll(latest.keys)}
                         delay(if(page.signals.size==100)100L else if(latest.isNotEmpty())750L else 2_000L)
                     }
                     is PulseResult.Failure -> {
                         if(!current())return
-                        loseTransport()
+                        val retry = maxOf((1_000L shl (failures + 1).coerceAtMost(5)).coerceAtMost(30_000L),
+                            (response.retryAfter ?: 0).toLong() * 1000)
+                        if (!toleratesInterruption(response) || failures > 0 ||
+                            android.os.SystemClock.elapsedRealtime() - lastFeedAt + retry >= 8_000L) loseTransport()
                         if(response.kind==PulseResult.Failure.Kind.AUTH)return
                         failures=(failures+1).coerceAtMost(5)
-                        delay(maxOf((1_000L shl failures).coerceAtMost(30_000L),(response.retryAfter?:0).toLong()*1000))
+                        delay(retry)
                     }
                 }
             }
         }finally{
+            if (directCallBinding === binding) directCallBinding = null
             if(attachmentSession==epoch){directCallReady.value=false;goCallIceJson=null}
         }
     }
@@ -937,7 +961,7 @@ class PulseRepositoryImpl constructor(
         readStateRevisions.clear()
         socket.disconnect()
         goLiveMode=false;goGroupCallTransport=null;observedLiveRooms.clear()
-        directCallReady.value=false;groupCallReady.value=false;goCallIceJson=null
+        directCallBinding=null;directCallReady.value=false;groupCallReady.value=false;goCallIceJson=null
         scope.coroutineContext.cancelChildren()
         pumpStarted = false
         selfHealJob = null
@@ -7284,19 +7308,20 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun emitCall(signal: CallSignalOut) {
         if(goLiveMode){
-            val owner=viewerId?:error("No active account")
-            val epoch=attachmentSession
+            val binding = captureSignedGateway() ?: error("No signed-in call session")
+            val owner = binding.account.owner
             goCallSendMutex.withLock{
-                requireConversationOwner(owner,epoch)
-                check(signal.from==owner&&directCallReady.value){"Call signaling unavailable"}
-                when(val result=api.anuxeveCallSend(owner,signal)){
+                requireSignedRoomRead(binding)
+                check(signal.from == owner && goLiveMode && directCallReady.value &&
+                    directCallBinding?.let(::signedGatewayCurrent) == true) {"Call signaling unavailable"}
+                when(val result=inSignedGateway(binding) { it.anuxeveCallSend(owner, signal) }){
                     is PulseResult.Success -> {
-                        requireConversationOwner(owner,epoch)
+                        requireSignedRoomRead(binding)
                         if(signal.event in setOf("call:answer","call:reject","call:cancel","call:hangup"))
                             eventsBus.tryEmit(PulseEvent.NativeCallAlertsChanged)
                     }
                     is PulseResult.Failure -> {
-                        requireConversationOwner(owner,epoch)
+                        requireSignedRoomRead(binding)
                         directCallReady.value=false
                         error(result.message?:"Call signal not acknowledged")
                     }

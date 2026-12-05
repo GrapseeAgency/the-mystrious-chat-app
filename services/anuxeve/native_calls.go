@@ -37,6 +37,7 @@ type nativeCallEvent struct{
 }
 
 func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  urls,_:=turnConfig();if len(urls)==0{return fail(503,"Call infrastructure not configured.")}
  var b nativeCallEnvelope;if err=decode(w,r,&b);err!=nil{return err};p:=b.Payload
@@ -118,6 +119,7 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
 // later cursor for the same recipient. SDP and candidates are delivered only
 // to the correct ringing/active participant session.
 func(s *server) nativeCallFeed(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();token:=hashToken(bearer(r))
  after:=int64(0);if raw:=r.URL.Query().Get("after");raw!=""{after,err=strconv.ParseInt(raw,10,64);if err!=nil||after<0{return fail(400,"Invalid call cursor.")}}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
@@ -127,13 +129,15 @@ func(s *server) nativeCallFeed(w http.ResponseWriter,r *http.Request)error{
  if err=expireCalls(ctx,tx,owner,owner);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"UPDATE direct_calls SET caller_seen_at=CASE WHEN caller_id=$1 AND native_caller_session=$2 THEN now() ELSE caller_seen_at END,callee_seen_at=CASE WHEN callee_id=$1 AND native_callee_session=$2 THEN now() ELSE callee_seen_at END WHERE state='active' AND expires_at>now() AND ((caller_id=$1 AND native_caller_session=$2) OR (callee_id=$1 AND native_callee_session=$2))",owner,token);err!=nil{return err}
  const scope=`c.native_caller_session IS NOT NULL AND r.retired_at IS NULL AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.caller_id AND b.blocked=c.callee_id) OR (b.blocker=c.callee_id AND b.blocked=c.caller_id)) AND EXISTS(SELECT 1 FROM connections k WHERE k.state='accepted' AND k.low_id=r.low_id AND k.high_id=r.high_id) AND ((c.caller_id=$1 AND c.native_caller_session=$2) OR (c.callee_id=$1 AND (c.native_callee_session=$2 OR c.native_callee_session IS NULL)))`
- rows,err:=tx.QueryContext(ctx,"SELECT c.id,c.room_id,CASE WHEN c.caller_id=$1 THEN c.callee_id ELSE c.caller_id END,c.mode FROM direct_calls c JOIN rooms r ON r.id=c.room_id WHERE "+scope+" AND c.state IN ('ringing','active') AND c.expires_at>now() ORDER BY c.created_at DESC LIMIT 10",owner,token);if err!=nil{return err}
+ rows,err:=tx.QueryContext(ctx,"SELECT c.id,c.room_id,CASE WHEN c.caller_id=$1 THEN c.callee_id ELSE c.caller_id END,c.mode FROM direct_calls c JOIN rooms r ON r.id=c.room_id WHERE "+scope+" AND c.state IN ('ringing','active') AND c.expires_at>now() ORDER BY c.created_at DESC,c.id DESC LIMIT 11",owner,token);if err!=nil{return err}
  active:=[]nativeCallPayload{}
  for rows.Next(){p:=nativeCallPayload{To:owner};if err=rows.Scan(&p.CallID,&p.RoomID,&p.From,&p.Kind);err!=nil{rows.Close();return err};active=append(active,p)};err=rows.Err();rows.Close();if err!=nil{return err}
+ activeComplete:=len(active)<=10
+ if !activeComplete{active=active[:10]}
  rows,err=tx.QueryContext(ctx,`SELECT j.seq,j.event,j.payload FROM native_call_signals j JOIN direct_calls c ON c.id=j.call_id JOIN rooms r ON r.id=c.room_id WHERE j.recipient_id=$1 AND j.seq>$3 AND j.expires_at>now() AND `+scope+`
  AND ((j.event='call:offer' AND c.state='ringing' AND c.expires_at>now()) OR (j.event IN ('call:answer','call:ice') AND c.state IN ('ringing','active') AND c.expires_at>now()) OR j.event IN ('call:reject','call:cancel','call:hangup'))
  ORDER BY j.seq LIMIT 100`,owner,token,after);if err!=nil{return err}
  events:=[]nativeCallEvent{};next:=after
  for rows.Next(){var v nativeCallEvent;var raw []byte;if err=rows.Scan(&v.Seq,&v.Event,&raw);err!=nil{rows.Close();return err};v.Payload=json.RawMessage(raw);events=append(events,v);next=v.Seq};err=rows.Err();rows.Close();if err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"version":1,"nextCursor":next,"signals":events,"active":active});return nil
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"version":1,"nextCursor":next,"signals":events,"active":active,"activeComplete":activeComplete});return nil
 }

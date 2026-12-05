@@ -43,6 +43,7 @@ func turnConfig()([]string,string){
  if len(urls)==0||len(urls)>4{return nil,""};return urls,secret
 }
 func (s *server) callConfig(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  urls,secret:=turnConfig()
  if len(urls)==0{respond(w,200,map[string]any{"ownerId":owner,"available":false,"iceServers":[]any{}});return nil}
