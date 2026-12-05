@@ -74,6 +74,7 @@ func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJ
     ON ((c.low_id=pc.account_id AND c.high_id=pc.peer_id) OR (c.high_id=pc.account_id AND c.low_id=pc.peer_id))
     AND c.state='accepted' AND c.revision=pc.connection_revision
    WHERE pc.account_id=d.account_id AND pc.peer_id=m.sender_id AND pc.enabled
+   AND coalesce((to_jsonb(pc)->>'enabled_since')::timestamptz <= m.created_at,true)
    AND NOT EXISTS(SELECT 1 FROM blocks b WHERE
     (b.blocker=d.account_id AND b.blocked=m.sender_id) OR
     (b.blocker=m.sender_id AND b.blocked=d.account_id))

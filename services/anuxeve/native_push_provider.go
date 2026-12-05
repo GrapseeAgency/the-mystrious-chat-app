@@ -191,6 +191,9 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   latest,eligible,refreshErr:=n.refreshMessagePolicy(ctx)
   if refreshErr!=nil{return nativePushResult{retry:true}}
   if !eligible{return nativePushResult{}}
+  // Rechecking can withdraw a priority lease, never promote an alert
+  // that was originally admitted as ordinary after the provider wait.
+  latest.priority=latest.priority&&n.priority
   n=latest
  }else{
   // Call and read-state jobs do not enter the message policy pipeline.

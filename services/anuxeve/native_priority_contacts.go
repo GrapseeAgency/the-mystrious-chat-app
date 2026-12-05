@@ -10,6 +10,7 @@ import(
 // Only the receiving account chooses priority contacts. An override is
 // tied to the current accepted relationship, not just a peer identifier.
 func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  peer,ctx:=r.PathValue("peer"),r.Context()
@@ -49,15 +50,22 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
    if *b.Expected!=revision||revision>=math.MaxInt64-1{return fail(409,"The priority setting changed. Refresh and retry.")}
    revision++
    enabled=*b.Enabled
-   if _,err=tx.ExecContext(ctx,`INSERT INTO native_priority_contacts(account_id,peer_id,enabled,revision,connection_revision)
+   var stamped bool
+   if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute
+      WHERE attrelid=to_regclass('native_priority_contacts') AND attname='enabled_since' AND NOT attisdropped)`).Scan(&stamped);err!=nil{return err}
+   write := `INSERT INTO native_priority_contacts(account_id,peer_id,enabled,revision,connection_revision)
     VALUES($1,$2,$3,$4,$5) ON CONFLICT(account_id,peer_id) DO UPDATE
-    SET enabled=excluded.enabled,revision=excluded.revision,connection_revision=excluded.connection_revision`,
-    owner,peer,enabled,revision,relation.Revision);err!=nil{return err}
+    SET enabled=excluded.enabled,revision=excluded.revision,connection_revision=excluded.connection_revision`
+   if stamped {
+    write = `INSERT INTO native_priority_contacts(account_id,peer_id,enabled,revision,connection_revision,enabled_since)
+     VALUES($1,$2,$3,$4,$5,CASE WHEN $3 THEN clock_timestamp() ELSE NULL END) ON CONFLICT(account_id,peer_id) DO UPDATE
+     SET enabled=excluded.enabled,revision=excluded.revision,connection_revision=excluded.connection_revision,enabled_since=excluded.enabled_since`
+   }
+   if _,err=tx.ExecContext(ctx,write,owner,peer,enabled,revision,relation.Revision);err!=nil{return err}
    if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
   }
  }
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store")
  out:=map[string]any{"priorityVersion":1,"userId":owner,"peerId":peer,"revision":revision,"eligible":eligible,"enabled":enabled}
  if eligible{out["connectionRevision"]=relation.Revision}
  respond(w,200,out)
@@ -73,6 +81,7 @@ type nativePriorityListEntry struct {
 }
 
 func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  after:=r.URL.Query().Get("after")
  if after!=""&&!nativeCursorID.MatchString(after){return fail(400,"Invalid priority contact page.")}
@@ -101,7 +110,6 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  var next any
  if len(entries)>pageSize{entries=entries[:pageSize];next=entries[len(entries)-1].PeerID}
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"priorityVersion":1,"userId":owner,"after":after,"entries":entries,"next":next})
  return nil
 }
