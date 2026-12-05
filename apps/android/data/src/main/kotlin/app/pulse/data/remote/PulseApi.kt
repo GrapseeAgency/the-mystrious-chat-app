@@ -1164,7 +1164,16 @@ class PulseApi(
         fieldTimesMs: Map<String, Long> = emptyMap(),
     ): PulseResult<SettingsEnvelopeDto> =
         patch("/api/settings", patch.toPatchJson(userId, clientId, intentAtMs, fieldTimesMs)) {
-            it.decodeSettingsEnvelope()
+            val raw = PulseJson.parseToJsonElement(it) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Missing settings receipt")
+            val receipt = it.decodeSettingsEnvelope()
+            val revision = receipt.revision
+            if (raw["preferences"] !is JsonObject || receipt.preferences?.settingsFields()?.isNotEmpty() != true ||
+                (raw.containsKey("ownerId") && (raw["ownerId"] != JsonPrimitive(userId) || revision == null)) ||
+                (raw.containsKey("revision") && (revision == null || raw["revision"] != JsonPrimitive(revision) || revision < 0))) {
+                throw kotlinx.serialization.SerializationException("Settings were not confirmed for this account")
+            }
+            receipt
         }
 
     /**

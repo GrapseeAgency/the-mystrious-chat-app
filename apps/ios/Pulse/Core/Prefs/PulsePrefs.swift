@@ -1152,6 +1152,9 @@ public final class PulsePrefs: ObservableObject {
     func acknowledgeSettings(_ ticket: PulseSettingsTicket, sent: WirePulsePrefs, server: WirePulsePrefs,
                              superseded: Set<String> = [], revision: Int64? = nil) throws {
         guard settingsOwnerKey == ticket.owner, loadedSettingsOwner == ticket.owner else { throw CancellationError() }
+        if let current = settingsRevision, (revision ?? -1) < current {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Older settings state returned.")
+        }
         // Section 13 item 1 - superseded fields adopt server truth inside the
         // journal (their local intent retires, it must not resurface).
         var exactPrivacy = false

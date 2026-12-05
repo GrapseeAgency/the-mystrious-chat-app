@@ -534,8 +534,10 @@ class PulsePrefsLocalStore internal constructor(
             // the WINNING value - merging it here is the adoption that keeps a
             // losing local intent from resurfacing (locally or on any retry).
             val retired = keys.filter { pending[it] == ticket.fields[it] }.toSet()
-            if ("privateAccount" in retired && receipt?.ownerId != null)
-                check((receipt.revision ?: -1L) >= (p[settingsServerRevisionKey]?.toLongOrNull() ?: 0L)) { "Older privacy state returned." }
+            val currentRevision = p[settingsServerRevisionKey]?.toLongOrNull()
+            if (retired.isNotEmpty() && currentRevision != null) {
+                check((receipt?.revision ?: -1L) >= currentRevision) { "Older settings state returned." }
+            }
             if ("privateAccount" in retired && receipt?.ownerId != null) {
                 p[privateAccountSupersededKey] = "privateAccount" in receipt.superseded ||
                     server.privateAccount != sent.privateAccount
@@ -558,6 +560,7 @@ class PulsePrefsLocalStore internal constructor(
                 if (revision >= (p[settingsServerRevisionKey]?.toLongOrNull() ?: -1L))
                     p[settingsServerRevisionKey] = revision.toString()
             }
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
         }
     }
 

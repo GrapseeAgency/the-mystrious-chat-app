@@ -1465,26 +1465,26 @@ public final class PulseSession: ObservableObject {
     }
     private func sendPrefsPatch(_ ticket: PulseSettingsTicket) {
         guard let owner = viewer?.id, prefs?.viewer?.id == owner, api.userId == owner else { return }
-        let client = api, epoch = generation
+        let client = api, epoch = generation, accountStore = store
         settingsWrites.enqueue { [weak self] in
-            guard let self, !Task.isCancelled, self.generation == epoch,
-                  self.viewer?.id == owner, let prefs = self.prefs, prefs.viewer?.id == owner else { return }
+            guard let self, !Task.isCancelled,
+                  self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
+                  let prefs = self.prefs, prefs.viewer?.id == owner else { return }
             do {
                 let patch = try prefs.currentSettingsPatch(ticket, api: client)
                 if patch.settingsKeys.isEmpty { return } // superseded before dispatch
-                if patch.privateAccount != nil {
-                    guard self.api.authToken == client.authToken, self.api.baseURL == client.baseURL,
-                          client.authToken?.isEmpty == false else { return }
-                }
                 // Section 13 items 1-3 - the durable funnel: the ticket's
                 // replay identity + intent stamps ride the body root. A
                 // retried patch with the SAME identity + instructions returns
                 // the STORED result (replayed: true) and confirms like normal.
                 let receipt = try await client.updateSettingsDurable(patch: patch,
                     clientId: ticket.clientId, intentAt: ticket.intentAt, fieldTimes: ticket.fieldTimes)
-                guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner,
+                guard !Task.isCancelled,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
                       prefs.viewer?.id == owner else { return }
-                var confirmed = receipt.preferences ?? WirePulsePrefs()
+                guard var confirmed = receipt.preferences else {
+                    throw PulseAPIClient.Failure(kind: .validation, message: "The settings receipt is missing.")
+                }
                 var revision = receipt.revision
                 if let desired = patch.privateAccount {
                     let applied = receipt.applied?.contains("privateAccount") == true
@@ -1502,20 +1502,33 @@ public final class PulseSession: ObservableObject {
                     }
                     confirmed.privateAccount = snapshot.preferences?.privateAccount
                     revision = snapshot.revision
-                    guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner,
-                          self.api.authToken == client.authToken, self.api.baseURL == client.baseURL,
+                    guard !Task.isCancelled,
+                          self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
                           PulseWalletOperations.gatewayKey(client.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
                     else { return }
+                }
+                if let known = prefs.settingsRevision, (receipt.revision ?? -1) < known {
+                    // A replay settles intent, not its superseded values.
+                    let current = try await client.settingsRead()
+                    guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                    guard let currentRevision = current.revision, currentRevision >= max(known, prefs.settingsRevision ?? -1),
+                          let preferences = current.preferences else {
+                        throw PulseAPIClient.Failure(kind: .validation, message: "Older settings state returned.")
+                    }
+                    confirmed = preferences
+                    revision = currentRevision
                 }
                 try prefs.acknowledgeSettings(ticket, sent: patch, server: confirmed,
                     superseded: Set(receipt.superseded ?? []), revision: revision)
             } catch let failure as PulseAPIClient.Failure where failure.kind == .auth {
-                guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner,
+                guard !Task.isCancelled,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
                       prefs.viewer?.id == owner else { return }
                 prefs.notePatchSettled(successful: false, note: "Settings were not confirmed. Sign in to the original account before retrying.")
                 self.noteAuthFailure(failure.message)
             } catch {
-                guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner,
+                guard !Task.isCancelled,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
                       prefs.viewer?.id == owner else { return }
                 prefs.notePatchSettled(successful: false, note: "Settings saved on this device were not confirmed by the server. Tap Retry.")
             }

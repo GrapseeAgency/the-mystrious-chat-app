@@ -91,6 +91,7 @@ func (s *server) nativeSettings(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,p);return nil
 }
 func (s *server) nativePatchSettings(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  var b struct{UserID string `json:"userId"`;Preferences map[string]any `json:"preferences"`;ClientID string `json:"clientId,omitempty"`;IntentAt string `json:"intentAt,omitempty"`;FieldTimes map[string]string `json:"fieldTimes,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}

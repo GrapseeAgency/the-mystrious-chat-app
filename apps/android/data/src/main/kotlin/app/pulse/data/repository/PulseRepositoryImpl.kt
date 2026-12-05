@@ -1190,7 +1190,7 @@ class PulseRepositoryImpl constructor(
         val id = viewerId ?: return Result.failure(IllegalStateException("No viewer identity"))
         val epoch = attachmentSession
         fun owns() = viewerId == id && attachmentSession == epoch
-        fun ownsPrivate() = owns() && binding != null && binding.account.owner == id && signedGatewayCurrent(binding)
+        fun ownsSigned() = owns() && binding != null && binding.account.owner == id && signedGatewayCurrent(binding)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         // Preparation and HTTP have separate ordered lanes. New local choices
         // are durable immediately, even while an earlier request is offline.
@@ -1199,7 +1199,7 @@ class PulseRepositoryImpl constructor(
                 if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
                 try {
                     if (patch == null) prefsLocalStore.pendingSettingsTicket()
-                    else prefsLocalStore.stageSettings(patch, if (patch.privateAccount != null) ::ownsPrivate else ::owns)
+                    else prefsLocalStore.stageSettings(patch, if (patch.privateAccount != null) ::ownsSigned else ::owns)
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
                     throw app.pulse.domain.repository.SettingsPersistenceFailure(error)
                 }
@@ -1215,21 +1215,22 @@ class PulseRepositoryImpl constructor(
                     // minted for exactly this field set (a lost-ACK retry then gets
                     // the server's stored result, replayed=true); anything else
                     // mints a fresh identity so a mismatch 409 stays unreachable.
+                    val activeBinding = binding?.takeIf { ownsSigned() }
+                        ?: return@submit Result.failure(IllegalStateException("Settings are kept on this device. Sign in to sync them."))
                     val identity = prefsLocalStore.settingsReceiptIdentity(sent.settingsFields().keys)
+                    if (!ownsSigned()) throw kotlinx.coroutines.CancellationException("Settings session ended")
                     val desired = sent.privateAccount
-                    val response = if (desired == null) {
-                        api.updateSettings(id, sent, identity.clientId, identity.intentAtMs, identity.fieldTimesMs)
-                    } else {
-                        if (!ownsPrivate() || binding == null) throw kotlinx.coroutines.CancellationException("Privacy settings session ended")
-                        inSignedGateway(binding) { it.updateSettings(id, sent, identity.clientId, identity.intentAtMs, identity.fieldTimesMs) }
+                    val response = inSignedGateway(activeBinding) {
+                        it.updateSettings(id, sent, identity.clientId, identity.intentAtMs, identity.fieldTimesMs)
                     }
+                    if (!ownsSigned()) throw kotlinx.coroutines.CancellationException("Settings session ended")
                     when (response) {
                         is PulseResult.Success -> {
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
                             val receipt = response.value
                             var settlement = receipt
                             var confirmed = receipt.preferences ?: error("The server did not confirm these settings")
-                            if (desired != null && binding != null) {
+                            if (desired != null) {
                                 val value = privateAccountValue(id, receipt)
                                 val applied = "privateAccount" in receipt.applied
                                 val superseded = "privateAccount" in receipt.superseded
@@ -1238,13 +1239,22 @@ class PulseRepositoryImpl constructor(
                                 }
                                 // A receipt proves the original operation, not what another device
                                 // may have changed since it. Adopt a fresh signed snapshot instead.
-                                val current = signedGatewayResult(inSignedGateway(binding) { it.settings(id, fresh = true) }).getOrThrow()
+                                val current = signedGatewayResult(inSignedGateway(activeBinding) { it.settings(id, fresh = true) }).getOrThrow()
                                 check((current.revision ?: -1L) >= requireNotNull(receipt.revision)) { "Older privacy state returned." }
                                 confirmed = confirmed.copy(privateAccount = privateAccountValue(id, current))
                                 settlement = receipt.copy(revision = current.revision)
                             }
+                            val storedRevision = prefsLocalStore.storedServerRevision()
+                            if (storedRevision != null && (receipt.revision ?: -1L) < storedRevision) {
+                                // A replay confirms the old operation but cannot
+                                // restore settings now superseded by another device.
+                                val current = signedGatewayResult(inSignedGateway(activeBinding) { it.settings(id, fresh = true) }).getOrThrow()
+                                check((current.revision ?: -1L) >= storedRevision) { "Older settings state returned." }
+                                confirmed = current.preferences ?: error("The server did not confirm current settings")
+                                settlement = receipt.copy(revision = current.revision)
+                            }
                             prefsLocalStore.acknowledgeSettings(ticket, sent, confirmed, settlement,
-                                if (desired != null) ::ownsPrivate else ::owns)
+                                ::ownsSigned)
                             Result.success(Unit)
                         }
                         is PulseResult.Failure -> Result.failure(IllegalStateException(response.message ?: "Settings were not confirmed"))

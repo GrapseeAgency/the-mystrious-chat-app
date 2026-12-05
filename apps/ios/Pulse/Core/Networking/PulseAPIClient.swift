@@ -1332,11 +1332,16 @@ public struct PulseAPIClient: Sendable {
         if let clientId { body["clientId"] = clientId }
         if let intentAt { body["intentAt"] = intentAt }
         if !fieldTimes.isEmpty { body["fieldTimes"] = fieldTimes }
-        if patch.privateAccount != nil && authToken?.isEmpty != false {
-            throw Failure(kind: .auth, message: "Sign in again.")
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await patchRaw("/api/settings", body: body, rejectsRedirects: true)
+        let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let receipt = try decoder.decode(WireSettingsMutation.self, from: data)
+        guard let raw, let preferences = receipt.preferences, !preferences.settingsKeys.isEmpty,
+              !raw.keys.contains("ownerId") || (receipt.ownerId == userId && receipt.revision != nil),
+              !raw.keys.contains("revision") || (receipt.revision ?? -1) >= 0 else {
+            throw Failure(kind: .validation, message: "Settings were not confirmed for this account.")
         }
-        let data = try await patchRaw("/api/settings", body: body, rejectsRedirects: patch.privateAccount != nil)
-        return try decoder.decode(WireSettingsMutation.self, from: data)
+        return receipt
     }
 
     private struct BlockReceipt: Decodable {
