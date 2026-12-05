@@ -3203,6 +3203,11 @@ private extension View {
 /// corner radius, gradient fill for the viewer, quote block, reaction chips,
 /// voice/image/file/system renderings, "Seen" under the viewer's tail.
 struct BubbleView: View {
+    @Environment(\.pulseRaisedContrast) private var raisedContrast
+    private func bubbleSecondaryInk(_ opacity: Double) -> Color {
+        raisedContrast ? Color.white : Color.white.opacity(opacity)
+    }
+
     let message: WireChatMessage
     let mine: Bool
     let groupChat: Bool
@@ -3389,7 +3394,7 @@ struct BubbleView: View {
                         if seen {
                             Text(seenLabel).foregroundStyle(PulseTheme.emberGlowTop)
                         } else if onLongPressActions {
-                            Text("Sent").foregroundStyle(Color.white.opacity(0.40))
+                            Text("Sent").foregroundStyle(bubbleSecondaryInk(0.40))
                         }
                     }
                     .font(.caption2.weight(.medium))
@@ -3409,7 +3414,7 @@ struct BubbleView: View {
             if isDeleted {
                 Label("Message deleted", systemImage: "trash")
                     .font(.footnote)
-                    .foregroundStyle(Color.white.opacity(0.50))
+                    .foregroundStyle(bubbleSecondaryInk(0.50))
             } else {
                 if let origin = message.integrationLabel {
                     Text(origin).font(.caption2.weight(.semibold)).foregroundStyle(PulseTheme.emberGlowTop)
@@ -3436,17 +3441,17 @@ struct BubbleView: View {
                 Text(PulseFormat.clockTime(message.createdAt))
                     .font(.system(size: 10))
                     .monospacedDigit()
-                    .foregroundStyle(Color.white.opacity(0.40))
+                    .foregroundStyle(bubbleSecondaryInk(0.40))
                 if isPending {
                     // Queued offline - still in the outbox, clock = not sent yet.
                     Image(systemName: "clock")
                         .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(Color.white.opacity(0.45))
+                        .foregroundStyle(bubbleSecondaryInk(0.45))
                 }
                 if message.pinnedAt != nil {
                     Image(systemName: "pin.fill")
                         .font(.system(size: 10))
-                        .foregroundStyle(Color.white.opacity(0.45))
+                        .foregroundStyle(bubbleSecondaryInk(0.45))
                 }
             }
         }
@@ -3861,10 +3866,10 @@ struct BubbleView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(visible.senderName)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(mine ? Color.white : PulseTheme.emberGlowTop)
+                    .foregroundStyle((raisedContrast || mine) ? Color.white : PulseTheme.emberGlowTop)
                 Text(visible.content)
                     .font(.caption)
-                    .foregroundStyle(Color.white.opacity(0.70))
+                    .foregroundStyle(bubbleSecondaryInk(0.70))
                     .lineLimit(2)
         }
         .padding(.horizontal, 9)

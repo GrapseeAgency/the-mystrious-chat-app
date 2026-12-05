@@ -4112,6 +4112,8 @@ internal fun Bubble(
         SolidColor(EmberPalette.BubbleIn)
     }
     val contentColor = Color.White
+    val raisedContrast = app.pulse.ui.LocalPulseHighContrast.current
+    val metadataColor = if (raisedContrast) contentColor else contentColor.copy(alpha = 0.40f)
     val flashAlpha by animateFloatAsState(
         targetValue = if (flashing) 1f else 0f,
         animationSpec = tween(220),
@@ -4173,13 +4175,13 @@ internal fun Bubble(
                         Text(
                             message.visibleQuote()?.senderName ?: "Reply",
                             style = MaterialTheme.typography.labelSmall,
-                            color = EmberPalette.SenderName,
+                            color = if (raisedContrast) contentColor else EmberPalette.SenderName,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
                             replyBody,
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.55f),
+                            color = if (raisedContrast) contentColor else contentColor.copy(alpha = 0.55f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -4285,14 +4287,14 @@ internal fun Bubble(
                     Icon(
                         PulseIcons.Clock,
                         contentDescription = "Queued",
-                        tint = Color.White.copy(alpha = 0.40f),
+                        tint = metadataColor,
                         modifier = Modifier.size(10.dp),
                     )
                 } else {
                     Text(
                         PulseTime.clock(message.createdAt),
                         fontSize = 10.sp,
-                        color = Color.White.copy(alpha = 0.40f),
+                        color = metadataColor,
                     )
                 }
                 if (message.editedAt != null) {
@@ -4300,12 +4302,12 @@ internal fun Bubble(
                     Text(
                         "edited",
                         fontSize = 10.sp,
-                        color = Color.White.copy(alpha = 0.40f),
+                        color = metadataColor,
                     )
                 }
                 if (message.pinnedAt != null) {
                     Spacer(Modifier.width(4.dp))
-                    Icon(PulseIcons.Pin, contentDescription = "Pinned", tint = Color.White.copy(alpha = 0.40f), modifier = Modifier.size(10.dp))
+                    Icon(PulseIcons.Pin, contentDescription = "Pinned", tint = metadataColor, modifier = Modifier.size(10.dp))
                 }
             }
         }

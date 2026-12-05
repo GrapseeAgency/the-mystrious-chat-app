@@ -4484,6 +4484,9 @@ private fun MirrorBubbleRow(
     val inlineAccent = BotanicalChrome.accent
     val incomingInk = BotanicalChrome.text
     val outgoingInk = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.outgoing)
+    val raisedContrast = app.pulse.ui.LocalPulseHighContrast.current
+    val outgoingStatusInk = if (raisedContrast) outgoingInk else MirrorArt.InkFaint
+    val incomingStatusInk = if (raisedContrast) incomingInk else MirrorArt.Faint
     val interactiveEffect = interactiveMessageEffect(message)
     val magicSwipeReserved = if (interactiveEffect == "magic") {
         app.pulse.ui.media.MagicGestureDeviceSettings.observe().value.swipe
@@ -4697,6 +4700,7 @@ private fun MirrorBubbleRow(
                                 author = message.visibleQuote()?.senderName.orEmpty().ifBlank { "Unknown" },
                                 body = message.visibleQuote()?.content.orEmpty().replace(Regex("\\s+"), " ").take(120),
                                 mine = mine,
+                                strongerInk = if (raisedContrast) (if (mine) outgoingInk else incomingInk) else null,
                                 modifier = Modifier.padding(bottom = 4.dp),
                             )
                         }
@@ -4894,11 +4898,11 @@ private fun MirrorBubbleRow(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 if (message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
-                                    MirrorLucideIcon("LClock", tint = MirrorArt.InkFaint, modifier = Modifier.size(12.dp), description="Queued")
+                                    MirrorLucideIcon("LClock", tint = outgoingStatusInk, modifier = Modifier.size(12.dp), description="Queued")
                                 } else if (read) {
-                                    MirrorLucideIcon("LCheckCheck", tint = MirrorArt.Ink, modifier = Modifier.size(14.dp).roomConfirmationInk(seenInk), description="Seen")
+                                    MirrorLucideIcon("LCheckCheck", tint = if (raisedContrast) outgoingInk else MirrorArt.Ink, modifier = Modifier.size(14.dp).roomConfirmationInk(seenInk), description="Seen")
                                 } else {
-                                    MirrorLucideIcon("LCheck", tint = MirrorArt.InkFaint, modifier = Modifier.size(12.dp))
+                                    MirrorLucideIcon("LCheck", tint = outgoingStatusInk, modifier = Modifier.size(12.dp))
                                 }
                             }
                         } else if (message.pinnedAt != null || message.editedAt != null || message.expiresAtEpochMs != null) {
@@ -4908,10 +4912,10 @@ private fun MirrorBubbleRow(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 if (message.pinnedAt != null) {
-                                    MirrorLucideIcon("LPin", tint = MirrorArt.Faint, modifier = Modifier.size(12.dp))
+                                    MirrorLucideIcon("LPin", tint = incomingStatusInk, modifier = Modifier.size(12.dp))
                                 }
                                 if (message.editedAt != null) {
-                                    Text("edited", color = MirrorArt.Faint, fontSize = 10.sp, fontStyle = FontStyle.Italic)
+                                    Text("edited", color = incomingStatusInk, fontSize = 10.sp, fontStyle = FontStyle.Italic)
                                 }
                             }
                         }
@@ -5006,7 +5010,7 @@ private fun MirrorBubbleRow(
 
 /** Reply quote inside a bubble: 3dp LEFT accent strip, name + truncated body. */
 @Composable
-private fun MirrorReplyQuote(author: String, body: String, mine: Boolean, modifier: Modifier = Modifier) {
+private fun MirrorReplyQuote(author: String, body: String, mine: Boolean, strongerInk: Color?, modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()
@@ -5018,19 +5022,19 @@ private fun MirrorReplyQuote(author: String, body: String, mine: Boolean, modifi
             Modifier
                 .width(3.dp)
                 .fillMaxSize()
-                .background(if (mine) Color(0x26000000) else MirrorArt.Accent),
+                .background(strongerInk ?: (if (mine) Color(0x26000000) else MirrorArt.Accent)),
         )
         Column(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
             Text(
                 author,
-                color = if (mine) MirrorArt.Ink else MirrorArt.Accent2,
+                color = strongerInk ?: (if (mine) MirrorArt.Ink else MirrorArt.Accent2),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 lineHeight = 14.sp,
             )
             Text(
                 body,
-                color = if (mine) MirrorArt.InkSoft else MirrorArt.Dim,
+                color = strongerInk ?: (if (mine) MirrorArt.InkSoft else MirrorArt.Dim),
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
                 maxLines = 1,

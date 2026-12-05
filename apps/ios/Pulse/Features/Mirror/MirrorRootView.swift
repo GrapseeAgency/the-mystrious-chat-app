@@ -3621,6 +3621,8 @@ struct MirrorAttachmentPreviewButton: View {
 }
 
 struct MirrorBubble: View {
+    @Environment(\.pulseRaisedContrast) private var raisedContrast
+    private var strongerBubbleInk: Color { mine ? MirrorArt.onBubbleOut : .white }
     @ScaledMetric(relativeTo:.caption) private var senderTextSize:CGFloat=12.0
     @ScaledMetric(relativeTo:.caption2) private var statusTextSize:CGFloat=10.0
     let message: WireChatMessage
@@ -3723,13 +3725,13 @@ struct MirrorBubble: View {
                             TimelineView(.periodic(from: .now, by: 1)) { clock in
                                 let visible = reply.presentation(at: clock.date)
                                 HStack(alignment: .top, spacing: 0) {
-                                    Rectangle().fill(mine ? Color.black.opacity(0.15) : MirrorArt.accent).frame(width: 3)
+                                    Rectangle().fill(raisedContrast ? strongerBubbleInk : (mine ? Color.black.opacity(0.15) : MirrorArt.accent)).frame(width: 3)
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(visible.senderName)
                                             .font(.system(size: 11, weight: .bold))
-                                            .foregroundColor(mine ? MirrorArt.onBubbleOut : MirrorArt.accent2)
+                                            .foregroundColor(raisedContrast ? strongerBubbleInk : (mine ? MirrorArt.onBubbleOut : MirrorArt.accent2))
                                         Text(visible.content)
-                                            .font(.system(size: 12)).foregroundColor(mine ? MirrorArt.inkSoft : MirrorArt.dim)
+                                            .font(.system(size: 12)).foregroundColor(raisedContrast ? strongerBubbleInk : (mine ? MirrorArt.inkSoft : MirrorArt.dim))
                                             .lineLimit(1)
                                     }
                                     .padding(.horizontal, 8).padding(.vertical, 4)
@@ -3785,7 +3787,9 @@ struct MirrorBubble: View {
                             // meta row: the read ticks
                             HStack(spacing: 0) {
                                 Spacer(minLength: 0)
-                                Text(receiptStatus).font(.system(size: statusTextSize)).padding(.trailing, 4)
+                                Text(receiptStatus).font(.system(size: statusTextSize))
+                                    .foregroundColor(raisedContrast ? strongerBubbleInk : nil)
+                                    .padding(.trailing, 4)
                                 Image(systemName: message.id.hasPrefix("local_") ? "clock" : (receiptStatus == "Sent" ? "checkmark" : "checkmark.circle.fill"))
                                     .font(.system(size: 12)).foregroundColor(MirrorArt.onBubbleOut)
                                     .accessibilityLabel(receiptStatus)
