@@ -12,17 +12,24 @@ struct PulseComposerInput: UIViewRepresentable {
     let session: PulseSession
     var textColor: UIColor = .label
     var placeholderColor: UIColor = .placeholderText
-    var font: UIFont = .preferredFont(forTextStyle: .body)
+    let font: UIFont?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.isEnabled) private var enabled
 
     init(text: Binding<String>, focused: Binding<Bool>, placeholder: String, session: PulseSession,
          textColor: UIColor = .label, placeholderColor: UIColor = .placeholderText,
-         font: UIFont = .preferredFont(forTextStyle: .body),
+         font: UIFont? = nil,
          accessibilityInputName: String = "Message") {
         self._text = text; self._focused = focused
         self.placeholder = placeholder; self.session = session
         self.accessibilityInputName = accessibilityInputName
         self.textColor = textColor; self.placeholderColor = placeholderColor; self.font = font
+    }
+
+    private var resolvedFont: UIFont {
+        let traits = UITraitCollection(preferredContentSizeCategory: dynamicTypeSize.pulseContentSizeCategory)
+        if let font { return UIFontMetrics(forTextStyle: .body).scaledFont(for: font, compatibleWith: traits) }
+        return UIFont.preferredFont(forTextStyle: .body, compatibleWith: traits)
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -35,7 +42,9 @@ struct PulseComposerInput: UIViewRepresentable {
         view.textContainerInset = .zero
         view.textContainer.lineFragmentPadding = 0
         view.isScrollEnabled = false
-        view.adjustsFontForContentSizeCategory = true
+        // Resolve once from the effective SwiftUI environment, which already
+        // includes the app floor and any larger size selected in iOS.
+        view.adjustsFontForContentSizeCategory = false
         view.autocapitalizationType = .sentences
         view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         return view
@@ -48,7 +57,11 @@ struct PulseComposerInput: UIViewRepresentable {
         coordinator.updatingView = true
         defer { coordinator.updatingView = false }
         if view.text != text { view.text = text }
-        if view.font != font { view.font = font }
+        let font = resolvedFont
+        if view.font != font {
+            view.font = font
+            view.invalidateIntrinsicContentSize()
+        }
         if view.textColor != textColor { view.textColor = textColor }
         view.placeholder.text = placeholder
         view.placeholder.font = font
@@ -68,7 +81,7 @@ struct PulseComposerInput: UIViewRepresentable {
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: PulseComposerTextView, context: Context) -> CGSize? {
         guard let width = proposal.width, width.isFinite, width > 0 else { return nil }
         let full = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
-        let line = (uiView.font ?? font).lineHeight
+        let line = (uiView.font ?? resolvedFont).lineHeight
         let height = Self.height(content: full.height, line: line)
         uiView.isScrollEnabled = full.height > height + 1
         return CGSize(width: width, height: height)

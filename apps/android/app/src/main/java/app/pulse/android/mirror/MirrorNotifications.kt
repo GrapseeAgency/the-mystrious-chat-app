@@ -129,7 +129,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                 if (outgoing) Text("${connectionPendingName(entry.signalKind)} · waiting for a response", color = supporting)
                 else Text("${connectionSignalName(entry.signalKind)} received", color = supporting)
                 actionError?.takeIf { it.first == entry.peerId }?.let { Text(it.second, color = SubPageInk.Rose400) }
-                val stack = androidx.compose.ui.platform.LocalConfiguration.current.fontScale >= 1.3f
+                val stack = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
                 val actions: @Composable () -> Unit = {
                     val choices = if (outgoing) listOf("cancel" to "Withdraw ${connectionSignalName(entry.signalKind)}")
                         else listOf("accept" to "Accept ${connectionSignalName(entry.signalKind)}", "decline" to "Decline")

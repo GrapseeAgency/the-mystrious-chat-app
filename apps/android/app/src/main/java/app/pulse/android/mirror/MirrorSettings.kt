@@ -891,7 +891,7 @@ private fun SettingsPillPicker(
     onChange: (String) -> Unit,
 ) {
     val config = LocalConfiguration.current
-    val stacked = alwaysStack || options.size > 4 || config.fontScale >= 1.3f || (config.screenWidthDp < 360 && options.size >= 3)
+    val stacked = alwaysStack || options.size > 4 || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f || (config.screenWidthDp < 360 && options.size >= 3)
     val shape = RoundedCornerShape(18.dp)
     val group = Modifier.fillMaxWidth()
         .clip(shape)
@@ -1665,7 +1665,7 @@ private fun NotificationsSection(
         )
         if (quietHoursOn) {
             val spacing = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
-            if (LocalConfiguration.current.fontScale >= 1.3f) {
+            if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f) {
                 Column(spacing, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     QuietTimeField("From", quietStart, onQuietStart, Modifier.fillMaxWidth())
                     QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.fillMaxWidth())
