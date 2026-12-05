@@ -119,10 +119,15 @@ func connectionReceipt(owner,peer string,c connectionRow)map[string]any{
  if c.State!="none"{result["signalKind"]=c.SignalKind}
  return result
 }
+func connectionOwner(r *http.Request,owner string)error{
+ if values,ok:=r.URL.Query()["ownerId"];ok&&(len(values)!=1||values[0]!=owner){return fail(403,"Account mismatch.")}
+ return nil
+}
 func (s *server) connection(w http.ResponseWriter,r *http.Request)error{return s.connectionAction(w,r,false)}
 func (s *server) changeConnection(w http.ResponseWriter,r *http.Request)error{return s.connectionAction(w,r,true)}
 func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change bool)error{
- owner,err:=s.actor(r);if err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
+ privateNativeMessageResponse(w)
+ owner,err:=s.actor(r);if err!=nil{return err};if err=connectionOwner(r,owner);err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
  var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`}
  if change{
   if err=decode(w,r,&b);err!=nil{return err}
@@ -168,7 +173,8 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  w.Header().Set("Cache-Control","private, no-store");respond(w,200,result);return nil
 }
 func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
- owner,err:=s.actor(r);if err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming","outgoing"){return fail(400,"Invalid page.")}
+ privateNativeMessageResponse(w)
+ owner,err:=s.actor(r);if err!=nil{return err};if err=connectionOwner(r,owner);err!=nil{return err};after:=r.URL.Query().Get("after");filter:=r.URL.Query().Get("filter");if filter==""{filter="all"};if len(after)>128||!oneOf(filter,"all","incoming","outgoing"){return fail(400,"Invalid page.")}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
@@ -184,7 +190,8 @@ func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
 }
 // Only the recipient gets a count, with the same block filtering as the inbox.
 func (s *server) incomingConnectionCount(w http.ResponseWriter,r *http.Request)error{
- owner,err:=s.actor(r);if err!=nil{return err}
+ privateNativeMessageResponse(w)
+ owner,err:=s.actor(r);if err!=nil{return err};if err=connectionOwner(r,owner);err!=nil{return err}
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var count int64

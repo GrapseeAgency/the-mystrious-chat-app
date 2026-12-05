@@ -44,10 +44,12 @@ func updateConnectionRule(current connectionRule, signal string, prior int64, re
 }
 
 func (s *server) setConnectionRule(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
 	}
+	if err = connectionOwner(r, owner); err != nil { return err }
 	peer := r.PathValue("peer")
 	low, high, err := pair(owner, peer)
 	if err != nil {
@@ -161,10 +163,12 @@ const connectionRuleListQuery = `
 `
 
 func (s *server) connectionRules(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
 	}
+	if err = connectionOwner(r, owner); err != nil { return err }
 	after := r.URL.Query().Get("after")
 	if len(after) > 128 {
 		return fail(400, "Invalid auto-accept page.")

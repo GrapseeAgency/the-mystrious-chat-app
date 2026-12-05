@@ -1519,17 +1519,18 @@ struct AnuxeveNotificationsView:View{
         }
         .task(id:"\(scope):\(after):\(retry):\(intent != nil):\(scenePhase):\(outgoing)"){
             guard let scope,owns(scope),intent==nil else{return}
-            let api=session.api,cursor=after,sent=outgoing
+            let api=session.api,cursor=after,sent=outgoing,store=session.store
+            func current() -> Bool { owns(scope) && session.ownsSignedRoomRead(api, generation: scope.epoch, store: store) }
             if sparksScope != scope{sparks=nil;sparkError=nil;loading=true}
-            while owns(scope),cursor==after,sent==outgoing,intent==nil{
+            while current(),cursor==after,sent==outgoing,intent==nil{
                 let tick=session.realtimeRefreshTick
                 do{
                     let result=if sent{try await api.anuxeveOutgoingSparks(after:cursor)}
                         else{try await api.anuxeveIncomingSparks(after:cursor)}
-                    guard owns(scope),cursor==after,sent==outgoing,intent==nil else{return}
+                    guard current(),cursor==after,sent==outgoing,intent==nil else{return}
                     sparks=result;sparksScope=scope;sparkError=nil
                 }catch{
-                    guard owns(scope),cursor==after,sent==outgoing,intent==nil else{return}
+                    guard current(),cursor==after,sent==outgoing,intent==nil else{return}
                     sparks=nil;sparksScope=scope;sparkError="Could not refresh Spark requests."
                 }
                 loading=false
@@ -1557,23 +1558,24 @@ struct AnuxeveNotificationsView:View{
         }
         .task(id:intent){
             guard let pending=intent else{return}
-            let api=session.api
+            let api=session.api,store=session.store
+            func current() -> Bool { owns(pending.scope) && session.ownsSignedRoomRead(api, generation: pending.scope.epoch, store: store) }
             defer{if intent==pending{intent=nil}}
-            guard owns(pending.scope),after==pending.cursor,outgoing==pending.sent,
+            guard current(),after==pending.cursor,outgoing==pending.sent,
                   visibleSparks?.connections.contains(where:{$0.peerId==pending.peer&&$0.revision==pending.revision})==true else{return}
             actionError=nil;errorPeer=nil;confirmed=nil
             do{
                 _=try await api.anuxeveChange(pending.peer,action:pending.action,revision:pending.revision)
-                guard owns(pending.scope) else{return}
+                guard current() else{return}
                 if let page = sparks {
                     sparks = AnuxeveConnections(ownerId: page.ownerId,
                         connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
                 }
                 confirmed = pending.action == "accept" ? "\(connectionAcceptedName(pending.signalKind)): you’re connected with \(pending.name)." : pending.action == "cancel" ? "Request withdrawn." : "Request declined."
             }catch{
-                guard owns(pending.scope) else { return }
+                guard current() else { return }
                 let observed = try? await api.anuxevePair(pending.peer)
-                guard owns(pending.scope) else { return }
+                guard current() else { return }
                 if let observed, observed.confirmsTransition(action: pending.action, prior: pending.revision) {
                     if let page = sparks {
                         sparks = AnuxeveConnections(ownerId: page.ownerId,

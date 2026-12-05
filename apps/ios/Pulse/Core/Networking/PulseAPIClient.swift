@@ -1486,17 +1486,18 @@ public struct PulseAPIClient: Sendable {
 
     public func anuxevePair(_ peer: String) async throws -> AnuxevePair? {
         do {
-            let pair: AnuxevePair = try await get("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))")
+            let pair: AnuxevePair = try await signedFreshRead("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))")
             return try pair.confirm(owner: userId, peer: peer)
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
     public func anuxeveChange(_ peer: String, action: String, revision: Int) async throws -> AnuxevePair {
-        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1", body: ["action":action,"revision":revision])
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1", body: ["action":action,"revision":revision], rejectsRedirects: true)
         return try decoder.decode(AnuxevePair.self,from:data).confirm(owner:userId,peer:peer,action:action,prior:revision)
     }
     public func anuxeveAutoAcceptRules(after: String) async throws -> AnuxeveAutoAcceptPage? {
         do {
-            let page: AnuxeveAutoAcceptPage = try await get("/api/anuxeve/connection-auto-accept?after=\(q(after))")
+            let page: AnuxeveAutoAcceptPage = try await signedFreshRead("/api/anuxeve/connection-auto-accept?ownerId=\(q(userId))&after=\(q(after))")
             let peers = page.rules.map(\.peerId)
             guard !userId.isEmpty, page.ownerId == userId, peers.count <= 50,
                   peers.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
@@ -1510,7 +1511,8 @@ public struct PulseAPIClient: Sendable {
     }
     public func setAnuxeveAutoAcceptRule(peer: String, signal: String, revision: Int) async throws -> AnuxeveAutoAcceptRule {
         struct Receipt: Decodable { let ownerId: String; let peerId: String; let rule: AnuxeveAutoAcceptRule }
-        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))/auto-accept", body: ["signal": signal, "revision": revision])
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))/auto-accept?ownerId=\(q(userId))", body: ["signal": signal, "revision": revision], rejectsRedirects: true)
         let result = try decoder.decode(Receipt.self, from: data)
         guard !userId.isEmpty, !peer.isEmpty, userId != peer, result.ownerId == userId, result.peerId == peer,
               result.rule.isValid, result.rule.signal == signal, result.rule.revision >= revision else {
@@ -1520,7 +1522,7 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveConnections(after: String) async throws -> AnuxeveConnections? {
         do {
-            let page: AnuxeveConnections = try await get("/api/anuxeve/connections?ownerId=\(q(userId))&after=\(q(after))")
+            let page: AnuxeveConnections = try await signedFreshRead("/api/anuxeve/connections?ownerId=\(q(userId))&after=\(q(after))")
             let ids = page.connections.map(\.peerId)
             guard page.ownerId == userId,page.matchesPage(filter:"all",after:after), ids.count <= 50, Set(ids).count == ids.count,
                   ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
@@ -1532,7 +1534,7 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveConnectionPreferences() async throws -> AnuxeveConnectionPreferences? {
         do {
-            let result: AnuxeveConnectionPreferences = try await get("/api/anuxeve/connection-preferences")
+            let result: AnuxeveConnectionPreferences = try await signedFreshRead("/api/anuxeve/connection-preferences?ownerId=\(q(userId))")
             return try result.confirm(owner: userId)
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
@@ -1543,7 +1545,8 @@ public struct PulseAPIClient: Sendable {
         if let spark { body["acceptsSpark"] = spark }
         if let flare { body["acceptsFlare"] = flare }
         if let limit { body["connectionLimit"] = limit }
-        let data = try await postRaw("/api/anuxeve/connection-preferences", body: body)
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw("/api/anuxeve/connection-preferences?ownerId=\(q(userId))", body: body, rejectsRedirects: true)
         let result = try decoder.decode(AnuxeveConnectionPreferences.self, from: data).confirm(owner: userId)
         guard result.matches(signal: signal, spark: spark, flare: flare, limit: limit), result.revision >= revision else {
             throw Failure(kind: .validation, message: "Connection preference not confirmed.")
@@ -1553,7 +1556,7 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveIncomingSparkCount() async throws -> Int? {
         struct Receipt: Decodable { let ownerId: String; let pendingCount: Int }
         do {
-            let result: Receipt = try await get("/api/anuxeve/connections/incoming-count?ownerId=\(q(userId))")
+            let result: Receipt = try await signedFreshRead("/api/anuxeve/connections/incoming-count?ownerId=\(q(userId))")
             guard !userId.isEmpty, result.ownerId == userId, result.pendingCount >= 0 else {
                 throw Failure(kind: .validation, message: "Spark count not confirmed.")
             }
@@ -1570,7 +1573,7 @@ public struct PulseAPIClient: Sendable {
 
     private func anuxevePendingSparks(after: String, direction: String) async throws -> AnuxeveConnections? {
         do {
-            let page: AnuxeveConnections = try await get("/api/anuxeve/connections?filter=\(q(direction))&ownerId=\(q(userId))&after=\(q(after))")
+            let page: AnuxeveConnections = try await signedFreshRead("/api/anuxeve/connections?filter=\(q(direction))&ownerId=\(q(userId))&after=\(q(after))")
             let ids = page.connections.map(\.peerId)
             guard page.ownerId == userId,page.matchesPage(filter:direction,after:after), ids.count <= 50, Set(ids).count == ids.count, ids == ids.sorted(),
                   ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),

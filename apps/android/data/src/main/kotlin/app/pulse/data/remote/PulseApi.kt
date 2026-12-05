@@ -2671,7 +2671,7 @@ class PulseApi(
         "/api/anuxeve/connections/" + anuxeveQuery(peer) + "?ownerId=" + anuxeveQuery(owner)
 
     suspend fun anuxevePair(owner: String, peer: String): PulseResult<app.pulse.protocol.AnuxevePairDto> =
-        get(anuxevePairPath(owner,peer)) {
+        get(anuxevePairPath(owner,peer), fresh = true) {
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
         }
     suspend fun anuxeveChange(owner: String, peer: String, action: String, revision: Long): PulseResult<app.pulse.protocol.AnuxevePairDto> =
@@ -2679,12 +2679,12 @@ class PulseApi(
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer,action,revision)
         }
     suspend fun anuxeveAutoAcceptRules(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptPageDto> =
-        get("/api/anuxeve/connection-auto-accept?after=" + anuxeveQuery(after)) {
+        get("/api/anuxeve/connection-auto-accept?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAutoAcceptPageDto.serializer(), it).confirmed(owner, after)
         }
 
     suspend fun setAnuxeveAutoAcceptRule(owner: String, peer: String, signal: String, revision: Long): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptRuleDto> =
-        post("/api/anuxeve/connections/" + anuxeveQuery(peer) + "/auto-accept", buildJsonObject {
+        post("/api/anuxeve/connections/" + anuxeveQuery(peer) + "/auto-accept?ownerId=" + anuxeveQuery(owner), buildJsonObject {
             put("signal", signal)
             put("revision", revision)
         }) {
@@ -2694,18 +2694,18 @@ class PulseApi(
             result.rule
         }
     suspend fun anuxeveConnections(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
-        get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
+        get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after), fresh = true) {
             app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after)
         }
     suspend fun anuxeveConnectionPreferences(owner: String): PulseResult<app.pulse.protocol.AnuxeveConnectionPreferencesDto> =
-        get("/api/anuxeve/connection-preferences") {
+        get("/api/anuxeve/connection-preferences?ownerId=" + anuxeveQuery(owner), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionPreferencesDto.serializer(), it).confirmed(owner)
         }
 
     suspend fun setAnuxeveConnectionPreferences(
         owner: String, revision: Long, preferred: String?, spark: Boolean?, flare: Boolean?, limit: Int?,
     ): PulseResult<app.pulse.protocol.AnuxeveConnectionPreferencesDto> =
-        post("/api/anuxeve/connection-preferences", buildJsonObject {
+        post("/api/anuxeve/connection-preferences?ownerId=" + anuxeveQuery(owner), buildJsonObject {
             put("revision", revision)
             preferred?.let { put("preferredSignal", it) }
             spark?.let { put("acceptsSpark", it) }
@@ -2716,7 +2716,7 @@ class PulseApi(
                 .also { require(it.matches(preferred, spark, flare, limit) && it.revision >= revision) }
         }
     suspend fun anuxeveIncomingSparkCount(owner: String): PulseResult<Int> =
-        get("/api/anuxeve/connections/incoming-count?ownerId=" + anuxeveQuery(owner)) {
+        get("/api/anuxeve/connections/incoming-count?ownerId=" + anuxeveQuery(owner), fresh = true) {
             val badge = PulseJson.decodeFromString(app.pulse.protocol.AnuxeveIncomingCountDto.serializer(), it)
             require(owner.isNotBlank() && badge.ownerId == owner && badge.pendingCount >= 0)
             badge.pendingCount
@@ -2728,7 +2728,7 @@ class PulseApi(
         anuxevePendingSparks(owner, after, "outgoing")
 
     private suspend fun anuxevePendingSparks(owner: String, after: String, direction: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
-        get("/api/anuxeve/connections?filter=" + direction + "&ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
+        get("/api/anuxeve/connections?filter=" + direction + "&ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after), fresh = true) {
             app.pulse.protocol.AnuxeveSocialWire.page(
                 PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(), it), owner, after, direction,
             ).also { page -> require(page.connections.all { entry -> entry.state == direction }) }

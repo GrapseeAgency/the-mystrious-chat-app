@@ -88,10 +88,12 @@ func (s *server) setConnectionPreferences(w http.ResponseWriter, r *http.Request
 	return s.connectionPreferences(w, r, true)
 }
 func (s *server) connectionPreferences(w http.ResponseWriter, r *http.Request, write bool) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
 	}
+	if err = connectionOwner(r, owner); err != nil { return err }
 	var input connectionPreferencePatch
 	if write {
 		if err = decode(w, r, &input); err != nil {

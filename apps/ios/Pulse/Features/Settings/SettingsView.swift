@@ -2040,7 +2040,7 @@ private struct ConnectionAutoAcceptSettingsView: View {
     }
 
     private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
-        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL && api.authToken?.isEmpty == false && session.api.authToken == api.authToken
     }
 
     private func refresh(_ api: PulseAPIClient, _ epoch: UUID, _ stamp: UUID, _ cursor: String) async {
@@ -2179,7 +2179,7 @@ private struct ConnectionSignalPreferencesView: View {
     }
     private func owns(_ api: PulseAPIClient, _ epoch: UUID, _ stamp: UUID) -> Bool {
         !Task.isCancelled && scenePhase == .active && foregroundStamp == stamp &&
-        session.sessionGeneration == epoch && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL
+        session.sessionGeneration == epoch && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL && api.authToken?.isEmpty == false && session.api.authToken == api.authToken
     }
     private func read(_ api: PulseAPIClient, _ epoch: UUID, _ stamp: UUID, reviewed: ReviewedChange? = nil) async {
         do {

@@ -1440,7 +1440,7 @@ struct AnuxevePeerPanel: View {
     }
     private func owns(_ client: PulseAPIClient, _ generation: UUID, _ stamp: UUID) -> Bool {
         !Task.isCancelled && scenePhase == .active && foregroundStamp == stamp &&
-            session.sessionGeneration == generation && session.viewer?.id == client.userId && session.api.baseURL == client.baseURL
+            session.sessionGeneration == generation && session.viewer?.id == client.userId && session.api.baseURL == client.baseURL && client.authToken?.isEmpty == false && session.api.authToken == client.authToken
     }
     private func submit(_ action: String, _ revision: Int) {
         guard scenePhase == .active, pending == nil, readError == nil, pair?.revision == revision else { return }

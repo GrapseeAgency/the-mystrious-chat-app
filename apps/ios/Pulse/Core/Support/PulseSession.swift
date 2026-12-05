@@ -45,11 +45,10 @@ public final class PulseSession: ObservableObject {
     private var sparkBadgeExpiry:Task<Void,Never>?
 
     func observeIncomingSparkCount() async {
-        let epoch=sessionGeneration,client=api
+        let epoch=sessionGeneration,client=api,accountStore=store
         guard let owner=viewer?.id,owner==client.userId,ready,isForeground else{return}
         func owns()->Bool{
-            !Task.isCancelled && isForeground && sessionGeneration==epoch &&
-                viewer?.id==owner && api.baseURL==client.baseURL
+            !Task.isCancelled && isForeground && ownsSignedRoomRead(client, generation: epoch, store: accountStore)
         }
         while owns(){
             let tick=realtimeRefreshTick
@@ -61,8 +60,8 @@ public final class PulseSession: ObservableObject {
                 if confirmed != nil{
                     sparkBadgeExpiry=Task{[weak self] in
                         do{try await Task.sleep(for:.seconds(30))}catch{return}
-                        guard let self,!Task.isCancelled,self.sessionGeneration==epoch,self.viewer?.id==owner,
-                              self.api.baseURL==client.baseURL else{return}
+                        guard let self,!Task.isCancelled,
+                              self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else{return}
                         self.incomingSparkCount=0
                     }
                 }
