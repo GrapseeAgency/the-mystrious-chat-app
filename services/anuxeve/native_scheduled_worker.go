@@ -11,6 +11,11 @@ import(
 // Use the same account → room lock order as interactive sends. Delivery
 // follows a committed intent, so no fabricated session token is involved.
 func lockScheduledRoom(ctx context.Context,tx *sql.Tx,room,owner string)error{
+ if nativeNotebookID(room){
+  if err:=lockAccounts(ctx,tx,owner);err!=nil{return err}
+  if err:=lockNativeGroupRow(ctx,tx,owner,room,false);err!=nil{return err}
+  return nativeNotebookOwner(ctx,tx,owner,room)
+ }
  if nativeGroupID(room){
   if err:=lockAccounts(ctx,tx,owner);err!=nil{return err}
   return lockNativeGroupRow(ctx,tx,owner,room,false)

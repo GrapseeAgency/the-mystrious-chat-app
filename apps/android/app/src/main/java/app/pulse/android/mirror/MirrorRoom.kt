@@ -418,6 +418,7 @@ internal fun MirrorRoom(
     headerName: String = title,
     color: String?,
     isGroup: Boolean,
+    isNotebook: Boolean = false,
     groupId: String,
     subtitle: String,
     typers: List<String>,
@@ -1444,7 +1445,7 @@ internal fun MirrorRoom(
     // challenges the peer directly, group creates an open challenge anyone
     // can claim. The created invite message rides the normal refresh.
     fun startTicTacToe() {
-        if (gameBusy) return
+        if (isNotebook || gameBusy) return
         val opponentId = if (!isGroup) members.firstOrNull { it.id != viewerId }?.id else null
         if (!isGroup && opponentId == null) {
             sendError = "Participant details are unavailable. Reopen the chat before challenging them."
@@ -1492,7 +1493,10 @@ internal fun MirrorRoom(
             cmd == "/space" -> { draftValue = TextFieldValue(""); onOpenLiveRoom(app.pulse.feature.voice.VoiceRoomsEngine.RoomKind.SPACE) }
             cmd == "/recap" -> { draftValue = TextFieldValue(""); recapOpen = true }
             cmd == "/help" -> { draftValue = TextFieldValue(""); slashHelpOpen = true }
-            cmd == "/game" -> { draftValue = TextFieldValue(""); startTicTacToe() }
+            cmd == "/game" -> {
+                if (isNotebook) sendError = "Games need another participant."
+                else { draftValue = TextFieldValue(""); startTicTacToe() }
+            }
             cmd == "/tournament" -> {
                 draftValue = TextFieldValue("")
                 if (!isGroup) {
@@ -2229,9 +2233,10 @@ internal fun MirrorRoom(
                             }
                         }
                     }
-                    // EXACTLY three bare icons: video, audio, kebab (44dp ghosts, size-5)
-                    MirrorRoomHeaderIcon("LVideo", "Video call") { onCall(true) }
-                    MirrorRoomHeaderIcon("LPhone", "Voice call") { onCall(false) }
+                    if (!isNotebook) {
+                        MirrorRoomHeaderIcon("LVideo", "Video call") { onCall(true) }
+                        MirrorRoomHeaderIcon("LPhone", "Voice call") { onCall(false) }
+                    }
                     MirrorRoomHeaderIcon("LKebab", "Room menu") { menuOpen = !menuOpen }
                 }
                 Box(
@@ -3120,15 +3125,15 @@ internal fun MirrorRoom(
                                 trayOpen = false
                                 eventsOpen = true
                             },
-                            MirrorTrayTileSpec("LPodcast", "Stage", "Live audio stage for the room", TrayToneOrange) {
+                            MirrorTrayTileSpec("LPodcast", "Stage", "Live audio stage for the room", TrayToneOrange, enabled = !isNotebook) {
                                 trayOpen = false
                                 onOpenLiveRoom(app.pulse.feature.voice.VoiceRoomsEngine.RoomKind.STAGE)
                             },
-                            MirrorTrayTileSpec("LMap", "Space", "Hang out in a spatial room", TrayToneAmber) {
+                            MirrorTrayTileSpec("LMap", "Space", "Hang out in a spatial room", TrayToneAmber, enabled = !isNotebook) {
                                 trayOpen = false
                                 onOpenLiveRoom(app.pulse.feature.voice.VoiceRoomsEngine.RoomKind.SPACE)
                             },
-                            MirrorTrayTileSpec("LGamepad2", "Game", "Start tic-tac-toe here", TrayToneViolet) {
+                            MirrorTrayTileSpec("LGamepad2", "Game", "Start tic-tac-toe here", TrayToneViolet, enabled = !isNotebook) {
                                 trayOpen = false
                                 startTicTacToe()
                             },

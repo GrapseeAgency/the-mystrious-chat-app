@@ -3914,6 +3914,8 @@ final class ChatsViewModel: ObservableObject {
         selfOpeningTask = Task { @MainActor in
             @MainActor func owns() -> Bool {
                 !Task.isCancelled && session.sessionGeneration == epoch && session.roomNavigationGeneration == navigation &&
+                    session.viewer?.id == client.userId && session.api.baseURL == client.baseURL &&
+                    session.api.authToken == client.authToken && client.authToken?.isEmpty == false &&
                     selfOpeningGate.isCurrent(ticket, owner: epoch, resource: viewer.id)
             }
             defer { finishSelfOpening(ticket) }

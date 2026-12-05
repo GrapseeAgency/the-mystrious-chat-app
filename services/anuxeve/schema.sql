@@ -1632,3 +1632,32 @@ CREATE TABLE IF NOT EXISTS native_channel_create_ops (
  PRIMARY KEY(owner_id,client_id)
 );
 COMMIT;
+-- Reserved singleton room namespace, never an inviting group or a two-user DM.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_notebooks (
+ owner_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ room_id text NOT NULL UNIQUE REFERENCES rooms(id) ON DELETE CASCADE,
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ CHECK(room_id ~ '^s_[0-9a-f]{32}$')
+);
+CREATE OR REPLACE FUNCTION anuxeve_guard_native_notebook_member() RETURNS trigger LANGUAGE plpgsql AS $native_notebook$
+BEGIN
+ IF TG_OP='UPDATE' THEN
+  IF OLD.room_id ~ '^s_[0-9a-f]{32}$' AND
+     (NEW.room_id IS DISTINCT FROM OLD.room_id OR NEW.account_id IS DISTINCT FROM OLD.account_id) THEN
+   RAISE EXCEPTION 'A notebook cannot transfer membership.' USING ERRCODE='23514';
+  END IF;
+ END IF;
+ IF NEW.room_id ~ '^s_[0-9a-f]{32}$' THEN
+  IF NEW.left_at IS NOT NULL OR NEW.role<>'admin' OR NOT EXISTS
+    (SELECT 1 FROM native_notebooks b WHERE b.room_id=NEW.room_id AND b.owner_id=NEW.account_id) THEN
+   RAISE EXCEPTION 'A notebook has exactly one private owner.' USING ERRCODE='23514';
+  END IF;
+ END IF;
+ RETURN NEW;
+END
+$native_notebook$;
+DROP TRIGGER IF EXISTS anuxeve_guard_native_notebook_member ON native_group_members;
+CREATE TRIGGER anuxeve_guard_native_notebook_member BEFORE INSERT OR UPDATE ON native_group_members
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_native_notebook_member();
+COMMIT;

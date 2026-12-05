@@ -40,7 +40,7 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  urls,_:=turnConfig();if len(urls)==0{return fail(503,"Call infrastructure not configured.")}
  var b nativeCallEnvelope;if err=decode(w,r,&b);err!=nil{return err};p:=b.Payload
- if p.From!=owner||p.To==owner||p.To==""||!clientIDRE.MatchString(p.CallID)||len(p.CallID)>64||nativeGroupID(p.RoomID)||!oneOf(p.Kind,"voice","video"){return fail(400,"Invalid direct-call scope.")}
+ if p.From!=owner||p.To==owner||p.To==""||!clientIDRE.MatchString(p.CallID)||len(p.CallID)>64||nativeGroupID(p.RoomID)||nativeNotebookID(p.RoomID)||!oneOf(p.Kind,"voice","video"){return fail(400,"Invalid direct-call scope.")}
  if !oneOf(b.Event,"call:offer","call:answer","call:ice","call:reject","call:cancel","call:hangup"){return fail(400,"Unsupported signal.")}
  switch b.Event{
  case "call:offer","call:answer":

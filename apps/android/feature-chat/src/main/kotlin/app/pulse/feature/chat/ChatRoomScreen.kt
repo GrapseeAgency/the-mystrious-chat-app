@@ -3366,7 +3366,7 @@ private fun RoomHeader(
             // Wave 5 voice room entry - tints live while this room has a
             // joined voice seat; the pill shows the live roster size. This is
             // a STATUS chip, not chrome - it only renders when the seat is on.
-            if (voiceJoined) {
+            if (voiceJoined && conversation?.isSelf != true) {
                 Surface(
                     shape = RoundedCornerShape(999.dp),
                     color = EmberPalette.Online.copy(alpha = 0.14f),
@@ -3396,7 +3396,7 @@ private fun RoomHeader(
             // The PHONE dial covers every room kind: groups dial the group
             // voice call, DMs fall back to the live voice room (the audio
             // path that room always had).
-            BareHeaderIcon(
+            if (conversation?.isSelf != true) BareHeaderIcon(
                 icon = PulseIcons.Phone,
                 label = if (onStartGroupVoice != null) "Start group voice call" else "Open voice room",
                 onClick = onStartGroupVoice ?: onOpenVoiceRoom,

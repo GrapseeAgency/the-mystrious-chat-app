@@ -1492,7 +1492,7 @@ private fun MirrorRoomScaffold(
         val roomPrivacyOn = screenPrivacy != false || personalPrivacy.on != false
         MirrorRoomSecurity(enabled = roomPrivacyOn) {
             MirrorRoom(
-                onOpenLiveRoom = { kind -> onOpenLiveRoom(convo.id, kind) },
+                onOpenLiveRoom = { kind -> if (!convo.isSelf) onOpenLiveRoom(convo.id, kind) },
                 readingEnabled = readingEnabled,
                 screenPrivacyOn = roomPrivacyOn,
                 title = convo.title,
@@ -1500,6 +1500,7 @@ private fun MirrorRoomScaffold(
                     ?.takeIf{it.isNotBlank()&&!convo.isGroupish&&!convo.isSelf} ?: convo.title,
                 color = convo.accentColor ?: other?.color,
                 isGroup = convo.isGroupish,
+                isNotebook = convo.isSelf,
                 groupId = convo.id,
                 subtitle = subtitle,
                 typers = typers,
@@ -1531,7 +1532,7 @@ private fun MirrorRoomScaffold(
                 onDeletePhrase = { phrase -> updatePhrase(target = phrase) },
                 onTyping = { typing ->
                     typingJob?.cancel()
-                    typingJob = scope.launch {
+                    if (!convo.isSelf) typingJob = scope.launch {
                         try {
                             repository.setTyping(convo.id, convo.members.firstOrNull { it.id == viewerId }?.name.orEmpty(), typing)
                         } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { /* ephemeral typing expires on the relay */ }
@@ -1539,7 +1540,7 @@ private fun MirrorRoomScaffold(
                 },
                 onCall = { video ->
                     // R64 - native calls wired through the same engines the shell uses
-                    onStartCall?.invoke(convo, video)
+                    if (!convo.isSelf) onStartCall?.invoke(convo, video)
                 },
                 onRoomInfo = onRoomInfo,
                 onManageGroup = onManageGroup,

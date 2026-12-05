@@ -5944,14 +5944,23 @@ class PulseRepositoryImpl constructor(
     // N10 home-page era
 
     override suspend fun createSelfChat(): Result<Conversation> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        return when (val r = api.createSelfChat(owner)) {
-            is PulseResult.Success -> {
-                val conversation = cacheConversation(r.value, owner, epoch)
-                Result.success(conversation)
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to open Note to Self."))
+        val owner = binding.account.owner
+        val epoch = binding.account.epoch
+        val reply = inSignedGateway(binding) { it.createSelfChat(owner) }
+        return try {
+            val received = signedGatewayResult(reply).getOrThrow()
+            check(signedGatewayCurrent(binding)) { "The original notebook gateway changed." }
+            val conversation = cacheConversation(received, owner, epoch)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            check(signedGatewayCurrent(binding) && conversation.isSelf && conversation.memberIds == listOf(owner)) {
+                "This notebook is not confirmed for the signed-in account."
             }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+            Result.success(conversation)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            Result.failure(failure)
         }
     }
 

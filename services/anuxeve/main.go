@@ -367,6 +367,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/mentions/{message}",s.verifyNativeMention)
  route(m,"GET /api/search",s.nativeSearch)
  route(m,"POST /api/conversations",s.nativeCreateRoom)
+ route(m,"POST /api/conversations/self",s.openNativeNotebook)
  route(m,"POST /api/conversations/create-v2",s.nativeCreateRoom)
  // The owner recovery controls remain available to the current protocol
  // so disabling transport cannot strand an already active mask.

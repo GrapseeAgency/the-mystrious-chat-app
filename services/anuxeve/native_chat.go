@@ -148,14 +148,20 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  var low,high,groupName,photoID,photoMediaType *string;var created,updated time.Time;var broadcast,screenPrivacy,myScreenPrivacy bool;var ttlSeconds,slowModeSeconds int;var ttlRevision int64
  err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,group_screen_privacy,p.id,p.media_type,r.native_expiry_seconds,r.native_expiry_revision,r.group_slow_mode_seconds,COALESCE((SELECT enabled FROM native_room_screen_privacy p WHERE p.room_id=r.id AND p.account_id=$2),true),created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r LEFT JOIN native_group_photos p ON p.room_id=r.id WHERE r.id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&screenPrivacy,&photoID,&photoMediaType,&ttlSeconds,&ttlRevision,&slowModeSeconds,&myScreenPrivacy,&created,&updated)
  if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Conversation unavailable.")};if err!=nil{return nil,err}
+ isNotebook:=nativeNotebookID(room)
+ if isNotebook{
+  if groupName==nil||broadcast{return nil,fail(404,"Notebook unavailable.")}
+  if err=nativeNotebookOwner(ctx,tx,owner,room);err!=nil{return nil,err}
+ }
  members:=[]map[string]any{}
  roles:=map[string]string{};ids:=[]string{}
  if groupName!=nil{
   rows,e:=tx.QueryContext(ctx,"SELECT account_id,role FROM native_group_members WHERE room_id=$1 AND left_at IS NULL ORDER BY joined_at,account_id",room);if e!=nil{return nil,e}
   for rows.Next(){var id,role string;if e=rows.Scan(&id,&role);e!=nil{rows.Close();return nil,e};ids=append(ids,id);roles[id]=role};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  }else{if low==nil||high==nil{return nil,fail(404,"Conversation unavailable.")};ids=[]string{*low,*high}}
+ if isNotebook&&(len(ids)!=1||ids[0]!=owner){return nil,fail(404,"Notebook ownership could not be confirmed.")}
  for _,id:=range ids{
-  u,e:=nativeSender(ctx,tx,id);if e!=nil{return nil,e};u["readMembershipId"]=membershipID(room,id);if groupName!=nil{u["role"]=roles[id]}
+  u,e:=nativeSender(ctx,tx,id);if e!=nil{return nil,e};u["readMembershipId"]=membershipID(room,id);if groupName!=nil&&!isNotebook{u["role"]=roles[id]}
   var at *time.Time;var rev *string
   if e=tx.QueryRowContext(ctx,"SELECT (SELECT read_at FROM room_reads WHERE room_id=$1 AND account_id=$2),(SELECT revision FROM room_attention WHERE room_id=$1 AND account_id=$2)",room,id).Scan(&at,&rev);e!=nil{return nil,e}
   if id==owner{u["lastReadAt"]=at;if rev!=nil{u["readIntent"]=*rev+"."+membershipID(room,id)}}else{u["lastReadAt"]=nil}
@@ -175,7 +181,7 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
     AND d.joined_at=CASE WHEN r.group_name IS NULL THEN r.created_at ELSE g.joined_at END)`,room,owner).Scan(&draft);err!=nil{return nil,err}
  var photo any
  if photoID!=nil&&photoMediaType!=nil{photo="/api/uploads/"+*photoID+"."+nativeMediaExt(*photoMediaType)}
- return map[string]any{"photo":photo,"pinnedAt":pinned,"archivedAt":archived,"myDraft":draft,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"ttlRevision":ttlRevision,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"photo":photo,"pinnedAt":pinned,"archivedAt":archived,"myDraft":draft,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil&&!isNotebook,"isSelf":isNotebook,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"ttlRevision":ttlRevision,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  privateNativeMessageResponse(w)

@@ -208,7 +208,7 @@ func (s *server) presenceHeartbeat(w http.ResponseWriter,r *http.Request)error{
 // directory read. An old room is not a grant to follow a former connection.
 func(s *server) nativeRoomPresence(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err}
- room:=r.PathValue("room");if len(room)==0||len(room)>128||nativeGroupID(room){return fail(404,"Presence unavailable.")}
+ room:=r.PathValue("room");if len(room)==0||len(room)>128||nativeGroupID(room)||nativeNotebookID(room){return fail(404,"Presence unavailable.")}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}

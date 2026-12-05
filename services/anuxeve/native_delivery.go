@@ -125,6 +125,7 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   if b.MaskSessionID!=nil&&!s.maskTransportEnabled{return fail(409,"Masked sending is unavailable; nothing was sent.")}
   if b.MaskSessionID==nil{if err=requireNamedDelivery(ctx,tx,room,owner);err!=nil{return err}}
   if effect==whisperlineEffect{
+   if nativeNotebookID(room){return fail(400,"Whisperline is for conversations with another person.")}
    if b.TopicID!=nil{return fail(400,"Whisperline is for private chats only.")}
    if err=allowWhisperlineSend(ctx,tx,room,owner);err!=nil{return err}
   }

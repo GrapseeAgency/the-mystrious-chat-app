@@ -67,6 +67,7 @@ func callPublic(c directCall,owner string)directCall{
 }
 func (s *server) startCall(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ if nativeNotebookID(room){return fail(400,"Note to Self has no call participants.")}
  if nativeGroupID(room){return fail(409,"Group calls are not available on this transport.")}
  urls,_:=turnConfig();if len(urls)==0{return fail(503,"Call infrastructure not configured.")}
  var b struct{Mode string `json:"mode"`;Offer string `json:"offer"`;ClientID string `json:"clientId"`}

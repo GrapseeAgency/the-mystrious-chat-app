@@ -8,6 +8,11 @@ func (s *server) roomActivity(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ if nativeNotebookID(room){
+  if err=tx.Commit();err!=nil{return err}
+  respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerReadAt":nil,"peerReadIds":[]string{},"peerTyping":false})
+  return nil
+ }
  var peer string
  if err=tx.QueryRowContext(ctx,"SELECT CASE WHEN low_id=$1 THEN high_id ELSE low_id END FROM rooms WHERE id=$2",owner,room).Scan(&peer);err!=nil{return err}
  own,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return err};other,err:=readChatPrefs(ctx,tx,peer);if err!=nil{return err}
@@ -38,7 +43,7 @@ func (s *server) typing(w http.ResponseWriter,r *http.Request)error{
  p,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return err}
  var visible bool
  if err=tx.QueryRowContext(ctx,"SELECT presence<>'invisible' FROM accounts WHERE id=$1",owner).Scan(&visible);err!=nil{return err}
- active:=b.Active&&p.TypingVisible&&visible
+ active:=b.Active&&p.TypingVisible&&visible&&!nativeNotebookID(room)
  if active&&nativeGroupID(room){
   var masked bool
   if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM native_mask_sessions WHERE room_id=$1 AND owner_id=$2 AND ended_at IS NULL)",room,owner).Scan(&masked);err!=nil{return err}
