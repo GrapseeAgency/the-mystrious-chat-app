@@ -1410,7 +1410,7 @@ public struct PulseAPIClient: Sendable {
     public func starlinkGraph(storyId:String,candidateCursor:String?=nil) async throws -> StarlinkGraph? {
         do{
             let path="/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))"
-            let result:StarlinkGraph=try await get(path+(candidateCursor.map{"&candidateCursor="+q($0)} ?? ""))
+            let result:StarlinkGraph=try await get(path+(candidateCursor.map{"&candidateCursor="+q($0)} ?? ""), rejectsRedirects: true)
             guard result.confirmed(viewer:userId,anchor:storyId),result.candidateCursor==candidateCursor else{throw Failure(kind:.validation,message:"Constellation not confirmed.")}
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
@@ -1426,7 +1426,7 @@ public struct PulseAPIClient: Sendable {
               target.range(of: ids, options: .regularExpression) != nil else {
             throw Failure(kind: .validation, message: "Story unavailable.")
         }
-        let receipt: Receipt = try await get("/api/stories/\(root)/starlink/\(target)?requesterId=\(q(userId))")
+        let receipt: Receipt = try await get("/api/stories/\(root)/starlink/\(target)?requesterId=\(q(userId))", rejectsRedirects: true)
         try Task.checkCancellation()
         let item = receipt.story
         let path = "/api/v2/stories/\(target)/media"
@@ -1445,7 +1445,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     public func starlinkChange(storyId:String,targetId:String,linked:Bool,expected:Bool) async throws -> StarlinkGraph{
-        let data=try await postRaw("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))",body:["targetId":targetId,"linked":linked,"expectedLinked":expected])
+        let data=try await postRaw("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))",body:["targetId":targetId,"linked":linked,"expectedLinked":expected], rejectsRedirects: true)
         let result=try decoder.decode(StarlinkGraph.self,from:data)
         guard result.confirmed(viewer:userId,anchor:storyId),result.canEdit,result.nodes.contains(where:{$0.id==targetId}),result.linked(storyId,targetId)==linked else{
             throw Failure(kind:.validation,message:"Link not confirmed.")

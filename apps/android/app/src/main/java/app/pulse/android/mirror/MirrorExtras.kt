@@ -818,13 +818,13 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     }
     val author = group.user?.id
     val anchor = constellationFor
-    if (owner != null && author != null && anchor != null && story?.id == anchor) {
+    if (owner != null && videoAccount != null && author != null && anchor != null && story?.id == anchor) {
         app.pulse.feature.stories.StoryConstellationSheet(
-            anchor, author, account, owner, stories.map { it.id }.toSet(),
-            owns = { repository.attachmentSessionKey() == owner && account.attachmentSessionKey() == owner },
+            anchor, author, videoAccount, owner, stories.map { it.id }.toSet(),
+            owns = { ownsVideo() },
             onClose = { constellationFor = null },
             onOpen = { id, linked ->
-                if (repository.attachmentSessionKey()==owner && account.attachmentSessionKey()==owner &&
+                if (ownsVideo() &&
                     constellationFor==anchor && machine.state.value.current?.story?.id==anchor) {
                     if(linked!=null)machine.on(StoryViewerInput.OpenLinked(anchor,author,linked,System.currentTimeMillis()))
                     else machine.on(StoryViewerInput.JumpTo(id))

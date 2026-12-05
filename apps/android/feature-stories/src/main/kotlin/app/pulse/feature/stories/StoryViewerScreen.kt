@@ -425,12 +425,12 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }
     }
 
-    if(constellationTarget!=null && session!=null && current!=null){
-        StarlinkSheet(storyId=constellationTarget!!,authorId=current.userId,session=session,storiesVm=storiesVm,
+    if(constellationTarget!=null && playbackSession!=null && current!=null){
+        StarlinkSheet(storyId=constellationTarget!!,authorId=current.userId,session=playbackSession,storiesVm=storiesVm,
             available=state.flat.filter{it.userId==current.userId}.map{it.story.id}.toSet(),
             onClose={constellationTarget=null},onOpen={id, linked->
                 val anchor=constellationTarget
-                if(anchor!=null&&machine.state.value.current?.story?.id==anchor&&storiesVm.acceptsComposer(session)){
+                if(anchor!=null&&machine.state.value.current?.story?.id==anchor&&storiesVm.acceptsComposer(playbackSession)){
                     if(linked!=null)machine.on(StoryViewerInput.OpenLinked(anchor,current.userId,linked,System.currentTimeMillis()))
                     else machine.on(StoryViewerInput.JumpTo(id))
                     constellationTarget=null

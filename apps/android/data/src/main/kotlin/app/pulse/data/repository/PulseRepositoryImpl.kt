@@ -5731,6 +5731,19 @@ class PulseRepositoryImpl constructor(
             override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> =
                 downloadBoundStoryVideo(binding, storyId, videoPath)
 
+            override suspend fun starlinkGraph(storyId: String, candidateCursor: String?): Result<app.pulse.protocol.StarlinkGraph?> =
+                anuxevePreview(inSignedGateway(binding) { it.starlinkGraph(account.owner, storyId, candidateCursor) })
+
+            override suspend fun openLinkedStory(rootId: String, targetId: String, authorId: String): Result<StoryItem> =
+                openBoundLinkedStory(binding, rootId, targetId, authorId)
+
+            override suspend fun starlinkChange(storyId: String, targetId: String, linked: Boolean, expected: Boolean):
+                Result<app.pulse.protocol.StarlinkGraph> =
+                when (val response = inSignedGateway(binding) { it.starlinkChange(account.owner, storyId, targetId, linked, expected) }) {
+                    is PulseResult.Success -> Result.success(response.value)
+                    is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
+                }
+
             override suspend fun markStoryViewed(storyId: String): Result<Int> =
                 markBoundStoryViewed(binding, storyId)
 
@@ -7601,35 +7614,29 @@ class PulseRepositoryImpl constructor(
         return anuxevePreview(api.anuxeveTree(owner))
     }
 
-    override suspend fun starlinkGraph(storyId:String,candidateCursor:String?):Result<app.pulse.protocol.StarlinkGraph?>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.starlinkGraph(owner,storyId,candidateCursor)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
-        return anuxevePreview(result)
-    }
-    override suspend fun openLinkedStory(rootId:String,targetId:String,authorId:String):Result<StoryItem>{
-        val gateway=api.recoveryGateway()
-        val result=ownedAccountRequest(typedFailure=true){owner->api.openLinkedStory(owner,rootId,targetId,authorId)}
-        if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Story gateway changed")
-        return result.mapCatching{item->
-            val expiry=isoToEpochMs(item.expiresAt)
-            check(expiry!=null && expiry>System.currentTimeMillis()){"Story unavailable."}
-            checkNotNull(item.toStoryItem())
+    override suspend fun starlinkGraph(storyId: String, candidateCursor: String?): Result<app.pulse.protocol.StarlinkGraph?> =
+        boundStoryComposer()?.starlinkGraph(storyId, candidateCursor) ?: storyScopeUnavailable()
+
+    override suspend fun openLinkedStory(rootId: String, targetId: String, authorId: String): Result<StoryItem> =
+        boundStoryComposer()?.openLinkedStory(rootId, targetId, authorId) ?: storyScopeUnavailable()
+
+    private suspend fun openBoundLinkedStory(scope: SignedGatewayBinding, rootId: String, targetId: String,
+        authorId: String): Result<StoryItem> {
+        return when (val response = inSignedGateway(scope) { it.openLinkedStory(scope.account.owner, rootId, targetId, authorId) }) {
+            is PulseResult.Success -> runCatching {
+                val item = response.value
+                val expiry = isoToEpochMs(item.expiresAt)
+                check(expiry != null && expiry > System.currentTimeMillis()) { "Story unavailable." }
+                checkNotNull(item.toStoryItem())
+            }
+            is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
         }
     }
-    override suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean):Result<app.pulse.protocol.StarlinkGraph>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.starlinkChange(owner,storyId,targetId,linked,expected)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
-        return when(result){
-            is PulseResult.Success->Result.success(result.value)
-            is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Link not confirmed"))
-        }
-    }
+
+    override suspend fun starlinkChange(storyId: String, targetId: String, linked: Boolean, expected: Boolean):
+        Result<app.pulse.protocol.StarlinkGraph> =
+        boundStoryComposer()?.starlinkChange(storyId, targetId, linked, expected) ?: storyScopeUnavailable()
+
     // Live and periodic recovery share one sweep and checkpoint. A page may
     // replay after a crash, but cannot be skipped before every purge commits.
     private val retirementSweepMutex = Mutex()

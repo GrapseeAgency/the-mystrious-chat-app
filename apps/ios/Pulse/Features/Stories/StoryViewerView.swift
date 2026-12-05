@@ -209,8 +209,8 @@ struct StoryViewerView: View {
         .sheet(item:$constellation){target in
             StarlinkSheet(session:session,target:target,ownerEpoch:ownerEpoch,
                 available:Set(machine.state.flat.filter{$0.userId==target.author}.map(\.id)),
-                gateway:session.api.baseURL,onClose:{constellation=nil},onOpen:{id,item in
-                    guard scenePhase == .active, session.sessionGeneration == ownerEpoch,
+                gatewayAPI:ownerAPI,onClose:{constellation=nil},onOpen:{id,item in
+                    guard scenePhase == .active, ownsPresentation,
                           constellation?.id == target.id, machine.state.current?.id == target.id else { return }
                     if let item { machine.openLinked(root:target.id,author:target.author,item:item,nowMs:Int64(Date().timeIntervalSince1970 * 1000)) }
                     else { machine.jump(to:id) }
@@ -678,7 +678,7 @@ private struct StarlinkSheet:View {
     let target:StarlinkTarget
     let ownerEpoch:UUID
     let available:Set<String>
-    let gateway:URL
+    let gatewayAPI:PulseAPIClient
     let onClose:()->Void
     let onOpen:(String,WireStoryItem?)->Void
     @Environment(\.scenePhase) private var phase
@@ -686,14 +686,19 @@ private struct StarlinkSheet:View {
     @State private var error:String?
     @State private var actionError:String?
     @State private var retry=0
+    @State private var graphGeneration = UUID()
     @State private var candidateCursor:String?
     private struct Intent:Equatable{let id:String;let expected:Bool}
     @State private var intent:Intent?
     @State private var opening:String?
     @State private var retryOpen:String?
     private var busy:Bool { intent != nil || opening != nil }
-    private var ownsSession:Bool{!Task.isCancelled && session.sessionGeneration==ownerEpoch &&
-        session.api.baseURL==gateway && session.api.userId==session.viewer?.id}
+    private var ownsSession: Bool {
+        !Task.isCancelled && session.sessionGeneration == ownerEpoch &&
+            session.api.baseURL == gatewayAPI.baseURL && session.api.userId == gatewayAPI.userId &&
+            session.viewer?.id == gatewayAPI.userId && session.api.authToken == gatewayAPI.authToken &&
+            gatewayAPI.authToken?.isEmpty == false
+    }
     private var current:Bool{ownsSession && phase == .active}
     var body:some View{
         NavigationStack{
@@ -704,7 +709,9 @@ private struct StarlinkSheet:View {
                             graph=nil;error=nil;actionError=nil;candidateCursor=nil
                         }.disabled(busy)
                     }
-                    if !current{
+                    if !ownsSession {
+                        Text("Close Starlink and reopen it from the original signed-in story.").foregroundStyle(.secondary)
+                    } else if !current{
                         Text("Starlink refreshes when you return.").foregroundStyle(.secondary)
                     }else if let error{
                         Text(error).foregroundStyle(.secondary)
@@ -734,7 +741,9 @@ private struct StarlinkSheet:View {
                                 Spacer()
                                 if !active && destinations.contains(node.id){Button("Open"){open(node.id)}.buttonStyle(.bordered).disabled(busy)}
                                 if !active && g.canEdit{Button(connected ? "Unlink":"Link"){
-                                    if current && graph?.linked(target.id,node.id)==connected{intent=Intent(id:node.id,expected:connected)}
+                                    if current && graph?.linked(target.id,node.id)==connected {
+                                        graphGeneration = UUID(); intent=Intent(id:node.id,expected:connected)
+                                    }
                                 }.buttonStyle(.borderedProminent).disabled(busy)}
                             }
                             Divider()
@@ -758,6 +767,12 @@ private struct StarlinkSheet:View {
         }
         .task(id:intent){await save()}
         .task(id:opening){await openReviewedLink()}
+        .onChange(of: ownsSession) { _, owns in
+            if !owns {
+                graphGeneration = UUID(); opening = nil; intent = nil; graph = nil; candidateCursor = nil
+                retryOpen = nil; error = nil; actionError = nil
+            }
+        }
         .onChange(of:phase){_,fresh in
             if fresh != .active { opening=nil;retryOpen=nil;graph=nil;error=nil;actionError=nil }
         }
@@ -771,7 +786,7 @@ private struct StarlinkSheet:View {
     private func openReviewedLink() async{
         guard current,let id=opening else{return}
         defer{if ownsSession,opening==id{opening=nil}}
-        let api=session.api
+        let api=gatewayAPI
         do{
             let item=try await api.openLinkedStory(root:target.id,target:id,author:target.author)
             guard current,opening==id else{return}
@@ -782,21 +797,21 @@ private struct StarlinkSheet:View {
     }
     private func refresh() async{
         guard current else{return}
-        let api=session.api,requested=candidateCursor
+        let api=gatewayAPI,requested=candidateCursor,fence=graphGeneration
         do{
             let result=try await api.starlinkGraph(storyId:target.id,candidateCursor:requested)
-            guard current,requested==candidateCursor else{return}
+            guard current,requested==candidateCursor,fence==graphGeneration else{return}
             graph=result.flatMap{$0.authorId==target.author ? $0:nil}
             error=graph==nil ? "Starlink is unavailable for this story.":nil
         }catch{
-            if current && requested==candidateCursor{graph=nil;self.error="Could not load Starlink."}
+            if current && requested==candidateCursor && fence==graphGeneration{graph=nil;self.error="Could not load Starlink."}
         }
     }
     private func save() async{
         guard ownsSession,let pending=intent else{return}
         defer{if ownsSession{intent=nil}}
         guard current else{return}
-        let api=session.api
+        let api=gatewayAPI
         actionError=nil
         do{
             let result=try await api.starlinkChange(storyId:target.id,targetId:pending.id,linked:!pending.expected,expected:pending.expected)

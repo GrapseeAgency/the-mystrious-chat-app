@@ -44,23 +44,27 @@ fun StoryConstellationSheet(
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsState()
     val isOwner by androidx.compose.runtime.rememberUpdatedState(owns)
+    val signed = remember(account, ownerFence) { account.boundStoryComposer() }
+    fun signedCurrent() = signed?.attachmentSessionKey() == ownerFence && isOwner()
     var graph by remember(storyId,ownerFence){mutableStateOf<StarlinkGraph?>(null)}
     var error by remember(storyId,ownerFence){mutableStateOf<String?>(null)}
     var actionError by remember(storyId,ownerFence){mutableStateOf<String?>(null)}
     var busy by remember(storyId,ownerFence){mutableStateOf(false)}
+    var graphGeneration by remember(storyId,ownerFence) { mutableStateOf(0L) }
     var retry by remember(storyId,ownerFence){mutableStateOf(0)}
     var candidateCursor by remember(storyId,ownerFence){mutableStateOf<String?>(null)}
     var opening by remember(storyId,ownerFence){mutableStateOf<String?>(null)}
     var retryOpen by remember(storyId,ownerFence){mutableStateOf<String?>(null)}
     val opened by rememberUpdatedState(onOpen)
     val scope=rememberCoroutineScope()
-    fun current() = isOwner() && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    fun current() = signedCurrent() && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     suspend fun refresh(){
         if(!current())return
         val requested=candidateCursor
-        val response=account.starlinkGraph(storyId,requested)
+        val fence = graphGeneration
+        val response=(signed ?: return).starlinkGraph(storyId,requested)
         currentCoroutineContext().ensureActive()
-        if(!current()||requested!=candidateCursor)return
+        if(!current()||requested!=candidateCursor||fence!=graphGeneration)return
         response.fold(onSuccess={g->
             graph=g?.takeIf{it.authorId==authorId}
             error=if(graph==null)"Starlink is unavailable for this story." else null
@@ -86,7 +90,7 @@ fun StoryConstellationSheet(
         val id=opening ?: return@LaunchedEffect
         if(!current())return@LaunchedEffect
         try{
-            val result=account.openLinkedStory(storyId,id,authorId)
+            val result=(signed ?: return@LaunchedEffect).openLinkedStory(storyId,id,authorId)
             currentCoroutineContext().ensureActive()
             if(!current()||opening!=id)return@LaunchedEffect
             result.fold(onSuccess={opened(id,it)},onFailure={
@@ -106,10 +110,11 @@ fun StoryConstellationSheet(
         val reviewed=graph?:return
         if(busy||opening!=null||!current()||!reviewed.canEdit||reviewed.nodes.none{it.id==target}||
             target==storyId||reviewed.linked(storyId,target)!=expected)return
-        busy=true;actionError=null
+        busy=true;graphGeneration++;actionError=null
         scope.launch{
             try{
-                val result=account.starlinkChange(storyId,target,linked,expected)
+                if (!current()) return@launch
+                val result=(signed ?: return@launch).starlinkChange(storyId,target,linked,expected)
                 currentCoroutineContext().ensureActive()
                 if(!current())return@launch
                 result.fold(onSuccess={next->
@@ -129,7 +134,8 @@ fun StoryConstellationSheet(
                 graph=null;error=null;actionError=null;candidateCursor=null
             }){Text("Most recent stories")}
             val g=graph.takeIf{current()&&phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)&&it?.candidateCursor==candidateCursor}
-            if(!current()||!phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))Text("Starlink refreshes when you return.")
+            if (!signedCurrent()) Text("Close Starlink and reopen it from the original signed-in story.")
+            else if(!current()||!phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))Text("Starlink refreshes when you return.")
             else if(error!=null){Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry")}}
             else if(g==null)CircularProgressIndicator()
             else{
