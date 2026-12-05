@@ -60,7 +60,7 @@ extension WireChatMessage {
 
     static func receiptBoundEffect(in value: [String: Any]?) -> String? {
         guard let value, value.count == 1, let effect = value["effect"] as? String,
-              effect == "explosive" || effect == PulseEmojiBurstStyle.wire else { return nil }
+              effect == "explosive" || effect == PulseEmojiBurstStyle.wire || effect == "magic" || effect == "whisperline" else { return nil }
         return effect
     }
 

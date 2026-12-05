@@ -1134,10 +1134,12 @@ public final class PulseStore: Sendable {
         guard let queued, localEffect == queued, let local, received.id == canonical.id,
               !received.id.isEmpty, !received.id.hasPrefix("local_"),
               received.sendClientId.map({ "local_" + $0 }) == local.id else { return false }
-        let selectedObject = local.content.trimmingCharacters(in: .whitespacesAndNewlines)
+        let originalText = local.content.trimmingCharacters(in: .whitespacesAndNewlines)
         return [received, canonical].allSatisfy {
             $0.confirmsInteraction(queued) && $0.conversationId == local.conversationId && $0.senderId == local.senderId &&
-                (queued != PulseEmojiBurstStyle.wire || $0.content == selectedObject)
+                (queued != PulseEmojiBurstStyle.wire || $0.content == originalText) &&
+                ((queued != "magic" && queued != "whisperline") ||
+                 ($0.content == originalText && $0.parentId == local.parentId && $0.topicId == local.topicId))
         }
     }
 

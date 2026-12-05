@@ -678,7 +678,9 @@ class PulseApi(
                 require(requestedEffect == confirmedEffect &&
                     (requestedEffect == null || message.kind == "text" && message.deletedAt == null &&
                         message.mask == null && message.viewOnce != true) &&
-                    (requestedEffect != "emoji_burst" || message.content == content.trim())) {
+                    (requestedEffect != "emoji_burst" || message.content == content.trim()) &&
+                    ((requestedEffect != "magic" && requestedEffect != "whisperline") ||
+                        (message.content == content.trim() && message.parentId == parentId && message.topicId == topicId))) {
                     "Interactive message delivery was not confirmed; retry with the same identity"
                 }
             }

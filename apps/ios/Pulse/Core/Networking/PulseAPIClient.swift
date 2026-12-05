@@ -577,9 +577,10 @@ public struct PulseAPIClient: Sendable {
         // anon is the F-MS-17 incognito flag (groups only, server clamps).
         if let payload { body["payload"] = payload }
         if anon == true { body["anon"] = true }
-        let data = try await postRaw("/api/conversations/\(conversationId)/messages", body: body)
-        let receipt = try WireMessageEnvelope.extractSendResult(from: data)
         let requestedEffect = WireChatMessage.receiptBoundEffect(in: payload)
+        let data = try await postRaw("/api/conversations/\(conversationId)/messages", body: body,
+                                     rejectsRedirects: requestedEffect != nil)
+        let receipt = try WireMessageEnvelope.extractSendResult(from: data)
         let returnedEffect = WireChatMessage.receiptBoundEffect(receipt.message.payload)
         if receipt.message.sendClientId != nil || requestedEffect != nil || returnedEffect != nil {
             guard receipt.message.sendClientId == clientId, receipt.message.senderId == userId,
@@ -591,7 +592,10 @@ public struct PulseAPIClient: Sendable {
         if requestedEffect != returnedEffect ||
             requestedEffect.map({ !receipt.message.confirmsInteraction($0) }) == true ||
             (requestedEffect == PulseEmojiBurstStyle.wire &&
-             receipt.message.content != content.trimmingCharacters(in: .whitespacesAndNewlines)) {
+             receipt.message.content != content.trimmingCharacters(in: .whitespacesAndNewlines)) ||
+            ((requestedEffect == "magic" || requestedEffect == "whisperline") &&
+             (receipt.message.content != content.trimmingCharacters(in: .whitespacesAndNewlines) ||
+              receipt.message.parentId != parentId || receipt.message.topicId != topicId)) {
             throw Failure(kind: .server, message: "Interactive message delivery was not confirmed. Retry with the same identity.")
         }
         return receipt

@@ -134,7 +134,7 @@ object PulseWave7Logic {
         val objectValue = runCatching { json.parseToJsonElement(payload) as? JsonObject }.getOrNull() ?: return null
         if (objectValue.size != 1) return null
         val value = (objectValue["effect"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-        return value?.takeIf { it == "explosive" || it == "emoji_burst" }
+        return value?.takeIf { it == "explosive" || it == "emoji_burst" || it == "magic" || it == "whisperline" }
     }
 
     /** A compact label for places that do not mount the actual interaction. */

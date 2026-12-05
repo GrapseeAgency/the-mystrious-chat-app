@@ -4847,7 +4847,9 @@ class PulseRepositoryImpl constructor(
         return listOf(received, canonical).all {
             effect(it) == queued && it.kind == Message.Kind.TEXT && !it.isDeleted && !it.viewOnce && it.mask == null &&
                 it.conversationId == local.conversationId && it.authorId == local.authorId &&
-                (queued != "emoji_burst" || it.body == local.body.trim())
+                (queued != "emoji_burst" || it.body == local.body.trim()) &&
+                ((queued != "magic" && queued != "whisperline") ||
+                    (it.body == local.body.trim() && it.threadRootId == local.threadRootId && it.topicId == local.topicId))
         }
     }
 
