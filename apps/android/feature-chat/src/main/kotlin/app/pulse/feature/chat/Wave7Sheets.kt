@@ -33,6 +33,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,8 +63,6 @@ import app.pulse.protocol.MarketListingDto
 import app.pulse.protocol.PulseWave7Logic
 import app.pulse.protocol.RemindersPageDto
 import app.pulse.protocol.SwapPageDto
-import app.pulse.protocol.WhiteboardPageDto
-import app.pulse.protocol.WhiteboardStrokePostDto
 import app.pulse.ui.PulsePalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -381,203 +382,104 @@ private fun colIndex(col: String): Int = PulseWave7Logic.KANBAN_COLUMNS.indexOf(
 
 // ── Whiteboard (F-RO-03) ─────────────────────────────────────────────────
 
-/**
- * R2-C item 4 - the durable pending-stroke draft hooks (iOS
- * PulseWhiteboardDraft parity): the sheet writes through on every drawn
- * stroke, restores + dedupes on open, purges on the server flush verdict
- * and on the board-reset path. Backed by the per-conversation prefs store
- * (`whiteboard.draft:<conversationId>`), so strokes survive sheet close,
- * process death and crashes until the server verdicts them.
- */
-class WhiteboardDraftHooks(
-    val load: suspend () -> List<WhiteboardStrokePostDto>,
-    val append: (WhiteboardStrokePostDto) -> Unit,
-    val dropFirst: (Int) -> Unit,
-    val dropLast: () -> Unit,
-    val replaceAll: (List<WhiteboardStrokePostDto>) -> Unit,
-    val clear: () -> Unit,
-)
-
-/** Triple(color,width,pts) → wire post (the draft store's shape). */
-private fun Triple<String, Float, List<Pair<Float, Float>>>.toStrokePost() = WhiteboardStrokePostDto(
-    color = first,
-    width = second.toDouble(),
-    points = third.map { listOf(it.first.toDouble(), it.second.toDouble()) },
-)
-
-private fun WhiteboardStrokePostDto.toStrokeTriple() =
-    Triple(color, width.toFloat(), points.map { it[0].toFloat() to it[1].toFloat() })
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WhiteboardSheet(
-    conversationId: String,
-    viewerId: String,
-    load: suspend (since: Long?) -> WhiteboardPageDto?,
-    onStrokes: suspend (List<WhiteboardStrokePostDto>) -> Boolean,
-    onUndo: () -> Unit,
-    onClear: () -> Unit,
-    onDismiss: () -> Unit,
-    /** R2-C item 4 - the durable pending-stroke draft (required). */
-    draft: WhiteboardDraftHooks,
-) {
+fun WhiteboardSheet(board: app.pulse.domain.model.WhiteboardSession, viewerId: String, onDismiss: () -> Unit) {
+    val state by board.state.collectAsState()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     var color by remember { mutableStateOf(W7_COLORS[0]) }
     var width by remember { mutableStateOf(3f) }
-    var localStrokes by remember { mutableStateOf(listOf<Triple<String, Float, List<Pair<Float, Float>>>>()) } // color, width, pts (0..1)
-    var remote by remember { mutableStateOf(WhiteboardPageDto()) }
-    var confirmClear by remember { mutableStateOf(false) }
-    var lastServerTime by remember { mutableStateOf(0L) }
-    var resetAt by remember { mutableStateOf(0L) }
-
-    LaunchedEffect(Unit) {
-        load(null)?.let { remote = it; lastServerTime = it.serverTime ?: 0; resetAt = it.resetAt ?: 0 }
-        // R2-C item 4 - restore the durable draft on open, minus the strokes
-        // the snapshot ALREADY carries (they landed before the crash; the
-        // dedupe pass rewrites the store - iOS PulseWhiteboardDraft
-        // .droppingSynced/.replaceAll parity).
-        val pending = draft.load()
-        if (pending.isNotEmpty()) {
-            val restored = app.pulse.protocol.PulseWhiteboardDraftLogic.droppingSynced(pending, remote.strokes)
-            if (restored.size != pending.size) draft.replaceAll(restored)
-            if (restored.isNotEmpty()) {
-                localStrokes = localStrokes + restored.map { it.toStrokeTriple() }
+    var review by remember { mutableStateOf<app.pulse.domain.model.WhiteboardSession.ClearReview?>(null) }
+    var live by remember { mutableStateOf<List<androidx.compose.ui.geometry.Offset>>(emptyList()) }
+    val drawing = state.ready && !state.busy && state.canDraw
+    LaunchedEffect(board, lifecycle) {
+        lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+            val job = board.start()
+            try { job.join() } finally {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { job.cancel(); job.join() }
             }
         }
     }
-    // since-delta poll at 900 ms (web whiteboard-sheet.tsx:66)
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(900)
-            load(lastServerTime)?.let { page ->
-                val st = page.serverTime ?: 0L
-                if (st > lastServerTime) lastServerTime = st
-                page.resetAt?.let { r -> if (r > resetAt) { resetAt = r; remote = WhiteboardPageDto(); localStrokes = emptyList(); draft.clear() } }
-                if (page.strokes.isNotEmpty()) {
-                    remote = WhiteboardPageDto(
-                        strokes = remote.strokes + page.strokes,
-                        serverTime = st,
-                        resetAt = page.resetAt,
-                    )
-                }
-            }
-        }
+    LaunchedEffect(review) {
+        if (review != null) { delay(3_000); review = null }
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Column(Modifier.padding(horizontal = 14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Whiteboard", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
-                TextButton(onClick = { draft.dropLast(); onUndo() }) { Text("Undo") }
-                TextButton(onClick = { if (confirmClear) onClear() else confirmClear = true }) {
-                    Text(if (confirmClear) "Tap again to clear" else "Clear", color = if (confirmClear) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
-                }
+                TextButton(enabled = drawing && state.pending.isEmpty() && state.remote.any { it.userId == viewerId },
+                    onClick = { board.undoMine() }) { Text("Undo") }
+                TextButton(enabled = state.ready && !state.busy && state.canClear, onClick = {
+                    val selected = review
+                    if (selected == null) review = state.review
+                    else { review = null; board.clearBoard(selected) }
+                }) { Text(if (review != null) "Confirm clear" else "Clear") }
             }
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                W7_COLORS.forEach { c ->
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                W7_COLORS.forEach { ink ->
                     Box(
-                        Modifier
-                            .size(26.dp)
-                            .clip(CircleShape)
-                            .background(androidx.compose.ui.graphics.Color(android.graphics.Color.parseColor(c)))
-                            .border(
-                                width = if (color == c) 3.dp else 1.dp,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                shape = CircleShape,
-                            )
-                            .clickable { color = c },
+                        Modifier.size(32.dp).clip(CircleShape)
+                            .background(Color(android.graphics.Color.parseColor(ink)))
+                            .border(if (color == ink) 3.dp else 1.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
+                            .clickable { color = ink },
                     )
                 }
-                Spacer(Modifier.width(8.dp))
-                androidx.compose.material3.Slider(
-                    value = width, onValueChange = { width = it }, valueRange = 0.5f..40f,
-                    modifier = Modifier.weight(1f).align(Alignment.CenterVertically),
-                )
             }
-            Spacer(Modifier.height(8.dp))
-            var currentPts by remember { mutableStateOf(listOf<Pair<Float, Float>>()) }
-            val canvasSize = 320f
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(320.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
-                    .pointerInput(color, width) {
-                        detectTapGestures(onPress = { offset ->
-                            currentPts = listOf(Pair(offset.x / size.width, offset.y / size.height))
-                            try {
-                                awaitPointerEventScope {
-                                    while (true) {
-                                        val event = awaitPointerEvent()
-                                        val p = event.changes.firstOrNull()?.position ?: break
-                                        currentPts = currentPts + listOf(Pair(p.x / size.width, p.y / size.height))
-                                        event.changes.forEach { it.consume() }
-                                        if (!event.changes.any { it.pressed }) break
-                                    }
-                                }
-                            } finally {
-                                if (currentPts.size >= 2) {
-                                    val stroke = Triple(color, width, currentPts.takeLast(500))
-                                    localStrokes = localStrokes + listOf(stroke)
-                                    // R2-C item 4 - draw-time write-through: the
-                                    // stroke is durable BEFORE any sync attempt.
-                                    draft.append(stroke.toStrokePost())
-                                }
-                                currentPts = emptyList()
-                            }
+            androidx.compose.material3.Slider(value = width, onValueChange = { width = it }, valueRange = 0.5f..40f)
+            val canvas = Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(14.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+            Box(canvas) {
+                androidx.compose.foundation.Canvas(
+                    Modifier.matchParentSize().pointerInput(board, drawing, color, width) {
+                        if (!drawing) return@pointerInput
+                        fun normalized(point: androidx.compose.ui.geometry.Offset) = androidx.compose.ui.geometry.Offset(
+                            (point.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f),
+                            (point.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f))
+                        detectDragGestures(
+                            onDragStart = { live = listOf(normalized(it)) },
+                            onDrag = { change, _ ->
+                                change.consume()
+                                live = if (live.size < 500) live + normalized(change.position)
+                                    else live.dropLast(1) + normalized(change.position)
+                            },
+                            onDragEnd = {
+                                board.draw(color, width.toDouble(), live.map { listOf(it.x.toDouble(), it.y.toDouble()) })
+                                live = emptyList()
+                            },
+                            onDragCancel = { live = emptyList() },
+                        )
+                    }.pointerInput(board, drawing, color, width) {
+                        if (!drawing) return@pointerInput
+                        detectTapGestures(onTap = { point ->
+                            board.draw(color, width.toDouble(), listOf(listOf(
+                                (point.x / size.width.coerceAtLeast(1)).toDouble(),
+                                (point.y / size.height.coerceAtLeast(1)).toDouble())))
                         })
                     },
-            ) {
-                androidx.compose.foundation.Canvas(Modifier.size(320.dp)) {
-                    val all = remote.strokes.map { s -> Triple(s.color, s.width.toFloat(), s.points.map { Pair(it[0].toFloat(), it[1].toFloat()) }) } + localStrokes
-                    all.forEach { (c, w, pts) ->
-                        if (pts.size >= 2) {
-                            val paint = androidx.compose.ui.graphics.Color(android.graphics.Color.parseColor(c))
-                            for (i in 1 until pts.size) {
-                                drawLine(
-                                    paint,
-                                    androidx.compose.ui.geometry.Offset(pts[i - 1].first * size.width, pts[i - 1].second * size.height),
-                                    androidx.compose.ui.geometry.Offset(pts[i].first * size.width, pts[i].second * size.height),
-                                    Stroke(width = w.dp.toPx()).width,
-                                )
+                ) {
+                    if (!state.ready) return@Canvas
+                    fun ink(c: String, w: Double, points: List<List<Double>>) {
+                        val paint = runCatching { Color(android.graphics.Color.parseColor(c)) }.getOrNull() ?: return
+                        points.zipWithNext().forEach { (a, b) ->
+                            if (a.size == 2 && b.size == 2) {
+                                val first = androidx.compose.ui.geometry.Offset(a[0].toFloat()*size.width,a[1].toFloat()*size.height)
+                                val second = androidx.compose.ui.geometry.Offset(b[0].toFloat()*size.width,b[1].toFloat()*size.height)
+                                if (first == second) drawCircle(paint,radius = w.dp.toPx()/2,center = first)
+                                else drawLine(paint,first,second,w.dp.toPx(),cap = androidx.compose.ui.graphics.StrokeCap.Round)
                             }
                         }
                     }
-                    if (currentPts.size >= 2) {
-                        for (i in 1 until currentPts.size) {
-                            drawLine(
-                                androidx.compose.ui.graphics.Color(android.graphics.Color.parseColor(color)),
-                                androidx.compose.ui.geometry.Offset(currentPts[i - 1].first * size.width, currentPts[i - 1].second * size.height),
-                                androidx.compose.ui.geometry.Offset(currentPts[i].first * size.width, currentPts[i].second * size.height),
-                                Stroke(width = width.dp.toPx()).width,
-                            )
-                        }
-                    }
+                    state.remote.forEach { ink(it.color, it.width, it.points) }
+                    state.pending.forEach { ink(it.color, it.width, it.points) }
+                    ink(color, width.toDouble(), live.map { listOf(it.x.toDouble(),it.y.toDouble()) })
                 }
+                if (!state.ready && state.error == null) CircularProgressIndicator(Modifier.align(Alignment.Center))
             }
             Spacer(Modifier.height(8.dp))
-            Text(
-                "Strokes sync live (~1 s). Coordinates are normalized 0..1 on the server.",
-                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(12.dp))
-
-            // flush pending strokes in batches of ≤40 - a batch leaves the
-            // durable draft only when the server verdicts the POST
-            // (R2-C item 4: failures keep the strokes pending; the VM toast
-            // stays honest and the next sheet open re-syncs them).
-            val flushable = localStrokes
-            if (flushable.isNotEmpty()) {
-                LaunchedEffect(flushable.size) {
-                    while (localStrokes.isNotEmpty()) {
-                        val batch = localStrokes.take(40)
-                        val accepted = onStrokes(batch.map { it.toStrokePost() })
-                        if (accepted) draft.dropFirst(batch.size)
-                        localStrokes = localStrokes.drop(batch.size)
-                    }
-                }
-            }
+            Text(state.error ?: if (!state.canDraw) "Only group admins can draw on this board."
+                else "${state.remote.size} synced · ${state.pending.size} saved locally",
+                fontSize = 12.sp, color = if (state.error == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error)
             Spacer(Modifier.height(24.dp))
         }
     }

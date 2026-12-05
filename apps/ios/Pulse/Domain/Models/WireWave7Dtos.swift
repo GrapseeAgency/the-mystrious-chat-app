@@ -68,6 +68,7 @@ public struct WireWhiteboardStroke: Codable, Hashable, Sendable {
     /// Normalized [x, y] pairs, each 0..1.
     public let points: [[Double]]?
     public let createdAt: String?
+    public var clientId: String? = nil
 }
 
 public struct WireWhiteboardPage: Codable, Sendable {
@@ -76,7 +77,11 @@ public struct WireWhiteboardPage: Codable, Sendable {
     public var nextCursor: String? = nil
     public var operationsVersion: Int? = nil
     public var complete: Bool? = nil
-    public let strokes: [WireWhiteboardStroke]?
+    public var boardVersion: Int64? = nil
+    public var canClear: Bool? = nil
+    public var canDraw: Bool? = nil
+    public var unchanged: Bool? = nil
+    public var strokes: [WireWhiteboardStroke]?
     public let serverTime: Int64?
     public let resetAt: Int64?
 }
@@ -93,6 +98,8 @@ public struct WireWhiteboardPostResult: Codable, Sendable {
     public let ids: [String]?
     public let created: Int?
     public let serverTime: Int64?
+    public var clientIds: [String]? = nil
+    public var retiredClientIds: [String]? = nil
 }
 
 public struct WireWhiteboardUndoResult: Codable, Sendable {

@@ -3397,6 +3397,50 @@ class PulseApi(
             result
         }
 
+    private val nativeStrokeID = Regex("ws_[0-9a-f]{32}")
+    private val boardInk = Regex("#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?")
+    private fun requireBoardProof(raw: String, room: String, owner: String): JsonObject {
+        val envelope = PulseJson.parseToJsonElement(raw).jsonObject
+        check(envelope["boardReceiptVersion"] == JsonPrimitive(1) && envelope["ownerId"] == JsonPrimitive(owner) &&
+            envelope["conversationId"] == JsonPrimitive(room)) { "The signed board receipt did not match." }
+        return envelope
+    }
+
+    suspend fun whiteboardSnapshot(conversationId: String, owner: String, previous: WhiteboardPageDto? = null): PulseResult<WhiteboardPageDto> {
+        var cursor: String? = null
+        var first: WhiteboardPageDto? = null
+        val seen = mutableSetOf<String>()
+        val rows = mutableListOf<WhiteboardStrokeDto>()
+        val ids = mutableSetOf<String>()
+        repeat(82) {
+            val result = whiteboardPage(conversationId, owner, 50, cursor, if (cursor == null) previous?.boardVersion else null)
+            if (result !is PulseResult.Success) return result
+            val page = result.value
+            if (page.unchanged) {
+                if (cursor != null || previous?.boardVersion == null || page.boardVersion != previous.boardVersion ||
+                    page.resetAt != previous.resetAt || page.strokes.isNotEmpty() || page.hasMore) {
+                    return PulseResult.Failure(PulseResult.Failure.Kind.SERVER, "Invalid unchanged board receipt.")
+                }
+                return PulseResult.Success(previous.copy(canDraw = page.canDraw, canClear = page.canClear))
+            }
+            if (first == null) first = page
+            val initial = requireNotNull(first)
+            if (page.operationsVersion != 1 || !page.complete || page.resetAt != initial.resetAt ||
+                page.boardVersion != initial.boardVersion || page.canDraw != initial.canDraw || page.canClear != initial.canClear ||
+                page.strokes.size > 50 || page.strokes.any { !ids.add(it.id) } || rows.size + page.strokes.size > 4100) {
+                return PulseResult.Failure(PulseResult.Failure.Kind.SERVER, "The whiteboard changed before all of it could be confirmed.")
+            }
+            rows.addAll(page.strokes)
+            if (!page.hasMore) return PulseResult.Success(initial.copy(strokes = rows, hasMore = false, nextCursor = null))
+            val edge = page.nextCursor
+            if (edge.isNullOrBlank() || !seen.add(edge)) {
+                return PulseResult.Failure(PulseResult.Failure.Kind.SERVER, "Invalid whiteboard continuation.")
+            }
+            cursor = edge
+        }
+        return PulseResult.Failure(PulseResult.Failure.Kind.SERVER, "The whiteboard exceeds the supported snapshot size.")
+    }
+
     /** GET /api/conversations/{id}/whiteboard?requesterId=&since= (since = epoch ms | null = full). */
     suspend fun whiteboard(conversationId: String, requesterId: String, since: Long?): PulseResult<WhiteboardPageDto> {
         val sinceQ = since?.let { "&since=$it" } ?: ""
@@ -3407,12 +3451,25 @@ class PulseApi(
 
     /** Section 10 item 10: bounded stroke page (limit 1..500) - boards past
      * the 4000-stroke snapshot drain incrementally. */
-    suspend fun whiteboardPage(conversationId: String, requesterId: String, limit: Int, cursor: String?): PulseResult<WhiteboardPageDto> {
+    suspend fun whiteboardPage(conversationId: String, requesterId: String, limit: Int, cursor: String?, knownVersion: Long? = null): PulseResult<WhiteboardPageDto> {
         var url = "/api/conversations/$conversationId/whiteboard?requesterId=" +
             java.net.URLEncoder.encode(requesterId, "UTF-8") + "&limit=" + limit
         if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(url) {
+        if (knownVersion != null) url += "&knownVersion=$knownVersion"
+        return get(url, fresh = true) {
             val page = PulseJson.decodeFromString(WhiteboardPageDto.serializer(), it)
+            val root = PulseJson.parseToJsonElement(it).jsonObject
+            if (page.boardVersion != null || page.strokes.any { row -> nativeStrokeID.matches(row.id) }) {
+                check(root["ownerId"] == JsonPrimitive(requesterId) && root["conversationId"] == JsonPrimitive(conversationId) &&
+                    root["strokes"] is JsonArray && page.boardVersion != null && page.boardVersion >= 0 &&
+                    page.resetAt != null && page.resetAt >= 0 && page.canClear != null && page.canDraw != null &&
+                    page.strokes.all { row ->
+                        nativeStrokeID.matches(row.id) && row.userId.isNotBlank() && boardInk.matches(row.color) &&
+                            row.width in 0.5..40.0 && row.points.size in 2..500 &&
+                            row.points.all { point -> point.size == 2 && point.all { value -> value in 0.0..1.0 } } &&
+                            (row.clientId == null || row.userId == requesterId)
+                    }) { "Invalid signed whiteboard page." }
+            }
             if (page.hasMore && page.nextCursor.isNullOrBlank())
                 throw kotlinx.serialization.SerializationException("Whiteboard page missing its cursor")
             page
@@ -3441,7 +3498,19 @@ class PulseApi(
                     }
                 }))
             },
-        ) { PulseJson.decodeFromString(WhiteboardPostResultDto.serializer(), it) }
+        ) {
+            PulseJson.decodeFromString(WhiteboardPostResultDto.serializer(), it).also { ack ->
+                if (ack.clientIds != null || ack.ids.any(nativeStrokeID::matches)) {
+                    val proof = requireBoardProof(it, conversationId, requesterId)
+                    check(ack.clientIds == strokes.map { s -> s.clientId } && ack.ids.size == strokes.size &&
+                        ack.ids.all(nativeStrokeID::matches) && ack.ids.distinct().size == ack.ids.size &&
+                        ack.created in 0..strokes.size && ack.retiredClientIds.distinct() == ack.retiredClientIds &&
+                        ack.retiredClientIds.all { id -> id in strokes.map { s -> s.clientId } } && proof["resetAt"] == JsonPrimitive(strokes.first().baseResetAt)) {
+                        "The confirmed strokes did not match the sent batch."
+                    }
+                }
+            }
+        }
 
     /** POST /api/conversations/{id}/whiteboard {action:'undo'} - deletes only the caller's latest stroke. */
     suspend fun undoWhiteboardStroke(conversationId: String, requesterId: String): PulseResult<WhiteboardUndoResultDto> =
@@ -3449,15 +3518,34 @@ class PulseApi(
             PulseJson.decodeFromString(WhiteboardUndoResultDto.serializer(), it)
         }
 
+    suspend fun undoReviewedWhiteboard(conversationId: String, owner: String, stroke: String, resetAt: Long): PulseResult<WhiteboardUndoResultDto> =
+        post("/api/conversations/${anuxeveQuery(conversationId)}/whiteboard", buildJsonObject {
+            put("requesterId", owner); put("action", "undo"); put("expectedStrokeId", stroke); put("expectedResetAt", resetAt)
+        }) {
+            val proof = requireBoardProof(it, conversationId, owner)
+            val ack = PulseJson.decodeFromString(WhiteboardUndoResultDto.serializer(), it)
+            check(ack.success && ack.removedId == stroke && proof["resetAt"] == JsonPrimitive(resetAt))
+            ack
+        }
+
     /** DELETE /api/conversations/{id}/whiteboard?requesterId= - clear all + resetAt watermark. */
-    suspend fun clearWhiteboard(conversationId: String, requesterId: String): PulseResult<WhiteboardClearResultDto> {
+    suspend fun clearWhiteboard(conversationId: String, requesterId: String, version: Long? = null, resetAt: Long? = null): PulseResult<WhiteboardClearResultDto> {
         if (gateway().isBlank()) return offlineFailure
         return try {
             val res = http.delete(
-                url("/api/conversations/$conversationId/whiteboard?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8")),
-            )
+                url("/api/conversations/${anuxeveQuery(conversationId)}/whiteboard?requesterId=" + anuxeveQuery(requesterId) +
+                    if (version != null && resetAt != null) "&expectedVersion=$version&expectedResetAt=$resetAt" else ""),
+            ) { authHeader() }
             val text = res.bodyAsText()
-            if (res.status.isSuccess()) PulseResult.Success(PulseJson.decodeFromString(WhiteboardClearResultDto.serializer(), text))
+            if (res.status.isSuccess()) {
+                val ack = PulseJson.decodeFromString(WhiteboardClearResultDto.serializer(), text)
+                if (version != null && resetAt != null) {
+                    val proof = requireBoardProof(text, conversationId, requesterId)
+                    check(proof["previousVersion"] == JsonPrimitive(version) && proof["previousResetAt"] == JsonPrimitive(resetAt) &&
+                        ack.success && ack.reset && ack.at != null && ack.at > resetAt) { "The cleared board did not match the reviewed version." }
+                }
+                PulseResult.Success(ack)
+            }
             else failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
         } catch (e: kotlinx.serialization.SerializationException) {
             PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "bad payload: ${e.message}")

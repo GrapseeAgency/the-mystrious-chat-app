@@ -128,6 +128,7 @@ data class WhiteboardStrokeDto(
     /** Normalized [x,y] pairs, each 0..1. */
     val points: List<List<Double>> = emptyList(),
     val createdAt: String? = null,
+    val clientId: String? = null,
 )
 
 @Serializable
@@ -140,6 +141,10 @@ data class WhiteboardPageDto(
     // Section 10 item 10: bounded stroke pages past the 4000-stroke snapshot.
     val hasMore: Boolean = false,
     val nextCursor: String? = null,
+    val boardVersion: Long? = null,
+    val canClear: Boolean? = null,
+    val canDraw: Boolean? = null,
+    val unchanged: Boolean = false,
 )
 
 @Serializable
@@ -156,6 +161,8 @@ data class WhiteboardPostResultDto(
     val ids: List<String> = emptyList(),
     val created: Int = 0,
     val serverTime: Long? = null,
+    val clientIds: List<String>? = null,
+    val retiredClientIds: List<String> = emptyList(),
 )
 
 @Serializable

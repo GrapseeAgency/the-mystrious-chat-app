@@ -36,6 +36,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -1448,36 +1449,35 @@ internal fun MirrorWhiteboardSheet(
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    val bound = remember(repository, viewerId) { repository.boundToCurrentAccount() }
-    val board = remember(bound, conversationId, viewerId) {
-        app.pulse.domain.model.WhiteboardSession(scope, viewerId,
-            loadDraft = { bound.loadWhiteboardDraft(conversationId, viewerId) },
-            updateDraft = { bound.updateWhiteboardDraft(conversationId, viewerId, it) },
-            load = { bound.whiteboard(conversationId, null).getOrThrow() },
-            post = { bound.postWhiteboardStrokes(conversationId, it).getOrThrow() },
-            undo = { bound.undoWhiteboardStroke(conversationId).getOrThrow() },
-            clear = { bound.clearWhiteboard(conversationId).getOrThrow() },
-        )
+    val board = remember(repository, conversationId, viewerId) {
+        app.pulse.domain.model.WhiteboardSession.signed(scope, repository, conversationId, viewerId)
     }
     val state by board.state.collectAsState()
-    val strokes = state.remote.map { BoardStroke(it.id, it.userId, it.color, it.width, it.points, false) } +
+    val strokes = if (!state.ready) emptyList() else state.remote.map { BoardStroke(it.id, it.userId, it.color, it.width, it.points, false) } +
         state.pending.mapIndexed { i, it -> BoardStroke(it.clientId ?: "legacy:$i", viewerId, it.color, it.width, it.points, true) }
     val synced = state.ready
     val offline = state.error != null
     val undoBusy = state.busy
-    val clearBusy = state.busy
+    val clearBusy = state.busy || !state.canClear
+    val drawing = state.ready && !state.busy && state.canDraw
     val notice = state.error
     val noticeIsError = true
     var color by remember { mutableStateOf(STROKE_COLORS[0]) }
     var width by remember { mutableStateOf(STROKE_WIDTHS[1]) }
-    var confirmClear by remember { mutableStateOf(false) }
+    var clearReview by remember { mutableStateOf<app.pulse.domain.model.WhiteboardSession.ClearReview?>(null) }
+    val confirmClear = clearReview != null
     var livePoints by remember { mutableStateOf<List<Offset>>(emptyList()) }
-    LaunchedEffect(board) {
-        val job = board.start()
-        try { job.join() } finally { job.cancel() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(board, lifecycle) {
+        lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+            val job = board.start()
+            try { job.join() } finally {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { job.cancel(); job.join() }
+            }
+        }
     }
     LaunchedEffect(confirmClear) {
-        if (confirmClear) { delay(DELETE_CONFIRM_MS); confirmClear = false }
+        if (confirmClear) { delay(DELETE_CONFIRM_MS); clearReview = null }
     }
 
     fun commitStroke(rawPoints: List<Offset>, canvasWidthPx: Float, canvasHeightPx: Float) {
@@ -1499,9 +1499,10 @@ internal fun MirrorWhiteboardSheet(
     fun undoMine() { board.undoMine() }
 
     fun clearBoard() {
-        if (!confirmClear) { confirmClear = true; return }
-        confirmClear = false
-        board.clearBoard()
+        val review = clearReview
+        if (review == null) { clearReview = state.review; return }
+        clearReview = null
+        board.clearBoard(review)
     }
 
     val statusLine = when {
@@ -1528,7 +1529,8 @@ internal fun MirrorWhiteboardSheet(
             Canvas(
                 Modifier
                     .fillMaxSize()
-                    .pointerInput(board, color, width, synced, clearBusy) {
+                    .pointerInput(board, color, width, drawing) {
+                        if (!drawing) return@pointerInput
                         fun norm(o: Offset): Offset = Offset(
                             (o.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f),
                             (o.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f),
@@ -1558,7 +1560,7 @@ internal fun MirrorWhiteboardSheet(
                                 val list = active
                                 active = null
                                 livePoints = emptyList()
-                                if (list != null && synced && !clearBusy) {
+                                if (list != null && drawing) {
                                     commitStroke(list.toList(), size.width.toFloat(), size.height.toFloat())
                                 }
                             },

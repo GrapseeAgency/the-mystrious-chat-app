@@ -1439,3 +1439,48 @@ CREATE TABLE IF NOT EXISTS native_reminder_operations (
 );
 CREATE INDEX IF NOT EXISTS native_reminder_operations_room_idx ON native_reminder_operations(room_id);
 COMMIT;
+-- Native collaborative canvas; epochs invalidate offline batches on a reset.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_whiteboards (
+ room_id text PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+ reset_at_ms bigint NOT NULL DEFAULT 0 CHECK(reset_at_ms>=0),
+ version bigint NOT NULL DEFAULT 0 CHECK(version>=0)
+);
+CREATE TABLE IF NOT EXISTS native_whiteboard_strokes (
+ id text PRIMARY KEY,
+ room_id text NOT NULL REFERENCES native_whiteboards(room_id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ reset_at_ms bigint NOT NULL CHECK(reset_at_ms>=0),
+ version bigint NOT NULL CHECK(version>0),
+ color text NOT NULL CHECK(color ~ '^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$'),
+ width double precision NOT NULL CHECK(width BETWEEN 0.5 AND 40),
+ points jsonb NOT NULL CHECK(jsonb_typeof(points)='array' AND jsonb_array_length(points) BETWEEN 2 AND 500),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ UNIQUE(room_id,version)
+);
+CREATE INDEX IF NOT EXISTS native_whiteboard_undo_idx ON native_whiteboard_strokes(room_id,account_id,version DESC);
+CREATE INDEX IF NOT EXISTS native_whiteboard_stroke_account_idx ON native_whiteboard_strokes(account_id);
+CREATE TABLE IF NOT EXISTS native_whiteboard_operations (
+ room_id text NOT NULL REFERENCES native_whiteboards(room_id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ stroke_id text NOT NULL UNIQUE,
+ reset_at_ms bigint NOT NULL CHECK(reset_at_ms>=0),
+ digest text NOT NULL,
+ PRIMARY KEY(room_id,account_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS native_whiteboard_operation_account_idx ON native_whiteboard_operations(account_id);
+-- An account erasure can otherwise change a board without invalidating a
+-- previously issued page continuation. Normal undo and clear version in Go.
+CREATE OR REPLACE FUNCTION native_whiteboard_account_erasure() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF NOT EXISTS (SELECT 1 FROM accounts WHERE id=OLD.account_id) THEN
+  UPDATE native_whiteboards SET version=version+1 WHERE room_id=OLD.room_id;
+ END IF;
+ RETURN OLD;
+END;
+$$;
+DROP TRIGGER IF EXISTS native_whiteboard_account_erasure ON native_whiteboard_strokes;
+CREATE TRIGGER native_whiteboard_account_erasure AFTER DELETE ON native_whiteboard_strokes
+ FOR EACH ROW EXECUTE FUNCTION native_whiteboard_account_erasure();
+COMMIT;

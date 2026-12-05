@@ -7314,29 +7314,63 @@ class PulseRepositoryImpl constructor(
     override suspend fun updateWhiteboardDraft(conversationId: String, ownerId: String, transform: (List<WhiteboardStrokePostDto>) -> List<WhiteboardStrokePostDto>) =
         prefsLocalStore.updateWhiteboardDraft("account:$ownerId:room:$conversationId", transform)
 
+    override fun boundWhiteboard(room: String): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        val draftScope = "gateway:${binding.account.gateway.length}:${binding.account.gateway}:account:$owner:room:$room"
+        fun current(target: String) = room == target && signedGatewayCurrent(binding)
+        suspend fun <T> request(target: String, call: suspend (PulseApi) -> PulseResult<T>): Result<T> =
+            if (!current(target)) Result.failure(IllegalStateException("The original signed-in board changed."))
+            else signedGatewayResult(inSignedGateway(binding, call))
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            private var snapshot: WhiteboardPageDto? = null
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { current(room) }
+            override suspend fun loadWhiteboardDraft(conversationId: String, ownerId: String): List<WhiteboardStrokePostDto> {
+                check(current(conversationId) && ownerId == owner)
+                return prefsLocalStore.whiteboardDraft(draftScope)
+            }
+            override suspend fun updateWhiteboardDraft(conversationId: String, ownerId: String,
+                transform: (List<WhiteboardStrokePostDto>) -> List<WhiteboardStrokePostDto>): List<WhiteboardStrokePostDto> {
+                check(current(conversationId) && ownerId == owner)
+                return prefsLocalStore.updateWhiteboardDraft(draftScope, transform)
+            }
+            override suspend fun whiteboard(conversationId: String, since: Long?) =
+                request(conversationId) { it.whiteboardSnapshot(room, owner, snapshot) }.onSuccess { snapshot = it }
+            override suspend fun postWhiteboardStrokes(conversationId: String, strokes: List<WhiteboardStrokePostDto>) =
+                request(conversationId) { it.postWhiteboardStrokes(room, owner, strokes) }
+            override suspend fun undoWhiteboardStroke(conversationId: String) = request(conversationId) { it.undoWhiteboardStroke(room, owner) }
+            override suspend fun clearWhiteboard(conversationId: String) = request(conversationId) { it.clearWhiteboard(room, owner) }
+            override suspend fun undoReviewedWhiteboard(conversationId: String, strokeId: String, resetAt: Long) =
+                request(conversationId) { it.undoReviewedWhiteboard(room, owner, strokeId, resetAt) }
+            override suspend fun clearReviewedWhiteboard(conversationId: String, version: Long, resetAt: Long) =
+                request(conversationId) { it.clearWhiteboard(room, owner, version, resetAt) }
+        }
+    }
+
+    private suspend fun <T> signedBoardCall(call: suspend (PulseApi, String) -> PulseResult<T>): Result<T> {
+        val scope = captureSignedGateway() ?: return Result.failure(IllegalStateException("Open the original signed-in board."))
+        return signedGatewayResult(inSignedGateway(scope) { call(it, scope.account.owner) })
+    }
+
     override suspend fun whiteboard(conversationId: String, since: Long?): Result<WhiteboardPageDto> =
-        when (val r = api.whiteboard(conversationId, viewerId ?: "", since)) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+        signedBoardCall { client, owner ->
+            if (since == null) client.whiteboardSnapshot(conversationId, owner) else client.whiteboard(conversationId, owner, since)
         }
 
     override suspend fun postWhiteboardStrokes(conversationId: String, strokes: List<WhiteboardStrokePostDto>): Result<WhiteboardPostResultDto> =
-        when (val r = api.postWhiteboardStrokes(conversationId, viewerId ?: "", strokes)) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        signedBoardCall { client, owner -> client.postWhiteboardStrokes(conversationId, owner, strokes) }
 
     override suspend fun undoWhiteboardStroke(conversationId: String): Result<WhiteboardUndoResultDto> =
-        when (val r = api.undoWhiteboardStroke(conversationId, viewerId ?: "")) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        signedBoardCall { client, owner -> client.undoWhiteboardStroke(conversationId, owner) }
 
     override suspend fun clearWhiteboard(conversationId: String): Result<WhiteboardClearResultDto> =
-        when (val r = api.clearWhiteboard(conversationId, viewerId ?: "")) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        signedBoardCall { client, owner -> client.clearWhiteboard(conversationId, owner) }
+
+    override suspend fun undoReviewedWhiteboard(conversationId: String, strokeId: String, resetAt: Long): Result<WhiteboardUndoResultDto> =
+        signedBoardCall { client, owner -> client.undoReviewedWhiteboard(conversationId, owner, strokeId, resetAt) }
+
+    override suspend fun clearReviewedWhiteboard(conversationId: String, version: Long, resetAt: Long): Result<WhiteboardClearResultDto> =
+        signedBoardCall { client, owner -> client.clearWhiteboard(conversationId, owner, version, resetAt) }
 
     private suspend fun <T> ownedAccountRequest(denyGameRead: Boolean = false, denyScheduledRead: Boolean = false, typedFailure: Boolean = false,
         scopedFailure: ((String, PulseResult.Failure) -> Exception?)? = null,

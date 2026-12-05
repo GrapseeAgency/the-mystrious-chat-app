@@ -2198,24 +2198,13 @@ fun ChatRoomScreen(
         }
     }
     if (viewModel.whiteboardOpen) {
-        WhiteboardSheet(
-            conversationId = viewModel.conversationId,
-            viewerId = viewerId ?: "",
-            load = { since -> viewModel.whiteboard(viewModel.conversationId, since) },
-            onStrokes = { strokes -> viewModel.postWhiteboardStrokes(viewModel.conversationId, strokes) },
-            onUndo = { viewModel.undoWhiteboard(viewModel.conversationId) },
-            onClear = { viewModel.clearWhiteboard(viewModel.conversationId) },
-            onDismiss = { viewModel.whiteboardOpen = false },
-            // R2-C item 4 - the durable pending-stroke draft (survives close/death).
-            draft = WhiteboardDraftHooks(
-                load = { viewModel.whiteboardDraft(viewModel.conversationId) },
-                append = { viewModel.appendWhiteboardDraft(viewModel.conversationId, it) },
-                dropFirst = { viewModel.dropFirstWhiteboardDraft(viewModel.conversationId, it) },
-                dropLast = { viewModel.dropLastWhiteboardDraft(viewModel.conversationId) },
-                replaceAll = { viewModel.replaceAllWhiteboardDraft(viewModel.conversationId, it) },
-                clear = { viewModel.clearWhiteboardDraft(viewModel.conversationId) },
-            ),
-        )
+        androidx.compose.runtime.key(viewerId, viewModel.conversationId) {
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            val board = remember(viewModel, viewerId, viewModel.conversationId) {
+                viewModel.whiteboardSession(scope, viewerId.orEmpty())
+            }
+            WhiteboardSheet(board, viewerId.orEmpty(), onDismiss = { viewModel.whiteboardOpen = false })
+        }
     }
     if (viewModel.eventsOpen) {
         androidx.compose.runtime.key(viewerId, viewModel.conversationId) {

@@ -3221,11 +3221,72 @@ public struct PulseAPIClient: Sendable {
 
     // MARK: whiteboard
 
+    private func nativeStroke(_ id: String) -> Bool {
+        id.range(of: #"^ws_[0-9a-f]{32}$"#, options: .regularExpression) != nil
+    }
+
+    private struct BoardProof: Decodable {
+        let boardReceiptVersion: Int
+        let ownerId: String
+        let conversationId: String
+        let resetAt: Int64?
+        let previousResetAt: Int64?
+        let previousVersion: Int64?
+    }
+
+    private func verifyBoardReceipt(_ bytes: Data, room: String) throws -> BoardProof {
+        let proof = try decoder.decode(BoardProof.self, from: bytes)
+        guard proof.boardReceiptVersion == 1, proof.ownerId == userId, proof.conversationId == room else {
+            throw Failure(kind: .validation, message: "The signed board receipt did not match.")
+        }
+        return proof
+    }
+
+    func whiteboardSnapshot(conversationId: String, previous: WireWhiteboardPage? = nil) async throws -> WireWhiteboardPage {
+        var first: WireWhiteboardPage?
+        var cursor: String?
+        var rows: [WireWhiteboardStroke] = []
+        var seen = Set<String>()
+        var ids = Set<String>()
+        for _ in 0..<82 {
+            try Task.checkCancellation()
+            let page = try await whiteboardPage(conversationId: conversationId, limit: 50, cursor: cursor,
+                knownVersion: cursor == nil ? previous?.boardVersion : nil)
+            if page.unchanged == true {
+                guard cursor == nil, var previous, let priorVersion = previous.boardVersion,
+                      page.boardVersion == priorVersion, page.resetAt == previous.resetAt,
+                      page.strokes?.isEmpty == true, page.hasMore != true else {
+                    throw Failure(kind: .validation, message: "Invalid unchanged board receipt.")
+                }
+                previous.canDraw = page.canDraw; previous.canClear = page.canClear
+                return previous
+            }
+            if first == nil { first = page }
+            guard var initial = first, page.operationsVersion == 1, page.complete != false,
+                  page.boardVersion == initial.boardVersion, page.resetAt == initial.resetAt,
+                  page.canClear == initial.canClear, page.canDraw == initial.canDraw,
+                  let strokes = page.strokes, strokes.count <= 50, rows.count + strokes.count <= 4_100,
+                  strokes.allSatisfy({ ids.insert($0.id).inserted }) else {
+                throw Failure(kind: .validation, message: "The whiteboard changed before its pages could be confirmed.")
+            }
+            rows += strokes
+            if page.hasMore != true {
+                initial.strokes = rows; initial.hasMore = false; initial.nextCursor = nil; initial.complete = true
+                return initial
+            }
+            guard let next = page.nextCursor, !next.isEmpty, seen.insert(next).inserted else {
+                throw Failure(kind: .validation, message: "Invalid whiteboard continuation.")
+            }
+            cursor = next
+        }
+        throw Failure(kind: .validation, message: "The whiteboard exceeds the supported snapshot size.")
+    }
+
     /// GET /api/conversations/{id}/whiteboard?requesterId=&since= (since = epoch ms; nil = full).
     public func whiteboard(conversationId: String, since: Int64?) async throws -> WireWhiteboardPage {
         var path = "/api/conversations/\(q(conversationId))/whiteboard?requesterId=\(q(userId))"
         if let since { path += "&since=\(since)" }
-        return try await get(path)
+        return try await get(path, rejectsRedirects: true)
     }
 
     /// POST /api/conversations/{id}/whiteboard { requesterId, strokes[] } → { ids, created, serverTime }.
@@ -3236,22 +3297,56 @@ public struct PulseAPIClient: Sendable {
             if let epoch = s.baseResetAt { row["baseResetAt"] = epoch }
             return row
         }
-        let data = try await postRaw("/api/conversations/\(q(conversationId))/whiteboard", body: ["requesterId": userId, "strokes": strokeArrays])
-        return try envelope(WireWhiteboardPostResult.self, from: data)
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/whiteboard",
+            body: ["requesterId": userId, "strokes": strokeArrays], rejectsRedirects: true)
+        let ack = try envelope(WireWhiteboardPostResult.self, from: data)
+        if ack.clientIds != nil || ack.ids?.contains(where: nativeStroke) == true {
+            let proof = try verifyBoardReceipt(data, room: conversationId)
+            let requested = strokes.compactMap(\.clientId)
+            guard requested.count == strokes.count, ack.clientIds == requested, let ids = ack.ids,
+                  ids.count == strokes.count, Set(ids).count == ids.count, ids.allSatisfy(nativeStroke),
+                  let reset = strokes.first?.baseResetAt, proof.resetAt == reset,
+                  let created = ack.created, (0...ids.count).contains(created),
+                  (ack.retiredClientIds ?? []).allSatisfy({ requested.contains($0) }) else {
+                throw Failure(kind: .validation, message: "The confirmed strokes did not match the sent batch.")
+            }
+        }
+        return ack
     }
 
     /// POST { action: 'undo' } - deletes only the caller's latest stroke.
     public func undoWhiteboardStroke(conversationId: String) async throws -> WireWhiteboardUndoResult {
-        let data = try await postRaw("/api/conversations/\(q(conversationId))/whiteboard", body: ["action": "undo", "requesterId": userId])
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/whiteboard", body: ["action": "undo", "requesterId": userId], rejectsRedirects: true)
         return try envelope(WireWhiteboardUndoResult.self, from: data)
     }
 
+    func undoReviewedWhiteboard(conversationId: String, stroke: String, resetAt: Int64) async throws {
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/whiteboard", body: [
+            "action": "undo", "requesterId": userId, "expectedStrokeId": stroke, "expectedResetAt": resetAt
+        ], rejectsRedirects: true)
+        let proof = try verifyBoardReceipt(data, room: conversationId)
+        let ack = try envelope(WireWhiteboardUndoResult.self, from: data)
+        guard ack.success == true, ack.removedId == stroke, proof.resetAt == resetAt else {
+            throw Failure(kind: .validation, message: "Undo did not confirm the selected stroke.")
+        }
+    }
+
     /// DELETE ?requesterId= - clear all + resetAt watermark.
-    public func clearWhiteboard(conversationId: String) async throws -> WireWhiteboardClearResult {
-        var request = URLRequest(url: url("/api/conversations/\(q(conversationId))/whiteboard?requesterId=\(q(userId))"))
+    public func clearWhiteboard(conversationId: String, version: Int64? = nil, resetAt: Int64? = nil) async throws -> WireWhiteboardClearResult {
+        var path = "/api/conversations/\(q(conversationId))/whiteboard?requesterId=\(q(userId))"
+        if let version, let resetAt { path += "&expectedVersion=\(version)&expectedResetAt=\(resetAt)" }
+        var request = URLRequest(url: url(path))
         request.httpMethod = "DELETE"
-        let data = try await send(request)
-        return try envelope(WireWhiteboardClearResult.self, from: data)
+        let data = try await send(request, rejectsRedirects: true)
+        let ack = try envelope(WireWhiteboardClearResult.self, from: data)
+        if let version, let resetAt {
+            let proof = try verifyBoardReceipt(data, room: conversationId)
+            guard proof.previousVersion == version, proof.previousResetAt == resetAt,
+                  ack.success == true, ack.reset == true, let epoch = ack.at, epoch > resetAt else {
+                throw Failure(kind: .validation, message: "Clear did not confirm the reviewed board revision.")
+            }
+        }
+        return ack
     }
 
     // MARK: kanban
@@ -3631,10 +3726,29 @@ public struct PulseAPIClient: Sendable {
 
     /// Section 10 item 10: bounded stroke page (limit 1..500) - boards past
     /// the 4000-stroke snapshot drain incrementally.
-    public func whiteboardPage(conversationId: String, limit: Int, cursor: String?) async throws -> WireWhiteboardPage {
+    public func whiteboardPage(conversationId: String, limit: Int, cursor: String?, knownVersion: Int64? = nil) async throws -> WireWhiteboardPage {
         var path = "/api/conversations/\(q(conversationId))/whiteboard?requesterId=\(q(userId))&limit=\(limit)"
         if let cursor { path += "&cursor=\(q(cursor))" }
-        let page: WireWhiteboardPage = try await get(path)
+        if let knownVersion { path += "&knownVersion=\(knownVersion)" }
+        var request = URLRequest(url: url(path))
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        let bytes = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WireWhiteboardPage.self, from: bytes)
+        if page.boardVersion != nil || page.strokes?.contains(where: { nativeStroke($0.id) }) == true {
+            struct Scope: Decodable { let ownerId: String; let conversationId: String }
+            let proof = try decoder.decode(Scope.self, from: bytes)
+            guard proof.ownerId == userId, proof.conversationId == conversationId,
+                  let version = page.boardVersion, version >= 0, let epoch = page.resetAt, epoch >= 0,
+                  page.canDraw != nil, page.canClear != nil, let strokes = page.strokes, strokes.count <= limit,
+                  strokes.allSatisfy({ row in
+                      guard nativeStroke(row.id), let actor = row.userId, !actor.isEmpty,
+                            row.clientId == nil || actor == userId,
+                            let color = row.color, color.range(of: #"^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"#, options: .regularExpression) != nil,
+                            let width = row.width, (0.5...40).contains(width),
+                            let points = row.points, (2...500).contains(points.count) else { return false }
+                      return points.allSatisfy { $0.count == 2 && $0.allSatisfy { (0...1).contains($0) } }
+                  }) else { throw Failure(kind: .validation, message: "Invalid signed whiteboard page.") }
+        }
         if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
             throw Failure(kind: .server, message: "The gateway did not return a whiteboard cursor.")
         }

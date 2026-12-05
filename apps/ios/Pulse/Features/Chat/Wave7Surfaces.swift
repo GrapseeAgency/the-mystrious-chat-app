@@ -1054,18 +1054,13 @@ struct Wave7WhiteboardSheet: View {
     @StateObject private var board: PulseWhiteboardSession
     @State private var color = "#22c55e"
     @State private var width: Double = 3
-    @State private var confirmClear = false
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var clearReview: PulseWhiteboardSession.ClearReview?
+    private var confirmClear: Bool { clearReview != nil }
     private let colors = ["#22c55e", "#0ea5e9", "#f59e0b", "#ef4444", "#a855f7", "#e2e8f0"]
 
-    init(conversationId: String, viewerId: String, api: PulseAPIClient) {
-        _board = StateObject(wrappedValue: PulseWhiteboardSession(conversationId: conversationId, viewerId: viewerId,
-            load: { try await api.whiteboard(conversationId: conversationId, since: nil) },
-            post: { try await api.postWhiteboardStrokes(conversationId: conversationId, strokes: $0) },
-            undo: {
-                let result = try await api.undoWhiteboardStroke(conversationId: conversationId)
-                guard result.success == true else { throw URLError(.badServerResponse) }
-            },
-            clear: { try await api.clearWhiteboard(conversationId: conversationId) }))
+    init(conversationId: String, session: PulseSession) {
+        _board = StateObject(wrappedValue: PulseWhiteboardSession.signed(room: conversationId, session: session))
     }
 
     var body: some View {
@@ -1075,14 +1070,14 @@ struct Wave7WhiteboardSheet: View {
                     Text("Whiteboard").font(.headline)
                     Spacer()
                     Button("Undo") { board.undoMine() }
-                        .disabled(!board.ready || board.busy || !board.pending.isEmpty)
+                        .disabled(!board.ready || board.busy || !board.canDraw || !board.pending.isEmpty)
                     Button(confirmClear ? "Tap again to clear" : "Clear") {
-                        guard confirmClear else { confirmClear = true; return }
-                        confirmClear = false
-                        board.clearBoard()
+                        guard let review = clearReview else { clearReview = board.clearReview; return }
+                        clearReview = nil
+                        board.clearBoard(review)
                     }
                     .foregroundStyle(confirmClear ? Color.red : Color.accentColor)
-                    .disabled(!board.ready || board.busy)
+                    .disabled(!board.ready || board.busy || !board.canClear)
                 }
                 .padding(.horizontal, 14)
                 VStack(spacing: 6) {
@@ -1104,10 +1099,10 @@ struct Wave7WhiteboardSheet: View {
                 }
                 .padding(.horizontal, 14)
                 Wave7WhiteboardCanvas(remote: board.remote,
-                    local: board.pending.map { ($0.color, $0.width, $0.points) }, color: color, width: width,
+                    local: board.ready ? board.pending.map { ($0.color, $0.width, $0.points) } : [], color: color, width: width,
                     onFinish: { board.draw(color: color, width: width, points: $0) })
                     .id("\(board.ready)-\(board.busy)-\(color)-\(width)")
-                    .allowsHitTesting(board.ready && !board.busy)
+                    .allowsHitTesting(board.ready && !board.busy && board.canDraw)
                     .aspectRatio(1, contentMode: .fit).padding(.horizontal, 14)
                 if let error = board.error {
                     Text(error).font(.caption).foregroundStyle(.red).padding(.horizontal, 14)
@@ -1118,12 +1113,14 @@ struct Wave7WhiteboardSheet: View {
                 Spacer()
             }
             .modifier(Wave7SeasonalToolChrome())
-            .task { await board.run() }
+            .task(id: scenePhase) {
+                if scenePhase == .active { await board.run() } else { board.stop(); clearReview = nil }
+            }
             .onDisappear { board.stop() }
             .task(id: confirmClear) {
                 guard confirmClear else { return }
                 do { try await Task.sleep(nanoseconds: 2_600_000_000) } catch { return }
-                confirmClear = false
+                clearReview = nil
             }
         }
     }

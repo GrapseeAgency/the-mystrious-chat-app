@@ -5089,25 +5089,15 @@ private struct MirrorWhiteboardBoardView: View {
     private let widths: [Double] = [2, 5, 10] // web STROKE_WIDTHS
     @State private var color = "#c9762b"
     @State private var width = 5.0
-    @State private var confirmClear = false
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var clearReview: PulseWhiteboardSession.ClearReview?
+    private var confirmClear: Bool { clearReview != nil }
     @State private var live: [[Double]] = []
 
     init(session: PulseSession, row: MirrorViewModel.MirrorRow) {
         self.session = session
         self.row = row
-        let api = session.api
-        let conversationId = row.id
-        _board = StateObject(wrappedValue: PulseWhiteboardSession(
-            conversationId: conversationId,
-            viewerId: api.userId,
-            load: { try await api.whiteboard(conversationId: conversationId, since: nil) },
-            post: { try await api.postWhiteboardStrokes(conversationId: conversationId, strokes: $0) },
-            undo: {
-                let result = try await api.undoWhiteboardStroke(conversationId: conversationId)
-                guard result.success == true else { throw URLError(.badServerResponse) }
-            },
-            clear: { try await api.clearWhiteboard(conversationId: conversationId) }
-        ))
+        _board = StateObject(wrappedValue: PulseWhiteboardSession.signed(room: row.id, session: session))
     }
 
     private var strokeCount: Int { board.remote.count + board.pending.count + (live.isEmpty ? 0 : 1) }
@@ -5142,7 +5132,7 @@ private struct MirrorWhiteboardBoardView: View {
                 ZStack {
                     MirrorWhiteboardCanvas(
                         remote: board.remote,
-                        pending: board.pending,
+                        pending: board.ready ? board.pending : [],
                         live: live,
                         liveColor: color,
                         liveWidth: width
@@ -5176,7 +5166,7 @@ private struct MirrorWhiteboardBoardView: View {
                 .gesture(
                     DragGesture(minimumDistance: 0)
                         .onChanged { value in
-                            guard board.ready, !board.busy else { return }
+                            guard board.ready, !board.busy, board.canDraw else { return }
                             let nx = Double(min(max(value.location.x, 0), canvasSize.width)) / Double(max(canvasSize.width, 1))
                             let ny = Double(min(max(value.location.y, 0), canvasSize.height)) / Double(max(canvasSize.height, 1))
                             guard live.count < 500 else { return } // web POINTS_MAX_PER_STROKE
@@ -5185,7 +5175,7 @@ private struct MirrorWhiteboardBoardView: View {
                             live.append([nx, ny])
                         }
                         .onEnded { _ in
-                            guard board.ready, !board.busy else { live = []; return }
+                            guard board.ready, !board.busy, board.canDraw else { live = []; return }
                             board.draw(color: color, width: width, points: live)
                             live = []
                         }
@@ -5250,17 +5240,17 @@ private struct MirrorWhiteboardBoardView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                     .buttonStyle(.plain)
-                    .disabled(!board.ready || board.busy || !board.pending.isEmpty)
-                    .opacity(!board.ready || board.busy || !board.pending.isEmpty ? 0.4 : 1)
+                    .disabled(!board.ready || board.busy || !board.canDraw || !board.pending.isEmpty)
+                    .opacity(!board.ready || board.busy || !board.canDraw || !board.pending.isEmpty ? 0.4 : 1)
                     .accessibilityLabel("Undo my last stroke")
                     // Clear (web 801-813): two-tap confirm, rose while armed
                     Button {
                         PulseHaptics.tap()
-                        if confirmClear {
-                            confirmClear = false
-                            board.clearBoard()
+                        if let review = clearReview {
+                            clearReview = nil
+                            board.clearBoard(review)
                         } else {
-                            confirmClear = true
+                            clearReview = board.clearReview
                         }
                     } label: {
                         HStack(spacing: 6) {
@@ -5274,20 +5264,23 @@ private struct MirrorWhiteboardBoardView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                     .buttonStyle(.plain)
-                    .disabled(!board.ready || board.busy)
-                    .opacity(!board.ready || board.busy ? 0.4 : 1)
+                    .disabled(!board.ready || board.busy || !board.canClear)
+                    .opacity(!board.ready || board.busy || !board.canClear ? 0.4 : 1)
                     .accessibilityLabel(confirmClear ? "Tap again to clear the whole board" : "Clear board for everyone")
                 }
             }
             .padding(.top, 12)
         }
-        .task { await board.run() }
+        .task(id: scenePhase) {
+            if scenePhase == .active { await board.run() } else { board.stop(); clearReview = nil }
+        }
         .onDisappear { board.stop() }
+        .onChange(of: session.sessionGeneration) { _, _ in board.stop(); dismiss() }
         // web 596: the 2.6s confirm auto-reset
         .task(id: confirmClear) {
             guard confirmClear else { return }
             do { try await Task.sleep(nanoseconds: 2_600_000_000) } catch { return }
-            if confirmClear { confirmClear = false }
+            clearReview = nil
         }
         }
     }

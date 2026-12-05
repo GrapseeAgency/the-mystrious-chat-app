@@ -1397,6 +1397,12 @@ interface PulseRepository {
     /** Clear the board (resetAt watermark). */
     suspend fun clearWhiteboard(conversationId: String): Result<WhiteboardClearResultDto>
 
+    fun boundWhiteboard(room: String): PulseRepository? = null
+    suspend fun undoReviewedWhiteboard(conversationId: String, strokeId: String, resetAt: Long): Result<WhiteboardUndoResultDto> =
+        Result.failure(UnsupportedOperationException("Reviewed whiteboard undo is unavailable."))
+    suspend fun clearReviewedWhiteboard(conversationId: String, version: Long, resetAt: Long): Result<WhiteboardClearResultDto> =
+        Result.failure(UnsupportedOperationException("Reviewed whiteboard clear is unavailable."))
+
     /** GET board - cards ordered column → position → createdAt. */
     suspend fun kanbanBoard(conversationId: String): Result<KanbanPageDto>
 

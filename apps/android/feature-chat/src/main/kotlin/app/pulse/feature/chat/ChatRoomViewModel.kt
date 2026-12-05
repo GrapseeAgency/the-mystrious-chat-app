@@ -1788,6 +1788,8 @@ class ChatRoomViewModel @Inject constructor(
     fun openTournament() { tournamentOpen = true }
     fun openKanban() { kanbanOpen = true }
     fun openWhiteboard() { whiteboardOpen = true }
+    fun whiteboardSession(scope: kotlinx.coroutines.CoroutineScope, viewer: String) =
+        app.pulse.domain.model.WhiteboardSession.signed(scope, repo, conversationId, viewer)
     fun openEvents() { eventsOpen = true }
     fun openReminders() { remindersOpen = true }
     fun openLeaderboard() { leaderboardOpen = true }

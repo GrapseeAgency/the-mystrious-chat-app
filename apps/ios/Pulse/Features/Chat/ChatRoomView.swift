@@ -1301,8 +1301,8 @@ private struct RoomContent: View {
             .id("\(session.sessionGeneration):\(conversation.id)")
         }
         .sheet(isPresented: $wave7.whiteboardOpen) {
-            Wave7WhiteboardSheet(conversationId: conversation.id,
-                viewerId: session.viewer?.id ?? "", api: session.api)
+            Wave7WhiteboardSheet(conversationId: conversation.id, session: session)
+                .id("\(session.sessionGeneration):\(conversation.id)")
         }
         .sheet(isPresented: $wave7.eventsOpen) {
             let roomAPI = session.api
