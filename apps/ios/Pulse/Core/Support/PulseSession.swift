@@ -1871,7 +1871,10 @@ public final class PulseSession: ObservableObject {
 
         // 4. Wave 8 - pull the server-merged prefs blob (server value wins;
         //    optimistic local values keep working when this fails).
-        await prefs?.syncFromServer(api: api, isCurrent: { [weak self] in self?.generation == epoch })
+        let settingsClient = api, settingsStore = store
+        await prefs?.syncFromServer(api: settingsClient, isCurrent: { [weak self] in
+            self?.ownsSignedRoomRead(settingsClient, generation: epoch, store: settingsStore) == true
+        })
         guard !Task.isCancelled, generation == epoch else { return }
         // Section 13 items 3 + 9 - app launch flush: pending settings intent
         // and profile patches replay the SAME durable identities even when
@@ -2734,10 +2737,12 @@ public final class PulseSession: ObservableObject {
                 // device must land on reconnect too, not only on cold start.
                 if let prefs {
                     let prefsEpoch = generation
-                    let prefsApi = api
+                    let prefsApi = api, prefsStore = store
                     Task { @MainActor [weak self] in
                         guard let self else { return }
-                        await prefs.syncFromServer(api: prefsApi, isCurrent: { [weak self] in self?.generation == prefsEpoch })
+                        await prefs.syncFromServer(api: prefsApi, isCurrent: { [weak self] in
+                            self?.ownsSignedRoomRead(prefsApi, generation: prefsEpoch, store: prefsStore) == true
+                        })
                     }
                 }
                 readFailureCount = 0
@@ -2807,10 +2812,12 @@ public final class PulseSession: ObservableObject {
             guard owner == viewer?.id else { return }
             if let prefs {
                 let prefsEpoch = generation
-                let prefsApi = api
+                let prefsApi = api, prefsStore = store
                 Task { @MainActor [weak self] in
                     guard let self else { return }
-                    await prefs.syncFromServer(api: prefsApi, isCurrent: { [weak self] in self?.generation == prefsEpoch })
+                    await prefs.syncFromServer(api: prefsApi, isCurrent: { [weak self] in
+                        self?.ownsSignedRoomRead(prefsApi, generation: prefsEpoch, store: prefsStore) == true
+                    })
                 }
             }
         case .savedChanged(let owner, let messageId):

@@ -1066,24 +1066,21 @@ class PulseRepositoryImpl constructor(
      */
     private val settingsReadSequence = java.util.concurrent.atomic.AtomicLong()
     private suspend fun fetchSettings() {
-        val id = viewerId ?: return
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return
         val readSequence = settingsReadSequence.incrementAndGet()
         val readTicket = prefsLocalStore.settingsReadTicket()
-        if (viewerId != id || attachmentSession != epoch) return
-        val response = api.settings(id)
+        fun ownsRead() = signedGatewayCurrent(binding) && settingsReadSequence.get() == readSequence
+        if (!ownsRead()) return
+        val response = inSignedGateway(binding) { it.settings(binding.account.owner, fresh = true) }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (viewerId != id || attachmentSession != epoch) return
-        when (val r = response) {
-            is PulseResult.Success -> {
-                r.value.preferences?.let { prefsLocalStore.replaceFromServer(
-                    server = it,
-                    readTicket = readTicket,
-                    owns = { viewerId == id && attachmentSession == epoch && settingsReadSequence.get() == readSequence },
-                    revision = r.value.revision,
-                ) }
+        if (!ownsRead()) return
+        when (response) {
+            is PulseResult.Success -> response.value.preferences?.let { prefs ->
+                prefsLocalStore.replaceFromServer(
+                    server = prefs, readTicket = readTicket, owns = ::ownsRead, revision = response.value.revision,
+                )
             }
-            is PulseResult.Failure -> Log.i(TAG, "settings fetch skipped: ${r.kind}")
+            is PulseResult.Failure -> Log.i(TAG, "Settings refresh skipped: ${response.kind}")
         }
     }
 

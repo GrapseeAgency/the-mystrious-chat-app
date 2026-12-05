@@ -112,6 +112,7 @@ import app.pulse.protocol.SettingsEnvelopeDto
 import app.pulse.protocol.WirePulsePrefs
 import app.pulse.protocol.toPatchJson
 import app.pulse.protocol.decodeSettingsEnvelope
+import app.pulse.protocol.settingsFields
 import app.pulse.protocol.UserEnvelopeDto
 import app.pulse.protocol.UsernameCheckDto
 import app.pulse.protocol.UsersPageDto
@@ -1114,9 +1115,23 @@ class PulseApi(
     // settings (Wave 8 - src/app/api/settings contract)
 
     /** GET /api/settings?userId= → { preferences } (defaults merged server-side). */
-    suspend fun settings(userId: String, fresh: Boolean = false): PulseResult<SettingsEnvelopeDto> =
+    suspend fun settings(userId: String, fresh: Boolean = true): PulseResult<SettingsEnvelopeDto> =
         get("/api/settings?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"), fresh = fresh) {
-            it.decodeSettingsEnvelope()
+            val raw = PulseJson.parseToJsonElement(it) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Missing settings snapshot")
+            if (raw["preferences"] !is JsonObject ||
+                (raw.containsKey("ownerId") && raw["ownerId"] != JsonPrimitive(userId))) {
+                throw kotlinx.serialization.SerializationException("Settings were not confirmed for this account")
+            }
+            val envelope = it.decodeSettingsEnvelope()
+            val revision = envelope.revision
+            val preferences = envelope.preferences
+            if (preferences == null || preferences.settingsFields().isEmpty() ||
+                (raw.containsKey("revision") && (revision == null || revision < 0)) ||
+                (raw.containsKey("ownerId") && revision == null)) {
+                throw kotlinx.serialization.SerializationException("Incomplete settings snapshot")
+            }
+            envelope
         }
 
     /**

@@ -1279,22 +1279,33 @@ public struct PulseAPIClient: Sendable {
     /// Section 13 - the envelope also carries the per-user monotonic
     /// `revision` + per-field `fieldStamps` when the relay supports them.
     public func settings() async throws -> WirePulsePrefs {
-        try await settingsRead().preferences ?? WirePulsePrefs()
+        guard let preferences = try await settingsRead().preferences else {
+            throw Failure(kind: .validation, message: "Settings snapshot is missing.")
+        }
+        return preferences
     }
 
     /// Section 13 - the same GET with the revision/stamp envelope exposed
     /// (PulsePrefs stores the revision so a stale later reply cannot claim
     /// newer server state).
     public func settingsRead() async throws -> WirePrefsEnvelope {
-        try await get("/api/settings?userId=\(userId)")
-    }
-
-    func privateAccountSnapshot() async throws -> WirePrefsEnvelope {
         guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         var request = URLRequest(url: url("/api/settings?userId=\(q(userId))"), cachePolicy: .reloadIgnoringLocalCacheData)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
         let data = try await send(request, rejectsRedirects: true)
+        let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let snapshot = try decoder.decode(WirePrefsEnvelope.self, from: data)
+        guard let raw, let fields = raw["preferences"] as? [String: Any], !fields.isEmpty,
+              snapshot.preferences != nil,
+              !raw.keys.contains("ownerId") || (snapshot.ownerId == userId && snapshot.revision != nil),
+              !raw.keys.contains("revision") || (snapshot.revision ?? -1) >= 0 else {
+            throw Failure(kind: .validation, message: "Settings were not confirmed for this account.")
+        }
+        return snapshot
+    }
+
+    func privateAccountSnapshot() async throws -> WirePrefsEnvelope {
+        let snapshot = try await settingsRead()
         guard snapshot.ownerId == userId, (snapshot.revision ?? -1) >= 0, snapshot.preferences?.privateAccount != nil else {
             throw Failure(kind: .server, message: "Private account status was not confirmed.")
         }

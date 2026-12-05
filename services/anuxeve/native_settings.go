@@ -83,6 +83,7 @@ func stampWebSettings(ctx context.Context,tx *sql.Tx,owner string,fields []strin
  _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);return err
 }
 func (s *server) nativeSettings(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if r.URL.Query().Get("userId")!=owner{return fail(403,"Account mismatch.")}
  tx,err:=s.db.BeginTx(r.Context(),&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(r.Context(),tx,r,owner);err!=nil{return err}

@@ -573,12 +573,14 @@ class PulsePrefsLocalStore internal constructor(
         storage.edit { p ->
             if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
             if (readTicket != null && p[settingsRevisionKey] != readTicket.revision) return@edit
-            if (revision != null && revision < (p[settingsServerRevisionKey]?.toLongOrNull() ?: -1L)) return@edit
+            val currentRevision = p[settingsServerRevisionKey]?.toLongOrNull()
+            if (currentRevision != null && (revision == null || revision < currentRevision)) return@edit
             val pending = pendingFields(p)
             val current = PulseWave8Logic.localPrefs(p[Keys.PREFS])
             val safe = server.selectSettingsFields(server.settingsFields().keys - pending.keys)
             p[Keys.PREFS] = PulseJson.encodeToString(WirePulsePrefs.serializer(), PulseWave8Logic.mergePatch(current, safe))
             if (revision != null) p[settingsServerRevisionKey] = revision.toString()
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
         }
     }
 

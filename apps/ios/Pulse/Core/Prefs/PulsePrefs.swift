@@ -1021,9 +1021,9 @@ public final class PulsePrefs: ObservableObject {
             // revision when the relay supports it (nil tolerated forever).
             let envelope = try await api.settingsRead()
             guard ownsRead(), localPreferenceRevision == revision else { return }
-            if let incoming = envelope.revision, let current = settingsRevision, incoming < current { return }
-            guard let owner = settingsOwnerKey else { return }
-            try settingsJournal.applySnapshot(envelope.preferences ?? WirePulsePrefs(), owner: owner, apply: applyServer)
+            if let current = settingsRevision, (envelope.revision ?? -1) < current { return }
+            guard let owner = settingsOwnerKey, let preferences = envelope.preferences else { return }
+            try settingsJournal.applySnapshot(preferences, owner: owner, apply: applyServer)
             if let serverRevision = envelope.revision { settingsRevision = serverRevision }
             notePatchSettled(successful: true, note: nil)
         } catch let failure as PulseAPIClient.Failure where failure.kind == .auth {
