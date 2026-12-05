@@ -35,7 +35,11 @@ func validNativeMedia(m string,b []byte)bool{
 }
 func nativeReply(ctx context.Context,tx *sql.Tx,room,id,viewer string)(any,error){
  var body,name string;var deleted,expires *time.Time;var maskSession *string;var magicCovered bool
- err:=tx.QueryRowContext(ctx,`SELECT CASE WHEN m.native_view_once THEN 'View-once photo' WHEN m.effect='magic' AND coalesce(m.native_kind,'text')='text' THEN 'Magic message' ELSE m.body END,
+ err:=tx.QueryRowContext(ctx,`SELECT CASE
+   WHEN m.native_view_once THEN 'View-once photo'
+   WHEN m.effect='magic' AND coalesce(m.native_kind,'text')='text' THEN 'Magic message'
+   WHEN m.effect='explosive' AND coalesce(m.native_kind,'text')='text' THEN 'Explosive letters'
+   ELSE m.body END,
   coalesce(s.alias,a.name),m.deleted_at,m.expires_at,s.id,
   m.effect='magic' AND coalesce(m.native_kind,'text')='text'
   FROM messages m JOIN accounts a ON a.id=m.sender_id

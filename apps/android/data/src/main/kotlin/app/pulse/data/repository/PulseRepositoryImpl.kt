@@ -5939,7 +5939,7 @@ class PulseRepositoryImpl constructor(
                     isGroup = hit.isGroup,
                     senderName = if (hit.anon) hit.anonAlias ?: "Anonymous" else hit.sender?.name ?: "",
                     senderColor = if (hit.anon) null else hit.sender?.color,
-                    content = app.pulse.protocol.PulseWave7Logic.magicGesturePreview(hit.kind, hit.payload) ?: hit.content,
+                    content = app.pulse.protocol.PulseWave7Logic.interactionPreview(hit.kind, hit.payload) ?: hit.content,
                     createdAt = hit.createdAt,
                     deleted = hit.deletedAt != null,
                     imageOnly = hit.imagePath != null && hit.content.isBlank(),
@@ -8118,7 +8118,7 @@ fun ConversationSummaryDto.toDomain(viewerId: String?, previous: Conversation? =
         title = title,
         avatar = photo ?: others.firstOrNull()?.avatar,
         lastMessagePreview = if (last == null) null else if (last.viewOnce == true) "View-once message"
-            else app.pulse.protocol.PulseWave7Logic.magicGesturePreview(last.kind, last.payload) ?: collapsed,
+            else app.pulse.protocol.PulseWave7Logic.interactionPreview(last.kind, last.payload) ?: collapsed,
         lastMessageAuthorName = last?.toDomain()?.displayAuthorName,
         lastMessageKind = last?.kind,
         // Web row stamp prefers the last message's time, falling back to updatedAt.

@@ -390,7 +390,7 @@ struct SavedLibraryView: View {
             prefix = ""
             fallback = "Message"
         }
-        var body = (message.magicGesturePreview ?? message.content).trimmingCharacters(in: .whitespacesAndNewlines)
+        var body = (message.interactionPreview ?? message.content).trimmingCharacters(in: .whitespacesAndNewlines)
         if body.isEmpty { body = fallback }
         if body.count > 64 { body = String(body.prefix(64)) + "…" }
         return prefix + body

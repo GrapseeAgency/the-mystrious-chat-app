@@ -1,6 +1,6 @@
 package app.pulse.feature.chat
 
-import app.pulse.domain.sync.magicGesturePreview
+import app.pulse.domain.sync.interactionPreview
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -405,7 +405,7 @@ private fun SavedRow(
         message.filePath != null -> ""
         else -> ""
     }
-    val base = message.magicGesturePreview ?: when {
+    val base = message.interactionPreview ?: when {
         message.body.isNotBlank() -> message.body
         message.imagePath != null -> "Photo"
         message.audioPath != null -> "Voice note"

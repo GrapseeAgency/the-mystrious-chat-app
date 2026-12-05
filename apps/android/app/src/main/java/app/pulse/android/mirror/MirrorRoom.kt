@@ -8,7 +8,7 @@ import app.pulse.domain.sync.reconcileResumedRoom
 
 import app.pulse.domain.sync.messageReceiptSnapshots
 import app.pulse.domain.sync.visibleQuote
-import app.pulse.domain.sync.magicGesturePreview
+import app.pulse.domain.sync.interactionPreview
 import app.pulse.domain.sync.MessageHistoryCursor
 import kotlinx.coroutines.isActive
 
@@ -2580,7 +2580,7 @@ internal fun MirrorRoom(
                         MirrorComposerBar(
                             glyph = "LCornerDownRight",
                             tint = MirrorArt.Accent2,
-                            text = "Replying to ${target.displayAuthorName} - ${(target.magicGesturePreview ?: target.body).replace(Regex("\\s+"), " ").take(72)}",
+                            text = "Replying to ${target.displayAuthorName} - ${(target.interactionPreview ?: target.body).replace(Regex("\\s+"), " ").take(72)}",
                             onCancel = { replyTo = null },
                         )
                     }
@@ -4123,7 +4123,7 @@ private fun MirrorRoomSearchSheet(
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            hit.magicGesturePreview ?: hit.body,
+                            hit.interactionPreview ?: hit.body,
                             color = BotanicalChrome.glyph(MirrorArt.TextSoft),
                             fontSize = 13.sp,
                             maxLines = 2,
@@ -4211,7 +4211,7 @@ private fun MirrorPinnedSheet(
                         ) {
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    message.magicGesturePreview ?: message.body.ifBlank { "Photo" },
+                                    message.interactionPreview ?: message.body.ifBlank { "Photo" },
                                     color = BotanicalChrome.glyph(MirrorArt.TextSoft),
                                     fontSize = 13.sp,
                                     maxLines = 2,

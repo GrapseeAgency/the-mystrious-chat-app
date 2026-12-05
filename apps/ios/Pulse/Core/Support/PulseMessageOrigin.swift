@@ -49,7 +49,7 @@ extension WireChatMessage {
         guard let viewerId, !viewerId.isEmpty, conversationId == roomId, !isOutgoingFor(viewerId),
               !id.hasPrefix("local_"), deletedAt == nil, parentId == nil else { return nil }
         if let expiresAt, PulseFormat.date(expiresAt).map({ $0 > now }) != true { return nil }
-        return (displayAuthorName, viewOnce == true ? "View-once message" : expiresAt != nil ? "Disappearing message" : magicGesturePreview ?? (content.isEmpty ? "Sent an attachment" : content))
+        return (displayAuthorName, viewOnce == true ? "View-once message" : expiresAt != nil ? "Disappearing message" : interactionPreview ?? (content.isEmpty ? "Sent an attachment" : content))
     }
 
     static func isExplosiveLettersPayload(_ payload: String?) -> Bool {
@@ -62,6 +62,14 @@ extension WireChatMessage {
         kind == "text" && deletedAt == nil && viewOnce != true && mask == nil &&
             Self.isExplosiveLettersPayload(payload)
     }
+
+    static func interactionPreview(kind: String, payload: String?) -> String? {
+        guard kind == "text", (payload?.utf8.count ?? 0) <= 2048 else { return nil }
+        if PulseRemediationLogic.effectOfPayload(payload) == "magic" { return "Magic message" }
+        return isExplosiveLettersPayload(payload) ? "Explosive letters" : nil
+    }
+
+    var interactionPreview: String? { Self.interactionPreview(kind: kind, payload: payload) }
 
     var magicGesturePreview: String? {
         kind == "text" && (payload?.utf8.count ?? 0) <= 2048 &&

@@ -61,7 +61,7 @@ fun Message.restrictQuote(source: Message?, root: Message? = null, nowMillis: Lo
     val sourceEditedAt = source.editedAt?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
     val refreshed = sourceEditedAt != null && (bounds.sourceEditedAtEpochMs == null || sourceEditedAt > bounds.sourceEditedAtEpochMs) &&
         source.body.isNotBlank() && !invalid
-    val nextBody = if (refreshed && !(bounds.viewOnce || source.viewOnce)) source.body else replyToBody
+    val nextBody = source.interactionPreview ?: if (refreshed && !(bounds.viewOnce || source.viewOnce)) source.body else replyToBody
     val sourceMask = source.mask?.takeIf { it.isValid() }
     return copy(
         quoteBounds = bounds.copy(deleted = bounds.deleted || invalid,

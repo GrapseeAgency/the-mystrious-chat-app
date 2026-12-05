@@ -2016,7 +2016,7 @@ private struct SearchMessageRowView: View {
     @ViewBuilder
     private var snippet: some View {
         let deleted = hit.deletedAt != nil
-        let content = hit.magicGesturePreview ?? hit.content ?? ""
+        let content = hit.interactionPreview ?? hit.content ?? ""
         let isFileHit = hit.filePath != nil
         let captionMatches = !content.isEmpty && content.localizedCaseInsensitiveContains(query)
         if deleted {
@@ -2990,7 +2990,7 @@ final class ChatsViewModel: ObservableObject {
                 previewText = "message deleted"
                 previewDeleted = true
             } else {
-                let collapsed = (last.magicGesturePreview ?? last.content).replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+                let collapsed = (last.interactionPreview ?? last.content).replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
                     .trimmingCharacters(in: .whitespaces)
                 let isImage = last.imagePath != nil && collapsed.isEmpty
                 let isAudio = !isImage && last.audioPath != nil && collapsed.isEmpty

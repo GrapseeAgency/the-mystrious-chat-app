@@ -1,5 +1,6 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.sync.interactionPreview
 import app.pulse.domain.sync.magicGesturePreview
 import app.pulse.domain.model.allowsOrdinaryRoomMotion
 import app.pulse.ui.roomDeliveryInk
@@ -1271,7 +1272,7 @@ fun ChatRoomScreen(
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
                             Text(reply.displayAuthorName, style = MaterialTheme.typography.labelMedium, color = EmberPalette.SenderName, fontWeight = FontWeight.SemiBold)
-                            Text(reply.body, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White.copy(alpha = 0.55f))
+                            Text(reply.interactionPreview ?: reply.body, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White.copy(alpha = 0.55f))
                         }
                         IconButton(onClick = { viewModel.setReplyTo(null) }) {
                             Icon(PulseIcons.X, contentDescription = "Cancel reply", modifier = Modifier.size(16.dp), tint = Color.White.copy(alpha = 0.55f))
@@ -2574,7 +2575,7 @@ private fun PinnedBanner(pin: Message, onJump: () -> Unit, onOpenAll: () -> Unit
                     maxLines = 1,
                 )
                 Text(
-                    pin.body.ifBlank { if (pin.imagePath != null) "Photo" else "Document - ${pin.fileName ?: "file"}" },
+                    pin.interactionPreview ?: pin.body.ifBlank { if (pin.imagePath != null) "Photo" else "Document - ${pin.fileName ?: "file"}" },
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.White.copy(alpha = 0.70f),
                     maxLines = 1,
@@ -4298,7 +4299,7 @@ internal fun Bubble(
                     )
                 }
             }
-            if (!isMagic && !translatedText.isNullOrBlank()) {
+            if (!isMagic && !isExplosive && !translatedText.isNullOrBlank()) {
                 Spacer(Modifier.height(5.dp))
                 Text(
                     translatedText,

@@ -178,7 +178,7 @@ final class MirrorViewModel: ObservableObject {
         } else if last?.imagePath != nil {
             raw = "Photo"
         } else {
-            raw = last?.magicGesturePreview ?? last?.content ?? "No messages yet"
+            raw = last?.interactionPreview ?? last?.content ?? "No messages yet"
         }
         let mine = last?.isOutgoingFor(viewerId) == true
         let authorPrefix: String
@@ -4130,7 +4130,7 @@ struct MirrorRoomSheetView: View {
                     }
                     ForEach(Array(hits), id: \.id) { hit in
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(hit.magicGesturePreview ?? hit.content ?? "").font(.system(size: 13)).foregroundColor(MirrorArt.textSoft).lineLimit(2)
+                            Text(hit.interactionPreview ?? hit.content ?? "").font(.system(size: 13)).foregroundColor(MirrorArt.textSoft).lineLimit(2)
                             Text(MirrorRowTime.short(hit.createdAt))
                                 .font(.system(size: 10)).foregroundColor(MirrorArt.faint)
                         }

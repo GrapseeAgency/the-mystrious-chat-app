@@ -10,9 +10,13 @@ fun Message.incomingPreview(viewerId: String?, roomId: String, nowMillis: Long =
     if (viewerId.isNullOrBlank() || conversationId != roomId || isOutgoingFor(viewerId) ||
         id.startsWith("local_") || isDeleted || threadRootId != null || expiresAtEpochMs?.let { it <= nowMillis } == true) return null
     return IncomingMessagePreview(displayAuthorName,
-        if (viewOnce) "View-once message" else if (expiresAtEpochMs != null) "Disappearing message" else magicGesturePreview ?: body.ifBlank { "Sent an attachment" })
+        if (viewOnce) "View-once message" else if (expiresAtEpochMs != null) "Disappearing message" else interactionPreview ?: body.ifBlank { "Sent an attachment" })
 }
 
 /** A covered effect is not a server-side access restriction. */
 val Message.magicGesturePreview: String?
     get() = app.pulse.protocol.PulseWave7Logic.magicGesturePreview(kind.name, payload)
+
+/** A presentation label, not a restriction on access to the message. */
+val Message.interactionPreview: String?
+    get() = app.pulse.protocol.PulseWave7Logic.interactionPreview(kind.name, payload)

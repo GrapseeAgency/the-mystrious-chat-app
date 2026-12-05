@@ -1572,7 +1572,7 @@ private struct RoomContent: View {
                             Text(hit.displayAuthorName)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(PulseTheme.emberGlowTop)
-                            HighlightedSnippet(content: hit.magicGesturePreview ?? hit.content, query: searchQuery)
+                            HighlightedSnippet(content: hit.interactionPreview ?? hit.content, query: searchQuery)
                                 .lineLimit(2)
                         }
                     }
@@ -1598,7 +1598,7 @@ private struct RoomContent: View {
                     Image(systemName: "pin.fill")
                         .font(.caption)
                         .foregroundStyle(PulseTheme.amber)
-                    Text(newest.magicGesturePreview ?? (newest.content.isEmpty ? "Pinned message" : newest.content))
+                    Text(newest.interactionPreview ?? (newest.content.isEmpty ? "Pinned message" : newest.content))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -1642,7 +1642,7 @@ private struct RoomContent: View {
                         Text(pin.displayAuthorName)
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
-                        Text(pin.magicGesturePreview ?? (pin.content.isEmpty ? "Media message" : pin.content))
+                        Text(pin.interactionPreview ?? (pin.content.isEmpty ? "Media message" : pin.content))
                             .font(.subheadline)
                             .foregroundStyle(.primary)
                             .lineLimit(2)
@@ -2940,7 +2940,7 @@ private struct RoomContent: View {
                 Text(reply.displayAuthorName)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(PulseTheme.emberGlowTop)
-                Text(reply.magicGesturePreview ?? reply.content)
+                Text(reply.interactionPreview ?? reply.content)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -3077,7 +3077,7 @@ private struct MessageInfoSheet: View {
     @ViewBuilder
     private func messageSections(_ message: WireChatMessage) -> some View {
         Section("Message") {
-            Text(message.deletedAt != nil ? "Message deleted" : (message.magicGesturePreview ?? (message.content.isEmpty ? "Media message" : message.content)))
+            Text(message.deletedAt != nil ? "Message deleted" : (message.interactionPreview ?? (message.content.isEmpty ? "Media message" : message.content)))
                 .font(.subheadline)
                 .listRowBackground(rowBackground)
             LabeledContent(message.id.hasPrefix("local_") ? "Queued" : "Sent", value: PulseFormat.listStamp(message.createdAt))
@@ -3445,13 +3445,13 @@ struct BubbleView: View {
                 } else { content }
                 // Wave 2 link preview - under the text, suppressed on poll
                 // rows; nothing renders until the unfurl envelope lands.
-                if message.magicGesturePreview == nil, message.poll == nil, let preview = message.linkPreview {
+                if message.interactionPreview == nil, message.poll == nil, let preview = message.linkPreview {
                     LinkPreviewCard(preview: preview)
                 }
                 // R1-W2B F-MD-06 - persisted LLM translation under the
                 // original (web TranslationLine parity: italic secondary
                 // strip with the globe glyph; chat-room.tsx:6913-6955).
-                if message.magicGesturePreview == nil, let translations = message.translations, let first = translations.first {
+                if message.interactionPreview == nil, let translations = message.translations, let first = translations.first {
                     translationStrip(first)
                 }
             }

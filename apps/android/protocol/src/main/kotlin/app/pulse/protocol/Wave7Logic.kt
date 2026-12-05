@@ -131,6 +131,11 @@ object PulseWave7Logic {
         return objectValue != null && objectValue.size == 1 && objectValue["effect"] == JsonPrimitive("explosive")
     }
 
+    /** A compact label for places that do not mount the actual interaction. */
+    fun interactionPreview(kind: String, payload: String?): String? =
+        magicGesturePreview(kind, payload) ?:
+            "Explosive letters".takeIf { kind.equals("text", ignoreCase = true) && isExplosiveLettersPayload(payload) }
+
     /** Presentation only. Never replace the full message body in storage. */
     fun magicGesturePreview(kind: String, payload: String?): String? {
         if (!kind.equals("text", ignoreCase = true) || payload.isNullOrEmpty() || payload.length > 2048) return null

@@ -135,7 +135,8 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         let newerEdit = source.editedAt.flatMap(PulseFormat.date).map { stamp in
             (sourceEditedAt.flatMap(PulseFormat.date) ?? .distantPast) < stamp
         } ?? false
-        let refreshedBody = newerEdit && !invalid && !singleUse && !source.content.isEmpty ? source.content : rawContent
+        let refreshedBody = source.interactionPreview ??
+            (newerEdit && !invalid && !singleUse && !source.content.isEmpty ? source.content : rawContent)
         let learnedRoot = root?.id ?? source.parentId ?? sourceRootId
         return WireReplySnippet(id: id, content: refreshedBody,
             senderName: source.mask != nil || source.hasUnrevealedMask || source.anon == true
@@ -986,9 +987,8 @@ public struct WireSearchMessage: Codable, Hashable, Sendable {
 
     public var payload: String? = nil
 
-    var magicGesturePreview: String? {
-        (kind ?? "text") == "text" && (payload?.utf8.count ?? 0) <= 2048 &&
-            PulseRemediationLogic.effectOfPayload(payload) == "magic" ? "Magic message" : nil
+    var interactionPreview: String? {
+        WireChatMessage.interactionPreview(kind: kind ?? "text", payload: payload)
     }
 
     public func isVisibleSearchHit(now: Date = Date()) -> Bool {
@@ -1070,7 +1070,7 @@ extension WireConversationSummary {
     static func preview(of m: WireChatMessage) -> String {
         if m.deletedAt != nil { return "Message deleted" }
         if m.viewOnce == true { return "View-once message" }
-        if let covered = m.magicGesturePreview { return covered }
+        if let covered = m.interactionPreview { return covered }
         switch m.kind {
         case "image": return "Photo"
         case "voice": return "Voice message"
