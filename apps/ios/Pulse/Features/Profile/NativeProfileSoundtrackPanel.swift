@@ -3,9 +3,50 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @MainActor
+final class ProfileHeaderAudio: ObservableObject {
+    struct Playing {
+        let id: UUID
+        let scope: PulseProfileSignedScope
+        let title: String
+        let fraction: Double
+    }
+
+    @Published private(set) var playing: Playing?
+
+    func publish(id: UUID, scope: PulseProfileSignedScope, title: String, fraction: Double) {
+        guard fraction.isFinite else { return }
+        playing = Playing(id: id, scope: scope, title: title, fraction: min(1, max(0, fraction)))
+    }
+
+    func clear(id: UUID) {
+        if playing?.id == id { playing = nil }
+    }
+}
+
+@MainActor
+struct ProfileHeaderAudioBar: View {
+    @ObservedObject var audio: ProfileHeaderAudio
+    let scope: PulseProfileSignedScope?
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        if phase == .active, let scope, let playing = audio.playing, playing.scope == scope {
+            ProgressView(value: playing.fraction) {
+                Text("Now playing · " + playing.title)
+                    .font(.caption.weight(.semibold))
+            }
+            .frame(maxWidth: 220)
+            .tint(PulseTheme.textTertiary)
+            .transaction { $0.animation = nil }
+        }
+    }
+}
+
+@MainActor
 struct NativeProfileSoundtrackPanel: View {
     @ObservedObject var session: PulseSession
     let subject: String
+    var headerAudio: ProfileHeaderAudio? = nil
     @Environment(\.scenePhase) private var scenePhase
     @State private var loadGeneration = UUID()
     @State private var reviewedScope: PulseProfileSignedScope?
@@ -276,12 +317,13 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func play(_ clip: ProfileSoundtrackReceipt.Clip) {
         let api = session.api, epoch = session.sessionGeneration
-        guard hasCurrentReview, scenePhase == .active, playback == nil, action == nil else { return }
+        guard hasCurrentReview, let scope = audioScope, scenePhase == .active, playback == nil, action == nil else { return }
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
         playbackLease=lease
         error = nil
         playback = Task {
             defer {
+                headerAudio?.clear(id: lease.id)
                 if playbackLease === lease{stopPlayback()}
                 else{lease.finish()}
             }
@@ -295,7 +337,12 @@ struct NativeProfileSoundtrackPanel: View {
                 }
                 player = audio; playing = true
                 session.beginProfileActivityAudio(lease.id,generation:epoch)
-                try await Task.sleep(nanoseconds: UInt64((audio.duration + 0.15) * 1_000_000_000))
+                while current(epoch, api: api), scenePhase == .active, playbackLease === lease,
+                      lease.active, receipt?.clip == clip, audio.isPlaying {
+                    headerAudio?.publish(id: lease.id, scope: scope, title: "Custom profile audio",
+                                         fraction: audio.currentTime / audio.duration)
+                    try await Task.sleep(for: .milliseconds(120))
+                }
             } catch is CancellationError {} catch {
                 if current(epoch, api) { self.error = "This soundtrack couldn’t be played." }
             }
@@ -305,7 +352,10 @@ struct NativeProfileSoundtrackPanel: View {
     private func stopPlayback() {
         playback?.cancel(); playback=nil
         player?.volume=0;player?.stop();player=nil
-        if let playbackLease{session.endProfileActivityAudio(playbackLease.id);playbackLease.finish()}
+        if let playbackLease{
+            headerAudio?.clear(id: playbackLease.id)
+            session.endProfileActivityAudio(playbackLease.id);playbackLease.finish()
+        }
         playbackLease=nil
         playing=false;previewing=false
     }

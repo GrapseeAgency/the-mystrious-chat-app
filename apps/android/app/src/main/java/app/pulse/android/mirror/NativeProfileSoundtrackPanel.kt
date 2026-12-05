@@ -49,7 +49,9 @@ private suspend fun readSoundtrack(context: Context, uri: Uri): ByteArray {
 }
 
 @Composable
-internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: String, subject: String) {
+internal fun NativeProfileSoundtrackPanel(
+    repository: PulseRepository, viewer: String, subject: String, headerAudio: ProfileHeaderAudio? = null,
+) {
     val epoch = repository.attachmentSessionKey()
     val bound = remember(repository, viewer, subject, epoch) { repository.boundProfileAudio() } ?: return
     val context = LocalContext.current
@@ -234,8 +236,13 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                         withProfileAudioOutput(context){output->
                             val bytes=bound.profileSoundtrackBytes(subject,clip).getOrThrow()
                             if(foreground() && receipt?.clip==clip){
-                                playing=true
-                                playCanonicalProfileAudio(output, bytes, activitySession = epoch, owns = ::current)
+                                fun authorized() = foreground() && receipt?.clip == clip
+                                try {
+                                    playCanonicalProfileAudio(output, bytes, activitySession = epoch, owns = ::authorized) { progress ->
+                                        playing = true
+                                        headerAudio?.publish(output, "Custom profile audio", progress, ::authorized)
+                                    }
+                                } finally { headerAudio?.clear(output) }
                             }
                         }
                     } catch (cancelled: CancellationException) { throw cancelled }

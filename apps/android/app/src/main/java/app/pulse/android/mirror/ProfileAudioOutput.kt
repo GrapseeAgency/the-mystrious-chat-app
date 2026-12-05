@@ -7,6 +7,22 @@ import android.content.IntentFilter
 import android.media.AudioManager
 import android.media.AudioTrack
 import androidx.core.content.ContextCompat
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.runtime.collectAsState
 import app.pulse.core.audio.AudioOwnership
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -49,6 +65,9 @@ internal class ProfileAudioOutput private constructor(
         }
     }
 
+    val playing: Boolean
+        get() = synchronized(guard) { !stopped && job.isActive && track?.playState == AudioTrack.PLAYSTATE_PLAYING }
+
     fun interrupt(){
         hush()
         job.cancel(CancellationException("Audio output changed"))
@@ -80,4 +99,31 @@ internal class ProfileAudioOutput private constructor(
 internal suspend fun <T> withProfileAudioOutput(context:Context,work:suspend (ProfileAudioOutput)->T):T {
     val lease=ProfileAudioOutput.open(context,checkNotNull(kotlinx.coroutines.currentCoroutineContext()[Job]))
     return try{work(lease)}finally{lease.close()}
+}
+
+/** A presentation-local playback projection. Never submitted to a server. */
+internal class ProfileHeaderAudio {
+    private data class Entry(val output: ProfileAudioOutput, val title: String, val progress: Float, val stillVisible: () -> Boolean)
+    private var entry by mutableStateOf<Entry?>(null)
+
+    fun publish(output: ProfileAudioOutput, title: String, progress: Float, stillVisible: () -> Boolean) {
+        if (output.playing && stillVisible() && progress.isFinite()) {
+            entry = Entry(output, title, progress.coerceIn(0f, 1f), stillVisible)
+        }
+    }
+    fun clear(output: ProfileAudioOutput) {
+        if (entry?.output === output) entry = null
+    }
+
+    @Composable
+    fun Bar(modifier: Modifier = Modifier) {
+        val phase by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+        val shown = entry?.takeIf { it.output.playing && it.stillVisible() } ?: return
+        if (!phase.isAtLeast(Lifecycle.State.RESUMED)) return
+        Column(modifier.widthIn(max = 220.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Now playing · " + shown.title, style = MaterialTheme.typography.labelMedium, color = BotanicalChrome.text)
+            LinearProgressIndicator(progress = { shown.progress }, modifier = Modifier.fillMaxWidth(),
+                color = BotanicalChrome.accent, trackColor = BotanicalChrome.field)
+        }
+    }
 }

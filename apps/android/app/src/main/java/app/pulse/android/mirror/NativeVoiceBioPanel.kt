@@ -83,6 +83,7 @@ private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteA
 
 internal suspend fun playCanonicalProfileAudio(
     outputLease: ProfileAudioOutput, bytes: ByteArray, activitySession: String? = null, owns: () -> Boolean,
+    onProgress: ((Float) -> Unit)? = null,
 ) = withContext(Dispatchers.IO) {
     if (!owns()) return@withContext
     check(bytes.size in 16_044..480_044 && bytes.size % 2 == 0)
@@ -102,9 +103,16 @@ internal suspend fun playCanonicalProfileAudio(
         if (!owns()) return@withContext
         outputLease.start(track,activitySession)
         val end = SystemClock.elapsedRealtime() + (bytes.size - 44) * 1000L / (2 * voiceRate) + 200L
-        while (owns()) {
+        while (owns() && outputLease.playing) {
             val remaining = end - SystemClock.elapsedRealtime()
             if (remaining <= 0) break
+            if (onProgress != null) {
+                val played = track.playbackHeadPosition
+                if (played >= frames.size) break
+                withContext(Dispatchers.Main.immediate) {
+                    if (owns() && outputLease.playing) onProgress(played.toFloat() / frames.size)
+                }
+            }
             delay(minOf(remaining, 100L))
         }
     } finally {

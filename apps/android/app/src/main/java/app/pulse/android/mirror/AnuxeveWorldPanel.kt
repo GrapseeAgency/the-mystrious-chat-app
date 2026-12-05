@@ -67,7 +67,7 @@ private fun ambientSamples(track:String,atmosphere:String,work:CoroutineContext)
 
 @Composable
 internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier,onScene:((String)->Unit)?=null,
- onAtmosphere:((String)->Unit)?=null){
+ onAtmosphere:((String)->Unit)?=null,headerAudio:ProfileHeaderAudio?=null){
  val epoch=repository.attachmentSessionKey()
  val bound=remember(repository,viewer,subject,epoch){repository.boundProfileWorld()} ?: return
  val context=LocalContext.current
@@ -165,11 +165,18 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    check(player.state==AudioTrack.STATE_INITIALIZED&&player.write(samples,0,samples.size)==samples.size)
    if(soft)player.setVolume(.27f)
    lease.start(player,epoch)
+   fun authorized()=current()&&playing==selected&&receipt?.music==selected&&
+     receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
+     lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+   val title=trackNames.getValue(track)
    audibleTrack=track;playbackProgress=0f
+   headerAudio?.publish(lease,title,0f,::authorized)
    val deadline=android.os.SystemClock.elapsedRealtime()+16_000
-   while(current()&&playing==selected&&player.playbackHeadPosition<samples.size&&
+   while(authorized()&&lease.playing&&player.playbackHeadPosition<samples.size&&
          android.os.SystemClock.elapsedRealtime()<deadline){
-    playbackProgress=(player.playbackHeadPosition.toFloat()/samples.size).coerceIn(0f,1f)
+    val fraction=(player.playbackHeadPosition.toFloat()/samples.size).coerceIn(0f,1f)
+    playbackProgress=fraction
+    headerAudio?.publish(lease,title,fraction,::authorized)
     delay(120)
    }
    if(playing==selected)playing=null
@@ -177,6 +184,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   catch(failure:Exception){playing=null;error="Could not play the preview."}
   finally{
    playbackProgress=null;audibleTrack=null
+   headerAudio?.clear(lease)
    lease.close()
    audio?.let{runCatching{it.stop()};runCatching{it.release()}}
    if(focusGranted) {
@@ -223,7 +231,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    loaded.sceneAtmosphere?.takeIf{it!="natural"}?.let{atmosphere->
     Text("Sound shaped by "+atmosphere.replaceFirstChar{it.uppercase()}+" atmosphere.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    }
-   playbackProgress?.let{fraction->
+   playbackProgress?.takeIf{headerAudio==null}?.let{fraction->
     Text("Now playing · "+audibleTrack?.let(trackNames::get).orEmpty(),color=BotanicalChrome.muted)
     LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
    }

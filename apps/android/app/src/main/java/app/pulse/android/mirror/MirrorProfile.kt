@@ -140,6 +140,7 @@ internal fun MirrorProfile(
         mutableStateOf<app.pulse.protocol.AnuxeveProfileExpression?>(null)
     }
     val ownerEpoch=repository.attachmentSessionKey()
+    val headerAudio = remember(repository, viewerId, ownerEpoch) { ProfileHeaderAudio() }
     val ownPresence=rememberOwnedProfilePresence(repository,viewerId,ownerEpoch)
     var profile by remember(repository,viewerId,ownerEpoch) { mutableStateOf<UserProfile?>(null) }
     var stats by remember(repository,viewerId,ownerEpoch) { mutableStateOf<UserStats?>(null) }
@@ -405,6 +406,8 @@ internal fun MirrorProfile(
                             )
                         }
 
+                        headerAudio.Bar(Modifier.padding(top = 9.dp))
+
                         // status glyph + text (web parity row)
                         if (!profile?.statusEmoji.isNullOrBlank() || !profile?.statusText.isNullOrBlank()) {
                             Spacer(Modifier.height(10.dp))
@@ -507,8 +510,8 @@ internal fun MirrorProfile(
                 AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveTrophyShelf(repository, viewerId, Modifier.padding(horizontal = 20.dp))
                 NativeVoiceBioPanel(repository, viewerId, viewerId, Modifier.padding(horizontal = 20.dp))
-                AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp),onScene={worldScene=it},onAtmosphere={worldAtmosphere=it})
-                NativeProfileSoundtrackPanel(repository, viewerId, viewerId)
+                AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp),onScene={worldScene=it},onAtmosphere={worldAtmosphere=it},headerAudio=headerAudio)
+                NativeProfileSoundtrackPanel(repository, viewerId, viewerId, headerAudio)
                 AnuxeveCirclesPanel(repository,viewerId,Modifier.padding(horizontal=20.dp))
                 NativeActivityPresencePanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp)){coverStyle=it}

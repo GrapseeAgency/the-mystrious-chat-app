@@ -90,6 +90,7 @@ internal fun MirrorUserPage(
     onOpenConversation: (String) -> Unit,
 ) {
     val ownerEpoch = repository.attachmentSessionKey()
+    val headerAudio = remember(repository, viewerId, userId, ownerEpoch) { ProfileHeaderAudio() }
     val lifecycle=LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsState()
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -411,6 +412,7 @@ internal fun MirrorUserPage(
                         if (!isSelf && blockKnown && !blocked) {
                             AnuxevePeerControl(repository, viewerId, userId)
                         }
+                        if (blockKnown && !blocked) headerAudio.Bar(Modifier.padding(top = 9.dp))
                         // status glyph + text
                         if (!user.statusEmoji.isNullOrBlank() || !user.statusText.isNullOrBlank()) {
                             Row(
@@ -569,8 +571,8 @@ internal fun MirrorUserPage(
                             AnuxeveTrophyShelf(repository, userId)
                             NativePriorityContactControl(repository, viewerId, userId)
                             NativeVoiceBioPanel(repository, viewerId, userId)
-                            AnuxeveWorldPanel(repository,viewerId,userId,onScene={worldScene=it},onAtmosphere={worldAtmosphere=it})
-                            NativeProfileSoundtrackPanel(repository, viewerId, userId)
+                            AnuxeveWorldPanel(repository,viewerId,userId,onScene={worldScene=it},onAtmosphere={worldAtmosphere=it},headerAudio=headerAudio)
+                            NativeProfileSoundtrackPanel(repository, viewerId, userId, headerAudio)
                             NativeActivityPresencePanel(repository,viewerId,userId)
                             AnuxeveExpressionPanel(repository,viewerId,userId,onStyle={coverStyle=it})
                         }

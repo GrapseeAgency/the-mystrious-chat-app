@@ -41,6 +41,7 @@ struct ProfileView: View {
     // The account card: copy-ID confirmation + sign-out dialog.
     @State private var idCopied = false
     @State private var signOutArmed = false
+    @StateObject private var profileHeaderAudio = ProfileHeaderAudio()
     @State private var worldScene="classic"
     @State private var worldAtmosphere="natural"
     @State private var coverStyle: AnuxeveProfileExpression?
@@ -90,8 +91,8 @@ struct ProfileView: View {
                             AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)
                             AnuxeveTrophyShelf(session: session, subject: owner).id(session.sessionGeneration)
                             NativeVoiceBioPanel(session: session, subject: owner)
-                            AnuxeveWorldPanel(session:session,subject:owner,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0}).id(session.sessionGeneration)
-                            NativeProfileSoundtrackPanel(session:session,subject:owner).id(session.sessionGeneration)
+                            AnuxeveWorldPanel(session:session,subject:owner,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0},headerAudio:profileHeaderAudio).id(session.sessionGeneration)
+                            NativeProfileSoundtrackPanel(session:session,subject:owner,headerAudio:profileHeaderAudio).id(session.sessionGeneration)
                             AnuxeveCirclesPanel(session:session,owner:owner).id(session.sessionGeneration)
                         }
                         if let owner=session.viewer?.id{NativeActivityPresencePanel(session:session,subject:owner).id(session.sessionGeneration)}
@@ -395,6 +396,10 @@ struct ProfileView: View {
                 PulseVerifiedMark(badge: verifiedProfile)
             }
             handleLine
+            if let owner = session.viewer?.id {
+                ProfileHeaderAudioBar(audio: profileHeaderAudio, scope:
+                    PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: owner, subject: owner))
+            }
         }
         .modifier(ProfileVerificationFeed(session: session, subject: session.viewer?.id, update: { verifiedProfile = $0 }))
         .frame(maxWidth: .infinity)
@@ -1952,6 +1957,7 @@ struct AnuxeveWorldPanel:View{
  let subject:String
  var onScene:((String)->Void)?=nil
  var onAtmosphere:((String)->Void)?=nil
+ var headerAudio:ProfileHeaderAudio?=nil
  @Environment(\.scenePhase) private var scenePhase
  @State private var receipt:AnuxeveWorldReceipt?
  @State private var draft:AnuxeveWorldSettings?
@@ -2005,7 +2011,7 @@ struct AnuxeveWorldPanel:View{
      if let atmosphere=r.sceneAtmosphere,atmosphere != "natural"{
       Text("Sound shaped by "+atmosphere.capitalized+" atmosphere.").font(.caption).foregroundStyle(.secondary)
      }
-     if let progress=playbackProgress, let audibleTrack {
+     if headerAudio == nil, let progress=playbackProgress, let audibleTrack {
       ProgressView("Now playing · "+audibleTrack.capitalized,value:progress).font(.caption)
      }
      if !own {
@@ -2122,7 +2128,7 @@ struct AnuxeveWorldPanel:View{
   }
   .task(id:playing){
    playbackProgress=nil;audibleTrack=nil
-   guard hasCurrentReview, let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
+   guard hasCurrentReview, let scope=presentationScope, let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
    let epoch=session.sessionGeneration,api=session.api
    let soft=softPlayback
    let audioSession=AVAudioSession.sharedInstance()
@@ -2130,6 +2136,7 @@ struct AnuxeveWorldPanel:View{
    guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopAmbient) else{playing=nil;error="Audio is in use.";return}
    audioLease=lease
    defer{
+    headerAudio?.clear(id:lease.id)
     if audioLease === lease{stopAmbient()}
     else{lease.finish()}
    }
@@ -2156,8 +2163,12 @@ struct AnuxeveWorldPanel:View{
      audio.stop()
      if player === audio { player=nil;playbackProgress=nil;audibleTrack=nil }
     }
-    while owns(epoch,api),playing==selected,scenePhase == .active,audio.isPlaying {
-     playbackProgress=min(1,max(0,audio.currentTime/max(0.001,audio.duration)))
+    while owns(epoch,api),playing==selected,scenePhase == .active,lease.active,
+          receipt?.music==selected,receipt?.adaptiveMusic==adaptive,
+          (receipt?.sceneAtmosphere ?? "natural")==atmosphere,audio.isPlaying {
+     let fraction=min(1,max(0,audio.currentTime/max(0.001,audio.duration)))
+     playbackProgress=fraction
+     headerAudio?.publish(id:lease.id,scope:scope,title:track.capitalized,fraction:fraction)
      do{try await Task.sleep(nanoseconds:120_000_000)}catch{return}
     }
     if owns(epoch,api),playing==selected{playing=nil}
@@ -2182,7 +2193,10 @@ struct AnuxeveWorldPanel:View{
  private func stopAmbient(){
   if playing != nil || audioLease != nil{autoStarted=true}
   playing=nil;player?.volume=0;player?.stop();player=nil;playbackProgress=nil;audibleTrack=nil
-  if let audioLease{session.endProfileActivityAudio(audioLease.id);audioLease.finish()}
+  if let audioLease{
+   headerAudio?.clear(id:audioLease.id)
+   session.endProfileActivityAudio(audioLease.id);audioLease.finish()
+  }
   audioLease=nil
  }
  private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{

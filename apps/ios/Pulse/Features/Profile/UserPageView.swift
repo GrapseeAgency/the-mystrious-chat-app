@@ -41,6 +41,7 @@ struct UserPageView: View {
     @State private var retryingProfile=false
     @State private var presenceFresh=false
     @State private var coverStyle: AnuxeveProfileExpression?
+    @StateObject private var profileHeaderAudio = ProfileHeaderAudio()
     @State private var worldScene = "classic"
     @State private var worldAtmosphere = "natural"
     @State private var verifiedProfile: WireVerificationBadge?
@@ -131,9 +132,9 @@ struct UserPageView: View {
                         AnuxeveTrophyShelf(session: session, subject: userId).id("\(session.sessionGeneration)-\(userId)-trophies")
                         NativePriorityContactControl(session: session, peer: userId)
                         NativeVoiceBioPanel(session: session, subject: userId)
-                        AnuxeveWorldPanel(session:session,subject:userId,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0})
+                        AnuxeveWorldPanel(session:session,subject:userId,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0},headerAudio:profileHeaderAudio)
                             .id("\(session.sessionGeneration)-\(userId)-world")
-                        NativeProfileSoundtrackPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-soundtrack")
+                        NativeProfileSoundtrackPanel(session:session,subject:userId,headerAudio:profileHeaderAudio).id("\(session.sessionGeneration)-\(userId)-soundtrack")
                         NativeActivityPresencePanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-activity")
                         AnuxeveExpressionPanel(session:session,subject:userId,onStyle:{coverStyle=$0}).id("\(session.sessionGeneration)-\(userId)-expression")
                     }
@@ -213,6 +214,10 @@ struct UserPageView: View {
                 Text("No handle yet")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(PulseTheme.textTertiary)
+            }
+            if model.blockKnown && !model.blocked {
+                ProfileHeaderAudioBar(audio: profileHeaderAudio, scope:
+                    PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: userId))
             }
             presencePill(user)
         }
