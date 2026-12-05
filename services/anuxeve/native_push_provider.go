@@ -165,6 +165,7 @@ type nativePushMessage struct {
  callID,callMode,soundPack string
  expiresAt time.Time
  sound,vibrate,quiet,priority bool
+ refreshPriority func(context.Context)(nativePushMessage,bool,error)
 }
 
 type nativePushResult struct {
@@ -174,10 +175,38 @@ type nativePushResult struct {
 
 func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessage) nativePushResult {
  if !n.expiresAt.After(time.Now()){return nativePushResult{}}
+ var auth string
+ var err error
+ switch n.platform{
+ case "ios":
+  if p.apple==nil||!oneOf(n.environment,"sandbox","production"){return nativePushResult{}}
+  auth,err=p.apple.bearer()
+ case "android":
+  if p.firebase==nil{return nativePushResult{}}
+  auth,err=p.firebase.bearer(ctx,p.http)
+ default:return nativePushResult{}
+ }
+ if err!=nil{return nativePushResult{retry:true}}
+ if n.priority{
+  if n.refreshPriority==nil{n.priority=false}else{
+   latest,eligible,refreshErr:=n.refreshPriority(ctx)
+   if refreshErr!=nil{return nativePushResult{retry:true}}
+   if !eligible{return nativePushResult{}}
+   n=latest
+  }
+ }
+ now:=time.Now()
+ if !n.expiresAt.After(now){return nativePushResult{}}
  data:=map[string]string{"kind":"message","conversationId":n.room,"messageId":n.message,
   "recipientUserId":n.recipient,"origin":p.origin,"expiresAt":nativeStamp(n.expiresAt),
   "title":"Anuxeve","body":"New message","attentionSource":"go-snapshot-v1"}
- if n.priority{data["priorityContact"]="true"}
+ if n.priority{
+  data["priorityContact"]="true"
+  data["priorityContactUntil"]=strconv.FormatInt(n.expiresAt.Unix(),10)
+  if limit:=now.Add(20*time.Second).Unix();limit<n.expiresAt.Unix(){
+   data["priorityContactUntil"]=strconv.FormatInt(limit,10)
+  }
+ }
  if oneOf(n.kind,"gcall","call"){
   if n.quiet{return nativePushResult{}}
   body,source:="Incoming call","go-direct-v1"
@@ -191,9 +220,6 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
  }
  switch n.platform{
  case "ios":
-  if p.apple==nil||!oneOf(n.environment,"sandbox","production"){return nativePushResult{}}
-  auth,err:=p.apple.bearer()
-  if err!=nil{return nativePushResult{retry:true}}
   aps:=map[string]any{"alert":map[string]string{"title":data["title"],"body":data["body"]},"content-available":1,"category":"PULSE_MSG"}
   if oneOf(n.kind,"gcall","call"){delete(aps,"category");delete(aps,"content-available")}
   if n.sound{
@@ -233,9 +259,6 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
    data["messageSound"]=strconv.FormatBool(n.sound)
    data["messageVibration"]=strconv.FormatBool(n.vibrate)
   }
-  if p.firebase==nil{return nativePushResult{}}
-  auth,err:=p.firebase.bearer(ctx,p.http)
-  if err!=nil{return nativePushResult{retry:true}}
   // Data-only preserves the client's owner/gateway/expiry checks on cold delivery.
   priority:="HIGH"
   if n.kind=="read-state"{priority="NORMAL"}

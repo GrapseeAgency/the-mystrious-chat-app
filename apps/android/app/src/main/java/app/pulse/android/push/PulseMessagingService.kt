@@ -211,7 +211,10 @@ class PulseMessagingService : FirebaseMessagingService() {
                 val stamp = PushOriginGate.normalize(data["origin"])
                 val bound = recipient == owner && stamp != null &&
                     stamp == PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl)
-                val priority = bound && data["priorityContact"] == "true"
+                val nowSeconds = System.currentTimeMillis() / 1_000L
+                val priorityUntil = data["priorityContactUntil"]?.toLongOrNull()
+                val priority = bound && data["priorityContact"] == "true" &&
+                    priorityUntil != null && priorityUntil > nowSeconds && priorityUntil <= nowSeconds + 20L
                 val canonical = bound && data["attentionSource"] == "go-snapshot-v1"
                 // Go live snapshots merge history, not socket arrival events.
                 // Suppressing these pushes as socket duplicates loses alerts.

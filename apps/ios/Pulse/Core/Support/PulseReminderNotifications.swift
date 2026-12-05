@@ -237,9 +237,13 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                    let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
                    stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase),
                    info["attentionSource"] as? String == "go-snapshot-v1" {
+                    let nowSeconds = Int64(Date().timeIntervalSince1970)
+                    let priorityUntil = (info["priorityContactUntil"] as? String).flatMap { Int64($0) }
+                    let priority = info["priorityContact"] as? String == "true" &&
+                        (priorityUntil.map { $0 > nowSeconds && $0 <= nowSeconds + 20 } ?? false)
                     let options = self.foregroundCanonicalMessage?(
-                        recipient, info["conversationId"] as? String, info["priorityContact"] as? String == "true"
-                    ) ?? [.banner, .list]
+                        recipient, info["conversationId"] as? String, priority
+                    ) ?? []
                     completionHandler(options)
                     return
                 }

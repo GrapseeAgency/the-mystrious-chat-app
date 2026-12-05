@@ -52,7 +52,7 @@ func (s *server) claimNativePush(ctx context.Context)(nativePushJob,error){
  return job,err
 }
 
-func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
+func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJob)(nativePushMessage,int64,bool,error){
  var notice nativePushMessage
  var digest string
  var ciphertext []byte
@@ -73,6 +73,9 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
     ON ((c.low_id=pc.account_id AND c.high_id=pc.peer_id) OR (c.high_id=pc.account_id AND c.low_id=pc.peer_id))
     AND c.state='accepted' AND c.revision=pc.connection_revision
    WHERE pc.account_id=d.account_id AND pc.peer_id=m.sender_id AND pc.enabled
+   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE
+    (b.blocker=d.account_id AND b.blocked=m.sender_id) OR
+    (b.blocker=m.sender_id AND b.blocked=d.account_id))
   )
  FROM native_push_outbox q JOIN native_push_devices d ON d.id=q.device_id AND d.revision=q.device_revision
  JOIN messages m ON m.id=q.message_id JOIN rooms r ON r.id=m.room_id
@@ -87,14 +90,28 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
  AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=d.account_id)`,job.message,job.device,job.attempt).
  Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&notice.vibrate,&notice.soundPack,&start,&end,&zone,&notice.priority)
- if errors.Is(err,sql.ErrNoRows){return s.finishNativePush(ctx,job,false)}
- if err!=nil{return err}
+ if errors.Is(err,sql.ErrNoRows){return notice,0,false,nil}
+ if err!=nil{return notice,0,false,err}
  token,ok:=s.openNativePushToken(ciphertext,digest)
- if !ok{return s.finishNativePush(ctx,job,false)}
+ if !ok{return notice,0,false,nil}
  notice.token=token
  if start!=nil&&end!=nil&&zone!=nil{
   hours:=nativeDeviceQuietHours{StartMinute:*start,EndMinute:*end,TimeZone:*zone}
   notice.quiet=hours.active(time.Now())
+ }
+ return notice,revision,true,nil
+}
+
+func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
+ notice,revision,ready,err:=s.authorizedNativeMessagePush(ctx,job)
+ if err!=nil{return err}
+ if !ready{return s.finishNativePush(ctx,job,false)}
+ if notice.priority{
+  platform,environment:=notice.platform,notice.environment
+  notice.refreshPriority=func(ctx context.Context)(nativePushMessage,bool,error){
+   latest,rev,ok,err:=s.authorizedNativeMessagePush(ctx,job)
+   return latest,ok&&rev==revision&&latest.platform==platform&&latest.environment==environment,err
+  }
  }
  result:=s.push.sendMessage(ctx,notice)
  if result.unregistered{
