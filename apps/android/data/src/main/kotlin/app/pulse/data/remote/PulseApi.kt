@@ -530,7 +530,7 @@ class PulseApi(
     }
 
     suspend fun anuxeveRoomPresence(owner:String,room:String):PulseResult<app.pulse.protocol.AnuxeveRoomPresence> =
-        get("/api/v2/rooms/"+anuxeveQuery(room)+"/presence"){
+        get("/api/v2/rooms/"+anuxeveQuery(room)+"/presence", fresh = true){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveRoomPresence.serializer(),it).confirmed(owner,room)
         }
     suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =

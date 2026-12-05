@@ -161,7 +161,7 @@ public struct PulseAPIClient: Sendable {
             return root["service"] as? String=="anuxeve-go"
         }catch{return nil}
     }
-    private func nativeCallRead<T: Decodable>(_ path: String) async throws -> T {
+    private func signedFreshRead<T: Decodable>(_ path: String) async throws -> T {
         guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
@@ -170,7 +170,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func anuxeveCallConfig()async throws->[PulseIceServer]?{
-        let r:AnuxeveNativeCallConfig=try await nativeCallRead("/api/v2/calls/config")
+        let r:AnuxeveNativeCallConfig=try await signedFreshRead("/api/v2/calls/config")
         guard r.ownerId==userId else{throw Failure(kind:.validation,message:"Call configuration owner mismatch.")}
         if !r.available{
             guard r.iceServers.isEmpty else{throw Failure(kind:.validation,message:"Invalid call availability.")}
@@ -201,7 +201,7 @@ public struct PulseAPIClient: Sendable {
         }
         func unavailable()->Failure {Failure(kind:.validation,message:"Call alert unavailable.")}
         guard alert.validFor(owner:userId,gateway:baseURL.absoluteString) else{throw unavailable()}
-        let receipt:Receipt=try await nativeCallRead("/api/v2/native-call-alerts/\(q(alert.callId))?kind=\(q(alert.kind))&roomId=\(q(alert.roomId))")
+        let receipt:Receipt=try await signedFreshRead("/api/v2/native-call-alerts/\(q(alert.callId))?kind=\(q(alert.kind))&roomId=\(q(alert.roomId))")
         try Task.checkCancellation()
         let now=Date()
         guard receipt.version==1,receipt.ownerId==userId,receipt.conversationId==alert.roomId,
@@ -216,7 +216,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func anuxeveCallFeed(after:Int64)async throws->AnuxeveNativeCallFeed{
-        let r:AnuxeveNativeCallFeed=try await nativeCallRead("/api/v2/native-calls/feed?after="+String(after))
+        let r:AnuxeveNativeCallFeed=try await signedFreshRead("/api/v2/native-calls/feed?after="+String(after))
         guard r.confirmed(userId,after:after) else{throw Failure(kind:.validation,message:"Call feed not confirmed.")}
         return r
     }
@@ -294,7 +294,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func anuxeveRoomPresence(room:String) async throws -> AnuxeveRoomPresence {
-        let result:AnuxeveRoomPresence=try await get("/api/v2/rooms/\(q(room))/presence")
+        let result:AnuxeveRoomPresence=try await signedFreshRead("/api/v2/rooms/\(q(room))/presence")
         guard result.confirmed(owner:userId,room:room) else{throw CocoaError(.coderInvalidValue)}
         return result
     }
@@ -317,7 +317,8 @@ public struct PulseAPIClient: Sendable {
     }
     func anuxeveTyping(room:String,active:Bool)async throws{
         struct Receipt:Decodable{let ownerId:String,roomId:String;let active:Bool}
-        let raw=try await postRaw("/api/v2/rooms/\(q(room))/typing",body:["active":active])
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let raw = try await postRaw("/api/v2/rooms/\(q(room))/typing", body: ["active":active], rejectsRedirects: true)
         let r=try decoder.decode(Receipt.self,from:raw)
         guard r.ownerId==userId,r.roomId==room else{throw Failure(kind:.validation,message:"Typing not confirmed.")}
     }

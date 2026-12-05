@@ -960,7 +960,7 @@ class PulseRepositoryImpl constructor(
         conversationSnapshots.clear()
         readStateRevisions.clear()
         socket.disconnect()
-        goLiveMode=false;goGroupCallTransport=null;observedLiveRooms.clear()
+        goLiveMode=false;goGroupCallTransport=null;observedLiveRooms.clear();nativeTypingLanes.clear()
         directCallBinding=null;directCallReady.value=false;groupCallReady.value=false;goCallIceJson=null
         scope.coroutineContext.cancelChildren()
         pumpStarted = false
@@ -1991,8 +1991,12 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun anuxeveRoomPresence(room:String) =
-        ownedAccountRequest{owner->api.anuxeveRoomPresence(owner,room)}
+    override suspend fun anuxeveRoomPresence(room: String): Result<app.pulse.protocol.AnuxeveRoomPresence> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        val response = inSignedGateway(binding) { it.anuxeveRoomPresence(binding.account.owner, room) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(response)
+    }
     override fun observePresence(): Flow<Set<String>> = onlineIds.asStateFlow()
 
     override fun observeConnected(): Flow<Boolean> = connectedFlow.asStateFlow()
@@ -5885,6 +5889,17 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    private class NativeTypingLane {
+        val revision = java.util.concurrent.atomic.AtomicLong()
+        val mutex = Mutex()
+    }
+    private val nativeTypingLanes = java.util.concurrent.ConcurrentHashMap<String, NativeTypingLane>()
+
+    private suspend fun pendingTypingPrivacy(owner: String, room: String): Boolean =
+        try { hasPendingMaskStart(owner, room) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { true }
+
     override suspend fun setTyping(conversationId: String, userName: String, typing: Boolean) {
         // R2-A - the relay fans typing out to `recipients` user rooms and DROPS
         // empty recipient lists (pulse-socket/index.ts: recipients.length===0 →
@@ -5893,15 +5908,24 @@ class PulseRepositoryImpl constructor(
         val owner = viewerId ?: return
         val epoch = attachmentSession
         if(conversationId.isBlank())return
+        if (goLiveMode) {
+            val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
+            val lane = nativeTypingLanes.computeIfAbsent(conversationId) { NativeTypingLane() }
+            val ticket = lane.revision.incrementAndGet()
+            lane.mutex.withLock {
+                fun current() = goLiveMode && connectedFlow.value && foregroundProcess() &&
+                    signedGatewayCurrent(binding) && lane.revision.get() == ticket
+                if (!current()) return@withLock
+                if (typing && conversationId.startsWith("g_") && pendingTypingPrivacy(owner, conversationId)) return@withLock
+                if (current()) inSignedGateway(binding) { it.anuxeveTyping(owner, conversationId, typing) }
+            }
+            return
+        }
         if (typing && conversationId.startsWith("g_")) {
             val pending = try { hasPendingMaskStart(owner, conversationId) }
                 catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                 catch (_: Exception) { true }
             if (pending || viewerId != owner || attachmentSession != epoch) return
-        }
-        if(goLiveMode){
-            if(connectedFlow.value&&viewerId==owner&&attachmentSession==epoch)api.anuxeveTyping(owner,conversationId,typing)
-            return
         }
         if (conversationId.startsWith("g_") || !socket.isJoined) return
         val recipients = conversationDao.byId(conversationId)?.toDomain()?.memberIds

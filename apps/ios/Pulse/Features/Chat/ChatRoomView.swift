@@ -7556,13 +7556,18 @@ struct RoomPeerPresenceLabel: View {
         .task(id: "\(session.sessionGeneration)|\(room)|\(peer)|\(phase)") {
             text = nil
             guard phase == .active, let owner=session.viewer?.id, peer != owner else { return }
-            let epoch=session.sessionGeneration, api=session.api
-            while !Task.isCancelled {
-                let result=try? await api.anuxeveRoomPresence(room:room)
-                guard !Task.isCancelled, session.sessionGeneration==epoch, session.viewer?.id==owner else{return}
-                text=result.flatMap{$0.peerId==peer ? $0.label : nil}
+            let epoch = session.sessionGeneration, api = session.api, store = session.store
+            while !Task.isCancelled && session.ownsSignedRoomRead(api, generation: epoch, store: store) {
+                let result = try? await api.anuxeveRoomPresence(room: room)
+                guard !Task.isCancelled else { return }
+                guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else {
+                    text = nil
+                    return
+                }
+                text = result.flatMap { $0.peerId == peer ? $0.label : nil }
                 do{try await Task.sleep(nanoseconds:10_000_000_000)}catch{return}
             }
+            if !Task.isCancelled { text = nil }
         }
     }
 }

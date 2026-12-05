@@ -207,6 +207,7 @@ func (s *server) presenceHeartbeat(w http.ResponseWriter,r *http.Request)error{
 // Room headers need only the exact DM peer's presence, not a profile or a
 // directory read. An old room is not a grant to follow a former connection.
 func(s *server) nativeRoomPresence(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  room:=r.PathValue("room");if len(room)==0||len(room)>128||nativeGroupID(room)||nativeNotebookID(room){return fail(404,"Presence unavailable.")}
  ctx:=r.Context()
@@ -230,7 +231,6 @@ func(s *server) nativeRoomPresence(w http.ResponseWriter,r *http.Request)error{
   availability,_,active=projectNativePresence(mode,active,showSeen)
  }
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerId":visible,"availability":availability,"lastSeenAt":active});return nil
 }
 

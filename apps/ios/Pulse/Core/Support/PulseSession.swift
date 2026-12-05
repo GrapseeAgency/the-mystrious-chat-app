@@ -1628,6 +1628,7 @@ public final class PulseSession: ObservableObject {
     /// activity and clear transient hints, without discarding offline drafts
     /// or falling back to a token-less connection.
     public func noteAuthFailure(_ message: String? = nil) {
+        clearNativeTypingQueue()
         // Keep the rejected credential on the bound client (fail closed).
         // Clearing it and retrying header-less bypasses legacy server auth.
         socket?.disconnect()
@@ -1652,6 +1653,7 @@ public final class PulseSession: ObservableObject {
     /// (it belongs to the store, not the session) and flushes again once a
     /// new identity starts.
     public func stop() {
+        clearNativeTypingQueue()
         incomingSparkCount = 0
         sparkBadgeExpiry?.cancel();sparkBadgeExpiry=nil
         // Task 5-d - the viewer becomes nil here (the ONLY identity-teardown
@@ -2516,21 +2518,40 @@ public final class PulseSession: ObservableObject {
         await outbox.flush()
     }
 
+    private var nativeTypingTails: [String: (ticket: UUID, task: Task<Void, Never>)] = [:]
+
+    private func clearNativeTypingQueue() {
+        for flight in nativeTypingTails.values { flight.task.cancel() }
+        nativeTypingTails.removeAll()
+    }
+
     // outbound
     public func emitTyping(conversationId: String, recipients: [String], isTyping: Bool) {
         guard connected, let viewer, !conversationId.isEmpty else { return }
         if isTyping && conversationId.hasPrefix("g_") {
             guard let store, (try? store.hasPendingMaskStart(room: conversationId)) == false else { return }
         }
-        if goLiveMode{
-            let epoch=generation,client=api
-            Task{[weak self] in
-                guard let self,self.generation==epoch,self.isForeground else{return}
-                if isTyping && conversationId.hasPrefix("g_") {
-                    guard let store = self.store, (try? store.hasPendingMaskStart(room: conversationId)) == false else { return }
+        if goLiveMode {
+            let epoch = generation, client = api, accountStore = store, ticket = UUID()
+            guard ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+            let previous = nativeTypingTails[conversationId]?.task
+            let task = Task { [weak self] in
+                await previous?.value
+                guard let self else { return }
+                defer {
+                    if nativeTypingTails[conversationId]?.ticket == ticket { nativeTypingTails[conversationId] = nil }
                 }
-                try? await client.anuxeveTyping(room:conversationId,active:isTyping)
+                // Coalesce to the newest intent without racing the in-flight
+                // request; a delayed start cannot leapfrog its newer stop.
+                guard !Task.isCancelled, isForeground, connected, goLiveMode,
+                      nativeTypingTails[conversationId]?.ticket == ticket,
+                      ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                if isTyping && conversationId.hasPrefix("g_") {
+                    guard let accountStore, (try? accountStore.hasPendingMaskStart(room: conversationId)) == false else { return }
+                }
+                try? await client.anuxeveTyping(room: conversationId, active: isTyping)
             }
+            nativeTypingTails[conversationId] = (ticket, task)
             return
         }
         guard !conversationId.hasPrefix("g_") else { return }

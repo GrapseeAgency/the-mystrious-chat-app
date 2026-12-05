@@ -34,6 +34,7 @@ func (s *server) roomActivity(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerReadAt":seen,"peerReadIds":seenIDs,"peerTyping":typing});return nil
 }
 func (s *server) typing(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  var b struct{Active bool `json:"active"`}
  if err=decode(w,r,&b);err!=nil{return err}
