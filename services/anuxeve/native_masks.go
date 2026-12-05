@@ -371,11 +371,20 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 // refreshes the owner's own devices only; only a new reveal of existing visible
 // content invalidates another member's snapshot. Reads remain authoritative.
 func noteNativeMaskChange(ctx context.Context, tx *sql.Tx, room, owner, mask string, reveal bool) error {
+	// Retire queued receipt authority at both ends of the Mask interval,
+	// without clearing the member's explicit unread state.
+	revision, err := randomHex(16)
+	if err != nil {
+		return err
+	}
+	if _, err = tx.ExecContext(ctx, "UPDATE room_attention SET revision=$3 WHERE room_id=$1 AND account_id=$2", room, owner, revision); err != nil {
+		return err
+	}
 	if !reveal {
 		_, err := tx.ExecContext(ctx, "INSERT INTO account_events(account_id) VALUES($1)", owner)
 		return err
 	}
-	_, err := tx.ExecContext(ctx, `INSERT INTO account_events(account_id)
+	_, err = tx.ExecContext(ctx, `INSERT INTO account_events(account_id)
 		SELECT $2::text
 		UNION ALL
 		SELECT g.account_id FROM native_group_members g JOIN rooms r ON r.id=g.room_id

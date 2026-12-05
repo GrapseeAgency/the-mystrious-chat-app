@@ -152,7 +152,13 @@ func(s *server) nativeMarkReadWithPrivacy(w http.ResponseWriter,r *http.Request,
  }
  var focus any
  if b.MessageID!=nil{focus=*b.MessageID}
- publicChanged,err:=recordExactObservations(ctx,tx,room,owner,b.Mode,focus,nil,private);if err!=nil{return err}
+ privateObservation:=private
+ if !privateObservation&&!fresh&&nativeGroupID(room){
+  // A queued visible read can cross a Mask change. Keep its unread progress,
+  // but do not turn a stale Mask-era intent into a newly public receipt.
+  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM native_mask_sessions WHERE room_id=$1 AND owner_id=$2)",room,owner).Scan(&privateObservation);err!=nil{return err}
+ }
+ publicChanged,err:=recordExactObservations(ctx,tx,room,owner,b.Mode,focus,nil,privateObservation);if err!=nil{return err}
  at,err=recordReadBoundary(ctx,tx,room,owner,at);if err!=nil{return err}
  if fresh{if b.Mode=="all"{err=rotateAttention(ctx,tx,room,owner,false)}else{_,err=tx.ExecContext(ctx,"UPDATE room_attention SET manual_unread=false WHERE room_id=$1 AND account_id=$2",room,owner)};if err!=nil{return err}}
  if err=emitAttention(ctx,tx,room,owner,publicChanged);err!=nil{return err}
