@@ -87,6 +87,7 @@ data class StagedMedia(
     val revision: Long = 0,
     val sessionKey: String? = null,
     val importedAudio:Boolean = false,
+    val photoQuality: app.pulse.ui.media.ChatPhotoQuality? = null,
 ) {
     enum class Kind { IMAGE, FILE, AUDIO }
     val isGIF: Boolean get() = kind == Kind.IMAGE && (mime == "image/gif" || localUri.startsWith("data:image/gif;base64,"))
@@ -1260,8 +1261,16 @@ class ChatRoomViewModel @Inject constructor(
                         audio.dataURL
                     }else MediaSupport.audioToDataUrl(context, File(selected.localUri)).getOrThrow()
                     StagedMedia.Kind.IMAGE -> if (selected.isGIF) app.pulse.core.media.AnuxeveGif.readDataUrl(context, Uri.parse(selected.localUri))
-                        else app.pulse.ui.media.ImagePreparation.imageToDataUrl(context,Uri.parse(selected.localUri),
-                            app.pulse.ui.media.ChatPhotoQuality.from(prefsStore.chatPhotoQuality.first())).getOrThrow()
+                        else {
+                            // Pin the encoding preset before opening the provider. If
+                            // preparation fails, retry the same selection with that preset.
+                            val quality = selected.photoQuality
+                                ?: app.pulse.ui.media.ChatPhotoQuality.from(prefsStore.chatPhotoQuality.first())
+                            val current = _state.value.staged?.takeIf { it.selectionId == id } ?: return@launch
+                            if (!isActive || repo.attachmentSessionKey() != key) return@launch
+                            _state.value = _state.value.copy(staged = current.copy(photoQuality = quality))
+                            app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, Uri.parse(selected.localUri), quality).getOrThrow()
+                        }
                     StagedMedia.Kind.FILE -> {
                         val doc = MediaSupport.documentToDataUrl(context, Uri.parse(selected.localUri)).getOrThrow()
                         if (!isActive || _state.value.staged?.selectionId != id) return@launch

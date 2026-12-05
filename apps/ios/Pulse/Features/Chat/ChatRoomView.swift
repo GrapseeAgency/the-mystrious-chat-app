@@ -6225,6 +6225,7 @@ final class RoomViewModel: ObservableObject {
         guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
         let ticket = photoImportGeneration
         let epoch = session.sessionGeneration
+        let quality = ChatPhotoQuality.selected
         uploading = true
         photoImportTask = Task { [weak self] in
             guard let self else { return }
@@ -6232,9 +6233,9 @@ final class RoomViewModel: ObservableObject {
                 if photoImportGeneration == ticket { uploading = false; photoImportTask = nil }
             }
             do {
-                guard let photo = try await item.loadTransferable(type: PulsePickedChatPhoto.self) else { throw CocoaError(.fileReadCorruptFile) }
+                let jpeg = try await PulsePickedChatPhoto.load(item, quality: quality)
                 guard !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch else { return }
-                stagePreparedImage(photo.jpeg)
+                stagePreparedImage(jpeg)
             } catch {
                 if !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch {
                     errorText = "Couldn't read the selected photo. Any previous attachment is kept."

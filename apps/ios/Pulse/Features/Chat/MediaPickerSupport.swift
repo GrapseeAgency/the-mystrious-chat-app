@@ -245,18 +245,40 @@ struct PulsePickedPhoto: Transferable {
     }
 }
 
-/// Chat attachment transfer preserves the device preset without changing
-/// profile, signup, story, or share-extension photo preparation.
-struct PulsePickedChatPhoto:Transferable {
-    let jpeg:Data
-    static var transferRepresentation:some TransferRepresentation{
-        FileRepresentation(importedContentType:.image){received in
-            try Task.checkCancellation()
-            guard let jpeg=PulseMediaSupport.downscaledJPEGData(from:received.file,chat:ChatPhotoQuality.selected)
-            else{throw CocoaError(.fileReadCorruptFile)}
-            try Task.checkCancellation()
-            return PulsePickedChatPhoto(jpeg:jpeg)
+/// A concrete transfer type binds the selected preset even when a cloud
+/// provider delivers the file later. Only the prepared bytes leave its scope.
+enum PulsePickedChatPhoto {
+    private protocol Preset {
+        static var quality: ChatPhotoQuality { get }
+    }
+    private enum Saver: Preset { static let quality = ChatPhotoQuality.saver }
+    private enum Balanced: Preset { static let quality = ChatPhotoQuality.balanced }
+    private enum Detail: Preset { static let quality = ChatPhotoQuality.detail }
+
+    private struct Prepared<P: Preset>: Transferable {
+        let jpeg: Data
+
+        static var transferRepresentation: some TransferRepresentation {
+            FileRepresentation(importedContentType: .image) { received in
+                try Task.checkCancellation()
+                guard let jpeg = PulseMediaSupport.downscaledJPEGData(from: received.file, chat: P.quality) else {
+                    throw CocoaError(.fileReadCorruptFile)
+                }
+                try Task.checkCancellation()
+                return Prepared<P>(jpeg: jpeg)
+            }
         }
+    }
+
+    static func load(_ item: PhotosPickerItem, quality: ChatPhotoQuality) async throws -> Data {
+        let jpeg: Data?
+        switch quality {
+        case .saver: jpeg = try await item.loadTransferable(type: Prepared<Saver>.self)?.jpeg
+        case .balanced: jpeg = try await item.loadTransferable(type: Prepared<Balanced>.self)?.jpeg
+        case .detail: jpeg = try await item.loadTransferable(type: Prepared<Detail>.self)?.jpeg
+        }
+        guard let jpeg else { throw CocoaError(.fileReadCorruptFile) }
+        return jpeg
     }
 }
 

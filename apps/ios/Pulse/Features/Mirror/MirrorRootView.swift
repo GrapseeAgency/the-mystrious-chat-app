@@ -3435,13 +3435,14 @@ struct MirrorRoomView: View {
             return
         }
         let generation = session.sessionGeneration
+        let quality = ChatPhotoQuality.selected
         roomOperations.run(key: "photo-import", operation: {
             do {
-                guard let photo = try await item.loadTransferable(type: PulsePickedChatPhoto.self) else { throw CocoaError(.fileReadCorruptFile) }
+                let jpeg = try await PulsePickedChatPhoto.load(item, quality: quality)
                 try Task.checkCancellation()
                 guard generation==session.sessionGeneration,!anonNext,!recording,pendingAttachment==nil,
                       localAttachment==nil,let store=session.store,session.ready else {return false}
-                stageMirrorJPEG(photo.jpeg,store:store)
+                stageMirrorJPEG(jpeg,store:store)
                 return true
             } catch {
                 if !Task.isCancelled && generation == session.sessionGeneration { session.toasts.show("Couldn't read that photo.") }

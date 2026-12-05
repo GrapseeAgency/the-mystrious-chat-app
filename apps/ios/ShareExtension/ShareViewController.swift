@@ -38,12 +38,13 @@ final class ShareViewController: UIViewController {
         }
         if let image = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }) {
             let type = image.registeredTypeIdentifiers.first { UTType($0)?.conforms(to: .image) == true } ?? UTType.image.identifier
+            let quality = ChatPhotoQuality.sharedIntake
             image.loadFileRepresentation(forTypeIdentifier: type) { [weak self] url, _ in
                 guard let self else { return }
-                if let url { self.finish(imageItem: url as NSURL) }
+                if let url { self.finish(imageItem: url as NSURL, quality: quality) }
                 else {
                     image.loadItem(forTypeIdentifier: type, options: nil) { [weak self] item, _ in
-                        self?.finish(imageItem: item)
+                        self?.finish(imageItem: item, quality: quality)
                     }
                 }
             }
@@ -63,8 +64,7 @@ final class ShareViewController: UIViewController {
                            receivedAt: Date().timeIntervalSince1970))
     }
 
-    private func finish(imageItem: NSSecureCoding?) {
-        let quality = ChatPhotoQuality.sharedIntake
+    private func finish(imageItem: NSSecureCoding?, quality: ChatPhotoQuality) {
         guard let jpeg = Self.preparedJPEG(imageItem, quality: quality) else {
             extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
             return
