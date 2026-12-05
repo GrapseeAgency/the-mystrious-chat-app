@@ -1484,3 +1484,52 @@ DROP TRIGGER IF EXISTS native_whiteboard_account_erasure ON native_whiteboard_st
 CREATE TRIGGER native_whiteboard_account_erasure AFTER DELETE ON native_whiteboard_strokes
  FOR EACH ROW EXECUTE FUNCTION native_whiteboard_account_erasure();
 COMMIT;
+-- Shared native cards. A linked message is an access-checked reference only;
+-- caps and ordering are enforced in the signed room transaction.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_kanban_boards (
+ room_id text PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+ revision bigint NOT NULL DEFAULT 0 CHECK(revision>=0)
+);
+CREATE TABLE IF NOT EXISTS native_kanban_cards (
+ id text PRIMARY KEY,
+ room_id text NOT NULL REFERENCES native_kanban_boards(room_id) ON DELETE CASCADE,
+ creator_id text REFERENCES accounts(id) ON DELETE SET NULL,
+ assignee_id text REFERENCES accounts(id) ON DELETE SET NULL,
+ source_message_id text,
+ title text NOT NULL CHECK(char_length(title) BETWEEN 1 AND 120),
+ lane text NOT NULL CHECK(lane IN ('todo','doing','done')),
+ position bigint NOT NULL CHECK(position BETWEEN 0 AND 2147483647),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS native_kanban_order_idx ON native_kanban_cards(room_id,lane,position,id);
+CREATE INDEX IF NOT EXISTS native_kanban_creation_idx ON native_kanban_cards(room_id,created_at DESC,id DESC);
+CREATE INDEX IF NOT EXISTS native_kanban_creator_idx ON native_kanban_cards(creator_id);
+CREATE INDEX IF NOT EXISTS native_kanban_assignee_idx ON native_kanban_cards(assignee_id);
+CREATE TABLE IF NOT EXISTS native_kanban_operations (
+ room_id text NOT NULL REFERENCES native_kanban_boards(room_id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ card_id text NOT NULL UNIQUE,
+ request_digest text NOT NULL,
+ PRIMARY KEY(room_id,account_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS native_kanban_operation_account_idx ON native_kanban_operations(account_id);
+CREATE OR REPLACE FUNCTION native_kanban_release_departed_assignee() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF OLD.left_at IS NULL AND NEW.left_at IS NOT NULL THEN
+  UPDATE native_kanban_cards SET assignee_id=NULL,revision=revision+1,updated_at=clock_timestamp()
+   WHERE room_id=NEW.room_id AND assignee_id=NEW.account_id;
+  IF FOUND THEN
+   UPDATE native_kanban_boards SET revision=revision+1 WHERE room_id=NEW.room_id;
+  END IF;
+ END IF;
+ RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS native_kanban_release_departed_assignee ON native_group_members;
+CREATE TRIGGER native_kanban_release_departed_assignee AFTER UPDATE OF left_at ON native_group_members
+ FOR EACH ROW EXECUTE FUNCTION native_kanban_release_departed_assignee();
+COMMIT;

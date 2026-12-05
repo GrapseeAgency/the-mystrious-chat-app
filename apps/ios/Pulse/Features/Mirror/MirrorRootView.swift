@@ -4873,6 +4873,10 @@ private struct MirrorKanbanBuilder: View {
     @State private var title = ""
     @State private var column = "todo"
     @State private var busy = false
+    @State private var roster: [WireKanbanAssignee] = []
+    @State private var assignee: String?
+    @State private var boardReady = false
+    @State private var canEdit = false
     @State private var submission: Task<Void, Never>?
 
     private let columns: [(id: String, label: String)] = [
@@ -4900,33 +4904,54 @@ private struct MirrorKanbanBuilder: View {
                         .buttonStyle(.plain)
                     }
                 }
-                MirrorTrayAction(label: "Add card", disabled: title.trimmingCharacters(in: .whitespaces).isEmpty || busy) { send() }
+                if !roster.isEmpty {
+                    Picker("Assigned to", selection: $assignee) {
+                        Text("Unassigned").tag(nil as String?)
+                        ForEach(roster) { person in Text(person.name).tag(Optional(person.id)) }
+                    }
+                }
+                if !boardReady { Text("Loading task board…").font(.caption).foregroundStyle(.secondary) }
+                else if !canEdit { Text("This board is read-only.").font(.caption).foregroundStyle(.secondary) }
+                MirrorTrayAction(label: "Add card", disabled: !boardReady || !canEdit ||
+                    title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || busy) { send() }
             }
         }
         .disabled(busy)
+        .task(id: session.sessionGeneration) {
+            let client = session.api, epoch = session.sessionGeneration
+            guard let page = try? await client.kanbanBoard(conversationId: row.id),
+                  !Task.isCancelled, session.sessionGeneration == epoch, session.api.baseURL == client.baseURL,
+                  session.api.authToken == client.authToken else { return }
+            roster = page.assignees ?? []
+            canEdit = page.canEdit != false
+            boardReady = true
+        }
         .onDisappear { submission?.cancel() }
         .onChange(of: session.sessionGeneration) { _, _ in submission?.cancel(); dismiss() }
     }
 
     private func send() {
-        guard !busy, session.ready, session.viewer != nil else { return }
+        guard !busy, boardReady, canEdit, session.ready, session.viewer != nil else { return }
         let client = session.api, epoch = session.sessionGeneration
         busy = true
-        let t = title.trimmingCharacters(in: .whitespaces)
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let selectedColumn = column, selectedAssignee = assignee
         submission = Task { @MainActor in
             defer { if session.sessionGeneration == epoch { busy = false } }
             do {
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch else { return }
+                guard session.sessionGeneration == epoch, session.api.baseURL == client.baseURL,
+                      session.api.authToken == client.authToken else { return }
                 _ = try await client.createKanbanCard(
                     conversationId: row.id,
                     title: t,
-                    column: column,
-                    assigneeId: nil,
+                    column: selectedColumn,
+                    assigneeId: selectedAssignee,
                     messageId: nil
                 )
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch else { return }
+                guard session.sessionGeneration == epoch, session.api.baseURL == client.baseURL,
+                      session.api.authToken == client.authToken else { return }
                 dismiss()
                 onSent()
             } catch is CancellationError { }

@@ -1403,6 +1403,13 @@ interface PulseRepository {
     suspend fun clearReviewedWhiteboard(conversationId: String, version: Long, resetAt: Long): Result<WhiteboardClearResultDto> =
         Result.failure(UnsupportedOperationException("Reviewed whiteboard clear is unavailable."))
 
+    fun boundKanban(room: String): PulseRepository? = null
+    suspend fun editReviewedKanban(card: KanbanCardDto, title: String? = null, column: String? = null,
+        assigneeId: String? = null, clearAssignee: Boolean = false, position: Long? = null): Result<KanbanCardDto> =
+        Result.failure(UnsupportedOperationException("Reviewed task editing is unavailable."))
+    suspend fun deleteReviewedKanban(card: KanbanCardDto): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed task deletion is unavailable."))
+
     /** GET board - cards ordered column → position → createdAt. */
     suspend fun kanbanBoard(conversationId: String): Result<KanbanPageDto>
 

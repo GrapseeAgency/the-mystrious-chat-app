@@ -188,6 +188,8 @@ public final class StoriesSessionModel: ObservableObject {
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "kanban-create":
+                guard intent.payload["_gateway"] == api.baseURL.absoluteString, api.authToken != nil,
+                      session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { continue }
                 do {
                     _ = try await api.createKanbanCardCore(conversationId: intent.targetId,
                         title: intent.payload["title"].flatMap { $0.isEmpty ? nil : $0 },
@@ -195,10 +197,11 @@ public final class StoriesSessionModel: ObservableObject {
                         assigneeId: intent.payload["assigneeId"].flatMap { $0.isEmpty ? nil : $0 },
                         messageId: intent.payload["messageId"].flatMap { $0.isEmpty ? nil : $0 },
                         clientId: intent.clientId)
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
-                } catch let failure as PulseAPIClient.Failure where failure.kind == .validation || failure.kind == .notFound {
-                    guard ownsSession, !Task.isCancelled else { return }
+                } catch let failure as PulseAPIClient.Failure where [400,403,404].contains(failure.status ?? 0) ||
+                    failure.status == 410 && failure.code == "kanban_creation_gone" && failure.receiptClientId == intent.clientId {
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "reminder-create":

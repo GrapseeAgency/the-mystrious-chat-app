@@ -131,6 +131,13 @@ public struct WireKanbanCard: Codable, Hashable, Sendable {
     public let createdAt: String?
     public let updatedAt: String?
     public let sourceMessageId: String?
+    public var sourceRevoked: Bool? = nil
+    public var cardRevision: Int64? = nil
+}
+
+public struct WireKanbanAssignee: Codable, Hashable, Sendable, Identifiable {
+    public let id: String
+    public let name: String
 }
 
 public struct WireKanbanPage: Codable, Sendable {
@@ -142,6 +149,9 @@ public struct WireKanbanPage: Codable, Sendable {
     public let userId: String
     public let conversationId: String
     public let cards: [WireKanbanCard]
+    public var assignees: [WireKanbanAssignee]? = nil
+    public var canEdit: Bool? = nil
+    public var canModerate: Bool? = nil
 }
 
 public struct WireKanbanCardEnvelope: Codable, Sendable {
@@ -149,6 +159,10 @@ public struct WireKanbanCardEnvelope: Codable, Sendable {
     public let userId: String
     public let conversationId: String
     public let card: WireKanbanCard?
+    public var clientId: String? = nil
+    public var reviewedSourceMessageId: String? = nil
+    public var replayed: Bool? = nil
+    public var previousRevision: Int64? = nil
 }
 
 // MARK: - Events (F-RO-05)

@@ -2184,15 +2184,20 @@ fun ChatRoomScreen(
     }
     if (viewModel.kanbanOpen) {
         androidx.compose.runtime.key(viewerId, viewModel.conversationId) {
+            val binding = remember(viewModel, viewerId, viewModel.conversationId) { viewModel.bindKanbanBoard() }
             KanbanSheet(
                 conversationId = viewModel.conversationId,
                 viewerId = viewerId ?: "",
                 isAdmin = viewModel.isAdmin(),
-                prefillTitle = viewModel.kanbanSourceTitle?.take(80), // audit D2 fix: was dead `let { null }`
-                loadBoard = { viewModel.kanbanBoard(viewModel.conversationId) },
-                onAddCard = { title, column, assigneeId -> viewModel.createKanbanCard(title, column, assigneeId) },
-                onMoveCard = { cardId, column, position -> viewModel.moveKanbanCard(cardId, column, position) },
-                onDeleteCard = { cardId -> viewModel.deleteKanbanCard(cardId) },
+                prefillTitle = viewModel.kanbanSourceTitle,
+                loadBoard = { binding?.kanbanBoard(viewModel.conversationId)?.getOrNull() },
+                onAddCard = { title, column, assigneeId ->
+                    binding?.let { viewModel.createKanbanCard(title, column, assigneeId, binding = it) } ?: false
+                },
+                onEditCard = { card, title, assignee, clear, lane ->
+                    binding?.editReviewedKanban(card, title = title, assigneeId = assignee, clearAssignee = clear, column = lane)?.isSuccess == true
+                },
+                onDeleteCard = { card -> binding?.deleteReviewedKanban(card)?.isSuccess == true },
                 onDismiss = { viewModel.kanbanOpen = false },
             )
         }
@@ -2339,7 +2344,7 @@ fun ChatRoomScreen(
                 null
             },
             onAddToBoard = {
-                viewModel.addMessageToBoard(target.id, target.body)
+                viewModel.addMessageToBoard(target.id)
                 actionTarget = null
             },
             // R3-B item 6 - web "Convert to task": one-shot POST

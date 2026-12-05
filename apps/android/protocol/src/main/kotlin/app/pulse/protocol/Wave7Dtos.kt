@@ -199,7 +199,12 @@ data class KanbanCardDto(
     val updatedAt: String? = null,
     /** Present when the card was converted from a chat message. */
     val sourceMessageId: String? = null,
+    val cardRevision: Long? = null,
+    val sourceRevoked: Boolean = false,
 )
+
+@Serializable
+data class KanbanAssignee(val id: String, val name: String)
 
 @Serializable
 data class KanbanPageDto(
@@ -211,6 +216,9 @@ data class KanbanPageDto(
     val boardRev: Int = 0,
     val hasMore: Boolean = false,
     val nextCursor: String? = null,
+    val assignees: List<KanbanAssignee> = emptyList(),
+    val canEdit: Boolean? = null,
+    val canModerate: Boolean? = null,
 )
 
 @Serializable

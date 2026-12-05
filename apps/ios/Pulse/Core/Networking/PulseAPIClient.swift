@@ -3350,29 +3350,49 @@ public struct PulseAPIClient: Sendable {
     }
 
     // MARK: kanban
+    private func nativeKanbanCard(_ id: String) -> Bool {
+        id.range(of: #"^kc_[a-f0-9]{32}$"#, options: .regularExpression) != nil
+    }
+
+    private func verifyKanbanRoster(_ page: WireKanbanPage) throws {
+        if page.canEdit != nil || page.cards.contains(where: { nativeKanbanCard($0.id) }) {
+            guard page.canEdit != nil, page.canModerate != nil, let roster = page.assignees, roster.count <= 250,
+                  Set(roster.map(\.id)).count == roster.count, roster.allSatisfy({ !$0.id.isEmpty && !$0.name.isEmpty }) else {
+                throw Failure(kind: .validation, message: "Invalid task board roster.")
+            }
+        }
+    }
 
     /// GET /api/conversations/{id}/kanban?userId= → { cards }.
     public func kanbanBoard(conversationId: String) async throws -> WireKanbanPage {
-        let page: WireKanbanPage = try await get("/api/conversations/\(q(conversationId))/kanban?userId=\(q(userId))")
+        let page: WireKanbanPage = try await get("/api/conversations/\(q(conversationId))/kanban?userId=\(q(userId))", rejectsRedirects: true)
         guard page.boardReceiptVersion == 1, page.userId == userId, page.conversationId == conversationId,
               page.cards.count <= 500, Set(page.cards.map(\.id)).count == page.cards.count else {
             throw Failure(kind: .validation, message: "Complete board was not confirmed.")
         }
         for card in page.cards { try requireBoardCard(card, room: conversationId) }
+        try verifyKanbanRoster(page)
         return page
     }
 
     /// POST /api/conversations/{id}/kanban { userId, title?, column?, assigneeId?, messageId? } → { card }.
     public func createKanbanCard(conversationId: String, title: String?, column: String?, assigneeId: String?, messageId: String?) async throws -> WireKanbanCard {
-        // Section 10 item 6: journaled card-creation identity.
-        let intent = await PulseSection8Journal.shared.enqueue(owner: userId, kind: "kanban-create", targetId: conversationId,
-            payload: ["title": title ?? "", "column": column ?? "", "assigneeId": assigneeId ?? "", "messageId": messageId ?? ""])
+        let payload = ["title": title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "", "column": column ?? "",
+            "assigneeId": assigneeId ?? "", "messageId": messageId ?? "", "_gateway": baseURL.absoluteString]
+        guard authToken?.isEmpty == false,
+              let intent = await PulseSection8Journal.shared.enqueueOrReuseKanban(owner: userId, room: conversationId, payload: payload) else {
+            throw Failure(kind: .validation, message: "Could not save this task request.")
+        }
         do {
+            try Task.checkCancellation()
             let card = try await createKanbanCardCore(conversationId: conversationId, title: title, column: column,
                 assigneeId: assigneeId, messageId: messageId, clientId: intent.clientId)
+            try Task.checkCancellation()
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             return card
-        } catch let failure as Failure where failure.kind == .notFound || failure.kind == .forbidden {
+        } catch let failure as Failure where [400,403,404].contains(failure.status ?? 0) ||
+            failure.status == 410 && failure.code == "kanban_creation_gone" && failure.receiptClientId == intent.clientId {
+            try Task.checkCancellation()
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             throw failure
         }
@@ -3386,10 +3406,19 @@ public struct PulseAPIClient: Sendable {
         if let assigneeId { body["assigneeId"] = assigneeId }
         if let messageId { body["messageId"] = messageId }
         if let clientId { body["clientId"] = clientId }
-        let data = try await postRaw("/api/conversations/\(q(conversationId))/kanban", body: body)
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/kanban", body: body, rejectsRedirects: true)
         let card = try acceptedBoardCard(data, room: conversationId)
+        let native = nativeKanbanCard(card.id)
+        if native {
+            let proof = try envelope(WireKanbanCardEnvelope.self, from: data)
+            guard let clientId, proof.clientId == clientId, proof.reviewedSourceMessageId == (messageId ?? "") else {
+                throw Failure(kind: .validation, message: "The task operation was not confirmed.")
+            }
+            if proof.replayed == true { return card }
+        }
         guard card.createdById == userId, card.column == (column ?? "todo"), card.assigneeId == assigneeId,
-              card.sourceMessageId == messageId, (title == nil && messageId != nil) || card.title == title?.trimmingCharacters(in: .whitespacesAndNewlines) else {
+              card.sourceMessageId == messageId || (native && card.sourceRevoked == true && card.sourceMessageId == nil),
+              (title == nil && messageId != nil) || card.title == title?.trimmingCharacters(in: .whitespacesAndNewlines) else {
             throw Failure(kind: .validation, message: "Task creation was not confirmed.")
         }
         return card
@@ -3400,27 +3429,42 @@ public struct PulseAPIClient: Sendable {
     public func kanbanBoardPage(conversationId: String, limit: Int, cursor: String?) async throws -> WireKanbanPage {
         var path = "/api/conversations/\(q(conversationId))/kanban?userId=\(q(userId))&limit=\(limit)"
         if let cursor { path += "&cursor=\(q(cursor))" }
-        let page: WireKanbanPage = try await get(path)
+        let page: WireKanbanPage = try await get(path, rejectsRedirects: true)
         guard page.boardReceiptVersion == 1, page.userId == userId, page.conversationId == conversationId,
               page.cards.count <= limit, Set(page.cards.map(\.id)).count == page.cards.count else {
             throw Failure(kind: .validation, message: "Board page was not confirmed.")
         }
-        if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
+        for card in page.cards { try requireBoardCard(card, room: conversationId) }
+        try verifyKanbanRoster(page)
+        if page.hasMore == true && ((page.nextCursor ?? "").isEmpty || page.nextCursor == cursor) {
             throw Failure(kind: .server, message: "The gateway did not return a board cursor.")
         }
         return page
     }
 
     /// PATCH /api/kanban/{cardId} { userId, title?, column?, assigneeId?, position? } → { card }.
-    public func updateKanbanCard(_ cardId: String, title: String?, column: String?, assigneeId: String?, clearAssignee: Bool, position: Int?) async throws -> WireKanbanCard {
+    public func updateKanbanCard(_ cardId: String, title: String?, column: String?, assigneeId: String?,
+        clearAssignee: Bool, position: Int?, review: WireKanbanCard? = nil) async throws -> WireKanbanCard {
         var body: [String: Any] = ["userId": userId]
+        if nativeKanbanCard(cardId) {
+            guard let review, review.id == cardId, let room = review.conversationId, let revision = review.cardRevision else {
+                throw Failure(kind: .validation, message: "Review the current task before editing.")
+            }
+            body["conversationId"] = room; body["expectedRevision"] = revision
+        }
         if let title { body["title"] = title }
         if let column { body["column"] = column }
         if clearAssignee { body["assigneeId"] = NSNull() }
         else if let assigneeId { body["assigneeId"] = assigneeId }
         if let position { body["position"] = position }
-        let data = try await patchRaw("/api/kanban/\(q(cardId))", body: body)
-        let card = try acceptedBoardCard(data)
+        let data = try await patchRaw("/api/kanban/\(q(cardId))", body: body, rejectsRedirects: true)
+        let card = try acceptedBoardCard(data, room: review?.conversationId)
+        if let revision = review?.cardRevision, nativeKanbanCard(cardId) {
+            let receipt = try envelope(WireKanbanCardEnvelope.self, from: data)
+            guard receipt.previousRevision == revision, card.cardRevision == revision || card.cardRevision == revision + 1 else {
+                throw Failure(kind: .validation, message: "The task revision was not confirmed.")
+            }
+        }
         guard card.id == cardId, title == nil || card.title == title?.trimmingCharacters(in: .whitespacesAndNewlines),
               column == nil || card.column == column, position == nil || card.position == position,
               clearAssignee ? card.assigneeId == nil : (assigneeId == nil || card.assigneeId == assigneeId) else {
@@ -3430,19 +3474,32 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// DELETE /api/kanban/{cardId}?userId= - creator OR group admin.
-    public func deleteKanbanCard(_ cardId: String) async throws {
-        var request = URLRequest(url: url("/api/kanban/\(q(cardId))?userId=\(q(userId))"))
+    public func deleteKanbanCard(_ cardId: String, review: WireKanbanCard? = nil) async throws {
+        var path = "/api/kanban/\(q(cardId))?userId=\(q(userId))"
+        let native = nativeKanbanCard(cardId)
+        if native {
+            guard let review, review.id == cardId, let room = review.conversationId, let revision = review.cardRevision else {
+                throw Failure(kind: .validation, message: "Review the current task before deleting.")
+            }
+            path += "&conversationId=\(q(room))&expectedRevision=\(revision)"
+        }
+        var request = URLRequest(url: url(path))
         request.httpMethod = "DELETE"
-        let data = try await send(request)
-        struct Receipt: Decodable { let boardReceiptVersion: Int; let userId: String; let conversationId: String; let cardId: String; let ok: Bool }
+        let data = try await send(request, rejectsRedirects: true)
+        struct Receipt: Decodable {
+            let boardReceiptVersion: Int; let userId: String; let conversationId: String; let cardId: String
+            let ok: Bool; let previousRevision: Int64?
+        }
         let receipt = try decoder.decode(Receipt.self, from: data)
-        guard receipt.boardReceiptVersion == 1, receipt.userId == userId, !receipt.conversationId.isEmpty, receipt.cardId == cardId, receipt.ok else {
+        guard receipt.boardReceiptVersion == 1, receipt.userId == userId, !receipt.conversationId.isEmpty, receipt.cardId == cardId, receipt.ok,
+              !native || (receipt.conversationId == review?.conversationId && receipt.previousRevision == review?.cardRevision) else {
             throw Failure(kind: .validation, message: "Task deletion was not confirmed.")
         }
     }
 
     private func requireBoardCard(_ card: WireKanbanCard, room: String) throws {
-        guard !card.id.isEmpty, card.conversationId == room, let title = card.title, !title.isEmpty, title.utf16.count <= 120,
+        guard !card.id.isEmpty, card.conversationId == room, let title = card.title, !title.isEmpty, title.unicodeScalars.count <= 120,
+              !nativeKanbanCard(card.id) || (card.cardRevision ?? 0)>0,
               ["todo", "doing", "done"].contains(card.column ?? ""), let position = card.position, (0...2_147_483_647).contains(position),
               card.createdAt.flatMap(PulseFormat.date) != nil, card.updatedAt.flatMap(PulseFormat.date) != nil else {
             throw Failure(kind: .validation, message: "Board card was not confirmed.")

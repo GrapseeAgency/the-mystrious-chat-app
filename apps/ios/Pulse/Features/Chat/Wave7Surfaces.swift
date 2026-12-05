@@ -239,11 +239,15 @@ final class Wave7RoomActions: ObservableObject {
             if self.kanbanSourceMessage?.id == messageId { self.kanbanSourceMessage = nil }
         })
     }
-    func moveCard(api: PulseAPIClient, cardId: String, column: String) async -> Bool {
-        await roomMutation(operation: { _ = try await api.updateKanbanCard(cardId, title: nil, column: column, assigneeId: nil, clearAssignee: false, position: nil) })
+    func editCard(api: PulseAPIClient, card: WireKanbanCard, title: String?, column: String?,
+                  assignee: String?, clearAssignee: Bool) async -> Bool {
+        await roomMutation(operation: {
+            _ = try await api.updateKanbanCard(card.id, title: title, column: column, assigneeId: assignee,
+                clearAssignee: clearAssignee, position: nil, review: card)
+        })
     }
-    func deleteCard(api: PulseAPIClient, cardId: String) async -> Bool {
-        await roomMutation(operation: { try await api.deleteKanbanCard(cardId) })
+    func deleteCard(api: PulseAPIClient, card: WireKanbanCard) async -> Bool {
+        await roomMutation(success: "Task deleted.", operation: { try await api.deleteKanbanCard(card.id, review: card) })
     }
 
     // MARK: whiteboard
@@ -922,8 +926,8 @@ struct Wave7KanbanSheet: View {
     let prefillTitle: String?
     let loadBoard: () async -> WireKanbanPage?
     let onAddCard: (String, String, String?) async -> Bool
-    let onMoveCard: (String, String) async -> Bool
-    let onDeleteCard: (String) async -> Bool
+    let onEditCard: (WireKanbanCard, String?, String?, String?, Bool) async -> Bool
+    let onDeleteCard: (WireKanbanCard) async -> Bool
     @Environment(\.dismiss) private var dismiss
 
     @StateObject private var operations = PulseRoomOperations()
@@ -932,23 +936,58 @@ struct Wave7KanbanSheet: View {
     @State private var addTitle = ""
     @State private var ticking = true
 
+    @State private var roster: [WireKanbanAssignee] = []
+    @State private var canEdit = false
+    @State private var canModerate = false
+    @State private var editing: WireKanbanCard?
+    @State private var deleting: WireKanbanCard?
+    @State private var editTitle = ""
+    @State private var editAssignee: String?
     @State private var loaded = false
     @State private var loadFailed = false
     private func refresh() async {
         guard let ticket = operations.beginRead() else { return }
         let page = await loadBoard()
         guard operations.accepts(ticket) else { return }
-        if let page { cards = page.cards; loaded = true; loadFailed = false }
-        else { loadFailed = true }
+        if let page {
+            cards = page.cards; roster = page.assignees ?? []; canEdit = page.canEdit != false
+            canModerate = page.canModerate ?? isAdmin
+            loaded = true; loadFailed = false
+        } else {
+            cards = []; roster = []; canEdit = false; canModerate = false; loaded = false; loadFailed = true
+        }
     }
 
     var body: some View {
         NavigationStack {
             Form {
                 if loadFailed {
-                    Section { Text(loaded ? "Could not refresh. Keeping the last confirmed data; retrying." : "Could not load this room. Retrying.").foregroundStyle(.secondary) }
+                    Section { Text("Could not load the current task board. Retrying.").foregroundStyle(.secondary) }
                 } else if !loaded {
                     Section { ProgressView("Loading…") }
+                }
+                if let card = editing {
+                    Section("Edit task") {
+                        TextField("Title", text: $editTitle)
+                        if !roster.isEmpty {
+                            Picker("Assigned to", selection: $editAssignee) {
+                                Text("Unassigned").tag(nil as String?)
+                                ForEach(roster) { person in Text(person.name).tag(Optional(person.id)) }
+                            }
+                        }
+                        Button("Save task") {
+                            let next = editTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+                            let assignment = editAssignee
+                            let cleared = assignment == nil && card.assigneeId != nil
+                            operations.run(key: card.id, operation: {
+                                await onEditCard(card, next == card.title ? nil : next, nil,
+                                    assignment == card.assigneeId ? nil : assignment, cleared)
+                            }, onSuccess: { editing = nil })
+                        }
+                        .disabled(!canEdit || editTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                            editTitle.unicodeScalars.count > 120 || operations.pending.contains(card.id))
+                        Button("Cancel", role: .cancel) { editing = nil }
+                    }
                 }
                 ForEach(PulseWave7Logic.kanbanColumns, id: \.self) { col in
                     Section {
@@ -956,7 +995,7 @@ struct Wave7KanbanSheet: View {
                             cardRow(card, col: col)
                         }
                         if addColumn == col {
-                            TextField("Task title", text: $addTitle).disabled(operations.pending.contains("create"))
+                            TextField("Task title", text: $addTitle).disabled(!canEdit || operations.pending.contains("create"))
                             Button("Add card") {
                                 let trimmed = addTitle.trimmingCharacters(in: .whitespaces)
                                 if !trimmed.isEmpty {
@@ -965,7 +1004,7 @@ struct Wave7KanbanSheet: View {
                                     })
                                 }
                             }
-                            .disabled(operations.pending.contains("create"))
+                            .disabled(!canEdit || operations.pending.contains("create"))
                         }
                     } header: {
                         HStack {
@@ -976,11 +1015,20 @@ struct Wave7KanbanSheet: View {
                                 addTitle = prefillTitle ?? ""
                             }
                             .font(.caption)
-                            .disabled(operations.pending.contains("create"))
+                            .disabled(!canEdit || operations.pending.contains("create"))
                         }
                     }
                 }
             }
+            .confirmationDialog("Delete this task?", isPresented: Binding(
+                get: { deleting != nil }, set: { if !$0 { deleting = nil } }
+            ), presenting: deleting) { card in
+                Button("Delete task", role: .destructive) {
+                    guard canEdit else { return }
+                    operations.run(key: card.id, operation: { await onDeleteCard(card) })
+                }
+                Button("Cancel", role: .cancel) { deleting = nil }
+            } message: { card in Text(card.title ?? "This task") }
             .modifier(Wave7SeasonalToolChrome())
             .navigationTitle("Kanban")
             .navigationBarTitleDisplayMode(.inline)
@@ -1017,6 +1065,9 @@ struct Wave7KanbanSheet: View {
                 Text(card.title ?? "")
                     .font(.subheadline)
                     .lineLimit(2)
+                if card.sourceRevoked == true {
+                    Text("Linked message unavailable").font(.caption2).foregroundStyle(.secondary)
+                }
                 let who = [card.assigneeName.map { "→ \($0)" }, card.createdByName.map { "by \($0)" }]
                     .compactMap { $0 }.joined(separator: " · ")
                 if !who.isEmpty {
@@ -1024,24 +1075,25 @@ struct Wave7KanbanSheet: View {
                 }
             }
             Spacer()
-            if col != "todo" {
-                Button { operations.run(key: card.id, operation: { await onMoveCard(card.id, "todo") }) } label: { Text("‹").font(.title3) }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("Move to To do")
-            }
-            if col != "doing" && col != "done" {
-                Button { operations.run(key: card.id, operation: { await onMoveCard(card.id, "doing") }) } label: { Text("›").font(.title3) }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("Move to Doing")
-            }
-            if col == "doing" {
-                Button { operations.run(key: card.id, operation: { await onMoveCard(card.id, "done") }) } label: { Text("›").font(.title3) }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("Move to Done")
-            }
-            if card.createdById == viewerId || isAdmin {
-                Button { operations.run(key: card.id, operation: { await onDeleteCard(card.id) }) } label: { Image(systemName: "xmark").foregroundStyle(.red) }
-                    .buttonStyle(.borderless)
+            if canEdit {
+                Menu("Task actions") {
+                    Button("Edit task") { editing = card; editTitle = card.title ?? ""; editAssignee = card.assigneeId }
+                    if col != "todo" {
+                        let previous = col == "done" ? "doing" : "todo"
+                        Button("Move to \(headerLabel(previous))") {
+                            operations.run(key: card.id, operation: { await onEditCard(card, nil, previous, nil, false) })
+                        }
+                    }
+                    if col != "done" {
+                        let next = col == "todo" ? "doing" : "done"
+                        Button("Move to \(headerLabel(next))") {
+                            operations.run(key: card.id, operation: { await onEditCard(card, nil, next, nil, false) })
+                        }
+                    }
+                    if card.createdById == viewerId || canModerate {
+                        Button("Delete task", role: .destructive) { deleting = card }
+                    }
+                }
             }
         }
         .disabled(operations.pending.contains(card.id))

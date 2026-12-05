@@ -453,13 +453,22 @@ class PulseRepositoryImpl constructor(
                         intent.clientId)
                 }
                 "kanban-create" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    api.createKanbanCard(intent.targetId, owner,
-                        (body["title"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["column"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["assigneeId"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["messageId"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        intent.clientId)
+                    val binding = captureSignedGateway() ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                    if (binding.account.owner != owner || binding.account.epoch != epoch ||
+                        (body["_gateway"] as? JsonPrimitive)?.content != binding.account.gateway) continue
+                    val result = inSignedGateway(binding) {
+                        it.createKanbanCard(intent.targetId, owner, (body["title"] as? JsonPrimitive)?.content,
+                            (body["column"] as? JsonPrimitive)?.content, (body["assigneeId"] as? JsonPrimitive)?.content,
+                            (body["messageId"] as? JsonPrimitive)?.content, intent.clientId)
+                    }
+                    if (!signedGatewayCurrent(binding)) return
+                    if (result is PulseResult.Failure && result.status == 410 &&
+                        result.code == "kanban_creation_gone" && result.receiptClientId == intent.clientId) {
+                        section8Journal.confirm(owner, intent.clientId)
+                        continue
+                    }
+                    result
                 }
                 "reminder-create" -> {
                     val binding = captureSignedGateway() ?: continue
@@ -7393,23 +7402,69 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun kanbanBoard(conversationId: String): Result<KanbanPageDto> =
-        ownedAccountRequest { api.kanbanBoard(conversationId, it) }
-
-    override suspend fun createKanbanCard(conversationId: String, title: String?, column: String?, assigneeId: String?, messageId: String?): Result<KanbanCardDto> {
-        // Section 10 item 6: durable card-creation identity (lost-ACK replay).
-        val intent = runCatching {
-            section8Journal.enqueue(viewerId ?: "", "kanban-create", conversationId,
-                kotlinx.serialization.json.buildJsonObject {
-                    if (title != null) put("title", kotlinx.serialization.json.JsonPrimitive(title))
-                    if (column != null) put("column", kotlinx.serialization.json.JsonPrimitive(column))
-                    if (assigneeId != null) put("assigneeId", kotlinx.serialization.json.JsonPrimitive(assigneeId))
-                    if (messageId != null) put("messageId", kotlinx.serialization.json.JsonPrimitive(messageId))
-                })
-        }.getOrNull()
-        return ownedAccountRequest { api.createKanbanCard(conversationId, it, title, column, assigneeId, messageId, intent?.clientId) }
-            .onSuccess { intent?.let { i -> section8Journal.confirm(viewerId ?: "", i.clientId) } }
+    override fun boundKanban(room: String): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        suspend fun <T> request(target: String, block: suspend (PulseApi) -> PulseResult<T>): Result<T> =
+            if (target != room) Result.failure(IllegalArgumentException("Task belongs to another room."))
+            else signedGatewayResult(inSignedGateway(binding, block))
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun kanbanBoard(conversationId: String): Result<KanbanPageDto> =
+                request(conversationId) { it.kanbanBoard(room, owner) }
+            override suspend fun createKanbanCard(conversationId: String, title: String?, column: String?,
+                assigneeId: String?, messageId: String?): Result<KanbanCardDto> =
+                if (conversationId != room) Result.failure(IllegalArgumentException("Task belongs to another room."))
+                else createScopedKanban(binding, room, title, column, assigneeId, messageId)
+            override suspend fun editReviewedKanban(card: KanbanCardDto, title: String?, column: String?,
+                assigneeId: String?, clearAssignee: Boolean, position: Long?): Result<KanbanCardDto> =
+                request(card.conversationId) { it.updateKanbanCard(card.id, owner, title, column, assigneeId, clearAssignee, position, card) }
+            override suspend fun deleteReviewedKanban(card: KanbanCardDto): Result<Unit> =
+                request(card.conversationId) { it.deleteKanbanCard(card.id, owner, card) }.map { Unit }
+        }
     }
+
+    private suspend fun createScopedKanban(binding: SignedGatewayBinding, room: String, title: String?, column: String?,
+        assigneeId: String?, messageId: String?): Result<KanbanCardDto> {
+        val owner = binding.account.owner
+        if (!signedGatewayCurrent(binding)) return Result.failure(IllegalStateException("Reopen the original signed-in task board."))
+        val payload = buildJsonObject {
+            put("_gateway", binding.account.gateway)
+            title?.trim()?.takeIf { it.isNotEmpty() }?.let { put("title", it) }
+            column?.trim()?.takeIf { it.isNotEmpty() }?.let { put("column", it) }
+            assigneeId?.trim()?.takeIf { it.isNotEmpty() }?.let { put("assigneeId", it) }
+            messageId?.trim()?.takeIf { it.isNotEmpty() }?.let { put("messageId", it) }
+        }
+        val intent = try { section8Journal.enqueueOrReuseKanban(owner, room, payload) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (e: Exception) { return Result.failure(e) }
+        val reply = inSignedGateway(binding) {
+            it.createKanbanCard(room, owner, title, column, assigneeId, messageId, intent.clientId)
+        }
+        if (signedGatewayCurrent(binding) && (reply is PulseResult.Success ||
+            reply is PulseResult.Failure && (reply.status in setOf(400,403,404) ||
+                reply.status == 410 && reply.code == "kanban_creation_gone" && reply.receiptClientId == intent.clientId))) {
+            section8Journal.confirm(owner, intent.clientId)
+        }
+        return signedGatewayResult(reply)
+    }
+
+    override suspend fun kanbanBoard(conversationId: String): Result<KanbanPageDto> =
+        boundKanban(conversationId)?.kanbanBoard(conversationId)
+            ?: Result.failure(IllegalStateException("Reopen the original signed-in task board."))
+
+    override suspend fun createKanbanCard(conversationId: String, title: String?, column: String?, assigneeId: String?, messageId: String?): Result<KanbanCardDto> =
+        boundKanban(conversationId)?.createKanbanCard(conversationId, title, column, assigneeId, messageId)
+            ?: Result.failure(IllegalStateException("Reopen the original signed-in task board."))
+
+    override suspend fun editReviewedKanban(card: KanbanCardDto, title: String?, column: String?,
+        assigneeId: String?, clearAssignee: Boolean, position: Long?): Result<KanbanCardDto> =
+        boundKanban(card.conversationId)?.editReviewedKanban(card, title, column, assigneeId, clearAssignee, position)
+            ?: Result.failure(IllegalStateException("Reopen the original signed-in task board."))
+
+    override suspend fun deleteReviewedKanban(card: KanbanCardDto): Result<Unit> =
+        boundKanban(card.conversationId)?.deleteReviewedKanban(card)
+            ?: Result.failure(IllegalStateException("Reopen the original signed-in task board."))
 
     override suspend fun updateKanbanCard(cardId: String, title: String?, column: String?, assigneeId: String?, clearAssignee: Boolean, position: Long?): Result<KanbanCardDto> =
         ownedAccountRequest { api.updateKanbanCard(cardId, it, title, column, assigneeId, clearAssignee, position) }

@@ -2359,7 +2359,7 @@ class PulseApi(
         if (gateway().isBlank()) return offlineFailure
         return try {
             val res = http.delete(
-                url("$path?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")),
+                url(path + (if ('?' in path) "&" else "?") + "userId=" + java.net.URLEncoder.encode(userId, "UTF-8")),
             ) { authHeader() }
             val text = res.bodyAsText()
             if (res.status.isSuccess()) {
@@ -3294,8 +3294,9 @@ class PulseApi(
     }
 
     private fun requireBoardCard(card: KanbanCardDto, room: String) {
-        require(card.id.isNotBlank() && card.conversationId == room && card.title.isNotBlank() && card.title.length <= 120 &&
-            card.column in listOf("todo", "doing", "done") && card.position in 0..2_147_483_647L) { "Board card was not confirmed." }
+        require(card.id.isNotBlank() && card.conversationId == room && card.title.isNotBlank() && card.title.codePointCount(0, card.title.length) <= 120 &&
+            card.column in listOf("todo", "doing", "done") && card.position in 0..2_147_483_647L &&
+            (!nativeKanbanCardId.matches(card.id) || card.cardRevision?.let { it > 0 } == true)) { "Board card was not confirmed." }
         java.time.Instant.parse(requireNotNull(card.createdAt))
         java.time.Instant.parse(requireNotNull(card.updatedAt))
     }
@@ -3555,29 +3556,42 @@ class PulseApi(
         }
     }
 
+    private val nativeKanbanCardId = Regex("kc_[a-f0-9]{32}")
+
+    private fun verifyKanbanRoster(page: KanbanPageDto) {
+        if (page.canEdit != null || page.cards.any { nativeKanbanCardId.matches(it.id) }) {
+            check(page.canEdit != null && page.canModerate != null && page.boardRev >= 0 &&
+                page.assignees.size <= 250 && page.assignees.distinctBy { it.id }.size == page.assignees.size &&
+                page.assignees.all { it.id.isNotBlank() && it.name.isNotBlank() }) { "Invalid task board roster." }
+        }
+    }
+
     /** GET /api/conversations/{id}/kanban?userId= → { cards } ordered column → position → createdAt. */
     suspend fun kanbanBoard(conversationId: String, userId: String): PulseResult<KanbanPageDto> =
-        get("/api/conversations/$conversationId/kanban?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
+        get("/api/conversations/${anuxeveQuery(conversationId)}/kanban?userId=" + anuxeveQuery(userId), fresh = true) {
             PulseJson.decodeFromString(KanbanPageDto.serializer(), it).also { page ->
                 require(page.boardReceiptVersion == 1 && page.userId == userId && page.conversationId == conversationId &&
                     page.cards.size <= 500 && page.cards.map { card -> card.id }.distinct().size == page.cards.size) { "Complete board was not confirmed." }
                 page.cards.forEach { card -> requireBoardCard(card, conversationId) }
+                verifyKanbanRoster(page)
             }
         }
 
     /** Section 10 item 8: bounded board page (limit 1..200) - large boards
      * load incrementally instead of failing at the 500-card snapshot. */
     suspend fun kanbanBoardPage(conversationId: String, userId: String, limit: Int, cursor: String?): PulseResult<KanbanPageDto> {
-        var url = "/api/conversations/$conversationId/kanban?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
+        var url = "/api/conversations/${anuxeveQuery(conversationId)}/kanban?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
             "&limit=" + limit
         if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(url) {
+        return get(url, fresh = true) {
             val page = PulseJson.decodeFromString(KanbanPageDto.serializer(), it)
             require(page.boardReceiptVersion == 1 && page.userId == userId && page.conversationId == conversationId &&
                 page.cards.size <= limit && page.cards.map { card -> card.id }.distinct().size == page.cards.size) {
                 "Board page was not confirmed."
             }
-            if (page.hasMore && page.nextCursor.isNullOrBlank())
+            page.cards.forEach { requireBoardCard(it, conversationId) }
+            verifyKanbanRoster(page)
+            if (page.hasMore && (page.nextCursor.isNullOrBlank() || page.nextCursor == cursor))
                 throw kotlinx.serialization.SerializationException("Board page missing its cursor")
             page
         }
@@ -3594,7 +3608,7 @@ class PulseApi(
         clientId: String? = null,
     ): PulseResult<KanbanCardDto> =
         post(
-            "/api/conversations/$conversationId/kanban",
+            "/api/conversations/${anuxeveQuery(conversationId)}/kanban",
             buildJsonObject {
                 put("userId", userId)
                 if (!title.isNullOrBlank()) put("title", title)
@@ -3606,9 +3620,22 @@ class PulseApi(
             },
         ) { raw ->
             cardOf(raw, userId, conversationId).also { card ->
-                require(card.createdById == userId && card.column == column?.takeIf { it.isNotBlank() }.orEmpty().ifEmpty { "todo" } &&
-                    card.assigneeId == assigneeId?.takeIf { it.isNotBlank() } && card.sourceMessageId == messageId?.takeIf { it.isNotBlank() } &&
-                    ((title.isNullOrBlank() && !messageId.isNullOrBlank()) || card.title == title?.trim())) { "Task creation was not confirmed." }
+                val root = PulseJson.parseToJsonElement(raw).jsonObject
+                val native = nativeKanbanCardId.matches(card.id)
+                if (native) {
+                    require(clientId != null && root["clientId"] == JsonPrimitive(clientId) &&
+                        root["reviewedSourceMessageId"] == JsonPrimitive(messageId.orEmpty())) {
+                        "The task operation was not confirmed."
+                    }
+                }
+                if (!native || root["replayed"] != JsonPrimitive(true)) {
+                    require(card.createdById == userId && card.column == column?.takeIf { it.isNotBlank() }.orEmpty().ifEmpty { "todo" } &&
+                        card.assigneeId == assigneeId?.takeIf { it.isNotBlank() } &&
+                        (card.sourceMessageId == messageId?.takeIf { it.isNotBlank() } || native && card.sourceRevoked && card.sourceMessageId == null) &&
+                        ((title.isNullOrBlank() && !messageId.isNullOrBlank()) || card.title == title?.trim())) {
+                        "Task creation was not confirmed."
+                    }
+                }
             }
         }
 
@@ -3621,11 +3648,20 @@ class PulseApi(
         assigneeId: String? = null,
         clearAssignee: Boolean = false,
         position: Long? = null,
-    ): PulseResult<KanbanCardDto> =
-        patch(
+        review: KanbanCardDto? = null,
+    ): PulseResult<KanbanCardDto> {
+        val revision = review?.cardRevision
+        if (nativeKanbanCardId.matches(cardId) && (review == null || review.id != cardId || revision == null || review.conversationId.isBlank())) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Review the current task before editing.")
+        }
+        return patch(
             "/api/kanban/" + java.net.URLEncoder.encode(cardId, "UTF-8"),
             buildJsonObject {
                 put("userId", userId)
+                if (review != null && revision != null) {
+                    put("conversationId", review.conversationId)
+                    put("expectedRevision", revision)
+                }
                 if (title != null) put("title", title)
                 if (column != null) put("column", column)
                 if (clearAssignee) put("assigneeId", null as String?)
@@ -3633,7 +3669,12 @@ class PulseApi(
                 if (position != null) put("position", position)
             },
         ) { raw ->
-            cardOf(raw, userId).also { card ->
+            cardOf(raw, userId, review?.conversationId).also { card ->
+                if (revision != null) {
+                    val proof = PulseJson.parseToJsonElement(raw).jsonObject
+                    require(proof["previousRevision"] == JsonPrimitive(revision) &&
+                        card.cardRevision in listOf(revision, revision + 1)) { "The task revision was not confirmed." }
+                }
                 require(card.id == cardId && (title == null || card.title == title.trim()) &&
                     (column == null || card.column == column) && (position == null || card.position == position) &&
                     (if (clearAssignee) card.assigneeId == null else assigneeId.isNullOrBlank() || card.assigneeId == assigneeId)) {
@@ -3641,15 +3682,27 @@ class PulseApi(
                 }
             }
         }
+    }
 
     /** DELETE /api/kanban/{cardId}?userId= - creator OR group admin (403 copy verbatim). */
-    suspend fun deleteKanbanCard(cardId: String, userId: String): PulseResult<OkDto> =
-        deleteWithQuery("/api/kanban/" + java.net.URLEncoder.encode(cardId, "UTF-8"), userId) {
-            val receipt = PulseJson.decodeFromString(app.pulse.protocol.KanbanDeleteReceiptDto.serializer(), it)
+    suspend fun deleteKanbanCard(cardId: String, userId: String, review: KanbanCardDto? = null): PulseResult<OkDto> {
+        val revision = review?.cardRevision
+        if (nativeKanbanCardId.matches(cardId) && (review == null || review.id != cardId || revision == null || review.conversationId.isBlank())) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Review the current task before deleting.")
+        }
+        val path = "/api/kanban/" + anuxeveQuery(cardId) +
+            (if (review != null && revision != null) "?conversationId=${anuxeveQuery(review.conversationId)}&expectedRevision=$revision" else "")
+        return deleteWithQuery(path, userId) { raw ->
+            val receipt = PulseJson.decodeFromString(app.pulse.protocol.KanbanDeleteReceiptDto.serializer(), raw)
             require(receipt.boardReceiptVersion == 1 && receipt.userId == userId && receipt.cardId == cardId &&
                 receipt.conversationId.isNotBlank() && receipt.ok) { "Task deletion was not confirmed." }
+            if (review != null && revision != null) {
+                require(receipt.conversationId == review.conversationId &&
+                    PulseJson.parseToJsonElement(raw).jsonObject["previousRevision"] == JsonPrimitive(revision))
+            }
             OkDto(ok = true)
         }
+    }
 
     /** GET /api/conversations/{id}/events?userId= - upcoming asc then past desc, merged ≤50. */
     suspend fun events(conversationId: String, userId: String): PulseResult<EventsPageDto> =

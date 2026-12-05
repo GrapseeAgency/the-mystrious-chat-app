@@ -1058,6 +1058,7 @@ private fun MirrorKanbanContent(
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val bound = remember(repository, conversationId, viewerId) { repository.boundKanban(conversationId) }
     val refreshGate = remember { app.pulse.domain.sync.RoomRefreshGate() }
     var cards by remember { mutableStateOf<List<KanbanCardDto>?>(null) }
     var offline by remember { mutableStateOf(false) }
@@ -1066,28 +1067,36 @@ private fun MirrorKanbanContent(
     var busyIds by remember { mutableStateOf(setOf<String>()) }
     var addingIn by remember { mutableStateOf<String?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
+    var canEdit by remember { mutableStateOf(false) }
+    var canModerate by remember { mutableStateOf(viewerIsAdmin) }
+    var roster by remember { mutableStateOf(emptyList<app.pulse.protocol.KanbanAssignee>()) }
+    var editing by remember { mutableStateOf<KanbanCardDto?>(null) }
+    var deleting by remember { mutableStateOf<KanbanCardDto?>(null) }
 
     var draftRevisions by remember { mutableStateOf(emptyMap<String, Long>()) }
     suspend fun refreshBoard() {
         val ticket = refreshGate.beginRead() ?: return
-        val result = roomRequest { repository.kanbanBoard(conversationId) }
+        val result = roomRequest { requireNotNull(bound).kanbanBoard(conversationId) }
         if (!refreshGate.accepts(ticket)) return
         val page = result.getOrNull()
-        if (page == null) offline = true
-        else { cards = page.cards; synced = true; offline = false }
+        if (page == null) { offline = true; cards = null; canEdit = false; roster = emptyList() }
+        else {
+            cards = page.cards; synced = true; offline = false
+            canEdit = page.canEdit != false; canModerate = page.canModerate ?: viewerIsAdmin; roster = page.assignees
+        }
     }
     LaunchedEffect(conversationId) {
         while (isActive) { refreshBoard(); delay(KANBAN_POLL_MS) }
     }
     fun addCard(column: String) {
         val text = (drafts[column] ?: "").trim()
-        if (text.isEmpty() || addingIn != null) return
+        if (text.isEmpty() || addingIn != null || !canEdit) return
         val revision = draftRevisions[column] ?: 0L
         addingIn = column; notice = null
         refreshGate.beginWrite()
         scope.launch {
             try {
-                val result = roomRequest { repository.createKanbanCard(conversationId, text, column, null, null) }
+                val result = roomRequest { requireNotNull(bound).createKanbanCard(conversationId, text, column, null, null) }
                 if (result.isSuccess) {
                     if ((draftRevisions[column] ?: 0L) == revision) {
                         drafts = drafts + (column to "")
@@ -1099,6 +1108,7 @@ private fun MirrorKanbanContent(
         }
     }
     fun moveCard(card: KanbanCardDto, direction: Int) {
+        if (!canEdit) return
         val from = KANBAN_COLUMNS.indexOf(asKanbanColumn(card.column))
         val to = from + direction
         if (to !in KANBAN_COLUMNS.indices || card.id in busyIds) return
@@ -1107,22 +1117,46 @@ private fun MirrorKanbanContent(
         refreshGate.beginWrite()
         scope.launch {
             try {
-                val result = roomRequest { repository.updateKanbanCard(card.id, null, targetColumn, null, false, null) }
+                val result = roomRequest { requireNotNull(bound).editReviewedKanban(card, column = targetColumn) }
                 if (result.isFailure) notice = "Could not move the card."
             } finally { busyIds = busyIds - card.id; refreshGate.endWrite() }
             refreshBoard()
         }
     }
     fun removeCard(card: KanbanCardDto) {
-        if (card.id in busyIds) return
+        if (!canEdit || card.id in busyIds) return
         busyIds = busyIds + card.id; notice = null
         refreshGate.beginWrite()
         scope.launch {
             try {
-                val result = roomRequest { repository.deleteKanbanCard(card.id) }
+                val result = roomRequest { requireNotNull(bound).deleteReviewedKanban(card) }
                 if (result.isFailure) notice = "Could not delete the card."
             } finally { busyIds = busyIds - card.id; refreshGate.endWrite() }
             refreshBoard()
+        }
+    }
+
+    editing?.let { card ->
+        app.pulse.feature.chat.KanbanEditDialog(card, roster, onDismiss = { editing = null }) { title, assignee, clear ->
+            editing = null
+            if (canEdit && card.id !in busyIds) {
+                busyIds = busyIds + card.id; notice = null
+                refreshGate.beginWrite()
+                scope.launch {
+                    try {
+                        val result = roomRequest { requireNotNull(bound).editReviewedKanban(card,
+                            title = title, assigneeId = assignee, clearAssignee = clear) }
+                        if (result.isFailure) notice = result.exceptionOrNull()?.message ?: "Could not edit the card."
+                    } finally { busyIds = busyIds - card.id; refreshGate.endWrite() }
+                    refreshBoard()
+                }
+            }
+        }
+    }
+    deleting?.let { card ->
+        app.pulse.feature.chat.KanbanDeleteDialog(card, onDismiss = { deleting = null }) {
+            deleting = null
+            removeCard(card)
         }
     }
 
@@ -1161,14 +1195,16 @@ private fun MirrorKanbanContent(
                     adding = addingIn == column,
                     busyIds = busyIds,
                     viewerId = viewerId,
-                    viewerIsAdmin = viewerIsAdmin,
+                    viewerIsAdmin = canModerate,
+                    canEdit = canEdit,
+                    onEdit = { card -> editing = card },
                     onDraft = { value ->
                         draftRevisions = draftRevisions + (column to ((draftRevisions[column] ?: 0L) + 1))
                         drafts = drafts + (column to value)
                     },
                     onAdd = { addCard(column) },
                     onMove = { card, direction -> moveCard(card, direction) },
-                    onDelete = { card -> removeCard(card) },
+                    onDelete = { card -> deleting = card },
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -1187,7 +1223,7 @@ private fun MirrorKanbanContent(
             )
         }
         Text(
-            "Cards sync to everyone in this room within ~1.5s",
+            if (canEdit) "Task changes sync to this room." else "This board is read-only.",
             color = MirrorArt.Faint,
             fontSize = 10.sp,
             textAlign = TextAlign.Center,
@@ -1208,6 +1244,8 @@ private fun MirrorKanbanColumn(
     busyIds: Set<String>,
     viewerId: String,
     viewerIsAdmin: Boolean,
+    canEdit: Boolean,
+    onEdit: (KanbanCardDto) -> Unit,
     onDraft: (String) -> Unit,
     onAdd: () -> Unit,
     onMove: (KanbanCardDto, Int) -> Unit,
@@ -1274,6 +1312,8 @@ private fun MirrorKanbanColumn(
                     busy = busyIds.contains(card.id),
                     viewerId = viewerId,
                     viewerIsAdmin = viewerIsAdmin,
+                    canEdit = canEdit,
+                    onEdit = onEdit,
                     onMove = onMove,
                     onDelete = onDelete,
                 )
@@ -1308,7 +1348,7 @@ private fun MirrorKanbanColumn(
                 value = draft,
                 onValueChange = onDraft,
                 singleLine = true,
-                enabled = !adding,
+                enabled = !adding && canEdit,
                 textStyle = TextStyle(color = MirrorArt.Text, fontSize = 11.sp),
                 cursorBrush = SolidColor(BotanicalChrome.accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -1330,6 +1370,8 @@ private fun MirrorKanbanCard(
     busy: Boolean,
     viewerId: String,
     viewerIsAdmin: Boolean,
+    canEdit: Boolean,
+    onEdit: (KanbanCardDto) -> Unit,
     onMove: (KanbanCardDto, Int) -> Unit,
     onDelete: (KanbanCardDto) -> Unit,
 ) {
@@ -1356,6 +1398,11 @@ private fun MirrorKanbanCard(
             overflow = TextOverflow.Ellipsis,
             textDecoration = if (done) TextDecoration.LineThrough else null,
         )
+        if (canEdit) {
+            Text("Edit", Modifier.clickable(enabled = !busy) { onEdit(card) }.padding(vertical = 5.dp),
+                color = MirrorArt.Accent2, fontSize = 11.sp)
+        }
+        if (card.sourceRevoked) Text("Linked message unavailable", color = MirrorArt.Faint, fontSize = 10.sp)
         Spacer(Modifier.height(6.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (card.assigneeId != null) {
@@ -1389,7 +1436,7 @@ private fun MirrorKanbanCard(
             } else {
                 Spacer(Modifier.weight(1f))
             }
-            if (columnIndex > 0) {
+            if (canEdit && columnIndex > 0) {
                 Box(
                     Modifier
                         .size(24.dp)
@@ -1400,7 +1447,7 @@ private fun MirrorKanbanCard(
                     MirrorLucideIcon("LArrowLeft", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
                 }
             }
-            if (columnIndex < KANBAN_COLUMNS.size - 1) {
+            if (canEdit && columnIndex < KANBAN_COLUMNS.size - 1) {
                 Box(
                     Modifier
                         .size(24.dp)
@@ -1411,7 +1458,7 @@ private fun MirrorKanbanCard(
                     MirrorLucideIcon("LArrowRight", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
                 }
             }
-            if (card.createdById == viewerId || viewerIsAdmin) {
+            if (canEdit && (card.createdById == viewerId || viewerIsAdmin)) {
                 Box(
                     Modifier
                         .size(24.dp)

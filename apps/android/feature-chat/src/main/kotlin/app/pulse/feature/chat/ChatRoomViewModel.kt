@@ -1851,10 +1851,14 @@ class ChatRoomViewModel @Inject constructor(
             .onSuccess { tournamentOpen = false; notify(if (it.replayed) "Recovered the previous tournament" else "Tournament \"$name\" started") }
             .onFailure { notify(it.message ?: "Could not start the tournament", isError = true) }.isSuccess
 
-    suspend fun createKanbanCard(title: String, column: String, assigneeId: String?): Boolean {
+    fun bindKanbanBoard(): PulseRepository? = repo.boundKanban(conversationId)
+
+    suspend fun createKanbanCard(title: String, column: String, assigneeId: String?,
+        binding: PulseRepository? = null): Boolean {
         val source = kanbanSourceMessage
         val accepted = confirmedRoomAction("board:create:$conversationId") { owned ->
-            val card = owned.createKanbanCard(conversationId, title.trim(), column, assigneeId, source).getOrThrow()
+            val selected = binding ?: owned
+            val card = selected.createKanbanCard(conversationId, title.trim(), column, assigneeId, source).getOrThrow()
             "Task added to the board: ${card.title}"
         }
         if (accepted && kanbanSourceMessage == source) { kanbanSourceMessage = null; kanbanSourceTitle = null }
@@ -1862,9 +1866,9 @@ class ChatRoomViewModel @Inject constructor(
     }
 
     /** Message long-press → "Add to board" (web parity: message→card title cap 80). */
-    fun addMessageToBoard(messageId: String, content: String) {
+    fun addMessageToBoard(messageId: String) {
         kanbanSourceMessage = messageId
-        kanbanSourceTitle = content
+        kanbanSourceTitle = "Follow up on message"
         kanbanOpen = true
     }
 
@@ -1887,7 +1891,7 @@ class ChatRoomViewModel @Inject constructor(
             try {
                 if (repo.attachmentSessionKey() != epoch) return@launch
                 confirmedRoomAction("board:source:$messageId") { owned ->
-                    owned.createKanbanCard(conversationId, null, null, null, messageId).getOrThrow()
+                    owned.createKanbanCard(conversationId, "Follow up on message", null, null, messageId).getOrThrow()
                     "Task created from message"
                 }
             } finally { _taskPending.value = false }

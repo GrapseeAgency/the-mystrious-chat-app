@@ -250,8 +250,8 @@ fun KanbanSheet(
     isAdmin: Boolean,
     loadBoard: suspend () -> KanbanPageDto?,
     onAddCard: suspend (title: String, column: String, assigneeId: String?) -> Boolean,
-    onMoveCard: suspend (cardId: String, column: String, position: Long?) -> Boolean,
-    onDeleteCard: suspend (cardId: String) -> Boolean,
+    onEditCard: suspend (KanbanCardDto, String?, String?, Boolean, String?) -> Boolean,
+    onDeleteCard: suspend (KanbanCardDto) -> Boolean,
     prefillTitle: String?,
     onDismiss: () -> Unit,
 ) {
@@ -259,6 +259,9 @@ fun KanbanSheet(
     var addColumn by remember { mutableStateOf<String?>(null) }
     var addTitle by remember { mutableStateOf(prefillTitle ?: "") }
     var ticking by remember { mutableStateOf(true) }
+    var editing by remember { mutableStateOf<KanbanCardDto?>(null) }
+    var deleting by remember { mutableStateOf<KanbanCardDto?>(null) }
+    val canEdit = board != null && board?.canEdit != false
 
     var busy by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
@@ -269,7 +272,13 @@ fun KanbanSheet(
         val ticket = refreshGate.beginRead() ?: return
         val page = loadBoard()
         if (!refreshGate.accepts(ticket)) return
-        if (page != null) board = page else notice = "Couldn't load the complete board. Last confirmed cards are kept."
+        if (page != null) {
+            board = page
+            if (notice == "Could not load the current board.") notice = null
+        } else {
+            board = null
+            notice = "Could not load the current board."
+        }
     }
     fun mutate(operation: suspend () -> Boolean, accepted: () -> Unit = {}) {
         if (busy) return
@@ -285,6 +294,19 @@ fun KanbanSheet(
     }
     LaunchedEffect(ticking) {
         while (ticking) { refresh(); delay(1_500) }
+    }
+
+    editing?.let { card ->
+        KanbanEditDialog(card, board?.assignees.orEmpty(), onDismiss = { editing = null }) { title, assignee, clear ->
+            editing = null
+            mutate({ onEditCard(card, title, assignee, clear, null) })
+        }
+    }
+    deleting?.let { card ->
+        KanbanDeleteDialog(card, onDismiss = { deleting = null }) {
+            deleting = null
+            if (canEdit) mutate({ onDeleteCard(card) })
+        }
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
@@ -310,7 +332,7 @@ fun KanbanSheet(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(enabled = !busy, onClick = { draftRevision++; addColumn = if (addColumn == col) null else col; addTitle = prefillTitle ?: "" }) { Text("+ Add") }
+                    TextButton(enabled = !busy && canEdit, onClick = { draftRevision++; addColumn = if (addColumn == col) null else col; addTitle = prefillTitle ?: "" }) { Text("+ Add") }
                 }
                 if (addColumn == col) {
                     OutlinedTextField(
@@ -319,7 +341,7 @@ fun KanbanSheet(
                     )
                     Spacer(Modifier.height(6.dp))
                     Button(
-                        enabled = !busy,
+                        enabled = !busy && canEdit,
                         onClick = {
                             if (addTitle.isNotBlank()) {
                                 val revision = draftRevision
@@ -343,6 +365,7 @@ fun KanbanSheet(
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(card.title, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            if (card.sourceRevoked) Text("Linked message unavailable", fontSize = 11.sp)
                             val who = listOfNotNull(
                                 card.assigneeName?.let { "→ $it" },
                                 card.createdByName?.let { "by $it" },
@@ -352,19 +375,22 @@ fun KanbanSheet(
                             }
                         }
                         // move controls - native-native equivalent of web drag/drop
-                        if (col != "todo") {
-                            Text("‹", Modifier.clickable(enabled = !busy) { mutate({ onMoveCard(card.id, PulseWave7Logic.KANBAN_COLUMNS[colIndex(col) - 1], null) }) }.padding(6.dp), fontSize = 18.sp)
+                        if (canEdit && col != "todo") {
+                            Text("‹", Modifier.clickable(enabled = !busy) { mutate({ onEditCard(card, null, null, false, PulseWave7Logic.KANBAN_COLUMNS[colIndex(col) - 1]) }) }.padding(6.dp), fontSize = 18.sp)
                         }
-                        if (col != "done") {
-                            Text("›", Modifier.clickable(enabled = !busy) { mutate({ onMoveCard(card.id, PulseWave7Logic.KANBAN_COLUMNS[colIndex(col) + 1], null) }) }.padding(6.dp), fontSize = 18.sp)
+                        if (canEdit && col != "done") {
+                            Text("›", Modifier.clickable(enabled = !busy) { mutate({ onEditCard(card, null, null, false, PulseWave7Logic.KANBAN_COLUMNS[colIndex(col) + 1]) }) }.padding(6.dp), fontSize = 18.sp)
                         }
-                        if (card.createdById == viewerId || isAdmin) {
+                        if (canEdit) {
+                            TextButton(enabled = !busy, onClick = { editing = card }) { Text("Edit") }
+                        }
+                        if (canEdit && (card.createdById == viewerId || (board?.canModerate ?: isAdmin))) {
                             Icon(
                                 PulseIcons.X,
                                 contentDescription = "Delete card",
                                 tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier
-                                    .clickable(enabled = !busy) { mutate({ onDeleteCard(card.id) }) }
+                                    .clickable(enabled = !busy) { deleting = card }
                                     .padding(6.dp)
                                     .size(16.dp),
                             )
@@ -381,6 +407,43 @@ fun KanbanSheet(
 private fun colIndex(col: String): Int = PulseWave7Logic.KANBAN_COLUMNS.indexOf(col).coerceAtLeast(0)
 
 // ── Whiteboard (F-RO-03) ─────────────────────────────────────────────────
+
+@Composable
+fun KanbanEditDialog(card: KanbanCardDto, assignees: List<app.pulse.protocol.KanbanAssignee>,
+    onDismiss: () -> Unit, onSave: (String?, String?, Boolean) -> Unit) {
+    var title by remember(card.id, card.cardRevision) { mutableStateOf(card.title) }
+    var assignee by remember(card.id, card.cardRevision) { mutableStateOf(card.assigneeId) }
+    val next = title.trim()
+    androidx.compose.material3.AlertDialog(onDismissRequest = onDismiss, title = { Text("Edit task") }, text = {
+        Column {
+            OutlinedTextField(title, { title = it.take(120) }, label = { Text("Task title") })
+            if (assignees.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Text("Assign to")
+                Column(Modifier.height(176.dp).verticalScroll(rememberScrollState())) {
+                    TextButton(onClick = { assignee = null }) { Text(if (assignee == null) "✓ Unassigned" else "Unassigned") }
+                    assignees.forEach { person ->
+                        TextButton(onClick = { assignee = person.id }) {
+                            Text(if (assignee == person.id) "✓ ${person.name}" else person.name)
+                        }
+                    }
+                }
+            }
+        }
+    }, confirmButton = {
+        TextButton(enabled = next.isNotBlank() && (next != card.title || assignee != card.assigneeId), onClick = {
+            onSave(next.takeIf { it != card.title }, assignee.takeIf { it != card.assigneeId },
+                assignee == null && card.assigneeId != null)
+        }) { Text("Save changes") }
+    }, dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } })
+}
+
+@Composable
+fun KanbanDeleteDialog(card: KanbanCardDto, onDismiss: () -> Unit, onDelete: () -> Unit) {
+    androidx.compose.material3.AlertDialog(onDismissRequest = onDismiss, title = { Text("Delete this task?") },
+        text = { Text(card.title) }, confirmButton = { TextButton(onClick = onDelete) { Text("Delete task") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } })
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

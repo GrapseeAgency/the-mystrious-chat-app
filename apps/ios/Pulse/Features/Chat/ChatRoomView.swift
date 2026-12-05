@@ -1282,20 +1282,37 @@ private struct RoomContent: View {
         chatBodyStyled8
         .sheet(isPresented: $wave7.kanbanOpen) {
             let roomAPI = session.api
+            let epoch = session.sessionGeneration
+            let room = conversation.id
+            let current = {
+                !Task.isCancelled && session.sessionGeneration == epoch &&
+                    session.viewer?.id == roomAPI.userId && session.api.baseURL == roomAPI.baseURL &&
+                    session.api.authToken == roomAPI.authToken && roomAPI.authToken?.isEmpty == false
+            }
             Wave7KanbanSheet(
                 conversationId: conversation.id,
                 viewerId: session.viewer?.id ?? "",
                 isAdmin: false,
-                prefillTitle: nil,
-                loadBoard: { try? await roomAPI.kanbanBoard(conversationId: conversation.id) },
+                prefillTitle: wave7.kanbanSourceMessage == nil ? nil : "Follow up on message",
+                loadBoard: {
+                    guard current() else { return nil }
+                    let page = try? await roomAPI.kanbanBoard(conversationId: room)
+                    return current() ? page : nil
+                },
                 onAddCard: { title, column, assignee in
-                    await wave7.addCard(api: roomAPI, conversationId: conversation.id, title: title, column: column, assigneeId: assignee)
+                    guard current() else { return false }
+                    let accepted = await wave7.addCard(api: roomAPI, conversationId: room, title: title, column: column, assigneeId: assignee)
+                    return current() && accepted
                 },
-                onMoveCard: { cardId, column in
-                    await wave7.moveCard(api: roomAPI, cardId: cardId, column: column)
+                onEditCard: { card, title, column, assignee, clear in
+                    guard current(), card.conversationId == room else { return false }
+                    let accepted = await wave7.editCard(api: roomAPI, card: card, title: title, column: column, assignee: assignee, clearAssignee: clear)
+                    return current() && accepted
                 },
-                onDeleteCard: { cardId in
-                    await wave7.deleteCard(api: roomAPI, cardId: cardId)
+                onDeleteCard: { card in
+                    guard current(), card.conversationId == room else { return false }
+                    let accepted = await wave7.deleteCard(api: roomAPI, card: card)
+                    return current() && accepted
                 },
             )
             .id("\(session.sessionGeneration):\(conversation.id)")
