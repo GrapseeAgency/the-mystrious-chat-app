@@ -1273,10 +1273,31 @@ class PulseApi(
             }
         }
 
-    /** GET /api/conversations/{id}/pinned?userId= → { messages } (pinnedAt asc). */
+    /** An empty pin list may clear cached flags only when its scope and shape are valid. */
     suspend fun pinnedMessages(conversationId: String, userId: String): PulseResult<PinnedPageDto> =
-        get("/api/conversations/$conversationId/pinned?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
-            PulseJson.decodeFromString(PinnedPageDto.serializer(), it)
+        get("/api/conversations/${roomReadPath(conversationId)}/pinned?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"),
+            fresh = true) {
+            val raw = PulseJson.parseToJsonElement(it) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Missing pin snapshot")
+            val nodes = raw["messages"] as? kotlinx.serialization.json.JsonArray
+                ?: throw kotlinx.serialization.SerializationException("Missing pin list")
+            val versioned = raw.containsKey("pinSnapshotVersion")
+            val scoped = versioned || raw.containsKey("ownerId") || raw.containsKey("roomId")
+            val complete = if (versioned)
+                raw["pinSnapshotVersion"] == JsonPrimitive(1) && raw["complete"] == JsonPrimitive(true)
+            else nodes.size < 100 // the older Go response was capped without a completion marker
+            if (scoped && (raw["ownerId"] != JsonPrimitive(userId) ||
+                    raw["roomId"] != JsonPrimitive(conversationId) || !complete)) {
+                throw kotlinx.serialization.SerializationException("A complete pin snapshot was not confirmed for this chat")
+            }
+            val messages = nodes.map { row -> PulseJson.decodeFromJsonElement(ChatMessageDto.serializer(), row) }
+            if (messages.any { row ->
+                    row.id.isBlank() || row.id.startsWith("local_") || row.conversationId != conversationId ||
+                        row.pinnedAt.isNullOrBlank() || row.deletedAt != null || row.viewOnce == true
+                } || messages.map { row -> row.id }.toSet().size != messages.size) {
+                throw kotlinx.serialization.SerializationException("Invalid or duplicate pinned messages")
+            }
+            PinnedPageDto(messages)
         }
 
     private class ThreadPageFailure(val failure: PulseResult.Failure) : Exception(failure.message)

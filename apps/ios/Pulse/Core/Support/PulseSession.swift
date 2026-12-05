@@ -401,6 +401,10 @@ public final class PulseSession: ObservableObject {
         (messageRevisions[id] ?? 0) <= revision
     }
 
+    func changedMessageIDs(since revision: UInt64) -> Set<String> {
+        Set(messageRevisions.compactMap { $0.value > revision ? $0.key : nil })
+    }
+
     /// A response belongs only to the original signed client and its cache,
     /// including credential refreshes that do not replace the account.
     func ownsSignedRoomRead(_ client: PulseAPIClient, generation: UUID, store: PulseStore?) -> Bool {

@@ -1060,9 +1060,38 @@ public struct PulseAPIClient: Sendable {
         return receipt
     }
 
-    /// GET /api/conversations/{id}/pinned?userId= - pins list, pinnedAt asc.
+    /// A complete pin snapshot comes from the current signed room, not an
+    /// HTTP status or a cached/redirected response.
     public func pinnedMessages(conversationId: String, userId: String) async throws -> [WireChatMessage] {
-        let page: WirePinnedPage = try await get("/api/conversations/\(conversationId)/pinned?userId=\(userId)")
+        struct Snapshot: Decodable {
+            let messages: [WireChatMessage]
+            let pinSnapshotVersion: Int?
+            let ownerId: String?
+            let roomId: String?
+            let complete: Bool?
+        }
+        guard userId == self.userId, authToken?.isEmpty == false else { throw CancellationError() }
+        var request = URLRequest(url: url("/api/conversations/\(q(conversationId))/pinned?userId=\(q(userId))"),
+                                 cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(Snapshot.self, from: data)
+        let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let versioned = raw?.keys.contains("pinSnapshotVersion") == true
+        let scoped = versioned || raw?.keys.contains("ownerId") == true || raw?.keys.contains("roomId") == true
+        if scoped {
+            let complete = versioned ? (page.pinSnapshotVersion == 1 && page.complete == true) : page.messages.count < 100
+            guard page.ownerId == userId, page.roomId == conversationId, complete else {
+                throw Failure(kind: .validation, message: "A complete pin snapshot was not confirmed for this chat.")
+            }
+        }
+        guard Set(page.messages.map(\.id)).count == page.messages.count,
+              page.messages.allSatisfy({ row in
+                  !row.id.isEmpty && !row.id.hasPrefix("local_") && row.conversationId == conversationId &&
+                      row.pinnedAt.flatMap(PulseFormat.date) != nil && row.deletedAt == nil && row.viewOnce != true
+              }) else {
+            throw Failure(kind: .validation, message: "The pin snapshot contains invalid or duplicate messages.")
+        }
         return page.messages
     }
 

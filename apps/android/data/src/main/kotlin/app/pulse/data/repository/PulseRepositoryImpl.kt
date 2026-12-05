@@ -4057,26 +4057,37 @@ class PulseRepositoryImpl constructor(
     }
 
     private val pinRefreshLocks = java.util.concurrent.ConcurrentHashMap<String, Mutex>()
-    override suspend fun pinnedMessages(conversationId: String): List<Message> =
-        pinRefreshLocks.getOrPut(conversationId) { Mutex() }.withLock {
+    override suspend fun pinnedMessages(conversationId: String): List<Message> {
+        val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
+        return pinRefreshLocks.computeIfAbsent(conversationId) { Mutex() }.withLock {
+            requireSignedRoomRead(binding)
             val watermark = messageFetchFence()
-            val page = when (val r = api.pinnedMessages(conversationId, viewerId ?: "")) {
+            val page = when (val r = inSignedGateway(binding) { it.pinnedMessages(conversationId, binding.account.owner) }) {
                 is PulseResult.Success -> r.value
                 is PulseResult.Failure -> throw apiExceptionOf(r)
             }
-            messageCacheMutex.withLock {
+            val result = messageCacheMutex.withLock {
                 database.withTransaction {
+                    requireSignedRoomRead(binding)
+                    kotlin.coroutines.coroutineContext.ensureActive()
+                    if (dmRetired(conversationId)) return@withTransaction emptyList()
                     val ids = page.messages.map { it.id }.toSet()
-                    // A full empty list must retire stale cached pin flags too.
                     val missing = messageDao.pinned(conversationId).filter {
                         it.id !in ids && acceptsMessageSnapshot(it.id, watermark)
                     }
                     messageDao.upsertAll(missing.map { it.copy(pinnedAt = null) })
-                    cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark)
-                    messageDao.pinned(conversationId).map { it.toDomain() }.filter { savedMessageVisible(it) }
+                    cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark, binding)
+                    val current = messageDao.pinned(conversationId).map { it.toDomain() }.filter { savedMessageVisible(it) }
+                    requireSignedRoomRead(binding)
+                    kotlin.coroutines.coroutineContext.ensureActive()
+                    noteMessageSnapshots(missing.map { it.toDomain() }, watermark)
+                    current
                 }
             }
+            requireSignedRoomRead(binding)
+            result
         }
+    }
 
     override suspend fun unpinMessage(messageId: String): Result<Unit> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))

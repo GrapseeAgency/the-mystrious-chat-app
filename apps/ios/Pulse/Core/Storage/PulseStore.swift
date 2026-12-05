@@ -1237,6 +1237,41 @@ public final class PulseStore: Sendable {
         try db.execute(sql: "DELETE FROM attachmentReceipt WHERE selectionId = ? AND outcome = 'queued'", arguments: [clientId])
     }
 
+    /// Apply the entire rail and explicit missing flags in one SQLite write.
+    /// Older snapshots cannot unpin a newer local confirmation or event.
+    func applyPinSnapshot(conversationId: String, messages: [WireChatMessage],
+                          excluding changed: Set<String>, snapshotRequest: UInt64) throws
+        -> (pins: [WireChatMessage], touched: [WireChatMessage]) {
+        try dbQueue.write { db in
+            guard try !Self.dmRetired(db, conversationId) else { throw CocoaError(.userCancelled) }
+            let present = Set(messages.map(\.id))
+            let pinSQL = "SELECT * FROM message WHERE conversationId = ? AND pinnedAt IS NOT NULL"
+            let oldPins = try Row.fetchAll(db, sql: pinSQL, arguments: [conversationId])
+            var touched: [WireChatMessage] = []
+            func accepts(_ id: String) -> Bool {
+                !changed.contains(id) && messageSnapshotVersions.accepts(id, request: snapshotRequest)
+            }
+            for row in oldPins {
+                guard var message = Self.messageRow(from: row), !present.contains(message.id), accepts(message.id) else { continue }
+                message.pinnedAt = nil
+                touched.append(try Self.writeMessage(message, db: db))
+            }
+            for message in messages where message.conversationId == conversationId && accepts(message.id) {
+                touched.append(try Self.writeMessage(message, db: db))
+            }
+            let pins = try Row.fetchAll(db, sql: pinSQL, arguments: [conversationId]).compactMap(Self.messageRow(from:))
+                .filter { $0.pinnedAt != nil && PulseRemediationLogic.isVisiblePreview($0) }
+                .sorted { lhs, rhs in
+                    let a = lhs.pinnedAt.flatMap(PulseFormat.date) ?? .distantPast
+                    let b = rhs.pinnedAt.flatMap(PulseFormat.date) ?? .distantPast
+                    return a == b ? lhs.id < rhs.id : a < b
+                }
+            let projected = try Self.projectCachedQuotes(touched, db: db)
+            messageSnapshotVersions.note(touched.map(\.id), request: snapshotRequest)
+            return (pins, projected)
+        }
+    }
+
     public func clearMessagePin(id: String) throws {
         try dbQueue.write { db in
             guard let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [id]),

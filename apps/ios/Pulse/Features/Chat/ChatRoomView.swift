@@ -6343,21 +6343,28 @@ final class RoomViewModel: ObservableObject {
     func loadPins(session: PulseSession) {
         guard let viewer = session.viewer else { return }
         let ticket = UUID(), epoch = session.sessionGeneration, watermark = session.messageRevision
-        let snapshotRequest = session.store?.beginMessageSnapshot()
+        let client = session.api, store = session.store
+        let snapshotRequest = store?.beginMessageSnapshot()
         pinsGeneration = ticket
         Task { [weak self] in
             guard let self else { return }
             do {
-                let fresh = try await session.api.pinnedMessages(conversationId: self.conversationId, userId: viewer.id)
-                guard pinsGeneration == ticket, session.sessionGeneration == epoch else { return }
-                let eligible = fresh.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
-                let accepted = try session.store?.mergeMessages(eligible, snapshotRequest: snapshotRequest) ?? eligible
-                let byId = Dictionary(accepted.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
-                messages = messages.map { byId[$0.id] ?? $0 }
-                pins = (try session.store?.currentMessageSnapshot(fresh) ?? accepted)
-                    .filter { $0.pinnedAt != nil && PulseRemediationLogic.isVisiblePreview($0) }
+                let fresh = try await client.pinnedMessages(conversationId: self.conversationId, userId: viewer.id)
+                guard !Task.isCancelled, pinsGeneration == ticket,
+                      session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+                let changed = session.changedMessageIDs(since: watermark)
+                if let store, let snapshotRequest {
+                    let accepted = try store.applyPinSnapshot(conversationId: conversationId, messages: fresh,
+                        excluding: changed, snapshotRequest: snapshotRequest)
+                    let byId = Dictionary(accepted.touched.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
+                    messages = messages.map { byId[$0.id] ?? $0 }
+                    pins = accepted.pins
+                } else {
+                    pins = fresh.filter { !changed.contains($0.id) && PulseRemediationLogic.isVisiblePreview($0) }
+                }
             } catch {
-                guard pinsGeneration == ticket, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, pinsGeneration == ticket,
+                      session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 session.toasts.show("Couldn't refresh pinned messages")
             }
         }

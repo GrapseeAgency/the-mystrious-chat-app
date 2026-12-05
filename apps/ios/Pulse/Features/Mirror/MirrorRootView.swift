@@ -4311,19 +4311,24 @@ struct MirrorRoomSheetView: View {
     private func loadPins() async {
         guard !pinBusy else { return }
         let ticket = UUID(), epoch = session.sessionGeneration, watermark = session.messageRevision
-        let snapshotRequest = session.store?.beginMessageSnapshot()
+        let client = session.api, store = session.store
+        let snapshotRequest = store?.beginMessageSnapshot()
         pinRequest = ticket
         pinEpoch = epoch
         pinError = nil
         do {
-            let fresh = try await session.api.pinnedMessages(conversationId: row.id, userId: session.api.userId)
-            guard !Task.isCancelled, pinRequest == ticket, session.sessionGeneration == epoch else { return }
-            let eligible = fresh.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
-            let accepted = try session.store?.mergeMessages(eligible, snapshotRequest: snapshotRequest) ?? eligible
-            pinned = try session.store?.currentMessageSnapshot(fresh) ?? accepted
+            let fresh = try await client.pinnedMessages(conversationId: row.id, userId: client.userId)
+            guard !Task.isCancelled, pinRequest == ticket, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            let changed = session.changedMessageIDs(since: watermark)
+            if let store, let snapshotRequest {
+                pinned = try store.applyPinSnapshot(conversationId: row.id, messages: fresh,
+                    excluding: changed, snapshotRequest: snapshotRequest).pins
+            } else {
+                pinned = fresh.filter { !changed.contains($0.id) }
+            }
             reconcilePins()
         } catch {
-            guard !Task.isCancelled, pinRequest == ticket, session.sessionGeneration == epoch else { return }
+            guard !Task.isCancelled, pinRequest == ticket, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             pinError = "Couldn't load pinned messages."
         }
     }
