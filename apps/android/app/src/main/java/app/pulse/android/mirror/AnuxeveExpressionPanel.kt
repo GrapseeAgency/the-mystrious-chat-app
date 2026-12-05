@@ -350,6 +350,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     val scope=rememberCoroutineScope()
     val own=viewer==subject
     var status by remember(account,epoch,subject){mutableStateOf<app.pulse.protocol.AnuxeveActivityPresence?>(null)}
+    var badgeDeadline by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
     var pending by remember(account,epoch,subject){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
     var busy by remember(account,epoch,subject){mutableStateOf(false)}
     var reviewRevision by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
@@ -359,7 +360,11 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&account.viewerId==viewer
     DisposableEffect(lifecycle,account,epoch,subject){
         val observer=LifecycleEventObserver { _, event ->
-            if(event==Lifecycle.Event.ON_PAUSE)reviewRevision=null
+            if(event==Lifecycle.Event.ON_PAUSE){
+                reviewRevision=null
+                badgeDeadline=null
+                if(!own)status=null
+            }
         }
         lifecycle.addObserver(observer)
         onDispose{lifecycle.removeObserver(observer)}
@@ -369,11 +374,18 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
             try{
                 while(current()){
+                    val started=android.os.SystemClock.elapsedRealtime()
                     val result=account.nativeActivity(subject)
                     currentCoroutineContext().ensureActive()
                     if(!current())break
                     val receipt=result.getOrNull()
-                    status=receipt
+                    if(own){
+                        status=receipt
+                    }else{
+                        val deadline=receipt?.displayForSeconds?.let{started+it*1_000L}
+                        badgeDeadline=deadline?.takeIf{receipt?.activity!=null&&it>android.os.SystemClock.elapsedRealtime()}
+                        status=receipt.takeIf{badgeDeadline!=null}
+                    }
                     unavailable=own&&receipt==null
                     if(receipt==null)reviewRevision=null
                     if(own&&receipt!=null){
@@ -388,8 +400,15 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                     }
                     delay(if(own)15_000L else 10_000L)
                 }
-            }finally{if(!own)status=null}
+            }finally{
+                if(!own){status=null;badgeDeadline=null}
+            }
         }
+    }
+    LaunchedEffect(account,epoch,subject,badgeDeadline){
+        val deadline=badgeDeadline?:return@LaunchedEffect
+        delay((deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if(badgeDeadline==deadline){status=null;badgeDeadline=null}
     }
     fun setSharing(enabled:Boolean,reviewedRevision:Long?=null){
         val receipt=status?:return
@@ -410,6 +429,8 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         }
     }
     if(!own){
+        val deadline=badgeDeadline?:return
+        if(!current()||!phase.isAtLeast(Lifecycle.State.RESUMED)||deadline<=android.os.SystemClock.elapsedRealtime())return
         val label=when(status?.activity){
             "anuxeve"->"Using Anuxeve";"profile-audio"->"Listening to profile audio";else->return
         }

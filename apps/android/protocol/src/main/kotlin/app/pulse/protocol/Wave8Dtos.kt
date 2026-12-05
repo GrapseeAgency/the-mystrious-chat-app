@@ -646,11 +646,13 @@ data class AnuxeveExpressionOptions(val moods:List<String>,val auras:List<String
 data class AnuxeveActivityPresence(
  val ownerId:String,val subjectId:String,val activity:String?=null,val sharing:Boolean?=null,
  val eligible:Boolean?=null,val revision:Long?=null,val operationId:String?=null,
+ val displayForSeconds:Int?=null,
 ){
  fun confirmed(owner:String,subject:String):AnuxeveActivityPresence {
   require(ownerId==owner&&subjectId==subject)
-  if(owner==subject)require(sharing!=null&&eligible!=null&&revision!=null&&revision>=0&&activity==null)
-  else require(sharing==null&&eligible==null&&revision==null&&operationId==null&&activity in listOf(null,"anuxeve","profile-audio"))
+  if(owner==subject)require(sharing!=null&&eligible!=null&&revision!=null&&revision>=0&&activity==null&&displayForSeconds==null)
+  else require(sharing==null&&eligible==null&&revision==null&&operationId==null&&activity in listOf(null,"anuxeve","profile-audio")
+   && (displayForSeconds==null || activity!=null&&displayForSeconds in 1..12))
   return this
  }
 }

@@ -4545,11 +4545,13 @@ struct AnuxeveDiscoveryPageProof:Decodable,Sendable{
 struct NativeActivityPresence:Decodable,Sendable {
     let ownerId:String,subjectId:String
     let activity:String?,sharing:Bool?,eligible:Bool?,revision:Int?,operationId:String?
+    let displayForSeconds:Int?
     func confirmed(owner:String,subject:String)->Bool {
         guard owner==ownerId,subject==subjectId else{return false}
-        if owner==subject{return sharing != nil && eligible != nil && revision.map{$0>=0 && $0<Int.max} == true && activity==nil}
+        if owner==subject{return sharing != nil && eligible != nil && revision.map{$0>=0 && $0<Int.max} == true && activity==nil && displayForSeconds==nil}
         return sharing==nil && eligible==nil && revision==nil && operationId==nil &&
-            (activity==nil || activity=="anuxeve" || activity=="profile-audio")
+            (activity==nil || activity=="anuxeve" || activity=="profile-audio") &&
+            (displayForSeconds.map { activity != nil && (1...12).contains($0) } ?? true)
     }
 }
 struct DiscoveryBoostReceipt: Decodable,Sendable {

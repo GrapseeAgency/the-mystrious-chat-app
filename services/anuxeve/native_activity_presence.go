@@ -42,23 +42,28 @@ func (s *server) nativeActivityPresence(w http.ResponseWriter,r *http.Request) e
 		// No named tracks, app lists, identifiers of sessions or media,
 		// start times, or stored history go to another person.
 		var kind string
-		err=tx.QueryRowContext(ctx,`SELECT l.kind FROM native_activity_leases l
+		var displayForSeconds int
+		err=tx.QueryRowContext(ctx,`SELECT l.kind,
+		 greatest(0,least(12,floor(extract(epoch FROM least(l.expires_at,se.expires_at,view_session.expires_at)-clock_timestamp()))))::int
+		 FROM native_activity_leases l
 		 JOIN native_activity_sharing p ON p.account_id=l.account_id AND p.sharing AND p.revision=l.revision
 		 JOIN accounts a ON a.id=l.account_id
 		 JOIN sessions se ON se.token_hash=l.session_hash AND se.account_id=l.account_id
+		 JOIN sessions view_session ON view_session.token_hash=$3 AND view_session.account_id=$1
 		 LEFT JOIN native_settings n ON n.account_id=a.id
 		 WHERE l.account_id=$2 AND l.expires_at>clock_timestamp()
 		 AND se.revoked_at IS NULL AND se.expires_at>clock_timestamp()
+		 AND view_session.revoked_at IS NULL AND view_session.expires_at>clock_timestamp()
 		 AND a.presence<>'invisible' AND n.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb
 		 AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted'
 		  AND ((c.low_id=$1 AND c.high_id=$2) OR (c.low_id=$2 AND c.high_id=$1)))
 		 AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=$2) OR (b.blocker=$2 AND b.blocked=$1))
-		 ORDER BY (l.kind='profile-audio') DESC,l.expires_at DESC LIMIT 1`,viewer,subject).Scan(&kind)
+		 ORDER BY (l.kind='profile-audio') DESC,l.expires_at DESC LIMIT 1`,viewer,subject,hashToken(bearer(r))).Scan(&kind,&displayForSeconds)
 		if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
-		var activity any
-		if kind!=""{activity=kind}
+		out:=map[string]any{"ownerId":viewer,"subjectId":subject,"activity":nil}
+		if kind!=""&&displayForSeconds>0{out["activity"]=kind;out["displayForSeconds"]=displayForSeconds}
 		if err=tx.Commit();err!=nil{return err}
-		respond(w,200,map[string]any{"ownerId":viewer,"subjectId":subject,"activity":activity});return nil
+		respond(w,200,out);return nil
 	}
 	var eligible bool
 	if err=tx.QueryRowContext(ctx,`SELECT a.presence<>'invisible' AND n.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb

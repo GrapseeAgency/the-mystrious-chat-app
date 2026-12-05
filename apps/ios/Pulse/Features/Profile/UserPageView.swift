@@ -654,6 +654,7 @@ struct NativeActivityPresencePanel: View {
     let subject: String
     @Environment(\.scenePhase) private var phase
     @State private var status: NativeActivityPresence?
+    @State private var badgeDeadline: ContinuousClock.Instant?
     @State private var pending: Intent?
     @State private var request: Task<Void, Never>?
     @State private var reviewRevision: Int?
@@ -701,21 +702,32 @@ struct NativeActivityPresencePanel: View {
                     if request != nil { ProgressView() }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-            } else if phase == .active, let kind = status?.activity {
+            } else if phase == .active, let owner = session.viewer?.id,
+                      status?.ownerId == owner, status?.subjectId == subject,
+                      let deadline = badgeDeadline, deadline > ContinuousClock().now, let kind = status?.activity {
                 Label(kind == "anuxeve" ? "Using Anuxeve" : "Listening to profile audio", systemImage: "waveform")
                     .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
             }
         }
         .task(id: "\(session.sessionGeneration)|\(subject)|\(phase)|\(reload)|\(request != nil)") {
             guard phase == .active, request == nil, let owner = session.viewer?.id else {
-                if session.viewer?.id != subject { status = nil }
+                if session.viewer?.id != subject { status = nil; badgeDeadline = nil }
                 return
             }
-            let epoch = session.sessionGeneration, api = session.api
+            let epoch = session.sessionGeneration, api = session.api, clock = ContinuousClock()
             while !Task.isCancelled {
+                let started = clock.now
                 let result = try? await api.nativeActivity(subject: subject)
-                guard !Task.isCancelled, owns(epoch, owner), request == nil else { return }
-                status = result
+                guard !Task.isCancelled, phase == .active, owns(epoch, owner), request == nil else { return }
+                if owner == subject {
+                    status = result
+                } else if let result, result.activity != nil, let seconds = result.displayForSeconds {
+                    let deadline = started.advanced(by: .seconds(seconds))
+                    badgeDeadline = deadline > clock.now ? deadline : nil
+                    status = badgeDeadline != nil ? result : nil
+                } else {
+                    status = nil; badgeDeadline = nil
+                }
                 unavailable = owner == subject && result == nil
                 if result == nil { reviewRevision = nil }
                 if owner == subject, let result {
@@ -732,19 +744,32 @@ struct NativeActivityPresencePanel: View {
                 catch { return }
             }
         }
+        .task(id: badgeDeadline) {
+            guard let deadline = badgeDeadline else { return }
+            do { try await ContinuousClock().sleep(until: deadline, tolerance: .zero) }
+            catch { return }
+            guard !Task.isCancelled, badgeDeadline == deadline else { return }
+            status = nil; badgeDeadline = nil
+        }
         .confirmationDialog("Share your Anuxeve activity?", isPresented: presentingReview, titleVisibility: .visible, presenting: reviewRevision) { revision in
             Button("Share activity") { change(true, reviewedRevision: revision) }
             Button("Cancel", role: .cancel) { }
         } message: { _ in
             Text("Accepted connections can see when you’re using Anuxeve or listening to profile audio. Anuxeve never reads other apps, music titles, or private messages for this.")
         }
-        .onDisappear { request?.cancel(); reviewRevision = nil }
+        .onDisappear {
+            request?.cancel(); reviewRevision = nil
+            if session.viewer?.id != subject { status = nil; badgeDeadline = nil }
+        }
         .onChange(of: phase) { _, newPhase in
-            if newPhase != .active { reviewRevision = nil }
+            if newPhase != .active {
+                reviewRevision = nil
+                if session.viewer?.id != subject { status = nil; badgeDeadline = nil }
+            }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             request?.cancel(); request = nil; pending = nil; status = nil; failed = false
-            unavailable = false; reviewRevision = nil
+            unavailable = false; reviewRevision = nil; badgeDeadline = nil
         }
     }
 
