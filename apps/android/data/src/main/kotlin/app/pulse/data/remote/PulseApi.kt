@@ -4212,6 +4212,7 @@ class PulseApi(
             "/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8") + "/members",
             buildJsonObject {
                 put("requesterId", requesterId)
+                if (conversationId.startsWith("g_")) put("reviewVersion", 1)
                 put("userIds", kotlinx.serialization.json.JsonArray(userIds.map { kotlinx.serialization.json.JsonPrimitive(it) }))
             },
         ) {
@@ -4220,6 +4221,19 @@ class PulseApi(
             if (body?.get("added") !is JsonArray || result.added.distinct().size != result.added.size ||
                 result.added.any { id -> id !in userIds }) {
                 throw kotlinx.serialization.SerializationException("Member additions were not confirmed")
+            }
+            if (conversationId.startsWith("g_")) {
+                val root = requireNotNull(body)
+                val proof = requireNotNull(root["groupTransition"] as? JsonObject)
+                val summary = root["conversation"] as? JsonObject
+                val planned = proof["requested"] as? JsonArray
+                val observed = (summary?.get("members") as? JsonArray).orEmpty()
+                    .mapNotNull { ((it as? JsonObject)?.get("id") as? JsonPrimitive)?.content }.toSet()
+                check(root["ok"] == JsonPrimitive(true) && proof["version"] == JsonPrimitive(1) &&
+                    proof["operation"] == JsonPrimitive("add") && proof["ownerId"] == JsonPrimitive(requesterId) &&
+                    proof["roomId"] == JsonPrimitive(conversationId) && proof["added"] == root["added"] &&
+                    planned == JsonArray(userIds.map { JsonPrimitive(it) }) && summary?.get("id") == JsonPrimitive(conversationId) &&
+                    requesterId in observed && userIds.all { it in observed }) { "Member additions did not match this group and selection." }
             }
             result
         }
@@ -4293,11 +4307,25 @@ class PulseApi(
     suspend fun leaveGroup(conversationId: String, requesterId: String): PulseResult<GroupMutationAckDto> =
         deleteWithJson(
             "/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8") + "/members",
-            jsonOf("requesterId" to requesterId),
-        ) {
-            PulseJson.decodeFromString(GroupMutationAckDto.serializer(), it).also { result ->
-                if (!result.ok) throw kotlinx.serialization.SerializationException("Membership change was not confirmed")
+            buildJsonObject {
+                put("requesterId", requesterId)
+                if (conversationId.startsWith("g_")) put("reviewVersion", 1)
+            },
+        ) { raw ->
+            val result = PulseJson.decodeFromString(GroupMutationAckDto.serializer(), raw)
+            check(result.ok) { "Leaving the group could not be confirmed." }
+            if (conversationId.startsWith("g_")) {
+                val body = requireNotNull(PulseJson.parseToJsonElement(raw) as? JsonObject)
+                val proof = requireNotNull(body["groupTransition"] as? JsonObject)
+                check(proof["version"] == JsonPrimitive(1) && proof["operation"] == JsonPrimitive("leave") &&
+                    proof["ownerId"] == JsonPrimitive(requesterId) && proof["roomId"] == JsonPrimitive(conversationId) &&
+                    proof["memberId"] == JsonPrimitive(requesterId) && proof["active"] == JsonPrimitive(false) &&
+                    result.remainingMembers in 0..249 && body["remainingMembers"] == JsonPrimitive(result.remainingMembers) &&
+                    (result.promotedUserId == null || result.promotedUserId != requesterId)) {
+                    "The departure did not match the reviewed account and group."
+                }
             }
+            result
         }
 
     /** POST /api/conversations/{id}/invite { requesterId, regenerate? } - admin-only lazy create/regenerate. */

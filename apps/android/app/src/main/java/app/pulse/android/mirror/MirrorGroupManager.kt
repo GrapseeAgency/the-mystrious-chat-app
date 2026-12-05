@@ -178,6 +178,13 @@ internal fun MirrorGroupManagerSheet(
     val clipboard = LocalClipboardManager.current
     val clipboardContext = LocalContext.current
 
+    val membershipEpoch = repository.attachmentSessionKey()
+    val membership = remember(repository, conversationId, viewerId, membershipEpoch) {
+        repository.boundReviewedGroupMembers()
+    }
+    fun ownsRoster() = membershipEpoch != null && membership != null && membership.viewerId == viewerId &&
+        membership.attachmentSessionKey() == membershipEpoch && repository.attachmentSessionKey() == membershipEpoch
+
     // live server truth - groupMeta on open, after every mutation, 30s beat
     var meta by remember { mutableStateOf<GroupMeta?>(null) }
     var loadError by remember { mutableStateOf(false) }
@@ -400,7 +407,10 @@ internal fun MirrorGroupManagerSheet(
                                 1 -> "1 member added"
                                 else -> "${added.size} members added"
                             }
-                        }) { repository.addGroupMembers(conversationId, selected) }
+                        }) {
+                            if (ownsRoster()) checkNotNull(membership).addGroupMembers(conversationId, selected)
+                            else Result.failure(IllegalStateException("Reopen group info to review the current roster."))
+                        }
                     },
                 )
                 is MgrModal.Leave -> MgrConfirmModal(
@@ -413,7 +423,8 @@ internal fun MirrorGroupManagerSheet(
                     onClose = { modal = MgrModal.None },
                     onConfirm = {
                         act(onSuccess = { _: app.pulse.domain.model.GroupLeave -> onLeft() }, refreshAfterSuccess = false) {
-                            repository.leaveGroup(conversationId)
+                            if (ownsRoster()) checkNotNull(membership).leaveGroup(conversationId)
+                            else Result.failure(IllegalStateException("Reopen group info in this account."))
                         }
                     },
                 )
@@ -427,7 +438,12 @@ internal fun MirrorGroupManagerSheet(
                         pending = actionPending,
                         onClose = { modal = MgrModal.None },
                         onConfirm = {
-                            act(onSuccess = { note = "Member promoted" }) { repository.setMemberRole(conversationId, m.userId, true) }
+                            act(onSuccess = { note = "Member promoted" }) {
+                                if (!ownsRoster()) Result.failure(IllegalStateException("Reopen group info to review the current roster."))
+                                else if (conversationId.startsWith("g_"))
+                                    checkNotNull(membership).reviewedGroupMemberChange(conversationId, m.userId, "member", "admin")
+                                else repository.setMemberRole(conversationId, m.userId, true)
+                            }
                         },
                     )
                 }
@@ -441,7 +457,12 @@ internal fun MirrorGroupManagerSheet(
                         pending = actionPending,
                         onClose = { modal = MgrModal.None },
                         onConfirm = {
-                            act(onSuccess = { note = "Member demoted" }) { repository.setMemberRole(conversationId, m.userId, false) }
+                            act(onSuccess = { note = "Member demoted" }) {
+                                if (!ownsRoster()) Result.failure(IllegalStateException("Reopen group info to review the current roster."))
+                                else if (conversationId.startsWith("g_"))
+                                    checkNotNull(membership).reviewedGroupMemberChange(conversationId, m.userId, "admin", "member")
+                                else repository.setMemberRole(conversationId, m.userId, false)
+                            }
                         },
                     )
                 }
@@ -449,13 +470,18 @@ internal fun MirrorGroupManagerSheet(
                     val target = members.firstOrNull { it.id == m.userId }
                     MgrConfirmModal(
                         title = "Remove ${target?.name ?: "member"} from the group?",
-                        body = "They lose access to this chat. They can be added back anytime.",
+                        body = if (conversationId.startsWith("g_")) "They lose access and cannot rejoin with a link." else "They lose access to this chat.",
                         confirmLabel = "Remove",
                         destructive = true,
                         pending = actionPending,
                         onClose = { modal = MgrModal.None },
                         onConfirm = {
-                            act(onSuccess = { note = "Removed from the group" }) { repository.kickMember(conversationId, m.userId) }
+                            act(onSuccess = { note = "Removed from the group" }) {
+                                if (!ownsRoster()) Result.failure(IllegalStateException("Reopen group info to review the current roster."))
+                                else if (conversationId.startsWith("g_"))
+                                    checkNotNull(membership).reviewedGroupMemberChange(conversationId, m.userId, "member", null)
+                                else repository.kickMember(conversationId, m.userId)
+                            }
                         },
                     )
                 }

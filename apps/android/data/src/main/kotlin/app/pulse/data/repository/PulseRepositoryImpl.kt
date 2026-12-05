@@ -4753,12 +4753,9 @@ class PulseRepositoryImpl constructor(
         rotatedAtIso = rotatedAt,
     )
 
-    override suspend fun addGroupMembers(conversationId: String, userIds: List<String>): Result<List<String>> = withRoomMutation(conversationId) { owner, _ ->
-        when (val r = api.addMembers(conversationId, owner, userIds)) {
-            is PulseResult.Success -> Result.success(r.value.added)
-            is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
-        }
-    }
+    override suspend fun addGroupMembers(conversationId: String, userIds: List<String>): Result<List<String>> =
+        boundReviewedGroupMembers()?.addGroupMembers(conversationId, userIds)
+            ?: Result.failure(IllegalStateException("Reopen the group in the signed-in account."))
 
     override suspend fun setMemberRole(conversationId: String, userId: String, promote: Boolean): Result<Unit> = withRoomMutation(conversationId) { owner, epoch ->
         when (val r = api.promoteDemote(conversationId, owner, userId, promote)) {
@@ -4784,27 +4781,37 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun leaveGroup(conversationId: String): Result<GroupLeave> = withRoomMutation(conversationId) { owner, epoch ->
-        when (val r = api.leaveGroup(conversationId, owner)) {
-            is PulseResult.Success -> {
-                requireConversationOwner(owner, epoch)
-                // Departure = the row leaves the chats list (server truth).
-                database.withTransaction {
-                    requireConversationOwner(owner, epoch)
-                    inboxRefreshVersion.incrementAndGet()
-                    conversationDao.delete(conversationId)
-                    requireConversationOwner(owner, epoch)
-                }
-                Result.success(GroupLeave(r.value.remainingMembers, r.value.promotedUserId))
-            }
-            is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
-        }
-    }
+    override suspend fun leaveGroup(conversationId: String): Result<GroupLeave> =
+        boundReviewedGroupMembers()?.leaveGroup(conversationId)
+            ?: Result.failure(IllegalStateException("Reopen the group in the signed-in account."))
 
     override fun boundReviewedGroupMembers(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun addGroupMembers(conversationId: String, userIds: List<String>): Result<List<String>> {
+                val selected = userIds.toList()
+                if (selected.isEmpty() || selected.size > 250 || selected.distinct().size != selected.size ||
+                    binding.account.owner in selected) return Result.failure(IllegalArgumentException("Review the selected group members."))
+                return when (val receipt = inSignedGateway(binding) { it.addMembers(conversationId, binding.account.owner, selected) }) {
+                    is PulseResult.Success -> { scheduleConversationsRefresh(); Result.success(receipt.value.added) }
+                    is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
+                }
+            }
+            override suspend fun leaveGroup(conversationId: String): Result<GroupLeave> {
+                val owner = binding.account.owner
+                return when (val receipt = inSignedGateway(binding) { it.leaveGroup(conversationId, owner) }) {
+                    is PulseResult.Success -> {
+                        database.withTransaction {
+                            if (!signedGatewayCurrent(binding)) throw kotlinx.coroutines.CancellationException("The group session ended")
+                            inboxRefreshVersion.incrementAndGet()
+                            conversationDao.delete(conversationId)
+                        }
+                        Result.success(GroupLeave(receipt.value.remainingMembers, receipt.value.promotedUserId))
+                    }
+                    is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
+                }
+            }
             override suspend fun reviewedGroupMemberChange(room: String, memberId: String, priorRole: String, role: String?): Result<Unit> {
                 val owner = binding.account.owner
                 if (!room.matches(Regex("g_[A-Za-z0-9_-]{1,126}")) || memberId == owner ||

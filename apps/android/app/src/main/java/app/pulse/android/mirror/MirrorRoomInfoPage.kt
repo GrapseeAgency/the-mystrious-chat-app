@@ -3164,14 +3164,15 @@ private fun InfoAddMembersOverlay(
 
     fun submit() {
         if (selected.isEmpty() || pending) return
+        val signed = repository.boundReviewedGroupMembers() ?: return
+        val origin = signed.attachmentSessionKey() ?: return
+        val targets = selected.toList()
         pending = true
         errorText = ""
         scope.launch {
-            val res = withContext(Dispatchers.IO) {
-                runCatching { repository.addGroupMembers(conversationId, selected.toList()) }
-                    .getOrElse { Result.failure(it) }
-            }
+            val res = withContext(Dispatchers.IO) { signed.addGroupMembers(conversationId, targets) }
             pending = false
+            if (signed.attachmentSessionKey() != origin || repository.attachmentSessionKey() != origin) return@launch
             res.onSuccess { added ->
                 onAdded(added.size)
             }.onFailure {

@@ -72,9 +72,20 @@ func(s *server) nativeCreateGroup(w http.ResponseWriter,r *http.Request,owner st
 func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room");peer:=r.PathValue("peer")
  if !nativeGroupID(room){return fail(404,"Group unavailable.")}
- var b struct{RequesterID string `json:"requesterId"`;UserIDs []string `json:"userIds,omitempty"`;UserID string `json:"userId,omitempty"`;Role string `json:"role,omitempty"`;Action string `json:"action,omitempty"`;ExpectedRole *string `json:"expectedRole,omitempty"`}
+ var b struct{RequesterID string `json:"requesterId"`;UserIDs []string `json:"userIds,omitempty"`;UserID string `json:"userId,omitempty"`;Role string `json:"role,omitempty"`;Action string `json:"action,omitempty"`;ExpectedRole *string `json:"expectedRole,omitempty"`;ReviewVersion *int `json:"reviewVersion,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.RequesterID!=owner{return fail(403,"Account mismatch.")}
  if peer==""{peer=b.UserID}
+ if b.ReviewVersion!=nil{
+  if *b.ReviewVersion!=1||!(r.Method=="POST"||r.Method=="DELETE"&&peer==""){return fail(400,"Review the exact group membership change.")}
+  if r.Method=="POST"{
+   seen:=map[string]bool{owner:true}
+   if len(b.UserIDs)==0||len(b.UserIDs)>250{return fail(400,"Choose group members.")}
+   for _,target:=range b.UserIDs{
+    if seen[target]||!nativeHistoryID(target){return fail(400,"Review the selected group members.")}
+    seen[target]=true
+   }
+  }
+ }
  if b.ExpectedRole!=nil&&(!oneOf(*b.ExpectedRole,"admin","member")||
   !oneOf(r.Method,"PATCH","DELETE")||peer==""||peer==owner){
   return fail(400,"Review the target member and their current role.")
@@ -141,6 +152,12 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
  if _,err=tx.ExecContext(ctx,"UPDATE rooms SET changed_at=now(),retirement_revision=retirement_revision+1 WHERE id=$1",room);err!=nil{return err}
  result:=map[string]any{"ok":true,"added":added,"remainingMembers":count,"promotedUserId":promoted}
  if reviewedChange!=nil{result["memberChange"]=reviewedChange}
+ if b.ReviewVersion!=nil {
+  proof:=map[string]any{"version":1,"ownerId":owner,"roomId":room}
+  if r.Method=="POST"{proof["operation"]="add";proof["requested"]=b.UserIDs;proof["added"]=added}
+  if r.Method=="DELETE"{proof["operation"]="leave";proof["memberId"]=owner;proof["active"]=false}
+  result["groupTransition"]=proof
+ }
  if r.Method!="DELETE"{v,e:=nativeSummary(ctx,tx,room,owner);if e!=nil{return e};result["conversation"]=v}
  if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
 }

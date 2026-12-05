@@ -839,10 +839,18 @@ struct GroupInfoView: View {
     }
 
     private func leave() {
-        let members = detail?.members ?? []
+        let members = detail?.members ?? [], room = conversation.id
+        let original = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room)
+        func ownsDeparture() -> Bool {
+            original != nil && PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room) == original &&
+                PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        }
+        guard ownsDeparture() else { return }
         mutate(request: { api, owner in
-            try await api.leaveGroup(conversation.id, requesterId: owner)
+            guard ownsDeparture() else { throw CancellationError() }
+            return try await api.leaveGroup(room, requesterId: owner)
         }, apply: { result in
+            guard ownsDeparture() else { throw CancellationError() }
             guard result.ok == true else { throw PulseAPIClient.Failure(kind: .server, message: "Leaving was not confirmed. Refresh Chats before retrying.") }
             let promoted = result.promotedUserId.flatMap { id in members.first(where: { $0.id == id })?.name }
             session.toasts.show(promoted.map { "You left the group - \($0) is now an admin" } ?? "You left the group")
@@ -1275,7 +1283,12 @@ struct GroupMemberAddSheet: View {
     private func add() {
         let epoch = session.sessionGeneration, api = session.api, owner = session.viewer?.id ?? ""
         let ids = picked.sorted()
-        guard surfaceEpoch == epoch, !owner.isEmpty, canAdd,
+        let original = PulseProfileSignedScope(epoch, api, viewer: owner, subject: conversationId)
+        func ownsSelection() -> Bool {
+            original != nil && PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: conversationId) == original &&
+                PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        }
+        guard ownsSelection(), surfaceEpoch == epoch, !owner.isEmpty, canAdd,
               let ticket = mutationGate.begin(owner: epoch, resource: conversationId) else { return }
         loadTicket = UUID()
         mutationTask = Task { @MainActor in
@@ -1286,8 +1299,9 @@ struct GroupMemberAddSheet: View {
             do {
                 guard !Task.isCancelled, surfaceEpoch == epoch, session.sessionGeneration == epoch,
                       mutationGate.isCurrent(ticket, owner: epoch, resource: conversationId) else { return }
+                guard ownsSelection() else { return }
                 let added = try await api.addMembers(conversationId, requesterId: owner, userIds: ids)
-                guard !Task.isCancelled, surfaceEpoch == epoch, session.sessionGeneration == epoch,
+                guard ownsSelection(), !Task.isCancelled, surfaceEpoch == epoch, session.sessionGeneration == epoch,
                       mutationGate.isCurrent(ticket, owner: epoch, resource: conversationId) else { return }
                 onAdded(added.count)
                 if surfaceEpoch == epoch, session.sessionGeneration == epoch { dismiss() }
@@ -1646,4 +1660,84 @@ struct MirrorNativeMemberActions: View {
     }
 
     private func retire() { ticket = nil; review = nil; task?.cancel(); task = nil }
+}
+
+
+@MainActor
+struct MirrorNativeGroupMembershipEditor: View {
+    @ObservedObject var session: PulseSession
+    let room: String
+    let members: [WireConversationMember]
+    let canAdd: Bool
+    let onChanged: () -> Void
+    let onLeft: () -> Void
+
+    @Environment(\.scenePhase) private var phase
+    @State private var add = false
+    @State private var leaveReview: PulseProfileSignedScope?
+    @State private var leaving = false
+    @State private var task: Task<Void, Never>?
+    private var scope: PulseProfileSignedScope? {
+        guard session.ready,
+              PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room)
+    }
+
+    var body: some View {
+        HStack {
+            if canAdd { Button("Add members") { if scope != nil { add = true } }.disabled(leaving) }
+            Button("Leave group", role: .destructive) {
+                if phase == .active, session.isForeground { leaveReview = scope }
+            }.disabled(leaving || scope == nil)
+            if leaving { ProgressView().controlSize(.small).accessibilityLabel("Leaving group") }
+        }
+        .sheet(isPresented: $add) {
+            GroupMemberAddSheet(conversationId: room, existing: members.map(\.id), session: session) { count in
+                session.toasts.show(count == 0 ? "Selected people are already members." : "Added \(count) member\(count == 1 ? "" : "s").")
+                onChanged()
+            }
+        }
+        .confirmationDialog("Leave this group?", isPresented: Binding(
+            get: { leaveReview != nil }, set: { if !$0 { leaveReview = nil } }
+        ), titleVisibility: .visible) {
+            if let leaveReview {
+                Button("Leave group", role: .destructive) { leave(leaveReview) }
+            }
+            Button("Cancel", role: .cancel) { leaveReview = nil }
+        } message: {
+            Text("You’ll stop receiving group messages. Chat history stays for the other members, and an invite link won’t restore your membership.")
+        }
+        .onChange(of: scope) { _, _ in retire() }
+        .onChange(of: phase) { _, state in if state == .background { retire() } }
+        .onDisappear { retire() }
+    }
+
+    private func leave(_ original: PulseProfileSignedScope) {
+        leaveReview = nil
+        guard scope == original, !leaving, phase == .active, session.isForeground else { return }
+        let client = session.api
+        leaving = true
+        task = Task { @MainActor in
+            defer {
+                if !Task.isCancelled, scope == original { leaving = false; task = nil }
+            }
+            do {
+                let receipt = try await client.leaveGroup(room, requesterId: client.userId)
+                guard !Task.isCancelled, scope == original, receipt.ok == true else { return }
+                session.noteInboxChanged()
+                session.toasts.show("You left the group.")
+                onLeft()
+            } catch {
+                guard !Task.isCancelled, scope == original else { return }
+                session.toasts.show(RoomViewModel.describe(error))
+                session.noteInboxChanged()
+                onChanged()
+            }
+        }
+    }
+
+    private func retire() {
+        add = false; leaveReview = nil; leaving = false
+        task?.cancel(); task = nil
+    }
 }

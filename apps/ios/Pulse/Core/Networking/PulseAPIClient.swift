@@ -4063,13 +4063,30 @@ public struct PulseAPIClient: Sendable {
     /// POST /api/conversations/{id}/members { requesterId, userIds } -
     /// admin-only add (dups deduped server-side) → { conversation, added }.
     public func addMembers(_ conversationId: String, requesterId: String, userIds: [String]) async throws -> [String] {
-        let data = try await postRaw(
-            "/api/conversations/\(q(conversationId))/members",
-            body: ["requesterId": requesterId, "userIds": userIds],
-        )
+        guard requesterId == userId, authToken?.isEmpty == false else {
+            throw Failure(kind: .auth, message: "Sign in to manage this group.")
+        }
+        let native = conversationId.hasPrefix("g_")
+        var body: [String: Any] = ["requesterId": requesterId, "userIds": userIds]
+        if native { body["reviewVersion"] = 1 }
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/members", body: body, rejectsRedirects: true)
         guard let added = try envelope(WireMembersAdded.self, from: data).added,
               Set(added).count == added.count, Set(added).isSubset(of: Set(userIds)) else {
             throw Failure(kind: .server, message: "Member additions couldn't be confirmed. Refresh group info before retrying.")
+        }
+        if native {
+            struct Proof: Decodable {
+                let version: Int; let operation: String; let ownerId: String; let roomId: String; let requested: [String]; let added: [String]
+            }
+            struct Verdict: Decodable { let ok: Bool; let groupTransition: Proof; let conversation: WireConversationSummary }
+            let receipt = try decoder.decode(Verdict.self, from: data)
+            let proof = receipt.groupTransition, room = receipt.conversation
+            let current = Set(room.members.map(\.id))
+            guard receipt.ok, proof.version == 1, proof.operation == "add", proof.ownerId == userId,
+                  proof.roomId == conversationId, proof.requested == userIds, proof.added == added,
+                  room.id == conversationId, room.isGroup, current.contains(userId), Set(userIds).isSubset(of: current) else {
+                throw Failure(kind: .server, message: "Member additions did not match this group and selection.")
+            }
         }
         return added
     }
@@ -4143,11 +4160,25 @@ public struct PulseAPIClient: Sendable {
     /// group (last-admin succession server-side) → { ok, remainingMembers,
     /// promotedUserId? }.
     public func leaveGroup(_ conversationId: String, requesterId: String) async throws -> WireLeaveResult {
-        let data = try await deleteRaw(
-            "/api/conversations/\(q(conversationId))/members",
-            body: ["requesterId": requesterId],
-        )
-        return try envelope(WireLeaveResult.self, from: data)
+        guard requesterId == userId, authToken?.isEmpty == false else {
+            throw Failure(kind: .auth, message: "Sign in before leaving this group.")
+        }
+        let native = conversationId.hasPrefix("g_")
+        var body: [String: Any] = ["requesterId": requesterId]
+        if native { body["reviewVersion"] = 1 }
+        let data = try await deleteRaw("/api/conversations/\(q(conversationId))/members", body: body, rejectsRedirects: true)
+        let result = try envelope(WireLeaveResult.self, from: data)
+        if native {
+            struct Proof: Decodable { let version: Int; let operation: String; let ownerId: String; let roomId: String; let memberId: String; let active: Bool }
+            struct Verdict: Decodable { let groupTransition: Proof }
+            let proof = try decoder.decode(Verdict.self, from: data).groupTransition
+            guard result.ok == true, proof.version == 1, proof.operation == "leave", proof.ownerId == userId,
+                  proof.memberId == userId, proof.roomId == conversationId, !proof.active,
+                  let remaining = result.remainingMembers, (0...249).contains(remaining), result.promotedUserId != userId else {
+                throw Failure(kind: .server, message: "Departure did not match the reviewed account and group.")
+            }
+        }
+        return result
     }
 
     /// POST /api/conversations/{id}/invite { requesterId, regenerate? } -

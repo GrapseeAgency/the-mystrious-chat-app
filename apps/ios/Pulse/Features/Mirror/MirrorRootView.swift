@@ -2553,6 +2553,9 @@ struct MirrorRoomView: View {
                     composerFocused = true
                 },
                 onSent: { if generation == session.sessionGeneration { refreshRevision &+= 1 } },
+                onLeftGroup: {
+                    if generation == session.sessionGeneration { activeSheet = nil; onBack() }
+                },
                 captureScheduledDraft: { draftJournal?.captureReceipt() },
                 onScheduled: { body, receipt in
                     if generation == session.sessionGeneration, let receipt, draftJournal?.matches(receipt) == true,
@@ -4105,6 +4108,7 @@ struct MirrorRoomSheetView: View {
     var schedulingSupported = true
     var onInsertDraft: (String) -> Void = { _ in }
     var onSent: () -> Void = {}
+    var onLeftGroup: () -> Void = {}
     var captureScheduledDraft: () -> PulseDraftReceipt? = { nil }
     var onScheduled: (String, PulseDraftReceipt?) -> Void = { _, _ in }
     var onCreated: (WireChatMessage) -> Void = { _ in }
@@ -4134,6 +4138,8 @@ struct MirrorRoomSheetView: View {
                         MirrorNativeGroupPhotoEditor(session: session, room: row.id, title: row.title, currentPhoto: row.groupPhoto,
                             canEdit: admin, onChanged: onSent)
                         if admin { MirrorNativeGroupInviteEditor(session: session, room: row.id) }
+                        MirrorNativeGroupMembershipEditor(session: session, room: row.id, members: memberRows,
+                            canAdd: admin, onChanged: onSent, onLeft: onLeftGroup)
                     }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     ForEach(memberRows, id: \.id) { member in

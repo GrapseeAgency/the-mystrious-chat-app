@@ -225,8 +225,13 @@ class GroupInfoViewModel @Inject constructor(
     }
 
     fun addMembers(userIds: List<String>) {
+        val signed = repo.boundReviewedGroupMembers() ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
+        val selected = userIds.toList()
         viewModelScope.launch {
-            repo.addGroupMembers(conversationId, userIds)
+            if (repo.attachmentSessionKey() != epoch) return@launch
+            signed.addGroupMembers(conversationId, selected)
+                .also { if (repo.attachmentSessionKey() != epoch || signed.attachmentSessionKey() != epoch) return@launch }
                 .onSuccess { added ->
                     notify(if (added.isEmpty()) "They're already in the group" else "Added ${added.size} ${if (added.size == 1) "member" else "members"}")
                     load()
@@ -319,8 +324,12 @@ class GroupInfoViewModel @Inject constructor(
     }
 
     fun leave() {
+        val signed = repo.boundReviewedGroupMembers() ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
         viewModelScope.launch {
-            repo.leaveGroup(conversationId)
+            if (repo.attachmentSessionKey() != epoch) return@launch
+            signed.leaveGroup(conversationId)
+                .also { if (repo.attachmentSessionKey() != epoch || signed.attachmentSessionKey() != epoch) return@launch }
                 .onSuccess { outcome ->
                     _state.value = _state.value.copy(left = true)
                     if (outcome.promotedUserId != null) {
