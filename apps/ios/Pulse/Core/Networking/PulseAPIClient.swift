@@ -2948,6 +2948,54 @@ public struct PulseAPIClient: Sendable {
         return page.items ?? []
     }
 
+    struct GroupCallHistoryEntry: Decodable, Identifiable, Sendable {
+        let id: String
+        let roomId: String
+        let name: String
+        let kind: String
+        let joinedAt: String
+
+        var joinedDate: Date? {
+            let formatter = ISO8601DateFormatter()
+            formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            return formatter.date(from: joinedAt) ?? ISO8601DateFormatter().date(from: joinedAt)
+        }
+    }
+
+    struct GroupCallHistoryPage: Decodable, Sendable {
+        let ownerId: String
+        let version: Int
+        let items: [GroupCallHistoryEntry]
+        let nextCursor: String?
+    }
+
+    func groupCallHistory(before: String?) async throws -> GroupCallHistoryPage {
+        guard !userId.isEmpty, authToken?.isEmpty == false else {
+            throw Failure(kind: .validation, message: "Group call history requires a signed-in account.")
+        }
+        let path = "/api/v2/calls/groups?userId=" + q(userId) + (before.map { "&before=" + q($0) } ?? "")
+        var request = URLRequest(url: url(path))
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        let bytes = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(GroupCallHistoryPage.self, from: bytes)
+        guard page.ownerId == userId, page.version == 1, page.items.count <= 25,
+              Set(page.items.map(\.id)).count == page.items.count,
+              page.items.allSatisfy({ row in
+                  row.id.range(of: #"^gcall_[0-9a-f]{32}$"#, options: .regularExpression) != nil &&
+                  row.roomId.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil &&
+                  !row.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+                  (row.kind == "voice" || row.kind == "video") && row.joinedDate != nil
+              }),
+              page.nextCursor.map({ cursor in
+                  guard let last = page.items.last else { return false }
+                  return page.items.count == 25 && cursor != before && cursor.hasSuffix("." + last.id) &&
+                      cursor.range(of: #"^[0-9]{1,19}[.]gcall_[0-9a-f]{32}$"#, options: .regularExpression) != nil
+              }) ?? true else {
+            throw Failure(kind: .validation, message: "Group call history was not confirmed for this account.")
+        }
+        return page
+    }
+
     /// POST /api/calls { userId, conversationId, peerId, kind, status,
     /// durationSec? } → 201 { item }. Single-writer rule: the CALLER's client
     /// writes every terminal row (completed | missed | declined) exactly once;
@@ -3043,7 +3091,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func goGroupState(room: String) async throws -> GoGroupState {
-        let result: GoGroupStateReceipt = try await get(goGroupPath(room, "state"))
+        let result: GoGroupStateReceipt = try await get(goGroupPath(room, "state"), rejectsRedirects: true)
         guard result.ownerId == userId, result.version == 1, result.state.confirmed(room: room) else {
             throw Failure(kind: .validation, message: "Group call state was not confirmed.")
         }

@@ -143,3 +143,15 @@ data class CallSignalOut(
     val callerColor: String? = null,
     val callerAvatar: String? = null,
 )
+
+
+/** Signed group admission, independent of direct call logs and media state. */
+data class GroupCallHistoryEntry(
+    val id: String,
+    val roomId: String,
+    val name: String,
+    val kind: CallKind,
+    val joinedAt: java.time.Instant,
+)
+
+data class GroupCallHistoryPage(val items: List<GroupCallHistoryEntry>, val nextCursor: String?)

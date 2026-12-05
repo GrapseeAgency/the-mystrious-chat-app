@@ -31,27 +31,23 @@ struct CallsHistoryView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if ownerEpoch != session.sessionGeneration || (loading && rows.isEmpty) {
+                if ownerEpoch != session.sessionGeneration {
                     ProgressView("Loading calls…").tint(PulseTheme.emberGlowTop)
-                } else if rows.isEmpty, let loadError {
-                    VStack(spacing: 12) {
-                        Label("Could not load calls", systemImage: "phone.badge.clock").font(.headline)
-                        Text(loadError).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
-                            .multilineTextAlignment(.center)
-                        Button("Retry") { Task { await refresh() } }
-                    }
-                    .padding(20)
-                    .modifier(PulseBotanicalPanelChrome())
-                } else if rows.isEmpty {
-                    ContentUnavailableCompat(
-                        title: "No calls yet",
-                        systemImage: "phone.badge.clock",
-                        note: "Calls you make and take will show up here.",
-                    )
                 } else {
                     List {
+                        if session.usesGoRealtime {
+                            GroupCallHistorySection(session: session, onOpenRoom: onOpenConversation)
+                                .id(session.sessionGeneration)
+                        }
                         if let loadError {
                             Text(loadError).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                            Button("Retry direct calls") { Task { await refresh() } }
+                        } else if rows.isEmpty {
+                            if loading {
+                                ProgressView("Loading direct calls…")
+                            } else {
+                                Text("No direct calls yet").foregroundStyle(PulseTheme.textSecondary)
+                            }
                         }
                         ForEach(rows) { row in
                             CallHistoryRow(
@@ -134,6 +130,123 @@ struct CallsHistoryView: View {
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 1_200_000_000)
             if session.sessionGeneration == epoch, redialBusyId == row.id { redialBusyId = nil }
+        }
+    }
+}
+
+private struct GroupCallHistorySection: View {
+    @ObservedObject var session: PulseSession
+    var onOpenRoom: ((String) -> Void)?
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var expanded = false
+    @State private var path: [String?] = [nil]
+    @State private var page: PulseAPIClient.GroupCallHistoryPage?
+    @State private var error: String?
+    @State private var retry = UUID()
+    @State private var selected: PulseAPIClient.GroupCallHistoryEntry?
+
+    private struct Request: Equatable {
+        let epoch: UUID
+        let active: Bool
+        let before: String?
+        let retry: UUID
+    }
+
+    var body: some View {
+        let request = Request(epoch: session.sessionGeneration, active: expanded && scenePhase == .active,
+            before: path.last ?? nil, retry: retry)
+        let available = request.active && page?.ownerId == session.viewer?.id ? page : nil
+        Section("Group calls") {
+            Button(expanded ? "Hide group call history" : "Show group call history") {
+                expanded.toggle()
+                page = nil
+                error = nil
+                selected = nil
+                path = [nil]
+            }
+            if request.active {
+                if let error {
+                    Text(error).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                    Button("Retry group calls") { restart() }
+                } else if let available {
+                    if available.items.isEmpty {
+                        Text(path.count == 1 ? "No group calls joined in the last 90 days." : "No more group calls.")
+                            .foregroundStyle(PulseTheme.textSecondary)
+                    }
+                    ForEach(available.items) { row in
+                        Button { selected = row } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(row.name).font(.body)
+                                Text(row.kind == "video" ? "Video · Joined" : "Voice · Joined")
+                                if let joined = row.joinedDate {
+                                    Text(joined, format: .dateTime.month().day().year().hour().minute())
+                                }
+                            }
+                            .foregroundStyle(PulseTheme.textSecondary)
+                        }
+                        .disabled(selected != nil || onOpenRoom == nil)
+                    }
+                    HStack {
+                        if path.count > 1 {
+                            Button("Newer") { page = nil; path.removeLast() }.buttonStyle(.borderless)
+                        }
+                        if let next = available.nextCursor {
+                            Button("Older") { page = nil; path.append(next) }.buttonStyle(.borderless)
+                        }
+                        Spacer()
+                        Button("Refresh") { restart() }.buttonStyle(.borderless)
+                    }
+                    .disabled(selected != nil)
+                } else {
+                    ProgressView("Loading group calls…")
+                }
+            }
+        }
+        .task(id: request) { await load(request) }
+        .task(id: selected?.id) {
+            guard let selected, request.active else { return }
+            await open(selected, request: request)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { page = nil; error = nil; selected = nil }
+        }
+    }
+
+    @MainActor private func restart() {
+        page = nil; error = nil; selected = nil; path = [nil]; retry = UUID()
+    }
+
+    @MainActor private func current(_ request: Request, owner: String) -> Bool {
+        !Task.isCancelled && expanded && scenePhase == .active && session.sessionGeneration == request.epoch &&
+            session.viewer?.id == owner && session.usesGoRealtime && (path.last ?? nil) == request.before && retry == request.retry
+    }
+
+    @MainActor private func load(_ request: Request) async {
+        guard request.active, let owner = session.viewer?.id else { return }
+        let api = session.api
+        do {
+            let result = try await api.groupCallHistory(before: request.before)
+            guard current(request, owner: owner), result.ownerId == owner else { return }
+            page = result
+        } catch {
+            guard current(request, owner: owner) else { return }
+            self.error = "Could not load group call history."
+        }
+    }
+
+    @MainActor private func open(_ row: PulseAPIClient.GroupCallHistoryEntry, request: Request) async {
+        guard let owner = session.viewer?.id, let action = onOpenRoom else { return }
+        let api = session.api
+        do {
+            _ = try await api.goGroupState(room: row.roomId)
+            guard current(request, owner: owner), selected?.id == row.id else { return }
+            selected = nil
+            action(row.roomId)
+        } catch {
+            guard current(request, owner: owner), selected?.id == row.id else { return }
+            selected = nil
+            page = nil
+            self.error = "This group could not be opened. Refresh to see your current history."
         }
     }
 }

@@ -1339,3 +1339,34 @@ BEGIN
    CHECK(music IN ('none','dawn','tide','starlight','rainlight','emberwood'));
  END IF;
 END $story_catalog$;
+
+-- The journal records first accepted signaling admission, not media or ringing.
+-- Its retention is independent of call, member, attempt and session retirement.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_group_call_history (
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ call_id text NOT NULL,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ kind text NOT NULL CHECK(kind IN ('voice','video')),
+ joined_at timestamptz NOT NULL,
+ PRIMARY KEY(account_id,call_id)
+);
+CREATE INDEX IF NOT EXISTS native_group_call_history_account_idx
+ ON native_group_call_history(account_id,joined_at DESC,call_id DESC);
+CREATE INDEX IF NOT EXISTS native_group_call_history_expiry_idx
+ ON native_group_call_history(joined_at,account_id,call_id);
+CREATE INDEX IF NOT EXISTS native_group_call_history_room_idx ON native_group_call_history(room_id);
+
+CREATE OR REPLACE FUNCTION anuxeve_record_group_call_admission() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ INSERT INTO native_group_call_history(account_id,call_id,room_id,kind,joined_at)
+ SELECT NEW.account_id,c.id,c.room_id,c.kind,NEW.joined_at
+ FROM native_group_calls c WHERE c.id=NEW.call_id
+ ON CONFLICT(account_id,call_id) DO NOTHING;
+ RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS anuxeve_record_group_call_admission ON native_group_call_members;
+CREATE TRIGGER anuxeve_record_group_call_admission AFTER INSERT ON native_group_call_members
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_record_group_call_admission();
+COMMIT;

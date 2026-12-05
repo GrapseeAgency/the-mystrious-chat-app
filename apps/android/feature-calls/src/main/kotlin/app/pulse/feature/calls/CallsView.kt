@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 /** History VM - Room-cached mirror of GET /api/calls, refreshed on entry. */
 @HiltViewModel
 class CallHistoryViewModel @Inject constructor(
-    private val repo: PulseRepository,
+    internal val repo: PulseRepository,
 ) : ViewModel() {
 
     val rows: StateFlow<List<CallLogEntry>> = repo.observeCallLog()
@@ -185,48 +185,46 @@ fun CallsView(
             Spacer(Modifier.height(8.dp))
         }
 
-        if (rows.isEmpty()) {
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item(key = "group-call-history") { GroupCallHistorySection(vm.repo, onOpenRoom) }
+            if (rows.isEmpty() && notice == null) item(key = "empty-direct-calls") {
                 Text(
-                    "No calls yet",
+                    "No direct calls yet",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }
-        } else {
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(rows, key = { it.id }) { row ->
-                    CallRow(
-                        row = row,
-                        redialBusy = redialBusyId == row.id,
-                        onClick = { onOpenRoom(row.conversationId) },
-                        onRedial = if (row.peer != null) {
-                            {
-                                if (redialBusyId == row.id) {
-                                    // R56 (item 12): the pending start (DM
-                                    // resolution / permission preparation) is
-                                    // cancellable - a second tap on the busy
-                                    // row aborts it honestly instead of waiting
-                                    // out the 6 s timeout. cancel() tears down
-                                    // the preparation ticket; the machine's
-                                    // Cancel event is a no-op while idle.
-                                    callVm.cancel()
-                                    redialBusyId = null
-                                    vm.notify("Call start cancelled")
-                                } else if (redialBusyId == null && redialPermission.begin(vm.callPermissionOwnerKey(), row)) {
-                                    redialBusyId = row.id
-                                    micLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
-                                }
+            items(rows, key = { it.id }) { row ->
+                CallRow(
+                    row = row,
+                    redialBusy = redialBusyId == row.id,
+                    onClick = { onOpenRoom(row.conversationId) },
+                    onRedial = if (row.peer != null) {
+                        {
+                            if (redialBusyId == row.id) {
+                                // R56 (item 12): the pending start (DM
+                                // resolution / permission preparation) is
+                                // cancellable - a second tap on the busy
+                                // row aborts it honestly instead of waiting
+                                // out the 6 s timeout. cancel() tears down
+                                // the preparation ticket; the machine's
+                                // Cancel event is a no-op while idle.
+                                callVm.cancel()
+                                redialBusyId = null
+                                vm.notify("Call start cancelled")
+                            } else if (redialBusyId == null && redialPermission.begin(vm.callPermissionOwnerKey(), row)) {
+                                redialBusyId = row.id
+                                micLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
                             }
-                        } else {
-                            null
-                        },
-                    )
-                }
+                        }
+                    } else {
+                        null
+                    },
+                )
             }
         }
         Spacer(Modifier.height(16.dp))

@@ -1118,6 +1118,12 @@ interface PulseRepository {
     fun observeCallLog(): Flow<List<CallLogEntry>>
 
     /** GET /api/calls?userId= - refetch history (newest first, server cap 50); prunes rows the server no longer lists. */
+    fun boundGroupCallHistory(): PulseRepository? = null
+    suspend fun groupCallHistory(before: String?): Result<app.pulse.domain.model.GroupCallHistoryPage> =
+        Result.failure(UnsupportedOperationException("Group call history is unavailable."))
+    suspend fun confirmGroupCallHistoryRoom(room: String): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Group is unavailable."))
+
     suspend fun refreshCallLog(): Result<List<CallLogEntry>>
 
     /**

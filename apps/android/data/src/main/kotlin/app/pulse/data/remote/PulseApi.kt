@@ -2081,6 +2081,41 @@ class PulseApi(
 
     // Wave 3 native calls - REST /api/calls (call-types.ts parity)
 
+    @kotlinx.serialization.Serializable
+    private data class GroupHistoryPageWire(
+        val ownerId: String, val version: Int, val items: List<GroupHistoryEntryWire>, val nextCursor: String?,
+    )
+
+    @kotlinx.serialization.Serializable
+    private data class GroupHistoryEntryWire(
+        val id: String, val roomId: String, val name: String, val kind: String, val joinedAt: String,
+    )
+
+    internal suspend fun groupCallHistory(owner: String, before: String?): PulseResult<app.pulse.domain.model.GroupCallHistoryPage> =
+        get("/api/v2/calls/groups?userId=" + anuxeveQuery(owner) +
+            (before?.let { "&before=" + anuxeveQuery(it) } ?: ""), fresh = true) {
+            val page = PulseJson.decodeFromString(GroupHistoryPageWire.serializer(), it)
+            val callId = Regex("gcall_[0-9a-f]{32}")
+            val roomId = Regex("g_[A-Za-z0-9_-]{1,126}")
+            val cursor = Regex("[0-9]{1,19}\\.gcall_[0-9a-f]{32}")
+            val entries = page.items.map { row ->
+                val at = runCatching { java.time.Instant.parse(row.joinedAt) }.getOrNull()
+                if (!callId.matches(row.id) || !roomId.matches(row.roomId) || row.name.isBlank() ||
+                    row.kind !in setOf("voice", "video") || at == null)
+                    throw kotlinx.serialization.SerializationException("Invalid group call history entry")
+                val kind = if (row.kind == "video") app.pulse.domain.model.CallKind.VIDEO else app.pulse.domain.model.CallKind.VOICE
+                app.pulse.domain.model.GroupCallHistoryEntry(row.id, row.roomId, row.name, kind, at)
+            }
+            val last = entries.lastOrNull()
+            if (page.version != 1 || page.ownerId != owner || entries.size > 25 ||
+                entries.distinctBy { row -> row.id }.size != entries.size ||
+                entries.zipWithNext().any { (a, b) -> a.joinedAt < b.joinedAt || a.joinedAt == b.joinedAt && a.id <= b.id } ||
+                (page.nextCursor != null && (entries.size != 25 || last == null || !cursor.matches(page.nextCursor) ||
+                    page.nextCursor == before || !page.nextCursor.endsWith("." + last.id))))
+                throw kotlinx.serialization.SerializationException("Group call history was not confirmed for this account")
+            app.pulse.domain.model.GroupCallHistoryPage(entries, page.nextCursor)
+        }
+
     /** GET /api/calls?userId= → { items } - newest-first history, server cap 50. */
     suspend fun callLogs(userId: String): PulseResult<CallLogsPageDto> =
         get("/api/calls?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {

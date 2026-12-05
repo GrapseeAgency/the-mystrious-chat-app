@@ -6914,6 +6914,18 @@ class PulseRepositoryImpl constructor(
 
     // Wave 3: native 1:1 calls - history cache + single-writer queue
 
+    override fun boundGroupCallHistory(): PulseRepository? {
+        if (!goLiveMode) return null
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun groupCallHistory(before: String?): Result<app.pulse.domain.model.GroupCallHistoryPage> =
+                signedGatewayResult(inSignedGateway(binding) { it.groupCallHistory(binding.account.owner, before) })
+            override suspend fun confirmGroupCallHistoryRoom(room: String): Result<Unit> =
+                signedGatewayResult(inSignedGateway(binding) { it.goGroupState(binding.account.owner, room) }).map { Unit }
+        }
+    }
+
     override fun observeCallLog(): Flow<List<CallLogEntry>> =
         callLogDao.observeAll().map { rows -> rows.map { it.toDomain() } }
 

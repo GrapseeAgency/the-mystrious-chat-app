@@ -348,38 +348,33 @@ internal fun MirrorCallsPage(
         onClose = onClose,
         onRefresh = { tick++ },
     ) {
-        when {
-            log == null && errorText == null -> SubPageSkeletonRows(rows = 4)
-            errorText != null && entries.isEmpty() -> MirrorSubPageEmpty(
-                icon = "LPhone",
-                title = "Could not load calls",
-                copy = errorText ?: "Something went wrong. Tap refresh to retry.",
-            )
-            entries.isEmpty() -> MirrorSubPageEmpty(
-                icon = "LPhone",
-                title = "No calls yet",
-                copy = "No calls yet - start one from any chat. Tap the phone or video icon in a DM header and the history lands here.",
-            )
-            else -> LazyColumn(
-                Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 24.dp),
-            ) {
-                if (errorText != null) item(key = "err") {
-                    Text(
-                        errorText.orEmpty(),
-                        color = SubPageInk.Rose400,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    )
-                }
-                for ((bucket, rows) in sections) {
-                    item(key = "sec-" + bucket.name) {
-                        Column {
-                            MirrorSectionLabel(bucket.name + " · " + rows.size)
-                            MirrorGlassGroup {
-                                for (entry in rows) {
-                                    MirrorCallLogRow(entry = entry, onPress = { onOpenConversation(entry.conversationId) })
-                                }
+        LazyColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = 24.dp),
+        ) {
+            item(key = "group-call-history") {
+                app.pulse.feature.calls.GroupCallHistorySection(repository, onOpenConversation)
+            }
+            if (log == null && errorText == null) item(key = "loading-direct") { SubPageSkeletonRows(rows = 4) }
+            if (log != null && entries.isEmpty() && errorText == null) item(key = "empty-direct") {
+                MirrorSubPageEmpty(icon = "LPhone", title = "No direct calls yet",
+                    copy = "Calls you make and take in direct chats will appear here.")
+            }
+            if (errorText != null) item(key = "err") {
+                Text(
+                    errorText.orEmpty(),
+                    color = SubPageInk.Rose400,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+            for ((bucket, rows) in sections) {
+                item(key = "sec-" + bucket.name) {
+                    Column {
+                        MirrorSectionLabel(bucket.name + " · " + rows.size)
+                        MirrorGlassGroup {
+                            for (entry in rows) {
+                                MirrorCallLogRow(entry = entry, onPress = { onOpenConversation(entry.conversationId) })
                             }
                         }
                     }
