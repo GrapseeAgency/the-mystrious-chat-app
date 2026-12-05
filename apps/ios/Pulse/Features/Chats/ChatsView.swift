@@ -3543,9 +3543,9 @@ final class ChatsViewModel: ObservableObject {
         serverTotal = nil
         serverSearching = false
         searchError = nil
-        let epoch = session.sessionGeneration, client = session.api
+        let epoch = session.sessionGeneration, client = session.api, store = session.store
         let trimmed = value.trimmingCharacters(in: .whitespaces)
-        guard session.ready, client.userId == session.viewer?.id, !trimmed.isEmpty else {
+        guard session.ready, session.ownsSignedRoomRead(client, generation: epoch, store: store), !trimmed.isEmpty else {
             deferredQuery = ""
             serverHits = nil
             serverTotal = nil
@@ -3556,14 +3556,14 @@ final class ChatsViewModel: ObservableObject {
         serverSearching = trimmed.count >= 2
         searchDebounceTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 250_000_000)
-            guard !Task.isCancelled, session.sessionGeneration == epoch, let self else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), let self else { return }
             self.deferredQuery = trimmed
             if trimmed.count >= 2 {
                 self.serverSearching = true
                 let watermark = session.messageRevision
                 do {
                     let page = try await client.searchMessages(trimmed, cursor: cursor, requirePagination: true)
-                    guard !Task.isCancelled, session.sessionGeneration == epoch, self.query == value else { return }
+                    guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), self.query == value else { return }
                     self.searchMessageRevision = watermark
                     self.serverSearching = false
                     self.serverHits = page.messages?.filter { $0.isVisibleSearchHit() && session.acceptsSyncMessage($0.id, startedAt: watermark) }
@@ -3571,7 +3571,7 @@ final class ChatsViewModel: ObservableObject {
                     self.searchNextCursor = page.nextCursor
                     self.searchHasOlder = page.hasMore == true
                 } catch {
-                    guard !Task.isCancelled, session.sessionGeneration == epoch, self.query == value else { return }
+                    guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), self.query == value else { return }
                     self.serverSearching = false
                     self.searchError = (error as? PulseAPIClient.Failure)?.message ?? "Message search is unavailable. Local chat matches are still shown."
                 }

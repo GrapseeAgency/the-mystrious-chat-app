@@ -3113,7 +3113,27 @@ public struct PulseAPIClient: Sendable {
         guard query.trimmingCharacters(in: .whitespacesAndNewlines).utf16.count <= 64 else {
             throw Failure(kind: .validation, message: "Search text must be 64 UTF-16 units or fewer.")
         }
-        let page = try await get(Self.searchPath(userId: userId, query: query) + (cursor.map { "&cursor=\(q($0))" } ?? ""), as: WireSearchPage.self)
+        struct Scope: Decodable {
+            let searchScopeVersion: Int?
+            let ownerId: String?
+            let searchQuery: String?
+            let requestCursor: String?
+        }
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let path = Self.searchPath(userId: userId, query: query) + (cursor.map { "&cursor=\(q($0))" } ?? "")
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let scope = try decoder.decode(Scope.self, from: data)
+        if raw?.keys.contains("searchScopeVersion") == true || raw?.keys.contains("ownerId") == true {
+            guard scope.searchScopeVersion == 1, scope.ownerId == userId,
+                  scope.searchQuery?.utf8.elementsEqual(query.utf8) == true,
+                  scope.requestCursor == (cursor ?? "") else {
+                throw Failure(kind: .validation, message: "Search response did not confirm this request.")
+            }
+        }
+        let page = try decoder.decode(WireSearchPage.self, from: data)
         guard page.messages != nil else { throw Failure(kind: .server, message: "Search results are missing.") }
         if requirePagination {
             try validateFeedPage(version: page.feedPageVersion, more: page.hasMore, next: page.nextCursor, cursor: cursor)

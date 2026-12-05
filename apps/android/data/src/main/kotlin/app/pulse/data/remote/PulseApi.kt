@@ -1774,10 +1774,17 @@ class PulseApi(
         return get(
             "/api/search?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
                 "&q=" + java.net.URLEncoder.encode(query, "UTF-8") + feedCursorQuery(cursor),
+            fresh = true,
         ) {
             val root = PulseJson.parseToJsonElement(it) as? JsonObject
-            if (root?.get("messages") !is kotlinx.serialization.json.JsonArray)
+                ?: throw kotlinx.serialization.SerializationException("Search results are missing")
+            if (root["messages"] !is kotlinx.serialization.json.JsonArray)
                 throw kotlinx.serialization.SerializationException("Search results are missing")
+            if ((root.containsKey("searchScopeVersion") || root.containsKey("ownerId")) &&
+                (root["searchScopeVersion"] != JsonPrimitive(1) || root["ownerId"] != JsonPrimitive(userId) ||
+                    root["searchQuery"] != JsonPrimitive(query) || root["requestCursor"] != JsonPrimitive(cursor.orEmpty()))) {
+                throw kotlinx.serialization.SerializationException("Search response did not confirm this request.")
+            }
             PulseJson.decodeFromString(SearchPageDto.serializer(), it)
         }
     }

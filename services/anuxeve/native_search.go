@@ -132,6 +132,7 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
  for _,hit:=range rendered{
   if hit.Expires==nil||hit.Expires.After(at){out=append(out,hit.Wire)}
  }
- respond(w,http.StatusOK,map[string]any{"feedPageVersion":1,"messages":out,"hasMore":more,"nextCursor":next,"total":len(out)})
+ respond(w,http.StatusOK,map[string]any{"feedPageVersion":1,"searchScopeVersion":1,"ownerId":owner,
+  "searchQuery":q.Get("q"),"requestCursor":q.Get("cursor"),"messages":out,"hasMore":more,"nextCursor":next,"total":len(out)})
  return nil
 }

@@ -6775,8 +6775,16 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun searchMessagePage(query: String, cursor: String?): Result<app.pulse.domain.model.FeedPage<MessageHit>> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to search messages"))
+        return searchBoundMessages(query, cursor, binding)
+    }
+
+    private suspend fun searchBoundMessages(query: String, cursor: String?, binding: SignedGatewayBinding):
+        Result<app.pulse.domain.model.FeedPage<MessageHit>> {
         if (query.trim().length > 64) return Result.failure(IllegalArgumentException("Search text must be 64 UTF-16 units or fewer."))
-        return ownedPeerRequest { owner -> api.search(owner, query, cursor) }.mapCatching { page ->
+        val response = inSignedGateway(binding) { it.search(binding.account.owner, query, cursor) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(response).mapCatching { page ->
             val hasMore = validateFeedPage(page.feedPageVersion, page.hasMore, page.nextCursor, cursor)
             require(page.messages.size <= 30 && page.messages.map { it.id }.toSet().size == page.messages.size && page.messages.all { it.id.isNotBlank() && it.conversationId.isNotBlank() }) { "Invalid search page size or duplicate identities" }
             val items = page.messages.map { hit ->
@@ -6802,31 +6810,33 @@ class PulseRepositoryImpl constructor(
     }
 
     override fun observeMessageSearch(query: String): Flow<Result<List<MessageHit>>> = kotlinx.coroutines.flow.flow {
-        val owner = viewerId; val epoch = attachmentSession
+        val binding = captureSignedGateway()
+        if (binding == null) { emit(Result.failure(IllegalStateException("Sign in to search messages"))); return@flow }
         val watermark = messageEventClock.get()
-        val result = searchMessages(query)
+        val result = searchBoundMessages(query, null, binding).map { it.items }
         val hits = result.getOrElse { emit(Result.failure(it)); return@flow }
-        emitAll(messageCacheChanges.map {
+        emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated) { _, _ ->
             messageCacheMutex.withLock {
                 // A selected result is a snapshot, not authorization to retain
                 // a body after a known edit/delete. Re-query to discover new matches.
-                if (viewerId != owner || attachmentSession != epoch) emptyList() else hits.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
+                if (!signedGatewayCurrent(binding)) emptyList() else hits.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
             }
         }.withSearchHitExpiry().map { Result.success(it) })
     }
 
     override fun observeSearchPage(query: String, cursor: String?): Flow<Result<app.pulse.domain.model.FeedPage<MessageHit>>> = kotlinx.coroutines.flow.flow {
-        val owner = viewerId; val epoch = attachmentSession
+        val binding = captureSignedGateway()
+        if (binding == null) { emit(Result.failure(IllegalStateException("Sign in to search messages"))); return@flow }
         val watermark = messageEventClock.get()
-        val result = searchMessagePage(query, cursor)
+        val result = searchBoundMessages(query, cursor, binding)
         val page = result.getOrElse { emit(Result.failure(it)); return@flow }
-        emitAll(messageCacheChanges.map {
+        emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated) { _, _ ->
             messageCacheMutex.withLock {
                 // A selected result is a snapshot, not authorization to retain
                 // a body after a known edit/delete. Re-query to discover new matches.
-                if (viewerId != owner || attachmentSession != epoch) emptyList() else page.items.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
+                if (!signedGatewayCurrent(binding)) emptyList() else page.items.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
             }
-        }.withSearchHitExpiry().map { Result.success(if (viewerId == owner && attachmentSession == epoch) page.copy(items = it) else page.copy(items = emptyList(), nextCursor = null, hasMore = false)) })
+        }.withSearchHitExpiry().map { Result.success(if (signedGatewayCurrent(binding)) page.copy(items = it) else page.copy(items = emptyList(), nextCursor = null, hasMore = false)) })
     }
 
     private val historyActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
