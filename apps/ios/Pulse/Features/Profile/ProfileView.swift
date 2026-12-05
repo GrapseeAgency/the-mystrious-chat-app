@@ -1878,7 +1878,7 @@ enum AnuxeveAmbient{
   default:return "starlight"
   }
  }
- nonisolated static func wav(_ track:String, atmosphere:String="natural", duration:Int=15)->Data{
+ nonisolated static func wav(_ track:String, atmosphere:String="natural", duration:Int=15)throws ->Data{
   // This comes only from the owner's authorized scene choice, not an inferred mood.
   let colour:(Double,Double,Double)
   switch atmosphere{
@@ -1905,6 +1905,7 @@ enum AnuxeveAmbient{
   func u32(_ value:UInt32){var v=value.littleEndian;withUnsafeBytes(of:&v){bytes.append(contentsOf:$0)}}
   ascii("RIFF");u32(UInt32(36+count*2));ascii("WAVEfmt ");u32(16);u16(1);u16(1);u32(UInt32(rate));u32(UInt32(rate*2));u16(2);u16(16);ascii("data");u32(UInt32(count*2))
   for i in 0..<count{
+   if i % 2_048 == 0 { try Task.checkCancellation() }
    let t=Double(i)/Double(rate),envelope=min(1,t/1.2)*min(1,(Double(duration)-t)/1.8)
    var signal=0.0
    for (n,f) in notes.enumerated(){
@@ -1939,6 +1940,7 @@ struct AnuxeveWorldPanel:View{
  @State private var player:AVAudioPlayer?
  @State private var audioLease:PulseProfilePlaybackLease?
  @State private var playbackProgress:Double?
+ @State private var audibleTrack:String?
  @State private var autoplay=false
  @State private var autoStarted=false
  @State private var softPlayback=false
@@ -1976,8 +1978,8 @@ struct AnuxeveWorldPanel:View{
      if let atmosphere=r.sceneAtmosphere,atmosphere != "natural"{
       Text("Sound shaped by "+atmosphere.capitalized+" atmosphere.").font(.caption).foregroundStyle(.secondary)
      }
-     if let progress=playbackProgress {
-      ProgressView("Now playing · "+(r.adaptiveMusic == true ? "Adaptive music" : r.music.capitalized),value:progress).font(.caption)
+     if let progress=playbackProgress, let audibleTrack {
+      ProgressView("Now playing · "+audibleTrack.capitalized,value:progress).font(.caption)
      }
      if !own {
       Toggle("Autoplay on profiles",isOn:Binding(get:{autoplay},set:{enabled in
@@ -2088,9 +2090,12 @@ struct AnuxeveWorldPanel:View{
    autoStarted=true;softPlayback=true;playing=track
   }
   .task(id:playing){
-   playbackProgress=nil
+   playbackProgress=nil;audibleTrack=nil
    guard let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
    let epoch=session.sessionGeneration,api=session.api
+   let soft=softPlayback
+   let audioSession=AVAudioSession.sharedInstance()
+   if soft && (audioSession.isOtherAudioPlaying || audioSession.secondaryAudioShouldBeSilencedHint) { playing=nil;return }
    guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopAmbient) else{playing=nil;error="Audio is in use.";return}
    audioLease=lease
    defer{
@@ -2101,18 +2106,24 @@ struct AnuxeveWorldPanel:View{
     let atmosphere=receipt?.sceneAtmosphere ?? "natural"
     let adaptive=receipt?.adaptiveMusic == true
     let track=AnuxeveAmbient.localTrack(selected,adaptive:adaptive)
-    let data=await Task.detached(priority:.userInitiated){AnuxeveAmbient.wav(track,atmosphere:atmosphere)}.value
+    let render=Task.detached(priority:.userInitiated){try AnuxeveAmbient.wav(track,atmosphere:atmosphere)}
+    let data=try await withTaskCancellationHandler {
+     try await render.value
+    } onCancel: {
+     render.cancel()
+    }
     guard owns(epoch,api),audioLease === lease,lease.active,playing==selected,
           (receipt?.adaptiveMusic == true)==adaptive,
-          (receipt?.sceneAtmosphere ?? "natural")==atmosphere,scenePhase == .active else{return}
+          (receipt?.sceneAtmosphere ?? "natural")==atmosphere,softPlayback==soft,scenePhase == .active else{return}
+    if soft && (audioSession.isOtherAudioPlaying || audioSession.secondaryAudioShouldBeSilencedHint) { return }
     let audio=try AVAudioPlayer(data:data)
-    audio.volume=softPlayback ? 0.27 : 0.7
+    audio.volume=soft ? 0.27 : 0.7
     guard audio.play() else{throw CocoaError(.fileReadUnknown)}
-    player=audio
+    player=audio;audibleTrack=track
     session.beginProfileActivityAudio(lease.id,generation:epoch)
     defer{
      audio.stop()
-     if player === audio { player=nil;playbackProgress=nil }
+     if player === audio { player=nil;playbackProgress=nil;audibleTrack=nil }
     }
     while owns(epoch,api),playing==selected,scenePhase == .active,audio.isPlaying {
      playbackProgress=min(1,max(0,audio.currentTime/max(0.001,audio.duration)))
@@ -2134,7 +2145,7 @@ struct AnuxeveWorldPanel:View{
  }
  private func stopAmbient(){
   if playing != nil || audioLease != nil{autoStarted=true}
-  playing=nil;player?.volume=0;player?.stop();player=nil;playbackProgress=nil
+  playing=nil;player?.volume=0;player?.stop();player=nil;playbackProgress=nil;audibleTrack=nil
   if let audioLease{session.endProfileActivityAudio(audioLease.id);audioLease.finish()}
   audioLease=nil
  }

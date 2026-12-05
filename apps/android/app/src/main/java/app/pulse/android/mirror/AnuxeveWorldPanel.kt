@@ -26,6 +26,7 @@ import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveWorldReceipt
 import app.pulse.protocol.AnuxeveWorldSettings
 import kotlinx.coroutines.*
+import kotlin.coroutines.CoroutineContext
 import kotlin.math.*
 
 private val trackNames=mapOf("none" to "No music","dawn" to "Dawn","tide" to "Tide","starlight" to "Starlight")
@@ -38,7 +39,7 @@ private fun localProfileTrack(selected:String,adaptive:Boolean):String {
   else->"starlight"
  }
 }
-private fun ambientSamples(track:String,atmosphere:String):ShortArray{
+private fun ambientSamples(track:String,atmosphere:String,work:CoroutineContext):ShortArray{
  // Only the already-authorized, explicitly authored scene can tint the built-in preview.
  // No personal time, activity or outside media is consulted.
  val (pace,overtones,depth)=when(atmosphere){
@@ -50,6 +51,7 @@ private fun ambientSamples(track:String,atmosphere:String):ShortArray{
  val notes=when(track){"dawn"->doubleArrayOf(130.8128,164.8138,195.9977,261.6256);"tide"->doubleArrayOf(110.0,146.8324,164.8138,220.0);else->doubleArrayOf(146.8324,185.0,220.0,293.6648)}
  val rate=24000
  return ShortArray(rate*15){i->
+  if(i%2_048==0)work.ensureActive()
   val t=i.toDouble()/rate
   val envelope=min(1.0,t/1.2)*min(1.0,(15-t)/1.8)
   var sum=0.0
@@ -76,6 +78,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
  var playing by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var playbackProgress by remember(bound,subject,epoch){mutableStateOf<Float?>(null)}
+ var audibleTrack by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var autoStarted by remember(bound,subject,epoch){mutableStateOf(false)}
  var softPlayback by remember(bound,subject,epoch){mutableStateOf(false)}
  val audioPrefs=remember(context){context.getSharedPreferences("anuxeve-profile-audio", Context.MODE_PRIVATE)}
@@ -88,7 +91,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  DisposableEffect(lifecycle,bound,subject,epoch){
   val observer=LifecycleEventObserver{_,event->
    if(event==Lifecycle.Event.ON_PAUSE){
-    playing=null;receipt=null;playbackProgress=null
+    playing=null;receipt=null;playbackProgress=null;audibleTrack=null
    }
   }
   lifecycle.addObserver(observer)
@@ -122,11 +125,13 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   }
  }
  LaunchedEffect(playing,bound,epoch,lifecycle){
-  playbackProgress=null
+  playbackProgress=null;audibleTrack=null
   val selected=playing?:return@LaunchedEffect
   if(!current()||receipt?.music!=selected||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
   val manager=context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
   if(manager==null){playing=null;error="Audio is not available.";return@LaunchedEffect}
+  val soft=softPlayback
+  if(soft&&(manager.isMusicActive||manager.mode!=AudioManager.MODE_NORMAL)){playing=null;return@LaunchedEffect}
   val lease=try{ProfileAudioOutput.open(context,checkNotNull(currentCoroutineContext()[Job]))}
   catch(cancelled:CancellationException){if(playing==selected)playing=null;throw cancelled}
   catch(failure:Exception){playing=null;error=failure.message ?: "Audio is not available.";return@LaunchedEffect}
@@ -134,25 +139,26 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   var audio:AudioTrack?=null
   var focusGranted=false
   try{
-   @Suppress("DEPRECATION")
-   val focus=manager.requestAudioFocus(listener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-   focusGranted=focus==AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-   if(!focusGranted){playing=null;error="Audio is not available.";return@LaunchedEffect}
    val atmosphere=receipt?.sceneAtmosphere?:"natural"
    val adaptive=receipt?.adaptiveMusic==true
    val track=localProfileTrack(selected,adaptive)
-   val samples=withContext(Dispatchers.Default){ambientSamples(track,atmosphere)}
+   val samples=withContext(Dispatchers.Default){ambientSamples(track,atmosphere,currentCoroutineContext())}
    currentCoroutineContext().ensureActive()
    if(!current()||receipt?.music!=selected||receipt?.adaptiveMusic!=adaptive||
-      (receipt?.sceneAtmosphere?:"natural")!=atmosphere||
+      (receipt?.sceneAtmosphere?:"natural")!=atmosphere||softPlayback!=soft||
       !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
+   if(soft&&(manager.isMusicActive||manager.mode!=AudioManager.MODE_NORMAL)){playing=null;return@LaunchedEffect}
+   @Suppress("DEPRECATION")
+   val focus=manager.requestAudioFocus(listener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+   focusGranted=focus==AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+   if(!focusGranted){playing=null;if(!soft)error="Audio is not available.";return@LaunchedEffect}
    @Suppress("DEPRECATION")
    val player=AudioTrack(AudioManager.STREAM_MUSIC,24000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,samples.size*2,AudioTrack.MODE_STATIC)
    audio=player
    check(player.state==AudioTrack.STATE_INITIALIZED&&player.write(samples,0,samples.size)==samples.size)
-   if(softPlayback)player.setVolume(.32f)
+   if(soft)player.setVolume(.27f)
    lease.start(player,epoch)
-   playbackProgress=0f
+   audibleTrack=track;playbackProgress=0f
    val deadline=android.os.SystemClock.elapsedRealtime()+16_000
    while(current()&&playing==selected&&player.playbackHeadPosition<samples.size&&
          android.os.SystemClock.elapsedRealtime()<deadline){
@@ -163,7 +169,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   }catch(cancelled:CancellationException){throw cancelled}
   catch(failure:Exception){playing=null;error="Could not play the preview."}
   finally{
-   playbackProgress=null
+   playbackProgress=null;audibleTrack=null
    lease.close()
    audio?.let{runCatching{it.stop()};runCatching{it.release()}}
    if(focusGranted) {
@@ -211,7 +217,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     Text("Sound shaped by "+atmosphere.replaceFirstChar{it.uppercase()}+" atmosphere.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    }
    playbackProgress?.let{fraction->
-    Text("Now playing · "+(if(loaded.adaptiveMusic)"Adaptive music" else trackNames[loaded.music].orEmpty()),color=BotanicalChrome.muted)
+    Text("Now playing · "+audibleTrack?.let(trackNames::get).orEmpty(),color=BotanicalChrome.muted)
     LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
    }
    if(!own) Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
