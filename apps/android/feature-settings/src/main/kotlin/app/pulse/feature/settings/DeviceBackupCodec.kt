@@ -47,9 +47,11 @@ internal object DeviceBackupCodec {
         }
     }
 
+    fun hasSupportedEnvelope(bytes: ByteArray): Boolean =
+        bytes.size in (HEADER_LENGTH + 17)..MAX_BYTES && bytes.copyOfRange(0, magic.size).contentEquals(magic)
+
     suspend fun open(bytes: ByteArray, passphrase: String): DevicePreferenceBackup {
-        require(bytes.size in (HEADER_LENGTH + 17)..MAX_BYTES)
-        require(bytes.copyOfRange(0, magic.size).contentEquals(magic))
+        require(hasSupportedEnvelope(bytes))
         val header = bytes.copyOfRange(0, HEADER_LENGTH)
         val plain = crypt(Cipher.DECRYPT_MODE, bytes.copyOfRange(HEADER_LENGTH, bytes.size), header, passphrase)
         return try {

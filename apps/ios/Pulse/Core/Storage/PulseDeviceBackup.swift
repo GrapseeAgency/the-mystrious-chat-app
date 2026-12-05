@@ -24,7 +24,7 @@ struct PulseDevicePreferenceBackup: Codable, Equatable, Sendable {
 /// 12-byte random nonce, AES-256-GCM and 600k PBKDF2-HMAC-SHA256 rounds.
 /// No remotely supplied parameters or non-preference data are accepted.
 enum PulseDeviceBackup {
-    enum Failure: Error { case invalid, key, random }
+    enum Failure: Error { case invalid, authentication, key, random }
     static let limit = 8192
     private static let magic = Data("ANUXDEV1".utf8)
     private static let fixedHeaderLength = 36
@@ -47,13 +47,19 @@ enum PulseDeviceBackup {
         return header + box.ciphertext + box.tag
     }
 
+    static func hasSupportedEnvelope(_ file: Data) -> Bool {
+        ((fixedHeaderLength + 17)...limit).contains(file.count) && file.prefix(8) == magic
+    }
+
     static func open(_ file: Data, phrase: String) throws -> PulseDevicePreferenceBackup {
-        guard ((fixedHeaderLength + 17)...limit).contains(file.count), file.prefix(8) == magic else { throw Failure.invalid }
+        guard hasSupportedEnvelope(file) else { throw Failure.invalid }
         let header = Data(file.prefix(fixedHeaderLength))
         let key = try derive(phrase, salt: Data(header[8..<24]))
         let nonce = try AES.GCM.Nonce(data: header[24..<36])
         let box = try AES.GCM.SealedBox(nonce: nonce, ciphertext: file[fixedHeaderLength..<(file.count - 16)], tag: file.suffix(16))
-        var plaintext = try AES.GCM.open(box, using: key, authenticating: header)
+        var plaintext: Data
+        do { plaintext = try AES.GCM.open(box, using: key, authenticating: header) }
+        catch CryptoKitError.authenticationFailure { throw Failure.authentication }
         defer { plaintext.resetBytes(in: 0..<plaintext.count) }
         guard let object = try JSONSerialization.jsonObject(with: plaintext) as? [String: Any],
               Set(object.keys) == expected else { throw Failure.invalid }
@@ -69,8 +75,12 @@ enum PulseDeviceBackup {
         defer { try? file.close() }
         var data = Data()
         while data.count <= limit {
+            try Task.checkCancellation()
             let chunk = try file.read(upToCount: min(2048, limit + 1 - data.count)) ?? Data()
-            if chunk.isEmpty { return data }
+            if chunk.isEmpty {
+                guard hasSupportedEnvelope(data) else { throw Failure.invalid }
+                return data
+            }
             data.append(chunk)
         }
         throw Failure.invalid
@@ -86,6 +96,7 @@ enum PulseDeviceBackup {
     }
 
     private static func derive(_ phrase: String, salt: Data) throws -> SymmetricKey {
+        try Task.checkCancellation()
         guard acceptable(phrase) else { throw Failure.invalid }
         var utf8 = Array(phrase.precomposedStringWithCanonicalMapping.utf8CString)
         defer { for index in utf8.indices { utf8[index] = 0 } }
@@ -101,6 +112,7 @@ enum PulseDeviceBackup {
                 }
             }
         }
+        try Task.checkCancellation()
         guard status == kCCSuccess else { throw Failure.key }
         return SymmetricKey(data: key)
     }

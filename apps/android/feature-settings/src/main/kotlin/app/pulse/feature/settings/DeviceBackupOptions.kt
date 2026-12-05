@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import app.pulse.domain.settings.DevicePreferenceBackup
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import javax.crypto.AEADBadTagException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -63,11 +64,13 @@ private fun DeviceBackupControls(
     var exportBytes by remember { mutableStateOf<ByteArray?>(null) }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
+    var unlockError by remember { mutableStateOf(false) }
     var pendingReview by remember { mutableStateOf<BackupReview?>(null) }
     fun resetEntry() {
         passphrase = ""
         repeatPassphrase = ""
         operation = null
+        unlockError = false
     }
 
     val writeDocument = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -102,8 +105,9 @@ private fun DeviceBackupControls(
         scope.launch {
             try {
                 importBytes = withContext(Dispatchers.IO) {
-                    val input = context.contentResolver.openInputStream(uri) ?: throw IOException("Document unavailable")
-                    input.use {
+                    app.pulse.core.media.StreamGuard.read(
+                        open = { context.contentResolver.openInputStream(uri) ?: throw IOException("Document unavailable") },
+                    ) {
                         val bytes = ByteArrayOutputStream()
                         val chunk = ByteArray(2048)
                         while (true) {
@@ -113,9 +117,12 @@ private fun DeviceBackupControls(
                                 throw IOException("Invalid backup size")
                             bytes.write(chunk, 0, count)
                         }
-                        bytes.toByteArray()
+                        bytes.toByteArray().also {
+                            if (!DeviceBackupCodec.hasSupportedEnvelope(it)) throw IOException("Unsupported backup")
+                        }
                     }
                 }
+                unlockError = false
                 operation = "open"
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -158,7 +165,11 @@ private fun DeviceBackupControls(
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(if (creating) "Use a unique passphrase of 12 or more characters. It isn’t stored and can’t be recovered."
                         else "Enter the passphrase you used when creating this file.")
-                    OutlinedTextField(passphrase, { passphrase = it.take(256) }, singleLine = true,
+                    if (!creating && unlockError) {
+                        Text("Couldn’t unlock this file. Check the passphrase and try again.",
+                            color = MaterialTheme.colorScheme.error)
+                    }
+                    OutlinedTextField(passphrase, { passphrase = it.take(256); unlockError = false }, singleLine = true,
                         label = { Text("Passphrase") }, visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
                     if (creating) {
@@ -190,11 +201,19 @@ private fun DeviceBackupControls(
                                 }
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
+                            } catch (_: AEADBadTagException) {
+                                // Keep only the bounded encrypted bytes, never the entered passphrase.
+                                busy = false
+                                if (!creating && input != null) {
+                                    importBytes = input
+                                    operation = "open"
+                                    unlockError = true
+                                } else status = "Couldn’t prepare the backup."
                             } catch (_: Exception) {
                                 exportBytes = null
                                 busy = false
                                 status = if (creating) "Couldn’t prepare the backup." else
-                                    "Couldn’t unlock the file. The passphrase may be wrong or the backup may be invalid."
+                                    "This file doesn’t contain supported device settings."
                             }
                         }
                     }) { Text(if (creating) "Choose where to save" else "Review settings") }

@@ -25,6 +25,7 @@ private struct PulseDeviceBackupDocument: FileDocument {
 
 @MainActor
 struct PulseDeviceBackupOptions: View {
+    @Environment(\.scenePhase) private var phase
     @ObservedObject var prefs: PulsePrefs
     @ObservedObject var session: PulseSession
     let owner: String
@@ -44,6 +45,7 @@ struct PulseDeviceBackupOptions: View {
     @State private var busy = false
     @State private var runner: Task<Void, Never>?
     @State private var message: String?
+    @State private var unlockError = false
     private struct Review {
         let current: PulseDevicePreferenceBackup
         let replacement: PulseDevicePreferenceBackup
@@ -58,18 +60,19 @@ struct PulseDeviceBackupOptions: View {
                 Text("Save or restore an encrypted file with motion, minimum text size, contrast, and two chat-photo preferences. Chats, drafts, media, and permissions are not included.")
                     .font(.footnote).foregroundStyle(.secondary)
                 Button("Create encrypted settings backup") {
+                    guard preview == nil else { return }
                     message = nil
                     entry = .create
-                }
+                }.disabled(busy || preview != nil)
                 Button("Choose a settings backup") {
+                    guard preview == nil else { return }
                     message = nil
                     choosing = true
-                }
+                }.disabled(busy || preview != nil)
                 if let preview { review(preview) }
                 if busy && !exporting { ProgressView("Preparing backup…").font(.footnote) }
                 if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
             }
-            .disabled(busy)
             .sheet(item: $entry, onDismiss: resetPassphrase) { kind in passphraseSheet(kind) }
             .fileImporter(isPresented: $choosing, allowedContentTypes: [.pulseDeviceBackup, .data], onCompletion: chooseBackup)
             .fileExporter(isPresented: $exporting, document: document,
@@ -83,14 +86,8 @@ struct PulseDeviceBackupOptions: View {
             .onChange(of: exporting) { _, active in
                 if !active { busy = false }
             }
-            .onDisappear {
-                runner?.cancel()
-                runner = nil
-                input = nil
-                document = nil
-                preview = nil
-                resetPassphrase()
-            }
+            .onDisappear(perform: revokeWork)
+            .onChange(of: session.ready) { _, ready in if !ready { revokeWork() } }
         }
     }
 
@@ -99,21 +96,36 @@ struct PulseDeviceBackupOptions: View {
             Form {
                 Text(kind == .create ? "Use a unique passphrase of 12 or more characters. It isn’t stored and can’t be recovered."
                     : "Enter the passphrase you used when creating this file.")
-                SecureField("Passphrase", text: $passphrase).textContentType(.none)
+                if kind == .open && unlockError {
+                    Text("Couldn’t unlock this file. Check the passphrase and try again.")
+                        .foregroundStyle(.red)
+                }
+                if busy { ProgressView("Unlocking backup…") }
+                SecureField("Passphrase", text: $passphrase).textContentType(.none).disabled(busy)
                 if kind == .create {
                     SecureField("Confirm passphrase", text: $repeated).textContentType(.none)
                 }
                 Button(kind == .create ? "Choose where to save" : "Review settings") { unlock(kind) }
-                    .disabled(!PulseDeviceBackup.acceptable(passphrase) || (kind == .create && passphrase != repeated))
+                    .disabled(busy || !PulseDeviceBackup.acceptable(passphrase) || (kind == .create && passphrase != repeated))
             }
-            .onChange(of: passphrase) { _, value in if value.count > 256 { passphrase = String(value.prefix(256)) } }
+            .onChange(of: passphrase) { _, value in
+                if !value.isEmpty { unlockError = false }
+                if value.count > 256 { passphrase = String(value.prefix(256)) }
+            }
             .onChange(of: repeated) { _, value in if value.count > 256 { repeated = String(value.prefix(256)) } }
             .navigationTitle(kind == .create ? "Protect backup" : "Unlock backup")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { entry = nil }
+                Button("Cancel") {
+                    runner?.cancel()
+                    runner = nil
+                    busy = false
+                    entry = nil
+                    resetPassphrase()
+                }
             } }
             .presentationDetents([.medium, .large])
+            .interactiveDismissDisabled(busy)
         }
     }
 
@@ -129,9 +141,10 @@ struct PulseDeviceBackupOptions: View {
             Text(change("Photo downloads", downloadLabel(current.photoDownload), downloadLabel(backup.photoDownload)))
             Text(change("Photo quality", qualityLabel(current.photoQuality), qualityLabel(backup.photoQuality)))
             Button("Restore five settings") {
+                guard phase == .active else { return }
                 self.preview = nil
                 do {
-                    guard session.viewer?.id == owner, session.sessionGeneration == review.generation,
+                    guard owns(review.generation),
                           try prefs.restoreDevicePreferenceBackup(backup, replacing: review.current) else {
                         message = "The account or device settings changed. Open the backup again to review before restoring."
                         return
@@ -158,11 +171,14 @@ struct PulseDeviceBackupOptions: View {
 
     private func chooseBackup(_ result: Result<URL, Error>) {
         guard case let .success(url) = result else { return }
+        let generation = session.sessionGeneration
+        guard owns(generation) else { return }
         busy = true
         runner = Task {
             do {
-                let contents = try await Task.detached(priority: .userInitiated) { try PulseDeviceBackup.read(url) }.value
-                guard !Task.isCancelled else { return }
+                let work = Task.detached(priority: .userInitiated) { try PulseDeviceBackup.read(url) }
+                let contents = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
+                guard !Task.isCancelled, owns(generation) else { return }
                 input = contents
                 entry = .open
             } catch {
@@ -177,41 +193,71 @@ struct PulseDeviceBackupOptions: View {
         let source = input
         let current = prefs.devicePreferenceBackup
         let generation = session.sessionGeneration
-        resetPassphrase()
-        entry = nil
+        guard !busy, owns(generation) else { return }
+        passphrase = ""
+        repeated = ""
+        unlockError = false
+        if kind == .create { entry = nil }
         busy = true
         runner = Task {
             do {
                 if kind == .create {
-                    let contents = try await Task.detached(priority: .userInitiated) {
+                    let work = Task.detached(priority: .userInitiated) {
                         try PulseDeviceBackup.seal(current, phrase: phrase)
-                    }.value
-                    guard !Task.isCancelled else { return }
+                    }
+                    let contents = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
+                    guard !Task.isCancelled, owns(generation) else { return }
                     document = PulseDeviceBackupDocument(data: contents)
                     exporting = true
                 } else {
                     guard let source else { throw PulseDeviceBackup.Failure.invalid }
-                    let restored = try await Task.detached(priority: .userInitiated) {
+                    let work = Task.detached(priority: .userInitiated) {
                         try PulseDeviceBackup.open(source, phrase: phrase)
-                    }.value
-                    guard !Task.isCancelled else { return }
+                    }
+                    let restored = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
+                    guard !Task.isCancelled, owns(generation) else { return }
                     busy = false
-                    guard session.viewer?.id == owner, session.sessionGeneration == generation else { return }
+                    entry = nil
+                    input = nil
                     preview = Review(current: prefs.devicePreferenceBackup, replacement: restored, generation: generation)
                 }
-            } catch {
-                if !Task.isCancelled {
+            } catch PulseDeviceBackup.Failure.authentication {
+                if !Task.isCancelled, owns(generation), kind == .open {
                     busy = false
+                    unlockError = true
+                }
+            } catch {
+                if !Task.isCancelled, owns(generation) {
+                    busy = false
+                    entry = nil
+                    input = nil
                     message = kind == .create ? "Couldn’t prepare the backup." :
-                        "Couldn’t unlock the file. The passphrase may be wrong or the backup may be invalid."
+                        "This file doesn’t contain supported device settings."
                 }
             }
         }
+    }
+
+    private func owns(_ generation: UUID) -> Bool {
+        session.ready && session.viewer?.id == owner && session.sessionGeneration == generation
+    }
+
+    private func revokeWork() {
+        runner?.cancel()
+        runner = nil
+        choosing = false
+        exporting = false
+        document = nil
+        preview = nil
+        entry = nil
+        busy = false
+        resetPassphrase()
     }
 
     private func resetPassphrase() {
         passphrase = ""
         repeated = ""
         input = nil
+        unlockError = false
     }
 }
