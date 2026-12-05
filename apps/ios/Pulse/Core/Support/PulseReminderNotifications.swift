@@ -233,16 +233,26 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                     completionHandler([])
                     return
                 }
-                if kind == "message", info["recipientUserId"] as? String == recipient,
-                   let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
-                   stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase),
-                   info["attentionSource"] as? String == "go-snapshot-v1" {
-                    let nowSeconds = Int64(Date().timeIntervalSince1970)
+                if kind == "message", info["attentionSource"] as? String == "go-snapshot-v1" {
+                    let identity = #"^[A-Za-z0-9_-]{1,128}$"#
+                    let now = Date()
+                    guard info["recipientUserId"] as? String == recipient,
+                          let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
+                          stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase),
+                          let room = info["conversationId"] as? String,
+                          room.range(of: identity, options: .regularExpression) != nil,
+                          let message = info["messageId"] as? String,
+                          message.range(of: identity, options: .regularExpression) != nil,
+                          let expiry=(info["expiresAt"] as? String).flatMap(PulseFormat.date), expiry>now else {
+                        completionHandler([])
+                        return
+                    }
+                    let nowSeconds = Int64(now.timeIntervalSince1970)
                     let priorityUntil = (info["priorityContactUntil"] as? String).flatMap { Int64($0) }
                     let priority = info["priorityContact"] as? String == "true" &&
                         (priorityUntil.map { $0 > nowSeconds && $0 <= nowSeconds + 20 } ?? false)
                     let options = self.foregroundCanonicalMessage?(
-                        recipient, info["conversationId"] as? String, priority
+                        recipient, room, priority
                     ) ?? []
                     completionHandler(options)
                     return

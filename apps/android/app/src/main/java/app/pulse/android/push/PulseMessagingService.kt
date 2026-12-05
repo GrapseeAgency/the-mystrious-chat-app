@@ -82,6 +82,22 @@ class PulseMessagingService : FirebaseMessagingService() {
         if(!nativeSource && foreignGateway(data["origin"])) return
         val recipient = data["recipientUserId"]
         val kind = data["kind"] ?: "message"
+        val canonicalMessage = kind == "message" && data["attentionSource"] == "go-snapshot-v1"
+        if (canonicalMessage) {
+            val config = app.pulse.core.PulseEndpoints
+            val gateway = config.gatewayHttpUrl.takeIf { config.isConfigured && it.isNotBlank() } ?: runCatching {
+                kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(1_200) {
+                    prefs.serverBase.first()?.takeIf { it.isNotBlank() } ?: manifestEndpoints.readPersistedGateway()
+                } }
+            }.getOrNull()
+            val origin = PushOriginGate.normalize(data["origin"])
+            val identity = Regex("[A-Za-z0-9_-]{1,128}")
+            val expires = data["expiresAt"]?.let { app.pulse.domain.sync.messageExpiryEpochMs(it) }
+            if (origin == null || gateway == null || origin != PushOriginGate.normalize(gateway) ||
+                recipient?.matches(identity) != true || data["conversationId"]?.matches(identity) != true ||
+                data["messageId"]?.matches(identity) != true ||
+                expires == null || expires <= System.currentTimeMillis()) return
+        }
         if(nativeSource && kind !in setOf("call","gcall"))return
         // Retraction and read-state are invalidations, not expiring content.
         if (kind != "retract" && kind != "read-state") data["expiresAt"]?.let { expiry ->
@@ -208,14 +224,12 @@ class PulseMessagingService : FirebaseMessagingService() {
                 }.getOrDefault(false)
                 // The socket path already applies mute/quiet-hours/toast/sound policy.
                 // This exception must come from the trusted, bound gateway.
-                val stamp = PushOriginGate.normalize(data["origin"])
-                val bound = recipient == owner && stamp != null &&
-                    stamp == PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl)
+                val bound = canonicalMessage && recipient == owner
                 val nowSeconds = System.currentTimeMillis() / 1_000L
                 val priorityUntil = data["priorityContactUntil"]?.toLongOrNull()
                 val priority = bound && data["priorityContact"] == "true" &&
                     priorityUntil != null && priorityUntil > nowSeconds && priorityUntil <= nowSeconds + 20L
-                val canonical = bound && data["attentionSource"] == "go-snapshot-v1"
+                val canonical = bound
                 // Go live snapshots merge history, not socket arrival events.
                 // Suppressing these pushes as socket duplicates loses alerts.
                 val attention = app.pulse.android.notify.IncomingAttention
