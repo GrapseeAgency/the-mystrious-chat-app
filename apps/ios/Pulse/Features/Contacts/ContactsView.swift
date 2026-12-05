@@ -890,6 +890,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var trackingRevision=0
  @State private var recoveryCheck:String?
  @State private var stopTracking:String?
+ @State private var globalTailVisible=false
  private var busy:Bool{intent != nil || recoveryCheck != nil}
  private var journal:PulseGlobalSendJournal{.init(owner:scope.owner,gateway:scope.gateway)}
 
@@ -933,23 +934,33 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
       if p.suspended{Text("Your access is suspended.")}
      }else{
       HStack{Text("Global Chat").font(.headline);Spacer();Button("Leave",role:.destructive){intent=AnuxeveGlobalAction(action:"leave")}.disabled(busy)}
-      ScrollView{
-       LazyVStack(alignment:.leading,spacing:10){
-        if p.messages.isEmpty{Text("No visible messages yet.").font(.caption)}
-        ForEach(Array(p.messages.reversed())){m in
-         VStack(alignment:.leading,spacing:4){
-          Text(m.name+(m.username.map{" · @"+$0} ?? "")).font(.caption.weight(.semibold))
-          Text(m.content).font(.subheadline)
-          if m.authorId != session.viewer?.id{
-           Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(busy)
-          }else if p.canRemoveOwnMessages == true{
-           Button("Remove",role:.destructive){removeId=m.id;actionError=nil}.font(.caption).disabled(busy)
-          }
-          Divider()
-         }.frame(maxWidth:.infinity,alignment:.leading)
+      ScrollViewReader{proxy in
+       ScrollView{
+        LazyVStack(alignment:.leading,spacing:10){
+         if p.messages.isEmpty{Text("No visible messages yet.").font(.caption)}
+         ForEach(Array(p.messages.reversed())){m in
+          VStack(alignment:.leading,spacing:4){
+           Text(m.name+(m.username.map{" · @"+$0} ?? "")).font(.caption.weight(.semibold))
+           Text(m.content).font(.subheadline)
+           if m.authorId != session.viewer?.id{
+            Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(busy)
+           }else if p.canRemoveOwnMessages == true{
+            Button("Remove",role:.destructive){removeId=m.id;actionError=nil}.font(.caption).disabled(busy)
+           }
+           Divider()
+          }.frame(maxWidth:.infinity,alignment:.leading)
+         }
+         Color.clear.frame(height:1).id("global-chat-newest")
+          .onAppear{globalTailVisible=true}
+          .onDisappear{globalTailVisible=false}
         }
        }
-      }.frame(maxHeight:360)
+       .defaultScrollAnchor(before.isEmpty ? .bottom : .top)
+       .frame(maxHeight:360)
+       if before.isEmpty,!globalTailVisible,!p.messages.isEmpty{
+        Button("Jump to newest"){proxy.scrollTo("global-chat-newest",anchor:.bottom)}.disabled(busy)
+       }
+      }.id(before)
       if let cursor=p.nextCursor{Button("Older messages"){older(cursor)}.disabled(busy)}
       if p.suspended{Text("Sending is suspended.")}
       else{

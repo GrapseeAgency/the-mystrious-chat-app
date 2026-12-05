@@ -1,8 +1,9 @@
 package app.pulse.android.mirror
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -187,17 +188,28 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if(p.suspended)Text("Your access is suspended.")
    }else{
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text("Global Chat",modifier=Modifier.weight(1f));TextButton(onClick={act(AnuxeveGlobalAction("leave"))},enabled=!busy){Text("Leave")}}
-    Column(Modifier.fillMaxWidth().heightIn(max=360.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
-     if(p.messages.isEmpty())Text("No visible messages yet.")
-     p.messages.reversed().forEach{m->
-      Column(Modifier.fillMaxWidth().padding(vertical=4.dp)){
-       Text(m.name+(m.username?.let{" · @"+it}?:""),style=MaterialTheme.typography.labelMedium)
-       Text(m.content,style=MaterialTheme.typography.bodyMedium)
-       if(m.authorId!=owner)TextButton(onClick={report=m.id},enabled=!busy){Text("Report")}
-       else if(p.canRemoveOwnMessages)TextButton(onClick={remove=m.id;actionError=null},enabled=!busy){Text("Remove") }
-       HorizontalDivider()
+    if(p.messages.isEmpty())Text("No visible messages yet.")
+    else key(before) {
+     val newestPage=before.isEmpty()
+     val timeline=rememberLazyListState()
+     val atNewest by remember(timeline){
+      derivedStateOf{timeline.firstVisibleItemIndex==0&&timeline.firstVisibleItemScrollOffset==0}
+     }
+     LazyColumn(Modifier.fillMaxWidth().heightIn(max=360.dp),state=timeline,reverseLayout=newestPage,
+      verticalArrangement=Arrangement.spacedBy(8.dp)){
+      items(if(newestPage)p.messages else p.messages.asReversed(),key={it.id}){m->
+       Column(Modifier.fillMaxWidth().padding(vertical=4.dp)){
+        Text(m.name+(m.username?.let{" · @"+it}?:""),style=MaterialTheme.typography.labelMedium)
+        Text(m.content,style=MaterialTheme.typography.bodyMedium)
+        if(m.authorId!=owner)TextButton(onClick={report=m.id},enabled=!busy){Text("Report")}
+        else if(p.canRemoveOwnMessages)TextButton(onClick={remove=m.id;actionError=null},enabled=!busy){Text("Remove")}
+        HorizontalDivider()
+       }
       }
      }
+     if(newestPage&&!atNewest)TextButton(enabled=!busy,onClick={
+      scope.launch{timeline.scrollToItem(0)}
+     }){Text("Jump to newest")}
     }
     p.nextCursor?.let{cursor->TextButton(onClick={older(cursor)},enabled=!busy){Text("Older messages")}}
     if(p.suspended)Text("Sending is suspended.")
