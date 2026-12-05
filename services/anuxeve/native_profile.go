@@ -30,9 +30,15 @@ func nativeProfileView(ctx context.Context,tx *sql.Tx,viewer,subject string)(map
  if !full{about="";cover=nil;icon=nil;status=nil;active=nil;showSeen=false}
  var availability any
  online:=false
- if showSeen&&presenceAudience&&presence!="invisible"{
-  availability,online=nativeAvailability(presence,active)
- }else{active=nil}
+ switch {
+ case !presenceAudience:
+  active=nil
+ case viewer==subject && (!showSeen || presence=="invisible"):
+  // The owner manages visibility in their own settings.
+  active=nil
+ default:
+  availability,online,active=projectNativePresence(presence,active,showSeen)
+ }
  m,err:=membershipAt(ctx,tx,subject);if err!=nil{return nil,0,err}
  return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar,"coverImage":cover,"about":about,"bio":about,"createdAt":created,"lastSeenAt":active,"lastSeen":active,"availability":availability,"statusEmoji":icon,"statusText":status,"verified":m.Badge!="none","badge":m.Badge,"online":online},rev,nil
 }
@@ -173,23 +179,32 @@ func(s *server) nativeRoomPresence(w http.ResponseWriter,r *http.Request)error{
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var peer,mode string
  var active *time.Time
- err=tx.QueryRowContext(ctx,`SELECT a.id,a.presence,a.last_active_at FROM rooms r
+ var showSeen bool
+ err=tx.QueryRowContext(ctx,`SELECT a.id,a.presence,a.last_active_at,
+  n.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb FROM rooms r
   JOIN accounts a ON a.id=CASE WHEN r.low_id=$1 THEN r.high_id ELSE r.low_id END
   LEFT JOIN native_settings n ON n.account_id=a.id
   WHERE r.id=$2 AND r.retired_at IS NULL AND r.group_name IS NULL AND $1 IN(r.low_id,r.high_id)
-   AND a.presence<>'invisible' AND n.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb
    AND EXISTS(SELECT 1 FROM connections c WHERE c.low_id=r.low_id AND c.high_id=r.high_id AND c.state='accepted')
-   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocker=a.id AND b.blocked=$1))`,owner,room).Scan(&peer,&mode,&active)
+   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocker=a.id AND b.blocked=$1))`,owner,room).Scan(&peer,&mode,&active,&showSeen)
  if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
  var visible *string
  var availability any
  if err==nil{
   visible=&peer
-  availability,_=nativeAvailability(mode,active)
+  availability,_,active=projectNativePresence(mode,active,showSeen)
  }
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerId":visible,"availability":availability,"lastSeenAt":active});return nil
+}
+
+// Only call after establishing a presence grant. Hidden accounts should look
+// offline to that audience, without the last-seen timestamp from an older mode.
+func projectNativePresence(mode string,active *time.Time,showSeen bool)(string,bool,*time.Time){
+ if !showSeen||mode=="invisible"{return "offline",false,nil}
+ availability,online:=nativeAvailability(mode,active)
+ return availability,online,active
 }
 
 func nativeAvailability(mode string,active *time.Time)(string,bool){
