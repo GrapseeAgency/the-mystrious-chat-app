@@ -2402,6 +2402,7 @@ public final class PulseSession: ObservableObject {
             }
             return
         }
+        guard !conversationId.hasPrefix("g_") else { return }
         // The relay requires explicit recipients. Room composers pass an
         // empty list; resolve it from the account-owned conversation cache.
         let targets: [String]

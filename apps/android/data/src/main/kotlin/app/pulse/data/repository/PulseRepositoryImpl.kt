@@ -5352,7 +5352,7 @@ class PulseRepositoryImpl constructor(
             if(connectedFlow.value&&viewerId==owner&&attachmentSession==epoch)api.anuxeveTyping(owner,conversationId,typing)
             return
         }
-        if (!socket.isJoined) return
+        if (conversationId.startsWith("g_") || !socket.isJoined) return
         val recipients = conversationDao.byId(conversationId)?.toDomain()?.memberIds
             .orEmpty()
             .filter { it.isNotBlank() && it != owner }
