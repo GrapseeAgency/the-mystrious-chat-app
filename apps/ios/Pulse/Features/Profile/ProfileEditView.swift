@@ -464,8 +464,10 @@ struct ProfileEditView: View {
     private var aboutDirty: Bool {
         about.trimmingCharacters(in: .whitespaces) != baselineForm[1].trimmingCharacters(in: .whitespaces)
     }
-    private var statusDirty: Bool {
-        statusEmoji != baselineForm[2] || statusText != baselineForm[3]
+    private var statusIconDirty: Bool { statusEmoji != baselineForm[2] }
+    private var statusTextDirty: Bool {
+        statusText.trimmingCharacters(in: .whitespacesAndNewlines) !=
+            baselineForm[3].trimmingCharacters(in: .whitespacesAndNewlines)
     }
     private var colorDirty: Bool { color != baselineForm[4] }
     private var handleDirty: Bool {
@@ -479,7 +481,7 @@ struct ProfileEditView: View {
             let handle = handleState.value.trimmingCharacters(in: .whitespaces)
             if !handle.isEmpty && !pulseValidHandle(handle) { return false }
         }
-        return nameDirty || aboutDirty || statusDirty || colorDirty || handleDirty
+        return nameDirty || aboutDirty || statusIconDirty || statusTextDirty || colorDirty || handleDirty
     }
 
     // ── actions ──────────────────────────────────────────────
@@ -726,7 +728,10 @@ struct ProfileEditView: View {
         var body: [String: Any] = [:]
         if nameDirty { body["name"] = name.trimmingCharacters(in: .whitespaces) }
         if aboutDirty { body["about"] = about.trimmingCharacters(in: .whitespaces) }
-        if statusDirty { body["statusEmoji"] = statusEmoji; body["statusText"] = statusText }
+        // The icon and text are separate fields. Don't overwrite the other
+        // field with this editor's old snapshot when another device edits it.
+        if statusIconDirty { body["statusEmoji"] = statusEmoji }
+        if statusTextDirty { body["statusText"] = statusText.trimmingCharacters(in: .whitespacesAndNewlines) }
         if colorDirty { body["color"] = color }
         let handle = handleState.value.trimmingCharacters(in: .whitespaces)
         if handleDirty { body["username"] = handle }
