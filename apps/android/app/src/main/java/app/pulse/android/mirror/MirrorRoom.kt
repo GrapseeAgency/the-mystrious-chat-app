@@ -800,7 +800,11 @@ internal fun MirrorRoom(
         // media additionally stays SecureOn through the lightbox's own policy).
         app.pulse.feature.chat.ImageLightbox(message = granted, secure = screenPrivacyOn, onDismiss = { viewOnceGrant = null })
     }
-    fun voteOnPoll(pollId: String, optionId: String) {
+    fun voteOnPoll(pollId: String, optionId: String, maskHeld: Boolean) {
+        if (maskHeld) {
+            sendError = "End your mask before voting."
+            return
+        }
         val owner = repository.viewerId
         val epoch = repository.attachmentSessionKey()
         historyScope.launch {
@@ -813,7 +817,11 @@ internal fun MirrorRoom(
         }
     }
 
-    fun toggleReaction(message: Message, emoji: String) {
+    fun toggleReaction(message: Message, emoji: String, maskHeld: Boolean) {
+        if (maskHeld) {
+            sendError = "End your mask before reacting."
+            return
+        }
         val owner = repository.viewerId ?: return
         val epoch = repository.attachmentSessionKey()
         val reaction = app.pulse.protocol.reactionId(emoji)
@@ -1753,7 +1761,7 @@ internal fun MirrorRoom(
             title = { Text("Mask Mode") },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(if (maskTransportAvailable && !isBroadcast) "Use an alias for new plain group messages. Members may still guess who wrote them."
+                    Text(if (maskTransportAvailable && !isBroadcast) "Use an alias for plain group messages. End your mask to react, pin, or vote. Members may still guess who wrote a message."
                          else "New masked sends are unavailable. You can end your existing mask without revealing.")
                     if (maskUnconfirmed || maskStart != null) {
                         Text("Your last change isn't confirmed. Your draft won't send with your name.")
@@ -2394,11 +2402,11 @@ internal fun MirrorRoom(
                                 onViewOnce = { openViewOnce(entry.message) },
                                 onVote = { optionId ->
                                     entry.message.poll?.let { poll ->
-                                        voteOnPoll(poll.id, optionId)
+                                        voteOnPoll(poll.id, optionId, maskHoldsComposer())
                                     }
                                 },
                                 onToggleReaction = { messageId, emoji ->
-                                    if (messageId == entry.message.id) toggleReaction(entry.message, emoji)
+                                    if (messageId == entry.message.id) toggleReaction(entry.message, emoji, maskHoldsComposer())
                                 },
                                 // R74 - swipe-to-reply + effect origin registration
                                 onReply = {
@@ -3444,7 +3452,10 @@ internal fun MirrorRoom(
         MirrorPinnedSheet(
             messages = messages,
             fetchPinned = fetchPinned,
-            onUnpin = onUnpinMessage,
+            onUnpin = { id ->
+                if (maskHoldsComposer()) Result.failure(IllegalStateException("End your mask before changing pins."))
+                else onUnpinMessage(id)
+            },
             onDismiss = { pinnedOpen = false },
         )
     }
@@ -3515,7 +3526,8 @@ internal fun MirrorRoom(
             viewerId = viewerId,
             members = members,
             repository = repository,
-            onReaction = { emoji -> toggleReaction(target, emoji) },
+            namedActionsAllowed = !maskHoldsComposer(),
+            onReaction = { emoji -> toggleReaction(target, emoji, maskHoldsComposer()) },
             onReply = { replyTo = if (target.viewOnce) target.copy(body = "View-once message", imagePath = null) else target },
             onEdit = {
                 if (editing == null) {

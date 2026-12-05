@@ -115,6 +115,7 @@ internal fun MirrorMessageActionPanel(
     viewerId: String,
     members: List<ConversationMember>,
     repository: PulseRepository,
+    namedActionsAllowed: Boolean,
     onReaction: (String) -> Unit,
     onReply: () -> Unit,
     onEdit: () -> Unit,
@@ -283,7 +284,7 @@ internal fun MirrorMessageActionPanel(
                 MirrorActionRow(
                     glyph = if (pinnedLocal) "LPinOff" else "LPin",
                     label = if (pinnedLocal) "Unpin" else "Pin",
-                    enabled = pendingOp == null,
+                    enabled = pendingOp == null && namedActionsAllowed,
                 ) {
                     op("pin") {
                         val next = if (pinnedLocal) {

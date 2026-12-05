@@ -6117,6 +6117,9 @@ final class RoomViewModel: ObservableObject {
     }
 
     func setReaction(_ message: WireChatMessage, emoji: String, present: Bool, session: PulseSession) async throws {
+        guard !maskTransmissionHeld else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "End your mask before reacting.")
+        }
         guard session.sessionGeneration == readSessionGeneration, message.conversationId == conversationId else {
             throw CancellationError()
         }
@@ -6280,6 +6283,7 @@ final class RoomViewModel: ObservableObject {
     }
 
     func togglePin(_ message: WireChatMessage, session: PulseSession) {
+        guard !maskTransmissionHeld else { errorText = "End your mask before changing pins."; return }
         guard session.viewer != nil else { return }
         let epoch = session.sessionGeneration
         PulseHaptics.tap()
@@ -6914,6 +6918,7 @@ final class RoomViewModel: ObservableObject {
     }
 
     private func updatePoll(pollID: String, optionID: String?, session: PulseSession) {
+        guard !maskTransmissionHeld else { errorText = "End your mask before updating a poll."; return }
         guard !pollID.isEmpty, session.sessionGeneration == readSessionGeneration else { return }
         let epoch = session.sessionGeneration
         Task { [weak self] in

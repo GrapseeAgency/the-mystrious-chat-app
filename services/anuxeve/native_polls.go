@@ -120,6 +120,7 @@ func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing
  if errors.Is(err,sql.ErrNoRows){return fail(http.StatusNotFound,"Poll unavailable.")}
  if err!=nil{return err}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ if err=requireUnmaskedGroupAction(ctx,tx,room,owner);err!=nil{return err}
  msg,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND id=$2 FOR UPDATE",room,id))
  if errors.Is(err,sql.ErrNoRows){return fail(http.StatusNotFound,"Poll unavailable.")}
  if err!=nil{return err}

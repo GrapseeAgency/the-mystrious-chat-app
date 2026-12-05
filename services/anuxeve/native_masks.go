@@ -124,6 +124,19 @@ func requireNamedDelivery(ctx context.Context, tx *sql.Tx, room, owner string) e
 	return nil
 }
 
+// This room operation would expose the real account (or a public action on
+// its behalf). Do not use a temporary persona as a named actor.
+func requireUnmaskedGroupAction(ctx context.Context, tx *sql.Tx, room, owner string) error {
+	active, err := activeNativeDeliveryMask(ctx, tx, room, owner)
+	if err != nil {
+		return err
+	}
+	if active {
+		return fail(409, "End your mask before reacting, changing pins, or updating a poll.")
+	}
+	return nil
+}
+
 // Save the mask independently of a send. Never derive the public identity
 // from the real account, and never reopen a session on a lost-response retry.
 func startNativeMask(ctx context.Context, tx *sql.Tx, room, owner, avatar, clientID string) (nativeMaskSession, bool, error) {
