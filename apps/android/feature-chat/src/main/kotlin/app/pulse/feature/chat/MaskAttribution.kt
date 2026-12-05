@@ -111,7 +111,8 @@ fun rememberRoomMaskAttribution(
                 val confirmed = result.getOrNull()
                 val elapsed = SystemClock.elapsedRealtime()
                 if (confirmed != null && deadline > elapsed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                    val next = leases.filterValues { it.deadline > elapsed }.toMutableMap()
+                    val available = references.values.toHashSet()
+                    val next = leases.filter { (ref, lease) -> ref in available && lease.deadline > elapsed }.toMutableMap()
                     batch.forEach { next.remove(it) }
                     for (proof in confirmed) {
                         val ref = NativeMaskRevealReference(proof.messageId, proof.sessionId)
@@ -119,6 +120,9 @@ fun rememberRoomMaskAttribution(
                     }
                     leases = next.toMap()
                     offset = if (remaining.isEmpty()) 0 else (start + count) % remaining.size
+                } else {
+                    leases = emptyMap()
+                    offset = 0
                 }
             } else {
                 leases = emptyMap()

@@ -4236,6 +4236,10 @@ final class RoomViewModel: ObservableObject {
     func closeMaskProofScope(_ scope: UUID) {
         guard maskProofScope == scope else { return }
         maskProofScope = nil
+        clearMaskAttributions()
+    }
+
+    private func clearMaskAttributions() {
         maskAttributionExpiry?.cancel()
         maskAttributionExpiry = nil
         maskAttributions = [:]
@@ -5549,6 +5553,7 @@ final class RoomViewModel: ObservableObject {
             ownedMasks = result.sessions
             maskRecentBefore = result.nextBefore
             maskTransportAvailable = result.transportAvailable
+            if !maskTransportAvailable { clearMaskAttributions() }
             maskControlReady = result.transportAvailable || !result.sessions.isEmpty || pendingMaskStart != nil
             // A read can race an uncertain start. Only its idempotent ACK
             // followed by a fresh read may settle the queued start intent.
@@ -5588,7 +5593,7 @@ final class RoomViewModel: ObservableObject {
                 }
             }
         }
-        guard !candidates.isEmpty else { maskProofOffset = 0; return }
+        guard !candidates.isEmpty else { clearMaskAttributions(); return }
         let visible = Array(candidates.filter { priority.contains($0.messageId) }.prefix(64))
         let visibleRefs = Set(visible)
         let remaining = candidates.filter { !visibleRefs.contains($0) }
@@ -5604,9 +5609,14 @@ final class RoomViewModel: ObservableObject {
             try Task.checkCancellation()
             guard session.sessionGeneration == epoch, session.store === store, session.isForeground,
                   session.api.baseURL == api.baseURL, maskProofScope == scope,
-                  maskContextCurrent(session, owner: owner), deadline > clock.now,
-                  try store.permitsMaskAttribution(room: conversationId, viewer: owner) else { return }
-            var names = maskAttributions.filter { $0.value.deadline > clock.now }
+                  maskContextCurrent(session, owner: owner) else { return }
+            guard maskTransportAvailable, deadline > clock.now,
+                  try store.permitsMaskAttribution(room: conversationId, viewer: owner) else {
+                clearMaskAttributions()
+                return
+            }
+            let available = Set(candidates)
+            var names = maskAttributions.filter { available.contains($0.key) && $0.value.deadline > clock.now }
             for reference in batch { names.removeValue(forKey: reference) }
             for proof in result {
                 let reference = WireMaskRevealReference(messageId: proof.messageId, sessionId: proof.sessionId)
@@ -5616,7 +5626,10 @@ final class RoomViewModel: ObservableObject {
             scheduleMaskAttributionExpiry(scope)
             maskProofOffset = remaining.isEmpty ? 0 : (start + count) % remaining.count
         } catch {
-            // Silence is not a reveal. The next foreground pass retries.
+            guard !Task.isCancelled, maskProofScope == scope, session.sessionGeneration == epoch,
+                  session.store === store, session.api.baseURL == api.baseURL,
+                  maskContextCurrent(session, owner: owner) else { return }
+            clearMaskAttributions()
         }
     }
 
@@ -5674,6 +5687,7 @@ final class RoomViewModel: ObservableObject {
                 }
                 self.ownedMasks = list.sessions
                 self.maskTransportAvailable = list.transportAvailable
+                if !self.maskTransportAvailable { self.clearMaskAttributions() }
                 self.maskControlReady = list.transportAvailable || !list.sessions.isEmpty
                 self.maskRecentBefore = list.nextBefore
                 self.showRecentMasks()
