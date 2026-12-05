@@ -130,7 +130,7 @@ object PulseWave7Logic {
     }
 
     /** F-MS-23 whitelist - confetti · lasers · echo · sparkles (web parity). */
-    val EFFECT_NAMES: Set<String> = setOf("confetti", "lasers", "echo", "sparkles")
+    val EFFECT_NAMES: Set<String> = setOf("confetti", "lasers", "echo", "sparkles", "explosive")
 
     /** Cell getter over the 9-char board string; out-of-range/short board → ' '. */
     fun cellAt(board: String, index: Int): Char =

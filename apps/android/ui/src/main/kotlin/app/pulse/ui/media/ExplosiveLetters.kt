@@ -1,6 +1,7 @@
-package app.pulse.android.mirror
+package app.pulse.ui.media
 
 import android.os.Build
+import app.pulse.ui.LocalPulseReducedMotion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -92,7 +93,8 @@ private fun authoredPose(index: Int, fraction: Float): FlightPose {
 
 /** The glyphs themselves fly within the open message, then stay in place until collected. */
 @Composable
-internal fun AnuxeveExplosiveReveal(id: String, content: String, mine: Boolean, motion: Boolean, color: Color) {
+fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
+    val motion = !LocalPulseReducedMotion.current
     var opened by remember(id, content) { mutableStateOf(false) }
     var reading by remember(id, content, mine) { mutableStateOf(mine) }
     var pageIndex by remember(id, content) { mutableStateOf(0) }

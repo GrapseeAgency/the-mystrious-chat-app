@@ -1948,7 +1948,16 @@ fun ChatRoomScreen(
             onPickEffect = { effect ->
                 attachOpen = false
                 attachEffectsOpen = false
-                if (draft.isNotBlank()) {
+                if (effect == "explosive") {
+                    // Choosing the effect only prepares it. The send button
+                    // remains the single action that submits the edited draft.
+                    val command = "/effects explosive"
+                    if (!draft.equals(command, ignoreCase = true) &&
+                        !draft.startsWith("$command ", ignoreCase = true)) {
+                        draft = "$command $draft"
+                        viewModel.onDraftChanged(draft)
+                    }
+                } else if (draft.isNotBlank()) {
                     // The /effects outcome machine, reused verbatim: a draft
                     // rides the effect-flagged send (sendCurrentDraft's
                     // Outcome.Effect branch).
@@ -2798,6 +2807,7 @@ private fun AttachSheet(
                     }
                 }
             }
+            SheetAction(PulseIcons.Sparkle, "Explosive letters", { onPickEffect("explosive") }, tint = PulsePalette.Violet)
         }
         SheetAction(PulseIcons.Sparkle, "Effects", onToggleEffects, tint = PulsePalette.Violet)
         SheetAction(PulseIcons.Smile, "Stickers", onStickers)
@@ -4209,9 +4219,14 @@ internal fun Bubble(
 
             val isMagic = message.kind == Message.Kind.TEXT && !message.viewOnce &&
                 message.magicGesturePreview != null
+            val isExplosive = message.kind == Message.Kind.TEXT && !message.viewOnce && !message.isDeleted &&
+                (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false) &&
+                (message.payload?.length ?: 0) <= 2048 && PulseEffects.effectOfPayload(message.payload) == "explosive"
             val isVoice = message.kind == Message.Kind.VOICE || message.audioPath != null
             if (isMagic) {
                 app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor)
+            } else if (isExplosive) {
+                app.pulse.ui.media.ExplosiveLetters(message.id, message.body, mine, contentColor)
             } else if (isVoice && voicePlayer != null) {
                 // Wave 2 interactive voice note (play/pause + waveform
                 // progress + speed chip) with the transcript strip under it.

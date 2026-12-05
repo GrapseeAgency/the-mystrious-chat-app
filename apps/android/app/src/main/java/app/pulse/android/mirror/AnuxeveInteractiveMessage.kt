@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.ExplosiveLetters
 import app.pulse.ui.media.MagicGestureMessage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.domain.model.Message
 import app.pulse.protocol.EffectPayloadDto
 import kotlinx.serialization.json.Json
@@ -22,7 +22,7 @@ internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,co
     if (magic) {
         MagicGestureMessage(id, content, color)
     } else {
-        AnuxeveExplosiveReveal(id, content, mine, !LocalPulseReducedMotion.current, color)
+        ExplosiveLetters(id, content, mine, color)
     }
 }
 
