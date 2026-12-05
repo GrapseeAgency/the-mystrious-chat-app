@@ -1800,6 +1800,15 @@ public struct PulseAPIClient: Sendable {
               receipt.revision==revision+1,receipt.operationId==operation else{throw CocoaError(.coderInvalidValue)}
         return receipt
     }
+    func setNativeManualActivity(_ kind:String,revision:Int,operation:String) async throws -> NativeActivityPresence {
+        let raw=try await patchRaw("/api/anuxeve/activity/\(q(userId))",body:[
+            "manualActivity":kind,"revision":revision,"operationId":operation])
+        let receipt=try decoder.decode(NativeActivityPresence.self,from:raw)
+        guard receipt.confirmed(owner:userId,subject:userId),receipt.sharing==true,receipt.eligible==true,
+              receipt.revision==revision+1,receipt.operationId==operation,receipt.manualActivityVersion==1,
+              receipt.manualActivity==(kind=="none" ? nil : kind) else { throw CocoaError(.coderInvalidValue) }
+        return receipt
+    }
     func discoveryBoost() async throws -> DiscoveryBoostReceipt? {
         do {
             let status:DiscoveryBoostReceipt=try await get("/api/anuxeve/discovery/boost")
@@ -4548,11 +4557,19 @@ struct NativeActivityPresence:Decodable,Sendable {
     let ownerId:String,subjectId:String
     let activity:String?,sharing:Bool?,eligible:Bool?,revision:Int?,operationId:String?
     let displayForSeconds:Int?
+    let manualActivityVersion:Int?
+    let manualActivity:String?
     func confirmed(owner:String,subject:String)->Bool {
         guard owner==ownerId,subject==subjectId else{return false}
-        if owner==subject{return sharing != nil && eligible != nil && revision.map{$0>=0 && $0<Int.max} == true && activity==nil && displayForSeconds==nil}
+        if owner==subject{
+            return sharing != nil && eligible != nil && revision.map{$0>=0 && $0<Int.max} == true &&
+                activity==nil && displayForSeconds==nil && (manualActivityVersion==nil || manualActivityVersion==1) &&
+                (manualActivity.map { manualActivityVersion==1 && sharing==true && eligible==true &&
+                    ["declared-game","declared-music"].contains($0) } ?? true)
+        }
         return sharing==nil && eligible==nil && revision==nil && operationId==nil &&
-            (activity==nil || activity=="anuxeve" || activity=="profile-audio") &&
+            manualActivityVersion==nil && manualActivity==nil &&
+            (activity.map { ["anuxeve","profile-audio","declared-game","declared-music"].contains($0) } ?? true) &&
             (displayForSeconds.map { activity != nil && (1...12).contains($0) } ?? true)
     }
 }

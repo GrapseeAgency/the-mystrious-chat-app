@@ -7872,6 +7872,9 @@ class PulseRepositoryImpl constructor(
         ownedAccountRequest(typedFailure=true){owner->api.nativeActivity(owner,subject)}
     override suspend fun setNativeActivitySharing(sharing:Boolean,revision:Long,id:String) =
         ownedAccountRequest(typedFailure=true){owner->api.setNativeActivitySharing(owner,sharing,revision,id)}
+    override suspend fun setNativeManualActivity(kind:String,revision:Long,id:String) =
+        ownedAccountRequest(typedFailure=true){owner->api.setNativeManualActivity(owner,kind,revision,id)}
+
     override suspend fun discoveryBoost():Result<app.pulse.protocol.DiscoveryBoostReceipt?> {
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

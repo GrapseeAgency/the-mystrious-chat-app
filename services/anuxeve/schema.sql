@@ -1247,6 +1247,16 @@ CREATE TABLE IF NOT EXISTS native_activity_leases (
 CREATE INDEX IF NOT EXISTS native_activity_by_owner ON native_activity_leases(account_id,expires_at);
 CREATE INDEX IF NOT EXISTS native_activity_expiry ON native_activity_leases(expires_at);
 
+CREATE TABLE IF NOT EXISTS native_activity_manual(
+ account_id text PRIMARY KEY REFERENCES native_activity_sharing(account_id) ON DELETE CASCADE,
+ session_hash text NOT NULL REFERENCES sessions(token_hash) ON DELETE CASCADE,
+ kind text NOT NULL CHECK(kind IN ('declared-game','declared-music')),
+ revision bigint NOT NULL CHECK(revision>0),
+ expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS native_activity_manual_expiry ON native_activity_manual(expires_at);
+
+
 -- Exiting Invisible or reenabling timestamps is not permission to share
 -- activity again. Old foreground requests carry an invalidated revision.
 CREATE OR REPLACE FUNCTION anuxeve_retire_activity_sharing() RETURNS trigger
@@ -1263,6 +1273,7 @@ BEGIN
  END IF;
  UPDATE native_activity_sharing SET sharing=false,revision=revision+1,operation='' WHERE account_id=subject AND sharing;
  DELETE FROM native_activity_leases WHERE account_id=subject;
+ DELETE FROM native_activity_manual WHERE account_id=subject;
  RETURN NEW;
 END $retire_activity$;
 DROP TRIGGER IF EXISTS anuxeve_retire_activity_hidden ON accounts;

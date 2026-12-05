@@ -1210,6 +1210,9 @@ interface PulseRepository {
     suspend fun setNativeActivitySharing(sharing:Boolean,revision:Long,id:String):Result<app.pulse.protocol.AnuxeveActivityPresence> =
         Result.failure(IllegalStateException("Activity unavailable"))
 
+    suspend fun setNativeManualActivity(kind:String,revision:Long,id:String):Result<app.pulse.protocol.AnuxeveActivityPresence> =
+        Result.failure(IllegalStateException("Activity unavailable"))
+
     suspend fun discoveryBoost():Result<app.pulse.protocol.DiscoveryBoostReceipt?> = Result.success(null)
     suspend fun setDiscoveryBoost(active:Boolean,revision:Long,discoveryRevision:Long?,clientId:String):Result<app.pulse.protocol.DiscoveryBoostReceipt> =
         Result.failure(UnsupportedOperationException("Worldwide boost unavailable"))

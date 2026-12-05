@@ -351,6 +351,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     val own=viewer==subject
     var status by remember(account,epoch,subject){mutableStateOf<app.pulse.protocol.AnuxeveActivityPresence?>(null)}
     var badgeDeadline by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
+    var manualReview by remember(account,epoch,subject){mutableStateOf<Pair<String,Long>?>(null)}
     var pending by remember(account,epoch,subject){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
     var busy by remember(account,epoch,subject){mutableStateOf(false)}
     var reviewRevision by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
@@ -362,6 +363,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         val observer=LifecycleEventObserver { _, event ->
             if(event==Lifecycle.Event.ON_PAUSE){
                 reviewRevision=null
+                manualReview=null
                 badgeDeadline=null
                 if(!own)status=null
             }
@@ -387,7 +389,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                         status=receipt.takeIf{badgeDeadline!=null}
                     }
                     unavailable=own&&receipt==null
-                    if(receipt==null)reviewRevision=null
+                    if(receipt==null){reviewRevision=null;manualReview=null}
                     if(own&&receipt!=null){
                         val attempt=pending
                         val revision=receipt.revision
@@ -397,6 +399,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                             pending=null
                         }
                         if(receipt.eligible!=true||receipt.sharing!=false||reviewRevision!=revision)reviewRevision=null
+                        if(receipt.eligible!=true||receipt.sharing!=true||manualReview?.second!=revision)manualReview=null
                     }
                     delay(if(own)15_000L else 10_000L)
                 }
@@ -428,11 +431,35 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
             }finally{busy=false}
         }
     }
+    fun label(kind:String):String=when(kind){
+        "declared-game"->"Playing a game"
+        "declared-music"->"Listening to music"
+        else->"Clear temporary activity"
+    }
+    fun applyManual(kind:String,reviewed:Long){
+        val receipt=status?:return
+        if(!own||!current()||busy||receipt.revision!=reviewed||receipt.sharing!=true||receipt.eligible!=true||
+            receipt.manualActivityVersion!=1||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        val id=java.util.UUID.randomUUID().toString()
+        manualReview=null;busy=true;failed=false
+        scope.launch{
+            try{
+                if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+                val result=account.setNativeManualActivity(kind,reviewed,id)
+                currentCoroutineContext().ensureActive()
+                if(!current())return@launch
+                result.onSuccess{status=it;unavailable=false}.onFailure{status=null;failed=true;retry++}
+            }finally{busy=false}
+        }
+    }
     if(!own){
         val deadline=badgeDeadline?:return
         if(!current()||!phase.isAtLeast(Lifecycle.State.RESUMED)||deadline<=android.os.SystemClock.elapsedRealtime())return
         val label=when(status?.activity){
-            "anuxeve"->"Using Anuxeve";"profile-audio"->"Listening to profile audio";else->return
+            "anuxeve"->"Using Anuxeve";"profile-audio"->"Listening to profile audio"
+            "declared-game"->"Playing a game · shared by this person"
+            "declared-music"->"Listening to music · shared by this person"
+            else->return
         }
         Text(label,modifier=modifier,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         return
@@ -448,7 +475,19 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                 else->"Off. Your connections don’t see your current activity."
             },style=MaterialTheme.typography.bodySmall)
             if(state.sharing==true)TextButton(onClick={setSharing(false)},enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED)){Text("Turn off sharing")}
-            else if(state.eligible==true)TextButton(onClick={reviewRevision=state.revision},enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED)){Text("Share activity")}
+            if(state.sharing==true&&state.eligible==true&&state.manualActivityVersion==1&&state.revision!=null){
+                state.manualActivity?.let{Text(label(it)+" · temporary",style=MaterialTheme.typography.bodySmall)}
+                Text("Choose a temporary activity. Anuxeve won’t look at other apps.",style=MaterialTheme.typography.bodySmall)
+                listOf("declared-game","declared-music").forEach{kind->
+                    TextButton(enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED),onClick={
+                        state.revision?.let{manualReview=kind to it}
+                    }){Text(label(kind))}
+                }
+                if(state.manualActivity!=null)TextButton(enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED),onClick={
+                    state.revision?.let{applyManual("none",it)}
+                }){Text("Clear temporary activity")}
+            }
+            if(state.sharing==false&&state.eligible==true)TextButton(onClick={reviewRevision=state.revision},enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED)){Text("Share activity")}
         } else if(unavailable&&!failed){
             Text("Activity status couldn’t be loaded.",style=MaterialTheme.typography.bodySmall)
             TextButton(onClick={retry++},enabled=!busy){Text("Retry")}
@@ -460,6 +499,12 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
             TextButton(onClick={retry++}){Text("Refresh activity status")}
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+    }
+    manualReview?.takeIf{phase.isAtLeast(Lifecycle.State.RESUMED)}?.let{(kind,revision)->
+        AlertDialog(onDismissRequest={manualReview=null},title={Text("Share temporary activity?")},
+            text={Text("Accepted connections can see “"+label(kind)+"” for up to 10 minutes. You can clear it sooner.")},
+            confirmButton={TextButton(onClick={applyManual(kind,revision)}){Text("Share for 10 minutes")}},
+            dismissButton={TextButton(onClick={manualReview=null}){Text("Cancel")}})
     }
     reviewRevision?.takeIf{phase.isAtLeast(Lifecycle.State.RESUMED)}?.let{revision->
         AlertDialog(onDismissRequest={reviewRevision=null},title={Text("Share your Anuxeve activity?")},

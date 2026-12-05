@@ -465,6 +465,7 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_challenges WHERE expires_at<now()-interval '1 hour'")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_room_mutes WHERE muted_until<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_activity_leases WHERE expires_at<=clock_timestamp()")
+   _,_ = s.db.ExecContext(c,"DELETE FROM native_activity_manual WHERE expires_at<=clock_timestamp()")
    _,_ = s.db.ExecContext(c,"WITH gone AS (UPDATE messages SET native_view_grant_hash=NULL,native_view_session_hash=NULL,native_view_grant_until=NULL WHERE native_view_grant_until<=now() RETURNING id) DELETE FROM message_media p USING gone WHERE p.message_id=gone.id")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_push_outbox WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_push_read_outbox WHERE expires_at<=now()")

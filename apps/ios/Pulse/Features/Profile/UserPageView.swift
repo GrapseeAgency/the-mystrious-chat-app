@@ -655,12 +655,16 @@ struct NativeActivityPresencePanel: View {
     @Environment(\.scenePhase) private var phase
     @State private var status: NativeActivityPresence?
     @State private var badgeDeadline: ContinuousClock.Instant?
+    @State private var manualReview: ManualReview?
     @State private var pending: Intent?
     @State private var request: Task<Void, Never>?
     @State private var reviewRevision: Int?
     @State private var failed = false
     @State private var unavailable = false
     @State private var reload = 0
+    private struct ManualReview {
+        let kind:String, revision:Int
+    }
     private struct Intent {
         let sharing: Bool
         let revision: Int
@@ -669,6 +673,20 @@ struct NativeActivityPresencePanel: View {
 
     private var presentingReview: Binding<Bool> {
         Binding(get: { reviewRevision != nil }, set: { if !$0 { reviewRevision = nil } })
+    }
+
+    private var presentingManualReview: Binding<Bool>{
+        Binding(get:{manualReview != nil},set:{if !$0{manualReview=nil}})
+    }
+    private func manualLabel(_ kind:String)->String{
+        kind=="declared-game" ? "Playing a game" : "Listening to music"
+    }
+    private func activityLabel(_ kind:String)->String{
+        switch kind{
+        case "declared-game","declared-music": return manualLabel(kind)+" · shared by this person"
+        case "profile-audio": return "Listening to profile audio"
+        default: return "Using Anuxeve"
+        }
     }
 
     var body: some View {
@@ -683,6 +701,19 @@ struct NativeActivityPresencePanel: View {
                                 : "Activity isn’t shared while your presence is hidden. Check this setting again if you make your presence visible.")
                                 .font(.footnote)
                             Button("Turn off sharing") { change(false) }.disabled(request != nil || phase != .active)
+                            if status.eligible==true,status.manualActivityVersion==1,let revision=status.revision{
+                                if let current=status.manualActivity{
+                                    Text(manualLabel(current)+" · temporary").font(.footnote)
+                                    Button("Clear temporary activity") { changeManual("none",reviewed:revision) }
+                                        .disabled(request != nil || phase != .active)
+                                }
+                                Text("Choose a temporary activity. Anuxeve won’t look at other apps.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                                ForEach(["declared-game","declared-music"],id:\.self){kind in
+                                    Button(manualLabel(kind)){manualReview=ManualReview(kind:kind,revision:revision)}
+                                        .disabled(request != nil || phase != .active)
+                                }
+                            }
                         } else if status.eligible == true {
                             Text("Off. Your connections don’t see your current activity.").font(.footnote)
                             Button("Share activity") { reviewRevision = status.revision }.disabled(request != nil || phase != .active)
@@ -705,7 +736,7 @@ struct NativeActivityPresencePanel: View {
             } else if phase == .active, let owner = session.viewer?.id,
                       status?.ownerId == owner, status?.subjectId == subject,
                       let deadline = badgeDeadline, deadline > ContinuousClock().now, let kind = status?.activity {
-                Label(kind == "anuxeve" ? "Using Anuxeve" : "Listening to profile audio", systemImage: "waveform")
+                Label(activityLabel(kind), systemImage: "waveform")
                     .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
             }
         }
@@ -729,7 +760,7 @@ struct NativeActivityPresencePanel: View {
                     status = nil; badgeDeadline = nil
                 }
                 unavailable = owner == subject && result == nil
-                if result == nil { reviewRevision = nil }
+                if result == nil { reviewRevision = nil; manualReview = nil }
                 if owner == subject, let result {
                     if let attempt = pending, let revision = result.revision, revision > attempt.revision {
                         failed = result.operationId != attempt.id || revision != attempt.revision + 1 ||
@@ -738,6 +769,9 @@ struct NativeActivityPresencePanel: View {
                     }
                     if result.eligible != true || result.sharing != false || reviewRevision != result.revision {
                         reviewRevision = nil
+                    }
+                    if result.eligible != true || result.sharing != true || manualReview?.revision != result.revision {
+                        manualReview = nil
                     }
                 }
                 do { try await Task.sleep(nanoseconds: owner == subject ? 15_000_000_000 : 10_000_000_000) }
@@ -757,24 +791,50 @@ struct NativeActivityPresencePanel: View {
         } message: { _ in
             Text("Accepted connections can see when you’re using Anuxeve or listening to profile audio. Anuxeve never reads other apps, music titles, or private messages for this.")
         }
+        .confirmationDialog("Share temporary activity?",isPresented:presentingManualReview,titleVisibility:.visible,presenting:manualReview){review in
+            Button("Share for 10 minutes"){changeManual(review.kind,reviewed:review.revision)}
+            Button("Cancel",role:.cancel){}
+        }message:{review in
+            Text("Accepted connections can see “"+manualLabel(review.kind)+"” for up to 10 minutes. You can clear it sooner.")
+        }
         .onDisappear {
-            request?.cancel(); reviewRevision = nil
+            request?.cancel(); reviewRevision = nil; manualReview = nil
             if session.viewer?.id != subject { status = nil; badgeDeadline = nil }
         }
         .onChange(of: phase) { _, newPhase in
             if newPhase != .active {
-                reviewRevision = nil
+                reviewRevision = nil; manualReview = nil
                 if session.viewer?.id != subject { status = nil; badgeDeadline = nil }
             }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             request?.cancel(); request = nil; pending = nil; status = nil; failed = false
-            unavailable = false; reviewRevision = nil; badgeDeadline = nil
+            unavailable = false; reviewRevision = nil; badgeDeadline = nil; manualReview = nil
         }
     }
 
     private func owns(_ epoch: UUID, _ owner: String) -> Bool {
         session.sessionGeneration == epoch && session.viewer?.id == owner
+    }
+
+    private func changeManual(_ kind:String,reviewed:Int){
+        guard request==nil,phase == .active,session.viewer?.id==subject,
+              let status,status.sharing==true,status.eligible==true,status.manualActivityVersion==1,
+              status.revision==reviewed else{return}
+        let epoch=session.sessionGeneration,api=session.api,id=UUID().uuidString.lowercased()
+        failed=false;manualReview=nil
+        request=Task{
+            defer{if owns(epoch,subject){request=nil}}
+            do{
+                guard !Task.isCancelled,owns(epoch,subject),phase == .active,session.api.baseURL==api.baseURL else{return}
+                let result=try await api.setNativeManualActivity(kind,revision:reviewed,operation:id)
+                guard !Task.isCancelled,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
+                self.status=result;unavailable=false
+            }catch{
+                guard !Task.isCancelled,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
+                self.status=nil;failed=true;reload+=1
+            }
+        }
     }
 
     private func change(_ sharing: Bool, reviewedRevision: Int? = nil) {

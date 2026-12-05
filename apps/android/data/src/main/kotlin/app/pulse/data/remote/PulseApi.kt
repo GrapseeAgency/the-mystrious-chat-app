@@ -2561,6 +2561,14 @@ class PulseApi(
             }
         }
 
+    suspend fun setNativeManualActivity(owner:String,kind:String,revision:Long,id:String):PulseResult<app.pulse.protocol.AnuxeveActivityPresence> =
+        patch("/api/anuxeve/activity/"+anuxeveQuery(owner),jsonOf("manualActivity" to kind,"revision" to revision,"operationId" to id)){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveActivityPresence.serializer(),raw).confirmed(owner,owner).also {
+                require(it.operationId==id&&it.sharing==true&&it.eligible==true&&it.revision==revision+1&&
+                    it.manualActivityVersion==1&&it.manualActivity==kind.takeUnless{value->value=="none"})
+            }
+        }
+
     suspend fun discoveryBoost(owner:String):PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
         get("/api/anuxeve/discovery/boost"){
             PulseJson.decodeFromString(app.pulse.protocol.DiscoveryBoostReceipt.serializer(),it).confirmed(owner)
