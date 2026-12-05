@@ -74,6 +74,7 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
   if err==nil{
    if priorReason!=b.Reason{return fail(409,"A report was already submitted for this message.")}
    reply["reportedId"]=b.MessageID
+   reply["reportReason"]=priorReason
    break
   }
   if !errors.Is(err,sql.ErrNoRows){return err}
@@ -83,6 +84,7 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
   var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM global_reports WHERE reporter_id=$1 AND created_at>now()-interval '1 hour'",owner).Scan(&count);err!=nil{return err};if count>=20{return fail(429,"Report limit reached.")}
   if _,err=tx.ExecContext(ctx,"INSERT INTO global_reports(message_id,reporter_id,reason) VALUES($1,$2,$3)",b.MessageID,owner,b.Reason);err!=nil{return err}
   reply["reportedId"]=b.MessageID
+  reply["reportReason"]=b.Reason
  default:return fail(400,"Unsupported action.")
  }
  if err=tx.Commit();err!=nil{return err};respond(w,status,reply);return nil

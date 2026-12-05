@@ -4843,13 +4843,14 @@ struct AnuxeveGlobalSendReceipt: Decodable, Sendable {
 }
 
 public struct AnuxeveGlobalReceipt:Decodable,Sendable{
- let viewerId:String,joined:Bool?,suspended:Bool?,rulesVersion:String?,message:AnuxeveGlobalMessage?,clientId:String?,reportedId:String?,removedId:String?
+ let viewerId:String,joined:Bool?,suspended:Bool?,rulesVersion:String?,message:AnuxeveGlobalMessage?,clientId:String?,reportedId:String?,removedId:String?,reportReason:String?
  func confirmed(owner:String,request:AnuxeveGlobalAction)->Bool{
   guard viewerId==owner else{return false}
   switch request.action{
    case "join","leave":return joined==(request.action=="join") && rulesVersion=="global-v1" && suspended != nil
    case "send":return clientId==request.clientId && message?.valid==true && message?.authorId==owner && message?.content==request.content.map(AnuxeveGlobalText.trimmed)
-   case "report":return reportedId != nil && reportedId==request.messageId
+   case "report":return reportedId != nil && reportedId==request.messageId &&
+       reportReason==request.reason && reportReason.map{["spam","harassment","unsafe","other"].contains($0)}==true
    case "remove":return removedId != nil && removedId==request.messageId
    default:return false
   }

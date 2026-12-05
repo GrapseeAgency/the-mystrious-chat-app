@@ -499,13 +499,14 @@ data class AnuxeveGlobalSendReceipt(
 }
 
 @Serializable
-data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val suspended:Boolean?=null,val rulesVersion:String?=null,val message:AnuxeveGlobalMessage?=null,val clientId:String?=null,val reportedId:String?=null,val removedId:String?=null){
+data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val suspended:Boolean?=null,val rulesVersion:String?=null,val message:AnuxeveGlobalMessage?=null,val clientId:String?=null,val reportedId:String?=null,val removedId:String?=null,val reportReason:String?=null){
  fun confirmed(owner:String,request:AnuxeveGlobalAction):AnuxeveGlobalReceipt{
   require(viewerId==owner)
   when(request.action){
    "join","leave"->require(joined==(request.action=="join")&&rulesVersion=="global-v1"&&suspended!=null)
    "send"->require(clientId==request.clientId&&message?.valid()==true&&message.authorId==owner&&message.content==request.content?.let(AnuxeveGlobalText::trimmed))
-   "report"->require(reportedId!=null&&reportedId==request.messageId)
+   "report"->require(reportedId!=null&&reportedId==request.messageId&&
+       reportReason!=null&&reportReason==request.reason&&reportReason in setOf("spam","harassment","unsafe","other"))
    "remove"->require(removedId!=null&&removedId==request.messageId)
    else->error("Unknown action")
   }
