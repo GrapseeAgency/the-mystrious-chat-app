@@ -83,6 +83,7 @@ func (s *server) nativeActivityPresence(w http.ResponseWriter,r *http.Request) e
 		}
 		operation=&b.Operation
 	case http.MethodGet:
+		if preference.Operation!=""{operation=&preference.Operation}
 	default:return fail(405,"Activity method unavailable.")
 	}
 	if err=tx.Commit();err!=nil{return err}

@@ -346,15 +346,24 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     val epoch=repository.attachmentSessionKey()
     val account=remember(repository,epoch,viewer){repository.boundToCurrentAccount()}
     val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val scope=rememberCoroutineScope()
     val own=viewer==subject
     var status by remember(account,epoch,subject){mutableStateOf<app.pulse.protocol.AnuxeveActivityPresence?>(null)}
     var pending by remember(account,epoch,subject){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
     var busy by remember(account,epoch,subject){mutableStateOf(false)}
-    var confirm by remember(account,epoch,subject){mutableStateOf(false)}
+    var reviewRevision by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
     var failed by remember(account,epoch,subject){mutableStateOf(false)}
+    var unavailable by remember(account,epoch,subject){mutableStateOf(false)}
     var retry by remember(account,epoch,subject){mutableStateOf(0)}
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&account.viewerId==viewer
+    DisposableEffect(lifecycle,account,epoch,subject){
+        val observer=LifecycleEventObserver { _, event ->
+            if(event==Lifecycle.Event.ON_PAUSE)reviewRevision=null
+        }
+        lifecycle.addObserver(observer)
+        onDispose{lifecycle.removeObserver(observer)}
+    }
     LaunchedEffect(account,epoch,subject,lifecycle,busy,retry){
         if(busy)return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
@@ -363,15 +372,31 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                     val result=account.nativeActivity(subject)
                     currentCoroutineContext().ensureActive()
                     if(!current())break
-                    status=result.getOrNull()
+                    val receipt=result.getOrNull()
+                    status=receipt
+                    unavailable=own&&receipt==null
+                    if(receipt==null)reviewRevision=null
+                    if(own&&receipt!=null){
+                        val attempt=pending
+                        val revision=receipt.revision
+                        if(attempt!=null&&revision!=null&&revision>attempt.second){
+                            failed=receipt.operationId!=attempt.third||revision!=attempt.second+1||
+                                receipt.sharing!=attempt.first
+                            pending=null
+                        }
+                        if(receipt.eligible!=true||receipt.sharing!=false||reviewRevision!=revision)reviewRevision=null
+                    }
                     delay(if(own)15_000L else 10_000L)
                 }
             }finally{if(!own)status=null}
         }
     }
-    fun setSharing(enabled:Boolean){
-        val revision=status?.revision?:pending?.second?:return
-        if(!current()||busy||enabled&&status?.eligible!=true)return
+    fun setSharing(enabled:Boolean,reviewedRevision:Long?=null){
+        val receipt=status?:return
+        val revision=receipt.revision?:return
+        if(!own||!current()||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        if(enabled&&(receipt.eligible!=true||receipt.sharing!=false||reviewedRevision!=revision))return
+        if(!enabled&&receipt.sharing!=true)return
         val attempt=pending?.takeIf{it.first==enabled&&it.second==revision}
             ?:Triple(enabled,revision,java.util.UUID.randomUUID().toString())
         pending=attempt;busy=true;failed=false
@@ -380,7 +405,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                 val result=account.setNativeActivitySharing(attempt.first,attempt.second,attempt.third)
                 currentCoroutineContext().ensureActive()
                 if(!current())return@launch
-                result.onSuccess{status=it;pending=null}.onFailure{failed=true}
+                result.onSuccess{status=it;pending=null;unavailable=false}.onFailure{status=null;failed=true;retry++}
             }finally{busy=false}
         }
     }
@@ -392,7 +417,6 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         return
     }
     val state=status
-    if(state==null&&!failed)return
     Column(modifier.fillMaxWidth().padding(vertical=8.dp)){
         Text("Activity status",style=MaterialTheme.typography.titleSmall)
         if(state!=null){
@@ -402,8 +426,13 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                 state.sharing==true->"Your connections can see when you’re using Anuxeve or listening to profile audio."
                 else->"Off. Your connections don’t see your current activity."
             },style=MaterialTheme.typography.bodySmall)
-            if(state.sharing==true)TextButton(onClick={setSharing(false)},enabled=!busy){Text("Turn off sharing")}
-            else if(state.eligible==true)TextButton(onClick={confirm=true},enabled=!busy){Text("Share activity")}
+            if(state.sharing==true)TextButton(onClick={setSharing(false)},enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED)){Text("Turn off sharing")}
+            else if(state.eligible==true)TextButton(onClick={reviewRevision=state.revision},enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED)){Text("Share activity")}
+        } else if(unavailable&&!failed){
+            Text("Activity status couldn’t be loaded.",style=MaterialTheme.typography.bodySmall)
+            TextButton(onClick={retry++},enabled=!busy){Text("Retry")}
+        } else if(!failed){
+            Text("Loading activity status…",style=MaterialTheme.typography.bodySmall)
         }
         if(failed){
             Text("Change not confirmed.",color=MaterialTheme.colorScheme.error)
@@ -411,10 +440,12 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
     }
-    if(confirm)AlertDialog(onDismissRequest={confirm=false},title={Text("Share your Anuxeve activity?")},
-        text={Text("Accepted connections can see when you’re using Anuxeve or listening to profile audio. Anuxeve never reads other apps, music titles, or private messages for this.")},
-        confirmButton={TextButton(onClick={confirm=false;setSharing(true)}){Text("Share activity")}},
-        dismissButton={TextButton(onClick={confirm=false}){Text("Cancel")}})
+    reviewRevision?.takeIf{phase.isAtLeast(Lifecycle.State.RESUMED)}?.let{revision->
+        AlertDialog(onDismissRequest={reviewRevision=null},title={Text("Share your Anuxeve activity?")},
+            text={Text("Accepted connections can see when you’re using Anuxeve or listening to profile audio. Anuxeve never reads other apps, music titles, or private messages for this.")},
+            confirmButton={TextButton(onClick={reviewRevision=null;setSharing(true,revision)}){Text("Share activity")}},
+            dismissButton={TextButton(onClick={reviewRevision=null}){Text("Cancel")}})
+    }
 }
 
 /** The only animation source is the current server-confirmed profile receipt. */

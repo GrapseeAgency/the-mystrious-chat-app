@@ -656,8 +656,9 @@ struct NativeActivityPresencePanel: View {
     @State private var status: NativeActivityPresence?
     @State private var pending: Intent?
     @State private var request: Task<Void, Never>?
-    @State private var confirm = false
+    @State private var reviewRevision: Int?
     @State private var failed = false
+    @State private var unavailable = false
     @State private var reload = 0
     private struct Intent {
         let sharing: Bool
@@ -665,9 +666,13 @@ struct NativeActivityPresencePanel: View {
         let id: String
     }
 
+    private var presentingReview: Binding<Bool> {
+        Binding(get: { reviewRevision != nil }, set: { if !$0 { reviewRevision = nil } })
+    }
+
     var body: some View {
         Group {
-            if session.viewer?.id == subject, status != nil || failed {
+            if session.viewer?.id == subject {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("Activity status").font(.subheadline.weight(.semibold))
                     if let status {
@@ -676,13 +681,18 @@ struct NativeActivityPresencePanel: View {
                                 ? "Your connections can see when you’re using Anuxeve or listening to profile audio."
                                 : "Activity isn’t shared while your presence is hidden. Check this setting again if you make your presence visible.")
                                 .font(.footnote)
-                            Button("Turn off sharing") { change(false) }.disabled(request != nil)
+                            Button("Turn off sharing") { change(false) }.disabled(request != nil || phase != .active)
                         } else if status.eligible == true {
                             Text("Off. Your connections don’t see your current activity.").font(.footnote)
-                            Button("Share activity") { confirm = true }.disabled(request != nil)
+                            Button("Share activity") { reviewRevision = status.revision }.disabled(request != nil || phase != .active)
                         } else {
                             Text("Unavailable while your presence is hidden.").font(.footnote)
                         }
+                    } else if unavailable && !failed {
+                        Text("Activity status couldn’t be loaded.").font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                        Button("Retry") { reload += 1 }.disabled(request != nil)
+                    } else if !failed {
+                        Text("Loading activity status…").font(.footnote).foregroundStyle(PulseTheme.textSecondary)
                     }
                     if failed {
                         Text("Change not confirmed.").font(.footnote).foregroundStyle(PulseTheme.textSecondary)
@@ -706,19 +716,35 @@ struct NativeActivityPresencePanel: View {
                 let result = try? await api.nativeActivity(subject: subject)
                 guard !Task.isCancelled, owns(epoch, owner), request == nil else { return }
                 status = result
+                unavailable = owner == subject && result == nil
+                if result == nil { reviewRevision = nil }
+                if owner == subject, let result {
+                    if let attempt = pending, let revision = result.revision, revision > attempt.revision {
+                        failed = result.operationId != attempt.id || revision != attempt.revision + 1 ||
+                            result.sharing != attempt.sharing
+                        pending = nil
+                    }
+                    if result.eligible != true || result.sharing != false || reviewRevision != result.revision {
+                        reviewRevision = nil
+                    }
+                }
                 do { try await Task.sleep(nanoseconds: owner == subject ? 15_000_000_000 : 10_000_000_000) }
                 catch { return }
             }
         }
-        .confirmationDialog("Share your Anuxeve activity?", isPresented: $confirm, titleVisibility: .visible) {
-            Button("Share activity") { change(true) }
+        .confirmationDialog("Share your Anuxeve activity?", isPresented: presentingReview, titleVisibility: .visible, presenting: reviewRevision) { revision in
+            Button("Share activity") { change(true, reviewedRevision: revision) }
             Button("Cancel", role: .cancel) { }
-        } message: {
+        } message: { _ in
             Text("Accepted connections can see when you’re using Anuxeve or listening to profile audio. Anuxeve never reads other apps, music titles, or private messages for this.")
         }
-        .onDisappear { request?.cancel() }
+        .onDisappear { request?.cancel(); reviewRevision = nil }
+        .onChange(of: phase) { _, newPhase in
+            if newPhase != .active { reviewRevision = nil }
+        }
         .onChange(of: session.sessionGeneration) { _, _ in
-            request?.cancel(); request = nil; pending = nil; status = nil; failed = false; confirm = false
+            request?.cancel(); request = nil; pending = nil; status = nil; failed = false
+            unavailable = false; reviewRevision = nil
         }
     }
 
@@ -726,9 +752,14 @@ struct NativeActivityPresencePanel: View {
         session.sessionGeneration == epoch && session.viewer?.id == owner
     }
 
-    private func change(_ sharing: Bool) {
+    private func change(_ sharing: Bool, reviewedRevision: Int? = nil) {
         guard request == nil, phase == .active, session.viewer?.id == subject,
-              let revision = status?.revision, !sharing || status?.eligible == true else { return }
+              let status, let revision = status.revision else { return }
+        if sharing {
+            guard status.eligible == true, status.sharing == false, reviewedRevision == revision else { return }
+        } else {
+            guard status.sharing == true else { return }
+        }
         let epoch = session.sessionGeneration, api = session.api
         let attempt: Intent
         if let pending, pending.sharing == sharing, pending.revision == revision { attempt = pending }
@@ -740,10 +771,10 @@ struct NativeActivityPresencePanel: View {
             do {
                 let result = try await api.setNativeActivitySharing(sharing, revision: revision, operation: attempt.id)
                 guard !Task.isCancelled, owns(epoch, subject) else { return }
-                status = result; pending = nil
+                self.status = result; pending = nil; unavailable = false
             } catch {
                 guard !Task.isCancelled, owns(epoch, subject) else { return }
-                failed = true
+                self.status = nil; failed = true; reload += 1
             }
         }
     }
