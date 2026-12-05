@@ -1291,6 +1291,86 @@ class PulseApi(
         }
     }
 
+    internal suspend fun downloadReviewedRoomPhoto(context: android.content.Context, room: String, id: String, reviewed: String,
+        unmetered: Boolean, current: () -> Boolean): PulseResult<ByteArray> {
+        val idPattern = Regex("[A-Za-z0-9_-]{1,128}")
+        val forbidden = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Photo unavailable.")
+        val route = "/api/v2/rooms/$room/attachments/$id"
+        if (!current() || !idPattern.matches(room) || !idPattern.matches(id) ||
+            !gateway().startsWith("https://", ignoreCase = true)) return forbidden
+        val asset = if (reviewed == route) null else {
+            reviewed.removePrefix("/api/uploads/").takeIf { Regex("[a-f0-9]{32}[.](jpg|png|webp)").matches(it) }
+                ?: return forbidden
+        }
+        val path = route + "?photo=1" + (asset?.let { "&asset=$it" } ?: "")
+        val types = when (asset?.substringAfterLast('.')) {
+            "jpg" -> setOf("image/jpeg")
+            "png" -> setOf("image/png")
+            "webp" -> setOf("image/webp")
+            else -> setOf("image/jpeg", "image/png", "image/webp")
+        }
+        fun matches(header: (String) -> String?): Boolean =
+            header("X-Anuxeve-Photo-Room") == room && header("X-Anuxeve-Photo-Message") == id &&
+                (asset == null || header("X-Anuxeve-Photo-Asset") == asset)
+        if (!unmetered) return downloadStoryBytes(path, types) { headers -> matches { headers[it] } }
+
+        // An automatic Wi-Fi-only request never goes through the default
+        // client. Dials (including DNS) are pinned to the reviewed Network.
+        // On handoff cancel/stop and never retry onto the cellular network.
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) return offlineFailure
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val manager = context.getSystemService(android.content.Context.CONNECTIVITY_SERVICE)
+                as? android.net.ConnectivityManager ?: return@withContext offlineFailure
+            val network = manager.activeNetwork ?: return@withContext offlineFailure
+            fun live(): Boolean = current() && manager.activeNetwork == network && !manager.isActiveNetworkMetered &&
+                manager.getNetworkCapabilities(network)?.let { capabilities ->
+                    capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                        capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+                } == true
+            if (!live()) return@withContext offlineFailure
+            val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return@withContext forbidden
+            val limit = 10 * 1024 * 1024
+            val until = android.os.SystemClock.elapsedRealtime() + 30_000L
+            var connection: javax.net.ssl.HttpsURLConnection? = null
+            try {
+                val conn = network.openConnection(java.net.URL(url(path))) as? javax.net.ssl.HttpsURLConnection
+                    ?: return@withContext forbidden
+                connection = conn
+                conn.instanceFollowRedirects = false
+                conn.useCaches = false
+                conn.connectTimeout = 6_000
+                conn.readTimeout = 6_000
+                conn.setRequestProperty("Authorization", "Bearer $token")
+                conn.setRequestProperty("Cache-Control", "no-cache, no-store")
+                if (!live()) return@withContext offlineFailure
+                val code = conn.responseCode
+                if (!live()) return@withContext offlineFailure
+                if (code != 200) return@withContext failureOf(code, "", null, null)
+                if (conn.contentType?.substringBefore(';') !in types || conn.contentLength > limit ||
+                    !matches { conn.getHeaderField(it) }) return@withContext forbidden
+                val out = java.io.ByteArrayOutputStream()
+                conn.inputStream.use { input ->
+                    val buffer = ByteArray(32 * 1024)
+                    while (true) {
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        if (!live() || android.os.SystemClock.elapsedRealtime() > until) return@withContext offlineFailure
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        if (out.size() + count > limit) return@withContext forbidden
+                        out.write(buffer, 0, count)
+                    }
+                }
+                if (!live() || out.size() == 0) forbidden else PulseResult.Success(out.toByteArray())
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                forbidden
+            } finally {
+                connection?.disconnect()
+            }
+        }
+    }
+
     internal suspend fun downloadProfileCover(subject: String, path: String): PulseResult<ByteArray> {
         val pattern = Regex("(?:/api/uploads/)?([a-f0-9]{32}\\.(?:jpg|png|webp))")
         val file = pattern.matchEntire(path)?.groupValues?.get(1)

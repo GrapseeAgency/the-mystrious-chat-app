@@ -1,5 +1,7 @@
 import SwiftUI
 import Network
+import ImageIO
+import UIKit
 
 enum ChatPhotoPolicy:String,Hashable,Sendable{
     case any,unmetered,manual
@@ -139,5 +141,92 @@ private struct ChatPhotoLoadButton:View{
             Label(title,systemImage:"photo")
                 .font(.footnote.weight(.semibold)).frame(minHeight:44)
         }.buttonStyle(.plain)
+    }
+}
+
+
+/// Ordinary still photos are scoped to the exact room message, account and
+/// presentation. The separate view-once route never enters this loader.
+@MainActor
+struct ReviewedChatPhoto<Content: View, Placeholder: View>: View {
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    let load: ChatPhotoLoad
+    let content: (UIImage) -> Content
+    let placeholder: () -> Placeholder
+    @Environment(\.scenePhase) private var phase
+    @State private var image: (Attempt, UIImage)?
+
+    private struct Attempt: Equatable {
+        let scope: PulseProfileSignedScope?
+        let room: String
+        let messageId: String
+        let path: String?
+        let expiry: String?
+        let unmetered: Bool
+        let eligible: Bool
+    }
+    init(session: PulseSession, message: WireChatMessage, load: ChatPhotoLoad,
+         @ViewBuilder content: @escaping (UIImage) -> Content, @ViewBuilder placeholder: @escaping () -> Placeholder) {
+        self.session = session
+        self.message = message
+        self.load = load
+        self.content = content
+        self.placeholder = placeholder
+    }
+
+    private var attempt: Attempt {
+        let api = session.api
+        let gateway = PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        let owned = gateway ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: message.conversationId) : nil
+        return Attempt(scope: owned, room: message.conversationId, messageId: message.id, path: message.imagePath,
+            expiry: message.expiresAt, unmetered: load.requireUnmetered,
+            eligible: phase == .active && session.isForeground && message.deletedAt == nil &&
+                message.viewOnce != true && !message.id.hasPrefix("local_"))
+    }
+    private func current(_ key: Attempt) -> Bool {
+        !Task.isCancelled && key == attempt && key.scope != nil && key.eligible && PulseRemediationLogic.isAlive(key.expiry)
+    }
+    var body: some View {
+        let key = attempt
+        Group {
+            if let image, image.0 == key, current(key) { content(image.1) }
+            else { placeholder() }
+        }
+        .task(id: key) {
+            guard current(key) else { load.onFailure(); return }
+            let api = session.api
+            guard let data = try? await api.downloadReviewedRoomPhoto(message, unmetered: key.unmetered) else {
+                if current(key) { load.onFailure() }
+                return
+            }
+            guard current(key) else { return }
+            let decoder = Task.detached(priority: .userInitiated) { Self.decode(data) }
+            let rendered = await withTaskCancellationHandler { await decoder.value } onCancel: { decoder.cancel() }
+            guard current(key) else { return }
+            guard let rendered else { load.onFailure(); return }
+            image = (key, UIImage(cgImage: rendered))
+            if let expiry = key.expiry {
+                while current(key), PulseRemediationLogic.isAlive(expiry) {
+                    try? await Task.sleep(for: .milliseconds(250))
+                }
+                if image?.0 == key { image = nil }
+            }
+        }
+        .onChange(of: key) { _, newKey in if image?.0 != newKey { image = nil } }
+        .onDisappear { image = nil }
+    }
+
+    private nonisolated static func decode(_ data: Data) -> CGImage? {
+        guard !Task.isCancelled,
+              let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let sizes = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let w = sizes[kCGImagePropertyPixelWidth] as? NSNumber, let h = sizes[kCGImagePropertyPixelHeight] as? NSNumber,
+              (1...16_384).contains(w.intValue), (1...16_384).contains(h.intValue),
+              w.intValue * h.intValue <= 80_000_000 else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 2560
+        ] as CFDictionary)
     }
 }

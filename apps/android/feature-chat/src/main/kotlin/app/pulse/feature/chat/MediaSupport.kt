@@ -287,7 +287,64 @@ fun chatPhotoRequest(context: Context, url: String?, requireUnmetered: Boolean =
         .apply { if (requireUnmetered) tag(app.pulse.ui.media.UnmeteredChatPhotoRequest) }
         .build()
 
-/** Coil image bubble - fixed max size, crossfade, tap → lightbox. */
+val LocalChatPhotoRepository = androidx.compose.runtime.staticCompositionLocalOf<app.pulse.domain.repository.PulseRepository?> { null }
+
+/** This is for ordinary photos only. View-once uses its own consumable route. */
+@Composable
+fun ReviewedChatPhoto(
+    message: Message,
+    requireUnmetered: Boolean,
+    onFailure: () -> Unit,
+    label: String,
+    contentScale: ContentScale,
+    modifier: Modifier = Modifier,
+) {
+    val repo = LocalChatPhotoRepository.current
+    val epoch = app.pulse.ui.media.LocalChatPhotoSession.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val binding = remember(repo, epoch, message.conversationId, message.id, message.imagePath) {
+        repo?.takeIf { epoch != null && it.attachmentSessionKey() == epoch }?.boundChatPhoto()
+    }
+    val report by androidx.compose.runtime.rememberUpdatedState(onFailure)
+    val aliveMessage by androidx.compose.runtime.rememberUpdatedState(message)
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    fun owned() = binding != null && epoch != null && binding.attachmentSessionKey() == epoch &&
+        repo?.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+        !aliveMessage.viewOnce && !aliveMessage.isDeleted &&
+        (aliveMessage.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+    var data by remember(binding, message.id, message.imagePath, requireUnmetered) { mutableStateOf<ByteArray?>(null) }
+    LaunchedEffect(binding, message.id, message.imagePath, requireUnmetered) {
+        if (!owned() || binding == null) { report(); return@LaunchedEffect }
+        val bytes = binding.downloadChatPhoto(message, requireUnmetered).getOrNull()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (bytes == null) { if (owned()) report(); return@LaunchedEffect }
+        val valid = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            bounds.outWidth in 1..16_384 && bounds.outHeight in 1..16_384 &&
+                bounds.outWidth.toLong() * bounds.outHeight <= 80_000_000L
+        }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!owned()) return@LaunchedEffect
+        if (!valid) { report(); return@LaunchedEffect }
+        data = bytes
+        while (owned()) kotlinx.coroutines.delay(250)
+        data = null
+    }
+    val request = remember(data, context) {
+        data?.let {
+            coil.request.ImageRequest.Builder(context).data(it)
+                .memoryCachePolicy(coil.request.CachePolicy.DISABLED)
+                .diskCachePolicy(coil.request.CachePolicy.DISABLED).crossfade(false).build()
+        }
+    }
+    if (request != null && owned()) {
+        coil.compose.AsyncImage(model = request, contentDescription = label, contentScale = contentScale,
+            modifier = modifier, onError = { if (owned()) report() })
+    } else Box(modifier)
+}
+
+/** Coil image bubble - fixed max size, tap opens the signed lightbox. */
 @Composable
 internal fun ImageBubble(
     message: Message,
@@ -310,22 +367,22 @@ internal fun ImageBubble(
                     (gif.startsWith("/api/uploads/") || gif.startsWith("/api/v2/rooms/${message.conversationId}/attachments/"))) {
                     app.pulse.ui.media.GifPreview(key=message.id+"|"+gif, remote=true, loadBytes={downloadGif(gif)})
                 } else Text("GIF unavailable")
-            } else app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+url){ requireUnmetered, onFailure ->
-                val context = androidx.compose.ui.platform.LocalContext.current
-                val model = remember(context, url, requireUnmetered) {
-                    chatPhotoRequest(context, url, requireUnmetered)
+            } else if (message.viewOnce) {
+                // Keep the existing sender-side view-once path separate from ordinary images.
+                app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+url) { restricted, failed ->
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    coil.compose.AsyncImage(model = remember(context, url, restricted) { chatPhotoRequest(context, url, restricted) },
+                        onError = { failed() }, contentDescription = "View-once photo", contentScale = ContentScale.Crop,
+                        modifier = Modifier.widthIn(max = 260.dp).aspectRatio(4f / 3f).clip(shape)
+                            .background(MaterialTheme.colorScheme.surfaceVariant).clickable(onClick = onOpen))
                 }
-                coil.compose.AsyncImage(
-                model = model, onError = { onFailure() },
-                contentDescription = message.body.ifBlank { "Photo" },
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .widthIn(max = 260.dp)
-                    .aspectRatio(4f / 3f)
-                    .clip(shape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .clickable(onClick = onOpen),
-            ) }
+            } else if (message.id.startsWith("local_")) {
+                Text("Photo pending")
+            } else app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+message.imagePath){ requireUnmetered, onFailure ->
+                ReviewedChatPhoto(message, requireUnmetered, onFailure, message.body.ifBlank { "Photo" }, ContentScale.Crop,
+                    Modifier.widthIn(max = 260.dp).aspectRatio(4f / 3f).clip(shape)
+                        .background(MaterialTheme.colorScheme.surfaceVariant).clickable(onClick = onOpen))
+            }
             if (message.body.isNotBlank()) {
                 Spacer(Modifier.height(5.dp))
                 Text(
@@ -651,13 +708,7 @@ fun ImageLightbox(
                 .padding(12.dp),
             contentAlignment = Alignment.Center,
         ) {
-            val photo: @Composable (() -> Unit) -> Unit = { onFailure ->
-                coil.compose.AsyncImage(
-                    model = imageModel,
-                    onError = { onFailure() },
-                    contentDescription = message.body.ifBlank { "Photo" },
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
+            val photoModifier = Modifier
                         .fillMaxSize()
                         .clip(RoundedCornerShape(8.dp))
                         .graphicsLayer(
@@ -682,14 +733,13 @@ fun ImageLightbox(
                                     offsetY = 0f
                                 }
                             }
-                        },
-                )
-            }
+                        }
             if (message.viewOnce) {
-                photo {}
+                coil.compose.AsyncImage(model = imageModel, contentDescription = message.body.ifBlank { "Photo" },
+                    contentScale = ContentScale.Fit, modifier = photoModifier)
             } else {
-                app.pulse.ui.media.ChatPhotoDownload(message.id + "|" + url, explicitOpen = true) { _, onFailure ->
-                    photo(onFailure)
+                app.pulse.ui.media.ChatPhotoDownload(message.id + "|" + message.imagePath, explicitOpen = true) { _, onFailure ->
+                    ReviewedChatPhoto(message, false, onFailure, message.body.ifBlank { "Photo" }, ContentScale.Fit, photoModifier)
                 }
             }
             if (!message.viewOnce) {

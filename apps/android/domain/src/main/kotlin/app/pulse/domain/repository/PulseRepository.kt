@@ -836,6 +836,9 @@ interface PulseRepository {
     ): Result<Message>
 
     /** Private GIF playback uses the original room's account, credential and gateway. */
+    fun boundChatPhoto(): PulseRepository? = null
+    suspend fun downloadChatPhoto(message: app.pulse.domain.model.Message, requireUnmetered: Boolean): Result<ByteArray> =
+        Result.failure(IllegalStateException("Photo unavailable"))
     fun boundChatGif(): PulseRepository? = null
     suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> =
         Result.failure(IllegalStateException("GIF unavailable"))

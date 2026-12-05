@@ -56,6 +56,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -473,6 +474,7 @@ internal fun MirrorRoom(
     }
     var draftValue by composerDraft
     var viewOnceGrant by remember(groupId, viewerId) { mutableStateOf<Message?>(null) }
+    var ordinaryPhoto by remember(groupId, viewerId) { mutableStateOf<Message?>(null) }
     var openingViewOnce by remember(groupId, viewerId) { mutableStateOf(false) }
     val roomActionsLive = remember(groupId) { java.util.concurrent.atomic.AtomicBoolean(true) }
     DisposableEffect(roomActionsLive) { onDispose { roomActionsLive.set(false) } }
@@ -724,7 +726,7 @@ internal fun MirrorRoom(
         menuOpen || trayOpen || roomSearchOpen || pinnedOpen || phraseManagerOpen || pollOpen || stickerOpen ||
         locationOpen || captionFor != null || remindersOpen || scheduledOpen || recapOpen || eventsOpen ||
         kanbanOpen || whiteboardOpen || tournamentOpen || redPacketOpen || trayEffectsOpen || slashHelpOpen ||
-        safetyOpen || scheduleOpen || viewOnceGrant != null || muteStripOpen || ttlStripOpen || activeEffect != null
+        safetyOpen || scheduleOpen || viewOnceGrant != null || ordinaryPhoto != null || muteStripOpen || ttlStripOpen || activeEffect != null
     val readWindow = androidx.compose.ui.platform.LocalWindowInfo.current
     val windowFocused = readWindow.isWindowFocused
     val readRows = androidx.compose.runtime.rememberUpdatedState(visibleMessages)
@@ -800,6 +802,14 @@ internal fun MirrorRoom(
     LaunchedEffect(messages, viewOnceGrant?.id) {
         val granted = viewOnceGrant
         if (granted != null && messages.none { it.id == granted.id && !it.isDeleted }) viewOnceGrant = null
+    }
+    LaunchedEffect(messages, ordinaryPhoto?.id) {
+        val selected = ordinaryPhoto
+        if (selected != null && messages.none { it.id == selected.id && !it.isDeleted && it.imagePath == selected.imagePath })
+            ordinaryPhoto = null
+    }
+    ordinaryPhoto?.let {
+        app.pulse.feature.chat.ImageLightbox(message = it, secure = screenPrivacyOn, onDismiss = { ordinaryPhoto = null })
     }
     viewOnceGrant?.let { granted ->
         // Section 13 item 11 - the lightbox owns a SEPARATE dialog window: it
@@ -2427,6 +2437,7 @@ internal fun MirrorRoom(
                                 maskQuoteAuthorName = maskAttribution.quoteAuthor(entry.message),
                                 onOpenMenu = { actionFor = entry.message },
                                 onViewOnce = { openViewOnce(entry.message) },
+                                onOpenPhoto = { ordinaryPhoto = entry.message },
                                 onVote = { option -> updatePoll(entry.message, option, maskHoldsComposer()) },
                                 onClosePoll = if (entry.message.authorId == viewerId) {
                                     { updatePoll(entry.message, null, maskHoldsComposer()) }
@@ -4514,6 +4525,7 @@ private fun MirrorBubbleRow(
     ownDeleteCue: app.pulse.ui.OwnDeleteCue?,
     onOpenMenu: () -> Unit,
     onViewOnce: () -> Unit,
+    onOpenPhoto: () -> Unit,
     onVote: (String) -> Unit,
     onClosePoll: (() -> Unit)? = null,
     onToggleReaction: (String, String) -> Unit,
@@ -4941,21 +4953,15 @@ private fun MirrorBubbleRow(
                                         })
                                     }
 
+                                } else if (gifPath == null && message.viewOnce) {
+                                    Text("View-once photo")
+                                } else if (gifPath == null && message.id.startsWith("local_")) {
+                                    Text("Photo pending")
                                 } else if (gifPath == null) app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+message.imagePath) { requireUnmetered, onFailure ->
-                                    val context = androidx.compose.ui.platform.LocalContext.current
-                                    val url = PulseEndpoints.http("/api/uploads/${message.imagePath}")
-                                    val model = remember(context, url, requireUnmetered) {
-                                        app.pulse.feature.chat.chatPhotoRequest(context, url, requireUnmetered)
-                                    }
-                                    AsyncImage(
-                                    model = model, onError = { onFailure() },
-                                    contentDescription = "Shared photo",
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .widthIn(max = 240.dp)
-                                        .heightIn(max = 300.dp)
-                                        .clip(RoundedCornerShape(12.dp)),
-                                ) }
+                                    app.pulse.feature.chat.ReviewedChatPhoto(message, requireUnmetered, onFailure, "Shared photo", ContentScale.Crop,
+                                        Modifier.widthIn(max = 240.dp).aspectRatio(4f / 3f)
+                                            .clip(RoundedCornerShape(12.dp)).clickable(onClick = onOpenPhoto))
+                                }
                                 if (message.body.isNotBlank()) {
                                     Text(
                                         mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),

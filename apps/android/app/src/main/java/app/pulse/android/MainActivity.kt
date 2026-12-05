@@ -717,7 +717,10 @@ fun PulseRoot(
     // live @handle picker). Wait for prefs hydration to avoid a flash.
     val onboarding = hydrated && viewerId == null
 
-    androidx.compose.runtime.CompositionLocalProvider(app.pulse.ui.media.LocalChatPhotoSession provides accountEpoch.takeIf { accountReady && !appLocked }) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        app.pulse.ui.media.LocalChatPhotoSession provides accountEpoch.takeIf { accountReady && !appLocked },
+        app.pulse.feature.chat.LocalChatPhotoRepository provides boundAccount.takeIf { accountReady && !appLocked },
+    ) {
     PulseTheme(darkTheme = dark, uiTheme = uiTheme, reducedMotion = reduced,animationIntensity=animationIntensity,chatPhotoDownload=chatPhotoDownload,chatPhotoQuality=chatPhotoQuality,textSizeFloor=textSizeFloor,raisedContrast=raisedContrast) {
         val seasonal = app.pulse.android.mirror.botanicalAppearance(uiTheme) != null
         val pageGround = Modifier.pulseUiThemePageBackground(uiTheme, dark)

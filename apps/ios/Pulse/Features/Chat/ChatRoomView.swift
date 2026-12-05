@@ -1409,7 +1409,8 @@ private struct RoomContent: View {
     private var chatBodyStyled12: some View {
         chatBodyStyled11
         .fullScreenCover(item: $lightbox) { target in
-            MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse)
+            MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
+                reviewedPhoto: target.reviewedPhoto, session: session)
         }
         .onReceive(session.messageVisibilityClock) { now in
             guard lightbox != nil, let id = lightboxMessageId else { return }
@@ -2018,6 +2019,13 @@ private struct RoomContent: View {
     private func openLightbox(_ message: WireChatMessage, singleUse: Bool = false) {
         guard message.deletedAt == nil, PulseRemediationLogic.isAlive(message.expiresAt),
               singleUse || message.viewOnce != true || message.senderId == session.viewer?.id else { return }
+        if !singleUse && message.viewOnce != true && message.kind == "image" &&
+            AnuxeveGIF.uploadPath(message.imagePath) == nil {
+            guard message.conversationId == conversation.id, !message.id.hasPrefix("local_") else { return }
+            lightboxMessageId = message.id
+            lightbox = MediaLightboxTarget(url: nil, caption: message.content, expiresAt: message.expiresAt, reviewedPhoto: message)
+            return
+        }
         guard let url = PulseMediaOpener.url(for: message) else {
             session.toasts.show("Media unavailable")
             return
@@ -3638,10 +3646,11 @@ struct BubbleView: View {
                 if let gifSession {
                     SignedChatGIF(session: gifSession, message: message, path: gif)
                 } else { Text("GIF unavailable").font(.caption) }
-            } else if let url = PulseEndpoints.mediaURL(message.imagePath) {
-                // R44 - authenticated media fetch (revocable URLs).
-                ChatPhotoDownload(key:message.id+"|"+url.absoluteString){load in
-                PulseMediaImage(url: url,requireUnmetered:load.requireUnmetered,requireFreshAuthorization:true,onFailure:load.onFailure) { image in
+            } else if isPending {
+                Text("Photo pending").font(.caption)
+            } else if message.viewOnce != true, message.imagePath != nil, let gifSession {
+                ChatPhotoDownload(key: message.conversationId+"|"+message.id+"|"+(message.imagePath ?? "")) { load in
+                ReviewedChatPhoto(session: gifSession, message: message, load: load) { image in
                     Image(uiImage: image).resizable().scaledToFill()
                 } placeholder: {
                     RoundedRectangle(cornerRadius: 20, style: .continuous)

@@ -2333,6 +2333,14 @@ struct MirrorRoomView: View {
                                     onToast: { session.toasts.show($0) },
                                     onToggleReaction: { emoji in react(message.id, emoji) },
                                     openViewOnce: { openOneTimePhoto(message) },
+                                    openOrdinaryPhoto: {
+                                        guard scenePhase == .active, session.isForeground, oneTimeTarget == nil,
+                                              message.conversationId == row.id, message.deletedAt == nil,
+                                              PulseRemediationLogic.isAlive(message.expiresAt) else { return }
+                                        oneTimeMessageID = message.id
+                                        oneTimeTarget = MediaLightboxTarget(url: nil, caption: message.content,
+                                            expiresAt: message.expiresAt, reviewedPhoto: message)
+                                    },
                                     viewOnceBusy: oneTimeRequest != nil || oneTimeTarget != nil,
                                     onRequestDelete: message.senderId==session.viewer?.id && message.deletedAt==nil &&
                                         !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
@@ -2516,7 +2524,8 @@ struct MirrorRoomView: View {
             }
         }
         .fullScreenCover(item: $oneTimeTarget, onDismiss: { oneTimeMessageID = nil }) { target in
-            MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: true)
+            MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
+                reviewedPhoto: target.reviewedPhoto, session: session)
         }
         .sheet(item: $activeSheet) { sheet in
             let generation = session.sessionGeneration
@@ -3726,6 +3735,7 @@ struct MirrorBubble: View {
     let onToast: (String) -> Void
     let onToggleReaction: (String) -> Void
     var openViewOnce: () -> Void = {}
+    var openOrdinaryPhoto: () -> Void = {}
     var viewOnceBusy = false
     var onRequestDelete:(()->Void)? = nil
     var gifSession: PulseSession? = nil
@@ -3864,16 +3874,18 @@ struct MirrorBubble: View {
                                 if let gifSession {
                                     SignedChatGIF(session: gifSession, message: message, path: gif)
                                 } else { Text("GIF unavailable").font(.caption) }
-                            } else {
-                            // R44 - authenticated media fetch (revocable URLs).
-                            ChatPhotoDownload(key:message.id+"|"+imagePath){load in
-                            PulseMediaImage(url: attachmentURL(imagePath),requireUnmetered:load.requireUnmetered,requireFreshAuthorization:true,onFailure:load.onFailure) { image in
+                            } else if message.id.hasPrefix("local_") {
+                                Text("Photo pending").font(.caption)
+                            } else if message.viewOnce != true, let gifSession {
+                            ChatPhotoDownload(key:message.conversationId+"|"+message.id+"|"+imagePath){load in
+                            ReviewedChatPhoto(session: gifSession, message: message, load: load) { image in
                                 Image(uiImage: image).resizable().aspectRatio(contentMode: .fill)
                             } placeholder: {
                                 Rectangle().fill(MirrorArt.chip)
                             }
                             .frame(maxWidth: 240, maxHeight: 300)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .onTapGesture(perform: openOrdinaryPhoto)
                             }
                             }
                             if !message.content.isEmpty {

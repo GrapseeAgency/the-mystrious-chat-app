@@ -176,7 +176,8 @@ struct ThreadView: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .fullScreenCover(item: $lightbox) { target in
-            MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse)
+            MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
+                reviewedPhoto: target.reviewedPhoto, session: session)
         }
         .onAppear {
             scopeVisible = true
@@ -318,6 +319,7 @@ struct ThreadView: View {
                     viewerColor: { colorOf(senderId: parentMessage.senderId) },
                     // Wave 8 - thread bubbles honor the prefs corner token too.
                     bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
+                    onOpenImage: { openThreadPhoto($0) },
                     viewerId: viewerId,
                     onViewOnceOpen: { message in revealViewOnce(message) },
                     // R3-A item 7 - thread bubbles format + mention-chip too.
@@ -369,6 +371,7 @@ struct ThreadView: View {
                         viewerColor: { colorOf(senderId: reply.senderId) },
                         // Wave 8 - prefs corner token (session handoff).
                         bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
+                        onOpenImage: { openThreadPhoto($0) },
                         viewerId: viewerId,
                         onViewOnceOpen: { message in revealViewOnce(message) },
                         // R3-A item 7 - thread bubbles format + mention-chip too.
@@ -386,6 +389,15 @@ struct ThreadView: View {
                 }
             }
         }
+    }
+
+    private func openThreadPhoto(_ message: WireChatMessage) {
+        guard !rootUnavailable, lightbox == nil, message.conversationId == conversation.id,
+              message.id == root.id || message.parentId == root.id,
+              message.viewOnce != true, message.deletedAt == nil, !message.id.hasPrefix("local_"),
+              PulseRemediationLogic.isAlive(message.expiresAt), AnuxeveGIF.uploadPath(message.imagePath) == nil else { return }
+        lightboxMessageId = message.id
+        lightbox = MediaLightboxTarget(url: nil, caption: message.content, expiresAt: message.expiresAt, reviewedPhoto: message)
     }
 
     private func revealViewOnce(_ message: WireChatMessage) {

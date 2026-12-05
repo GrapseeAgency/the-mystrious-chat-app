@@ -98,10 +98,42 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err}
  respond(w,201,map[string]any{"roomId":room,"message":m});return nil
 }
+// Restrict the native photo lane to the exact ordinary photo displayed in
+// its room or still-accessible thread. Do not authorize a generic upload URL.
+func (s *server) readReviewedRoomPhoto(w http.ResponseWriter,r *http.Request,tx *sql.Tx,room,id string)error{
+ q:=r.URL.Query();expected:=q.Get("asset")
+ if !nativeHistoryID(room)||!nativeHistoryID(id)||len(q["photo"])!=1||q.Get("photo")!="1"||
+  len(q["asset"])>1||(expected!=""&&(!nativeMediaRE.MatchString(expected)||!oneOf(path.Ext(expected),".jpg",".png",".webp"))){
+  return fail(404,"Photo unavailable.")
+ }
+ var media,upload string;var bytes []byte
+ err:=tx.QueryRowContext(r.Context(),`SELECT m.media_type,coalesce((SELECT u.id FROM native_story_uploads u WHERE u.message_id=m.id),''),
+  a.payload FROM messages m JOIN message_media a ON a.message_id=m.id
+  WHERE m.room_id=$1 AND m.id=$2 AND NOT m.native_view_once AND m.deleted_at IS NULL
+  AND (m.expires_at IS NULL OR m.expires_at>clock_timestamp()) AND coalesce(m.native_kind,'image')='image'
+  AND m.media_type IN ('image/jpeg','image/png','image/webp') AND octet_length(a.payload) BETWEEN 1 AND 10485760
+  AND (m.native_parent_id IS NULL OR EXISTS(SELECT 1 FROM messages p WHERE p.id=m.native_parent_id AND p.room_id=m.room_id
+   AND p.native_parent_id IS NULL AND p.deleted_at IS NULL AND (p.expires_at IS NULL OR p.expires_at>clock_timestamp())))`,room,id).Scan(&media,&upload,&bytes)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
+ asset:="";if upload!=""{asset=upload+"."+nativeMediaExt(media)}
+ if expected!=""&&expected!=asset{return fail(404,"Photo unavailable.")}
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Vary","Authorization")
+ w.Header().Set("X-Content-Type-Options","nosniff")
+ w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
+ w.Header().Set("X-Anuxeve-Photo-Room",room)
+ w.Header().Set("X-Anuxeve-Photo-Message",id)
+ if asset!=""{w.Header().Set("X-Anuxeve-Photo-Asset",asset)}
+ w.Header().Set("Content-Type",media)
+ w.Header().Set("Content-Length",strconv.Itoa(len(bytes)))
+ _,_=w.Write(bytes);return nil
+}
 func (s *server) readAttachment(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ if r.URL.Query().Has("photo"){return s.readReviewedRoomPhoto(w,r,tx,room,r.PathValue("message"))}
  var name,kind string;var data []byte
  err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2 AND NOT m.native_view_once AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())",room,r.PathValue("message")).Scan(&name,&kind,&data)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Attachment unavailable.")};if err!=nil{return err}

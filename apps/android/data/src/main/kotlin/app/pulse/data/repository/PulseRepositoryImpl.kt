@@ -3208,6 +3208,26 @@ class PulseRepositoryImpl constructor(
     }
 
     /** GET /api/uploads/{file} → bytes written under cacheDir/downloads. */
+    override fun boundChatPhoto(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun downloadChatPhoto(message: app.pulse.domain.model.Message, requireUnmetered: Boolean): Result<ByteArray> {
+                fun allowed() = signedGatewayCurrent(binding) && !message.viewOnce && !message.isDeleted &&
+                    (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+                val room = message.conversationId
+                val id = message.id
+                val path = message.imagePath
+                if (!allowed() || message.kind != app.pulse.domain.model.Message.Kind.IMAGE || path.isNullOrEmpty() || id.startsWith("local_"))
+                    return Result.failure(IllegalStateException("Photo unavailable"))
+                val response = inSignedGateway(binding) {
+                    it.downloadReviewedRoomPhoto(context, room, id, path, requireUnmetered, ::allowed)
+                }
+                return if (allowed()) signedGatewayResult(response) else Result.failure(IllegalStateException("Photo unavailable"))
+            }
+        }
+    }
+
     override fun boundChatGif(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         return object : PulseRepository by this@PulseRepositoryImpl {

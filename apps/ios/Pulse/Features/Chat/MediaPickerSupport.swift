@@ -286,10 +286,11 @@ enum PulsePickedChatPhoto {
 /// surfaces (image lightbox, QuickLook document preview) from room state.
 struct MediaLightboxTarget: Identifiable {
     let id = UUID()
-    let url: URL
+    let url: URL?
     let caption: String
     var expiresAt: String? = nil
     var singleUse = false
+    var reviewedPhoto: WireChatMessage? = nil
 }
 
 struct QuickLookTarget: Identifiable {
@@ -434,6 +435,8 @@ struct MediaLightboxView: View {
     var expiresAt: String? = nil
 
     var singleUse = false
+    var reviewedPhoto: WireChatMessage? = nil
+    var session: PulseSession? = nil
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.chatPhotoEnvironment) private var photoEnvironment
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
@@ -453,12 +456,21 @@ struct MediaLightboxView: View {
             Color.black.ignoresSafeArea()
             VStack(spacing: 12) {
                 Spacer(minLength: 0)
-                if let url {
+                if url != nil || reviewedPhoto != nil {
                     ScrollView([.horizontal, .vertical]) {
                         Group {
-                            if singleUse {
+                            if singleUse, let url {
                                 if scenePhase == .active && !captureActive { SingleUsePhoto(url: url) }
-                            } else {
+                            } else if let reviewedPhoto, let session {
+                                ChatPhotoDownload(key: reviewedPhoto.conversationId + "|" + reviewedPhoto.id, explicitOpen: true) { load in
+                                    ReviewedChatPhoto(session: session, message: reviewedPhoto, load: load) { image in
+                                        Image(uiImage: image).resizable().scaledToFit()
+                                    } placeholder: {
+                                        ProgressView().tint(themedChrome ? PulseTheme.emberGlowTop : .white)
+                                            .accessibilityLabel("Loading photo").frame(width: 240, height: 240)
+                                    }
+                                }
+                            } else if let url {
                                 ChatPhotoDownload(key: url.absoluteString, explicitOpen: true) { load in
                                     PulseMediaImage(url: url, requireFreshAuthorization: true, onFailure: load.onFailure) { image in
                                         Image(uiImage: image).resizable().scaledToFit()

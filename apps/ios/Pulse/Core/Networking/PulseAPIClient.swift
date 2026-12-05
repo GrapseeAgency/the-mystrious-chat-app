@@ -2465,11 +2465,51 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
-    private func downloadProtectedPhoto(_ address: URL, token: String,
+    func downloadReviewedRoomPhoto(_ message: WireChatMessage, unmetered: Bool) async throws -> Data {
+        let room = message.conversationId, id = message.id
+        let route = "/api/v2/rooms/\(room)/attachments/\(id)"
+        let validID = #"^[A-Za-z0-9_-]{1,128}$"#
+        guard message.kind == "image", message.viewOnce != true, message.deletedAt == nil,
+              PulseRemediationLogic.isAlive(message.expiresAt), !id.hasPrefix("local_"),
+              let path = message.imagePath, let token = authToken, !token.isEmpty,
+              baseURL.scheme?.lowercased() == "https",
+              room.range(of: validID, options: .regularExpression) != nil,
+              id.range(of: validID, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Photo unavailable.")
+        }
+        let asset: String?
+        if path == route {
+            asset = nil
+        } else {
+            let prefix = "/api/uploads/"
+            let file = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
+            guard file.range(of: #"^[a-f0-9]{32}[.](jpg|png|webp)$"#, options: .regularExpression) != nil else {
+                throw Failure(kind: .validation, message: "Photo address could not be verified.")
+            }
+            asset = file
+        }
+        let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
+        guard let address = URL(string: base + route + "?photo=1" + (asset.map { "&asset=" + $0 } ?? "")) else {
+            throw Failure(kind: .validation, message: "Photo unavailable.")
+        }
+        let expectedType = asset.map { $0.hasSuffix(".png") ? "image/png" : ($0.hasSuffix(".webp") ? "image/webp" : "image/jpeg") }
+        return try await downloadProtectedPhoto(address, token: token, unmetered: unmetered) { response in
+            response.value(forHTTPHeaderField: "X-Anuxeve-Photo-Room") == room &&
+                response.value(forHTTPHeaderField: "X-Anuxeve-Photo-Message") == id &&
+                (asset == nil || response.value(forHTTPHeaderField: "X-Anuxeve-Photo-Asset") == asset) &&
+                (expectedType == nil || response.mimeType == expectedType)
+        }
+    }
+
+    private func downloadProtectedPhoto(_ address: URL, token: String, unmetered: Bool = false,
                                         confirms: (HTTPURLResponse) -> Bool = { _ in true }) async throws -> Data {
         let limit = 10 * 1024 * 1024
         var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        if unmetered {
+            request.allowsExpensiveNetworkAccess = false
+            request.allowsConstrainedNetworkAccess = false
+        }
         let mediaTypes: Set<String> = ["image/jpeg", "image/png", "image/webp"]
         let (bytes, response) = try await Self.protectedStoryPhotoSession.bytes(
             for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect()
