@@ -657,11 +657,15 @@ struct NativeActivityPresencePanel: View {
     @State private var badgeDeadline: ContinuousClock.Instant?
     @State private var manualReview: ManualReview?
     @State private var pending: Intent?
+    @State private var pendingManual: ManualIntent?
     @State private var request: Task<Void, Never>?
     @State private var reviewRevision: Int?
     @State private var failed = false
     @State private var unavailable = false
     @State private var reload = 0
+    private struct ManualIntent {
+        let kind: String, revision: Int, id: String
+    }
     private struct ManualReview {
         let kind:String, revision:Int
     }
@@ -767,6 +771,12 @@ struct NativeActivityPresencePanel: View {
                             result.sharing != attempt.sharing
                         pending = nil
                     }
+                    if let attempt = pendingManual, let revision = result.revision, revision > attempt.revision {
+                        let expected = attempt.kind == "none" ? nil : attempt.kind
+                        failed = result.operationId != attempt.id || revision != attempt.revision + 1 ||
+                            result.manualActivity != expected || result.sharing != true || result.eligible != true
+                        pendingManual = nil
+                    }
                     if result.eligible != true || result.sharing != false || reviewRevision != result.revision {
                         reviewRevision = nil
                     }
@@ -808,7 +818,7 @@ struct NativeActivityPresencePanel: View {
             }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
-            request?.cancel(); request = nil; pending = nil; status = nil; failed = false
+            request?.cancel(); request = nil; pending = nil; pendingManual = nil; status = nil; failed = false
             unavailable = false; reviewRevision = nil; badgeDeadline = nil; manualReview = nil
         }
     }
@@ -821,15 +831,23 @@ struct NativeActivityPresencePanel: View {
         guard request==nil,phase == .active,session.viewer?.id==subject,
               let status,status.sharing==true,status.eligible==true,status.manualActivityVersion==1,
               status.revision==reviewed else{return}
-        let epoch=session.sessionGeneration,api=session.api,id=UUID().uuidString.lowercased()
+        let epoch=session.sessionGeneration,api=session.api
+        let attempt: ManualIntent
+        if let pendingManual, pendingManual.kind == kind, pendingManual.revision == reviewed {
+            attempt = pendingManual
+        } else {
+            attempt = ManualIntent(kind: kind, revision: reviewed, id: UUID().uuidString.lowercased())
+        }
         failed=false;manualReview=nil
         request=Task{
             defer{if owns(epoch,subject){request=nil}}
             do{
                 guard !Task.isCancelled,owns(epoch,subject),phase == .active,session.api.baseURL==api.baseURL else{return}
-                let result=try await api.setNativeManualActivity(kind,revision:reviewed,operation:id)
+                pending = nil
+                pendingManual = attempt
+                let result=try await api.setNativeManualActivity(kind,revision:reviewed,operation:attempt.id)
                 guard !Task.isCancelled,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
-                self.status=result;unavailable=false
+                self.status=result;pendingManual=nil;unavailable=false
             }catch{
                 guard !Task.isCancelled,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
                 self.status=nil;failed=true;reload+=1
@@ -849,6 +867,7 @@ struct NativeActivityPresencePanel: View {
         let attempt: Intent
         if let pending, pending.sharing == sharing, pending.revision == revision { attempt = pending }
         else { attempt = Intent(sharing: sharing, revision: revision, id: UUID().uuidString.lowercased()) }
+        pendingManual = nil
         pending = attempt
         failed = false
         request = Task {

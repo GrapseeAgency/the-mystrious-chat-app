@@ -24,6 +24,7 @@ func readActivityPresencePreference(ctx context.Context, tx *sql.Tx, owner strin
 func (s *server) nativeActivityPresence(w http.ResponseWriter,r *http.Request) error {
 	// Activity is short-lived and audience-checked on every read.
 	w.Header().Set("Cache-Control","private, no-store")
+	w.Header().Add("Vary", "Authorization")
 	viewer,err:=s.actor(r);if err!=nil{return err}
 	subject:=r.PathValue("subject")
 	if len(subject)==0||len(subject)>128{return fail(404,"Activity unavailable.")}

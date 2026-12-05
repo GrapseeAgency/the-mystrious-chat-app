@@ -352,6 +352,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     var status by remember(account,epoch,subject){mutableStateOf<app.pulse.protocol.AnuxeveActivityPresence?>(null)}
     var badgeDeadline by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
     var manualReview by remember(account,epoch,subject){mutableStateOf<Pair<String,Long>?>(null)}
+    var pendingManual by remember(account,epoch,subject){mutableStateOf<Triple<String,Long,String>?>(null)}
     var pending by remember(account,epoch,subject){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
     var busy by remember(account,epoch,subject){mutableStateOf(false)}
     var reviewRevision by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
@@ -398,6 +399,13 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                                 receipt.sharing!=attempt.first
                             pending=null
                         }
+                        val manual=pendingManual
+                        if(manual!=null&&revision!=null&&revision>manual.second){
+                            failed=receipt.operationId!=manual.third||revision!=manual.second+1||
+                                receipt.manualActivity!=manual.first.takeUnless{it=="none"}||
+                                receipt.sharing!=true||receipt.eligible!=true
+                            pendingManual=null
+                        }
                         if(receipt.eligible!=true||receipt.sharing!=false||reviewRevision!=revision)reviewRevision=null
                         if(receipt.eligible!=true||receipt.sharing!=true||manualReview?.second!=revision)manualReview=null
                     }
@@ -421,7 +429,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         if(!enabled&&receipt.sharing!=true)return
         val attempt=pending?.takeIf{it.first==enabled&&it.second==revision}
             ?:Triple(enabled,revision,java.util.UUID.randomUUID().toString())
-        pending=attempt;busy=true;failed=false
+        pendingManual=null;pending=attempt;busy=true;failed=false
         scope.launch {
             try{
                 val result=account.setNativeActivitySharing(attempt.first,attempt.second,attempt.third)
@@ -440,15 +448,18 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         val receipt=status?:return
         if(!own||!current()||busy||receipt.revision!=reviewed||receipt.sharing!=true||receipt.eligible!=true||
             receipt.manualActivityVersion!=1||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
-        val id=java.util.UUID.randomUUID().toString()
+        val attempt=pendingManual?.takeIf{it.first==kind&&it.second==reviewed}
+            ?:Triple(kind,reviewed,java.util.UUID.randomUUID().toString())
         manualReview=null;busy=true;failed=false
         scope.launch{
             try{
                 if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
-                val result=account.setNativeManualActivity(kind,reviewed,id)
+                pending=null
+                pendingManual=attempt
+                val result=account.setNativeManualActivity(kind,reviewed,attempt.third)
                 currentCoroutineContext().ensureActive()
                 if(!current())return@launch
-                result.onSuccess{status=it;unavailable=false}.onFailure{status=null;failed=true;retry++}
+                result.onSuccess{status=it;pendingManual=null;unavailable=false}.onFailure{status=null;failed=true;retry++}
             }finally{busy=false}
         }
     }
