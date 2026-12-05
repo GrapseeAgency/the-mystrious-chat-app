@@ -84,28 +84,25 @@ type scanner interface{Scan(...any)error}
 // Match userColumns; larger account projections must append to this scan shape.
 func userScanDest(u *user)[]any{return []any{&u.ID,&u.Name,&u.Username,&u.Color,&u.About,&u.TreeStyle,&u.Avatar}}
 func scanUser(row scanner)(user,error){var u user;err:=row.Scan(userScanDest(&u)...);u.Bio=u.About;return u,err}
+func (s *server) postOTP(ctx context.Context,purpose,email,code string,expires int)bool{
+ body,_:=json.Marshal(map[string]any{"to":email,"purpose":purpose,"code":code,"expiresInSeconds":expires})
+ req,err:=http.NewRequestWithContext(ctx,"POST",s.mailURL,bytes.NewReader(body))
+ if err!=nil{return false}
+ req.Header.Set("Content-Type","application/json");req.Header.Set("Authorization","Bearer "+s.mailKey)
+ response,err:=s.mail.Do(req)
+ if response!=nil{defer response.Body.Close()}
+ return err==nil&&response!=nil&&response.StatusCode>=200&&response.StatusCode<300
+}
 func (s *server) issue(w http.ResponseWriter,r *http.Request,purpose,email string,payload *signupPayload,deliver bool)error{
  ctx:=r.Context();id,err:=randomHex(24);if err!=nil{return err}
  n,err:=rand.Int(rand.Reader,big.NewInt(1000000));if err!=nil{return err};code:=fmt.Sprintf("%06d",n.Int64())
  var data any
  if payload!=nil{b,e:=json.Marshal(payload);if e!=nil{return e};data=string(b)}
  if _,err=s.db.ExecContext(ctx,"INSERT INTO auth_challenges(id,purpose,email,digest,payload,expires_at) VALUES($1,$2,$3,$4,$5,now()+interval '10 minutes')",id,purpose,email,s.digest("anuxeve-otp-v1",id,purpose,email,code),data);err!=nil{return err}
- if deliver{
-  b,_:=json.Marshal(map[string]any{"to":email,"purpose":purpose,"code":code,"expiresInSeconds":600})
-  req,e:=http.NewRequestWithContext(ctx,"POST",s.mailURL,bytes.NewReader(b))
-  var response *http.Response
-  if e==nil{
-   req.Header.Set("Content-Type","application/json");req.Header.Set("Authorization","Bearer "+s.mailKey)
-   response,e=s.mail.Do(req)
-  }
-  delivered:=e==nil&&response!=nil&&response.StatusCode>=200&&response.StatusCode<300
-  if response!=nil{response.Body.Close()}
-  if !delivered&&purpose!="reset"{
-   cleanup,cancel:=context.WithTimeout(context.Background(),2*time.Second);defer cancel();_,_=s.db.ExecContext(cleanup,"DELETE FROM auth_challenges WHERE id=$1",id)
-   return fail(503,"Could not send verification email.")
-  }
-  // Reset responses have the same status and shape regardless of broker result.
-  // Keep the challenge until expiry: a timeout can follow provider acceptance.
+ if deliver&&!s.postOTP(ctx,purpose,email,code,600){
+  cleanup,cancel:=context.WithTimeout(context.Background(),2*time.Second);defer cancel()
+  _,_=s.db.ExecContext(cleanup,"DELETE FROM auth_challenges WHERE id=$1",id)
+  return fail(503,"Could not send verification email.")
  }
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,202,map[string]any{"challengeId":id,"expiresInSeconds":600});return nil
@@ -178,8 +175,7 @@ func (s *server) resetStart(w http.ResponseWriter,r *http.Request)error{
  if email==""{return fail(400,"Enter a valid email.")}
  if err:=s.recoveryThrottle(w,r.Context(),"reset-global","all",60,time.Minute);err!=nil{return err}
  if err:=s.recoveryThrottle(w,r.Context(),"reset-email",email,5,time.Hour);err!=nil{return err}
- var exists bool;if err:=s.db.QueryRowContext(r.Context(),"SELECT EXISTS(SELECT 1 FROM accounts WHERE email=$1)",email).Scan(&exists);err!=nil{return err}
- return s.issue(w,r,"reset",email,nil,exists)
+ return s.enqueueResetChallenge(w,r,email)
 }
 func (s *server) resetVerify(w http.ResponseWriter,r *http.Request)error{
  var b confirmation;if err:=decode(w,r,&b);err!=nil{return err};ctx:=r.Context()
@@ -192,14 +188,31 @@ func (s *server) resetVerify(w http.ResponseWriter,r *http.Request)error{
  // codes for the same account cannot hold sibling challenge rows while
  // waiting for each other’s account transaction to delete those rows.
  if !challengeRE.MatchString(b.ChallengeID)||!codeRE.MatchString(b.Code){return fail(400,"Enter the six-digit code.")}
- var hintedEmail string
- err=tx.QueryRowContext(ctx,"SELECT email FROM auth_challenges WHERE id=$1 AND purpose='reset'",b.ChallengeID).Scan(&hintedEmail)
+ var hintedEmail,digest string
+ var hintedPayload []byte
+ err=tx.QueryRowContext(ctx,"SELECT email,digest,payload FROM auth_challenges WHERE id=$1 AND purpose='reset'",b.ChallengeID).
+  Scan(&hintedEmail,&digest,&hintedPayload)
  if errors.Is(err,sql.ErrNoRows){return fail(400,"Invalid or expired code.")};if err!=nil{return err}
+ // Incorrect codes must not reach a different database path for a queued,
+ // delivered or decoy challenge. Only proof of mailbox access can proceed
+ // to the account lock and the final, atomic consumption below.
+ if !hmac.Equal([]byte(digest),[]byte(s.digest("anuxeve-otp-v1",b.ChallengeID,"reset",hintedEmail,b.Code))){
+  if _,err=tx.ExecContext(ctx,"UPDATE auth_challenges SET attempts=attempts+1 WHERE id=$1 AND purpose='reset' AND attempts<5 AND expires_at>now()",b.ChallengeID);err!=nil{return err}
+  if err=tx.Commit();err!=nil{return err}
+  return fail(400,"Invalid or expired code.")
+ }
+ binding,err:=resetDeliveryBinding(hintedPayload)
+ if err!=nil || (binding.State!=""&&(binding.State!=resetDeliveryClaimed||binding.Owner=="")){
+  return fail(400,"Invalid or expired code.")
+ }
  var id string
- err=tx.QueryRowContext(ctx,"SELECT id FROM accounts WHERE email=$1 FOR UPDATE",hintedEmail).Scan(&id)
+ err=tx.QueryRowContext(ctx,"SELECT id FROM accounts WHERE email=$1 AND ($2='' OR id=$2) FOR UPDATE",hintedEmail,binding.Owner).Scan(&id)
  if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
- email,_,err:=s.consume(ctx,tx,"reset",b);if err!=nil{return err}
- if id==""||email!=hintedEmail{return fail(400,"Invalid or expired code.")}
+ email,payload,err:=s.consume(ctx,tx,"reset",b);if err!=nil{return err}
+ confirmed,err:=resetDeliveryBinding(payload)
+ if err!=nil||confirmed!=binding||id==""||email!=hintedEmail||(binding.Owner!=""&&binding.Owner!=id){
+  return fail(400,"Invalid or expired code.")
+ }
  updated,err:=tx.ExecContext(ctx,"UPDATE accounts SET password_hash=$1 WHERE id=$2 AND email=$3",hash,id,email)
  if err!=nil{return err}
  if n,e:=updated.RowsAffected();e!=nil{return e}else if n!=1{return fail(400,"Invalid or expired code.")}

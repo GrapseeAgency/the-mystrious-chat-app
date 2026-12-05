@@ -575,6 +575,7 @@ func main(){
  go s.roomRelay.sweep(stop)
  go s.roomRelay.runLease(stop,db)
  go s.runNativeScheduleWorker(stop)
+ for i:=0;i<4;i++{go s.runResetDeliveryWorker(stop)}
  go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")
