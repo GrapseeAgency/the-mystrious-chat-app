@@ -242,11 +242,30 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 	} else {
 		// Ending never reveals past messages. Revealing is explicit and final,
 		// and also ends the session so later sends cannot be linked by mistake.
+		audienceSQL := ""
+		if input.Action == "reveal" {
+			var ready bool
+			if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM pg_attribute WHERE
+			 attrelid=to_regclass('native_mask_sessions') AND attname='reveal_audience' AND NOT attisdropped)`).Scan(&ready); err != nil {
+				return err
+			}
+			if !ready {
+				return fail(409, "Mask reveal is unavailable.")
+			}
+			audienceSQL = `, reveal_audience=CASE WHEN revealed_at IS NOT NULL THEN reveal_audience ELSE coalesce((
+			 SELECT jsonb_object_agg(g.account_id,c.revision)
+			 FROM native_group_members g JOIN connections c ON c.state='accepted'
+			  AND ((c.low_id=$2 AND c.high_id=g.account_id) OR (c.high_id=$2 AND c.low_id=g.account_id))
+			 WHERE g.room_id=$1 AND g.left_at IS NULL AND g.account_id<>$2
+			  AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=g.account_id)
+			   OR (b.blocked=$2 AND b.blocker=g.account_id))
+			),'{}'::jsonb) END`
+		}
 		entry, e := readNativeMask(tx.QueryRowContext(ctx, `WITH instant AS (SELECT clock_timestamp() AS at)
 			UPDATE native_mask_sessions
 			SET ended_at=coalesce(ended_at,greatest(started_at,instant.at)),
 			    revealed_at=CASE WHEN $4='reveal'
-			      THEN coalesce(revealed_at,greatest(started_at,ended_at,instant.at)) ELSE revealed_at END
+			      THEN coalesce(revealed_at,greatest(started_at,ended_at,instant.at)) ELSE revealed_at END`+audienceSQL+`
 			FROM instant
 			WHERE room_id=$1 AND owner_id=$2 AND id=$3
 			  AND (ended_at IS NULL OR ($4='reveal' AND revealed_at IS NULL))

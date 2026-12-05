@@ -1175,6 +1175,8 @@ CREATE TABLE IF NOT EXISTS native_mask_sessions (
  UNIQUE(room_id,owner_id,client_id),
  UNIQUE(room_id,alias)
 );
+ALTER TABLE native_mask_sessions ADD COLUMN IF NOT EXISTS reveal_audience jsonb NOT NULL DEFAULT '{}'::jsonb
+ CHECK(jsonb_typeof(reveal_audience)='object');
 CREATE UNIQUE INDEX IF NOT EXISTS native_mask_one_active
  ON native_mask_sessions(room_id,owner_id) WHERE ended_at IS NULL;
 CREATE INDEX IF NOT EXISTS native_mask_owner_recent

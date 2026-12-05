@@ -24,6 +24,7 @@ func nativeMaskIdentityHidden(session, viewer, message string) string {
 		"NOT EXISTS(SELECT 1 FROM native_group_members audience WHERE audience.room_id=" + session + ".room_id" +
 		" AND audience.account_id=" + viewer + " AND audience.left_at IS NULL AND audience.joined_at<=" + message + ".created_at)" +
 		" OR NOT EXISTS(SELECT 1 FROM connections friend WHERE friend.state='accepted' AND " +
+		"friend.revision::text=(to_jsonb(" + session + ")->'reveal_audience'->>(" + viewer + ")::text) AND " +
 		"((friend.low_id=" + viewer + " AND friend.high_id=" + owner + ") OR " +
 		"(friend.high_id=" + viewer + " AND friend.low_id=" + owner + ")))" +
 		" OR EXISTS(SELECT 1 FROM blocks bm WHERE " +
