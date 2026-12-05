@@ -1247,10 +1247,12 @@ struct AnuxevePeerPanel: View {
     @State private var retry = 0
     @State private var removeRevision: Int?
     @State private var showAutoAccept = false
+    @State private var reviewedRulePair: AnuxevePair?
     @State private var foregroundStamp = UUID()
     private struct Intent: Equatable {
         let action: String
         let revision: Int
+        var pairRevision: Int? = nil
     }
     private var accent: Color { botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop }
     var body: some View {
@@ -1281,8 +1283,10 @@ struct AnuxevePeerPanel: View {
                     }
                 }
             }
-            if let rule = pair?.autoAcceptRule, pair?.state == "none" || rule.signal != "off" {
+            if let reviewed = pair, let rule = reviewed.autoAcceptRule, reviewed.state == "none" || rule.signal != "off" {
                 Button(rule.signal == "off" ? "Auto-accept from this person" : "Auto-accept: \(connectionSignalName(rule.signal))") {
+                    guard scenePhase == .active else { return }
+                    reviewedRulePair = reviewed
                     showAutoAccept = true
                 }.disabled(pending != nil || readError != nil).frame(minHeight: 44)
             }
@@ -1296,14 +1300,14 @@ struct AnuxevePeerPanel: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .modifier(PulseBotanicalPanelChrome())
         .confirmationDialog("Auto-accept from this person", isPresented: $showAutoAccept, titleVisibility: .visible) {
-            if let rule = pair?.autoAcceptRule {
-                if pair?.state == "none" {
+            if let reviewed = reviewedRulePair, let rule = reviewed.autoAcceptRule {
+                if reviewed.state == "none" {
                     ForEach(["spark", "flare"].filter { $0 != rule.signal }, id: \.self) { signal in
-                        Button("Accept next \(connectionSignalName(signal))") { setRule(signal, rule.revision) }
+                        Button("Accept next \(connectionSignalName(signal))") { setRule(signal, reviewed) }
                     }
                 }
                 if rule.signal != "off" {
-                    Button("Turn off auto-accept") { setRule("off", rule.revision) }
+                    Button("Turn off auto-accept") { setRule("off", reviewed) }
                 }
             }
             Button("Cancel", role: .cancel) {}
@@ -1323,6 +1327,7 @@ struct AnuxevePeerPanel: View {
             if phase != .active { clearReviewedConnection() }
         }
         .onChange(of: session.sessionGeneration) { _, _ in clearReviewedConnection() }
+        .onDisappear { clearReviewedConnection() }
         .task(id: "\(session.sessionGeneration):\(peer):\(scenePhase):\(pending != nil):\(retry):\(foregroundStamp)") {
             let generation = session.sessionGeneration, client = session.api, stamp = foregroundStamp
             guard scenePhase == .active, pending == nil, owns(client, generation, stamp) else { return }
@@ -1340,7 +1345,7 @@ struct AnuxevePeerPanel: View {
             do {
                 if intent.action.hasPrefix("auto:") {
                     let signal = String(intent.action.dropFirst(5))
-                    guard pair?.autoAcceptRule?.revision == intent.revision,
+                    guard pair?.revision == intent.pairRevision, pair?.autoAcceptRule?.revision == intent.revision,
                           signal == "off" || pair?.state == "none" else { return }
                     let rule = try await client.setAnuxeveAutoAcceptRule(peer: peer, signal: signal, revision: intent.revision)
                     guard owns(client, generation, stamp) else { return }
@@ -1374,14 +1379,20 @@ struct AnuxevePeerPanel: View {
     }
     private func clearReviewedConnection() {
         foregroundStamp = UUID()
-        showAutoAccept = false; pending = nil; removeRevision = nil
+        showAutoAccept = false; reviewedRulePair = nil; pending = nil; removeRevision = nil
         pair = nil; readError = nil; actionError = nil
     }
-    private func setRule(_ signal: String, _ revision: Int) {
-        guard scenePhase == .active, pending == nil, readError == nil, pair?.autoAcceptRule?.revision == revision,
-              signal == "off" || pair?.state == "none" else { return }
+    private func setRule(_ signal: String, _ reviewed: AnuxevePair) {
+        guard scenePhase == .active, pending == nil, readError == nil else { return }
+        guard let rule = reviewed.autoAcceptRule, pair?.revision == reviewed.revision,
+              pair?.autoAcceptRule?.revision == rule.revision, pair?.autoAcceptRule?.signal == rule.signal,
+              signal == "off" || pair?.state == "none" else {
+            actionError = "Connection changed. Reopen auto-accept to review the current rule."
+            return
+        }
+        reviewedRulePair = nil
         actionError = nil
-        pending = Intent(action: "auto:" + signal, revision: revision)
+        pending = Intent(action: "auto:" + signal, revision: rule.revision, pairRevision: reviewed.revision)
     }
     private var detail: String {
         switch pair?.state {

@@ -2175,6 +2175,7 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
                                     saving = true; changeNotice = null; page = null
                                     scope.launch {
                                         try {
+                                            if (!owns() || !expanded || !foreground() || stamp != foregroundStamp) return@launch
                                             val result = bound.setAnuxeveAutoAcceptRule(rule.peerId, "off", rule.revision)
                                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                             if (!owns() || !foreground() || stamp != foregroundStamp) return@launch
