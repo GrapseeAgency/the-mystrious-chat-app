@@ -47,7 +47,9 @@ func requireMaskAudience(ctx context.Context, tx *sql.Tx, room, owner string) er
 	// writes without turning an existing masked outbox item into named text.
 	var others, nonFriends int
 	err := tx.QueryRowContext(ctx, `
-		SELECT count(*), count(*) FILTER (WHERE NOT EXISTS (
+		SELECT count(*), count(*) FILTER (WHERE EXISTS (
+			SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=g.account_id) OR (b.blocked=$2 AND b.blocker=g.account_id)
+		) OR NOT EXISTS (
 			SELECT 1 FROM connections c WHERE c.state='accepted'
 			  AND ((c.low_id=$2 AND c.high_id=g.account_id) OR (c.high_id=$2 AND c.low_id=g.account_id))
 		))
@@ -140,6 +142,10 @@ func startNativeMask(ctx context.Context, tx *sql.Tx, room, owner, avatar, clien
 // These are owner-only controls. Do not register this handler or attach mask
 // IDs to messages until all projection/notification paths preserve anonymity.
 func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request) error {
+	w.Header().Set("Cache-Control", "private, no-store")
+	if !nativeMaskTransportReady {
+		return fail(404, "Mask session unavailable.")
+	}
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
@@ -263,7 +269,6 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	w.Header().Set("Cache-Control", "no-store")
 	respond(w, 200, out)
 	return nil
 }
