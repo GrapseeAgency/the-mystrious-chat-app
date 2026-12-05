@@ -45,17 +45,21 @@ object PulsePush {
     /** Notification channel for message pushes (default importance). */
     const val MESSAGES_CHANNEL_ID = "pulse_messages"
 
+    internal data class MessageAttentionChannel(val id: String, val requiresSilence: Boolean = false)
+
     // Selection never bypasses a disabled main Messages channel. Android
     // owns the final sound/vibration decision for all of these channels.
-    internal fun messageAttentionChannel(context: Context, sound: Boolean, vibrate: Boolean, style: MessageAlertStyle): String? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return MESSAGES_CHANNEL_ID
+    internal fun messageAttentionChannel(context: Context, sound: Boolean, vibrate: Boolean, style: MessageAlertStyle): MessageAttentionChannel? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return MessageAttentionChannel(MESSAGES_CHANNEL_ID)
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val base = manager.getNotificationChannel(MESSAGES_CHANNEL_ID) ?: return null
         if (base.importance == NotificationManager.IMPORTANCE_NONE) return null
         val systemSound = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && base.hasUserSetSound()
         val allowSound = sound && base.sound != null
         val selectedPack = if (allowSound && !systemSound) style.sound else MessageSoundPack.SYSTEM
-        if (allowSound && !vibrate && selectedPack == MessageSoundPack.SYSTEM) return MESSAGES_CHANNEL_ID
+        if (allowSound && !vibrate && selectedPack == MessageSoundPack.SYSTEM && !base.shouldVibrate()) {
+            return MessageAttentionChannel(MESSAGES_CHANNEL_ID)
+        }
         val baseVariant = when {
             allowSound -> MESSAGES_CHANNEL_ID + "_sound_vibration"
             vibrate -> MESSAGES_CHANNEL_ID + "_vibration"
@@ -66,7 +70,7 @@ object PulsePush {
         // named variants are created lazily and never delete OS customizations.
         val variant = baseVariant + (if (selectedPack == MessageSoundPack.SYSTEM) "" else "_" + selectedPack.id) +
             (if (selectedPattern == MessageVibration.SINGLE) "" else "_" + selectedPattern.id)
-        val id = if (allowSound && !vibrate && selectedPack != MessageSoundPack.SYSTEM)
+        val id = if (allowSound && !vibrate)
             MESSAGES_CHANNEL_ID + "_sound_" + selectedPack.id else variant
         val inheritsQuietBase = base.importance < NotificationManager.IMPORTANCE_DEFAULT
         if (manager.getNotificationChannel(id) == null) {
@@ -83,7 +87,11 @@ object PulsePush {
         val actual = manager.getNotificationChannel(id) ?: return null
         // If Messages was subsequently quieted, an old high-importance
         // variant must not bypass that change.
-        return actual.takeIf { it.importance != NotificationManager.IMPORTANCE_NONE && it.importance <= base.importance }?.id
+        if (actual.importance == NotificationManager.IMPORTANCE_NONE || actual.importance > base.importance) return null
+        // An OS edit to a variant must not turn a disabled app alert component
+        // back on. Preserve the notification itself, without sound or vibration.
+        val conflicts = (!allowSound && actual.sound != null) || (!vibrate && actual.shouldVibrate())
+        return MessageAttentionChannel(actual.id, requiresSilence = conflicts)
     }
 
     /** Armed = a real FirebaseApp exists and tokens may be fetched. */

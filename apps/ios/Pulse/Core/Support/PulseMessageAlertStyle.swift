@@ -55,6 +55,7 @@ enum PulseMessageAlertFeedback {
 
     static func vibe(_ pattern: PulseMessageVibration) {
         guard UIApplication.shared.applicationState == .active, PulseHaptics.allowed() else { return }
+        ceaseVibration()
         if pattern != .double {
             UIImpactFeedbackGenerator(style: pattern == .gentle ? .soft : .medium).impactOccurred()
             return
@@ -76,7 +77,6 @@ enum PulseMessageAlertFeedback {
                     CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.29)
                 ], relativeTime: $0)
             }
-            try player?.stop(atTime: CHHapticTimeImmediate)
             let next = try playback.makePlayer(with: CHHapticPattern(events: beats, parameters: []))
             try next.start(atTime: CHHapticTimeImmediate)
             player = next

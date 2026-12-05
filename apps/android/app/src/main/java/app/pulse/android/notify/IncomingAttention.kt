@@ -5,7 +5,7 @@ import android.content.Context
 import android.app.NotificationManager
 import android.media.AudioManager
 import app.pulse.domain.notify.MessageAlertStyle
-import app.pulse.domain.notify.MessageVibration
+import app.pulse.android.push.PulsePush
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.os.Build
@@ -129,24 +129,25 @@ object IncomingAttention {
         // notification presentation to Android.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
             manager.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL) return
-        if (!app.pulse.android.push.PulsePush.canPostMessageNotification(context)) return
+        if (!PulsePush.canPostMessageNotification(context)) return
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
         val mode = audio.ringerMode
-        val channel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-            manager.getNotificationChannel(app.pulse.android.push.PulsePush.MESSAGES_CHANNEL_ID) else null
-        if (sound && mode == AudioManager.RINGER_MODE_NORMAL &&
-            (channel == null || channel.importance >= NotificationManager.IMPORTANCE_DEFAULT)) {
-            val uri = when {
-                channel != null && channel.sound == null -> null
-                channel != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && channel.hasUserSetSound() -> channel.sound
-                else -> MessageToneProvider.address(context, style.sound) ?: channel?.sound
+        val channel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val selection = PulsePush.messageAttentionChannel(context, sound, vibrate, style) ?: return
+            if (selection.requiresSilence) return
+            manager.getNotificationChannel(selection.id)?.takeIf {
+                it.importance >= NotificationManager.IMPORTANCE_DEFAULT
+            } ?: return
+        } else null
+        if (sound && mode == AudioManager.RINGER_MODE_NORMAL) {
+            val uri = if (channel != null) channel.sound else
+                MessageToneProvider.address(context, style.sound)
                     ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-            }
             if (uri != null) playPing(context, uri)
         }
-        if (vibrate && mode != AudioManager.RINGER_MODE_SILENT &&
-            (channel == null || channel.importance >= NotificationManager.IMPORTANCE_DEFAULT)) {
-            buzz(context, style.vibration)
+        if (vibrate && mode != AudioManager.RINGER_MODE_SILENT && channel?.shouldVibrate() != false) {
+            val waveform = channel?.vibrationPattern?.takeIf { it.isNotEmpty() } ?: style.vibration.waveform()
+            buzz(context, waveform)
         }
     }
 
@@ -167,7 +168,7 @@ object IncomingAttention {
     }
 
     /** Short buzz - VibratorManager on 31+, legacy Vibrator service below. */
-    private fun buzz(context: Context, pattern: MessageVibration) {
+    private fun buzz(context: Context, waveform: LongArray) {
         runCatching {
             val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
@@ -176,7 +177,6 @@ object IncomingAttention {
                 context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
             }
             if (vibrator?.hasVibrator() != true) return
-            val waveform = pattern.waveform()
             val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build()
             @Suppress("DEPRECATION")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

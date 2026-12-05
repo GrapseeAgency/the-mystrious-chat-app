@@ -300,8 +300,9 @@ class PulseMessagingService : FirebaseMessagingService() {
         PulsePush.ensureChannels(this)
         val sound = accountSound == true && local.sound
         val allowVibration = vibrate && haptics
-        val channel = if (accountSound == null) PulsePush.MESSAGES_CHANNEL_ID
+        val attention = if (accountSound == null) PulsePush.MessageAttentionChannel(PulsePush.MESSAGES_CHANNEL_ID)
             else PulsePush.messageAttentionChannel(this, sound, allowVibration, style) ?: return
+        val channel = attention.id
         val deepLink = conversationId?.takeIf { it.isNotBlank() }?.let { conv ->
             PulseDeepLink.roomUri(conv, messageId)
         }
@@ -340,6 +341,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     setGroup(groupKey)
                     setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
                 }
+                if (attention.requiresSilence) setSilent(true)
                 if (accountSound != null && android.os.Build.VERSION.SDK_INT < 26) {
                     if (sound) {
                         val tone = app.pulse.android.notify.MessageToneProvider.address(this@PulseMessagingService, style.sound)
@@ -402,6 +404,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     .setGroup(groupKey)
                     .setGroupSummary(true)
                     .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+                    .setSilent(attention.requiresSilence)
                     .build()
                     nm.notify(groupKey, 0, summary)
                 }

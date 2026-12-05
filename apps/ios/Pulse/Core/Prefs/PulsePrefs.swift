@@ -804,6 +804,7 @@ public final class PulsePrefs: ObservableObject {
     public func setNotifVibrate(_ enabled: Bool) {
         refreshSettingsOwner()
         notifVibrate = enabled
+        if !enabled { PulseMessageAlertFeedback.ceaseVibration() }
         defaults.set(enabled, forKey: Self.notifVibrateKey)
         patch { $0.notifVibrate = enabled }
     }
@@ -1026,6 +1027,7 @@ public final class PulsePrefs: ObservableObject {
         defaults.set(merged.notifPreviews, forKey: Self.notifPreviewsKey)
         notifSound = merged.notifSound
         defaults.set(merged.notifSound, forKey: Self.notifSoundKey)
+        if notifVibrate && !merged.notifVibrate { PulseMessageAlertFeedback.ceaseVibration() }
         notifVibrate = merged.notifVibrate
         defaults.set(merged.notifVibrate, forKey: Self.notifVibrateKey)
         lastSeenVisible = merged.lastSeenVisible
