@@ -1075,9 +1075,13 @@ CREATE TABLE IF NOT EXISTS native_priority_contacts (
  CHECK(account_id<>peer_id)
 );
 
--- Timestamp precise Priority consent on new changes. Older preferences have
--- no historical timestamp and retain their compatibility behavior.
+-- Existing enabled preferences stay enabled, but their unknown historical
+-- grant time must not authorize messages that predate this upgrade.
+BEGIN;
 ALTER TABLE native_priority_contacts ADD COLUMN IF NOT EXISTS enabled_since timestamptz;
+UPDATE native_priority_contacts SET enabled_since=clock_timestamp()
+ WHERE enabled AND enabled_since IS NULL;
+COMMIT;
 
 -- Native multi-device group call signaling. Raw session tokens are never stored.
 BEGIN;

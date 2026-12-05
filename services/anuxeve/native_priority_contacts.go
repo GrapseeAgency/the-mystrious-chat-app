@@ -46,13 +46,18 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
   if b.Connection!=nil&&(!eligible||*b.Connection<=0||*b.Connection!=relation.Revision){
    return fail(409,"The connection changed. Refresh and review before updating priority.")
   }
+  var stamped bool
+  if *b.Enabled||enabled{
+   if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute
+      WHERE attrelid=to_regclass('native_priority_contacts') AND attname='enabled_since' AND NOT attisdropped)`).Scan(&stamped);err!=nil{return err}
+   // Removal must still work on an older database. A new exception cannot
+   // be confirmed there because we cannot prove when it was granted.
+   if *b.Enabled&&!stamped{return fail(503,"Priority Contacts cannot be enabled right now. Try again later.")}
+  }
   if *b.Enabled!=enabled{
    if *b.Expected!=revision||revision>=math.MaxInt64-1{return fail(409,"The priority setting changed. Refresh and retry.")}
    revision++
    enabled=*b.Enabled
-   var stamped bool
-   if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute
-      WHERE attrelid=to_regclass('native_priority_contacts') AND attname='enabled_since' AND NOT attisdropped)`).Scan(&stamped);err!=nil{return err}
    write := `INSERT INTO native_priority_contacts(account_id,peer_id,enabled,revision,connection_revision)
     VALUES($1,$2,$3,$4,$5) ON CONFLICT(account_id,peer_id) DO UPDATE
     SET enabled=excluded.enabled,revision=excluded.revision,connection_revision=excluded.connection_revision`
