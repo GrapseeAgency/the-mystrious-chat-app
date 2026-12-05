@@ -8,25 +8,20 @@ fun mergeMessageState(current: Message?, incoming: Message, fromTrustedCache: Bo
     if (current != null && current.id == incoming.id && current.conversationId != incoming.conversationId) return mergeMessageState(null, current, fromTrustedCache = true)
     val prior = current?.takeIf { it.id == incoming.id }
     var result = if (prior?.isDeleted == true && !incoming.isDeleted) prior else incoming
-    val incomingMask = incoming.mask?.takeIf { it.isValid() }
-    // Explicit masked data is a tighter result than a previously cached reveal.
-    // Unlike missing metadata, it may remove an earlier identity assertion.
-    val proof = (prior?.reconciledMaskReveal ?: result.reconciledMaskReveal.takeIf { fromTrustedCache })
-        ?.takeIf { !result.isDeleted && incomingMask == null && it.messageId == result.id &&
-            it.authorId.isNotBlank() && !it.authorId.startsWith("mask_") &&
-            runCatching { java.time.Instant.parse(it.revealedAt) }.isSuccess }
-    result = result.copy(reconciledMaskReveal = proof)
-    if (proof != null) {
-        result = result.copy(authorId = proof.authorId, authorName = proof.authorName, mask = null,
-            anon = false, anonAlias = null, senderColor = null)
+    val legacy = result.reconciledMaskReveal
+    result = result.copy(reconciledMaskReveal = null)
+    if (fromTrustedCache && legacy?.messageId == result.id && result.mask == null) {
+        val id = legacy.sessionId.takeIf { it.matches(Regex("^[a-f0-9]{32}$")) } ?: "retired"
+        result = result.copy(authorId = "mask_$id", authorName = "Masked sender",
+            anon = true, anonAlias = "Masked sender", senderColor = null,
+            readByMembershipIds = emptyList(), reactions = emptyList())
     }
-    // A plain or stale envelope cannot implicitly reveal an author. Dedicated
-    // affirmative reveal evidence will be reconciled separately from edits.
-    if (proof == null && prior?.hasUnrevealedMask == true) {
+    // Only a canonical public mask can change the persona of an existing
+    // masked row. In particular a plain named envelope is not reveal proof.
+    if (result.mask == null && prior?.hasUnrevealedMask == true) {
         result = result.copy(
             authorId = prior.authorId, authorName = prior.authorName,
-            mask = prior.mask ?: result.mask,
-            anon = true, anonAlias = prior.anonAlias,
+            mask = prior.mask, anon = true, anonAlias = prior.anonAlias,
             senderColor = null, readByMembershipIds = emptyList(),
         )
     }

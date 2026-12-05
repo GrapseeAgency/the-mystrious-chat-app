@@ -44,11 +44,12 @@ public struct WireMaskRevealProof: Codable, Hashable, Sendable {
     public let messageId: String
     public let sessionId: String
     public let revealedAt: String
-    public let authorId: String
+    public let authorId: String?
     public let authorName: String
 }
 
 struct WireMaskRevealEnvelope: Decodable, Sendable {
+    let version: Int
     let viewerId: String
     let roomId: String
     let proofs: [WireMaskRevealProof]

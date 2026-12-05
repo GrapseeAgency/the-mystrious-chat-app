@@ -42,24 +42,26 @@ func (m *nativePublicMask) sender() map[string]any {
 	return map[string]any{"id": m.senderID(), "name": m.Alias, "displayName": m.Alias, "username": "", "color": "slate", "avatar": nil}
 }
 
-// The owner may reveal the public author of a cached message without disclosing
-// the private client operation identity carried by legacy history.
-func nativeMaskHistoryBinding(ctx context.Context, tx *sql.Tx, messageID, viewer string) (bool, *nativePublicMask, error) {
+// Native timeline payloads and previews are durable cache inputs. A Mask
+// binding always projects the public persona there, even when the current
+// viewer could separately obtain a live, exact reveal proof.
+func nativeMaskCachePresentation(ctx context.Context, tx *sql.Tx, room, messageID string) (*nativePublicMask, error) {
 	var mask nativePublicMask
-	var hidden bool
+	var exact bool
 	err := tx.QueryRowContext(ctx, `
-		SELECT s.id,s.alias,s.avatar,`+nativeMaskIdentityHidden("s", "$2", "m")+`
+		SELECT s.id,s.alias,s.avatar,s.room_id=m.room_id AND s.owner_id=m.sender_id
 		FROM native_mask_messages b JOIN native_mask_sessions s ON s.id=b.session_id
 		JOIN messages m ON m.id=b.message_id
-		WHERE b.message_id=$1`, messageID, viewer).Scan(&mask.ID, &mask.Alias, &mask.Avatar, &hidden)
+		WHERE m.id=$1 AND m.room_id=$2`,
+		messageID, room).Scan(&mask.ID, &mask.Alias, &mask.Avatar, &exact)
 	if errors.Is(err, sql.ErrNoRows) {
-		return false, nil, nil
+		return nil, nil
 	}
 	if err != nil {
-		return false, nil, err
+		return nil, err
 	}
-	if !hidden {
-		return true, nil, nil
+	if !exact {
+		return nil, errors.New("invalid Mask message binding")
 	}
-	return true, &mask, nil
+	return &mask, nil
 }

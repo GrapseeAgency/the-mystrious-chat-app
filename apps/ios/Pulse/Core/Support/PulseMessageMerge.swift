@@ -42,30 +42,27 @@ enum PulseMessageMerge {
         let prior = current.flatMap { $0.id == incoming.id ? $0 : nil }
         var result = incoming
         if let prior, prior.deletedAt != nil, incoming.deletedAt == nil { result = prior }
-        let persisted = prior?.reconciledMaskReveal ?? (fromTrustedCache ? result.reconciledMaskReveal : nil)
+        let legacy = result.reconciledMaskReveal
         result.reconciledMaskReveal = nil
-        // A current explicit mask tightens a cached reveal. Missing metadata is
-        // never enough either to reveal a mask or to reverse a validated proof.
-        if let persisted, incoming.mask == nil, result.deletedAt == nil,
-           persisted.messageId == result.id, PulseFormat.date(persisted.revealedAt) != nil,
-           !persisted.authorId.isEmpty, !persisted.authorId.hasPrefix("mask_") {
-            result.mask = nil
-            result.anon = false
+        // Older versions stored a reveal receipt and the real author. Recover
+        // only its mask session identity from our cache, never the real name.
+        if fromTrustedCache, let legacy, legacy.messageId == result.id, result.mask == nil {
+            let valid = legacy.sessionId.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil
+            result.senderId = valid ? "mask_" + legacy.sessionId : "mask_retired"
+            result.sender = WireSender(id: result.senderId, name: "Masked sender", username: nil, color: nil, avatar: nil)
+            result.anon = true
             result.anonAlias = nil
-            result.senderId = persisted.authorId
-            result.sender = WireSender(id: persisted.authorId, name: persisted.authorName, username: nil, color: nil, avatar: nil)
-            result.reconciledMaskReveal = persisted
+            result.readByMembershipIds = []
+            result.reactions = []
         }
-        // Only explicit authenticated proof may lift a stored mask. A
-        // normal sync/ACK that omits it is not reveal evidence.
-        if result.reconciledMaskReveal == nil,
-           let masked = (prior?.mask != nil ? prior : nil) ?? (result.mask != nil ? result : nil),
-           let mask = masked.mask {
-            let alias = mask.alias.range(of: #"^Mask [0-9a-f]{16}$"#, options: .regularExpression) != nil
-                ? mask.alias : "Masked sender"
+        // Prefer validated public persona from this reply; absent data never
+        // supersedes a row already known to belong to a mask.
+        if let masked = result.mask != nil ? result : prior.flatMap({ $0.hasUnrevealedMask ? $0 : nil }) {
+            let alias = masked.mask?.alias.range(of: #"^Mask [0-9a-f]{16}$"#, options: .regularExpression) != nil
+                ? masked.mask?.alias ?? "Masked sender" : "Masked sender"
             result.senderId = masked.senderId
             result.sender = WireSender(id: masked.senderId, name: alias, username: nil, color: nil, avatar: nil)
-            result.mask = mask
+            result.mask = masked.mask
             result.anon = true
             result.anonAlias = alias
             result.readByMembershipIds = []

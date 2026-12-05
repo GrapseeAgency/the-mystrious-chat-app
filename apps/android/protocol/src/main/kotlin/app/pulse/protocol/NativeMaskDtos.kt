@@ -34,12 +34,13 @@ data class NativeMaskRevealProof(
     val messageId: String,
     val sessionId: String,
     val revealedAt: String,
-    val authorId: String,
+    val authorId: String? = null,
     val authorName: String,
 )
 
 @Serializable
 data class NativeMaskRevealEnvelope(
+    val version: Int,
     val viewerId: String,
     val roomId: String,
     val proofs: List<NativeMaskRevealProof>,

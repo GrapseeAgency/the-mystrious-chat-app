@@ -410,6 +410,15 @@ fun ChatRoomScreen(
     var privacyHidden by remember { mutableStateOf(false) }
     app.pulse.ui.security.SecureWindowProtection(screenPrivacyOn)
     val lifecycleOwner = LocalLifecycleOwner.current
+    val maskSessionBinding = viewModel.roomPresenceSession()
+    val maskAttribution = rememberRoomMaskAttribution(
+        room = conversationId, binding = maskSessionBinding,
+        enabled = viewerId != null && !privacyHidden && conversation?.isGroupish == true,
+        rows = messages,
+    ) { refs ->
+        if (viewerId == null || maskSessionBinding == null) Result.failure(IllegalStateException("Sign in to this group."))
+        else viewModel.roomMaskRevealProofs(viewerId, maskSessionBinding, refs)
+    }
     LaunchedEffect(lifecycleOwner, viewModel) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             viewModel.reconcileResumedRoom()
@@ -920,6 +929,8 @@ fun ChatRoomScreen(
                             MessageRow(
                                 bubbleCornerDp = bubbleCorner,
                                 message = message,
+                                maskAuthorName = maskAttribution.author(message),
+                                maskQuoteAuthorName = maskAttribution.quoteAuthor(message),
                                 confirmationScope = motionKey.takeIf { roomMotionActive },
                                 ownDeleteCue = ownDeletion.cue?.takeIf { it.id==message.id },
                                 deliveryCue = deliveryMotion.forMessage(message.id).takeIf{message.allowsOrdinaryRoomMotion()},
@@ -3576,6 +3587,8 @@ private fun MessageRow(
     onReply: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     bubbleCornerDp: androidx.compose.ui.unit.Dp = 16.dp,
+    maskAuthorName: String? = null,
+    maskQuoteAuthorName: String? = null,
 ) {
     val mine = message.authorId == viewerId
     val tombstoneInk=app.pulse.ui.rememberRoomConfirmationMotion(message.id,!mine && message.isDeleted,confirmationScope)
@@ -3614,7 +3627,7 @@ private fun MessageRow(
         // Section-5 anonymity audit: an anon row whose alias failed to arrive
         // still renders the masked fallback, never the raw account name.
         val inBubbleSender = if (integrationLabel == null && !mine && head && conversation?.isGroupish == true && !message.isDeleted) {
-            if (message.anon || message.hasUnrevealedMask) message.displayAuthorName else message.authorName
+            maskAuthorName ?: if (message.anon || message.hasUnrevealedMask) message.displayAuthorName else message.authorName
         } else {
             null
         }
@@ -3725,7 +3738,7 @@ private fun MessageRow(
                 message.kind == Message.Kind.RED_PACKET -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = {
@@ -3747,7 +3760,7 @@ private fun MessageRow(
                 message.kind == Message.Kind.GAME -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = {
@@ -3768,7 +3781,7 @@ private fun MessageRow(
                 message.kind == Message.Kind.TOURNAMENT -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = {
@@ -3788,7 +3801,7 @@ private fun MessageRow(
                 message.poll != null || message.kind == Message.Kind.POLL -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = {
@@ -3805,7 +3818,7 @@ private fun MessageRow(
                 burned -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = { BurnedPhotoBubble() },
@@ -3814,7 +3827,7 @@ private fun MessageRow(
                 gated -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = {
@@ -3836,7 +3849,7 @@ private fun MessageRow(
                 message.imagePath != null -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = { ImageBubble(message = message, mine = mine, onOpen = onOpenImage, downloadGif=downloadGif) },
@@ -3847,7 +3860,7 @@ private fun MessageRow(
                 message.kind == Message.Kind.LOCATION -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = { LocationPinBubble(message = message, mine = mine) },
@@ -3855,7 +3868,7 @@ private fun MessageRow(
                 message.filePath != null || message.kind == Message.Kind.FILE -> MediaWithQuote(
                     quoteId = message.replyToId,
                     quoteBody = message.visibleQuote()?.content,
-                    quoteAuthor = message.visibleQuote()?.senderName,
+                    quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
                     content = {
@@ -3883,6 +3896,7 @@ private fun MessageRow(
                     head = head,
                     // R53 - the group sender label renders INSIDE the bubble.
                     senderLabel = inBubbleSender,
+                    maskQuoteAuthorName = maskQuoteAuthorName,
                 )
             }
             }
@@ -4087,6 +4101,7 @@ internal fun Bubble(
     // R53 reference rebuild - the group sender name renders INSIDE the bubble
     // as its first line (the artboard); null on own/DM/non-head rows.
     senderLabel: String? = null,
+    maskQuoteAuthorName: String? = null,
 ) {
     // EMB: 20dp bubble radius; the grouped-first row pulls the top corner on
     // its own side to 6dp (incoming top-left, outgoing top-right).
@@ -4173,7 +4188,7 @@ internal fun Bubble(
                 ) {
                     Column {
                         Text(
-                            message.visibleQuote()?.senderName ?: "Reply",
+                            maskQuoteAuthorName ?: message.visibleQuote()?.senderName ?: "Reply",
                             style = MaterialTheme.typography.labelSmall,
                             color = if (raisedContrast) contentColor else EmberPalette.SenderName,
                             fontWeight = FontWeight.SemiBold,

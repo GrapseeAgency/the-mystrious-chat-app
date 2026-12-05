@@ -120,19 +120,18 @@ func(s *server) nativeExportPage(w http.ResponseWriter,r *http.Request)error{
   if err!=nil{return err}
  }
 
- // Retain message contents under the existing export policy without disclosing
- // private mask identities, including the exporter’s own unrevealed mask.
- hiddenMask := nativeMaskIdentityHidden("s","$7","m")
+ // An export can outlive its reader’s live room grant. Keep the public
+ // persona in exported copies, including for the owner of a revealed mask.
  rows,err:=tx.QueryContext(ctx,`SELECT m.id,
-  CASE WHEN s.id IS NOT NULL AND `+hiddenMask+` THEN 'mask_'||s.id ELSE m.sender_id END,
-  CASE WHEN s.id IS NOT NULL AND `+hiddenMask+` THEN s.alias ELSE a.name END,
+  CASE WHEN s.id IS NOT NULL THEN 'mask_'||s.id ELSE m.sender_id END,
+  CASE WHEN s.id IS NOT NULL THEN s.alias ELSE a.name END,
   m.body,m.native_kind,m.media_type,m.created_at,m.deleted_at,m.expires_at
   FROM messages m JOIN accounts a ON a.id=m.sender_id
   LEFT JOIN native_mask_messages b ON b.message_id=m.id LEFT JOIN native_mask_sessions s ON s.id=b.session_id WHERE `+nativeHistoryFilter+" AND NOT m.native_view_once"+
   " AND "+nativeHistoryTuple+`<=($2::timestamptz,$3::text COLLATE "C")`+
   " AND ($4::text='' OR "+nativeHistoryTuple+`>($5::timestamptz,$4::text COLLATE "C"))
   ORDER BY m.created_at,m.id COLLATE "C" LIMIT $6`,room,cursor.Upper.CreatedAt,cursor.Upper.ID,
-  cursor.After.ID,cursor.After.CreatedAt,nativeExportLimit+1,owner)
+  cursor.After.ID,cursor.After.CreatedAt,nativeExportLimit+1)
  if err!=nil{return err}
  defer rows.Close()
  page:=make([]nativeExportRow,0,nativeExportLimit+1)

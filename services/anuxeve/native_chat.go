@@ -46,7 +46,7 @@ func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error
  return out,err
 }
 func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
- _,mask,err:=nativeMaskHistoryBinding(ctx,tx,m.ID,owner);if err!=nil{return nil,err}
+ mask,err:=nativeMaskCachePresentation(ctx,tx,room,m.ID);if err!=nil{return nil,err}
  publicID:=m.SenderID
  var sender map[string]any
  var alias any
@@ -112,8 +112,7 @@ func nativeMessageReceipts(ctx context.Context, tx *sql.Tx, room, owner, id stri
  rows, err := tx.QueryContext(ctx, `SELECT o.account_id FROM message_observations o
   JOIN messages m ON m.id=o.message_id JOIN rooms r ON r.id=m.room_id
   WHERE r.id=$1 AND o.message_id=$3 AND o.source IN ('visible','all')
-   AND NOT EXISTS(SELECT 1 FROM native_mask_messages b JOIN native_mask_sessions s ON s.id=b.session_id
-    WHERE b.message_id=m.id AND `+nativeMaskIdentityHidden("s","$2","m")+`)
+   AND NOT EXISTS(SELECT 1 FROM native_mask_messages b WHERE b.message_id=m.id)
    AND ((r.group_name IS NULL AND o.account_id IN (r.low_id,r.high_id))
     OR EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=r.id AND g.account_id=o.account_id AND g.left_at IS NULL))
    AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=o.account_id) OR (b.blocker=o.account_id AND b.blocked=$2))

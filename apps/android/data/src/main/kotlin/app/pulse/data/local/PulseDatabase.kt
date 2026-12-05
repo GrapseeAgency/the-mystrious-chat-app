@@ -247,6 +247,7 @@ data class MessageEntity(
             reactions = reactions, replyToBody = replyToBody, replyToAuthor = replyToAuthor,
             quoteBounds = quoteBoundsJson?.let { raw -> runCatching {
                 app.pulse.protocol.PulseJson.decodeFromString(app.pulse.domain.model.QuoteBounds.serializer(), raw)
+                    .copy(maskRevealAppliedAt = null)
             }.getOrNull() },
             senderColor = senderColor, viaAutomation = viaAutomation, durationMs = durationMs,
             imagePath = imagePath, audioPath = audioPath, filePath = filePath,
@@ -277,7 +278,7 @@ data class MessageEntity(
             expiresAtEpochMs = if (storedExpiry == Long.MIN_VALUE && rawHealed != null) rawHealed else storedExpiry,
             expiresAtRaw = expiresAtRaw,
             mask = readMask(payloadJson),
-            reconciledMaskReveal = readMaskProof(payloadJson)?.takeIf { it.messageId == id && it.authorId == authorId },
+            reconciledMaskReveal = readMaskProof(payloadJson)?.takeIf { it.messageId == id },
         ), fromTrustedCache = true)
     }
 
@@ -355,9 +356,6 @@ data class MessageEntity(
                 put(KEY_READERS, kotlinx.serialization.json.JsonArray(m.readByMembershipIds.distinct().map { kotlinx.serialization.json.JsonPrimitive(it) }))
                 m.mask?.takeIf { it.isValid() }?.let {
                     put(KEY_MASK, app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.domain.model.MessageMask.serializer(), it))
-                }
-                m.reconciledMaskReveal?.let {
-                    put(KEY_MASK_PROOF, app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.protocol.NativeMaskRevealProof.serializer(), it))
                 }
                 if (m.anon) put(KEY_ANON, kotlinx.serialization.json.JsonPrimitive(true))
                 if (!m.anonAlias.isNullOrBlank()) put(KEY_ALIAS, kotlinx.serialization.json.JsonPrimitive(m.anonAlias))
@@ -991,14 +989,6 @@ interface MessageDao {
     @Query("SELECT * FROM messages WHERE replyToId IS NOT NULL AND id > :after AND quoteBoundsJson LIKE :pattern ORDER BY id LIMIT 200")
     suspend fun quoteDependentsOfRoot(pattern: String, after: String): List<MessageEntity>
 
-    @Query("""
-        SELECT * FROM messages WHERE conversationId=:room AND replyToId=:target AND deletedAt IS NULL
-          AND (expiresAtEpochMs IS NULL OR expiresAtEpochMs>:now)
-          AND NOT EXISTS (SELECT 1 FROM wave7_cache d WHERE d.`key`='thread-access-denied:v1|' || messages.threadRootId)
-          AND instr(quoteBoundsJson,:binding)>0 AND instr(quoteBoundsJson,'maskRevealAppliedAt')=0
-        ORDER BY id LIMIT :limit
-    """)
-    suspend fun unreconciledMaskQuotes(room: String, target: String, binding: String, now: Long, limit: Int): List<MessageEntity>
 
     @Query("UPDATE messages SET replyToBody = :body, replyToAuthor = :author, quoteBoundsJson = :bounds WHERE id = :id")
     suspend fun updateQuote(id: String, body: String?, author: String?, bounds: String?)

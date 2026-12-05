@@ -961,48 +961,16 @@ internal fun MirrorRoom(
         mutableStateOf<app.pulse.domain.model.OwnedMaskSession?>(null)
     }
     var maskVersion by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
-    val latestMaskRows by androidx.compose.runtime.rememberUpdatedState(messages)
-    val maskLifecycle by readerLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-    var maskProofOffset by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0) }
     var maskProofWake by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
     fun ownsMaskContext(): Boolean = maskCandidate && roomActionsLive.get() &&
         repository.viewerId == viewerId && repository.attachmentSessionKey() == mediaSession &&
         maskRepository.attachmentSessionKey() == mediaSession
     fun currentMask() = maskSessions?.firstOrNull { !it.ended }?.selection
     fun maskHoldsComposer(): Boolean = (maskCandidate && !maskJournalReady) || maskBusy || maskUnconfirmed || maskStart != null || currentMask() != null
-    val maskProofReady = maskCandidate && maskSessions != null && maskLifecycle.isAtLeast(Lifecycle.State.RESUMED)
-    LaunchedEffect(maskRepository, groupId, viewerId, mediaSession, maskProofReady, maskProofWake) {
-        if (!maskProofReady) return@LaunchedEffect
-        while (ownsMaskContext()) {
-            val now = System.currentTimeMillis()
-            val references = linkedMapOf<String, app.pulse.protocol.NativeMaskRevealReference>()
-            for (row in latestMaskRows) {
-                if (row.conversationId != groupId || row.isDeleted || row.expiresAtEpochMs?.let { it <= now } == true) continue
-                val mask = row.mask?.takeIf { it.isValid() }
-                if (mask != null && !row.id.startsWith("local_")) references[row.id] =
-                    app.pulse.protocol.NativeMaskRevealReference(row.id, mask.id)
-                val quote = row.quoteBounds
-                val reply = row.replyToId
-                val quoteMask = quote?.maskSessionId
-                if (reply != null && quote != null && quoteMask != null && quote.version == 1 && !quote.deleted && !quote.viewOnce &&
-                    quote.maskRevealAppliedAt == null && quote.expiresAtEpochMs?.let { it <= now } != true && reply !in references) {
-                    references[reply] = app.pulse.protocol.NativeMaskRevealReference(reply, quoteMask)
-                }
-            }
-            if (references.isNotEmpty()) {
-                val eligible = references.values.toList()
-                val start = maskProofOffset % eligible.size
-                val count = minOf(64, eligible.size)
-                val batch = (0 until count).map { eligible[(start + it) % eligible.size] }
-                val changed = maskRepository.reconcileMaskReveals(groupId, batch)
-                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (changed.isSuccess && ownsMaskContext()) maskProofOffset = (start + count) % eligible.size
-            } else {
-                maskProofOffset = 0
-            }
-            delay(20_000)
-        }
-    }
+    val maskAttribution = app.pulse.feature.chat.rememberRoomMaskAttribution(
+        room = groupId, binding = mediaSession, enabled = ownsMaskContext() && maskSessions != null,
+        rows = messages, wake = maskProofWake,
+    ) { refs -> maskRepository.readMaskRevealProofs(groupId, refs) }
     var lastTypingSentAt by remember { mutableStateOf(0L) }
     var typingActive by remember { mutableStateOf(false) }
     fun pumpTyping(text: String) {
@@ -2401,6 +2369,8 @@ internal fun MirrorRoom(
                                 ownDeleteCue = ownDeletion.cue?.takeIf { it.id==entry.message.id },
                                 deliveryCue = deliveryMotion.forMessage(entry.message.id).takeIf{entry.message.allowsOrdinaryRoomMotion()},
                                 verificationBadge = members.firstOrNull { it.id == entry.message.authorId }?.verificationBadge,
+                                maskAuthorName = maskAttribution.author(entry.message),
+                                maskQuoteAuthorName = maskAttribution.quoteAuthor(entry.message),
                                 onOpenMenu = { actionFor = entry.message },
                                 onViewOnce = { openViewOnce(entry.message) },
                                 onVote = { optionId ->
@@ -4484,6 +4454,8 @@ private fun MirrorBubbleRow(
     repository: PulseRepository? = null,
     onRematch: () -> Unit = {},
     verificationBadge: app.pulse.domain.model.VerificationBadge? = null,
+    maskAuthorName: String? = null,
+    maskQuoteAuthorName: String? = null,
 ) {
     val inlineAccent = BotanicalChrome.accent
     val incomingInk = BotanicalChrome.text
@@ -4672,7 +4644,7 @@ private fun MirrorBubbleRow(
                         val maskPresentation = message.mask?.takeIf { it.isValid() }
                         if (maskPresentation != null && (mine || head)) {
                             Text(
-                                maskPresentation.alias + " · " + maskPresentation.avatar.replaceFirstChar { it.uppercase() },
+                                maskAuthorName ?: (maskPresentation.alias + " · " + maskPresentation.avatar.replaceFirstChar { it.uppercase() }),
                                 color = if (mine) outgoingInk else MirrorArt.TextSoft,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -4701,7 +4673,7 @@ private fun MirrorBubbleRow(
                         }
                         if (message.visibleQuote()?.content != null || message.visibleQuote()?.senderName != null) {
                             MirrorReplyQuote(
-                                author = message.visibleQuote()?.senderName.orEmpty().ifBlank { "Unknown" },
+                                author = maskQuoteAuthorName ?: message.visibleQuote()?.senderName.orEmpty().ifBlank { "Unknown" },
                                 body = message.visibleQuote()?.content.orEmpty().replace(Regex("\\s+"), " ").take(120),
                                 mine = mine,
                                 strongerInk = if (raisedContrast) (if (mine) outgoingInk else incomingInk) else null,

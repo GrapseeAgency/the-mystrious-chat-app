@@ -1,0 +1,126 @@
+package app.pulse.feature.chat
+
+import android.os.SystemClock
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.pulse.domain.model.Message
+import app.pulse.protocol.NativeMaskRevealProof
+import app.pulse.protocol.NativeMaskRevealReference
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+
+/** A display-only lease. Never put the reveal name on a cached Message or action payload. */
+class RoomMaskAttribution internal constructor(
+    private val room: String,
+    private val enabled: Boolean,
+    private val names: Map<NativeMaskRevealReference, LeasedMaskName>,
+) {
+    fun author(message: Message): String? {
+        if (!enabled || message.conversationId != room || message.id.startsWith("local_") ||
+            message.isDeleted || message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) return null
+        val mask = message.mask?.takeIf { it.isValid() } ?: return null
+        return name(NativeMaskRevealReference(message.id, mask.id))
+    }
+
+    fun quoteAuthor(message: Message): String? {
+        if (!enabled || message.conversationId != room || message.isDeleted ||
+            message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) return null
+        val id = message.replyToId ?: return null
+        val quote = message.quoteBounds ?: return null
+        val mask = quote.maskSessionId ?: return null
+        if (quote.version != 1 || quote.deleted || quote.viewOnce ||
+            quote.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) return null
+        return name(NativeMaskRevealReference(id, mask))
+    }
+
+    private fun name(ref: NativeMaskRevealReference): String? =
+        names[ref]?.takeIf { it.deadline > SystemClock.elapsedRealtime() }?.name
+}
+
+internal data class LeasedMaskName(val name: String, val deadline: Long)
+
+@Composable
+fun rememberRoomMaskAttribution(
+    room: String,
+    binding: Any?,
+    enabled: Boolean,
+    rows: List<Message>,
+    wake: Long = 0,
+    read: suspend (List<NativeMaskRevealReference>) -> Result<List<NativeMaskRevealProof>>,
+): RoomMaskAttribution {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val active = enabled && binding != null && room.startsWith("g_") && phase.isAtLeast(Lifecycle.State.RESUMED)
+    val latestRows by rememberUpdatedState(rows)
+    val latestRead by rememberUpdatedState(read)
+    var leases by remember(room, binding, active) {
+        mutableStateOf<Map<NativeMaskRevealReference, LeasedMaskName>>(emptyMap())
+    }
+    LaunchedEffect(room, binding, active, wake) {
+        if (!active) return@LaunchedEffect
+        var offset = 0
+        while (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            val references = linkedMapOf<String, NativeMaskRevealReference>()
+            val now = System.currentTimeMillis()
+            // Prefer current rows, then cycle bounded exact-pair calls.
+            for (row in latestRows.asReversed()) {
+                if (row.conversationId != room || row.isDeleted ||
+                    row.expiresAtEpochMs?.let { it <= now } == true) continue
+                val mask = row.mask?.takeIf { it.isValid() }
+                if (mask != null && !row.id.startsWith("local_")) {
+                    references.putIfAbsent(row.id, NativeMaskRevealReference(row.id, mask.id))
+                }
+                val quote = row.quoteBounds
+                val reply = row.replyToId
+                val quoteMask = quote?.maskSessionId
+                if (reply != null && quote != null && quoteMask != null && !reply.startsWith("local_") &&
+                    quote.version == 1 && !quote.deleted && !quote.viewOnce &&
+                    quote.expiresAtEpochMs?.let { it <= now } != true) {
+                    references.putIfAbsent(reply, NativeMaskRevealReference(reply, quoteMask))
+                }
+            }
+            val keys = references.values.toList()
+            if (keys.isNotEmpty()) {
+                val start = offset % keys.size
+                val count = minOf(64, keys.size)
+                val batch = (0 until count).map { keys[(start + it) % keys.size] }
+                val expected = batch.toSet()
+                val deadline = SystemClock.elapsedRealtime() + 24_000
+                val result = latestRead(batch)
+                currentCoroutineContext().ensureActive()
+                val confirmed = result.getOrNull()
+                val elapsed = SystemClock.elapsedRealtime()
+                if (confirmed != null && deadline > elapsed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    val next = leases.filterValues { it.deadline > elapsed }.toMutableMap()
+                    batch.forEach { next.remove(it) }
+                    for (proof in confirmed) {
+                        val ref = NativeMaskRevealReference(proof.messageId, proof.sessionId)
+                        if (ref in expected) next[ref] = LeasedMaskName(proof.authorName, deadline)
+                    }
+                    leases = next.toMap()
+                    offset = (start + count) % keys.size
+                }
+            } else {
+                leases = emptyMap()
+                offset = 0
+            }
+            delay(20_000)
+        }
+    }
+    LaunchedEffect(room, binding, active, leases) {
+        val deadline = leases.values.minOfOrNull { it.deadline } ?: return@LaunchedEffect
+        delay((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(1))
+        val elapsed = SystemClock.elapsedRealtime()
+        leases = leases.filterValues { it.deadline > elapsed }
+    }
+    return RoomMaskAttribution(room, active, leases)
+}

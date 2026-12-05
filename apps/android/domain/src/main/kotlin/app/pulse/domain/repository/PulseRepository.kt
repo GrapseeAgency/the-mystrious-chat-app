@@ -960,7 +960,7 @@ interface PulseRepository {
     suspend fun endOwnedMask(selection: app.pulse.domain.model.OwnedMaskSelection, reveal: Boolean): Result<Unit> =
         Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
 
-    suspend fun reconcileMaskReveals(roomId: String, references: List<app.pulse.protocol.NativeMaskRevealReference>): Result<Unit> =
+    suspend fun readMaskRevealProofs(roomId: String, references: List<app.pulse.protocol.NativeMaskRevealReference>): Result<List<app.pulse.protocol.NativeMaskRevealProof>> =
         Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
 
     /** Queues plain group text under an explicit owned mask; never substitutes a named send. */

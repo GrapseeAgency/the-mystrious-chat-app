@@ -651,13 +651,14 @@ public struct PulseAPIClient: Sendable {
             expected[ref.messageId] = ref.sessionId
         }
         let entries = references.map { ["messageId": $0.messageId, "sessionId": $0.sessionId] }
-        let data = try await postRaw("/api/v2/rooms/\(q(conversationId))/mask-reveal-proofs", body: ["references": entries])
+        let data = try await postRaw("/api/v2/rooms/\(q(conversationId))/mask-reveal-proofs", body: ["version": 2, "references": entries])
         let result = try JSONDecoder().decode(WireMaskRevealEnvelope.self, from: data)
-        guard result.viewerId == userId, result.roomId == conversationId, result.proofs.count <= expected.count,
+        guard result.version == 2, result.viewerId == userId, result.roomId == conversationId, result.proofs.count <= expected.count,
               Set(result.proofs.map(\.messageId)).count == result.proofs.count,
               result.proofs.allSatisfy({ proof in
-                  expected[proof.messageId] == proof.sessionId && !proof.authorId.isEmpty &&
-                      !proof.authorId.hasPrefix("mask_") && PulseFormat.date(proof.revealedAt) != nil
+                  expected[proof.messageId] == proof.sessionId && proof.authorId == nil &&
+                      !proof.authorName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+                      proof.authorName.utf8.count <= 256 && PulseFormat.date(proof.revealedAt) != nil
               }) else { throw invalid }
         return result.proofs
     }

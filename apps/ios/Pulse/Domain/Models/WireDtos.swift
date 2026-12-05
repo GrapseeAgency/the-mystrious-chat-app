@@ -53,7 +53,6 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
     public let sourceEditedAt: String?
     public let sourceRootId: String?
     public let maskSessionId: String?
-    let maskRevealAppliedAt: String?
     let magicCovered: Bool?
 
     public var content: String { presentation().content }
@@ -62,7 +61,7 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
     public init(id: String, content: String, senderName: String, deleted: Bool?,
                 quoteVersion: Int? = nil, expiresAt: String? = nil, viewOnce: Bool? = nil,
                 sourceEditedAt: String? = nil, sourceRootId: String? = nil, maskSessionId: String? = nil,
-                maskRevealAppliedAt: String? = nil, magicCovered: Bool? = nil) {
+                magicCovered: Bool? = nil) {
         self.id = id
         let valid = quoteVersion == 1 && deleted != nil && viewOnce != nil &&
             (expiresAt == nil || expiresAt.flatMap(PulseFormat.date) != nil)
@@ -75,9 +74,6 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         self.maskSessionId = valid && deleted != true ? maskSessionId.flatMap {
             $0.range(of: #"^[0-9a-f]{32}$"#, options: .regularExpression) != nil ? $0 : nil
         } : nil
-        self.maskRevealAppliedAt = self.maskSessionId == nil ? nil : maskRevealAppliedAt.flatMap {
-            PulseFormat.date($0) == nil ? nil : $0
-        }
         self.magicCovered = valid && magicCovered == true ? true : nil
         self.rawContent = !valid || deleted == true ? "" : viewOnce == true ? "View-once message" :
             self.magicCovered == true ? "Magic message" : content
@@ -85,7 +81,7 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
             self.rawSenderName = "Reply"
         } else if deleted == true {
             self.rawSenderName = "Unavailable message"
-        } else if maskSessionId != nil && self.maskRevealAppliedAt == nil {
+        } else if maskSessionId != nil {
             self.rawSenderName = senderName.range(of: #"^Mask [0-9a-f]{16}$"#, options: .regularExpression) != nil
                 ? senderName : "Masked sender"
         } else {
@@ -106,7 +102,7 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         let expiry = [expiresAt, prior.expiresAt].compactMap { $0 }.min {
             (PulseFormat.date($0) ?? .distantPast) < (PulseFormat.date($1) ?? .distantPast)
         }
-        let explicitlyMasked = maskSessionId != nil && maskRevealAppliedAt == nil
+        let explicitlyMasked = maskSessionId != nil
         return WireReplySnippet(id: id, content: rawContent,
             senderName: prior.maskSessionId == nil || explicitlyMasked ? rawSenderName : prior.rawSenderName,
             deleted: deleted == true || prior.deleted == true, quoteVersion: 1, expiresAt: expiry,
@@ -114,7 +110,6 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
             sourceEditedAt: sourceEditedAt ?? prior.sourceEditedAt,
             sourceRootId: sourceRootId ?? prior.sourceRootId,
             maskSessionId: explicitlyMasked ? maskSessionId : prior.maskSessionId ?? maskSessionId,
-            maskRevealAppliedAt: explicitlyMasked ? nil : prior.maskRevealAppliedAt,
             magicCovered: magicCovered == true || prior.magicCovered == true)
     }
 
@@ -143,37 +138,18 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         let refreshedBody = newerEdit && !invalid && !singleUse && !source.content.isEmpty ? source.content : rawContent
         let learnedRoot = root?.id ?? source.parentId ?? sourceRootId
         return WireReplySnippet(id: id, content: refreshedBody,
-            senderName: source.mask != nil || (source.anon == true && maskRevealAppliedAt == nil)
+            senderName: source.mask != nil || source.hasUnrevealedMask || source.anon == true
                 ? source.displayAuthorName : rawSenderName,
             deleted: deleted == true || invalid || malformed || expired, quoteVersion: 1,
             expiresAt: malformed ? nil : expiry, viewOnce: singleUse,
             sourceEditedAt: newerEdit ? source.editedAt : sourceEditedAt,
             sourceRootId: learnedRoot, maskSessionId: source.mask?.id ?? maskSessionId,
-            maskRevealAppliedAt: source.mask == nil ? maskRevealAppliedAt : nil, magicCovered: magicCovered == true || source.magicGesturePreview != nil)
+            magicCovered: magicCovered == true || source.magicGesturePreview != nil)
     }
 
-    func applyingMaskReveal(_ proof: WireMaskRevealProof, at now: Date) -> WireReplySnippet {
-        guard quoteVersion == 1, deleted != true, viewOnce != true, id == proof.messageId,
-              maskSessionId == proof.sessionId, maskRevealAppliedAt == nil,
-              expiresAt.map({ PulseFormat.date($0).map { $0 > now } ?? false }) ?? true else { return self }
-        return WireReplySnippet(id: id, content: rawContent, senderName: proof.authorName,
-            deleted: deleted, quoteVersion: quoteVersion, expiresAt: expiresAt, viewOnce: viewOnce,
-            sourceEditedAt: sourceEditedAt, sourceRootId: sourceRootId, maskSessionId: maskSessionId,
-            maskRevealAppliedAt: proof.revealedAt, magicCovered: magicCovered)
-    }
-
-    static let allowStoredMaskReveal = CodingUserInfoKey(rawValue: "pulse.local-store.mask-quote-reveal")!
-    private enum CodingKeys: String, CodingKey { case id, content, senderName, deleted, quoteVersion, expiresAt, viewOnce, sourceEditedAt, sourceRootId, maskSessionId, maskRevealAppliedAt, magicCovered }
+    private enum CodingKeys: String, CodingKey { case id, content, senderName, deleted, quoteVersion, expiresAt, viewOnce, sourceEditedAt, sourceRootId, maskSessionId, magicCovered }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        // Only the local store decoder may restore this cache-side marker.
-        // An HTTP or socket snippet is not the exact-pair reveal receipt.
-        let storedReveal: String?
-        if decoder.userInfo[Self.allowStoredMaskReveal] as? Bool == true {
-            storedReveal = try c.decodeIfPresent(String.self, forKey: .maskRevealAppliedAt)
-        } else {
-            storedReveal = nil
-        }
         self.init(id: try c.decode(String.self, forKey: .id),
                   content: try c.decode(String.self, forKey: .content),
                   senderName: try c.decode(String.self, forKey: .senderName),
@@ -184,7 +160,6 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
                   sourceEditedAt: try c.decodeIfPresent(String.self, forKey: .sourceEditedAt),
                   sourceRootId: try c.decodeIfPresent(String.self, forKey: .sourceRootId),
                   maskSessionId: try c.decodeIfPresent(String.self, forKey: .maskSessionId),
-                  maskRevealAppliedAt: storedReveal,
                   magicCovered: try c.decodeIfPresent(Bool.self, forKey: .magicCovered))
     }
     public func encode(to encoder: Encoder) throws {
@@ -200,7 +175,6 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         try c.encodeIfPresent(sourceEditedAt, forKey: .sourceEditedAt)
         try c.encodeIfPresent(sourceRootId, forKey: .sourceRootId)
         try c.encodeIfPresent(maskSessionId, forKey: .maskSessionId)
-        try c.encodeIfPresent(maskRevealAppliedAt, forKey: .maskRevealAppliedAt)
         try c.encodeIfPresent(magicCovered, forKey: .magicCovered)
     }
 }
@@ -359,7 +333,7 @@ public struct WireChatMessage: Codable, Hashable, Sendable, Identifiable {
     public var editedAt: String?
     public let deletedAt: String?
     public internal(set) var sender: WireSender?
-    public let reactions: [WireReactionGroup]?
+    public internal(set) var reactions: [WireReactionGroup]?
     public var replyTo: WireReplySnippet?
     public let parentId: String?
     public var imagePath: String?

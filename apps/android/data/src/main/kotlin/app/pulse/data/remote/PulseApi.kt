@@ -722,16 +722,17 @@ class PulseApi(
                     id.any { it.code == 0 } || !session.matches(Regex("[0-9a-f]{32}"))
             }) return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid cached masks.")
         return post("/api/v2/rooms/$room/mask-reveal-proofs", buildJsonObject {
+            put("version", 2)
             put("references", kotlinx.serialization.json.JsonArray(references.map { ref ->
                 buildJsonObject { put("messageId", ref.messageId); put("sessionId", ref.sessionId) }
             }))
         }) { raw ->
             val result = PulseJson.decodeFromString(app.pulse.protocol.NativeMaskRevealEnvelope.serializer(), raw)
-            require(result.viewerId == viewer && result.roomId == room && result.proofs.size <= references.size)
+            require(result.version == 2 && result.viewerId == viewer && result.roomId == room && result.proofs.size <= references.size)
             require(result.proofs.distinctBy { it.messageId }.size == result.proofs.size)
             require(result.proofs.all { proof ->
-                requested[proof.messageId] == proof.sessionId && proof.authorId.isNotBlank() &&
-                    !proof.authorId.startsWith("mask_") &&
+                requested[proof.messageId] == proof.sessionId && proof.authorId == null &&
+                    proof.authorName.isNotBlank() && proof.authorName.toByteArray().size <= 256 &&
                     runCatching { java.time.Instant.parse(proof.revealedAt) }.isSuccess
             })
             result.proofs

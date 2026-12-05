@@ -20,13 +20,14 @@ type nativeMaskRevealProof struct {
 	MessageID  string    `json:"messageId"`
 	SessionID  string    `json:"sessionId"`
 	RevealedAt time.Time `json:"revealedAt"`
-	AuthorID   string    `json:"authorId"`
 	AuthorName string    `json:"authorName"`
 }
 
 // Reconcile specific cached masked messages independently of creation-time
 // history cursors. Pass only requested message/session pairs. A missing proof
 // never distinguishes a still-masked row from a missing or inaccessible one.
+// Version 2 only returns the authorized label, not the author's account ID.
+// It is for bounded foreground rendering, not a durable message mutation.
 func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) error {
 	privateNativeMessageResponse(w)
 	if !nativeMaskTransportReady {
@@ -41,10 +42,14 @@ func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) 
 		return fail(404, "Mask reconciliation unavailable.")
 	}
 	var input struct {
+		Version    int                         `json:"version"`
 		References []nativeMaskRevealReference `json:"references"`
 	}
 	if err = decode(w, r, &input); err != nil {
 		return err
+	}
+	if input.Version != 2 {
+		return fail(409, "Update the native app to display a live Mask attribution.")
 	}
 	if len(input.References) == 0 || len(input.References) > nativeMaskRevealBatchLimit {
 		return fail(400, "Choose a bounded set of cached mask references.")
@@ -78,7 +83,7 @@ func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) 
 		return fail(404, "Mask reconciliation unavailable.")
 	}
 	rows, err := tx.QueryContext(ctx, `
-		SELECT m.id, s.id, s.revealed_at, m.sender_id, a.name
+		SELECT m.id, s.id, s.revealed_at, a.name
 		FROM unnest($3::text[], $4::text[]) AS requested(message_id,session_id)
 		JOIN messages m ON m.id=requested.message_id AND m.room_id=$1
 		JOIN native_mask_messages b ON b.message_id=m.id AND b.session_id=requested.session_id
@@ -96,7 +101,7 @@ func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) 
 	proofs := make([]nativeMaskRevealProof, 0, len(input.References))
 	for rows.Next() {
 		var proof nativeMaskRevealProof
-		if err = rows.Scan(&proof.MessageID, &proof.SessionID, &proof.RevealedAt, &proof.AuthorID, &proof.AuthorName); err != nil {
+		if err = rows.Scan(&proof.MessageID, &proof.SessionID, &proof.RevealedAt, &proof.AuthorName); err != nil {
 			return err
 		}
 		proofs = append(proofs, proof)
@@ -108,6 +113,6 @@ func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) 
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, http.StatusOK, map[string]any{"viewerId": viewer, "roomId": room, "proofs": proofs})
+	respond(w, http.StatusOK, map[string]any{"version": 2, "viewerId": viewer, "roomId": room, "proofs": proofs})
 	return nil
 }

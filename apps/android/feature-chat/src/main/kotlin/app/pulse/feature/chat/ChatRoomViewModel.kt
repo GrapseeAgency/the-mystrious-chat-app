@@ -140,6 +140,19 @@ class ChatRoomViewModel @Inject constructor(
         return snapshot?.takeIf{it.peerId==peer}?.label()
     }
 
+    suspend fun roomMaskRevealProofs(
+        viewer: String,
+        epoch: String,
+        refs: List<app.pulse.protocol.NativeMaskRevealReference>,
+    ): Result<List<app.pulse.protocol.NativeMaskRevealProof>> {
+        val retired = IllegalStateException("This group session retired.")
+        if (repo.viewerId != viewer || repo.attachmentSessionKey() != epoch) return Result.failure(retired)
+        val bound = repo.boundToCurrentAccount()
+        val result = bound.readMaskRevealProofs(conversationId, refs)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        return if (repo.viewerId == viewer && repo.attachmentSessionKey() == epoch) result else Result.failure(retired)
+    }
+
     val personalScreenPrivacy = repo.observePersonalScreenPrivacy(conversationId)
         .stateIn(viewModelScope, SharingStarted.Eagerly, app.pulse.domain.model.PersonalScreenPrivacy())
 

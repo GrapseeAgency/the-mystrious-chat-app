@@ -367,7 +367,7 @@ public final class PulseStore: Sendable {
                 guard let last = rows.last, let lastID: String = last["id"] else { break }
                 for row in rows {
                     guard let id: String = row["id"], let wire: String = row["wireJson"] else { continue }
-                    let decoded = try? Self.decodeStoredMessage(Data(wire.utf8))
+                    let decoded = try? JSONDecoder().decode(WireChatMessage.self, from: Data(wire.utf8))
                     let expiry: TimeInterval?
                     if let decoded { expiry = PulseRemediationLogic.expiryEpoch(decoded.expiresAt) }
                     else { expiry = -Double.greatestFiniteMagnitude }
@@ -918,7 +918,7 @@ public final class PulseStore: Sendable {
                 guard let last = rows.last, let lastID: String = last["id"] else { break }
                 for row in rows {
                     guard let id: String = row["id"], let wire: String = row["wireJson"],
-                          var message = try? Self.decodeStoredMessage(Data(wire.utf8)),
+                          var message = try? JSONDecoder().decode(WireChatMessage.self, from: Data(wire.utf8)),
                           var quote = message.replyTo else { continue }
                     guard quote.quoteVersion == 1, quote.deleted != true else { continue }
                     quote = WireReplySnippet(id: quote.id, content: "", senderName: "Unavailable message",
@@ -998,72 +998,15 @@ public final class PulseStore: Sendable {
         return try Self.projectCachedQuotes([m], db: db).first ?? m
     }
 
-    /// Only the authenticated exact-pair endpoint may enter this cache operation.
-    /// Applying a reveal is monotonic and must not replace text, expiry, quote
-    /// content, read evidence, or account-specific access.
-    func applyMaskRevealProofs(_ proofs: [WireMaskRevealProof], room: String, viewer: String,
-                               snapshotRequest: UInt64? = nil, now: Date = Date()) throws -> [WireChatMessage] {
-        guard composerOwner == viewer, room.hasPrefix("g_"), proofs.count <= 64,
-              Set(proofs.map(\.messageId)).count == proofs.count else { throw CocoaError(.coderInvalidValue) }
-        guard !proofs.isEmpty else { return [] }
-        return try dbQueue.write { db in
-            // Recheck inside the account store transaction. An authoritative
-            // inbox refresh can remove the group while the proof is in flight.
+    func permitsMaskAttribution(room: String, viewer: String) throws -> Bool {
+        guard composerOwner == viewer, room.hasPrefix("g_") else { return false }
+        return try dbQueue.read { db in
             guard try !Self.dmRetired(db, room),
                   let row = try PulseConversationRow.fetchOne(db, key: room),
                   let raw = row.wireJson,
                   let conversation = try? JSONDecoder().decode(WireConversationSummary.self, from: Data(raw.utf8)),
-                  conversation.id == room, conversation.isGroup,
-                  conversation.members.contains(where: { $0.id == viewer }) else { return [] }
-            var changed: [String: WireChatMessage] = [:]
-            let encoder = JSONEncoder()
-            var quoteBudget = 384
-            for proof in proofs {
-                guard messageSnapshotVersions.accepts(proof.messageId, request: snapshotRequest),
-                      !proof.messageId.hasPrefix("local_"), !proof.authorId.hasPrefix("mask_"),
-                      !proof.authorId.isEmpty, PulseFormat.date(proof.revealedAt) != nil else { continue }
-                if let row = try Row.fetchOne(db, sql: """
-                    SELECT * FROM message WHERE id=? AND conversationId=? AND deletedAt IS NULL
-                      AND (expiresAtEpoch IS NULL OR expiresAtEpoch>?) AND parentId IS NULL AND topicId IS NULL
-                    """, arguments: [proof.messageId, room, now.timeIntervalSince1970]),
-                   var source = Self.messageRow(from: row), source.deletedAt == nil, source.mask?.id == proof.sessionId,
-                   source.reconciledMaskReveal == nil {
-                    source.reconciledMaskReveal = proof
-                    source.mask = nil
-                    source.anon = false
-                    source.anonAlias = nil
-                    source.senderId = proof.authorId
-                    source.sender = WireSender(id: proof.authorId, name: proof.authorName, username: nil, color: nil, avatar: nil)
-                    try db.execute(sql: "UPDATE message SET authorId=?, authorName=?, senderColor=NULL, wireJson=? WHERE id=? AND conversationId=?",
-                        arguments: [proof.authorId, proof.authorName,
-                                    String(decoding: try encoder.encode(source), as: UTF8.self), source.id, room])
-                    changed[source.id] = source
-                }
-                // Update matching snippets even when the quoted message has
-                // fallen out of the cached window. Never recreate a quote.
-                guard quoteBudget > 0 else { continue }
-                let binding = "\"maskSessionId\":\"\(proof.sessionId)\""
-                let quotes = try Row.fetchAll(db, sql: """
-                    SELECT * FROM message WHERE conversationId=? AND replyToId=? AND deletedAt IS NULL
-                      AND (expiresAtEpoch IS NULL OR expiresAtEpoch>?)
-                      AND NOT EXISTS (SELECT 1 FROM wave7Cache a WHERE a.key='thread-access-denied:v1|' || message.parentId)
-                      AND instr(wireJson, ?) > 0 AND instr(wireJson, '"maskRevealAppliedAt"') = 0
-                    ORDER BY id LIMIT ?
-                    """, arguments: [room, proof.messageId, now.timeIntervalSince1970, binding, min(64, quoteBudget)])
-                quoteBudget -= quotes.count
-                for row in quotes {
-                    guard var entry = Self.messageRow(from: row), let original = entry.replyTo,
-                          messageSnapshotVersions.accepts(entry.id, request: snapshotRequest) else { continue }
-                    let updated = original.applyingMaskReveal(proof, at: now)
-                    guard updated != original else { continue }
-                    entry.replyTo = updated
-                    try db.execute(sql: "UPDATE message SET wireJson=? WHERE id=? AND conversationId=?",
-                        arguments: [String(decoding: try encoder.encode(entry), as: UTF8.self), entry.id, room])
-                    changed[entry.id] = entry
-                }
-            }
-            messageSnapshotVersions.note(Array(changed.keys), request: snapshotRequest)
-            return Array(changed.values)
+                  conversation.id == room, conversation.isGroup else { return false }
+            return conversation.members.contains { $0.id == viewer }
         }
     }
 
@@ -1378,18 +1321,12 @@ public final class PulseStore: Sendable {
         return snapshot
     }
 
-    private static func decodeStoredMessage(_ data: Data) throws -> WireChatMessage {
-        let decoder = JSONDecoder()
-        decoder.userInfo[WireReplySnippet.allowStoredMaskReveal] = true
-        return try decoder.decode(WireChatMessage.self, from: data)
-    }
-
     /// Full authoritative envelope for new rows; column fallback only for
     /// legacy local operations preserved by the privacy-cache migration.
     private static func messageRow(from row: Row) -> WireChatMessage? {
         if let wire: String = row["wireJson"] {
             // Corrupt full envelopes must not fall back to missing privacy flags.
-            return (try? Self.decodeStoredMessage(Data(wire.utf8)))
+            return (try? JSONDecoder().decode(WireChatMessage.self, from: Data(wire.utf8)))
                 .map { incoming in
                     var safe = PulseMessageMerge.merge(nil, incoming: incoming, fromTrustedCache: true)
                     // Legacy column-only terminal writes must also constrain

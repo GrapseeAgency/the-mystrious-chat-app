@@ -2448,65 +2448,24 @@ class PulseRepositoryImpl constructor(
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
     catch (error: Exception) { Result.failure(error) }
 
-    override suspend fun reconcileMaskReveals(
+    override suspend fun readMaskRevealProofs(
         roomId: String,
         references: List<app.pulse.protocol.NativeMaskRevealReference>,
-    ): Result<Unit> = ownedMaskRequest(roomId) { bound, owner ->
-        if (references.isEmpty()) return@ownedMaskRequest
+    ): Result<List<app.pulse.protocol.NativeMaskRevealProof>> = ownedMaskRequest(roomId) { bound, owner ->
+        if (references.isEmpty()) return@ownedMaskRequest emptyList()
         val epoch = attachmentSession
-        val fence = messageFetchFence()
         val proofs = bound.maskRevealProofs(roomId, owner, references).confirmedMaskResult()
-        if (proofs.isEmpty()) return@ownedMaskRequest
-        messageCacheMutex.withLock {
-            val changed = database.withTransaction {
-                requireConversationOwner(owner, epoch)
-                check(api.authenticatedBindingMatches(bound) && !dmRetired(roomId))
-                // The inbox refresh may have removed access while the proof
-                // was in flight. Do not restore a removed room via an old ACK.
-                val room = conversationDao.byId(roomId)?.toDomain()
-                if (room?.kind != app.pulse.domain.model.Conversation.Kind.GROUP || owner !in room.memberIds) {
-                    return@withTransaction emptySet<String>()
-                }
-                val now = System.currentTimeMillis()
-                var quoteBudget = 384
-                val updatedIds = mutableSetOf<String>()
-                for (proof in proofs) {
-                    if (!acceptsMessageSnapshot(proof.messageId, fence)) continue
-                    val raw = messageDao.byId(proof.messageId)
-                    val source = raw?.toDomain()
-                    if (raw != null && source != null && source.conversationId == roomId && source.threadRootId == null && source.topicId == null &&
-                        !source.isDeleted && source.expiresAtEpochMs?.let { it <= now } != true &&
-                        source.mask?.id == proof.sessionId && source.reconciledMaskReveal == null) {
-                        // Only the checked transaction may advance identity without an ordinary message merge.
-                        messageDao.replaceMerged(listOf(MessageEntity.from(source.copy(
-                            authorId = proof.authorId, authorName = proof.authorName, senderColor = null,
-                            mask = null, anon = false, anonAlias = null, reconciledMaskReveal = proof,
-                        ), raw.reactionsJson)))
-                        updatedIds += source.id
-                    }
-                    if (quoteBudget <= 0) continue
-                    val binding = "\"maskSessionId\":\"${proof.sessionId}\""
-                    val quotes = messageDao.unreconciledMaskQuotes(roomId, proof.messageId, binding, now, minOf(64, quoteBudget))
-                    quoteBudget -= quotes.size
-                    for (row in quotes) {
-                        if (!acceptsMessageSnapshot(row.id, fence)) continue
-                        val quote = row.toDomain()
-                        val bounds = quote.quoteBounds ?: continue
-                        if (bounds.version != 1 || bounds.deleted || bounds.viewOnce || bounds.maskRevealAppliedAt != null ||
-                            bounds.maskSessionId != proof.sessionId || bounds.expiresAtEpochMs?.let { it <= now } == true) continue
-                        val json = PulseJson.encodeToString(app.pulse.domain.model.QuoteBounds.serializer(),
-                            bounds.copy(maskRevealAppliedAt = proof.revealedAt))
-                        messageDao.updateQuote(row.id, quote.replyToBody, proof.authorName, json)
-                        updatedIds += row.id
-                    }
-                }
-                requireConversationOwner(owner, epoch)
-                updatedIds
+        // No name or account ID from a reveal response belongs in Room.
+        // Check the current cached membership again after the network wait.
+        database.withTransaction {
+            requireConversationOwner(owner, epoch)
+            check(api.authenticatedBindingMatches(bound) && !dmRetired(roomId)) { "Refresh the current group." }
+            val room = conversationDao.byId(roomId)?.toDomain()
+            check(room != null && room.kind == app.pulse.domain.model.Conversation.Kind.GROUP && owner in room.memberIds) {
+                "Group membership changed."
             }
-            // Older overlapping history/search responses may not reverse proof.
-            for (id in changed) messageEventRevisions[id] = messageEventClock.incrementAndGet()
-            if (changed.isNotEmpty()) messageCacheChanges.value = messageEventClock.get()
         }
+        proofs
     }
 
     override suspend fun enqueueMaskedText(

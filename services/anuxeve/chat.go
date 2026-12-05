@@ -65,12 +65,11 @@ func (s *server) messages(w http.ResponseWriter,r *http.Request)error{
  // operation ID before serialization, without affecting room/cursor ordering.
  for i:=range items{
   if items[i].SenderID==owner{continue}
-  // Revealing the author's name does not publish private outbox identifiers.
-  // The older history shape includes clientId; always strip it for peers of
-  // a mask-bound row, before AND after an affirmative reveal.
-  masked, pending, e:=nativeMaskHistoryBinding(ctx,tx,items[i].ID,owner);if e!=nil{return e}
-  if masked{items[i].ClientID=""}
-  if pending!=nil{items[i].SenderID=pending.senderID();items[i].PinnedBy=nil}
+  // Legacy history has no read-time attribution lease. Always project the
+  // stable public mask and omit the owner's private operation identity.
+  mask, e := nativeMaskCachePresentation(ctx, tx, room, items[i].ID)
+  if e != nil { return e }
+  if mask != nil { items[i].ClientID=""; items[i].SenderID=mask.senderID(); items[i].PinnedBy=nil }
  }
  var next any;if len(items)>limit{items=items[:limit];m:=items[limit-1];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}
  // No read receipt merely for polling. Explicit viewport acknowledgement below.

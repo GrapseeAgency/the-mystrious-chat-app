@@ -240,6 +240,8 @@ private struct RoomMessageRow: View {
             viewModel.react(message, emoji: PulseReactionId.heart.rawValue, session: session)
         },
         isClusterHead: cluster.head,
+        maskAuthorName: viewModel.ephemeralMaskAuthor(for: message, session: session),
+        maskQuoteAuthorName: message.replyTo.flatMap { viewModel.ephemeralMaskQuoteAuthor(for: $0, session: session) },
         onSwipeReply: {
             // R7 - swipe past 28pt → the SAME reply path the context
             // menu "Reply" uses (web beginReply parity).
@@ -1062,6 +1064,8 @@ private struct RoomContent: View {
         }
         .task(id: "\(session.sessionGeneration):\(session.activeRoomId ?? ""):\(scenePhase)") {
             guard scenePhase == .active, conversation.isGroup else { return }
+            let proofScope = viewModel.openMaskProofScope()
+            defer { viewModel.closeMaskProofScope(proofScope) }
             await viewModel.refreshOwnedMasks(session: session)
             var proofIntervals = 0
             while !Task.isCancelled && viewModel.maskControlReady {
@@ -1566,7 +1570,8 @@ private struct RoomContent: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             // Section-5 anonymity audit: search hits obey the anon mask.
-                            Text(hit.integrationLabel ?? (hit.anon == true ? hit.displayAuthorName : hit.sender?.name) ?? "Message")
+                            Text(hit.integrationLabel ?? viewModel.ephemeralMaskAuthor(for: hit, session: session) ??
+                                (hit.anon == true ? hit.displayAuthorName : hit.sender?.name) ?? "Message")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(PulseTheme.emberGlowTop)
                             HighlightedSnippet(content: hit.magicGesturePreview ?? hit.content, query: searchQuery)
@@ -1637,7 +1642,8 @@ private struct RoomContent: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 3) {
                         // Section-5 anonymity audit: pins obey the anon mask.
-                        Text(pin.integrationLabel ?? (pin.anon == true ? pin.displayAuthorName : pin.sender?.name) ?? "Pinned")
+                        Text(pin.integrationLabel ?? viewModel.ephemeralMaskAuthor(for: pin, session: session) ??
+                             (pin.anon == true ? pin.displayAuthorName : pin.sender?.name) ?? "Pinned")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
                         Text(pin.magicGesturePreview ?? (pin.content.isEmpty ? "Media message" : pin.content))
@@ -3249,6 +3255,8 @@ struct BubbleView: View {
     // only (chat-room.tsx:7289 `!mine && isGroup && head` parity). Default
     // true keeps thread/decorative uses rendering exactly as before.
     var isClusterHead: Bool = true
+    var maskAuthorName: String? = nil
+    var maskQuoteAuthorName: String? = nil
     // R7 - swipe-bubble-to-reply (web chat-room.tsx:7248-7263): horizontal
     // drag past 28pt toward the reply side → beginReply. nil = gesture NOT
     // attached (threads/decorative uses keep their exact gesture graph).
@@ -3341,7 +3349,7 @@ struct BubbleView: View {
                         // Section-5 anonymity audit: an anon row whose alias
                         // failed to arrive still renders the masked fallback,
                         // never the raw account name.
-                        Text(message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : sender.name)
+                        Text(maskAuthorName ?? (message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : sender.name))
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
                         if !message.hasUnrevealedMask && message.anon != true && message.deletedAt == nil {
@@ -3864,7 +3872,9 @@ struct BubbleView: View {
         TimelineView(.periodic(from: .now, by: 1)) { clock in
             let visible = reply.presentation(at: clock.date)
             VStack(alignment: .leading, spacing: 2) {
-                Text(visible.senderName)
+                let quoteAuthor = reply.deleted != true && PulseRemediationLogic.isAlive(reply.expiresAt)
+                    ? maskQuoteAuthorName ?? visible.senderName : visible.senderName
+                Text(quoteAuthor)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle((raisedContrast || mine) ? Color.white : PulseTheme.emberGlowTop)
                 Text(visible.content)
@@ -4194,6 +4204,62 @@ final class RoomViewModel: ObservableObject {
     private var maskReadTicket = UUID()
     private var maskProofBusy = false
     private var maskProofOffset = 0
+    private struct MaskAttribution {
+        let name: String
+        let deadline: ContinuousClock.Instant
+    }
+    @Published private var maskAttributions: [WireMaskRevealReference: MaskAttribution] = [:]
+    private var maskProofScope: UUID?
+    private var maskAttributionExpiry: Task<Void, Never>?
+
+    func openMaskProofScope() -> UUID {
+        if let previous = maskProofScope { closeMaskProofScope(previous) }
+        let scope = UUID()
+        maskProofScope = scope
+        return scope
+    }
+
+    func closeMaskProofScope(_ scope: UUID) {
+        guard maskProofScope == scope else { return }
+        maskProofScope = nil
+        maskAttributionExpiry?.cancel()
+        maskAttributionExpiry = nil
+        maskAttributions = [:]
+        maskProofOffset = 0
+    }
+
+    private func exactMaskName(id: String, mask: String, session: PulseSession) -> String? {
+        guard maskProofScope != nil, session.isForeground, let owner = session.viewer?.id,
+              maskContextCurrent(session, owner: owner),
+              let proof = maskAttributions[WireMaskRevealReference(messageId: id, sessionId: mask)],
+              proof.deadline > ContinuousClock().now else { return nil }
+        return proof.name
+    }
+
+    func ephemeralMaskAuthor(for message: WireChatMessage, session: PulseSession) -> String? {
+        guard message.conversationId == conversationId, message.deletedAt == nil,
+              PulseRemediationLogic.isAlive(message.expiresAt), let mask = message.mask else { return nil }
+        return exactMaskName(id: message.id, mask: mask.id, session: session)
+    }
+
+    func ephemeralMaskQuoteAuthor(for quote: WireReplySnippet, session: PulseSession) -> String? {
+        guard quote.deleted != true, quote.viewOnce != true, quote.quoteVersion == 1,
+              PulseRemediationLogic.isAlive(quote.expiresAt), let mask = quote.maskSessionId else { return nil }
+        return exactMaskName(id: quote.id, mask: mask, session: session)
+    }
+
+    private func scheduleMaskAttributionExpiry(_ scope: UUID) {
+        maskAttributionExpiry?.cancel()
+        guard let deadline = maskAttributions.values.map(\.deadline).min() else { return }
+        maskAttributionExpiry = Task { [weak self] in
+            let clock = ContinuousClock()
+            do { try await clock.sleep(until: deadline, tolerance: .zero) } catch { return }
+            guard let self, !Task.isCancelled, self.maskProofScope == scope else { return }
+            self.maskAttributions = self.maskAttributions.filter { $0.value.deadline > clock.now }
+            self.scheduleMaskAttributionExpiry(scope)
+        }
+    }
+
     var activeOwnedMask: WireNativeMaskSession? {
         ownedMasks.first { $0.endedAt == nil && $0.revealedAt == nil }
     }
@@ -5476,7 +5542,8 @@ final class RoomViewModel: ObservableObject {
     }
 
     func refreshMaskRevealProofs(session: PulseSession) async {
-        guard maskControlReady, !maskProofBusy, let owner = session.viewer?.id, let store = session.store,
+        guard maskControlReady, !maskProofBusy, session.isForeground, let scope = maskProofScope,
+              let owner = session.viewer?.id, let store = session.store,
               maskContextCurrent(session, owner: owner) else { return }
         let epoch = session.sessionGeneration
         let api = session.api
@@ -5487,7 +5554,7 @@ final class RoomViewModel: ObservableObject {
                 candidates.append(WireMaskRevealReference(messageId: row.id, sessionId: mask.id))
             }
             if let quote = row.replyTo, let maskId = quote.maskSessionId, quote.deleted != true,
-               quote.viewOnce != true, quote.maskRevealAppliedAt == nil, PulseRemediationLogic.isAlive(quote.expiresAt),
+               quote.viewOnce != true, PulseRemediationLogic.isAlive(quote.expiresAt),
                seen.insert(quote.id).inserted {
                 candidates.append(WireMaskRevealReference(messageId: quote.id, sessionId: maskId))
             }
@@ -5496,22 +5563,26 @@ final class RoomViewModel: ObservableObject {
         let start = maskProofOffset % candidates.count
         let count = min(64, candidates.count)
         let batch = (0..<count).map { candidates[(start + $0) % candidates.count] }
-        let snapshotRequest = store.beginMessageSnapshot()
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: .seconds(24))
         maskProofBusy = true
         defer { maskProofBusy = false }
         do {
             let result = try await api.nativeMaskRevealProofs(conversationId: conversationId, references: batch)
             try Task.checkCancellation()
-            guard session.sessionGeneration == epoch, session.store === store,
-                  maskContextCurrent(session, owner: owner) else { return }
-            let changed = try store.applyMaskRevealProofs(result, room: conversationId, viewer: owner,
-                                                          snapshotRequest: snapshotRequest)
+            guard session.sessionGeneration == epoch, session.store === store, session.isForeground,
+                  session.api.baseURL == api.baseURL, maskProofScope == scope,
+                  maskContextCurrent(session, owner: owner), deadline > clock.now,
+                  try store.permitsMaskAttribution(room: conversationId, viewer: owner) else { return }
+            var names = maskAttributions.filter { $0.value.deadline > clock.now }
+            for reference in batch { names.removeValue(forKey: reference) }
+            for proof in result {
+                let reference = WireMaskRevealReference(messageId: proof.messageId, sessionId: proof.sessionId)
+                names[reference] = MaskAttribution(name: proof.authorName, deadline: deadline)
+            }
+            maskAttributions = names
+            scheduleMaskAttributionExpiry(scope)
             maskProofOffset = (start + count) % candidates.count
-            guard !changed.isEmpty else { return }
-            let replacements = Dictionary(uniqueKeysWithValues: changed.map { ($0.id, $0) })
-            messages = messages.map { replacements[$0.id] ?? $0 }
-            pins = pins.map { replacements[$0.id] ?? $0 }
-            searchResults = searchResults.map { replacements[$0.id] ?? $0 }
         } catch {
             // Silence is not a reveal. The next foreground pass retries.
         }
