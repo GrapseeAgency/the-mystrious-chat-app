@@ -3996,6 +3996,56 @@ public struct PulseAPIClient: Sendable {
     /// ('' clears); `broadcast` toggles announcement mode. Verify against the
     /// live route: name 1-GROUP_NAME_MAX, photo must match the stored-path
     /// regex, 403s surface verbatim.
+    private enum ReviewedGroupValue: Decodable, Equatable {
+        case name(String), announcement(Bool)
+        init(from decoder: Decoder) throws {
+            let value = try decoder.singleValueContainer()
+            if let flag = try? value.decode(Bool.self) { self = .announcement(flag) }
+            else { self = .name(try value.decode(String.self)) }
+        }
+        var json: Any {
+            switch self { case .name(let s): return s; case .announcement(let b): return b }
+        }
+    }
+    func reviewedGroupRename(room: String, previous: String, name: String) async throws -> WireConversationSummary {
+        let next = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !previous.isEmpty, (1...60).contains(next.unicodeScalars.count) else {
+            throw Failure(kind: .validation, message: "Choose a group name from 1 through 60 characters.")
+        }
+        return try await reviewedGroupMetadata(room: room, field: "name", previous: .name(previous), current: .name(next))
+    }
+    func reviewedGroupAnnouncement(room: String, previous: Bool, on: Bool) async throws -> WireConversationSummary {
+        try await reviewedGroupMetadata(room: room, field: "broadcast", previous: .announcement(previous), current: .announcement(on))
+    }
+    private func reviewedGroupMetadata(room: String, field: String, previous: ReviewedGroupValue,
+                                       current: ReviewedGroupValue) async throws -> WireConversationSummary {
+        guard !userId.isEmpty, authToken?.isEmpty == false,
+              room.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Review the current group setting before saving.")
+        }
+        let expected = field == "name" ? "expectedName" : "expectedBroadcast"
+        let bytes = try await patchRaw("/api/conversations/" + room, body: [
+            "requesterId": userId, expected: previous.json, field: current.json
+        ], rejectsRedirects: true)
+        struct Proof: Decodable {
+            let version: Int; let ownerId: String; let roomId: String; let field: String
+            let previous: ReviewedGroupValue; let current: ReviewedGroupValue
+        }
+        struct Verdict: Decodable { let groupMetadataReceipt: Proof; let conversation: WireConversationSummary }
+        let result = try decoder.decode(Verdict.self, from: bytes)
+        let proof = result.groupMetadataReceipt, group = result.conversation
+        let valueMatches: Bool = switch current {
+        case .name(let name): group.name == name
+        case .announcement(let on): group.broadcastMode == on
+        }
+        guard proof.version == 1, proof.ownerId == userId, proof.roomId == room, proof.field == field,
+              proof.previous == previous, proof.current == current, group.id == room, group.isGroup, valueMatches,
+              group.members.contains(where: { $0.id == userId && $0.role == "admin" }) else {
+            throw Failure(kind: .server, message: "The confirmed setting did not match this account and group.")
+        }
+        return group
+    }
+
     func setReviewedGroupPhoto(room: String, previous: String?, selected: String) async throws -> WireConversationSummary {
         let expected = previous ?? ""
         let path = #"^/api/uploads/[a-f0-9]{32}[.](jpg|png|webp)$"#

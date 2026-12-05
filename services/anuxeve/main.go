@@ -64,6 +64,8 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
   Broadcast   *bool           `json:"broadcast"`
   Photo       json.RawMessage `json:"photo"`
   ExpectedPhoto *string       `json:"expectedPhoto"`
+  ExpectedName *string        `json:"expectedName"`
+  ExpectedBroadcast *bool     `json:"expectedBroadcast"`
   Screen      *bool           `json:"screenPrivacy"`
  }
  if err := decode(w, r, &input); err != nil {
@@ -77,6 +79,12 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
   if err := json.Unmarshal(input.Photo, &photo); err != nil || photo == nil {
    return fail(http.StatusBadRequest, "Photo must be an upload path or an empty string.")
   }
+ }
+ if input.ExpectedName != nil && (input.Name == nil || input.ExpectedBroadcast != nil || input.Broadcast != nil || photo != nil || input.ExpectedPhoto != nil || input.Screen != nil) {
+  return fail(http.StatusBadRequest,"Review the name separately from other room settings.")
+ }
+ if input.ExpectedBroadcast != nil && (input.Broadcast == nil || input.Name != nil || photo != nil || input.ExpectedPhoto != nil || input.Screen != nil) {
+  return fail(http.StatusBadRequest,"Review announcement mode separately from other room settings.")
  }
  if input.ExpectedPhoto != nil && (photo == nil || input.Name != nil || input.Broadcast != nil || input.Screen != nil) {
   return fail(http.StatusBadRequest, "Review the photo separately from other settings.")
@@ -108,6 +116,21 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  }
  if (input.Name != nil || input.Broadcast != nil || photo != nil) && role != "admin" {
   return fail(http.StatusForbidden, "Group admin required.")
+ }
+ var metadataReceipt map[string]any
+ if input.ExpectedName != nil || input.ExpectedBroadcast != nil {
+  var previousName string
+  var previousBroadcast bool
+  if err=tx.QueryRowContext(ctx,"SELECT group_name,group_broadcast FROM rooms WHERE id=$1",room).Scan(&previousName,&previousBroadcast);err!=nil{return err}
+  var field string;var previous,current any
+  if input.ExpectedName!=nil {
+   if previousName!=*input.ExpectedName{return fail(http.StatusConflict,"The group name changed. Review the current name before saving.")}
+   field,previous,current="name",previousName,*input.Name
+  }else{
+   if previousBroadcast!=*input.ExpectedBroadcast{return fail(http.StatusConflict,"Announcement mode changed. Review the current setting before saving.")}
+   field,previous,current="broadcast",previousBroadcast,*input.Broadcast
+  }
+  metadataReceipt=map[string]any{"version":1,"ownerId":owner,"roomId":room,"field":field,"previous":previous,"current":current}
  }
  var photoReceipt map[string]any
  if input.ExpectedPhoto != nil {
@@ -156,6 +179,7 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  }
  resultBody := map[string]any{"conversation": conversation}
  if photoReceipt != nil { resultBody["groupPhotoReceipt"] = photoReceipt }
+ if metadataReceipt != nil { resultBody["groupMetadataReceipt"] = metadataReceipt }
  respond(w, http.StatusOK, resultBody)
  return nil
 }

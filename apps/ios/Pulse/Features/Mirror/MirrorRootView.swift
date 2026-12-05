@@ -4137,7 +4137,10 @@ struct MirrorRoomSheetView: View {
                         let admin = memberRows.contains { $0.id == session.viewer?.id && $0.role == "admin" }
                         MirrorNativeGroupPhotoEditor(session: session, room: row.id, title: row.title, currentPhoto: row.groupPhoto,
                             canEdit: admin, onChanged: onSent)
-                        if admin { MirrorNativeGroupInviteEditor(session: session, room: row.id) }
+                        if admin {
+                            MirrorNativeGroupMetadataEditor(session: session, room: row.id, onChanged: onSent)
+                            MirrorNativeGroupInviteEditor(session: session, room: row.id)
+                        }
                         MirrorNativeGroupMembershipEditor(session: session, room: row.id, members: memberRows,
                             canAdd: admin, onChanged: onSent, onLeft: onLeftGroup)
                     }

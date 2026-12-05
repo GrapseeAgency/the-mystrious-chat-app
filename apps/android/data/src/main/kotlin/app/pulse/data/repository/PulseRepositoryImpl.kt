@@ -4785,10 +4785,35 @@ class PulseRepositoryImpl constructor(
         boundReviewedGroupMembers()?.leaveGroup(conversationId)
             ?: Result.failure(IllegalStateException("Reopen the group in the signed-in account."))
 
+    private suspend fun patchSignedReviewedMetadata(binding: SignedGatewayBinding, room: String, field: String,
+        previous: JsonPrimitive, current: JsonPrimitive): Result<Unit> {
+        if (!room.matches(Regex("g_[A-Za-z0-9_-]{1,126}")))
+            return Result.failure(IllegalArgumentException("Review the current group settings."))
+        val owner = binding.account.owner
+        return when (val result = inSignedGateway(binding) {
+            it.patchReviewedGroupMetadata(room, owner, field, previous, current)
+        }) {
+            is PulseResult.Success -> {
+                if (!signedGatewayCurrent(binding)) throw kotlinx.coroutines.CancellationException("Group session ended")
+                cacheConversation(result.value, owner, binding.account.epoch)
+                Result.success(Unit)
+            }
+            is PulseResult.Failure -> Result.failure(apiExceptionOf(result))
+        }
+    }
+
     override fun boundReviewedGroupMembers(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun reviewedGroupRename(room: String, previous: String, name: String): Result<Unit> {
+                val selected = name.trim()
+                if (selected.isEmpty() || Character.codePointCount(selected, 0, selected.length) > 60 || previous.isBlank())
+                    return Result.failure(IllegalArgumentException("Choose a group name from 1 through 60 characters."))
+                return patchSignedReviewedMetadata(binding, room, "name", JsonPrimitive(previous), JsonPrimitive(selected))
+            }
+            override suspend fun reviewedGroupAnnouncement(room: String, previous: Boolean, broadcast: Boolean): Result<Unit> =
+                patchSignedReviewedMetadata(binding, room, "broadcast", JsonPrimitive(previous), JsonPrimitive(broadcast))
             override suspend fun addGroupMembers(conversationId: String, userIds: List<String>): Result<List<String>> {
                 val selected = userIds.toList()
                 if (selected.isEmpty() || selected.size > 250 || selected.distinct().size != selected.size ||

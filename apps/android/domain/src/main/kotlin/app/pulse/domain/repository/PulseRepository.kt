@@ -953,6 +953,10 @@ interface PulseRepository {
 
     /** POST /api/conversations/{id}/invite - admin-only lazy create / regenerate → the code. */
     fun boundReviewedGroupMembers(): PulseRepository? = null
+    suspend fun reviewedGroupRename(room: String, previous: String, name: String): Result<Unit> =
+        Result.failure(IllegalStateException("Review the current group name."))
+    suspend fun reviewedGroupAnnouncement(room: String, previous: Boolean, broadcast: Boolean): Result<Unit> =
+        Result.failure(IllegalStateException("Review the current announcement setting."))
     suspend fun reviewedGroupMemberChange(room: String, memberId: String, priorRole: String, role: String?): Result<Unit> =
         Result.failure(IllegalStateException("Review the current group roster before continuing."))
     suspend fun createGroupInvite(conversationId: String, regenerate: Boolean): Result<String>

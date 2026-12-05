@@ -616,6 +616,8 @@ internal fun MirrorRoomInfoPage(
     var mutePending by remember { mutableStateOf(false) }
     var ttlPending by remember { mutableStateOf(false) }
     var slowPending by remember { mutableStateOf(false) }
+    var broadcastReview by remember(conversationId, viewerId) { mutableStateOf<Boolean?>(null) }
+    var broadcastPending by remember { mutableStateOf(false) }
     var invitePending by remember { mutableStateOf(false) }
     var reviewedInviteRevocation by remember(conversationId, viewerId) { mutableStateOf<String?>(null) }
     var photoBusy by remember { mutableStateOf(false) }
@@ -947,6 +949,37 @@ internal fun MirrorRoomInfoPage(
                 changeInvite(reviewed, revoke = true)
             }) { Text("Disable link") } },
             dismissButton = { androidx.compose.material3.TextButton(onClick = { reviewedInviteRevocation = null }) { Text("Cancel") } },
+        )
+    }
+
+    fun changeReviewedAnnouncement(previous: Boolean) {
+        if (broadcastPending || meta?.isAdmin != true) return
+        val signed = repository.boundReviewedGroupMembers() ?: return
+        val original = signed.attachmentSessionKey() ?: return
+        fun owns() = signed.viewerId == viewerId && signed.attachmentSessionKey() == original && repository.attachmentSessionKey() == original
+        if (!owns()) return
+        broadcastPending = true
+        scope.launch {
+            try {
+                signed.reviewedGroupAnnouncement(conversationId, previous, !previous).getOrThrow()
+                if (owns()) showNote(if (previous) "Announcement mode off." else "Announcement mode on. Only admins can post.", false)
+            } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
+                if (owns()) showNote(failure.message ?: "Announcement mode wasn't confirmed.", true)
+            } finally {
+                broadcastPending = false
+                if (owns()) { refreshMeta(); onChanged() }
+            }
+        }
+    }
+    broadcastReview?.let { previous ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { broadcastReview = null },
+            title = { Text(if (previous) "Turn off announcement mode?" else "Turn on announcement mode?") },
+            text = { Text(if (previous) "All current members can post again." else "Only group admins will be able to post.") },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = {
+                broadcastReview = null; changeReviewedAnnouncement(previous)
+            }) { Text(if (previous) "Turn off" else "Turn on") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { broadcastReview = null }) { Text("Cancel") } },
         )
     }
 
@@ -1680,6 +1713,13 @@ internal fun MirrorRoomInfoPage(
                                         globalWallpaper = globalWallpaper,
                                         onCommit = ::commitTheme,
                                     )
+                                }
+                            }
+
+                            if (m.isAdmin && conversationId.startsWith("g_")) {
+                                androidx.compose.material3.TextButton(enabled = !broadcastPending,
+                                    onClick = { broadcastReview = m.broadcastMode }) {
+                                    Text(if (m.broadcastMode) "Turn off announcement mode" else "Turn on announcement mode")
                                 }
                             }
 

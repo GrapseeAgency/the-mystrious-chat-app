@@ -159,25 +159,37 @@ class GroupInfoViewModel @Inject constructor(
         }
     }
 
-    fun rename(name: String) {
-        viewModelScope.launch {
-            runCatching { repo.renameGroup(conversationId, name) }
-                .onSuccess {
-                    notify("Group renamed")
-                    load()
-                }
-                .onFailure { notify(it.message ?: "Couldn't rename the group", isError = true) }
-        }
+    private val _groupSettingBusy = MutableStateFlow(false)
+    val groupSettingBusy: StateFlow<Boolean> = _groupSettingBusy.asStateFlow()
+
+    fun rename(previous: String, name: String) = saveGroupSetting("Group renamed") { signed ->
+        if (conversationId.startsWith("g_")) signed.reviewedGroupRename(conversationId, previous, name)
+        else signed.renameGroup(conversationId, name)
     }
 
-    fun setBroadcast(on: Boolean) {
+    fun setBroadcast(previous: Boolean, on: Boolean) =
+        saveGroupSetting(if (on) "Announcement mode on. Only admins can post." else "Announcement mode off.") { signed ->
+            if (conversationId.startsWith("g_")) signed.reviewedGroupAnnouncement(conversationId, previous, on)
+            else signed.setGroupBroadcast(conversationId, on)
+        }
+
+    private fun saveGroupSetting(success: String, write: suspend (PulseRepository) -> Result<Unit>) {
+        val target = (if (conversationId.startsWith("g_")) repo.boundReviewedGroupMembers() else repo.boundToCurrentAccount()) ?: return
+        val epoch = target.attachmentSessionKey() ?: return
+        fun owns() = repo.attachmentSessionKey() == epoch && target.attachmentSessionKey() == epoch
+        if (_groupSettingBusy.value || !owns() || metaReviewEpoch != epoch || _state.value.meta?.isAdmin != true) return
+        _groupSettingBusy.value = true
         viewModelScope.launch {
-            runCatching { repo.setGroupBroadcast(conversationId, on) }
-                .onSuccess {
-                    notify(if (on) "Announcement mode on - only admins can post" else "Announcement mode off")
+            try {
+                if (!owns()) return@launch
+                write(target).getOrThrow()
+                if (owns()) { notify(success); load() }
+            } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
+                if (owns()) {
+                    notify(failure.message ?: "The change was not confirmed. Review the current group settings.", isError = true)
                     load()
                 }
-                .onFailure { notify(it.message ?: "Couldn't update announcement mode", isError = true) }
+            } finally { _groupSettingBusy.value = false }
         }
     }
 
@@ -676,6 +688,7 @@ fun GroupInfoScreen(
     val automations by viewModel.automations.collectAsStateWithLifecycle()
     val webhooks by viewModel.webhooks.collectAsStateWithLifecycle()
     val photoBusy by viewModel.photoBusy.collectAsStateWithLifecycle()
+    val groupSettingBusy by viewModel.groupSettingBusy.collectAsStateWithLifecycle()
     val inviteBusy by viewModel.inviteBusy.collectAsStateWithLifecycle()
     val memberChangeBusy by viewModel.memberChangeBusy.collectAsStateWithLifecycle()
     var revokeInviteCode by remember(viewModel.conversationId) { mutableStateOf<String?>(null) }
@@ -850,7 +863,7 @@ fun GroupInfoScreen(
                             }
                         }
                         if (!isDm && isAdmin) {
-                            IconButton(onClick = { renameOpen = true }) {
+                            IconButton(enabled = !groupSettingBusy, onClick = { renameOpen = true }) {
                                 Icon(PulseIcons.Pencil, contentDescription = "Rename group")
                             }
                         }
@@ -1086,7 +1099,8 @@ fun GroupInfoScreen(
                                     Text("Announcement mode", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                                     Text("Only admins can post", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                Switch(checked = meta?.broadcastMode == true, onCheckedChange = { viewModel.setBroadcast(it) })
+                                Switch(checked = meta?.broadcastMode == true, enabled = !groupSettingBusy && meta != null,
+                                    onCheckedChange = { next -> meta?.let { viewModel.setBroadcast(it.broadcastMode, next) } })
                             }
                             HorizontalDivider()
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1257,7 +1271,8 @@ fun GroupInfoScreen(
     // dialogs
 
     if (renameOpen) {
-        var name by remember { mutableStateOf(conversation?.title ?: "") }
+        val reviewedName = remember { conversation?.title.orEmpty() }
+        var name by remember { mutableStateOf(reviewedName) }
         // Section 13 item 11 - audited, NOT protected: group management UI
         // (title/members), never message content or attachments.
         AlertDialog(
@@ -1275,7 +1290,7 @@ fun GroupInfoScreen(
                 TextButton(
                     onClick = {
                         renameOpen = false
-                        if (name.isNotBlank()) viewModel.rename(name.trim())
+                        if (name.isNotBlank()) viewModel.rename(reviewedName, name.trim())
                     },
                     enabled = name.isNotBlank(),
                 ) { Text("Rename") }

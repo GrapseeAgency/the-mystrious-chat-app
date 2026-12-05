@@ -4152,6 +4152,27 @@ class PulseApi(
      * Group meta changes - name/broadcast/photo are ADMIN-only server-side,
      * screenPrivacy is any-participant. → { conversation: ConversationDetail }.
      */
+    suspend fun patchReviewedGroupMetadata(room: String, owner: String, field: String, previous: JsonPrimitive,
+        current: JsonPrimitive): PulseResult<ConversationSummaryDto> =
+        patch("/api/conversations/$room", buildJsonObject {
+            put("requesterId", owner)
+            put(if (field == "name") "expectedName" else "expectedBroadcast", previous)
+            put(field, current)
+        }) { raw ->
+            val root = requireNotNull(PulseJson.parseToJsonElement(raw) as? JsonObject)
+            val confirmation = requireNotNull(root["groupMetadataReceipt"] as? JsonObject)
+            val body = requireNotNull(root["conversation"] as? JsonObject)
+            val summary = PulseJson.decodeFromJsonElement(ConversationSummaryDto.serializer(), body)
+            check(confirmation["version"] == JsonPrimitive(1) && confirmation["ownerId"] == JsonPrimitive(owner) &&
+                confirmation["roomId"] == JsonPrimitive(room) && confirmation["field"] == JsonPrimitive(field) &&
+                confirmation["previous"] == previous && confirmation["current"] == current && summary.id == room &&
+                summary.isGroup && summary.members.any { it.id == owner && it.role == "admin" } &&
+                body[if (field == "name") "name" else "broadcastMode"] == current) {
+                "The confirmed setting did not match this account and group."
+            }
+            summary
+        }
+
     suspend fun patchReviewedGroupPhoto(room: String, owner: String, expected: String, selected: String): PulseResult<ConversationSummaryDto> =
         patch("/api/conversations/$room", buildJsonObject {
             put("requesterId", owner); put("expectedPhoto", expected); put("photo", selected)

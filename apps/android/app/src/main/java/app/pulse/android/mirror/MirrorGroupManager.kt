@@ -385,14 +385,21 @@ internal fun MirrorGroupManagerSheet(
         val currentMeta = meta
         if (currentMeta != null && isGroup) {
             when (val m = modal) {
-                is MgrModal.Rename -> MgrRenameModal(
-                    currentName = title,
+                is MgrModal.Rename -> {
+                    val reviewedName = remember(conversationId, membershipEpoch) { title }
+                    MgrRenameModal(
+                    currentName = reviewedName,
                     pending = actionPending,
                     onClose = { modal = MgrModal.None },
                     onConfirm = { name ->
-                        act(onSuccess = { note = "Group renamed" }) { repository.renameGroup(conversationId, name) }
+                        act(onSuccess = { note = "Group renamed" }) {
+                            if (!ownsRoster()) Result.failure(IllegalStateException("Review the current group name in this account."))
+                            else if (conversationId.startsWith("g_")) checkNotNull(membership).reviewedGroupRename(conversationId, reviewedName, name)
+                            else repository.renameGroup(conversationId, name)
+                        }
                     },
-                )
+                    )
+                }
                 is MgrModal.Add -> MgrAddModal(
                     repository = repository,
                     conversationId = conversationId,

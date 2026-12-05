@@ -44,6 +44,9 @@ struct GroupInfoView: View {
     @State private var ttlReview: WireConversationSummary?
     @State private var slowModeOpen = false
     @State private var broadcastOpen = false
+    @State private var reviewedGroupName: String?
+    @State private var reviewedAnnouncement: Bool?
+    @State private var metadataScope: PulseProfileSignedScope?
     @State private var inviteCode: String?
     @State private var pendingInviteRevocation: String?
     @State private var inviteBusy = false
@@ -265,12 +268,16 @@ struct GroupInfoView: View {
             if isAdmin {
                 Section("Group settings") {
                     Button {
+                        reviewedGroupName = detail.name
+                        metadataScope = groupMetadataScope
                         renameDraft = detail.name ?? ""
                         renameOpen = true
                     } label: {
                         Label("Rename group", systemImage: "pencil")
                     }
                     Button {
+                        reviewedAnnouncement = detail.broadcastMode
+                        metadataScope = groupMetadataScope
                         broadcastOpen = true
                     } label: {
                         Label(
@@ -816,25 +823,42 @@ struct GroupInfoView: View {
         }
     }
 
+    private var groupMetadataScope: PulseProfileSignedScope? {
+        guard PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: conversation.id)
+    }
+
     private func rename() {
         let name = renameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard (1...48).contains(name.utf16.count) else {
-            session.toasts.show("Group name is empty or too long (maximum 48 characters)")
+        let native = conversation.id.hasPrefix("g_"), previous = reviewedGroupName, original = metadataScope
+        guard (1...(native ? 60 : 48)).contains(native ? name.unicodeScalars.count : name.utf16.count) else {
+            session.toasts.show("Choose a group name within the allowed length.")
             return
         }
         mutate(request: { api, owner in
-            try await api.patchConversation(conversation.id, requesterId: owner, name: name)
+            if native {
+                guard let previous, original != nil, original == groupMetadataScope else { throw CancellationError() }
+                return try await api.reviewedGroupRename(room: conversation.id, previous: previous, name: name)
+            }
+            return try await api.patchConversation(conversation.id, requesterId: owner, name: name)
         }, apply: { fresh in
+            if native, original != groupMetadataScope { throw CancellationError() }
             try acceptDetail(fresh, notice: "Group renamed")
         })
     }
 
     private func toggleBroadcast() {
-        let next = !(detail?.broadcastMode == true)
+        let native = conversation.id.hasPrefix("g_"), previous = reviewedAnnouncement, original = metadataScope
+        let next = !(previous ?? (detail?.broadcastMode == true))
         mutate(request: { api, owner in
-            try await api.patchConversation(conversation.id, requesterId: owner, broadcast: next)
+            if native {
+                guard let previous, original != nil, original == groupMetadataScope else { throw CancellationError() }
+                return try await api.reviewedGroupAnnouncement(room: conversation.id, previous: previous, on: next)
+            }
+            return try await api.patchConversation(conversation.id, requesterId: owner, broadcast: next)
         }, apply: { fresh in
-            try acceptDetail(fresh, notice: fresh.broadcastMode == true ? "Announcement mode on - only admins can post" : "Announcement mode off")
+            if native, original != groupMetadataScope { throw CancellationError() }
+            try acceptDetail(fresh, notice: fresh.broadcastMode == true ? "Announcement mode on. Only admins can post." : "Announcement mode off.")
         })
     }
 
@@ -1739,5 +1763,127 @@ struct MirrorNativeGroupMembershipEditor: View {
     private func retire() {
         add = false; leaveReview = nil; leaving = false
         task?.cancel(); task = nil
+    }
+}
+
+/// Admin-only group metadata in the Mirror room sheet. A confirmation
+/// retains the exact previous setting and the signed scope that showed it.
+@MainActor
+struct MirrorNativeGroupMetadataEditor: View {
+    @ObservedObject var session: PulseSession
+    let room: String
+    let onChanged: () -> Void
+    @Environment(\.scenePhase) private var phase
+    @State private var detail: WireConversationSummary?
+    @State private var note: String?
+    @State private var nameDraft = ""
+    @State private var renameOpen = false
+    @State private var modeOpen = false
+    @State private var review: Review?
+    @State private var job: Task<Void, Never>?
+    @State private var request: UUID?
+    @State private var reload = UUID()
+
+    private struct Review {
+        let scope: PulseProfileSignedScope
+        let name: String
+        let broadcast: Bool
+    }
+    private struct Key: Equatable {
+        let scope: PulseProfileSignedScope?
+        let refresh: UUID
+        let active: Bool
+    }
+    private var key: Key {
+        let api = session.api
+        let signed = session.ready && PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        return Key(scope: signed ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: room) : nil,
+                   refresh: reload, active: phase == .active && session.isForeground)
+    }
+
+    var body: some View {
+        let attempt = key
+        VStack(alignment: .leading, spacing: 8) {
+            if let detail, let name = detail.name, let mode = detail.broadcastMode, let scope = attempt.scope {
+                Text(name).font(.subheadline.weight(.semibold))
+                HStack {
+                    Button("Rename") {
+                        guard attempt == key, attempt.active else { return }
+                        review = Review(scope: scope, name: name, broadcast: mode)
+                        nameDraft = name; renameOpen = true
+                    }
+                    Button(mode ? "Turn off announcements" : "Turn on announcements") {
+                        guard attempt == key, attempt.active else { return }
+                        review = Review(scope: scope, name: name, broadcast: mode)
+                        modeOpen = true
+                    }
+                }.disabled(request != nil)
+            } else if note != nil {
+                Button("Reload group settings") { reload = UUID() }
+            } else {
+                ProgressView().controlSize(.small).accessibilityLabel("Loading group settings")
+            }
+            if let note { Text(note).font(.footnote).foregroundStyle(.secondary) }
+        }
+        .task(id: attempt) {
+            detail = nil; note = nil
+            guard attempt.active, attempt.scope != nil else { return }
+            let client = session.api
+            do {
+                let fresh = try await client.conversationDetail(id: room, userId: client.userId, rejectsRedirects: true)
+                guard !Task.isCancelled, attempt == key else { return }
+                if fresh.members.contains(where: { $0.id == client.userId && $0.role == "admin" }),
+                   let name = fresh.name, !name.isEmpty, fresh.broadcastMode != nil {
+                    detail = fresh
+                } else { note = "Group settings could not be reviewed." }
+            } catch {
+                if !Task.isCancelled, attempt == key { note = "Could not check the current group settings." }
+            }
+        }
+        .alert("Rename group", isPresented: $renameOpen) {
+            TextField("Group name", text: $nameDraft)
+            Button("Save") { save(name: nameDraft) }
+            Button("Cancel", role: .cancel) { review = nil }
+        }
+        .confirmationDialog("Change announcement mode?", isPresented: $modeOpen, titleVisibility: .visible) {
+            Button(review?.broadcast == true ? "Turn off" : "Turn on") { save(name: nil) }
+            Button("Cancel", role: .cancel) { review = nil }
+        } message: {
+            Text(review?.broadcast == true ? "All current members can post again." : "Only group admins will be able to post.")
+        }
+        .onChange(of: attempt.scope) { _, _ in retire() }
+        .onChange(of: attempt.active) { _, active in if !active { retire() } }
+        .onDisappear { retire() }
+    }
+
+    private func save(name: String?) {
+        let attempt = key
+        guard let review, attempt.scope == review.scope, attempt.active, request == nil else { return }
+        self.review = nil
+        let client = session.api, ticket = UUID()
+        request = ticket
+        job = Task { @MainActor in
+            defer { if request == ticket { request = nil; job = nil } }
+            do {
+                let fresh: WireConversationSummary
+                if let name { fresh = try await client.reviewedGroupRename(room: room, previous: review.name, name: name) }
+                else { fresh = try await client.reviewedGroupAnnouncement(room: room, previous: review.broadcast, on: !review.broadcast) }
+                guard !Task.isCancelled, attempt == key, request == ticket else { return }
+                detail = fresh; note = name == nil ? "Announcement mode updated." : "Group renamed."
+                session.noteInboxChanged()
+                onChanged()
+            } catch {
+                guard !Task.isCancelled, attempt == key, request == ticket else { return }
+                detail = nil
+                note = "The change wasn't confirmed. Reload the current settings before trying again."
+                session.noteInboxChanged()
+                onChanged()
+            }
+        }
+    }
+
+    private func retire() {
+        request = nil; job?.cancel(); job = nil
+        review = nil; detail = nil; renameOpen = false; modeOpen = false
     }
 }
