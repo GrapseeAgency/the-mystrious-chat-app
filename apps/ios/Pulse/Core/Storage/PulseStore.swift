@@ -998,16 +998,26 @@ public final class PulseStore: Sendable {
         return try Self.projectCachedQuotes([m], db: db).first ?? m
     }
 
+    private static func hasMaskRoomAccess(_ db: Database, room: String, viewer: String) throws -> Bool {
+        guard try !Self.dmRetired(db, room),
+              let row = try PulseConversationRow.fetchOne(db, key: room),
+              let raw = row.wireJson,
+              let conversation = try? JSONDecoder().decode(WireConversationSummary.self, from: Data(raw.utf8)),
+              conversation.id == room, conversation.isGroup else { return false }
+        return conversation.members.contains { $0.id == viewer }
+    }
+
     func permitsMaskAttribution(room: String, viewer: String) throws -> Bool {
         guard composerOwner == viewer, room.hasPrefix("g_") else { return false }
-        return try dbQueue.read { db in
-            guard try !Self.dmRetired(db, room),
-                  let row = try PulseConversationRow.fetchOne(db, key: room),
-                  let raw = row.wireJson,
-                  let conversation = try? JSONDecoder().decode(WireConversationSummary.self, from: Data(raw.utf8)),
-                  conversation.id == room, conversation.isGroup else { return false }
-            return conversation.members.contains { $0.id == viewer }
-        }
+        return try dbQueue.read { try Self.hasMaskRoomAccess($0, room: room, viewer: viewer) }
+    }
+
+    func observeMaskRoomAccess(room: String, viewer: String) -> DatabasePublishers.Value<Bool> {
+        let ownsStore = composerOwner == viewer && room.hasPrefix("g_")
+        return ValueObservation.tracking { db in
+            guard ownsStore else { return false }
+            return try Self.hasMaskRoomAccess(db, room: room, viewer: viewer)
+        }.publisher(in: dbQueue)
     }
 
     /// Persist operation and optimistic bubble before any network I/O.

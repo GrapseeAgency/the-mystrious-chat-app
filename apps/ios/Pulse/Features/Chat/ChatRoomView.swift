@@ -1064,7 +1064,7 @@ private struct RoomContent: View {
         }
         .task(id: "\(session.sessionGeneration):\(session.activeRoomId ?? ""):\(scenePhase)") {
             guard scenePhase == .active, conversation.isGroup else { return }
-            let proofScope = viewModel.openMaskProofScope()
+            let proofScope = viewModel.openMaskProofScope(session: session)
             defer { viewModel.closeMaskProofScope(proofScope) }
             await viewModel.refreshOwnedMasks(session: session)
             var proofIntervals = 0
@@ -4240,18 +4240,50 @@ final class RoomViewModel: ObservableObject {
     }
 
     private var maskProofScope: UUID?
+    private var maskRoomAccess = false
+    private var maskRoomAccessRevision = UUID()
+    private var maskRoomAccessObservation: AnyCancellable?
     private var maskAttributionExpiry: Task<Void, Never>?
 
-    func openMaskProofScope() -> UUID {
+    func openMaskProofScope(session: PulseSession) -> UUID {
         if let previous = maskProofScope { closeMaskProofScope(previous) }
         let scope = UUID()
         maskProofScope = scope
+        guard let owner = session.viewer?.id, let store = session.store,
+              maskContextCurrent(session, owner: owner) else { return scope }
+        let epoch = session.sessionGeneration
+        maskRoomAccess = (try? store.permitsMaskAttribution(room: conversationId, viewer: owner)) == true
+        maskRoomAccessObservation = store.observeMaskRoomAccess(room: conversationId, viewer: owner)
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { [weak self] _ in
+                guard let self, self.maskProofScope == scope else { return }
+                self.setMaskRoomAccess(false)
+            }, receiveValue: { [weak self, weak session, weak store] allowed in
+                guard let self, self.maskProofScope == scope else { return }
+                guard let session, let store, session.store === store,
+                      session.sessionGeneration == epoch, self.maskContextCurrent(session, owner: owner) else {
+                    self.setMaskRoomAccess(false)
+                    return
+                }
+                self.setMaskRoomAccess(allowed)
+            })
         return scope
+    }
+
+    private func setMaskRoomAccess(_ allowed: Bool) {
+        guard maskRoomAccess != allowed else { return }
+        maskRoomAccess = allowed
+        maskRoomAccessRevision = UUID()
+        if !allowed { clearMaskAttributions() }
     }
 
     func closeMaskProofScope(_ scope: UUID) {
         guard maskProofScope == scope else { return }
         maskProofScope = nil
+        maskRoomAccessObservation?.cancel()
+        maskRoomAccessObservation = nil
+        setMaskRoomAccess(false)
         maskSourceRows = [:]
         clearMaskAttributions()
     }
@@ -4264,7 +4296,7 @@ final class RoomViewModel: ObservableObject {
     }
 
     private func exactMaskName(id: String, mask: String, session: PulseSession) -> String? {
-        guard maskTransportAvailable, maskProofScope != nil, session.isForeground, let owner = session.viewer?.id,
+        guard maskTransportAvailable, maskRoomAccess, maskProofScope != nil, session.isForeground, let owner = session.viewer?.id,
               maskContextCurrent(session, owner: owner),
               let proof = maskAttributions[WireMaskRevealReference(messageId: id, sessionId: mask)],
               proof.deadline > ContinuousClock().now else { return nil }
@@ -5590,11 +5622,12 @@ final class RoomViewModel: ObservableObject {
     }
 
     func refreshMaskRevealProofs(session: PulseSession) async {
-        guard maskTransportAvailable, !maskProofBusy, session.isForeground, let scope = maskProofScope,
+        guard maskTransportAvailable, maskRoomAccess, !maskProofBusy, session.isForeground, let scope = maskProofScope,
               let owner = session.viewer?.id, let store = session.store,
               maskContextCurrent(session, owner: owner) else { return }
         let epoch = session.sessionGeneration
         let api = session.api
+        let accessRevision = maskRoomAccessRevision
         indexMaskSourceRows()
         var candidates: [WireMaskRevealReference] = []
         var seen = Set<String>()
@@ -5633,8 +5666,8 @@ final class RoomViewModel: ObservableObject {
             let result = try await api.nativeMaskRevealProofs(conversationId: conversationId, references: batch)
             try Task.checkCancellation()
             guard session.sessionGeneration == epoch, session.store === store, session.isForeground,
-                  session.api.baseURL == api.baseURL, maskProofScope == scope,
-                  maskContextCurrent(session, owner: owner) else { return }
+                  session.api.baseURL == api.baseURL, maskProofScope == scope, maskRoomAccess,
+                  maskRoomAccessRevision == accessRevision, maskContextCurrent(session, owner: owner) else { return }
             guard maskTransportAvailable, deadline > clock.now,
                   try store.permitsMaskAttribution(room: conversationId, viewer: owner) else {
                 clearMaskAttributions()

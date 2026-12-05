@@ -157,6 +157,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -977,8 +978,18 @@ internal fun MirrorRoom(
         maskRepository.attachmentSessionKey() == mediaSession
     fun currentMask() = maskSessions?.firstOrNull { !it.ended }?.selection
     fun maskHoldsComposer(): Boolean = (maskCandidate && !maskJournalReady) || maskBusy || maskUnconfirmed || maskStart != null || currentMask() != null
+    val maskRoomAccess by remember(maskRepository, groupId, viewerId, maskTransportAvailable) {
+        if (maskTransportAvailable) {
+            maskRepository.observeConversations().map { rows ->
+                rows.any { it.id == groupId && it.kind == app.pulse.domain.model.Conversation.Kind.GROUP && viewerId in it.memberIds }
+            }.distinctUntilChanged().catch { emit(false) }
+        } else {
+            kotlinx.coroutines.flow.flowOf(false)
+        }
+    }.collectAsStateWithLifecycle(initialValue = false)
     val maskAttribution = app.pulse.feature.chat.rememberRoomMaskAttribution(
-        room = groupId, binding = mediaSession, enabled = ownsMaskContext() && maskTransportAvailable && windowFocused,
+        room = groupId, binding = mediaSession,
+        enabled = ownsMaskContext() && maskTransportAvailable && maskRoomAccess && windowFocused,
         rows = messages, wake = maskProofWake,
         visibleIds = { listState.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet() },
     ) { refs -> maskRepository.readMaskRevealProofs(groupId, refs) }
