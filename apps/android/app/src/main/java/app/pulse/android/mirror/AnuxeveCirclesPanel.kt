@@ -42,6 +42,7 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
     var busy by remember(bound, epoch) { mutableStateOf(false) }
     var conflict by remember(bound, epoch) { mutableStateOf(false) }
     var error by remember(bound, epoch) { mutableStateOf<String?>(null) }
+    var notice by remember(bound, epoch) { mutableStateOf<String?>(null) }
 
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
     fun visible() = current() && expanded && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
@@ -62,6 +63,7 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
                     foreground = false
                     foregroundEpoch++
                     review = null
+                    notice = null
                     clearPage()
                 }
                 else -> Unit
@@ -106,15 +108,35 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
             saved.revision != request.page.revision || request.mode != mode ||
             request.ids != selected.map { it.id } || matchesDraft(saved)) return
         val phase = foregroundEpoch
-        busy = true; clearPage(); error = null
+        busy = true; clearPage(); error = null; notice = null
         scope.launch {
             try {
-                val result = bound.anuxeveCirclesSave(request.mode, saved.revision, request.ids)
+                if (!visible() || phase != foregroundEpoch) return@launch
+                val receipt = bound.anuxeveCirclesSave(request.mode, saved.revision, request.ids).getOrNull()
                 currentCoroutineContext().ensureActive()
-                if (!current() || phase != foregroundEpoch || !visible()) return@launch
-                result.fold(onSuccess = {
-                    baseline = it; mode = it.mode; selected = it.selected; search = ""; page = it
-                }, onFailure = { error = "Save not confirmed. Check saved settings before retrying." })
+                if (!visible() || phase != foregroundEpoch) return@launch
+                if (receipt != null) {
+                    baseline = receipt; mode = receipt.mode; selected = receipt.selected; search = ""; page = receipt
+                    notice = "Story audience saved."
+                    return@launch
+                }
+                // A lost reply is not a failed write. Read the exact owner's
+                // current audience once; never replay the membership mutation.
+                val observed = bound.anuxeveCircles("", "").getOrNull()
+                currentCoroutineContext().ensureActive()
+                if (!visible() || phase != foregroundEpoch) return@launch
+                when {
+                    observed != null && observed.revision > saved.revision &&
+                        observed.mode == request.mode && observed.selected.map { it.id }.toSet() == request.ids.toSet() -> {
+                        baseline = observed; mode = observed.mode; selected = observed.selected; search = ""; page = observed
+                        notice = "The saved audience matches your review."
+                    }
+                    observed != null && observed.revision > saved.revision -> {
+                        conflict = true
+                        error = "Saved settings changed elsewhere. Your draft hasn’t been reapplied."
+                    }
+                    else -> error = "Save not confirmed. Your draft is kept. Check saved settings before retrying."
+                }
             } finally { busy = false }
         }
     }
@@ -140,7 +162,7 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
     }
 
     Column(modifier.fillMaxWidth().padding(vertical = 8.dp).profileSeasonalPanel().padding(12.dp)) {
-        TextButton(enabled = !busy, onClick = { expanded = !expanded; clearPage(); if (!conflict) error = null }) {
+        TextButton(enabled = !busy, onClick = { expanded = !expanded; notice = null; clearPage(); if (!conflict) error = null }) {
             Text("Story audience & close friends", color = BotanicalChrome.accent)
         }
         if (!expanded || !foreground || !current()) return@Column
@@ -188,11 +210,12 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
                 review = CircleSaveReview(shown, mode, selected.map { it.id })
             }, enabled = editable && !matchesDraft(saved)) { Text(if (busy) "Saving…" else "Review audience") }
         }
+        notice?.let { Text(it, color = BotanicalChrome.muted) }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (error != null && !conflict) TextButton(onClick = { startPage() }, enabled = !busy) { Text("Retry") }
         if (saved != null || conflict) {
             TextButton(onClick = {
-                baseline = null; selected = emptyList(); mode = "peers"; conflict = false; startPage()
+                baseline = null; selected = emptyList(); mode = "peers"; conflict = false; notice = null; startPage()
             }, enabled = !busy) { Text("Discard draft and reload saved settings") }
         }
     }

@@ -2138,6 +2138,7 @@ struct AnuxeveCirclesPanel: View {
     @State private var expanded = false
     @State private var conflict = false
     @State private var error: String?
+    @State private var notice: String?
     @State private var review: SaveReview?
     @State private var saveRequest: SaveReview?
     private var saveID: UUID? { saveRequest?.id }
@@ -2154,6 +2155,7 @@ struct AnuxeveCirclesPanel: View {
         VStack(alignment: .leading, spacing: 10) {
             Button {
                 expanded.toggle()
+                notice = nil
                 clearPage()
                 if !conflict { error = nil }
                 if expanded { startPage() }
@@ -2170,13 +2172,14 @@ struct AnuxeveCirclesPanel: View {
             if visible {
                 if pending != nil || (baseline == nil && error == nil) { ProgressView() }
                 if baseline != nil && !conflict { controls }
+                if let notice { Text(notice).font(.caption).foregroundStyle(.secondary) }
                 if let error {
                     Text(error).font(.caption).foregroundStyle(.red)
                     if !conflict { Button("Retry") { startPage() }.disabled(saveID != nil) }
                 }
                 if baseline != nil || conflict {
                     Button("Discard draft and reload saved settings") {
-                        baseline = nil; mode = "peers"; selected = []; conflict = false
+                        baseline = nil; mode = "peers"; selected = []; conflict = false; notice = nil
                         startPage()
                     }.disabled(saveID != nil)
                 }
@@ -2185,16 +2188,16 @@ struct AnuxeveCirclesPanel: View {
         .modifier(PulseBotanicalPanelChrome())
         .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { foregroundEpoch = UUID(); review = nil; clearPage() }
+            if phase != .active { foregroundEpoch = UUID(); review = nil; notice = nil; clearPage() }
             else if error == nil { startPage() }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             foregroundEpoch = UUID()
             expanded = false; baseline = nil; mode = "peers"; selected = []; search = ""
-            conflict = false; error = nil; review = nil; saveRequest = nil
+            conflict = false; error = nil; notice = nil; review = nil; saveRequest = nil
             clearPage()
         }
-        .onDisappear { foregroundEpoch = UUID(); clearPage(); expanded = false; review = nil; saveRequest = nil }
+        .onDisappear { foregroundEpoch = UUID(); clearPage(); expanded = false; notice = nil; review = nil; saveRequest = nil }
         .alert("Save story audience?", isPresented: Binding(
             get: { review != nil },
             set: { if !$0 { review = nil } }
@@ -2324,14 +2327,30 @@ struct AnuxeveCirclesPanel: View {
               let baseline, baseline.revision == request.revision, !matchesDraft(baseline),
               mode == request.mode, selected.map(\.id) == request.ids else { return }
         clearPage()
+        notice = nil
         do {
             let receipt = try await api.anuxeveCirclesSave(mode: request.mode, revision: request.revision, peerIds: request.ids)
             guard current(epoch, api, phase), saveID == id else { return }
             self.baseline = receipt; mode = receipt.mode; selected = receipt.selected
             search = ""; page = receipt; pageStamp = id; error = nil
+            notice = "Story audience saved."
         } catch {
             guard current(epoch, api, phase), saveID == id else { return }
-            self.error = "Save not confirmed. Check saved settings before retrying."
+            // Check current state after an uncertain reply, but never resend.
+            let observed = try? await api.anuxeveCircles(search: "", after: "")
+            guard current(epoch, api, phase), saveID == id else { return }
+            if let observed, observed.revision > request.revision {
+                if observed.mode == request.mode && Set(observed.selected.map(\.id)) == Set(request.ids) {
+                    self.baseline = observed; mode = observed.mode; selected = observed.selected
+                    search = ""; page = observed; pageStamp = id; self.error = nil
+                    notice = "The saved audience matches your review."
+                } else {
+                    conflict = true
+                    self.error = "Saved settings changed elsewhere. Your draft hasn’t been reapplied."
+                }
+            } else {
+                self.error = "Save not confirmed. Your draft is kept. Check saved settings before retrying."
+            }
         }
     }
 }
