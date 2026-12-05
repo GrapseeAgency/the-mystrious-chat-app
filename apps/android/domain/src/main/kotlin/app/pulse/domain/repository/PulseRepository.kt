@@ -1338,6 +1338,7 @@ interface PulseRepository {
 
     /** GET /api/users/{id}/block?userId= - pair state (Block/Unblock label truth). */
     suspend fun blockState(userId: String): Result<Boolean>
+    suspend fun blockSnapshot(userId: String): Result<Pair<Boolean, String?>> = blockState(userId).map { it to null }
 
     /** GET /api/users/{id}/blocks?userId= - the viewer's own list (newest first). */
     fun boundBlockedAccounts(): PulseRepository? = null

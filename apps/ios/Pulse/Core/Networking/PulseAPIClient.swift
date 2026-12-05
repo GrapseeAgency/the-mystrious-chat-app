@@ -1367,6 +1367,10 @@ public struct PulseAPIClient: Sendable {
         let actorId: String
         let targetId: String
         let blocked: Bool
+        let blockedAt: String?
+        let clientId: String?
+        let intentAt: String?
+        let stale: Bool?
     }
     private func confirmedBlock(_ data: Data, target: String, desired: Bool? = nil) throws -> Bool {
         let receipt = try decoder.decode(BlockReceipt.self, from: data)
@@ -1382,19 +1386,20 @@ public struct PulseAPIClient: Sendable {
         var body: [String: Any] = ["userId": userId]
         if let clientId { body["clientId"] = clientId }
         if let intentAt { body["intentAt"] = intentAt }
-        let data = try await postRaw("/api/users/\(q(target))/block", body: body)
-        try confirmedBlockIntent(data)
-        _ = try confirmedBlock(data, target: target, desired: true)
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw("/api/users/\(q(target))/block", body: body, rejectsRedirects: true)
+        try confirmBlockMutation(data, target: target, desired: true, clientId: clientId, intentAt: intentAt)
     }
     public func unblock(userId target: String, clientId: String? = nil, intentAt: String? = nil) async throws {
         var body: [String: Any] = ["userId": userId]
         if let clientId { body["clientId"] = clientId }
         if let intentAt { body["intentAt"] = intentAt }
-        let data = try await deleteRaw("/api/users/\(q(target))/block?userId=\(q(userId))", body: body)
-        try confirmedBlockIntent(data)
-        _ = try confirmedBlock(data, target: target, desired: false)
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await deleteRaw("/api/users/\(q(target))/block?userId=\(q(userId))", body: body, rejectsRedirects: true)
+        try confirmBlockMutation(data, target: target, desired: false, clientId: clientId, intentAt: intentAt)
     }
     public func unblockReviewed(userId target: String, blockedAt: String) async throws {
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
         let data = try await postRaw("/api/users/\(q(target))/block-review",
             body: ["userId": userId, "blockedAt": blockedAt], rejectsRedirects: true)
         struct Review: Decodable { let reviewedBlockedAt: String }
@@ -1405,14 +1410,21 @@ public struct PulseAPIClient: Sendable {
         _ = try confirmedBlock(data, target: target, desired: false)
     }
 
-    /// The intent fields are only validated when present; a malformed
-    /// watermark is refused client-side before any trust is extended.
-    private func confirmedBlockIntent(_ data: Data) throws {
-        guard let intent = try? decoder.decode(WireBlockIntentVerdict.self, from: data),
-              let at = intent.intentAt else { return }
-        guard PulseFormat.date(at) != nil else {
-            throw Failure(kind: .server, message: "The block intent watermark was not a timestamp.")
+    private func confirmBlockMutation(_ data: Data, target: String, desired: Bool,
+                                      clientId: String?, intentAt: String?) throws {
+        let actual = try confirmedBlock(data, target: target)
+        let receipt = try decoder.decode(BlockReceipt.self, from: data)
+        if let clientId {
+            guard let stamp = intentAt.flatMap(PulseFormat.date), receipt.intentAt.flatMap(PulseFormat.date) == stamp,
+                  receipt.clientId == nil || receipt.clientId == clientId else {
+                throw Failure(kind: .validation, message: "The response did not confirm this block request.")
+            }
         }
+        if actual != desired, receipt.stale == true, clientId != nil {
+            throw Failure(kind: .validation, message: "The block changed on another device. Review its current state.",
+                          code: "stale_block_intent", status: 409)
+        }
+        guard actual == desired else { throw Failure(kind: .validation, message: "The requested block state was not confirmed.") }
     }
     /// POST /api/users/{id}/report { userId, reason, details? } - repeat with
     /// the same reason refreshes the row → { reported, updated: true }.
@@ -2156,11 +2168,21 @@ public struct PulseAPIClient: Sendable {
         _ = try confirmedSafety(data, peer: peerId, desired: false)
     }
 
-    /// GET /api/users/{id}/block?userId={actor} - pair block state.
+    /// Exact pair state. A legacy Bool alone cannot authorize a reviewed unblock.
+    func blockSnapshot(target: String) async throws -> (blocked: Bool, blockedAt: String?) {
+        let path = "/api/users/\(q(target))/block?userId=\(q(userId))"
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let blocked = try confirmedBlock(data, target: target)
+        let receipt = try decoder.decode(BlockReceipt.self, from: data)
+        let timestamp = receipt.blockedAt.flatMap { value in PulseFormat.date(value) == nil ? nil : value }
+        return (blocked, blocked ? timestamp : nil)
+    }
+
     public func blockState(target: String) async throws -> Bool {
-        var request = URLRequest(url: url("/api/users/\(q(target))/block?userId=\(q(userId))"))
-        request.httpMethod = "GET"
-        return try confirmedBlock(try await send(request), target: target)
+        try await blockSnapshot(target: target).blocked
     }
 
     struct BlockedPage: Decodable, Sendable {

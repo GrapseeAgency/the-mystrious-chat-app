@@ -358,17 +358,46 @@ class PulseRepositoryImpl constructor(
         val publicationScope = pushRegistrationScope()?.takeIf { it.owner == owner && it.epoch == epoch }
         for (intent in section8Journal.pending(owner)) {
             if (viewerId != owner || attachmentSession != epoch) return
-            val receipt = when (intent.kind) {
-                "block" -> api.blockUser(intent.targetId, owner, intent.clientId,
-                    java.time.Instant.ofEpochMilli(intent.intentAtMs).toString())
-                "unblock" -> api.unblockUser(intent.targetId, owner, intent.clientId,
-                    java.time.Instant.ofEpochMilli(intent.intentAtMs).toString())
-                "report" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    val reason = (body["reason"] as kotlinx.serialization.json.JsonPrimitive).content
-                    val details = (body["details"] as? kotlinx.serialization.json.JsonPrimitive)?.content
-                    api.reportUser(intent.targetId, owner, reason, details, intent.clientId)
+            if (intent.kind in setOf("block", "unblock", "report")) {
+                val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
+                val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                val storedGateway = (body["_gateway"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+                // Older rows live in this account/gateway's own journal. New
+                // rows also explicitly carry their original server identity.
+                if (storedGateway != null && storedGateway != binding.account.gateway) continue
+                val receipt = inSignedGateway(binding) { bound ->
+                    val stamp = java.time.Instant.ofEpochMilli(intent.intentAtMs).toString()
+                    when (intent.kind) {
+                        "block" -> bound.blockUser(intent.targetId, owner, intent.clientId, stamp)
+                        "unblock" -> bound.unblockUser(intent.targetId, owner, intent.clientId, stamp)
+                        else -> {
+                            val reason = (body["reason"] as? JsonPrimitive)?.content
+                            val details = (body["details"] as? JsonPrimitive)?.content
+                            if (reason.isNullOrBlank()) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid report intent")
+                            else bound.reportUser(intent.targetId, owner, reason, details, intent.clientId)
+                        }
+                    }
                 }
+                requireSignedRoomRead(binding)
+                when (receipt) {
+                    is PulseResult.Success -> database.withTransaction {
+                        requireSignedRoomRead(binding)
+                        section8Journal.confirm(owner, intent.clientId)
+                        requireSignedRoomRead(binding)
+                    }
+                    is PulseResult.Failure -> {
+                        // A server refusal is not an ambiguous/malformed acknowledgment.
+                        if (receipt.status !in setOf(400, 403, 404, 409, 422)) return
+                        database.withTransaction {
+                            requireSignedRoomRead(binding)
+                            section8Journal.confirm(owner, intent.clientId)
+                            requireSignedRoomRead(binding)
+                        }
+                    }
+                }
+                continue
+            }
+            val receipt = when (intent.kind) {
                 "folder-create" -> {
                     val binding = captureSignedGateway() ?: continue
                     val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
@@ -6145,24 +6174,24 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun block(userId: String): Result<Unit> = section8Intent("block", userId) { owner, receipt ->
-        api.blockUser(userId, owner, receipt.clientId, java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
-    }.map { Unit }
+    override suspend fun block(userId: String): Result<Unit> = section8Intent("block", userId) { bound, owner, receipt ->
+        bound.blockUser(userId, owner, receipt.clientId, java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
+    }.mapCatching { check(it.blocked) { "The block changed on another device. Refresh to review it." } }
 
     override suspend fun unblockReviewed(userId: String, blockedAt: String): Result<Unit> =
         boundBlockedAccounts()?.unblockReviewed(userId, blockedAt)
             ?: Result.failure(IllegalStateException("Reopen blocked accounts before unblocking."))
 
-    override suspend fun unblock(userId: String): Result<Unit> = section8Intent("unblock", userId) { owner, receipt ->
-        api.unblockUser(userId, owner, receipt.clientId, java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
-    }.map { Unit }
+    override suspend fun unblock(userId: String): Result<Unit> = section8Intent("unblock", userId) { bound, owner, receipt ->
+        bound.unblockUser(userId, owner, receipt.clientId, java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
+    }.mapCatching { check(!it.blocked) { "The block changed on another device. Refresh to review it." } }
 
     override suspend fun report(userId: String, reason: String, details: String?): Result<Unit> = section8Intent("report", userId,
         payload = kotlinx.serialization.json.buildJsonObject {
             put("reason", reason)
             if (details != null) put("details", details)
-        }) { owner, receipt ->
-        api.reportUser(userId, owner, reason, details, receipt.clientId)
+        }) { bound, owner, receipt ->
+        bound.reportUser(userId, owner, reason, details, receipt.clientId)
     }.map { Unit }
 
     /** Journal first, then send: an uncertain ACK replays with the SAME identity. */
@@ -6170,13 +6199,31 @@ class PulseRepositoryImpl constructor(
         kind: String,
         targetId: String,
         payload: kotlinx.serialization.json.JsonObject = kotlinx.serialization.json.buildJsonObject { },
-        send: suspend (owner: String, receipt: app.pulse.data.repository.Section8Intent) -> PulseResult<T>,
+        send: suspend (bound: PulseApi, owner: String, receipt: app.pulse.data.repository.Section8Intent) -> PulseResult<T>,
     ): Result<T> {
-        val viewer = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val receipt = section8Journal.enqueue(viewer, kind, targetId, payload)
-        return when (val r = send(viewer, receipt)) {
-            is PulseResult.Success -> { section8Journal.confirm(viewer, receipt.clientId); Result.success(r.value) }
-            is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in session"))
+        val viewer = binding.account.owner
+        val boundPayload = JsonObject(payload + ("_gateway" to JsonPrimitive(binding.account.gateway)))
+        val receipt = database.withTransaction {
+            requireSignedRoomRead(binding)
+            val pending = if (kind == "block" || kind == "unblock") section8Journal.pending(viewer)
+                .lastOrNull { it.targetId == targetId && it.kind in setOf("block", "unblock") }
+                ?.takeIf { it.kind == kind && it.payload == boundPayload.toString() } else null
+            (pending ?: section8Journal.enqueue(viewer, kind, targetId, boundPayload))
+                .also { requireSignedRoomRead(binding) }
+        }
+        val result = inSignedGateway(binding) { send(it, viewer, receipt) }
+        requireSignedRoomRead(binding)
+        return when (result) {
+            is PulseResult.Success -> {
+                database.withTransaction {
+                    requireSignedRoomRead(binding)
+                    section8Journal.confirm(viewer, receipt.clientId)
+                    requireSignedRoomRead(binding)
+                }
+                Result.success(result.value)
+            }
+            is PulseResult.Failure -> Result.failure(apiExceptionOf(result))
         }
     }
 
@@ -9332,7 +9379,14 @@ class PulseRepositoryImpl constructor(
     override suspend fun unverifyPeer(peerId: String): Result<SafetyState> = changePeerVerification(peerId, false)
 
     override suspend fun blockState(userId: String): Result<Boolean> =
-        ownedPeerRequest { api.blockState(userId, it) }.map { it.blocked }
+        blockSnapshot(userId).map { it.first }
+
+    override suspend fun blockSnapshot(userId: String): Result<Pair<Boolean, String?>> =
+        signedRoomAttention { bound, owner -> bound.blockState(userId, owner) }.map { state ->
+            state.blocked to state.blockedAt?.takeIf { timestamp ->
+                state.blocked && runCatching { java.time.Instant.parse(timestamp) }.isSuccess
+            }
+        }
 
     override fun boundBlockedAccounts(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null

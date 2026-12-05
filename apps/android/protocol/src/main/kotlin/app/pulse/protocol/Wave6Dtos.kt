@@ -91,6 +91,7 @@ data class BlockStateDto(
     val stale: Boolean? = null,
     val replayed: Boolean? = null,
     val intentAt: String? = null,
+    val blockedAt: String? = null,
 )
 
 /** One row of the owner's block list (GET /api/users/{id}/blocks). */

@@ -491,6 +491,7 @@ final class UserPageModel: ObservableObject {
     @Published private(set) var statsFailed = false
     @Published private(set) var blocked = false
     @Published private(set) var blockKnown = false
+    private var reviewedBlockedAt: String?
     @Published private(set) var sharedRooms: [WireConversationSummary] = []
     @Published private(set) var messaging = false
     @Published private(set) var blockBusy = false
@@ -515,12 +516,12 @@ final class UserPageModel: ObservableObject {
         self.session = session
         self.userId = userId
         user = nil; stats = nil; statsFailed = false; sharedRooms = []; errorText = nil
-        blocked = false; blockKnown = false; blockBusy = false
+        blocked = false; blockKnown = false; blockBusy = false; reviewedBlockedAt = nil
     }
 
     func load() async {
         guard let session, configuredEpoch == session.sessionGeneration else { return }
-        let api = session.api, epoch = session.sessionGeneration, target = userId, blockTicket = blockRevision
+        let api = session.api, epoch = session.sessionGeneration, target = userId, blockTicket = blockRevision, accountStore = session.store
         let profileTicket = profileRevision
         func isCurrent() -> Bool {
             !Task.isCancelled && session.sessionGeneration == epoch && userId == target && profileRevision == profileTicket
@@ -539,9 +540,9 @@ final class UserPageModel: ObservableObject {
             }
         }
         guard isCurrent() else { return }
-        if let state = try? await api.blockState(target: target) {
-            guard isCurrent() else { return }
-            if blockTicket == blockRevision { blocked = state; blockKnown = true }
+        if let state = try? await api.blockSnapshot(target: target) {
+            guard isCurrent(), session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) else { return }
+            if blockTicket == blockRevision { blocked = state.blocked; reviewedBlockedAt = state.blockedAt; blockKnown = true }
         }
         guard isCurrent() else { return }
         if user != nil, sharedRooms.isEmpty, let mine = try? await api.conversations() {
@@ -604,31 +605,49 @@ final class UserPageModel: ObservableObject {
     func toggleBlock() async {
         guard let session, configuredEpoch == session.sessionGeneration, !blockBusy else { return }
         let api = session.api, epoch = session.sessionGeneration, target = userId, wasBlocked = blocked
+        let store = session.store
+        let gateway = PulseWalletOperations.gatewayKey(api.baseURL)
+        guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
         blockBusy = true
         blockRevision &+= 1
         let ticket = blockRevision
-        defer {
-            if configuredEpoch == epoch, userId == target, blockRevision == ticket { blockBusy = false }
+        let journal = PulseSection8Journal.shared
+        var attempted: PulseSection8Journal.Intent?
+        func current() -> Bool {
+            !Task.isCancelled && session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
+                userId == target && blockRevision == ticket
         }
+        defer { if configuredEpoch == epoch, userId == target, blockRevision == ticket { blockBusy = false } }
         do {
-            if !blockKnown {
-                let state = try await api.blockState(target: target)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
-                blocked = state; blockKnown = true
+            if !blockKnown || (wasBlocked && reviewedBlockedAt == nil) {
+                let state = try await api.blockSnapshot(target: target)
+                guard current() else { return }
+                blocked = state.blocked
+                reviewedBlockedAt = state.blockedAt
+                blockKnown = true
+                if blocked && reviewedBlockedAt == nil {
+                    session.toasts.show("Review this account in Blocked Accounts before unblocking.")
+                }
                 return
             }
-            // Section 8 item 6: journal the intent first; a lost ACK replays
-            // the SAME clientId + original client clock, never a flip-flop.
-            let journal = PulseSection8Journal.shared
-            let intent = journal.enqueue(owner: api.userId, kind: wasBlocked ? "unblock" : "block",
-                                         targetId: target,
-                                         payload: ["intentAt": ISO8601DateFormatter().string(from: Date())])
-            defer { journal.confirm(owner: api.userId, clientId: intent.clientId) }
-            let stamp = ISO8601DateFormatter().string(from: Date(timeIntervalSince1970: Double(intent.intentAtMs) / 1000))
-            if wasBlocked { try await api.unblock(userId: target, clientId: intent.clientId, intentAt: stamp) }
-            else { try await api.block(userId: target, clientId: intent.clientId, intentAt: stamp) }
-            guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
+            if wasBlocked {
+                guard let reviewedBlockedAt else { return }
+                try await api.unblockReviewed(userId: target, blockedAt: reviewedBlockedAt)
+            } else {
+                guard let intent = journal.enqueueOrReusePairBlock(owner: api.userId, gateway: gateway, target: target) else {
+                    throw PulseAPIClient.Failure(kind: .validation, message: "Couldn’t save your block request.")
+                }
+                attempted = intent
+                let formatter = ISO8601DateFormatter()
+                formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+                let stamp = formatter.string(from: Date(timeIntervalSince1970: Double(intent.intentAtMs) / 1000))
+                try await api.block(userId: target, clientId: intent.clientId, intentAt: stamp)
+            }
+            guard current() else { return }
+            if let attempted { journal.confirm(owner: api.userId, clientId: attempted.clientId) }
+            if wasBlocked { journal.retirePairBlockAfterReviewedUnblock(owner: api.userId, gateway: gateway, target: target) }
             blocked = !wasBlocked
+            reviewedBlockedAt = nil
             profileRevision = UUID()
             if blocked {
                 user = nil
@@ -637,16 +656,24 @@ final class UserPageModel: ObservableObject {
             } else {
                 await refreshProfile(allowDuringConfirmedChange: true)
             }
-            guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
+            guard current() else { return }
             PulseHaptics.success()
             session.toasts.show("\(wasBlocked ? "Unblocked" : "Blocked") \(user?.name ?? "account")")
-            if let fresh = try? await api.blockState(target: target) {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
-                blocked = fresh
+            if let fresh = try? await api.blockSnapshot(target: target), current() {
+                blocked = fresh.blocked
+                reviewedBlockedAt = fresh.blockedAt
             }
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
+            guard current() else { return }
+            if let failure = error as? PulseAPIClient.Failure, failure.code == "stale_block_intent", let attempted {
+                journal.confirm(owner: api.userId, clientId: attempted.clientId)
+            }
             session.toasts.show(ChatsViewModel.describe(error))
+            if let fresh = try? await api.blockSnapshot(target: target), current() {
+                blocked = fresh.blocked
+                blockKnown = true
+                reviewedBlockedAt = fresh.blockedAt
+            }
         }
     }
 }

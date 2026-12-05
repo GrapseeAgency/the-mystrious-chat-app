@@ -106,6 +106,7 @@ internal fun MirrorUserPage(
     var loadRetry by remember(repository, userId, ownerEpoch) { mutableStateOf(0) }
     var presenceFresh by remember(repository,userId,ownerEpoch) { mutableStateOf(false) }
     var blocked by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
+    var reviewedBlockedAt by remember(repository, userId, ownerEpoch) { mutableStateOf<String?>(null) }
     var blockBusy by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
     var blockArmed by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
     var reportOpen by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
@@ -138,13 +139,14 @@ internal fun MirrorUserPage(
                 profile = user?.takeIf { it.id==userId && !blocked }; loadFailed = profile == null
                 blockBusy = true
                 try {
-                    val result = owned.blockState(userId)
+                    val result = owned.blockSnapshot(userId)
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
                     result.onSuccess {
-                        blocked = it
+                        blocked = it.first
+                        reviewedBlockedAt = it.second
                         blockKnown = true
-                        if (it) {
+                        if (blocked) {
                             profile = null
                             loadFailed = true
                         } else {
@@ -160,10 +162,12 @@ internal fun MirrorUserPage(
                     delay(15_000)
                     if (blockBusy) continue
                     if (blocked) {
-                        val state = owned.blockState(userId).getOrNull()
+                        val state = owned.blockSnapshot(userId).getOrNull()
                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
                         if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
-                        if (blockBusy || state != false) continue
+                        if (blockBusy || state == null) continue
+                        reviewedBlockedAt = state.second
+                        if (state.first) continue
                         blocked = false
                     }
                     val fresh=owned.userProfile(userId).getOrNull()
@@ -185,8 +189,18 @@ internal fun MirrorUserPage(
         blockBusy = true; blockArmed = false
         actionScope.launch {
             try {
-                val confirmed = if (desired == null) owned.blockState(userId).getOrThrow() else {
-                    (if (desired) owned.block(userId) else owned.unblock(userId)).getOrThrow()
+                val timestamp = reviewedBlockedAt
+                val confirmed = if (desired == null || desired == false && timestamp == null) {
+                    val snapshot = owned.blockSnapshot(userId).getOrThrow()
+                    if (repository.attachmentSessionKey() != epoch) return@launch
+                    reviewedBlockedAt = snapshot.second
+                    if (desired == false && snapshot.first) {
+                        throw IllegalStateException("The block was refreshed. Review it before unblocking.")
+                    }
+                    snapshot.first
+                } else {
+                    (if (desired) owned.block(userId) else owned.unblockReviewed(userId, requireNotNull(timestamp))).getOrThrow()
+                    reviewedBlockedAt = null
                     desired
                 }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()

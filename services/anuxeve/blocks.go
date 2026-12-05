@@ -23,6 +23,7 @@ UPDATE connections SET state='none', requester=NULL, signal_kind='spark', revisi
 WHERE low_id=$3 AND high_id=$4 AND state<>'none' AND EXISTS (SELECT 1 FROM removed)`
 
 func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,native bool)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};peer:=r.PathValue("peer");ctx:=r.Context()
  low,high,err:=pair(owner,peer);if err!=nil{return err}
  var b struct{UserID string `json:"userId,omitempty"`;ClientID string `json:"clientId,omitempty"`;IntentAt string `json:"intentAt,omitempty"`}
@@ -71,10 +72,16 @@ func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,
   }
  }
  blocked,err:=blockState(ctx,tx,owner,peer);if err!=nil{return err}
+ var blockedAt any
+ if native&&blocked{
+  var stamp time.Time
+  if err=tx.QueryRowContext(ctx,"SELECT created_at FROM blocks WHERE blocker=$1 AND blocked=$2",owner,peer).Scan(&stamp);err!=nil{return err}
+  blockedAt=nativeStamp(stamp)
+ }
  if err=tx.Commit();err!=nil{return err}
  if !native{respond(w,200,map[string]any{"ownerId":owner,"peerId":peer,"blocked":blocked});return nil}
- result:=map[string]any{"ok":true,"blockReceiptVersion":1,"actorId":owner,"targetId":peer,"blocked":blocked}
- if b.ClientID!=""{result["stale"]=stale;result["replayed"]=replayed;result["intentAt"]=at}
+ result:=map[string]any{"ok":true,"blockReceiptVersion":1,"actorId":owner,"targetId":peer,"blocked":blocked,"blockedAt":blockedAt}
+ if b.ClientID!=""{result["stale"]=stale;result["replayed"]=replayed;result["intentAt"]=at;result["clientId"]=b.ClientID}
  respond(w,200,result);return nil
 }
 // A reviewed unblock can never clear a replacement block set on another device.

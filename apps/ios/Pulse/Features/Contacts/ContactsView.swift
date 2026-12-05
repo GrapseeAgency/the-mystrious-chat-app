@@ -581,15 +581,29 @@ final class ContactsViewModel: ObservableObject {
     }
 
     func block(_ user: WireUser, session: PulseSession) async {
-        let api = session.api, epoch = session.sessionGeneration
+        let api = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+        let gateway = PulseWalletOperations.gatewayKey(api.baseURL)
+        let journal = PulseSection8Journal.shared
+        guard let intent = journal.enqueueOrReusePairBlock(owner: api.userId, gateway: gateway, target: user.id) else {
+            session.toasts.show("Couldn’t save your block request.")
+            return
+        }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let stamp = formatter.string(from: Date(timeIntervalSince1970: Double(intent.intentAtMs) / 1000))
         do {
-            try await api.block(userId: user.id)
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            try await api.block(userId: user.id, clientId: intent.clientId, intentAt: stamp)
+            guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+            journal.confirm(owner: api.userId, clientId: intent.clientId)
             PulseHaptics.success()
             // Wave 6 - verbatim pair-toast (UserPage parity).
             session.toasts.show("Blocked \(user.name)")
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+            if (error as? PulseAPIClient.Failure)?.code == "stale_block_intent" {
+                journal.confirm(owner: api.userId, clientId: intent.clientId)
+            }
             session.toasts.show(ChatsViewModel.describe(error))
         }
     }

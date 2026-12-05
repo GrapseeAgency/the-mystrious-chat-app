@@ -58,6 +58,27 @@ final class PulseSection8Journal {
         return intent
     }
 
+    /// Retry only from a new explicit action, and never replay another gateway's intent.
+    func enqueueOrReusePairBlock(owner: String, gateway: String, target: String) -> Intent? {
+        guard !owner.isEmpty, !gateway.isEmpty, !target.isEmpty else { return nil }
+        if let data = defaults.data(forKey: key(owner)),
+           (try? JSONDecoder().decode([Intent].self, from: data)) == nil { return nil }
+        let payload = ["_gateway": gateway]
+        if let prior = read(owner).last(where: { $0.kind == "block" && $0.targetId == target && $0.payload == payload }) {
+            return prior
+        }
+        let intent = enqueue(owner: owner, kind: "block", targetId: target, payload: payload)
+        return !lastWriteFailed && read(owner).contains(where: { $0.clientId == intent.clientId }) ? intent : nil
+    }
+
+    func retirePairBlockAfterReviewedUnblock(owner: String, gateway: String, target: String) {
+        let intents = read(owner)
+        let retained = intents.filter {
+            !($0.kind == "block" && $0.targetId == target && $0.payload["_gateway"] == gateway)
+        }
+        if retained.count != intents.count { write(owner, retained) }
+    }
+
     /// A delayed or malformed receipt must leave the original publication
     /// recoverable. Reuse a matching pending body, scoped to its gateway.
     func enqueueOrReuseStory(owner: String, gateway: String, payload: [String: String]) -> Intent? {

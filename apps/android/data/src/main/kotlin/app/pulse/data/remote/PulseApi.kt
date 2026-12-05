@@ -3157,22 +3157,28 @@ class PulseApi(
         ) { safetyReceipt(it, viewerId, peerId, false); PulseJson.decodeFromString(VerifyAckDto.serializer(), it) }
 
     /** GET /api/users/{id}/block?userId= → pair state (drives Block/Unblock label). */
-    private fun blockReceipt(text: String, actor: String, target: String, desired: Boolean? = null): BlockStateDto {
+    private fun blockReceipt(text: String, actor: String, target: String, desired: Boolean? = null, clientId: String? = null, intentAt: String? = null): BlockStateDto {
         val raw = PulseJson.parseToJsonElement(text) as? JsonObject
             ?: throw kotlinx.serialization.SerializationException("Block receipt is missing")
         val state = PulseJson.decodeFromString(BlockStateDto.serializer(), text)
         if (raw["ok"] != JsonPrimitive(true) || raw["blockReceiptVersion"] != JsonPrimitive(1) ||
             raw["actorId"] != JsonPrimitive(actor) || raw["targetId"] != JsonPrimitive(target) ||
-            raw["blocked"] != JsonPrimitive(state.blocked) || (desired != null && state.blocked != desired))
+            raw["blocked"] != JsonPrimitive(state.blocked) || (desired != null && state.blocked != desired && !(state.stale == true && clientId != null)))
             throw kotlinx.serialization.SerializationException("The requested block state was not confirmed")
         if (state.intentAt != null && runCatching { java.time.Instant.parse(state.intentAt) }.isFailure)
             throw kotlinx.serialization.SerializationException("The block intent watermark was not a timestamp")
+        if (clientId != null && (runCatching { java.time.Instant.parse(state.intentAt ?: "") ==
+                java.time.Instant.parse(intentAt ?: "") }.getOrDefault(false) == false ||
+                (raw.containsKey("clientId") && raw["clientId"] != JsonPrimitive(clientId)))) {
+            throw kotlinx.serialization.SerializationException("The block response did not confirm this intent.")
+        }
         return state
     }
     suspend fun blockState(targetId: String, actorId: String): PulseResult<BlockStateDto> =
         get(
             "/api/users/" + java.net.URLEncoder.encode(targetId, "UTF-8") + "/block?userId=" +
                 java.net.URLEncoder.encode(actorId, "UTF-8"),
+            fresh = true,
         ) {
             blockReceipt(it, actorId, targetId)
         }
@@ -3189,7 +3195,7 @@ class PulseApi(
                 if (clientId != null) put("clientId", clientId)
                 if (intentAt != null) put("intentAt", intentAt)
             },
-        ) { blockReceipt(it, actorId, targetId, true) }
+        ) { blockReceipt(it, actorId, targetId, true, clientId, intentAt) }
 
     /** DELETE /api/users/{id}/block?userId= - idempotent unblock (POST /unblock does NOT exist).
      * Section 8 item 6: a durable offline intent carries clientId + intentAt in the BODY. */
@@ -3201,7 +3207,7 @@ class PulseApi(
                 if (clientId != null) put("clientId", clientId)
                 if (intentAt != null) put("intentAt", intentAt)
             },
-        ) { blockReceipt(it, actorId, targetId, false) }
+        ) { blockReceipt(it, actorId, targetId, false, clientId, intentAt) }
 
     suspend fun unblockReviewed(targetId: String, actorId: String, blockedAt: String): PulseResult<BlockStateDto> =
         post("/api/users/" + anuxeveQuery(targetId) + "/block-review", buildJsonObject {

@@ -102,6 +102,7 @@ class UserPageViewModel @Inject constructor(
         val statsError: Boolean = false,
         val blocked: Boolean = false,
         val blockKnown: Boolean = false,
+        val reviewedBlockedAt: String? = null,
         val reasons: List<String> = emptyList(),
         val shared: List<Conversation> = emptyList(),
         val sharedOverflow: Int = 0,
@@ -130,7 +131,7 @@ class UserPageViewModel @Inject constructor(
                 coroutineContext.ensureActive(); if (!owns()) return@launch
                 val stats = owned.userStats(id)
                 coroutineContext.ensureActive(); if (!owns()) return@launch
-                val blocked = owned.blockState(id)
+                val blocked = owned.blockSnapshot(id)
                 coroutineContext.ensureActive(); if (!owns()) return@launch
                 val reasons = owned.myReportReasons(id)
                 coroutineContext.ensureActive(); if (!owns()) return@launch
@@ -138,7 +139,7 @@ class UserPageViewModel @Inject constructor(
                 val shared = owned.observeConversations().first().filter { it.memberIds.contains(id) && mine != null && it.memberIds.contains(mine) }
                 coroutineContext.ensureActive(); if (!owns()) return@launch
                 _state.value = State(loading = false, profile = profile, stats = stats.getOrNull(), statsError = stats.isFailure,
-                    blocked = blocked.getOrDefault(false), blockKnown = blocked.isSuccess, reasons = reasons.getOrDefault(emptyList()),
+                    blocked = blocked.getOrNull()?.first == true, blockKnown = blocked.isSuccess, reviewedBlockedAt = blocked.getOrNull()?.second, reasons = reasons.getOrDefault(emptyList()),
                     shared = shared.take(3), sharedOverflow = (shared.size - 3).coerceAtLeast(0))
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
@@ -171,15 +172,16 @@ class UserPageViewModel @Inject constructor(
     fun toggleBlock() {
         val snapshot = _state.value
         act { owned, profile, owns ->
-            if (!snapshot.blockKnown) {
-                val fresh = owned.blockState(profile.id).getOrThrow()
+            if (!snapshot.blockKnown || (snapshot.blocked && snapshot.reviewedBlockedAt == null)) {
+                val fresh = owned.blockSnapshot(profile.id).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (owns()) _state.value = _state.value.copy(blocked = fresh, blockKnown = true)
+                if (owns()) _state.value = _state.value.copy(blocked = fresh.first, blockKnown = true, reviewedBlockedAt = fresh.second,
+                    notice = if (fresh.first && fresh.second == null) "Review this account in Blocked Accounts before unblocking." else null)
             } else {
                 val desired = !snapshot.blocked
-                (if (desired) owned.block(profile.id) else owned.unblock(profile.id)).getOrThrow()
+                (if (desired) owned.block(profile.id) else owned.unblockReviewed(profile.id, requireNotNull(snapshot.reviewedBlockedAt))).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (owns()) _state.value = _state.value.copy(blocked = desired, blockKnown = true,
+                if (owns()) _state.value = _state.value.copy(blocked = desired, blockKnown = true, reviewedBlockedAt = null,
                     notice = (if (desired) "Blocked " else "Unblocked ") + profile.firstName)
             }
         }
