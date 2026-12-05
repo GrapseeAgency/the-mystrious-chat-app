@@ -92,18 +92,33 @@ func (s *server) readStoryMedia(w http.ResponseWriter,r *http.Request)error{
 func (s *server) viewStory(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- var author string
- err=tx.QueryRowContext(ctx,"SELECT author_id FROM stories s WHERE s.id=$2 AND "+storyAllowed,owner,id).Scan(&author)
- if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err}
+ author,err:=authorizeStoryView(ctx,tx,r,owner,id);if err!=nil{return err}
  share,err:=recordSharedStoryView(ctx,tx,id,owner,author);if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ownerId":owner,"storyId":id,"recorded":share&&owner!=author});return nil
 }
 
-// The caller holds the viewer account lock and has confirmed current Story
-// access. Never create a receipt while sharing is off: a later opt-in must
+// Bind the author, lock both sides in account order, then check visibility
+// again. A deletion, audience change or block that won the lock cannot be
+// followed by a receipt admitted from the old snapshot.
+func authorizeStoryView(ctx context.Context,tx *sql.Tx,r *http.Request,viewer,id string)(string,error){
+ var author string
+ err:=tx.QueryRowContext(ctx,"SELECT s.author_id FROM stories s WHERE s.id=$2 AND "+storyAllowed,viewer,id).Scan(&author)
+ if errors.Is(err,sql.ErrNoRows){return "",fail(404,"Story unavailable.")};if err!=nil{return "",err}
+ accounts:=[]string{viewer}
+ if author!=viewer{accounts=append(accounts,author)}
+ if err=lockAccounts(ctx,tx,accounts...);err!=nil{return "",err}
+ if err=validSession(ctx,tx,r,viewer);err!=nil{return "",err}
+ var exact string
+ err=tx.QueryRowContext(ctx,`SELECT s.author_id FROM stories s WHERE s.id=$2 AND s.author_id=$3
+   AND s.expires_at>clock_timestamp() AND `+storyAllowed+` FOR SHARE OF s`,viewer,id,author).Scan(&exact)
+ if errors.Is(err,sql.ErrNoRows){return "",fail(404,"Story unavailable.")};if err!=nil{return "",err}
+ return exact,nil
+}
+
+// The caller holds both account locks and shared story row access.
+// Never create a receipt while sharing is off: a later opt-in must
 // not expose a view made without consent. The existing read predicate still
 // hides previously shared receipts while sharing is off or access is gone.
 func recordSharedStoryView(ctx context.Context, tx *sql.Tx, storyID, viewer, author string) (bool, error) {

@@ -311,9 +311,7 @@ func (s *server) nativeStoryViewed(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")
  var b struct{RequesterID string `json:"requesterId"`};if err=decode(w,r,&b);err!=nil{return err};if err=nativeIdentity(r,owner,b.RequesterID);err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- var author string
- err=tx.QueryRowContext(ctx,"SELECT author_id FROM stories s WHERE s.id=$2 AND "+storyAllowed,owner,id).Scan(&author);if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err}
+ author,err:=authorizeStoryView(ctx,tx,r,owner,id);if err!=nil{return err}
  receipts,err:=recordSharedStoryView(ctx,tx,id,owner,author);if err!=nil{return err}
  count,_,err:=nativeCount(ctx,tx,id,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
