@@ -2008,8 +2008,9 @@ private struct ConnectionSignalPreferencesView: View {
                     Text("Turning a request type off affects new requests only.").font(.caption)
                 }
                 if let limit = receipt.connectionLimit {
-                    ConnectionLimitEditor(limit: limit, activeConnections: receipt.activeConnections, disabled: loading || pending != nil || error != nil) {
-                        queue(Change(limit: $0), from: receipt)
+                    ConnectionLimitEditor(limit: limit, activeConnections: receipt.activeConnections, disabled: loading || pending != nil || error != nil) { value, reviewedUsage in
+                        guard self.receipt?.activeConnections == reviewedUsage else { return }
+                        queue(Change(limit: value), from: receipt)
                     }.id("\(receipt.ownerId):\(receipt.revision):\(limit)")
                 }
             }
@@ -2088,13 +2089,19 @@ private struct ConnectionSignalPreferencesView: View {
 }
 
 private struct ConnectionLimitEditor: View {
+    private struct Review {
+        let proposed: Int
+        let usage: Int64?
+    }
+
     let limit: Int
     let activeConnections: Int64?
     let disabled: Bool
-    let save: (Int) -> Void
+    let save: (Int, Int64?) -> Void
     @State private var text: String
+    @State private var review: Review?
 
-    init(limit: Int, activeConnections: Int64?, disabled: Bool, save: @escaping (Int) -> Void) {
+    init(limit: Int, activeConnections: Int64?, disabled: Bool, save: @escaping (Int, Int64?) -> Void) {
         self.limit = limit
         self.activeConnections = activeConnections
         self.disabled = disabled
@@ -2127,8 +2134,29 @@ private struct ConnectionLimitEditor: View {
             if !text.isEmpty && value == nil {
                 Text("Enter a smaller number.").font(.caption).foregroundStyle(.red)
             }
-            Button("Save limit") { if let value { save(value) } }
-                .disabled(disabled || value == nil || value == limit)
+            Button("Save limit") {
+                guard let value else { return }
+                if value > 0, activeConnections.map({ $0 >= Int64(value) }) ?? true {
+                    review = Review(proposed: value, usage: activeConnections)
+                } else { save(value, activeConnections) }
+            }.disabled(disabled || value == nil || value == limit)
+        }
+        .alert("Review connection limit", isPresented: Binding(
+            get: { review != nil },
+            set: { if !$0 { review = nil } }
+        ), presenting: review) { reviewed in
+            if reviewed.usage == activeConnections && !disabled {
+                Button("Save limit") { save(reviewed.proposed, reviewed.usage) }
+            }
+            Button("Keep editing", role: .cancel) {}
+        } message: { reviewed in
+            if reviewed.usage != activeConnections {
+                Text("Connection usage changed. Close this review and check the new usage before saving.")
+            } else if let count = reviewed.usage {
+                Text("You have \(count) active connections. A limit of \(reviewed.proposed) pauses new accepts until usage is below it. Existing connections stay.")
+            } else {
+                Text("Current usage is unavailable. A limit of \(reviewed.proposed) pauses new accepts if usage reaches it. Existing connections stay.")
+            }
         }
     }
 }

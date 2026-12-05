@@ -2340,6 +2340,9 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
             receipt?.let { saved ->
                 saved.connectionLimit?.let { limit ->
                     var input by remember(owner, epoch, saved.revision, limit) { mutableStateOf(limit.toString()) }
+                    var reviewedLimit by remember(owner, epoch, saved.revision, limit, foregroundStamp) {
+                        mutableStateOf<Pair<Int, Long?>?>(null)
+                    }
                     val value = input.toIntOrNull()
                     Text("Connection limit", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
                     Text("Applies to future connections. Existing connections stay in place. Set 0 for no limit.",
@@ -2374,8 +2377,37 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
                     }
                     androidx.compose.material3.TextButton(
                         enabled = !busy && error == null && value != null && value != limit,
-                        onClick = { value?.let { save(saved, limit = it) } },
+                        onClick = {
+                            val proposed = value ?: return@TextButton
+                            val usage = saved.activeConnections
+                            if (proposed > 0 && (usage == null || usage >= proposed.toLong())) {
+                                reviewedLimit = proposed to usage
+                            } else save(saved, limit = proposed)
+                        },
                     ) { Text("Save limit", color = BotanicalChrome.accent) }
+                    reviewedLimit?.let { (proposed, reviewedUsage) ->
+                        val sameUsage = saved.activeConnections == reviewedUsage
+                        androidx.compose.material3.AlertDialog(
+                            onDismissRequest = { reviewedLimit = null },
+                            title = { Text("Review connection limit") },
+                            text = {
+                                Text(when {
+                                    !sameUsage -> "Connection usage changed. Close this review and check the new usage before saving."
+                                    reviewedUsage == null -> "Current usage is unavailable. A limit of $proposed pauses new accepts if usage reaches it. Existing connections stay."
+                                    else -> "You have $reviewedUsage active connections. A limit of $proposed pauses new accepts until usage is below it. Existing connections stay."
+                                })
+                            },
+                            confirmButton = {
+                                androidx.compose.material3.TextButton(enabled = sameUsage && !busy && error == null, onClick = {
+                                    reviewedLimit = null
+                                    if (receipt?.activeConnections == reviewedUsage) save(saved, limit = proposed)
+                                }) { Text("Save limit") }
+                            },
+                            dismissButton = {
+                                androidx.compose.material3.TextButton(onClick = { reviewedLimit = null }) { Text("Keep editing") }
+                            },
+                        )
+                    }
                 }
             }
             if (busy) Text(if (saving) "Waiting for server confirmation…" else "Checking preference…",
