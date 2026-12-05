@@ -596,6 +596,7 @@ class PulseRepositoryImpl constructor(
         var nextHintRepair=0L
         var streamHint=false
         var nextHeartbeat=0L
+        var activityRevision=0L
         var publishedProfileAudio=false
         var failures=0
         var oldTypers=emptyList<app.pulse.protocol.AnuxeveLiveTyper>()
@@ -609,7 +610,7 @@ class PulseRepositoryImpl constructor(
                     stream = null
                     hints.tryReceive()
                     streamHint=false
-                    nextHeartbeat=0L;publishedProfileAudio=false
+                    nextHeartbeat=0L;publishedProfileAudio=false;activityRevision=0L
                     connectedFlow.value=false;onlineIds.value=emptySet()
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                     oldTypers=emptyList();fingerprint=null
@@ -637,6 +638,7 @@ class PulseRepositoryImpl constructor(
                 if(!foregroundProcess())continue
                 if(result is PulseResult.Failure){
                     connectedFlow.value=false;onlineIds.value=emptySet();fingerprint=null
+                    nextHeartbeat=0L;activityRevision=0L
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                     oldTypers=emptyList()
                     if(result.kind==PulseResult.Failure.Kind.AUTH)return
@@ -651,10 +653,17 @@ class PulseRepositoryImpl constructor(
                 if(!app.pulse.core.presence.AnuxeveForegroundActivity.canRenewPresence(profileAudio)){
                     // Presence expires naturally; don't stop transport or push
                     // recovery just because the untouched app is idle.
-                    nextHeartbeat=0L;publishedProfileAudio=false
+                    nextHeartbeat=0L;publishedProfileAudio=false;activityRevision=0L
                 }else if(now>=nextHeartbeat||profileAudio!=publishedProfileAudio){
-                    val heartbeat=api.anuxevePresence(owner,profileAudio)
-                    if(heartbeat is PulseResult.Success){nextHeartbeat=now+15_000;publishedProfileAudio=profileAudio}
+                    val heartbeat=api.anuxevePresence(owner,profileAudio,activityRevision)
+                    if(!current())return
+                    if(!foregroundProcess())continue
+                    if(heartbeat is PulseResult.Success){
+                        val newConsent=heartbeat.value>0L&&heartbeat.value!=activityRevision
+                        activityRevision=heartbeat.value
+                        nextHeartbeat=now+(if(newConsent)2_000L else 15_000L)
+                        publishedProfileAudio=profileAudio
+                    }else activityRevision=0L
                 }
                 if(!current())return
                 oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}

@@ -93,17 +93,26 @@ func (s *server) nativeActivityPresence(w http.ResponseWriter,r *http.Request) e
 
 // Only first-party activity classes are supplied by a foreground native
 // client, and nothing is stored unless this owner currently shares activity.
-func renewNativeForegroundActivity(ctx context.Context,tx *sql.Tx,owner,sessionHash,kind string)error{
+func renewNativeForegroundActivity(ctx context.Context,tx *sql.Tx,owner,sessionHash,kind string,expected int64)(int64,error){
  var ready bool
- if err:=tx.QueryRowContext(ctx,`SELECT to_regclass('native_activity_sharing') IS NOT NULL AND to_regclass('native_activity_leases') IS NOT NULL`).Scan(&ready);err!=nil||!ready{return err}
+ if err:=tx.QueryRowContext(ctx,`SELECT to_regclass('native_activity_sharing') IS NOT NULL AND to_regclass('native_activity_leases') IS NOT NULL`).Scan(&ready);err!=nil||!ready{return 0,err}
+ // The caller holds the account lock. A queued heartbeat from a prior
+ // consent epoch must not be repurposed after consent is revoked/re-enabled.
+ var revision int64
+ if err:=tx.QueryRowContext(ctx,`SELECT coalesce((
+  SELECT p.revision FROM native_activity_sharing p JOIN accounts a ON a.id=p.account_id
+  LEFT JOIN native_settings n ON n.account_id=a.id
+  WHERE p.account_id=$1 AND p.sharing AND a.presence<>'invisible'
+   AND n.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb),0)`,owner).Scan(&revision);err!=nil{return 0,err}
+ if revision<=0||expected!=revision{return revision,nil}
  _,err:=tx.ExecContext(ctx,`INSERT INTO native_activity_leases(session_hash,account_id,kind,revision,expires_at)
   SELECT $2,p.account_id,$3,p.revision,clock_timestamp()+interval '30 seconds'
   FROM native_activity_sharing p JOIN accounts a ON a.id=p.account_id LEFT JOIN native_settings n ON n.account_id=a.id
-  WHERE p.account_id=$1 AND p.sharing AND a.presence<>'invisible'
+  WHERE p.account_id=$1 AND p.sharing AND p.revision=$4 AND a.presence<>'invisible'
    AND n.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb
   ON CONFLICT(session_hash) DO UPDATE SET kind=excluded.kind,revision=excluded.revision,expires_at=excluded.expires_at
   WHERE native_activity_leases.kind<>excluded.kind
     OR native_activity_leases.expires_at<clock_timestamp()+interval '18 seconds'
-    OR native_activity_leases.revision<>excluded.revision`,owner,sessionHash,kind)
- return err
+    OR native_activity_leases.revision<>excluded.revision`,owner,sessionHash,kind,expected)
+ return revision,err
 }

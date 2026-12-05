@@ -155,7 +155,10 @@ func (s *server) nativeDirectory(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) presenceHeartbeat(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
- var signal struct{ProfileAudio bool `json:"profileAudio"`}
+ var signal struct{
+  ProfileAudio bool `json:"profileAudio"`
+  ActivityRevision int64 `json:"activityRevision"`
+ }
  if r.ContentLength!=0{if err=decode(w,r,&signal);err!=nil{return err}}
  kind:="anuxeve";if signal.ProfileAudio{kind="profile-audio"}
  // Serialize with privacy changes so an in-flight heartbeat cannot republish
@@ -164,9 +167,10 @@ func (s *server) presenceHeartbeat(w http.ResponseWriter,r *http.Request)error{
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err}
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  _,err=tx.ExecContext(ctx,"UPDATE accounts SET last_active_at=now() WHERE id=$1 AND presence<>'invisible' AND (SELECT extras->'lastSeenVisible' FROM native_settings WHERE account_id=$1) IS DISTINCT FROM 'false'::jsonb AND (last_active_at IS NULL OR last_active_at<now()-interval '8 seconds')",owner);if err!=nil{return err}
- if err=renewNativeForegroundActivity(ctx,tx,owner,hashToken(bearer(r)),kind);err!=nil{return err}
+ revision,err:=renewNativeForegroundActivity(ctx,tx,owner,hashToken(bearer(r)),kind,signal.ActivityRevision);if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ok":true,"ownerId":owner});return nil
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,map[string]any{"ok":true,"ownerId":owner,"activityRevision":revision});return nil
 }
 
 // Room headers need only the exact DM peer's presence, not a profile or a

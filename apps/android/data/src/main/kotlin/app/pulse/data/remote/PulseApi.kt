@@ -518,8 +518,16 @@ class PulseApi(
         }
     suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =
         get("/api/v2/native-live"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
-    suspend fun anuxevePresence(owner:String,profileAudio:Boolean):PulseResult<Unit> =
-        post("/api/v2/presence",jsonOf("profileAudio" to profileAudio)){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["ok"]==JsonPrimitive(true))}
+    suspend fun anuxevePresence(owner:String,profileAudio:Boolean,activityRevision:Long):PulseResult<Long> =
+        post("/api/v2/presence", buildJsonObject {
+            put("profileAudio", profileAudio)
+            if (activityRevision > 0L) put("activityRevision", activityRevision)
+        }) { raw ->
+            val r = PulseJson.parseToJsonElement(raw).jsonObject
+            require(r["ownerId"] == JsonPrimitive(owner) && r["ok"] == JsonPrimitive(true))
+            val revision = r["activityRevision"] as? JsonPrimitive
+            revision?.takeUnless { it.isString }?.content?.toLongOrNull()?.takeIf { it > 0L } ?: 0L
+        }
     suspend fun anuxeveTyping(owner:String,room:String,active:Boolean):PulseResult<Unit> =
         post("/api/v2/rooms/"+anuxeveQuery(room)+"/typing",buildJsonObject{put("active",active)}){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["roomId"]==JsonPrimitive(room))}
     // conversations

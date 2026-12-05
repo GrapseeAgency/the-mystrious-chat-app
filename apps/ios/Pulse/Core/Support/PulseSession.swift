@@ -1849,6 +1849,7 @@ public final class PulseSession: ObservableObject {
         nativeGroupTransport?.start()
         var fingerprint: String?
         var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
+        var activityRevision:Int64=0
         var publishedProfileAudio=false
         var nextHintRepair: TimeInterval = 0
         var failures=0
@@ -1858,7 +1859,7 @@ public final class PulseSession: ObservableObject {
         while current() && goLiveMode{
             if !isForeground{
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
-                nextHeartbeat=0;publishedProfileAudio=false
+                nextHeartbeat=0;publishedProfileAudio=false;activityRevision=0
                 do{try await Task.sleep(nanoseconds:2_000_000_000)}catch{return};continue
             }
             if nativeRefreshStream == nil {
@@ -1893,10 +1894,13 @@ public final class PulseSession: ObservableObject {
                 if !canRenew {
                     // Existing timeout expresses Away, then Offline; keep
                     // messages/call signaling subscribed independently.
-                    nextHeartbeat=0;publishedProfileAudio=false
+                    nextHeartbeat=0;publishedProfileAudio=false;activityRevision=0
                 } else if now>=nextHeartbeat || profileAudio != publishedProfileAudio {
-                    try await client.anuxevePresence(profileAudio:profileAudio)
-                    nextHeartbeat=now+15;publishedProfileAudio=profileAudio
+                    let revision=try await client.anuxevePresence(profileAudio:profileAudio,activityRevision:activityRevision)
+                    guard current(),isForeground else{continue}
+                    let newConsent=revision>0 && revision != activityRevision
+                    activityRevision=revision
+                    nextHeartbeat=now+(newConsent ? 2 : 15);publishedProfileAudio=profileAudio
                 }
                 guard current(),isForeground else{continue}
                 if reconnected{
@@ -1938,6 +1942,7 @@ public final class PulseSession: ObservableObject {
             }catch{
                 guard current() else{return}
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
+                nextHeartbeat=0;activityRevision=0
                 if let failure=error as? PulseAPIClient.Failure,failure.kind == .auth{noteAuthFailure(failure.message);return}
                 failures=min(failures+1,5)
                 let delay=max(min(30,1<<failures),(error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
