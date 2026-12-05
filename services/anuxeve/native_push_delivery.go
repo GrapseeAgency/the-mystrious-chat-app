@@ -10,6 +10,8 @@ import (
 
 // The saved message and its delivery requests commit together. No work is
 // enqueued when neither provider is configured, and no replay queues twice.
+// A reveal is an in-app event, never permission to alert about the original
+// masked send on a lock screen, even if a legacy job is already queued.
 func (s *server) queueNativeMessagePush(ctx context.Context,tx *sql.Tx,id,room string)error{
  if s.push==nil{return nil}
  _,err:=tx.ExecContext(ctx,`INSERT INTO native_push_outbox(message_id,device_id,device_revision,expires_at)
@@ -24,8 +26,7 @@ func (s *server) queueNativeMessagePush(ctx context.Context,tx *sql.Tx,id,room s
  JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
  JOIN accounts a ON a.id=d.account_id
  WHERE m.id=$1 AND r.id=$2 AND se.revoked_at IS NULL AND se.expires_at>now() AND a.presence<>'dnd'
- AND NOT EXISTS(SELECT 1 FROM native_mask_messages b JOIN native_mask_sessions s ON s.id=b.session_id
-  WHERE b.message_id=m.id AND `+nativeMaskIdentityHidden("s","d.account_id","m")+`)
+ AND NOT EXISTS(SELECT 1 FROM native_mask_messages b WHERE b.message_id=m.id)
  AND (($3 AND d.platform='android') OR ($4 AND d.platform='ios' AND d.apns_environment IS NOT NULL))
  AND `+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
@@ -84,8 +85,7 @@ func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJ
  LEFT JOIN native_settings p ON p.account_id=d.account_id
  WHERE q.message_id=$1 AND q.device_id=$2 AND q.attempts=$3 AND q.expires_at>now()
  AND a.presence<>'dnd' AND se.revoked_at IS NULL AND se.expires_at>now()
- AND NOT EXISTS(SELECT 1 FROM native_mask_messages b JOIN native_mask_sessions masked ON masked.id=b.session_id
-  WHERE b.message_id=m.id AND `+nativeMaskIdentityHidden("masked","d.account_id","m")+`)
+ AND NOT EXISTS(SELECT 1 FROM native_mask_messages b WHERE b.message_id=m.id)
  AND `+liveMessage+" AND "+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
  AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=d.account_id)`,job.message,job.device,job.attempt).
@@ -106,12 +106,13 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  notice,revision,ready,err:=s.authorizedNativeMessagePush(ctx,job)
  if err!=nil{return err}
  if !ready{return s.finishNativePush(ctx,job,false)}
- if notice.priority{
-  platform,environment:=notice.platform,notice.environment
-  notice.refreshPriority=func(ctx context.Context)(nativePushMessage,bool,error){
-   latest,rev,ok,err:=s.authorizedNativeMessagePush(ctx,job)
-   return latest,ok&&rev==revision&&latest.platform==platform&&latest.environment==environment,err
-  }
+ platform,environment:=notice.platform,notice.environment
+ // Provider token acquisition can wait on a network call or a shared cache
+ // lock. Recheck every ordinary and priority message after that wait, with
+ // the same claimed attempt, device binding and provider environment.
+ notice.refreshMessagePolicy=func(ctx context.Context)(nativePushMessage,bool,error){
+  latest,rev,ok,err:=s.authorizedNativeMessagePush(ctx,job)
+  return latest,ok&&rev==revision&&latest.platform==platform&&latest.environment==environment,err
  }
  result:=s.push.sendMessage(ctx,notice)
  if result.unregistered{

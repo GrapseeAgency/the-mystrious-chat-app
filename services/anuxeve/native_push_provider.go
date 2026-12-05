@@ -165,7 +165,7 @@ type nativePushMessage struct {
  callID,callMode,soundPack string
  expiresAt time.Time
  sound,vibrate,quiet,priority bool
- refreshPriority func(context.Context)(nativePushMessage,bool,error)
+ refreshMessagePolicy func(context.Context)(nativePushMessage,bool,error)
 }
 
 type nativePushResult struct {
@@ -187,13 +187,15 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
  default:return nativePushResult{}
  }
  if err!=nil{return nativePushResult{retry:true}}
- if n.priority{
-  if n.refreshPriority==nil{n.priority=false}else{
-   latest,eligible,refreshErr:=n.refreshPriority(ctx)
-   if refreshErr!=nil{return nativePushResult{retry:true}}
-   if !eligible{return nativePushResult{}}
-   n=latest
-  }
+ if n.refreshMessagePolicy!=nil{
+  latest,eligible,refreshErr:=n.refreshMessagePolicy(ctx)
+  if refreshErr!=nil{return nativePushResult{retry:true}}
+  if !eligible{return nativePushResult{}}
+  n=latest
+ }else{
+  // Call and read-state jobs do not enter the message policy pipeline.
+  // Never elevate an alert directly from a snapshot taken before dispatch.
+  n.priority=false
  }
  now:=time.Now()
  if !n.expiresAt.After(now){return nativePushResult{}}
