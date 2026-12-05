@@ -7239,17 +7239,49 @@ class PulseRepositoryImpl constructor(
     override fun observeCallLog(): Flow<List<CallLogEntry>> =
         callLogDao.observeAll().map { rows -> rows.map { it.toDomain() } }
 
-    override suspend fun refreshCallLog(): Result<List<CallLogEntry>> =
-        when (val r = api.callLogs(viewerId ?: "")) {
-            is PulseResult.Success -> {
-                val items = r.value.items.map { it.toDomain() }
-                callLogDao.upsertAll(items.map { CallLogCacheEntity.from(it) })
-                // Server is truth - prune rows it no longer lists (cap 50).
-                callLogDao.deleteNotIn(items.map { it.id })
-                Result.success(items)
-            }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+    private val callHistoryRevision = java.util.concurrent.atomic.AtomicLong()
+    private val callHistoryCacheMutex = Mutex()
+    private class SupersededCallHistory : IllegalStateException()
+
+    override suspend fun refreshCallLog(): Result<List<CallLogEntry>> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in call session"))
+        val revision = callHistoryRevision.incrementAndGet()
+        fun requireSnapshot() {
+            requireSignedRoomRead(binding)
+            if (callHistoryRevision.get() != revision) throw SupersededCallHistory()
         }
+        return try {
+            val result = inSignedGateway(binding) { it.callLogs(binding.account.owner) }
+            requireSnapshot()
+            when (result) {
+                is PulseResult.Success -> {
+                    val items = result.value.items.map { it.toDomain() }
+                    callHistoryCacheMutex.withLock {
+                        database.withTransaction {
+                            kotlin.coroutines.coroutineContext.ensureActive()
+                            requireSnapshot()
+                            callLogDao.upsertAll(items.map { CallLogCacheEntity.from(it) })
+                            callLogDao.deleteNotIn(items.map { it.id })
+                            requireSnapshot()
+                            kotlin.coroutines.coroutineContext.ensureActive()
+                        }
+                    }
+                    requireSignedRoomRead(binding)
+                    Result.success(items)
+                }
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(result))
+            }
+        } catch (_: SupersededCallHistory) {
+            // A newer refresh or local call-log commit owns the cache.
+            val retained = callLogDao.all().map { it.toDomain() }
+            requireSignedRoomRead(binding)
+            Result.success(retained)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            Result.failure(failure)
+        }
+    }
 
     override suspend fun writeCallLog(entry: CallLogEntry): Result<Unit> {
         if(goLiveMode){return refreshCallLog().map{Unit}}
@@ -7262,7 +7294,13 @@ class PulseRepositoryImpl constructor(
             if (entry.durationSec > 0) put("durationSec", entry.durationSec)
         }
         // Instant local visibility - the refresh reconciles the server id later.
-        callLogDao.upsert(CallLogCacheEntity.from(entry))
+        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
+        val epoch = attachmentSession
+        callHistoryCacheMutex.withLock {
+            requireConversationOwner(owner, epoch)
+            callHistoryRevision.incrementAndGet()
+            callLogDao.upsert(CallLogCacheEntity.from(entry))
+        }
         return postCallLog(payload)
     }
 

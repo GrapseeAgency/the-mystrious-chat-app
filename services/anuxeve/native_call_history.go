@@ -9,6 +9,7 @@ import (
 // completed/missed row or write the same call twice. Duration is the server's
 // accepted signaling interval, not a claim of measured media connectivity.
 func(s *server) nativeCallHistory(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  if r.URL.Query().Get("userId")!=owner{return fail(403,"Call history owner mismatch.")}
  ctx:=r.Context()
@@ -33,5 +34,5 @@ func(s *server) nativeCallHistory(w http.ResponseWriter,r *http.Request)error{
  }
  if err=rows.Err();err!=nil{return err};rows.Close()
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"items":items});return nil
+ respond(w,200,map[string]any{"callHistoryVersion":1,"ownerId":owner,"completeWindow":true,"items":items});return nil
 }

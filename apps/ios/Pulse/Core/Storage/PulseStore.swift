@@ -2397,11 +2397,8 @@ public final class PulseStore: Sendable {
                 peerAvatar: item.peer?.avatar,
             )
         }
-        try upsert(callLog: rows)
-        // Server truth - prune rows the endpoint no longer lists (the cap
-        // prune inside upsert(callLog:) is NOT enough: locally-written rows
-        // that failed their POST must not outlive the server's own list).
         try dbQueue.write { db in
+            for row in rows { try row.save(db) }
             let keep = Set(rows.map(\.id))
             let stale = try String.fetchAll(db, sql: "SELECT id FROM callLogCache")
             for id in stale where !keep.contains(id) {

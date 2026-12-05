@@ -100,14 +100,18 @@ struct CallsHistoryView: View {
             loadError = "Call history is not available for this session."
             return
         }
+        let client = session.api
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         do {
-            let items = try await session.api.callHistory(userId: viewer.id)
-            guard !Task.isCancelled, session.sessionGeneration == epoch, refreshTicket == ticket, session.store === store else { return }
+            let items = try await client.callHistory(userId: viewer.id)
+            guard !Task.isCancelled, refreshTicket == ticket,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             try store.syncCallLog(from: items)
             rows = try store.callLog()
             loadError = nil
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, refreshTicket == ticket else { return }
+            guard !Task.isCancelled, refreshTicket == ticket,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             loadError = ChatsViewModel.describe(error)
         }
     }
@@ -116,7 +120,7 @@ struct CallsHistoryView: View {
     /// (conversation id + denormalized peer + voice/video kind), so no
     /// conversation fetch is required. Missing engine → honest toast.
     private func redial(_ row: CallLogEntry) {
-        guard ownerEpoch == session.sessionGeneration, redialBusyId == nil else { return }
+        guard ownerEpoch == session.sessionGeneration, redialBusyId == nil, !row.peerId.isEmpty else { return }
         guard let engine = session.callEngine else {
             session.toasts.show("Calls aren't ready yet - try again in a moment")
             return

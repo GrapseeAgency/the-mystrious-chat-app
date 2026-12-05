@@ -13,6 +13,7 @@ import app.pulse.protocol.BlockedPageDto
 import app.pulse.protocol.BlockStateDto
 import app.pulse.protocol.CallLogCreatedDto
 import app.pulse.protocol.CallLogsPageDto
+import app.pulse.protocol.CallLogItemDto
 import app.pulse.protocol.ChannelCreatedDto
 import app.pulse.protocol.ChannelsPageDto
 import app.pulse.protocol.ChatMessageDto
@@ -2262,10 +2263,36 @@ class PulseApi(
             app.pulse.domain.model.GroupCallHistoryPage(entries, page.nextCursor)
         }
 
-    /** GET /api/calls?userId= → { items } - newest-first history, server cap 50. */
+    /** Read an explicit, complete recent history window before pruning any local row. */
     suspend fun callLogs(userId: String): PulseResult<CallLogsPageDto> =
-        get("/api/calls?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
-            PulseJson.decodeFromString(CallLogsPageDto.serializer(), it)
+        get("/api/calls?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"), fresh = true) {
+            val raw = PulseJson.parseToJsonElement(it) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Missing call history")
+            val rows = raw["items"] as? kotlinx.serialization.json.JsonArray
+                ?: throw kotlinx.serialization.SerializationException("Missing call history rows")
+            val scoped = raw.containsKey("callHistoryVersion") || raw.containsKey("ownerId")
+            if (userId.isBlank() || rows.size > 50 || scoped &&
+                (raw["callHistoryVersion"] != JsonPrimitive(1) || raw["ownerId"] != JsonPrimitive(userId) ||
+                    raw["completeWindow"] != JsonPrimitive(true))) {
+                throw kotlinx.serialization.SerializationException("Call history was not confirmed for this account")
+            }
+            val items = rows.map { row ->
+                val item = PulseJson.decodeFromJsonElement(CallLogItemDto.serializer(), row)
+                val outgoing = item.callerId == userId
+                val peer = if (outgoing) item.calleeId else item.callerId
+                if (item.id.isBlank() || item.conversationId.isBlank() || item.callerId == item.calleeId ||
+                    !(outgoing || item.calleeId == userId) || peer.isBlank() || item.outgoing != outgoing ||
+                    (item.peer != null || scoped) && item.peer?.id != peer ||
+                    item.kind !in setOf("voice", "video") || item.status !in setOf("completed", "missed", "declined") ||
+                    item.durationSec < 0 || runCatching { java.time.Instant.parse(item.startedAt) }.isFailure) {
+                    throw kotlinx.serialization.SerializationException("Invalid call history row")
+                }
+                item
+            }
+            if (items.map { item -> item.id }.toSet().size != items.size) {
+                throw kotlinx.serialization.SerializationException("Duplicate call history rows")
+            }
+            CallLogsPageDto(items)
         }
 
     /**

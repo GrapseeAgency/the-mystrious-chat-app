@@ -3313,13 +3313,37 @@ public struct PulseAPIClient: Sendable {
 
     // calls (W3-b - Wave 3 native calls)
 
-    /// GET /api/calls?userId=X - the viewer's call log, newest first, server
-    /// cap 50. Rows where the viewer was caller OR callee are merged
-    /// server-side; each resolves the PEER + an `outgoing` flag.
+    /// Recent call history is a complete bounded window, not a full archive.
     public func callHistory(userId: String) async throws -> [WireCallLogItem] {
-        let query = userId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? userId
-        let page: WireCallLogPage = try await get("/api/calls?userId=\(query)")
-        return page.items ?? []
+        struct Window: Decodable {
+            let ownerId: String?
+            let callHistoryVersion: Int?
+            let completeWindow: Bool?
+            let items: [WireCallLogItem]
+        }
+        guard userId == self.userId, authToken?.isEmpty == false else { throw CancellationError() }
+        var request = URLRequest(url: url("/api/calls?userId=\(q(userId))"), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let page = try decoder.decode(Window.self, from: data)
+        let scoped = raw?.keys.contains("ownerId") == true || raw?.keys.contains("callHistoryVersion") == true
+        guard page.items.count <= 50,
+              !scoped || (page.callHistoryVersion == 1 && page.completeWindow == true && page.ownerId == userId),
+              Set(page.items.map(\.id)).count == page.items.count,
+              page.items.allSatisfy({ row in
+                  let outgoing = row.callerId == userId
+                  let peer = outgoing ? row.calleeId : row.callerId
+                  return !row.id.isEmpty && !row.conversationId.isEmpty && row.callerId != row.calleeId &&
+                      (outgoing || row.calleeId == userId) && !peer.isEmpty && row.outgoing == outgoing &&
+                      ((!scoped && row.peer == nil) || row.peer?.id == peer) &&
+                      ["voice", "video"].contains(row.kind ?? "voice") &&
+                      ["completed", "missed", "declined"].contains(row.status) &&
+                      (row.durationSec ?? 0) >= 0 && PulseFormat.date(row.startedAt) != nil
+              }) else {
+            throw Failure(kind: .validation, message: "A complete recent call history was not confirmed for this account.")
+        }
+        return page.items
     }
 
     struct GroupCallHistoryEntry: Decodable, Identifiable, Sendable {
