@@ -2141,10 +2141,16 @@ private struct AnuxeveSupportPanel:View{
  @State private var confirmForget=false
  @State private var busy=false
  @State private var error:String?
+ @State private var issueReview:IssueReview?
  @State private var confirmClose=false
  @State private var closeReview:CloseReview?
  @State private var closeNeedsRefresh=false
  @Environment(\.scenePhase) private var scenePhase
+ private struct IssueReview: Identifiable {
+  let id = UUID()
+  let owner:String, gateway:URL, epoch:UUID
+  let subject:String, message:String
+ }
  private struct CloseReview{
   let owner:String, gateway:URL, epoch:UUID
   let ticket:String, version:String, subject:String
@@ -2212,10 +2218,24 @@ private struct AnuxeveSupportPanel:View{
      }
     }
     if data != nil{
-     Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy)
+     if category != "issue"{
+      Button("Report an issue"){category="issue"}.buttonStyle(.bordered).disabled(busy || unresolved != nil)
+     }else{
+      Text("Describe what happened, what you expected, and how to reproduce it. Only the text you enter is sent. Don’t include passwords or recovery codes.")
+       .font(.caption).foregroundStyle(.secondary)
+     }
+     Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy || unresolved != nil)
      supportField("Subject",field:.subject){TextField("Subject",text:$subject).focused($focused,equals:.subject)}
      supportField("Details",field:.details){TextField("Details",text:$message,axis:.vertical).lineLimit(3...6).focused($focused,equals:.details)}
-     Button("Submit request"){Task{await write("create")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy || !canConfirmMessages || subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.count>120||message.count>2000)
+     Button(category == "issue" ? "Review issue report" : "Submit request"){
+      if category == "issue",let owner=session.viewer?.id {
+       focused=nil
+       issueReview=IssueReview(owner:owner,gateway:session.api.baseURL,epoch:session.sessionGeneration,
+                               subject:subject.trimmingCharacters(in:.whitespacesAndNewlines),
+                               message:message.trimmingCharacters(in:.whitespacesAndNewlines))
+      }else{Task{await write("create")}}
+     }.buttonStyle(.borderedProminent).tint(accent)
+      .disabled(busy || !canConfirmMessages || subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.unicodeScalars.count>120||message.unicodeScalars.count>2000)
     }
    }
    if busy{
@@ -2228,7 +2248,25 @@ private struct AnuxeveSupportPanel:View{
   .modifier(PulseBotanicalPanelChrome())
   .task(id:session.sessionGeneration){reloadJournal();await load(nil)}
   .onChange(of:scenePhase){_,phase in
-   if phase != .active {confirmClose=false;closeReview=nil;confirmForget=false}
+   if phase != .active {confirmClose=false;closeReview=nil;confirmForget=false;issueReview=nil}
+  }
+  .sheet(item:$issueReview){report in
+   NavigationStack{
+    ScrollView{
+     VStack(alignment:.leading,spacing:12){
+      Text("This goes to the Anuxeve support team. No logs or screenshots are attached.").font(.footnote)
+      Text(report.subject).font(.headline)
+      Text(report.message).font(.body).textSelection(.enabled)
+     }.frame(maxWidth:.infinity,alignment:.leading).padding()
+    }
+    .navigationTitle("Review issue report").navigationBarTitleDisplayMode(.inline)
+    .toolbar{
+     ToolbarItem(placement:.cancellationAction){Button("Keep editing"){issueReview=nil}}
+     ToolbarItem(placement:.confirmationAction){
+      Button("Send"){issueReview=nil;Task{await write("create",report:report)}}.accessibilityLabel("Send issue report")
+     }
+    }
+   }
   }
   .alert("Stop tracking this send?",isPresented:$confirmForget,presenting:unresolved){reference in
    Button("Stop tracking",role:.destructive){forgetLastSend(reference)}
@@ -2314,14 +2352,19 @@ private struct AnuxeveSupportPanel:View{
  private func sameAccount(_ journal:PulseSupportOperationJournal,_ epoch:UUID)->Bool{
   session.ready&&session.sessionGeneration==epoch&&session.viewer?.id==journal.owner&&session.api.baseURL==journal.gateway
  }
- private func write(_ action:String)async{
+ private func write(_ action:String,report:IssueReview?=nil)async{
   guard !busy,canConfirmMessages,let journal=recoveryJournal() else{return}
   let epoch=session.sessionGeneration,api=session.api
+  if action=="create",category=="issue"{
+   guard let report,data?.ticket==nil,report.owner==journal.owner,report.gateway==journal.gateway,report.epoch==epoch,
+         report.subject==subject.trimmingCharacters(in:.whitespacesAndNewlines),
+         report.message==message.trimmingCharacters(in:.whitespacesAndNewlines) else{return}
+  }else if report != nil{return}
   let reference=AnuxeveSupportOperation(action:action,clientId:UUID().uuidString,ticketId:action=="reply" ? (data?.ticket?.id ?? "") : "")
   guard reference.valid else{return}
   let input=AnuxeveSupportWrite(action:action,ticketId:reference.ticketId,clientId:reference.clientId,
-   subject:action=="create" ? subject.trimmingCharacters(in:.whitespacesAndNewlines) : "",category:category,
-   body:message.trimmingCharacters(in:.whitespacesAndNewlines),messageReceiptVersion:1)
+   subject:action=="create" ? (report?.subject ?? subject.trimmingCharacters(in:.whitespacesAndNewlines)) : "",category:category,
+   body:report?.message ?? message.trimmingCharacters(in:.whitespacesAndNewlines),messageReceiptVersion:1)
   busy=true;error=nil;failedRead=false
   defer{busy=false}
   do{

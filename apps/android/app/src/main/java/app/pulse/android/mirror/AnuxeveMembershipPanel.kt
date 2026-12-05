@@ -3,6 +3,8 @@ package app.pulse.android.mirror
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
 import androidx.compose.material3.*
@@ -152,6 +154,8 @@ private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String){
  }else if(failed)TextButton(onClick={retry++}){Text("Analytics unavailable · Retry",color=BotanicalChrome.accent)}else CircularProgressIndicator(Modifier.size(20.dp),color=BotanicalChrome.accent)
 }
 
+private data class SupportIssueReview(val subject: String, val body: String)
+
 private data class SupportCloseReview(
  val ticket: String, val version: String, val subject: String,
 )
@@ -176,6 +180,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   var readFailed by remember{mutableStateOf(false)}
   var loadTarget by remember{mutableStateOf<String?>(null)}
   var loadCursor by remember{mutableStateOf<String?>(null)}
+  var issueReview by remember{mutableStateOf<SupportIssueReview?>(null)}
   var closeReview by remember{mutableStateOf<SupportCloseReview?>(null)}
   var closeNeedsRefresh by remember{mutableStateOf(false)}
   var helpOpen by remember { mutableStateOf(false) }
@@ -204,13 +209,16 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
    catch(_:Exception){if(current())journalReady=false}
   }
-  fun submit(action:String){
+  fun submit(action:String, report:SupportIssueReview?=null){
    if(busy||!current()||!journalReady||unresolved!=null||data?.messageReceiptVersion!=1||data?.recoveryVersion!=1||
       !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+   if(action=="create"&&category=="issue"){
+    if(report==null||data?.ticket!=null||subject.trim()!=report.subject||body.trim()!=report.body)return
+   }else if(report!=null)return
    val reference=app.pulse.protocol.AnuxeveSupportOperation(action,java.util.UUID.randomUUID().toString(),
       if(action=="reply")data?.ticket?.id ?: return else "")
    val input=app.pulse.protocol.AnuxeveSupportWrite(action=action,ticketId=reference.ticketId,clientId=reference.clientId,
-      subject=if(action=="create")subject.trim() else "",category=category,body=body.trim(),messageReceiptVersion=1)
+      subject=if(action=="create")report?.subject ?: subject.trim() else "",category=category,body=report?.body ?: body.trim(),messageReceiptVersion=1)
    busy=true;error=null;readFailed=false
    scope.launch{
     try{
@@ -299,7 +307,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     }finally{busy=false}
    }
   }
-  LaunchedEffect(phase){if(!phase.isAtLeast(Lifecycle.State.RESUMED)){closeReview=null;confirmForget=false}}
+  LaunchedEffect(phase){if(!phase.isAtLeast(Lifecycle.State.RESUMED)){closeReview=null;confirmForget=false;issueReview=null}}
   LaunchedEffect(bound){reloadJournal();load(null)}
   val shape = RoundedCornerShape(16.dp)
   if(current())Column(
@@ -371,10 +379,18 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     if(data!=null){
      Text(if (category == "issue") "Report an issue" else "Contact support", style = MaterialTheme.typography.titleSmall,
       color = BotanicalChrome.text)
-     listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy,colors=profileBotanicalChipColors())}}}
+     if(category!="issue"){
+      OutlinedButton(enabled=!busy&&unresolved==null,onClick={category="issue"}){Text("Report an issue")}
+     }else{
+      Text("Describe what happened, what you expected, and how to reproduce it. Only the text you enter is sent. Don’t include passwords or recovery codes.",
+       color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+     }
+     listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy&&unresolved==null,colors=profileBotanicalChipColors())}}}
      OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy&&unresolved==null,colors=fieldColors,modifier=Modifier.fillMaxWidth())
      OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&canConfirmMessages&&subject.isNotBlank()&&body.isNotBlank(),colors=actionColors,onClick={submit("create")}){Text("Submit request")}
+     Button(enabled=!busy&&canConfirmMessages&&subject.isNotBlank()&&body.isNotBlank(),colors=actionColors,onClick={
+      if(category=="issue")issueReview=SupportIssueReview(subject.trim(),body.trim()) else submit("create")
+     }){Text(if(category=="issue") "Review issue report" else "Submit request")}
     }
    }else{
     TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Back to requests")}
@@ -406,6 +422,21 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      Text(if(readFailed)"Retry loading support" else "Refresh support")
     }
    }
+  }
+  issueReview?.takeIf{current()&&phase.isAtLeast(Lifecycle.State.RESUMED)}?.let{report->
+   AlertDialog(
+    onDismissRequest={issueReview=null},containerColor=BotanicalChrome.sheet,
+    title={Text("Review issue report")},
+    text={
+     Column(Modifier.heightIn(max=280.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+      Text("This goes to the Anuxeve support team. No logs or screenshots are attached.")
+      Text(report.subject,style=MaterialTheme.typography.titleSmall)
+      Text(report.body,style=MaterialTheme.typography.bodyMedium)
+     }
+    },
+    confirmButton={TextButton(enabled=!busy,onClick={issueReview=null;submit("create",report)}){Text("Send issue report")}},
+    dismissButton={TextButton(onClick={issueReview=null}){Text("Keep editing")}},
+   )
   }
   unresolved?.takeIf{confirmForget&&current()&&phase.isAtLeast(Lifecycle.State.RESUMED)}?.let{reference->
    AlertDialog(
