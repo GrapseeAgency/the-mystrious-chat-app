@@ -2551,10 +2551,14 @@ class PulseApi(
         get("/api/anuxeve/discovery/boost"){
             PulseJson.decodeFromString(app.pulse.protocol.DiscoveryBoostReceipt.serializer(),it).confirmed(owner)
         }
-    suspend fun setDiscoveryBoost(owner:String,active:Boolean,revision:Long,clientId:String):PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
-        patch("/api/anuxeve/discovery/boost",jsonOf("userId" to owner,"active" to active,"expectedRevision" to revision,"clientId" to clientId)){
+    suspend fun setDiscoveryBoost(owner:String,active:Boolean,revision:Long,discoveryRevision:Long?,clientId:String):PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
+        patch("/api/anuxeve/discovery/boost",buildJsonObject {
+            put("userId",owner);put("active",active);put("expectedRevision",revision);put("clientId",clientId)
+            discoveryRevision?.let { put("expectedDiscoveryRevision",it) }
+        }){
             PulseJson.decodeFromString(app.pulse.protocol.DiscoveryBoostReceipt.serializer(),it).confirmed(owner,clientId)
-                .also{r->require(r.revision > revision && (active || !r.active))}
+                .also{r->require(r.revision > revision && (active || !r.active) &&
+                    (discoveryRevision == null || r.discoveryRevision == discoveryRevision))}
         }
     suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> =
         get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+

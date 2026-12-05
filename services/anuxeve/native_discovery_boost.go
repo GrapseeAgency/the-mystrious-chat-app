@@ -45,10 +45,11 @@ func (s *server) nativeDiscoveryBoost(w http.ResponseWriter, r *http.Request) er
 	}
 	if err = validSession(ctx, tx, r, owner); err != nil { return err }
 	var eligible, storageAvailable bool
+	var discoveryRevision int64
 	var now time.Time
 	if err = tx.QueryRowContext(ctx, `SELECT discovery='global' AND NOT private_account,
-	  to_regclass('native_discovery_boosts') IS NOT NULL, clock_timestamp() FROM accounts WHERE id=$1`, owner).
-		Scan(&eligible, &storageAvailable, &now); err != nil { return err }
+	  to_regclass('native_discovery_boosts') IS NOT NULL, clock_timestamp(), discovery_revision FROM accounts WHERE id=$1`, owner).
+		Scan(&eligible, &storageAvailable, &now, &discoveryRevision); err != nil { return err }
 	if !storageAvailable { return fail(404, "Worldwide boost unavailable.") }
 	state, err := loadDiscoveryBoost(ctx, tx, owner)
 	if err != nil { return err }
@@ -58,12 +59,16 @@ func (s *server) nativeDiscoveryBoost(w http.ResponseWriter, r *http.Request) er
 			Owner string `json:"userId"`
 			ClientID string `json:"clientId"`
 			Revision *int64 `json:"expectedRevision"`
+			DiscoveryRevision *int64 `json:"expectedDiscoveryRevision"`
 			Active *bool `json:"active"`
 		}
 		if err = decode(w, r, &input); err != nil { return err }
 		if input.Owner != owner { return fail(403, "Account mismatch.") }
 		if !clientIDRE.MatchString(input.ClientID) || input.Revision == nil || *input.Revision < 0 || input.Active == nil {
 			return fail(400, "A boost choice and its current revision are required.")
+		}
+		if input.DiscoveryRevision != nil && *input.DiscoveryRevision != discoveryRevision {
+			return fail(409, "Discovery settings changed. Review Worldwide boost again.")
 		}
 		if *input.Active && !eligible { return fail(403, "Enable Worldwide discovery to start a boost.") }
 		if state.ClientID != nil && *state.ClientID == input.ClientID {
@@ -92,7 +97,7 @@ func (s *server) nativeDiscoveryBoost(w http.ResponseWriter, r *http.Request) er
 	if err = tx.Commit(); err != nil { return err }
 	w.Header().Set("Cache-Control", "private, no-store")
 	respond(w, 200, map[string]any{"boostVersion":1,"ownerId":owner,"eligible":eligible,"active":active,"revision":state.Revision,
-		"activeUntil":until,"nextAvailableAt":state.CooldownUntil,"serverTime":now,"clientId":operation})
+		"discoveryRevision":discoveryRevision,"activeUntil":until,"nextAvailableAt":state.CooldownUntil,"serverTime":now,"clientId":operation})
 	return nil
 }
 

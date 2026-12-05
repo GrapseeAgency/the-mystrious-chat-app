@@ -1211,7 +1211,7 @@ interface PulseRepository {
         Result.failure(IllegalStateException("Activity unavailable"))
 
     suspend fun discoveryBoost():Result<app.pulse.protocol.DiscoveryBoostReceipt?> = Result.success(null)
-    suspend fun setDiscoveryBoost(active:Boolean,revision:Long,clientId:String):Result<app.pulse.protocol.DiscoveryBoostReceipt> =
+    suspend fun setDiscoveryBoost(active:Boolean,revision:Long,discoveryRevision:Long?,clientId:String):Result<app.pulse.protocol.DiscoveryBoostReceipt> =
         Result.failure(UnsupportedOperationException("Worldwide boost unavailable"))
     suspend fun anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?=null,proofRevision:Long?=null):Result<app.pulse.protocol.AnuxeveDiscoveryPage> = Result.failure(UnsupportedOperationException("Discovery unavailable"))
 

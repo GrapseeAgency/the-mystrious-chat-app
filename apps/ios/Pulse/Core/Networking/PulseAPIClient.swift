@@ -1796,11 +1796,13 @@ public struct PulseAPIClient: Sendable {
             return status
         } catch let error as Failure where error.status == 404 { return nil }
     }
-    func setDiscoveryBoost(active:Bool,revision:Int,clientId:String) async throws -> DiscoveryBoostReceipt {
-        let raw=try await patchRaw("/api/anuxeve/discovery/boost",body:[
-            "userId":userId,"active":active,"expectedRevision":revision,"clientId":clientId])
+    func setDiscoveryBoost(active:Bool,revision:Int,discoveryRevision:Int?,clientId:String) async throws -> DiscoveryBoostReceipt {
+        var body:[String:Any]=["userId":userId,"active":active,"expectedRevision":revision,"clientId":clientId]
+        if let discoveryRevision { body["expectedDiscoveryRevision"]=discoveryRevision }
+        let raw=try await patchRaw("/api/anuxeve/discovery/boost",body:body)
         let receipt=try decoder.decode(DiscoveryBoostReceipt.self,from:raw)
         guard receipt.confirmed(owner:userId,operation:clientId),receipt.revision>revision,
+              discoveryRevision == nil || receipt.discoveryRevision == discoveryRevision,
               active || !receipt.active else{throw CocoaError(.coderInvalidValue)}
         return receipt
     }
@@ -4542,9 +4544,10 @@ struct NativeActivityPresence:Decodable,Sendable {
 }
 struct DiscoveryBoostReceipt: Decodable,Sendable {
     let boostVersion:Int,ownerId:String,eligible:Bool,active:Bool,revision:Int
+    let discoveryRevision:Int?
     let activeUntil:String?,nextAvailableAt:String?,serverTime:String,clientId:String?
     func confirmed(owner:String,operation:String?=nil)->Bool {
-        guard boostVersion==1,ownerId==owner,clientId==operation,revision>=0,revision<Int.max,
+        guard boostVersion==1,ownerId==owner,clientId==operation,revision>=0,revision<Int.max,(discoveryRevision ?? 0)>=0,
               let now=PulseFormat.date(serverTime),
               nextAvailableAt==nil || nextAvailableAt.flatMap(PulseFormat.date) != nil else{return false}
         if active {
@@ -4554,7 +4557,7 @@ struct DiscoveryBoostReceipt: Decodable,Sendable {
         return activeUntil==nil
     }
     var canStart:Bool {
-        guard eligible,!active,let now=PulseFormat.date(serverTime) else{return false}
+        guard eligible,!active,discoveryRevision != nil,let now=PulseFormat.date(serverTime) else{return false}
         return nextAvailableAt.flatMap(PulseFormat.date).map{$0<=now} ?? true
     }
 }

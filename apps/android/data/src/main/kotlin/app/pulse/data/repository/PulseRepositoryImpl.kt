@@ -7871,8 +7871,8 @@ class PulseRepositoryImpl constructor(
         requireConversationOwner(owner,epoch)
         return anuxevePreview(result)
     }
-    override suspend fun setDiscoveryBoost(active:Boolean,revision:Long,clientId:String) =
-        ownedAccountRequest(typedFailure=true){owner->api.setDiscoveryBoost(owner,active,revision,clientId)}
+    override suspend fun setDiscoveryBoost(active:Boolean,revision:Long,discoveryRevision:Long?,clientId:String) =
+        ownedAccountRequest(typedFailure=true){owner->api.setDiscoveryBoost(owner,active,revision,discoveryRevision,clientId)}
     override suspend fun anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):Result<app.pulse.protocol.AnuxeveDiscoveryPage> {
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

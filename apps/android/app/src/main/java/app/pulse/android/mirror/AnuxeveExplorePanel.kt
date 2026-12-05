@@ -11,6 +11,7 @@ import app.pulse.protocol.AnuxeveDiscoveryPreference
 import app.pulse.protocol.AnuxeveDiscoveryPage
 import app.pulse.protocol.DiscoveryBoostReceipt
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import java.util.UUID
@@ -210,22 +211,26 @@ internal fun AnuxeveExplorePanel(repository:PulseRepository,owner:String,onProfi
     }
 }
 
+private data class BoostReview(val boost:Long,val discovery:Long?)
+private data class BoostAttempt(val active:Boolean,val review:BoostReview,val id:String)
+
 @Composable
 private fun DiscoveryBoostControl(account: PulseRepository, owner: String, epoch: String?, onChanged: () -> Unit) {
     val lifecycle=LocalLifecycleOwner.current.lifecycle
-    val phase by lifecycle.currentStateFlow.collectAsState()
     val scope=rememberCoroutineScope()
     var state by remember(account,epoch){mutableStateOf<DiscoveryBoostReceipt?>(null)}
-    var pending by remember(account,epoch){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
+    var pending by remember(account,epoch){mutableStateOf<BoostAttempt?>(null)}
+    var foreground by remember(account,epoch,lifecycle){mutableStateOf(Any())}
     var busy by remember(account,epoch){mutableStateOf(false)}
-    var confirmedRevision by remember(account,epoch){mutableStateOf<Long?>(null)}
+    var review by remember(account,epoch){mutableStateOf<BoostReview?>(null)}
     var error by remember(account,epoch){mutableStateOf<String?>(null)}
     val changed by rememberUpdatedState(onChanged)
     fun current() = epoch!=null && account.attachmentSessionKey()==epoch && account.viewerId==owner
     suspend fun refresh() {
+        val stamp=foreground
         val result=account.discoveryBoost()
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(current()&&!busy&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
+        if(current()&&!busy&&foreground===stamp&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
             result.fold(onSuccess={state=it},onFailure={state=null})
         }
     }
@@ -235,25 +240,30 @@ private fun DiscoveryBoostControl(account: PulseRepository, owner: String, epoch
             while(current()){refresh();delay(15_000)}
         }
     }
-    LaunchedEffect(phase){
-        if(!phase.isAtLeast(Lifecycle.State.RESUMED)){confirmedRevision=null;state=null}
+    DisposableEffect(account,epoch,lifecycle){
+        val observer=LifecycleEventObserver{_,event->
+            if(event==Lifecycle.Event.ON_PAUSE){foreground=Any();review=null;state=null;error=null}
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
     }
-    fun update(enabled:Boolean,reviewed:Long) {
+    fun update(enabled:Boolean,reviewed:BoostReview) {
         val old=state
         if(!current()||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
-        if(old==null||old.revision!=reviewed||(enabled&&!old.canStart())||(!enabled&&!old.active)){
+        if(old==null||old.revision!=reviewed.boost||old.discoveryRevision!=reviewed.discovery||(enabled&&!old.canStart())||(!enabled&&!old.active)){
             error="Boost changed. Review the latest state before trying again."
             return
         }
-        val attempt=pending?.takeIf{it.first==enabled && it.second==old.revision}
-            ?: Triple(enabled,old.revision,UUID.randomUUID().toString())
+        val stamp=foreground
+        val attempt=pending?.takeIf{it.active==enabled && it.review==reviewed}
+            ?: BoostAttempt(enabled,reviewed,UUID.randomUUID().toString())
         pending=attempt;busy=true;error=null
         scope.launch {
             try {
-                if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
-                val result=account.setDiscoveryBoost(attempt.first,attempt.second,attempt.third)
+                if(!current()||foreground!==stamp||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+                val result=account.setDiscoveryBoost(attempt.active,attempt.review.boost,attempt.review.discovery,attempt.id)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if(!current())return@launch
+                if(!current()||foreground!==stamp)return@launch
                 result.fold(onSuccess={
                     pending=null
                     if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){state=it;changed()}
@@ -270,20 +280,21 @@ private fun DiscoveryBoostControl(account: PulseRepository, owner: String, epoch
     when {
         info.active -> {
             Text("Your free spotlight is active.")
-            TextButton(onClick={update(false,info.revision)},enabled=!busy){Text("End boost")}
+            TextButton(onClick={update(false,BoostReview(info.revision,info.discoveryRevision))},enabled=!busy){Text("End boost")}
         }
-        info.canStart() -> TextButton(onClick={confirmedRevision=info.revision},enabled=!busy){Text("Boost for 30 minutes")}
+        info.canStart() -> TextButton(onClick={review=BoostReview(info.revision,info.discoveryRevision)},enabled=!busy){Text("Boost for 30 minutes")}
+        info.discoveryRevision == null -> Text("Starting a boost isn’t available on this server.",style=MaterialTheme.typography.bodySmall)
         else -> Text("Your next free boost is available 24 hours after your last start.",style=MaterialTheme.typography.bodySmall)
     }
     if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
     error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
-    confirmedRevision?.let{reviewed->
+    review?.let{reviewed->
         AlertDialog(
-            onDismissRequest={confirmedRevision=null},
+            onDismissRequest={review=null},
             title={Text("Start a free Worldwide boost?")},
             text={Text("Your profile can appear in Worldwide spotlights for 30 minutes. This costs nothing. You can end it any time.")},
-            confirmButton={TextButton(onClick={confirmedRevision=null;update(true,reviewed)}){Text("Start boost")}},
-            dismissButton={TextButton(onClick={confirmedRevision=null}){Text("Cancel")}},
+            confirmButton={TextButton(onClick={review=null;update(true,reviewed)}){Text("Start boost")}},
+            dismissButton={TextButton(onClick={review=null}){Text("Cancel")}},
         )
     }
 }

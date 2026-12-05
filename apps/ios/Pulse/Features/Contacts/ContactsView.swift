@@ -991,10 +991,16 @@ private struct DiscoveryBoostControl:View {
     @State private var pending:Attempt?
     @State private var work:Attempt?
     @State private var confirm=false
-    @State private var reviewedRevision:Int?
+    @State private var reviewedRevision:Review?
+    @State private var foreground=UUID()
     @State private var error:String?
+    private struct Review:Equatable {
+        let boost:Int
+        let discovery:Int?
+        init(_ state:DiscoveryBoostReceipt) { boost=state.revision;discovery=state.discoveryRevision }
+    }
     private struct Attempt:Equatable {
-        let active:Bool,revision:Int,id:String,owner:String,epoch:UUID,gateway:URL
+        let active:Bool,review:Review,id:String,owner:String,epoch:UUID,gateway:URL,foreground:UUID
     }
 
     var body:some View {
@@ -1003,9 +1009,11 @@ private struct DiscoveryBoostControl:View {
                 Text("Worldwide boost").font(.subheadline.weight(.semibold))
                 if state.active {
                     Text("Your free spotlight is active.").font(.caption)
-                    Button("End boost"){update(false,reviewed:state.revision)}.disabled(work != nil)
+                    Button("End boost"){update(false,reviewed:Review(state))}.disabled(work != nil)
                 } else if state.canStart {
-                    Button("Boost for 30 minutes"){reviewedRevision=state.revision;confirm=true}.disabled(work != nil)
+                    Button("Boost for 30 minutes"){reviewedRevision=Review(state);confirm=true}.disabled(work != nil)
+                } else if state.discoveryRevision == nil {
+                    Text("Starting a boost isn’t available on this server.").font(.caption)
                 } else {
                     Text("Your next free boost is available 24 hours after your last start.").font(.caption)
                 }
@@ -1014,7 +1022,10 @@ private struct DiscoveryBoostControl:View {
             if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
         }
         .onChange(of:scenePhase){_,phase in
-            if phase != .active{confirm=false;reviewedRevision=nil;state=nil}
+            if phase != .active{foreground=UUID();confirm=false;reviewedRevision=nil;state=nil;error=nil}
+        }
+        .onChange(of:session.sessionGeneration){_,_ in
+            foreground=UUID();confirm=false;reviewedRevision=nil;state=nil;pending=nil;work=nil;error=nil
         }
         .confirmationDialog("Start a free Worldwide boost?",isPresented:$confirm,titleVisibility:.visible,presenting:reviewedRevision){reviewed in
             Button("Start boost"){reviewedRevision=nil;update(true,reviewed:reviewed)}
@@ -1024,13 +1035,13 @@ private struct DiscoveryBoostControl:View {
         }
         .task(id:"\(session.sessionGeneration):\(scenePhase):\(work != nil)"){
             guard scenePhase == .active,work==nil else{return}
-            let epoch=session.sessionGeneration,api=session.api
-            while current(epoch,api) {
+            let epoch=session.sessionGeneration,api=session.api,stamp=foreground
+            while current(epoch,api),foreground==stamp {
                 do {
                     let fresh=try await api.discoveryBoost()
-                    if current(epoch,api),work==nil,scenePhase == .active{state=fresh}
+                    if current(epoch,api),foreground==stamp,work==nil,scenePhase == .active{state=fresh}
                 }catch{
-                    if current(epoch,api),work==nil,scenePhase == .active{state=nil}
+                    if current(epoch,api),foreground==stamp,work==nil,scenePhase == .active{state=nil}
                 }
                 do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
             }
@@ -1039,28 +1050,28 @@ private struct DiscoveryBoostControl:View {
             guard let attempt=work else{return}
             let epoch=attempt.epoch,api=session.api
             defer{if work==attempt{work=nil}}
-            guard scenePhase == .active,api.userId==attempt.owner,api.baseURL==attempt.gateway,current(epoch,api) else{return}
+            guard scenePhase == .active,foreground==attempt.foreground,api.userId==attempt.owner,api.baseURL==attempt.gateway,current(epoch,api) else{return}
             do {
-                let receipt=try await api.setDiscoveryBoost(active:attempt.active,revision:attempt.revision,clientId:attempt.id)
-                guard current(epoch,api) else{return}
+                let receipt=try await api.setDiscoveryBoost(active:attempt.active,revision:attempt.review.boost,discoveryRevision:attempt.review.discovery,clientId:attempt.id)
+                guard current(epoch,api),foreground==attempt.foreground else{return}
                 pending=nil
                 if scenePhase == .active{state=receipt;onChanged()}
             } catch let failure as PulseAPIClient.Failure {
-                if current(epoch,api){self.error=failure.message ?? "Boost not confirmed. Try again."}
+                if current(epoch,api),foreground==attempt.foreground{self.error=failure.message ?? "Boost not confirmed. Try again."}
             } catch {
-                if current(epoch,api){self.error="Boost not confirmed. Try again."}
+                if current(epoch,api),foreground==attempt.foreground{self.error="Boost not confirmed. Try again."}
             }
         }
     }
-    private func update(_ active:Bool,reviewed:Int){
+    private func update(_ active:Bool,reviewed:Review){
         guard work==nil,scenePhase == .active,let owner=session.viewer?.id else{return}
-        guard let state,state.revision==reviewed,(active ? state.canStart:state.active) else{
+        guard let state,Review(state)==reviewed,(active ? state.canStart:state.active) else{
             error="Boost changed. Review the latest state before trying again.";return
         }
         let epoch=session.sessionGeneration,gateway=session.api.baseURL
         let attempt=pending.flatMap{
-            $0.active==active && $0.revision==reviewed && $0.owner==owner && $0.epoch==epoch && $0.gateway==gateway ? $0:nil
-        } ?? Attempt(active:active,revision:reviewed,id:UUID().uuidString.lowercased(),owner:owner,epoch:epoch,gateway:gateway)
+            $0.active==active && $0.review==reviewed && $0.owner==owner && $0.epoch==epoch && $0.gateway==gateway && $0.foreground==foreground ? $0:nil
+        } ?? Attempt(active:active,review:reviewed,id:UUID().uuidString.lowercased(),owner:owner,epoch:epoch,gateway:gateway,foreground:foreground)
         pending=attempt;work=attempt;error=nil
     }
     private func current(_ epoch:UUID,_ api:PulseAPIClient)->Bool{

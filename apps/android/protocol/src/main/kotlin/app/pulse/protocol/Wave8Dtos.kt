@@ -814,16 +814,17 @@ data class ProfileSoundtrack(
 data class DiscoveryBoostReceipt(
     val boostVersion:Int,val ownerId:String,val eligible:Boolean,val active:Boolean,val revision:Long,
     val activeUntil:String?,val nextAvailableAt:String?,val serverTime:String,val clientId:String?=null,
+    val discoveryRevision:Long?=null,
 ) {
     fun confirmed(owner:String, operation:String?=null):DiscoveryBoostReceipt {
         val now=java.time.Instant.parse(serverTime)
         val until=activeUntil?.let(java.time.Instant::parse)
         nextAvailableAt?.let(java.time.Instant::parse)
-        require(boostVersion==1 && ownerId==owner && revision>=0 && revision<Long.MAX_VALUE && clientId==operation &&
+        require(boostVersion==1 && ownerId==owner && revision>=0 && revision<Long.MAX_VALUE && (discoveryRevision ?: 0L) >= 0L && clientId==operation &&
             active==(until!=null) && (until==null || (eligible && until.isAfter(now) && !until.isAfter(now.plusSeconds(1860)))))
         return this
     }
-    fun canStart():Boolean = eligible && !active && nextAvailableAt?.let {
+    fun canStart():Boolean = eligible && !active && discoveryRevision != null && nextAvailableAt?.let {
         !java.time.Instant.parse(it).isAfter(java.time.Instant.parse(serverTime))
     } != false
 }
