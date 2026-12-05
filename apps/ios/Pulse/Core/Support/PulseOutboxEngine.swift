@@ -441,12 +441,12 @@ public final class PulseOutboxEngine: ObservableObject {
                           envelope.audioPath == nil, envelope.filePath == nil else {
                         throw CocoaError(.coderReadCorrupt)
                     }
-                    guard try store.isPendingOutbox(clientId: entry.clientId) else { continue }
+                    guard try store.mayPostMaskedOutbox(entry) else { continue }
                     postingMessage = true
                     let message = try await sender.sendMaskedText(conversationId: entry.conversationId,
                         clientId: entry.clientId, content: entry.content, maskSessionId: maskId)
                     guard canWork, !Task.isCancelled else { return false }
-                    let real = try store.resolveDelivery(clientId: entry.clientId, message: message)
+                    guard let real = try store.resolveMaskedDelivery(entry, message: message) else { continue }
                     _ = refreshPendingCount()
                     onEvent?(.delivered(message: real, conversationId: entry.conversationId, clientId: entry.clientId))
                     continue

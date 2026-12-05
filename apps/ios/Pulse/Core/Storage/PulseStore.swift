@@ -1135,6 +1135,48 @@ public final class PulseStore: Sendable {
         }
     }
 
+    private static func originalMaskedEcho(_ db: Database, entry: OutboxRow, owner: String) throws -> WireChatMessage {
+        let intent = PulseOutboxForward.decode(entry.payloadJson)
+        guard entry.kind == PulseOutboxForward.maskedTextKind, intent?.kind == PulseOutboxForward.maskedTextKind,
+              let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: ["local_" + entry.clientId]),
+              let echo = Self.messageRow(from: row), let mask = echo.mask, intent?.maskSessionId == mask.id,
+              echo.conversationId == entry.conversationId, echo.senderId == owner, echo.content == entry.content,
+              echo.anon == true, echo.anonAlias == mask.alias, echo.deletedAt == nil else {
+            throw CocoaError(.coderReadCorrupt)
+        }
+        return echo
+    }
+
+    func mayPostMaskedOutbox(_ entry: OutboxRow) throws -> Bool {
+        guard let owner = composerOwner, entry.failureReason == nil else { return false }
+        return try dbQueue.read { db in
+            guard let current = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ?",
+                                                       arguments: [entry.clientId]), current == entry else { return false }
+            _ = try Self.originalMaskedEcho(db, entry: current, owner: owner)
+            return true
+        }
+    }
+
+    func resolveMaskedDelivery(_ entry: OutboxRow, message: WireChatMessage) throws -> WireChatMessage? {
+        guard let owner = composerOwner else { return nil }
+        return try dbQueue.write { db in
+            guard let current = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ?",
+                                                       arguments: [entry.clientId]), current == entry,
+                  current.failureReason == nil else { return nil }
+            let echo = try Self.originalMaskedEcho(db, entry: current, owner: owner)
+            guard message.conversationId == echo.conversationId, message.senderId == owner,
+                  message.sendClientId == entry.clientId, message.sendMaskSessionId == echo.mask?.id,
+                  message.mask == echo.mask, message.anon == true, message.anonAlias == echo.mask?.alias,
+                  !message.id.isEmpty, !message.id.hasPrefix("local_") else {
+                throw PulseAPIClient.Failure(kind: .server, message: "Masked delivery was not confirmed.")
+            }
+            let retained = try Self.writeAcknowledgedMessage(message, db: db)
+            try Self.retireDeliveredOutbox(clientId: entry.clientId, db: db)
+            messageSnapshotVersions.note([message.id])
+            return retained
+        }
+    }
+
     private static func retireDeliveredOutbox(clientId: String, db: Database) throws {
         try db.execute(sql: "DELETE FROM message WHERE id = ?", arguments: ["local_" + clientId])
         try db.execute(sql: "DELETE FROM outbox WHERE clientId = ?", arguments: [clientId])
@@ -1194,7 +1236,7 @@ public final class PulseStore: Sendable {
         let rows = try dbQueue.read { db in
             try Row.fetchAll(
                 db,
-                sql: "SELECT * FROM (SELECT * FROM message WHERE conversationId = :cid AND NOT EXISTS (SELECT 1 FROM wave7Cache a WHERE a.key = 'thread-access-denied:v1|' || message.parentId) AND (expiresAtEpoch IS NULL OR expiresAtEpoch > :now) ORDER BY createdAt DESC, id DESC LIMIT :limit) ORDER BY createdAt ASC, id ASC",
+                sql: "SELECT * FROM (SELECT * FROM message WHERE conversationId = :cid AND NOT EXISTS (SELECT 1 FROM outbox o WHERE message.id = 'local_' || o.clientId AND o.failureReason IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM wave7Cache a WHERE a.key = 'thread-access-denied:v1|' || message.parentId) AND (expiresAtEpoch IS NULL OR expiresAtEpoch > :now) ORDER BY createdAt DESC, id DESC LIMIT :limit) ORDER BY createdAt ASC, id ASC",
                 arguments: ["cid": conversationId, "limit": limit, "now": now.timeIntervalSince1970],
             )
         }
@@ -1207,7 +1249,7 @@ public final class PulseStore: Sendable {
         try dbQueue.read { db in
             try Row.fetchOne(
                 db,
-                sql: "SELECT * FROM message WHERE id = :id AND (expiresAtEpoch IS NULL OR expiresAtEpoch > :now)",
+                sql: "SELECT * FROM message WHERE id = :id AND NOT EXISTS (SELECT 1 FROM outbox o WHERE message.id = 'local_' || o.clientId AND o.failureReason IS NOT NULL) AND (expiresAtEpoch IS NULL OR expiresAtEpoch > :now)",
                 arguments: ["id": id, "now": now.timeIntervalSince1970],
             )
             .flatMap(Self.messageRow(from:))
@@ -1771,15 +1813,22 @@ public final class PulseStore: Sendable {
         }
     }
 
-    /// Do not touch the composer. Keep content + full envelope and retract only
-    /// the pending echo, atomically. A racing delivery that already won stays won.
+    /// Do not touch the composer. Retract the pending echo atomically.
+    /// A Mask echo is hidden by the timeline query but kept as the reviewed
+    /// persona for retry and reconnect settlement. A racing delivery stays won.
     @discardableResult
     public func rejectOutbox(clientId: String, reason: String) throws -> Bool {
         try dbQueue.write { db in
+            guard let entry = try OutboxRow.fetchOne(db,
+                sql: "SELECT * FROM outbox WHERE clientId = ? AND failureReason IS NULL",
+                arguments: [clientId]) else { return false }
+            let intent = PulseOutboxForward.decode(entry.payloadJson)
+            let keepsMaskEcho = entry.kind == PulseOutboxForward.maskedTextKind ||
+                intent?.kind == PulseOutboxForward.maskedTextKind || intent?.maskSessionId != nil
             try db.execute(sql: "UPDATE outbox SET failureReason = ? WHERE clientId = ? AND failureReason IS NULL",
                 arguments: [reason, clientId])
             let changed = db.changesCount > 0
-            if changed {
+            if changed && !keepsMaskEcho {
                 try db.execute(sql: "DELETE FROM message WHERE id = ?", arguments: ["local_" + clientId])
             }
             return changed
@@ -1804,10 +1853,22 @@ public final class PulseStore: Sendable {
         if let threadRootId, message.parentId != threadRootId { return false }
         return try dbQueue.write { db in
             try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
+            guard let retained = try OutboxRow.fetchOne(db,
+                sql: "SELECT * FROM outbox WHERE clientId = ? AND conversationId = ? AND failureReason IS NOT NULL",
+                arguments: [clientId, message.conversationId]) else { return false }
+            let intent = PulseOutboxForward.decode(retained.payloadJson)
+            if retained.kind == PulseOutboxForward.maskedTextKind || intent?.kind == PulseOutboxForward.maskedTextKind ||
+                intent?.maskSessionId != nil || message.mask != nil {
+                guard threadRootId == nil, let owner = composerOwner, message.senderId == owner else { return false }
+                // Do not replace the original optimistic mask with the named retry preview.
+                _ = try Self.originalMaskedEcho(db, entry: retained, owner: owner)
+                try db.execute(sql: "UPDATE outbox SET failureReason = NULL, attempts = 0 WHERE clientId = ?",
+                               arguments: [clientId])
+                return db.changesCount == 1
+            }
             if let rootId = message.parentId {
                 guard try !Self.threadIsDenied(db, rootId: rootId), message.parentId == rootId,
-                      let retained = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ? AND conversationId = ? AND failureReason IS NOT NULL", arguments: [clientId, message.conversationId]),
-                      PulseOutboxForward.decode(retained.payloadJson)?.parentId == rootId,
+                      intent?.parentId == rootId,
                       let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [rootId]),
                       let root = Self.messageRow(from: row),
                       PulseRemediationLogic.threadRootAvailable(root, roomId: message.conversationId, rootId: rootId) else { return false }

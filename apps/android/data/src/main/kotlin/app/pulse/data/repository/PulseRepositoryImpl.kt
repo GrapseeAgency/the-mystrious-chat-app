@@ -4816,6 +4816,12 @@ class PulseRepositoryImpl constructor(
                 requireConversationOwner(owner, epoch)
                 if(dmRetired(room))throw kotlinx.coroutines.CancellationException("Conversation retired before acknowledgement")
                 val local=messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX+clientId)?.toDomain()
+                if (local != null && (local.mask != null || real.mask != null)) {
+                    check(local.mask != null && real.mask == local.mask &&
+                        local.conversationId == room && local.authorId == owner) {
+                        "The saved Mask does not match the delivery acknowledgement."
+                    }
+                }
                 val accepted = app.pulse.domain.sync.retainAcknowledgedReadState(messageDao.byId(real.id)?.toDomain(), real)
                 messageDao.upsertAll(listOf(MessageEntity.from(accepted, reactionsJsonOf(accepted))))
                 messageDao.deleteById(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
