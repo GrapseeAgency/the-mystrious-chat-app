@@ -2203,8 +2203,16 @@ class PulseApi(
 
     /** One newest-first saved window (up to 100 rows); follow its explicit continuation. */
     suspend fun savedList(userId: String, cursor: String? = null): PulseResult<SavedPageDto> =
-        get("/api/users/$userId/saved?limit=100" + feedCursorQuery(cursor)) {
-            PulseJson.decodeFromString(SavedPageDto.serializer(), it)
+        get("/api/users/${roomReadPath(userId)}/saved?limit=100" + feedCursorQuery(cursor), fresh = true) {
+            val root = PulseJson.parseToJsonElement(it) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Saved page is missing")
+            if (root["items"] !is kotlinx.serialization.json.JsonArray ||
+                (root.containsKey("savedPageScopeVersion") || root.containsKey("ownerId")) &&
+                (root["savedPageScopeVersion"] != JsonPrimitive(1) || root["ownerId"] != JsonPrimitive(userId) ||
+                    root["requestCursor"] != JsonPrimitive(cursor.orEmpty()))) {
+                throw kotlinx.serialization.SerializationException("Saved page did not match this request")
+            }
+            PulseJson.decodeFromJsonElement(SavedPageDto.serializer(), root)
         }
 
     private fun validTopicId(id: String): Boolean =

@@ -624,20 +624,25 @@ public final class PulseSession: ObservableObject {
         }
     }
     private func refreshSavedStates(_ ids: [String], store: PulseStore, client: PulseAPIClient, epoch: UUID) async throws {
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         let snapshot = store.beginSavedSnapshot()
         let states = try await client.savedStates(ids: ids)
         try Task.checkCancellation()
-        guard generation == epoch else { throw CancellationError() }
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         for state in states { try store.acceptSavedState(state, snapshot: snapshot) }
         noteSavedMutation()
     }
     private func flushSavedIntentsNow() async -> Bool {
         guard ready, !savedReplayBusy, let store, let owner = viewer?.id else { return false }
         let epoch = generation, client = api
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { return false }
         savedReplayBusy = true
-        defer { if generation == epoch { savedReplayBusy = false; noteSavedMutation() } }
+        defer {
+            if generation == epoch { savedReplayBusy = false }
+            if ownsSignedRoomRead(client, generation: epoch, store: store) { noteSavedMutation() }
+        }
         return await PulseSavedReplay.flush(store: store, owner: owner,
-            isCurrent: { self.generation == epoch && self.viewer?.id == owner },
+            isCurrent: { self.ownsSignedRoomRead(client, generation: epoch, store: store) },
             send: { try await client.applySavedIntent($0) })
     }
 

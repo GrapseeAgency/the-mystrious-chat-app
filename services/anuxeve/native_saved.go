@@ -49,6 +49,7 @@ func nativeSavedSnapshot(ctx context.Context,tx *sql.Tx,owner,id string)(nativeS
 }
 
 func(s *server) nativeSavedStates(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  if owner!=r.PathValue("peer"){return fail(http.StatusForbidden,"Account mismatch.")}
  var input struct{IDs *[]string `json:"ids"`}
@@ -98,6 +99,7 @@ func lockSavedWrite(ctx context.Context,tx *sql.Tx,r *http.Request,owner,id stri
 }
 
 func(s *server) nativeMutateSaved(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  id:=r.PathValue("message")
  var input nativeSavedInput
@@ -182,6 +184,7 @@ type nativeSavedHit struct{
 }
 
 func(s *server) nativeSavedLibrary(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  if owner!=r.PathValue("peer"){return fail(http.StatusForbidden,"Account mismatch.")}
  q:=r.URL.Query()
@@ -237,6 +240,6 @@ func(s *server) nativeSavedLibrary(w http.ResponseWriter,r *http.Request)error{
  items:=[]map[string]any{}
  at:=time.Now()
  for _,item:=range rendered{if item.expires==nil||item.expires.After(at){items=append(items,item.row)}}
- respond(w,http.StatusOK,map[string]any{"feedPageVersion":1,"items":items,"nextCursor":next,"hasMore":more})
+ respond(w,http.StatusOK,map[string]any{"feedPageVersion":1,"savedPageScopeVersion":1,"ownerId":owner,"requestCursor":q.Get("cursor"),"items":items,"nextCursor":next,"hasMore":more})
  return nil
 }

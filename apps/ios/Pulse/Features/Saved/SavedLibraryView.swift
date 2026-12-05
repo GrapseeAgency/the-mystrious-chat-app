@@ -159,9 +159,10 @@ struct SavedLibraryView: View {
                 observePage(); items = visibleItems(page.items); phase = .loaded
                 return
             }
+            guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             let page = try await api.savedPage(userId: viewer.id, cursor: cursor)
             let fresh = page.items ?? []
-            guard !Task.isCancelled, loadGeneration == ticket, session.sessionGeneration == epoch else { return }
+            guard !Task.isCancelled, loadGeneration == ticket, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             let changed = Set(fresh.filter { !session.acceptsSyncMessage($0.message.id, startedAt: watermark) }.map { $0.message.id })
             try store.upsert(savedItems: fresh, replacingSnapshot: false, preservingMessageIds: changed, snapshotRequest: snapshotRequest, savedOwner: viewer.id, savedSnapshot: savedSnapshot)
             selectedIds = fresh.map { $0.message.id }; nextCursor = page.nextCursor; cachedPage = false
@@ -169,7 +170,7 @@ struct SavedLibraryView: View {
             items = visibleItems(try store.cachedSavedPage(ids: selectedIds))
             phase = .loaded
         } catch {
-            guard !Task.isCancelled, loadGeneration == ticket, session.sessionGeneration == epoch else { return }
+            guard !Task.isCancelled, loadGeneration == ticket, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             if (error as? PulseAPIClient.Failure)?.kind == .network, cursor == nil,
                let page = try? store.cachedSavedOfflinePage(owner: viewer.id, cursor: nil) {
                 selectedIds = page.items.map { $0.message.id }; nextCursor = page.nextCursor; cachedPage = true

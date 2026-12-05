@@ -4022,51 +4022,60 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun flushSavedIntents(): Result<Int> {
-        val owner = viewerId ?: return Result.success(0)
-        val epoch = attachmentSession
+        if (viewerId == null) return Result.success(0)
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in saved session"))
+        val owner = binding.account.owner
         return try {
             savedReplay.withLock {
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
                 val rows = wave7Dao.savedJournalPage(savedIntentPrefix(owner))
                 val blocked = mutableSetOf<String>()
                 for (row in rows) {
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     val intent = try { decodeSavedIntent(row).also { it.validateSavedJournalRow(owner, row.key) } } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Exception) {
                         // Keep the exact unreadable row, but rotate it behind other
                         // work instead of making one damaged record block the owner.
                         database.withTransaction {
-                            requireConversationOwner(owner, epoch)
+                            requireSignedRoomRead(binding)
                             wave7Dao.deferReadIntent(row.key, row.json, savedIntentPrefix(owner))
                             wave7Dao.upsert(Wave7CacheEntity("saved-sync-notice:v1|$owner", "Some saved changes could not be read from storage. They are retained on this device; other changes can still sync.", 0))
-                            requireConversationOwner(owner, epoch)
+                            requireSignedRoomRead(binding)
                         }
                         continue
                     }
                     if (intent.messageId in blocked) continue
                     var halt = false
                     savedTransport.withLock {
-                        requireConversationOwner(owner, epoch)
-                        when (val response = api.applySavedIntent(intent)) {
+                        requireSignedRoomRead(binding)
+                        when (val response = inSignedGateway(binding) { it.applySavedIntent(intent) }) {
                             is PulseResult.Success -> savedOperations.withLock {
-                                requireConversationOwner(owner, epoch)
+                                requireSignedRoomRead(binding)
+                                var notice: String? = null
                                 database.withTransaction {
+                                    requireSignedRoomRead(binding)
                                     wave7Dao.acknowledgeReadIntent(row.key, row.json)
                                     acceptSavedState(owner, response.value)
                                     if (response.value.outcome in setOf("conflict", "rejected")) {
                                         val text = if (response.value.outcome == "conflict") "Saved state changed on another device. Review it before trying again."
                                             else "A saved change was refused because the message or access changed."
                                         wave7Dao.upsert(Wave7CacheEntity("saved-sync-notice:v1|$owner", text, System.currentTimeMillis()))
-                                        eventsBus.tryEmit(PulseEvent.SavedSyncNotice(text))
+                                        notice = text
                                     } else if (wave7Dao.get("saved-head:v1|$owner|${intent.messageId}")?.json == intent.clientId) {
                                         wave7Dao.delete("saved-sync-notice:v1|$owner")
                                     }
-                                    requireConversationOwner(owner, epoch)
+                                    requireSignedRoomRead(binding)
                                 }
+                                requireSignedRoomRead(binding)
+                                notice?.let { eventsBus.tryEmit(PulseEvent.SavedSyncNotice(it)) }
                                 eventsBus.tryEmit(PulseEvent.SavedChanged(intent.messageId))
                             }
                             is PulseResult.Failure -> {
                                 blocked.add(intent.messageId)
-                                wave7Dao.deferReadIntent(row.key, row.json, savedIntentPrefix(owner))
+                                database.withTransaction {
+                                    requireSignedRoomRead(binding)
+                                    wave7Dao.deferReadIntent(row.key, row.json, savedIntentPrefix(owner))
+                                    requireSignedRoomRead(binding)
+                                }
                                 // Preserve an unbound error, including proxy 4xx. Only an
                                 // owner/action-bound terminal verdict may retire this row.
                                 if (response.kind in setOf(PulseResult.Failure.Kind.NETWORK, PulseResult.Failure.Kind.AUTH, PulseResult.Failure.Kind.RATE_LIMITED) || response.status == null || (response.status ?: 0) >= 500) halt = true
@@ -4081,19 +4090,20 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun refreshSavedStates(ids: List<String>): Result<Unit> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in saved session"))
+        val owner = binding.account.owner
         return try {
             savedTransport.withLock {
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
                 for (batch in ids.distinct().chunked(100)) {
-                    when (val response = api.savedStates(owner, batch)) {
+                    when (val response = inSignedGateway(binding) { it.savedStates(owner, batch) }) {
                         is PulseResult.Failure -> return@withLock Result.failure(apiExceptionOf(response))
                         is PulseResult.Success -> savedOperations.withLock {
-                            requireConversationOwner(owner, epoch)
+                            requireSignedRoomRead(binding)
                             database.withTransaction {
+                                requireSignedRoomRead(binding)
                                 response.value.states.forEach { acceptSavedState(owner, it) }
-                                requireConversationOwner(owner, epoch)
+                                requireSignedRoomRead(binding)
                             }
                         }
                     }
@@ -7227,14 +7237,20 @@ class PulseRepositoryImpl constructor(
             savedTransport.withLock {
                 requireConversationOwner(owner, epoch)
                 kotlin.coroutines.coroutineContext.ensureActive()
-                if (cursor?.startsWith("local-saved:") == true) return@withLock Result.success(cachedSavedLibraryPage(owner, cursor))
+                if (cursor?.startsWith("local-saved:") == true) {
+                    val local = cachedSavedLibraryPage(owner, cursor)
+                    requireConversationOwner(owner, epoch)
+                    return@withLock Result.success(local)
+                }
+                val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
+                    ?: return@withLock Result.failure(IllegalStateException("No signed-in saved session"))
                 val watermark = messageFetchFence()
-                val response = api.savedList(owner, cursor)
-                requireConversationOwner(owner, epoch)
+                val response = inSignedGateway(binding) { it.savedList(owner, cursor) }
+                requireSignedRoomRead(binding)
                 when (response) {
                     is PulseResult.Success -> messageCacheMutex.withLock {
                         database.withTransaction {
-                            requireConversationOwner(owner, epoch)
+                            requireSignedRoomRead(binding)
                             kotlin.coroutines.coroutineContext.ensureActive()
                             val hasMore = validateFeedPage(response.value.feedPageVersion, response.value.hasMore, response.value.nextCursor, cursor)
                             val items = response.value.items
@@ -7245,7 +7261,7 @@ class PulseRepositoryImpl constructor(
                             }) { "Invalid saved page identities" }
                             // An in-flight library request may predate a confirmed room retirement.
                             val visibleItems = items.filterNot { dmRetired(it.message.conversationId) }
-                            cacheFetchedMessagesLocked(visibleItems.map { it.message.toDomain() }, watermark)
+                            cacheFetchedMessagesLocked(visibleItems.map { it.message.toDomain() }, watermark, binding)
                             visibleItems.forEach { item ->
                                 if (item.revision != null) acceptSavedState(owner, app.pulse.protocol.SavedStateReceiptDto(
                                     2, owner, item.message.id, true, item.savedAt, item.revision, visible = true))
@@ -7253,7 +7269,7 @@ class PulseRepositoryImpl constructor(
                             }
                             val index = app.pulse.protocol.SavedPageIndexDto(visibleItems.map { it.message.id }, cursor, response.value.nextCursor, hasMore)
                             wave7Dao.upsert(Wave7CacheEntity(savedPageKey(owner, cursor), app.pulse.protocol.PulseJson.encodeToString(app.pulse.protocol.SavedPageIndexDto.serializer(), index), System.currentTimeMillis()))
-                            requireConversationOwner(owner, epoch)
+                            requireSignedRoomRead(binding)
                             Result.success(app.pulse.domain.model.FeedPage(
                                 savedDao.page(visibleItems.map { it.message.id }, false).map { it.toDomain() }.filter { savedMessageVisible(it.message) },
                                 response.value.nextCursor, hasMore))

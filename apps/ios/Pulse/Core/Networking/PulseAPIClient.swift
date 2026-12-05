@@ -1080,8 +1080,8 @@ public struct PulseAPIClient: Sendable {
     }
 
     func savedStates(ids: [String]) async throws -> [WireSavedStateReceipt] {
-        guard ids.count <= 100, Set(ids).count == ids.count else { throw Failure(kind: .validation, message: "Invalid saved-state batch.") }
-        let data = try await postRaw("/api/users/\(q(userId))/saved-state", body: ["ids": ids])
+        guard authToken?.isEmpty == false, ids.count <= 100, Set(ids).count == ids.count else { throw Failure(kind: .validation, message: "Invalid saved-state batch.") }
+        let data = try await postRaw("/api/users/\(q(userId))/saved-state", body: ["ids": ids], rejectsRedirects: true)
         let page = try decoder.decode(PulseSavedStates.self, from: data)
         guard page.savedStateVersion == 2, page.userId == userId, page.states.count == ids.count,
               Set(page.states.map(\.messageId)) == Set(ids) else { throw Failure(kind: .validation, message: "Saved states were not confirmed.") }
@@ -1089,11 +1089,11 @@ public struct PulseAPIClient: Sendable {
         return page.states
     }
     func applySavedIntent(_ intent: PulseSavedIntent) async throws -> WireSavedStateReceipt {
-        guard intent.owner == userId else { throw CancellationError() }
+        guard intent.owner == userId, authToken?.isEmpty == false else { throw CancellationError() }
         var body: [String: Any] = ["userId": userId, "saved": intent.saved, "clientId": intent.clientId]
         if let version = intent.expectedRevision { body["expectedRevision"] = version }
         if let prior = intent.predecessorClientId { body["predecessorClientId"] = prior }
-        let data = try await postRaw("/api/messages/\(q(intent.messageId))/save-state", body: body)
+        let data = try await postRaw("/api/messages/\(q(intent.messageId))/save-state", body: body, rejectsRedirects: true)
         let receipt = try decoder.decode(WireSavedStateReceipt.self, from: data)
         try receipt.validate(owner: userId, id: intent.messageId, intent: intent)
         return receipt
@@ -1101,7 +1101,8 @@ public struct PulseAPIClient: Sendable {
 
     /// Explicit save/remove only; no fallback to a legacy toggle.
     public func setMessageSaved(id: String, userId: String, saved: Bool) async throws -> WireSavedStateReceipt {
-        let data = try await postRaw("/api/messages/\(id)/save-state", body: ["userId": userId, "saved": saved])
+        guard userId == self.userId, authToken?.isEmpty == false else { throw CancellationError() }
+        let data = try await postRaw("/api/messages/\(q(id))/save-state", body: ["userId": userId, "saved": saved], rejectsRedirects: true)
         let receipt = try decoder.decode(WireSavedStateReceipt.self, from: data)
         guard receipt.savedReceiptVersion == 1, receipt.messageId == id, receipt.userId == userId, receipt.saved == saved,
               saved ? receipt.savedAt.flatMap(PulseFormat.date) != nil : receipt.savedAt == nil else {
@@ -3347,7 +3348,20 @@ public struct PulseAPIClient: Sendable {
 
     /// One newest-first saved window. Empty pages may still have continuation.
     public func savedPage(userId: String, cursor: String? = nil) async throws -> WireSavedPage {
-        let page: WireSavedPage = try await get("/api/users/\(q(userId))/saved?limit=100" + (cursor.map { "&cursor=\(q($0))" } ?? ""))
+        struct Scope: Decodable { let savedPageScopeVersion: Int?; let ownerId: String?; let requestCursor: String? }
+        guard userId == self.userId, authToken?.isEmpty == false else { throw CancellationError() }
+        let path = "/api/users/\(q(userId))/saved?limit=100" + (cursor.map { "&cursor=\(q($0))" } ?? "")
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let scope = try decoder.decode(Scope.self, from: data)
+        if object?.keys.contains("savedPageScopeVersion") == true || object?.keys.contains("ownerId") == true {
+            guard scope.savedPageScopeVersion == 1, scope.ownerId == userId, scope.requestCursor == (cursor ?? "") else {
+                throw Failure(kind: .validation, message: "Saved page did not match this request.")
+            }
+        }
+        let page = try decoder.decode(WireSavedPage.self, from: data)
         try validateFeedPage(version: page.feedPageVersion, more: page.hasMore, next: page.nextCursor, cursor: cursor)
         guard page.items != nil else { throw Failure(kind: .validation, message: "Saved results are missing.") }
         guard let rows = page.items, rows.count <= 100, Set(rows.map { $0.message.id }).count == rows.count,
@@ -3361,8 +3375,7 @@ public struct PulseAPIClient: Sendable {
 
     /// Legacy first-page adapter; production library views use savedPage.
     public func savedLibrary(userId: String) async throws -> [WireSavedItem] {
-        let page: WireSavedPage = try await get("/api/users/\(userId)/saved")
-        return page.items ?? []
+        try await savedPage(userId: userId).items ?? []
     }
 
     private func validTopic(_ topic: WireTopic) -> Bool {
