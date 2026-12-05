@@ -63,7 +63,7 @@ func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJ
  // Reauthorize after claiming, not from the state at enqueue time. Jobs
  // contain identifiers only. A rebound device never inherits the old job.
  err:=s.db.QueryRowContext(ctx,`SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
-  d.revision,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at),
+  d.revision,d.updated_at,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at),
   coalesce((p.extras->>'notifSound')::boolean,true) AND
    (d.platform<>'ios' OR coalesce(to_jsonb(d)->>'message_sound_enabled','true')='true'),
   coalesce((p.extras->>'notifVibrate')::boolean,false),
@@ -90,7 +90,7 @@ func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJ
  AND `+liveMessage+" AND "+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
  AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=d.account_id)`,job.message,job.device,job.attempt).
- Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&notice.vibrate,&notice.soundPack,&start,&end,&zone,&notice.priority)
+ Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.registrationUpdatedAt,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&notice.vibrate,&notice.soundPack,&start,&end,&zone,&notice.priority)
  if errors.Is(err,sql.ErrNoRows){return notice,0,false,nil}
  if err!=nil{return notice,0,false,err}
  token,ok:=s.openNativePushToken(ciphertext,digest)
@@ -117,7 +117,7 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  }
  result:=s.push.sendMessage(ctx,notice)
  if result.unregistered{
-  if err:=s.pruneNativePushToken(ctx,job.device,revision,result.invalidatedAt);err!=nil{return err}
+  if err:=s.pruneNativePushToken(ctx,job.device,revision,notice.registrationUpdatedAt,result.invalidatedAt);err!=nil{return err}
  }
  return s.finishNativePush(ctx,job,result.retry)
 }
@@ -158,10 +158,12 @@ func(s *server) openNativePushToken(ciphertext []byte,digest string)(string,bool
  return string(token),err==nil
 }
 
-func(s *server) pruneNativePushToken(ctx context.Context,device string,revision int64,invalidatedAt time.Time)error{
+func(s *server) pruneNativePushToken(ctx context.Context,device string,revision int64,registeredAt,invalidatedAt time.Time)error{
+ // A provider rejection is evidence about the registration used to send,
+ // never about any later confirmation of that device's token.
  var invalid any
  if !invalidatedAt.IsZero(){invalid=invalidatedAt}
- _,err:=s.db.ExecContext(ctx,`DELETE FROM native_push_devices WHERE id=$1 AND revision=$2
-   AND ($3::timestamptz IS NULL OR updated_at<=$3)`,device,revision,invalid)
+ _,err:=s.db.ExecContext(ctx,`DELETE FROM native_push_devices WHERE id=$1 AND revision=$2 AND updated_at=$3
+   AND ($4::timestamptz IS NULL OR updated_at<=$4)`,device,revision,registeredAt,invalid)
  return err
 }

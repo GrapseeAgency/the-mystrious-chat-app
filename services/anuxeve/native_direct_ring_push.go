@@ -31,7 +31,7 @@ func (s *server) deliverDirectRingPush(ctx context.Context, job nativeGroupRingP
 	var start, end *int
 	var zone *string
 	err := s.db.QueryRowContext(ctx, `SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
- d.revision,c.room_id,c.id,c.mode,d.account_id,least(q.expires_at,c.expires_at),
+ d.revision,d.updated_at,c.room_id,c.id,c.mode,d.account_id,least(q.expires_at,c.expires_at),
  coalesce((p.extras->>'notifSound')::boolean,true),d.quiet_start,d.quiet_end,d.quiet_timezone
  FROM native_direct_ring_push_outbox q JOIN direct_calls c ON c.id=q.call_id
  JOIN rooms r ON r.id=c.room_id
@@ -46,7 +46,7 @@ func (s *server) deliverDirectRingPush(ctx context.Context, job nativeGroupRingP
  AND EXISTS(SELECT 1 FROM connections k WHERE k.low_id=r.low_id AND k.high_id=r.high_id AND k.state='accepted')
  AND `+nativeRoomVisible("a.id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=a.id AND m.muted_until>now())`,
-		job.call, job.device, job.attempt).Scan(&n.platform, &n.environment, &digest, &ciphertext, &revision,
+		job.call, job.device, job.attempt).Scan(&n.platform, &n.environment, &digest, &ciphertext, &revision, &n.registrationUpdatedAt,
 		&n.room, &n.callID, &n.callMode, &n.recipient, &n.expiresAt, &n.sound, &start, &end, &zone)
 	if errors.Is(err, sql.ErrNoRows) {
 		return s.finishNativeRingPush(ctx, job, false, true)
@@ -67,7 +67,7 @@ func (s *server) deliverDirectRingPush(ctx context.Context, job nativeGroupRingP
 	n.token = token
 	result := s.push.sendMessage(ctx, n)
 	if result.unregistered {
-		if err = s.pruneNativePushToken(ctx, job.device, revision, result.invalidatedAt); err != nil {
+		if err = s.pruneNativePushToken(ctx, job.device, revision, n.registrationUpdatedAt, result.invalidatedAt); err != nil {
 			return err
 		}
 	}

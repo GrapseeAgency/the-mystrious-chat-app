@@ -135,8 +135,9 @@ func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)er
  id,err:=randomHex(16)
  if err!=nil{return err}
  var revision int64
- // A newer binding keeps its own revision even when the provider is slow to
- // reject an older send. Device tokens and ciphertext are never returned.
+ // Queued alerts bind to the recipient and provider destination, not a
+ // snapshot of alert preferences. A policy refresh on that same binding
+ // must not discard queued alerts. A different binding still fences them.
  err=tx.QueryRowContext(ctx,`INSERT INTO native_push_devices
    (id,token_id,token_ciphertext,account_id,session_hash,platform,apns_environment,read_state_hints,quiet_start,quiet_end,quiet_timezone)
    VALUES($1,$2,$3,$4,$5,$6,NULLIF($7,''),$8,$9,$10,$11)
@@ -144,7 +145,11 @@ func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)er
      account_id=excluded.account_id,session_hash=excluded.session_hash,platform=excluded.platform,
      apns_environment=excluded.apns_environment,read_state_hints=excluded.read_state_hints,
      quiet_start=excluded.quiet_start,quiet_end=excluded.quiet_end,quiet_timezone=excluded.quiet_timezone,
-     revision=native_push_devices.revision+1,updated_at=clock_timestamp()
+     revision=native_push_devices.revision+CASE
+       WHEN (native_push_devices.account_id,native_push_devices.session_hash,native_push_devices.platform,native_push_devices.apns_environment)
+        IS DISTINCT FROM (excluded.account_id,excluded.session_hash,excluded.platform,excluded.apns_environment)
+       THEN 1 ELSE 0 END,
+     updated_at=greatest(clock_timestamp(),native_push_devices.updated_at+interval '1 microsecond')
    RETURNING id,revision`,id,identity,secret,owner,sessionHash,b.Platform,b.APNSEnvironment,b.ReadStateHints,start,end,zone).Scan(&id,&revision)
  if err!=nil{return err}
  var count int

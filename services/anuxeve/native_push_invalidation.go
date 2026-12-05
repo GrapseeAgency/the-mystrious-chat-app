@@ -74,13 +74,13 @@ func(s *server) sendNativeReadPush(ctx context.Context,job nativeReadPushJob)err
  var encrypted []byte
  var revision int64
  err:=s.db.QueryRowContext(ctx,`SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
-  d.revision,r.id,d.account_id,q.expires_at
+  d.revision,d.updated_at,r.id,d.account_id,q.expires_at
   FROM native_push_read_outbox q JOIN native_push_devices d ON d.id=q.device_id AND d.revision=q.device_revision
   JOIN rooms r ON r.id=q.room_id JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
   WHERE q.room_id=$1 AND q.device_id=$2 AND q.generation=$3 AND q.attempts=$4 AND q.expires_at>now()
     AND d.read_state_hints=1 AND se.revoked_at IS NULL AND se.expires_at>now()
     AND (`+nativeRoomVisible("d.account_id")+" OR ("+nativeRetiredPushScope+"))",job.room,job.device,job.generation,job.attempt).
-  Scan(&notice.platform,&notice.environment,&tokenID,&encrypted,&revision,&notice.room,&notice.recipient,&notice.expiresAt)
+  Scan(&notice.platform,&notice.environment,&tokenID,&encrypted,&revision,&notice.registrationUpdatedAt,&notice.room,&notice.recipient,&notice.expiresAt)
  if errors.Is(err,sql.ErrNoRows){return s.finishNativeReadPush(ctx,job,false)}
  if err!=nil{return err}
  token,ok:=s.openNativePushToken(encrypted,tokenID)
@@ -88,7 +88,7 @@ func(s *server) sendNativeReadPush(ctx context.Context,job nativeReadPushJob)err
  notice.token,notice.kind=token,"read-state"
  result:=s.push.sendMessage(ctx,notice)
  if result.unregistered{
-  if err:=s.pruneNativePushToken(ctx,job.device,revision,result.invalidatedAt);err!=nil{return err}
+  if err:=s.pruneNativePushToken(ctx,job.device,revision,notice.registrationUpdatedAt,result.invalidatedAt);err!=nil{return err}
  }
  return s.finishNativeReadPush(ctx,job,result.retry)
 }

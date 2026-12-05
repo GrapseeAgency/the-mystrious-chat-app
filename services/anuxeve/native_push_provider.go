@@ -163,7 +163,7 @@ func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(str
 type nativePushMessage struct {
  platform,environment,token,room,message,recipient,kind string
  callID,callMode,soundPack string
- expiresAt time.Time
+ expiresAt,registrationUpdatedAt time.Time
  sound,vibrate,quiet,priority bool
  refreshMessagePolicy func(context.Context)(nativePushMessage,bool,error)
 }
