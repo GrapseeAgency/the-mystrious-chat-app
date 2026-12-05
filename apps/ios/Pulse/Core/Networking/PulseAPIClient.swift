@@ -1187,6 +1187,18 @@ public struct PulseAPIClient: Sendable {
         try await get("/api/settings?userId=\(userId)")
     }
 
+    func privateAccountSnapshot() async throws -> WirePrefsEnvelope {
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        var request = URLRequest(url: url("/api/settings?userId=\(q(userId))"), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let snapshot = try decoder.decode(WirePrefsEnvelope.self, from: data)
+        guard snapshot.ownerId == userId, (snapshot.revision ?? -1) >= 0, snapshot.preferences?.privateAccount != nil else {
+            throw Failure(kind: .server, message: "Private account status was not confirmed.")
+        }
+        return snapshot
+    }
+
     /// PATCH /api/settings { userId, preferences: Partial } → 200
     /// { preferences } (shallow-merged + clamped server-side). Only the
     /// non-nil patch fields ride the body.
@@ -1207,7 +1219,10 @@ public struct PulseAPIClient: Sendable {
         if let clientId { body["clientId"] = clientId }
         if let intentAt { body["intentAt"] = intentAt }
         if !fieldTimes.isEmpty { body["fieldTimes"] = fieldTimes }
-        let data = try await patchRaw("/api/settings", body: body)
+        if patch.privateAccount != nil && authToken?.isEmpty != false {
+            throw Failure(kind: .auth, message: "Sign in again.")
+        }
+        let data = try await patchRaw("/api/settings", body: body, rejectsRedirects: patch.privateAccount != nil)
         return try decoder.decode(WireSettingsMutation.self, from: data)
     }
 

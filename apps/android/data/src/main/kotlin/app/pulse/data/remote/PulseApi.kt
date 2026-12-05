@@ -206,10 +206,15 @@ class PulseApi(
     private val offlineFailure: PulseResult.Failure =
         PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, OFFLINE_COPY)
 
-    private suspend fun <T> get(path: String, parse: (String) -> T): PulseResult<T> {
+    private suspend fun <T> get(path: String, parse: (String) -> T): PulseResult<T> = get(path, false, parse)
+
+    private suspend fun <T> get(path: String, fresh: Boolean, parse: (String) -> T): PulseResult<T> {
         if (gateway().isBlank()) return offlineFailure
         return try {
-            val res = http.get(url(path)) { authHeader() }
+            val res = http.get(url(path)) {
+                authHeader()
+                if (fresh) header(HttpHeaders.CacheControl, "no-cache, no-store")
+            }
             val text = res.bodyAsText()
             if (res.status.isSuccess()) PulseResult.Success(parse(text))
             else failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
@@ -1057,8 +1062,8 @@ class PulseApi(
     // settings (Wave 8 - src/app/api/settings contract)
 
     /** GET /api/settings?userId= → { preferences } (defaults merged server-side). */
-    suspend fun settings(userId: String): PulseResult<SettingsEnvelopeDto> =
-        get("/api/settings?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
+    suspend fun settings(userId: String, fresh: Boolean = false): PulseResult<SettingsEnvelopeDto> =
+        get("/api/settings?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"), fresh = fresh) {
             it.decodeSettingsEnvelope()
         }
 

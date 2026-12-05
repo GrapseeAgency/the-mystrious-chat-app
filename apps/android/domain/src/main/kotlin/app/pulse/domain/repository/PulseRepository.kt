@@ -93,6 +93,15 @@ import app.pulse.protocol.WhiteboardUndoResultDto
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.Flow
 
+/** The durable native intent, separate from a signed server observation. */
+data class PrivateAccountIntent(
+    val available: Boolean = false,
+    val token: String? = null,
+    val desired: Boolean? = null,
+    val superseded: Boolean = false,
+    val observedRevision: Long? = null,
+)
+
 /** Live events pushed by the relay - the UDF event side of the repository. */
 sealed interface PulseEvent {
     data object PrivateFeedsChanged : PulseEvent
@@ -373,6 +382,9 @@ interface PulseRepository {
      */
     suspend fun updatePulsePrefs(patch: app.pulse.protocol.WirePulsePrefs): Result<Unit>
     fun observePendingSettings(): Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
+    fun boundPrivateAccount(): PulseRepository? = null
+    fun observePrivateAccountIntent(): Flow<PrivateAccountIntent> = kotlinx.coroutines.flow.flowOf(PrivateAccountIntent())
+    suspend fun readPrivateAccount(atLeastRevision: Long? = null): Result<Boolean> = Result.failure(IllegalStateException("Private account status unavailable"))
     fun observePendingWhisperlineSetting(): Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
     suspend fun retryPendingSettings(): Result<Unit> = Result.failure(IllegalStateException("Settings retry is unavailable"))
 

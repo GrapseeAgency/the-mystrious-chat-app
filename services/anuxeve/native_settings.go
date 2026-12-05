@@ -15,6 +15,7 @@ import (
 
 type settingsStamp struct { Rev int64 `json:"rev"`; IntentAt time.Time `json:"intentAt"`; Writer string `json:"writer"` }
 type settingsSnapshot struct {
+ OwnerID string `json:"ownerId"`
  Preferences map[string]any `json:"preferences"`
  Revision int64 `json:"revision"`
  FieldStamps map[string]settingsStamp `json:"fieldStamps"`
@@ -51,7 +52,7 @@ func settingValue(key string,value any)bool{
  return false
 }
 func loadSettings(ctx context.Context,tx *sql.Tx,owner string)(settingsSnapshot,error){
- s:=settingsSnapshot{Preferences:defaultsNative(),FieldStamps:map[string]settingsStamp{},Applied:[]string{},Superseded:[]string{}}
+ s:=settingsSnapshot{OwnerID:owner,Preferences:defaultsNative(),FieldStamps:map[string]settingsStamp{},Applied:[]string{},Superseded:[]string{}}
  var raw []byte
  err:=tx.QueryRowContext(ctx,"SELECT revision,extras FROM native_settings WHERE account_id=$1",owner).Scan(&s.Revision,&raw)
  if err!=nil&&!errors.Is(err,sql.ErrNoRows){return s,err}
@@ -84,7 +85,9 @@ func stampWebSettings(ctx context.Context,tx *sql.Tx,owner string,fields []strin
 func (s *server) nativeSettings(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if r.URL.Query().Get("userId")!=owner{return fail(403,"Account mismatch.")}
  tx,err:=s.db.BeginTx(r.Context(),&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- p,err:=loadSettings(r.Context(),tx,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil
+ if err=validSession(r.Context(),tx,r,owner);err!=nil{return err}
+ p,err:=loadSettings(r.Context(),tx,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ respond(w,200,p);return nil
 }
 func (s *server) nativePatchSettings(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
@@ -111,7 +114,7 @@ func (s *server) nativePatchSettings(w http.ResponseWriter,r *http.Request)error
   err=tx.QueryRowContext(ctx,"SELECT digest,receipt FROM native_settings_operations WHERE account_id=$1 AND client_id=$2",owner,b.ClientID).Scan(&prior,&receipt)
   if err==nil{
    if prior!=digest{return fail(409,"Settings operation identity already used.")}
-   var p settingsSnapshot;if err=json.Unmarshal(receipt,&p);err!=nil{return err};p.Replayed=true
+   var p settingsSnapshot;if err=json.Unmarshal(receipt,&p);err!=nil{return err};p.Replayed=true;p.OwnerID=owner
    if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil
   };if !errors.Is(err,sql.ErrNoRows){return err}
  }

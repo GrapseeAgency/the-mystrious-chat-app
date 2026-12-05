@@ -1458,6 +1458,10 @@ public final class PulseSession: ObservableObject {
             do {
                 let patch = try prefs.currentSettingsPatch(ticket, api: client)
                 if patch.settingsKeys.isEmpty { return } // superseded before dispatch
+                if patch.privateAccount != nil {
+                    guard self.api.authToken == client.authToken, self.api.baseURL == client.baseURL,
+                          client.authToken?.isEmpty == false else { return }
+                }
                 // Section 13 items 1-3 - the durable funnel: the ticket's
                 // replay identity + intent stamps ride the body root. A
                 // retried patch with the SAME identity + instructions returns
@@ -1466,8 +1470,31 @@ public final class PulseSession: ObservableObject {
                     clientId: ticket.clientId, intentAt: ticket.intentAt, fieldTimes: ticket.fieldTimes)
                 guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner,
                       prefs.viewer?.id == owner else { return }
-                try prefs.acknowledgeSettings(ticket, sent: patch, server: receipt.preferences ?? WirePulsePrefs(),
-                    superseded: Set(receipt.superseded ?? []), revision: receipt.revision)
+                var confirmed = receipt.preferences ?? WirePulsePrefs()
+                var revision = receipt.revision
+                if let desired = patch.privateAccount {
+                    let applied = receipt.applied?.contains("privateAccount") == true
+                    let superseded = receipt.superseded?.contains("privateAccount") == true
+                    guard receipt.ownerId == owner, let received = confirmed.privateAccount,
+                          let receivedRevision = receipt.revision, receivedRevision >= 0,
+                          applied != superseded,
+                          !applied || (received == desired &&
+                              receipt.fieldStamps?["privateAccount"]?.writer == (ticket.clientId ?? "legacy"))
+                    else { throw PulseAPIClient.Failure(kind: .server, message: "The server did not confirm this privacy change.") }
+                    // Only a fresh authenticated read can settle the displayed policy.
+                    let snapshot = try await client.privateAccountSnapshot()
+                    guard (snapshot.revision ?? -1) >= max(receivedRevision, prefs.settingsRevision ?? 0) else {
+                        throw PulseAPIClient.Failure(kind: .server, message: "Older privacy state returned.")
+                    }
+                    confirmed.privateAccount = snapshot.preferences?.privateAccount
+                    revision = snapshot.revision
+                    guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner,
+                          self.api.authToken == client.authToken, self.api.baseURL == client.baseURL,
+                          PulseWalletOperations.gatewayKey(client.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+                    else { return }
+                }
+                try prefs.acknowledgeSettings(ticket, sent: patch, server: confirmed,
+                    superseded: Set(receipt.superseded ?? []), revision: revision)
             } catch let failure as PulseAPIClient.Failure where failure.kind == .auth {
                 guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner,
                       prefs.viewer?.id == owner else { return }

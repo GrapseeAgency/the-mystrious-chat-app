@@ -809,8 +809,29 @@ public final class PulsePrefs: ObservableObject {
         patch { $0.notifVibrate = enabled }
     }
 
-    public func setPrivateAccount(_ value:Bool){
-        refreshSettingsOwner();privateAccount=value;defaults.set(value,forKey:Self.privateAccountKey);patch{$0.privateAccount=value}
+    @discardableResult
+    public func setPrivateAccount(_ value: Bool) -> Bool {
+        refreshSettingsOwner()
+        guard let owner = settingsOwnerKey else { return false }
+        do {
+            let ticket = try settingsJournal.stage(WirePulsePrefs(privateAccount: value), owner: owner)
+            localPreferenceRevision &+= 1
+            privateAccountSuperseded = false
+            applyServer(ticket.patch)
+            notePatchSettled(successful: false, note: nil)
+            patchRemote?(ticket)
+            return true
+        } catch {
+            lastSyncNote = "The privacy change could not be saved on this device."
+            return false
+        }
+    }
+
+    @Published private(set) var privateAccountSuperseded = false
+    func reviewedPrivateAccountIntent() throws -> (token: UUID?, desired: Bool?) {
+        guard let owner = settingsOwnerKey, owner == loadedSettingsOwner else { throw CancellationError() }
+        let ticket = try settingsJournal.pendingTicket(owner: owner)
+        return (ticket.fields["privateAccount"], ticket.patch.privateAccount)
     }
     public func setPresenceMode(_ value: String) {
         guard ["available","away","dnd","invisible"].contains(value) else {return}
@@ -1000,6 +1021,7 @@ public final class PulsePrefs: ObservableObject {
             // revision when the relay supports it (nil tolerated forever).
             let envelope = try await api.settingsRead()
             guard ownsRead(), localPreferenceRevision == revision else { return }
+            if let incoming = envelope.revision, let current = settingsRevision, incoming < current { return }
             guard let owner = settingsOwnerKey else { return }
             try settingsJournal.applySnapshot(envelope.preferences ?? WirePulsePrefs(), owner: owner, apply: applyServer)
             if let serverRevision = envelope.revision { settingsRevision = serverRevision }
@@ -1077,6 +1099,7 @@ public final class PulsePrefs: ObservableObject {
         restoringSettings = true
         defer { restoringSettings = false }
         loadedSettingsOwner = owner
+        privateAccountSuperseded = false
         localPreferenceRevision &+= 1
         settingsReadTicket = UUID()
         // Legacy global keys have no trustworthy account provenance. Do not
@@ -1131,8 +1154,15 @@ public final class PulsePrefs: ObservableObject {
         guard settingsOwnerKey == ticket.owner, loadedSettingsOwner == ticket.owner else { throw CancellationError() }
         // Section 13 item 1 - superseded fields adopt server truth inside the
         // journal (their local intent retires, it must not resurface).
+        var exactPrivacy = false
+        if sent.privateAccount != nil, let token = ticket.fields["privateAccount"] {
+            exactPrivacy = try settingsJournal.pendingTicket(owner: ticket.owner).fields["privateAccount"] == token
+        }
         try settingsJournal.acknowledge(ticket, sent: sent, server: server, superseded: superseded, apply: applyServer)
-        if let revision { settingsRevision = revision }
+        if exactPrivacy {
+            privateAccountSuperseded = superseded.contains("privateAccount") || sent.privateAccount != server.privateAccount
+        }
+        if let revision, revision >= (settingsRevision ?? -1) { settingsRevision = revision }
         localPreferenceRevision &+= 1 // an older GET must not undo this confirmation
         notePatchSettled(successful: true, note: nil)
     }

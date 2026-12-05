@@ -134,7 +134,6 @@ private data class ResolvedPrefs(
     val notifVibrate: Boolean,
     val lastSeenVisible: Boolean,
     val presenceMode:String,
-    val privateAccount:Boolean,
     val storyViewReceipts:Boolean,
     val readReceipts: Boolean,
     val typingVisible: Boolean,
@@ -152,7 +151,6 @@ private fun WirePulsePrefs.resolvedOrDefaults(): ResolvedPrefs = ResolvedPrefs(
     notifVibrate = notifVibrate ?: false,
     lastSeenVisible = lastSeenVisible == true,
     presenceMode = presenceMode ?: "invisible",
-    privateAccount=privateAccount!=false,
     storyViewReceipts=storyViewReceipts==true,
     readReceipts = readReceipts == true,
     typingVisible = typingVisible == true,
@@ -548,7 +546,7 @@ internal fun MirrorSettingsScreen(
                             onQuietStart = { value -> session.setQuietStart(value) },
                             onQuietEnd = { value -> session.setQuietEnd(value) },
                         )
-                        SettingsSection.Privacy -> PrivacySection(repository, prefs) { savePrefs(it) }
+                        SettingsSection.Privacy -> PrivacySection(repository, prefs, viewerId, connected) { savePrefs(it) }
                         SettingsSection.Connections -> ConnectionsSection(repository)
                         SettingsSection.Realtime -> RealtimeSection(repository, connected, presence.size)
                         SettingsSection.Accessibility -> AccessibilitySection(
@@ -1830,9 +1828,89 @@ private fun QuietTimeField(label: String, value: String, onChange: (String) -> U
 // PRIVACY
 
 @Composable
+private fun PrivateAccountSetting(repository: PulseRepository, owner: String, connected: Boolean) {
+    val epoch = repository.attachmentSessionKey()
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+    val foreground = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    // Rebind on return/reconnect instead of retaining a retired credential.
+    val bound = remember(repository, owner, epoch, foreground, connected) {
+        if (foreground && epoch != null && repository.viewerId == owner) repository.boundPrivateAccount() else null
+    }
+    val initial = app.pulse.domain.repository.PrivateAccountIntent()
+    val source = remember(bound) { bound?.observePrivateAccountIntent() ?: kotlinx.coroutines.flow.flowOf(initial) }
+    val prefsIntent by androidx.compose.runtime.key(bound) { source.collectAsState(initial = initial) }
+    val actions = androidx.compose.runtime.rememberCoroutineScope()
+    var refresh by remember(bound) { mutableStateOf(0) }
+    var sending by remember(bound) { mutableStateOf(false) }
+    var saveProblem by remember(bound) { mutableStateOf(false) }
+    var confirmed by remember(bound, prefsIntent, refresh) { mutableStateOf<Boolean?>(null) }
+    var readFailed by remember(bound, prefsIntent, refresh) { mutableStateOf(false) }
+    fun current() = bound != null && epoch != null && repository.viewerId == owner &&
+        bound.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+
+    LaunchedEffect(bound, prefsIntent, refresh) {
+        if (!current() || !prefsIntent.available) return@LaunchedEffect
+        val result = bound?.readPrivateAccount(prefsIntent.observedRevision) ?: return@LaunchedEffect
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (current()) {
+            confirmed = result.getOrNull()
+            readFailed = result.isFailure
+        }
+    }
+
+    val server = confirmed.takeIf { current() }
+    val desired = prefsIntent.desired.takeIf { prefsIntent.available && current() }
+    val lastConfirmed = when (server) {
+        true -> "Last confirmed by server: private."
+        false -> "Last confirmed by server: public."
+        null -> if (readFailed) "The server could not confirm your privacy status." else "Privacy status is not yet confirmed."
+    }
+    val pending = when (desired) {
+        true -> "Switching to private is awaiting server confirmation."
+        false -> "Switching to public is awaiting server confirmation."
+        null -> if (sending) "Saving your privacy choice…" else null
+    }
+    SettingsToggleRow(glyph = "LEye", title = "Private account",
+        description = "Hide profile details and discovery listing outside accepted connections. Basic chat identity stays visible. " +
+            listOfNotNull(pending, lastConfirmed).joinToString(" "),
+        checked = desired ?: server ?: false,
+        enabled = foreground && prefsIntent.available && !sending && (server != null || desired != null),
+        onCheckedChange = { value ->
+            if (!current() || sending) return@SettingsToggleRow
+            val target = bound ?: return@SettingsToggleRow
+            sending = true
+            saveProblem = false
+            actions.launch {
+                try {
+                    val result = target.updatePulsePrefs(WirePulsePrefs(privateAccount = value))
+                    if (current()) {
+                        saveProblem = result.exceptionOrNull() is app.pulse.domain.repository.SettingsPersistenceFailure
+                    }
+                } finally {
+                    if (current()) sending = false
+                }
+            }
+        })
+    if (prefsIntent.superseded && desired == null && current()) {
+        Text("A newer privacy choice replaced your last change.", color = SubPageInk.Amber400, fontSize = 12.sp)
+    }
+    if (saveProblem && current()) {
+        Text("Could not save this privacy change. Please try again.", color = SubPageInk.Rose400, fontSize = 12.sp)
+    }
+    if (current()) {
+        androidx.compose.material3.TextButton(onClick = { refresh++ }) {
+            Text("Check privacy status", fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
 private fun PrivacySection(
     repository: PulseRepository,
     prefs: ResolvedPrefs,
+    viewerId: String,
+    connected: Boolean,
     onPrefs: (WirePulsePrefs) -> Unit,
 ) {
     val ownerEpoch = repository.attachmentSessionKey()
@@ -1918,7 +1996,7 @@ private fun PrivacySection(
                 onChange = { onPrefs(WirePulsePrefs(presenceMode = it)) },
             )
         }
-        SettingsToggleRow(glyph="LEye",title="Private account",description="Hide profile details and discovery listing outside accepted connections. Basic chat identity remains visible.",checked=prefs.privateAccount,onCheckedChange={onPrefs(WirePulsePrefs(privateAccount=it))})
+        PrivateAccountSetting(repository, viewerId, connected)
         SettingsToggleRow(glyph="LEye",title="Story view receipts",description="Share new views with story authors. Views you make while this is off aren't sent to authors.",checked=prefs.storyViewReceipts,onCheckedChange={onPrefs(WirePulsePrefs(storyViewReceipts=it))})
         SettingsToggleRow(
             glyph = "LEye",

@@ -84,6 +84,8 @@ data class SettingsEnvelopeDto(
     val superseded: List<String> = emptyList(),
     /** Durable receipt replay - the server answered from its stored result. */
     val replayed: Boolean? = null,
+    val ownerId: String? = null,
+    val privateAccountWriter: String? = null,
 )
 
 /**
@@ -177,6 +179,9 @@ fun String.decodeSettingsEnvelope(): SettingsEnvelopeDto = runCatching {
         applied = root.stringListOrEmpty("applied"),
         superseded = root.stringListOrEmpty("superseded"),
         replayed = (root["replayed"] as? JsonPrimitive)?.content?.toBooleanStrictOrNull(),
+        ownerId = (root["ownerId"] as? JsonPrimitive)?.takeIf { it.isString }?.content,
+        privateAccountWriter = (((root["fieldStamps"] as? JsonObject)?.get("privateAccount") as? JsonObject)
+            ?.get("writer") as? JsonPrimitive)?.takeIf { it.isString }?.content,
     )
 }.getOrDefault(SettingsEnvelopeDto())
 

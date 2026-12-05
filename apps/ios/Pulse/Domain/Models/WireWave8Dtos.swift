@@ -155,6 +155,7 @@ public struct WireFieldStamp: Codable, Sendable {
 /// `fieldStamps` carries the per-field last-write provenance. Both decode as
 /// nil against pre-Section-13 relays.
 public struct WirePrefsEnvelope: Codable, Sendable {
+    public let ownerId: String?
     public let preferences: WirePulsePrefs?
     public let revision: Int64?
     public let fieldStamps: [String: WireFieldStamp]?
@@ -169,6 +170,8 @@ public struct WirePrefsEnvelope: Codable, Sendable {
 /// carries the winning value the device must adopt. Every member optional so
 /// an older server (plain { preferences }) keeps decoding.
 public struct WireSettingsMutation: Codable, Sendable {
+    public let ownerId: String?
+    public let fieldStamps: [String: WireFieldStamp]?
     public let preferences: WirePulsePrefs?
     public let revision: Int64?
     public let applied: [String]?

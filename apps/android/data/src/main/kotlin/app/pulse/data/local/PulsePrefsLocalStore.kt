@@ -454,6 +454,18 @@ class PulsePrefsLocalStore internal constructor(
         storage.observeResilient(initial = false, unavailable = { false }) { p ->
             runCatching { "allowWhisperline" in pendingFields(p) }.getOrDefault(false)
         }
+    private val privateAccountSupersededKey = androidx.datastore.preferences.core.booleanPreferencesKey("settings.privateAccount.superseded.v1")
+    val privateAccountIntent = storage.observeResilient(
+        initial = app.pulse.domain.repository.PrivateAccountIntent(),
+        unavailable = { app.pulse.domain.repository.PrivateAccountIntent() },
+    ) { p ->
+        runCatching {
+            val token = pendingFields(p)["privateAccount"]
+            val desired = token?.let { PulseWave8Logic.localPrefs(p[Keys.PREFS]).privateAccount }
+            app.pulse.domain.repository.PrivateAccountIntent(true, token, desired, p[privateAccountSupersededKey] == true,
+                p[settingsServerRevisionKey]?.toLongOrNull())
+        }.getOrDefault(app.pulse.domain.repository.PrivateAccountIntent())
+    }
     suspend fun pendingSettingsPatch(): WirePulsePrefs = pendingSettingsTicket().patch
     internal suspend fun pendingSettingsTicket(): SettingsTicket {
         val p = storage.data.first()
@@ -475,6 +487,7 @@ class PulsePrefsLocalStore internal constructor(
         storage.edit { p ->
             if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
             val pending = pendingFields(p) + fields
+            if ("privateAccount" in fields) p.remove(privateAccountSupersededKey)
             val stamps = fieldStamps(p).toMutableMap()
             fields.keys.forEach { stamps[it] = stagedAtMs }
             p[Keys.PREFS] = PulseJson.encodeToString(WirePulsePrefs.serializer(),
@@ -521,6 +534,12 @@ class PulsePrefsLocalStore internal constructor(
             // the WINNING value - merging it here is the adoption that keeps a
             // losing local intent from resurfacing (locally or on any retry).
             val retired = keys.filter { pending[it] == ticket.fields[it] }.toSet()
+            if ("privateAccount" in retired && receipt?.ownerId != null)
+                check((receipt.revision ?: -1L) >= (p[settingsServerRevisionKey]?.toLongOrNull() ?: 0L)) { "Older privacy state returned." }
+            if ("privateAccount" in retired && receipt?.ownerId != null) {
+                p[privateAccountSupersededKey] = "privateAccount" in receipt.superseded ||
+                    server.privateAccount != sent.privateAccount
+            }
             val current = PulseWave8Logic.localPrefs(p[Keys.PREFS])
             p[Keys.PREFS] = PulseJson.encodeToString(WirePulsePrefs.serializer(),
                 PulseWave8Logic.mergePatch(current, server.selectSettingsFields(retired)))
@@ -535,10 +554,11 @@ class PulsePrefsLocalStore internal constructor(
                 p.remove(settingsEnvelopeKey)
                 p[settingsRevisionKey] = java.util.UUID.randomUUID().toString()
             }
+            receipt?.revision?.let { revision ->
+                if (revision >= (p[settingsServerRevisionKey]?.toLongOrNull() ?: -1L))
+                    p[settingsServerRevisionKey] = revision.toString()
+            }
         }
-        // Server truth for the account as of this receipt (supersede adoption
-        // and `replayed` receipts included). Independent of the retirement above.
-        storeServerRevision(receipt?.revision)
     }
 
     /** A startup/read snapshot cannot erase local intent awaiting confirmation.
@@ -553,6 +573,7 @@ class PulsePrefsLocalStore internal constructor(
         storage.edit { p ->
             if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
             if (readTicket != null && p[settingsRevisionKey] != readTicket.revision) return@edit
+            if (revision != null && revision < (p[settingsServerRevisionKey]?.toLongOrNull() ?: -1L)) return@edit
             val pending = pendingFields(p)
             val current = PulseWave8Logic.localPrefs(p[Keys.PREFS])
             val safe = server.selectSettingsFields(server.settingsFields().keys - pending.keys)

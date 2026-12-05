@@ -1004,10 +1004,35 @@ class PulseRepositoryImpl constructor(
     override suspend fun retryPendingSettings(): Result<Unit> = submitSettings(null)
     override suspend fun updatePulsePrefs(patch: WirePulsePrefs): Result<Unit> = submitSettings(patch)
 
-    private suspend fun submitSettings(patch: WirePulsePrefs?): Result<Unit> {
+    override fun boundPrivateAccount(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun observePrivateAccountIntent() = prefsLocalStore.privateAccountIntent
+            override suspend fun readPrivateAccount(atLeastRevision: Long?): Result<Boolean> =
+                signedGatewayResult(inSignedGateway(binding) { it.settings(binding.account.owner, fresh = true) })
+                    .mapCatching {
+                        check((it.revision ?: -1L) >= (atLeastRevision ?: 0L)) { "Older privacy state returned." }
+                        privateAccountValue(binding.account.owner, it)
+                    }
+            override suspend fun updatePulsePrefs(patch: WirePulsePrefs): Result<Unit> {
+                if (patch.privateAccount == null || patch.settingsFields().size != 1)
+                    return Result.failure(IllegalArgumentException("Expected only the Private Account setting."))
+                return submitSettings(patch, binding)
+            }
+        }
+    }
+
+    private fun privateAccountValue(owner: String, response: app.pulse.protocol.SettingsEnvelopeDto): Boolean {
+        require(response.ownerId == owner && (response.revision ?: -1L) >= 0L) { "Private account owner not confirmed." }
+        return requireNotNull(response.preferences?.privateAccount) { "Private account value not confirmed." }
+    }
+
+    private suspend fun submitSettings(patch: WirePulsePrefs?, binding: SignedGatewayBinding? = captureSignedGateway()): Result<Unit> {
         val id = viewerId ?: return Result.failure(IllegalStateException("No viewer identity"))
         val epoch = attachmentSession
         fun owns() = viewerId == id && attachmentSession == epoch
+        fun ownsPrivate() = owns() && binding != null && binding.account.owner == id && signedGatewayCurrent(binding)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         // Preparation and HTTP have separate ordered lanes. New local choices
         // are durable immediately, even while an earlier request is offline.
@@ -1016,7 +1041,7 @@ class PulseRepositoryImpl constructor(
                 if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
                 try {
                     if (patch == null) prefsLocalStore.pendingSettingsTicket()
-                    else prefsLocalStore.stageSettings(patch, ::owns)
+                    else prefsLocalStore.stageSettings(patch, if (patch.privateAccount != null) ::ownsPrivate else ::owns)
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
                     throw app.pulse.domain.repository.SettingsPersistenceFailure(error)
                 }
@@ -1033,11 +1058,35 @@ class PulseRepositoryImpl constructor(
                     // the server's stored result, replayed=true); anything else
                     // mints a fresh identity so a mismatch 409 stays unreachable.
                     val identity = prefsLocalStore.settingsReceiptIdentity(sent.settingsFields().keys)
-                    when (val response = api.updateSettings(id, sent, identity.clientId, identity.intentAtMs, identity.fieldTimesMs)) {
+                    val desired = sent.privateAccount
+                    val response = if (desired == null) {
+                        api.updateSettings(id, sent, identity.clientId, identity.intentAtMs, identity.fieldTimesMs)
+                    } else {
+                        if (!ownsPrivate() || binding == null) throw kotlinx.coroutines.CancellationException("Privacy settings session ended")
+                        inSignedGateway(binding) { it.updateSettings(id, sent, identity.clientId, identity.intentAtMs, identity.fieldTimesMs) }
+                    }
+                    when (response) {
                         is PulseResult.Success -> {
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                            val confirmed = response.value.preferences ?: error("The server did not confirm these settings")
-                            prefsLocalStore.acknowledgeSettings(ticket, sent, confirmed, response.value, ::owns)
+                            val receipt = response.value
+                            var settlement = receipt
+                            var confirmed = receipt.preferences ?: error("The server did not confirm these settings")
+                            if (desired != null && binding != null) {
+                                val value = privateAccountValue(id, receipt)
+                                val applied = "privateAccount" in receipt.applied
+                                val superseded = "privateAccount" in receipt.superseded
+                                check(applied != superseded && (!applied || (value == desired && receipt.privateAccountWriter == identity.clientId))) {
+                                    "The server did not confirm this privacy change."
+                                }
+                                // A receipt proves the original operation, not what another device
+                                // may have changed since it. Adopt a fresh signed snapshot instead.
+                                val current = signedGatewayResult(inSignedGateway(binding) { it.settings(id, fresh = true) }).getOrThrow()
+                                check((current.revision ?: -1L) >= requireNotNull(receipt.revision)) { "Older privacy state returned." }
+                                confirmed = confirmed.copy(privateAccount = privateAccountValue(id, current))
+                                settlement = receipt.copy(revision = current.revision)
+                            }
+                            prefsLocalStore.acknowledgeSettings(ticket, sent, confirmed, settlement,
+                                if (desired != null) ::ownsPrivate else ::owns)
                             Result.success(Unit)
                         }
                         is PulseResult.Failure -> Result.failure(IllegalStateException(response.message ?: "Settings were not confirmed"))

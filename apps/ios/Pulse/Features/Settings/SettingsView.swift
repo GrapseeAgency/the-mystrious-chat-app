@@ -24,6 +24,20 @@ struct SettingsView: View {
     @AppStorage(PulseMirrorAuditGate.key) private var mirrorAudit = PulseMirrorAuditGate.defaultValue
     // 3-d - the honest remote-push registration state (Notifications card).
     @ObservedObject private var pushCenter = PulsePushRegistrationCenter.shared
+    private struct PrivateAccountReadKey: Equatable {
+        let scope: PulseProfileSignedScope?
+        let active: Bool
+        let available: Bool
+        let pending: UUID?
+        let revision: Int64?
+        let refresh: UUID
+    }
+    private enum PrivateAccountRead {
+        case confirmed(Bool), unavailable
+    }
+    @State private var privateAccountRefresh = UUID()
+    @State private var privateAccountRead: (key: PrivateAccountReadKey, result: PrivateAccountRead)?
+    @State private var privateAccountSaveFailed = false
     @State private var locationSharingAllowed = ChatLocationPrivacy.allowed
     @State private var locationSharingSaveFailed = false
     // R14 5-b - the Device network row (web navigator.onLine parity).
@@ -849,6 +863,75 @@ struct SettingsView: View {
 
     // ── Privacy & Security ───────────────────────────────────
 
+    private var privateAccountKey: PrivateAccountReadKey {
+        let client = session.api
+        let owns = prefs.viewer?.id == session.viewer?.id &&
+            PulseWalletOperations.gatewayKey(client.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        let scope = owns ? PulseProfileSignedScope(session.sessionGeneration, client, viewer: session.viewer?.id, subject: "private-account") : nil
+        let intent = try? prefs.reviewedPrivateAccountIntent()
+        return PrivateAccountReadKey(scope: scope, active: session.isForeground,
+            available: intent != nil, pending: intent?.token,
+            revision: prefs.settingsRevision, refresh: privateAccountRefresh)
+    }
+
+    private var privateAccountControl: some View {
+        let ticket = privateAccountKey
+        let intent = ticket.scope != nil ? (try? prefs.reviewedPrivateAccountIntent()) : nil
+        let result = privateAccountRead.flatMap { $0.key == ticket ? $0.result : nil }
+        let server: Bool? = if case .some(.confirmed(let value)) = result { value } else { nil }
+        let status: String = switch result {
+        case .some(.confirmed(true)): "Last confirmed by server: private."
+        case .some(.confirmed(false)): "Last confirmed by server: public."
+        case .some(.unavailable): "The server could not confirm your privacy status."
+        case nil: "Privacy status is not yet confirmed."
+        }
+        let pending: String? = switch intent?.desired {
+        case .some(true): "Switching to private is awaiting server confirmation."
+        case .some(false): "Switching to public is awaiting server confirmation."
+        case nil: nil
+        }
+        return VStack(alignment: .leading, spacing: 4) {
+            toggleRow(icon: "lock", title: "Private account",
+                description: "Hide profile details and discovery listing outside accepted connections. Basic chat identity stays visible. " +
+                    ([pending, status].compactMap { $0 }.joined(separator: " ")),
+                isOn: intent?.desired ?? server ?? false) { value in
+                guard ticket == privateAccountKey, ticket.active, ticket.scope != nil, ticket.available else { return }
+                privateAccountSaveFailed = !prefs.setPrivateAccount(value)
+            }
+            .disabled(!ticket.active || ticket.scope == nil || !ticket.available || (server == nil && intent?.desired == nil))
+            if prefs.privateAccountSuperseded && intent?.desired == nil && ticket.scope != nil {
+                Text("A newer privacy choice replaced your last change.").font(.caption).foregroundStyle(.secondary)
+            }
+            if privateAccountSaveFailed {
+                Text("Could not save this privacy change. Please try again.").font(.caption).foregroundStyle(.red)
+            }
+            if ticket.scope != nil && ticket.active {
+                Button("Check privacy status") { privateAccountRefresh = UUID() }
+                    .font(.caption)
+            }
+        }
+        .task(id: ticket) {
+            guard ticket.active, ticket.scope != nil, ticket.available, ticket == privateAccountKey else { return }
+            let client = session.api
+            let snapshot = try? await client.privateAccountSnapshot()
+            guard !Task.isCancelled, ticket == privateAccountKey,
+                  PulseWalletOperations.gatewayKey(client.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return }
+            if let snapshot, let value = snapshot.preferences?.privateAccount, let revision = snapshot.revision,
+               revision >= (ticket.revision ?? -1) {
+                privateAccountRead = (ticket, .confirmed(value))
+            } else {
+                privateAccountRead = (ticket, .unavailable)
+            }
+        }
+        .onChange(of: ticket.scope) { _, _ in
+            privateAccountRead = nil
+            privateAccountSaveFailed = false
+        }
+        .onChange(of: ticket.active) { _, active in
+            if !active { privateAccountRead = nil }
+        }
+    }
+
     private var privacyCard: some View {
         settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
             toggleRow(icon: "location", title: "Allow approximate location",
@@ -869,7 +952,7 @@ struct SettingsView: View {
             ], stacked: true)
             Text(prefs.presenceMode=="dnd" ? "Suppress incoming message alerts." : prefs.presenceMode=="invisible" ? "Hide last seen, online presence and typing." : prefs.presenceMode=="away" ? "Manually mark yourself away." : "Actual online presence depends on your connection and privacy.")
                 .font(.caption).foregroundStyle(.secondary)
-            toggleRow(icon:"lock",title:"Private account",description:"Hide profile details and discovery listing outside accepted connections. Basic chat identity remains visible.",isOn:prefs.privateAccount){prefs.setPrivateAccount($0)}
+            privateAccountControl
             toggleRow(icon: "eye", title: "Last seen & online", description: "Let people see when you were last active or online.", isOn: prefs.lastSeenVisible) {
                 prefs.setLastSeenVisible($0)
             }
