@@ -2334,13 +2334,13 @@ class PulseApi(
             put("confirm","delete-for-both");put("updatedAt",requireNotNull(snapshot.updatedAt));put("metadataRev",requireNotNull(snapshot.metadataRev))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmDeletion.serializer(),it).confirmed(owner,snapshot.conversationId).also{r->require(r.state=="deleted")}}
     /** Use the reviewed gateway and credential, never the mutable client defaults. */
-    internal suspend fun <T> withGlobalChatGateway(
+    internal suspend fun <T> withBoundGateway(
         origin: String,
         credential: String,
         current: () -> Boolean,
         run: suspend (PulseApi) -> PulseResult<T>,
     ): PulseResult<T> {
-        val retired = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Reopen Global Chat on the original account.")
+        val retired = PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "Return to the original signed-in gateway.")
         if (!current()) return retired
         val transport = http.config { followRedirects = false }
         return try {

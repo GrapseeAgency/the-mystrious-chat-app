@@ -355,6 +355,7 @@ class PulseRepositoryImpl constructor(
     private suspend fun flushSection8Intents() {
         val owner = viewerId ?: return
         val epoch = attachmentSession
+        val publicationScope = pushRegistrationScope()?.takeIf { it.owner == owner && it.epoch == epoch }
         for (intent in section8Journal.pending(owner)) {
             if (viewerId != owner || attachmentSession != epoch) return
             val receipt = when (intent.kind) {
@@ -385,19 +386,27 @@ class PulseRepositoryImpl constructor(
                 // delete tombstone (item 5). The server answers are idempotent
                 // by identity (publish) or by (storyId, userId) (view).
                 "story-publish" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    api.postStory(owner,
-                        (body["caption"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["background"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["imagePath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        intent.clientId, (body["music"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
-                        (body["videoPath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        (body["videoSticker"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
-                        (body["videoFilter"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "original",
-                        body["audience"]?.let {
-                            app.pulse.protocol.PulseJson.decodeFromJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), it)
-                                .also { stored -> check(stored.confirmed(owner)) }
-                        })
+                    val scope = publicationScope ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload) as? kotlinx.serialization.json.JsonObject }
+                        .getOrNull() ?: continue
+                    // An older publication without a proven destination must
+                    // never send its caption or media path to the active server.
+                    if ((body["_gateway"] as? kotlinx.serialization.json.JsonPrimitive)?.content != scope.gateway ||
+                        pushRegistrationScope() != scope) continue
+                    inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) { client ->
+                        client.postStory(owner,
+                            (body["caption"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
+                            (body["background"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
+                            (body["imagePath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
+                            intent.clientId, (body["music"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
+                            (body["videoPath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
+                            (body["videoSticker"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
+                            (body["videoFilter"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "original",
+                            body["audience"]?.let {
+                                app.pulse.protocol.PulseJson.decodeFromJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), it)
+                                    .also { stored -> check(stored.confirmed(owner)) }
+                            })
+                    }
                 }
                 "story-view" -> api.markStoryViewed(intent.targetId, owner)
                 "story-delete" -> api.deleteStory(intent.targetId, owner)
@@ -462,6 +471,7 @@ class PulseRepositoryImpl constructor(
                 else -> null
             }
             if (viewerId != owner || attachmentSession != epoch) return
+            if (intent.kind == "story-publish" && pushRegistrationScope() != publicationScope) return
             when (receipt) {
                 is PulseResult.Success -> {
                     section8Journal.confirm(owner, intent.clientId)
@@ -5707,15 +5717,18 @@ class PulseRepositoryImpl constructor(
 
     private suspend fun publishStoryMedia(caption: String, background: String?, imagePath: String?, music: String, videoPath: String?,
         videoSticker: String = "none", videoFilter: String = "original", audience: app.pulse.protocol.StoryAudienceReview? = null): Result<StoryItem> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
+        val scope = pushRegistrationScope()
+            ?: return Result.failure(IllegalStateException("Open the story composer on your signed-in gateway."))
+        val owner = scope.owner
         if (audience != null && !audience.confirmed(owner)) return Result.failure(IllegalStateException("Review the story audience again."))
-        val epoch = attachmentSession
+        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
         // Section 9 item 1: the publication identity is journaled BEFORE the
         // wire; every retry (lost ACK, process death between acceptance and
         // the cache refresh - item 4) replays the SAME clientId and converges
         // the SAME server row. Refuse to post without that recovery identity.
         val intent = try {
             section8Journal.enqueueOrReuseStory(owner, kotlinx.serialization.json.buildJsonObject {
+                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.gateway))
                 put("caption", kotlinx.serialization.json.JsonPrimitive(caption.trim()))
                 if (background != null) put("background", kotlinx.serialization.json.JsonPrimitive(background))
                 if (imagePath != null) put("imagePath", kotlinx.serialization.json.JsonPrimitive(imagePath))
@@ -5733,10 +5746,11 @@ class PulseRepositoryImpl constructor(
         } catch (failure: Exception) {
             return Result.failure(IllegalStateException("Could not save this publication. Nothing was posted.", failure))
         }
-        requireConversationOwner(owner, epoch)
-        val response = api.postStory(owner, caption, background, imagePath, intent.clientId, music, videoPath,
-            videoSticker, videoFilter, audience)
-        requireConversationOwner(owner, epoch)
+        val response = inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) { client ->
+            client.postStory(owner, caption, background, imagePath, intent.clientId, music, videoPath,
+                videoSticker, videoFilter, audience)
+        }
+        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
         return when (val r = response) {
             is PulseResult.Success -> {
                 val dto = r.value.story
@@ -7647,14 +7661,20 @@ class PulseRepositoryImpl constructor(
     private suspend fun <T> inGlobalChatScope(
         scope: PulseRepository.GlobalChatScope,
         request: suspend (PulseApi) -> PulseResult<T>,
+    ): PulseResult<T> = inBoundGateway(scope.gateway, { globalChatScope() == scope }, request)
+
+    private suspend fun <T> inBoundGateway(
+        gateway: String,
+        ownsScope: () -> Boolean,
+        request: suspend (PulseApi) -> PulseResult<T>,
     ): PulseResult<T> {
-        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Reopen Global Chat on the original account.")
-        if (globalChatScope() != scope) return unavailable
+        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "Return to the original signed-in gateway.")
+        if (!ownsScope()) return unavailable
         val credential = sessionTokenStore.load()?.takeIf { it.isNotBlank() } ?: return unavailable
-        fun current() = globalChatScope() == scope && sessionTokenStore.cached == credential
+        fun current() = ownsScope() && sessionTokenStore.cached == credential
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if (!current()) return unavailable
-        val outcome = api.withGlobalChatGateway(scope.gateway, credential, ::current, request)
+        val outcome = api.withBoundGateway(gateway, credential, ::current, request)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         return if (current()) outcome else unavailable
     }

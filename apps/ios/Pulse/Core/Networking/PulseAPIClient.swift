@@ -2265,7 +2265,7 @@ public struct PulseAPIClient: Sendable {
             guard audience.confirmed(userId) else { throw Failure(kind: .validation, message: "Review the story audience again.") }
             body["audience"] = ["mode": audience.mode, "revision": audience.revision] as [String: Any]
         }
-        let data = try await postRaw("/api/stories", body: body)
+        let data = try await postRaw("/api/stories", body: body, rejectsRedirects: true)
         let created = try decoder.decode(WireStoryCreated.self, from: data)
         let unconfirmed = Failure(kind: .server,
             message: "The story response could not be confirmed. Retry this same publication.")

@@ -85,7 +85,11 @@ public final class StoriesSessionModel: ObservableObject {
             guard ownsSession, !Task.isCancelled else { return }
             switch intent.kind {
             case "story-publish":
-                if let gateway = intent.payload["_gateway"], gateway != api.baseURL.absoluteString { continue }
+                // No legacy fallback: an orphaned publication cannot prove
+                // where the user reviewed this caption, media and audience.
+                guard let gateway = intent.payload["_gateway"], gateway == api.baseURL.absoluteString,
+                      session.api.baseURL == api.baseURL, api.authToken != nil,
+                      session.api.authToken == api.authToken else { continue }
                 let audience: StoryAudienceReview?
                 if let mode = intent.payload["audienceMode"] {
                     guard let raw = intent.payload["audienceRevision"], let rev = Int(raw) else { continue }
@@ -100,10 +104,10 @@ public final class StoriesSessionModel: ObservableObject {
                         imagePath: intent.payload["imagePath"],
                         clientId: intent.clientId, music: intent.payload["music"], videoPath: intent.payload["videoPath"],
                         videoSticker: intent.payload["videoSticker"], videoFilter: intent.payload["videoFilter"], audience: audience)
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure where Self.terminalPublicationRefusal(failure, owner: owner, id: intent.clientId, path: intent.payload["videoPath"] ?? intent.payload["imagePath"]) {
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // explicit server refusal
                 } catch { break } // an unconfirmed receipt stays recoverable
             case "story-view":
@@ -407,9 +411,10 @@ public final class StoriesSessionModel: ObservableObject {
     public func publish(caption: String, background: String?, imagePath: String?, music: String? = nil,
                         videoPath: String? = nil, videoSticker: String? = nil, videoFilter: String? = nil,
                         audience: StoryAudienceReview? = nil) async -> PublicationOutcome {
-        guard session.sessionGeneration == ownerEpoch else { return .refused("The original story session ended.") }
+        guard ownsSession else { return .refused("The original story session ended.") }
         let epoch = session.sessionGeneration
         let api = session.api
+        guard api.authToken != nil else { return .refused("Sign in to the original story gateway.") }
         let journal = PulseSection8Journal.shared
         var payload: [String: String] = [:]
         let trimmedCaption = caption.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -437,7 +442,9 @@ public final class StoriesSessionModel: ObservableObject {
                 clientId: intent.clientId, music: music, videoPath: videoPath, videoSticker: videoSticker,
                 videoFilter: videoFilter, audience: audience)
             try Task.checkCancellation()
-            guard session.sessionGeneration == epoch else { return .refused("The original story session ended.") }
+            guard ownsSession, session.sessionGeneration == epoch, session.api.authToken == api.authToken else {
+                return .refused("The original story session ended.")
+            }
             journal.confirm(owner: api.userId, clientId: intent.clientId)
             // Feed refresh is not part of the publication acknowledgement.
             Task { [weak self] in
@@ -446,7 +453,8 @@ public final class StoriesSessionModel: ObservableObject {
             }
             return .posted
         } catch let failure as PulseAPIClient.Failure {
-            guard ownsSession, session.sessionGeneration == epoch, session.api.baseURL == api.baseURL, !Task.isCancelled else {
+            guard ownsSession, session.sessionGeneration == epoch, session.api.baseURL == api.baseURL,
+                  session.api.authToken == api.authToken, !Task.isCancelled else {
                 return .refused("The original story session ended.")
             }
             let exactExpiry = failure.provesStoryPublicationUploadExpiry(owner: api.userId, id: intent.clientId, path: videoPath ?? imagePath)
