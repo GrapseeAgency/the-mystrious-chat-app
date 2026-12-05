@@ -322,6 +322,7 @@ struct ThreadView: View {
                     onViewOnceOpen: { message in revealViewOnce(message) },
                     // R3-A item 7 - thread bubbles format + mention-chip too.
                     memberNames: conversation.members.map(\.name),
+                    gifSession: session
                 )
                 .environment(\.roomConfirmationScope,confirmationScope)
                 .padding(.bottom, 4)
@@ -372,6 +373,7 @@ struct ThreadView: View {
                         onViewOnceOpen: { message in revealViewOnce(message) },
                         // R3-A item 7 - thread bubbles format + mention-chip too.
                         memberNames: conversation.members.map(\.name),
+                        gifSession: session
                     )
                     .environment(\.roomConfirmationScope,confirmationScope)
                     .id(reply.id)

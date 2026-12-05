@@ -100,14 +100,21 @@ extension AnuxeveGIF {
         return value.range(of:"^/api/v2/rooms/[A-Za-z0-9_-]{1,128}/attachments/[a-f0-9]{32}\\?media=gif$",options:.regularExpression) != nil ? value : nil
     }
 
-    static func download(_ path: String) async -> Data? {
-        guard uploadPath(path) == path, let url = PulseEndpoints.mediaURL(path) else { return nil }
-        var req = PulseMediaFetch.authorizedRequest(for: url)
-        guard let authorization=req.value(forHTTPHeaderField:"Authorization") else{return nil}
-        req.timeoutInterval=15
-        req.cachePolicy = .reloadIgnoringLocalCacheData
+    static func download(_ path: String, client: PulseAPIClient, room: String) async -> Data? {
+        guard uploadPath(path) == path,
+              room.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
+              path.hasPrefix("/api/uploads/") || path.hasPrefix("/api/v2/rooms/\(room)/attachments/"),
+              let token = client.authToken, !token.isEmpty,
+              let url = URL(string: path, relativeTo: client.baseURL)?.absoluteURL,
+              url.scheme == "https", url.host == client.baseURL.host, url.port == client.baseURL.port,
+              url.user == nil, url.fragment == nil else { return nil }
+        var req = URLRequest(url:url, cachePolicy:.reloadIgnoringLocalCacheData, timeoutInterval:15)
+        req.setValue("Bearer "+token, forHTTPHeaderField:"Authorization")
+        req.setValue("no-store", forHTTPHeaderField:"Cache-Control")
         let config = URLSessionConfiguration.ephemeral
         config.urlCache = nil
+        config.httpCookieStorage = nil
+        config.httpShouldSetCookies = false
         config.timeoutIntervalForResource=20
         let network = URLSession(configuration: config, delegate: GIFNoRedirect(), delegateQueue: nil)
         defer { network.invalidateAndCancel() }
@@ -121,7 +128,7 @@ extension AnuxeveGIF {
                 guard !Task.isCancelled, data.count < maximumBytes else { return nil }
                 data.append(byte)
             }
-            guard PulseMediaFetch.authorizedRequest(for:url).value(forHTTPHeaderField:"Authorization")==authorization else{return nil}
+            guard !Task.isCancelled else{return nil}
             return frameCount(data) == nil ? nil : data
         } catch { return nil }
     }

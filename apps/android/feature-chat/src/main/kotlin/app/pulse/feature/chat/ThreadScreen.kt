@@ -114,6 +114,7 @@ class ThreadViewModel @Inject constructor(
     val voicePlayer: VoicePlayer,
 ) : ViewModel() {
     private val repo = repository.boundToCurrentAccount()
+    private val gifPlaybackRepository = repository.boundChatGif()
 
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
     val rootId: String = savedStateHandle.get<String>("rootId").orEmpty()
@@ -374,8 +375,11 @@ class ThreadViewModel @Inject constructor(
     // file download + open/share (same hand-off as the room)
 
     suspend fun downloadGif(path:String):ByteArray {
-        val epoch=repo.attachmentSessionKey() ?: error("GIF unavailable")
-        return repo.downloadChatGif(path).getOrThrow().also { require(repo.attachmentSessionKey()==epoch) }
+        val original = gifPlaybackRepository ?: error("Reopen this chat to play its GIF.")
+        val epoch = original.attachmentSessionKey() ?: error("Reopen this chat to play its GIF.")
+        return original.downloadChatGif(path, conversationId).getOrThrow().also {
+            require(original.attachmentSessionKey() == epoch)
+        }
     }
 
     fun openFile(message: Message, share: Boolean) {

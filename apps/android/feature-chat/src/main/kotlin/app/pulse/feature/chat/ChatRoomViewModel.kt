@@ -126,6 +126,7 @@ class ChatRoomViewModel @Inject constructor(
         )
 
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
+    private val gifPlaybackRepository = repo.boundChatGif()
 
     fun roomPresenceSession():String?=repo.attachmentSessionKey()
     fun roomAcknowledgements(viewer:String?,epoch:String?,topic:String?)=
@@ -1270,9 +1271,10 @@ class ChatRoomViewModel @Inject constructor(
         }
     }
     suspend fun downloadGif(path:String):ByteArray {
-        val epoch=repo.attachmentSessionKey() ?: error("GIF unavailable")
-        return repo.boundToCurrentAccount().downloadChatGif(path).getOrThrow().also {
-            require(repo.attachmentSessionKey()==epoch)
+        val original = gifPlaybackRepository ?: error("Reopen this chat to play its GIF.")
+        val epoch = original.attachmentSessionKey() ?: error("Reopen this chat to play its GIF.")
+        return original.downloadChatGif(path, conversationId).getOrThrow().also {
+            require(original.attachmentSessionKey() == epoch)
         }
     }
 

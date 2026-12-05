@@ -247,6 +247,7 @@ private struct RoomMessageRow: View {
             // menu "Reply" uses (web beginReply parity).
             viewModel.beginReply(to: message)
         },
+        gifSession: session
     )
     }
 
@@ -3273,6 +3274,7 @@ struct BubbleView: View {
     // drag past 28pt toward the reply side → beginReply. nil = gesture NOT
     // attached (threads/decorative uses keep their exact gesture graph).
     var onSwipeReply: (() -> Void)? = nil
+    var gifSession: PulseSession? = nil
 
     // R7 - live horizontal offset of the bubble during the reply swipe
     // (clamped ±64, spring-snapped back on release, web dragConstraints).
@@ -3659,7 +3661,9 @@ struct BubbleView: View {
     private var normalImage: some View {
         VStack(alignment: .leading, spacing: 5) {
             if let gif=AnuxeveGIF.uploadPath(message.imagePath), message.viewOnce != true {
-                AnuxeveGIFPreview(key:message.id+"|"+gif,remote:true){await AnuxeveGIF.download(gif)}
+                if let gifSession {
+                    SignedChatGIF(session: gifSession, message: message, path: gif)
+                } else { Text("GIF unavailable").font(.caption) }
             } else if let url = PulseEndpoints.mediaURL(message.imagePath) {
                 // R44 - authenticated media fetch (revocable URLs).
                 ChatPhotoDownload(key:message.id+"|"+url.absoluteString){load in

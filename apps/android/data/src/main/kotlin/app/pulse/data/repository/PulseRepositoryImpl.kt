@@ -3150,8 +3150,24 @@ class PulseRepositoryImpl constructor(
     }
 
     /** GET /api/uploads/{file} → bytes written under cacheDir/downloads. */
-    override suspend fun downloadChatGif(path: String) =
-        ownedAccountRequest(typedFailure=true){ api.downloadChatGif(path) }
+    override fun boundChatGif(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundChatGif(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> {
+                if (!roomId.matches(Regex("[A-Za-z0-9_-]{1,128}")) ||
+                    !(path.startsWith("/api/uploads/") || path.startsWith("/api/v2/rooms/$roomId/attachments/"))) {
+                    return Result.failure(IllegalArgumentException("GIF unavailable."))
+                }
+                return signedGatewayResult(inSignedGateway(binding) { it.downloadChatGif(path) })
+            }
+        }
+    }
+
+    override suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> =
+        boundChatGif()?.downloadChatGif(path, roomId) ?: Result.failure(IllegalStateException("Reopen this chat to play its GIF."))
+
 
     override suspend fun downloadMedia(filePath: String): Result<String> = withContext(Dispatchers.IO) {
         runCatching {

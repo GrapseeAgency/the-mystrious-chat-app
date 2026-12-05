@@ -108,3 +108,60 @@ private final class GIFPlaybackAdmission {
     }
     func release(_ token:UUID){if active==token{active=nil}}
 }
+
+/// Remote GIF bytes and rendered frames belong to this signed-in room presentation.
+@MainActor
+struct SignedChatGIF: View {
+    private struct Scope: Equatable, Sendable {
+        let epoch: UUID
+        let owner: String
+        let gateway: URL
+        private let token: String
+
+        @MainActor init?(_ session: PulseSession) {
+            let client = session.api
+            guard session.ready, session.viewer?.id == client.userId,
+                  let token = client.authToken, !token.isEmpty else { return nil }
+            epoch = session.sessionGeneration
+            owner = client.userId
+            gateway = client.baseURL
+            self.token = token
+        }
+    }
+
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    let path: String
+    @Environment(\.scenePhase) private var phase
+    @State private var reviewed: Scope?
+    @State private var presentation = UUID()
+
+    private var scope: Scope? { Scope(session) }
+
+    var body: some View {
+        Group {
+            if phase == .active, let scope, reviewed == scope {
+                let client = session.api
+                let room = message.conversationId
+                let gifPath = path
+                AnuxeveGIFPreview(key: message.id + "|" + gifPath, remote: true) { [weak session] in
+                    guard await SignedChatGIF.current(session, scope) else { return nil }
+                    let bytes = await AnuxeveGIF.download(gifPath, client: client, room: room)
+                    guard !Task.isCancelled, await SignedChatGIF.current(session, scope) else { return nil }
+                    return bytes
+                }
+                .id(presentation)
+            } else {
+                Text("GIF").font(.caption)
+            }
+        }
+        .onAppear { reviewed = scope }
+        .onChange(of: scope) { _, next in presentation = UUID(); reviewed = next }
+        .onChange(of: phase) { _, _ in presentation = UUID() }
+    }
+
+    private static func current(_ session: PulseSession?, _ scope: Scope) -> Bool {
+        guard let session else { return false }
+        return session.isForeground && Scope(session) == scope
+    }
+}

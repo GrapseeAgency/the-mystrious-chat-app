@@ -1367,6 +1367,7 @@ class PulseApi(
             var connection: java.net.HttpURLConnection? = null
             try {
                 val link=java.net.URL(url(path))
+                if (link.protocol != "https" || link.userInfo != null || link.ref != null) return@withContext bad
                 val opened=(link.openConnection() as java.net.HttpURLConnection).also{connection=it}
                 opened.instanceFollowRedirects=false
                 opened.useCaches=false

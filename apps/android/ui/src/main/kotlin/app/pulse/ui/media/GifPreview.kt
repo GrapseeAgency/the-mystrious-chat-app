@@ -54,7 +54,7 @@ fun GifPreview(key: String, loadBytes: suspend () -> ByteArray, remote: Boolean 
     }
     LaunchedEffect(key, request, reduced) {
         if (remote && request == 0) return@LaunchedEffect
-        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@LaunchedEffect
+        if (!lifecycle.currentState.isAtLeast(if (remote) Lifecycle.State.RESUMED else Lifecycle.State.STARTED)) return@LaunchedEffect
         val animate = wantsPlay && !reduced
         busy = true; failed = false; movie = null; otherPlaying = false
         val lease = animate && gifPlayback.tryLock()
@@ -66,6 +66,7 @@ fun GifPreview(key: String, loadBytes: suspend () -> ByteArray, remote: Boolean 
                 val decoded = if (animate) Movie.decodeByteArray(bytes, 0, bytes.size) else null
                 bitmap to decoded
             }
+            if (remote && !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
             poster = media.first
             if (animate && media.second != null && media.second!!.duration() > 0) {
                 busy = false

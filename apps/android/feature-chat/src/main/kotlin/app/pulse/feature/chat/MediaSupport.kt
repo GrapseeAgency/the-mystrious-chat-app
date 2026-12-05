@@ -306,7 +306,8 @@ internal fun ImageBubble(
     ) {
         Column(Modifier.padding(5.dp)) {
             if (gif != null) {
-                if (!message.viewOnce && downloadGif != null) {
+                if (!message.viewOnce && downloadGif != null &&
+                    (gif.startsWith("/api/uploads/") || gif.startsWith("/api/v2/rooms/${message.conversationId}/attachments/"))) {
                     app.pulse.ui.media.GifPreview(key=message.id+"|"+gif, remote=true, loadBytes={downloadGif(gif)})
                 } else Text("GIF unavailable")
             } else app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+url){ requireUnmetered, onFailure ->

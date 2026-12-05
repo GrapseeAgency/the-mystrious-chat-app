@@ -4879,13 +4879,16 @@ private fun MirrorBubbleRow(
                                 val gifPath = app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath)
                                 if (gifPath != null && !message.viewOnce && repository != null) {
                                     val epoch = repository.attachmentSessionKey()
-                                    val account = remember(repository, epoch) { repository.boundToCurrentAccount() }
-                                    app.pulse.ui.media.GifPreview(key = "${message.id}:$gifPath:$epoch", remote = true, loadBytes = {
-                                        require(epoch != null && repository.attachmentSessionKey() == epoch)
-                                        account.downloadChatGif(gifPath).getOrThrow().also {
-                                            require(repository.attachmentSessionKey() == epoch)
-                                        }
-                                    })
+                                    val account = remember(repository, epoch, message.conversationId) { repository.boundChatGif() }
+                                    if (account != null && epoch != null) {
+                                        app.pulse.ui.media.GifPreview(key = "${message.id}:$gifPath:$epoch", remote = true, loadBytes = {
+                                            require(account.attachmentSessionKey() == epoch)
+                                            account.downloadChatGif(gifPath, message.conversationId).getOrThrow().also {
+                                                require(account.attachmentSessionKey() == epoch)
+                                            }
+                                        })
+                                    }
+
                                 } else if (gifPath == null) app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+message.imagePath) { requireUnmetered, onFailure ->
                                     val context = androidx.compose.ui.platform.LocalContext.current
                                     val url = PulseEndpoints.http("/api/uploads/${message.imagePath}")

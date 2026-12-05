@@ -820,9 +820,11 @@ interface PulseRepository {
         clientId: String? = null,
     ): Result<Message>
 
-    /** GET /api/uploads/{file} → bytes saved under cacheDir/downloads - returns the absolute path. */
-    suspend fun downloadChatGif(path: String): Result<ByteArray> =
+    /** Private GIF playback uses the original room's account, credential and gateway. */
+    fun boundChatGif(): PulseRepository? = null
+    suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> =
         Result.failure(IllegalStateException("GIF unavailable"))
+    /** GET /api/uploads/{file} → bytes saved under cacheDir/downloads. */
     suspend fun downloadMedia(filePath: String): Result<String>
 
     /** Reply counts for river parent bubbles ("N replies ↳") - one batched Room query. */

@@ -2334,7 +2334,8 @@ struct MirrorRoomView: View {
                                     viewOnceBusy: oneTimeRequest != nil || oneTimeTarget != nil,
                                     onRequestDelete: message.senderId==session.viewer?.id && message.deletedAt==nil &&
                                         !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
-                                        ? {deleteOwnTarget=message.id} : nil
+                                        ? {deleteOwnTarget=message.id} : nil,
+                                    gifSession: session
                                 )
                                 .modifier(RoomDeliveryInk(cue:message.allowsOrdinaryRoomMotion ?
                                     deliveryMotion.cue(for:message.id,scope:motionScope):nil))
@@ -3791,6 +3792,7 @@ struct MirrorBubble: View {
     var openViewOnce: () -> Void = {}
     var viewOnceBusy = false
     var onRequestDelete:(()->Void)? = nil
+    var gifSession: PulseSession? = nil
 
     private var receiptStatus: String {
         if message.id.hasPrefix("local_") { return "Queued" }
@@ -3916,7 +3918,9 @@ struct MirrorBubble: View {
                             Label(label, systemImage: "arrow.up.doc")
                         } else if message.kind == "image", let imagePath = message.imagePath {
                             if let gif=AnuxeveGIF.uploadPath(imagePath), message.viewOnce != true {
-                                AnuxeveGIFPreview(key:message.id+"|"+gif,remote:true){await AnuxeveGIF.download(gif)}
+                                if let gifSession {
+                                    SignedChatGIF(session: gifSession, message: message, path: gif)
+                                } else { Text("GIF unavailable").font(.caption) }
                             } else {
                             // R44 - authenticated media fetch (revocable URLs).
                             ChatPhotoDownload(key:message.id+"|"+imagePath){load in
