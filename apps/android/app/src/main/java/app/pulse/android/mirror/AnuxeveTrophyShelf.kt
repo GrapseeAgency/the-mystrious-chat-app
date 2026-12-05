@@ -16,6 +16,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -31,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import app.pulse.domain.repository.PulseRepository
@@ -57,41 +59,61 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
     var view by remember(epoch, subject) { mutableStateOf<TrophyShelfState?>(null) }
     var draft by remember(epoch, subject) { mutableStateOf<TrophyShelfState?>(null) }
     var failure by remember(epoch, subject) { mutableStateOf<String?>(null) }
+    var loadFailed by remember(epoch, subject) { mutableStateOf(false) }
     var tilt by remember(epoch, subject) { mutableFloatStateOf(0f) }
     var saving by remember(epoch, subject) { mutableStateOf(false) }
     var refresh by remember(epoch, subject) { mutableIntStateOf(0) }
+    var foreground by remember(epoch, subject, lifecycle) { mutableStateOf(Any()) }
     fun current() = epoch != null && account.attachmentSessionKey() == epoch &&
         repository.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
-    LaunchedEffect(epoch, account, lifecycle, subject, refresh, saving) {
+    DisposableEffect(lifecycle, epoch, subject) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                foreground = Any()
+                view = null
+                draft = null
+                failure = null
+                loadFailed = false
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(epoch, account, lifecycle, subject, refresh, saving, foreground) {
         if (saving || epoch == null || subject.isBlank()) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            try {
-                while (current()) {
-                    val result = account.trophyShelf(subject)
-                    currentCoroutineContext().ensureActive()
-                    if (!current()) break
-                    result.fold(onSuccess = { loaded ->
-                        view = loaded
-                        if (loaded == null || loaded.dormant) draft = null
-                    }, onFailure = {
-                        failure = if (repository.viewerId==subject) "Trophy shelf unavailable. Refresh to try again." else null
-                        view = null
-                    })
-                    delay(30_000)
-                }
-            } finally {
-                if (!saving && !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            val stamp = foreground
+            while (current() && foreground === stamp) {
+                val result = account.trophyShelf(subject)
+                currentCoroutineContext().ensureActive()
+                if (!current() || foreground !== stamp || saving) break
+                result.fold(onSuccess = { loaded ->
+                    view = loaded
+                    loadFailed = false
+                    val proposed = draft
+                    if (failure != null && loaded != null && proposed != null &&
+                        loaded.revision > proposed.revision && loaded.visibility == proposed.visibility && loaded.featured == proposed.featured) {
+                        draft = null
+                        failure = "The saved arrangement matches your review."
+                    } else if (loaded == null || !loaded.canEdit) draft = null
+                }, onFailure = {
+                    loadFailed = true
                     view = null
-                    draft = null
-                }
+                })
+                delay(30_000)
             }
         }
     }
+    if (!current()) return
     val model = view
     if (model == null) {
-        if (failure != null && repository.viewerId == subject) TextButton(onClick = { refresh++; failure = null }) {
-            Text("Retry trophy shelf")
+        if (repository.viewerId == subject && (loadFailed || failure != null)) {
+            Column {
+                Text(failure ?: "Trophy shelf unavailable.", color = BotanicalChrome.muted)
+                TextButton(enabled = !saving, onClick = { refresh++ }) { Text("Refresh trophy shelf") }
+            }
         }
         return
     }
@@ -103,15 +125,22 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
             Text("Your shelf is saved but inactive. Connections cannot see it.",color=BotanicalChrome.muted)
             if(model.visibility=="connections"){
                 TextButton(enabled=!saving,onClick={
-                    if(!current()||saving||view?.revision!=model.revision)return@TextButton
+                    if(!current()||saving||repository.viewerId!=subject||view!=model)return@TextButton
+                    val stamp=foreground
                     saving=true;failure=null
                     scope.launch{
                         try{
+                            if(!current()||foreground!==stamp||repository.viewerId!=subject||view!=model)return@launch
                             val saved=account.makeTrophyShelfPrivate(subject,model.revision).getOrThrow()
                             currentCoroutineContext().ensureActive()
-                            if(current()){view=saved;draft=null}
+                            if(current()&&foreground===stamp){view=saved;draft=null}
                         }catch(cancelled:CancellationException){throw cancelled}
-                        catch(_:Exception){if(current())failure="Privacy change wasn’t confirmed. Review the latest shelf before retrying."}
+                        catch(_:Exception){
+                            if(current()&&foreground===stamp){
+                                view=null
+                                failure="Privacy change wasn’t confirmed. Review the latest shelf before retrying."
+                            }
+                        }
                         finally{saving=false}
                     }
                 }){Text(if(saving)"Updating privacy…" else "Keep shelf, make private")}
@@ -154,37 +183,44 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
                 Text(if (draft == null) "Arrange shelf" else "Cancel arrangement")
             }
             draft?.let { proposed ->
+                val currentReview = proposed.revision == model.revision &&
+                    (proposed.featured.isEmpty() || proposed.featured in model.earned)
                 Text("Audience", color = BotanicalChrome.text)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("private" to "Only me", "connections" to "Connections").forEach { (key, label) ->
                         FilterChip(selected = proposed.visibility == key, onClick = { draft = proposed.copy(visibility = key) },
-                            enabled = !saving, label = { Text(label) })
+                            enabled = !saving && currentReview, label = { Text(label) })
                     }
                 }
                 Text("Featured trophy", color = BotanicalChrome.text)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     (listOf("") + model.earned).forEach { id ->
                         FilterChip(selected = proposed.featured == id, onClick = { draft = proposed.copy(featured = id) },
-                            enabled = !saving, label = { Text(trophyName(id)) })
+                            enabled = !saving && currentReview, label = { Text(trophyName(id)) })
                     }
                 }
-                Button(enabled = !saving && proposed.revision == model.revision &&
+                Button(enabled = !saving && currentReview &&
                     (proposed.featured != model.featured || proposed.visibility != model.visibility),
                     onClick = {
-                        if (!current()) return@Button
+                        if (!current() || saving || !currentReview || repository.viewerId != subject || view != model || draft != proposed) return@Button
+                        val stamp = foreground
                         saving = true; failure = null
                         scope.launch {
                             try {
+                                if (!current() || foreground !== stamp || repository.viewerId != subject || view != model || draft != proposed) return@launch
                                 val saved = account.saveTrophyShelf(subject, proposed.revision, proposed.visibility, proposed.featured).getOrThrow()
                                 currentCoroutineContext().ensureActive()
-                                if (current()) { view = saved; draft = null }
+                                if (current() && foreground === stamp) { view = saved; draft = null }
                             } catch (cancelled: CancellationException) { throw cancelled }
                             catch (_: Exception) {
-                                if (current()) { draft = null; failure = "Shelf save was not confirmed. Review the latest settings before retrying." }
+                                if (current() && foreground === stamp) {
+                                    view = null
+                                    failure = "Shelf save wasn’t confirmed. Review the latest arrangement before retrying."
+                                }
                             } finally { saving = false }
                         }
                     }) { Text(if (saving) "Saving…" else "Save arrangement") }
-                if (proposed.revision != model.revision) Text("The shelf changed. Cancel and review the latest arrangement.",
+                if (!currentReview) Text("The shelf changed. Cancel and review the latest arrangement.",
                     style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
             }
         }
