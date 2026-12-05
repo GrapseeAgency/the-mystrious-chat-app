@@ -1,5 +1,7 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.EmojiBurstStyle
+
 import app.pulse.ui.media.ExplosiveLetters
 import app.pulse.ui.media.MagicGestureMessage
 import androidx.compose.foundation.background

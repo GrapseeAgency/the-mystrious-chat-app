@@ -1,4 +1,4 @@
-package app.pulse.android.mirror
+package app.pulse.ui.media
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -37,11 +37,11 @@ import app.pulse.ui.LocalPulseReducedMotion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-internal object EmojiBurstStyle {
+object EmojiBurstStyle {
     const val Wire = "emoji_burst"
 }
 
-internal enum class ReactionObject(val title: String, val stem: String) {
+enum class ReactionObject(val title: String, val stem: String) {
     Prism("Prism", "reaction-prism"),
     Ember("Ember", "reaction-ember"),
     Drift("Drift", "reaction-drift");
@@ -52,7 +52,7 @@ internal enum class ReactionObject(val title: String, val stem: String) {
 }
 
 @Composable
-internal fun ReactionObjectPoster(reaction: ReactionObject, modifier: Modifier) {
+fun ReactionObjectPoster(reaction: ReactionObject, modifier: Modifier) {
     val context = LocalContext.current
     val image by produceState<Bitmap?>(null, context, reaction) {
         value = withContext(Dispatchers.IO) {
@@ -65,7 +65,7 @@ internal fun ReactionObjectPoster(reaction: ReactionObject, modifier: Modifier) 
 
 /** The render is a sculptural object, never the system emoji or a backdrop. */
 @Composable
-internal fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
+fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
     val reaction = ReactionObject.find(content)
     if (reaction == null) {
         Text("Reaction object", fontSize = 13.sp, color = ink)

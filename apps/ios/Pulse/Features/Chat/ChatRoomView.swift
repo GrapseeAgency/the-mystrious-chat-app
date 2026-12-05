@@ -7356,7 +7356,7 @@ extension PulseWallpaper {
 
 
 /// Sculptural reaction. The message ID only controls local playback.
-private struct PulseEmojiBurstBubble: View {
+struct PulseEmojiBurstBubble: View {
     let content: String
     @Environment(\.accessibilityReduceMotion) private var systemMotionReduced
     @AppStorage(PulsePrefs.reducedMotionKey) private var appMotionReduced = false

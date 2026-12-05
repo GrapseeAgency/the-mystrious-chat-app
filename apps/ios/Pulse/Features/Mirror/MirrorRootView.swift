@@ -2188,6 +2188,7 @@ struct MirrorRoomView: View {
     // R64 - room kebab + sheets + the composer focus ring
     @State private var menuOpen = false
     @State private var activeSheet: MirrorRoomSheet?
+    @State private var reactionGalleryScope: (generation: UUID, owner: String, gateway: URL)?
     @State private var composerFocused = false
     // R102 - the attachments tray (web chat-room.tsx 5113-5256 + trayGroups
     // 2581-2830): panel state, armed effect/incognito, the voice recorder,
@@ -2531,7 +2532,8 @@ struct MirrorRoomView: View {
                 },
                 onCreated: { message in
                     if generation == session.sessionGeneration { acceptCarrier(message) }
-                }
+                },
+                onSendReactionObject: sendMirrorReactionObject
             )
             .id(generation)
         }
@@ -2605,6 +2607,14 @@ struct MirrorRoomView: View {
         .onChange(of:deletePresentationScope){_,_ in
             ownDeletion.invalidate();deleteOwnTarget=nil
             clearOneTimePresentation()
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in
+            reactionGalleryScope = nil
+            if activeSheet == .reactionObjects { activeSheet = nil }
+        }
+        .onChange(of: session.api.baseURL) { _, _ in
+            reactionGalleryScope = nil
+            if activeSheet == .reactionObjects { activeSheet = nil }
         }
         .onChange(of: session.isForeground) { _, active in
             if !active { clearOneTimePresentation() }
@@ -2935,6 +2945,28 @@ struct MirrorRoomView: View {
         })
     }
 
+    private func sendMirrorReactionObject(_ reaction: PulseReactionObject) {
+        guard activeSheet == .reactionObjects, let scope = reactionGalleryScope,
+              scenePhase == .active, session.isForeground, session.ready,
+              let viewer = session.viewer, viewer.id == scope.owner, let store = session.store,
+              session.sessionGeneration == scope.generation, session.api.baseURL == scope.gateway,
+              !anonNext, !recording, pendingAttachment == nil, localAttachment == nil else {
+            session.toasts.show("Reaction unavailable in this chat state. Your draft is unchanged.")
+            return
+        }
+        do {
+            let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: row.id,
+                content: reaction.rawValue, effect: PulseEmojiBurstStyle.wire)
+            reactionGalleryScope = nil
+            activeSheet = nil
+            acceptCarrier(message)
+            session.outbox?.reloadPending()
+            session.flushOutbox()
+        } catch {
+            session.toasts.show("Reaction was not queued. Your draft is unchanged.")
+        }
+    }
+
     // MARK: R102 - tray actions (every tile a real send)
 
     private func closeTray() {
@@ -3166,6 +3198,16 @@ struct MirrorRoomView: View {
             MirrorTrayTileSpec(icon: "face.smiling", label: "Sticker", help: "Send a stamp from the packs", tone: MirrorTrayTone.amber) {
                 closeTray()
                 activeSheet = .sticker
+            },
+            MirrorTrayTileSpec(icon: "cube", label: "Reaction objects", help: "Send Prism, Ember, or Drift", tone: MirrorTrayTone.violet) {
+                guard scenePhase == .active, session.ready, let owner = session.viewer?.id,
+                      !anonNext, !recording, pendingAttachment == nil, localAttachment == nil else {
+                    session.toasts.show("Finish the current action before choosing a reaction object.")
+                    return
+                }
+                reactionGalleryScope = (session.sessionGeneration, owner, session.api.baseURL)
+                closeTray()
+                activeSheet = .reactionObjects
             },
             MirrorTrayTileSpec(icon: "textformat.abc", label: "Explosive letters", help: "Send letters they can gather and read", tone: MirrorTrayTone.violet) {
                 guard !anonNext, !recording, pendingAttachment == nil, localAttachment == nil, session.ready else {
@@ -3900,6 +3942,10 @@ struct MirrorBubble: View {
                             AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.kind == "text", message.viewOnce != true, (message.payload?.utf8.count ?? 0) <= 2048,
+                                  PulseRemediationLogic.effectOfPayload(message.payload) == PulseEmojiBurstStyle.wire {
+                            PulseEmojiBurstBubble(content: message.content)
+                                .id(message.id + ":" + (message.editedAt ?? ""))
+                        } else if message.kind == "text", message.viewOnce != true, (message.payload?.utf8.count ?? 0) <= 2048,
                                   PulseRemediationLogic.effectOfPayload(message.payload) == "explosive" {
                             AnuxeveInteractiveMessage(content: message.content, magic: false, mine: mine)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
@@ -3994,7 +4040,7 @@ struct MirrorLaterView: View {
 enum MirrorRoomSheet: String, Identifiable {
     case info, search, pinned
     // R102 - real tray surfaces (every one a live API send)
-    case poll, schedule, phrases, sticker, events, kanban, tournament, location
+    case poll, schedule, phrases, sticker, events, kanban, tournament, location, reactionObjects
     // R103 - whiteboard + red packet boards/packets on the live wire
     case whiteboard, redpacket
     var id: String { rawValue }
@@ -4084,6 +4130,7 @@ struct MirrorRoomSheetView: View {
     var captureScheduledDraft: () -> PulseDraftReceipt? = { nil }
     var onScheduled: (String, PulseDraftReceipt?) -> Void = { _, _ in }
     var onCreated: (WireChatMessage) -> Void = { _ in }
+    var onSendReactionObject: (PulseReactionObject) -> Void = { _ in }
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var pinned: [WireChatMessage]?
@@ -4199,6 +4246,27 @@ struct MirrorRoomSheetView: View {
             MirrorPhrasesBuilder(session: session, onInsert: onInsertDraft)
         case .sticker:
             MirrorStickerBuilder(session: session, row: row, onCreated: onCreated)
+        case .reactionObjects:
+            MirrorPanel(title: "Reaction objects") {
+                MirrorPanelScroll {
+                    MirrorPanelHint("Send a separate reaction without replacing your draft.")
+                    ForEach(PulseReactionObject.allCases, id: \.rawValue) { reaction in
+                        HStack(spacing: 12) {
+                            if let poster = reaction.poster {
+                                Image(uiImage: poster).resizable().scaledToFit()
+                                    .frame(width: 52, height: 52).accessibilityHidden(true)
+                            }
+                            Text(reaction.rawValue).foregroundStyle(MirrorArt.text)
+                            Spacer(minLength: 8)
+                            Button("Send") { onSendReactionObject(reaction) }
+                                .buttonStyle(.bordered).tint(MirrorArt.accent2)
+                                .frame(minHeight: 44)
+                                .accessibilityLabel("Send " + reaction.rawValue)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+            }
         case .events:
             MirrorEventsBuilder(session: session, row: row, onSent: onSent)
         case .kanban:

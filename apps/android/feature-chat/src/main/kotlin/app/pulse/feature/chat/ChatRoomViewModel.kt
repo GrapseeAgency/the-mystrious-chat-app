@@ -1059,6 +1059,36 @@ class ChatRoomViewModel @Inject constructor(
         )
     }
 
+    fun sendReactionObject(reaction: app.pulse.ui.media.ReactionObject, expectedSession: String) {
+        if (repo.attachmentSessionKey() != expectedSession || _state.value.editing != null ||
+            _anonNext.value || _slowModeUntilMs.value > System.currentTimeMillis()) {
+            notify("Reaction unavailable in this chat state. Your draft is unchanged.", isError = true)
+            return
+        }
+        val owned = repo.boundToCurrentAccount()
+        if (owned.attachmentSessionKey() != expectedSession) return
+        val topic = _activeTopicId.value
+        val payload = app.pulse.protocol.PulseJson.encodeToString(
+            app.pulse.protocol.EffectPayloadDto.serializer(),
+            app.pulse.protocol.EffectPayloadDto(effect = app.pulse.ui.media.EmojiBurstStyle.Wire),
+        )
+        viewModelScope.launch {
+            if (repo.attachmentSessionKey() != expectedSession || owned.attachmentSessionKey() != expectedSession) return@launch
+            safelySend {
+                owned.sendRichMessage(conversationId = conversationId, body = reaction.title, payload = payload, topicId = topic)
+            }.onSuccess { receipt ->
+                if (repo.attachmentSessionKey() == expectedSession && !receipt.message.id.startsWith(TEMP_MESSAGE_PREFIX)) {
+                    afterOwnSend(receipt.message)
+                    maybeStreakNudge(receipt.streak)
+                }
+            }.onFailure {
+                if (repo.attachmentSessionKey() == expectedSession) {
+                    notify("Reaction not confirmed. Check the outbox before retrying. Your draft is unchanged.", isError = true)
+                }
+            }
+        }
+    }
+
     fun retry() {
         cancelHistory()
         val ticket = historyRevision

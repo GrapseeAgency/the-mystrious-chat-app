@@ -1,5 +1,10 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.AnuxeveEmojiBurst
+import app.pulse.ui.media.EmojiBurstStyle
+import app.pulse.ui.media.ReactionObject
+import app.pulse.ui.media.ReactionObjectPoster
+
 import app.pulse.domain.model.allowsOrdinaryRoomMotion
 import app.pulse.ui.roomDeliveryInk
 import kotlinx.coroutines.flow.map

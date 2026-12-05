@@ -1,5 +1,7 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.EmojiBurstStyle
+
 // Pulse - full-screen message effects, NATIVE port of message-effects.tsx
 // (web R22, iMessage-grade). One shared Canvas, a hand-rolled frame loop.
 // Effects: confetti / lasers / echo / sparkles. Draw-scope only - zero

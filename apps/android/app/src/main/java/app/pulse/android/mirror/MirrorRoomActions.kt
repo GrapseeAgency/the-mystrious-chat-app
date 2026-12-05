@@ -1,5 +1,8 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.AnuxeveEmojiBurst
+import app.pulse.ui.media.EmojiBurstStyle
+
 import app.pulse.ui.media.ChatLocationPrivacy
 import app.pulse.ui.media.ChatLocationRequest
 import app.pulse.ui.media.rememberChatLocationRequest

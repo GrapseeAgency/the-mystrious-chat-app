@@ -58,6 +58,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -288,6 +289,7 @@ fun ChatRoomScreen(
     // trayEffectsOpen parity): the four chips route into the SAME outcome
     // machine as the /effects slash (PulseSlash.Outcome.Effect → sendEffect).
     var attachEffectsOpen by remember { mutableStateOf(false) }
+    var reactionGallerySession by remember(conversationId, viewerId) { mutableStateOf<String?>(null) }
     var pollBuilderOpen by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     var wasEditing by remember { mutableStateOf(false) }
@@ -1892,6 +1894,33 @@ fun ChatRoomScreen(
 
     // ── sheets & dialogs ─────────────────────────────────────────────
 
+    reactionGallerySession?.let { epoch ->
+        ModalBottomSheet(onDismissRequest = { reactionGallerySession = null }, sheetState = rememberModalBottomSheetState()) {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
+                Text("Reaction objects", style = MaterialTheme.typography.titleLarge)
+                Text("Send a separate reaction without replacing your draft.", style = MaterialTheme.typography.bodySmall)
+                app.pulse.ui.media.ReactionObject.entries.forEach { reaction ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        app.pulse.ui.media.ReactionObjectPoster(reaction, Modifier.size(52.dp))
+                        Spacer(Modifier.width(10.dp))
+                        Text(reaction.title, modifier = Modifier.weight(1f))
+                        TextButton(
+                            enabled = !anonNext && state.editing == null && !recording && !slowBlocked,
+                            onClick = {
+                                if (reactionGallerySession == epoch &&
+                                    lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                                    viewModel.roomPresenceSession() == epoch) {
+                                    reactionGallerySession = null
+                                    viewModel.sendReactionObject(reaction, epoch)
+                                } else reactionGallerySession = null
+                            },
+                            modifier = Modifier.semantics { contentDescription = "Send ${reaction.title}" },
+                        ) { Text("Send") }
+                    }
+                }
+            }
+        }
+    }
     if (attachOpen) {
         AttachSheet(
             onDismiss = { attachOpen = false; attachEffectsOpen = false },
@@ -1974,6 +2003,14 @@ fun ChatRoomScreen(
                     draft = "/effects $effect "
                     viewModel.onDraftChanged(draft)
                 }
+            },
+            onReactionObjects = {
+                val epoch = viewModel.roomPresenceSession()
+                if (epoch != null && !anonNext && state.editing == null && !recording) {
+                    attachOpen = false
+                    attachEffectsOpen = false
+                    reactionGallerySession = epoch
+                } else viewModel.notify("Finish the current action before choosing a reaction object.", isError = true)
             },
             onStickers = {
                 attachOpen = false
@@ -2729,6 +2766,7 @@ private fun AttachSheet(
     effectsOpen: Boolean,
     onToggleEffects: () -> Unit,
     onPickEffect: (String) -> Unit,
+    onReactionObjects: () -> Unit,
     onStickers: () -> Unit,
     onScheduleSend: () -> Unit,
     onScheduledSends: () -> Unit,
@@ -2811,6 +2849,7 @@ private fun AttachSheet(
             SheetAction(PulseIcons.Sparkle, "Explosive letters", { onPickEffect("explosive") }, tint = PulsePalette.Violet)
         }
         SheetAction(PulseIcons.Sparkle, "Effects", onToggleEffects, tint = PulsePalette.Violet)
+        SheetAction(PulseIcons.Sparkle, "Reaction objects", onReactionObjects, tint = PulsePalette.Violet)
         SheetAction(PulseIcons.Smile, "Stickers", onStickers)
         SheetAction(PulseIcons.PaperPlane, "Schedule send", onScheduleSend)
         SheetAction(PulseIcons.Calendar, "Scheduled sends", onScheduledSends)
@@ -4223,8 +4262,13 @@ internal fun Bubble(
             val isExplosive = message.kind == Message.Kind.TEXT && !message.viewOnce && !message.isDeleted &&
                 (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false) &&
                 (message.payload?.length ?: 0) <= 2048 && PulseEffects.effectOfPayload(message.payload) == "explosive"
+            val isReactionObject = message.kind == Message.Kind.TEXT && !message.viewOnce && !message.isDeleted &&
+                (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false) &&
+                app.pulse.protocol.PulseWave7Logic.isReactionObjectPayload(message.payload)
             val isVoice = message.kind == Message.Kind.VOICE || message.audioPath != null
-            if (isMagic) {
+            if (isReactionObject) {
+                app.pulse.ui.media.AnuxeveEmojiBurst(message.id, message.body, contentColor)
+            } else if (isMagic) {
                 app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor)
             } else if (isExplosive) {
                 app.pulse.ui.media.ExplosiveLetters(message.id, message.body, mine, contentColor)
@@ -4299,7 +4343,7 @@ internal fun Bubble(
                     )
                 }
             }
-            if (!isMagic && !isExplosive && !translatedText.isNullOrBlank()) {
+            if (!isMagic && !isExplosive && !isReactionObject && !translatedText.isNullOrBlank()) {
                 Spacer(Modifier.height(5.dp))
                 Text(
                     translatedText,
