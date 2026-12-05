@@ -25,11 +25,16 @@ func recordReadBoundary(ctx context.Context,tx *sql.Tx,room,owner string,at time
 // performed with sharing off stays private even if the user re-enables it.
 // A migrated watermark is not an explicit read: a later real read may replace
 // it once, while repeats cannot promote a private observation into a receipt.
+// Callers hold the room lock, so Mask changes and receipt admission serialize.
+// Keep reads private for both the masked reader and the masked message itself.
 func recordExactObservations(ctx context.Context, tx *sql.Tx, room, owner, source string, messageID any, through *time.Time, private bool) (bool, error) {
  var publicChanged bool
  err := tx.QueryRowContext(ctx, `WITH changed AS (
   INSERT INTO message_observations(message_id,account_id,source,receipt_shared)
-  SELECT m.id,$2,$3, NOT $6::boolean AND m.sender_id<>$2 AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)
+  SELECT m.id,$2,$3, NOT $6::boolean AND m.sender_id<>$2
+   AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)
+   AND NOT EXISTS(SELECT 1 FROM native_mask_sessions s WHERE s.room_id=$1 AND s.owner_id=$2 AND s.ended_at IS NULL)
+   AND NOT EXISTS(SELECT 1 FROM native_mask_messages b WHERE b.message_id=m.id)
   FROM messages m WHERE m.room_id=$1 AND `+liveMessage+`
    AND CASE WHEN $5::timestamptz IS NOT NULL THEN (m.created_at,m.id)<=($5::timestamptz,$4::text)
             WHEN $4::text IS NOT NULL THEN m.id=$4::text ELSE true END
