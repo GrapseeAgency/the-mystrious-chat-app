@@ -4560,16 +4560,18 @@ struct NativeActivityPresence:Decodable,Sendable {
     let displayForSeconds:Int?
     let manualActivityVersion:Int?
     let manualActivity:String?
+    let manualDisplayForSeconds:Int?
     func confirmed(owner:String,subject:String)->Bool {
         guard owner==ownerId,subject==subjectId else{return false}
         if owner==subject{
             return sharing != nil && eligible != nil && revision.map{$0>=0 && $0<Int.max} == true &&
                 activity==nil && displayForSeconds==nil && (manualActivityVersion==nil || manualActivityVersion==1) &&
                 (manualActivity.map { manualActivityVersion==1 && sharing==true && eligible==true &&
-                    ["declared-game","declared-music"].contains($0) } ?? true)
+                    ["declared-game","declared-music"].contains($0) } ?? true) &&
+                (manualDisplayForSeconds.map { manualActivity != nil && (0...600).contains($0) } ?? true)
         }
         return sharing==nil && eligible==nil && revision==nil && operationId==nil &&
-            manualActivityVersion==nil && manualActivity==nil &&
+            manualActivityVersion==nil && manualActivity==nil && manualDisplayForSeconds==nil &&
             (activity.map { ["anuxeve","profile-audio","declared-game","declared-music"].contains($0) } ?? true) &&
             (displayForSeconds.map { activity != nil && (1...12).contains($0) } ?? true)
     }

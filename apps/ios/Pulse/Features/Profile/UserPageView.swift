@@ -655,6 +655,8 @@ struct NativeActivityPresencePanel: View {
     @Environment(\.scenePhase) private var phase
     @State private var status: NativeActivityPresence?
     @State private var badgeDeadline: ContinuousClock.Instant?
+    @State private var manualDeadline: ContinuousClock.Instant?
+    @State private var manualSeconds: Int?
     @State private var manualReview: ManualReview?
     @State private var pending: Intent?
     @State private var pendingManual: ManualIntent?
@@ -706,8 +708,11 @@ struct NativeActivityPresencePanel: View {
                                 .font(.footnote)
                             Button("Turn off sharing") { change(false) }.disabled(request != nil || phase != .active)
                             if status.eligible==true,status.manualActivityVersion==1,let revision=status.revision{
-                                if let current=status.manualActivity{
-                                    Text(manualLabel(current)+" · temporary").font(.footnote)
+                                if let current=status.manualActivity,
+                                   status.manualDisplayForSeconds==nil || (manualSeconds ?? 0)>0 {
+                                    let remaining = status.manualDisplayForSeconds == nil ? nil : manualSeconds
+                                    let time = remaining.map { "\($0 / 60):" + String(format: "%02d", $0 % 60) }
+                                    Text(manualLabel(current)+(time.map{" · expires in "+$0} ?? " · temporary")).font(.footnote)
                                     Button("Clear temporary activity") { changeManual("none",reviewed:revision) }
                                         .disabled(request != nil || phase != .active)
                                 }
@@ -755,6 +760,7 @@ struct NativeActivityPresencePanel: View {
                 let result = try? await api.nativeActivity(subject: subject)
                 guard !Task.isCancelled, phase == .active, owns(epoch, owner), request == nil else { return }
                 if owner == subject {
+                    manualDeadline = result?.manualDisplayForSeconds.map { started.advanced(by: .seconds($0)) }
                     status = result
                 } else if let result, result.activity != nil, let seconds = result.displayForSeconds {
                     let deadline = started.advanced(by: .seconds(seconds))
@@ -795,6 +801,19 @@ struct NativeActivityPresencePanel: View {
             guard !Task.isCancelled, badgeDeadline == deadline else { return }
             status = nil; badgeDeadline = nil
         }
+        .task(id: manualDeadline) {
+            guard let end = manualDeadline, phase == .active else { manualSeconds = nil; return }
+            let clock = ContinuousClock()
+            while !Task.isCancelled && manualDeadline == end && phase == .active {
+                let remaining = clock.now.duration(to: end)
+                let components = remaining.components
+                let seconds = remaining > .zero ? Int(components.seconds) + (components.attoseconds > 0 ? 1 : 0) : 0
+                manualSeconds = seconds
+                if seconds == 0 { return }
+                do { try await clock.sleep(until: end.advanced(by: .seconds(1 - seconds)), tolerance: .zero) }
+                catch { return }
+            }
+        }
         .confirmationDialog("Share your Anuxeve activity?", isPresented: presentingReview, titleVisibility: .visible, presenting: reviewRevision) { revision in
             Button("Share activity") { change(true, reviewedRevision: revision) }
             Button("Cancel", role: .cancel) { }
@@ -809,17 +828,17 @@ struct NativeActivityPresencePanel: View {
         }
         .onDisappear {
             request?.cancel(); reviewRevision = nil; manualReview = nil
-            if session.viewer?.id != subject { status = nil; badgeDeadline = nil }
+            status = nil; badgeDeadline = nil; manualDeadline = nil; manualSeconds = nil
         }
         .onChange(of: phase) { _, newPhase in
             if newPhase != .active {
                 reviewRevision = nil; manualReview = nil
-                if session.viewer?.id != subject { status = nil; badgeDeadline = nil }
+                status = nil; badgeDeadline = nil; manualDeadline = nil; manualSeconds = nil
             }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             request?.cancel(); request = nil; pending = nil; pendingManual = nil; status = nil; failed = false
-            unavailable = false; reviewRevision = nil; badgeDeadline = nil; manualReview = nil
+            unavailable = false; reviewRevision = nil; badgeDeadline = nil; manualDeadline = nil; manualSeconds = nil; manualReview = nil
         }
     }
 
@@ -845,12 +864,14 @@ struct NativeActivityPresencePanel: View {
                 guard !Task.isCancelled,owns(epoch,subject),phase == .active,session.api.baseURL==api.baseURL else{return}
                 pending = nil
                 pendingManual = attempt
+                let started = ContinuousClock().now
                 let result=try await api.setNativeManualActivity(kind,revision:reviewed,operation:attempt.id)
-                guard !Task.isCancelled,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
+                guard !Task.isCancelled,phase == .active,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
+                manualDeadline = result.manualDisplayForSeconds.map { started.advanced(by: .seconds($0)) }
                 self.status=result;pendingManual=nil;unavailable=false
             }catch{
-                guard !Task.isCancelled,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
-                self.status=nil;failed=true;reload+=1
+                guard !Task.isCancelled,phase == .active,owns(epoch,subject),session.api.baseURL==api.baseURL else{return}
+                self.status=nil;manualDeadline=nil;failed=true;reload+=1
             }
         }
     }
@@ -874,10 +895,10 @@ struct NativeActivityPresencePanel: View {
             defer { if owns(epoch, subject) { request = nil } }
             do {
                 let result = try await api.setNativeActivitySharing(sharing, revision: revision, operation: attempt.id)
-                guard !Task.isCancelled, owns(epoch, subject) else { return }
-                self.status = result; pending = nil; unavailable = false
+                guard !Task.isCancelled, phase == .active, owns(epoch, subject), session.api.baseURL == api.baseURL else { return }
+                self.status = result; manualDeadline = nil; pending = nil; unavailable = false
             } catch {
-                guard !Task.isCancelled, owns(epoch, subject) else { return }
+                guard !Task.isCancelled, phase == .active, owns(epoch, subject), session.api.baseURL == api.baseURL else { return }
                 self.status = nil; failed = true; reload += 1
             }
         }

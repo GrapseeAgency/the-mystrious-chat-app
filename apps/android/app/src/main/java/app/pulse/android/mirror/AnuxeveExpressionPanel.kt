@@ -351,6 +351,8 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     val own=viewer==subject
     var status by remember(account,epoch,subject){mutableStateOf<app.pulse.protocol.AnuxeveActivityPresence?>(null)}
     var badgeDeadline by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
+    var manualDeadline by remember(account,epoch,subject){mutableStateOf<Long?>(null)}
+    var manualSeconds by remember(account,epoch,subject){mutableStateOf<Int?>(null)}
     var manualReview by remember(account,epoch,subject){mutableStateOf<Pair<String,Long>?>(null)}
     var pendingManual by remember(account,epoch,subject){mutableStateOf<Triple<String,Long,String>?>(null)}
     var pending by remember(account,epoch,subject){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
@@ -366,7 +368,9 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                 reviewRevision=null
                 manualReview=null
                 badgeDeadline=null
-                if(!own)status=null
+                manualDeadline=null
+                manualSeconds=null
+                status=null
             }
         }
         lifecycle.addObserver(observer)
@@ -383,6 +387,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                     if(!current())break
                     val receipt=result.getOrNull()
                     if(own){
+                        manualDeadline=receipt?.manualDisplayForSeconds?.let{started+it*1_000L}
                         status=receipt
                     }else{
                         val deadline=receipt?.displayForSeconds?.let{started+it*1_000L}
@@ -421,6 +426,16 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         delay((deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
         if(badgeDeadline==deadline){status=null;badgeDeadline=null}
     }
+    LaunchedEffect(account,epoch,subject,manualDeadline,phase){
+        val deadline=manualDeadline
+        if(deadline==null||!phase.isAtLeast(Lifecycle.State.RESUMED)){ manualSeconds=null;return@LaunchedEffect }
+        while(current()){
+            val remainder=(deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L)
+            manualSeconds=((remainder+999L)/1_000L).toInt()
+            if(remainder==0L)break
+            delay(((remainder-1L)%1_000L)+1L)
+        }
+    }
     fun setSharing(enabled:Boolean,reviewedRevision:Long?=null){
         val receipt=status?:return
         val revision=receipt.revision?:return
@@ -434,8 +449,8 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
             try{
                 val result=account.setNativeActivitySharing(attempt.first,attempt.second,attempt.third)
                 currentCoroutineContext().ensureActive()
-                if(!current())return@launch
-                result.onSuccess{status=it;pending=null;unavailable=false}.onFailure{status=null;failed=true;retry++}
+                if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+                result.onSuccess{status=it;manualDeadline=null;pending=null;unavailable=false}.onFailure{status=null;failed=true;retry++}
             }finally{busy=false}
         }
     }
@@ -456,10 +471,14 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
                 if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
                 pending=null
                 pendingManual=attempt
+                val started=android.os.SystemClock.elapsedRealtime()
                 val result=account.setNativeManualActivity(kind,reviewed,attempt.third)
                 currentCoroutineContext().ensureActive()
-                if(!current())return@launch
-                result.onSuccess{status=it;pendingManual=null;unavailable=false}.onFailure{status=null;failed=true;retry++}
+                if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+                result.onSuccess{
+                    manualDeadline=it.manualDisplayForSeconds?.let{seconds->started+seconds*1_000L}
+                    status=it;pendingManual=null;unavailable=false
+                }.onFailure{status=null;manualDeadline=null;failed=true;retry++}
             }finally{busy=false}
         }
     }
@@ -487,14 +506,19 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
             },style=MaterialTheme.typography.bodySmall)
             if(state.sharing==true)TextButton(onClick={setSharing(false)},enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED)){Text("Turn off sharing")}
             if(state.sharing==true&&state.eligible==true&&state.manualActivityVersion==1&&state.revision!=null){
-                state.manualActivity?.let{Text(label(it)+" · temporary",style=MaterialTheme.typography.bodySmall)}
+                val currentLabel=state.manualActivity.takeIf{state.manualDisplayForSeconds==null||manualSeconds?.let{it>0}==true}
+                currentLabel?.let { kind ->
+                    val remaining=manualSeconds.takeIf{state.manualDisplayForSeconds!=null}
+                    val time=remaining?.let{(it/60).toString()+":"+(it%60).toString().padStart(2,'0')}
+                    Text(label(kind)+(time?.let{" · expires in "+it}?:" · temporary"),style=MaterialTheme.typography.bodySmall)
+                }
                 Text("Choose a temporary activity. Anuxeve won’t look at other apps.",style=MaterialTheme.typography.bodySmall)
                 listOf("declared-game","declared-music").forEach{kind->
                     TextButton(enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED),onClick={
                         state.revision?.let{manualReview=kind to it}
                     }){Text(label(kind))}
                 }
-                if(state.manualActivity!=null)TextButton(enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED),onClick={
+                if(currentLabel!=null)TextButton(enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED),onClick={
                     state.revision?.let{applyManual("none",it)}
                 }){Text("Clear temporary activity")}
             }

@@ -650,13 +650,15 @@ data class AnuxeveActivityPresence(
  val ownerId:String,val subjectId:String,val activity:String?=null,val sharing:Boolean?=null,
  val eligible:Boolean?=null,val revision:Long?=null,val operationId:String?=null,
  val displayForSeconds:Int?=null,val manualActivityVersion:Int?=null,val manualActivity:String?=null,
+ val manualDisplayForSeconds:Int?=null,
 ){
  fun confirmed(owner:String,subject:String):AnuxeveActivityPresence {
   require(ownerId==owner&&subjectId==subject)
   if(owner==subject)require(sharing!=null&&eligible!=null&&revision!=null&&revision>=0&&activity==null&&displayForSeconds==null&&
    (manualActivityVersion==null||manualActivityVersion==1)&&
-   (manualActivity==null||(manualActivityVersion==1&&sharing==true&&eligible==true&&manualActivity in setOf("declared-game","declared-music"))))
-  else require(sharing==null&&eligible==null&&revision==null&&operationId==null&&manualActivityVersion==null&&manualActivity==null&&
+   (manualActivity==null||(manualActivityVersion==1&&sharing==true&&eligible==true&&manualActivity in setOf("declared-game","declared-music")))&&
+   (manualDisplayForSeconds==null||manualActivity!=null&&manualDisplayForSeconds in 0..600))
+  else require(sharing==null&&eligible==null&&revision==null&&operationId==null&&manualActivityVersion==null&&manualActivity==null&&manualDisplayForSeconds==null&&
    activity in listOf(null,"anuxeve","profile-audio","declared-game","declared-music")
    && (displayForSeconds==null || activity!=null&&displayForSeconds in 1..12))
   return this

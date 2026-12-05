@@ -137,10 +137,19 @@ func (s *server) nativeActivityPresence(w http.ResponseWriter,r *http.Request) e
 		if preference.Operation!=""{operation=&preference.Operation}
 	default:return fail(405,"Activity method unavailable.")
 	}
+	var manualSeconds int
+	if manual != nil {
+		err=tx.QueryRowContext(ctx,`SELECT greatest(0,least(600,floor(extract(epoch FROM
+		 least(a.expires_at,se.expires_at)-clock_timestamp()))))::int
+		 FROM native_activity_manual a JOIN sessions se ON se.token_hash=a.session_hash AND se.account_id=a.account_id
+		 WHERE a.account_id=$1 AND a.revision=$2 AND se.revoked_at IS NULL`,viewer,preference.Revision).Scan(&manualSeconds)
+		if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
+	}
 	if err=tx.Commit();err!=nil{return err}
 	out:=map[string]any{"ownerId":viewer,"subjectId":subject,"sharing":preference.Sharing,"eligible":eligible,
 	 "revision":preference.Revision,"operationId":operation}
 	if manualReady{out["manualActivityVersion"]=1;out["manualActivity"]=manual}
+	if manual!=nil{out["manualDisplayForSeconds"]=manualSeconds}
 	respond(w,200,out);return nil
 }
 
