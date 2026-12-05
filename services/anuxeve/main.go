@@ -155,6 +155,16 @@ func errorResponse(w http.ResponseWriter,err error){
   }})
   return
  }
+ var audioExpiry nativeProfileAudioExpired
+ if errors.As(err,&audioExpiry){
+  w.Header().Set("Cache-Control","private, no-store")
+  w.Header().Set("Vary","Authorization")
+  respond(w,http.StatusGone,map[string]any{"error":audioExpiry.Error(),"code":"profile_audio_expired","profileAudioExpiry":map[string]any{
+   "version":1,"ownerId":audioExpiry.owner,"path":audioExpiry.asset+".wav","mediaType":"audio/wav",
+   "uploadKey":audioExpiry.key,"digest":audioExpiry.digest,
+  }})
+  return
+ }
  var storyExpiry nativeStoryUploadExpired
  if errors.As(err,&storyExpiry){
   w.Header().Set("Cache-Control","private, no-store")
@@ -485,7 +495,7 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_throttle WHERE (bucket>10000000 AND bucket<extract(epoch from now())/60-2880) OR (bucket<=10000000 AND bucket<extract(epoch from now())/3600-48)")
    _,_ = s.db.ExecContext(c,"WITH expired AS (UPDATE messages SET body=\x27Expired message\x27,deleted_at=now(),file_name=NULL,media_type=NULL,media_size=NULL WHERE expires_at<=now() AND deleted_at IS NULL RETURNING id) DELETE FROM message_media a USING expired e WHERE a.message_id=e.id")
    _,_ = s.db.ExecContext(c,"UPDATE direct_calls SET state=\x27expired\x27,offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE state IN (\x27ringing\x27,\x27active\x27) AND expires_at<=now()")
-   _,_ = s.db.ExecContext(c,"UPDATE native_story_uploads SET payload=NULL WHERE story_id IS NULL AND expires_at<=now() AND payload IS NOT NULL")
+   _ = s.expireNativeUploads(c)
    _,_ = s.db.ExecContext(c,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM story_views v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_call_signals WHERE expires_at<=now()")

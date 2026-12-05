@@ -36,6 +36,12 @@ public struct PulseAPIClient: Sendable {
     }
     private struct StoryUploadExpiryEnvelope: Decodable { let storyUploadExpiry: StoryUploadExpiry }
 
+    struct ProfileAudioExpiry: Decodable, Equatable, Sendable {
+        let version: Int
+        let ownerId: String, path: String, mediaType: String, uploadKey: String, digest: String
+    }
+    private struct ProfileAudioExpiryEnvelope: Decodable { let profileAudioExpiry: ProfileAudioExpiry }
+
     struct DeleteItemRefusal: Decodable, Equatable, Sendable {
         let version:Int
         let ownerId:String,roomId:String,messageId:String,reason:String
@@ -59,6 +65,19 @@ public struct PulseAPIClient: Sendable {
         public var receiptClientId: String?
         public var readRetirement: ReadRetirement?
         var storyUploadExpiry: StoryUploadExpiry? = nil
+        var profileAudioExpiry: ProfileAudioExpiry? = nil
+
+        func provesProfileAudioExpiry(owner: String, key: String, bytes: Data, expectedPath: String?) -> Bool {
+            guard status == 410, code == "profile_audio_expired", let proof = profileAudioExpiry,
+                  proof.version == 1, proof.ownerId == owner, proof.uploadKey == key, proof.mediaType == "audio/wav",
+                  proof.path.range(of: #"^[a-f0-9]{32}[.]wav$"#, options: .regularExpression) != nil else { return false }
+            if let expectedPath {
+                let prefix = "/api/uploads/"
+                let path = expectedPath.hasPrefix(prefix) ? String(expectedPath.dropFirst(prefix.count)) : expectedPath
+                guard proof.path == path else { return false }
+            }
+            return proof.digest == SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        }
         var deletionRefusal:DeleteItemRefusal? = nil
 
         func confirmedDeleteItemRefusal(owner:String,room:String,id:String)->String? {
@@ -4490,6 +4509,9 @@ public struct PulseAPIClient: Sendable {
                 readRetirement: (try? decoder.decode(ReadRetirementEnvelope.self, from: data))?.readRetirement)
             if code == "story_upload_expired", http.statusCode == 410 {
                 failure.storyUploadExpiry = (try? decoder.decode(StoryUploadExpiryEnvelope.self, from: data))?.storyUploadExpiry
+            }
+            if code == "profile_audio_expired", http.statusCode == 410 {
+                failure.profileAudioExpiry = (try? decoder.decode(ProfileAudioExpiryEnvelope.self, from: data))?.profileAudioExpiry
             }
             if code=="message_delete_item_refused",[403,410].contains(http.statusCode){
                 failure.deletionRefusal=(try? decoder.decode(DeleteItemRefusalEnvelope.self,from:data))?.deletionRefusal

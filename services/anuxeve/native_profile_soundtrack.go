@@ -100,7 +100,10 @@ func (s *server) nativeProfileSoundtrack(w http.ResponseWriter, r *http.Request)
 					err = tx.QueryRowContext(ctx, `SELECT payload FROM native_story_uploads
 					 WHERE id=$1 AND owner_id=$2 AND story_id IS NULL AND message_id IS NULL
 					   AND media_type='audio/wav' AND payload IS NOT NULL AND expires_at>now() FOR UPDATE`, *asset, viewer).Scan(&raw)
-					if errors.Is(err, sql.ErrNoRows) { return fail(404, "Staged audio unavailable.") }
+					if errors.Is(err, sql.ErrNoRows) {
+                        if expiry:=profileAudioExpiry(ctx,tx,viewer,*asset);expiry!=nil{return expiry}
+                        return fail(404, "Staged audio unavailable.")
+                    }
 					if err != nil { return err }
 					normalized, ms, e := normalizeVoiceBio(raw)
 					if e != nil { return fail(400, "Choose a mono, 16-bit PCM WAV at 16 kHz, between 0.5 and 15 seconds.") }

@@ -228,6 +228,12 @@ struct NativeProfileSoundtrackPanel: View {
                 if !sharingOnly{candidate=nil;uploadKey=nil;pendingSave=nil}
             } catch let failure as PulseAPIClient.Failure {
                 if current(epoch, api) {
+                    if !remove, !sharingOnly, scenePhase == .active, let selected, let key, uploadKey == key,
+                       failure.provesProfileAudioExpiry(owner: api.userId, key: key, bytes: selected, expectedPath: pendingSave?.path) {
+                        pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
+                        self.error = "The unused upload expired. Tap Save again to upload this recording."
+                        return
+                    }
                     self.error = failure.message ?? "The change wasn’t confirmed."
                     if pendingSave != nil { await refresh(epoch, api: api, reconciling: true) }
                 }

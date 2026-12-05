@@ -183,6 +183,13 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (e: Exception) {
                 if (current()) {
+                    if (e is app.pulse.core.result.UnusedProfileAudioExpired && !remove && !sharingOnly &&
+                        foreground() && bytes != null && key != null && uploadKey == key &&
+                        e.proof.matches(viewer, key, bytes, pendingSave?.path)) {
+                        pendingSave = null; uploadKey = UUID.randomUUID().toString()
+                        error = "The unused upload expired. Tap Save again to upload this recording."
+                        return@launch
+                    }
                     error = e.message ?: "The change wasn’t confirmed. Try again."
                     if (pendingSave != null) refresh(reconciling = true)
                 }

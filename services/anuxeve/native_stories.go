@@ -120,6 +120,35 @@ const nativeUnusedExpiredStoryUpload = `u.expires_at<=now() AND u.story_id IS NU
  AND NOT EXISTS(SELECT 1 FROM profile_media p WHERE p.id=u.id)
  AND NOT EXISTS(SELECT 1 FROM native_group_photos p WHERE p.id=u.id)`
 
+type nativeProfileAudioExpired struct{ owner,asset,key,digest string }
+func (nativeProfileAudioExpired) Error() string {return "The unused audio upload expired."}
+
+// Expiry and all claimers compete for the same row. A claim clears the
+// payload in its transaction; the sweep cannot mark that row afterward even
+// if linked media is later removed. Legacy ambiguous NULLs stay ambiguous.
+func (s *server) expireNativeUploads(ctx context.Context) error {
+ var marked bool
+ if err:=s.db.QueryRowContext(ctx,`SELECT EXISTS (SELECT 1 FROM pg_attribute
+   WHERE attrelid=to_regclass('native_story_uploads') AND attname='wav_expired_unused' AND NOT attisdropped)`).Scan(&marked);err!=nil{return err}
+ set:="payload=NULL"
+ if marked{set+=",wav_expired_unused=(media_type='audio/wav' AND message_id IS NULL)"}
+ _,err:=s.db.ExecContext(ctx,"UPDATE native_story_uploads SET "+set+" WHERE story_id IS NULL AND expires_at<=now() AND payload IS NOT NULL")
+ return err
+}
+
+// Called only from authenticated upload replay or an eligible/revision-checked
+// profile change, under the owner's lock. No raw media is returned or encoded.
+func profileAudioExpiry(ctx context.Context,tx *sql.Tx,owner,asset string)error{
+ var key,digest string
+ err:=tx.QueryRowContext(ctx,`SELECT u.client_key,u.digest FROM native_story_uploads u
+  WHERE u.owner_id=$1 AND u.id=$2 AND u.media_type='audio/wav' AND u.payload IS NULL
+    AND u.expires_at<=now() AND u.story_id IS NULL AND u.message_id IS NULL
+    AND to_jsonb(u)->>'wav_expired_unused'='true' FOR UPDATE`,owner,asset).Scan(&key,&digest)
+ if errors.Is(err,sql.ErrNoRows){return nil}
+ if err!=nil{return err}
+ return nativeProfileAudioExpired{owner:owner,asset:asset,key:key,digest:digest}
+}
+
 func nativeUploadReceipt(owner,key,kind,digest,path string)map[string]any{
  return map[string]any{"filePath":path,"imagePath":path,"receipt":map[string]any{
   "version":1,"ownerId":owner,"clientKey":key,"mediaType":kind,"digest":digest,
@@ -173,7 +202,9 @@ func (s *server) nativeUploadMedia(w http.ResponseWriter,r *http.Request,storyVi
    if err!=nil{return err}
   }
   if !usable{
-   if unusedExpired{return nativeStoryUploadExpired{owner:owner,path:prior+"."+ext,uploadKey:b.ClientKey,digest:digest,mediaType:kind}}
+   if kind=="audio/wav"{
+    if err=profileAudioExpiry(ctx,tx,owner,prior);err!=nil{return err}
+   }else if unusedExpired{return nativeStoryUploadExpired{owner:owner,path:prior+"."+ext,uploadKey:b.ClientKey,digest:digest,mediaType:kind}}
    return fail(410,"Attachment expired.")
   }
   if err=tx.Commit();err!=nil{return err}

@@ -15,6 +15,18 @@ fun PulseResult.Failure.confirmedDeleteItemRefusal(owner:String,room:String,id:S
     return proof.reason.takeIf{(it=="window_closed" && status==403)||(it=="expired" && status==410)}
 }
 
+/** Only an authenticated refusal can retire the exact unused audio upload. */
+data class ProfileAudioExpiry(val ownerId: String, val path: String, val mediaType: String, val uploadKey: String, val digest: String) {
+    fun matches(owner: String, key: String, bytes: ByteArray, expectedPath: String?): Boolean {
+        if (ownerId != owner || uploadKey != key || mediaType != "audio/wav" ||
+            !path.matches(Regex("[a-f0-9]{32}[.]wav")) ||
+            (expectedPath != null && path != expectedPath.removePrefix("/api/uploads/"))) return false
+        return digest == java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+    }
+}
+
+class UnusedProfileAudioExpired(val proof: ProfileAudioExpiry) : IllegalStateException("The unused audio upload expired.")
+
 /** A refusal scoped to an upload or publication; an HTTP status alone proves neither. */
 data class StoryUploadExpiry(
     val ownerId: String, val path: String, val mediaType: String,
@@ -73,6 +85,7 @@ sealed interface PulseResult<out T> {
         val readRetirement: ReadRetirement? = null,
         val storyUploadExpiry: StoryUploadExpiry? = null,
         val deletionRefusal: DeleteItemRefusal? = null,
+        val profileAudioExpiry: ProfileAudioExpiry? = null,
     ) : PulseResult<Nothing> {
         fun retiresRead(owner: String, room: String, message: String, intent: String): Boolean =
             status in setOf(403, 404, 410) && readRetirement?.matches(owner, room, message, intent) == true

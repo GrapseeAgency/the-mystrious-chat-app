@@ -248,8 +248,15 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 candidate = null; uploadKey = null; candidateRevision = null
                 visibility = updated.settings?.visibility ?: "private"
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) {
+            catch (failure: Exception) {
                 if (owns()) {
+                    if (failure is app.pulse.core.result.UnusedProfileAudioExpired && local != null && key != null &&
+                        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && uploadKey == key &&
+                        failure.proof.matches(viewer, key, local, pendingSave?.path)) {
+                        pendingSave = null; uploadKey = UUID.randomUUID().toString()
+                        error = "The unused upload expired. Tap Save again to upload this recording."
+                        return@launch
+                    }
                     error = "The change wasn’t confirmed. Refresh before retrying."
                     refresh()
                 }

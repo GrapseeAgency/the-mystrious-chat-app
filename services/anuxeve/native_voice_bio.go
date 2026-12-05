@@ -147,7 +147,10 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
     if id!=nil{
      err=tx.QueryRowContext(ctx,`SELECT payload FROM native_story_uploads WHERE id=$1 AND owner_id=$2
       AND story_id IS NULL AND message_id IS NULL AND media_type='audio/wav' AND payload IS NOT NULL AND expires_at>now() FOR UPDATE`,*id,owner).Scan(&data)
-     if errors.Is(err,sql.ErrNoRows){return fail(404,"Staged recording unavailable.")}
+     if errors.Is(err,sql.ErrNoRows){
+      if expiry:=profileAudioExpiry(ctx,tx,owner,*id);expiry!=nil{return expiry}
+      return fail(404,"Staged recording unavailable.")
+     }
      if err!=nil{return err}
      clean,ms,err:=normalizeVoiceBio(data)
      if err!=nil{return err}

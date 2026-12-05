@@ -7907,6 +7907,13 @@ class PulseRepositoryImpl constructor(
         is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
     }
 
+    private fun <T> profileAudioResult(response: PulseResult<T>): Result<T> {
+        if (response is PulseResult.Failure && response.status == 410 && response.code == "profile_audio_expired") {
+            response.profileAudioExpiry?.let { return Result.failure(app.pulse.core.result.UnusedProfileAudioExpired(it)) }
+        }
+        return signedGatewayResult(response)
+    }
+
     override fun boundProfileAudio(): PulseRepository? {
         val scope = captureSignedGateway() ?: return null
         val owner = scope.account.owner
@@ -7936,7 +7943,7 @@ class PulseRepositoryImpl constructor(
                 if (bytes.size !in 16_044..480_044) {
                     return Result.failure(IllegalArgumentException("Choose a valid, short profile recording."))
                 }
-                return signedGatewayResult(inSignedGateway(scope) { it.uploadMedia(dataUrl, clientKey) }).mapCatching { result ->
+                return profileAudioResult(inSignedGateway(scope) { it.uploadMedia(dataUrl, clientKey) }).mapCatching { result ->
                     check(result.receipt?.matches(owner, clientKey, "audio/wav", bytes) == true) {
                         "The profile audio upload was not confirmed."
                     }
@@ -7947,7 +7954,7 @@ class PulseRepositoryImpl constructor(
             }
 
             override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
-                signedGatewayResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner, path, keep, visibility, revision) })
+                profileAudioResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner, path, keep, visibility, revision) })
 
             override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
                 signedGatewayResult(inSignedGateway(scope) { it.nativeVoiceBioBytes(subject, clip) })
@@ -7956,7 +7963,7 @@ class PulseRepositoryImpl constructor(
                 signedGatewayResult(inSignedGateway(scope) { it.updateProfileSoundtrackVisibility(owner, visibility, revision) })
 
             override suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long) =
-                signedGatewayResult(inSignedGateway(scope) { it.saveProfileSoundtrack(owner, path, visibility, revision) })
+                profileAudioResult(inSignedGateway(scope) { it.saveProfileSoundtrack(owner, path, visibility, revision) })
 
             override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
                 signedGatewayResult(inSignedGateway(scope) { it.profileSoundtrackBytes(subject, clip) })

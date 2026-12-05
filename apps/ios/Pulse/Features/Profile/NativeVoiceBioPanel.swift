@@ -274,7 +274,14 @@ struct NativeVoiceBioPanel: View {
                 receipt = next; visibility = next.settings?.visibility ?? "private"
                 candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil
             } catch {
-                guard owns(epoch, api) else { return }
+                guard owns(epoch, api), actionGeneration == generation else { return }
+                if let failure = error as? PulseAPIClient.Failure, let recording, let key, uploadKey == key,
+                   scenePhase == .active,
+                   failure.provesProfileAudioExpiry(owner: api.userId, key: key, bytes: recording, expectedPath: pendingSave?.path) {
+                    pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
+                    self.error = "The unused upload expired. Tap Save again to upload this recording."
+                    return
+                }
                 self.error = "The change wasn’t confirmed. Refresh before retrying."
                 await refresh(epoch, api)
             }

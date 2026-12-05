@@ -312,6 +312,7 @@ class PulseApi(
         var receiptClientId: String? = null
         var deletionRefusal:app.pulse.core.result.DeleteItemRefusal?=null
         var storyUploadExpiry: app.pulse.core.result.StoryUploadExpiry? = null
+        var profileAudioExpiry: app.pulse.core.result.ProfileAudioExpiry? = null
         var readRetirement: app.pulse.core.result.ReadRetirement? = null
         try {
             val json = PulseJson.parseToJsonElement(body)
@@ -334,6 +335,15 @@ class PulseApi(
                         storyUploadExpiry = app.pulse.core.result.StoryUploadExpiry(owner, path, mime,
                             field("uploadKey"), field("digest"), field("publicationId"))
                     }
+                }
+                val audioExpiry = json["profileAudioExpiry"] as? JsonObject
+                if (audioExpiry != null && audioExpiry["version"] == JsonPrimitive(1)) {
+                    val fields = listOf("ownerId", "path", "mediaType", "uploadKey", "digest").map {
+                        (audioExpiry[it] as? JsonPrimitive)?.takeIf { value -> value.isString }?.content
+                    }
+                    if (fields.all { it != null }) profileAudioExpiry = app.pulse.core.result.ProfileAudioExpiry(
+                        requireNotNull(fields[0]), requireNotNull(fields[1]), requireNotNull(fields[2]),
+                        requireNotNull(fields[3]), requireNotNull(fields[4]))
                 }
                 val retirement = json["readRetirement"] as? JsonObject
                 val keys = listOf("userId", "conversationId", "messageId", "readIntent")
@@ -370,7 +380,7 @@ class PulseApi(
         if (status == 401) onAuthInvalid(message)
         retryAfter = listOfNotNull(retryAfter?.takeIf { it > 0 }, retryAfterSeconds(retryHeader, serverDate)).maxOrNull()
         val base = PulseResult.fromHttp(status, message)
-        return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement, storyUploadExpiry = storyUploadExpiry, deletionRefusal=deletionRefusal)
+        return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement, storyUploadExpiry = storyUploadExpiry, deletionRefusal=deletionRefusal, profileAudioExpiry=profileAudioExpiry)
     }
 
     // Only an explicit service marker selects the new transport. An
