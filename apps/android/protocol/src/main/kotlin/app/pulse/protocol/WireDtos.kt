@@ -593,6 +593,15 @@ data class StoriesPageDto(
  * identity had ALREADY been accepted - the row is the SAME story, not a
  * duplicate, so the caller treats it as a confirmed publication.
  */
+/** Select only tracks advertised for publication, but play all known tracks on authorized Stories. */
+object StorySoundtrackCatalog {
+    private val base = listOf("dawn", "tide", "starlight")
+    private val expanded = base + listOf("rainlight", "emberwood")
+
+    fun choices(version: Int?): List<String> = listOf("none") + (if (version == 2) expanded else base)
+    fun playable(track: String?): String? = track?.takeIf { it in expanded }
+}
+
 @Serializable
 data class StoryAudienceReview(val reviewVersion: Int, val ownerId: String, val mode: String, val revision: Long,
     val musicCatalogVersion: Int? = null) {

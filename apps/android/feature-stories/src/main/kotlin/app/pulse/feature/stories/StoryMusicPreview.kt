@@ -20,8 +20,7 @@ import kotlin.math.sin
 import kotlin.math.roundToInt
 
 fun storySoundtrackChoices(catalogVersion: Int?): List<String> =
-    if (catalogVersion == 2) listOf("none", "dawn", "tide", "starlight", "rainlight", "emberwood")
-    else listOf("none", "dawn", "tide", "starlight")
+    app.pulse.protocol.StorySoundtrackCatalog.choices(catalogVersion)
 
 /** Explicit original ambient audio. Video playback can loop the motif without taking a second audio focus lease. */
 @Composable

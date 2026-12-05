@@ -5876,7 +5876,7 @@ class PulseRepositoryImpl constructor(
             viewedByMe = viewedByMe,
             createdAtIso = createdAt,
             expiresAtIso = expiresAt,
-            music = music?.takeIf { it in setOf("dawn", "tide", "starlight") },
+            music = app.pulse.protocol.StorySoundtrackCatalog.playable(music),
             videoPath = videoPath?.takeIf { it == "/api/v2/stories/$id/media" && kind == "video" },
             videoSticker = videoSticker?.takeIf { kind == "video" && it in setOf("star", "heart", "moon") },
             videoFilter = videoFilter?.takeIf { kind == "video" && it in setOf("warm", "cool", "mono") },
