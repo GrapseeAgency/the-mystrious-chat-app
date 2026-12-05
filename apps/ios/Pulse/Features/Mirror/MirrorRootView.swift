@@ -2167,6 +2167,10 @@ struct MirrorRoomView: View {
     }
     private var motionRows:[RoomMotionCarrier]{WireChatMessage.roomMotionCarriers(messages,viewer:session.viewer?.id)}
     @State private var receiptMembersRefresh = PulseCoalescedRefresh()
+    @State private var oneTimeTarget: MediaLightboxTarget?
+    @State private var oneTimeMessageID: String?
+    @State private var oneTimeRequest: UUID?
+    @State private var oneTimeTask: Task<Void, Never>?
     @State private var draftText = ""
     @State private var draftJournal: PulseDraftJournal?
     private var draft: String {
@@ -2325,6 +2329,8 @@ struct MirrorRoomView: View {
                                     api: session.api,
                                     onToast: { session.toasts.show($0) },
                                     onToggleReaction: { emoji in react(message.id, emoji) },
+                                    openViewOnce: { openOneTimePhoto(message) },
+                                    viewOnceBusy: oneTimeRequest != nil || oneTimeTarget != nil,
                                     onRequestDelete: message.senderId==session.viewer?.id && message.deletedAt==nil &&
                                         !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
                                         ? {deleteOwnTarget=message.id} : nil
@@ -2500,6 +2506,9 @@ struct MirrorRoomView: View {
                 )
             }
         }
+        .fullScreenCover(item: $oneTimeTarget, onDismiss: { oneTimeMessageID = nil }) { target in
+            MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: true)
+        }
         .sheet(item: $activeSheet) { sheet in
             let generation = session.sessionGeneration
             MirrorRoomSheetView(
@@ -2557,19 +2566,27 @@ struct MirrorRoomView: View {
             guard session.ready, let store=session.store,
                   let saved=try? store.loadStagedAttachment(conversationId:row.id),
                   (saved.kind=="image" || (saved.kind=="audio" && saved.fileName=="Audio attachment")),
-                  !saved.viewOnce,!saved.anon else{return}
+                  !saved.anon else{return}
             localAttachment=saved;localAttachmentEpoch=session.sessionGeneration;localAttachmentCaption=saved.caption
         }
         .onChange(of:localAttachmentCaption){_,value in
             guard let gif=localAttachment,localAttachmentEpoch==session.sessionGeneration,let store=session.store else{return}
             let limited=String(value.prefix(2000))
             if limited != value {localAttachmentCaption=limited;return}
-            try? store.editStagedAttachment(selectionId:gif.selectionId,caption:limited,viewOnce:false)
+            do {
+                try store.editStagedAttachment(selectionId: gif.selectionId, caption: limited, viewOnce: gif.viewOnce)
+            } catch { /* Exact enqueue refuses an unpersisted caption. */ }
         }
         .onChange(of: photoItem) { item in
             handlePhotoPick(item)
         }
         .onReceive(session.messageVisibilityClock) { now in
+            if let id = oneTimeMessageID {
+                let canonical = try? session.store?.message(id: id, now: now)
+                if canonical == nil || canonical?.deletedAt != nil || canonical?.conversationId != row.id {
+                    clearOneTimePresentation()
+                }
+            }
             let visible = messages.filter { PulseRemediationLogic.isAlive($0.expiresAt, now: now) }
             if visible.count != messages.count {
                 messages = visible
@@ -2585,7 +2602,18 @@ struct MirrorRoomView: View {
             }
             Button("Cancel",role:.cancel){deleteOwnTarget=nil}
         }
-        .onChange(of:deletePresentationScope){_,_ in ownDeletion.invalidate();deleteOwnTarget=nil}
+        .onChange(of:deletePresentationScope){_,_ in
+            ownDeletion.invalidate();deleteOwnTarget=nil
+            clearOneTimePresentation()
+        }
+        .onChange(of: session.isForeground) { _, active in
+            if !active { clearOneTimePresentation() }
+        }
+        .onChange(of: session.activeRoomId) { _, room in
+            // A full-screen lightbox may suspend the presenting room.
+            // A different room or a pending request losing its room is stale.
+            if room != row.id && (room != nil || oneTimeTarget == nil) { clearOneTimePresentation() }
+        }
         .onDisappear{ownDeletion.invalidate()}
         .onChange(of:motionScope,initial:true){_,scope in deliveryMotion.observe(motionRows,scope:scope)}
         .onChange(of:motionRows){_,rows in deliveryMotion.observe(rows,scope:motionScope)}
@@ -2651,6 +2679,9 @@ struct MirrorRoomView: View {
             updateReadBoundary()
         }
         .onDisappear {
+            // A presented full-screen cover owns the bytes and is dismissed by
+            // its own foreground/expiry fences. Cancel any unresolved request.
+            if oneTimeTarget == nil { clearOneTimePresentation() }
             cancelVoiceRecording()
             roomOperations.stop()
             receiptMembersRefresh.cancel()
@@ -2712,6 +2743,49 @@ struct MirrorRoomView: View {
                 PulseRemediationLogic.isAlive($0.expiresAt)
         }.map(\.id) : []
         session.setVisibleReadBoundaries(conversationId: row.id, messageIds: ids)
+    }
+
+    private func clearOneTimePresentation() {
+        oneTimeRequest = nil
+        oneTimeTask?.cancel()
+        oneTimeTask = nil
+        oneTimeMessageID = nil
+        oneTimeTarget = nil
+    }
+
+    private func openOneTimePhoto(_ message: WireChatMessage) {
+        guard oneTimeRequest == nil, oneTimeTarget == nil, scenePhase == .active,
+              session.isForeground, !UIScreen.main.isCaptured, session.ready,
+              session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID),
+              let viewer = session.viewer?.id, message.conversationId == row.id, message.parentId == nil,
+              PulseViewOnceAccess.canRequest(message, viewerId: viewer),
+              message.imagePath == "/api/messages/\(message.id)/view-once" else { return }
+        let epoch = session.sessionGeneration, base = session.api.baseURL, openID = UUID()
+        oneTimeRequest = openID
+        oneTimeTask = Task {
+            defer {
+                if oneTimeRequest == openID { oneTimeTask = nil; oneTimeRequest = nil }
+            }
+            guard !Task.isCancelled, oneTimeRequest == openID, scenePhase == .active,
+                  session.isForeground, !UIScreen.main.isCaptured, session.sessionGeneration == epoch,
+                  session.api.baseURL == base, session.viewer?.id == viewer,
+                  session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
+            let granted = await session.consumeViewOnce(message)
+            guard !Task.isCancelled, oneTimeRequest == openID, session.sessionGeneration == epoch,
+                  session.api.baseURL == base, session.viewer?.id == viewer,
+                  session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
+            // Adopt ONLY the stored burn marker, never the ephemeral open URL.
+            if let retained = try? session.store?.message(id: message.id), retained.viewedAt != nil,
+               retained.imagePath == message.imagePath {
+                acceptCarrier(retained)
+            }
+            guard scenePhase == .active, session.isForeground, !UIScreen.main.isCaptured,
+                  let granted, let path = granted.imagePath,
+                  path.hasPrefix("/api/uploads/once/\(message.id)/"),
+                  let url = URL(string: path, relativeTo: base)?.absoluteURL else { return }
+            oneTimeMessageID = message.id
+            oneTimeTarget = MediaLightboxTarget(url: url, caption: granted.content, expiresAt: granted.expiresAt, singleUse: true)
+        }
     }
 
     private func deleteOwnMessage(_ id:String){
@@ -3312,6 +3386,12 @@ struct MirrorRoomView: View {
                 MirrorStagedPhoto(dataURL:saved.dataUrl).id(saved.selectionId)
             }
             TextField("Caption (optional)",text:$localAttachmentCaption).font(.caption)
+            if saved.kind == "image" && !gif {
+                Toggle("View once", isOn: Binding(get: { localAttachment?.viewOnce ?? false },
+                    set: { changeMirrorViewOnce($0, selection: saved.selectionId) }))
+                    .font(.caption.weight(.semibold))
+                Text(row.isGroup ? "Only the first recipient to open it can see the photo." : "The recipient can open this photo once.").font(.caption2).foregroundStyle(MirrorArt.textSoft)
+            }
             HStack{
                 Button("Send "+term){sendLocalAttachment()}
                 Button("Discard "+term,role:.destructive){discardLocalAttachment()}
@@ -3385,13 +3465,26 @@ struct MirrorRoomView: View {
         })
     }
 
+    private func changeMirrorViewOnce(_ value: Bool, selection: String) {
+        guard localAttachmentEpoch == session.sessionGeneration, var staged = localAttachment,
+              staged.selectionId == selection, staged.kind == "image", !staged.dataUrl.hasPrefix(AnuxeveGIF.prefix),
+              let store = session.store else { return }
+        do {
+            try store.editStagedAttachment(selectionId: selection, caption: localAttachmentCaption, viewOnce: value)
+            staged.viewOnce = value
+            localAttachment = staged
+        } catch {
+            session.toasts.show("View-once choice couldn't be saved. Your photo is kept.")
+        }
+    }
+
     private func sendLocalAttachment(){
         guard !anonNext,localAttachmentEpoch==session.sessionGeneration,let gif=localAttachment,
               session.ready,let viewer=session.viewer,let store=session.store else{return}
         do {
             let message=try PulseAttachmentDelivery.enqueue(store:store,viewer:viewer,conversationId:row.id,
                 content:localAttachmentCaption,dataUrl:gif.dataUrl,envelope:PulseOutboxForward(kind:gif.kind,durationMs:gif.durationMs,
-                    replyToId:gif.replyToId,topicId:gif.topicId),
+                    replyToId:gif.replyToId,topicId:gif.topicId,viewOnce:gif.viewOnce),
                 stagedSelectionId:gif.selectionId,exactStagedAttachment:true)
             acceptCarrier(message);localAttachment=nil;localAttachmentEpoch=nil;localAttachmentCaption=""
             session.outbox?.reloadPending();session.flushOutbox()
@@ -3640,6 +3733,8 @@ struct MirrorBubble: View {
     let api: PulseAPIClient
     let onToast: (String) -> Void
     let onToggleReaction: (String) -> Void
+    var openViewOnce: () -> Void = {}
+    var viewOnceBusy = false
     var onRequestDelete:(()->Void)? = nil
 
     private var receiptStatus: String {
@@ -3745,8 +3840,23 @@ struct MirrorBubble: View {
                         }
                         if message.deletedAt != nil {
                             Label("Message deleted", systemImage: "trash")
-                        } else if message.viewOnce == true && !mine {
-                            Label("View-once photo — use standard chat to open", systemImage: "lock.fill")
+                        } else if message.viewOnce == true {
+                            if mine {
+                                Label("View-once photo", systemImage: "lock.fill")
+                            } else if message.viewedAt != nil {
+                                Label("Photo opened", systemImage: "checkmark.circle")
+                            } else if message.imagePath == "/api/messages/\(message.id)/view-once" {
+                                Button(action: openViewOnce) {
+                                    Label("Open view-once photo", systemImage: "lock.fill")
+                                        .frame(minHeight: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(viewOnceBusy)
+                                .accessibilityHint("Opening uses the photo’s only view.")
+                            } else {
+                                Label("View-once photo unavailable", systemImage: "lock.fill")
+                            }
                         } else if let label = PulseAttachmentDelivery.pendingLabel(message) {
                             Label(label, systemImage: "arrow.up.doc")
                         } else if message.kind == "image", let imagePath = message.imagePath {

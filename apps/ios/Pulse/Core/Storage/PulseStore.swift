@@ -1092,8 +1092,17 @@ public final class PulseStore: Sendable {
                           let row=try Row.fetchOne(db,sql:"SELECT \(Self.stagedColumns) FROM stagedAttachment WHERE conversationId=? AND selectionId=?",
                             arguments:[message.conversationId,stagedSelectionId]),
                           let stored=Self.stagedRow(row), stored.kind==envelope.kind,stored.dataUrl==bytes,stored.durationMs==envelope.durationMs,
-                          !stored.viewOnce,!stored.anon,stored.topicId==envelope.topicId,
-                          stored.replyToId==envelope.replyToId else{throw CocoaError(.userCancelled)}
+                          stored.viewOnce == (envelope.viewOnce == true), !stored.anon, envelope.anon != true,
+                          stored.topicId == envelope.topicId, stored.replyToId == envelope.replyToId,
+                          stored.parentId == envelope.parentId else { throw CocoaError(.userCancelled) }
+                    if stored.viewOnce {
+                        // Match the explicitly reviewed ordinary photo and
+                        // caption; a stale tap must not send it as an ordinary
+                        // attachment or expose it through a different draft.
+                        guard stored.kind == "image", !bytes.hasPrefix(AnuxeveGIF.prefix),
+                              (try? PulseTextDelivery.validatedContent(stored.caption, allowEmpty: true)) == message.content
+                        else { throw CocoaError(.userCancelled) }
+                    }
                 }
                 if let source {
                     guard let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [source.id]),

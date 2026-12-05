@@ -63,7 +63,8 @@ enum PulseAttachmentDelivery {
         }
         let exact = gif || exactStagedAttachment
         if exact, (stagedSelectionId?.range(of:"^[A-Za-z0-9_-]{16,128}$",options:.regularExpression) == nil ||
-                   !["image","audio"].contains(envelope.kind ?? "") || envelope.anon == true || envelope.viewOnce == true) {
+                   !["image","audio"].contains(envelope.kind ?? "") || envelope.anon == true ||
+                   (envelope.viewOnce == true && (envelope.kind != "image" || gif))) {
             throw PulseAPIClient.Failure(kind:.validation,message:"Save a named chat attachment before sending.")
         }
         let id = exact ? (stagedSelectionId ?? UUID().uuidString) : UUID().uuidString

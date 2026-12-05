@@ -94,7 +94,7 @@ enum PulseTextDelivery {
         return message
     }
 
-    static func validatedContent(_ content: String, allowEmpty: Bool) throws -> String {
+    nonisolated static func validatedContent(_ content: String, allowEmpty: Bool) throws -> String {
         let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
         guard allowEmpty || !text.isEmpty else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Type a message first.")
