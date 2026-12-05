@@ -5549,20 +5549,31 @@ final class RoomViewModel: ObservableObject {
         let api = session.api
         var candidates: [WireMaskRevealReference] = []
         var seen = Set<String>()
-        for row in messages + pins + searchResults where row.deletedAt == nil && PulseRemediationLogic.isAlive(row.expiresAt) {
+        let live = (Array(messages.reversed()) + pins + searchResults).filter {
+            $0.deletedAt == nil && PulseRemediationLogic.isAlive($0.expiresAt)
+        }
+        var priority = visibleReadIDs
+        for row in live {
             if let mask = row.mask, !row.id.hasPrefix("local_"), seen.insert(row.id).inserted {
                 candidates.append(WireMaskRevealReference(messageId: row.id, sessionId: mask.id))
             }
+        }
+        for row in live {
             if let quote = row.replyTo, let maskId = quote.maskSessionId, quote.deleted != true,
-               quote.viewOnce != true, PulseRemediationLogic.isAlive(quote.expiresAt),
-               seen.insert(quote.id).inserted {
-                candidates.append(WireMaskRevealReference(messageId: quote.id, sessionId: maskId))
+               quote.viewOnce != true, !quote.id.hasPrefix("local_"), PulseRemediationLogic.isAlive(quote.expiresAt) {
+                if visibleReadIDs.contains(row.id) { priority.insert(quote.id) }
+                if seen.insert(quote.id).inserted {
+                    candidates.append(WireMaskRevealReference(messageId: quote.id, sessionId: maskId))
+                }
             }
         }
         guard !candidates.isEmpty else { maskProofOffset = 0; return }
-        let start = maskProofOffset % candidates.count
-        let count = min(64, candidates.count)
-        let batch = (0..<count).map { candidates[(start + $0) % candidates.count] }
+        let visible = Array(candidates.filter { priority.contains($0.messageId) }.prefix(64))
+        let visibleRefs = Set(visible)
+        let remaining = candidates.filter { !visibleRefs.contains($0) }
+        let start = remaining.isEmpty ? 0 : maskProofOffset % remaining.count
+        let count = min(64 - visible.count, remaining.count)
+        let batch = visible + (0..<count).map { remaining[(start + $0) % remaining.count] }
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: .seconds(24))
         maskProofBusy = true
@@ -5582,7 +5593,7 @@ final class RoomViewModel: ObservableObject {
             }
             maskAttributions = names
             scheduleMaskAttributionExpiry(scope)
-            maskProofOffset = (start + count) % candidates.count
+            maskProofOffset = remaining.isEmpty ? 0 : (start + count) % remaining.count
         } catch {
             // Silence is not a reveal. The next foreground pass retries.
         }

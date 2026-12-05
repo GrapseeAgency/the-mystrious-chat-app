@@ -413,8 +413,10 @@ fun ChatRoomScreen(
     val maskSessionBinding = viewModel.roomPresenceSession()
     val maskAttribution = rememberRoomMaskAttribution(
         room = conversationId, binding = maskSessionBinding,
-        enabled = viewerId != null && !privacyHidden && conversation?.isGroupish == true,
+        enabled = viewerId != null && !privacyHidden && !pipOverlayOpen && readWindow.isWindowFocused &&
+            conversation?.isGroupish == true,
         rows = messages,
+        visibleIds = { listState.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet() },
     ) { refs ->
         if (viewerId == null || maskSessionBinding == null) Result.failure(IllegalStateException("Sign in to this group."))
         else viewModel.roomMaskRevealProofs(viewerId, maskSessionBinding, refs)

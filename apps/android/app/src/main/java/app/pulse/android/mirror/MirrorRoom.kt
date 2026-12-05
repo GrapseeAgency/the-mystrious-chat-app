@@ -968,8 +968,9 @@ internal fun MirrorRoom(
     fun currentMask() = maskSessions?.firstOrNull { !it.ended }?.selection
     fun maskHoldsComposer(): Boolean = (maskCandidate && !maskJournalReady) || maskBusy || maskUnconfirmed || maskStart != null || currentMask() != null
     val maskAttribution = app.pulse.feature.chat.rememberRoomMaskAttribution(
-        room = groupId, binding = mediaSession, enabled = ownsMaskContext() && maskSessions != null,
+        room = groupId, binding = mediaSession, enabled = ownsMaskContext() && maskSessions != null && windowFocused,
         rows = messages, wake = maskProofWake,
+        visibleIds = { listState.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet() },
     ) { refs -> maskRepository.readMaskRevealProofs(groupId, refs) }
     var lastTypingSentAt by remember { mutableStateOf(0L) }
     var typingActive by remember { mutableStateOf(false) }

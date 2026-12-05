@@ -54,6 +54,7 @@ fun rememberRoomMaskAttribution(
     binding: Any?,
     enabled: Boolean,
     rows: List<Message>,
+    visibleIds: () -> Set<String>,
     wake: Long = 0,
     read: suspend (List<NativeMaskRevealReference>) -> Result<List<NativeMaskRevealProof>>,
 ): RoomMaskAttribution {
@@ -62,6 +63,7 @@ fun rememberRoomMaskAttribution(
     val active = enabled && binding != null && room.startsWith("g_") && phase.isAtLeast(Lifecycle.State.RESUMED)
     val latestRows by rememberUpdatedState(rows)
     val latestRead by rememberUpdatedState(read)
+    val latestVisibleIds by rememberUpdatedState(visibleIds)
     var leases by remember(room, binding, active) {
         mutableStateOf<Map<NativeMaskRevealReference, LeasedMaskName>>(emptyMap())
     }
@@ -69,16 +71,22 @@ fun rememberRoomMaskAttribution(
         if (!active) return@LaunchedEffect
         var offset = 0
         while (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            val references = linkedMapOf<String, NativeMaskRevealReference>()
             val now = System.currentTimeMillis()
-            // Prefer current rows, then cycle bounded exact-pair calls.
-            for (row in latestRows.asReversed()) {
-                if (row.conversationId != room || row.isDeleted ||
-                    row.expiresAtEpochMs?.let { it <= now } == true) continue
+            val visible = latestVisibleIds()
+            val live = latestRows.asReversed().filter { row ->
+                row.conversationId == room && !row.isDeleted && row.expiresAtEpochMs?.let { it <= now } != true
+            }
+            val references = linkedMapOf<String, NativeMaskRevealReference>()
+            // The source row, when loaded, outranks an older cached quote.
+            for (row in live) {
                 val mask = row.mask?.takeIf { it.isValid() }
                 if (mask != null && !row.id.startsWith("local_")) {
                     references.putIfAbsent(row.id, NativeMaskRevealReference(row.id, mask.id))
                 }
+            }
+            val visibleReferences = mutableSetOf<String>()
+            for (row in live) {
+                if (row.id in visible) visibleReferences += row.id
                 val quote = row.quoteBounds
                 val reply = row.replyToId
                 val quoteMask = quote?.maskSessionId
@@ -86,13 +94,16 @@ fun rememberRoomMaskAttribution(
                     quote.version == 1 && !quote.deleted && !quote.viewOnce &&
                     quote.expiresAtEpochMs?.let { it <= now } != true) {
                     references.putIfAbsent(reply, NativeMaskRevealReference(reply, quoteMask))
+                    if (row.id in visible) visibleReferences += reply
                 }
             }
-            val keys = references.values.toList()
-            if (keys.isNotEmpty()) {
-                val start = offset % keys.size
-                val count = minOf(64, keys.size)
-                val batch = (0 until count).map { keys[(start + it) % keys.size] }
+            val pinned = references.values.filter { it.messageId in visibleReferences }.take(64)
+            val pinnedIds = pinned.mapTo(mutableSetOf()) { it.messageId }
+            val remaining = references.values.filterNot { it.messageId in pinnedIds }
+            val start = if (remaining.isEmpty()) 0 else offset % remaining.size
+            val count = minOf(64 - pinned.size, remaining.size)
+            val batch = pinned + (0 until count).map { remaining[(start + it) % remaining.size] }
+            if (batch.isNotEmpty()) {
                 val expected = batch.toSet()
                 val deadline = SystemClock.elapsedRealtime() + 24_000
                 val result = latestRead(batch)
@@ -107,7 +118,7 @@ fun rememberRoomMaskAttribution(
                         if (ref in expected) next[ref] = LeasedMaskName(proof.authorName, deadline)
                     }
                     leases = next.toMap()
-                    offset = (start + count) % keys.size
+                    offset = if (remaining.isEmpty()) 0 else (start + count) % remaining.size
                 }
             } else {
                 leases = emptyMap()
