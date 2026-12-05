@@ -501,7 +501,7 @@ data class AnuxeveSceneSettings(val theme:String,val visibility:String,val atmos
   (atmosphere==null||atmosphere in setOf("natural","mist","honey","moonlit"))
 }
 @Serializable
-data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,val musicVisibility:String,val revision:Long,val canCustomizeTree:Boolean,val signupTree:String,val scene:AnuxeveSceneSettings?=null,val hasInactiveAtmosphere:Boolean=false){
+data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,val musicVisibility:String,val revision:Long,val canCustomizeTree:Boolean,val signupTree:String,val scene:AnuxeveSceneSettings?=null,val hasInactiveAtmosphere:Boolean=false,val adaptiveMusic:Boolean?=null){
  fun forSaveAgainst(latest:AnuxeveWorldSettings):AnuxeveWorldSettings?{
   if(revision!=latest.revision)return null
   val sceneToSave=latest.scene?.let{saved->
@@ -510,6 +510,7 @@ data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,v
     atmosphere=if(saved.atmosphere!=null)chosen.atmosphere?:saved.atmosphere else null)
   }
   return latest.copy(music=music,musicVisibility=musicVisibility,scene=sceneToSave,
+   adaptiveMusic=latest.adaptiveMusic?.let{adaptiveMusic?:it},
    treeOverride=if(latest.canCustomizeTree)treeOverride else latest.treeOverride)
  }
  fun valid()=(treeOverride==null||treeOverride in setOf("oak","willow","pine"))&&signupTree in setOf("oak","willow","pine")&&music in setOf("none","dawn","tide","starlight")&&musicVisibility in setOf("private","connections")&&revision>=0&&(scene==null||scene.valid())
@@ -520,12 +521,14 @@ data class AnuxeveSharedGrowth(val treeStyle:String,val stage:Int,val blossoms:I
 }
 @Serializable
 data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null,
- val sceneAtmosphere:String?=null){
+ val sceneAtmosphere:String?=null,val adaptiveMusic:Boolean=false){
  fun confirmed(viewer:String,subject:String):AnuxeveWorldReceipt{
   require(viewerId==viewer&&subjectId==subject&&music in setOf("none","dawn","tide","starlight"))
   require(scene in setOf("classic","forest","ocean","city"))
+  require(!adaptiveMusic||music!="none")
   require(sceneAtmosphere==null||sceneAtmosphere in setOf("natural","mist","honey","moonlit"))
-  require(if(viewer==subject)growth==null&&settings?.valid()==true&&settings.music==music&&settings.scene?.atmosphere==sceneAtmosphere
+  require(if(viewer==subject)growth==null&&settings?.valid()==true&&settings.music==music&&settings.scene?.atmosphere==sceneAtmosphere&&
+     adaptiveMusic==(settings.adaptiveMusic==true&&music!="none")
     else settings==null&&(growth?.valid()?:true)&&(music!="none"||scene!="classic"||growth!=null))
   return this
  }

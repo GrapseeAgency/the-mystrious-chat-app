@@ -1293,3 +1293,5 @@ ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS bio_font text NOT NULL D
 -- Nullable values preserve the native legacy profile look without a data backfill.
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS bio_gradient boolean,
  ADD COLUMN IF NOT EXISTS bio_animated boolean;
+
+ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS adaptive_music boolean NOT NULL DEFAULT false;

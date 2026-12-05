@@ -1869,6 +1869,15 @@ struct AnuxeveMembershipPanel:View{
 
 
 enum AnuxeveAmbient{
+ nonisolated static func localTrack(_ selected:String, adaptive:Bool)->String{
+  guard adaptive else{return selected}
+  switch Calendar.current.component(.hour,from:Date()){
+  case 5...9:return "dawn"
+  case 10...16:return "tide"
+  case 17...20:return selected
+  default:return "starlight"
+  }
+ }
  nonisolated static func wav(_ track:String, atmosphere:String="natural", duration:Int=15)->Data{
   // This comes only from the owner's authorized scene choice, not an inferred mood.
   let colour:(Double,Double,Double)
@@ -1945,11 +1954,14 @@ struct AnuxeveWorldPanel:View{
        playing=playing==r.music ? nil:r.music
       }.buttonStyle(.bordered)
      }
+     if r.adaptiveMusic == true{
+      Text("Track changes with the time on this device.").font(.caption).foregroundStyle(.secondary)
+     }
      if let atmosphere=r.sceneAtmosphere,atmosphere != "natural"{
       Text("Sound shaped by "+atmosphere.capitalized+" atmosphere.").font(.caption).foregroundStyle(.secondary)
      }
      if let progress=playbackProgress {
-      ProgressView("Now playing · "+r.music.capitalized,value:progress).font(.caption)
+      ProgressView("Now playing · "+(r.adaptiveMusic == true ? "Adaptive music" : r.music.capitalized),value:progress).font(.caption)
      }
      if !own {
       Toggle("Autoplay on profiles",isOn:Binding(get:{autoplay},set:{enabled in
@@ -1964,6 +1976,12 @@ struct AnuxeveWorldPanel:View{
      if let d=draft{
       Picker("Original ambient track",selection:Binding(get:{d.music},set:{var next=d;next.music=$0;draft=next})){
        ForEach(["none","dawn","tide","starlight"],id:\.self){Text($0.capitalized).tag($0)}
+      }
+      if settings.adaptiveMusic != nil{
+       Toggle("Adapt music to local time",isOn:Binding(get:{d.adaptiveMusic == true},set:{enabled in
+        var next=d;next.adaptiveMusic=enabled;draft=next
+       })).disabled(d.music == "none")
+       Text("Each listener’s device chooses the track. Their time is not shared.").font(.caption).foregroundStyle(.secondary)
       }
       Picker("Music visibility",selection:Binding(get:{d.musicVisibility},set:{var next=d;next.musicVisibility=$0;draft=next})){
        ForEach(["private","connections"],id:\.self){Text($0.capitalized).tag($0)}
@@ -2023,7 +2041,8 @@ struct AnuxeveWorldPanel:View{
     do{
      let r=try await api.anuxeveWorld(subject:subject)
      guard owns(epoch,api),scenePhase == .active else{return}
-     if r?.music != playing || (r?.sceneAtmosphere ?? "natural") != (receipt?.sceneAtmosphere ?? "natural"){playing=nil}
+     if r?.music != playing || r?.adaptiveMusic != receipt?.adaptiveMusic ||
+        (r?.sceneAtmosphere ?? "natural") != (receipt?.sceneAtmosphere ?? "natural"){playing=nil}
      receipt=r;onScene?(r?.scene ?? "classic");onAtmosphere?(r?.sceneAtmosphere ?? "natural")
     }catch{guard owns(epoch,api),scenePhase == .active else{return};receipt=nil;onScene?("classic");onAtmosphere?("natural");playing=nil;self.error="Profile world unavailable."}
     do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
@@ -2064,8 +2083,11 @@ struct AnuxeveWorldPanel:View{
    }
    do{
     let atmosphere=receipt?.sceneAtmosphere ?? "natural"
-    let data=await Task.detached(priority:.userInitiated){AnuxeveAmbient.wav(selected,atmosphere:atmosphere)}.value
+    let adaptive=receipt?.adaptiveMusic == true
+    let track=AnuxeveAmbient.localTrack(selected,adaptive:adaptive)
+    let data=await Task.detached(priority:.userInitiated){AnuxeveAmbient.wav(track,atmosphere:atmosphere)}.value
     guard owns(epoch,api),audioLease === lease,lease.active,playing==selected,
+          (receipt?.adaptiveMusic == true)==adaptive,
           (receipt?.sceneAtmosphere ?? "natural")==atmosphere,scenePhase == .active else{return}
     let audio=try AVAudioPlayer(data:data)
     audio.volume=softPlayback ? 0.27 : 0.7

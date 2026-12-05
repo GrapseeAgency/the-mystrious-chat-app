@@ -1664,6 +1664,7 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveWorldSave(_ settings:AnuxeveWorldSettings) async throws -> AnuxeveWorldReceipt{
         let tree:Any=settings.treeOverride.map{$0 as Any} ?? NSNull()
         var body:[String:Any]=["treeOverride":tree,"music":settings.music,"musicVisibility":settings.musicVisibility,"revision":settings.revision]
+        if let adaptive=settings.adaptiveMusic{body["adaptiveMusic"]=adaptive}
         if let scene=settings.scene{
             var options = ["theme":scene.theme,"visibility":scene.visibility]
             if let atmosphere=scene.atmosphere { options["atmosphere"]=atmosphere }
@@ -1671,7 +1672,8 @@ public struct PulseAPIClient: Sendable {
         }
         let data=try await postRaw("/api/anuxeve/profile-world/\(q(userId))",body:body)
         let result=try decoder.decode(AnuxeveWorldReceipt.self,from:data)
-        guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
+        guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene,
+              settings.adaptiveMusic==nil || next.adaptiveMusic==settings.adaptiveMusic else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
         return result
     }
     public func anuxeveSupport(ticketId:String?=nil,cursor:String?=nil) async throws -> AnuxeveSupportReceipt{
@@ -4783,10 +4785,12 @@ public struct AnuxeveWorldSettings:Decodable,Sendable,Equatable{
  var music:String,musicVisibility:String
  let revision:Int,canCustomizeTree:Bool,signupTree:String
  var hasInactiveAtmosphere:Bool?=nil
+ var adaptiveMusic:Bool?=nil
  func forSave(against latest:Self)->Self?{
   guard revision==latest.revision else{return nil}
   var next=latest
   next.music=music;next.musicVisibility=musicVisibility
+  if let available=latest.adaptiveMusic{next.adaptiveMusic=adaptiveMusic ?? available}
   if latest.canCustomizeTree{next.treeOverride=treeOverride}
   if let saved=latest.scene{
    var chosen=scene ?? saved
@@ -4816,11 +4820,14 @@ public struct AnuxeveWorldReceipt:Decodable,Sendable{
  let scene:String?
  let growth:AnuxeveSharedGrowth?
  var sceneAtmosphere:String?=nil
+ var adaptiveMusic:Bool?=nil
  func confirmed(viewer:String,subject:String)->Bool{
   viewerId==viewer && subjectId==subject && ["none","dawn","tide","starlight"].contains(music) &&
   ["classic","forest","ocean","city"].contains(scene ?? "classic") &&
+  (adaptiveMusic != true || music != "none") &&
   (sceneAtmosphere.map { ["natural","mist","honey","moonlit"].contains($0) } ?? true) &&
-  (viewer==subject ? growth == nil && settings?.valid==true && settings?.music==music && settings?.scene?.atmosphere==sceneAtmosphere :
+  (viewer==subject ? growth == nil && settings?.valid==true && settings?.music==music && settings?.scene?.atmosphere==sceneAtmosphere &&
+     (adaptiveMusic==true)==(settings?.adaptiveMusic==true && music != "none") :
    settings==nil && (growth?.valid ?? true) && (music != "none" || (scene ?? "classic") != "classic" || growth != nil))
  }
 }

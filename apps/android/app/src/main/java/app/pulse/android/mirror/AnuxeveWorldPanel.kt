@@ -29,6 +29,15 @@ import kotlinx.coroutines.*
 import kotlin.math.*
 
 private val trackNames=mapOf("none" to "No music","dawn" to "Dawn","tide" to "Tide","starlight" to "Starlight")
+private fun localProfileTrack(selected:String,adaptive:Boolean):String {
+ if(!adaptive)return selected
+ return when(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)){
+  in 5..9->"dawn"
+  in 10..16->"tide"
+  in 17..20->selected
+  else->"starlight"
+ }
+}
 private fun ambientSamples(track:String,atmosphere:String):ShortArray{
  // Only the already-authorized, explicitly authored scene can tint the built-in preview.
  // No personal time, activity or outside media is consulted.
@@ -93,7 +102,8 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     currentCoroutineContext().ensureActive()
     if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@repeatOnLifecycle
     val fresh=response.getOrNull()
-    if(fresh?.music!=playing||(fresh?.sceneAtmosphere?:"natural")!=(receipt?.sceneAtmosphere?:"natural"))playing=null
+    if(fresh?.music!=playing||fresh?.adaptiveMusic!=receipt?.adaptiveMusic||
+       (fresh?.sceneAtmosphere?:"natural")!=(receipt?.sceneAtmosphere?:"natural"))playing=null
     receipt=fresh
     if(response.isFailure)error=response.exceptionOrNull()?.message
     delay(15000)
@@ -129,9 +139,12 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    focusGranted=focus==AudioManager.AUDIOFOCUS_REQUEST_GRANTED
    if(!focusGranted){playing=null;error="Audio is not available.";return@LaunchedEffect}
    val atmosphere=receipt?.sceneAtmosphere?:"natural"
-   val samples=withContext(Dispatchers.Default){ambientSamples(selected,atmosphere)}
+   val adaptive=receipt?.adaptiveMusic==true
+   val track=localProfileTrack(selected,adaptive)
+   val samples=withContext(Dispatchers.Default){ambientSamples(track,atmosphere)}
    currentCoroutineContext().ensureActive()
-   if(!current()||receipt?.music!=selected||(receipt?.sceneAtmosphere?:"natural")!=atmosphere||
+   if(!current()||receipt?.music!=selected||receipt?.adaptiveMusic!=adaptive||
+      (receipt?.sceneAtmosphere?:"natural")!=atmosphere||
       !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
    @Suppress("DEPRECATION")
    val player=AudioTrack(AudioManager.STREAM_MUSIC,24000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,samples.size*2,AudioTrack.MODE_STATIC)
@@ -192,11 +205,13 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
      playing=if(playing==loaded.music)null else loaded.music
     }){Text(if(playing==loaded.music)"Stop" else "Play")}
    }
+   if(loaded.adaptiveMusic)Text("Track changes with the time on this device.",color=BotanicalChrome.muted,
+    style=MaterialTheme.typography.bodySmall)
    loaded.sceneAtmosphere?.takeIf{it!="natural"}?.let{atmosphere->
     Text("Sound shaped by "+atmosphere.replaceFirstChar{it.uppercase()}+" atmosphere.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    }
    playbackProgress?.let{fraction->
-    Text("Now playing · "+trackNames[loaded.music].orEmpty(),color=BotanicalChrome.muted)
+    Text("Now playing · "+(if(loaded.adaptiveMusic)"Adaptive music" else trackNames[loaded.music].orEmpty()),color=BotanicalChrome.muted)
     LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
    }
    if(!own) Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
@@ -215,6 +230,15 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    if(d!=null){
     Text("Original ambient tracks",color=BotanicalChrome.muted)
     WorldChoices(trackNames.keys.toList(),d.music,!busy,{trackNames[it].orEmpty()}){draft=d.copy(music=it)}
+    if(settings.adaptiveMusic!=null){
+     Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+      Text("Adapt music to local time",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
+      Switch(checked=d.adaptiveMusic==true,enabled=!busy&&d.music!="none",
+       onCheckedChange={draft=d.copy(adaptiveMusic=it)})
+     }
+     Text("Each listener’s device chooses the track. Their time is not shared.",
+      color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    }
     Text("Music visibility",color=BotanicalChrome.muted)
     WorldChoices(listOf("private","connections"),d.musicVisibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(musicVisibility=it)}
     d.scene?.let{scene->

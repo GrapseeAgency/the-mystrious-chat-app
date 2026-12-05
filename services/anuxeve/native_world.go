@@ -130,7 +130,7 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
  respond(w,200,styleReceipt(owner,subject,bio,e,m,motionReady,avatarReady,bioFontReady,bioTreatmentReady));return nil
 }
 type nativeScene struct{Theme string `json:"theme"`;Visibility string `json:"visibility"`;Atmosphere *string `json:"atmosphere,omitempty"`}
-type nativeWorldInput struct{TreeOverride *string `json:"treeOverride"`;Music string `json:"music"`;MusicVisibility string `json:"musicVisibility"`;Revision int64 `json:"revision"`;Scene *nativeScene `json:"scene,omitempty"`}
+type nativeWorldInput struct{TreeOverride *string `json:"treeOverride"`;Music string `json:"music"`;MusicVisibility string `json:"musicVisibility"`;Revision int64 `json:"revision"`;Scene *nativeScene `json:"scene,omitempty"`;AdaptiveMusic *bool `json:"adaptiveMusic,omitempty"`}
 func(s *server) nativeWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,false)}
 func(s *server) nativeSaveWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,true)}
 func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bool)error{
@@ -147,9 +147,17 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('profile_expression')
   AND attname='scene_atmosphere' AND NOT attisdropped)`).Scan(&atmosphereReady);err!=nil{return err}
  mayArrangeAtmosphere:=atmosphereReady&&m.Premium&&oneOf(m.Tier,"elite","legacy")
+ var adaptiveReady,adaptiveMusic bool
+ if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute WHERE
+  attrelid=to_regclass('profile_expression') AND attname='adaptive_music' AND NOT attisdropped)`).Scan(&adaptiveReady);err!=nil{return err}
+ canAdaptMusic:=adaptiveReady&&m.Premium&&oneOf(m.Tier,"elite","legacy")
+ if canAdaptMusic{
+  if err=tx.QueryRowContext(ctx,`SELECT coalesce((SELECT adaptive_music FROM profile_expression WHERE account_id=$1),false)`,subject).Scan(&adaptiveMusic);err!=nil{return err}
+ }
  if write{
   var b nativeWorldInput;if err=decode(w,r,&b);err!=nil{return err}
   if b.Revision!=e.Revision{return fail(409,"Profile changed. Refresh and retry.")}
+  if b.AdaptiveMusic!=nil&&!canAdaptMusic{return fail(403,"Adaptive profile music is unavailable.")}
   if !oneOf(b.Music,"none","dawn","tide","starlight")||!oneOf(b.MusicVisibility,"private","connections")||b.TreeOverride!=nil&&!oneOf(*b.TreeOverride,"oak","willow","pine"){return fail(400,"Invalid profile world.")}
   if b.Scene!=nil&&(!oneOf(b.Scene.Theme,"classic","forest","ocean","city")||!oneOf(b.Scene.Visibility,"private","connections")){return fail(400,"Invalid scene.")}
   if !m.Premium{
@@ -169,6 +177,10 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
    }
   };e.Revision++
   if err=expressionWrite(ctx,tx,owner,e,x);err!=nil{return err}
+  if b.AdaptiveMusic!=nil{
+   adaptiveMusic=*b.AdaptiveMusic
+   if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET adaptive_music=$2 WHERE account_id=$1`,owner,adaptiveMusic);err!=nil{return err}
+  }
   if chosen!=nil{
    if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET scene_atmosphere=$2 WHERE account_id=$1`,owner,x.Atmosphere);err!=nil{return err}
   }
@@ -176,7 +188,11 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  theme:=effectiveExpression(e,m).Theme;music:=e.Music;var settings any;var growth *nativeSharedGrowth
  var projectedAtmosphere *string
  if mayArrangeAtmosphere&&(owner==subject||x.SceneVisibility=="connections"){projectedAtmosphere=&x.Atmosphere}
- if owner==subject{settings=map[string]any{"treeOverride":x.TreeOverride,"music":music,"musicVisibility":x.MusicVisibility,"revision":e.Revision,"canCustomizeTree":m.Premium,"signupTree":signup,"hasInactiveAtmosphere":atmosphereReady&&!mayArrangeAtmosphere&&x.Atmosphere!="natural","scene":nativeScene{Theme:e.Theme,Visibility:x.SceneVisibility,Atmosphere:projectedAtmosphere}}}else{
+ if owner==subject{
+  options:=map[string]any{"treeOverride":x.TreeOverride,"music":music,"musicVisibility":x.MusicVisibility,"revision":e.Revision,"canCustomizeTree":m.Premium,"signupTree":signup,"hasInactiveAtmosphere":atmosphereReady&&!mayArrangeAtmosphere&&x.Atmosphere!="natural","scene":nativeScene{Theme:e.Theme,Visibility:x.SceneVisibility,Atmosphere:projectedAtmosphere}}
+  if canAdaptMusic{options["adaptiveMusic"]=adaptiveMusic}
+  settings=options
+ }else{
   if x.MusicVisibility!="connections"{music="none"}
   if x.SceneVisibility!="connections"{theme="classic"}else{
    growth,err=readSharedGrowth(ctx,tx,owner,subject,signup,x,m)
@@ -186,7 +202,7 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  }
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
- respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth});return nil
+ respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth,"adaptiveMusic":adaptiveMusic&&music!="none"});return nil
 }
 
 // Visitors receive visual parameters, never private chat activity or the
