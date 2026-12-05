@@ -23,6 +23,9 @@ func (e nativeDeleteItemRefusal) Error() string {
 func(s *server) nativeEdit(w http.ResponseWriter,r *http.Request)error{return s.nativeMutation(w,r,false)}
 func(s *server) nativeDelete(w http.ResponseWriter,r *http.Request)error{return s.nativeMutation(w,r,true)}
 func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool)error{
+ // The mutation acknowledgement is an owner-scoped projection, including
+ // for masked messages. It is not a response a shared cache may retain.
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("message")
  var b struct{UserID string `json:"userId,omitempty"`;RequesterID string `json:"requesterId,omitempty"`;Content string `json:"content,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err};named:=b.UserID;if remove{named=b.RequesterID;if named==""{named=b.UserID}};if named!=owner{return fail(403,"Account mismatch.")}
@@ -58,7 +61,6 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
  v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  payload:=map[string]any{"message":v}
  if remove{
-  w.Header().Set("Cache-Control","private, no-store")
   payload["deletionReceipt"]=map[string]any{"version":1,"ownerId":owner,"roomId":room,
    "messageId":id,"topicId":v["topicId"],"deletedAt":v["deletedAt"],"applied":deletedNow}
  }
