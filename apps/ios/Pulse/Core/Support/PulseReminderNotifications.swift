@@ -249,7 +249,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                     }
                     let nowSeconds = Int64(now.timeIntervalSince1970)
                     let priorityUntil = (info["priorityContactUntil"] as? String).flatMap { Int64($0) }
-                    let priority = info["priorityContact"] as? String == "true" &&
+                    let priority = !room.hasPrefix("g_") && info["priorityContact"] as? String == "true" &&
                         (priorityUntil.map { $0 > nowSeconds && $0 <= nowSeconds + 20 } ?? false)
                     let options = self.foregroundCanonicalMessage?(
                         recipient, room, priority

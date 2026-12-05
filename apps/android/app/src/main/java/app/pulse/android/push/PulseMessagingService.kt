@@ -79,10 +79,11 @@ class PulseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         val data = message.data
         val nativeSource=app.pulse.domain.model.NativeCallAlert.isNativeSource(data["attentionSource"])
-        if(!nativeSource && foreignGateway(data["origin"])) return
         val recipient = data["recipientUserId"]
         val kind = data["kind"] ?: "message"
         val canonicalMessage = kind == "message" && data["attentionSource"] == "go-snapshot-v1"
+        // Canonical cold starts resolve the persisted gateway before comparison.
+        if(!nativeSource && !canonicalMessage && foreignGateway(data["origin"])) return
         if (canonicalMessage) {
             val config = app.pulse.core.PulseEndpoints
             val gateway = config.gatewayHttpUrl.takeIf { config.isConfigured && it.isNotBlank() } ?: runCatching {
@@ -225,10 +226,9 @@ class PulseMessagingService : FirebaseMessagingService() {
                 // The socket path already applies mute/quiet-hours/toast/sound policy.
                 // This exception must come from the trusted, bound gateway.
                 val bound = canonicalMessage && recipient == owner
-                val nowSeconds = System.currentTimeMillis() / 1_000L
-                val priorityUntil = data["priorityContactUntil"]?.toLongOrNull()
-                val priority = bound && data["priorityContact"] == "true" &&
-                    priorityUntil != null && priorityUntil > nowSeconds && priorityUntil <= nowSeconds + 20L
+                val priorityUntil = data["priorityContactUntil"]?.toLongOrNull()?.takeIf {
+                    bound && conversationId?.startsWith("g_") == false && data["priorityContact"] == "true"
+                }
                 val canonical = bound
                 // Go live snapshots merge history, not socket arrival events.
                 // Suppressing these pushes as socket duplicates loses alerts.
@@ -236,9 +236,11 @@ class PulseMessagingService : FirebaseMessagingService() {
                 if (canonical && attention.foreground && conversationId != null &&
                     attention.activeReadingRoom == conversationId) return
                 if (canonical || !handledInApp) showMessageNotification(
-                    title, body, conversationId, data["messageId"], recipient ?: owner, priority,
+                    title, body, conversationId, data["messageId"], recipient ?: owner, priorityUntil,
                     if (canonical) data["messageSound"] == "true" else null,
                     canonical && data["messageVibration"] == "true",
+                    origin = if (canonical) data["origin"] else null,
+                    expiresAt = if (canonical) data["expiresAt"]?.let { app.pulse.domain.sync.messageExpiryEpochMs(it) } else null,
                 )
             }
             else -> Unit // An unknown control event is not an inbound message.
@@ -250,7 +252,8 @@ class PulseMessagingService : FirebaseMessagingService() {
     /** The default-importance message push with the room deep-link tap. */
     private fun showMessageNotification(
         title: String, body: String, conversationId: String?, messageId: String?,
-        recipientUserId: String?, priority: Boolean, accountSound: Boolean?, vibrate: Boolean,
+        recipientUserId: String?, priorityUntil: Long?, accountSound: Boolean?, vibrate: Boolean,
+        origin: String?, expiresAt: Long?,
     ) {
         if (!PulsePush.canPostMessageNotification(this)) return
         // A push can start the process before UI preference collectors run.
@@ -273,8 +276,27 @@ class PulseMessagingService : FirebaseMessagingService() {
         val (local, haptics, style) = device
         // Priority can bypass a quiet-hours schedule, never explicit DND.
         // This local check also catches a queued push after DND was enabled.
-        if (recipientUserId.isNullOrBlank() || local.owner != recipientUserId || local.dnd || (!priority && local.quiet)) return
+        if (recipientUserId.isNullOrBlank() || local.owner != recipientUserId || local.dnd) return
         if (repository.viewerId?.let { it != recipientUserId } == true) return
+        val cachedMute = if (origin != null && conversationId != null && repository.viewerId == recipientUserId) {
+            val account = repository.boundToCurrentAccount()
+            runCatching { kotlinx.coroutines.runBlocking {
+                kotlinx.coroutines.withTimeoutOrNull(250) {
+                    account.observeConversations().first().firstOrNull { it.id == conversationId }
+                }
+            } }.getOrNull()
+        } else null
+        fun canPresent(): Boolean {
+            val now = System.currentTimeMillis()
+            val nowSeconds = now / 1_000L
+            val priority = priorityUntil != null && priorityUntil > nowSeconds && priorityUntil <= nowSeconds + 20L
+            val muted = cachedMute?.let { it.mutedUntilEpoch > now || (it.mutedUntilEpoch == 0L && it.isMuted) } == true
+            return !muted && (expiresAt == null || expiresAt > now) &&
+                (origin == null || !app.pulse.core.PulseEndpoints.isConfigured || !foreignGateway(origin)) &&
+                (!local.quiet || priority) &&
+                repository.viewerId?.let { it == recipientUserId } != false
+        }
+        if (!canPresent()) return
         PulsePush.ensureChannels(this)
         val sound = accountSound == true && local.sound
         val allowVibration = vibrate && haptics
@@ -289,7 +311,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 putExtra("recipientUserId", recipientUserId)
                 putExtra("pulse.messageNotification", true)
-                putExtra("origin", app.pulse.core.PulseEndpoints.gatewayHttpUrl)
+                putExtra("origin", origin ?: app.pulse.core.PulseEndpoints.gatewayHttpUrl)
             }
         } ?: packageManager.getLaunchIntentForPackage(packageName)
         val contentPi = PendingIntent.getActivity(
@@ -363,6 +385,7 @@ class PulseMessagingService : FirebaseMessagingService() {
         runCatching {
             val nm = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
             PulseMessageNotifications.postGrouped {
+                if (!canPresent()) return@postGrouped
                 if (identity != null) nm.notify(identity.tag, 0, built)
                 else nm.notify((conversationId ?: "pulse").hashCode().and(0x3FFFFFFF), built)
                 if (groupKey != null) {

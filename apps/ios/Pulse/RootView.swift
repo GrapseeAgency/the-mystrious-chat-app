@@ -189,10 +189,14 @@ struct RootView: View {
             // Go snapshots do not produce socket arrival banners, so APNs
             // owns this foreground alert unless the conversation is visible.
             PulseReminderNotificationDelegate.shared.foregroundCanonicalMessage = { [weak session, weak prefs] owner, room, priority in
-                guard let session, session.viewer?.id == owner else { return [] }
-                if session.isReadingPushConversation(room) || prefs?.presenceMode == "dnd" ||
-                    (!priority && prefs?.isQuietHoursNow == true) { return [] }
-                if prefs?.soundOn == true, prefs?.notifSound == true { return [.banner, .list, .sound] }
+                guard let session, let prefs, session.viewer?.id == owner else { return [] }
+                if session.isReadingPushConversation(room) || prefs.presenceMode == "dnd" ||
+                    (!priority && prefs.isQuietHoursNow) { return [] }
+                if let room, let cached = try? session.store?.cachedConversation(id: room),
+                   WireConversationSummary(cached: cached).isMutedNow || (cached.wireJson == nil && cached.isMuted) {
+                    return []
+                }
+                if prefs.soundOn, prefs.notifSound { return [.banner, .list, .sound] }
                 return [.banner, .list]
             }
             session.setForeground(scenePhase == .active)
