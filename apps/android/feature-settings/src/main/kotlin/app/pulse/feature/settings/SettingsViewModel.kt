@@ -101,19 +101,10 @@ class SettingsViewModel @Inject constructor(
     // holder at every push-wiring transition (init / sync / new-token /
     // sign-out). An unarmed build reports Off - nothing is faked.
 
-    private val _pushStatus = MutableStateFlow(app.pulse.domain.push.PulsePushStatus.snapshot())
+    val pushStatus = app.pulse.domain.push.PulsePushStatus.changes
 
-    val pushStatus: StateFlow<app.pulse.domain.push.PulsePushStatus.Snapshot> = _pushStatus.asStateFlow()
-
-    /** Re-read the device snapshot (cheap - settings screen entry + back). */
-    fun refreshPushStatus() {
-        _pushStatus.value = app.pulse.domain.push.PulsePushStatus.snapshot()
-    }
-
-    /** Re-run the FCM registration sync via the :app hook, then re-read. */
     fun resyncPush() {
         app.pulse.domain.push.PulsePushStatus.requestResync()
-        _pushStatus.value = app.pulse.domain.push.PulsePushStatus.snapshot()
     }
 
     val quietHoursOn: StateFlow<Boolean> = prefs.quietHoursOn

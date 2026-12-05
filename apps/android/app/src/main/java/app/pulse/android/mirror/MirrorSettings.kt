@@ -1739,13 +1739,15 @@ private fun RemotePushRow() {
         !push.armed -> "Remote push is not configured in this build."
         !push.viewerBound -> "Sign in to connect this device to your account."
         !push.hasToken -> "Waiting for the device notification token."
-        else -> "Device token available. Delivery also depends on the server and channel settings."
+        push.registrationUnconfirmed -> "The gateway did not confirm registration. Re-check when you’re online."
+        push.registrationConfirmed -> "The gateway registered this device. Android settings still control delivery."
+        else -> "The device token is ready. Waiting for the gateway to confirm registration."
     }
     val label = when {
         !allowed -> "Blocked"
         !push.armed -> "Off"
-        !push.viewerBound || !push.hasToken -> "Pending"
-        else -> "Token ready"
+        push.registrationConfirmed -> "Registered"
+        else -> "Pending"
     }
     SettingsStaticRow(
         glyph = "LBellRing",

@@ -136,13 +136,22 @@ object PulsePush {
      * "Remote push" row. Called at every state transition below; never faked
      * (an unarmed build publishes armed=false, period).
      */
-    private fun publishStatus(viewerBound: Boolean) {
+    private fun publishStatus(
+        viewerBound: Boolean,
+        scope: PushRegistrationScope? = null,
+        registrationUnconfirmed: Boolean = false,
+    ) {
+        val currentToken = token
+        val confirmed = !registrationUnconfirmed && scope != null && currentToken != null &&
+            lastRegistration?.let { it.scope == scope && it.token == currentToken } == true
         PulsePushStatus.publish(
             PulsePushStatus.Snapshot(
                 armed = armed,
-                hasToken = !token.isNullOrBlank(),
+                hasToken = !currentToken.isNullOrBlank(),
                 viewerBound = viewerBound,
                 checkedAtMs = System.currentTimeMillis(),
+                registrationConfirmed = viewerBound && confirmed,
+                registrationUnconfirmed = viewerBound && registrationUnconfirmed && scope != null,
             ),
         )
     }
@@ -249,9 +258,9 @@ object PulsePush {
             return
         }
         val viewer = repository.viewerId
-        publishStatus(viewerBound = viewer != null)
-        if (viewer == null) return
-        val scope = repository.pushRegistrationScope() ?: return
+        val scope = repository.pushRegistrationScope()
+        publishStatus(viewerBound = viewer != null, scope = scope)
+        if (viewer == null || scope == null) return
         val tokenNow = token
         if (tokenNow != null) {
             register(repository, scope, tokenNow, force)
@@ -264,8 +273,8 @@ object PulsePush {
                     val fetched = if (task.isSuccessful) task.result else null
                     if (!fetched.isNullOrBlank()) {
                         val current = token ?: fetched.also { token = it }
+                        publishStatus(viewerBound = true, scope = scope)
                         register(repository, scope, current, force)
-                        publishStatus(viewerBound = true)
                     } else {
                         Log.w(TAG, "token fetch failed: ${task.exception?.message}")
                     }
@@ -277,7 +286,7 @@ object PulsePush {
     fun onNewToken(repository: PulseRepository, fresh: String) {
         token = fresh
         val viewer = repository.viewerId
-        publishStatus(viewerBound = viewer != null)
+        publishStatus(viewerBound = viewer != null, scope = repository.pushRegistrationScope())
         if (!armed || viewer == null) {
             Log.i(TAG, "token stored pending identity (armed=$armed, viewer=${viewer != null})")
             return
@@ -330,7 +339,10 @@ object PulsePush {
                 if (!current()) return@withLock
                 val saved = window?.takeUnless { it.editing } ?: return@withLock
                 val requested = Registration(scope, captured, saved.policy())
-                if (!force && lastRegistration == requested) return@withLock
+                if (!force && lastRegistration == requested) {
+                    publishStatus(viewerBound = true, scope = scope)
+                    return@withLock
+                }
                 val result = try {
                     repository.registerDevicePush(scope, captured, requested.policy)
                 } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -344,8 +356,12 @@ object PulsePush {
                     // now on screen. A queued change always sends the newer values.
                     lastRegistration = requested
                 } else {
+                    // A failed re-check must not keep advertising an older
+                    // confirmation or prevent a real retry for this binding.
+                    if (lastRegistration?.scope == scope) lastRegistration = null
                     Log.w(TAG, "Push registration deferred until the next sync")
                 }
+                publishStatus(viewerBound = true, scope = scope, registrationUnconfirmed = result.isFailure)
             }
         }
     }

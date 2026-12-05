@@ -926,7 +926,6 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
     val pushStatus by viewModel.pushStatus.collectAsStateWithLifecycle()
     // re-read the device snapshot on every section entry (cheap; the snapshot
     // only changes when the :app push wiring itself transitions)
-    LaunchedEffect(Unit) { viewModel.refreshPushStatus() }
     SectionScaffold("Notifications", onBack) {
         RowToggle("Incoming sound", "Master ding gate on this device - the web soundOn toggle.", soundOn, viewModel::setSoundOn)
         RowToggle("Show message previews", "Message text in notification-style toasts.", prefs.notifPreviews == true, viewModel::setNotifPreviews)
@@ -994,7 +993,9 @@ private fun RemotePushStatusRow(
         !status.armed -> Triple("Off", "This build carries no push credentials - delivery stays disabled.", false)
         !status.hasToken -> Triple("Armed", "Credentials present - the device registers on the next sign-in.", false)
         !status.viewerBound -> Triple("Token ready", "Waiting for sign-in to bind push to your account.", false)
-        else -> Triple("On", "This device is registered for push delivery.", true)
+        status.registrationUnconfirmed -> Triple("Pending", "The gateway did not confirm registration. Re-check when online.", false)
+        status.registrationConfirmed -> Triple("Registered", "The gateway registered this device. Android settings still control delivery.", true)
+        else -> Triple("Pending", "Waiting for the gateway to confirm registration.", false)
     }
     Row(
         Modifier

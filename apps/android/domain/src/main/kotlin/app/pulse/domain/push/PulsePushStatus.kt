@@ -26,6 +26,10 @@ object PulsePushStatus {
         val viewerBound: Boolean,
         /** Wall clock of the last publish - lets the UI show staleness. */
         val checkedAtMs: Long = 0L,
+        /** The current token and signed-in gateway binding were acknowledged. */
+        val registrationConfirmed: Boolean = false,
+        /** The latest matching registration attempt could not be confirmed. */
+        val registrationUnconfirmed: Boolean = false,
     )
 
     private val current = MutableStateFlow(Snapshot(armed = false, hasToken = false, viewerBound = false))
