@@ -2448,6 +2448,23 @@ public struct PulseAPIClient: Sendable {
         return try await downloadProtectedPhoto(address, token: token)
     }
 
+    func downloadGroupPhoto(room: String, path: String) async throws -> Data {
+        let prefix = "/api/uploads/"
+        let file = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
+        let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
+        guard baseURL.scheme?.lowercased() == "https", let token = authToken, !token.isEmpty,
+              room.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil,
+              file.range(of: #"^[a-f0-9]{32}[.](jpg|png|webp)$"#, options: .regularExpression) != nil,
+              let address = URL(string: base + "/api/v2/rooms/" + room + "/group-photo/" + file) else {
+            throw Failure(kind: .validation, message: "Group photo unavailable.")
+        }
+        let mime = file.hasSuffix(".png") ? "image/png" : (file.hasSuffix(".webp") ? "image/webp" : "image/jpeg")
+        return try await downloadProtectedPhoto(address, token: token) {
+            $0.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-Room") == room &&
+                $0.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-File") == file && $0.mimeType == mime
+        }
+    }
+
     func downloadProfileCover(subject: String, path: String) async throws -> Data {
         let prefix = "/api/uploads/"
         let file = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path

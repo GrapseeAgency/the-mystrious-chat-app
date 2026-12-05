@@ -690,7 +690,12 @@ fun GroupInfoScreen(
                             // R2-A item 9 - the live photo when one is set (web
                             // GroupAvatar photo parity), else the letter avatar.
                             val photo = conversation?.avatar
-                            if (photo != null) {
+                            if (photo != null && viewModel.conversationId.startsWith("g_")) {
+                                Box(Modifier.size(56.dp).clip(androidx.compose.foundation.shape.CircleShape)) {
+                                    PulseAvatar(conversation?.title ?: "Group", conversation?.accentColor, size = 56.dp, isGroup = true)
+                                    ProtectedGroupPhoto(viewModel.conversationId, photo, "Group photo", Modifier.matchParentSize())
+                                }
+                            } else if (photo != null) {
                                 AsyncImage(
                                     model = app.pulse.core.PulseEndpoints.http(photo),
                                     contentDescription = "${conversation?.title ?: "Group"} photo",

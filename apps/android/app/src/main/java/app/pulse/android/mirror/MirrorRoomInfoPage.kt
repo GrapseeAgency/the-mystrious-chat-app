@@ -1170,34 +1170,7 @@ internal fun MirrorRoomInfoPage(
                     ) {
                         if (isGroup) {
                             Box {
-                                val photo = meta?.photo
-                                if (photo != null) {
-                                    AsyncImage(
-                                        // stored photo paths are "/api/uploads/<file>" (or a
-                                        // bare legacy filename) - never double-prefix
-                                        model = mirrorUploadHttp(photo),
-                                        contentDescription = "Group photo",
-                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                        modifier = Modifier
-                                            .size(68.dp)
-                                            .clip(RoundedCornerShape(20.dp)),
-                                    )
-                                } else {
-                                    Box(
-                                        Modifier
-                                            .size(68.dp)
-                                            .clip(RoundedCornerShape(20.dp))
-                                            .background(MirrorArt.avatarBrush(null, isGroup = true, id = conversationId)),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Text(
-                                            MirrorArt.initials(title),
-                                            color = Color.White,
-                                            fontSize = 23.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
-                                    }
-                                }
+                                MirrorAvatar(title, null, true, conversationId, false, false, 68, 20, photo = meta?.photo)
                                 if (meta?.isAdmin == true) {
                                     val camInteraction = remember { MutableInteractionSource() }
                                     val camPressed by camInteraction.collectIsPressedAsState()

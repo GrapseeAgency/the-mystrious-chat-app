@@ -3043,7 +3043,7 @@ final class ChatsViewModel: ObservableObject {
             streakCount: conv.myStreak?.count ?? 0,
             streakAtRisk: conv.deadStreak,
             streakLost: conv.lostStreak,
-            photo: conv.photo ?? other?.avatar,
+            photo: conv.photo ?? (conv.id.hasPrefix("g_") ? nil : other?.avatar),
             memberCount: conv.members.count,
             isSelf: conv.isSelf == true,
         )

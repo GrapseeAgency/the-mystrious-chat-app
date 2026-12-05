@@ -359,6 +359,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/v2/rooms/{room}/messages",s.send)
  route(m,"POST /api/v2/rooms/{room}/attachments",s.sendAttachment)
  route(m,"GET /api/v2/rooms/{room}/attachments/{message}",s.readAttachment)
+ route(m,"GET /api/v2/rooms/{room}/group-photo/{file}",s.nativeGroupPhotoRead)
  route(m,"GET /api/v2/upload-quota",s.uploadQuota)
  route(m,"POST /api/v2/rooms/{room}/read",s.readRoom)
  route(m,"GET /api/v2/rooms/{room}/activity",s.roomActivity)

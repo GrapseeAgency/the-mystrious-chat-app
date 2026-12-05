@@ -22,6 +22,16 @@ extension EnvironmentValues{
     }
 }
 
+private struct SignedGroupPhotoSessionKey: EnvironmentKey {
+    static let defaultValue: PulseSession? = nil
+}
+extension EnvironmentValues {
+    var signedGroupPhotoSession: PulseSession? {
+        get { self[SignedGroupPhotoSessionKey.self] }
+        set { self[SignedGroupPhotoSessionKey.self] = newValue }
+    }
+}
+
 struct ChatPhotoPath:Equatable{
     var eligible=false
     var revision=UUID()

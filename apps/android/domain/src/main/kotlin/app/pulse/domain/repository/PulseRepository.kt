@@ -382,6 +382,9 @@ interface PulseRepository {
      */
     suspend fun updatePulsePrefs(patch: app.pulse.protocol.WirePulsePrefs): Result<Unit>
     fun observePendingSettings(): Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
+    fun boundGroupPhoto(): PulseRepository? = null
+    suspend fun readGroupPhoto(room: String, path: String): Result<ByteArray> =
+        Result.failure(IllegalStateException("Group photo unavailable"))
     fun boundProfileCover(): PulseRepository? = null
     suspend fun readProfileCover(subject: String, path: String): Result<ByteArray> =
         Result.failure(IllegalStateException("Profile cover unavailable"))

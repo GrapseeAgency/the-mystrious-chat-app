@@ -35,6 +35,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -288,6 +290,50 @@ fun chatPhotoRequest(context: Context, url: String?, requireUnmetered: Boolean =
         .build()
 
 val LocalChatPhotoRepository = androidx.compose.runtime.staticCompositionLocalOf<app.pulse.domain.repository.PulseRepository?> { null }
+
+/** On denial, leave the caller's initials artwork in place. */
+@Composable
+fun ProtectedGroupPhoto(room: String, path: String, label: String, modifier: Modifier = Modifier) {
+    val repo = LocalChatPhotoRepository.current
+    val epoch = app.pulse.ui.media.LocalChatPhotoSession.current
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val state by lifecycle.currentStateFlow.collectAsState()
+    val foreground = state.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    val online by remember(repo, epoch) {
+        repo?.observeConnected() ?: kotlinx.coroutines.flow.flowOf(false)
+    }.collectAsState(initial = false)
+    val bound = remember(repo, epoch, room, path, foreground, online) {
+        if (foreground && epoch != null && repo != null && repo.attachmentSessionKey() == epoch) repo.boundGroupPhoto() else null
+    }
+    fun owns() = bound != null && epoch != null && bound.attachmentSessionKey() == epoch &&
+        repo?.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    var bitmap by remember(bound, room, path) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    LaunchedEffect(bound, room, path) {
+        val original = bound ?: return@LaunchedEffect
+        if (!owns()) return@LaunchedEffect
+        val data = original.readGroupPhoto(room, path).getOrNull() ?: return@LaunchedEffect
+        val image = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            android.graphics.BitmapFactory.decodeByteArray(data, 0, data.size, bounds)
+            if (bounds.outWidth !in 1..16_384 || bounds.outHeight !in 1..16_384 ||
+                bounds.outWidth.toLong() * bounds.outHeight > 80_000_000L) null else {
+                var stride = 1
+                while (maxOf(bounds.outWidth, bounds.outHeight) / stride > 768) stride *= 2
+                android.graphics.BitmapFactory.decodeByteArray(data, 0, data.size,
+                    android.graphics.BitmapFactory.Options().apply { inSampleSize = stride })
+            }
+        }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (owns() && image != null) {
+            bitmap = image
+            while (owns()) kotlinx.coroutines.delay(250)
+            bitmap = null
+        }
+    }
+    bitmap?.takeIf { owns() }?.let {
+        androidx.compose.foundation.Image(it.asImageBitmap(), label, modifier, contentScale = ContentScale.Crop)
+    }
+}
 
 /** This is for ordinary photos only. View-once uses its own consumable route. */
 @Composable

@@ -1663,6 +1663,9 @@ private fun ConversationRowItem(
                     online = online && !conversation.isGroupish,
                     isGroup = conversation.isGroupish,
                 )
+                val groupPhoto = conversation.avatar.takeIf { conversation.isGroupish && conversation.id.startsWith("g_") }
+                if (groupPhoto != null) ProtectedGroupPhoto(conversation.id, groupPhoto, "Group photo",
+                    Modifier.size(48.dp).clip(RoundedCornerShape(48.dp / 2.6f)))
                 if (selectMode) {
                     Box(
                         Modifier
@@ -2040,7 +2043,12 @@ private fun ConversationActionSheet(
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Row(Modifier.padding(horizontal = 24.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            PulseAvatar(conversation.title, conversation.accentColor, size = 40.dp, isGroup = conversation.isGroupish)
+            Box(Modifier.size(40.dp)) {
+                PulseAvatar(conversation.title, conversation.accentColor, size = 40.dp, isGroup = conversation.isGroupish)
+                val groupPhoto = conversation.avatar.takeIf { conversation.isGroupish && conversation.id.startsWith("g_") }
+                if (groupPhoto != null) ProtectedGroupPhoto(conversation.id, groupPhoto, "Group photo",
+                    Modifier.matchParentSize().clip(RoundedCornerShape(40.dp / 2.6f)))
+            }
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(conversation.title, fontWeight = FontWeight.SemiBold)

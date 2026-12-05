@@ -349,6 +349,7 @@ struct RowAvatar: View {
     var avatarShape: AvatarShape = .circle
     var showPresence: Bool = false
     var online: Bool = false
+    @Environment(\.signedGroupPhotoSession) private var groupPhotoSession
 
     private var gradient: LinearGradient {
         if let groupID {
@@ -367,7 +368,13 @@ struct RowAvatar: View {
 
     var body: some View {
         ZStack {
-            if let photo {
+            if let groupID, groupID.hasPrefix("g_") {
+                initialsLayer
+                if let photoPath, let groupPhotoSession {
+                    ProtectedProfileCover(session: groupPhotoSession, subject: groupID, path: photoPath,
+                        group: true, transparentPlaceholder: true)
+                }
+            } else if let photo {
                 // R45 re-audit: avatars ride the authenticated media fetch
                 // (co-member grant server-side); initials stay the fallback.
                 PulseMediaImage(url: photo) { image in

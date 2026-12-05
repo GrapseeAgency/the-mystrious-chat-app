@@ -3300,10 +3300,15 @@ private fun RoomHeader(
                 Box(Modifier.size(34.dp)){
                     PulseAvatar(name=partyName,colorHex=conversation?.accentColor,size=34.dp,
                         isGroup=conversation?.isGroupish==true)
-                    val photo=MediaSupport.mediaUrl(conversation?.avatar)
-                    if(photo!=null)AsyncImage(model=photo,contentDescription=null,
-                        modifier=Modifier.matchParentSize().clip(if(conversation?.isGroupish==true) RoundedCornerShape(12.dp) else CircleShape),
-                        contentScale=ContentScale.Crop)
+                    val path = conversation?.avatar
+                    if (conversation != null && conversation.isGroupish && conversation.id.startsWith("g_") && path != null) {
+                        ProtectedGroupPhoto(conversation.id, path, "Group photo", Modifier.matchParentSize().clip(RoundedCornerShape(12.dp)))
+                    } else {
+                        val photo = MediaSupport.mediaUrl(path)
+                        if (photo != null) AsyncImage(model = photo, contentDescription = null,
+                            modifier = Modifier.matchParentSize().clip(if (conversation?.isGroupish == true) RoundedCornerShape(12.dp) else CircleShape),
+                            contentScale = ContentScale.Crop)
+                    }
                 }
                 Spacer(Modifier.width(9.dp))
                 Column(Modifier.weight(1f)) {

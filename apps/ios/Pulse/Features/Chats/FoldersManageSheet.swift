@@ -428,8 +428,9 @@ struct FoldersManageSheet: View {
                             RowAvatar(
                                 name: rowTitle(conv),
                                 colorName: conv.isGroup ? nil : conv.members.first?.color,
-                                photoPath: conv.photo ?? conv.members.first?.avatar,
+                                photoPath: conv.photo ?? (conv.id.hasPrefix("g_") ? nil : conv.members.first?.avatar),
                                 size: 30,
+                                groupID: conv.isGroup ? conv.id : nil,
                             )
                             Text(rowTitle(conv))
                                 .font(.system(size: 13, weight: .medium))

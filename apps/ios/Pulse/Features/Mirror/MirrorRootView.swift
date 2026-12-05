@@ -150,6 +150,7 @@ final class MirrorViewModel: ObservableObject {
         var streak: Int = 0
         var draft: String? = nil
         var verificationBadge: WireVerificationBadge? = nil
+        var groupPhoto: String? = nil
     }
 
     private var timer: Timer?
@@ -209,7 +210,8 @@ final class MirrorViewModel: ObservableObject {
             manualUnread: summary.manualUnread,
             streak: summary.myStreak?.count ?? 0,
             draft: (summary.myDraft ?? "").isEmpty ? nil : summary.myDraft,
-            verificationBadge: summary.isGroup ? nil : other?.verificationBadge
+            verificationBadge: summary.isGroup ? nil : other?.verificationBadge,
+            groupPhoto: summary.isGroup && summary.id.hasPrefix("g_") ? summary.photo : nil
         )
     }
 
@@ -1310,7 +1312,7 @@ struct MirrorRowView: View {
     let row: MirrorViewModel.MirrorRow
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            MirrorAvatarTile(name: row.title, color: row.color, isGroup: row.isGroup, id: row.id, online: row.online, showPresence: !row.isGroup, size: 50, corner: row.isGroup ? 14 : 25)
+            MirrorAvatarTile(name: row.title, color: row.color, isGroup: row.isGroup, id: row.id, online: row.online, showPresence: !row.isGroup, size: 50, corner: row.isGroup ? 14 : 25, groupPhoto: row.groupPhoto)
             VStack(alignment: .leading, spacing: 2) {
                 // L1 - name ... streak chip + time (baseline feel)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -1424,6 +1426,8 @@ struct MirrorAvatarTile: View {
     let showPresence: Bool
     let size: CGFloat
     let corner: CGFloat
+    var groupPhoto: String? = nil
+    @Environment(\.signedGroupPhotoSession) private var groupPhotoSession
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -1434,6 +1438,13 @@ struct MirrorAvatarTile: View {
                     Text(MirrorArt.initials(name))
                         .font(.system(size: size * 0.34, weight: .semibold)).foregroundColor(.white)
                 )
+            if isGroup, id.hasPrefix("g_"), let groupPhoto, let groupPhotoSession {
+                ProtectedProfileCover(session: groupPhotoSession, subject: id, path: groupPhoto,
+                    group: true, transparentPlaceholder: true)
+                    .frame(width: size, height: size)
+                    .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+                    .accessibilityHidden(true)
+            }
             if showPresence {
                 Circle()
                     .fill(online ? MirrorArt.presenceOnline : MirrorArt.presenceOffline)
@@ -2247,7 +2258,7 @@ struct MirrorRoomView: View {
                         RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar,size:40).accessibilityHidden(true)
                     }else{
                         MirrorAvatarTile(name:row.title,color:row.color,isGroup:row.isGroup,id:row.id,online:false,
-                            showPresence:false,size:40,corner:20).accessibilityHidden(true)
+                            showPresence:false,size:40,corner:20,groupPhoto: row.groupPhoto).accessibilityHidden(true)
                     }
                     VStack(alignment:.leading,spacing:1){
                         Text(headerPeer.map{PulseDMIdentity.firstName($0.name,fallback:row.title)} ?? row.title)
@@ -4118,6 +4129,10 @@ struct MirrorRoomSheetView: View {
         case .info:
             MirrorPanel(title: row.isGroup ? "Group info" : "Chat info") {
                 MirrorPanelScroll {
+                    if row.isGroup, row.id.hasPrefix("g_"), row.groupPhoto != nil {
+                        MirrorAvatarTile(name: row.title, color: row.color, isGroup: true, id: row.id,
+                            online: false, showPresence: false, size: 64, corner: 19, groupPhoto: row.groupPhoto)
+                    }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     ForEach(memberRows, id: \.id) { member in
                         MirrorPanelUserRow(

@@ -1371,6 +1371,21 @@ class PulseApi(
         }
     }
 
+    internal suspend fun downloadGroupPhoto(room: String, path: String): PulseResult<ByteArray> {
+        val file = path.removePrefix("/api/uploads/").takeIf { Regex("[a-f0-9]{32}[.](jpg|png|webp)").matches(it) }
+        if (!Regex("g_[A-Za-z0-9_-]{1,126}").matches(room) || file == null ||
+            !gateway().startsWith("https://", ignoreCase = true))
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Group photo unavailable.")
+        val type = when (file.substringAfterLast('.')) {
+            "jpg" -> "image/jpeg"
+            "png" -> "image/png"
+            else -> "image/webp"
+        }
+        return downloadStoryBytes("/api/v2/rooms/$room/group-photo/$file", setOf(type)) { headers ->
+            headers["X-Anuxeve-Group-Photo-Room"] == room && headers["X-Anuxeve-Group-Photo-File"] == file
+        }
+    }
+
     internal suspend fun downloadProfileCover(subject: String, path: String): PulseResult<ByteArray> {
         val pattern = Regex("(?:/api/uploads/)?([a-f0-9]{32}\\.(?:jpg|png|webp))")
         val file = pattern.matchEntire(path)?.groupValues?.get(1)

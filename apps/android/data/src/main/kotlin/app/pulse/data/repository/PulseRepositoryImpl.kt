@@ -1004,6 +1004,15 @@ class PulseRepositoryImpl constructor(
     override suspend fun retryPendingSettings(): Result<Unit> = submitSettings(null)
     override suspend fun updatePulsePrefs(patch: WirePulsePrefs): Result<Unit> = submitSettings(patch)
 
+    override fun boundGroupPhoto(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun readGroupPhoto(room: String, path: String): Result<ByteArray> =
+                signedGatewayResult(inSignedGateway(binding) { it.downloadGroupPhoto(room, path) })
+        }
+    }
+
     override fun boundProfileCover(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         return object : PulseRepository by this@PulseRepositoryImpl {
@@ -8594,7 +8603,7 @@ fun ConversationSummaryDto.toDomain(viewerId: String?, previous: Conversation? =
         id = id,
         kind = kind,
         title = title,
-        avatar = photo ?: others.firstOrNull()?.avatar,
+        avatar = photo ?: others.firstOrNull()?.avatar?.takeUnless { isGroup && id.startsWith("g_") },
         lastMessagePreview = if (last == null) null else if (last.viewOnce == true) "View-once message"
             else app.pulse.protocol.PulseWave7Logic.interactionPreview(last.kind, last.payload) ?: collapsed,
         lastMessageAuthorName = last?.toDomain()?.displayAuthorName,

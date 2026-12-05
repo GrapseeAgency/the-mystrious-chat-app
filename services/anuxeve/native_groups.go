@@ -6,6 +6,7 @@ import(
  "errors"
  "net/http"
  "sort"
+ "strconv"
  "strings"
  "unicode/utf8"
  "fmt"
@@ -130,6 +131,34 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
 }
 
 // setNativeGroupPhoto runs under the same room and session locks as metadata updates.
+// A room avatar is private group media. Verify the session, current room
+// membership, group privacy and exact current image in the same snapshot.
+func (s *server) nativeGroupPhotoRead(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err}
+ ctx:=r.Context();room,file:=r.PathValue("room"),r.PathValue("file")
+ if !nativeGroupID(room)||!nativeHistoryID(room)||!nativeMediaRE.MatchString(file){return fail(404,"Group photo unavailable.")}
+ id,ext,_:=strings.Cut(file,".")
+ kind:=map[string]string{"jpg":"image/jpeg","png":"image/png","webp":"image/webp"}[ext]
+ if kind==""{return fail(404,"Group photo unavailable.")}
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var bytes []byte
+ err=tx.QueryRowContext(ctx,`SELECT p.payload FROM native_group_photos p
+ JOIN rooms r ON r.id=p.room_id WHERE r.id=$2 AND r.group_name IS NOT NULL
+ AND p.id=$3 AND p.media_type=$4 AND octet_length(p.payload) BETWEEN 1 AND 10485760 AND `+nativeRoomVisible("$1"),
+ owner,room,id,kind).Scan(&bytes)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Group photo unavailable.")};if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Content-Type",kind)
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Vary","Authorization")
+ w.Header().Set("X-Content-Type-Options","nosniff")
+ w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
+ w.Header().Set("X-Anuxeve-Group-Photo-Room",room)
+ w.Header().Set("X-Anuxeve-Group-Photo-File",file)
+ w.Header().Set("Content-Length",strconv.Itoa(len(bytes)))
+ _,_=w.Write(bytes);return nil
+}
 func setNativeGroupPhoto(ctx context.Context, tx *sql.Tx, room, owner, path string) (bool, error) {
  if path == "" {
   result, err := tx.ExecContext(ctx, "DELETE FROM native_group_photos WHERE room_id=$1", room)

@@ -56,6 +56,14 @@ struct ChatRoomView: View {
                         }
                     }.accessibilityElement(children:.combine)
                 }
+            } else if conversation.isGroup, conversation.id.hasPrefix("g_"), let photo = conversation.photo {
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: 6) {
+                        RowAvatar(name: roomTitle, photoPath: photo, size: 27, groupID: conversation.id)
+                            .accessibilityHidden(true)
+                        Text(roomTitle).font(.headline).lineLimit(1)
+                    }
+                }
             }
         }
         // EMB-I - the header chrome melts into the ember ground (the same

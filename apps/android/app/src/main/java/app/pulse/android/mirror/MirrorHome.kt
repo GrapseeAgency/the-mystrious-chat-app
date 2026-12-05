@@ -140,6 +140,7 @@ internal data class ConversationRow(
     val draft: String? = null,
     val manualUnread: Boolean = false,
     val verificationBadge: app.pulse.domain.model.VerificationBadge? = null,
+    val groupPhoto: String? = null,
 )
 
 private val TIME_FORMAT: DateTimeFormatter =
@@ -173,7 +174,8 @@ internal fun MirrorAvatar(
     /** Real uploaded photo path (bare filename or "/api/uploads/...") - null = initials. */
     photo: String? = null,
 ) {
-    var photoLoaded by remember(photo) { mutableStateOf(false) }
+    val protectedGroup = isGroup && groupId.startsWith("g_")
+    var photoLoaded by remember(photo, groupId) { mutableStateOf(false) }
     Box(modifier = modifier.size(sizeDp.dp)) {
         Box(
             Modifier
@@ -181,7 +183,7 @@ internal fun MirrorAvatar(
                 .clip(RoundedCornerShape(cornerDp.dp))
                 .background(MirrorArt.avatarBrush(color, isGroup, groupId)),
         ) {
-            if (!photoLoaded) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            if (protectedGroup || !photoLoaded) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 // Keep the real initials visible while a photo loads or if its
                 // authorized read no longer succeeds.
                 Text(
@@ -191,7 +193,9 @@ internal fun MirrorAvatar(
                     fontWeight = FontWeight.SemiBold,
                 )
             }
-            if (!photo.isNullOrBlank()) {
+            if (protectedGroup && !photo.isNullOrBlank()) {
+                app.pulse.feature.chat.ProtectedGroupPhoto(groupId, photo, "$name group photo", Modifier.fillMaxSize())
+            } else if (!protectedGroup && !photo.isNullOrBlank()) {
                 AsyncImage(
                     model = mirrorUploadHttp(photo),
                     contentDescription = if (photoLoaded) "$name profile photo" else null,
@@ -1036,6 +1040,7 @@ private fun MirrorConversationRow(
                 sizeDp = 50,
                 // web: DMs are full circles, groups corner = max(10, size*0.28) = 14
                 cornerDp = if (row.isGroup) 14 else 25,
+                photo = row.groupPhoto,
             )
         Column(Modifier.weight(1f)) {
             // L1 - BASELINE row: name ... streak chip + time (web items-baseline).

@@ -357,7 +357,7 @@ struct UserPageView: View {
                         onOpenRoom(room)
                     } label: {
                         HStack(spacing: 10) {
-                            RowAvatar(name: room.name ?? "Group", colorName: nil, photoPath: room.photo, size: 32)
+                            RowAvatar(name: room.name ?? "Group", colorName: nil, photoPath: room.photo, size: 32, groupID: room.id)
                             Text(room.name ?? "Group")
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(PulseTheme.titleOnPanel)
@@ -913,19 +913,24 @@ struct ProtectedProfileCover: View {
     @ObservedObject var session: PulseSession
     let subject: String
     let path: String
+    var group = false
+    var transparentPlaceholder = false
     @Environment(\.scenePhase) private var phase
     @State private var rendered: (key: Key, image: UIImage)?
 
     private struct Key: Equatable {
         let scope: PulseProfileSignedScope?
         let path: String
+        let group: Bool
+        let connected: Bool
         let foreground: Bool
     }
     private var key: Key {
         let api = session.api
         let sameGateway = PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
         return Key(scope: sameGateway ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: subject) : nil,
-                   path: path, foreground: phase == .active && session.isForeground)
+                   path: path, group: group, connected: group && session.connected,
+                   foreground: phase == .active && session.isForeground)
     }
 
     var body: some View {
@@ -933,15 +938,17 @@ struct ProtectedProfileCover: View {
         Group {
             if attempt.foreground, attempt.scope != nil, let rendered, rendered.key == attempt {
                 Image(uiImage: rendered.image).resizable().scaledToFill()
-            } else {
+            } else if !transparentPlaceholder {
                 Rectangle().fill(PulseTheme.glassFill)
             }
         }
         .task(id: attempt) {
             guard attempt == key, attempt.foreground, attempt.scope != nil else { return }
             let api = session.api
-            guard let bytes = try? await api.downloadProfileCover(subject: subject, path: path),
-                  !Task.isCancelled, attempt == key else { return }
+            let response: Data?
+            if group { response = try? await api.downloadGroupPhoto(room: subject, path: path) }
+            else { response = try? await api.downloadProfileCover(subject: subject, path: path) }
+            guard let bytes = response, !Task.isCancelled, attempt == key else { return }
             let decode = Task.detached(priority: .userInitiated) { Self.decode(bytes) }
             let img = await withTaskCancellationHandler { await decode.value } onCancel: { decode.cancel() }
             guard !Task.isCancelled, attempt == key, let img else { return }

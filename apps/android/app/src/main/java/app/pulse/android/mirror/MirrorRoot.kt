@@ -1761,5 +1761,6 @@ private fun Conversation.toRow(presence: Set<String>, viewerId: String?): Conver
         draft = myDraft?.takeIf { it.isNotBlank() },
         manualUnread = myManualUnread,
         verificationBadge = other?.verificationBadge?.takeUnless { isGroupish },
+        groupPhoto = avatar?.takeIf { isGroupish && id.startsWith("g_") },
     )
 }

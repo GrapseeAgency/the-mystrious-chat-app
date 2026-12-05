@@ -145,6 +145,7 @@ struct RootView: View {
         .environment(\.pulseAnimationIntensity,prefs.animationIntensity)
         .environment(\.dynamicTypeSize,prefs.textSizeFloor.applying(systemDynamicType))
         .environment(\.pulseRaisedContrast,prefs.raisedContrast || systemContrast == .increased)
+        .environment(\.signedGroupPhotoSession, session.ready && !appLock.needsLock ? session : nil)
         .environment(\.chatPhotoEnvironment,ChatPhotoEnvironment(policy:prefs.chatPhotoPolicy,path:chatPhotoNetwork.path,
             session: session.ready && !appLock.needsLock ? session.sessionGeneration : nil))
         .onChange(of:prefs.chatPhotoPolicy,initial:true){_,policy in chatPhotoNetwork.watch(policy == .unmetered)}
