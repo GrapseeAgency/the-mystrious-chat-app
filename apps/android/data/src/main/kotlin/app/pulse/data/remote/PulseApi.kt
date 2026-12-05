@@ -666,20 +666,20 @@ class PulseApi(
         ) { raw ->
             app.pulse.protocol.decodeMessageSend(raw).also { receipt ->
                 val message = requireNotNull(receipt.message)
-                val requestedExplosive = payload != null && payload.size == 1 &&
-                    payload["effect"] == JsonPrimitive("explosive")
-                val confirmedExplosive = app.pulse.protocol.PulseWave7Logic.isExplosiveLettersPayload(message.payload.objectPayloadText())
-                if (message.sendClientId != null || requestedExplosive || confirmedExplosive) {
+                val requestedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(payload?.toString())
+                val confirmedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload.objectPayloadText())
+                if (message.sendClientId != null || requestedEffect != null || confirmedEffect != null) {
                     require(message.sendClientId == clientId && message.senderId == senderId &&
                         message.conversationId == conversationId && message.id.isNotBlank() &&
                         !message.id.startsWith("local_")) {
                         "Send receipt was not confirmed; retry with the same identity"
                     }
                 }
-                require(requestedExplosive == confirmedExplosive &&
-                    (!requestedExplosive || message.kind == "text" && message.deletedAt == null &&
-                        message.mask == null && message.viewOnce != true)) {
-                    "Explosive Letters delivery was not confirmed; retry with the same identity"
+                require(requestedEffect == confirmedEffect &&
+                    (requestedEffect == null || message.kind == "text" && message.deletedAt == null &&
+                        message.mask == null && message.viewOnce != true) &&
+                    (requestedEffect != "emoji_burst" || message.content == content.trim())) {
+                    "Interactive message delivery was not confirmed; retry with the same identity"
                 }
             }
         }

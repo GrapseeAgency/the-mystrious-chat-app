@@ -52,21 +52,27 @@ extension WireChatMessage {
         return (displayAuthorName, viewOnce == true ? "View-once message" : expiresAt != nil ? "Disappearing message" : interactionPreview ?? (content.isEmpty ? "Sent an attachment" : content))
     }
 
-    static func isExplosiveLettersPayload(_ payload: String?) -> Bool {
+    static func receiptBoundEffect(_ payload: String?) -> String? {
         guard let payload, payload.utf8.count <= 2048,
-              let value = try? JSONSerialization.jsonObject(with: Data(payload.utf8)) as? [String: Any] else { return false }
-        return value.count == 1 && (value["effect"] as? String) == "explosive"
+              let value = try? JSONSerialization.jsonObject(with: Data(payload.utf8)) as? [String: Any] else { return nil }
+        return receiptBoundEffect(in: value)
     }
 
-    var confirmsExplosiveLetters: Bool {
+    static func receiptBoundEffect(in value: [String: Any]?) -> String? {
+        guard let value, value.count == 1, let effect = value["effect"] as? String,
+              effect == "explosive" || effect == PulseEmojiBurstStyle.wire else { return nil }
+        return effect
+    }
+
+    func confirmsInteraction(_ effect: String) -> Bool {
         kind == "text" && deletedAt == nil && viewOnce != true && mask == nil &&
-            Self.isExplosiveLettersPayload(payload)
+            Self.receiptBoundEffect(payload) == effect
     }
 
     static func interactionPreview(kind: String, payload: String?) -> String? {
         guard kind == "text", (payload?.utf8.count ?? 0) <= 2048 else { return nil }
         if PulseRemediationLogic.effectOfPayload(payload) == "magic" { return "Magic message" }
-        return isExplosiveLettersPayload(payload) ? "Explosive letters" : nil
+        return receiptBoundEffect(payload) == "explosive" ? "Explosive letters" : nil
     }
 
     var interactionPreview: String? { Self.interactionPreview(kind: kind, payload: payload) }

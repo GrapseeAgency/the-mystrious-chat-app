@@ -125,14 +125,16 @@ object PulseWave7Logic {
     }
 
     /** A delivery proof must match the same single-field payload accepted by Go. */
-    fun isExplosiveLettersPayload(payload: String?): Boolean = hasExactEffect(payload, "explosive")
+    fun isExplosiveLettersPayload(payload: String?): Boolean = receiptBoundEffect(payload) == "explosive"
 
-    fun isReactionObjectPayload(payload: String?): Boolean = hasExactEffect(payload, "emoji_burst")
+    fun isReactionObjectPayload(payload: String?): Boolean = receiptBoundEffect(payload) == "emoji_burst"
 
-    private fun hasExactEffect(payload: String?, type: String): Boolean {
-        if (payload.isNullOrEmpty() || payload.length > 2048) return false
-        val objectValue = runCatching { json.parseToJsonElement(payload) as? JsonObject }.getOrNull()
-        return objectValue != null && objectValue.size == 1 && objectValue["effect"] == JsonPrimitive(type)
+    fun receiptBoundEffect(payload: String?): String? {
+        if (payload.isNullOrEmpty() || payload.length > 2048) return null
+        val objectValue = runCatching { json.parseToJsonElement(payload) as? JsonObject }.getOrNull() ?: return null
+        if (objectValue.size != 1) return null
+        val value = (objectValue["effect"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+        return value?.takeIf { it == "explosive" || it == "emoji_burst" }
     }
 
     /** A compact label for places that do not mount the actual interaction. */

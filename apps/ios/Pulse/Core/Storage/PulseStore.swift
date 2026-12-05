@@ -838,7 +838,7 @@ public final class PulseStore: Sendable {
                     } else if received.mask != nil || message.mask != nil {
                         continue
                     }
-                    guard Self.matchesExplosiveLettersDelivery(intent: intent, local: local,
+                    guard Self.matchesInteractiveDelivery(intent: intent, local: local,
                                                                received: received, canonical: message) else { continue }
                     try Self.retireDeliveredOutbox(clientId: clientId, db: db)
                     confirmed.append((clientId, message))
@@ -1125,17 +1125,19 @@ public final class PulseStore: Sendable {
         }
     }
 
-    private static func matchesExplosiveLettersDelivery(intent: PulseOutboxForward?, local: WireChatMessage?,
+    private static func matchesInteractiveDelivery(intent: PulseOutboxForward?, local: WireChatMessage?,
                                                          received: WireChatMessage, canonical: WireChatMessage) -> Bool {
-        let queued = WireChatMessage.isExplosiveLettersPayload(intent?.payload ?? local?.payload)
-        let localEffect = WireChatMessage.isExplosiveLettersPayload(local?.payload)
-        if !queued && !localEffect && !WireChatMessage.isExplosiveLettersPayload(received.payload) &&
-            !WireChatMessage.isExplosiveLettersPayload(canonical.payload) { return true }
-        guard queued, localEffect, let local, received.id == canonical.id,
+        let queued = WireChatMessage.receiptBoundEffect(intent?.payload ?? local?.payload)
+        let localEffect = WireChatMessage.receiptBoundEffect(local?.payload)
+        if queued == nil && localEffect == nil && WireChatMessage.receiptBoundEffect(received.payload) == nil &&
+            WireChatMessage.receiptBoundEffect(canonical.payload) == nil { return true }
+        guard let queued, localEffect == queued, let local, received.id == canonical.id,
               !received.id.isEmpty, !received.id.hasPrefix("local_"),
               received.sendClientId.map({ "local_" + $0 }) == local.id else { return false }
+        let selectedObject = local.content.trimmingCharacters(in: .whitespacesAndNewlines)
         return [received, canonical].allSatisfy {
-            $0.confirmsExplosiveLetters && $0.conversationId == local.conversationId && $0.senderId == local.senderId
+            $0.confirmsInteraction(queued) && $0.conversationId == local.conversationId && $0.senderId == local.senderId &&
+                (queued != PulseEmojiBurstStyle.wire || $0.content == selectedObject)
         }
     }
 
@@ -1149,9 +1151,9 @@ public final class PulseStore: Sendable {
                 .flatMap(Self.messageRow(from:))
             let retained = try Self.writeAcknowledgedMessage(message, db: db)
             if queued != nil || local != nil {
-                guard Self.matchesExplosiveLettersDelivery(intent: PulseOutboxForward.decode(queued?.payloadJson),
+                guard Self.matchesInteractiveDelivery(intent: PulseOutboxForward.decode(queued?.payloadJson),
                                                            local: local, received: message, canonical: retained) else {
-                    throw PulseAPIClient.Failure(kind: .server, message: "The saved Explosive Letters do not match the delivery receipt.")
+                    throw PulseAPIClient.Failure(kind: .server, message: "The saved interactive effect does not match the delivery receipt.")
                 }
             }
             try Self.retireDeliveredOutbox(clientId: clientId, db: db)
