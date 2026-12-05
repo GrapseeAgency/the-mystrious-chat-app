@@ -423,6 +423,7 @@ data class Channel(
     /** ≤60-char server snippet of the last post (null when none). */
     val preview: String? = null,
     val photo: String? = null,
+    val revision: Long? = null,
 )
 
 /**

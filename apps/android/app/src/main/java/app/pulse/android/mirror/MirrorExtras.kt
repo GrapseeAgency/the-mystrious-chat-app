@@ -181,6 +181,8 @@ internal fun MirrorNewChatSheet(
         }
         if (mode == "channel") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("The name and description appear in the channel directory. Only subscribers can see posts.",
+                    color = secondary, fontSize = 12.sp)
                 Row(
                     Modifier
                         .fillMaxWidth()

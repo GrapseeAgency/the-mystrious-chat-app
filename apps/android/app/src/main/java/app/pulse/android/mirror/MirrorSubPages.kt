@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -487,37 +488,60 @@ internal fun MirrorChannelsPage(
     onOpenConversation: (String) -> Unit,
     onClose: () -> Unit,
 ) {
-    // R77 - tri-state truth (mentions-page pattern): null = first load in
-    // flight, failure = honest error card, never a fake "No channels yet".
-    var channels by remember { mutableStateOf<List<Channel>?>(null) }
-    var errorText by remember { mutableStateOf<String?>(null) }
-    var busyId by remember { mutableStateOf<String?>(null) }
-    var tick by remember { mutableStateOf(0) }
-
+    val epoch = repository.attachmentSessionKey()
+    val account = remember(repository, epoch) { repository.boundChannels() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var channels by remember(account) { mutableStateOf<List<Channel>?>(null) }
+    var errorText by remember(account) { mutableStateOf<String?>(null) }
+    var notice by remember(account) { mutableStateOf<String?>(null) }
+    var busyId by remember(account) { mutableStateOf<String?>(null) }
+    var cursor by remember(account) { mutableStateOf<String?>(null) }
+    var next by remember(account) { mutableStateOf<String?>(null) }
+    var previous by remember(account) { mutableStateOf<List<String?>>(emptyList()) }
+    var tick by remember(account) { mutableStateOf(0) }
+    var readTicket by remember(account) { mutableStateOf(0L) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && account?.attachmentSessionKey() == epoch
+    fun foreground() = lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     suspend fun load() {
-        repository.channels(mineOnly = false).fold(
-            onSuccess = { channels = it; errorText = null },
-            onFailure = { errorText = it.message ?: "Could not load channels." },
-        )
+        if (!current()) { channels = null; errorText = "Sign in again to view channels."; return }
+        val reviewed = cursor
+        val ticket = ++readTicket
+        val result = requireNotNull(account).channelsPage(mineOnly = false, cursor = reviewed)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!current() || cursor != reviewed || readTicket != ticket) return
+        result.fold(onSuccess = { channels = it.items; next = it.nextCursor; errorText = null }, onFailure = {
+            channels = null; next = null; errorText = it.message ?: "Could not load channels."
+            if ((it as? app.pulse.domain.model.PulseApiException)?.status == 400 && cursor != null) {
+                cursor = null; previous = emptyList(); tick++
+            }
+        })
     }
-    // web parity: immediate load + 30s poll; a refresh tap reloads now.
-    LaunchedEffect(tick) {
-        load()
-        kotlinx.coroutines.delay(30_000)
+    LaunchedEffect(account, tick, cursor) {
         load()
     }
 
-    val list = channels ?: emptyList()
+    val list = channels.orEmpty()
     val subscribed = list.filter { it.isSubscribed }
-    val discover = list.filter { !it.isSubscribed }
-
+    val discover = list.filterNot { it.isSubscribed }
     fun subscribe(channel: Channel) {
-        busyId = channel.id
-        CoroutineScope(Dispatchers.IO).launch {
-            runCatching { repository.subscribeChannel(channel.id) }
-            load()
-            busyId = null
+        if (busyId != null || !current() || !foreground() || channels?.contains(channel) != true) return
+        busyId = channel.id; readTicket++; notice = null
+        scope.launch {
+            try {
+                val outcome = requireNotNull(account).subscribeReviewedChannel(channel)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!current() || !foreground()) return@launch
+                outcome.onFailure { notice = it.message ?: "Could not subscribe. Refresh and try again." }
+                load()
+            } finally { if (current()) busyId = null }
         }
+    }
+    fun page(older: Boolean) {
+        if (busyId != null || !current() || channels == null) return
+        if (older) { val after = next ?: return; previous = previous + listOf(cursor); cursor = after }
+        else { if (previous.isEmpty()) return; cursor = previous.last(); previous = previous.dropLast(1) }
+        channels = null; errorText = null; next = null; notice = null
     }
 
     MirrorSubPageScaffold(
@@ -525,7 +549,7 @@ internal fun MirrorChannelsPage(
         subtitle = "Broadcast spaces - only admins post",
         countChip = subscribed.size,
         onClose = onClose,
-        onRefresh = { tick++ },
+        onRefresh = { if (busyId == null) { notice = null; tick++ } },
     ) {
         when {
             channels == null && errorText == null -> SubPageSkeletonRows(rows = 3)
@@ -543,9 +567,15 @@ internal fun MirrorChannelsPage(
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 24.dp),
             ) {
-                if (errorText != null) item(key = "err") {
+                if (previous.isNotEmpty() || next != null) item(key = "pages") {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        TextButton(onClick = { page(false) }, enabled = previous.isNotEmpty() && busyId == null) { Text("Newer channels") }
+                        TextButton(onClick = { page(true) }, enabled = next != null && busyId == null) { Text("Older channels") }
+                    }
+                }
+                if (errorText != null || notice != null) item(key = "err") {
                     Text(
-                        errorText.orEmpty(),
+                        (notice ?: errorText).orEmpty(),
                         color = SubPageInk.Rose400,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -568,7 +598,7 @@ internal fun MirrorChannelsPage(
                                     MirrorChannelRow(
                                         channel = channel,
                                         busy = busyId == channel.id,
-                                        onPress = { onOpenConversation(channel.id) },
+                                        onPress = { if (current() && foreground() && channel.isSubscribed) onOpenConversation(channel.id) },
                                         onSubscribe = { subscribe(channel) },
                                     )
                                 }
@@ -584,7 +614,7 @@ internal fun MirrorChannelsPage(
                                 MirrorChannelRow(
                                     channel = channel,
                                     busy = busyId == channel.id,
-                                    onPress = { onOpenConversation(channel.id) },
+                                    onPress = { if (current() && foreground() && channel.isSubscribed) onOpenConversation(channel.id) },
                                     onSubscribe = { subscribe(channel) },
                                 )
                             }

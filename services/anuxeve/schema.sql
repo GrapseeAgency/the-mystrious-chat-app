@@ -1613,3 +1613,22 @@ DROP TRIGGER IF EXISTS native_retire_edited_mentions ON messages;
 CREATE TRIGGER native_retire_edited_mentions AFTER UPDATE OF edited_at,deleted_at ON messages
  FOR EACH ROW EXECUTE FUNCTION native_retire_edited_mentions();
 COMMIT;
+-- Only rooms explicitly created as channels appear in the native directory.
+-- Changing an ordinary group's announcement setting never makes it public.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_channel_rooms (
+ room_id text PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+ creator_id text REFERENCES accounts(id) ON DELETE SET NULL,
+ description text NOT NULL DEFAULT '' CHECK(char_length(description)<=200),
+ listed_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS native_channels_directory_idx
+ ON native_channel_rooms(listed_at DESC,room_id COLLATE "C" DESC);
+CREATE TABLE IF NOT EXISTS native_channel_create_ops (
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ room_id text NOT NULL UNIQUE REFERENCES rooms(id) ON DELETE CASCADE,
+ digest text NOT NULL,
+ PRIMARY KEY(owner_id,client_id)
+);
+COMMIT;

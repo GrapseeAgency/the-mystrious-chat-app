@@ -1350,6 +1350,11 @@ interface PulseRepository {
     suspend fun joinInvite(code: String): Result<InviteJoinOutcome>
 
     /** GET /api/channels?userId=[&mine=1] - broadcast channel directory. */
+    fun boundChannels(): PulseRepository? = null
+    suspend fun channelsPage(mineOnly: Boolean, cursor: String?): Result<app.pulse.domain.model.FeedPage<Channel>> =
+        channels(mineOnly).map { app.pulse.domain.model.FeedPage(it, null, false) }
+    suspend fun subscribeReviewedChannel(channel: Channel): Result<Boolean> = subscribeChannel(channel.id)
+    suspend fun unsubscribeReviewedChannel(channel: Channel): Result<Unit> = unsubscribeChannel(channel.id)
     suspend fun channels(mineOnly: Boolean): Result<List<Channel>>
 
     /** POST /api/channels { userId, name, description?, photo? } - creator becomes admin. */

@@ -3142,12 +3142,21 @@ class PulseApi(
         }
 
     /** GET /api/channels?userId=[&mine=1] - directory with viewer-aware flags. */
-    suspend fun channels(userId: String, mineOnly: Boolean): PulseResult<ChannelsPageDto> =
-        get(
-            "/api/channels?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
-                if (mineOnly) "&mine=1" else "",
-        ) {
-            PulseJson.decodeFromString(ChannelsPageDto.serializer(), it)
+    suspend fun channels(userId: String, mineOnly: Boolean, cursor: String? = null): PulseResult<ChannelsPageDto> =
+        get("/api/channels?userId=" + anuxeveQuery(userId) +
+            (if (mineOnly) "&mine=1" else "") + feedCursorQuery(cursor), fresh = true) { raw ->
+            val page = PulseJson.decodeFromString(ChannelsPageDto.serializer(), raw)
+            if (page.channelVersion != null) {
+                require(page.channelVersion == 1 && page.userId == userId && page.mineOnly == mineOnly &&
+                    page.hasMore != null && page.hasMore == (page.nextCursor != null) &&
+                    (page.nextCursor == null || page.nextCursor.isNotBlank() && page.nextCursor.length <= 2048 && page.nextCursor != cursor) &&
+                    page.channels.size <= 40 && page.channels.all { row ->
+                        row.id.startsWith("g_") && row.revision != null && row.revision >= 0 && row.memberCount > 0 &&
+                            (!mineOnly || row.isSubscribed) && (row.isSubscribed || !row.unread && row.photo == null && row.preview == null)
+                    }) { "Channel page was not confirmed." }
+            } else require(cursor == null) { "Channel continuation was not confirmed." }
+            require(page.channels.all { it.id.isNotBlank() } && page.channels.distinctBy { it.id }.size == page.channels.size)
+            page
         }
 
     /** POST /api/channels { userId, name, description?, photo? } → 201 { channel }. */
@@ -3165,6 +3174,8 @@ class PulseApi(
             val result = PulseJson.decodeFromString(ChannelCreatedDto.serializer(), raw)
             if (clientId != null) {
                 val root = requireNotNull(PulseJson.parseToJsonElement(raw) as? JsonObject)
+                val native = root["channelVersion"] != null
+                if (native) require(root["channelVersion"] == JsonPrimitive(1) && root["userId"] == JsonPrimitive(userId))
                 require(root["clientId"] == JsonPrimitive(clientId) && root["replayed"] in listOf(JsonPrimitive(true), JsonPrimitive(false))) { "Channel creation receipt was not confirmed" }
                 val room = result.conversation
                 val channel = result.channel
@@ -3172,17 +3183,25 @@ class PulseApi(
                     (root["channel"] as? JsonObject)?.get("conversationId") == JsonPrimitive(room.id) &&
                     room.isGroup && room.isSelf != true && room.broadcastMode == true && room.members.any { it.id == userId } &&
                     channel.isSubscribed && channel.memberCount > 0) { "Channel creation returned an unrelated room" }
+                if (native) {
+                    require(channel.revision != null && channel.revision >= 0)
+                    if (root["replayed"] == JsonPrimitive(false)) {
+                        require(channel.name == name.trim() && channel.description.orEmpty() == description.orEmpty().trim() &&
+                            channel.photo.orEmpty() == photo.orEmpty().trim()) { "Channel creation did not confirm the submitted details." }
+                    }
+                }
             }
             result
         }
 
     /** POST /api/channels/[id]/subscribe { userId } → { already, memberCount }. */
-    suspend fun subscribeChannel(channelId: String, userId: String): PulseResult<SubscribeAckDto> =
+    suspend fun subscribeChannel(channelId: String, userId: String, expected: Long? = null): PulseResult<SubscribeAckDto> =
         post(
             "/api/channels/" + java.net.URLEncoder.encode(channelId, "UTF-8") + "/subscribe",
-            jsonOf("userId" to userId),
+            buildJsonObject { put("userId", userId); expected?.let { put("expectedRevision", it) } },
         ) {
             val body = PulseJson.parseToJsonElement(it) as? JsonObject
+            if (body != null) requireChannelMembership(body, userId, channelId, true, expected)
             val result = PulseJson.decodeFromString(SubscribeAckDto.serializer(), it)
             if (body == null || body["already"] != JsonPrimitive(result.already) ||
                 body["memberCount"] != JsonPrimitive(result.memberCount) || result.memberCount < 1) {
@@ -3192,12 +3211,13 @@ class PulseApi(
         }
 
     /** DELETE /api/channels/[id]/subscribe { userId } → last-admin leave is a 403. */
-    suspend fun unsubscribeChannel(channelId: String, userId: String): PulseResult<UnsubscribeAckDto> =
-        deleteWithBody(
+    suspend fun unsubscribeChannel(channelId: String, userId: String, expected: Long? = null): PulseResult<UnsubscribeAckDto> =
+        deleteWithJson(
             "/api/channels/" + java.net.URLEncoder.encode(channelId, "UTF-8") + "/subscribe",
-            userId,
+            buildJsonObject { put("userId", userId); expected?.let { put("expectedRevision", it) } },
         ) {
             val body = PulseJson.parseToJsonElement(it) as? JsonObject
+            if (body != null) requireChannelMembership(body, userId, channelId, false, expected)
             val result = PulseJson.decodeFromString(UnsubscribeAckDto.serializer(), it)
             if (body == null || body["ok"] != JsonPrimitive(true) ||
                 body["memberCount"] != JsonPrimitive(result.memberCount) || result.memberCount < 0) {
@@ -3205,6 +3225,18 @@ class PulseApi(
             }
             result
         }
+
+    private fun requireChannelMembership(root: JsonObject, owner: String, id: String, active: Boolean, expected: Long?) {
+        if (root["channelVersion"] == null && expected == null) return // original directory contract
+        val previous = (root["previousRevision"] as? JsonPrimitive)?.content?.toLongOrNull()
+        val revision = (root["revision"] as? JsonPrimitive)?.content?.toLongOrNull()
+        require(root["channelVersion"] == JsonPrimitive(1) && root["userId"] == JsonPrimitive(owner) &&
+            root["channelId"] == JsonPrimitive(id) && root["isSubscribed"] == JsonPrimitive(active) &&
+            previous != null && revision != null && previous >= 0 && revision >= previous && revision - previous <= 1 &&
+            (expected == null || previous == expected || previous > expected && previous - expected == 1L && previous == revision)) {
+            "Channel membership was not confirmed for the reviewed account and room."
+        }
+    }
 
     private val nativeFolderId = Regex("fd_[0-9a-f]{32}")
 

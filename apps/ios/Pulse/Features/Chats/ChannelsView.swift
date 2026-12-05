@@ -1,14 +1,8 @@
 import SwiftUI
 import PhotosUI
 
-// Wave 6 - the channel directory (F-CH-01…03, channels-page.tsx parity):
-// "Subscribed · N" + "Discover · N" over the REAL GET /api/channels feed,
-// rows with the unread dot, subscriber counts, description || preview ||
-// "No description yet", the OPTIMISTIC subscribe (+memberCount, rollback
-// on error) and the honest leave flow (the server 403s the last admin -
-// its verbatim copy is surfaced, never paraphrased). Create flow = name
-// 2-40 / description ≤200 / optional photo through the real upload
-// pipeline; the creator lands as admin with the server's first post.
+// Signed directory and reviewed channel membership. Only a confirmed
+// service response can show a channel as subscribed or created.
 
 struct ChannelsView: View {
     @ObservedObject var session: PulseSession
@@ -16,6 +10,7 @@ struct ChannelsView: View {
     var onOpenConversation: (WireConversationSummary) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
@@ -26,7 +21,10 @@ struct ChannelsView: View {
 
     @State private var channels: [WireChannelSummary] = []
     @State private var loading = true
-    @State private var optimistic: [String: WireChannelSummary] = [:] // id → mutated copy
+    @State private var cursor: String?
+    @State private var nextCursor: String?
+    @State private var previous: [String?] = []
+    @State private var ownerAPI: PulseAPIClient?
     @State private var busyId: String?
     @State private var mode: Mode = .directory
 
@@ -109,13 +107,21 @@ struct ChannelsView: View {
         .onAppear {
             mounted = true
             if ownerEpoch != session.sessionGeneration {
-                channels = []; optimistic = [:]; name = ""; descriptionText = ""; photoPath = nil; photoPreview = nil; mode = .directory
+                channels = []; cursor = nil; nextCursor = nil; previous = []; name = ""; descriptionText = ""; photoPath = nil; photoPreview = nil; mode = .directory
             }
-            ownerEpoch = session.sessionGeneration
+            ownerEpoch = session.sessionGeneration; ownerAPI = session.api
             initialLoad = Task { await reload() }
         }
         .onDisappear { mounted = false; cancelWork() }
         .onChange(of: session.sessionGeneration) { _, _ in mounted = false; cancelWork(); dismiss() }
+        .onChange(of: session.api.baseURL) { _, _ in mounted = false; cancelWork(); dismiss() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                cancelWork(); channels = []; loading = true
+            } else if mounted && mode == .directory {
+                initialLoad = Task { await reload() }
+            }
+        }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             photoItem = nil
@@ -131,7 +137,7 @@ struct ChannelsView: View {
     // directory
 
     private var resolved: [WireChannelSummary] {
-        channels.map { optimistic[$0.id] ?? $0 }
+        channels
     }
 
     // R1-W2G - the directory partition lives in PulseChannelDirectory
@@ -146,6 +152,13 @@ struct ChannelsView: View {
             .foregroundStyle(PulseTheme.textSecondary)
             .padding(.bottom, 2)
 
+        if nextCursor != nil || !previous.isEmpty {
+            HStack {
+                Button("Newer channels") { changePage(older: false) }.disabled(previous.isEmpty || loading || busyId != nil)
+                Spacer()
+                Button("Older channels") { changePage(older: true) }.disabled(nextCursor == nil || loading || busyId != nil)
+            }.font(.footnote)
+        }
         if let loadError {
             Text(loadError).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
             Button("Retry loading channels") { beginAction { await reload() } }
@@ -161,7 +174,7 @@ struct ChannelsView: View {
                 Image(systemName: "dot.radiowaves.left.and.right")
                     .font(.system(size: 26, weight: .light))
                     .foregroundStyle(PulseTheme.textTertiary)
-                Text("No channels yet")
+                Text(previous.isEmpty && nextCursor == nil ? "No channels yet" : "No channels on this page")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(PulseTheme.titleOnPanel)
                 Text("Start one from the + button - pick a name, drop a description, and your broadcast space is live.")
@@ -182,7 +195,7 @@ struct ChannelsView: View {
             }
             sectionHeader("Discover", count: discover.count)
             if discover.isEmpty {
-                Text("You are in every channel on this Pulse - nice.")
+                Text("No other channels on this page.")
                     .font(.system(size: 12))
                     .foregroundStyle(PulseTheme.textTertiary)
                     .padding(.vertical, 6)
@@ -339,6 +352,8 @@ struct ChannelsView: View {
                         .foregroundStyle(PulseTheme.textTertiary)
                 }
             }
+            Text("The name and description appear in the channel directory. Only subscribers can see posts.")
+                .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
             VStack(alignment: .leading, spacing: 4) {
                 TextField("Channel name", text: $name)
                     .textFieldStyle(.plain)
@@ -413,7 +428,10 @@ struct ChannelsView: View {
     // actions
 
     private func owns(_ epoch: UUID) -> Bool {
-        mounted && ownerEpoch == epoch && !Task.isCancelled && session.sessionGeneration == epoch
+        mounted && scenePhase == .active && ownerEpoch == epoch && !Task.isCancelled &&
+            session.sessionGeneration == epoch && ownerAPI?.baseURL == session.api.baseURL &&
+            ownerAPI?.authToken == session.api.authToken && ownerAPI?.authToken?.isEmpty == false &&
+            ownerAPI?.userId == session.viewer?.id
     }
 
     private func beginAction(_ action: @escaping @MainActor () async -> Void) {
@@ -448,55 +466,65 @@ struct ChannelsView: View {
         beginAction { await reload() }
     }
 
+    private func changePage(older: Bool) {
+        guard !loading, busyId == nil, actionTask == nil else { return }
+        if older {
+            guard let next = nextCursor else { return }
+            previous.append(cursor); cursor = next
+        } else {
+            guard !previous.isEmpty else { return }
+            cursor = previous.removeLast()
+        }
+        channels = []; nextCursor = nil; loadError = nil
+        beginAction { await reload() }
+    }
+
     private func reload() async {
-        guard owns(session.sessionGeneration) else { return }
-        let api = session.api, epoch = session.sessionGeneration, ticket = UUID()
-        loadTicket = ticket
-        loading = true
-        loadError = nil
+        guard let api = ownerAPI, owns(session.sessionGeneration) else { return }
+        let epoch = session.sessionGeneration, ticket = UUID(), reviewedCursor = cursor
+        loadTicket = ticket; loading = true; loadError = nil
         defer { if owns(epoch), loadTicket == ticket { loading = false } }
         do {
-            let fresh = try await api.channels(mineOnly: false)
-            guard owns(epoch), loadTicket == ticket else { return }
-            channels = fresh
-            optimistic = [:]
+            let fresh = try await api.channelsPage(cursor: reviewedCursor)
+            guard owns(epoch), loadTicket == ticket, cursor == reviewedCursor else { return }
+            channels = fresh.channels; nextCursor = fresh.nextCursor
         } catch {
             guard owns(epoch), loadTicket == ticket else { return }
-            loadError = "Couldn't refresh channels. Any displayed channels are the last loaded list."
+            channels = []; nextCursor = nil
+            if reviewedCursor != nil, let failure = error as? PulseAPIClient.Failure, failure.status == 400 {
+                cursor = nil; previous = []
+            }
+            loadError = "Couldn't refresh channels. Try again."
         }
     }
 
     private func subscribe(_ channel: WireChannelSummary) async {
-        guard busyId == nil, owns(session.sessionGeneration) else { return }
-        let api = session.api, epoch = session.sessionGeneration
+        guard let api = ownerAPI, busyId == nil, owns(session.sessionGeneration),
+              channels.contains(channel), channel.isSubscribed != true else { return }
+        let epoch = session.sessionGeneration
         busyId = channel.id
-        let snapshot = optimistic[channel.id] ?? channel
-        let optimisticCopy = snapshot.with(subscribed: true, memberCount: (snapshot.memberCount ?? 0) + 1)
-        optimistic[channel.id] = optimisticCopy
         do {
-            let result = try await api.subscribeChannel(channel.id)
+            let result = try await api.subscribeChannel(channel.id, expectedRevision: channel.revision)
             guard owns(epoch) else { return }
-            optimistic[channel.id] = optimisticCopy.with(memberCount: result.memberCount)
             PulseHaptics.success()
             session.toasts.show(result.already == true ? "Already subscribed" : "Subscribed")
             session.noteInboxChanged()
             await reload()
         } catch {
             guard owns(epoch) else { return }
-            optimistic[channel.id] = snapshot
             session.toasts.show(ChatsViewModel.describe(error))
+            await reload()
         }
     }
 
     private func leave(_ channel: WireChannelSummary) async {
-        guard busyId == nil, owns(session.sessionGeneration) else { return }
-        let api = session.api, epoch = session.sessionGeneration
+        guard let api = ownerAPI, busyId == nil, owns(session.sessionGeneration),
+              channels.contains(channel), channel.isSubscribed == true else { return }
+        let epoch = session.sessionGeneration
         busyId = channel.id
         do {
-            let result = try await api.unsubscribeChannel(channel.id)
-            guard owns(epoch) else { return }
-            guard result.ok == true else { throw PulseAPIClient.Failure(kind: .validation, message: "The channel did not confirm leaving.") }
-            optimistic[channel.id] = channel.with(subscribed: false, memberCount: result.memberCount)
+            let result = try await api.unsubscribeChannel(channel.id, expectedRevision: channel.revision)
+            guard owns(epoch), result.ok == true else { return }
             PulseHaptics.success()
             session.toasts.show("You left \(channel.name ?? "the channel")")
             session.noteInboxChanged()
@@ -504,11 +532,13 @@ struct ChannelsView: View {
         } catch {
             guard owns(epoch) else { return }
             session.toasts.show(ChatsViewModel.describe(error))
+            await reload()
         }
     }
 
     private func open(_ channel: WireChannelSummary) {
-        guard let conversationId = PulseChannelDirectory.roomId(channel) else {
+        guard channel.isSubscribed == true, channels.contains(channel),
+              let conversationId = PulseChannelDirectory.roomId(channel) else {
             session.toasts.show("That channel isn't available right now")
             return
         }
@@ -554,9 +584,7 @@ struct ChannelsView: View {
             try await api.acknowledgeChannelCreation(name: trimmedName, description: description, photoPath: photo, receipt: channel)
             guard owns(epoch) else { return }
             acknowledged = true
-            channels.removeAll { $0.id == channel.id }
-            channels.insert(channel, at: 0)
-            optimistic.removeValue(forKey: channel.id)
+            channels = [channel]; cursor = nil; nextCursor = nil; previous = []
             name = ""; descriptionText = ""; photoPath = nil; photoPreview = nil
             photoTicket = UUID(); photoTask?.cancel(); photoTask = nil; photoBusy = false
             withAnimation(.pulse(.pulseSoft, reduceMotion: PulseMotion.reduceMotion)) { mode = .directory }
@@ -597,23 +625,4 @@ struct ChannelsView: View {
         }
     }
 
-}
-
-/// Memberwise re-clone - the wire struct keeps `let` storage (Codable+Sendable
-/// house style), so the optimistic flip builds a copy instead of mutating.
-private extension WireChannelSummary {
-    func with(subscribed: Bool? = nil, memberCount: Int? = nil) -> WireChannelSummary {
-        WireChannelSummary(
-            id: id,
-            conversationId: conversationId,
-            name: name,
-            description: description,
-            createdAt: createdAt,
-            memberCount: memberCount ?? self.memberCount,
-            isSubscribed: subscribed ?? self.isSubscribed,
-            unread: unread,
-            preview: preview,
-            photo: photo,
-        )
-    }
 }

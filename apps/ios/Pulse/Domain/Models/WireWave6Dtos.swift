@@ -100,6 +100,7 @@ public struct WireReportHistory: Codable, Sendable {
 public struct WireChannelSummary: Codable, Hashable, Sendable, Identifiable {
     public var creationClientId: String? = nil
     public var creationConversation: WireConversationSummary? = nil
+    public var revision: Int? = nil
     public let id: String
     public let conversationId: String?
     public let name: String?
@@ -113,11 +114,18 @@ public struct WireChannelSummary: Codable, Hashable, Sendable, Identifiable {
 }
 
 public struct WireChannelsPage: Codable, Sendable {
+    public let channelVersion: Int?
+    public let userId: String?
+    public let mineOnly: Bool?
+    public let hasMore: Bool?
+    public let nextCursor: String?
     public let channels: [WireChannelSummary]
 }
 
 /// 201 POST /api/channels response - { channel } (+ conversationId sibling).
 public struct WireChannelCreated: Codable, Sendable {
+    public var channelVersion: Int? = nil
+    public var userId: String? = nil
     public var conversation: WireConversationSummary? = nil
     public let channel: WireChannelSummary?
 }

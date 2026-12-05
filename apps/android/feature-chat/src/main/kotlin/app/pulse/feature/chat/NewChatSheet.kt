@@ -431,7 +431,7 @@ fun NewChatSheet(
                         Column(Modifier.weight(1f)) {
                             Text("Channel photo", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             Text(
-                                if (state.channelPhoto != null) "Uploaded - shown everywhere" else "Optional - you can add one later from the channel info",
+                                if (state.channelPhoto != null) "Ready to share with subscribers" else "Optional - you can add one later from the channel info",
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -442,6 +442,8 @@ fun NewChatSheet(
                             }
                         }
                     }
+                    Text("The name and description appear in the channel directory. Only subscribers can see posts.",
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedTextField(
                         value = channelName,
                         onValueChange = { if (it.length <= CHANNEL_NAME_MAX) channelName = it },

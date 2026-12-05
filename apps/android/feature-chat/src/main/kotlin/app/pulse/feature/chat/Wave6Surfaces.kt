@@ -295,69 +295,109 @@ class ChannelsViewModel @Inject constructor(
         val discover: List<Channel> = emptyList(),
         val busyId: String? = null,
         val notice: String? = null,
+        val previous: Boolean = false,
+        val next: Boolean = false,
+        val error: Boolean = false,
     )
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
 
-    init {
-        refresh()
-    }
+    private var account: PulseRepository? = null
+    private var cursor: String? = null
+    private var nextCursor: String? = null
+    private val previous = mutableListOf<String?>()
+    private var read = 0L
+    private fun current(bound: PulseRepository): Boolean =
+        account === bound && bound.attachmentSessionKey()?.let { it == repo.attachmentSessionKey() } == true
+
+    init { refresh() }
 
     fun refresh() {
+        if (_state.value.busyId == null) reload()
+    }
+
+    fun page(older: Boolean) {
+        if (_state.value.loading || _state.value.busyId != null) return
+        if (older) {
+            val after = nextCursor ?: return
+            previous.add(cursor); cursor = after
+        } else {
+            if (previous.isEmpty()) return
+            cursor = previous.removeAt(previous.lastIndex)
+        }
+        _state.value = State()
+        reload()
+    }
+
+    private fun reload(notice: String? = null) {
+        if (account?.let(::current) != true) {
+            account = repo.boundChannels()
+            cursor = null; nextCursor = null; previous.clear()
+        }
+        val selected = account
+        if (selected == null || !current(selected)) {
+            _state.value = State(loading = false, error = true)
+            return
+        }
+        val ticket = ++read
+        val reviewed = cursor
+        _state.value = _state.value.copy(loading = true, notice = notice)
         viewModelScope.launch {
-            val all = repo.channels(mineOnly = false).getOrElse { emptyList() }
-            _state.value = State(
-                loading = false,
-                subscribed = all.filter { it.isSubscribed },
-                discover = all.filterNot { it.isSubscribed },
-            )
+            val result = selected.channelsPage(false, reviewed)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (ticket != read || cursor != reviewed) return@launch
+            if (!current(selected)) { _state.value = State(loading = false, error = true); return@launch }
+            val page = result.getOrNull()
+            nextCursor = page?.nextCursor
+            if ((result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.status == 400 && reviewed != null) {
+                previous.clear(); cursor = null; nextCursor = null
+            }
+            _state.value = State(loading = false, subscribed = page?.items.orEmpty().filter { it.isSubscribed },
+                discover = page?.items.orEmpty().filterNot { it.isSubscribed }, notice = notice,
+                previous = previous.isNotEmpty(), next = nextCursor != null, error = result.isFailure)
         }
     }
 
-    fun subscribe(channel: Channel) {
+    fun canOpen(channel: Channel): Boolean = account?.let(::current) == true && channel in _state.value.subscribed
+
+    private fun mutateChannel(channel: Channel, subscribe: Boolean) {
+        val selected = account ?: return
+        val state = _state.value
+        if (!current(selected) || state.loading || state.busyId != null ||
+            channel !in (if (subscribe) state.discover else state.subscribed)) return
+        read++
+        _state.value = state.copy(busyId = channel.id, notice = null)
         viewModelScope.launch {
-            _state.value = _state.value.copy(busyId = channel.id, notice = null)
-            repo.subscribeChannel(channel.id)
-                .onSuccess { already ->
-                    refresh()
-                    _state.value = _state.value.copy(busyId = null, notice = if (already) "Already subscribed" else "Subscribed")
-                }
-                .onFailure {
-                    refresh()
-                    _state.value = _state.value.copy(busyId = null, notice = "Could not subscribe - try again")
-                }
+            val result = if (subscribe) selected.subscribeReviewedChannel(channel).map { if (it) "Already subscribed" else "Subscribed" }
+                else selected.unsubscribeReviewedChannel(channel).map { "You left ${channel.name}" }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (current(selected)) {
+                _state.value = _state.value.copy(busyId = null)
+                reload(result.getOrElse { it.message ?: "Could not change channel membership. Refresh and try again." })
+            } else _state.value = State(loading = false, error = true)
         }
     }
 
-    fun unsubscribe(channel: Channel) {
-        viewModelScope.launch {
-            _state.value = _state.value.copy(busyId = channel.id, notice = null)
-            repo.unsubscribeChannel(channel.id)
-                .onSuccess {
-                    refresh()
-                    _state.value = _state.value.copy(busyId = null, notice = "You left " + channel.name)
-                }
-                .onFailure { e ->
-                    refresh()
-                    // The last-admin 403 copy is surfaced verbatim (web parity).
-                    _state.value = _state.value.copy(busyId = null, notice = e.message ?: "Could not leave - try again")
-                }
-        }
-    }
+    fun subscribe(channel: Channel) = mutateChannel(channel, true)
+    fun unsubscribe(channel: Channel) = mutateChannel(channel, false)
 
     fun create(name: String, description: String, onReady: (String) -> Unit) {
+        val selected = account?.takeIf(::current) ?: return
+        if (_state.value.busyId != null) return
+        read++
+        _state.value = _state.value.copy(busyId = "creating", notice = null)
         viewModelScope.launch {
-            _state.value = _state.value.copy(notice = null)
-            repo.createChannel(name, description.ifBlank { null }, null)
-                .onSuccess { channel ->
-                    refresh()
-                    onReady(channel.id)
-                    _state.value = _state.value.copy(notice = "Channel \"$name\" created")
-                }
-                .onFailure { e ->
-                    _state.value = _state.value.copy(notice = e.message ?: "Could not create the channel - try again")
-                }
+            val result = selected.createChannel(name, description.ifBlank { null }, null)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (!current(selected)) { _state.value = State(loading = false, error = true); return@launch }
+            _state.value = _state.value.copy(busyId = null)
+            result.onSuccess { channel ->
+                cursor = null; previous.clear(); reload()
+                onReady(channel.id)
+            }.onFailure { error ->
+                reload(error.message ?: "Could not confirm the channel. Retry with the same details.")
+            }
         }
     }
 
@@ -407,6 +447,8 @@ fun ChannelsScreen(
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 }
             } else {
+                FeedPageButtons(state.previous, state.next, state.loading || state.busyId != null,
+                    { viewModel.page(false) }, { viewModel.page(true) })
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 30.dp)) {
                     if (state.subscribed.isNotEmpty()) {
                         item {
@@ -417,7 +459,7 @@ fun ChannelsScreen(
                                 channel = channel,
                                 busy = state.busyId == channel.id,
                                 actionLabel = "Open",
-                                onAction = { onOpenRoom(channel.id) },
+                                onAction = { if (viewModel.canOpen(channel)) onOpenRoom(channel.id) },
                                 onLeave = { viewModel.unsubscribe(channel) },
                             )
                         }
@@ -439,10 +481,10 @@ fun ChannelsScreen(
                     if (state.subscribed.isEmpty() && state.discover.isEmpty()) {
                         item {
                             Column(Modifier.padding(24.dp)) {
-                                Text("No channels yet", fontWeight = FontWeight.SemiBold)
+                                Text(if (state.error) "Could not load channels" else "No channels yet", fontWeight = FontWeight.SemiBold)
                                 Spacer(Modifier.height(4.dp))
                                 Text(
-                                    "Broadcast spaces you subscribe to - or create - land here.",
+                                    if (state.error) "Refresh the directory to try again." else "Broadcast spaces you subscribe to or create appear here.",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontSize = 13.sp,
                                 )
@@ -550,6 +592,8 @@ private fun CreateChannelSheet(onDismiss: () -> Unit, onCreate: (String, String)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 26.dp)) {
             Text("New channel", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text("The name and description appear in the channel directory. Only subscribers can see posts.",
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(10.dp))
             OutlinedTextField(
                 value = name,

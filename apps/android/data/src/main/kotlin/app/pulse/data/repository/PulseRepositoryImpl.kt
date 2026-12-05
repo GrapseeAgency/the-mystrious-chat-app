@@ -8889,50 +8889,101 @@ class PulseRepositoryImpl constructor(
     override suspend fun joinInvite(code: String): Result<InviteJoinOutcome> =
         Result.failure(IllegalStateException("Review the group link before joining."))
 
-    override suspend fun channels(mineOnly: Boolean): Result<List<Channel>> =
-        when (val r = api.channels(viewerId ?: "", mineOnly)) {
-            is PulseResult.Success -> Result.success(r.value.channels.map { it.toChannel() })
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+    override fun boundChannels(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val account = binding.account
+        val owner = account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundChannels(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
 
-    override suspend fun createChannel(name: String, description: String?, photo: String?): Result<Channel> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+            override suspend fun channelsPage(mineOnly: Boolean, cursor: String?): Result<app.pulse.domain.model.FeedPage<Channel>> =
+                signedGatewayResult(inSignedGateway(binding) { it.channels(owner, mineOnly, cursor) })
+                    .map { page -> app.pulse.domain.model.FeedPage(page.channels.map { it.toChannel() }, page.nextCursor, page.hasMore == true) }
+
+            override suspend fun channels(mineOnly: Boolean): Result<List<Channel>> =
+                channelsPage(mineOnly, null).map { it.items }
+
+            override suspend fun createChannel(name: String, description: String?, photo: String?): Result<Channel> =
+                createScopedChannel(binding, name, description, photo)
+
+            override suspend fun subscribeReviewedChannel(channel: Channel): Result<Boolean> =
+                signedGatewayResult(inSignedGateway(binding) { it.subscribeChannel(channel.id, owner, channel.revision) })
+                    .map { outcome -> scheduleConversationsRefresh(); outcome.already }
+
+            override suspend fun subscribeChannel(channelId: String): Result<Boolean> =
+                signedGatewayResult(inSignedGateway(binding) { it.subscribeChannel(channelId, owner) })
+                    .map { outcome -> scheduleConversationsRefresh(); outcome.already }
+
+            override suspend fun unsubscribeReviewedChannel(channel: Channel): Result<Unit> =
+                unsubscribeScopedChannel(binding, channel.id, channel.revision)
+
+            override suspend fun unsubscribeChannel(channelId: String): Result<Unit> =
+                unsubscribeScopedChannel(binding, channelId, null)
+        }
+    }
+
+    private fun <T> channelScopeUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen Channels on the original signed-in gateway."))
+
+    override suspend fun channels(mineOnly: Boolean): Result<List<Channel>> =
+        boundChannels()?.channels(mineOnly) ?: channelScopeUnavailable()
+
+    override suspend fun channelsPage(mineOnly: Boolean, cursor: String?): Result<app.pulse.domain.model.FeedPage<Channel>> =
+        boundChannels()?.channelsPage(mineOnly, cursor) ?: channelScopeUnavailable()
+
+    override suspend fun createChannel(name: String, description: String?, photo: String?): Result<Channel> =
+        boundChannels()?.createChannel(name, description, photo) ?: channelScopeUnavailable()
+
+    private suspend fun createScopedChannel(binding: SignedGatewayBinding, name: String, description: String?, photo: String?): Result<Channel> {
+        val account = binding.account
+        val owner = account.owner
+        val epoch = account.epoch
+        if (!signedGatewayCurrent(binding)) return channelScopeUnavailable()
         val normalizedName = name.trim(); val detail = description.orEmpty().trim(); val image = photo?.trim()?.ifBlank { null }
         val intent = kotlinx.serialization.json.JsonArray(listOf(owner, "conversation-channel", normalizedName, detail, image.orEmpty()).map { JsonPrimitive(it) }).toString()
         return persistentConversationCreation(intent, owner, epoch,
-            send = { api.createChannel(owner, normalizedName, detail, image, it) },
+            send = { id -> inSignedGateway(binding) { it.createChannel(owner, normalizedName, detail, image, id) } },
             accept = {
+                check(signedGatewayCurrent(binding)) { "The original channel gateway changed." }
                 cacheConversation(requireNotNull(it.conversation), owner, epoch)
+                check(signedGatewayCurrent(binding)) { "The original channel gateway changed." }
                 requireNotNull(it.channel).toChannel()
             })
     }
 
-    override suspend fun subscribeChannel(channelId: String): Result<Boolean> = withRoomMutation(channelId) { owner, epoch ->
-        when (val r = api.subscribeChannel(channelId, owner)) {
-            is PulseResult.Success -> {
-                requireConversationOwner(owner, epoch)
-                Result.success(r.value.already)
-            }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
-    }
+    override suspend fun subscribeChannel(channelId: String): Result<Boolean> =
+        boundChannels()?.subscribeChannel(channelId) ?: channelScopeUnavailable()
 
-    override suspend fun unsubscribeChannel(channelId: String): Result<Unit> = withRoomMutation(channelId) { owner, epoch ->
-        when (val r = api.unsubscribeChannel(channelId, owner)) {
-            is PulseResult.Success -> {
-                requireConversationOwner(owner, epoch)
-                database.withTransaction {
-                    requireConversationOwner(owner, epoch)
-                    inboxRefreshVersion.incrementAndGet()
-                    conversationDao.delete(channelId)
-                    requireConversationOwner(owner, epoch)
-                }
-                Result.success(Unit)
+    override suspend fun subscribeReviewedChannel(channel: Channel): Result<Boolean> =
+        boundChannels()?.subscribeReviewedChannel(channel) ?: channelScopeUnavailable()
+
+    override suspend fun unsubscribeChannel(channelId: String): Result<Unit> =
+        boundChannels()?.unsubscribeChannel(channelId) ?: channelScopeUnavailable()
+
+    override suspend fun unsubscribeReviewedChannel(channel: Channel): Result<Unit> =
+        boundChannels()?.unsubscribeReviewedChannel(channel) ?: channelScopeUnavailable()
+
+    private suspend fun unsubscribeScopedChannel(binding: SignedGatewayBinding, channelId: String, revision: Long?): Result<Unit> =
+        withRoomMutation(channelId) { owner, epoch ->
+            if (owner != binding.account.owner || epoch != binding.account.epoch || !signedGatewayCurrent(binding)) {
+                return@withRoomMutation channelScopeUnavailable()
             }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+            when (val r = inSignedGateway(binding) { it.unsubscribeChannel(channelId, owner, revision) }) {
+                is PulseResult.Success -> {
+                    requireConversationOwner(owner, epoch)
+                    database.withTransaction {
+                        requireConversationOwner(owner, epoch)
+                        check(signedGatewayCurrent(binding)) { "The original channel gateway changed." }
+                        inboxRefreshVersion.incrementAndGet()
+                        conversationDao.delete(channelId)
+                        requireConversationOwner(owner, epoch)
+                    }
+                    Result.success(Unit)
+                }
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
+            }
         }
-    }
 
     private suspend fun createScopedFolder(binding: SignedGatewayBinding, name: String, emoji: String): Result<FolderSummary> {
         val owner = binding.account.owner
@@ -9180,6 +9231,7 @@ fun ChannelDto.toChannel(): Channel = Channel(
     unread = unread,
     preview = preview,
     photo = photo,
+    revision = revision,
 )
 
 /** Wire folder row → the rail model (POST/PATCH /api/folders bodies). */

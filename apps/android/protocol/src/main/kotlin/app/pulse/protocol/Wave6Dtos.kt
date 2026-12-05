@@ -177,11 +177,17 @@ data class ChannelDto(
     /** ≤60-char last-message snippet (server-side '…' elision) or null. */
     val preview: String? = null,
     val photo: String? = null,
+    val revision: Long? = null,
 )
 
 @Serializable
 data class ChannelsPageDto(
     val channels: List<ChannelDto> = emptyList(),
+    val channelVersion: Int? = null,
+    val userId: String? = null,
+    val mineOnly: Boolean? = null,
+    val hasMore: Boolean? = null,
+    val nextCursor: String? = null,
 )
 
 /** POST /api/channels → 201 { channel: ChannelSummary & { conversationId } }. */

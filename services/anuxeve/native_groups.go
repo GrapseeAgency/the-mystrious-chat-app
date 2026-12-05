@@ -135,6 +135,7 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
   if errors.Is(err,sql.ErrNoRows){return fail(404,"Member unavailable.")};if err!=nil{return err}
   if b.ExpectedRole!=nil&&(gone||targetRole!=*b.ExpectedRole){return fail(409,"This membership changed. Review the current group roster.")}
   if !gone{
+   if leave&&targetRole=="admin"{if err=protectNativeChannelAdmin(ctx,tx,room);err!=nil{return err}}
    if !leave&&targetRole=="admin"{return fail(403,"Demote the member first.")}
    if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET left_at=now() WHERE room_id=$1 AND account_id=$2",room,peer);err!=nil{return err};count--
    confirmMember(targetRole,"",false)

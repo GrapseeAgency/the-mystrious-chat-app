@@ -2166,15 +2166,36 @@ public struct PulseAPIClient: Sendable {
 
     /// GET /api/channels?userId=[&mine=1] - the broadcast directory
     /// (memberCount desc, createdAt desc; viewer-aware isSubscribed/unread).
-    public func channels(mineOnly: Bool = false) async throws -> [WireChannelSummary] {
-        var path = "/api/channels?userId=\(userId)"
+    public func channelsPage(mineOnly: Bool = false, cursor: String? = nil) async throws -> WireChannelsPage {
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
+        var path = "/api/channels?userId=\(q(userId))"
         if mineOnly { path += "&mine=1" }
-        let page: WireChannelsPage = try await get(path)
-        return page.channels
+        if let cursor { path += "&cursor=\(q(cursor))" }
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WireChannelsPage.self, from: data)
+        if let version = page.channelVersion {
+            guard version == 1, page.userId == userId, page.mineOnly == mineOnly, page.channels.count <= 40,
+                  page.channels.allSatisfy({ row in
+                    row.id.hasPrefix("g_") && row.conversationId == row.id && (row.revision ?? -1) >= 0 &&
+                    (row.memberCount ?? 0) > 0 && (!mineOnly || row.isSubscribed == true) &&
+                    (row.isSubscribed == true || (row.unread != true && row.photo == nil && row.preview == nil))
+                  }) else { throw CocoaError(.coderInvalidValue) }
+            try validateFeedPage(version: version, more: page.hasMore, next: page.nextCursor, cursor: cursor)
+        } else if cursor != nil { throw CocoaError(.coderInvalidValue) }
+        guard page.channels.allSatisfy({ !$0.id.isEmpty }), Set(page.channels.map(\.id)).count == page.channels.count else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        try Task.checkCancellation()
+        return page
+    }
+
+    public func channels(mineOnly: Bool = false) async throws -> [WireChannelSummary] {
+        try await channelsPage(mineOnly: mineOnly).channels
     }
 
     /// POST /api/channels { userId, name(2-40), description?(≤200), photo? }
-    /// → 201 { channel } - creator lands as admin + the first post is real.
+    /// → 201 { channel } - creator lands as admin with an empty history.
     private func channelCreationIntent(name: String, description: String, photoPath: String?) -> [String] {
         [PulseWalletOperations.gatewayKey(baseURL), userId, "conversation-channel",
          name.trimmingCharacters(in: .whitespacesAndNewlines), description.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -2182,11 +2203,12 @@ public struct PulseAPIClient: Sendable {
     }
 
     public func createChannel(name: String, description: String, photoPath: String?) async throws -> WireChannelSummary {
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
         let intent = channelCreationIntent(name: name, description: description, photoPath: photoPath)
         let id = try await creationOperations.begin(intent)
         var body: [String: Any] = ["userId": userId, "name": name, "description": description, "clientId": id]
         if let photoPath, !photoPath.isEmpty { body["photo"] = photoPath }
-        let data = try await postRoomCreation("/api/channels/create-v2", body: body, intent: intent, id: id)
+        let data = try await postRoomCreation("/api/channels/create-v2", body: body, intent: intent, id: id, rejectsRedirects: true)
         let ack = try decoder.decode(ConversationCreationAck.self, from: data)
         let created = try decoder.decode(WireChannelCreated.self, from: data)
         guard ack.clientId == id, var channel = created.channel, let room = created.conversation,
@@ -2195,6 +2217,18 @@ public struct PulseAPIClient: Sendable {
               room.members.contains(where: { $0.id == userId }), channel.isSubscribed == true,
               (channel.memberCount ?? 0) > 0 else {
             throw Failure(kind: .validation, message: "Channel creation receipt wasn't confirmed. Retry the same details.")
+        }
+        if let version = created.channelVersion {
+            guard version == 1, created.userId == userId, (channel.revision ?? -1) >= 0 else {
+                throw CocoaError(.coderInvalidValue)
+            }
+            if !ack.replayed {
+                guard channel.name == name.trimmingCharacters(in: .whitespacesAndNewlines),
+                      (channel.description ?? "") == description.trimmingCharacters(in: .whitespacesAndNewlines),
+                      (channel.photo ?? "") == (photoPath ?? "").trimmingCharacters(in: .whitespacesAndNewlines) else {
+                    throw CocoaError(.coderInvalidValue)
+                }
+            }
         }
         channel.creationClientId = id; channel.creationConversation = room
         try Task.checkCancellation()
@@ -2207,8 +2241,11 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// POST /api/channels/{id}/subscribe { userId } → { already, memberCount }.
-    public func subscribeChannel(_ id: String) async throws -> WireSubscribeResult {
-        let data = try await postRaw("/api/channels/\(q(id))/subscribe", body: ["userId": userId])
+    public func subscribeChannel(_ id: String, expectedRevision: Int? = nil) async throws -> WireSubscribeResult {
+        var body: [String: Any] = ["userId": userId]
+        if let expectedRevision { body["expectedRevision"] = expectedRevision }
+        let data = try await postRaw("/api/channels/\(q(id))/subscribe", body: body, rejectsRedirects: true)
+        try validateChannelMembership(data, id: id, subscribed: true, expected: expectedRevision)
         let result = try decoder.decode(WireSubscribeResult.self, from: data)
         guard result.already != nil, let count = result.memberCount, count > 0 else {
             throw Failure(kind: .server, message: "Channel membership couldn't be confirmed. Refresh before retrying.")
@@ -2216,15 +2253,36 @@ public struct PulseAPIClient: Sendable {
         return result
     }
 
-    /// DELETE /api/channels/{id}/subscribe { userId } → { ok, memberCount }.
-    /// Last-admin leave is blocked server-side with the honest 403 copy.
-    public func unsubscribeChannel(_ id: String) async throws -> WireUnsubscribeResult {
-        let data = try await deleteRaw("/api/channels/\(q(id))/subscribe", body: ["userId": userId])
+    public func unsubscribeChannel(_ id: String, expectedRevision: Int? = nil) async throws -> WireUnsubscribeResult {
+        var body: [String: Any] = ["userId": userId]
+        if let expectedRevision { body["expectedRevision"] = expectedRevision }
+        let data = try await deleteRaw("/api/channels/\(q(id))/subscribe", body: body, rejectsRedirects: true)
+        try validateChannelMembership(data, id: id, subscribed: false, expected: expectedRevision)
         let result = try decoder.decode(WireUnsubscribeResult.self, from: data)
         guard result.ok == true, let count = result.memberCount, count >= 0 else {
             throw Failure(kind: .server, message: "Leaving the channel couldn't be confirmed. Refresh before retrying.")
         }
         return result
+    }
+
+    private func validateChannelMembership(_ data: Data, id: String, subscribed: Bool, expected: Int?) throws {
+        struct Proof: Decodable {
+            let channelVersion: Int?
+            let userId: String?
+            let channelId: String?
+            let isSubscribed: Bool?
+            let previousRevision: Int?
+            let revision: Int?
+        }
+        let proof = try decoder.decode(Proof.self, from: data)
+        if proof.channelVersion == nil && expected == nil { return }
+        guard proof.channelVersion == 1, proof.userId == userId, proof.channelId == id,
+              proof.isSubscribed == subscribed, let before = proof.previousRevision, let after = proof.revision,
+              before >= 0, after >= before, after - before <= 1,
+              expected.map({ $0 == before || ($0 >= 0 && before > $0 && before - $0 == 1 && before == after) }) ?? true else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        try Task.checkCancellation()
     }
 
     private func checkedInviteCode(_ code: String) throws -> String {
@@ -3991,8 +4049,9 @@ public struct PulseAPIClient: Sendable {
     // MARK: games
 
     /// POST /api/games { userId, conversationId, game, opponentId? } → { match, message }.
-    private func postRoomCreation(_ path: String, body: [String: Any], intent: [String], id: String) async throws -> Data {
-        do { return try await postRaw(path, body: body) }
+    private func postRoomCreation(_ path: String, body: [String: Any], intent: [String], id: String,
+                                  rejectsRedirects: Bool = false) async throws -> Data {
+        do { return try await postRaw(path, body: body, rejectsRedirects: rejectsRedirects) }
         catch let failure as Failure {
             if failure.status == 410, failure.code == "creation_gone" {
                 guard failure.receiptClientId == id else {
