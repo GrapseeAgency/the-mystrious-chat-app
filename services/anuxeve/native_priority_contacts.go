@@ -84,20 +84,39 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  after:=r.URL.Query().Get("after")
+ mode:=r.URL.Query().Get("view")
+ if mode!=""&&mode!="available"{return fail(400,"Invalid priority contacts view.")}
+ available:=mode=="available"
  if after!=""&&!nativeCursorID.MatchString(after){return fail(400,"Invalid priority contact page.")}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead})
  if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  const pageSize=30
- rows,err:=tx.QueryContext(ctx,`SELECT p.peer_id,a.name,a.username,p.revision,p.connection_revision
+ query:=`SELECT p.peer_id,a.name,a.username,p.revision,p.connection_revision
   FROM native_priority_contacts p JOIN accounts a ON a.id=p.peer_id
   WHERE p.account_id=$1 AND p.enabled AND ($2='' OR p.peer_id>$2)
    AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND c.revision=p.connection_revision
     AND ((c.low_id=$1 AND c.high_id=p.peer_id) OR (c.high_id=$1 AND c.low_id=p.peer_id)))
    AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=p.peer_id)
     OR (b.blocked=$1 AND b.blocker=p.peer_id))
-  ORDER BY p.peer_id LIMIT $3`,owner,after,pageSize+1)
+  ORDER BY p.peer_id LIMIT $3`
+ if available{
+  // Return only current accepted contacts, carrying the exact state reviewed
+  // by the owner. Never include blocked, pending or already-priority accounts.
+  query=`WITH peers AS (
+   SELECT CASE WHEN low_id=$1 THEN high_id ELSE low_id END AS peer_id,revision
+   FROM connections WHERE state='accepted' AND (low_id=$1 OR high_id=$1)
+  )
+  SELECT c.peer_id,a.name,a.username,coalesce(p.revision,0),c.revision
+  FROM peers c JOIN accounts a ON a.id=c.peer_id
+  LEFT JOIN native_priority_contacts p ON p.account_id=$1 AND p.peer_id=c.peer_id
+  WHERE ($2='' OR c.peer_id>$2) AND NOT coalesce(p.enabled AND p.connection_revision=c.revision,false)
+   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=c.peer_id)
+    OR (b.blocked=$1 AND b.blocker=c.peer_id))
+  ORDER BY c.peer_id LIMIT $3`
+ }
+ rows,err:=tx.QueryContext(ctx,query,owner,after,pageSize+1)
  if err!=nil{return err};defer rows.Close()
  entries:=make([]nativePriorityListEntry,0,pageSize+1)
  for rows.Next(){
@@ -110,6 +129,6 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  var next any
  if len(entries)>pageSize{entries=entries[:pageSize];next=entries[len(entries)-1].PeerID}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"priorityVersion":1,"userId":owner,"after":after,"entries":entries,"next":next})
+ respond(w,200,map[string]any{"priorityVersion":1,"userId":owner,"after":after,"entries":entries,"next":next,"available":available})
  return nil
 }

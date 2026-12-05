@@ -7672,8 +7672,8 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Circle save not confirmed"))}
     }
-    override suspend fun nativePriorityContacts(after:String?) =
-        ownedAccountRequest(typedFailure=true) { owner -> api.nativePriorityContacts(owner,after) }
+    override suspend fun nativePriorityContacts(after:String?,available:Boolean) =
+        ownedAccountRequest(typedFailure=true) { owner -> api.nativePriorityContacts(owner,after,available) }
 
     override suspend fun nativePriorityContact(peer: String) =
         ownedAccountRequest(typedFailure = true) { owner -> api.nativePriorityContact(owner, peer) }

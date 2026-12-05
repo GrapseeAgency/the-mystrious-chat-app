@@ -102,6 +102,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
     key(bound,owner,epoch){
         val scope=rememberCoroutineScope()
         var expanded by remember{mutableStateOf(false)}
+        var adding by remember{mutableStateOf(false)}
         var page by remember{mutableStateOf<NativePriorityList?>(null)}
         var busy by remember{mutableStateOf(false)}
         var error by remember{mutableStateOf<String?>(null)}
@@ -120,9 +121,10 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         fun owns()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
         fun active()=owns()&&expanded&&foreground&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
         suspend fun fetch(after:String?,ticket:Long){
-            val result=bound.nativePriorityContacts(after)
+            val available=adding
+            val result=bound.nativePriorityContacts(after,available)
             currentCoroutineContext().ensureActive()
-            if(active()&&visibility==ticket){
+            if(active()&&visibility==ticket&&adding==available){
                 result.onSuccess{page=it}.onFailure{page=null;error="Couldn’t load priority contacts."}
             }
         }
@@ -132,7 +134,8 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             val ticket=visibility
             scope.launch{try{fetch(after,ticket)}finally{busy=false}}
         }
-        fun remove(entry:NativePriorityListEntry){
+        fun apply(entry:NativePriorityListEntry){
+            val enabled=adding
             val connectionRevision=entry.connectionRevision ?: return
             if(!active()||busy||page?.entries?.contains(entry)!=true)return
             busy=true;error=null;reviewed=null;page=null
@@ -140,33 +143,39 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             scope.launch{
                 try{
                     if(!active()||visibility!=ticket)return@launch
-                    val result=bound.setNativePriorityContact(entry.peerId,false,entry.revision,connectionRevision)
+                    val result=bound.setNativePriorityContact(entry.peerId,enabled,entry.revision,connectionRevision)
                     currentCoroutineContext().ensureActive()
                     if(active()&&visibility==ticket){
                         if(result.isSuccess)fetch(null,ticket)
-                        else error="Removal wasn’t confirmed. Refresh before trying again."
+                        else error="The change wasn’t confirmed. Refresh before trying again."
                     }
                 }finally{busy=false}
             }
         }
-        LaunchedEffect(expanded,foreground,busy){
+        LaunchedEffect(expanded,foreground,busy,adding){
             if(active()&&!busy&&page==null&&error==null)load(null)
         }
         if(owns())Column(modifier.fillMaxWidth()){
-            Text("Add priority contacts from their profiles. Chat mute and Do Not Disturb still apply.",
+            Text("Manage which contacts can reach you during Quiet Hours. Chat mute and Do Not Disturb still apply.",
                 color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
             TextButton(enabled=!busy,onClick={
                 expanded=!expanded
-                if(!expanded){page=null;error=null;reviewed=null}
+                if(!expanded){adding=false;page=null;error=null;reviewed=null}
             }){Text(if(expanded)"Hide priority contacts" else "Manage priority contacts")}
             if(expanded&&foreground){
+                TextButton(enabled=!busy,onClick={
+                    adding=!adding;visibility++;page=null;reviewed=null;error=null
+                }){Text(if(adding)"Back to priority contacts" else "Add a priority contact")}
                 if(busy)Text("Updating priority contacts…",color=MirrorArt.TextSoft)
                 error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
                 page?.let{snapshot->
-                    if(snapshot.entries.isEmpty())Text(if(snapshot.after.isEmpty())"No priority contacts." else "No more priority contacts.",color=MirrorArt.TextSoft)
+                    if(snapshot.entries.isEmpty())Text(
+                        if(snapshot.after.isNotEmpty())"No more contacts."
+                        else if(adding)"No other eligible contacts." else "No priority contacts.",
+                        color=MirrorArt.TextSoft)
                     snapshot.entries.forEach{entry->
                         val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
-                        TextButton(enabled=!busy&&entry.connectionRevision!=null,onClick={if(active())reviewed=entry}){Text("Remove $label")}
+                        TextButton(enabled=!busy&&entry.connectionRevision!=null,onClick={if(active())reviewed=entry}){Text(if(adding)"Add $label" else "Remove $label")}
                     }
                     snapshot.next?.let{next->TextButton(enabled=!busy,onClick={load(next)}){Text("Next contacts")}}
                 }
@@ -175,10 +184,11 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         }
         reviewed?.takeIf{active()}?.let{entry->
             val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
-            AlertDialog(onDismissRequest={reviewed=null},title={Text("Remove priority contact?")},
-                text={Text("$label can still message you. Quiet Hours will apply normally.")},
+            AlertDialog(onDismissRequest={reviewed=null},title={Text(if(adding)"Add priority contact?" else "Remove priority contact?")},
+                text={Text(if(adding)"Direct alerts from $label can come through Quiet Hours."
+                    else "$label can still message you. Quiet Hours will apply normally.")},
                 dismissButton={TextButton(onClick={reviewed=null}){Text("Cancel")}},
-                confirmButton={TextButton(onClick={remove(entry)}){Text("Remove")}})
+                confirmButton={TextButton(onClick={apply(entry)}){Text(if(adding)"Add" else "Remove")}})
         }
     }
 }

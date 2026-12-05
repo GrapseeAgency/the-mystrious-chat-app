@@ -772,14 +772,15 @@ data class NativePriorityListEntry(val peerId:String,val name:String,val usernam
 @Serializable
 data class NativePriorityList(
     val priorityVersion:Int,val userId:String,val after:String,
-    val entries:List<NativePriorityListEntry>,val next:String?=null,
+    val entries:List<NativePriorityListEntry>,val next:String?=null,val available:Boolean=false,
 ) {
-    fun confirmed(owner:String, cursor:String?):NativePriorityList {
+    fun confirmed(owner:String, cursor:String?, expectedAvailable:Boolean=false):NativePriorityList {
         val id=Regex("[A-Za-z0-9_-]{1,128}")
-        require(priorityVersion==1&&userId==owner&&after==cursor.orEmpty()&&entries.size<=30)
+        require(priorityVersion==1&&userId==owner&&after==cursor.orEmpty()&&entries.size<=30&&available==expectedAvailable)
         require(entries.map{it.peerId}.toSet().size==entries.size)
-        require(entries.all{it.peerId!=owner&&it.peerId!=after&&id.matches(it.peerId)&&it.revision>0&&
-            (it.connectionRevision==null||it.connectionRevision>0)})
+        require(entries.all{it.peerId!=owner&&it.peerId!=after&&id.matches(it.peerId)&&
+            (if (available) it.revision>=0 && (it.connectionRevision ?: 0)>0
+             else it.revision>0 && (it.connectionRevision==null||it.connectionRevision>0))})
         require(next==null||(entries.size==30&&next==entries.lastOrNull()?.peerId))
         return this
     }

@@ -2366,9 +2366,10 @@ class PulseApi(
         post("/api/anuxeve/story-circles",buildJsonObject{
           put("mode",mode);put("revision",revision);put("peerIds",JsonArray(peerIds.map{JsonPrimitive(it)}))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet())}}
-    suspend fun nativePriorityContacts(owner:String,after:String?):PulseResult<app.pulse.protocol.NativePriorityList> =
-        get("/api/anuxeve/priority-contacts"+(after?.let{"?after="+anuxeveQuery(it)}?:"")) {
-            PulseJson.decodeFromString(app.pulse.protocol.NativePriorityList.serializer(),it).confirmed(owner,after)
+    suspend fun nativePriorityContacts(owner:String,after:String?,available:Boolean=false):PulseResult<app.pulse.protocol.NativePriorityList> =
+        get("/api/anuxeve/priority-contacts?after="+anuxeveQuery(after.orEmpty())+
+            (if (available) "&view=available" else "")) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativePriorityList.serializer(),it).confirmed(owner,after,available)
         }
 
     suspend fun nativePriorityContact(owner: String, peer: String): PulseResult<app.pulse.protocol.NativePriorityContact> =

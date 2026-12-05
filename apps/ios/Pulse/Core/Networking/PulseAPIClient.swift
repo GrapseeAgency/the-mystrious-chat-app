@@ -1621,9 +1621,10 @@ public struct PulseAPIClient: Sendable {
         return audio
     }
 
-    func nativePriorityContacts(after:String?=nil) async throws -> NativePriorityListReceipt {
-        let value:NativePriorityListReceipt=try await get("/api/anuxeve/priority-contacts"+(after.map{"?after="+q($0)} ?? ""))
-        guard value.confirmed(owner:userId,cursor:after) else{throw CocoaError(.coderInvalidValue)}
+    func nativePriorityContacts(after:String?=nil, available:Bool=false) async throws -> NativePriorityListReceipt {
+        let path="/api/anuxeve/priority-contacts?after="+q(after ?? "")+(available ? "&view=available" : "")
+        let value:NativePriorityListReceipt=try await get(path)
+        guard value.confirmed(owner:userId,cursor:after,expectedAvailable:available) else{throw CocoaError(.coderInvalidValue)}
         return value
     }
 
@@ -5138,11 +5139,14 @@ struct NativePriorityListEntry:Decodable,Sendable,Identifiable{
 struct NativePriorityListReceipt:Decodable,Sendable{
     let priorityVersion:Int,userId:String,after:String
     let entries:[NativePriorityListEntry],next:String?
-    func confirmed(owner:String,cursor:String?)->Bool{
+    let available:Bool?
+    func confirmed(owner:String,cursor:String?,expectedAvailable:Bool=false)->Bool{
         priorityVersion==1 && userId==owner && after==(cursor ?? "") && entries.count<=30 &&
-        Set(entries.map(\.peerId)).count==entries.count &&
-        entries.allSatisfy{$0.peerId != owner && $0.peerId != after && $0.revision>0 &&
-            ($0.connectionRevision.map { $0 > 0 } ?? true) && $0.peerId.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil} &&
+        (available ?? false)==expectedAvailable && Set(entries.map(\.peerId)).count==entries.count &&
+        entries.allSatisfy{$0.peerId != owner && $0.peerId != after &&
+            (expectedAvailable ? ($0.revision>=0 && ($0.connectionRevision ?? 0)>0) :
+                ($0.revision>0 && ($0.connectionRevision.map { $0 > 0 } ?? true))) &&
+            $0.peerId.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil} &&
         (next==nil || (entries.count==30 && next==entries.last?.peerId))
     }
 }
