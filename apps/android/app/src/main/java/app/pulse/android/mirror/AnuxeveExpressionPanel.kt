@@ -397,7 +397,7 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
         Text("Activity status",style=MaterialTheme.typography.titleSmall)
         if(state!=null){
             Text(when{
-                state.eligible!=true&&state.sharing==true->"Activity isn’t shared while your presence is hidden. Sharing resumes when you show your presence again unless you turn it off here."
+                state.eligible!=true&&state.sharing==true->"Activity isn’t shared while your presence is hidden. Check this setting again if you make your presence visible."
                 state.eligible!=true->"Unavailable while your presence is hidden."
                 state.sharing==true->"Your connections can see when you’re using Anuxeve or listening to profile audio."
                 else->"Off. Your connections don’t see your current activity."

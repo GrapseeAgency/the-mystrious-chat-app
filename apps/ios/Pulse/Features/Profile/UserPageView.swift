@@ -674,7 +674,7 @@ struct NativeActivityPresencePanel: View {
                         if status.sharing == true {
                             Text(status.eligible == true
                                 ? "Your connections can see when you’re using Anuxeve or listening to profile audio."
-                                : "Activity isn’t shared while your presence is hidden. Sharing resumes when you show your presence again unless you turn it off here.")
+                                : "Activity isn’t shared while your presence is hidden. Check this setting again if you make your presence visible.")
                                 .font(.footnote)
                             Button("Turn off sharing") { change(false) }.disabled(request != nil)
                         } else if status.eligible == true {
