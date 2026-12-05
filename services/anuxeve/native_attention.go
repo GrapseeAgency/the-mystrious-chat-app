@@ -135,6 +135,7 @@ func(s *server) nativeMarkReadPrivately(w http.ResponseWriter,r *http.Request)er
  return s.nativeMarkReadWithPrivacy(w,r,true)
 }
 func(s *server) nativeMarkReadWithPrivacy(w http.ResponseWriter,r *http.Request,private bool)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  var b struct{UserID string `json:"userId"`;Mode string `json:"mode"`;MessageID *string `json:"messageId,omitempty"`;ReadIntent string `json:"readIntent"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")}
@@ -168,6 +169,7 @@ func(s *server) nativeMarkReadWithPrivacy(w http.ResponseWriter,r *http.Request,
  respond(w,200,result);return nil
 }
 func(s *server) nativeMarkUnread(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  var b struct{UserID string `json:"userId"`;On *bool `json:"on"`;ReadIntent string `json:"readIntent"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")};if b.On==nil{return fail(400,"Choose unread state.")}

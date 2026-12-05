@@ -5654,8 +5654,15 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun markRead(conversationId: String): Result<Unit> = acknowledgeRead(conversationId, null)
 
+    private suspend fun <T> signedRoomAttention(request: suspend (PulseApi, String) -> PulseResult<T>): Result<T> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        val response = inSignedGateway(binding) { request(it, binding.account.owner) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(response)
+    }
+
     override suspend fun readStateSnapshot(conversationId: String, threadId: String?, topicId: String?): Result<Int> =
-        ownedPeerRequest { api.readStateSnapshot(conversationId, it, threadId, topicId) }
+        signedRoomAttention { bound, owner -> bound.readStateSnapshot(conversationId, owner, threadId, topicId) }
 
     override fun boundMessageNotificationProofs(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
@@ -5683,7 +5690,7 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun readScopeState(conversationId: String, threadId: String?, topicId: String?): Result<app.pulse.domain.model.ReadScopeState> =
-        ownedPeerRequest { api.readScopeState(conversationId, it, threadId, topicId) }.map { snapshot ->
+        signedRoomAttention { bound, owner -> bound.readScopeState(conversationId, owner, threadId, topicId) }.map { snapshot ->
             app.pulse.domain.model.ReadScopeState(snapshot.unreadCount, snapshot.firstUnreadMessageId,
                 snapshot.unreadExpirations.map { app.pulse.domain.model.UnreadExpiration(
                     messageExpiryEpochMs(it.expiresAt) ?: Long.MIN_VALUE, it.count) })
@@ -5736,16 +5743,17 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun refreshMessageReceiptSnapshot(conversationId: String, messageId: String): Result<app.pulse.domain.sync.MessageReceiptSnapshot> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
         if (messageId.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX))
             return Result.success(app.pulse.domain.sync.MessageReceiptSnapshot(true, emptyList()))
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner }
+            ?: return Result.failure(IllegalStateException("No signed-in room session"))
         return try {
             val (watermark, snapshotVersion) = messageCacheMutex.withLock {
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
                 messageEventClock.get() to (messageSnapshotVersions[messageId] ?: 0L)
             }
-            val response = api.messageReadState(conversationId, owner, messageId)
-            requireConversationOwner(owner, epoch)
+            val response = inSignedGateway(binding) { it.messageReadState(conversationId, owner, messageId) }
+            requireSignedRoomRead(binding)
             val available: Boolean
             val proof: List<String>
             when (response) {
@@ -5755,7 +5763,7 @@ class PulseRepositoryImpl constructor(
             messageCacheMutex.withLock {
                 database.withTransaction {
                     kotlin.coroutines.coroutineContext.ensureActive()
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     // A later exact ACK/event owns this row; never replace it with
                     // an earlier GET, even if another message has also changed.
                     if ((messageEventRevisions[messageId] ?: 0L) > watermark ||
@@ -5769,20 +5777,21 @@ class PulseRepositoryImpl constructor(
                     // Even an unchanged/uncached negative is a newer observation.
                     // Otherwise a page already in flight can reinstall older proof.
                     messageEventRevisions[messageId] = messageEventClock.incrementAndGet()
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     true
                 }.also { messageCacheChanges.value = messageEventClock.get() }
             }.let { accepted ->
+                requireSignedRoomRead(binding)
                 if (accepted) Result.success(app.pulse.domain.sync.MessageReceiptSnapshot(available, proof))
                 else Result.failure(IllegalStateException("Message read snapshot was superseded"))
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
     }
 
-    private suspend fun acknowledgeConfirmedRead(entry: Wave7CacheEntity, read: QueuedRead, epoch: String) {
+    private suspend fun acknowledgeConfirmedRead(entry: Wave7CacheEntity, read: QueuedRead, binding: SignedGatewayBinding) {
         messageCacheMutex.withLock {
             database.withTransaction {
-                requireConversationOwner(read.owner, epoch)
+                requireSignedRoomRead(binding)
                 val current = messageDao.byId(read.message)?.toDomain()
                 val updated = app.pulse.domain.sync.confirmedReadObservation(current, read.room, read.message, read.intent)
                 if (updated != null) {
@@ -5790,16 +5799,22 @@ class PulseRepositoryImpl constructor(
                     messageDao.upsertAll(listOf(MessageEntity.from(updated, reactionsJsonOf(updated))))
                 }
                 wave7Dao.acknowledgeReadIntent(entry.key, entry.json)
-                requireConversationOwner(read.owner, epoch)
+                requireSignedRoomRead(binding)
             }
             messageCacheChanges.value = messageEventClock.get()
         }
     }
 
     private suspend fun flushReadJournal() = readReplayMutex.withLock {
-        val owner = viewerId ?: return@withLock
-        val epoch = attachmentSession
-        if (sessionTokenStore.cached.isNullOrBlank() || sessionTokenStore.invalidated.value) return@withLock
+        val binding = captureSignedGateway() ?: return@withLock
+        val owner = binding.account.owner
+        suspend fun journalWrite(action: suspend () -> Unit) {
+            database.withTransaction {
+                requireSignedRoomRead(binding)
+                action()
+                requireSignedRoomRead(binding)
+            }
+        }
         if (android.os.SystemClock.elapsedRealtime() < readReplayRetryAt) {
             scheduleSelfHeal()
             return@withLock
@@ -5808,29 +5823,31 @@ class PulseRepositoryImpl constructor(
         var deferred = 0
         try {
             for (entry in wave7Dao.readJournal("read-journal:v1|$owner|")) {
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
                 val read = runCatching { PulseJson.decodeFromString(QueuedRead.serializer(), entry.json) }.getOrNull()
                 if (read == null || read.owner != owner) {
-                    wave7Dao.acknowledgeReadIntent(entry.key, entry.json)
+                    journalWrite { wave7Dao.acknowledgeReadIntent(entry.key, entry.json) }
                     continue
                 }
                 // Replay only the durable original intent, never prepare a fresh fence.
                 val privateRead = !read.shareReceipt || pulsePrefs.first().readReceipts != true
-                requireConversationOwner(owner, epoch)
-                val response = api.markRead(read.room, owner, read.message, read.minimumReadAt, read.intent, privateRead)
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
+                val response = inSignedGateway(binding) {
+                    it.markRead(read.room, owner, read.message, read.minimumReadAt, read.intent, privateRead)
+                }
+                requireSignedRoomRead(binding)
                 val failure = (response as? PulseResult.Failure)?.let { apiExceptionOf(it) }
                 if (response is PulseResult.Success || (response as? PulseResult.Failure)
                     ?.retiresRead(read.owner, read.room, read.message, read.intent) == true) {
                     settledRooms += read.room
                     conversationSnapshots.invalidate(read.room)
-                    if (response is PulseResult.Success) acknowledgeConfirmedRead(entry, read, epoch)
-                    else wave7Dao.acknowledgeReadIntent(entry.key, entry.json)
+                    if (response is PulseResult.Success) acknowledgeConfirmedRead(entry, read, binding)
+                    else journalWrite { wave7Dao.acknowledgeReadIntent(entry.key, entry.json) }
                 } else {
                     // Keep the failed observation, but move it behind untouched
                     // work even across process death. Refusal is never Seen.
-                    wave7Dao.deferReadIntent(entry.key, entry.json, "read-journal:v1|$owner|")
-                    requireConversationOwner(owner, epoch)
+                    journalWrite { wave7Dao.deferReadIntent(entry.key, entry.json, "read-journal:v1|$owner|") }
+                    requireSignedRoomRead(binding)
                     readReplayRetryAt = maxOf(readReplayRetryAt, android.os.SystemClock.elapsedRealtime() + maxOf(SELF_HEAL_MS,
                         app.pulse.domain.sync.visibleReadRetryDelay(failure, 1) ?: SELF_HEAL_MS))
                     scheduleSelfHeal()
@@ -5843,7 +5860,7 @@ class PulseRepositoryImpl constructor(
         } finally {
             // Publish once per room/batch, including a valid server settlement
             // whose local journal deletion failed. No optimistic count or Seen.
-            if (viewerId == owner && attachmentSession == epoch) settledRooms.forEach(::noteReadStateChanged)
+            if (signedGatewayCurrent(binding)) settledRooms.forEach(::noteReadStateChanged)
         }
     }
 
@@ -5885,21 +5902,27 @@ class PulseRepositoryImpl constructor(
                 scheduleReadReplay()
                 return Result.success(Unit)
             }
-            requireConversationOwner(owner, epoch)
+            val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
+                ?: return Result.failure(IllegalStateException("No signed-in room session"))
+            requireSignedRoomRead(binding)
             conversationSnapshots.invalidate(conversationId)
             val result = try {
-                when (val response = api.markRead(conversationId, owner, messageId, anchor?.createdAt, readIntent, privateRead = !shareReceipt)) {
+                val response = inSignedGateway(binding) {
+                    it.markRead(conversationId, owner, messageId, anchor?.createdAt, readIntent, privateRead = !shareReceipt)
+                }
+                requireSignedRoomRead(binding)
+                when (response) {
                     is PulseResult.Success -> Result.success(Unit)
                     is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
                 }
             } finally {
-                if (viewerId == owner && attachmentSession == epoch) {
+                if (signedGatewayCurrent(binding)) {
                     // A lost response can follow a committed frozen-ID mark-all.
                     // Refresh truth on either outcome; never invent a local zero
                     // or automatically prepare/retry a newer user intent.
                     noteReadStateChanged(conversationId)
                     scope.launch {
-                        requireConversationOwner(owner, epoch)
+                        requireSignedRoomRead(binding)
                         refreshMessages(conversationId, limit = 200)
                     }
                 }
@@ -6055,12 +6078,17 @@ class PulseRepositoryImpl constructor(
         confirmedPreferenceChange(conversationId, request = { api.setConversationArchived(conversationId, it, archived) },
             apply = { row, receipt -> row.copy(isArchived = receipt.timestamp != null) })
 
-    override suspend fun markUnread(conversationId: String, on: Boolean): Result<Unit> =
-        withRoomMutation(conversationId) { owner, epoch ->
-            when (val receipt = api.markUnread(conversationId, owner, on)) {
+    override suspend fun markUnread(conversationId: String, on: Boolean): Result<Unit> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        return withRoomMutation(conversationId) { owner, epoch ->
+            check(binding.account.owner == owner && binding.account.epoch == epoch) { "Read session changed" }
+            requireSignedRoomRead(binding)
+            val receipt = inSignedGateway(binding) { it.markUnread(conversationId, owner, on) }
+            requireSignedRoomRead(binding)
+            when (receipt) {
                 is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
                 is PulseResult.Success -> {
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     // This ACK proves our command committed, not that another
                     // device hasn't already changed the marker again. Publish
                     // current server truth rather than repainting the requested flag.
@@ -6072,11 +6100,12 @@ class PulseRepositoryImpl constructor(
                         // The mutation wrapper schedules reconciliation; don't invent a snapshot.
                         Unit
                     }
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     Result.success(Unit)
                 }
             }
         }
+    }
 
     // Wave 6 route fixes (audit A): block carries the ACTOR in the body, and
     // unblock is DELETE /block?userId= - POST /unblock does NOT exist on the

@@ -898,7 +898,7 @@ class PulseApi(
     suspend fun readScopeState(conversationId: String, userId: String, threadId: String? = null, topicId: String? = null): PulseResult<app.pulse.protocol.ReadStateSnapshotDto> {
         fun q(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
         val query = "userId=${q(userId)}" + (threadId?.let { "&threadId=${q(it)}" } ?: "") + (topicId?.let { "&topicId=${q(it)}" } ?: "")
-        return get("/api/conversations/${q(conversationId)}/read-state?$query") { raw ->
+        return get("/api/conversations/${q(conversationId)}/read-state?$query", fresh = true) { raw ->
             val receipt = PulseJson.decodeFromString(app.pulse.protocol.ReadStateSnapshotDto.serializer(), raw)
             requireReadContract(receipt.readStateVersion == 1 && receipt.conversationId == conversationId && receipt.userId == userId &&
                 receipt.threadId == threadId && receipt.topicId == topicId && receipt.unreadCount >= 0 &&
@@ -912,7 +912,7 @@ class PulseApi(
 
     suspend fun messageReadState(conversationId: String, userId: String, messageId: String): PulseResult<MessageReadStateSnapshot> {
         fun q(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
-        return get("/api/messages/${q(messageId)}/read-state?userId=${q(userId)}&conversationId=${q(conversationId)}") { raw ->
+        return get("/api/messages/${q(messageId)}/read-state?userId=${q(userId)}&conversationId=${q(conversationId)}", fresh = true) { raw ->
             val fields = PulseJson.parseToJsonElement(raw) as? JsonObject
             requireReadContract(fields?.get("messageReadStateVersion") == JsonPrimitive(1) &&
                 fields?.get("conversationId") == JsonPrimitive(conversationId) && fields?.get("userId") == JsonPrimitive(userId) &&
@@ -941,7 +941,7 @@ class PulseApi(
     }
 
     suspend fun captureReadIntent(conversationId: String, userId: String): PulseResult<String> =
-        get("/api/conversations/${java.net.URLEncoder.encode(conversationId, "UTF-8")}/read-intent?userId=${java.net.URLEncoder.encode(userId, "UTF-8")}") { raw ->
+        get("/api/conversations/${java.net.URLEncoder.encode(conversationId, "UTF-8")}/read-intent?userId=${java.net.URLEncoder.encode(userId, "UTF-8")}", fresh = true) { raw ->
             val strict = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
             val fields = strict.parseToJsonElement(raw) as? JsonObject
             requireReadContract(fields?.get("readIntentVersion") == JsonPrimitive(2) &&
@@ -993,7 +993,7 @@ class PulseApi(
             is PulseResult.Failure -> return captured
         }
         // A legacy gateway must never interpret a private replay as a public read.
-        val path = "/api/conversations/$conversationId/read-state" + if (privateRead) "/private" else ""
+        val path = "/api/conversations/${roomReadPath(conversationId)}/read-state" + if (privateRead) "/private" else ""
         return post(path, jsonOf("userId" to userId,
             "mode" to if (messageId == null) "all" else "visible", "messageId" to messageId, "readIntent" to intent)) { raw ->
             val strict = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }

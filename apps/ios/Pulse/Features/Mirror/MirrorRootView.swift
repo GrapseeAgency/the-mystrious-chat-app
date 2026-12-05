@@ -1067,7 +1067,9 @@ struct MirrorRowOptions: View {
                     perform { try await $0.markUnread(conversationId: row.id, on: !row.manualUnread) }
                 }
                 MirrorPanelOption(icon: "checkmark.circle", label: "Mark as read") {
-                    perform(readAll: true) { try await $0.markRead(conversationId: row.id) }
+                    perform(readAll: true) {
+                        try await $0.markRead(conversationId: row.id, privateRead: !session.mayShareOutgoingReadReceipt)
+                    }
                 }
                 MirrorPanelOption(icon: "bell.slash", label: "Mute notifications") { muteStrip = true }
             }
@@ -1083,24 +1085,26 @@ struct MirrorRowOptions: View {
 
     private func perform(readAll: Bool = false, _ work: @escaping (PulseAPIClient) async throws -> Void) {
         guard !busy else { return }
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         busy = true
         note = ""
         actionTask = Task { @MainActor in
             defer {
                 busy = false
-                if session.sessionGeneration == epoch {
+                if session.ownsSignedRoomRead(client, generation: epoch, store: store) {
                     // Includes an uncertain/lost response: fetch truth, never
                     // mark local rows read or depend on a socket echo.
                     session.reconcileReadAction(row.id, all: readAll, epoch: epoch)
                 }
             }
             do {
+                guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 try await work(client)
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 finish()
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 note = "Couldn't confirm this change. Reconnect and try again."
             }
         }

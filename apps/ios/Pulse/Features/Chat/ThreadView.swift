@@ -262,16 +262,16 @@ struct ThreadView: View {
 
     private func requestScopeRefresh() {
         guard scopeVisible, session.ready, session.isForeground else { return }
-        let epoch = session.sessionGeneration
+        let epoch = session.sessionGeneration, client = session.api, store = session.store
         scopeRefresh.request {
-            guard scopeVisible, session.ready, session.isForeground, session.sessionGeneration == epoch else { return }
+            guard scopeVisible, session.ready, session.isForeground, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             do {
-                let snapshot = try await session.api.readScopeState(conversationId: conversation.id, threadId: root.id)
-                guard !Task.isCancelled, scopeVisible, session.isForeground, session.sessionGeneration == epoch else { return }
+                let snapshot = try await client.readScopeState(conversationId: conversation.id, threadId: root.id)
+                guard !Task.isCancelled, scopeVisible, session.isForeground, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 scopeSnapshot = snapshot; scopeUnread = snapshot.unread()
                 if !scopeAnchorCaptured { scopeAnchorCaptured = true; firstUnreadMessageId = snapshot.firstUnreadMessageId }
             } catch {
-                guard !Task.isCancelled, scopeVisible, session.isForeground, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, scopeVisible, session.isForeground, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 if [400, 403, 404, 410].contains((error as? PulseAPIClient.Failure)?.status ?? 0) {
                     scopeSnapshot = nil; scopeUnread = nil
                 }

@@ -233,29 +233,29 @@ public final class PulseSession: ObservableObject {
         readReplayTask = Task { [weak self] in
             defer { if self?.readReplayID == job { self?.readReplayTask = nil } }
             var failures = 0
-            while let self, self.generation == epoch, !Task.isCancelled {
+            while let self, !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: store) {
                 guard let reads = try? store.pendingReads(owner: owner), !reads.isEmpty else { return }
                 var retry: TimeInterval?
                 var deferred = 0
                 var settledRooms = Set<String>()
                 let publish: () -> Void = {
-                    if self.generation == epoch { settledRooms.forEach { self.noteReadStateChanged($0) } }
+                    if self.ownsSignedRoomRead(client, generation: epoch, store: store) { settledRooms.forEach { self.noteReadStateChanged($0) } }
                     settledRooms.removeAll()
                 }
                 defer { publish() }
                 for read in reads {
-                    guard self.generation == epoch, !Task.isCancelled, read.owner == owner else { return }
+                    guard self.ownsSignedRoomRead(client, generation: epoch, store: store), !Task.isCancelled, read.owner == owner else { return }
                     do {
                         try await client.markRead(conversationId: read.room, messageId: read.message,
                             minimumReadAt: read.minimumReadAt, readIntent: read.intent,
                             privateRead: read.shareReceipt != true || !self.mayShareOutgoingReadReceipt)
-                        guard self.generation == epoch, self.viewer?.id == owner, !Task.isCancelled else { return }
+                        guard self.ownsSignedRoomRead(client, generation: epoch, store: store), !Task.isCancelled else { return }
                         settledRooms.insert(read.room)
                         if try store.recordConfirmedRead(read) { self.publishConfirmedRead(read) }
                         try store.acknowledgeRead(read)
                         failures = 0
                     } catch {
-                        guard self.generation == epoch, self.viewer?.id == owner, !Task.isCancelled else { return }
+                        guard self.ownsSignedRoomRead(client, generation: epoch, store: store), !Task.isCancelled else { return }
                         if (error as? PulseAPIClient.Failure)?.retiresRead(owner: read.owner, room: read.room,
                             message: read.message, intent: read.intent) == true {
                             settledRooms.insert(read.room)
@@ -924,6 +924,7 @@ public final class PulseSession: ObservableObject {
     func refreshMessageReadState(conversationId: String, messageId: String) async -> (available: Bool, memberships: [String], revision: UInt64, snapshotVersion: UInt64)? {
         guard ready, isForeground, let store, !messageId.hasPrefix("local_") else { return nil }
         let epoch = sessionGeneration, revision = messageRevision, client = api
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { return nil }
         let snapshotVersion = store.messageSnapshotVersion(messageId)
         let available: Bool
         let memberships: [String]
@@ -931,7 +932,7 @@ public final class PulseSession: ObservableObject {
             let proof = try await client.messageReadState(conversationId: conversationId, messageId: messageId)
             memberships = proof.memberships; available = proof.available
         } catch { return nil }
-        guard !Task.isCancelled, epoch == sessionGeneration, isForeground,
+        guard !Task.isCancelled, ownsSignedRoomRead(client, generation: epoch, store: store), isForeground,
               acceptsSyncMessage(messageId, startedAt: revision) else { return nil }
         do {
             let changed = try store.replaceMessageReadState(conversationId: conversationId, messageId: messageId, memberships: memberships, snapshotVersion: snapshotVersion)
@@ -2325,7 +2326,7 @@ public final class PulseSession: ObservableObject {
             var settledRooms = Set<String>()
             var confirmed: [PulseQueuedRead] = []
             let succeeded = await PulseReadJournalReplay.flush(store: store, owner: owner,
-                isCurrent: { self.generation == epoch && self.viewer?.id == owner },
+                isCurrent: { self.ownsSignedRoomRead(client, generation: epoch, store: store) },
                 onConfirmed: { confirmed.append($0) },
                 onSettled: { settledRooms.insert($0.room) },
                 send: { read in
@@ -2333,7 +2334,7 @@ public final class PulseSession: ObservableObject {
                         minimumReadAt: read.minimumReadAt, readIntent: read.intent,
                             privateRead: read.shareReceipt != true || !self.mayShareOutgoingReadReceipt)
                 })
-            if self.generation == epoch {
+            if self.ownsSignedRoomRead(client, generation: epoch, store: store) {
                 confirmed.forEach { self.publishConfirmedRead($0) }
                 settledRooms.forEach { self.noteReadStateChanged($0) }
             }

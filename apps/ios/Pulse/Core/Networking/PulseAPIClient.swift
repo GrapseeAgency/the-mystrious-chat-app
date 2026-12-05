@@ -822,7 +822,7 @@ public struct PulseAPIClient: Sendable {
 
     public func readScopeState(conversationId: String, threadId: String? = nil, topicId: String? = nil) async throws -> WireReadScopeState {
         let query = "userId=\(q(userId))" + (threadId.map { "&threadId=\(q($0))" } ?? "") + (topicId.map { "&topicId=\(q($0))" } ?? "")
-        let snapshot = try await get("/api/conversations/\(q(conversationId))/read-state?\(query)", as: WireReadScopeState.self)
+        let snapshot: WireReadScopeState = try await signedFreshRead("/api/conversations/\(q(conversationId))/read-state?\(query)")
         guard snapshot.readStateVersion == 1, snapshot.conversationId == conversationId, snapshot.userId == userId,
               snapshot.threadId == threadId, snapshot.topicId == topicId, snapshot.unreadCount >= 0 else {
             throw Failure(kind: .validation, message: "Read scope was not confirmed.")
@@ -842,7 +842,7 @@ public struct PulseAPIClient: Sendable {
             let messageReadStateVersion: Int; let conversationId: String; let userId: String
             let messageId: String; let messageAvailable: Bool; let readByMembershipIds: [String]
         }
-        let proof = try await get("/api/messages/\(q(messageId))/read-state?userId=\(q(userId))&conversationId=\(q(conversationId))", as: Proof.self)
+        let proof: Proof = try await signedFreshRead("/api/messages/\(q(messageId))/read-state?userId=\(q(userId))&conversationId=\(q(conversationId))")
         guard proof.messageReadStateVersion == 1, proof.userId == userId, proof.conversationId == conversationId,
               proof.messageId == messageId, (proof.messageAvailable || proof.readByMembershipIds.isEmpty), Set(proof.readByMembershipIds).count == proof.readByMembershipIds.count,
               proof.readByMembershipIds.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
@@ -866,7 +866,7 @@ public struct PulseAPIClient: Sendable {
 
     public func captureReadIntent(conversationId: String) async throws -> String {
         struct Receipt: Decodable { let readIntentVersion: Int; let conversationId: String; let userId: String; let readIntent: String }
-        let receipt = try await get("/api/conversations/\(q(conversationId))/read-intent?userId=\(q(userId))", as: Receipt.self)
+        let receipt: Receipt = try await signedFreshRead("/api/conversations/\(q(conversationId))/read-intent?userId=\(q(userId))")
         guard receipt.readIntentVersion == 2, receipt.conversationId == conversationId, receipt.userId == userId,
               !receipt.readIntent.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, receipt.readIntent.utf16.count <= 128 else {
             throw Failure(kind: .validation, message: "Read intent was not confirmed.")
@@ -883,13 +883,14 @@ public struct PulseAPIClient: Sendable {
             let mode: String; let messageId: String?; let lastReadAt: String
             let privateReadVersion: Int?
         }
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         let intent: String
         if let readIntent { intent = readIntent } else { intent = try await captureReadIntent(conversationId: conversationId) }
         let mode = messageId == nil ? "all" : "visible"
         var body = ["userId": userId, "mode": mode, "readIntent": intent]
         if let messageId { body["messageId"] = messageId }
         let suffix = privateRead ? "/private" : ""
-        let data = try await postRaw("/api/conversations/\(conversationId)/read-state" + suffix, body: body)
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/read-state" + suffix, body: body, rejectsRedirects: true)
         let receipt = try decoder.decode(Receipt.self, from: data)
         guard receipt.ok, receipt.readReceiptVersion == 3, receipt.readIntent == intent, receipt.conversationId == conversationId,
               receipt.userId == userId, receipt.mode == mode, receipt.messageId == messageId,
@@ -982,7 +983,7 @@ public struct PulseAPIClient: Sendable {
             let manualUnread: Bool; let readIntent: String
         }
         let intent = try await captureReadIntent(conversationId: conversationId)
-        let data = try await patchRaw("/api/conversations/\(conversationId)/mark-unread", body: ["userId": userId, "on": on, "readIntent": intent])
+        let data = try await patchRaw("/api/conversations/\(q(conversationId))/mark-unread", body: ["userId": userId, "on": on, "readIntent": intent], rejectsRedirects: true)
         let receipt = try decoder.decode(Receipt.self, from: data)
         guard receipt.ok, receipt.unreadReceiptVersion == 2, receipt.readIntent == intent, receipt.conversationId == conversationId,
               receipt.userId == userId, receipt.manualUnread == on else {

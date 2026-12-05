@@ -2512,34 +2512,40 @@ private struct ChatActionSheet: View {
     }
 
     private func markConversationRead() async {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         PulseHaptics.tap()
         dismiss()
         defer {
-            session.reconcileReadAction(conversation.id, all: true, epoch: epoch)
-            if !Task.isCancelled, session.sessionGeneration == epoch { onChanged() }
+            if session.ownsSignedRoomRead(client, generation: epoch, store: store) {
+                session.reconcileReadAction(conversation.id, all: true, epoch: epoch)
+            }
+            if !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) { onChanged() }
         }
         do {
             try await client.markRead(conversationId: conversation.id, privateRead: !session.mayShareOutgoingReadReceipt)
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             session.toasts.show("Could not confirm marking this chat read")
         }
     }
 
     private func toggleMarkUnread() async {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         PulseHaptics.tap()
         dismiss()
         defer {
-            session.reconcileReadAction(conversation.id, all: false, epoch: epoch)
-            if !Task.isCancelled, session.sessionGeneration == epoch { onChanged() }
+            if session.ownsSignedRoomRead(client, generation: epoch, store: store) {
+                session.reconcileReadAction(conversation.id, all: false, epoch: epoch)
+            }
+            if !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) { onChanged() }
         }
         do {
             try await client.markUnread(conversationId: conversation.id, on: !conversation.manualUnread)
         } catch {
-            await MainActor.run { guard !Task.isCancelled, session.sessionGeneration == epoch else { return }; session.toasts.show("Could not update the unread flag") }
+            await MainActor.run { guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }; session.toasts.show("Could not update the unread flag") }
         }
     }
 
@@ -3862,7 +3868,8 @@ final class ChatsViewModel: ObservableObject {
     func batchMarkRead(session: PulseSession) {
         let convs = selectedConvs
         guard !convs.isEmpty else { return }
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let selectionTicket = selectionEpoch
         let actionIDs = Set(convs.map(\.id))
         guard let ticket = beginConversationActions(actionIDs, epoch: epoch, batch: .read) else {
@@ -3874,20 +3881,24 @@ final class ChatsViewModel: ObservableObject {
             var read = 0
             var failed = 0
             for conv in convs {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
                 // Reconcile each attempted room, including a lost ACK/cancellation.
-                defer { session.reconcileReadAction(conv.id, all: true, epoch: epoch) }
+                defer {
+                    if session.ownsSignedRoomRead(client, generation: epoch, store: store) {
+                        session.reconcileReadAction(conv.id, all: true, epoch: epoch)
+                    }
+                }
                 // Explicit mark-all; acceptance must not erase arrivals during the request.
                 if (try? await client.markRead(conversationId: conv.id,
                     privateRead: !shareReceipt || !session.mayShareOutgoingReadReceipt)) != nil {
-                    guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+                    guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
                     acknowledgeBatchSelection([conv.id], epoch: selectionTicket)
                     read += 1
                 } else {
                     failed += 1
                 }
             }
-            guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
             if read > 0 {
                 PulseHaptics.success()
                 session.toasts.show("\(read) chat\(read == 1 ? "" : "s") marked as read")
