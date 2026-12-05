@@ -848,15 +848,22 @@ internal fun MirrorStoryComposer(
 ) {
     val owner = repository.attachmentSessionKey()
     androidx.compose.runtime.key(owner) {
-        MirrorOwnedStoryComposer(repository, onDismiss, onPosted)
+        val account = remember(repository) { repository.boundStoryComposer() }
+        if (account != null) {
+            MirrorOwnedStoryComposer(repository, account, onDismiss, onPosted)
+        } else {
+            MirrorSheet(title = "New status", onDismiss = onDismiss) {
+                Text("Open the composer from your signed-in story account.", color = MirrorArt.Text,
+                    modifier = Modifier.padding(16.dp))
+            }
+        }
     }
 }
 
 @Composable
-private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () -> Unit, onPosted: () -> Unit) {
+private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: PulseRepository, onDismiss: () -> Unit, onPosted: () -> Unit) {
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     val owner = remember { repository.attachmentSessionKey() }
-    val account = remember { repository.boundToCurrentAccount() }
     val context = androidx.compose.ui.platform.LocalContext.current
     val previewAudio = app.pulse.feature.stories.rememberStoryAudioPrivacy()
     var cs by remember { mutableStateOf(ComposerState()) }
@@ -879,7 +886,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
     var photoJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var pickerOwner by remember { mutableStateOf<String?>(null) }
     var canPickVideo by remember { mutableStateOf(false) }
-    fun ownsDraft() = owner != null && repository.attachmentSessionKey() == owner
+    fun ownsDraft() = owner != null && repository.attachmentSessionKey() == owner && account.attachmentSessionKey() == owner
     fun mayPreviewMusic() = ownsDraft() && pickerOwner == null && !cs.posting && !cs.uploading
     val audience = app.pulse.feature.stories.rememberStoryAudiencePrompt(owner) {
         if (ownsDraft()) account.storyPublicationAudience()

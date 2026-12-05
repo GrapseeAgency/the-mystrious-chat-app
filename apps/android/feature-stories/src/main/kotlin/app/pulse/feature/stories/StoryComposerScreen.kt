@@ -153,7 +153,7 @@ fun StoryComposerScreen(
     onClose: () -> Unit,
     storiesVm: StoriesViewModel,
 ) {
-    val owner = storiesVm.composerSession()?.owner
+    val owner = storiesVm.storySessionKey()
     androidx.compose.runtime.key(owner) {
         OwnedStoryComposerScreen(onPublished, onClose, storiesVm)
     }
@@ -182,7 +182,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         ComposerState.Mode.VIDEO -> draftVideo!=null&&!cs.uploading&&!cs.posting
         ComposerState.Mode.TEXT -> cs.canPost
     }
-    val session = remember { storiesVm.composerSession() }
+    val session = remember { storiesVm.boundComposerSession() }
     fun mayPreviewMusic() = session != null && storiesVm.acceptsComposer(session) && !cs.uploading && !cs.posting
     val audience = rememberStoryAudiencePrompt(session?.owner) {
         session?.let { storiesVm.storyAudience(it) } ?: Result.failure(IllegalStateException("Sign in first."))
@@ -195,7 +195,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.PHOTO && session != null) {
+        if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.PHOTO && session != null && storiesVm.acceptsComposer(session)) {
             previewAudio.stopPreview()
             photoJob?.cancel()
             cs = cs.withUploading(true)
@@ -266,7 +266,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     fun post() {
-        if(!canPostDraft||session==null||!audience.canPost||music !in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
+        if(!canPostDraft||session==null||!storiesVm.acceptsComposer(session)||!audience.canPost||music !in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
         val reviewed = audience.reviewed
         val submitted = cs
         val selectedPhoto=draftPhoto.takeIf{submitted.mode==ComposerState.Mode.PHOTO}
@@ -337,7 +337,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 )
                 Button(
                     onClick = { post() },
-                    enabled = canPostDraft && session != null && audience.canPost && soundtrackAvailable,
+                    enabled = canPostDraft && session != null && storiesVm.acceptsComposer(session) && audience.canPost && soundtrackAvailable,
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Emerald600, contentColor = Color.White),
                 ) {

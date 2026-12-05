@@ -314,6 +314,9 @@ interface PulseRepository {
     /** Capture the account receiver before launching feature-owned asynchronous work. */
     fun boundToCurrentAccount(): PulseRepository = this
 
+    /** Freeze a Story draft's account, gateway and credential for all composer operations. */
+    fun boundStoryComposer(): PulseRepository? = null
+
     /** Observed rows must retain the account that produced them, including across router switches. */
     fun observeAccountRepository(): Flow<PulseRepository> = kotlinx.coroutines.flow.flowOf(boundToCurrentAccount())
 

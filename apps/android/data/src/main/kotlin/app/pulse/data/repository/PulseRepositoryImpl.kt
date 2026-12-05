@@ -4093,32 +4093,37 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
         }
 
-    override suspend fun uploadStoryPhoto(dataUrl:String,clientKey:String):Result<String> {
-        val prefix="data:image/jpeg;base64,"
-        if(!dataUrl.startsWith(prefix)||dataUrl.length>prefix.length+4_500_000||
-            !clientKey.matches(Regex("[a-zA-Z0-9_-]{16,128}"))){
+    override suspend fun uploadStoryPhoto(dataUrl: String, clientKey: String): Result<String> =
+        boundStoryComposer()?.uploadStoryPhoto(dataUrl, clientKey) ?: storyScopeUnavailable()
+
+    private suspend fun uploadBoundStoryPhoto(scope: StoryComposerBinding, dataUrl: String, clientKey: String): Result<String> {
+        val prefix = "data:image/jpeg;base64,"
+        if (!dataUrl.startsWith(prefix) || dataUrl.length > prefix.length + 4_500_000 ||
+            !clientKey.matches(Regex("[a-zA-Z0-9_-]{16,128}"))) {
             return Result.failure(IllegalArgumentException("Choose a smaller story photo."))
         }
-        val expectedOwner=viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch=attachmentSession
-        return ownedAccountRequest(typedFailure=true, scopedFailure={ owner,failure ->
-            if(failure.code != "story_upload_expired") null else {
-                val bytes=android.util.Base64.decode(dataUrl.substring(prefix.length),android.util.Base64.DEFAULT)
-                if(failure.provesStoryUploadExpiry(owner,clientKey,"image/jpeg",bytes)) StoryUploadExpired() else null
+        val bytes = try {
+            android.util.Base64.decode(dataUrl.substring(prefix.length), android.util.Base64.DEFAULT)
+        } catch (invalid: IllegalArgumentException) {
+            return Result.failure(invalid)
+        }
+        val owner = scope.account.owner
+        return when (val response = inStoryComposer(scope) { it.uploadMedia(dataUrl, clientKey) }) {
+            is PulseResult.Success -> runCatching {
+                val receipt = response.value
+                receipt.receipt?.let { proof ->
+                    check(proof.matches(owner, clientKey, "image/jpeg", bytes)) { "Story photo upload did not match the request" }
+                }
+                val path = checkNotNull(receipt.filePath)
+                check(path.removePrefix("/api/uploads/").matches(Regex("[a-zA-Z0-9][a-zA-Z0-9._-]{0,180}"))) {
+                    "Story photo upload not confirmed"
+                }
+                path
             }
-        }){owner->
-            if(owner!=expectedOwner)throw kotlinx.coroutines.CancellationException("Story photo owner changed")
-            api.uploadMedia(dataUrl,clientKey)
-        }.mapCatching { receipt->
-            requireConversationOwner(expectedOwner,epoch)
-            receipt.receipt?.let{proof->
-                val bytes=android.util.Base64.decode(dataUrl.substring(prefix.length),android.util.Base64.DEFAULT)
-                check(proof.matches(expectedOwner,clientKey,"image/jpeg",bytes)){"Story photo upload did not match the request"}
-            }
-            val path=receipt.filePath
-            val file=path?.removePrefix("/api/uploads/")
-            check(file?.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9._-]{0,180}"))==true){ "Story photo upload not confirmed" }
-            checkNotNull(path)
+            is PulseResult.Failure -> Result.failure(
+                if (response.provesStoryUploadExpiry(owner, clientKey, "image/jpeg", bytes)) StoryUploadExpired()
+                else apiExceptionOf(response)
+            )
         }
     }
 
@@ -5670,18 +5675,78 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> = createStoryWithMusic(caption, background, imagePath, "none")
 
-    override suspend fun supportsVideoStories(): Boolean {
-        if (viewerId == null) return false
-        val owner = viewerId
-        val epoch = attachmentSession
-        val available = api.supportsVideoStories()
-        return available && viewerId == owner && attachmentSession == epoch
+    private class StoryComposerBinding(val account: app.pulse.domain.push.PushRegistrationScope, val credential: String)
+
+    private fun storyComposerCurrent(scope: StoryComposerBinding): Boolean =
+        pushRegistrationScope() == scope.account && sessionTokenStore.cached == scope.credential
+
+    private fun <T> storyScopeUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen the composer on the original signed-in story gateway."))
+
+    private suspend fun <T> inStoryComposer(scope: StoryComposerBinding, request: suspend (PulseApi) -> PulseResult<T>): PulseResult<T> {
+        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "The original story session ended.")
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!storyComposerCurrent(scope)) return unavailable
+        val response = api.withBoundGateway(scope.account.gateway, scope.credential, { storyComposerCurrent(scope) }, request)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        return if (storyComposerCurrent(scope)) response else unavailable
     }
 
+    override fun boundStoryComposer(): PulseRepository? {
+        val account = pushRegistrationScope() ?: return null
+        val credential = sessionTokenStore.cached?.takeIf { it.isNotBlank() } ?: return null
+        val binding = StoryComposerBinding(account, credential)
+        if (!storyComposerCurrent(binding)) return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? =
+                account.epoch.takeIf { storyComposerCurrent(binding) }
+
+            override fun boundStoryComposer(): PulseRepository? = this.takeIf { storyComposerCurrent(binding) }
+
+            override suspend fun supportsVideoStories(): Boolean =
+                when (val response = inStoryComposer(binding) { PulseResult.Success(it.supportsVideoStories()) }) {
+                    is PulseResult.Success -> response.value
+                    is PulseResult.Failure -> false
+                }
+
+            override suspend fun storyPublicationAudience(): Result<app.pulse.protocol.StoryAudienceReview?> =
+                anuxevePreview(inStoryComposer(binding) { it.storyPublicationAudience(account.owner) })
+
+            override suspend fun uploadStoryPhoto(dataUrl: String, clientKey: String): Result<String> =
+                uploadBoundStoryPhoto(binding, dataUrl, clientKey)
+
+            override suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
+                when (val response = inStoryComposer(binding) { it.uploadStoryVideo(account.owner, bytes, clientId) }) {
+                    is PulseResult.Success -> Result.success(response.value)
+                    is PulseResult.Failure -> Result.failure(
+                        if (response.provesStoryUploadExpiry(account.owner, clientId, "video/mp4", bytes)) StoryUploadExpired()
+                        else apiExceptionOf(response)
+                    )
+                }
+
+            override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> =
+                createStoryWithMusic(caption, background, imagePath, "none")
+
+            override suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> =
+                publishStoryMedia(binding, caption, background, imagePath, music, null)
+
+            override suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
+                createVideoStoryWithStyle(caption, videoPath, "none", "none", "original")
+
+            override suspend fun createVideoStoryWithStyle(caption: String, videoPath: String, music: String, sticker: String, filter: String): Result<StoryItem> =
+                publishStoryMedia(binding, caption, null, null, music, videoPath, sticker, filter)
+
+            override suspend fun publishStoryWithAudience(caption: String, background: String?, imagePath: String?, music: String,
+                videoPath: String?, videoSticker: String, videoFilter: String,
+                audience: app.pulse.protocol.StoryAudienceReview): Result<StoryItem> =
+                publishStoryMedia(binding, caption, background, imagePath, music, videoPath, videoSticker, videoFilter, audience)
+        }
+    }
+
+    override suspend fun supportsVideoStories(): Boolean = boundStoryComposer()?.supportsVideoStories() == true
+
     override suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
-        ownedAccountRequest(typedFailure = true, scopedFailure = { owner,failure ->
-            if(failure.provesStoryUploadExpiry(owner,clientId,"video/mp4",bytes)) StoryUploadExpired() else null
-        }) { owner -> api.uploadStoryVideo(owner,bytes,clientId) }
+        boundStoryComposer()?.uploadStoryVideo(bytes, clientId) ?: storyScopeUnavailable()
 
     override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> {
         var target: File? = null
@@ -5708,42 +5773,37 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> =
-        publishStoryMedia(caption, background, imagePath, music, null)
+        boundStoryComposer()?.createStoryWithMusic(caption, background, imagePath, music) ?: storyScopeUnavailable()
 
     override suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
         createVideoStoryWithStyle(caption, videoPath, "none", "none", "original")
 
     override suspend fun createVideoStoryWithStyle(caption: String, videoPath: String, music: String, sticker: String, filter: String): Result<StoryItem> =
-        publishStoryMedia(caption, null, null, music, videoPath, sticker, filter)
+        boundStoryComposer()?.createVideoStoryWithStyle(caption, videoPath, music, sticker, filter) ?: storyScopeUnavailable()
 
-    override suspend fun storyPublicationAudience(): Result<app.pulse.protocol.StoryAudienceReview?> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first."))
-        val epoch = attachmentSession
-        val result = api.storyPublicationAudience(owner)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner, epoch)
-        return anuxevePreview(result)
-    }
+    override suspend fun storyPublicationAudience(): Result<app.pulse.protocol.StoryAudienceReview?> =
+        boundStoryComposer()?.storyPublicationAudience() ?: storyScopeUnavailable()
 
     override suspend fun publishStoryWithAudience(caption: String, background: String?, imagePath: String?, music: String,
         videoPath: String?, videoSticker: String, videoFilter: String,
         audience: app.pulse.protocol.StoryAudienceReview): Result<StoryItem> =
-        publishStoryMedia(caption, background, imagePath, music, videoPath, videoSticker, videoFilter, audience)
+        boundStoryComposer()?.publishStoryWithAudience(caption, background, imagePath, music, videoPath, videoSticker, videoFilter, audience)
+            ?: storyScopeUnavailable()
 
-    private suspend fun publishStoryMedia(caption: String, background: String?, imagePath: String?, music: String, videoPath: String?,
-        videoSticker: String = "none", videoFilter: String = "original", audience: app.pulse.protocol.StoryAudienceReview? = null): Result<StoryItem> {
-        val scope = pushRegistrationScope()
-            ?: return Result.failure(IllegalStateException("Open the story composer on your signed-in gateway."))
-        val owner = scope.owner
+    private suspend fun publishStoryMedia(scope: StoryComposerBinding, caption: String, background: String?, imagePath: String?, music: String,
+        videoPath: String?, videoSticker: String = "none", videoFilter: String = "original",
+        audience: app.pulse.protocol.StoryAudienceReview? = null): Result<StoryItem> {
+        val owner = scope.account.owner
         if (audience != null && !audience.confirmed(owner)) return Result.failure(IllegalStateException("Review the story audience again."))
-        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!storyComposerCurrent(scope)) return storyScopeUnavailable()
         // Section 9 item 1: the publication identity is journaled BEFORE the
         // wire; every retry (lost ACK, process death between acceptance and
         // the cache refresh - item 4) replays the SAME clientId and converges
         // the SAME server row. Refuse to post without that recovery identity.
         val intent = try {
             section8Journal.enqueueOrReuseStory(owner, kotlinx.serialization.json.buildJsonObject {
-                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.gateway))
+                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.account.gateway))
                 put("caption", kotlinx.serialization.json.JsonPrimitive(caption.trim()))
                 if (background != null) put("background", kotlinx.serialization.json.JsonPrimitive(background))
                 if (imagePath != null) put("imagePath", kotlinx.serialization.json.JsonPrimitive(imagePath))
@@ -5761,11 +5821,11 @@ class PulseRepositoryImpl constructor(
         } catch (failure: Exception) {
             return Result.failure(IllegalStateException("Could not save this publication. Nothing was posted.", failure))
         }
-        val response = inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) { client ->
+        val response = inStoryComposer(scope) { client ->
             client.postStory(owner, caption, background, imagePath, intent.clientId, music, videoPath,
                 videoSticker, videoFilter, audience)
         }
-        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
+        if (!storyComposerCurrent(scope)) return storyScopeUnavailable()
         return when (val r = response) {
             is PulseResult.Success -> {
                 val dto = r.value.story

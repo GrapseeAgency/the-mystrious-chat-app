@@ -72,7 +72,7 @@ struct StoryComposerView: View {
     @State private var placementDraft=StoryStickerPlacement()
     @State private var photoItem: PhotosPickerItem?
     @State private var pickerPresent = false
-    @State private var pickerOwner: UUID?
+    @State private var pickerOwner: DraftScope?
     @State private var canPickVideo = false
     @StateObject private var operations = PulseRoomOperations()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -83,15 +83,28 @@ struct StoryComposerView: View {
     @State private var acceptedLegacyAudience = false
     @State private var audienceUnavailable = false
     @State private var audienceRefresh = 0
-    @State private var audienceGateway:URL?
+    @State private var reviewedScope: DraftScope?
 
-    private var audienceReady:Bool{
-        audienceGateway==session.api.baseURL && (storyAudience != nil || (legacyAudience && acceptedLegacyAudience))
+    private struct DraftScope: Equatable {
+        let epoch: UUID
+        let gateway: URL
+        let owner: String
+        let credential: String
+    }
+
+    private var draftScope: DraftScope? {
+        let api = session.api
+        guard session.viewer?.id == api.userId, let credential = api.authToken, !credential.isEmpty else { return nil }
+        return DraftScope(epoch: session.sessionGeneration, gateway: api.baseURL, owner: api.userId, credential: credential)
+    }
+
+    private var audienceReady: Bool {
+        reviewedScope != nil && reviewedScope == draftScope && (storyAudience != nil || (legacyAudience && acceptedLegacyAudience))
     }
 
     private func refreshAudience() {
         storyAudience = nil
-        audienceGateway = nil
+        reviewedScope = nil
         legacyAudience = false
         acceptedLegacyAudience = false
         audienceUnavailable = false
@@ -181,49 +194,50 @@ struct StoryComposerView: View {
             guard let item else { return }
             let owner = pickerOwner
             pickerOwner = nil; photoItem = nil
-            guard owner == session.sessionGeneration else { return }
+            guard let owner, owner == draftScope else { return }
             if cs.mode == .photo { pickLocalPhoto(item) }
             if cs.mode == .video { pickLocalVideo(item) }
         }
         .photosPicker(isPresented: $pickerPresent, selection: $photoItem, matching: cs.mode == .video ? .videos : .images)
         .task(id: session.sessionGeneration) {
-            let generation = session.sessionGeneration
+            guard let scope = draftScope else { return }
             let available = await session.api.canPublishStoryVideo()
-            guard !Task.isCancelled, session.sessionGeneration == generation else { return }
+            guard !Task.isCancelled, draftScope == scope else { return }
             canPickVideo = available
         }
-        .task(id:"\(session.sessionGeneration)-\(session.api.baseURL)-\(audienceRefresh)"){
-            let generation=session.sessionGeneration,api=session.api,request=audienceRefresh
-            if audienceGateway != api.baseURL{acceptedLegacyAudience=false}
+        .task(id: "\(session.sessionGeneration)-\(session.api.baseURL)-\(audienceRefresh)") {
+            guard let scope = draftScope else { return }
+            let api = session.api, request = audienceRefresh
+            if reviewedScope != scope { acceptedLegacyAudience = false }
             do {
-                let review=try await api.storyPublicationAudience()
-                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==api.baseURL,audienceRefresh==request else{return}
-                storyAudience=review;legacyAudience=review==nil;audienceGateway=api.baseURL
-            }catch{
-                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==api.baseURL,audienceRefresh==request else{return}
-                audienceUnavailable=true;audienceGateway=nil
+                let review = try await api.storyPublicationAudience()
+                guard !Task.isCancelled, draftScope == scope, audienceRefresh == request else { return }
+                storyAudience = review; legacyAudience = review == nil; reviewedScope = scope
+            } catch {
+                guard !Task.isCancelled, draftScope == scope, audienceRefresh == request else { return }
+                audienceUnavailable = true; reviewedScope = nil
             }
         }
         .modifier(StoryAudioProtection(privacy: soundtrackPreviewAudio))
         .onDisappear { soundtrackPreviewAudio.silence(); operations.stop() }
         .onChange(of: cs.mode) { _, _ in soundtrackPreviewAudio.silence(); showingVideoPreview = false }
         .onChange(of: cs.posting) { _, posting in if posting { showingVideoPreview = false } }
-        .onChange(of:session.sessionGeneration){_,_ in closeRetiredDraft()}
-        .onChange(of:session.api.baseURL){_,_ in closeRetiredDraft()}
+        .onChange(of: draftScope) { previous, current in
+            if let previous, previous != current { closeRetiredDraft() }
+        }
     }
 
     private var soundtrackChoices:[String]{
-        if audienceGateway==session.api.baseURL, storyAudience?.musicCatalogVersion==2 {
+        if reviewedScope != nil, reviewedScope == draftScope, storyAudience?.musicCatalogVersion == 2 {
             return ["none", "dawn", "tide", "starlight", "rainlight", "emberwood"]
         }
         return ["none", "dawn", "tide", "starlight"]
     }
 
     private var soundtrackEditor: some View {
-        let generation = session.sessionGeneration
-        let gateway = session.api.baseURL
+        let scope = draftScope
         func mayPreview() -> Bool {
-            session.sessionGeneration == generation && session.api.baseURL == gateway &&
+            scope != nil && draftScope == scope &&
                 session.viewer != nil && scenePhase == .active && !pickerPresent && !cs.posting && !cs.uploading
         }
         return HStack {
@@ -248,6 +262,7 @@ struct StoryComposerView: View {
         soundtrackPreviewAudio.silence()
         operations.stop()
         pickerOwner=nil;pickerPresent=false;photoItem=nil
+        refreshAudience();canPickVideo=false
         cs=StoryComposerState();draftVideo=nil;showingVideoPreview=false
         localPreview=nil;draftPhoto=nil;originalPhoto=nil
         photoFilter = .original;photoSticker = .none;placement=StoryStickerPlacement();placementDraft=placement
@@ -328,14 +343,14 @@ struct StoryComposerView: View {
                 cs = cs.withMode(.photo)
                 // Replacing a photo must not require deleting the confirmed one first.
                 // Capture the picker launch owner, not whichever account receives its callback.
-                pickerOwner = session.sessionGeneration
+                pickerOwner = draftScope
                 pickerPresent = true
             }
             if canPickVideo {
                 modePill("Video", systemImage: "film", active: cs.mode == .video) {
                     cancelImageImport()
                     cs = cs.withMode(.video)
-                    pickerOwner = session.sessionGeneration
+                    pickerOwner = draftScope
                     pickerPresent = true
                 }
             }
@@ -435,7 +450,7 @@ struct StoryComposerView: View {
                         }
                         Button(draftVideo == nil ? "Choose video" : "Replace video") {
                             soundtrackPreviewAudio.silence()
-                            pickerOwner = session.sessionGeneration
+                            pickerOwner = draftScope
                             pickerPresent = true
                         }
                         .buttonStyle(.bordered)
@@ -551,7 +566,7 @@ struct StoryComposerView: View {
     }
 
     private func post() {
-        guard canPostDraft,audienceReady,soundtrackChoices.contains(music),scenePhase == .active else{return}
+        guard canPostDraft,audienceReady,soundtrackChoices.contains(music),scenePhase == .active, let scope = draftScope else{return}
         let reviewed=storyAudience
         let submitted=cs
         let selectedPhoto=submitted.mode == .photo ? draftPhoto : nil
@@ -559,11 +574,8 @@ struct StoryComposerView: View {
         let selectedMusic=music
         let selectedSticker=submitted.mode == .video ? videoSticker : nil
         let selectedFilter=submitted.mode == .video ? videoFilter : nil
-        let generation=session.sessionGeneration,api=session.api
-        func current()->Bool{
-            !Task.isCancelled && session.sessionGeneration==generation &&
-                session.viewer?.id==api.userId && session.api.baseURL==api.baseURL
-        }
+        let generation = scope.epoch, api = session.api
+        func current() -> Bool { !Task.isCancelled && draftScope == scope }
         soundtrackPreviewAudio.silence()
         cs=cs.withPosting(true)
         operations.run(key:"publish",operation:{
@@ -632,7 +644,8 @@ struct StoryComposerView: View {
             }
             let outcome=await stories.publish(caption:submitted.caption,background:submitted.mode == .text ? submitted.background : nil,
                 imagePath:imagePath,music:selectedMusic,videoPath:videoPath,
-                videoSticker:selectedSticker,videoFilter:selectedFilter,audience:reviewed)
+                videoSticker:selectedSticker,videoFilter:selectedFilter,audience:reviewed,
+                expectedAPI:api, expectedEpoch:generation)
             guard current() else{return false}
             switch outcome {
             case .posted:
@@ -661,19 +674,19 @@ struct StoryComposerView: View {
         let chosen=sticker ?? photoSticker,transform=requested ?? placement
         guard let original=originalPhoto,(next != photoFilter || chosen != photoSticker || transform != placement),!cs.posting,!cs.uploading else{return}
         cancelImageImport()
-        let generation=session.sessionGeneration,gateway=session.api.baseURL
+        guard let scope = draftScope else { return }
         cs=cs.withUploading(true)
         operations.run(key:"photo",operation:{
             do{
                 let rendered=try await Task.detached(priority:.userInitiated){try StoryPhotoFilter.render(original,next,chosen,transform)}.value
                 try Task.checkCancellation()
-                guard session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
+                guard draftScope == scope,cs.mode == .photo else{return false}
                 try prepareLocalPhoto(rendered)
                 photoFilter=next;photoSticker=chosen;placement=transform;placementDraft=transform
                 cs=cs.withUploading(false)
                 return true
             }catch{
-                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
+                guard !Task.isCancelled,draftScope == scope,cs.mode == .photo else{return false}
                 cs=cs.withUploading(false).withError("Couldn't apply that filter. Your previous photo is kept.")
                 return false
             }
@@ -683,7 +696,7 @@ struct StoryComposerView: View {
     private func pickLocalVideo(_ item:PhotosPickerItem){
         guard canPickVideo,cs.mode == .video,!cs.posting else{return}
         cancelImageImport()
-        let generation=session.sessionGeneration,gateway=session.api.baseURL
+        guard let scope = draftScope else { return }
         cs=cs.withUploading(true)
         operations.run(key:"video",operation:{
             do{
@@ -691,16 +704,16 @@ struct StoryComposerView: View {
                     throw PulseAPIClient.Failure(kind:.validation,message:"Choose a playable MP4 no larger than 10 MiB.")
                 }
                 try Task.checkCancellation()
-                guard session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .video else{return false}
-                if draftVideo?.bytes != clip.bytes || draftVideo?.ownerEpoch != generation || draftVideo?.gateway != gateway{
-                    draftVideo=LocalStoryVideo(bytes:clip.bytes,uploadKey:UUID().uuidString,ownerEpoch:generation,gateway:gateway,uploadedPath:nil)
+                guard draftScope == scope,cs.mode == .video else{return false}
+                if draftVideo?.bytes != clip.bytes || draftVideo?.ownerEpoch != scope.epoch || draftVideo?.gateway != scope.gateway{
+                    draftVideo=LocalStoryVideo(bytes:clip.bytes,uploadKey:UUID().uuidString,ownerEpoch:scope.epoch,gateway:scope.gateway,uploadedPath:nil)
                 }
                 showingVideoPreview=false
                 cs.videoPath=nil
                 cs=cs.withUploading(false)
                 return true
             }catch{
-                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .video else{return false}
+                guard !Task.isCancelled,draftScope == scope,cs.mode == .video else{return false}
                 cs=cs.withUploading(false).withError((error as? PulseAPIClient.Failure)?.message ??
                     "Couldn’t prepare that video. Choose a playable MP4 no larger than 10 MiB.")
                 return false
@@ -711,21 +724,21 @@ struct StoryComposerView: View {
     private func pickLocalPhoto(_ item:PhotosPickerItem){
         guard !cs.posting,cs.mode == .photo else{return}
         cancelImageImport()
-        let generation=session.sessionGeneration,gateway=session.api.baseURL
+        guard let scope = draftScope else { return }
         cs=cs.withUploading(true)
         operations.run(key:"photo",operation:{
-            guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway else{return false}
+            guard !Task.isCancelled,draftScope == scope else{return false}
             do{
                 guard let photo=try await item.loadTransferable(type:PulsePickedPhoto.self) else{throw CocoaError(.fileReadCorruptFile)}
                 try Task.checkCancellation()
-                guard session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
+                guard draftScope == scope,cs.mode == .photo else{return false}
                 try prepareLocalPhoto(photo.jpeg)
                 originalPhoto=photo.jpeg
                 photoFilter = .original;photoSticker = .none;placement=StoryStickerPlacement();placementDraft=placement
                 cs=cs.withUploading(false)
                 return true
             }catch{
-                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
+                guard !Task.isCancelled,draftScope == scope,cs.mode == .photo else{return false}
                 cs=cs.withUploading(false).withError("Couldn’t prepare that photo. Your previous photo is kept.")
                 return false
             }

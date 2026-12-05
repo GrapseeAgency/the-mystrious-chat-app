@@ -2242,7 +2242,7 @@ public struct PulseAPIClient: Sendable {
     /// instead of duplicating. Nil keeps the legacy identity-less path.
     public func storyPublicationAudience() async throws -> StoryAudienceReview? {
         do {
-            let review: StoryAudienceReview = try await get("/api/stories/publication-audience")
+            let review: StoryAudienceReview = try await get("/api/stories/publication-audience", rejectsRedirects: true)
             guard review.confirmed(userId) else { throw Failure(kind: .validation, message: "Story audience was not confirmed.") }
             return review
         } catch let failure as Failure where failure.status == 404 { return nil }
@@ -2304,9 +2304,9 @@ public struct PulseAPIClient: Sendable {
     static let storyVideoLimit = 10 * 1024 * 1024
 
     func canPublishStoryVideo() async -> Bool {
-        struct Health: Decodable { let nativeVideoStoriesVersion: Int? }
-        let health: Health? = try? await get("/api/health")
-        return health?.nativeVideoStoriesVersion == 1
+        struct Health: Decodable { let service: String?; let nativeVideoStoriesVersion: Int? }
+        let health: Health? = try? await get("/api/health", rejectsRedirects: true)
+        return health?.service == "anuxeve-go" && health?.nativeVideoStoriesVersion == 1
     }
 
     private func validateStoryUpload(_ result:WireUploadResult, bytes:Data, mime:String, clientKey:String) throws {
@@ -2324,7 +2324,7 @@ public struct PulseAPIClient: Sendable {
         }
         let raw=try await postRaw("/api/uploads",body:[
             "dataUrl":"data:image/jpeg;base64,"+jpeg.base64EncodedString(),"clientKey":clientKey
-        ],timeoutCap:20)
+        ],timeoutCap:20,rejectsRedirects:true)
         let result=try decoder.decode(WireUploadResult.self,from:raw)
         try validateStoryUpload(result,bytes:jpeg,mime:"image/jpeg",clientKey:clientKey)
         guard let path=result.filePath else{throw Failure(kind:.server,message:"Story photo upload not confirmed.")}
@@ -2338,7 +2338,7 @@ public struct PulseAPIClient: Sendable {
         let data = try await postRaw("/api/stories/video-upload", body: [
             "clientKey": clientKey,
             "dataUrl": "data:video/mp4;base64," + bytes.base64EncodedString()
-        ], timeoutCap: 45)
+        ], timeoutCap: 45, rejectsRedirects: true)
         let receipt = try decoder.decode(WireUploadResult.self, from: data)
         try validateStoryUpload(receipt,bytes:bytes,mime:"video/mp4",clientKey:clientKey)
         guard let path = receipt.filePath, path.range(of: #"^[a-f0-9]{32}\.mp4$"#, options: .regularExpression) != nil else {

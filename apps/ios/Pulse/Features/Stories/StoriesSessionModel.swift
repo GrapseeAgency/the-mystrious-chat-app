@@ -414,11 +414,16 @@ public final class StoriesSessionModel: ObservableObject {
     @discardableResult
     public func publish(caption: String, background: String?, imagePath: String?, music: String? = nil,
                         videoPath: String? = nil, videoSticker: String? = nil, videoFilter: String? = nil,
-                        audience: StoryAudienceReview? = nil) async -> PublicationOutcome {
+                        audience: StoryAudienceReview? = nil, expectedAPI: PulseAPIClient? = nil,
+                        expectedEpoch: UUID? = nil) async -> PublicationOutcome {
         guard ownsSession else { return .refused("The original story session ended.") }
         let epoch = session.sessionGeneration
         let api = session.api
         guard api.authToken != nil else { return .refused("Sign in to the original story gateway.") }
+        if let expectedEpoch, expectedEpoch != epoch { return .refused("The original story session ended.") }
+        if let expectedAPI, expectedAPI.userId != api.userId || expectedAPI.baseURL != api.baseURL || expectedAPI.authToken != api.authToken {
+            return .refused("The original story session ended.")
+        }
         let journal = PulseSection8Journal.shared
         var payload: [String: String] = [:]
         let trimmedCaption = caption.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -446,19 +451,21 @@ public final class StoriesSessionModel: ObservableObject {
                 clientId: intent.clientId, music: music, videoPath: videoPath, videoSticker: videoSticker,
                 videoFilter: videoFilter, audience: audience)
             try Task.checkCancellation()
-            guard ownsSession, session.sessionGeneration == epoch, session.api.authToken == api.authToken else {
+            guard ownsSession, session.sessionGeneration == epoch, session.api.baseURL == api.baseURL,
+                  session.api.userId == api.userId, session.api.authToken == api.authToken else {
                 return .refused("The original story session ended.")
             }
             journal.confirm(owner: api.userId, clientId: intent.clientId)
             // Feed refresh is not part of the publication acknowledgement.
             Task { [weak self] in
-                guard let self, self.session.sessionGeneration == epoch else { return }
+                guard let self, self.ownsSession, self.session.sessionGeneration == epoch,
+                      self.session.api.baseURL == api.baseURL, self.session.api.authToken == api.authToken else { return }
                 await self.refresh(quiet: true)
             }
             return .posted
         } catch let failure as PulseAPIClient.Failure {
             guard ownsSession, session.sessionGeneration == epoch, session.api.baseURL == api.baseURL,
-                  session.api.authToken == api.authToken, !Task.isCancelled else {
+                  session.api.userId == api.userId, session.api.authToken == api.authToken, !Task.isCancelled else {
                 return .refused("The original story session ended.")
             }
             let exactExpiry = failure.provesStoryPublicationUploadExpiry(owner: api.userId, id: intent.clientId, path: videoPath ?? imagePath)

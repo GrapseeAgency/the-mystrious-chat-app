@@ -139,6 +139,14 @@ class StoriesViewModel @Inject constructor(
         val owner = account.attachmentSessionKey() ?: return null
         return ComposerSession(owner, account).takeIf { acceptsComposer(it) }
     }
+    fun storySessionKey(): String? = repo.attachmentSessionKey()
+
+    fun boundComposerSession(): ComposerSession? {
+        val account = repo.boundStoryComposer() ?: return null
+        val owner = account.attachmentSessionKey() ?: return null
+        return ComposerSession(owner, account).takeIf { acceptsComposer(it) }
+    }
+
     fun acceptsComposer(session: ComposerSession): Boolean = repo.attachmentSessionKey() == session.owner &&
         session.account.attachmentSessionKey() == session.owner
 
