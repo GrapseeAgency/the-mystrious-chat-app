@@ -91,6 +91,8 @@ struct NativePriorityContactsPanel:View{
     @State private var reviewed:NativePriorityListEntry?
     @State private var confirming=false
     @State private var visibility=UUID()
+    @State private var pageRequest=UUID()
+    @State private var hintRefresh:Task<Void,Never>?
 
     var body:some View{
         VStack(alignment:.leading,spacing:6){
@@ -98,11 +100,15 @@ struct NativePriorityContactsPanel:View{
                 .font(.caption).foregroundStyle(.secondary)
             Button(expanded ? "Hide priority contacts" : "Manage priority contacts"){
                 expanded.toggle()
-                if expanded{Task{await load(nil)}}else{adding=false;page=nil;error=nil;reviewed=nil}
+                if expanded{Task{await load(nil)}}else{
+                    visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
+                    adding=false;page=nil;error=nil;reviewed=nil
+                }
             }.disabled(busy)
             if expanded && scenePhase == .active{
                 Button(adding ? "Back to priority contacts" : "Add a priority contact"){
-                    adding.toggle();visibility=UUID();page=nil;reviewed=nil;confirming=false;error=nil
+                    adding.toggle();visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
+                    page=nil;reviewed=nil;confirming=false;error=nil
                     Task{await load(nil)}
                 }.disabled(busy)
                 if busy{ProgressView("Updating priority contacts…")}
@@ -130,8 +136,13 @@ struct NativePriorityContactsPanel:View{
                 entry.label+" can still message you. Quiet Hours will apply normally.")
         }
         .onChange(of:scenePhase){_,phase in
-            visibility=UUID();page=nil;reviewed=nil;confirming=false;error=nil
+            visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
+            page=nil;reviewed=nil;confirming=false;error=nil
             if phase == .active && expanded{Task{await load(nil)}}
+        }
+        .onChange(of:session.inboxRefreshTick){_,_ in refreshVisiblePage()}
+        .onDisappear{
+            visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
         }
         .onChange(of:busy){_,isBusy in
             if !isBusy && expanded && scenePhase == .active && page == nil && error == nil {
@@ -149,10 +160,31 @@ struct NativePriorityContactsPanel:View{
         let receipt=try await api.nativePriorityContacts(after:after,available:available)
         if current(api,epoch,ticket) && adding==available{page=receipt}
     }
+    private func refreshVisiblePage(){
+        let api=session.api, epoch=session.sessionGeneration, ticket=visibility
+        guard hintRefresh == nil, !busy, page != nil,current(api,epoch,ticket) else{return}
+        hintRefresh=Task { @MainActor in
+            defer { if visibility==ticket { hintRefresh=nil } }
+            do { try await Task.sleep(nanoseconds:2_000_000_000) } catch { return }
+            guard !busy,current(api,epoch,ticket),let snapshot=page else{return}
+            let request=pageRequest, available=adding
+            let cursor=snapshot.after.isEmpty ? nil : snapshot.after
+            guard let received=try? await api.nativePriorityContacts(after:cursor,available:available),
+                  !busy,current(api,epoch,ticket),pageRequest==request,adding==available else{return}
+            page=received
+            if let reviewed,!received.entries.contains(where: {
+                $0.peerId==reviewed.peerId && $0.revision==reviewed.revision &&
+                    $0.connectionRevision==reviewed.connectionRevision && $0.label==reviewed.label
+            }){
+                self.reviewed=nil;confirming=false
+                error="This contact changed. Review the updated list."
+            }
+        }
+    }
     private func load(_ after:String?)async{
         let api=session.api,epoch=session.sessionGeneration,ticket=visibility
         guard !busy,current(api,epoch,ticket) else{return}
-        page=nil;error=nil;reviewed=nil;busy=true
+        pageRequest=UUID();page=nil;error=nil;reviewed=nil;busy=true
         defer{busy=false}
         do{try await fetch(after,api:api,epoch:epoch,ticket:ticket)}catch{
             if current(api,epoch,ticket){self.error="Couldn’t load priority contacts."}
@@ -163,7 +195,7 @@ struct NativePriorityContactsPanel:View{
         let api=session.api,epoch=session.sessionGeneration,ticket=visibility
         guard !busy,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
               page?.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&$0.connectionRevision==connectionRevision})==true else{return}
-        page=nil;reviewed=nil;error=nil;busy=true
+        pageRequest=UUID();page=nil;reviewed=nil;error=nil;busy=true
         defer{busy=false}
         do{
             _=try await api.setNativePriorityContact(peer:entry.peerId,enabled:enabled,revision:entry.revision,connectionRevision:connectionRevision)

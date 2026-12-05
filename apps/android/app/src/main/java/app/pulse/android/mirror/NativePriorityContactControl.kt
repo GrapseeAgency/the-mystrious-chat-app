@@ -19,11 +19,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import app.pulse.domain.repository.PulseEvent
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.NativePriorityContact
 import app.pulse.protocol.NativePriorityList
 import app.pulse.protocol.NativePriorityListEntry
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.filter
 
 @Composable
 internal fun NativePriorityContactControl(repository: PulseRepository, owner: String, peer: String) {
@@ -109,6 +113,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         var reviewed by remember{mutableStateOf<NativePriorityListEntry?>(null)}
         var foreground by remember{mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))}
         var visibility by remember{mutableLongStateOf(0)}
+        var pageRequest by remember{mutableLongStateOf(0)}
         DisposableEffect(lifecycle){
             val observer=LifecycleEventObserver{_,event->
                 if(event==Lifecycle.Event.ON_PAUSE||event==Lifecycle.Event.ON_STOP){
@@ -130,7 +135,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         }
         fun load(after:String?){
             if(!active()||busy)return
-            busy=true;error=null;page=null;reviewed=null
+            pageRequest++;busy=true;error=null;page=null;reviewed=null
             val ticket=visibility
             scope.launch{try{fetch(after,ticket)}finally{busy=false}}
         }
@@ -138,7 +143,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             val enabled=adding
             val connectionRevision=entry.connectionRevision ?: return
             if(!active()||busy||page?.entries?.contains(entry)!=true)return
-            busy=true;error=null;reviewed=null;page=null
+            pageRequest++;busy=true;error=null;reviewed=null;page=null
             val ticket=visibility
             scope.launch{
                 try{
@@ -154,6 +159,28 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         }
         LaunchedEffect(expanded,foreground,busy,adding){
             if(active()&&!busy&&page==null&&error==null)load(null)
+        }
+        LaunchedEffect(expanded,foreground,adding) {
+            if (!active()) return@LaunchedEffect
+            // Re-use account invalidation, without moving the selection or
+            // clearing a visible page for unrelated events.
+            bound.events().filter { it == PulseEvent.PrivateFeedsChanged }.conflate().collect {
+                delay(2_000)
+                if (!active() || busy) return@collect
+                val shown = page ?: return@collect
+                val ticket = visibility
+                val request = pageRequest
+                val available = adding
+                val refreshed = bound.nativePriorityContacts(shown.after.ifEmpty { null }, available).getOrNull()
+                currentCoroutineContext().ensureActive()
+                if (refreshed == null || !active() || busy || visibility != ticket ||
+                    request != pageRequest || adding != available || page !== shown) return@collect
+                page = refreshed
+                if (reviewed?.let { it !in refreshed.entries } == true) {
+                    reviewed = null
+                    error = "This contact changed. Review the updated list."
+                }
+            }
         }
         if(owns())Column(modifier.fillMaxWidth()){
             Text("Manage which contacts can reach you during Quiet Hours. Chat mute and Do Not Disturb still apply.",
