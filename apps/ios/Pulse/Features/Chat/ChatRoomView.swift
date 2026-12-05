@@ -241,7 +241,7 @@ private struct RoomMessageRow: View {
         },
         isClusterHead: cluster.head,
         maskAuthorName: viewModel.ephemeralMaskAuthor(for: message, session: session),
-        maskQuoteAuthorName: message.replyTo.flatMap { viewModel.ephemeralMaskQuoteAuthor(for: $0, session: session) },
+        maskQuoteAuthorName: viewModel.ephemeralMaskQuoteAuthor(in: message, session: session),
         onSwipeReply: {
             // R7 - swipe past 28pt → the SAME reply path the context
             // menu "Reply" uses (web beginReply parity).
@@ -4165,7 +4165,10 @@ final class RoomViewModel: ObservableObject {
     }
 
     @Published private(set) var messages: [WireChatMessage] = [] {
-        didSet { noteRiverChanged() }
+        didSet {
+            if maskTransportAvailable || !maskSourceRows.isEmpty { indexMaskSourceRows() }
+            noteRiverChanged()
+        }
     }
     @Published private(set) var magicGestureArmed = false
 
@@ -4224,6 +4227,18 @@ final class RoomViewModel: ObservableObject {
         let deadline: ContinuousClock.Instant
     }
     @Published private var maskAttributions: [WireMaskRevealReference: MaskAttribution] = [:]
+    private var maskSourceRows: [String: WireChatMessage] = [:]
+
+    private func indexMaskSourceRows() {
+        maskSourceRows = Dictionary(messages.lazy.filter { $0.conversationId == self.conversationId }
+            .map { ($0.id, $0) }, uniquingKeysWith: { _, newer in newer })
+    }
+
+    private func permitsLoadedMaskSource(id: String, mask: String) -> Bool {
+        guard let row = maskSourceRows[id] else { return true }
+        return row.deletedAt == nil && PulseRemediationLogic.isAlive(row.expiresAt) && row.mask?.id == mask
+    }
+
     private var maskProofScope: UUID?
     private var maskAttributionExpiry: Task<Void, Never>?
 
@@ -4237,6 +4252,7 @@ final class RoomViewModel: ObservableObject {
     func closeMaskProofScope(_ scope: UUID) {
         guard maskProofScope == scope else { return }
         maskProofScope = nil
+        maskSourceRows = [:]
         clearMaskAttributions()
     }
 
@@ -4261,9 +4277,12 @@ final class RoomViewModel: ObservableObject {
         return exactMaskName(id: message.id, mask: mask.id, session: session)
     }
 
-    func ephemeralMaskQuoteAuthor(for quote: WireReplySnippet, session: PulseSession) -> String? {
-        guard quote.deleted != true, quote.viewOnce != true, quote.quoteVersion == 1,
-              PulseRemediationLogic.isAlive(quote.expiresAt), let mask = quote.maskSessionId else { return nil }
+    func ephemeralMaskQuoteAuthor(in message: WireChatMessage, session: PulseSession) -> String? {
+        guard message.conversationId == conversationId, message.deletedAt == nil,
+              PulseRemediationLogic.isAlive(message.expiresAt), let quote = message.replyTo,
+              quote.deleted != true, quote.viewOnce != true, quote.quoteVersion == 1,
+              PulseRemediationLogic.isAlive(quote.expiresAt), let mask = quote.maskSessionId,
+              permitsLoadedMaskSource(id: quote.id, mask: mask) else { return nil }
         return exactMaskName(id: quote.id, mask: mask, session: session)
     }
 
@@ -5576,6 +5595,7 @@ final class RoomViewModel: ObservableObject {
               maskContextCurrent(session, owner: owner) else { return }
         let epoch = session.sessionGeneration
         let api = session.api
+        indexMaskSourceRows()
         var candidates: [WireMaskRevealReference] = []
         var seen = Set<String>()
         let live = messages.reversed().filter {
@@ -5590,7 +5610,8 @@ final class RoomViewModel: ObservableObject {
         }
         for row in live {
             if let quote = row.replyTo, let maskId = quote.maskSessionId, quote.deleted != true,
-               quote.viewOnce != true, !quote.id.hasPrefix("local_"), PulseRemediationLogic.isAlive(quote.expiresAt) {
+               quote.viewOnce != true, quote.quoteVersion == 1, !quote.id.hasPrefix("local_"),
+               PulseRemediationLogic.isAlive(quote.expiresAt), permitsLoadedMaskSource(id: quote.id, mask: maskId) {
                 if visibleReadIDs.contains(row.id) { priority.insert(quote.id) }
                 if seen.insert(quote.id).inserted {
                     candidates.append(WireMaskRevealReference(messageId: quote.id, sessionId: maskId))
@@ -5619,12 +5640,15 @@ final class RoomViewModel: ObservableObject {
                 clearMaskAttributions()
                 return
             }
-            let available = Set(candidates)
+            let available = Set(candidates.filter { permitsLoadedMaskSource(id: $0.messageId, mask: $0.sessionId) })
+            let expected = Set(batch)
             var names = maskAttributions.filter { available.contains($0.key) && $0.value.deadline > clock.now }
             for reference in batch { names.removeValue(forKey: reference) }
             for proof in result {
                 let reference = WireMaskRevealReference(messageId: proof.messageId, sessionId: proof.sessionId)
-                names[reference] = MaskAttribution(name: proof.authorName, deadline: deadline)
+                if expected.contains(reference), available.contains(reference) {
+                    names[reference] = MaskAttribution(name: proof.authorName, deadline: deadline)
+                }
             }
             maskAttributions = names
             scheduleMaskAttributionExpiry(scope)

@@ -18,11 +18,16 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 
+private fun Message.permitsMaskReference(session: String, now: Long): Boolean =
+    !id.startsWith("local_") && !isDeleted && expiresAtEpochMs?.let { it <= now } != true &&
+        mask?.takeIf { it.isValid() }?.id == session
+
 /** A display-only lease. Never put the reveal name on a cached Message or action payload. */
 class RoomMaskAttribution internal constructor(
     private val room: String,
     private val enabled: Boolean,
     private val names: Map<NativeMaskRevealReference, LeasedMaskName>,
+    private val sourceRows: Map<String, Message>,
 ) {
     fun author(message: Message): String? {
         if (!enabled || message.conversationId != room || message.id.startsWith("local_") ||
@@ -39,6 +44,8 @@ class RoomMaskAttribution internal constructor(
         val mask = quote.maskSessionId ?: return null
         if (quote.version != 1 || quote.deleted || quote.viewOnce ||
             quote.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) return null
+        // Current source rows, including tombstones, outrank cached quote metadata.
+        if (sourceRows[id]?.permitsMaskReference(mask, System.currentTimeMillis()) == false) return null
         return name(NativeMaskRevealReference(id, mask))
     }
 
@@ -61,7 +68,9 @@ fun rememberRoomMaskAttribution(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val active = enabled && binding != null && room.startsWith("g_") && phase.isAtLeast(Lifecycle.State.RESUMED)
+    val sourceRows = remember(room, rows) { rows.filter { it.conversationId == room }.associateBy { it.id } }
     val latestRows by rememberUpdatedState(rows)
+    val latestSourceRows by rememberUpdatedState(sourceRows)
     val latestRead by rememberUpdatedState(read)
     val latestVisibleIds by rememberUpdatedState(visibleIds)
     var leases by remember(room, binding, active) {
@@ -92,6 +101,7 @@ fun rememberRoomMaskAttribution(
                 val quoteMask = quote?.maskSessionId
                 if (reply != null && quote != null && quoteMask != null && !reply.startsWith("local_") &&
                     quote.version == 1 && !quote.deleted && !quote.viewOnce &&
+                    latestSourceRows[reply]?.permitsMaskReference(quoteMask, now) != false &&
                     quote.expiresAtEpochMs?.let { it <= now } != true) {
                     references.putIfAbsent(reply, NativeMaskRevealReference(reply, quoteMask))
                     if (row.id in visible) visibleReferences += reply
@@ -111,12 +121,15 @@ fun rememberRoomMaskAttribution(
                 val confirmed = result.getOrNull()
                 val elapsed = SystemClock.elapsedRealtime()
                 if (confirmed != null && deadline > elapsed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                    val available = references.values.toHashSet()
+                    val refreshedAt = System.currentTimeMillis()
+                    val available = references.values.filterTo(mutableSetOf()) { ref ->
+                        latestSourceRows[ref.messageId]?.permitsMaskReference(ref.sessionId, refreshedAt) != false
+                    }
                     val next = leases.filter { (ref, lease) -> ref in available && lease.deadline > elapsed }.toMutableMap()
                     batch.forEach { next.remove(it) }
                     for (proof in confirmed) {
                         val ref = NativeMaskRevealReference(proof.messageId, proof.sessionId)
-                        if (ref in expected) next[ref] = LeasedMaskName(proof.authorName, deadline)
+                        if (ref in expected && ref in available) next[ref] = LeasedMaskName(proof.authorName, deadline)
                     }
                     leases = next.toMap()
                     offset = if (remaining.isEmpty()) 0 else (start + count) % remaining.size
@@ -137,5 +150,5 @@ fun rememberRoomMaskAttribution(
         val elapsed = SystemClock.elapsedRealtime()
         leases = leases.filterValues { it.deadline > elapsed }
     }
-    return RoomMaskAttribution(room, active, leases)
+    return RoomMaskAttribution(room, active, leases, sourceRows)
 }
