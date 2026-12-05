@@ -2445,6 +2445,28 @@ public struct PulseAPIClient: Sendable {
               relative == anchor || file.range(of: #"^[A-Za-z0-9][A-Za-z0-9._-]{0,180}$"#, options: .regularExpression) != nil else {
             throw Failure(kind: .validation, message: "Photo address could not be verified.")
         }
+        return try await downloadProtectedPhoto(address, token: token)
+    }
+
+    func downloadProfileCover(subject: String, path: String) async throws -> Data {
+        let prefix = "/api/uploads/"
+        let file = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
+        let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
+        guard baseURL.scheme?.lowercased() == "https", let token = authToken, !token.isEmpty,
+              subject.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil,
+              file.range(of: #"^[a-f0-9]{32}\.(jpg|png|webp)$"#, options: .regularExpression) != nil,
+              let address = URL(string: base + "/api/anuxeve/profile-cover/" + subject + "/" + file) else {
+            throw Failure(kind: .validation, message: "Profile cover address could not be verified.")
+        }
+        let mime = file.hasSuffix(".png") ? "image/png" : (file.hasSuffix(".webp") ? "image/webp" : "image/jpeg")
+        return try await downloadProtectedPhoto(address, token: token) {
+            $0.value(forHTTPHeaderField: "X-Anuxeve-Cover-Subject") == subject &&
+                $0.value(forHTTPHeaderField: "X-Anuxeve-Cover-File") == file && $0.mimeType == mime
+        }
+    }
+
+    private func downloadProtectedPhoto(_ address: URL, token: String,
+                                        confirms: (HTTPURLResponse) -> Bool = { _ in true }) async throws -> Data {
         let limit = 10 * 1024 * 1024
         var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
@@ -2452,7 +2474,7 @@ public struct PulseAPIClient: Sendable {
         let (bytes, response) = try await Self.protectedStoryPhotoSession.bytes(
             for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect()
         )
-        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address, confirms(http),
               let type = http.mimeType, mediaTypes.contains(type), http.expectedContentLength <= Int64(limit) else {
             throw Failure(kind: .server, message: "Photo is unavailable.")
         }

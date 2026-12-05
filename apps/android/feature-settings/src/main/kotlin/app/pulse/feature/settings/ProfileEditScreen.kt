@@ -115,6 +115,7 @@ class ProfileEditViewModel @Inject constructor(
     )
 
     private val repo = repository.boundToCurrentAccount()
+    internal val profileCoverRepository: PulseRepository get() = repo
     private val owner = repo.viewerId
     private val session = repo.attachmentSessionKey()
     private val _state = MutableStateFlow(State())
@@ -370,12 +371,11 @@ fun ProfileEditScreen(
                     }
                 }
                 else -> {
-                    AsyncImage(
-                        model = PulseEndpoints.http(state.coverImage ?: ""),
-                        contentDescription = "Your cover picture",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
+                    val subject = state.userId
+                    val path = state.coverImage
+                    if (subject != null && path != null) {
+                        ProtectedProfileCover(viewModel.profileCoverRepository, subject, path, "Your cover picture")
+                    }
                 }
             }
             if (state.coverBusy) {

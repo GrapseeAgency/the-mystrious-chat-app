@@ -1004,6 +1004,15 @@ class PulseRepositoryImpl constructor(
     override suspend fun retryPendingSettings(): Result<Unit> = submitSettings(null)
     override suspend fun updatePulsePrefs(patch: WirePulsePrefs): Result<Unit> = submitSettings(patch)
 
+    override fun boundProfileCover(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun readProfileCover(subject: String, path: String): Result<ByteArray> =
+                signedGatewayResult(inSignedGateway(binding) { it.downloadProfileCover(subject, path) })
+        }
+    }
+
     override fun boundPrivateAccount(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         return object : PulseRepository by this@PulseRepositoryImpl {

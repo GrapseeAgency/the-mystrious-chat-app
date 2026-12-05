@@ -1,6 +1,7 @@
 package app.pulse.android.mirror
 
 import androidx.compose.foundation.background
+import app.pulse.feature.settings.ProtectedProfileCover
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -305,12 +306,7 @@ internal fun MirrorUserPage(
                             }) {
                             val coverIso = user.coverImage
                             if (!coverIso.isNullOrBlank()) {
-                                AsyncImage(
-                                    model = mirrorUploadHttp(coverIso),
-                                    contentDescription = "Cover picture of ${user.name}",
-                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
+                                ProtectedProfileCover(repository, user.id, coverIso, "Cover picture of ${user.name}")
                             } else if (coverStyle?.layout in setOf("dynamic", "immersive")) {
                                 AnuxeveProfileScene(worldScene,
                                     interactive = coverStyle?.layout == "immersive" && worldScene != "classic",

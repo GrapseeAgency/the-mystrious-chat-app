@@ -41,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +53,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import app.pulse.domain.repository.PulseRepository
+import kotlinx.coroutines.ensureActive
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
@@ -78,7 +82,6 @@ import app.pulse.ui.emberGlass
 import app.pulse.ui.update.LiveUpdater
 import app.pulse.ui.update.UpdaterDetail
 import coil.compose.AsyncImage
-import java.io.File
 import kotlinx.coroutines.launch
 
 private val FX_OPTIONS = listOf(
@@ -224,12 +227,10 @@ fun ProfileScreen(
             }
         }
 
-        // R39 - profile cover picture (web parity): the picked cover renders
-        // as the hero banner; a server path wins, the on-device copy is the
-        // offline fallback. No cover set = the ember field shows as before.
+        // A legacy device-global file has no trustworthy owner. Only show
+        // the signed profile's current server-authorized cover here.
         val coverPath = viewer?.coverImage
-        val localCover = remember { File(context.filesDir, "pulse_cover.jpg") }
-        if (coverPath != null || localCover.exists()) {
+        if (viewer != null && viewer.id == viewerId && !coverPath.isNullOrBlank()) {
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -237,21 +238,7 @@ fun ProfileScreen(
                     .clip(RoundedCornerShape(24.dp))
                     .border(1.dp, EmberPalette.Hairline, RoundedCornerShape(24.dp)),
             ) {
-                if (coverPath != null) {
-                    AsyncImage(
-                        model = PulseEndpoints.http(coverPath),
-                        contentDescription = "Your cover picture",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                } else {
-                    AsyncImage(
-                        model = localCover,
-                        contentDescription = "Your cover picture",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
+                ProtectedProfileCover(viewModel.profileCoverRepository, viewer.id, coverPath, "Your cover picture")
                 Box(
                     Modifier
                         .fillMaxSize()
@@ -1026,4 +1013,47 @@ private fun FlowRowCompat(content: @Composable androidx.compose.foundation.layou
         modifier = Modifier.fillMaxWidth(),
         content = content,
     )
+}
+
+@Composable
+fun ProtectedProfileCover(repository: PulseRepository, subject: String, path: String, label: String) {
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val state by lifecycle.currentStateFlow.collectAsState()
+    val resumed = state.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository, epoch, subject, path, resumed) {
+        if (epoch != null && resumed) repository.boundProfileCover() else null
+    }
+    fun current() = bound != null && epoch != null && bound.attachmentSessionKey() == epoch &&
+        repository.attachmentSessionKey() == epoch &&
+        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    var image by remember(bound, subject, path) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    LaunchedEffect(bound, subject, path) {
+        val target = bound ?: return@LaunchedEffect
+        if (!current()) return@LaunchedEffect
+        val data = target.readProfileCover(subject, path).getOrNull() ?: return@LaunchedEffect
+        val decoded = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            android.graphics.BitmapFactory.decodeByteArray(data, 0, data.size, bounds)
+            if (bounds.outWidth !in 1..16_384 || bounds.outHeight !in 1..16_384 ||
+                bounds.outWidth.toLong() * bounds.outHeight > 80_000_000L) null else {
+                var stride = 1
+                while (maxOf(bounds.outWidth, bounds.outHeight) / stride > 2048) stride *= 2
+                val options = android.graphics.BitmapFactory.Options().apply { inSampleSize = stride }
+                android.graphics.BitmapFactory.decodeByteArray(data, 0, data.size, options)
+            }
+        }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (current() && decoded != null) {
+            image = decoded
+            while (current()) kotlinx.coroutines.delay(250)
+            image = null
+        }
+    }
+    image?.takeIf { current() }?.let {
+        androidx.compose.foundation.Image(
+            bitmap = it.asImageBitmap(), contentDescription = label,
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
+        )
+    }
 }

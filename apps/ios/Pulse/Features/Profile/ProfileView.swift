@@ -225,15 +225,9 @@ struct ProfileView: View {
     /// with Change / Remove glass chips (web hero parity).
     @ViewBuilder
     private var coverBanner: some View {
-        if let cover = prefs.viewer?.coverImage, !cover.isEmpty {
+        if let viewer = prefs.viewer, viewer.id == session.viewer?.id, let cover = viewer.coverImage, !cover.isEmpty {
             ZStack(alignment: .bottomTrailing) {
-                // R45 re-audit: the cover rides the authenticated media fetch
-                // (own-asset grant server-side).
-                PulseMediaImage(url: PulseTheme.photoURL(cover)) { image in
-                    Image(uiImage: image).resizable().scaledToFill()
-                } placeholder: {
-                    Rectangle().fill(PulseTheme.glassFill)
-                }
+                ProtectedProfileCover(session: session, subject: viewer.id, path: cover)
                 .frame(height: coverHeight)
                 .frame(maxWidth: .infinity)
                 .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
@@ -411,16 +405,8 @@ struct ProfileView: View {
     /// scaledToFill so any capture crops like the web object-cover.
     @ViewBuilder
     private var coverBand: some View {
-        if let cover = prefs.viewer?.coverImage, !cover.isEmpty,
-           let url = PulseTheme.photoURL(cover) {
-            // R45 re-audit: the cover rides the authenticated media fetch
-            // (own-asset grant server-side).
-            PulseMediaImage(url: url) { image in
-                Image(uiImage: image).resizable().scaledToFill()
-            } placeholder: {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(Color.white.opacity(0.06))
-            }
+        if let viewer = prefs.viewer, viewer.id == session.viewer?.id, let cover = viewer.coverImage, !cover.isEmpty {
+            ProtectedProfileCover(session: session, subject: viewer.id, path: cover)
             .frame(maxWidth: .infinity)
             .frame(height: 132)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))

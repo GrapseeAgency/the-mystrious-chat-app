@@ -251,6 +251,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/users",s.nativeDirectory)
  route(m,"GET /api/users/check-username",s.checkUsername)
  route(m,"GET /api/users/{peer}",s.nativeProfileRead)
+ route(m,"GET /api/anuxeve/profile-cover/{subject}/{file}",s.nativeProfileCover)
  route(m,"PATCH /api/users/{peer}",s.nativeProfilePatch)
  route(m,"GET /api/v2/profile",s.profile)
  route(m,"POST /api/v2/presence",s.presenceHeartbeat)

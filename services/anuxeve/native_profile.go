@@ -77,6 +77,37 @@ func profileMediaRead(ctx context.Context,tx *sql.Tx,viewer,id,raw string)(strin
  AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))`,viewer,id,"/api/uploads/"+raw).Scan(&kind,&data)
  return kind,data,err
 }
+// Read only the exact current cover of the reviewed profile, never fall
+// through to the avatar, general upload, story, or chat-media grants.
+func (s *server) nativeProfileCover(w http.ResponseWriter,r *http.Request)error{
+ viewer,err:=s.actor(r);if err!=nil{return err}
+ subject,file:=r.PathValue("subject"),r.PathValue("file")
+ if !nativeCursorID.MatchString(subject)||!nativeMediaRE.MatchString(file){return fail(404,"Profile cover unavailable.")}
+ id,ext,_:=strings.Cut(file,".")
+ kind:=map[string]string{"jpg":"image/jpeg","png":"image/png","webp":"image/webp"}[ext]
+ if kind==""{return fail(404,"Profile cover unavailable.")}
+ ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,viewer);err!=nil{return err}
+ var data []byte
+ err=tx.QueryRowContext(ctx,`SELECT p.payload FROM profile_media p JOIN accounts a ON a.id=p.owner_id
+ WHERE a.id=$2 AND p.id=$3 AND a.cover_path=$4 AND p.media_type=$5
+ AND octet_length(p.payload) BETWEEN 1 AND 10485760
+ AND (a.id=$1 OR NOT a.private_account OR EXISTS(SELECT 1 FROM connections c
+ WHERE c.state='accepted' AND ((c.low_id=$1 AND c.high_id=a.id) OR (c.high_id=$1 AND c.low_id=a.id))))
+ AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))`,
+ viewer,subject,id,"/api/uploads/"+file,kind).Scan(&data)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Profile cover unavailable.")};if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Content-Type",kind)
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Vary","Authorization")
+ w.Header().Set("X-Content-Type-Options","nosniff")
+ w.Header().Set("X-Anuxeve-Cover-Subject",subject)
+ w.Header().Set("X-Anuxeve-Cover-File",file)
+ w.Header().Set("Content-Length",strconv.Itoa(len(data)))
+ _,_=w.Write(data);return nil
+}
 func (s *server) nativeProfilePatch(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if r.PathValue("peer")!=owner{return fail(403,"Account mismatch.")};ctx:=r.Context()
  var body map[string]any;if err=decode(w,r,&body);err!=nil{return err};if body==nil{return fail(400,"Invalid profile.")}

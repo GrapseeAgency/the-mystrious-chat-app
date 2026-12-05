@@ -1291,6 +1291,22 @@ class PulseApi(
         }
     }
 
+    internal suspend fun downloadProfileCover(subject: String, path: String): PulseResult<ByteArray> {
+        val pattern = Regex("(?:/api/uploads/)?([a-f0-9]{32}\\.(?:jpg|png|webp))")
+        val file = pattern.matchEntire(path)?.groupValues?.get(1)
+        if (!Regex("[A-Za-z0-9_-]{1,128}").matches(subject) || file == null ||
+            !gateway().startsWith("https://", ignoreCase = true))
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Profile cover address could not be verified.")
+        val type = when (file.substringAfterLast('.')) {
+            "jpg" -> "image/jpeg"
+            "png" -> "image/png"
+            else -> "image/webp"
+        }
+        return downloadStoryBytes("/api/anuxeve/profile-cover/$subject/$file", setOf(type)) { headers ->
+            headers["X-Anuxeve-Cover-Subject"] == subject && headers["X-Anuxeve-Cover-File"] == file
+        }
+    }
+
     internal suspend fun downloadStoryPhoto(storyId: String, path: String): PulseResult<ByteArray> {
         val native = Regex("/api/v2/stories/[A-Za-z0-9_-]{1,128}/media")
         val file = path.removePrefix("/api/uploads/").removePrefix("/")
@@ -1310,7 +1326,8 @@ class PulseApi(
         return downloadStoryBytes(path, setOf("video/mp4"))
     }
 
-    private suspend fun downloadStoryBytes(path: String, expectedTypes: Set<String>): PulseResult<ByteArray> {
+    private suspend fun downloadStoryBytes(path: String, expectedTypes: Set<String>,
+        confirms: (io.ktor.http.Headers) -> Boolean = { true }): PulseResult<ByteArray> {
         val limit = 10 * 1024 * 1024
         if (gateway().isBlank()) return offlineFailure
         return try {
@@ -1322,7 +1339,7 @@ class PulseApi(
                 if (!res.status.isSuccess()) {
                     return@execute failureOf(res.status.value, "", res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
                 }
-                if (res.status.value != 200 || res.headers[HttpHeaders.ContentType]?.substringBefore(';') !in expectedTypes ||
+                if (res.status.value != 200 || !confirms(res.headers) || res.headers[HttpHeaders.ContentType]?.substringBefore(';') !in expectedTypes ||
                     (res.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > limit) {
                     return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid story media.")
                 }

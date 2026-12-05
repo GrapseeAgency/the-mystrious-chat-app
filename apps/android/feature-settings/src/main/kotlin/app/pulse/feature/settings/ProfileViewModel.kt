@@ -27,6 +27,8 @@ class ProfileViewModel @Inject constructor(
     private val repo: PulseRepository,
     private val prefs: PulsePrefsStore,
 ) : ViewModel() {
+    internal val profileCoverRepository: PulseRepository get() = repo
+
 
     data class UiState(
         val users: List<User> = emptyList(),

@@ -1,4 +1,5 @@
 import SwiftUI
+import ImageIO
 
 /// Wave 6 - the full user page (F-CP-03, user-route-page.tsx +
 /// user-profile-sheet.tsx parity): hero + presence, @handle, status
@@ -165,11 +166,7 @@ struct UserPageView: View {
                 // R45 re-audit: the member's cover rides the authenticated
                 // media fetch (co-member grant server-side); the glass band
                 // stays the fallback on any denial.
-                PulseMediaImage(url: PulseTheme.photoURL(cover)) { image in
-                    Image(uiImage: image).resizable().scaledToFill()
-                } placeholder: {
-                    Rectangle().fill(PulseTheme.glassFill)
-                }
+                ProtectedProfileCover(session: session, subject: user.id, path: cover)
                 .frame(height: coverHeight)
                 .frame(maxWidth: .infinity)
                 .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
@@ -907,5 +904,65 @@ struct NativeActivityPresencePanel: View {
                 self.status = nil; failed = true; reload += 1
             }
         }
+    }
+}
+
+
+@MainActor
+struct ProtectedProfileCover: View {
+    @ObservedObject var session: PulseSession
+    let subject: String
+    let path: String
+    @Environment(\.scenePhase) private var phase
+    @State private var rendered: (key: Key, image: UIImage)?
+
+    private struct Key: Equatable {
+        let scope: PulseProfileSignedScope?
+        let path: String
+        let foreground: Bool
+    }
+    private var key: Key {
+        let api = session.api
+        let sameGateway = PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        return Key(scope: sameGateway ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: subject) : nil,
+                   path: path, foreground: phase == .active && session.isForeground)
+    }
+
+    var body: some View {
+        let attempt = key
+        Group {
+            if attempt.foreground, attempt.scope != nil, let rendered, rendered.key == attempt {
+                Image(uiImage: rendered.image).resizable().scaledToFill()
+            } else {
+                Rectangle().fill(PulseTheme.glassFill)
+            }
+        }
+        .task(id: attempt) {
+            guard attempt == key, attempt.foreground, attempt.scope != nil else { return }
+            let api = session.api
+            guard let bytes = try? await api.downloadProfileCover(subject: subject, path: path),
+                  !Task.isCancelled, attempt == key else { return }
+            let decode = Task.detached(priority: .userInitiated) { Self.decode(bytes) }
+            let img = await withTaskCancellationHandler { await decode.value } onCancel: { decode.cancel() }
+            guard !Task.isCancelled, attempt == key, let img else { return }
+            rendered = (attempt, UIImage(cgImage: img))
+        }
+        .onChange(of: attempt) { _, newKey in if rendered?.key != newKey { rendered = nil } }
+        .onDisappear { rendered = nil }
+    }
+
+    private nonisolated static func decode(_ data: Data) -> CGImage? {
+        guard !Task.isCancelled,
+              let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let sizes = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = sizes[kCGImagePropertyPixelWidth] as? NSNumber,
+              let height = sizes[kCGImagePropertyPixelHeight] as? NSNumber,
+              (1...16_384).contains(width.intValue), (1...16_384).contains(height.intValue),
+              width.intValue * height.intValue <= 80_000_000 else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 2048
+        ] as CFDictionary)
     }
 }

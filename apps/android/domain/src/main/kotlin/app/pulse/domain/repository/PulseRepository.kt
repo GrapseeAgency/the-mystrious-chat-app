@@ -382,6 +382,9 @@ interface PulseRepository {
      */
     suspend fun updatePulsePrefs(patch: app.pulse.protocol.WirePulsePrefs): Result<Unit>
     fun observePendingSettings(): Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
+    fun boundProfileCover(): PulseRepository? = null
+    suspend fun readProfileCover(subject: String, path: String): Result<ByteArray> =
+        Result.failure(IllegalStateException("Profile cover unavailable"))
     fun boundPrivateAccount(): PulseRepository? = null
     fun observePrivateAccountIntent(): Flow<PrivateAccountIntent> = kotlinx.coroutines.flow.flowOf(PrivateAccountIntent())
     suspend fun readPrivateAccount(atLeastRevision: Long? = null): Result<Boolean> = Result.failure(IllegalStateException("Private account status unavailable"))

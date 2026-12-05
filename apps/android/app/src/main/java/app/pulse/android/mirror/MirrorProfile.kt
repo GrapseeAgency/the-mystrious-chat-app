@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.background
+import app.pulse.feature.settings.ProtectedProfileCover
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -304,6 +305,7 @@ internal fun MirrorProfile(
                     hasCover = profile?.coverImage != null,
                     coverBusy = coverBusy,
                     coverPath = profile?.coverImage,
+                    repository = repository, subject = viewerId,
                     sceneTheme=worldScene, atmosphere=worldAtmosphere, layoutStyle=coverStyle?.layout, profileMood=coverStyle?.mood, scrollOffset={scroll.value},
                     onKebab = { kebabOpen = true },
                     onAddCover = {
@@ -589,6 +591,8 @@ private fun MirrorCoverHeader(
     hasCover: Boolean,
     coverBusy: Boolean,
     coverPath: String? = null,
+    repository: PulseRepository,
+    subject: String,
     sceneTheme:String="classic",
     atmosphere:String = "natural",
     layoutStyle:String?=null,
@@ -624,10 +628,7 @@ private fun MirrorCoverHeader(
             if (!hasCover || coverPath.isNullOrBlank()) AnuxeveProfileScene(sceneTheme,
                 interactive = layoutStyle == "immersive" && sceneTheme != "classic",
                 atmosphere = atmosphere)
-            else coil.compose.AsyncImage(
-                model = mirrorUploadHttp(coverPath), contentDescription = "Profile cover picture",
-                contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
-            )
+            else ProtectedProfileCover(repository, subject, coverPath, "Profile cover picture")
         }
         val moodTint = profileMoodTint(profileMood)
         if (moodTint != Color.Transparent) Box(Modifier.fillMaxSize().background(

@@ -1467,7 +1467,8 @@ struct MirrorProfileView: View {
         ZStack(alignment: .topTrailing) {
             ScrollView {
                 VStack(spacing: 0) {
-                    MirrorProfileCover(coverPath: model.profile?.coverImage, scene: profileScene, atmosphere: profileAtmosphere, style: profileStyle,
+                    MirrorProfileCover(session: session, subject: model.profile?.id, coverPath: model.profile?.coverImage,
+                        scene: profileScene, atmosphere: profileAtmosphere, style: profileStyle,
                         onKebab: { coverKebabOpen = true })
                     MirrorProfileIdentity(model: model, session: session, prefs: prefs, profileStyle: profileStyle,
                         updateStyle: { profileStyle = $0 }, updateScene: { profileScene = $0 },
@@ -1539,6 +1540,8 @@ private struct MirrorProfileKebab: View {
 
 /// Cover band with ridges + corner kebab (reference 1 top).
 private struct MirrorProfileCover: View {
+    let session: PulseSession
+    let subject: String?
     let coverPath: String?
     let scene: String
     let atmosphere: String
@@ -1547,10 +1550,9 @@ private struct MirrorProfileCover: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Group {
-                if let coverPath, !coverPath.isEmpty {
-                    PulseMediaImage(url: PulseTheme.photoURL(coverPath)) { image in
-                        Image(uiImage: image).resizable().scaledToFill()
-                    } placeholder: { AnuxeveProfileScene(theme: scene) }
+                if let subject, subject == session.viewer?.id, let coverPath, !coverPath.isEmpty {
+                    ProtectedProfileCover(session: session, subject: subject, path: coverPath)
+                        .accessibilityLabel("Profile cover picture")
                 } else { AnuxeveProfileScene(theme: scene, interactive: style?.layout == "immersive", atmosphere: atmosphere) }
             }
             .frame(height: style?.layout == "immersive" ? 186 : style?.layout == "dynamic" ? 148 : 132)
