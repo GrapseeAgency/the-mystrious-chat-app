@@ -123,37 +123,41 @@ public final class StoriesSessionModel: ObservableObject {
                     journal.confirm(owner:owner,clientId:intent.clientId)
                     continue
                 }
-                guard gateway==api.baseURL.absoluteString,session.api.baseURL==api.baseURL else{continue}
+                guard gateway==api.baseURL.absoluteString,session.api.baseURL==api.baseURL,
+                      api.authToken != nil, session.api.authToken == api.authToken else{continue}
                 do {
                     _ = try await api.markStoryViewed(id: intent.targetId)
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .notFound || failure.kind == .forbidden || failure.kind == .validation {
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // story gone: retire honestly
                 } catch { break }
             case "story-delete":
+                guard intent.payload["_gateway"] == api.baseURL.absoluteString,
+                      session.api.baseURL == api.baseURL, api.authToken != nil,
+                      session.api.authToken == api.authToken else { continue }
                 do {
                     try await api.deleteStory(id: intent.targetId)
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     refreshGeneration = UUID(); flags.loading = false
                     removeLocal(intent.targetId)
                     if persistCache(WireStoriesPage(groups: groups)) {
-                        guard ownsSession, !Task.isCancelled else { return }
+                        guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                         journal.confirm(owner: owner, clientId: intent.clientId)
                     }
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .notFound {
                     // Already gone server-side: the purge is the remaining duty.
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     refreshGeneration = UUID(); flags.loading = false
                     removeLocal(intent.targetId)
                     if persistCache(WireStoriesPage(groups: groups)) {
-                        guard ownsSession, !Task.isCancelled else { return }
+                        guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                         journal.confirm(owner: owner, clientId: intent.clientId)
                     }
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .forbidden || failure.kind == .validation {
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "event-create":
@@ -485,7 +489,7 @@ public final class StoriesSessionModel: ObservableObject {
     /// Apply a confirmed view receipt to the shared feed. A presentation's
     /// failed/cancelled attempt must not publish a successful viewed state.
     public func markViewedLocally(storyId: String, viewCount: Int?) {
-        guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
+        guard !Task.isCancelled, ownsSession else { return }
         refreshGeneration = UUID()
         flags.loading = false
         groups = groups.map { g in
@@ -503,17 +507,20 @@ public final class StoriesSessionModel: ObservableObject {
     /// Only a confirmed deletion removes the story and advances its viewer.
     /// An older feed read cannot restore the row after that acknowledgement.
     public func deleteStory(id: String) async -> Bool {
-        guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
+        guard !Task.isCancelled, ownsSession else { return false }
         let api = session.api
+        guard api.authToken != nil else { return false }
         // Section 9 item 5: the delete intent is durable; the journal row
         // leaves ONLY after BOTH the server ack AND the local cache purge
         // persisted - a broken/full disk keeps the tombstone for the restore
         // flush (which 404s safely on an already-deleted story).
         let journal = PulseSection8Journal.shared
-        let intent = journal.enqueue(owner: api.userId, kind: "story-delete", targetId: id)
+        let intent = journal.enqueue(owner: api.userId, kind: "story-delete", targetId: id,
+                                     payload: ["_gateway": api.baseURL.absoluteString])
+        guard !journal.lastWriteFailed else { return false }
         do {
             try await api.deleteStory(id: id)
-            guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
+            guard !Task.isCancelled, ownsSession, session.api.authToken == api.authToken else { return false }
             refreshGeneration = UUID()
             flags.loading = false
             removeLocal(id)
@@ -523,7 +530,7 @@ public final class StoriesSessionModel: ObservableObject {
             return true
         } catch let failure as PulseAPIClient.Failure
               where failure.kind == .notFound || failure.kind == .forbidden {
-            guard ownsSession, !Task.isCancelled else { return false }
+            guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return false }
             if failure.kind == .forbidden {
                 journal.confirm(owner: api.userId, clientId: intent.clientId)
                 return false

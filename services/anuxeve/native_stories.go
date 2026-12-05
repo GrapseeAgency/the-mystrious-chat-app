@@ -302,7 +302,10 @@ func (s *server) nativeDeleteStory(w http.ResponseWriter,r *http.Request)error{
  res,err:=tx.ExecContext(ctx,"UPDATE stories SET expires_at=least(expires_at,now()) WHERE id=$1 AND author_id=$2",id,owner);if err!=nil{return err};n,err:=res.RowsAffected();if err!=nil{return err};if n==0{return fail(404,"Story unavailable.")}
  if _,err=tx.ExecContext(ctx,"DELETE FROM story_media WHERE story_id=$1",id);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM story_views WHERE story_id=$1",id);err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]bool{"ok":true});return nil
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,map[string]any{"ok":true,"deleteReceiptVersion":1,"ownerId":owner,"storyId":id})
+ return nil
 }
 func (s *server) nativeStoryViewed(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")

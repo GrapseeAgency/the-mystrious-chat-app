@@ -1635,7 +1635,10 @@ class PulseApi(
     suspend fun deleteStory(storyId: String, requesterId: String): PulseResult<OkDto> =
         deleteAt("/api/stories/$storyId?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8")) { text ->
             val receipt = PulseJson.parseToJsonElement(text).jsonObject
-            if (receipt["ok"] != JsonPrimitive(true)) throw kotlinx.serialization.SerializationException("Story deletion was not confirmed")
+            if (receipt["ok"] != JsonPrimitive(true) || receipt["deleteReceiptVersion"] != JsonPrimitive(1) ||
+                receipt["ownerId"] != JsonPrimitive(requesterId) || receipt["storyId"] != JsonPrimitive(storyId)) {
+                throw kotlinx.serialization.SerializationException("Story deletion did not match the request")
+            }
             OkDto(ok = true)
         }
 

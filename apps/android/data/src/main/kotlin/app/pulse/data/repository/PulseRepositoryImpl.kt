@@ -408,8 +408,21 @@ class PulseRepositoryImpl constructor(
                             })
                     }
                 }
-                "story-view" -> api.markStoryViewed(intent.targetId, owner)
-                "story-delete" -> api.deleteStory(intent.targetId, owner)
+                "story-view", "story-delete" -> {
+                    val scope = publicationScope ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                    if ((body["_gateway"] as? kotlinx.serialization.json.JsonPrimitive)?.content != scope.gateway ||
+                        pushRegistrationScope() != scope) continue
+                    if (intent.kind == "story-view") {
+                        inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
+                            it.markStoryViewed(intent.targetId, owner)
+                        }
+                    } else {
+                        inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
+                            it.deleteStory(intent.targetId, owner)
+                        }
+                    }
+                }
                 // Section 10: durable creation identities replay to the SAME
                 // server row (events, tasks, kanban, reminders, packets).
                 "event-create" -> {
@@ -471,17 +484,19 @@ class PulseRepositoryImpl constructor(
                 else -> null
             }
             if (viewerId != owner || attachmentSession != epoch) return
-            if (intent.kind == "story-publish" && pushRegistrationScope() != publicationScope) return
+            if (intent.kind.startsWith("story-") && pushRegistrationScope() != publicationScope) return
             when (receipt) {
                 is PulseResult.Success -> {
+                    // A replayed delete is complete only after local purge.
+                    if (intent.kind == "story-delete" && !purgeStorySnapshot(owner, intent.targetId)) continue
+                    if (intent.kind.startsWith("story-") && pushRegistrationScope() != publicationScope) return
                     section8Journal.confirm(owner, intent.clientId)
-                    // A replayed delete must ALSO purge the local cache again -
-                    // the row survived precisely because that purge had failed.
-                    if (intent.kind == "story-delete") {
-                        try { storySnapshots.remove("stories:$owner", intent.targetId) } catch (_: Exception) { /* next flush retries the purge */ }
-                    }
                 }
-                is PulseResult.Failure -> if (intent.kind == "story-publish" && receipt.code == "story_upload_expired") {
+                is PulseResult.Failure -> if (intent.kind == "story-delete" && receipt.status == 404) {
+                    if (purgeStorySnapshot(owner, intent.targetId) && pushRegistrationScope() == publicationScope) {
+                        section8Journal.confirm(owner, intent.clientId)
+                    }
+                } else if (intent.kind == "story-publish" && receipt.code == "story_upload_expired") {
                     val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).jsonObject
                     val path = ((body["videoPath"] ?: body["imagePath"]) as? kotlinx.serialization.json.JsonPrimitive)?.content
                     if (receipt.provesStoryPublicationUploadExpiry(owner, intent.clientId, path)) {
@@ -5780,15 +5795,26 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun markStoryViewed(storyId: String): Result<Int> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
+        val scope = pushRegistrationScope() ?: return Result.failure(IllegalStateException("No active story session"))
+        val owner = scope.owner
         // Section 9 item 9: the view mark is journaled BEFORE the wire and the
         // row leaves ONLY on a confirmed ack (or a permanent refusal - the
         // story expired/vanished), so dismissal and process death replay the
         // same idempotent mark later instead of losing the seen-state.
-        val intent = runCatching {
-            section8Journal.enqueue(owner, "story-view", storyId, kotlinx.serialization.json.buildJsonObject { })
-        }.getOrNull()
-        val result = ownedAccountRequest(typedFailure = true) { api.markStoryViewed(storyId, it) }.map { it.viewCount }
+        val intent = try {
+            section8Journal.enqueue(owner, "story-view", storyId, kotlinx.serialization.json.buildJsonObject {
+                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.gateway))
+            })
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { null }
+        val receipt = inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
+            it.markStoryViewed(storyId, owner)
+        }
+        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
+        val result = when (receipt) {
+            is PulseResult.Success -> Result.success(receipt.value.viewCount)
+            is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
+        }
         if (intent != null) {
             if (result.isSuccess) {
                 section8Journal.confirm(owner, intent.clientId)
@@ -5797,6 +5823,7 @@ class PulseRepositoryImpl constructor(
                 if (kind in setOf("NOT_FOUND", "FORBIDDEN", "VALIDATION")) section8Journal.confirm(owner, intent.clientId)
             }
         }
+        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
         result.getOrNull()?.let { count ->
             try { storySnapshots.viewed("stories:$owner", storyId, count) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Exception) {
                 android.util.Log.w("PulseStories", "Confirmed view could not be persisted in the story cache")
@@ -5832,32 +5859,43 @@ class PulseRepositoryImpl constructor(
         return Result.success(viewers)
     }
 
+    private suspend fun purgeStorySnapshot(owner: String, storyId: String): Boolean = try {
+        storySnapshots.remove("stories:$owner", storyId)
+        true
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        android.util.Log.w("PulseStories", "Confirmed deletion could not be persisted in the story cache")
+        false
+    }
+
     override suspend fun deleteStory(storyId: String): Result<Unit> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        // Section 9 item 5: the delete intent is durable. The journal row
-        // leaves ONLY after BOTH the server ack AND the local cache purge
-        // persisted - a broken/full disk keeps the tombstone so the restore
-        // flush re-runs the purge (the server replay 404s safely on a story
-        // that is already gone).
-        val intent = runCatching {
-            section8Journal.enqueue(owner, "story-delete", storyId, kotlinx.serialization.json.buildJsonObject { })
-        }.getOrNull()
-        val result = ownedAccountRequest(typedFailure = true) { api.deleteStory(storyId, it) }
-        if (result.isSuccess) {
-            var cachePersisted = true
-            try { storySnapshots.remove("stories:$owner", storyId) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Exception) {
-                // The server deletion is confirmed. Keep the in-memory tombstone and
-                // avoid reporting a false server failure if local persistence is unavailable.
-                android.util.Log.w("PulseStories", "Confirmed deletion could not be persisted in the story cache")
-                cachePersisted = false
-            }
-            if (cachePersisted) intent?.let { section8Journal.confirm(owner, it.clientId) }
-        } else {
-            val kind = (result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.kind
-            // Already deleted/never visible = the deletion is the truth; retire the row.
-            if (kind in setOf("NOT_FOUND", "FORBIDDEN", "VALIDATION")) intent?.let { section8Journal.confirm(owner, it.clientId) }
+        val scope = pushRegistrationScope() ?: return Result.failure(IllegalStateException("No active story session"))
+        val owner = scope.owner
+        val intent = try {
+            section8Journal.enqueue(owner, "story-delete", storyId, kotlinx.serialization.json.buildJsonObject {
+                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.gateway))
+            })
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            return Result.failure(IllegalStateException("Could not save the deletion request. Nothing was sent.", failure))
         }
-        return result.map { Unit }
+        val receipt = inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
+            it.deleteStory(storyId, owner)
+        }
+        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
+        if (receipt is PulseResult.Success || (receipt is PulseResult.Failure && receipt.status == 404)) {
+            if (purgeStorySnapshot(owner, storyId) && pushRegistrationScope() == scope) {
+                section8Journal.confirm(owner, intent.clientId)
+            }
+            if (receipt is PulseResult.Success) return Result.success(Unit)
+        }
+        val failure = receipt as PulseResult.Failure
+        if (failure.kind in setOf(PulseResult.Failure.Kind.FORBIDDEN, PulseResult.Failure.Kind.VALIDATION)) {
+            section8Journal.confirm(owner, intent.clientId)
+        }
+        return Result.failure(apiExceptionOf(failure))
     }
 
     /** Wire DTO → domain story (NO expiry filtering here - filter lives in [toDomainGroups]/the machine). */

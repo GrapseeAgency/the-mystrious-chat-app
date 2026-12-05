@@ -2420,7 +2420,7 @@ public struct PulseAPIClient: Sendable {
     /// POST /api/stories/{id}/view { requesterId } - idempotent view mark
     /// (owner short-circuits server-side without recording a self-view).
     public func markStoryViewed(id: String) async throws -> WireStoryViewCount {
-        let data = try await postRaw("/api/stories/\(q(id))/view", body: ["requesterId": userId])
+        let data = try await postRaw("/api/stories/\(q(id))/view", body: ["requesterId": userId], rejectsRedirects: true)
         let result = try decoder.decode(WireStoryViewCount.self, from: data)
         guard let count = result.viewCount, count >= 0 else {
             throw Failure(kind: .server, message: "The gateway did not confirm the story view.")
@@ -2450,9 +2450,10 @@ public struct PulseAPIClient: Sendable {
 
     /// DELETE /api/stories/{id}?requesterId= - the owner is a query parameter, not a body field.
     public func deleteStory(id: String) async throws {
-        struct Receipt: Decodable { let ok: Bool }
-        let data = try await deleteRaw("/api/stories/\(id)?requesterId=\(Self.queryEncoded(userId))", body: [:])
-        guard (try? decoder.decode(Receipt.self, from: data).ok) == true else {
+        struct Receipt: Decodable { let ok: Bool; let deleteReceiptVersion: Int; let ownerId: String; let storyId: String }
+        let data = try await deleteRaw("/api/stories/\(q(id))?requesterId=\(Self.queryEncoded(userId))", body: [:], rejectsRedirects: true)
+        guard let receipt = try? decoder.decode(Receipt.self, from: data), receipt.ok,
+              receipt.deleteReceiptVersion == 1, receipt.ownerId == userId, receipt.storyId == id else {
             throw Failure(kind: .server, message: "Story deletion was not confirmed. Refresh before retrying.")
         }
     }
@@ -4350,12 +4351,12 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// Wave 6 - DELETE with a JSON body + decoded verdict (channel leave).
-    private func deleteRaw(_ path: String, body: [String: Any]) async throws -> Data {
+    private func deleteRaw(_ path: String, body: [String: Any], rejectsRedirects: Bool = false) async throws -> Data {
         var request = URLRequest(url: url(path))
         request.httpMethod = "DELETE"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
-        return try await send(request)
+        return try await send(request, rejectsRedirects: rejectsRedirects)
     }
 
     private func patchEmpty(_ path: String, body: [String: Any]) async throws {
