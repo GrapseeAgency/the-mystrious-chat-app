@@ -2335,7 +2335,7 @@ class PulseRepositoryImpl constructor(
             }
             app.pulse.domain.model.OwnedMaskPage(
                 sessions.map { it.ownedMaskSession(roomId, owner) }, page.nextBefore,
-                transportAvailable = page.transportAvailable != false, retiredStartClientId = page.retiredStartClientId,
+                transportAvailable = page.transportAvailable == true, retiredStartClientId = page.retiredStartClientId,
             )
         }
 

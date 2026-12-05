@@ -607,7 +607,8 @@ public struct PulseAPIClient: Sendable {
               sessions.filter({ $0.endedAt == nil }).count <= (before == nil ? 1 : 0),
               sessions.allSatisfy({ Self.validOwnedMask($0) && $0.id != before }),
               result.nextBefore == nil || (sessions.count == 30 && result.nextBefore == sessions.last?.id) else { throw invalid }
-        let available = result.transportAvailable != false
+        guard let available = result.transportAvailable,
+              result.maskVersion == "2" || (result.maskVersion == nil && !available) else { throw invalid }
         if !available {
             guard before == nil, result.nextBefore == nil, sessions.count <= 1,
                   sessions.allSatisfy({ $0.endedAt == nil && $0.revealedAt == nil }),
@@ -643,6 +644,9 @@ public struct PulseAPIClient: Sendable {
         let result = try JSONDecoder().decode(WireNativeMaskSessions.self, from: data)
         guard result.ownerId == userId, result.roomId == conversationId, let session = result.session,
               Self.validOwnedMask(session), result.startClientId == body["clientId"],
+              let available = result.transportAvailable,
+              result.maskVersion == "2" || (body["action"] == "end" && result.maskVersion == nil && !available),
+              body["action"] == "end" || available,
               expectedId == nil || session.id == expectedId,
               expectedAvatar == nil || session.avatar == expectedAvatar,
               body["action"] == "start" || session.endedAt != nil,

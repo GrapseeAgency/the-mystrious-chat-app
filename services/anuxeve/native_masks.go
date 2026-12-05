@@ -247,7 +247,7 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 			return fail(404, "Mask history unavailable.")
 		}
 	}
-	out := map[string]any{"roomId": room, "ownerId": owner, "transportAvailable": !recoveryOnly}
+	out := map[string]any{"maskVersion": nativeMaskClientVersion, "roomId": room, "ownerId": owner, "transportAvailable": !recoveryOnly}
 	if snapshot && recoveryOnly {
 		entry, e := readNativeMask(tx.QueryRowContext(ctx, "SELECT "+nativeMaskColumns+
 			" FROM native_mask_sessions WHERE room_id=$1 AND owner_id=$2 AND ended_at IS NULL", room, owner))

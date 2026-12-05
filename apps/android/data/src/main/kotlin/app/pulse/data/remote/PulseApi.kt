@@ -683,7 +683,8 @@ class PulseApi(
         val parse: (String) -> app.pulse.protocol.NativeMaskSessionsDto = { raw ->
             PulseJson.decodeFromString(app.pulse.protocol.NativeMaskSessionsDto.serializer(), raw).also {
                 val sessions = requireNotNull(it.sessions)
-                require(it.ownerId == owner && it.roomId == conversationId)
+                require(it.ownerId == owner && it.roomId == conversationId && it.transportAvailable != null)
+                require(it.maskVersion == "2" || (it.maskVersion == null && it.transportAvailable == false))
                 if (it.transportAvailable == false) {
                     require(it.nextBefore == null && before == null && sessions.size <= 1 &&
                         sessions.all { row -> row.endedAt == null && row.revealedAt == null } &&
@@ -705,7 +706,8 @@ class PulseApi(
         }) { raw ->
             val reply = PulseJson.decodeFromString(app.pulse.protocol.NativeMaskSessionsDto.serializer(), raw)
             val session = requireNotNull(reply.session)
-            require(reply.ownerId == owner && reply.roomId == conversationId && session.avatar == avatar && reply.startClientId == clientId)
+            require(reply.maskVersion == "2" && reply.transportAvailable == true &&
+                reply.ownerId == owner && reply.roomId == conversationId && session.avatar == avatar && reply.startClientId == clientId)
             session
         }
 
@@ -717,7 +719,9 @@ class PulseApi(
             val reply = PulseJson.decodeFromString(app.pulse.protocol.NativeMaskSessionsDto.serializer(), raw)
             val session = requireNotNull(reply.session)
             require(reply.ownerId == owner && reply.roomId == conversationId && session.id == id)
-            require(session.endedAt != null && (!reveal || session.revealedAt != null))
+            require(reply.transportAvailable != null &&
+                (reply.maskVersion == "2" || (!reveal && reply.maskVersion == null && reply.transportAvailable == false)))
+            require(session.endedAt != null && (!reveal || (reply.transportAvailable == true && session.revealedAt != null)))
             session
         }
 

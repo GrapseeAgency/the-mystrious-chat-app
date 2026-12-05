@@ -26,6 +26,7 @@ data class NativeMaskSessionsDto(
     val startClientId: String? = null,
     val transportAvailable: Boolean? = null,
     val retiredStartClientId: String? = null,
+    val maskVersion: String? = null,
 )
 
 @Serializable
