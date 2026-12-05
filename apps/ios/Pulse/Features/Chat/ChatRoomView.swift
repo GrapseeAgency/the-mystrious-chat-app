@@ -1569,9 +1569,7 @@ private struct RoomContent: View {
                         viewModel.jumpTo(hit.id)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            // Section-5 anonymity audit: search hits obey the anon mask.
-                            Text(hit.integrationLabel ?? viewModel.ephemeralMaskAuthor(for: hit, session: session) ??
-                                (hit.anon == true ? hit.displayAuthorName : hit.sender?.name) ?? "Message")
+                            Text(hit.displayAuthorName)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(PulseTheme.emberGlowTop)
                             HighlightedSnippet(content: hit.magicGesturePreview ?? hit.content, query: searchQuery)
@@ -1641,9 +1639,7 @@ private struct RoomContent: View {
                     viewModel.jumpTo(pin.id)
                 } label: {
                     VStack(alignment: .leading, spacing: 3) {
-                        // Section-5 anonymity audit: pins obey the anon mask.
-                        Text(pin.integrationLabel ?? viewModel.ephemeralMaskAuthor(for: pin, session: session) ??
-                             (pin.anon == true ? pin.displayAuthorName : pin.sender?.name) ?? "Pinned")
+                        Text(pin.displayAuthorName)
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
                         Text(pin.magicGesturePreview ?? (pin.content.isEmpty ? "Media message" : pin.content))
@@ -5575,8 +5571,9 @@ final class RoomViewModel: ObservableObject {
         let api = session.api
         var candidates: [WireMaskRevealReference] = []
         var seen = Set<String>()
-        let live = (Array(messages.reversed()) + pins + searchResults).filter {
-            $0.deletedAt == nil && PulseRemediationLogic.isAlive($0.expiresAt)
+        let live = messages.reversed().filter {
+            $0.conversationId == conversationId && $0.deletedAt == nil &&
+                PulseRemediationLogic.isAlive($0.expiresAt)
         }
         var priority = visibleReadIDs
         for row in live {
