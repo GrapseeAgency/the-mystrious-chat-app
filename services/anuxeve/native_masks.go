@@ -262,18 +262,22 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 		return err
 	}
 	defer tx.Rollback()
-	allowBlocked := !snapshot && input.Action == "end"
+	// A current group member may identify and end their own active mask even
+	// when a block hides the conversation. Never expose history, audience
+	// eligibility, or any action that starts or reveals a mask through recovery.
+	allowBlocked := (snapshot && !q.Has("before")) || (!snapshot && input.Action == "end")
 	if err = lockNativeGroup(ctx, tx, r, owner, room, allowBlocked); err != nil {
 		return err
 	}
-	var broadcast bool
-	if err = tx.QueryRowContext(ctx, "SELECT group_broadcast FROM rooms WHERE id=$1", room).Scan(&broadcast); err != nil {
+	var broadcast, visible bool
+	if err = tx.QueryRowContext(ctx, "SELECT r.group_broadcast, "+nativeRoomVisible("$2")+
+		" FROM rooms r WHERE r.id=$1", room, owner).Scan(&broadcast, &visible); err != nil {
 		return err
 	}
-	if broadcast {
+	if broadcast || !visible {
 		recoveryOnly = true
 		if !snapshot && input.Action != "end" {
-			return fail(409, "Mask Mode is unavailable in broadcast groups.")
+			return fail(409, "Mask Mode is unavailable.")
 		}
 		if q.Has("before") {
 			return fail(404, "Mask history unavailable.")
