@@ -47,15 +47,17 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
 
     suspend fun request(reviewed: AnuxeveSecurityReceipt? = null) {
         if (!current() || busy || (reviewed != null &&
-                (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) || reviewed != data))) return
+                (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) || reviewed != data ||
+                 reviewed.reviewVersion != 1 || reviewed.review == null || reviewed.otherSessions <= 0))) return
         busy = true
         notice = null
         try {
             val result = bound.anuxeveSecurity(revoke = reviewed != null, review = reviewed?.review)
             currentCoroutineContext().ensureActive()
             if (!current()) return
-            data = result.getOrNull()
-            notice = if (result.isFailure) {
+            val receipt = result.getOrNull()?.takeIf { reviewed == null || it.revoked == reviewed.otherSessions }
+            data = receipt
+            notice = if (receipt == null) {
                 val reason = result.exceptionOrNull()?.message.orEmpty()
                 if (reason.contains("sessions changed", ignoreCase = true)) {
                     "Other sessions changed. Refresh and review before revoking."
@@ -90,12 +92,15 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
             Text("Refresh")
         }
         val snapshot = data
-        if (snapshot != null && snapshot.otherSessions > 0) {
+        if (snapshot != null && snapshot.otherSessions > 0 && snapshot.reviewVersion == 1 && snapshot.review != null) {
             OutlinedButton(onClick = { confirming = snapshot }, enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
                 Text("Revoke other sessions")
             }
+        }
+        if (snapshot != null && snapshot.otherSessions > 0 && (snapshot.reviewVersion != 1 || snapshot.review == null)) {
+            Text("Reviewed revocation is unavailable on this server.", color = BotanicalChrome.muted)
         }
         notice?.let { Text(it, color = BotanicalChrome.muted) }
     }
@@ -104,9 +109,7 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
             onDismissRequest = { confirming = null },
             title = { Text("Revoke other sessions?") },
             text = {
-                Text(if (snapshot.review != null)
-                    "Revoke the ${snapshot.otherSessions} reviewed sign-ins. If the list changes, nothing will be revoked."
-                else "This gateway can revoke all other active sign-ins, including those that may have appeared since the last refresh.")
+                Text("Revoke the ${snapshot.otherSessions} reviewed sign-ins. If the list changes, nothing will be revoked.")
             },
             confirmButton = {
                 TextButton(onClick = {

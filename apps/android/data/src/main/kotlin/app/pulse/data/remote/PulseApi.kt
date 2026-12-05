@@ -2497,10 +2497,12 @@ class PulseApi(
     suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
     suspend fun anuxeveUploadQuota(owner:String):PulseResult<app.pulse.protocol.AnuxeveUploadQuota> = get("/api/anuxeve/membership/upload-quota"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveUploadQuota.serializer(),it).confirmed(owner)}
     suspend fun anuxeveSecurity(owner:String,revoke:Boolean,review:String?=null):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{
-        val decode:(String)->app.pulse.protocol.AnuxeveSecurityReceipt={PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSecurityReceipt.serializer(),it).confirmed(owner,revoke)}
-        return if(revoke)post("/api/anuxeve/auth/security",buildJsonObject{
+        val approved=if(revoke)review?.takeIf{it.matches(Regex("^[0-9a-f]{64}$"))} else null
+        if(revoke&&approved==null)return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Refresh the session review first.")
+        val decode:(String)->app.pulse.protocol.AnuxeveSecurityReceipt={PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSecurityReceipt.serializer(),it).confirmed(owner,approved)}
+        return if(approved!=null)post("/api/anuxeve/auth/security",buildJsonObject{
             put("action","revoke-others")
-            if (review != null) put("review", review)
+            put("review",approved)
         }){decode(it)} else get("/api/anuxeve/auth/security"){decode(it)}
     }
     suspend fun anuxeveMembership(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveMembership> =

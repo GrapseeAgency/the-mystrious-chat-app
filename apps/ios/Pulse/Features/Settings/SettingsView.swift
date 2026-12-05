@@ -1773,11 +1773,13 @@ private struct AnuxeveSecurityPanel: View {
             Text("Counts sign-in credentials, not unique devices. This device stays signed in.")
                 .font(.caption).foregroundStyle(.secondary)
             Button("Refresh") { request() }.disabled(busy)
-            if let data, data.otherSessions > 0 {
+            if let data, data.otherSessions > 0, data.reviewVersion == 1, data.review != nil {
                 Button("Revoke other sessions", role: .destructive) {
                     confirmation = data
                     showConfirmation = true
                 }.disabled(busy)
+            } else if let data, data.otherSessions > 0 {
+                Text("Reviewed revocation is unavailable on this server.").font(.caption).foregroundStyle(.secondary)
             }
             if let notice { Text(notice).font(.caption) }
         }
@@ -1792,9 +1794,7 @@ private struct AnuxeveSecurityPanel: View {
             Button("Cancel", role: .cancel) { confirmation = nil }
         } message: {
             if let confirmation {
-                Text(confirmation.review != nil
-                    ? "Revoke the \(confirmation.otherSessions) reviewed sign-ins. If the list changes, nothing will be revoked."
-                    : "This gateway can revoke all other active sign-ins, including those that may have appeared since the last refresh.")
+                Text("Revoke the \(confirmation.otherSessions) reviewed sign-ins. If the list changes, nothing will be revoked.")
             }
         }
         .onAppear { if data == nil { request() } }
@@ -1813,7 +1813,8 @@ private struct AnuxeveSecurityPanel: View {
     private func request(_ reviewed: AnuxeveSecurityReceipt? = nil) {
         guard session.ready, !busy else { return }
         if let reviewed {
-            guard phase == .active, reviewed.review == data?.review, reviewed.otherSessions == data?.otherSessions else { return }
+            guard phase == .active, reviewed.reviewVersion == 1, reviewed.review != nil, reviewed.otherSessions > 0,
+                  reviewed.review == data?.review, reviewed.otherSessions == data?.otherSessions else { return }
         }
         let epoch = session.sessionGeneration
         let api = session.api
@@ -1828,6 +1829,11 @@ private struct AnuxeveSecurityPanel: View {
             do {
                 let value = try await api.anuxeveSecurity(revoke: undoOthers, review: reviewed?.review)
                 guard !Task.isCancelled, session.sessionGeneration == epoch, session.viewer?.id == api.userId else { return }
+                if let reviewed, value.revoked != reviewed.otherSessions {
+                    data = nil
+                    notice = "Session state not confirmed. Refresh to retry."
+                    return
+                }
                 data = value
                 if undoOthers { notice = "Other credentials revoked." }
             } catch {

@@ -233,7 +233,7 @@ func (s *server) security(w http.ResponseWriter,r *http.Request)error{return s.s
 func (s *server) revokeOthers(w http.ResponseWriter,r *http.Request)error{
  var b struct{Action string `json:"action"`;Review string `json:"review,omitempty"`}
  if err:=decode(w,r,&b);err!=nil{return err}
- if b.Action!="revoke-others"||(b.Review!=""&&!tokenRE.MatchString(b.Review)){return fail(400,"Refresh the session review first.")}
+ if b.Action!="revoke-others"||!tokenRE.MatchString(b.Review){return fail(400,"Refresh the session review first.")}
  return s.securityAction(w,r,true,b.Review)
 }
 
@@ -270,15 +270,20 @@ func (s *server) securityAction(w http.ResponseWriter,r *http.Request,revoke boo
  other,review,previous,err:=s.securityReview(ctx,tx,id,hash);if err!=nil{return err}
  var revoked int64
  if revoke{
-  if approved!=""&&!hmac.Equal([]byte(approved),[]byte(review))&&!hmac.Equal([]byte(approved),[]byte(previous)){
+  if !hmac.Equal([]byte(approved),[]byte(review))&&!hmac.Equal([]byte(approved),[]byte(previous)){
    return fail(409,"Other sessions changed. Refresh and review before revoking.")
   }
   res,e:=tx.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE account_id=$1 AND token_hash<>$2 AND revoked_at IS NULL AND expires_at>now()",id,hash)
   if e!=nil{return e};revoked,e=res.RowsAffected();if e!=nil{return e}
+  // A simultaneous sign-out can remove a credential after the review
+  // query. Roll back the batch rather than acknowledge a different set.
+  if revoked!=other{return fail(409,"Other sessions changed. Refresh and review before revoking.")}
   other,review,_,err=s.securityReview(ctx,tx,id,hash);if err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
- respond(w,200,map[string]any{"ownerId":id,"currentSession":true,"otherSessions":other,"revoked":revoked,"review":review})
+ out:=map[string]any{"ownerId":id,"currentSession":true,"otherSessions":other,"revoked":revoked,"review":review,"reviewVersion":1}
+ if revoke{out["revokedFromReview"]=approved}
+ respond(w,200,out)
  return nil
 }

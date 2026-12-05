@@ -1717,14 +1717,18 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveSecurity(revoke:Bool,review:String?=nil) async throws -> AnuxeveSecurityReceipt{
         let receipt:AnuxeveSecurityReceipt
         if revoke {
-            var body = ["action":"revoke-others"]
-            if let review { body["review"] = review }
-            let raw = try await postRaw("/api/anuxeve/auth/security", body: body)
+            guard let review, review.range(of:"^[0-9a-f]{64}$",options:.regularExpression) != nil else {
+                throw Failure(kind:.validation,message:"Refresh the session review first.")
+            }
+            let raw = try await postRaw("/api/anuxeve/auth/security", body: ["action":"revoke-others","review":review])
             receipt = try decoder.decode(AnuxeveSecurityReceipt.self, from: raw)
         } else { receipt = try await get("/api/anuxeve/auth/security") }
         guard receipt.ownerId==userId,receipt.currentSession,receipt.otherSessions>=0,receipt.revoked>=0,
               (receipt.review.map { $0.range(of:"^[0-9a-f]{64}$",options:.regularExpression) != nil } ?? true),
-              revoke ? receipt.otherSessions==0 : receipt.revoked==0 else{throw Failure(kind:.validation,message:"Session state not confirmed.")}
+              revoke ? (receipt.otherSessions==0 && receipt.reviewVersion==1 && receipt.revokedFromReview==review) :
+                (receipt.revoked==0 && receipt.revokedFromReview==nil) else {
+            throw Failure(kind:.validation,message:"Session state not confirmed.")
+        }
         return receipt
     }
     public func anuxeveMembership(subject:String) async throws -> AnuxeveMembership? {
@@ -4849,6 +4853,8 @@ public struct AnuxeveCircles:Decodable,Sendable{
 public struct AnuxeveSecurityReceipt:Decodable,Sendable{
     let ownerId:String,currentSession:Bool,otherSessions:Int,revoked:Int
     var review:String?=nil
+    var reviewVersion:Int?=nil
+    var revokedFromReview:String?=nil
 }
 
 public struct AnuxeveUploadQuota:Decodable,Sendable{let ownerId:String,tier:String,utcDay:String,usedBytes:Int64,limitBytes:Int64?,remainingBytes:Int64?,resetsAt:String}

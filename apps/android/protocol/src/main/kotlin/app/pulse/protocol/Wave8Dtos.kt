@@ -558,10 +558,12 @@ data class AnuxeveCircles(val viewerId:String,val mode:String,val revision:Long,
 
 @Serializable
 data class AnuxeveSecurityReceipt(val ownerId:String,val currentSession:Boolean,val otherSessions:Int,val revoked:Int,
- val review:String?=null){
- fun confirmed(owner:String,revoke:Boolean):AnuxeveSecurityReceipt{
-  require(ownerId==owner&&currentSession&&otherSessions>=0&&revoked>=0&&(if(revoke)otherSessions==0 else revoked==0)
+ val review:String?=null,val reviewVersion:Int?=null,val revokedFromReview:String?=null){
+ fun confirmed(owner:String,approvedReview:String?):AnuxeveSecurityReceipt{
+  require(ownerId==owner&&currentSession&&otherSessions>=0&&revoked>=0
    && (review==null || review.matches(Regex("^[0-9a-f]{64}$"))))
+  if(approvedReview==null)require(revoked==0&&revokedFromReview==null)
+  else require(reviewVersion==1&&otherSessions==0&&revokedFromReview==approvedReview)
   return this
  }
 }
