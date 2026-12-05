@@ -89,6 +89,7 @@ func nativeHistoryHasSide(ctx context.Context, tx *sql.Tx, room, thread string, 
 // reopen a position in a room's history. Read everything at one consistent
 // snapshot; a cursor is a tuple, not a requirement that its row still exists.
 func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) error {
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Add("Vary","Authorization")
  owner, err := s.actor(r)
  if err != nil { return err }
  if err := nativeUser(r, owner); err != nil { return err }

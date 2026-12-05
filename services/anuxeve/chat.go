@@ -49,6 +49,7 @@ func lockRoom(ctx context.Context,tx *sql.Tx,r *http.Request,owner,room string,a
  return nil
 }
 func (s *server) messages(w http.ResponseWriter,r *http.Request)error{
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Add("Vary","Authorization")
  owner,err:=s.actor(r);if err!=nil{return err};room:=r.PathValue("room");ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}

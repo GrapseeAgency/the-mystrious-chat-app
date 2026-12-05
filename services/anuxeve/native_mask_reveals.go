@@ -31,7 +31,8 @@ func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) 
 	if !nativeMaskTransportReady {
 		return fail(404, "Mask reconciliation unavailable.")
 	}
-	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Cache-Control", "private, no-store")
+	w.Header().Add("Vary", "Authorization")
 	viewer, err := s.actor(r)
 	if err != nil {
 		return err
