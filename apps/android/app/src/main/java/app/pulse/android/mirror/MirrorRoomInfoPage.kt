@@ -620,6 +620,8 @@ internal fun MirrorRoomInfoPage(
     var photoBusy by remember { mutableStateOf(false) }
     val photoGate = remember(repository, conversationId) { RoomControlGate { repository.attachmentSessionKey() } }
     var photoTicket by remember(photoGate) { mutableStateOf<RoomControlGate.Ticket?>(null) }
+    var photoScope by remember(photoGate) { mutableStateOf<PulseRepository?>(null) }
+    var photoExpected by remember(photoGate) { mutableStateOf<String?>(null) }
     var photoJob by remember(photoGate) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     androidx.compose.runtime.DisposableEffect(photoGate) {
         onDispose { photoGate.invalidate(); photoJob?.cancel() }
@@ -982,7 +984,9 @@ internal fun MirrorRoomInfoPage(
     // when its result eventually returns. Interrupted ownership is never guessed.
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         val ticket = photoTicket
-        photoTicket = null
+        val signed = photoScope
+        val expected = photoExpected
+        photoTicket = null; photoScope = null; photoExpected = null
         if (ticket != null && photoGate.isCurrent(ticket)) {
             if (uri == null) {
                 photoGate.finishWrite(ticket); photoBusy = false
@@ -993,17 +997,24 @@ internal fun MirrorRoomInfoPage(
                         val dataUrl = app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, uri).getOrThrow()
                         currentCoroutineContext().ensureActive()
                         if (!photoGate.isCurrent(ticket)) return@launch
-                        val path = repository.uploadMedia(dataUrl).getOrThrow()
-                        currentCoroutineContext().ensureActive()
-                        if (!photoGate.isCurrent(ticket)) return@launch
-                        repository.setGroupPhoto(conversationId, path).getOrThrow()
+                        if (conversationId.startsWith("g_")) {
+                            checkNotNull(signed) { "Reopen group info to review the current photo." }
+                                .saveReviewedGroupPhoto(conversationId, expected, dataUrl).getOrThrow()
+                        } else {
+                            val path = repository.uploadMedia(dataUrl).getOrThrow()
+                            if (!photoGate.isCurrent(ticket)) return@launch
+                            repository.setGroupPhoto(conversationId, path).getOrThrow()
+                        }
                         currentCoroutineContext().ensureActive()
                         if (!photoGate.isCurrent(ticket)) return@launch
                         showNote("Photo updated", false)
                         refreshMeta()
                         if (photoGate.isCurrent(ticket)) onChanged()
                     } catch (cancelled: CancellationException) { throw cancelled } catch (error: Exception) {
-                        if (photoGate.isCurrent(ticket)) showNote(error.message ?: "Could not confirm the photo update", true)
+                        if (photoGate.isCurrent(ticket)) {
+                            showNote(error.message ?: "Could not confirm the photo update. Review the current photo.", true)
+                            refreshMeta()
+                        }
                     } finally {
                         if (photoGate.isCurrent(ticket)) {
                             photoGate.finishWrite(ticket); photoBusy = false; metaTicket++
@@ -1011,8 +1022,9 @@ internal fun MirrorRoomInfoPage(
                     }
                 }
             }
-        } else if (uri != null) {
-            showNote("Photo selection was interrupted. Choose it again in this account.", true)
+        } else if (ticket != null || uri != null) {
+            photoBusy = false
+            if (uri != null) showNote("Photo selection was interrupted. Choose it again in this account.", true)
         }
     }
 
@@ -1188,11 +1200,19 @@ internal fun MirrorRoomInfoPage(
                                                 enabled = !photoBusy,
                                             ) {
                                                 photoGate.beginWrite()?.let { ticket ->
+                                                    val signed = repository.boundGroupPhoto()
+                                                    if (conversationId.startsWith("g_") && signed == null) {
+                                                        photoGate.finishWrite(ticket)
+                                                        showNote("Reopen group info to review the current photo.", true)
+                                                        return@let
+                                                    }
+                                                    photoScope = signed; photoExpected = meta?.photo
                                                     photoTicket = ticket; photoBusy = true; metaTicket++
                                                     try {
                                                         pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                                     } catch (_: Exception) {
-                                                        photoTicket = null; photoBusy = false; photoGate.finishWrite(ticket)
+                                                        photoTicket = null; photoScope = null; photoExpected = null
+                                                        photoBusy = false; photoGate.finishWrite(ticket)
                                                         showNote("Photo picker is unavailable", true)
                                                     }
                                                 }

@@ -4129,9 +4129,10 @@ struct MirrorRoomSheetView: View {
         case .info:
             MirrorPanel(title: row.isGroup ? "Group info" : "Chat info") {
                 MirrorPanelScroll {
-                    if row.isGroup, row.id.hasPrefix("g_"), row.groupPhoto != nil {
-                        MirrorAvatarTile(name: row.title, color: row.color, isGroup: true, id: row.id,
-                            online: false, showPresence: false, size: 64, corner: 19, groupPhoto: row.groupPhoto)
+                    if row.isGroup, row.id.hasPrefix("g_") {
+                        MirrorNativeGroupPhotoEditor(session: session, room: row.id, title: row.title, currentPhoto: row.groupPhoto,
+                            canEdit: memberRows.contains { $0.id == session.viewer?.id && $0.role == "admin" },
+                            onChanged: onSent)
                     }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     ForEach(memberRows, id: \.id) { member in

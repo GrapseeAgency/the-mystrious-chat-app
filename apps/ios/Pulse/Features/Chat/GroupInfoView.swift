@@ -53,6 +53,12 @@ struct GroupInfoView: View {
     @State private var inviteTicket = UUID()
     // R2-B - group photo edit (web R33-b "Edit photo" overlay parity)
     @State private var photoItem: PhotosPickerItem?
+    @State private var showGroupPhotoPicker = false
+    @State private var photoReview: GroupPhotoReview?
+    private struct GroupPhotoReview {
+        let scope: PulseProfileSignedScope
+        let previous: String?
+    }
     @State private var photoBusy = false
     // R2-D ITEM 9 - member-list search (web room-info-page.tsx:320-331:
     // surfaced only past 8 members, name/@handle substring, clearable).
@@ -116,6 +122,7 @@ struct GroupInfoView: View {
                 }
             }
         }
+        .photosPicker(isPresented: $showGroupPhotoPicker, selection: $photoItem, matching: .images)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .onAppear {
@@ -212,7 +219,9 @@ struct GroupInfoView: View {
                         // always accepted photo for every group) - opens the
                         // real upload chain (pick → /api/uploads → PATCH photo).
                         if isAdmin {
-                            PhotosPicker(selection: $photoItem, matching: .images) {
+                            Button {
+                                beginGroupPhotoSelection(detail)
+                            } label: {
                                 Image(systemName: photoBusy ? "hourglass" : "pencil")
                                     .font(.system(size: 10, weight: .bold))
                                     .foregroundStyle(.white)
@@ -555,7 +564,9 @@ struct GroupInfoView: View {
             // pipeline → /api/uploads → PATCH conversation photo.
             guard let item else { return }
             photoItem = nil
-            uploadPhoto(item)
+            let review = photoReview
+            photoReview = nil
+            uploadPhoto(item, review: review)
         }
     }
 
@@ -841,6 +852,7 @@ struct GroupInfoView: View {
         loadTask?.cancel(); loadTask = nil
         inviteTask?.cancel(); inviteTask = nil; inviteBusy = false
         mutationGate.cancel(); mutationTask?.cancel(); mutationTask = nil; photoBusy = false
+        photoReview = nil; photoItem = nil; showGroupPhotoPicker = false
     }
 
     private func rotateInvite(regenerate: Bool) {
@@ -902,18 +914,41 @@ struct GroupInfoView: View {
         }, apply: { fresh in try acceptDetail(fresh) })
     }
 
-    private func uploadPhoto(_ item: PhotosPickerItem) {
-        let epoch = session.sessionGeneration
+    private func beginGroupPhotoSelection(_ detail: WireConversationSummary) {
+        guard isAdmin, !photoBusy, surfaceEpoch == session.sessionGeneration, detail.id == conversation.id,
+              let scope = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: detail.id),
+              PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return }
+        photoReview = GroupPhotoReview(scope: scope, previous: detail.photo)
+        showGroupPhotoPicker = true
+    }
+
+    private func uploadPhoto(_ item: PhotosPickerItem, review: GroupPhotoReview?) {
+        guard let review else { return }
+        let epoch = session.sessionGeneration, room = conversation.id
+        func ownsReview() -> Bool {
+            PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room) == review.scope &&
+                PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        }
+        guard ownsReview() else { return }
         mutate(photo: true, request: { api, owner in
             let photo = try await item.loadTransferable(type: PulsePickedPhoto.self)
             try requireSurface(epoch)
+            guard ownsReview() else { throw CancellationError() }
             guard let photo, let jpeg = PulseAvatarImage.jpegData(from: photo.jpeg) else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "Couldn't read that image - try another one")
             }
-            let path = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg))
-            try requireSurface(epoch) // dismissal must not progress an upload into a group mutation
-            return try await api.patchConversation(conversation.id, requesterId: owner, photo: try PulseAvatarImage.managedPath(path))
+            if room.hasPrefix("g_") {
+                let selected = try await api.uploadReviewedGroupPhoto(jpeg)
+                try requireSurface(epoch)
+                guard ownsReview() else { throw CancellationError() }
+                return try await api.setReviewedGroupPhoto(room: room, previous: review.previous, selected: selected)
+            }
+            let selected = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg))
+            try requireSurface(epoch)
+            guard ownsReview() else { throw CancellationError() }
+            return try await api.patchConversation(room, requesterId: owner, photo: try PulseAvatarImage.managedPath(selected))
         }, apply: { fresh in
+            guard ownsReview() else { throw CancellationError() }
             try acceptDetail(fresh, notice: "Photo updated")
         })
     }
@@ -1174,5 +1209,120 @@ struct GroupMemberAddSheet: View {
                 session.toasts.show(RoomViewModel.describe(error))
             }
         }
+    }
+}
+
+
+/// The Mirror sheet uses the same reviewed upload and comparison receipt as
+/// full group settings, without silently overwriting a newer admin choice.
+@MainActor
+struct MirrorNativeGroupPhotoEditor: View {
+    @ObservedObject var session: PulseSession
+    let room: String
+    let title: String
+    let currentPhoto: String?
+    let canEdit: Bool
+    let onChanged: () -> Void
+
+    @Environment(\.scenePhase) private var phase
+    @State private var showingPicker = false
+    @State private var item: PhotosPickerItem?
+    @State private var review: Review?
+    @State private var acknowledged: Acknowledged?
+    @State private var task: Task<Void, Never>?
+    @State private var request: UUID?
+    @State private var note: String?
+
+    private struct Review {
+        let scope: PulseProfileSignedScope
+        let previous: String?
+    }
+    private struct Acknowledged {
+        let oldPhoto: String?
+        let newPhoto: String
+    }
+    private var displayedPhoto: String? {
+        if let acknowledged, currentPhoto == acknowledged.oldPhoto { return acknowledged.newPhoto }
+        return currentPhoto
+    }
+    private var scope: PulseProfileSignedScope? {
+        guard session.ready,
+              PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room)
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            RowAvatar(name: title, photoPath: displayedPhoto, size: 50, groupID: room, avatarShape: .squircle)
+                .accessibilityHidden(true)
+            if canEdit {
+                VStack(alignment: .leading, spacing: 4) {
+                    Button {
+                        guard let scope, session.isForeground, phase == .active, request == nil else { return }
+                        review = Review(scope: scope, previous: displayedPhoto)
+                        note = nil
+                        showingPicker = true
+                    } label: {
+                        Label(displayedPhoto == nil ? "Add group photo" : "Change group photo", systemImage: "photo")
+                    }
+                    .disabled(scope == nil || request != nil)
+                    if request != nil { ProgressView().controlSize(.small).accessibilityLabel("Updating group photo") }
+                    if let note { Text(note).font(.caption).foregroundStyle(.secondary) }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .photosPicker(isPresented: $showingPicker, selection: $item, matching: .images)
+        .onChange(of: item) { _, picked in
+            guard let picked, let reviewed = review else { return }
+            item = nil; review = nil
+            begin(picked, reviewed)
+        }
+        .onChange(of: scope) { _, _ in acknowledged = nil; note = nil; retire() }
+        .onChange(of: canEdit) { _, admin in if !admin { retire() } }
+        .onChange(of: phase) { _, phase in if phase == .background { retire() } }
+        .onDisappear { retire() }
+    }
+
+    private func begin(_ item: PhotosPickerItem, _ reviewed: Review) {
+        guard canEdit, request == nil, scope == reviewed.scope else { return }
+        let ticket = UUID(), client = session.api
+        request = ticket
+        task = Task { @MainActor in
+            func owns() -> Bool {
+                !Task.isCancelled && request == ticket && canEdit && scope == reviewed.scope && phase != .background
+            }
+            defer {
+                if request == ticket { request = nil; task = nil }
+            }
+            do {
+                guard let raw = try await item.loadTransferable(type: PulsePickedPhoto.self),
+                      let jpeg = PulseAvatarImage.jpegData(from: raw.jpeg) else {
+                    if owns() { note = "Could not read that photo." }
+                    return
+                }
+                guard owns() else { return }
+                let selected = try await client.uploadReviewedGroupPhoto(jpeg)
+                guard owns() else { return }
+                let result = try await client.setReviewedGroupPhoto(room: room, previous: reviewed.previous, selected: selected)
+                guard owns(), result.photo == selected else { return }
+                acknowledged = Acknowledged(oldPhoto: reviewed.previous, newPhoto: selected)
+                note = "Group photo updated."
+                session.noteInboxChanged()
+                onChanged()
+            } catch {
+                guard owns() else { return }
+                // The response could have been lost; refresh, never resend.
+                note = RoomViewModel.describe(error)
+                session.noteInboxChanged()
+                onChanged()
+            }
+        }
+    }
+
+    private func retire() {
+        request = nil
+        task?.cancel(); task = nil
+        review = nil; item = nil; showingPicker = false
     }
 }

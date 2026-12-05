@@ -63,6 +63,7 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
   Name        *string         `json:"name"`
   Broadcast   *bool           `json:"broadcast"`
   Photo       json.RawMessage `json:"photo"`
+  ExpectedPhoto *string       `json:"expectedPhoto"`
   Screen      *bool           `json:"screenPrivacy"`
  }
  if err := decode(w, r, &input); err != nil {
@@ -76,6 +77,9 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
   if err := json.Unmarshal(input.Photo, &photo); err != nil || photo == nil {
    return fail(http.StatusBadRequest, "Photo must be an upload path or an empty string.")
   }
+ }
+ if input.ExpectedPhoto != nil && (photo == nil || input.Name != nil || input.Broadcast != nil || input.Screen != nil) {
+  return fail(http.StatusBadRequest, "Review the photo separately from other settings.")
  }
  if input.Name == nil && input.Broadcast == nil && input.Screen == nil && photo == nil {
   return fail(http.StatusBadRequest, "No group settings were supplied.")
@@ -104,6 +108,15 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  }
  if (input.Name != nil || input.Broadcast != nil || photo != nil) && role != "admin" {
   return fail(http.StatusForbidden, "Group admin required.")
+ }
+ var photoReceipt map[string]any
+ if input.ExpectedPhoto != nil {
+  previous, err := currentNativeGroupPhoto(ctx, tx, room)
+  if err != nil { return err }
+  if previous != *input.ExpectedPhoto {
+   return fail(http.StatusConflict, "The group photo changed. Review the latest photo before choosing again.")
+  }
+  photoReceipt = map[string]any{"version":1,"ownerId":owner,"roomId":room,"previous":previous,"current":*photo}
  }
  photoChanged := false
  if photo != nil {
@@ -141,7 +154,9 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
  if err := tx.Commit(); err != nil {
   return err
  }
- respond(w, http.StatusOK, map[string]any{"conversation": conversation})
+ resultBody := map[string]any{"conversation": conversation}
+ if photoReceipt != nil { resultBody["groupPhotoReceipt"] = photoReceipt }
+ respond(w, http.StatusOK, resultBody)
  return nil
 }
 

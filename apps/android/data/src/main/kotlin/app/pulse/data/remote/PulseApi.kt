@@ -4131,6 +4131,24 @@ class PulseApi(
      * Group meta changes - name/broadcast/photo are ADMIN-only server-side,
      * screenPrivacy is any-participant. → { conversation: ConversationDetail }.
      */
+    suspend fun patchReviewedGroupPhoto(room: String, owner: String, expected: String, selected: String): PulseResult<ConversationSummaryDto> =
+        patch("/api/conversations/$room", buildJsonObject {
+            put("requesterId", owner); put("expectedPhoto", expected); put("photo", selected)
+        }) { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Group photo was not confirmed.")
+            val scope = root["groupPhotoReceipt"] as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Group photo receipt is missing.")
+            val row = root["conversation"] as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Group photo detail is missing.")
+            val summary = PulseJson.decodeFromJsonElement(ConversationSummaryDto.serializer(), row)
+            check(scope["version"] == JsonPrimitive(1) && scope["ownerId"] == JsonPrimitive(owner) &&
+                scope["roomId"] == JsonPrimitive(room) && scope["previous"] == JsonPrimitive(expected) &&
+                scope["current"] == JsonPrimitive(selected) && summary.id == room && summary.isGroup &&
+                summary.photo == selected && summary.members.any { it.id == owner }) { "Group photo did not match this request." }
+            summary
+        }
+
     suspend fun patchConversation(
         conversationId: String,
         requesterId: String,

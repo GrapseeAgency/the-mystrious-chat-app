@@ -159,6 +159,15 @@ func (s *server) nativeGroupPhotoRead(w http.ResponseWriter,r *http.Request)erro
  w.Header().Set("Content-Length",strconv.Itoa(len(bytes)))
  _,_=w.Write(bytes);return nil
 }
+// The caller holds the authenticated room lock used by all group photo writes.
+func currentNativeGroupPhoto(ctx context.Context,tx *sql.Tx,room string)(string,error){
+ var id,kind string
+ err:=tx.QueryRowContext(ctx,"SELECT id,media_type FROM native_group_photos WHERE room_id=$1",room).Scan(&id,&kind)
+ if errors.Is(err,sql.ErrNoRows){return "",nil};if err!=nil{return "",err}
+ extension:=nativeMediaExt(kind)
+ if !oneOf(extension,"jpg","png","webp"){return "",fail(409,"Group photo could not be reviewed.")}
+ return "/api/uploads/"+id+"."+extension,nil
+}
 func setNativeGroupPhoto(ctx context.Context, tx *sql.Tx, room, owner, path string) (bool, error) {
  if path == "" {
   result, err := tx.ExecContext(ctx, "DELETE FROM native_group_photos WHERE room_id=$1", room)

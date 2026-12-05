@@ -2395,6 +2395,25 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    func uploadReviewedGroupPhoto(_ jpeg: Data) async throws -> String {
+        guard authToken?.isEmpty == false, (1...3_375_000).contains(jpeg.count) else {
+            throw Failure(kind: .validation, message: "Sign in and choose a smaller group photo.")
+        }
+        let key = UUID().uuidString.replacingOccurrences(of: "-", with: "")
+        let result = try decoder.decode(WireUploadResult.self, from: await postRaw("/api/uploads",
+            body: ["dataUrl": "data:image/jpeg;base64," + jpeg.base64EncodedString(), "clientKey": key],
+            timeoutCap: 20, rejectsRedirects: true))
+        guard result.receipt != nil, let raw = result.filePath else {
+            throw Failure(kind: .server, message: "The selected photo was not confirmed.")
+        }
+        try validateScopedUpload(result, bytes: jpeg, mime: "image/jpeg", clientKey: key)
+        let selected = try PulseAvatarImage.managedPath(raw)
+        guard selected.range(of: #"^/api/uploads/[a-f0-9]{32}[.]jpg$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .server, message: "The uploaded photo path was not confirmed.")
+        }
+        return selected
+    }
+
     func uploadStoryPhoto(_ jpeg:Data,clientKey:String) async throws -> String {
         guard (1...3_375_000).contains(jpeg.count) else{
             throw Failure(kind:.validation,message:"Choose a smaller story photo.")
@@ -3949,6 +3968,39 @@ public struct PulseAPIClient: Sendable {
     /// ('' clears); `broadcast` toggles announcement mode. Verify against the
     /// live route: name 1-GROUP_NAME_MAX, photo must match the stored-path
     /// regex, 403s surface verbatim.
+    func setReviewedGroupPhoto(room: String, previous: String?, selected: String) async throws -> WireConversationSummary {
+        let expected = previous ?? ""
+        let path = #"^/api/uploads/[a-f0-9]{32}[.](jpg|png|webp)$"#
+        guard !userId.isEmpty, authToken?.isEmpty == false,
+              room.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil,
+              expected.isEmpty || expected.range(of: path, options: .regularExpression) != nil,
+              selected.range(of: path, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Reopen group info to review the current photo.")
+        }
+        struct Receipt: Decodable {
+            let version: Int
+            let ownerId: String
+            let roomId: String
+            let previous: String
+            let current: String
+        }
+        struct Envelope: Decodable {
+            let groupPhotoReceipt: Receipt
+            let conversation: WireConversationSummary
+        }
+        let data = try await patchRaw("/api/conversations/" + room, body: [
+            "requesterId": userId, "expectedPhoto": expected, "photo": selected
+        ], rejectsRedirects: true)
+        let result = try decoder.decode(Envelope.self, from: data)
+        let proof = result.groupPhotoReceipt, row = result.conversation
+        guard proof.version == 1, proof.ownerId == userId, proof.roomId == room,
+              proof.previous == expected, proof.current == selected, row.id == room, row.isGroup,
+              row.photo == selected, row.members.contains(where: { $0.id == userId }) else {
+            throw Failure(kind: .server, message: "The group photo did not match this request.")
+        }
+        return row
+    }
+
     public func patchConversation(
         _ conversationId: String,
         requesterId: String,

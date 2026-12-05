@@ -523,30 +523,57 @@ class GroupInfoViewModel @Inject constructor(
     private val _photoBusy = MutableStateFlow(false)
     val photoBusy: StateFlow<Boolean> = _photoBusy.asStateFlow()
 
-    /**
-     * The picked photo rides the real upload chain (/api/uploads → data-URL
-     * conversion via MediaSupport, identical to staged media) and the
-     * validated path lands in the PATCH - web `setPhotoMutation` parity.
-     */
-    fun updatePhoto(uri: android.net.Uri) {
-        if (_photoBusy.value) return
+    private data class PhotoReview(val signed: PulseRepository, val epoch: String, val expected: String?, val native: Boolean)
+    private var photoReview: PhotoReview? = null
+    private var photoJob: kotlinx.coroutines.Job? = null
+
+    fun beginPhotoSelection(): Boolean {
+        val meta = _state.value.meta ?: return false
+        if (_photoBusy.value || !meta.isAdmin) return false
+        val native = conversationId.startsWith("g_")
+        val target = (if (native) repo.boundGroupPhoto() else repo.boundToCurrentAccount()) ?: return false
+        val epoch = target.attachmentSessionKey() ?: return false
+        if (repo.attachmentSessionKey() != epoch) return false
+        photoReview = PhotoReview(target, epoch, meta.photo, native)
         _photoBusy.value = true
-        viewModelScope.launch {
-            MediaSupport.imageToDataUrl(appContext, uri)
-                .onSuccess { dataUrl ->
-                    repo.uploadMedia(dataUrl)
-                        .onSuccess { path ->
-                            repo.setGroupPhoto(conversationId, path)
-                                .onSuccess {
-                                    notify("Photo updated")
-                                    load()
-                                }
-                                .onFailure { notify(it.message ?: "Could not update the photo", isError = true) }
-                        }
-                        .onFailure { notify(it.message ?: "Could not upload that photo", isError = true) }
+        return true
+    }
+
+    fun cancelPhotoSelection() {
+        photoReview = null
+        photoJob?.cancel(); photoJob = null
+        _photoBusy.value = false
+    }
+
+    fun updatePhoto(uri: android.net.Uri?) {
+        val review = photoReview ?: return
+        if (uri == null) { cancelPhotoSelection(); return }
+        fun owns() = photoReview === review && review.signed.attachmentSessionKey() == review.epoch &&
+            repo.attachmentSessionKey() == review.epoch
+        if (!owns()) { cancelPhotoSelection(); return }
+        photoJob = viewModelScope.launch {
+            try {
+                require(uri.scheme == "content") { "Choose a photo from the system picker." }
+                val dataUrl = MediaSupport.imageToDataUrl(appContext, uri).getOrThrow()
+                currentCoroutineContext().ensureActive()
+                if (!owns()) return@launch
+                if (review.native) review.signed.saveReviewedGroupPhoto(conversationId, review.expected, dataUrl).getOrThrow()
+                else {
+                    val uploaded = review.signed.uploadMedia(dataUrl).getOrThrow()
+                    if (!owns()) return@launch
+                    review.signed.setGroupPhoto(conversationId, uploaded).getOrThrow()
                 }
-                .onFailure { notify(it.message ?: "Could not prepare that photo", isError = true) }
-            _photoBusy.value = false
+                if (owns()) { notify("Photo updated"); load() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                if (owns()) {
+                    notify(failure.message ?: "Could not confirm the photo update. Review the current photo.", isError = true)
+                    load()
+                }
+            } finally {
+                if (photoReview === review) { photoReview = null; photoJob = null; _photoBusy.value = false }
+            }
         }
     }
 
@@ -606,12 +633,10 @@ fun GroupInfoScreen(
 
     // R2-A item 9 - the admin photo picker (web room-info "Edit photo"
     // overlay): pick → upload → PATCH photo (conversion lives in the VM).
-    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        uri?.let(viewModel::updatePhoto)
-    }
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia(), viewModel::updatePhoto)
 
     androidx.compose.runtime.DisposableEffect(viewModel) {
-        onDispose { viewModel.retireIntegrationRequests() }
+        onDispose { viewModel.cancelPhotoSelection(); viewModel.retireIntegrationRequests() }
     }
     LaunchedEffect(Unit) {
         viewModel.load()
@@ -736,9 +761,10 @@ fun GroupInfoScreen(
                         if (!isDm && isAdmin) {
                             IconButton(
                                 onClick = {
-                                    photoPicker.launch(
-                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                                    )
+                                    if (viewModel.beginPhotoSelection()) {
+                                        try { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                                        catch (_: Exception) { viewModel.cancelPhotoSelection() }
+                                    }
                                 },
                                 enabled = !photoBusy,
                             ) {

@@ -1010,6 +1010,41 @@ class PulseRepositoryImpl constructor(
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
             override suspend fun readGroupPhoto(room: String, path: String): Result<ByteArray> =
                 signedGatewayResult(inSignedGateway(binding) { it.downloadGroupPhoto(room, path) })
+            override suspend fun saveReviewedGroupPhoto(room: String, expected: String?, jpeg: String): Result<Unit> =
+                saveSignedReviewedGroupPhoto(binding, room, expected, jpeg)
+        }
+    }
+
+    private suspend fun saveSignedReviewedGroupPhoto(binding: SignedGatewayBinding, room: String,
+        expectedPhoto: String?, dataUrl: String): Result<Unit> {
+        val owner = binding.account.owner
+        val expected = expectedPhoto?.takeIf { it.isNotEmpty() }?.let(::normalizeUploadPath).orEmpty()
+        val pathPattern = Regex("/api/uploads/[a-f0-9]{32}[.](jpg|png|webp)")
+        val prefix = "data:image/jpeg;base64,"
+        if (!signedGatewayCurrent(binding) || !room.matches(Regex("g_[A-Za-z0-9_-]{1,126}")) ||
+            (expected.isNotEmpty() && !pathPattern.matches(expected)) ||
+            !dataUrl.startsWith(prefix) || dataUrl.length > prefix.length + 4_500_000)
+            return Result.failure(IllegalArgumentException("Reopen the group or choose a smaller photo."))
+        return try {
+            val jpeg = android.util.Base64.decode(dataUrl.substring(prefix.length), android.util.Base64.DEFAULT)
+            check(jpeg.isNotEmpty()) { "The selected photo could not be read." }
+            val uploadID = java.util.UUID.randomUUID().toString().replace("-", "")
+            val staged = signedGatewayResult(inSignedGateway(binding) { it.uploadMedia(dataUrl, uploadID) }).getOrThrow()
+            check(staged.receipt?.matches(owner, uploadID, "image/jpeg", jpeg) == true) { "The selected photo was not confirmed." }
+            val file = staged.filePath?.removePrefix("/api/uploads/")
+            check(file != null && file.matches(Regex("[a-f0-9]{32}[.]jpg"))) { "The uploaded photo path was not confirmed." }
+            val selected = "/api/uploads/$file"
+            val updated = signedGatewayResult(inSignedGateway(binding) {
+                it.patchReviewedGroupPhoto(room, owner, expected, selected)
+            }).getOrThrow()
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (!signedGatewayCurrent(binding)) throw kotlinx.coroutines.CancellationException("Group session ended")
+            cacheConversation(updated, owner, binding.account.epoch)
+            Result.success(Unit)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            Result.failure(failure)
         }
     }
 
