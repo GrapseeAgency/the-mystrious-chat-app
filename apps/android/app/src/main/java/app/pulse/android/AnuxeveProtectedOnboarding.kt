@@ -284,6 +284,10 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
         }
         when(step){
             "identity"->TextButton(onClick={go("login")},enabled=!busy){Text("Already have an account? Sign in")}
+            "verify"->{
+                TextButton(onClick={go("identity")},enabled=!busy){Text("Restart sign up")}
+                TextButton(onClick={go("login")},enabled=!busy){Text("Already have an account? Sign in")}
+            }
             "login"->{TextButton(onClick={go("identity")},enabled=!busy){Text("Create account")};TextButton(onClick={go("reset")},enabled=!busy){Text("Forgot password?")}}
             "resetVerify"->{
                 TextButton(onClick={requestRecovery(renew=true)},enabled=!busy&&!waiting){Text("Request a new code")}
@@ -291,7 +295,7 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
                 TextButton(onClick={go("login")},enabled=!busy){Text("Back to sign in")}
             }
             "credentials","profile"->TextButton(onClick={go(if(step=="profile")"credentials" else "identity")},enabled=!busy){Text("Back")}
-            else->TextButton(onClick={go(if(step=="verify")"identity" else "login")},enabled=!busy){Text(if(step=="verify")"Restart sign up" else "Back to sign in")}
+            else->TextButton(onClick={go("login")},enabled=!busy){Text("Back to sign in")}
         }
         if(waiting)Text("Wait briefly before requesting another code.",style=MaterialTheme.typography.bodySmall)
     }

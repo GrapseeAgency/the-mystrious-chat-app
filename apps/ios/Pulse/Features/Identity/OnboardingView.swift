@@ -1100,7 +1100,9 @@ struct AnuxeveProtectedOnboarding: View {
                     case .login:Button("Create account"){go(.identity)};Button("Forgot password?"){go(.reset)}
                     case .credentials:Button("Back"){go(.identity)}
                     case .profile:Button("Back"){go(.credentials)}
-                    case .verify:Button("Restart sign up"){go(.identity)}
+                    case .verify:
+                        Button("Restart sign up"){go(.identity)}
+                        Button("Already have an account? Sign in"){go(.login)}
                     case .resetVerify:
                         Button("Request a new code"){beginRecovery(renew:true)}.disabled(recoveryWaiting)
                         Button("Edit email"){go(.reset)}

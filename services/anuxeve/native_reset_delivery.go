@@ -34,12 +34,16 @@ func resetDeliveryBinding(payload []byte) (resetDeliveryMarker, error) {
 // The unique 192-bit challenge and a separate HMAC domain reconstruct a
 // uniform six-digit code without storing plaintext in a delivery queue.
 func (s *server) resetDeliveryCode(id, email string) string {
+	return s.deliveryCode("reset",id,email)
+}
+
+func (s *server) deliveryCode(purpose,id,email string) string {
 	const space = uint64(1 << 32)
 	const rangeSize = uint64(1_000_000)
 	const cutoff = space - space%rangeSize
 	for counter := uint64(0); ; counter++ {
 		mac := hmac.New(sha256.New, s.secret)
-		_, _ = fmt.Fprintf(mac, "anuxeve/reset-delivery-code/v1|%s|%d:%s|%d", id,len(email),email,counter)
+		_, _ = fmt.Fprintf(mac, "anuxeve/%s-delivery-code/v1|%s|%d:%s|%d", purpose,id,len(email),email,counter)
 		random := uint64(binary.BigEndian.Uint32(mac.Sum(nil)[:4]))
 		if random < cutoff { return fmt.Sprintf("%06d",random%rangeSize) }
 	}

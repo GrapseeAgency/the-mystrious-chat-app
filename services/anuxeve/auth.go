@@ -11,7 +11,6 @@ import (
  "encoding/json"
  "errors"
  "fmt"
- "math/big"
  "net/http"
  "strconv"
  "regexp"
@@ -93,20 +92,6 @@ func (s *server) postOTP(ctx context.Context,purpose,email,code string,expires i
  if response!=nil{defer response.Body.Close()}
  return err==nil&&response!=nil&&response.StatusCode>=200&&response.StatusCode<300
 }
-func (s *server) issue(w http.ResponseWriter,r *http.Request,purpose,email string,payload *signupPayload,deliver bool)error{
- ctx:=r.Context();id,err:=randomHex(24);if err!=nil{return err}
- n,err:=rand.Int(rand.Reader,big.NewInt(1000000));if err!=nil{return err};code:=fmt.Sprintf("%06d",n.Int64())
- var data any
- if payload!=nil{b,e:=json.Marshal(payload);if e!=nil{return e};data=string(b)}
- if _,err=s.db.ExecContext(ctx,"INSERT INTO auth_challenges(id,purpose,email,digest,payload,expires_at) VALUES($1,$2,$3,$4,$5,now()+interval '10 minutes')",id,purpose,email,s.digest("anuxeve-otp-v1",id,purpose,email,code),data);err!=nil{return err}
- if deliver&&!s.postOTP(ctx,purpose,email,code,600){
-  cleanup,cancel:=context.WithTimeout(context.Background(),2*time.Second);defer cancel()
-  _,_=s.db.ExecContext(cleanup,"DELETE FROM auth_challenges WHERE id=$1",id)
-  return fail(503,"Could not send verification email.")
- }
- w.Header().Set("Cache-Control","private, no-store")
- respond(w,202,map[string]any{"challengeId":id,"expiresInSeconds":600});return nil
-}
 func (s *server) signupStart(w http.ResponseWriter,r *http.Request)error{
  var b signup;if err:=decode(w,r,&b);err!=nil{return err}
  b.Email=emailValue(b.Email);b.Name=strings.TrimSpace(b.Name);b.Username=strings.ToLower(strings.TrimSpace(b.Username))
@@ -115,10 +100,10 @@ func (s *server) signupStart(w http.ResponseWriter,r *http.Request)error{
  if b.Email==""||utf8.RuneCountInString(b.Name)<1||utf8.RuneCountInString(b.Name)>60||!usernameRE.MatchString(b.Username)||!validPassword(b.Password)||e!=nil||years<18||years>120||(b.TreeStyle!="oak"&&b.TreeStyle!="willow"&&b.TreeStyle!="pine"){return fail(400,"Check signup details and adult age requirement.")}
  if color:=profileColor(b.Color);color!=""{b.Color=color}else{b.Color="#b98764"}
  if err:=s.admission(r.Context(),"signup",b.Email);err!=nil{return err}
- var exists bool;if err:=s.db.QueryRowContext(r.Context(),"SELECT EXISTS(SELECT 1 FROM accounts WHERE email=$1)",b.Email).Scan(&exists);err!=nil{return err}
- if exists{return s.issue(w,r,"signup",b.Email,nil,false)}
+ // Match KDF and enqueue work for every valid address. Only the delivery
+ // worker decides whether an email can be used for registration.
  hash,err:=s.passwordHash(r.Context(),b.Password);if err!=nil{return err}
- return s.issue(w,r,"signup",b.Email,&signupPayload{b.Name,b.Username,b.BirthDate,b.TreeStyle,b.Color,hash},true)
+ return s.enqueueSignupChallenge(w,r,b.Email,signupPayload{b.Name,b.Username,b.BirthDate,b.TreeStyle,b.Color,hash})
 }
 // Invalid codes commit their attempt increment; successful consumption and
 // account mutation are in one transaction.
@@ -144,8 +129,19 @@ func (s *server) signupVerify(w http.ResponseWriter,r *http.Request)error{
  var b confirmation;if err:=decode(w,r,&b);err!=nil{return err};ctx:=r.Context()
  if err:=s.throttle(ctx,"signup-verify","all",120,time.Minute);err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- email,payload,err:=s.consume(ctx,tx,"signup",b);if err!=nil{return err};if len(payload)==0{return fail(400,"Invalid or expired code.")}
- var p signupPayload;if err=json.Unmarshal(payload,&p);err!=nil{return err}
+ if !challengeRE.MatchString(b.ChallengeID)||!codeRE.MatchString(b.Code){return fail(400,"Enter the six-digit code.")}
+ var hintedEmail,digest string
+ err=tx.QueryRowContext(ctx,"SELECT email,digest FROM auth_challenges WHERE id=$1 AND purpose='signup'",b.ChallengeID).Scan(&hintedEmail,&digest)
+ if errors.Is(err,sql.ErrNoRows){return fail(400,"Invalid or expired code.")};if err!=nil{return err}
+ if !hmac.Equal([]byte(digest),[]byte(s.digest("anuxeve-otp-v1",b.ChallengeID,"signup",hintedEmail,b.Code))){
+  if _,err=tx.ExecContext(ctx,"UPDATE auth_challenges SET attempts=attempts+1 WHERE id=$1 AND purpose='signup' AND attempts<5 AND expires_at>now()",b.ChallengeID);err!=nil{return err}
+  if err=tx.Commit();err!=nil{return err}
+  return fail(400,"Invalid or expired code.")
+ }
+ if err=s.lockSignupMailbox(ctx,tx,hintedEmail);err!=nil{return err}
+ email,payload,err:=s.consume(ctx,tx,"signup",b);if err!=nil{return err}
+ if email!=hintedEmail{return fail(400,"Invalid or expired code.")}
+ p,err:=s.confirmedSignupPayload(b.ChallengeID,email,payload);if err!=nil{return err}
  id,err:=randomHex(16);if err!=nil{return err}
  u,err:=scanUser(tx.QueryRowContext(ctx,"INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style,color) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING RETURNING "+userColumns,id,p.Name,p.Username,email,p.PasswordHash,p.BirthDate,p.TreeStyle,p.Color))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Account details unavailable. Restart signup.")};if err!=nil{return err}
