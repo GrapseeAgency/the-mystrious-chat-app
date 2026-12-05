@@ -42,6 +42,7 @@ struct GroupInfoView: View {
     @State private var confirmAction: MemberAction?
     @State private var ttlOpen = false
     @State private var ttlReview: WireConversationSummary?
+    @State private var slowModeReview: (Int, PulseProfileSignedScope)?
     @State private var slowModeOpen = false
     @State private var broadcastOpen = false
     @State private var reviewedGroupName: String?
@@ -286,6 +287,8 @@ struct GroupInfoView: View {
                         )
                     }
                     Button {
+                        guard let previous = detail.slowModeSeconds, let scope = groupMetadataScope else { return }
+                        slowModeReview = (previous, scope)
                         slowModeOpen = true
                     } label: {
                         HStack {
@@ -296,6 +299,7 @@ struct GroupInfoView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                    .disabled(detail.slowModeSeconds == nil || busy)
                 }
             }
             // The server allows any current participant to set this group timer.
@@ -312,7 +316,7 @@ struct GroupInfoView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                .disabled(detail.ttlSeconds == nil || busy)
+                .disabled(detail.ttlSeconds == nil || detail.ttlRevision == nil || busy)
             }
 
     }
@@ -645,8 +649,12 @@ struct GroupInfoView: View {
             isPresented: $slowModeOpen,
             titleVisibility: .visible,
         ) {
-            ForEach(Self.slowModePresets, id: \.seconds) { preset in
-                Button(preset.seconds == (detail.slowModeSeconds ?? 0) ? preset.label + " (current)" : preset.label) { setSlowMode(preset.seconds) }
+            if let (previous, scope) = slowModeReview {
+                ForEach(Self.slowModePresets, id: \.seconds) { preset in
+                    Button(preset.seconds == previous ? preset.label + " (current)" : preset.label) {
+                        setSlowMode(preset.seconds, reviewed: previous, scope: scope)
+                    }
+                }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -789,8 +797,9 @@ struct GroupInfoView: View {
     private func mutate<Value: Sendable>(photo: Bool = false, optimistic: () -> Void = {},
         request: @escaping @MainActor (PulseAPIClient, String) async throws -> Value,
         apply: @escaping @MainActor (Value) throws -> Void) {
-        let epoch = session.sessionGeneration, api = session.api, owner = viewerId
-        guard surfaceEpoch == epoch, !inviteBusy, !Task.isCancelled,
+        let epoch = session.sessionGeneration, api = session.api, owner = viewerId, store = session.store
+        func signed() -> Bool { session.ownsSignedRoomRead(api, generation: epoch, store: store) }
+        guard signed(), surfaceEpoch == epoch, !inviteBusy, !Task.isCancelled,
               let ticket = mutationGate.begin(owner: epoch, resource: conversation.id) else { return }
         loadTicket = UUID()
         photoBusy = photo
@@ -799,18 +808,18 @@ struct GroupInfoView: View {
             defer {
                 if mutationGate.finish(ticket) { photoBusy = false; mutationTask = nil }
                 // Even cancellation/lost transport can follow a committed change.
-                if session.sessionGeneration == epoch { session.noteInboxChanged() }
+                if signed() { session.noteInboxChanged() }
             }
             do {
                 try requireSurface(epoch)
-                guard mutationGate.isCurrent(ticket, owner: session.sessionGeneration, resource: conversation.id) else { return }
+                guard signed(), mutationGate.isCurrent(ticket, owner: session.sessionGeneration, resource: conversation.id) else { return }
                 let result = try await request(api, owner)
                 try requireSurface(epoch)
-                guard mutationGate.isCurrent(ticket, owner: session.sessionGeneration, resource: conversation.id) else { return }
+                guard signed(), mutationGate.isCurrent(ticket, owner: session.sessionGeneration, resource: conversation.id) else { return }
                 loadTicket = UUID()
                 try apply(result)
             } catch {
-                guard surfaceEpoch == epoch, session.sessionGeneration == epoch, !Task.isCancelled,
+                guard signed(), surfaceEpoch == epoch, session.sessionGeneration == epoch, !Task.isCancelled,
                       mutationGate.isCurrent(ticket, owner: epoch, resource: conversation.id) else { return }
                 session.toasts.show(RoomViewModel.describe(error))
                 if (error as? PulseAPIClient.Failure)?.kind != .validation {
@@ -1012,9 +1021,11 @@ struct GroupInfoView: View {
         })
     }
 
-    private func setSlowMode(_ seconds: Int) {
+    private func setSlowMode(_ seconds: Int, reviewed: Int, scope: PulseProfileSignedScope) {
+        slowModeReview = nil
+        guard groupMetadataScope == scope else { return }
         mutate(request: { api, owner in
-            try await api.setSlowMode(conversation.id, userId: owner, seconds: seconds)
+            try await api.setSlowMode(conversation.id, userId: owner, seconds: seconds, reviewedSeconds: reviewed)
         }, apply: { applied in
             detail?.slowModeSeconds = applied
             if let detail { onDetailUpdated?(detail) }

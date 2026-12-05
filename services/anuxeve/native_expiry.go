@@ -12,6 +12,7 @@ func roomExpiryPreset(seconds int) bool {
 // The room timer applies only to new messages; it neither removes existing
 // history nor extends a shorter expiry chosen by the sender.
 func (s *server) nativeSetDisappearing(w http.ResponseWriter, r *http.Request) error {
+ privateNativeMessageResponse(w)
  owner, err := s.actor(r)
  if err != nil { return err }
  room := r.PathValue("room")

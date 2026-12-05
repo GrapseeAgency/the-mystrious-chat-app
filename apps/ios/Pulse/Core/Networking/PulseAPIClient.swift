@@ -5278,7 +5278,7 @@ public struct PulseAPIClient: Sendable {
     /// participant-level TTL (presets 0 · 1d · 1w · 30d server-gated).
     public func setDisappearingTtl(_ conversationId: String, userId: String, ttlSeconds: Int,
                                    reviewed: WireConversationSummary) async throws -> WireConversationSummary {
-        guard !userId.isEmpty, userId == self.userId, reviewed.id == conversationId,
+        guard authToken?.isEmpty == false, !userId.isEmpty, userId == self.userId, reviewed.id == conversationId,
               reviewed.members.contains(where: { $0.id == userId }),
               let previous = reviewed.ttlSeconds,
               [0, 86_400, 604_800, 2_592_000].contains(previous),
@@ -5295,42 +5295,46 @@ public struct PulseAPIClient: Sendable {
             let ttlRevision: Int64
         }
         struct Acknowledgement: Decodable { let timerReceipt: TimerReceipt }
-        var body: [String: Any] = ["userId": userId, "ttlSeconds": ttlSeconds]
-        if let revision = reviewed.ttlRevision {
-            guard revision >= 0, revision < Int64.max else {
-                throw Failure(kind: .validation, message: "Refresh the disappearing-message timer.")
-            }
-            body["expectedTtlSeconds"] = previous
-            body["expectedTtlRevision"] = revision
+        guard let revision = reviewed.ttlRevision, revision >= 0, revision < Int64.max else {
+            throw Failure(kind: .validation, message: "Refresh the disappearing-message timer.")
         }
-        let data = try await patchRaw("/api/conversations/\(q(conversationId))/disappearing", body: body)
+        let data = try await patchRaw("/api/conversations/\(q(conversationId))/disappearing",
+            body: ["userId": userId, "ttlSeconds": ttlSeconds, "expectedTtlSeconds": previous, "expectedTtlRevision": revision],
+            rejectsRedirects: true)
         let result = try WireConversationEnvelope.extract(from: data)
         let unconfirmed = Failure(kind: .server, message: "The timer change wasn't confirmed. Refresh chat info.")
         guard result.id == conversationId, result.members.contains(where: { $0.id == userId }),
               result.ttlSeconds == ttlSeconds else { throw unconfirmed }
-        if let revision = reviewed.ttlRevision {
-            let next = revision + (previous == ttlSeconds ? 0 : 1)
-            guard let proof = try? decoder.decode(Acknowledgement.self, from: data).timerReceipt,
-                  proof.version == 1, proof.conversationId == conversationId, proof.userId == userId,
-                  proof.previousTtlSeconds == previous, proof.previousTtlRevision == revision,
-                  proof.ttlSeconds == ttlSeconds, proof.ttlRevision == next,
-                  result.ttlRevision == next else { throw unconfirmed }
-        }
+        let next = revision + (previous == ttlSeconds ? 0 : 1)
+        guard let proof = try? decoder.decode(Acknowledgement.self, from: data).timerReceipt,
+              proof.version == 1, proof.conversationId == conversationId, proof.userId == userId,
+              proof.previousTtlSeconds == previous, proof.previousTtlRevision == revision,
+              proof.ttlSeconds == ttlSeconds, proof.ttlRevision == next,
+              result.ttlRevision == next else { throw unconfirmed }
         return result
     }
 
     /// PATCH /api/conversations/{id}/slow-mode { userId, seconds } -
     /// admin-only member throttle (presets 0/5/10/30/60/300).
-    public func setSlowMode(_ conversationId: String, userId: String, seconds: Int) async throws -> Int {
-        guard !userId.isEmpty, userId == self.userId else {
+    public func setSlowMode(_ conversationId: String, userId: String, seconds: Int, reviewedSeconds: Int) async throws -> Int {
+        guard authToken?.isEmpty == false, !userId.isEmpty, userId == self.userId else {
             throw Failure(kind: .validation, message: "The room settings owner changed. Reopen chat info.")
         }
         let data = try await patchRaw(
             "/api/conversations/\(q(conversationId))/slow-mode",
-            body: ["userId": userId, "seconds": seconds],
-        )
-        let result = try envelope(WireSlowModeResult.self, from: data)
-        guard result.ok == true, result.slowModeSeconds == seconds else {
+            body: ["userId": userId, "seconds": seconds, "expectedSeconds": reviewedSeconds],
+            rejectsRedirects: true)
+        struct Receipt: Decodable {
+            let ok: Bool
+            let slowModeReceiptVersion: Int
+            let conversationId: String
+            let userId: String
+            let previousSeconds: Int
+            let slowModeSeconds: Int
+        }
+        guard let result = try? decoder.decode(Receipt.self, from: data),
+              result.ok, result.slowModeReceiptVersion == 1, result.conversationId == conversationId,
+              result.userId == userId, result.previousSeconds == reviewedSeconds, result.slowModeSeconds == seconds else {
             throw Failure(kind: .server, message: "Slow-mode change couldn't be confirmed. Refresh group info.")
         }
         return seconds

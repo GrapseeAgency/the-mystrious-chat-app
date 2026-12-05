@@ -990,6 +990,8 @@ interface PulseRepository {
 
     /** PATCH /api/conversations/{id}/slow-mode { seconds } - admin-only; presets 0/5/10/30/60/300. */
     suspend fun setSlowMode(conversationId: String, seconds: Int): Result<Int>
+    suspend fun setSlowMode(conversationId: String, seconds: Int, reviewedSeconds: Int): Result<Int> =
+        Result.failure(IllegalStateException("Review the current slow-mode setting."))
 
     /** GET /api/conversations/{id}/scheduled?userId= - THIS viewer's pending delayed sends. */
     suspend fun scheduledMessages(conversationId: String): Result<List<ScheduledItem>>

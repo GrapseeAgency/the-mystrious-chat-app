@@ -1,6 +1,7 @@
 package app.pulse.data.remote
 
 import app.pulse.core.result.PulseResult
+import app.pulse.domain.model.RoomTimerReview
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -43,18 +44,19 @@ class GroupSettingsAcknowledgementTest {
         )) {
             val http = HttpClient(MockEngine { respond(body, HttpStatusCode.OK, headersOf("Content-Type", "application/json")) })
             try {
-                val result = PulseApi(http, gateway = { "https://groups.test" }).setDisappearingTtl("room", "me", 86400)
+                val result = PulseApi(http, gateway = { "https://groups.test" }).setDisappearingTtl("room", "me", 86400, RoomTimerReview(0, 7L))
                 assertEquals(PulseResult.Failure.Kind.SERVER, (result as PulseResult.Failure).kind)
             } finally { http.close() }
         }
     }
-    @Test fun ttlAdoptsNewerServerTruthInsteadOfInventingTheRequestedValue() = runTest {
+    @Test fun ttlRequiresExactReviewedRevisionAndPreservesTheConfirmedServerValue() = runTest {
         val http = HttpClient(MockEngine {
-            respond("""{"conversation":{"id":"room","members":[{"id":"me","name":"Me"}],"ttlSeconds":604800}}""", HttpStatusCode.OK, headersOf("Content-Type", "application/json"))
+            respond("""{"conversation":{"id":"room","members":[{"id":"me","name":"Me"}],"ttlSeconds":86400,"ttlRevision":8},"timerReceipt":{"version":1,"conversationId":"room","userId":"me","previousTtlSeconds":0,"previousTtlRevision":7,"ttlSeconds":86400,"ttlRevision":8}}""", HttpStatusCode.OK, headersOf("Content-Type", "application/json"))
         })
         try {
-            val result = PulseApi(http, gateway = { "https://groups.test" }).setDisappearingTtl("room", "me", 86400)
-            assertEquals(604800, (result as PulseResult.Success).value.ttlSeconds)
+            val result = PulseApi(http, gateway = { "https://groups.test" }).setDisappearingTtl("room", "me", 86400, RoomTimerReview(0, 7L))
+            assertEquals(86400, (result as PulseResult.Success).value.ttlSeconds)
+            assertTrue(result.value.ttlRevision == 8L)
         } finally { http.close() }
     }
     @Test fun roomPrivacyCannotBeConfirmedByMissingFieldsOrAnotherRoom() = runTest {

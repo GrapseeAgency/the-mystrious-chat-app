@@ -2116,20 +2116,23 @@ class PulseRepositoryImpl constructor(
     }
 
     private suspend fun <T> withRoomMutation(
-        room: String, action: suspend (String, String) -> Result<T>,
+        room: String, binding: SignedGatewayBinding? = null, action: suspend (String, String) -> Result<T>,
     ): Result<T> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
         return conversationActionLocks.computeIfAbsent(room) { Mutex() }.withLock {
             requireConversationOwner(owner, epoch)
+            if (binding != null) requireSignedRoomRead(binding)
             conversationSnapshots.invalidate(room)
             inboxRefreshVersion.incrementAndGet()
             try {
                 val result = action(owner, epoch)
                 requireConversationOwner(owner, epoch)
+                if (binding != null) requireSignedRoomRead(binding)
                 result
             } finally {
-                if (viewerId == owner && attachmentSession == epoch) {
+                if (viewerId == owner && attachmentSession == epoch &&
+                    (binding == null || signedGatewayCurrent(binding))) {
                     conversationSnapshots.invalidate(room)
                     inboxRefreshVersion.incrementAndGet()
                     scheduleConversationsRefresh() // lost replies may still follow committed writes
@@ -5169,22 +5172,32 @@ class PulseRepositoryImpl constructor(
         Result.failure(IllegalStateException("Review the current disappearing-message timer."))
 
     override suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int,
-        reviewed: app.pulse.domain.model.RoomTimerReview): Result<app.pulse.domain.model.RoomTimerReview> =
-        withRoomMutation(conversationId) { owner, epoch ->
-            when (val r = api.setDisappearingTtl(conversationId, owner, ttlSeconds, reviewed)) {
+        reviewed: app.pulse.domain.model.RoomTimerReview): Result<app.pulse.domain.model.RoomTimerReview> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to change this timer."))
+        val revision = reviewed.revision
+        if (revision == null || revision < 0 || revision == Long.MAX_VALUE) return Result.failure(
+            IllegalStateException("Refresh the disappearing-message timer before changing it."))
+        return withRoomMutation(conversationId, binding) { owner, epoch ->
+            when (val r = inSignedGateway(binding) { it.setDisappearingTtl(conversationId, owner, ttlSeconds, reviewed) }) {
                 is PulseResult.Success -> {
-                    requireConversationOwner(owner, epoch)
-                    cacheConversation(r.value, owner, epoch)
+                    cacheConversation(r.value, owner, epoch, binding = binding)
                     Result.success(app.pulse.domain.model.RoomTimerReview(ttlSeconds, r.value.ttlRevision))
                 }
                 is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
             }
         }
+    }
 
-    override suspend fun setSlowMode(conversationId: String, seconds: Int): Result<Int> = withRoomMutation(conversationId) { owner, _ ->
-        when (val r = api.setSlowMode(conversationId, owner, seconds)) {
-            is PulseResult.Success -> Result.success(r.value.slowModeSeconds)
-            is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
+    override suspend fun setSlowMode(conversationId: String, seconds: Int): Result<Int> =
+        Result.failure(IllegalStateException("Review the current slow-mode setting."))
+
+    override suspend fun setSlowMode(conversationId: String, seconds: Int, reviewedSeconds: Int): Result<Int> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to change slow mode."))
+        return withRoomMutation(conversationId, binding) { owner, _ ->
+            when (val r = inSignedGateway(binding) { it.setSlowMode(conversationId, owner, seconds, reviewedSeconds) }) {
+                is PulseResult.Success -> Result.success(r.value.slowModeSeconds)
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
+            }
         }
     }
 

@@ -871,14 +871,20 @@ internal fun MirrorRoomInfoPage(
     fun setMyScreenPrivacy(on: Boolean) = changeScreenPrivacy(on, personal = true)
     fun setEveryoneScreenPrivacy(on: Boolean) = changeScreenPrivacy(on, personal = false)
 
-    fun commitSlowMode(seconds: Int) {
+    fun commitSlowMode(seconds: Int, reviewed: Int) {
+        val epoch = repository.attachmentSessionKey() ?: return
         if (slowPending) return
         metaTicket++
         slowPending = true
         scope.launch {
-            val res = repositoryResult { repository.setSlowMode(conversationId, seconds) }
-            metaTicket++
-            slowPending = false
+            val res = try {
+                if (repository.attachmentSessionKey() != epoch) return@launch
+                repositoryResult { repository.setSlowMode(conversationId, seconds, reviewed) }
+            } finally {
+                metaTicket++
+                slowPending = false
+            }
+            if (repository.attachmentSessionKey() != epoch) return@launch
             res.onSuccess {
                 showNote(if (seconds > 0) "Slow mode on - members wait ${infoSlowLabel(seconds)}" else "Slow mode off", false)
             }.onFailure {
@@ -1672,7 +1678,7 @@ internal fun MirrorRoomInfoPage(
                                         }
                                     }
                                     if (slowOpen && m.isAdmin) {
-                                        InfoSlowStrip(current = m.slowModeSeconds, pending = slowPending, onCommit = ::commitSlowMode)
+                                        InfoSlowStrip(current = m.slowModeSeconds, pending = slowPending, onCommit = { commitSlowMode(it, m.slowModeSeconds) })
                                     }
                                 }
                             }

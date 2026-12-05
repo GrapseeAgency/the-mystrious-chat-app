@@ -181,7 +181,7 @@ struct RoomInfoSheet: View {
                             }
                         }
                     }
-                    .disabled(detail.ttlSeconds == nil || detail.ttlSeconds == preset.seconds)
+                    .disabled(detail.ttlSeconds == nil || detail.ttlRevision == nil || detail.ttlSeconds == preset.seconds)
                 }
             } header: {
                 Text("Disappearing messages")

@@ -5131,14 +5131,22 @@ class PulseApi(
         }
 
     /** PATCH /api/conversations/{id}/slow-mode { userId, seconds } - admin-only; presets 0/5/10/30/60/300. */
-    suspend fun setSlowMode(conversationId: String, userId: String, seconds: Int): PulseResult<SlowModeAckDto> =
+    suspend fun setSlowMode(conversationId: String, userId: String, seconds: Int, expectedSeconds: Int? = null): PulseResult<SlowModeAckDto> =
         patch(
-            "/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8") + "/slow-mode",
-            jsonOf("userId" to userId, "seconds" to seconds),
+            "/api/conversations/" + roomReadPath(conversationId) + "/slow-mode",
+            buildJsonObject {
+                put("userId", userId)
+                put("seconds", seconds)
+                if (expectedSeconds != null) put("expectedSeconds", expectedSeconds)
+            },
         ) {
             val body = PulseJson.parseToJsonElement(it) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Missing slow-mode response")
             val result = PulseJson.decodeFromString(SlowModeAckDto.serializer(), it)
-            if (!result.ok || body?.get("slowModeSeconds") != JsonPrimitive(seconds)) {
+            if (!result.ok || body["slowModeSeconds"] != JsonPrimitive(seconds) ||
+                (expectedSeconds != null && (body["slowModeReceiptVersion"] != JsonPrimitive(1) ||
+                    body["conversationId"] != JsonPrimitive(conversationId) || body["userId"] != JsonPrimitive(userId) ||
+                    body["previousSeconds"] != JsonPrimitive(expectedSeconds)))) {
                 throw kotlinx.serialization.SerializationException("Slow-mode setting was not confirmed")
             }
             result

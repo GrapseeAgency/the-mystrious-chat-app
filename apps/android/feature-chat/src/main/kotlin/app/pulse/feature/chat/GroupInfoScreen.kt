@@ -225,14 +225,16 @@ class GroupInfoViewModel @Inject constructor(
     }
 
     /** R44 slow mode - admin-only; presets 0/5/10/30/60/300. */
-    fun setSlowMode(seconds: Int) {
+    fun setSlowMode(seconds: Int, reviewed: Int) {
+        val epoch = repo.attachmentSessionKey() ?: return
         viewModelScope.launch {
-            runCatching { repo.setSlowMode(conversationId, seconds) }
-                .onSuccess {
-                    notify(if (seconds > 0) "Slow mode: one message every ${slowLabel(seconds)}" else "Slow mode off")
-                    load()
-                }
-                .onFailure { notify(it.message ?: "Couldn't update slow mode", isError = true) }
+            if (repo.attachmentSessionKey() != epoch) return@launch
+            val result = repo.setSlowMode(conversationId, seconds, reviewed)
+            if (repo.attachmentSessionKey() != epoch) return@launch
+            result.onSuccess {
+                notify(if (it > 0) "Slow mode: one message every ${slowLabel(it)}" else "Slow mode off")
+            }.onFailure { notify(it.message ?: "Couldn't update slow mode", isError = true) }
+            load()
         }
     }
 
@@ -1118,7 +1120,8 @@ fun GroupInfoScreen(
                                 SLOW_MODE_PRESETS.forEach { preset ->
                                     val active = (meta?.slowModeSeconds ?: 0) == preset
                                     AssistChip(
-                                        onClick = { viewModel.setSlowMode(preset) },
+                                        onClick = { meta?.let { viewModel.setSlowMode(preset, it.slowModeSeconds) } },
+                                        enabled = meta != null && !groupSettingBusy,
                                         label = {
                                             Text(
                                                 if (preset == 0) "Off" else GroupInfoViewModel.slowLabel(preset),

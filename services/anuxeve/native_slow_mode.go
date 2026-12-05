@@ -11,6 +11,7 @@ type nativeSlowModeError struct { seconds int }
 func (e nativeSlowModeError) Error() string { return "Slow mode is on. Wait before sending again." }
 
 func (s *server) nativeSetSlowMode(w http.ResponseWriter, r *http.Request) error {
+ privateNativeMessageResponse(w)
  owner, err := s.actor(r)
  if err != nil { return err }
  room := r.PathValue("room")
@@ -18,13 +19,13 @@ func (s *server) nativeSetSlowMode(w http.ResponseWriter, r *http.Request) error
  var input struct {
   OwnerID string `json:"userId"`
   Seconds *int `json:"seconds"`
+  Expected *int `json:"expectedSeconds,omitempty"`
  }
  if err := decode(w, r, &input); err != nil { return err }
  if input.OwnerID != owner { return fail(http.StatusForbidden, "Account mismatch.") }
  if input.Seconds == nil { return fail(http.StatusBadRequest, "Choose a slow-mode interval.") }
- switch *input.Seconds {
- case 0, 5, 10, 30, 60, 300:
- default:
+ if !nativeSlowModePreset(*input.Seconds) ||
+  input.Expected != nil && !nativeSlowModePreset(*input.Expected) {
   return fail(http.StatusBadRequest, "Choose a supported slow-mode interval.")
  }
  ctx := r.Context()
@@ -37,13 +38,28 @@ func (s *server) nativeSetSlowMode(w http.ResponseWriter, r *http.Request) error
   return err
  }
  if role != "admin" { return fail(http.StatusForbidden, "Group admin required.") }
+ var previous int
+ if err := tx.QueryRowContext(ctx, "SELECT group_slow_mode_seconds FROM rooms WHERE id=$1", room).Scan(&previous); err != nil {
+  return err
+ }
+ if input.Expected != nil && previous != *input.Expected {
+  return fail(http.StatusConflict, "Slow mode changed. Review the current setting before choosing again.")
+ }
  if _, err := tx.ExecContext(ctx, `UPDATE rooms SET group_slow_mode_seconds=$2,changed_at=now()
   WHERE id=$1 AND group_slow_mode_seconds IS DISTINCT FROM $2`, room, *input.Seconds); err != nil {
   return err
  }
  if err := tx.Commit(); err != nil { return err }
- respond(w, http.StatusOK, map[string]any{"ok":true,"slowModeSeconds":*input.Seconds})
+ respond(w, http.StatusOK, map[string]any{"ok":true,"slowModeSeconds":*input.Seconds,
+  "slowModeReceiptVersion":1,"userId":owner,"conversationId":room,"previousSeconds":previous})
  return nil
+}
+
+func nativeSlowModePreset(seconds int) bool {
+ switch seconds {
+ case 0, 5, 10, 30, 60, 300: return true
+ default: return false
+ }
 }
 
 // Called only for new sends under the room lock. The reservation is in the
