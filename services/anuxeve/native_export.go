@@ -88,6 +88,7 @@ func (v nativeExportRow) exportMessage(room string) map[string]any {
 }
 
 func(s *server) nativeExportPage(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  room:=r.PathValue("room")
  if !nativeHistoryID(room){return fail(http.StatusBadRequest,"Invalid conversation identity.")}

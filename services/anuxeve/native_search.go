@@ -62,6 +62,7 @@ type nativeSearchHit struct{
 // Query only live messages in rooms the current viewer can access. Search
 // results use the same message identity as the room's anchored history.
 func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  q:=r.URL.Query()
  needle:=strings.TrimSpace(q.Get("q"))

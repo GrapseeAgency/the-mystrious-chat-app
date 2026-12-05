@@ -18,6 +18,11 @@ import (
 const liveMessage = "m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())"
 const unreadMessage = liveMessage+" AND m.sender_id<>$2 AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=$2)"
 
+func privateNativeMessageResponse(w http.ResponseWriter){
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Add("Vary","Authorization")
+}
+
 func nativeUser(r *http.Request,owner string)error{
  if u:=r.URL.Query().Get("userId");u!=""&&u!=owner{return fail(403,"Account mismatch.")};return nil
 }
@@ -174,6 +179,7 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
  return map[string]any{"photo":photo,"pinnedAt":pinned,"archivedAt":archived,"myDraft":draft,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"ttlRevision":ttlRevision,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
@@ -183,6 +189,7 @@ func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversations":items});return nil
 }
 func (s *server) nativeRoom(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
@@ -216,6 +223,7 @@ func(s *server) decodeNativeSync(raw string)(nativeSyncCursor,error){
  if e!=nil||!hmac.Equal(sig,mac.Sum(nil))||json.Unmarshal(b,&c)!=nil{return c,fail(400,"Invalid sync cursor.")};return c,nil
 }
 func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err}
  ctx:=r.Context();room:=r.PathValue("room");q:=r.URL.Query()
  if q.Has("threadId"){return fail(409,"Native thread history is not yet available.")}

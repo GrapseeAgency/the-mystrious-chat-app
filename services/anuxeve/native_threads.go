@@ -42,6 +42,7 @@ func nativeThreadRootAlive(m message, now time.Time) bool {
 // Authorize before returning root or child content. A bounded continuation
 // belongs to one viewer, room and root, and cannot chase new arrivals.
 func (s *server) nativeThreadPage(w http.ResponseWriter, r *http.Request) error {
+ privateNativeMessageResponse(w)
  owner, err := s.actor(r)
  if err != nil { return err }
  if err := nativeUser(r, owner); err != nil { return err }

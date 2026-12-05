@@ -62,12 +62,14 @@ func emitAttention(ctx context.Context,tx *sql.Tx,room,owner string,receipt bool
  return err
 }
 func(s *server) nativeReadIntent(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback();if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  rev,err:=attentionRevision(ctx,tx,room,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"readIntentVersion":2,"conversationId":room,"userId":owner,"readIntent":rev+"."+membershipID(room,owner)});return nil
 }
 func(s *server) nativeReadState(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room");q:=r.URL.Query()
  thread:=q.Get("threadId")
  if q.Has("threadId")&&(!nativeCursorID.MatchString(thread)||q.Has("topicId")||q.Has("messageId")){return fail(400,"Choose a valid thread read scope.")}
@@ -90,6 +92,7 @@ func(s *server) nativeReadState(w http.ResponseWriter,r *http.Request)error{
 // nativeMessageReadState returns exactly the proof the native Info surfaces
 // request. Missing, expired, revoked and foreign messages are indistinguishable.
 func (s *server) nativeMessageReadState(w http.ResponseWriter, r *http.Request) error {
+ privateNativeMessageResponse(w)
  owner, err := s.actor(r)
  if err != nil { return err }
  q := r.URL.Query()

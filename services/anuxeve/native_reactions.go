@@ -46,6 +46,7 @@ func nativeReactions(ctx context.Context, tx *sql.Tx, room, viewer, id string) (
 }
 
 func (s *server) nativeReactState(w http.ResponseWriter, r *http.Request) error {
+ privateNativeMessageResponse(w)
  owner, err := s.actor(r)
  if err != nil { return err }
  id := r.PathValue("message")
