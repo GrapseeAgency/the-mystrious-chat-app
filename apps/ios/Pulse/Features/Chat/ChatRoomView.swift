@@ -2340,7 +2340,7 @@ private struct RoomContent: View {
     private var composerTopBars: some View {
         if viewModel.maskTransmissionHeld {
             Text(viewModel.activeOwnedMask.map {
-                viewModel.maskTransportAvailable && conversation.broadcastMode != true ?
+                viewModel.maskTransportAvailable && viewModel.maskAudienceEligible && conversation.broadcastMode != true ?
                     "Sending as \($0.alias) · Plain text only" :
                     "Masked sending is unavailable. End your mask to send under your name."
             } ?? "Resolving your mask · Nothing will send under your name")
@@ -2687,12 +2687,16 @@ private struct RoomContent: View {
                 choices.append(item("End without revealing", "pause.circle") {
                     viewModel.changeOwnedMask(session: session, ending: active)
                 })
-            } else if viewModel.maskTransportAvailable, conversation.broadcastMode != true, !viewModel.maskNeedsRefresh {
+            } else if viewModel.maskTransportAvailable, viewModel.maskAudienceEligible,
+                      conversation.broadcastMode != true, !viewModel.maskNeedsRefresh {
                 choices += ["hare", "heron", "moth", "fox"].map { avatar in
                     item("Wear \(avatar.capitalized)", "theatermasks") {
                         viewModel.changeOwnedMask(session: session, starting: avatar)
                     }
                 }
+            } else if viewModel.maskTransportAvailable, conversation.broadcastMode != true, !viewModel.maskNeedsRefresh {
+                choices.append(UIAction(title: "Requires two other members, all accepted friends",
+                                        image: UIImage(systemName: "person.2"), attributes: [.disabled]) { _ in })
             }
             let shownMasks = viewModel.maskArchive?.sessions ?? viewModel.ownedMasks
             for mask in shownMasks where viewModel.maskTransportAvailable && conversation.broadcastMode != true && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
@@ -4176,6 +4180,7 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var ownedMasks: [WireNativeMaskSession] = []
     @Published private(set) var maskControlReady = false
     @Published private(set) var maskTransportAvailable = false
+    @Published private(set) var maskAudienceEligible = false
     @Published private(set) var maskBusy = false
     @Published private var maskUnconfirmed = false
     var maskNeedsRefresh: Bool { maskUnconfirmed || pendingMaskStart != nil }
@@ -5549,6 +5554,7 @@ final class RoomViewModel: ObservableObject {
             ownedMasks = result.sessions
             maskRecentBefore = result.nextBefore
             maskTransportAvailable = result.transportAvailable
+            maskAudienceEligible = result.audienceEligible
             if !maskTransportAvailable { clearMaskAttributions() }
             maskControlReady = result.transportAvailable || !result.sessions.isEmpty || pendingMaskStart != nil
             // A read can race an uncertain start. Only its idempotent ACK
@@ -5559,6 +5565,7 @@ final class RoomViewModel: ObservableObject {
             // A failure after learning about a mask never downgrades a draft.
             guard !Task.isCancelled, session.sessionGeneration == epoch, maskReadTicket == ticket,
                   maskContextCurrent(session, owner: owner) else { return }
+            maskAudienceEligible = false
             if maskControlReady || pendingMaskStart != nil { maskUnconfirmed = true }
         }
     }
@@ -5635,7 +5642,8 @@ final class RoomViewModel: ObservableObject {
         guard maskControlReady, !maskBusy, let owner = session.viewer?.id, let store = session.store,
               maskContextCurrent(session, owner: owner) else { return }
         if let avatar {
-            guard maskTransportAvailable, mask == nil, (pendingMaskStart != nil || (activeOwnedMask == nil && !maskUnconfirmed)),
+            guard maskTransportAvailable, mask == nil,
+                  (pendingMaskStart != nil || (maskAudienceEligible && activeOwnedMask == nil && !maskUnconfirmed)),
                   ["hare", "heron", "moth", "fox"].contains(avatar) else { return }
             if let pendingMaskStart, pendingMaskStart.avatar != avatar {
                 errorText = "Refresh masks before changing an unconfirmed selection."
@@ -5684,6 +5692,7 @@ final class RoomViewModel: ObservableObject {
                 }
                 self.ownedMasks = list.sessions
                 self.maskTransportAvailable = list.transportAvailable
+                self.maskAudienceEligible = list.audienceEligible
                 if !self.maskTransportAvailable { self.clearMaskAttributions() }
                 self.maskControlReady = list.transportAvailable || !list.sessions.isEmpty
                 self.maskRecentBefore = list.nextBefore
@@ -5717,7 +5726,10 @@ final class RoomViewModel: ObservableObject {
 
     func send(session: PulseSession, maskPermitted: Bool) {
         if maskTransmissionHeld {
-            guard maskTransportAvailable, maskPermitted else { errorText = "Masked sending is unavailable. Your draft is kept."; return }
+            guard maskTransportAvailable, maskAudienceEligible, maskPermitted else {
+                errorText = "Masked sending is unavailable in this group. Your draft is kept."
+                return
+            }
             guard !magicGestureArmed, !maskBusy, !maskUnconfirmed, let active = activeOwnedMask,
                   let viewer = session.viewer, maskContextCurrent(session, owner: viewer.id), let store = session.store,
                   replyTarget == nil, activeTopicId == nil, staged == nil, editingTarget == nil, !isRecording else {

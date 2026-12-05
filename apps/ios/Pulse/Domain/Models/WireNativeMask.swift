@@ -22,6 +22,7 @@ public struct WireNativeMaskSessions: Decodable, Sendable {
     public let session: WireNativeMaskSession?
     public let replayed: Bool?
     public let maskVersion: String?
+    public let audienceEligible: Bool?
     public let nextBefore: String?
     public let startClientId: String?
     public let transportAvailable: Bool?
@@ -32,6 +33,7 @@ public struct WireOwnedMaskPage: Sendable {
     public let sessions: [WireNativeMaskSession]
     public let nextBefore: String?
     public let transportAvailable: Bool
+    public let audienceEligible: Bool
     public let retiredStartClientId: String?
 }
 

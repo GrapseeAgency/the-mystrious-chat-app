@@ -570,6 +570,7 @@ data class OwnedMaskPage(
     val nextBefore: String?,
     val transportAvailable: Boolean = true,
     val retiredStartClientId: String? = null,
+    val audienceEligible: Boolean = false,
 )
 
 class MaskStartRefusal(message: String) : IllegalStateException(message)

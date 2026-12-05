@@ -277,6 +277,14 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 		// in the same locked snapshot or any queued message.
 		if pending != "" { out["retiredStartClientId"] = pending }
 	} else if snapshot {
+		if !q.Has("before") {
+			admission := requireMaskAudience(ctx, tx, room, owner)
+			var refusal nativeMaskAudienceError
+			if admission != nil && !errors.As(admission, &refusal) {
+				return admission
+			}
+			out["audienceEligible"] = admission == nil
+		}
 		const pageSize = 30
 		before := r.URL.Query().Get("before")
 		var started time.Time
