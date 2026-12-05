@@ -463,6 +463,9 @@ data class ScheduledItem(
     val creationClientId: String? = null,
 )
 
+/** Fresh room timer state. A nil revision is only supported by legacy gateways. */
+data class RoomTimerReview(val seconds: Int, val revision: Long?)
+
 /**
  * Server detail meta for the group-info surface (web ConversationDetail
  * subset). Fetched live on room/info open - NOT persisted in Room (schema v9
@@ -504,6 +507,7 @@ data class GroupMeta(
     /** An honestly lost chain (rose "streak lost"). */
     val lostStreakCount: Int = 0,
     val lostStreakBest: Int = 0,
+    val ttlRevision: Long? = null,
 ) {
     val isAdmin: Boolean get() = myRole == "admin"
 
@@ -540,7 +544,30 @@ data class QuoteBounds(
     val viewOnce: Boolean = false,
     val sourceEditedAtEpochMs: Long? = null,
     val sourceRootId: String? = null,
+    val maskSessionId: String? = null,
+    val maskRevealAppliedAt: String? = null,
+    val magicCovered: Boolean = false,
 )
+
+/** Server-assigned presentation; never derive the alias from the account. */
+@Serializable
+data class MessageMask(val id: String, val alias: String, val avatar: String) {
+    fun isValid(): Boolean = id.matches(maskId) && alias.matches(maskAlias) &&
+        avatar in setOf("hare", "heron", "moth", "fox")
+
+    private companion object {
+        val maskId = Regex("[0-9a-f]{32}")
+        val maskAlias = Regex("Mask [0-9a-f]{16}")
+    }
+}
+
+/** Explicit owned selection, not an inference from a remote alias or draft. */
+data class OwnedMaskSelection(val roomId: String, val ownerId: String, val presentation: MessageMask)
+
+data class OwnedMaskSession(val selection: OwnedMaskSelection, val ended: Boolean, val revealed: Boolean)
+data class OwnedMaskPage(val sessions: List<OwnedMaskSession>, val nextBefore: String?)
+
+class MaskAudienceRefusal(message: String) : IllegalStateException(message)
 
 /** A message - mirrors web `MessageDTO`. */
 @Serializable
@@ -602,6 +629,8 @@ data class Message(
      * row whose deadline failed to parse (sentinel Long.MIN_VALUE) can be rebuilt
      * from the authoritative value instead of being lost. Null = absent on wire. */
     val expiresAtRaw: String? = null,
+    val mask: MessageMask? = null,
+    val reconciledMaskReveal: app.pulse.protocol.NativeMaskRevealProof? = null,
 ) {
     // R1-W2F (F-MD-07): wire kind "location" - pin rows carry payload {lat,lng,label}.
     enum class Kind { TEXT, IMAGE, VOICE, VIDEO, FILE, POLL, RED_PACKET, GAME, TOURNAMENT, STICKER, LOCATION, SYSTEM }
@@ -613,7 +642,11 @@ data class Message(
      * stay display-only ("Unverified integration"), so metadata alone must
      * not silently reclassify the member's own rows. */
     fun isOutgoingFor(viewerId: String?): Boolean = !viewerId.isNullOrBlank() && authorId == viewerId && !viaAutomation
-    val displayAuthorName: String get() = if (anon) anonAlias?.takeIf { it.isNotBlank() } ?: "Anonymous" else integrationLabel ?: authorName
+    val hasUnrevealedMask: Boolean get() = mask != null || authorId.startsWith("mask_")
+    val displayAuthorName: String
+        get() = mask?.alias ?: if (hasUnrevealedMask || anon) {
+            anonAlias?.takeIf { it.isNotBlank() } ?: "Anonymous"
+        } else integrationLabel ?: authorName
     val integrationLabel: String? get() = app.pulse.domain.sync.MessageOrigin.label(payload, viaAutomation, isDeleted)
 }
 

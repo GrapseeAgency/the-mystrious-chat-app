@@ -18,12 +18,17 @@ type profile struct{
  Revision int64 `json:"revision"`
 }
 func readProfile(row scanner)(profile,error){
- var p profile;err:=row.Scan(&p.ID,&p.Name,&p.Username,&p.Color,&p.About,&p.TreeStyle,&p.Private,&p.Presence,&p.Discovery,&p.Region,&p.Revision);p.Bio=p.About;return p,err
+ var p profile
+ fields:=append(userScanDest(&p.user),&p.Private,&p.Presence,&p.Discovery,&p.Region,&p.Revision)
+ err:=row.Scan(fields...);p.Bio=p.About;return p,err
 }
 const profileColumns=userColumns+",private_account,presence,discovery,region,revision"
 func (s *server) profile(w http.ResponseWriter,r *http.Request)error{
- id,err:=s.actor(r);if err!=nil{return err}
- p,err:=readProfile(s.db.QueryRowContext(r.Context(),"SELECT "+profileColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
+ token:=bearer(r);if token==""{return fail(401,"Sign in.")}
+ p,err:=readProfile(s.db.QueryRowContext(r.Context(),"SELECT "+profileColumns+` FROM accounts a
+  JOIN sessions se ON se.account_id=a.id
+  WHERE se.token_hash=$1 AND se.revoked_at IS NULL AND se.expires_at>now()`,hashToken(token)))
+ if errors.Is(err,sql.ErrNoRows){return fail(401,"Sign in again.")};if err!=nil{return err}
  respond(w,200,p);return nil
 }
 func oneOf(s string,values ...string)bool{for _,v:=range values{if s==v{return true}};return false}
@@ -38,7 +43,7 @@ func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,id);err!=nil{return err};if err=validSession(ctx,tx,r,id);err!=nil{return err}
  old,err:=readProfile(tx.QueryRowContext(ctx,"SELECT "+profileColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
- p,err:=readProfile(tx.QueryRowContext(ctx,"UPDATE accounts SET name=$2,about=$3,private_account=$4,presence=$5,discovery=$6,region=$7,discovery_revision=discovery_revision+CASE WHEN discovery IS DISTINCT FROM $6 OR region IS DISTINCT FROM $7 THEN 1 ELSE 0 END,revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING "+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
+ p,err:=readProfile(tx.QueryRowContext(ctx,"UPDATE accounts SET name=$2,about=$3,private_account=$4,presence=$5,last_active_at=CASE WHEN presence='invisible' OR $5='invisible' THEN NULL ELSE last_active_at END,discovery=$6,region=$7,discovery_revision=discovery_revision+CASE WHEN discovery IS DISTINCT FROM $6 OR region IS DISTINCT FROM $7 THEN 1 ELSE 0 END,revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING "+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Profile changed. Refresh and retry.")};if err!=nil{return err}
  fields:=[]string{};if old.Private!=p.Private{fields=append(fields,"privateAccount")};if old.Presence!=p.Presence{fields=append(fields,"presenceMode")}
  if err=stampWebSettings(ctx,tx,id,fields);err!=nil{return err}
@@ -47,18 +52,38 @@ func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
 func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  id,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  scope:=r.URL.Query().Get("scope");if scope==""{scope="global"}
- after:=r.URL.Query().Get("after");q:=strings.ToLower(strings.TrimPrefix(strings.TrimSpace(r.URL.Query().Get("q")),"@"))
- if !oneOf(scope,"global","region")||len(after)>128||len(q)>128{return fail(400,"Invalid discovery query.")}
+ after:=r.URL.Query().Get("after");requestedQuery:=r.URL.Query().Get("q");rawQuery:=strings.TrimSpace(requestedQuery)
+ handlesOnly:=strings.HasPrefix(rawQuery,"@")
+ q:=strings.ToLower(strings.TrimSpace(strings.TrimPrefix(rawQuery,"@")))
+ rawRegion:=r.URL.Query().Get("inRegion");filterRegion:=normalizeDiscoveryRegion(rawRegion)
+ if !oneOf(scope,"global","region")||len(after)>128||len(requestedQuery)>512||len(q)>128||
+   (filterRegion!=""&&(scope!="global"||!validRegion(filterRegion))){return fail(400,"Invalid discovery query.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
- var mode string;var region *string
- if err=tx.QueryRowContext(ctx,"SELECT discovery,region FROM accounts WHERE id=$1",id).Scan(&mode,&region);err!=nil{return err}
- if mode=="off"||(scope=="region"&&mode!="region"){return fail(403,"Enable the matching discovery setting.")}
- rows,err:=tx.QueryContext(ctx,"SELECT id,name,username,color,about,tree_style FROM accounts a WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3) AND id COLLATE \"C\">$4 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id)) ORDER BY id COLLATE \"C\" LIMIT 31",id,scope,region,after,q)
+ if err=validSession(ctx,tx,r,id);err!=nil{return err}
+ var mode string;var region *string;var private bool;var revision int64
+ if err=tx.QueryRowContext(ctx,"SELECT discovery,region,private_account,discovery_revision FROM accounts WHERE id=$1",id).Scan(&mode,&region,&private,&revision);err!=nil{return err}
+ if private||mode=="off"||(scope=="region"&&mode!="region"){return fail(403,"Enable the matching discovery setting.")}
+ rows,err:=tx.QueryContext(ctx,"SELECT "+userColumns+` FROM accounts a
+  WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3)
+   AND ($6='' OR ($2='global' AND worldwide_region=$6))
+   AND id COLLATE "C">$4 AND (($7 AND $5<>'' AND strpos(username,$5)=1)
+    OR (NOT $7 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0)))
+   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))
+  ORDER BY id COLLATE "C" LIMIT 31`,id,scope,region,after,q,filterRegion,handlesOnly)
  if err!=nil{return err};defer rows.Close();people:=[]user{}
  for rows.Next(){u,e:=scanUser(rows);if e!=nil{return e};people=append(people,u)}
  if err=rows.Err();err!=nil{return err}
+ if err=rows.Close();err!=nil{return err}
  var next *string;if len(people)>30{v:=people[29].ID;next=&v;people=people[:30]}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":people,"nextCursor":next});return nil
+ spotlights:=[]user{}
+ if scope=="global"&&after==""&&q==""&&!handlesOnly&&filterRegion==""{
+  spotlights,err=discoverSpotlights(ctx,tx,id);if err!=nil{return err}
+ }
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ var appliedRegion any;if filterRegion!=""{appliedRegion=rawRegion}
+ proof:=map[string]any{"version":1,"query":requestedQuery,"after":after,"revision":revision}
+ respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":people,"nextCursor":next,"regionQuery":appliedRegion,"spotlights":spotlights,"proof":proof});return nil
 }
 func pair(a,b string)(string,string,error){if a==b||a==""||b==""||len(b)>128{return "","",fail(400,"Choose another account.")};if a>b{return b,a,nil};return a,b,nil}
 func lockAccounts(ctx context.Context,tx *sql.Tx,ids ...string)error{
@@ -122,7 +147,7 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
    }
   }
   if b.Action=="accept"{if err=checkConnectionCapacity(ctx,tx,owner,peer);err!=nil{return err}}
-  if c.State=="accepted"{if err=clearConnectionRules(ctx,tx,low,high);err!=nil{return err}}
+  if oneOf(c.State,"accepted","none"){if err=retireConnectionRuleWindow(ctx,tx,low,high,c.State=="accepted");err!=nil{return err}}
   if _,err=tx.ExecContext(ctx,"INSERT INTO connections(low_id,high_id,state,requester,revision,signal_kind) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(low_id,high_id) DO UPDATE SET state=excluded.state,requester=excluded.requester,revision=excluded.revision,signal_kind=excluded.signal_kind",low,high,c.State,c.Requester,c.Revision,c.SignalKind);err!=nil{return err}
  }
  result:=connectionReceipt(owner,peer,c)
@@ -145,7 +170,8 @@ func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
  if err=rows.Err();err!=nil{return err};var next any;if len(items)>50{items=items[:50];next=items[49]["peerId"]}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
- respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next});return nil
+ receipt:=map[string]any{"version":1,"filter":filter,"after":after}
+ respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next,"pageProof":receipt});return nil
 }
 // Only the recipient gets a count, with the same block filtering as the inbox.
 func (s *server) incomingConnectionCount(w http.ResponseWriter,r *http.Request)error{

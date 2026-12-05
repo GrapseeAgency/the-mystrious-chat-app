@@ -74,6 +74,7 @@ internal data class MirrorRoomOpenRequest(
     val api: PulseRepository,
     val personal: Boolean = false,
     val ownerEpoch: String? = api.attachmentSessionKey(),
+    val callAlert:app.pulse.domain.model.NativeCallAlert?=null,
 ) {
     /**
      * Section 14 item 3 - the competing-intent yield contract, extracted

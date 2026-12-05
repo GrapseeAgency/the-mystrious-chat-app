@@ -1,4 +1,6 @@
 import SwiftUI
+import UIKit
+import UIKit.UIGestureRecognizerSubclass
 import UserNotifications
 
 /// Pulse design tokens - native mirror of the web palette (emerald on warm neutrals).
@@ -31,6 +33,7 @@ enum PulseTab: Int, CaseIterable {
 struct RootView: View {
     @StateObject private var session = PulseSession()
     @StateObject private var prefs = PulsePrefs()
+    @StateObject private var chatPhotoNetwork = ChatPhotoNetwork()
     // R10-b - the biometric app lock (singleton owns needsLock; the
     // fullScreenCover gate below presents it when the scene is active).
     @ObservedObject private var appLock = PulseAppLock.shared
@@ -59,6 +62,9 @@ struct RootView: View {
     @State private var pendingLoginName: String?
     @State private var linkedRoomTask: Task<Void, Never>?
     @State private var linkedRoomTicket: UUID?
+    @State private var pendingNativeCallAlert:PulseNativeCallAlert?
+    @State private var nativeAlertNavGeneration:UUID?
+    @State private var nativeAlertTab:PulseTab?
     // R42 - the share extension's App Group inbox: pending external shares
     // (prepared image/text) presented through the same durable outbox as
     // in-app sends. Only a durable queue success or explicit Remove consumes.
@@ -73,7 +79,11 @@ struct RootView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.dynamicTypeSize) private var systemDynamicType
+    @Environment(\.colorSchemeContrast) private var systemContrast
     @Environment(\.scenePhase) private var scenePhase
+
+    private var quietDecorations:Bool{reduceMotion || prefs.reducedMotion || prefs.animationIntensity != .standard}
 
     private var shellObscuresReading: Bool {
         newChatOpen || settingsOpen || storiesOpen || callsOpen || savedLibraryOpen || pendingInvite != nil ||
@@ -101,7 +111,7 @@ struct RootView: View {
             if prefs.uiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             }
-            AmbientFieldView(mode: prefs.ambientMode, dark: isDark, prefersStatic: prefs.reducedMotion)
+            AmbientFieldView(mode: prefs.ambientMode, dark: isDark, prefersStatic: quietDecorations)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .opacity(prefs.uiTheme.seasonalAppearance == nil ? 1 : 0.20)
 
@@ -113,10 +123,30 @@ struct RootView: View {
 
             ParticleOverlayView(bus: session.particles)
         }
+        .background {
+            AnuxeveInteractionProbe { [weak session] in session?.noteForegroundInteraction() }
+                .frame(width: 0, height: 0)
+                .accessibilityHidden(true)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UITextView.textDidChangeNotification)) { _ in
+            session.noteForegroundInteraction()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidChangeNotification)) { _ in
+            session.noteForegroundInteraction()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.elementFocusedNotification)) { _ in
+            session.noteForegroundInteraction()
+        }
         .task(id: "\(session.sessionGeneration):\(session.ready):\(scenePhase)") {
             if scenePhase == .active, session.ready { await session.observeIncomingSparkCount() }
         }
         .environment(\.pulseBotanicalTheme, prefs.uiTheme)
+        .environment(\.pulseAnimationIntensity,prefs.animationIntensity)
+        .environment(\.dynamicTypeSize,prefs.textSizeFloor.applying(systemDynamicType))
+        .environment(\.pulseRaisedContrast,prefs.raisedContrast || systemContrast == .increased)
+        .environment(\.chatPhotoEnvironment,ChatPhotoEnvironment(policy:prefs.chatPhotoPolicy,unmetered:chatPhotoNetwork.unmetered,
+            session: session.ready && !appLock.needsLock ? session.sessionGeneration : nil))
+        .onChange(of:prefs.chatPhotoPolicy,initial:true){_,policy in chatPhotoNetwork.watch(policy == .unmetered)}
         .tint(PulseTheme.accent(for: prefs.uiTheme))
         // R17 Neo - rounded system type everywhere the theme does not set an
         // explicit font (SF Rounded floor; iOS 17 target covers the 16.1 API).
@@ -143,10 +173,17 @@ struct RootView: View {
             PulseReminderNotificationDelegate.shared.handlesForegroundMessage = { [weak session] owner in
                 session?.viewer?.id == owner && session?.ready == true && session?.isForeground == true && session?.connected == true
             }
-            PulseReminderNotificationDelegate.shared.handlesForegroundNativeRing = { [weak session, weak prefs] owner, group in
-                guard let session, session.viewer?.id == owner else { return false }
-                return (group ? session.groupCallSignalingReady : session.callSignalingReady) ||
-                    prefs?.isQuietHoursNow == true || prefs?.presenceMode == "dnd"
+            PulseReminderNotificationDelegate.shared.handlesForegroundNativeRing = { [weak session, weak prefs] alert in
+                guard let session,session.viewer?.id==alert.recipient else{return false}
+                if prefs?.isQuietHoursNow==true || prefs?.presenceMode=="dnd"{return true}
+                if alert.kind=="gcall",let ring=session.groupCallEngine?.ring {
+                    return ring.conversationId==alert.roomId && ring.callId==alert.callId
+                }
+                if let call=session.callEngine,alert.kind=="call" {
+                    return call.state == .incomingRinging && call.activeCallId==alert.callId &&
+                        call.activeCallConversationId==alert.roomId
+                }
+                return false
             }
             // Go snapshots do not produce socket arrival banners, so APNs
             // owns this foreground alert unless the conversation is visible.
@@ -158,6 +195,7 @@ struct RootView: View {
                 return [.banner, .list]
             }
             session.setForeground(scenePhase == .active)
+            if scenePhase != .active { PulseMessageAlertFeedback.ceaseVibration() }
             // 3-d - push handoff: the registration center reads the live API
             // client through this closure (rebuilt per gateway override +
             // identity). attach re-arms any pending token → server POST.
@@ -178,7 +216,7 @@ struct RootView: View {
             navStyle = prefs.navStyle
             // System Reduce Motion AND the in-app reducedMotion pref both calm
             // the ambient particles (the prefs toggle PATCHes to the server).
-            session.particles.reduceMotionDisabled = reduceMotion || prefs.reducedMotion
+            session.particles.reduceMotionDisabled = quietDecorations
             // R2-D - mirror the design language into the token set (the
             // settings picker flips prefs.uiTheme; every PulseTheme-fed view
             // swaps with it).
@@ -202,11 +240,14 @@ struct RootView: View {
                     openLinkedRoom(conversationId, jumpMessageId: messageId)
                 }
             }
+            PulseReminderNotificationDelegate.shared.onNativeCallAlert = receiveNativeCallAlert
+            if let alert=PulseReminderNotificationDelegate.shared.consumeNativeCallAlert(){receiveNativeCallAlert(alert)}
             if let tapped = PulseReminderNotificationDelegate.shared.consumeLastTappedLink(),
                case .room(let conversationId, let messageId) = tapped {
                 openLinkedRoom(conversationId, jumpMessageId: messageId)
             }
         }
+        .task(id:nativeCallAlertTaskKey){tryOpenNativeCallAlert()}
         .onChange(of: session.ready) { _, ready in
             guard ready else { return }
             rescanShareInInbox()
@@ -229,14 +270,12 @@ struct RootView: View {
         .onChange(of: prefs.navStyle) { _, style in
             navStyle = style
         }
-        .onChange(of: reduceMotion) { _, newValue in
-            session.particles.reduceMotionDisabled = newValue || prefs.reducedMotion
-        }
-        .onChange(of: prefs.reducedMotion) { _, newValue in
-            session.particles.reduceMotionDisabled = reduceMotion || newValue
+        .onChange(of:quietDecorations,initial:true){_,quiet in
+            session.particles.reduceMotionDisabled=quiet
         }
         .onChange(of: scenePhase) { _, phase in
             session.setForeground(phase == .active)
+            if phase != .active { PulseMessageAlertFeedback.ceaseVibration() }
             switch phase {
             case .active:
                 // Outbox flush trigger: app foreground (web visibilitychange).
@@ -700,6 +739,7 @@ struct RootView: View {
             // R50-c - Hub joins the dock menu (tab jump, same as the dock tab).
             onHub: { switchTab(.hub) },
             incomingSparks: session.incomingSparkCount,
+            iconStyle: prefs.dockIconStyle,
         )
     }
 
@@ -752,6 +792,7 @@ struct RootView: View {
                 session: session,
                 dark: isDark,
                 reduceMotion: reduceMotion,
+                iconStyle: prefs.dockIconStyle,
                 tab: tab,
                 onTab: { switchTab($0) },
                 onCompose: { newChatOpen = true },
@@ -881,13 +922,36 @@ struct RootView: View {
         rescanShareInInbox()
     }
 
-    private func openLinkedRoom(_ conversationId: String, jumpMessageId: String? = nil) {
+    private var nativeCallAlertTaskKey:String{
+        "\(pendingNativeCallAlert?.identity ?? "")|\(session.ready)|\(session.sessionGeneration)|\(appLock.needsLock)|\(scenePhase)|\(session.api.baseURL.absoluteString)"
+    }
+    private func receiveNativeCallAlert(_ alert:PulseNativeCallAlert){
+        pendingNativeCallAlert=alert
+        nativeAlertNavGeneration=session.roomNavigationGeneration
+        nativeAlertTab=tab
+    }
+    private func tryOpenNativeCallAlert(){
+        guard let alert=pendingNativeCallAlert else{return}
+        if alert.expires<=Date(){pendingNativeCallAlert=nil;return}
+        guard session.ready,session.isForeground,scenePhase == .active,!appLock.needsLock else{return}
+        pendingNativeCallAlert=nil
+        guard nativeAlertNavGeneration==session.roomNavigationGeneration,nativeAlertTab==tab,
+              alert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString) else{return}
+        openLinkedRoom(alert.roomId,callAlert:alert)
+    }
+
+    private func dismissSheetsForLinkedRoom(){
+        newChatOpen=false;settingsOpen=false;storiesOpen=false
+        callsOpen=false;savedLibraryOpen=false;pendingInvite=nil
+    }
+
+    private func openLinkedRoom(_ conversationId: String, jumpMessageId: String? = nil,callAlert:PulseNativeCallAlert?=nil) {
         guard session.viewer != nil, !conversationId.isEmpty else { return }
         cancelLinkedRoom()
         session.noteRoomNavigationIntent()
-        // An explicit incoming navigation supersedes the old root sheet.
-        newChatOpen = false; settingsOpen = false; storiesOpen = false
-        callsOpen = false; savedLibraryOpen = false; pendingInvite = nil
+        // A call alert does not dismiss a sheet until the exact ring has
+        // been authorized; generic room links retain their existing behavior.
+        if callAlert==nil{dismissSheetsForLinkedRoom()}
         let api = session.api, epoch = session.sessionGeneration, ticket = UUID()
         let originTab = tab, navigation = session.roomNavigationGeneration
         let cached = ((try? session.store?.cachedConversations()) ?? []).map { WireConversationSummary(cached: $0) }
@@ -900,16 +964,29 @@ struct RootView: View {
                 let conversation = try await PulseConversationNavigation.conversation(id: conversationId, cached: cached) {
                     try await api.conversationDetail(id: conversationId, userId: api.userId)
                 }
+                if let callAlert{
+                    guard !Task.isCancelled,linkedRoomTicket==ticket,!appLock.needsLock,session.isForeground,scenePhase == .active,
+                          session.sessionGeneration==epoch,session.roomNavigationGeneration==navigation,
+                          callAlert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString) else{return}
+                    let until=try await api.confirmNativeCallAlert(callAlert)
+                    guard until>Date(),!appLock.needsLock,session.isForeground,scenePhase == .active,
+                          callAlert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString) else{return}
+                }
                 guard !Task.isCancelled, linkedRoomTicket == ticket, session.sessionGeneration == epoch,
                       tab == originTab, session.roomNavigationGeneration == navigation else { return }
                 linkedRoomTicket = nil
                 linkedRoomTask = nil
+                if callAlert != nil{dismissSheetsForLinkedRoom()}
                 switchTab(.chats)
                 session.requestOpenRoom(conversation, jumpMessageId: jumpMessageId)
             } catch {
                 guard !Task.isCancelled, linkedRoomTicket == ticket, session.sessionGeneration == epoch,
                       tab == originTab, session.roomNavigationGeneration == navigation else { return }
-                session.toasts.show("That chat isn't available right now. Reconnect and try the link again.")
+                if callAlert==nil{
+                    session.toasts.show("That chat isn't available right now. Reconnect and try the link again.")
+                }else if !appLock.needsLock,scenePhase == .active{
+                    session.toasts.show("This call is no longer available.")
+                }
             }
         }
     }
@@ -936,6 +1013,7 @@ private struct CapsuleDock: View {
     @ObservedObject var session: PulseSession
     let dark: Bool
     let reduceMotion: Bool
+    let iconStyle: PulseDockIconStyle
     let tab: PulseTab
     let onTab: (PulseTab) -> Void
     // Dock actions owned by RootView (sheets + Saved handoff live there).
@@ -1000,7 +1078,7 @@ private struct CapsuleDock: View {
             onTab(target)
         } label: {
             VStack(spacing: 3) {
-                Image(systemName: isActive ? filled : icon)
+                Image(systemName: iconStyle.symbol(outline: icon, filled: filled, active: isActive))
                     .font(.system(size: 22, weight: isActive ? .semibold : .medium))
                     // R94 - web DockTab truth (nav-router.tsx:426/429): active =
                     // --art-text warm ember cream, inactive --art-dim.
@@ -1218,6 +1296,10 @@ struct AnuxeveNotificationsView:View{
     @State private var after=""
     @State private var outgoing = false
     @State private var roomError:String?
+    @State private var roomLoading=true
+    @State private var roomRetry=0
+    @State private var roomsScope:Scope?
+    @State private var sparksScope:Scope?
     @State private var sparkError:String?
     @State private var actionError:String?
     @State private var errorPeer:String?
@@ -1228,7 +1310,21 @@ struct AnuxeveNotificationsView:View{
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var loading=true
     @State private var retry=0
-    private struct Intent:Equatable{let peer:String;let action:String;let revision:Int;let name:String;let signalKind:String?}
+    private struct Scope:Equatable,Hashable{let owner:String;let epoch:UUID;let gateway:URL}
+    private struct Intent:Equatable{
+        let peer:String;let action:String;let revision:Int;let name:String;let signalKind:String?
+        let scope:Scope;let cursor:String;let sent:Bool
+    }
+    private var scope:Scope?{
+        guard let owner=session.viewer?.id,owner==session.api.userId else{return nil}
+        return Scope(owner:owner,epoch:session.sessionGeneration,gateway:session.api.baseURL)
+    }
+    private var visibleSparks:AnuxeveConnections?{
+        scenePhase == .active && scope != nil && sparksScope==scope ? sparks:nil
+    }
+    private var visibleRooms:[WireConversationSummary]{
+        scenePhase == .active && scope != nil && roomsScope==scope ? rooms:[]
+    }
     @State private var intent:Intent?
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var notificationAccent: Color {
@@ -1253,24 +1349,30 @@ struct AnuxeveNotificationsView:View{
                 }
                 .pickerStyle(.segmented)
                 .disabled(intent != nil)
-                if let confirmed {
+                if sparksScope==scope,let confirmed {
                     Label(confirmed, systemImage: "checkmark.circle")
                         .foregroundStyle(notificationAccent)
                         .modifier(PulseBotanicalPanelChrome())
                 }
-                if let sparkError {
+                if sparksScope==scope,let sparkError {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(sparkError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
                         Button("Retry Spark requests") { retry += 1 }
                     }
                     .modifier(PulseBotanicalPanelChrome())
                 }
-                else if loading{ProgressView("Loading Spark requests…").tint(notificationAccent)}
-                else if sparks?.connections.isEmpty != false{Text(sparks==nil ? "Spark requests are unavailable on this server.":outgoing ? "No sent requests awaiting a response on this page." : "No received requests on this page.").foregroundStyle(.secondary)}
-                ForEach(sparks?.connections ?? []){entry in
+                else if loading || sparksScope != scope{
+                    ProgressView("Loading Spark requests…").tint(notificationAccent)
+                }else if visibleSparks?.connections.isEmpty != false{
+                    Text(visibleSparks==nil ? "Spark requests are unavailable on this server." :
+                        outgoing ? "No sent requests awaiting a response on this page." : "No received requests on this page.").foregroundStyle(.secondary)
+                }
+                ForEach(visibleSparks?.connections ?? []){entry in
                     VStack(alignment:.leading,spacing:8){
                         Button {
-                            if session.viewer?.id == session.api.userId { selectedProfile = entry }
+                            if let scope,owns(scope),visibleSparks?.connections.contains(where:{$0.peerId==entry.peerId})==true {
+                                selectedProfile=entry
+                            }
                         } label: {
                             Label(entry.name, systemImage: "person.crop.circle")
                                 .font(.subheadline.bold())
@@ -1290,17 +1392,17 @@ struct AnuxeveNotificationsView:View{
                         layout {
                             if outgoing {
                                 Button(intent?.peer == entry.peerId && intent?.action == "cancel" ? "Saving…" : "Withdraw \(connectionSignalName(entry.signalKind))") {
-                                    intent = Intent(peer: entry.peerId, action: "cancel", revision: entry.revision, name: entry.name, signalKind: entry.signalKind)
+                                    choose(entry,"cancel")
                                 }
                                 .buttonStyle(.bordered).tint(PulseTheme.rose500)
                             } else {
                                 Button(intent?.peer == entry.peerId && intent?.action == "accept" ? "Saving…" : "Accept \(connectionSignalName(entry.signalKind))") {
-                                    intent = Intent(peer: entry.peerId, action: "accept", revision: entry.revision, name: entry.name, signalKind: entry.signalKind)
+                                    choose(entry,"accept")
                                 }
                                 .buttonStyle(.bordered)
                                 .tint(notificationAccent)
                                 Button(intent?.peer == entry.peerId && intent?.action == "decline" ? "Saving…" : "Decline") {
-                                    intent = Intent(peer: entry.peerId, action: "decline", revision: entry.revision, name: entry.name, signalKind: entry.signalKind)
+                                    choose(entry,"decline")
                                 }
                                 .buttonStyle(.bordered)
                                 .tint(PulseTheme.rose500)
@@ -1310,30 +1412,29 @@ struct AnuxeveNotificationsView:View{
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .modifier(PulseBotanicalPanelChrome())
                 }
-                if let actionError, sparks?.connections.contains(where: { $0.peerId == errorPeer }) != true {
+                if sparksScope==scope,let actionError,visibleSparks?.connections.contains(where: { $0.peerId == errorPeer }) != true {
                     Text(actionError).font(.caption).foregroundStyle(.red)
                 }
                 HStack{
                     if !after.isEmpty{Button("First page"){sparks=nil;loading=true;after=""}.disabled(intent != nil)}
-                    if let next=sparks?.nextCursor{Button("Next page"){sparks=nil;loading=true;after=next}.disabled(intent != nil)}
+                    if let next=visibleSparks?.nextCursor{Button("Next page"){sparks=nil;loading=true;after=next}.disabled(intent != nil)}
                 }
                 Text("Unread conversations").font(.headline)
-                if let roomError {
-                    VStack(alignment: .leading, spacing: 8) {
+                if roomsScope==scope,let roomError {
+                    VStack(alignment:.leading,spacing:8){
                         Text(roomError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
-                        Button("Retry conversations") { retry += 1 }
-                    }
-                    .modifier(PulseBotanicalPanelChrome())
-                }
-                else if loading{ProgressView("Loading conversations…").tint(notificationAccent)}
-                else if rooms.isEmpty {
+                        Button("Retry conversations"){roomLoading=true;self.roomError=nil;roomRetry+=1}
+                    }.modifier(PulseBotanicalPanelChrome())
+                }else if roomLoading || roomsScope != scope || scope==nil{
+                    ProgressView("Checking unread conversations…").tint(notificationAccent)
+                }else if visibleRooms.isEmpty {
                     Label("You’re caught up.", systemImage: "checkmark.circle")
                         .foregroundStyle(PulseTheme.textSecondary)
                         .modifier(PulseBotanicalPanelChrome())
                 }
-                ForEach(rooms,id:\.id){room in
+                ForEach(visibleRooms,id:\.id){room in
                     Button{
-                        if session.viewer?.id==session.api.userId{onOpenRoom(room)}
+                        if let scope,owns(scope),roomsScope==scope{onOpenRoom(room)}
                     }label:{
                         HStack{
                             VStack(alignment:.leading){
@@ -1351,7 +1452,8 @@ struct AnuxeveNotificationsView:View{
         .seasonalSubpage()
         .tint(notificationAccent)
         .sheet(item: $selectedProfile, onDismiss: {
-            if let room = profileRoom { profileRoom = nil; onOpenRoom(room) }
+            if let room=profileRoom,let scope,owns(scope){onOpenRoom(room)}
+            profileRoom=nil
         }) { entry in
             NavigationStack {
                 UserPageView(initial: nil, userId: entry.peerId, session: session) { room in
@@ -1365,47 +1467,69 @@ struct AnuxeveNotificationsView:View{
                 }
             }
         }
-        .task(id:"\(session.sessionGeneration):\(after):\(retry):\(intent != nil):\(scenePhase):\(outgoing)"){
-            let epoch=session.sessionGeneration,api=session.api
-            guard intent == nil, scenePhase == .active else { return }
-            let cursor = after, sent = outgoing
-            while owns(epoch,api), cursor == after, sent == outgoing {
-                let tick = session.realtimeRefreshTick
-                do {
-                    let result = if sent { try await api.anuxeveOutgoingSparks(after: cursor) }
-                                 else { try await api.anuxeveIncomingSparks(after: cursor) }
-                    guard owns(epoch,api), cursor == after, sent == outgoing, intent == nil else { return }
-                    sparks=result;sparkError=nil
-                } catch {
-                    guard owns(epoch,api), cursor == after, sent == outgoing, intent == nil else { return }
-                    sparkError="Could not refresh Spark requests."
+        .onChange(of:scope){_,_ in
+            rooms=[];roomsScope=nil;roomLoading=true;roomError=nil
+            sparks=nil;sparksScope=nil;loading=true;sparkError=nil
+            selectedProfile=nil;profileRoom=nil;actionError=nil;errorPeer=nil;confirmed=nil
+            intent=nil;after="";outgoing=false
+        }
+        .task(id:"\(scope):\(after):\(retry):\(intent != nil):\(scenePhase):\(outgoing)"){
+            guard let scope,owns(scope),intent==nil else{return}
+            let api=session.api,cursor=after,sent=outgoing
+            if sparksScope != scope{sparks=nil;sparkError=nil;loading=true}
+            while owns(scope),cursor==after,sent==outgoing,intent==nil{
+                let tick=session.realtimeRefreshTick
+                do{
+                    let result=if sent{try await api.anuxeveOutgoingSparks(after:cursor)}
+                        else{try await api.anuxeveIncomingSparks(after:cursor)}
+                    guard owns(scope),cursor==after,sent==outgoing,intent==nil else{return}
+                    sparks=result;sparksScope=scope;sparkError=nil
+                }catch{
+                    guard owns(scope),cursor==after,sent==outgoing,intent==nil else{return}
+                    sparks=nil;sparksScope=scope;sparkError="Could not refresh Spark requests."
                 }
                 loading=false
+                do{try await session.waitForConnectionRefresh(since:tick)}catch{return}
+            }
+        }
+        .task(id:"\(scope):\(scenePhase):\(roomRetry)"){
+            guard let scope,owns(scope) else{return}
+            let api=session.api
+            if roomsScope != scope{rooms=[];roomLoading=true;roomError=nil}
+            while owns(scope){
+                let tick=session.realtimeRefreshTick
                 do{
                     let result=try await api.conversations()
-                    guard owns(epoch,api) else{return}
-                    rooms=result.filter{$0.isSelf != true && $0.badgeUnreadCount>0};roomError=nil
-                }catch{guard owns(epoch,api) else{return};rooms=[];roomError="Could not load conversations."}
-                do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
+                    guard owns(scope) else{return}
+                    rooms=result.filter{$0.isSelf != true && $0.badgeUnreadCount>0}
+                    roomsScope=scope;roomError=nil
+                }catch{
+                    guard owns(scope) else{return}
+                    rooms=[];roomsScope=scope;roomError="Couldn’t confirm unread conversations."
+                }
+                roomLoading=false
+                do{try await session.waitForConnectionRefresh(since:tick)}catch{return}
             }
         }
         .task(id:intent){
             guard let pending=intent else{return}
-            let epoch=session.sessionGeneration,api=session.api
-            defer{if owns(epoch,api){intent=nil}}
+            let api=session.api
+            defer{if intent==pending{intent=nil}}
+            guard owns(pending.scope),after==pending.cursor,outgoing==pending.sent,
+                  visibleSparks?.connections.contains(where:{$0.peerId==pending.peer&&$0.revision==pending.revision})==true else{return}
             actionError=nil;errorPeer=nil;confirmed=nil
             do{
                 _=try await api.anuxeveChange(pending.peer,action:pending.action,revision:pending.revision)
-                guard owns(epoch,api) else{return}
+                guard owns(pending.scope) else{return}
                 if let page = sparks {
                     sparks = AnuxeveConnections(ownerId: page.ownerId,
                         connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
                 }
                 confirmed = pending.action == "accept" ? "\(connectionAcceptedName(pending.signalKind)): you’re connected with \(pending.name)." : pending.action == "cancel" ? "Request withdrawn." : "Request declined."
             }catch{
-                guard owns(epoch,api) else { return }
+                guard owns(pending.scope) else { return }
                 let observed = try? await api.anuxevePair(pending.peer)
-                guard owns(epoch,api) else { return }
+                guard owns(pending.scope) else { return }
                 if let observed, observed.confirmsTransition(action: pending.action, prior: pending.revision) {
                     if let page = sparks {
                         sparks = AnuxeveConnections(ownerId: page.ownerId,
@@ -1420,7 +1544,65 @@ struct AnuxeveNotificationsView:View{
             }
         }
     }
-    private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
-        !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
+    private func choose(_ entry:AnuxeveConnection,_ action:String){
+        guard let scope,owns(scope),intent==nil,sparkError==nil,
+              visibleSparks?.connections.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision})==true else{return}
+        intent=Intent(peer:entry.peerId,action:action,revision:entry.revision,name:entry.name,signalKind:entry.signalKind,
+                      scope:scope,cursor:after,sent:outgoing)
+    }
+    private func owns(_ expected:Scope)->Bool{
+        !Task.isCancelled && scenePhase == .active && scope==expected
+    }
+}
+
+/// Observe only that an input began in this app's own window. Never store
+/// its contents, position, or type, and never take ownership of a gesture.
+private struct AnuxeveInteractionProbe: UIViewRepresentable {
+    let onInteraction: @MainActor () -> Void
+
+    func makeUIView(context: Context) -> ProbeView {
+        let view = ProbeView(frame: .zero)
+        view.isUserInteractionEnabled = false
+        view.observer.onInteraction = onInteraction
+        return view
+    }
+
+    func updateUIView(_ uiView: ProbeView, context: Context) {
+        uiView.observer.onInteraction = onInteraction
+    }
+
+    static func dismantleUIView(_ uiView: ProbeView, coordinator: Void) {
+        uiView.detach()
+    }
+
+    final class ProbeView: UIView {
+        let observer = Observer(target: nil, action: nil)
+        private weak var observedWindow: UIWindow?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if observedWindow === window { return }
+            observedWindow?.removeGestureRecognizer(observer)
+            observedWindow = window
+            observer.cancelsTouchesInView = false
+            observer.delaysTouchesBegan = false
+            observer.delaysTouchesEnded = false
+            observedWindow?.addGestureRecognizer(observer)
+        }
+
+        func detach() {
+            observedWindow?.removeGestureRecognizer(observer)
+            observedWindow = nil
+            observer.onInteraction = nil
+        }
+    }
+
+    final class Observer: UIGestureRecognizer {
+        var onInteraction: (@MainActor () -> Void)?
+
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+            onInteraction?()
+            state = .failed
+        }
     }
 }

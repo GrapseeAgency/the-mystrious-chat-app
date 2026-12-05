@@ -1,4 +1,4 @@
-package app.pulse.android.mirror
+package app.pulse.ui.media
 
 import android.Manifest
 import android.content.Context
@@ -31,10 +31,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import app.pulse.core.audio.AudioOwnership
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
@@ -42,31 +44,22 @@ import kotlinx.coroutines.sync.withLock
 import kotlin.math.sqrt
 
 /** UI-only DSP: samples live in one reused buffer, with no file or network path. */
-private object MagicBlowLease {
-    val recorder = Mutex()
-    private var previous: (() -> Unit)? = null
-
-    fun take(displace: () -> Unit) {
-        previous?.invoke()
-        previous = displace
-    }
-
-    fun release(displace: () -> Unit) {
-        if (previous === displace) previous = null
-    }
-}
+private val magicBlowRecorder = Mutex()
 
 @Composable
 internal fun AnuxeveBlowReveal(messageId: String, content: String, color: Color, reveal: () -> Unit) {
     val app = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val latestReveal by rememberUpdatedState(reveal)
-    if (!app.packageManager.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)) return
+    // The nonblocking stream read is necessary for prompt foreground teardown.
+    if (android.os.Build.VERSION.SDK_INT < 23 || !app.packageManager.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)) return
     var armed by remember(messageId, content) { mutableStateOf(false) }
     var feedback by remember(messageId, content) { mutableStateOf<String?>(null) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) armed = true
-        else feedback = "Microphone unavailable. You can still tap or swipe."
+        // The OS result grants access, not an enduring intent to listen.
+        // Never auto-arm a recycled row or a resumed activity.
+        feedback = if (granted) "Microphone allowed. Tap again to listen briefly."
+        else "Microphone unavailable. You can still tap to reveal."
     }
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
@@ -77,40 +70,62 @@ internal fun AnuxeveBlowReveal(messageId: String, content: String, color: Color,
     }
     LaunchedEffect(armed, lifecycle) {
         if (!armed) return@LaunchedEffect
-        val displace: () -> Unit = { armed = false }
-        MagicBlowLease.take(displace)
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            armed = false
+            return@LaunchedEffect
+        }
+        val audioTicket = java.util.UUID.randomUUID().toString()
+        val activeJob = currentCoroutineContext().job
+        val displace: () -> Unit = { armed = false; activeJob.cancel() }
+        MagicInputLease.take(displace)
         try {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                if (!armed) return@repeatOnLifecycle
+                if (!armed || !MagicInputLease.owns(displace)) return@repeatOnLifecycle
                 val manager = app.getSystemService(Context.AUDIO_SERVICE) as AudioManager
                 if (manager.mode != AudioManager.MODE_NORMAL ||
                     (android.os.Build.VERSION.SDK_INT >= 24 && manager.activeRecordingConfigurations.isNotEmpty())) {
-                    feedback = "Microphone busy. You can still tap or swipe."
+                    feedback = "Microphone busy. You can still tap to reveal."
                     armed = false
                     return@repeatOnLifecycle
                 }
-                val detected = MagicBlowLease.recorder.withLock { listenForBlow(app) }
-                if (!armed || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@repeatOnLifecycle
+                val ownership = AudioOwnership.shared
+                // Passive detection never preempts another audio operation in the app.
+                if (!ownership.acquire(audioTicket)) {
+                    feedback = "Microphone busy. You can still tap to reveal."
+                    armed = false
+                    return@repeatOnLifecycle
+                }
+                val detected = try {
+                    magicBlowRecorder.withLock { listenForBlow(app) }
+                } finally {
+                    ownership.release(audioTicket)
+                }
+                if (!armed || !MagicInputLease.owns(displace) || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    return@repeatOnLifecycle
+                }
                 armed = false
                 if (detected) latestReveal()
                 else feedback = "No clear blow detected. Try again or tap to reveal."
             }
         } finally {
-            MagicBlowLease.release(displace)
+            MagicInputLease.release(displace)
         }
     }
     Text(if (armed) "Blow now · Cancel" else "Enable blow reveal", color = color, fontSize = 12.sp,
         modifier = Modifier.clickable(role = Role.Button) {
             feedback = null
             if (armed) armed = false
-            else if (ContextCompat.checkSelfPermission(app, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                armed = true
-            } else permission.launch(Manifest.permission.RECORD_AUDIO)
+            else if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                if (ContextCompat.checkSelfPermission(app, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    armed = true
+                } else permission.launch(Manifest.permission.RECORD_AUDIO)
+            }
         }.padding(vertical = 16.dp))
     feedback?.let { Text(it, color = color, fontSize = 11.sp) }
 }
 
 private suspend fun listenForBlow(context: Context): Boolean = withContext(Dispatchers.IO) {
+    if (android.os.Build.VERSION.SDK_INT < 23) return@withContext false
     val rate = 16_000
     val minSize = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
     if (minSize <= 0 || ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -130,9 +145,7 @@ private suspend fun listenForBlow(context: Context): Boolean = withContext(Dispa
         var sustained = 0
         while (android.os.SystemClock.elapsedRealtime() - began < 7_000) {
             currentCoroutineContext().ensureActive()
-            val count = if (android.os.Build.VERSION.SDK_INT >= 23) {
-                active.read(samples, 0, samples.size, AudioRecord.READ_NON_BLOCKING)
-            } else active.read(samples, 0, samples.size)
+            val count = active.read(samples, 0, samples.size, AudioRecord.READ_NON_BLOCKING)
             if (count < 0) return@withContext false
             if (count <= 1) { delay(8); continue }
             var squares = 0.0

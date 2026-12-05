@@ -12,9 +12,11 @@ struct NativeVoiceBioPanel: View {
     @State private var recorder: VoiceRecorder?
     @State private var candidate: Data?
     @State private var uploadKey: String?
+    @State private var captureRevision: Int?
+    @State private var candidateRevision: Int?
     @State private var visibility = "private"
     @State private var player: AVAudioPlayer?
-    @State private var audioToken = UUID()
+    @State private var playbackLease:PulseProfilePlaybackLease?
     @State private var recordDeadline: Task<Void, Never>?
     @State private var action: Task<Void, Never>?
     @State private var actionGeneration = UUID()
@@ -31,15 +33,19 @@ struct NativeVoiceBioPanel: View {
                     guard scenePhase == .active else { return }
                     let epoch = session.sessionGeneration, api = session.api
                     while !Task.isCancelled && owns(epoch, api) {
-                        if action == nil { await refresh(epoch, api) }
+                        if action == nil || playing { await refresh(epoch, api) }
                         do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
                     }
                 }
                 .onChange(of: session.sessionGeneration) { _, _ in reset() }
                 .onChange(of: subject) { _, _ in reset() }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase != .active { cancelAction(); stopCapture(discard: true); stopPlayback() }
+                    if phase != .active {
+                        cancelAction(); stopCapture(discard: true); stopPlayback()
+                        receipt = nil; confirmRemoval = false
+                    }
                 }
+                .modifier(PulseProfileOutputProtection(stop:interruptPlayback))
                 .onDisappear { reset() }
         }
     }
@@ -73,10 +79,15 @@ struct NativeVoiceBioPanel: View {
                                 else { beginPlayback(local: candidate) }
                             }
                             .disabled(action != nil && !playing)
+                            let stale = candidateRevision != settings.revision
+                            if stale {
+                                Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                             HStack {
                                 Button("Publish recording") { save(settings, remove: false, keep: false) }
-                                    .buttonStyle(.borderedProminent)
-                                Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil }
+                                    .buttonStyle(.borderedProminent).disabled(stale)
+                                Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil; candidateRevision = nil }
                             }
                             .disabled(action != nil)
                         } else if settings.hasRecording && settings.visibility != visibility {
@@ -86,6 +97,10 @@ struct NativeVoiceBioPanel: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if settings.hasRecording {
+                        if !settings.canRecord && settings.visibility == "connections" {
+                            Button("Keep recording, make private") { save(settings, remove: false, keep: true, makePrivate: true) }
+                                .disabled(action != nil)
+                        }
                         Button("Remove voice bio", role: .destructive) { confirmRemoval = true }
                             .disabled(action != nil)
                             .confirmationDialog("Remove the voice bio?", isPresented: $confirmRemoval, titleVisibility: .visible) {
@@ -106,34 +121,46 @@ struct NativeVoiceBioPanel: View {
     }
 
     private func refresh(_ epoch: UUID, _ api: PulseAPIClient) async {
+        let generation = actionGeneration
         do {
             let next = try await api.nativeVoiceBio(subject: subject)
-            guard owns(epoch, api) else { return }
-            if next?.clip != receipt?.clip { stopPlayback() }
+            guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
+            if next?.settings?.canRecord != true { stopCapture(discard: false) }
+            if next?.clip != receipt?.clip && playing { cancelAction(); stopPlayback() }
             if (receipt == nil || receipt?.settings?.revision != next?.settings?.revision), candidate == nil,
                let serverVisibility = next?.settings?.visibility { visibility = serverVisibility }
             receipt = next
         } catch {
-            guard owns(epoch, api) else { return }
+            guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
             receipt = nil
+            if playing { cancelAction() }
+            stopCapture(discard: false)
             stopPlayback()
         }
     }
 
     private func beginCapture() {
+        guard own, action == nil, recorder == nil, scenePhase == .active,
+              let settings = receipt?.settings, settings.canRecord else { return }
         let epoch = session.sessionGeneration, api = session.api
         error = nil
         let generation = UUID()
         actionGeneration = generation
         action = Task {
             defer { if actionGeneration == generation { action = nil } }
-            let permission = await VoiceRecorder.requestPermission()
-            guard owns(epoch, api), scenePhase == .active else { return }
-            guard permission else { error = "Allow microphone access to record an intro."; return }
+            if AVAudioSession.sharedInstance().recordPermission != .granted {
+                let permission = await VoiceRecorder.requestPermission()
+                guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
+                error = permission ? "Tap Record intro to start." : "Allow microphone access to record an intro."
+                return
+            }
+            guard owns(epoch, api), scenePhase == .active, actionGeneration == generation,
+                  receipt?.settings?.revision == settings.revision else { return }
             do {
                 let recording = VoiceRecorder()
                 try recording.startProfileClip()
-                candidate = nil; uploadKey = nil; recorder = recording
+                candidate = nil; uploadKey = nil; candidateRevision = nil
+                captureRevision = settings.revision; recorder = recording
                 recordDeadline = Task {
                     do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
                     if owns(epoch, api) { finishCapture() }
@@ -143,10 +170,10 @@ struct NativeVoiceBioPanel: View {
     }
 
     private func finishCapture() {
-        guard let recording = recorder else { return }
+        guard let recording = recorder, let revision = captureRevision else { return }
         recordDeadline?.cancel()
         recording.stop()
-        defer { recording.cancel(); recorder = nil }
+        defer { recording.cancel(); recorder = nil; captureRevision = nil }
         do {
             guard let url = recording.fileURL else { return }
             let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
@@ -155,21 +182,24 @@ struct NativeVoiceBioPanel: View {
                 return
             }
             candidate = try Data(contentsOf: url)
+            candidateRevision = revision
             uploadKey = UUID().uuidString.lowercased()
         } catch { self.error = "The recording couldn’t be read." }
     }
 
     private func stopCapture(discard: Bool) {
         recordDeadline?.cancel(); recordDeadline = nil
-        recorder?.cancel(); recorder = nil
-        if discard { candidate = nil; uploadKey = nil }
+        recorder?.cancel(); recorder = nil; captureRevision = nil
+        if discard { candidate = nil; uploadKey = nil; candidateRevision = nil }
     }
 
-    private func save(_ settings: NativeVoiceBioReceipt.Settings, remove: Bool, keep: Bool) {
+    private func save(_ settings: NativeVoiceBioReceipt.Settings, remove: Bool, keep: Bool, makePrivate: Bool = false) {
+        guard own, action == nil, recorder == nil, scenePhase == .active, receipt?.settings?.revision == settings.revision else { return }
+        if !remove && !keep && (!settings.canRecord || candidateRevision != settings.revision || candidate == nil || uploadKey == nil) { return }
         let epoch = session.sessionGeneration, api = session.api
         let recording = remove || keep ? nil : candidate
         let key = uploadKey
-        let chosen = remove ? "private" : visibility
+        let chosen = remove || makePrivate ? "private" : visibility
         error = nil
         let generation = UUID()
         actionGeneration = generation
@@ -180,10 +210,11 @@ struct NativeVoiceBioPanel: View {
                 if let recording, let key {
                     path = try await api.uploadMedia(dataUrl: "data:audio/wav;base64," + recording.base64EncodedString(), clientKey: key)
                 }
-                guard owns(epoch, api) else { return }
+                guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
                 let next = try await api.saveNativeVoiceBio(path: path, keep: keep, visibility: chosen, revision: settings.revision)
-                guard owns(epoch, api) else { return }
-                receipt = next; visibility = next.settings?.visibility ?? "private"; candidate = nil; uploadKey = nil
+                guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
+                receipt = next; visibility = next.settings?.visibility ?? "private"
+                candidate = nil; uploadKey = nil; candidateRevision = nil
             } catch {
                 guard owns(epoch, api) else { return }
                 self.error = "The change wasn’t confirmed. Refresh before retrying."
@@ -194,22 +225,24 @@ struct NativeVoiceBioPanel: View {
 
     private func beginPlayback(clip: NativeVoiceBioReceipt.Clip? = nil, local: Data? = nil) {
         let epoch = session.sessionGeneration, api = session.api
-        let token = audioToken
-        guard PulseAudioOwnership.shared.acquire(token) else { error = "Audio is in use."; return }
+        guard action==nil,recorder==nil,scenePhase == .active else{return}
+        guard let lease=PulseProfilePlaybackLease.begin(onLoss:interruptPlayback) else{error="Audio is in use.";return}
+        playbackLease=lease
         error = nil; playing = true
         let generation = UUID()
         actionGeneration = generation
         action = Task {
             defer {
-                PulseAudioOwnership.shared.release(token)
-                if actionGeneration == generation { stopPlayback(); action = nil }
+                if actionGeneration==generation,playbackLease === lease{stopPlayback();action=nil}
+                else{lease.finish()}
             }
             do {
                 let data: Data
                 if let local { data = local }
                 else if let clip { data = try await api.nativeVoiceBioBytes(subject: subject, clip: clip) }
                 else { throw CocoaError(.coderInvalidValue) }
-                guard owns(epoch, api), scenePhase == .active, clip == nil || receipt?.clip == clip, playing else { return }
+                guard owns(epoch, api), scenePhase == .active, playbackLease === lease,lease.active,
+                      clip == nil || receipt?.clip == clip, playing else { return }
                 let audio = try AVAudioPlayer(data: data)
                 guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play()
                 else { throw CocoaError(.fileReadUnknown) }
@@ -221,15 +254,20 @@ struct NativeVoiceBioPanel: View {
         }
     }
 
+    private func interruptPlayback(){
+        guard playbackLease != nil else{return}
+        cancelAction();stopPlayback()
+    }
+
     private func stopPlayback() {
-        player?.stop(); player = nil; playing = false
+        player?.volume=0;player?.stop();player=nil
+        playbackLease?.finish();playbackLease=nil;playing=false
     }
 
     private func cancelAction() {
         actionGeneration = UUID()
         action?.cancel()
         action = nil
-        audioToken = UUID()
     }
 
     private func reset() {

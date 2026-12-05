@@ -71,6 +71,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import app.pulse.android.SessionViewModel
+import app.pulse.protocol.PulseNavStyle
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.model.Message
 import app.pulse.domain.model.QuickPhrase
@@ -115,6 +116,9 @@ internal fun MirrorRoot(
     tabRequest: MirrorTab? = null,
     onConsumeTabRequest: () -> Unit = {},
     pendingRoomId: String? = null,
+    pendingNativeAlert:app.pulse.domain.model.NativeCallAlert?=null,
+    allowNativeAlertNavigation:Boolean=true,
+    onConsumeNativeAlert:()->Unit={},
     onConsumePendingRoom: () -> Unit = {},
     /** R76 - the jump half of pulse://room/<id>?jump=<mid> reminder links. */
     pendingJumpMessageId: String? = null,
@@ -127,6 +131,9 @@ internal fun MirrorRoot(
     onConsumeShortcutAction: () -> Unit = {},
 ) {
     val viewerId by session.viewerId.collectAsStateWithLifecycle()
+    val callAlertLifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val callAlertPhase by callAlertLifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val callAlertForeground=allowNativeAlertNavigation && callAlertPhase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     val viewerName by session.viewerName.collectAsStateWithLifecycle()
     val conversations by repository.observeConversations().collectAsStateWithLifecycle(initialValue = emptyList())
     val presence by repository.observePresence().collectAsStateWithLifecycle(initialValue = emptySet())
@@ -134,18 +141,33 @@ internal fun MirrorRoot(
     val sparkEpoch = repository.attachmentSessionKey()
     val sparkOwner = viewerId
     val sparkRepository = remember(repository, sparkOwner, sparkEpoch) { repository.boundToCurrentAccount() }
-    var incomingSparks by remember(sparkRepository, sparkOwner, sparkEpoch) { mutableStateOf(0) }
+    var incomingSparks by remember(sparkRepository,sparkOwner,sparkEpoch){mutableStateOf(0)}
+    var sparksObservedAt by remember(sparkRepository,sparkOwner,sparkEpoch){mutableStateOf<Long?>(null)}
     val dockLifecycle by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     LaunchedEffect(sparkRepository, sparkOwner, sparkEpoch, dockLifecycle) {
         fun owns() = sparkOwner != null && sparkEpoch != null && sparkRepository.viewerId == sparkOwner &&
             repository.attachmentSessionKey() == sparkEpoch && repository.viewerId == sparkOwner
-        if (dockLifecycle != androidx.lifecycle.Lifecycle.State.RESUMED || !owns()) return@LaunchedEffect
-        sparkRepository.connectionRefreshes().takeWhile { owns() }.collect {
-            val receipt = sparkRepository.anuxeveIncomingSparkCount()
+        if(dockLifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED || !owns()){
+            incomingSparks=0;sparksObservedAt=null;return@LaunchedEffect
+        }
+        sparkRepository.connectionRefreshes().takeWhile{owns()}.collect{
+            val receipt=sparkRepository.anuxeveIncomingSparkCount()
             currentCoroutineContext().ensureActive()
-            if (owns()) incomingSparks = receipt.getOrNull() ?: 0
+            if(!owns()||lifecycleOwner.lifecycle.currentState!=androidx.lifecycle.Lifecycle.State.RESUMED)return@collect
+            receipt.fold(onSuccess={confirmed->
+                incomingSparks=confirmed ?: 0
+                sparksObservedAt=confirmed?.let{android.os.SystemClock.elapsedRealtime()}
+            },onFailure={failure->
+                val kind=(failure as? app.pulse.domain.model.PulseApiException)?.kind
+                if(kind=="AUTH"||kind=="FORBIDDEN"||kind=="NOT_FOUND"){incomingSparks=0;sparksObservedAt=null}
+            })
             delay(1500)
         }
+    }
+    LaunchedEffect(sparksObservedAt){
+        val stamp=sparksObservedAt ?: return@LaunchedEffect
+        delay((stamp+30_000L-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if(sparksObservedAt==stamp){incomingSparks=0;sparksObservedAt=null}
     }
     var tab by rememberSaveable { mutableStateOf(MirrorTab.Chats) }
     var openRoom by remember { mutableStateOf<Conversation?>(null) }
@@ -194,6 +216,8 @@ internal fun MirrorRoot(
     // (web chats-tab.tsx:795 applies the persisted listFilter on load).
     var filter by remember { mutableStateOf(MirrorFilter.All) }
     var filterSeeded by remember { mutableStateOf(false) }
+    val navStyle by session.navStyle.collectAsStateWithLifecycle()
+    val dockIconStyle by app.pulse.ui.DockIconSettings.observe()
     val savedListFilter by session.chatsListFilter.collectAsStateWithLifecycle()
     // R74 - web prefs.reducedMotion: gates the full-screen message effects
     val reducedMotion by session.reducedMotion.collectAsStateWithLifecycle()
@@ -370,18 +394,22 @@ internal fun MirrorRoot(
     // R77 - home first-load truth (web chats-skeleton.tsx parity): the chats
     // list shows skeleton rows until the FIRST refreshConversations() of
     // this account settles, and only while the inbox still renders empty.
-    var inboxFirstLoad by remember(viewerId) { mutableStateOf(true) }
-    LaunchedEffect(viewerId, lifecycleOwner) {
+    val inboxEpoch = repository.attachmentSessionKey()
+    var inboxFirstLoad by remember(viewerId,inboxEpoch) { mutableStateOf(true) }
+    var inboxConfirmed by remember(viewerId,inboxEpoch) { mutableStateOf<Boolean?>(null) }
+    var inboxRetry by remember(viewerId,inboxEpoch) { mutableStateOf(0) }
+    LaunchedEffect(viewerId, inboxEpoch, lifecycleOwner, inboxRetry) {
         val account = repository.boundToCurrentAccount()
         val owner = repository.attachmentSessionKey()
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
                 if (viewerId != null && owner != null) {
                     val storyTicket = storyReads.beginRead()
-                    account.refreshConversations()
-                    if (inboxFirstLoad && repository.attachmentSessionKey() == owner) inboxFirstLoad = false
+                    val inbox = account.refreshConversations()
                     currentCoroutineContext().ensureActive()
                     if (repository.attachmentSessionKey() != owner) return@repeatOnLifecycle
+                    inboxFirstLoad = false
+                    inboxConfirmed = inbox.isSuccess
                     val feed = account.stories()
                     currentCoroutineContext().ensureActive()
                     if (storyTicket != null && storyReads.isCurrent(storyTicket)) {
@@ -412,7 +440,7 @@ internal fun MirrorRoot(
     val activeConversations = conversations.filter { !it.isArchived && !it.isSelf }
     val archivedConversations = conversations.filter { it.isArchived }
 
-    fun openById(conversationId: String, jumpId: String? = null) {
+    fun openById(conversationId: String, jumpId: String? = null, callAlert:app.pulse.domain.model.NativeCallAlert?=null) {
         if (conversationId.isBlank()) return
         roomOpenRequest = null
         pendingJump = null
@@ -420,7 +448,7 @@ internal fun MirrorRoot(
         // list emission that may belong to the preceding account activation.
         roomOpenSequence++
         roomOpenRequest = MirrorRoomOpenRequest(conversationId, roomOpenSequence, jumpId, tab, openRoom?.id,
-            viewerId, repository.boundToCurrentAccount())
+            viewerId, repository.boundToCurrentAccount(), callAlert=callAlert)
     }
 
     fun openPersonalChat(peerId: String) {
@@ -433,6 +461,16 @@ internal fun MirrorRoot(
     // Cold links may target a conversation outside the inbox's current page.
     // Enqueue the same exact-ID resolver used by in-app navigation; consuming
     // the launcher payload must not cancel the separately owned open request.
+    LaunchedEffect(pendingNativeAlert,viewerId,callAlertForeground){
+        val alert=pendingNativeAlert ?:return@LaunchedEffect
+        if(!alert.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl)){
+            onConsumeNativeAlert()
+            return@LaunchedEffect
+        }
+        if(!callAlertForeground)return@LaunchedEffect
+        openById(alert.roomId,callAlert=alert)
+        onConsumeNativeAlert()
+    }
     LaunchedEffect(pendingRoomId, pendingJumpMessageId, viewerId) {
         val id = pendingRoomId ?: return@LaunchedEffect
         if (viewerId.isNullOrBlank()) return@LaunchedEffect
@@ -476,7 +514,7 @@ internal fun MirrorRoot(
     }
 
     val openingRequest = roomOpenRequest
-    LaunchedEffect(openingRequest, repository, viewerId, tab, openRoom?.id) {
+    LaunchedEffect(openingRequest, repository, viewerId, tab, openRoom?.id, callAlertForeground) {
         val request = openingRequest ?: return@LaunchedEffect
         if (request.tab != tab || request.previousRoomId != openRoom?.id) {
             roomOpenRequest = null
@@ -487,6 +525,11 @@ internal fun MirrorRoot(
         fun ownsOwner() = owner != null && request.ownerEpoch != null && viewerId == owner && api.viewerId == owner &&
             api.attachmentSessionKey() == request.ownerEpoch && repository.attachmentSessionKey() == request.ownerEpoch
         if (!ownsOwner()) { roomOpenRequest = null; return@LaunchedEffect }
+        val alert=request.callAlert
+        fun currentAlert()=alert==null || (allowNativeAlertNavigation &&
+            callAlertLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+            alert.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl))
+        if(!currentAlert()){roomOpenRequest=null;return@LaunchedEffect}
         try {
             // Read the repository snapshot, not the possibly older Compose list.
             val cached = api.observeConversations().first()
@@ -495,8 +538,11 @@ internal fun MirrorRoot(
             val conversation = if (request.personal) {
                 app.pulse.domain.sync.resolvePersonalConversation(requireNotNull(owner), request.id, cached, api::createSelfChat, api::createDm)
             } else app.pulse.domain.sync.resolveConversationForOpen(request.id, cached, api::conversationDetail)
+            if(!ownsOwner()||!currentAlert())return@LaunchedEffect
+            val admittedUntil=alert?.let{api.confirmNativeCallAlert(it).getOrThrow()}
             currentCoroutineContext().ensureActive()
-            if (request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) {
+            if (currentAlert() && (admittedUntil==null||admittedUntil>System.currentTimeMillis()) &&
+                request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) {
                 pendingJump = request.jumpId?.let { MirrorRoomJump(conversation.id, it) }
                 if (request.previousRoomId != conversation.id) roomVisitSequence = request.ticket
                 openRoom = conversation
@@ -504,9 +550,10 @@ internal fun MirrorRoot(
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (failure: Exception) {
-            if (roomOpenRequest == request && ownsOwner()) {
+            if (roomOpenRequest == request && ownsOwner() && currentAlert()) {
                 android.widget.Toast.makeText(navigationContext,
-                    "Couldn't open this chat. Reconnect and try again.", android.widget.Toast.LENGTH_LONG).show()
+                    if(alert==null)"Couldn't open this chat. Reconnect and try again." else "This call is no longer available.",
+                    android.widget.Toast.LENGTH_LONG).show()
             }
         } finally { if (roomOpenRequest == request) roomOpenRequest = null }
     }
@@ -585,6 +632,14 @@ internal fun MirrorRoot(
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
                 AnimatedContent(
                     targetState = tab,
+                    modifier = when {
+                        openRoom != null -> Modifier
+                        navStyle.inTopDock -> Modifier.statusBarsPadding().padding(top = 55.dp)
+                        navStyle == PulseNavStyle.RAIL -> Modifier.padding(start = 70.dp)
+                        // Existing bottom lists already reserve the dock inside
+                        // scrolling content, preserving the capsule underlay.
+                        else -> Modifier
+                    },
                     transitionSpec = {
                         val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
                         (
@@ -649,7 +704,8 @@ internal fun MirrorRoot(
                         )
                     }
                     MirrorTab.Hub -> {
-                        MirrorNotifications(repository,viewerId.orEmpty(),conversations,onOpenRoom={openById(it)},onOpenProfile={userPageFor=it})
+                        MirrorNotifications(repository,viewerId.orEmpty(),conversations,inboxConfirmed,
+                            retryInbox={inboxRetry++},onOpenRoom={openById(it)},onOpenProfile={userPageFor=it})
                     }
                     MirrorTab.Contacts -> {
                         MirrorContacts(
@@ -668,7 +724,6 @@ internal fun MirrorRoot(
                             MirrorProfile(
                                 viewerId = viewerId.orEmpty(),
                                 repository = profileRepository,
-                                iAmOnline = viewerId != null && presence.contains(viewerId),
                                 onSignOut = { session.forgetViewer() },
                                 onOpenHub = { tab = MirrorTab.Hub },
                                 onOpenSettings = { settingsOpen = true },
@@ -702,10 +757,12 @@ internal fun MirrorRoot(
                     )
                 }
 
-                MirrorDock(
-                    activeTab = tab,
+                if (openRoom == null) MirrorVariableDock(
+                    style = navStyle,
+                    iconStyle = dockIconStyle,
+                    active = tab,
                     unread = activeConversations.sumOf { it.badgeUnreadCount },
-                    incomingSparks = incomingSparks,
+                    sparks = incomingSparks,
                     // R90 - a dock tab press dismisses the calls/channels
                     // sub-pages: on web the dock floats above the sub-page and
                     // every slot navigates; before this round the sub-page
@@ -723,8 +780,22 @@ internal fun MirrorRoot(
                     },
                     // web: the Calls slot opens the zinc-900 calls sub-page, tab stays
                     onCalls = { callsOpen = true },
-                    onFab = { newChatOpen = true },
-                    modifier = Modifier.align(Alignment.BottomCenter),
+                    onCompose = { newChatOpen = true },
+                    onSearch = {
+                        roomOpenRequest = null
+                        callsOpen = false
+                        channelsOpen = false
+                        archivedOpen = false
+                        mentionsOpen = false
+                        tab = MirrorTab.Chats
+                        searching = true
+                    },
+                    onSettings = { settingsOpen = true },
+                    modifier = Modifier.align(when {
+                        navStyle.inTopDock -> Alignment.TopCenter
+                        navStyle == PulseNavStyle.RAIL -> Alignment.CenterStart
+                        else -> Alignment.BottomCenter
+                    }),
                 )
 
                 // R69 - the web mini chat window floats over everything
@@ -925,7 +996,6 @@ internal fun MirrorRoot(
                             !settingsOpen && !profileEditOpen && !profileSavedOpen && !callsOpen && !spotlightOpen,
                         accountRouter = repository,
                         viewerId = viewerId.orEmpty(),
-                        presence = presence,
                         typers = roomTypers,
                         pipActive = pipFor?.id == convo.id,
                         onTogglePip = { pipFor = if (pipFor?.id == convo.id) null else convo },
@@ -1218,7 +1288,6 @@ private fun MirrorRoomScaffold(
     readingEnabled: Boolean,
     accountRouter: PulseRepository,
     viewerId: String,
-    presence: Set<String>,
     typers: List<String>,
     pipActive: Boolean,
     onTogglePip: () -> Unit,
@@ -1248,7 +1317,9 @@ private fun MirrorRoomScaffold(
     val messages by repository.observeRiverMessages(convo.id).collectAsStateWithLifecycle(initialValue = emptyList<Message>())
     var phrases by remember { mutableStateOf<List<QuickPhrase>>(emptyList()) }
     var muted by remember { mutableStateOf(convo.isMuted) }
-    var ttlSeconds by remember { mutableStateOf<Int?>(null) }
+    var timerReview by remember(repository, convo.id, viewerId) {
+        mutableStateOf<app.pulse.domain.model.RoomTimerReview?>(null)
+    }
     var settingsBusy by remember { mutableStateOf(false) }
     var settingsRevision by remember { mutableStateOf(0L) }
     var settingsReadTicket by remember { mutableStateOf(0L) }
@@ -1278,7 +1349,7 @@ private fun MirrorRoomScaffold(
             currentCoroutineContext().ensureActive()
             if (visible && settingsRevision == revision && settingsReadTicket == readTicket && !settingsBusy &&
                 repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch) {
-                ttlSeconds = meta.ttlSeconds
+                timerReview = app.pulse.domain.model.RoomTimerReview(meta.ttlSeconds, meta.ttlRevision)
                 screenPrivacy = meta.screenPrivacy
             }
         } catch (cancelled: CancellationException) {
@@ -1288,7 +1359,7 @@ private fun MirrorRoomScaffold(
         }
     }
 
-    fun <T> updateSetting(request: suspend () -> Result<T>, apply: (T) -> Unit) {
+    fun <T> updateSetting(request: suspend () -> Result<T>, apply: (T) -> Unit, onUnconfirmed: () -> Unit = {}) {
         if (!visible || settingsBusy) return
         settingsBusy = true
         settingsRevision++ // invalidate detail fetched before this write
@@ -1302,6 +1373,7 @@ private fun MirrorRoomScaffold(
                 throw cancelled
             } catch (error: Exception) {
                 settingsRevision++
+                if (visible) onUnconfirmed()
                 notice(error.message ?: "Couldn't confirm the change. Check room info before retrying.")
             } finally { settingsBusy = false }
             if (visible) refreshSettings()
@@ -1356,13 +1428,28 @@ private fun MirrorRoomScaffold(
     }
 
     val other = convo.members.firstOrNull { it.id != viewerId }
-    // R54-c subtitle truth: groups roll the member names, DMs the presence line
-    val subtitle = when {
-        convo.isGroupish -> convo.memberNames.filter { it.isNotBlank() }.joinToString(", ").ifBlank { "Group" }
-        other != null && presence.contains(other.id) -> "online"
-        other != null -> "offline"
-        else -> ""
+    val presenceEpoch=repository.attachmentSessionKey()
+    val presenceLifecycle=LocalLifecycleOwner.current.lifecycle
+    var peerPresence by remember(repository,convo.id,other?.id,presenceEpoch){mutableStateOf<String?>(null)}
+    LaunchedEffect(repository,convo.id,other?.id,presenceEpoch,presenceLifecycle,readingEnabled){
+        if(!readingEnabled){peerPresence=null;return@LaunchedEffect}
+        val peer=other?.id?.takeUnless{convo.isGroupish||convo.isSelf}?:return@LaunchedEffect
+        val epoch=presenceEpoch?:return@LaunchedEffect
+        val account=repository.boundToCurrentAccount()
+        presenceLifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+            try{
+                while(repository.attachmentSessionKey()==epoch){
+                    val snapshot=account.anuxeveRoomPresence(convo.id).getOrNull()
+                    currentCoroutineContext().ensureActive()
+                    if(repository.attachmentSessionKey()!=epoch)break
+                    peerPresence=snapshot?.takeIf{it.peerId==peer}?.label()
+                    kotlinx.coroutines.delay(10_000)
+                }
+            }finally{peerPresence=null}
+        }
     }
+    val subtitle = if(convo.isGroupish)convo.memberNames.filter{it.isNotBlank()}.joinToString(", ").ifBlank{"Group"}
+        else peerPresence.orEmpty()
 
     // A different account/gateway session must not inherit a remembered
     // caption, picker callback, reply target or room-owned coroutine.
@@ -1377,6 +1464,8 @@ private fun MirrorRoomScaffold(
                 readingEnabled = readingEnabled,
                 screenPrivacyOn = roomPrivacyOn,
                 title = convo.title,
+                headerName = other?.name?.trim()?.takeWhile{!it.isWhitespace()}
+                    ?.takeIf{it.isNotBlank()&&!convo.isGroupish&&!convo.isSelf} ?: convo.title,
                 color = convo.accentColor ?: other?.color,
                 isGroup = convo.isGroupish,
                 groupId = convo.id,
@@ -1391,7 +1480,7 @@ private fun MirrorRoomScaffold(
                 members = convo.members,
                 phrases = phrases,
                 muted = muted,
-                ttlSeconds = ttlSeconds,
+                ttlSeconds = timerReview?.seconds,
                 // R76 - the jump anchor flows through the scaffold into the room
                 jumpMessageId = jumpMessageId,
                 jumpRequestId = jumpRequestId,
@@ -1425,7 +1514,10 @@ private fun MirrorRoomScaffold(
                     updateSetting(request = { repository.setMutedUntil(convo.id, until) }, apply = { muted = until != null })
                 },
                 onTtlChoice = { ttl ->
-                    updateSetting(request = { repository.setDisappearingTtl(convo.id, ttl) }, apply = { ttlSeconds = it })
+                    timerReview?.takeIf { it.seconds != ttl }?.let { reviewed ->
+                        updateSetting(request = { repository.setDisappearingTtl(convo.id, ttl, reviewed) },
+                            apply = { timerReview = it }, onUnconfirmed = { timerReview = null })
+                    }
                 },
                 onUnpinMessage = { messageId -> repository.unpinMessage(messageId) },
                 fetchPinned = { repository.pinnedMessages(convo.id) },

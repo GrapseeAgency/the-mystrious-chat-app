@@ -15,6 +15,7 @@ import app.pulse.protocol.PulseJson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -289,6 +290,86 @@ class SessionViewModel @Inject constructor(
     private val _appearanceSaveFailed = MutableStateFlow(false)
     val appearanceSaveFailed: StateFlow<Boolean> = _appearanceSaveFailed
     private var appearanceWriteVersion = 0L
+
+    val raisedContrast=prefs.raisedContrast.stateIn(viewModelScope,SharingStarted.Eagerly,false)
+    private val _contrastSaveFailed=MutableStateFlow(false)
+    val contrastSaveFailed=_contrastSaveFailed.asStateFlow()
+    fun setRaisedContrast(value:Boolean){
+        viewModelScope.launch{
+            _contrastSaveFailed.value=false
+            try{prefs.setRaisedContrast(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_contrastSaveFailed.value=true}
+        }
+    }
+    val textSizeFloor=prefs.textSizeFloor.stateIn(viewModelScope,SharingStarted.Eagerly,"system")
+    private val _textSizeSaveFailed=MutableStateFlow(false)
+    val textSizeSaveFailed=_textSizeSaveFailed.asStateFlow()
+    fun setTextSizeFloor(value:String){
+        viewModelScope.launch{
+            _textSizeSaveFailed.value=false
+            try{prefs.setTextSizeFloor(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_textSizeSaveFailed.value=true}
+        }
+    }
+
+    suspend fun readDevicePreferenceBackup() = prefs.readDevicePreferenceBackup()
+    suspend fun restoreDevicePreferenceBackup(owner: String, expected: app.pulse.domain.settings.DevicePreferenceBackup, value: app.pulse.domain.settings.DevicePreferenceBackup) =
+        prefs.restoreDevicePreferenceBackup(owner, expected, value)
+
+    val messageAlertStyle = prefs.messageAlertStyle.catch { error ->
+        if (error !is java.io.IOException) throw error
+        emit(app.pulse.domain.notify.MessageAlertStyle())
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, app.pulse.domain.notify.MessageAlertStyle())
+    private val _messageAlertSaveFailed = MutableStateFlow(false)
+    val messageAlertSaveFailed = _messageAlertSaveFailed.asStateFlow()
+    private fun updateMessageAlert(save: suspend () -> Unit) {
+        viewModelScope.launch {
+            _messageAlertSaveFailed.value = false
+            try { save() }
+            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { _messageAlertSaveFailed.value = true }
+        }
+    }
+    fun setMessageSoundPack(value: app.pulse.domain.notify.MessageSoundPack) =
+        updateMessageAlert { prefs.setMessageSoundPack(value) }
+    fun setMessageVibration(value: app.pulse.domain.notify.MessageVibration) =
+        updateMessageAlert { prefs.setMessageVibration(value) }
+    val chatPhotoQuality=prefs.chatPhotoQuality.stateIn(viewModelScope,SharingStarted.Eagerly,"balanced")
+    private val _photoQualityFailed=MutableStateFlow(false)
+    val photoQualityFailed=_photoQualityFailed.asStateFlow()
+    fun setChatPhotoQuality(value:String){
+        viewModelScope.launch{
+            _photoQualityFailed.value=false
+            try{prefs.setChatPhotoQuality(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_photoQualityFailed.value=true}
+        }
+    }
+    val chatPhotoDownload=prefs.chatPhotoDownload.stateIn(viewModelScope,SharingStarted.Eagerly,"any")
+    private val _photoDownloadSaveFailed=MutableStateFlow(false)
+    val photoDownloadSaveFailed=_photoDownloadSaveFailed.asStateFlow()
+    fun setChatPhotoDownload(value:String){
+        viewModelScope.launch{
+            _photoDownloadSaveFailed.value=false
+            try{prefs.setChatPhotoDownload(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_photoDownloadSaveFailed.value=true}
+        }
+    }
+    val animationIntensity=prefs.animationIntensity.stateIn(viewModelScope,SharingStarted.Eagerly,"standard")
+    private val _motionSaveFailed=MutableStateFlow(false)
+    val motionSaveFailed=_motionSaveFailed.asStateFlow()
+    fun setAnimationIntensity(value:String){
+        if(value !in setOf("standard","gentle","still"))return
+        viewModelScope.launch{
+            _motionSaveFailed.value=false
+            try{prefs.setAnimationIntensity(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_motionSaveFailed.value=true}
+        }
+    }
 
     fun setUiTheme(value: String) {
         val version = ++appearanceWriteVersion

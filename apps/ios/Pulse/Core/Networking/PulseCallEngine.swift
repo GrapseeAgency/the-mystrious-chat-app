@@ -36,7 +36,8 @@ public final class PulseCallEngine: ObservableObject {
     /// Live duration while connecting/connected (ticks from the answer, web parity).
     @Published public private(set) var durationSec: Int = 0
     @Published public private(set) var micEnabled = true
-    @Published public private(set) var speakerOn = true
+    @Published private(set) var audioRoute=PulseCallRoute()
+    private let audioOwner=UUID()
     /// Non-nil = the honest glass error card replaces the call UI.
     @Published public private(set) var errorText: String?
     /// Ended-card text ('No answer', 'Declined', 'Call ended · 0:42', …).
@@ -98,13 +99,11 @@ public final class PulseCallEngine: ObservableObject {
         self.apiProvider = apiProvider
         self.toasts = toasts
 
-        // R56 (section 7, item 11): OS interruption (phone call, Siri, alarm)
-        // tears the call down honestly - the mic never resumes silently
-        // (Android focus-loss parity). The callback is guarded by the shared
-        // session's active flag, so voice-room interruptions never route here.
-        PulseCallAudioSession.shared.onInterruption = { [weak self] in
-            self?.handleAudioInterruption()
-        }
+        PulseCallAudioSession.shared.$route
+            .sink { [weak self] route in
+                guard let self else{return}
+                self.audioRoute=PulseCallAudioSession.shared.ownsRoute(self.audioOwner) ? route : PulseCallRoute()
+            }.store(in:&cancellables)
 
         // 1s heartbeat: defensive timers + duration ticker + ended auto-reset.
         Timer.publish(every: 1, on: .main, in: .common)
@@ -174,7 +173,6 @@ public final class PulseCallEngine: ObservableObject {
             peer: peer,
         )
         micEnabled = true
-        speakerOn = true
         errorText = nil
         summary = nil
         apply(.startOutgoing(info), now: Date())
@@ -198,7 +196,7 @@ public final class PulseCallEngine: ObservableObject {
             return
         }
         guard signaling.isReady else { handleSocketDisconnected(); return }
-        guard PulseCallAudioSession.shared.activateForCall() else {
+        guard activateAudioRoute() else {
             errorText = "Audio is unavailable or in use. Leave your room or stop recording first."
             apply(.abortLocal, now: Date())
             return
@@ -274,7 +272,7 @@ public final class PulseCallEngine: ObservableObject {
             apply(.abortLocal, now: Date())
             return
         }
-        guard PulseCallAudioSession.shared.activateForCall() else {
+        guard activateAudioRoute() else {
             sendReject(for: call)
             errorText = "Audio is unavailable or in use. Leave your room or stop recording first."
             apply(.abortLocal, now: Date())
@@ -392,7 +390,7 @@ public final class PulseCallEngine: ObservableObject {
     /// resumed mic. Ringing surfaces drop with an honest message; live media
     /// surfaces end as a failed connection.
     public func handleAudioInterruption() {
-        guard PulseCallAudioSession.shared.isActiveCallSession else { return }
+        guard PulseCallAudioSession.shared.ownsRoute(audioOwner) else { return }
         guard machine.state != .idle, !machine.isTerminal else { return }
         outgoingIntent = UUID()
         outgoingPreparationTask?.cancel()
@@ -414,9 +412,14 @@ public final class PulseCallEngine: ObservableObject {
     }
 
     /// Mute = RTCAudioTrack.isEnabled toggle (web track.enabled parity).
-    public func toggleMute() {
-        micEnabled.toggle()
-        pc?.setAudioEnabled(micEnabled)
+    public func toggleMute(){_ = setMicMuted(micEnabled)}
+
+    @discardableResult
+    func setMicMuted(_ muted:Bool)->Bool{
+        guard PulseCallAudioSession.shared.ownsRoute(audioOwner),machine.state != .idle,!machine.isTerminal,
+              let pc,pc.applyAudioEnabled(!muted) else{return false}
+        micEnabled = !muted
+        return true
     }
 
     /// Wave R1-W2D - camera (video) toggle: RTCVideoTrack.isEnabled flip
@@ -441,11 +444,14 @@ public final class PulseCallEngine: ObservableObject {
     public var activeCallConversationId: String? { machine.call?.conversationId }
     var activeCallId: String? { machine.call?.callId }
 
-    /// Speaker toggle → AVAudioSession.overrideOutputAudioPort (earpiece ⇄
-    /// loudspeaker). Hardware-gated: real routes need a physical device.
-    public func toggleSpeaker() {
-        speakerOn.toggle()
-        PulseCallAudioSession.shared.setSpeaker(speakerOn)
+    private func activateAudioRoute()->Bool {
+        guard PulseCallAudioSession.shared.activateForCall(owner:audioOwner) else{return false}
+        PulseCallAudioSession.shared.setInterruptionHandler(owner:audioOwner){[weak self] in self?.handleAudioInterruption()}
+        return true
+    }
+
+    public func toggleSpeaker(){
+        PulseCallAudioSession.shared.toggleSpeaker(owner:audioOwner)
     }
 
     // signaling inbound (session routes .callSignal here)
@@ -739,7 +745,7 @@ public final class PulseCallEngine: ObservableObject {
         cameraEnabled = false
         localVideoTrack = nil
         remoteVideoTrack = nil
-        PulseCallAudioSession.shared.restore()
+        PulseCallAudioSession.shared.restore(owner:audioOwner)
     }
 
     // call-log write path (single writer, offline queue)

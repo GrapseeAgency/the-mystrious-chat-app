@@ -172,6 +172,25 @@ class PulseApi(
     private fun url(path: String): String = gateway().trimEnd('/') + if (path.startsWith("/")) path else "/$path"
 
     internal fun recoveryGateway(): String = gateway().trimEnd('/')
+    internal suspend fun attachOnboardingAvatar(origin:String,token:String,owner:String,dataUrl:String):Boolean {
+        val scopedHttp=http.config{followRedirects=false}
+        try {
+            val scoped=PulseApi(scopedHttp,bearerToken={token},gateway={origin})
+            val clientKey=java.util.UUID.randomUUID().toString()
+            val media=when(val result=scoped.uploadMedia(dataUrl,clientKey)){
+                is PulseResult.Success->result.value.filePath ?: return false
+                is PulseResult.Failure->return false
+            }
+            if(!Regex("[a-f0-9]{32}\\.jpg").matches(media))return false
+            val path="/api/uploads/"+media
+            val result=scoped.patchUser(owner,jsonOf("avatar" to path,"clientId" to clientKey))
+            val receipt=when(result){
+                is PulseResult.Success->result.value
+                is PulseResult.Failure->return false
+            }
+            return receipt.user.id==owner&&receipt.user.avatar==path
+        } finally {scopedHttp.close()}
+    }
 
     /**
      * Honest offline-first gate. With NO configured gateway, `PulseEndpoints.http`
@@ -207,15 +226,26 @@ class PulseApi(
         body: JsonObject?,
         /** Per-request requestTimeout override (Ktor 2 `timeout {}` extension) - null = plugin default. */
         timeoutMillis: Long? = null,
+        boundOrigin: String? = null,
+        boundCredential: String? = null,
         parse: ((String) -> T)? = null,
     ): PulseResult<T> {
-        if (gateway().isBlank()) return offlineFailure
+        val target = if (boundOrigin == null) {
+            if (gateway().isBlank()) return offlineFailure
+            url(path)
+        } else {
+            if (boundOrigin.isBlank() || gateway().trimEnd('/') != boundOrigin ||
+                boundCredential.isNullOrBlank() || bearerToken() != boundCredential
+            ) return PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Return to the original signed-in gateway.")
+            boundOrigin + path
+        }
         return try {
-            val res = http.post(url(path)) {
+            val res = http.post(target) {
                 contentType(ContentType.Application.Json)
                 if (body != null) setBody(body.toString())
                 if (timeoutMillis != null) timeout { requestTimeoutMillis = timeoutMillis }
-                authHeader()
+                if (boundCredential == null) authHeader()
+                else header(HttpHeaders.Authorization, "Bearer $boundCredential")
             }
             val text = res.bodyAsText()
             if (res.status.isSuccess()) {
@@ -280,10 +310,31 @@ class PulseApi(
         var suggestion: String? = null
         var retryAfter: Int? = null
         var receiptClientId: String? = null
+        var deletionRefusal:app.pulse.core.result.DeleteItemRefusal?=null
+        var storyUploadExpiry: app.pulse.core.result.StoryUploadExpiry? = null
         var readRetirement: app.pulse.core.result.ReadRetirement? = null
         try {
             val json = PulseJson.parseToJsonElement(body)
             if (json is JsonObject) {
+                val deleteProof=json["deletionRefusal"] as? JsonObject
+                if(deleteProof!=null && deleteProof["version"]==JsonPrimitive(1)){
+                    val fields=listOf("ownerId","roomId","messageId","reason").map{
+                        (deleteProof[it] as? JsonPrimitive)?.takeIf{v->v.isString}?.content
+                    }
+                    if(fields.all{it!=null})deletionRefusal=app.pulse.core.result.DeleteItemRefusal(
+                        requireNotNull(fields[0]),requireNotNull(fields[1]),requireNotNull(fields[2]),requireNotNull(fields[3]))
+                }
+                val expiry = json["storyUploadExpiry"] as? JsonObject
+                if (expiry?.get("version") == JsonPrimitive(1)) {
+                    fun field(key: String) = (expiry?.get(key) as? JsonPrimitive)?.takeIf { it.isString }?.content
+                    val owner = field("ownerId")
+                    val path = field("path")
+                    val mime = field("mediaType")
+                    if (owner != null && path != null && mime != null) {
+                        storyUploadExpiry = app.pulse.core.result.StoryUploadExpiry(owner, path, mime,
+                            field("uploadKey"), field("digest"), field("publicationId"))
+                    }
+                }
                 val retirement = json["readRetirement"] as? JsonObject
                 val keys = listOf("userId", "conversationId", "messageId", "readIntent")
                 if (retirement != null && retirement["version"] == JsonPrimitive(1) && keys.all {
@@ -319,7 +370,7 @@ class PulseApi(
         if (status == 401) onAuthInvalid(message)
         retryAfter = listOfNotNull(retryAfter?.takeIf { it > 0 }, retryAfterSeconds(retryHeader, serverDate)).maxOrNull()
         val base = PulseResult.fromHttp(status, message)
-        return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement)
+        return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement, storyUploadExpiry = storyUploadExpiry, deletionRefusal=deletionRefusal)
     }
 
     // Only an explicit service marker selects the new transport. An
@@ -344,6 +395,26 @@ class PulseApi(
                 PulseJson.parseToJsonElement(raw).jsonObject["iceServers"].toString()
             }
         }
+    internal suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):PulseResult<Long?> =
+        get("/api/v2/native-call-alerts/${alert.callId}?kind=${alert.kind}&roomId=${alert.roomId}"){raw->
+            val parsed=PulseJson.parseToJsonElement(raw).jsonObject
+            fun field(key:String)=(parsed[key] as? JsonPrimitive)?.takeIf{it.isString}?.content
+            val expiry=field("expiresAt")
+            val owner=field("ownerId");val room=field("conversationId");val call=field("callId");val kind=field("kind")
+            require(parsed["version"]==JsonPrimitive(1) && alert.matchesProof(owner,room,call,kind)){"Call alert unavailable."}
+            when(parsed["ringing"]){
+                JsonPrimitive(false)->{
+                    require(parsed["expiresAt"]==null){"Ambiguous call alert state."}
+                    null
+                }
+                JsonPrimitive(true)->{
+                    require(alert.validProof(owner,room,call,kind,expiry,System.currentTimeMillis())){"Call alert unavailable."}
+                    requireNotNull(app.pulse.domain.sync.messageExpiryEpochMs(expiry))
+                }
+                else->error("Call alert state not confirmed.")
+            }
+        }
+
     suspend fun anuxeveCallFeed(owner:String,after:Long):PulseResult<app.pulse.protocol.AnuxeveNativeCallFeed> =
         get("/api/v2/native-calls/feed?after="+after){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(),it).confirmed(owner,after)}
     suspend fun anuxeveCallSend(owner:String,s:app.pulse.domain.model.CallSignalOut):PulseResult<Unit> =
@@ -441,10 +512,14 @@ class PulseApi(
         return confirmed
     }
 
+    suspend fun anuxeveRoomPresence(owner:String,room:String):PulseResult<app.pulse.protocol.AnuxeveRoomPresence> =
+        get("/api/v2/rooms/"+anuxeveQuery(room)+"/presence"){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveRoomPresence.serializer(),it).confirmed(owner,room)
+        }
     suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =
         get("/api/v2/native-live"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
-    suspend fun anuxevePresence(owner:String):PulseResult<Unit> =
-        post("/api/v2/presence",null){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["ok"]==JsonPrimitive(true))}
+    suspend fun anuxevePresence(owner:String,profileAudio:Boolean):PulseResult<Unit> =
+        post("/api/v2/presence",jsonOf("profileAudio" to profileAudio)){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["ok"]==JsonPrimitive(true))}
     suspend fun anuxeveTyping(owner:String,room:String,active:Boolean):PulseResult<Unit> =
         post("/api/v2/rooms/"+anuxeveQuery(room)+"/typing",buildJsonObject{put("active",active)}){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["roomId"]==JsonPrimitive(room))}
     // conversations
@@ -593,6 +668,92 @@ class PulseApi(
             }
         }
 
+    suspend fun maskSessions(conversationId: String, owner: String, before: String?): PulseResult<app.pulse.protocol.NativeMaskSessionsDto> {
+        require(before == null || before.matches(Regex("[0-9a-f]{32}")))
+        val suffix = before?.let { "?before=$it" }.orEmpty()
+        return get("/api/conversations/$conversationId/mask-sessions$suffix") { raw ->
+            PulseJson.decodeFromString(app.pulse.protocol.NativeMaskSessionsDto.serializer(), raw).also {
+                require(it.ownerId == owner && it.roomId == conversationId && it.sessions != null)
+            }
+        }
+    }
+
+    suspend fun startMask(conversationId: String, owner: String, avatar: String, clientId: String): PulseResult<app.pulse.protocol.NativeMaskSessionDto> =
+        post("/api/conversations/$conversationId/mask-sessions", buildJsonObject {
+            put("action", "start")
+            put("avatar", avatar)
+            put("clientId", clientId)
+        }) { raw ->
+            val reply = PulseJson.decodeFromString(app.pulse.protocol.NativeMaskSessionsDto.serializer(), raw)
+            val session = requireNotNull(reply.session)
+            require(reply.ownerId == owner && reply.roomId == conversationId && session.avatar == avatar && reply.startClientId == clientId)
+            session
+        }
+
+    suspend fun endMask(conversationId: String, owner: String, id: String, reveal: Boolean): PulseResult<app.pulse.protocol.NativeMaskSessionDto> =
+        post("/api/conversations/$conversationId/mask-sessions", buildJsonObject {
+            put("action", if (reveal) "reveal" else "end")
+            put("id", id)
+        }) { raw ->
+            val reply = PulseJson.decodeFromString(app.pulse.protocol.NativeMaskSessionsDto.serializer(), raw)
+            val session = requireNotNull(reply.session)
+            require(reply.ownerId == owner && reply.roomId == conversationId && session.id == id)
+            require(session.endedAt != null && (!reveal || session.revealedAt != null))
+            session
+        }
+
+    internal suspend fun maskRevealProofs(
+        room: String,
+        viewer: String,
+        references: List<app.pulse.protocol.NativeMaskRevealReference>,
+    ): PulseResult<List<app.pulse.protocol.NativeMaskRevealProof>> {
+        val requested = references.associate { it.messageId to it.sessionId }
+        if (!room.matches(Regex("g_[A-Za-z0-9_-]{1,126}")) || references.size !in 1..64 ||
+            requested.size != references.size || requested.any { (id, session) ->
+                id.length !in 1..256 || id != id.trim() || id.startsWith("local_") ||
+                    id.any { it.code == 0 } || !session.matches(Regex("[0-9a-f]{32}"))
+            }) return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid cached masks.")
+        return post("/api/v2/rooms/$room/mask-reveal-proofs", buildJsonObject {
+            put("references", kotlinx.serialization.json.JsonArray(references.map { ref ->
+                buildJsonObject { put("messageId", ref.messageId); put("sessionId", ref.sessionId) }
+            }))
+        }) { raw ->
+            val result = PulseJson.decodeFromString(app.pulse.protocol.NativeMaskRevealEnvelope.serializer(), raw)
+            require(result.viewerId == viewer && result.roomId == room && result.proofs.size <= references.size)
+            require(result.proofs.distinctBy { it.messageId }.size == result.proofs.size)
+            require(result.proofs.all { proof ->
+                requested[proof.messageId] == proof.sessionId && proof.authorId.isNotBlank() &&
+                    !proof.authorId.startsWith("mask_") &&
+                    runCatching { java.time.Instant.parse(proof.revealedAt) }.isSuccess
+            })
+            result.proofs
+        }
+    }
+
+    /** No fallback to ordinary send: an old server must fail instead of exposing the real author. */
+    suspend fun sendMaskedText(
+        conversationId: String, senderId: String, content: String, clientId: String, maskSessionId: String,
+        origin: String, credential: String,
+    ): PulseResult<app.pulse.protocol.MessageSendEnvelopeDto> =
+        post(
+            "/api/v2/rooms/$conversationId/masked-messages",
+            buildJsonObject {
+                put("senderId", senderId)
+                put("clientId", clientId)
+                put("content", content)
+                put("kind", "text")
+                put("maskSessionId", maskSessionId)
+            },
+            boundOrigin = origin, boundCredential = credential,
+        ) { raw ->
+            app.pulse.protocol.decodeMessageSend(raw).also { receipt ->
+                val message = requireNotNull(receipt.message)
+                require(message.sendClientId == clientId && message.sendMaskSessionId == maskSessionId &&
+                    message.senderId == senderId && message.conversationId == conversationId &&
+                    message.id.isNotBlank() && !message.id.startsWith("local_")) { "Masked send receipt was not confirmed." }
+            }
+        }
+
     /** POST /api/conversations { creatorId, memberIds, isGroup } → tolerant conversation. */
     suspend fun createConversation(creatorId: String, memberIds: List<String>, isGroup: Boolean, name: String?, clientId: String? = null): PulseResult<ConversationSummaryDto> =
         post(
@@ -721,18 +882,21 @@ class PulseApi(
 
     /** Visible attention and manual mark-all are separate, versioned intents. */
     suspend fun markRead(conversationId: String, userId: String, messageId: String? = null,
-        minimumReadAt: String? = null, readIntent: String? = null): PulseResult<Unit> {
+        minimumReadAt: String? = null, readIntent: String? = null, privateRead: Boolean = false): PulseResult<Unit> {
         val intent = readIntent ?: when (val captured = captureReadIntent(conversationId, userId)) {
             is PulseResult.Success -> captured.value
             is PulseResult.Failure -> return captured
         }
-        return post("/api/conversations/$conversationId/read-state", jsonOf("userId" to userId,
+        // A legacy gateway must never interpret a private replay as a public read.
+        val path = "/api/conversations/$conversationId/read-state" + if (privateRead) "/private" else ""
+        return post(path, jsonOf("userId" to userId,
             "mode" to if (messageId == null) "all" else "visible", "messageId" to messageId, "readIntent" to intent)) { raw ->
             val strict = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
             val fields = strict.parseToJsonElement(raw) as? JsonObject
                 ?: throw kotlinx.serialization.SerializationException("Read receipt is not an object")
             requireReadContract(fields["readReceiptVersion"] == JsonPrimitive(3) && fields["ok"] == JsonPrimitive(true) &&
-                fields["readIntent"] == JsonPrimitive(intent)) { "Read receipt tokens are invalid" }
+                fields["readIntent"] == JsonPrimitive(intent) &&
+                (!privateRead || fields["privateReadVersion"] == JsonPrimitive(1))) { "Read receipt tokens are invalid" }
             val receipt = strict.decodeFromString(app.pulse.protocol.ReadReceiptDto.serializer(), raw)
             requireReadContract(receipt.ok && receipt.readReceiptVersion == 3 && receipt.readIntent == intent && receipt.conversationId == conversationId &&
                 receipt.userId == userId && receipt.messageId == messageId &&
@@ -772,8 +936,8 @@ class PulseApi(
 
     // users / identity
     /** GET /api/users → { users: [...] } (identity picker + contacts). */
-    suspend fun users(): PulseResult<UsersPageDto> =
-        get("/api/users") { PulseJson.decodeFromString(UsersPageDto.serializer(), it) }
+    suspend fun users(query: String = ""): PulseResult<UsersPageDto> =
+        get(if (query.isBlank()) "/api/users" else "/api/users?q=" + java.net.URLEncoder.encode(query, "UTF-8")) { PulseJson.decodeFromString(UsersPageDto.serializer(), it) }
 
     /** GET /api/users/check-username?username=x → { available, suggestion } (400 on invalid). */
     suspend fun checkUsername(username: String): PulseResult<UsernameCheckDto> =
@@ -830,6 +994,15 @@ class PulseApi(
         }
     suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): PulseResult<UserAuthEnvelopeDto> =
         post("/api/anuxeve/auth/"+action,authFields(fields),timeoutMillis=15_000) { decodeUserAuth(it) }
+    /** Protected account addresses, codes and passwords are never sent through redirects
+     * or re-resolved against a mutable endpoint configuration. */
+    internal suspend fun <T> onProtectedAccountOrigin(origin:String,block:suspend (PulseApi)->T):T{
+        val fixed=java.net.URI(origin)
+        require(fixed.scheme.equals("https",ignoreCase=true)&&!fixed.host.isNullOrBlank()&&
+            fixed.userInfo==null&&fixed.rawQuery==null&&fixed.rawFragment==null)
+        val transport=http.config{followRedirects=false}
+        return try{block(PulseApi(transport,gateway={origin}))}finally{transport.close()}
+    }
     suspend fun anuxeveAuthReset(fields:Map<String,String>): PulseResult<app.pulse.protocol.AnuxeveResetDto> =
         post("/api/anuxeve/auth/reset-verify",authFields(fields),timeoutMillis=15_000) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveResetDto.serializer(),it)
@@ -1051,13 +1224,16 @@ class PulseApi(
         is PulseResult.Failure -> false
     }
 
-    suspend fun uploadStoryVideo(bytes: ByteArray, clientKey: String): PulseResult<String> {
+    suspend fun uploadStoryVideo(owner:String,bytes: ByteArray, clientKey: String): PulseResult<String> {
         if (bytes.isEmpty() || bytes.size > 10 * 1024 * 1024) {
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Choose an MP4 no larger than 10 MiB.")
         }
         val dataUrl = "data:video/mp4;base64," + android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
         return post("/api/stories/video-upload", jsonOf("dataUrl" to dataUrl, "clientKey" to clientKey), timeoutMillis = 45_000) {
-            val path = PulseJson.decodeFromString(UploadResultDto.serializer(), it).filePath
+            val result=PulseJson.decodeFromString(UploadResultDto.serializer(),it)
+            if(result.receipt?.matches(owner,clientKey,"video/mp4",bytes)==false)
+                throw kotlinx.serialization.SerializationException("Story video upload did not match the request")
+            val path=result.filePath
             requireNotNull(path?.takeIf { value -> Regex("^[a-f0-9]{32}\\.mp4$").matches(value) }) {
                 "Video upload was not confirmed."
             }
@@ -1107,13 +1283,60 @@ class PulseApi(
     suspend fun uploadMedia(dataUrl: String, clientKey: String? = null): PulseResult<UploadResultDto> =
         post("/api/uploads", if (clientKey.isNullOrBlank()) jsonOf("dataUrl" to dataUrl)
             else jsonOf("dataUrl" to dataUrl, "clientKey" to clientKey)) {
-            PulseJson.decodeFromString(UploadResultDto.serializer(), it)
+            PulseJson.decodeFromString(UploadResultDto.serializer(), it).also { result ->
+                if (dataUrl.startsWith("data:image/gif;base64,")) require(
+                    result.filePath?.matches(Regex("[0-9a-f]{32}\\.gif")) == true
+                ) { "GIF upload was not confirmed." }
+            }
         }
 
     /**
      * GET /api/uploads/{file} → raw bytes - the media-download leg of Wave 1
      * (file bubbles save to cacheDir/downloads and open through FileProvider).
      */
+    suspend fun downloadChatGif(path: String): PulseResult<ByteArray> {
+        val limit = 8 * 1024 * 1024
+        val bad = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "GIF unavailable.")
+        if (!Regex("/api/uploads/[a-f0-9]{32}\\.gif|/api/v2/rooms/[A-Za-z0-9_-]{1,128}/attachments/[a-f0-9]{32}\\?media=gif").matches(path)) return bad
+        if (gateway().isBlank()) return offlineFailure
+        val token=bearerToken()?.takeIf{it.isNotBlank()} ?: return bad
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            var connection: java.net.HttpURLConnection? = null
+            try {
+                val link=java.net.URL(url(path))
+                val opened=(link.openConnection() as java.net.HttpURLConnection).also{connection=it}
+                opened.instanceFollowRedirects=false
+                opened.useCaches=false
+                opened.connectTimeout=5_000
+                opened.readTimeout=8_000
+                opened.setRequestProperty("Authorization","Bearer $token")
+                opened.setRequestProperty("Cache-Control","no-store")
+                if (opened.responseCode!=200 || opened.contentType?.substringBefore(';')!="image/gif" ||
+                    (opened.getHeaderField("Content-Length")?.toLongOrNull() ?: 0L)>limit) return@withContext bad
+                val start=android.os.SystemClock.elapsedRealtime()
+                opened.inputStream.use { input ->
+                    val buffer=ByteArray(32*1024)
+                    val output=java.io.ByteArrayOutputStream()
+                    while (true) {
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        if(android.os.SystemClock.elapsedRealtime()-start>20_000)return@withContext bad
+                        val n=input.read(buffer)
+                        if(n<0) break
+                        if(n==0||output.size()>limit-n)return@withContext bad
+                        output.write(buffer,0,n)
+                    }
+                    if(output.size()==0)bad else PulseResult.Success(output.toByteArray())
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                PulseResult.Failure(PulseResult.Failure.Kind.NETWORK,"GIF download not confirmed.")
+            } finally {
+                connection?.disconnect()
+            }
+        }
+    }
+
     suspend fun downloadMedia(filePath: String): PulseResult<ByteArray> {
         if (gateway().isBlank()) return offlineFailure
         return try {
@@ -1266,6 +1489,13 @@ class PulseApi(
      * and the server answers with the SAME story (200 replayed=true) instead
      * of duplicating. Null keeps the legacy identity-less publication.
      */
+    suspend fun storyPublicationAudience(owner: String): PulseResult<app.pulse.protocol.StoryAudienceReview> =
+        get("/api/stories/publication-audience") {
+            PulseJson.decodeFromString(app.pulse.protocol.StoryAudienceReview.serializer(), it).also { review ->
+                require(review.confirmed(owner)) { "Story audience was not confirmed." }
+            }
+        }
+
     suspend fun postStory(
         requesterId: String,
         caption: String? = null,
@@ -1276,6 +1506,7 @@ class PulseApi(
         videoPath: String? = null,
         videoSticker: String = "none",
         videoFilter: String = "original",
+        audience: app.pulse.protocol.StoryAudienceReview? = null,
     ): PulseResult<StoryCreatedDto> =
         post(
             "/api/stories",
@@ -1289,14 +1520,43 @@ class PulseApi(
                 if (videoFilter != "original") put("videoFilter", videoFilter)
                 if (clientId != null) put("clientId", clientId)
                 if (music != "none") put("music", music)
+                if (audience != null) put("audience", buildJsonObject {
+                    put("mode", audience.mode)
+                    put("revision", audience.revision)
+                })
             },
         ) {
             PulseJson.decodeFromString(StoryCreatedDto.serializer(), it).also { receipt ->
+                require(audience == null || (audience.confirmed(requesterId) && receipt.publication?.visibility == audience.mode)) {
+                    "Story publication audience was not confirmed."
+                }
                 val story = requireNotNull(receipt.story) { "Story publication was not confirmed." }
-                require((story.music ?: "none") == music) { "Story soundtrack not confirmed." }
-                if (videoPath != null) require(story.kind == "video" && story.id.isNotBlank() && story.imagePath == null &&
-                    story.videoPath == "/api/v2/stories/${story.id}/media" && (story.videoSticker ?: "none") == videoSticker &&
-                    (story.videoFilter ?: "original") == videoFilter) { "Video publication was not confirmed." }
+                val uploadPath = (videoPath ?: imagePath).orEmpty().removePrefix("/api/uploads/")
+                val mediaPath = "/api/v2/stories/${story.id}/media"
+                val created = story.createdAt?.let { java.time.Instant.parse(it) }
+                val expires = story.expiresAt?.let { java.time.Instant.parse(it) }
+                require(story.id.matches(Regex("[A-Za-z0-9_-]{1,128}")) && created != null && expires != null &&
+                    expires.isAfter(created) && !expires.isAfter(created.plusSeconds(86_460)) &&
+                    story.caption.trim() == caption.orEmpty().trim() && (story.music ?: "none") == music) {
+                    "Story publication content or lifetime was not confirmed."
+                }
+                receipt.publication?.let { proof ->
+                    require(proof.version == 1 && proof.ownerId == requesterId && proof.storyId == story.id &&
+                        (clientId == null || proof.clientId == clientId) && proof.uploadPath == uploadPath) {
+                        "Story publication identity was not confirmed."
+                    }
+                }
+                when {
+                    videoPath != null -> require(story.kind == "video" && story.imagePath == null &&
+                        story.videoPath == mediaPath && (story.videoSticker ?: "none") == videoSticker &&
+                        (story.videoFilter ?: "original") == videoFilter) { "Video publication was not confirmed." }
+                    imagePath != null -> require(story.kind == "image" && story.videoPath == null &&
+                        (story.imagePath == mediaPath || story.imagePath?.removePrefix("/api/uploads/") == uploadPath)) {
+                        "Photo publication was not confirmed."
+                    }
+                    else -> require(story.kind == "text" && story.imagePath == null && story.videoPath == null &&
+                        story.background == (background ?: "emerald")) { "Text publication was not confirmed." }
+                }
             }
         }
 
@@ -1309,7 +1569,12 @@ class PulseApi(
             val raw = PulseJson.parseToJsonElement(it).jsonObject["viewCount"] as? kotlinx.serialization.json.JsonPrimitive
             if (raw == null || raw.isString || raw.content.toIntOrNull()?.let { count -> count >= 0 } != true)
                 throw kotlinx.serialization.SerializationException("View acknowledgement missing")
-            PulseJson.decodeFromString(StoryViewAckDto.serializer(), it)
+            PulseJson.decodeFromString(StoryViewAckDto.serializer(),it).also{receipt->
+                if(receipt.viewReceiptVersion!=null||receipt.viewerId!=null||receipt.storyId!=null){
+                    if(receipt.viewReceiptVersion!=1||receipt.viewerId!=requesterId||receipt.storyId!=storyId)
+                        throw kotlinx.serialization.SerializationException("Story view did not match the request")
+                }
+            }
         }
 
     /** GET /api/stories/{id}/view?requesterId= - owner-only (403 otherwise), oldest first. */
@@ -1364,7 +1629,27 @@ class PulseApi(
      * R2-C item 2 upserts it repo-side (the tombstone's ORIGINAL createdAt
      * can never re-arrive through a since= delta refetch).
      */
-    suspend fun deleteMessage(messageId: String, requesterId: String): PulseResult<ChatMessageDto> {
+    @kotlinx.serialization.Serializable
+    internal data class DeletionReceipt(
+        val version:Int, val ownerId:String, val roomId:String, val messageId:String,
+        val topicId:String?=null, val deletedAt:String, val applied:Boolean,
+    ) {
+        fun matches(owner:String,room:String,id:String,topic:String?,stamp:String?) =
+            version==1 && ownerId==owner && roomId==room && messageId==id && topicId==topic && deletedAt==stamp
+        fun proves(owner:String,room:String,id:String,topic:String?,stamp:String?) =
+            applied && matches(owner,room,id,topic,stamp)
+    }
+    @kotlinx.serialization.Serializable
+    private data class DeletionEnvelope(val deletionReceipt:DeletionReceipt?=null)
+    internal data class DeleteResponse(val message:ChatMessageDto,val receipt:DeletionReceipt?)
+
+    suspend fun deleteMessage(messageId: String, requesterId: String): PulseResult<ChatMessageDto> =
+        when(val result=deleteMessageWithReceipt(messageId,requesterId)){
+            is PulseResult.Success -> PulseResult.Success(result.value.message)
+            is PulseResult.Failure -> result
+        }
+
+    internal suspend fun deleteMessageWithReceipt(messageId: String, requesterId: String): PulseResult<DeleteResponse> {
         if (gateway().isBlank()) return offlineFailure
         return try {
             val res = http.delete(url("/api/messages/$messageId")) {
@@ -1373,7 +1658,10 @@ class PulseApi(
                 setBody(jsonOf("requesterId" to requesterId).toString())
             }
             val text = res.bodyAsText()
-            if (res.status.isSuccess()) PulseResult.Success(messageOf(text)) else failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
+            if (res.status.isSuccess()) {
+                val proof=runCatching{PulseJson.decodeFromString(DeletionEnvelope.serializer(),text).deletionReceipt}.getOrNull()
+                PulseResult.Success(DeleteResponse(messageOf(text),proof))
+            } else failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, e.message)
@@ -1582,8 +1870,10 @@ class PulseApi(
             },
         )
 
-    /** A call lease must never use a subsequent account's credentials. */
-    internal fun boundGroupCallClient(): PulseApi? {
+    /** A scoped operation must never use a subsequent account's credentials. */
+    internal fun boundGroupCallClient(): PulseApi? = boundAuthenticatedClient()
+
+    internal fun boundAuthenticatedClient(): PulseApi? {
         val origin = recoveryGateway().takeIf { it.isNotBlank() } ?: return null
         val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return null
         return PulseApi(http, { token }, { invalid ->
@@ -1591,7 +1881,9 @@ class PulseApi(
         }, { origin })
     }
 
-    internal fun groupCallBindingMatches(bound: PulseApi): Boolean =
+    internal fun groupCallBindingMatches(bound: PulseApi): Boolean = authenticatedBindingMatches(bound)
+
+    internal fun authenticatedBindingMatches(bound: PulseApi): Boolean =
         bearerToken() == bound.bearerToken() && recoveryGateway() == bound.recoveryGateway()
 
     private fun goGroupPath(room: String, action: String) =
@@ -1660,7 +1952,9 @@ class PulseApi(
         }
 
     /** POST /api/push/register { userId, platform: 'android', token } - upsert the FCM token. */
-    suspend fun registerPushToken(userId: String, token: String): PulseResult<Unit> =
+    suspend fun registerPushToken(userId: String, token: String,
+        quietHours: app.pulse.domain.push.PushQuietHours? = null, origin: String? = null,
+        credential: String? = null): PulseResult<Unit> =
         post(
             "/api/push/register",
             buildJsonObject {
@@ -1668,8 +1962,39 @@ class PulseApi(
                 put("platform", "android")
                 put("readStateHints", 1)
                 put("token", token)
+                // Omission clears the existing device window on the native gateway.
+                if (quietHours != null) put("quietHours", buildJsonObject {
+                    put("startMinute", quietHours.startMinute)
+                    put("endMinute", quietHours.endMinute)
+                    put("timeZone", quietHours.timeZone)
+                })
             },
+            boundOrigin = origin,
+            boundCredential = credential,
         )
+
+    // The device token and preferences must not follow a mutable gateway or
+    // a redirect. Probe the same frozen origin without sending a credential.
+    internal suspend fun registerBoundPushToken(scope: app.pulse.domain.push.PushRegistrationScope,
+        token: String, quietHours: app.pulse.domain.push.PushQuietHours?, credential: String,
+        current: () -> Boolean): PulseResult<Unit> {
+        val changed = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Device registration context changed")
+        if (!current()) return changed
+        val transport = http.config { followRedirects = false }
+        try {
+            val fixed = PulseApi(transport, bearerToken = bearerToken, onAuthInvalid = onAuthInvalid,
+                gateway = { scope.gateway })
+            val supported = if (quietHours != null) fixed.anuxeveGoBackend() else null
+            if (!current()) return changed
+            if (quietHours != null && supported == null) {
+                return PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "Gateway policy support is unknown")
+            }
+            return fixed.registerPushToken(scope.owner, token, quietHours.takeIf { supported == true },
+                scope.gateway, credential)
+        } finally {
+            transport.close()
+        }
+    }
 
     /** DELETE /api/push/register { token } - unregister on rotation/sign-out. */
     suspend fun unregisterPushToken(token: String): PulseResult<Unit> =
@@ -1915,7 +2240,7 @@ class PulseApi(
     private suspend fun anuxevePendingSparks(owner: String, after: String, direction: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
         get("/api/anuxeve/connections?filter=" + direction + "&ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after)) {
             app.pulse.protocol.AnuxeveSocialWire.page(
-                PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(), it), owner, after,
+                PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(), it), owner, after, direction,
             ).also { page -> require(page.connections.all { entry -> entry.state == direction }) }
         }
     suspend fun anuxeveTree(owner: String): PulseResult<app.pulse.protocol.AnuxeveTreeDto> =
@@ -1924,10 +2249,31 @@ class PulseApi(
         }
 
     private fun starlinkPath(owner:String,story:String)="/api/anuxeve/starlink/"+anuxeveQuery(story)+"?requesterId="+anuxeveQuery(owner)
-    suspend fun starlinkGraph(owner:String,story:String):PulseResult<app.pulse.protocol.StarlinkGraph> =
-        get(starlinkPath(owner,story)){
+    suspend fun starlinkGraph(owner:String,story:String,candidateCursor:String?):PulseResult<app.pulse.protocol.StarlinkGraph> =
+        get(starlinkPath(owner,story)+(candidateCursor?.let{"&candidateCursor="+anuxeveQuery(it)}?:"")){
             PulseJson.decodeFromString(app.pulse.protocol.StarlinkGraph.serializer(),it).confirmed(owner,story)
+                .also{graph->require(graph.candidateCursor==candidateCursor)}
         }
+    suspend fun openLinkedStory(owner:String, root:String, target:String, author:String):PulseResult<app.pulse.protocol.StoryItemDto> {
+        val storyID=Regex("[a-zA-Z0-9_-]{1,128}")
+        if (root == target || !storyID.matches(root) || !storyID.matches(target) || author.isBlank())
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Story unavailable.")
+        return get("/api/stories/$root/starlink/$target?requesterId="+anuxeveQuery(owner)) {
+            val receipt=PulseJson.decodeFromString(app.pulse.protocol.StarlinkOpenReceipt.serializer(),it)
+            val item=receipt.story
+            val path="/api/v2/stories/$target/media"
+            val mediaMatches=when(item.kind){
+                "image" -> item.imagePath==path && item.videoPath==null
+                "video" -> item.videoPath==path && item.imagePath==null
+                "text" -> item.imagePath==null && item.videoPath==null
+                else -> false
+            }
+            require(receipt.openVersion==1 && receipt.viewerId==owner && receipt.rootId==root &&
+                receipt.authorId==author && item.id==target && mediaMatches) { "Story unavailable." }
+            item
+        }
+    }
+
     suspend fun starlinkChange(owner:String,story:String,target:String,linked:Boolean,expected:Boolean):PulseResult<app.pulse.protocol.StarlinkGraph> =
         post(starlinkPath(owner,story),buildJsonObject{put("targetId",target);put("linked",linked);put("expectedLinked",expected)}){
             PulseJson.decodeFromString(app.pulse.protocol.StarlinkGraph.serializer(),it).confirmed(owner,story).also{graph->
@@ -1952,12 +2298,46 @@ class PulseApi(
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalReceipt.serializer(),it).confirmed(owner,action)}
+    suspend fun trophyShelf(owner: String, subject: String): PulseResult<app.pulse.protocol.TrophyShelfState> =
+        get("/api/anuxeve/profile-trophies/" + anuxeveQuery(subject)) {
+            PulseJson.decodeFromString(app.pulse.protocol.TrophyShelfState.serializer(), it).confirmed(owner, subject)
+        }
+
+    suspend fun makeTrophyShelfPrivate(owner:String,subject:String,revision:Long):PulseResult<app.pulse.protocol.TrophyShelfState> =
+        patch("/api/anuxeve/profile-trophies/"+anuxeveQuery(subject)+"/privacy",jsonOf("expectedRevision" to revision)){
+            PulseJson.decodeFromString(app.pulse.protocol.TrophyShelfState.serializer(),it).confirmed(owner,subject).also{state->
+                require(owner==subject&&state.visibility=="private"&&state.revision in revision..(revision+1))
+            }
+        }
+
+    suspend fun saveTrophyShelf(owner: String, subject: String, revision: Long, visibility: String,
+        featured: String): PulseResult<app.pulse.protocol.TrophyShelfState> =
+        post("/api/anuxeve/profile-trophies/" + anuxeveQuery(subject), buildJsonObject {
+            put("revision", revision)
+            put("visibility", visibility)
+            put("featured", featured)
+        }) {
+            PulseJson.decodeFromString(app.pulse.protocol.TrophyShelfState.serializer(), it).confirmed(owner, subject).also { current ->
+                require(current.canEdit && current.revision == revision + 1 &&
+                    current.visibility == visibility && current.featured == featured)
+            }
+        }
+
+    suspend fun profileVerification(owner: String, subject: String): PulseResult<app.pulse.protocol.ProfileVerificationDto> =
+        get("/api/anuxeve/profile-verification/" + anuxeveQuery(subject)) {
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileVerificationDto.serializer(), it).confirmed(owner, subject)
+        }
     suspend fun anuxeveCircles(owner:String,search:String,after:String):PulseResult<app.pulse.protocol.AnuxeveCircles> =
-        get("/api/anuxeve/story-circles?search="+anuxeveQuery(search)+"&after="+anuxeveQuery(after)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner)}
+        get("/api/anuxeve/story-circles?search="+anuxeveQuery(search)+"&after="+anuxeveQuery(after)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner,search,after)}
     suspend fun anuxeveCirclesSave(owner:String,mode:String,revision:Long,peerIds:List<String>):PulseResult<app.pulse.protocol.AnuxeveCircles> =
         post("/api/anuxeve/story-circles",buildJsonObject{
           put("mode",mode);put("revision",revision);put("peerIds",JsonArray(peerIds.map{JsonPrimitive(it)}))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet())}}
+    suspend fun nativePriorityContacts(owner:String,after:String?):PulseResult<app.pulse.protocol.NativePriorityList> =
+        get("/api/anuxeve/priority-contacts"+(after?.let{"?after="+anuxeveQuery(it)}?:"")) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativePriorityList.serializer(),it).confirmed(owner,after)
+        }
+
     suspend fun nativePriorityContact(owner: String, peer: String): PulseResult<app.pulse.protocol.NativePriorityContact> =
         get("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer)) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it).confirmed(owner, peer)
@@ -1977,22 +2357,68 @@ class PulseApi(
             put("userId", owner); put("filePath", path?.let { JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull)
             put("keepCurrent", keep); put("visibility", visibility); put("expectedRevision", revision)
         }) {
-            PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, owner)
+            PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, owner).also { receipt ->
+                val settings = requireNotNull(receipt.settings)
+                require(settings.visibility == visibility && settings.revision in revision..(revision + 1) &&
+                    settings.hasRecording == (keep || path != null))
+                if (path != null) {
+                    val asset = path.removePrefix("/api/uploads/").removeSuffix(".wav")
+                    require(receipt.clip?.path == "/api/uploads/voice-bio/$owner/$asset")
+                }
+            }
         }
+    suspend fun profileSoundtrack(owner: String, subject: String): PulseResult<app.pulse.protocol.ProfileSoundtrack> =
+        get("/api/anuxeve/profile-soundtrack/" + anuxeveQuery(subject)) {
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileSoundtrack.serializer(), it).confirmed(owner, subject)
+        }
+
+    suspend fun updateProfileSoundtrackVisibility(owner:String,visibility:String,revision:Long):PulseResult<app.pulse.protocol.ProfileSoundtrack> =
+        patch("/api/anuxeve/profile-soundtrack/"+anuxeveQuery(owner)+"/visibility",
+            jsonOf("userId" to owner,"visibility" to visibility,"expectedRevision" to revision)) {
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileSoundtrack.serializer(),it).confirmed(owner,owner).also{receipt->
+                val settings=requireNotNull(receipt.settings)
+                require(settings.hasRecording&&settings.visibility==visibility&&settings.revision in revision..(revision+1))
+            }
+        }
+
+    suspend fun saveProfileSoundtrack(owner: String, path: String?, visibility: String, revision: Long): PulseResult<app.pulse.protocol.ProfileSoundtrack> =
+        patch("/api/anuxeve/profile-soundtrack/" + anuxeveQuery(owner), buildJsonObject {
+            put("userId", owner)
+            put("filePath", path?.let { JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull)
+            put("visibility", visibility)
+            put("expectedRevision", revision)
+        }) {
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileSoundtrack.serializer(), it).confirmed(owner, owner).also { receipt ->
+                val settings = requireNotNull(receipt.settings)
+                require(settings.revision in revision..revision + 1 && settings.visibility == visibility)
+                val expected = path?.removePrefix("/api/uploads/")?.removeSuffix(".wav")
+                require(if (expected == null) !settings.hasRecording && receipt.clip == null
+                    else receipt.clip?.path == "/api/uploads/profile-soundtrack/$owner/$expected")
+            }
+        }
+
+    suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip): PulseResult<ByteArray> =
+        if (clip.validFor(subject)) boundedProfileWav(clip.path)
+        else PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Soundtrack address could not be verified.")
+
     suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip): PulseResult<ByteArray> {
-        val limit = 480_044
         if (!Regex("[A-Za-z0-9_-]{1,128}").matches(subject) || !clip.validFor(subject)) {
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio address could not be verified.")
         }
+        return boundedProfileWav(clip.path)
+    }
+
+    private suspend fun boundedProfileWav(path: String): PulseResult<ByteArray> {
+        val limit = 480_044
         if (gateway().isBlank()) return offlineFailure
         return try {
-            http.prepareGet(url(clip.path)) { authHeader(); timeout { requestTimeoutMillis = 15_000 } }.execute { res ->
+            http.prepareGet(url(path)) { authHeader(); timeout { requestTimeoutMillis = 15_000 } }.execute { res ->
                 if (!res.status.isSuccess()) {
                     return@execute failureOf(res.status.value, res.bodyAsText(), res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
                 }
                 if (res.status.value != 200 || res.headers[HttpHeaders.ContentType]?.substringBefore(';') != "audio/wav" ||
                     (res.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > limit) {
-                    return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid voice bio audio.")
+                    return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid profile audio.")
                 }
                 val sink = java.io.ByteArrayOutputStream()
                 val channel = res.bodyAsChannel()
@@ -2001,10 +2427,10 @@ class PulseApi(
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     val n = channel.readAvailable(scratch, 0, scratch.size)
                     if (n < 0) break
-                    if (sink.size() + n > limit) return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio is too large.")
+                    if (sink.size() + n > limit) return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Profile audio is too large.")
                     sink.write(scratch, 0, n)
                 }
-                if (sink.size() < 16_044) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio is incomplete.")
+                if (sink.size() < 16_044) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Profile audio is incomplete.")
                 else PulseResult.Success(sink.toByteArray())
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -2020,26 +2446,47 @@ class PulseApi(
         post("/api/anuxeve/profile-world/"+anuxeveQuery(owner),buildJsonObject{
             put("treeOverride",settings.treeOverride?.let{ kotlinx.serialization.json.JsonPrimitive(it) }?:kotlinx.serialization.json.JsonNull)
             put("music",settings.music);put("musicVisibility",settings.musicVisibility);put("revision",settings.revision)
-            settings.scene?.let{put("scene",buildJsonObject{put("theme",it.theme);put("visibility",it.visibility)})}
+            settings.scene?.let{put("scene",buildJsonObject{
+                put("theme",it.theme);put("visibility",it.visibility)
+                it.atmosphere?.let { value -> put("atmosphere",value) }
+            })}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,owner).also{r->
             val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride&&(settings.scene==null||next.scene==settings.scene))
         }}
-    suspend fun anuxeveSupport(owner:String,ticketId:String?):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
-        get("/api/anuxeve/support"+(ticketId?.let{"?ticketId="+anuxeveQuery(it)}?:"")){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,ticketId)}
+    suspend fun anuxeveSupport(owner:String,ticketId:String?,cursor:String?):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
+        get("/api/anuxeve/support"+(ticketId?.let{"?ticketId="+anuxeveQuery(it)}?:cursor?.let{"?cursor="+anuxeveQuery(it)}?:"")){
+            val receipt=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,ticketId)
+            require(receipt.pageCursor==cursor&&(ticketId!=null||receipt.ticket==null))
+            receipt
+        }
     suspend fun anuxeveSupportWrite(owner:String,input:app.pulse.protocol.AnuxeveSupportWrite):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
         post("/api/anuxeve/support",buildJsonObject{
             put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId);put("subject",input.subject);put("category",input.category);put("body",input.body)
+            input.closeReview?.let { put("closeReview",it) }
+            input.messageReceiptVersion?.let { put("messageReceiptVersion",it) }
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,input.ticketId.ifBlank{null}).also{r->
             val ticket=requireNotNull(r.ticket)
-            if(input.action=="close")require(ticket.state=="closed")
+            if(input.action=="close")require(input.ticketId.isNotBlank()&&ticket.state=="closed"&&
+                (input.closeReview==null||(r.closedFromReview==input.closeReview&&r.closeClientId==input.clientId)))
             if(input.action=="create")require(ticket.subject==input.subject&&ticket.category==input.category)
-            if(input.action!="close")require(r.messages.any{m->m.role=="user"&&m.body==input.body})
+            if(input.action!="close"){
+                val accepted=r.acceptedMessageId
+                require(input.messageReceiptVersion==1&&r.messageReceiptVersion==1&&r.messageClientId==input.clientId&&
+                    !accepted.isNullOrBlank()&&r.messages.any{m->m.id==accepted&&m.role=="user"&&m.body==input.body})
+            }
         }}
+    suspend fun anuxeveSupportOperation(owner:String,input:app.pulse.protocol.AnuxeveSupportOperation):PulseResult<app.pulse.protocol.AnuxeveSupportOperationReceipt> =
+        post("/api/anuxeve/support/receipt",buildJsonObject{
+            put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId)
+        }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportOperationReceipt.serializer(),it).confirmed(owner,input)}
     suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
     suspend fun anuxeveUploadQuota(owner:String):PulseResult<app.pulse.protocol.AnuxeveUploadQuota> = get("/api/anuxeve/membership/upload-quota"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveUploadQuota.serializer(),it).confirmed(owner)}
-    suspend fun anuxeveSecurity(owner:String,revoke:Boolean):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{
+    suspend fun anuxeveSecurity(owner:String,revoke:Boolean,review:String?=null):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{
         val decode:(String)->app.pulse.protocol.AnuxeveSecurityReceipt={PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSecurityReceipt.serializer(),it).confirmed(owner,revoke)}
-        return if(revoke)post("/api/anuxeve/auth/security",buildJsonObject{put("action","revoke-others")}){decode(it)} else get("/api/anuxeve/auth/security"){decode(it)}
+        return if(revoke)post("/api/anuxeve/auth/security",buildJsonObject{
+            put("action","revoke-others")
+            if (review != null) put("review", review)
+        }){decode(it)} else get("/api/anuxeve/auth/security"){decode(it)}
     }
     suspend fun anuxeveMembership(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveMembership> =
         get("/api/anuxeve/membership/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveMembership.serializer(),it).confirmed(owner,subject)}
@@ -2051,9 +2498,19 @@ class PulseApi(
     suspend fun anuxeveExpressionSave(owner:String,style:app.pulse.protocol.AnuxeveProfileExpression):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt> =
         post(expressionPath(owner,owner),buildJsonObject{
             put("mood",style.mood);put("aura",style.aura);put("bioStyle",style.bioStyle);put("visibility",style.visibility);put("revision",style.revision)
+            style.layout?.let { put("layout",it) }
+            style.nameMotion?.let { put("nameMotion",it) }
+            style.avatarExpression?.let { put("avatarExpression",it) }
+            style.bioFont?.let { put("bioFont",it) }
+            style.bioGradient?.let { put("bioGradient",it) }
+            style.bioAnimated?.let { put("bioAnimated",it) }
         }){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveExpressionReceipt.serializer(),it).confirmed(owner,owner).also{r->
-                require(r.style==style.copy(revision=style.revision+1))
+                require(r.style==style.copy(revision=style.revision+1,layout=style.layout ?: r.style.layout,
+                    nameMotion=style.nameMotion ?: r.style.nameMotion,
+                    avatarExpression=style.avatarExpression ?: r.style.avatarExpression, avatarMotion=r.style.avatarMotion,
+                    bioFont=style.bioFont ?: r.style.bioFont, bioGradient=style.bioGradient ?: r.style.bioGradient,
+                    bioAnimated=style.bioAnimated ?: r.style.bioAnimated))
             }
         }
 
@@ -2062,16 +2519,50 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->require(r.ownerId==owner);r.preference.confirmed() }
         }
     suspend fun anuxeveDiscoverySave(owner:String,pref:app.pulse.protocol.AnuxeveDiscoveryPreference):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
-        post("/api/anuxeve/discovery",buildJsonObject{put("visibility",pref.visibility);put("region",pref.region ?: "");put("revision",pref.revision)}){
+        post("/api/anuxeve/discovery",buildJsonObject{
+            put("visibility",pref.visibility);put("region",pref.region ?: "");put("revision",pref.revision)
+            pref.worldwideRegion?.let { put("worldwideRegion",it) }
+        }){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->
-                require(r.ownerId==owner && r.preference.revision==pref.revision+1 && r.preference.visibility==pref.visibility);r.preference.confirmed()
+                require(r.ownerId==owner && r.preference.revision==pref.revision+1 && r.preference.visibility==pref.visibility &&
+                    (pref.worldwideRegion==null || r.worldwideRegionInput==pref.worldwideRegion) &&
+                    (pref.worldwideRegion?.isBlank()!=true || r.preference.worldwideRegion==null));r.preference.confirmed()
             }
         }
-    suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> =
-        get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)){
+    suspend fun nativeActivity(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveActivityPresence> =
+        get("/api/anuxeve/activity/"+anuxeveQuery(subject)){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveActivityPresence.serializer(),raw).confirmed(owner,subject)
+        }
+    suspend fun setNativeActivitySharing(owner:String,sharing:Boolean,revision:Long,id:String):PulseResult<app.pulse.protocol.AnuxeveActivityPresence> =
+        patch("/api/anuxeve/activity/"+anuxeveQuery(owner),jsonOf("sharing" to sharing,"revision" to revision,"operationId" to id)){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveActivityPresence.serializer(),raw).confirmed(owner,owner).also {
+                require(it.operationId==id&&it.sharing==sharing&&it.revision==revision+1)
+            }
+        }
+
+    suspend fun discoveryBoost(owner:String):PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
+        get("/api/anuxeve/discovery/boost"){
+            PulseJson.decodeFromString(app.pulse.protocol.DiscoveryBoostReceipt.serializer(),it).confirmed(owner)
+        }
+    suspend fun setDiscoveryBoost(owner:String,active:Boolean,revision:Long,clientId:String):PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
+        patch("/api/anuxeve/discovery/boost",jsonOf("userId" to owner,"active" to active,"expectedRevision" to revision,"clientId" to clientId)){
+            PulseJson.decodeFromString(app.pulse.protocol.DiscoveryBoostReceipt.serializer(),it).confirmed(owner,clientId)
+                .also{r->require(r.revision > revision && (active || !r.active))}
+        }
+    suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> =
+        get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+
+            (inRegion?.let { "&inRegion="+anuxeveQuery(it) } ?: "")){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).also { r->
+                val proof=r.proof
+                require(proofRevision==null||proof!=null)
+                if(proof!=null)require(proof.version==1&&proof.query==query&&proof.after==after&&
+                    proof.revision>=0&&(proofRevision==null||proof.revision==proofRevision))
                 val ids=r.people.map{p->p.id}
-                require(r.ownerId==owner && r.scope==scope && ids.size<=30 && ids.distinct().size==ids.size &&
+                val featured=r.spotlights.map{p->p.id}
+                require(featured.size<=6 && featured.distinct().size==featured.size &&
+                    featured.all{p->p.isNotBlank() && p!=owner} &&
+                    (featured.isEmpty() || (scope=="global" && after.isEmpty() && query.isBlank() && inRegion==null)))
+                require(r.ownerId==owner && r.scope==scope && r.regionQuery==inRegion && ids.size<=30 && ids.distinct().size==ids.size &&
                     ids.all{ id->id.isNotBlank() && id!=owner && id>after} && ids==ids.sorted() &&
                     (r.nextCursor==null || (ids.size==30 && r.nextCursor==ids.last())))
             }
@@ -2159,6 +2650,16 @@ class PulseApi(
                 if (intentAt != null) put("intentAt", intentAt)
             },
         ) { blockReceipt(it, actorId, targetId, false) }
+
+    suspend fun unblockReviewed(targetId: String, actorId: String, blockedAt: String): PulseResult<BlockStateDto> =
+        post("/api/users/" + anuxeveQuery(targetId) + "/block-review", buildJsonObject {
+            put("userId", actorId)
+            put("blockedAt", blockedAt)
+        }) {
+            val confirmation = PulseJson.parseToJsonElement(it) as? JsonObject
+            require(confirmation?.get("reviewedBlockedAt") == JsonPrimitive(blockedAt)) { "The reviewed block was not confirmed." }
+            blockReceipt(it, actorId, targetId, false)
+        }
 
     /** GET /api/users/{id}/blocks?userId= - self-service list (403 otherwise). */
     suspend fun blockedAccounts(ownerId: String): PulseResult<BlockedPageDto> =
@@ -3438,20 +3939,37 @@ class PulseApi(
         }
 
     /** PATCH /api/conversations/{id}/disappearing { userId, ttlSeconds } - any participant; presets 0/1d/7d/30d. */
-    suspend fun setDisappearingTtl(conversationId: String, userId: String, ttlSeconds: Int): PulseResult<ConversationSummaryDto> =
+    suspend fun setDisappearingTtl(conversationId: String, userId: String, ttlSeconds: Int,
+        reviewed: app.pulse.domain.model.RoomTimerReview): PulseResult<ConversationSummaryDto> =
         patch(
             "/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8") + "/disappearing",
-            jsonOf("userId" to userId, "ttlSeconds" to ttlSeconds),
-        ) {
-            PulseJson.decodeFromString(
-                ConversationSummaryDto.serializer(),
-                PulseJson.parseToJsonElement(it).unwrapOrRoot("conversation").toString(),
-            ).also { result ->
-                val applied = result.ttlSeconds
-                if (result.id != conversationId || result.members.none { member -> member.id == userId } || applied == null || applied !in listOf(0, 86_400, 604_800, 2_592_000)) {
-                    throw kotlinx.serialization.SerializationException("Disappearing-message setting was not confirmed")
+            buildJsonObject {
+                put("userId", userId); put("ttlSeconds", ttlSeconds)
+                reviewed.revision?.let {
+                    put("expectedTtlSeconds", reviewed.seconds)
+                    put("expectedTtlRevision", it)
                 }
+            },
+        ) {
+            val raw = PulseJson.parseToJsonElement(it) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Missing room timer response")
+            val result = PulseJson.decodeFromString(
+                ConversationSummaryDto.serializer(), raw.unwrapOrRoot("conversation").toString(),
+            )
+            val revision = reviewed.revision
+            val accepted = raw["timerReceipt"] as? JsonObject
+            val next = revision?.takeIf { it >= 0 && it < Long.MAX_VALUE }?.let { it + if (ttlSeconds == reviewed.seconds) 0 else 1 }
+            if (result.id != conversationId || result.members.none { member -> member.id == userId } ||
+                result.ttlSeconds != ttlSeconds ||
+                (revision != null && (next == null || result.ttlRevision != next ||
+                    accepted == null || accepted["version"] != JsonPrimitive(1) ||
+                    accepted["conversationId"] != JsonPrimitive(conversationId) || accepted["userId"] != JsonPrimitive(userId) ||
+                    accepted["previousTtlSeconds"] != JsonPrimitive(reviewed.seconds) ||
+                    accepted["previousTtlRevision"] != JsonPrimitive(revision) ||
+                    accepted["ttlSeconds"] != JsonPrimitive(ttlSeconds) || accepted["ttlRevision"] != JsonPrimitive(next)))) {
+                throw kotlinx.serialization.SerializationException("Disappearing-message setting was not confirmed. Refresh room info.")
             }
+            result
         }
 
     /** PATCH /api/conversations/{id}/slow-mode { userId, seconds } - admin-only; presets 0/5/10/30/60/300. */

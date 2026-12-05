@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.pulse.ui.DockIconStyle
 
 /**
  * R66/R73 - the artboard dock exactly as nav-router.tsx CapsuleNav renders
@@ -61,6 +62,7 @@ internal fun MirrorDock(
     onFab: () -> Unit,
     modifier: Modifier = Modifier,
     incomingSparks: Int = 0,
+    iconStyle: DockIconStyle = DockIconStyle.CLASSIC,
 ) {
     Row(
         modifier.navigationBarsPadding().padding(horizontal=8.dp,vertical=8.dp)
@@ -68,8 +70,8 @@ internal fun MirrorDock(
             .border(1.dp,BotanicalChrome.border,CircleShape).padding(4.dp),
         verticalAlignment=Alignment.CenterVertically,
     ){
-        MirrorDockItem(MirrorTab.Chats,"PChats","Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f))
-        MirrorDockItem(MirrorTab.Contacts,"PContacts","Explore",activeTab==MirrorTab.Contacts,0,onTab,Modifier.weight(1f))
+        MirrorDockItem(MirrorTab.Chats,"PChats","Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f),iconStyle)
+        MirrorDockItem(MirrorTab.Contacts,"PContacts","Explore",activeTab==MirrorTab.Contacts,0,onTab,Modifier.weight(1f),iconStyle)
         Box(Modifier.weight(1f),contentAlignment=Alignment.Center){
             Box(Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.fab)
                 .mirrorPressClick(onClick=onFab),contentAlignment=Alignment.Center){
@@ -82,8 +84,8 @@ internal fun MirrorDock(
                 )
             }
         }
-        MirrorDockItem(MirrorTab.Hub,"PBellRinging","Alerts",activeTab==MirrorTab.Hub,incomingSparks,onTab,Modifier.weight(1f))
-        MirrorDockItem(MirrorTab.Profile,"PProfile","Profile",activeTab==MirrorTab.Profile,0,onTab,Modifier.weight(1f))
+        MirrorDockItem(MirrorTab.Hub,"PBellRinging","Alerts",activeTab==MirrorTab.Hub,incomingSparks,onTab,Modifier.weight(1f),iconStyle)
+        MirrorDockItem(MirrorTab.Profile,"PProfile","Profile",activeTab==MirrorTab.Profile,0,onTab,Modifier.weight(1f),iconStyle)
     }
 }
 
@@ -97,6 +99,7 @@ private fun MirrorDockItem(
     badge: Int,
     onTab: (MirrorTab) -> Unit,
     modifier:Modifier=Modifier,
+    iconStyle: DockIconStyle,
 ) {
     val tint by animateColorAsState(
         // R94 - web DockTab truth (nav-router.tsx:426/429): active =
@@ -137,17 +140,13 @@ private fun MirrorDockItem(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box {
-                MirrorPhosphorIcon(
-                    phosphor,
-                    tint = tint,
-                    modifier = Modifier
-                        .offset(y = iconLift)
-                        .size(22.dp)
-                        .graphicsLayer {
-                            scaleX = iconScale
-                            scaleY = iconScale
-                        },
-                )
+                val art = Modifier.offset(y = iconLift).size(22.dp)
+                    .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
+                if (iconStyle == DockIconStyle.CLASSIC) {
+                    MirrorPhosphorIcon(phosphor, tint = tint, modifier = art)
+                } else {
+                    MirrorNavigationGlyph(tab, iconStyle, tint, art)
+                }
                 // web badge pop: scale 0.4 -> 1 (bouncy) on appear, swap on change
                 androidx.compose.animation.AnimatedVisibility(
                     visible = badge > 0,

@@ -1,15 +1,14 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.MagicGestureMessage
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.ui.LocalPulseReducedMotion
@@ -20,27 +19,10 @@ import kotlinx.serialization.json.Json
 /** Visual-only reveal; the message still uses ordinary text transport. */
 @Composable
 internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,color:Color,mine:Boolean){
-    var revealed by remember(id,content){mutableStateOf(false)}
-    val motion = !LocalPulseReducedMotion.current
-    if (!magic) {
-        AnuxeveExplosiveReveal(id, content, mine, motion, color)
-        return
-    }
-    val gestures by MagicGestureDeviceSettings.observe()
-    Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-        if(!revealed){
-            Column(Modifier.fillMaxWidth().border(1.dp,color.copy(alpha=.25f),RoundedCornerShape(12.dp))
-                .clickable{revealed=true}.pointerInput(id){var distance=0f;detectHorizontalDragGestures(onDragStart={distance=0f},onDragEnd={if(kotlin.math.abs(distance)>36f)revealed=true}){change,delta->change.consume();distance+=delta}}
-                .padding(12.dp)){
-                Text("✧ Magic reveal",color=color,fontSize=14.sp)
-                Text("Swipe or tap · visual only",color=color.copy(alpha=.8f),fontSize=11.sp)
-            }
-            if (gestures.shake) AnuxeveShakeReveal(id,content,color){revealed=true}
-            if (gestures.blow) AnuxeveBlowReveal(id,content,color){revealed=true}
-        }else{
-            Text(content,color=color,fontSize=15.sp,lineHeight=20.sp)
-            Text("Cover again",color=color,fontSize=12.sp,modifier=Modifier.clickable{revealed=false}.padding(vertical=8.dp))
-        }
+    if (magic) {
+        MagicGestureMessage(id, content, color)
+    } else {
+        AnuxeveExplosiveReveal(id, content, mine, !LocalPulseReducedMotion.current, color)
     }
 }
 
@@ -49,5 +31,14 @@ internal fun interactiveMessageEffect(message: Message): String? {
         (message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true)) return null
     val raw = message.payload ?: return null
     return runCatching { Json.decodeFromString(EffectPayloadDto.serializer(), raw).effect }
-        .getOrNull()?.takeIf { it == "magic" || it == "explosive" }
+        .getOrNull()?.takeIf { it == "magic" || it == "explosive" || it == EmojiBurstStyle.Wire || it == MirrorMessageEffect.WHISPERLINE.wire }
+}
+
+@Composable
+internal fun AnuxeveWhisperline(content: String, ink: Color) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.border(1.dp, ink.copy(alpha = .26f), RoundedCornerShape(10.dp)).padding(9.dp)) {
+        Text("Whisperline", color = ink, fontSize = 11.sp)
+        Text(content, color = ink, fontSize = 15.sp, lineHeight = 20.sp)
+    }
 }

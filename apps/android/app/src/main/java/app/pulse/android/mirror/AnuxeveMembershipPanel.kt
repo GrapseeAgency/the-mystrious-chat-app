@@ -17,6 +17,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveMembership
 import kotlinx.coroutines.delay
@@ -27,30 +30,44 @@ import kotlinx.coroutines.currentCoroutineContext
 @Composable
 internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier){
  val epoch=repository.attachmentSessionKey()
+ val lifecycle=LocalLifecycleOwner.current.lifecycle
+ val phase by lifecycle.currentStateFlow.collectAsState()
  val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
  var info by remember(bound,subject,epoch){mutableStateOf<AnuxeveMembership?>(null)}
  var quota by remember(bound,subject,epoch){mutableStateOf<app.pulse.protocol.AnuxeveUploadQuota?>(null)}
  var error by remember(bound,subject,epoch){mutableStateOf(false)}
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
+ var loaded by remember(bound,subject,epoch){mutableStateOf(false)}
  val own=viewer==subject
  fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==viewer
- LaunchedEffect(bound,subject,epoch,retry){
-  while(current()){
-   val r=bound.anuxeveMembership(subject)
-   currentCoroutineContext().ensureActive()
-   if(!current())return@LaunchedEffect
-   info=r.getOrNull();error=r.isFailure
-   if(own&&info!=null){val q=bound.anuxeveUploadQuota();currentCoroutineContext().ensureActive();if(!current())return@LaunchedEffect;quota=q.getOrNull()}
-   delay(15000)
+ LaunchedEffect(bound,subject,epoch,retry,lifecycle){
+  if(!own)return@LaunchedEffect
+  lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+   loaded=false;error=false;info=null;quota=null
+   try{
+    while(current()){
+     val member=bound.anuxeveMembership(subject).getOrNull()
+     currentCoroutineContext().ensureActive()
+     if(!current())break
+     val allowance=if(member==null)null else bound.anuxeveUploadQuota().getOrNull()
+     currentCoroutineContext().ensureActive()
+     if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))break
+     info=member
+     quota=allowance?.takeIf{it.ownerId==viewer&&it.tier==member?.tier&&
+       runCatching{java.time.Instant.parse(it.resetsAt).isAfter(java.time.Instant.now())}.getOrDefault(false)}
+     error=member==null;loaded=true
+     delay(15000)
+    }
+   }finally{info=null;quota=null;loaded=false}
   }
  }
- if(!current())return
+ if(!own||!current()||!phase.isAtLeast(Lifecycle.State.RESUMED))return
  val value=info
  if(value==null){
-  if(own&&error)TextButton(onClick={retry++}){Text("Membership unavailable · Retry",color=BotanicalChrome.accent)}
+  if(error&&loaded)TextButton(onClick={retry++}){Text("Membership unavailable · Retry",color=BotanicalChrome.accent)}
+  else Text("Loading membership…",style=MaterialTheme.typography.bodySmall,color=BotanicalChrome.muted)
   return
  }
- if(!own&&value.badge=="none")return
  val shape = RoundedCornerShape(16.dp)
  Column(
   modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
@@ -131,57 +148,179 @@ private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String){
   listOf("Messages sent" to m.sent,"Messages received" to m.received,"Messages with confirmed reads" to m.confirmedReads,"Active stories" to m.activeStories,"Visible story receipts" to m.visibleStoryReceipts,"Current connections" to m.connections).forEach{(label,count)->
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label,color=BotanicalChrome.muted,modifier=Modifier.weight(1f));Text(count.toString(),color=BotanicalChrome.text)}
   }
-  Text("Retained messages and current privacy permissions only. Stories and connections reflect current activity.",style=MaterialTheme.typography.bodySmall,color=BotanicalChrome.muted)
+  Text("Only messages you can currently access are counted. View-once and masked messages are excluded.",style=MaterialTheme.typography.bodySmall,color=BotanicalChrome.muted)
  }else if(failed)TextButton(onClick={retry++}){Text("Analytics unavailable · Retry",color=BotanicalChrome.accent)}else CircularProgressIndicator(Modifier.size(20.dp),color=BotanicalChrome.accent)
 }
+
+private data class SupportCloseReview(
+ val ticket: String, val version: String, val subject: String,
+)
 
 @Composable
 internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifier:Modifier=Modifier){
  val epoch=repository.attachmentSessionKey()
+ // The account repository owns an immutable credential and gateway.
  val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
- key(owner,epoch){
+ val lifecycle=LocalLifecycleOwner.current.lifecycle
+ val phase by lifecycle.currentStateFlow.collectAsState()
+ key(owner,epoch,bound){
   var data by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportReceipt?>(null)}
   var busy by remember{mutableStateOf(false)}
   var error by remember{mutableStateOf<String?>(null)}
   var subject by remember{mutableStateOf("")}
   var body by remember{mutableStateOf("")}
   var category by remember{mutableStateOf("help")}
-  var pending by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportWrite?>(null)}
+  var unresolved by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportOperation?>(null)}
+  var journalReady by remember{mutableStateOf(false)}
+  var confirmForget by remember{mutableStateOf(false)}
   var readFailed by remember{mutableStateOf(false)}
   var loadTarget by remember{mutableStateOf<String?>(null)}
-  var confirmClose by remember{mutableStateOf(false)}
+  var loadCursor by remember{mutableStateOf<String?>(null)}
+  var closeReview by remember{mutableStateOf<SupportCloseReview?>(null)}
+  var closeNeedsRefresh by remember{mutableStateOf(false)}
+  var helpOpen by remember { mutableStateOf(false) }
   val scope=rememberCoroutineScope()
   fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
-  suspend fun load(id:String?){
+  suspend fun load(id:String?,cursor:String?=null){
    if(!current()||busy)return
-   busy=true;error=null;readFailed=false;loadTarget=id
+   busy=true;error=null;readFailed=false;loadTarget=id;loadCursor=cursor
    try{
-    val result=bound.anuxeveSupport(id)
+    val result=bound.anuxeveSupport(id,cursor)
     currentCoroutineContext().ensureActive()
     if(current())result.onSuccess{
-     if(data?.ticket?.id!=it.ticket?.id){body="";pending=null}
+     closeReview=null;closeNeedsRefresh=false
+     if(data?.ticket?.id!=it.ticket?.id){body=""}
      data=it
     }.onFailure{
      readFailed=true;error="Couldn't load support. Your draft is unchanged."
     }
    }finally{busy=false}
   }
+  suspend fun reloadJournal(){
+   if(!current())return
+   try{
+    val saved=bound.anuxeveSupportPending()
+    if(current()){unresolved=saved;journalReady=true}
+   }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+   catch(_:Exception){if(current())journalReady=false}
+  }
   fun submit(action:String){
-   if(busy||!current())return
-   val draft=app.pulse.protocol.AnuxeveSupportWrite(action=action,ticketId=data?.ticket?.id?:"",subject=if(action=="create")subject.trim()else "",category=category,body=if(action=="close")""else body.trim())
-   val input=pending?.takeIf{it.copy(clientId="")==draft}?:draft.copy(clientId=java.util.UUID.randomUUID().toString())
-   pending=input;busy=true;error=null;readFailed=false
+   if(busy||!current()||!journalReady||unresolved!=null||data?.messageReceiptVersion!=1||data?.recoveryVersion!=1||
+      !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+   val reference=app.pulse.protocol.AnuxeveSupportOperation(action,java.util.UUID.randomUUID().toString(),
+      if(action=="reply")data?.ticket?.id ?: return else "")
+   val input=app.pulse.protocol.AnuxeveSupportWrite(action=action,ticketId=reference.ticketId,clientId=reference.clientId,
+      subject=if(action=="create")subject.trim() else "",category=category,body=body.trim(),messageReceiptVersion=1)
+   busy=true;error=null;readFailed=false
    scope.launch{
-    try{val r=bound.anuxeveSupportWrite(input);currentCoroutineContext().ensureActive();if(current()){r.onSuccess{data=it;pending=null;body="";subject=""}.onFailure{error="Request not confirmed. Retry the same request."}}}finally{busy=false}
+    try{
+     bound.recordAnuxeveSupportPending(reference)
+     if(!current())return@launch
+     unresolved=reference
+     if(!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+     val receipt=bound.anuxeveSupportWrite(input).getOrNull()
+     currentCoroutineContext().ensureActive()
+     if(!current())return@launch
+     if(receipt==null){error="Send not confirmed. Check the last send before trying again.";return@launch}
+     data=receipt;body="";subject=""
+     try{
+      bound.forgetAnuxeveSupportPending(reference)
+      if(current())unresolved=null
+     }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+     catch(_:Exception){if(current())error="The send was accepted, but tracking couldn’t be cleared. Check the last send."}
+    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+    catch(_:Exception){
+     if(current()){
+      reloadJournal()
+      error="Couldn’t complete the support send. Check its status before sending again."
+     }
+    }finally{busy=false}
    }
   }
-  LaunchedEffect(bound){load(null)}
+  fun checkLastSend(reference:app.pulse.protocol.AnuxeveSupportOperation){
+   if(busy||!current()||unresolved!=reference||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+   busy=true;error=null;readFailed=false
+   scope.launch{
+    try{
+     if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+     val proof=bound.anuxeveSupportOperation(reference).getOrThrow()
+     if(!current())return@launch
+     val ticket=proof.ticketId
+     if(proof.state!="accepted"||ticket==null){
+      error="The server hasn’t confirmed this send. It could still arrive."
+      return@launch
+     }
+     val receipt=bound.anuxeveSupport(ticket).getOrNull()
+     if(!current())return@launch
+     if(receipt==null||receipt.messages.none{it.id==proof.messageId&&it.role=="user"}){
+      error="The send was accepted, but the request couldn’t be opened. Check again to load it."
+      return@launch
+     }
+     bound.forgetAnuxeveSupportPending(reference)
+     if(current()){data=receipt;unresolved=null;body="";subject="";error="Last send confirmed."}
+    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+    catch(_:Exception){if(current())error="Couldn’t check the last send. No message was resent."}
+    finally{busy=false}
+   }
+  }
+  fun forgetLastSend(reference:app.pulse.protocol.AnuxeveSupportOperation){
+   if(busy||!current()||unresolved!=reference||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+   busy=true
+   scope.launch{
+    try{
+     bound.forgetAnuxeveSupportPending(reference)
+     if(current()){unresolved=null;error="Stopped tracking the last send on this device."}
+    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+    catch(_:Exception){if(current())error="Couldn’t stop tracking the last send."}
+    finally{busy=false}
+   }
+  }
+  fun submitClose(review:SupportCloseReview){
+   val ticket=data?.ticket ?: return
+   if(busy||closeNeedsRefresh||!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
+      data?.staff!=false||ticket.id!=review.ticket||ticket.state!="open"||ticket.closeReview!=review.version)return
+   val input=app.pulse.protocol.AnuxeveSupportWrite(action="close",ticketId=review.ticket,
+    clientId=java.util.UUID.randomUUID().toString(),closeReview=review.version)
+   busy=true;error=null;readFailed=false
+   scope.launch{
+    try{
+     if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+     val result=bound.anuxeveSupportWrite(input)
+     currentCoroutineContext().ensureActive()
+     if(!current())return@launch
+     val receipt=result.getOrNull()
+     if(receipt!=null&&receipt.ownerId==owner&&!receipt.staff&&receipt.ticket?.let{it.id==review.ticket&&it.state=="closed"}==true&&
+        receipt.closedFromReview==review.version&&receipt.closeClientId==input.clientId){
+      data=receipt;body=""
+     }else{
+      closeNeedsRefresh=true
+      error="Close not confirmed. Refresh the request and review it before trying again."
+     }
+    }finally{busy=false}
+   }
+  }
+  LaunchedEffect(phase){if(!phase.isAtLeast(Lifecycle.State.RESUMED)){closeReview=null;confirmForget=false}}
+  LaunchedEffect(bound){reloadJournal();load(null)}
   val shape = RoundedCornerShape(16.dp)
   if(current())Column(
    modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
    verticalArrangement=Arrangement.spacedBy(8.dp),
   ){
    Text("Support",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
+   TextButton(onClick = { helpOpen = !helpOpen }) {
+    Text(if (helpOpen) "Close Help Center" else "Help Center")
+   }
+   if (helpOpen) {
+    listOf(
+     "Reset your password" to "Choose Forgot password on the sign-in screen. Use the code from your inbox on the recovery screen. Never send a code or password to support.",
+     "Review drafts and queued sends" to "Open Settings → Chat to review drafts and queued messages before clearing or retrying them.",
+     "Review story visibility" to "Open Settings → Privacy → Story audience & close friends. Review who can see your story before you post.",
+     "Manage downloaded images" to "Open Settings → Data & Storage. Clearing the image cache does not delete your messages or saved files.",
+    ).forEach { (question, answer) ->
+     Text(question, style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
+     Text(answer, style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+    }
+   }
    Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    error?.let{
     Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
@@ -202,13 +341,40 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    )
    val linkColors=ButtonDefaults.textButtonColors(contentColor=BotanicalChrome.accent,disabledContentColor=BotanicalChrome.muted)
    val ticket=data?.ticket
+   val supportsRecovery=data?.messageReceiptVersion==1&&data?.recoveryVersion==1
+   val canConfirmMessages=supportsRecovery&&journalReady&&unresolved==null&&phase.isAtLeast(Lifecycle.State.RESUMED)
+   if(!journalReady&&!busy){
+    Text("Support send recovery is unavailable on this device.",color=BotanicalChrome.muted)
+    TextButton(onClick={scope.launch{reloadJournal()}}){Text("Retry opening recovery")}
+   }
+   unresolved?.let{reference->
+    Text("A previous send hasn’t been reconciled. Checking does not resend it.",color=BotanicalChrome.muted)
+    TextButton(enabled=!busy,onClick={checkLastSend(reference)}){Text("Check last send")}
+    TextButton(enabled=!busy,onClick={confirmForget=true}){Text("Stop tracking on this device")}
+   }
+   if(data!=null&&!supportsRecovery){
+    Text("This server can show requests but can’t confirm new messages. Update the server to send.",color=BotanicalChrome.muted)
+   }
    if(ticket==null){
-    data?.tickets?.forEach{t->TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(t.id)}}){Text(t.subject+" · "+t.state)}}
+    data?.let{page->
+     if(page.tickets.isEmpty()){
+      Text(if(page.pageCursor==null) "No support requests yet." else "No older requests on this page.",color=BotanicalChrome.muted)
+     }
+     page.tickets.forEach{t->TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(t.id)}}){Text(t.subject+" · "+t.state)}}
+     if(page.pageCursor!=null){
+      TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Most recent requests")}
+     }
+     page.nextCursor?.let{next->
+      TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null,next)}}){Text("Older requests")}
+     }
+    }
     if(data!=null){
+     Text(if (category == "issue") "Report an issue" else "Contact support", style = MaterialTheme.typography.titleSmall,
+      color = BotanicalChrome.text)
      listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy,colors=profileBotanicalChipColors())}}}
-     OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Details")},enabled=!busy,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&subject.isNotBlank()&&body.isNotBlank(),colors=actionColors,onClick={submit("create")}){Text("Submit request")}
+     OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy&&unresolved==null,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     Button(enabled=!busy&&canConfirmMessages&&subject.isNotBlank()&&body.isNotBlank(),colors=actionColors,onClick={submit("create")}){Text("Submit request")}
     }
    }else{
     TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Back to requests")}
@@ -216,8 +382,18 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     data?.messages?.forEach{m->Text(if(m.role=="staff")"Support team" else "You",style=MaterialTheme.typography.labelMedium,color=BotanicalChrome.muted);Text(m.body,color=BotanicalChrome.text)}
     if(ticket.state=="open"){
      OutlinedTextField(value=body,onValueChange={if(it.length<=2000)body=it},label={Text("Reply")},enabled=!busy,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&body.isNotBlank(),colors=actionColors,onClick={submit("reply")}){Text("Send reply")}
-     TextButton(enabled=!busy,colors=linkColors,onClick={confirmClose=true}){Text("Close request",color=MaterialTheme.colorScheme.error)}
+     Button(enabled=!busy&&canConfirmMessages&&body.isNotBlank(),colors=actionColors,onClick={submit("reply")}){Text("Send reply")}
+     val revision=ticket.closeReview
+     if(revision!=null&&!closeNeedsRefresh&&data?.staff==false){
+      TextButton(enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED),colors=linkColors,
+       onClick={closeReview=SupportCloseReview(ticket.id,revision,ticket.subject)}){
+       Text("Close request",color=MaterialTheme.colorScheme.error)
+      }
+     }else if(closeNeedsRefresh){
+      Text("Refresh before closing this request.",color=BotanicalChrome.muted)
+     }else{
+      Text("Reviewed closing isn’t available on this server.",color=BotanicalChrome.muted)
+     }
     }
    }
    if(busy){
@@ -226,17 +402,30 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      Text(if(data==null)"Loading support…" else "Updating support…",color=BotanicalChrome.muted)
     }
    }else{
-    TextButton(colors=linkColors,onClick={scope.launch{load(if(readFailed)loadTarget else ticket?.id)}}){
+    TextButton(colors=linkColors,onClick={scope.launch{load(if(readFailed)loadTarget else ticket?.id,if(readFailed)loadCursor else null)}}){
      Text(if(readFailed)"Retry loading support" else "Refresh support")
     }
    }
   }
-  if(confirmClose&&current())AlertDialog(
-   onDismissRequest={confirmClose=false},containerColor=BotanicalChrome.sheet,
-   titleContentColor=BotanicalChrome.text,textContentColor=BotanicalChrome.muted,
-   title={Text("Close this request?")},text={Text("You will no longer be able to reply to this thread.")},
-   confirmButton={TextButton(onClick={confirmClose=false;submit("close")}){Text("Close request",color=MaterialTheme.colorScheme.error)}},
-   dismissButton={TextButton(onClick={confirmClose=false}){Text("Cancel",color=BotanicalChrome.accent)}},
-  )
+  unresolved?.takeIf{confirmForget&&current()&&phase.isAtLeast(Lifecycle.State.RESUMED)}?.let{reference->
+   AlertDialog(
+    onDismissRequest={confirmForget=false},containerColor=BotanicalChrome.sheet,
+    title={Text("Stop tracking this send?")},
+    text={Text("This does not cancel the request. It may still arrive, and sending again could create a duplicate.")},
+    confirmButton={TextButton(enabled=!busy,onClick={confirmForget=false;forgetLastSend(reference)}){Text("Stop tracking")}},
+    dismissButton={TextButton(onClick={confirmForget=false}){Text("Keep tracking")}},
+   )
+  }
+  closeReview?.takeIf{current()&&phase.isAtLeast(Lifecycle.State.RESUMED)}?.let{review->
+   AlertDialog(
+    onDismissRequest={closeReview=null},containerColor=BotanicalChrome.sheet,
+    titleContentColor=BotanicalChrome.text,textContentColor=BotanicalChrome.muted,
+    title={Text("Close this request?")},text={Text("“"+review.subject+"” will remain readable, but you won’t be able to reply.")},
+    confirmButton={TextButton(enabled=!busy,onClick={closeReview=null;submitClose(review)}){
+     Text("Close request",color=MaterialTheme.colorScheme.error)
+    }},
+    dismissButton={TextButton(onClick={closeReview=null}){Text("Cancel",color=BotanicalChrome.accent)}},
+   )
+  }
  }
 }

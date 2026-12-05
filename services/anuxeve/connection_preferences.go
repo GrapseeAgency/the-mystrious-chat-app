@@ -137,10 +137,17 @@ func (s *server) connectionPreferences(w http.ResponseWriter, r *http.Request, w
 		value = next
 	}
 
+	count, err := countActiveConnections(ctx, tx, owner)
+	if err != nil {
+		return err
+	}
 	if err = tx.Commit(); err != nil {
 		return err
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
-	respond(w, 200, value)
+	respond(w, 200, struct {
+		connectionPreferences
+		ActiveConnections int64 `json:"activeConnections"`
+	}{connectionPreferences: value, ActiveConnections: count})
 	return nil
 }

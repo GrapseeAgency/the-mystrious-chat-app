@@ -427,11 +427,13 @@ internal fun MessageInfoSheet(
     message: Message,
     conversation: Conversation?,
     viewerId: String?,
+    showReceipts: Boolean,
+    exactReaders: List<String>?,
     onDismiss: () -> Unit,
 ) {
     val createdAtMs = PulseTime.epochMs(message.createdAt)
     val readers = app.pulse.domain.sync.messageInfoReaders(conversation?.members.orEmpty(), viewerId,
-        message.authorId, createdAtMs, message.readByMembershipIds)
+        message.authorId, createdAtMs, exactReaders.orEmpty())
     val seenBy = readers.seenBy
     val deliveredTo = readers.unconfirmed
     val nameOf = { id: String ->
@@ -470,22 +472,30 @@ internal fun MessageInfoSheet(
                     )
                 }
             }
-            item {
-                SectionLabel("Seen by · ${seenBy.size}")
-            }
-            if (seenBy.isEmpty()) {
-                item { EmptyHint("No read receipts yet") }
+            if (!showReceipts) {
+                item { EmptyHint("Read receipts are turned off.") }
+            } else if (message.hasUnrevealedMask) {
+                item { EmptyHint("Read receipts are hidden until the sender reveals their identity.") }
+            } else if (exactReaders == null && !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
+                item { EmptyHint("Read receipts are not available right now.") }
             } else {
-                items(seenBy, key = { "seen-" + it.id }) { member ->
-                    MemberRow(member, check = true)
+                item {
+                    SectionLabel("Seen by · ${seenBy.size}")
                 }
-            }
-            item { SectionLabel("No read confirmation · ${deliveredTo.size}") }
-            if (deliveredTo.isEmpty()) {
-                item { EmptyHint(if (seenBy.isEmpty()) "No recipient information" else "Everyone has seen this message") }
-            } else {
-                items(deliveredTo, key = { "del-" + it.id }) { member ->
-                    MemberRow(member, check = false)
+                if (seenBy.isEmpty()) {
+                    item { EmptyHint("No read receipts yet") }
+                } else {
+                    items(seenBy, key = { "seen-" + it.id }) { member ->
+                        MemberRow(member, check = true)
+                    }
+                }
+                item { SectionLabel("No read confirmation · ${deliveredTo.size}") }
+                if (deliveredTo.isEmpty()) {
+                    item { EmptyHint(if (seenBy.isEmpty()) "No recipient information" else "Everyone has seen this message") }
+                } else {
+                    items(deliveredTo, key = { "del-" + it.id }) { member ->
+                        MemberRow(member, check = false)
+                    }
                 }
             }
             item { SectionLabel("Reactions · ${message.reactions.size}") }

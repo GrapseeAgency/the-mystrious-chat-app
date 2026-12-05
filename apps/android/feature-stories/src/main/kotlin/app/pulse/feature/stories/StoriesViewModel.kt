@@ -147,19 +147,29 @@ class StoriesViewModel @Inject constructor(
         if (!acceptsComposer(session)) throw CancellationException("The original story account ended")
     }
 
-    /** The calling presentation owns the coroutine; never detach its upload/post into viewModelScope. */
-    suspend fun publishStory(caption: String, background: String?, imagePath: String?, session: ComposerSession, music: String = "none", videoPath: String? = null, videoSticker: String = "none", videoFilter: String = "original"): Result<Unit> {
+    suspend fun storyAudience(session: ComposerSession): Result<app.pulse.protocol.StoryAudienceReview?> {
         requireComposer(session)
-        val result = if (videoPath != null) session.account.createVideoStoryWithStyle(caption, videoPath, music, videoSticker, videoFilter)
+        val result = session.account.storyPublicationAudience()
+        requireComposer(session)
+        return result
+    }
+
+    /** The calling presentation owns the coroutine; never detach its upload/post into viewModelScope. */
+    suspend fun publishStory(caption: String, background: String?, imagePath: String?, session: ComposerSession, music: String = "none", videoPath: String? = null, videoSticker: String = "none", videoFilter: String = "original",
+        audience: app.pulse.protocol.StoryAudienceReview? = null): Result<Unit> {
+        requireComposer(session)
+        val result = if (audience != null) session.account.publishStoryWithAudience(caption, background, imagePath,
+            music, videoPath, videoSticker, videoFilter, audience)
+        else if (videoPath != null) session.account.createVideoStoryWithStyle(caption, videoPath, music, videoSticker, videoFilter)
             else session.account.createStoryWithMusic(caption, background, imagePath, music)
         requireComposer(session)
         if (result.isSuccess) refresh(quiet = true)
         return result.map { Unit }
     }
 
-    suspend fun uploadStoryImage(dataUrl: String, session: ComposerSession): Result<String> {
+    suspend fun uploadStoryImage(dataUrl:String,clientKey:String,session:ComposerSession):Result<String> {
         requireComposer(session)
-        val result = session.account.uploadMedia(dataUrl)
+        val result = session.account.uploadStoryPhoto(dataUrl,clientKey)
         requireComposer(session)
         return result
     }

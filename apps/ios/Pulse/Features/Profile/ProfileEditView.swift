@@ -67,6 +67,7 @@ struct ProfileEditView: View {
     @ObservedObject var prefs: PulsePrefs
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var editorTextSize
 
     // field limits - the exact server contract (users/[id] route.ts)
     static let nameMax = 32
@@ -97,6 +98,13 @@ struct ProfileEditView: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var avatarUploading = false
     @State private var avatarPreview: UIImage?
+    @State private var removalReview:MediaRemovalReview?
+    @State private var confirmingRemoval=false
+    private struct MediaRemovalReview{
+        let owner:ProfileMutationGate.Owner
+        let cover:Bool
+        let path:String
+    }
 
     // Cover bytes retain a real 2:1 crop, rather than uploading a square avatar.
     @State private var coverItem: PhotosPickerItem?
@@ -150,7 +158,19 @@ struct ProfileEditView: View {
                 }
             }
             .onAppear(perform: seedFromViewer)
-            .onDisappear(perform: stopOperations)
+            .onDisappear {
+                removalReview=nil;confirmingRemoval=false;stopOperations()
+            }
+            .alert("Remove this profile photo?",isPresented:$confirmingRemoval,presenting:removalReview){review in
+                Button("Remove",role:.destructive){
+                    removalReview=nil
+                    guard currentOwner==review.owner,(review.cover ? viewer?.coverImage : viewer?.avatar)==review.path else{return}
+                    launchOperation { await changeMedia(nil, cover:review.cover, removal:review) }
+                }
+                Button("Keep photo",role:.cancel){removalReview=nil}
+            }message:{review in
+                Text(review.cover ? "Your profile will show its standard cover instead." : "Your initials and avatar color will appear instead.")
+            }
             .onChange(of: session.sessionGeneration) { _, _ in stopOperations(); dismiss() }
             .onChange(of: prefs.viewer?.id) { _, _ in stopOperations(); dismiss() }
             // Section 13 item 8 - every edit stages UNSAVED intent against
@@ -176,8 +196,9 @@ struct ProfileEditView: View {
     // ── sections ─────────────────────────────────────────────
 
     private var identitySection: some View {
-        Section("Identity") {
-            HStack(spacing: 14) {
+        let controls=editorTextSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment:.leading,spacing:8)) : AnyLayout(HStackLayout(spacing:14))
+        return Section("Identity") {
+            controls {
                 if let avatarPreview {
                     Image(uiImage: avatarPreview)
                         .resizable()
@@ -197,7 +218,7 @@ struct ProfileEditView: View {
                         ProgressView()
                     } else {
                         Text("Change photo")
-                            .font(.footnote.weight(.semibold))
+                            .font(.subheadline.weight(.semibold)).frame(minHeight:44)
                     }
                 }
                 .tint(PulseTheme.accent)
@@ -210,33 +231,33 @@ struct ProfileEditView: View {
                         EmptyView()
                     } else {
                         Button(role: .destructive) {
-                            launchOperation { await removePhoto() }
+                            reviewRemoval(cover:false)
                         } label: {
                             Text("Remove photo")
-                                .font(.footnote.weight(.semibold))
+                                .font(.subheadline.weight(.semibold)).frame(minHeight:44)
                         }
                     }
                 }
             }
             // R50-b - the profile cover: upload then PATCH cover (the same
             // wire contract web cover-editor.tsx uses).
-            HStack(spacing: 14) {
+            controls {
                 PhotosPicker(selection: $coverItem, matching: .images) {
                     if coverUploading {
                         ProgressView()
                     } else {
                         Text(viewer?.coverImage == nil ? "Add cover photo" : "Change cover")
-                            .font(.footnote.weight(.semibold))
+                            .font(.subheadline.weight(.semibold)).frame(minHeight:44)
                     }
                 }
                 .tint(PulseTheme.accent)
                 .disabled(operationTask != nil)
                 if viewer?.coverImage != nil, operationTask == nil {
                     Button(role: .destructive) {
-                        launchOperation { await removeCover() }
+                        reviewRemoval(cover:true)
                     } label: {
                         Text("Remove cover")
-                            .font(.footnote.weight(.semibold))
+                            .font(.subheadline.weight(.semibold)).frame(minHeight:44)
                     }
                 }
             }
@@ -297,7 +318,7 @@ struct ProfileEditView: View {
 
     private var colorSection: some View {
         Section("Avatar color") {
-            HStack(spacing: 10) {
+            LazyVGrid(columns:[GridItem(.adaptive(minimum:48),spacing:10)],spacing:10) {
                 ForEach(Self.colors, id: \.self) { candidate in
                     swatch(candidate)
                 }
@@ -307,13 +328,13 @@ struct ProfileEditView: View {
     }
 
     private func swatch(_ candidate: String) -> some View {
-        let selected = color == candidate
+        let selected = PulseTheme.profileAvatarColorName(color)==candidate
+        let hex = PulseTheme.profileAvatarColors[candidate] ?? candidate
         return Button {
-            PulseHaptics.tap()
-            color = candidate
+            if !selected { PulseHaptics.tap(); color = hex }
         } label: {
             Circle()
-                .fill(PulseTheme.gradient(named: candidate))
+                .fill(PulseTheme.gradient(named: hex))
                 .frame(width: 34, height: 34)
                 .overlay(
                     Circle().strokeBorder(PulseTheme.accent, lineWidth: selected ? 2.5 : 0),
@@ -325,9 +346,12 @@ struct ProfileEditView: View {
                             .foregroundStyle(.white)
                     }
                 }
+                .frame(minWidth:44,minHeight:44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel("\(candidate) avatar\(selected ? ", selected" : "")")
+        .accessibilityLabel("\(candidate.capitalized) avatar")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private var handleSection: some View {
@@ -613,14 +637,21 @@ struct ProfileEditView: View {
         }
     }
 
-    private func removePhoto() async { await changeMedia(nil, cover: false) }
-    private func removeCover() async { await changeMedia(nil, cover: true) }
+    private func reviewRemoval(cover:Bool){
+        guard let owner=currentOwner,let path=cover ? viewer?.coverImage : viewer?.avatar,!path.isEmpty else{return}
+        removalReview=MediaRemovalReview(owner:owner,cover:cover,path:path)
+        confirmingRemoval=true
+    }
     private func uploadAvatar(_ item: PhotosPickerItem) async { await changeMedia(item, cover: false) }
     private func uploadCover(_ item: PhotosPickerItem) async { await changeMedia(item, cover: true) }
 
     /// Acquire ownership before the first suspension (including the picker
     /// transfer), and never re-read session.api halfway through the operation.
-    private func changeMedia(_ item: PhotosPickerItem?, cover: Bool) async {
+    private func changeMedia(_ item: PhotosPickerItem?, cover: Bool, removal:MediaRemovalReview?=nil) async {
+        if item==nil{
+            guard let removal,removal.cover==cover,currentOwner==removal.owner,
+                  (cover ? viewer?.coverImage : viewer?.avatar)==removal.path else{return}
+        }
         guard let ticket = mutationGate.begin(current: currentOwner) else { return }
         let api = session.api
         if cover { coverUploading = true } else { avatarUploading = true }
@@ -655,6 +686,14 @@ struct ProfileEditView: View {
             guard user.id == ticket.owner.userId else {
                 throw PulseAPIClient.Failure(kind: .server, message: "Profile response did not match this account. Refresh before retrying.")
             }
+            let returnedPath=cover ? user.coverImage : user.avatar
+            let exact:Bool
+            if path.isEmpty{exact=returnedPath?.isEmpty ?? true}
+            else if let returnedPath{exact=(try? PulseAvatarImage.managedPath(returnedPath))==path}
+            else{exact=false}
+            guard exact else{
+                throw PulseAPIClient.Failure(kind:.server,message:"Couldn’t confirm the photo change. Refresh before retrying.")
+            }
             // Media acknowledgement must not adopt the whole returned profile:
             // that would erase text currently being edited or unrelated fields.
             prefs.setViewer(PulseViewer(id: current.id, name: current.name, username: current.username,
@@ -665,7 +704,9 @@ struct ProfileEditView: View {
             notice = nil
             clearDraft([.photo], owner: ticket.owner) // the media save is CONFIRMED
             PulseHaptics.success()
-            session.toasts.show(cover ? "Cover photo updated" : "Profile photo updated")
+            session.toasts.show(cover
+                ? (item==nil ? "Cover photo removed" : "Cover photo updated")
+                : (item==nil ? "Profile photo removed" : "Profile photo updated"))
         } catch {
             guard accepts(ticket) else { return }
             notice = ChatsViewModel.describe(error)

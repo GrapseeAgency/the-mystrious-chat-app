@@ -47,6 +47,7 @@ data class WirePulsePrefs(
     val typingVisible: Boolean? = null,
     /** Reduce non-essential motion (effects/parallax) app-wide. */
     val reducedMotion: Boolean? = null,
+    val allowWhisperline: Boolean? = null,
     /** WebGL ambient field mode - 'off'|'aurora'|'caustics'|'mesh'|'stars'|'liquid'. */
     @kotlinx.serialization.SerialName("fx.webglMode")
     @kotlinx.serialization.json.JsonNames("fxWebglMode")
@@ -130,6 +131,7 @@ fun WirePulsePrefs.toPatchJson(
     prefs.storyViewReceipts?.let { patch["storyViewReceipts"] = JsonPrimitive(it) }
     prefs.typingVisible?.let { patch["typingVisible"] = JsonPrimitive(it) }
     prefs.reducedMotion?.let { patch["reducedMotion"] = JsonPrimitive(it) }
+    prefs.allowWhisperline?.let { patch["allowWhisperline"] = JsonPrimitive(it) }
     prefs.fxWebglMode?.let { patch["fx.webglMode"] = JsonPrimitive(it) }
     // Section 13 item 4 - the conv-theme map rides the SAME staged patch.
     prefs.convThemes?.let { patch["chat.convThemes"] = it }
@@ -150,7 +152,7 @@ private fun isoInstant(epochMs: Long): String =
 fun JsonObject.toWirePrefsOrNull(): WirePulsePrefs? = runCatching {
     // kotlinx.serialization accepts quoted booleans. They are not boolean
     // acknowledgements under this API's contract; reject rather than opt in.
-    for (key in listOf("notifPreviews", "notifSound", "notifVibrate", "lastSeenVisible", "readReceipts", "storyViewReceipts", "typingVisible", "reducedMotion","privateAccount")) {
+    for (key in listOf("notifPreviews", "notifSound", "notifVibrate", "lastSeenVisible", "readReceipts", "storyViewReceipts", "typingVisible", "reducedMotion","privateAccount","allowWhisperline")) {
         val value = this[key]
         if (value != null && value != kotlinx.serialization.json.JsonNull) {
             require(value is JsonPrimitive && !value.isString && value.booleanOrNull != null) { "Invalid settings boolean" }
@@ -229,19 +231,26 @@ data class AnuxeveConnectionPreferencesDto(
     val ownerId: String, val preferredSignal: String, val revision: Long,
     val acceptsSpark: Boolean = true, val acceptsFlare: Boolean = true,
     val connectionLimit: Int? = null,
+    val activeConnections: Long? = null,
 ) {
     fun matches(preferred: String?, spark: Boolean?, flare: Boolean?, limit: Int?): Boolean =
         (preferred == null || preferredSignal == preferred) &&
             (spark == null || acceptsSpark == spark) && (flare == null || acceptsFlare == flare) && (limit == null || connectionLimit == limit)
     fun confirmed(owner: String): AnuxeveConnectionPreferencesDto {
-        require(owner.isNotBlank() && ownerId == owner && revision >= 0 && preferredSignal in setOf("spark", "flare") && (connectionLimit ?: 0) >= 0)
+        require(owner.isNotBlank() && ownerId == owner && revision >= 0 && preferredSignal in setOf("spark", "flare") &&
+            (connectionLimit ?: 0) >= 0 && (activeConnections ?: 0L) >= 0L)
         return this
     }
 }
 @Serializable
 data class AnuxeveIncomingCountDto(val ownerId: String, val pendingCount: Int)
 @Serializable
-data class AnuxeveConnectionsDto(val ownerId: String, val connections: List<AnuxeveConnectionDto>, val nextCursor: String?)
+data class AnuxeveConnectionsDto(
+    val ownerId:String,val connections:List<AnuxeveConnectionDto>,val nextCursor:String?,
+    val pageProof:AnuxeveConnectionPageProof?=null,
+)
+@Serializable
+data class AnuxeveConnectionPageProof(val version:Int,val filter:String,val after:String)
 @Serializable
 data class AnuxeveTreeDto(val ownerId: String, val stage: Int, val blossoms: Int, val birds: Int, val friends: Int, val stories: Int, val recentMessages: Int, val treeStyle:String = "oak", val foliage:Int? = null)
 
@@ -267,7 +276,10 @@ object AnuxeveSocialWire {
 
     private fun validKind(kind: String?): Boolean = kind == null || kind == "spark" || kind == "flare"
 
-    fun page(value: AnuxeveConnectionsDto, owner: String, after: String): AnuxeveConnectionsDto {
+    fun page(value: AnuxeveConnectionsDto, owner: String, after: String, filter:String="all"): AnuxeveConnectionsDto {
+        value.pageProof?.let {
+            if(it.version!=1||it.filter!=filter||it.after!=after)throw kotlinx.serialization.SerializationException("Connection page not confirmed")
+        }
         val ids = value.connections.map { it.peerId }
         if (value.ownerId != owner || ids.size > 50 || ids.toSet().size != ids.size || ids.any { it.isBlank() || it == owner || it <= after } ||
             ids.zipWithNext().any { (a,b) -> a >= b } || value.connections.any { it.state !in states || it.state == "none" || it.revision < 1 || !validKind(it.signalKind) } ||
@@ -295,19 +307,24 @@ data class AnuxeveResetDto(val ok:Boolean)
 
 
 @Serializable
-data class AnuxeveDiscoveryPreference(val visibility:String,val region:String?,val revision:Long) {
+data class AnuxeveDiscoveryPreference(val visibility:String,val region:String?,val revision:Long,val worldwideRegion:String?=null) {
     fun confirmed():AnuxeveDiscoveryPreference {
-        require(visibility in setOf("off","region","global") && revision>=0)
+        require(visibility in setOf("off","region","global") && revision>=0 && revision<Long.MAX_VALUE)
         require(if(visibility=="region") !region.isNullOrBlank() && region.length<=64 else region==null)
+        require(worldwideRegion == null || (visibility == "global" && worldwideRegion.isNotBlank() && worldwideRegion.length <= 128))
         return this
     }
 }
 @Serializable
-data class AnuxeveDiscoverySettings(val ownerId:String,val preference:AnuxeveDiscoveryPreference)
+data class AnuxeveDiscoverySettings(val ownerId:String,val preference:AnuxeveDiscoveryPreference,
+    val canShareWorldwideRegion:Boolean=false,val worldwideRegionInput:String?=null,val resultProofVersion:Int?=null)
 @Serializable
 data class AnuxeveDiscoveryPerson(val id:String,val name:String,val username:String?,val color:String,val avatar:String?,val about:String)
 @Serializable
-data class AnuxeveDiscoveryPage(val ownerId:String,val scope:String,val people:List<AnuxeveDiscoveryPerson>,val nextCursor:String?)
+data class AnuxeveDiscoveryPage(val ownerId:String,val scope:String,val people:List<AnuxeveDiscoveryPerson>,val nextCursor:String?,
+    val regionQuery:String?=null,val spotlights:List<AnuxeveDiscoveryPerson> = emptyList(),val proof:AnuxeveDiscoveryPageProof?=null)
+@Serializable
+data class AnuxeveDiscoveryPageProof(val version:Int,val query:String,val after:String,val revision:Long)
 
 
 @Serializable
@@ -315,7 +332,8 @@ data class StarlinkNode(val id:String,val label:String,val createdAt:String)
 @Serializable
 data class StarlinkEdge(val lowId:String,val highId:String)
 @Serializable
-data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:String,val canEdit:Boolean,val nodes:List<StarlinkNode>,val edges:List<StarlinkEdge>,val hasMore:Boolean) {
+data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:String,val canEdit:Boolean,val nodes:List<StarlinkNode>,val edges:List<StarlinkEdge>,val hasMore:Boolean,
+    val candidateCursor:String?=null,val nextCandidatesCursor:String?=null) {
     fun linked(a:String,b:String):Boolean=edges.any{(it.lowId==a&&it.highId==b)||(it.lowId==b&&it.highId==a)}
     fun confirmed(viewer:String,anchor:String):StarlinkGraph{
         val ids=nodes.map{it.id}
@@ -323,18 +341,44 @@ data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:Str
         require(ids.size in 1..24 && ids.toSet().size==ids.size && anchor in ids && nodes.all{it.id.isNotBlank()&&it.label.length<=80})
         require(edges.size<=36 && edges.toSet().size==edges.size && edges.all{it.lowId<it.highId&&it.lowId in ids&&it.highId in ids})
         require(ids.all{id->edges.count{it.lowId==id||it.highId==id}<=3})
+        require(candidateCursor==null||(canEdit&&candidateCursor.length in 3..150))
+        require(nextCandidatesCursor==null||(canEdit&&hasMore&&nodes.size==24&&
+            nextCandidatesCursor.length in 3..150&&nextCandidatesCursor!=candidateCursor))
         return this
     }
 }
 
 
+val anuxeveBioFonts = listOf("modern","minimal","pixel","calligraphy","legacy")
+
 @Serializable
-data class AnuxeveProfileExpression(val mood:String,val aura:String,val bioStyle:String,val visibility:String,val revision:Long){
+data class AnuxeveProfileExpression(val mood:String,val aura:String,val bioStyle:String,val visibility:String,val revision:Long,val layout:String?=null,val nameMotion:Boolean?=null,
+    val avatarExpression:Boolean?=null,val avatarMotion:Boolean?=null,val bioFont:String?=null,
+    val bioGradient:Boolean?=null,val bioAnimated:Boolean?=null){
     fun valid()=mood in setOf("none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore") && aura in setOf("none","amber","jade","moon","rose","pulse","diamond") &&
-        bioStyle in setOf("plain","serif","mono","gradient") && visibility in setOf("private","connections") && revision>=0
+        bioStyle in setOf("plain","serif","mono","gradient") && visibility in setOf("private","connections") && revision>=0 && revision<Long.MAX_VALUE &&
+        (layout == null || layout in setOf("classic","dynamic","immersive")) &&
+        (bioFont == null || bioFont in anuxeveBioFonts) &&
+        ((bioGradient == null) == (bioAnimated == null)) &&
+        (avatarMotion != true || avatarExpression == true && mood != "none")
 }
 @Serializable
 data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val style:AnuxeveProfileExpression,val bio:String,val options:AnuxeveExpressionOptions?=null){
+    fun allowedDraft(draft:AnuxeveProfileExpression):AnuxeveProfileExpression{
+        val allowed=options
+        val avatar=if(allowed?.avatarExpression==true)draft.avatarExpression else style.avatarExpression
+        return draft.copy(
+            aura=draft.aura.takeIf{it in (allowed?.auras?:listOf("none","amber","jade","moon","rose"))}?:style.aura,
+            bioStyle=draft.bioStyle.takeIf{it in (allowed?.bios?:listOf("plain","serif","mono"))}?:style.bioStyle,
+            bioFont=draft.bioFont?.takeIf{it in (allowed?.confirmedBioFonts ?: emptyList())}?:style.bioFont,
+            bioGradient=if(allowed?.bioTreatment==true)draft.bioGradient else style.bioGradient,
+            bioAnimated=if(allowed?.bioAnimation==true)draft.bioAnimated else style.bioAnimated,
+            layout=draft.layout?.takeIf{it in (allowed?.layouts?:listOf("classic"))}?:style.layout,
+            nameMotion=if(allowed?.nameMotion==true)draft.nameMotion else style.nameMotion,
+            avatarExpression=avatar,
+            avatarMotion=style.avatarMotion.takeIf{draft.mood!="none"&&avatar==true},
+        )
+    }
     fun confirmed(viewer:String,subject:String):AnuxeveExpressionReceipt{
         require(viewerId==viewer && subjectId==subject && style.valid() && (viewer==subject || style.visibility=="connections"))
         return this
@@ -375,6 +419,21 @@ data class AnuxeveVerification(val premium:Boolean,val community:Boolean,val sta
 data class AnuxeveCollectible(val kind:String,val earnedAt:String)
 @Serializable
 data class AnuxeveMembershipProgress(val connections:Int,val loyaltyTarget:String,val communityAccountAge30Days:Boolean)
+@Serializable
+data class TrophyShelfState(val version: Int, val viewerId: String, val subjectId: String, val canEdit: Boolean,
+    val revision: Long, val visibility: String, val featured: String, val earned: List<String>,val dormant:Boolean=false) {
+    fun confirmed(viewer: String, subject: String): TrophyShelfState {
+        require(version == 1 && viewerId == viewer && subjectId == subject && canEdit == (viewer == subject && !dormant))
+        require(!dormant||(viewer==subject&&featured.isEmpty()&&earned.isEmpty()))
+        require(revision in 0L until (1L shl 62) && visibility in setOf("private", "connections") &&
+            (canEdit || dormant || visibility == "connections"))
+        require(earned.size <= 2 && earned.toSet().size == earned.size &&
+            earned.all { it == "connections-100" || it == "loyalty-6-months" } &&
+            (featured.isEmpty() || featured in earned))
+        return this
+    }
+}
+
 @Serializable
 data class AnuxeveMembership(val viewerId:String,val subjectId:String,val tier:String,val verification:AnuxeveVerification,val badge:String,
  val collectibles:List<AnuxeveCollectible>,val ownProgress:AnuxeveMembershipProgress?=null){
@@ -437,9 +496,22 @@ data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val
 
 
 @Serializable
-data class AnuxeveSceneSettings(val theme:String,val visibility:String){fun valid()=theme in setOf("classic","forest","ocean","city")&&visibility in setOf("private","connections")}
+data class AnuxeveSceneSettings(val theme:String,val visibility:String,val atmosphere:String?=null){
+ fun valid()=theme in setOf("classic","forest","ocean","city")&&visibility in setOf("private","connections")&&
+  (atmosphere==null||atmosphere in setOf("natural","mist","honey","moonlit"))
+}
 @Serializable
-data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,val musicVisibility:String,val revision:Long,val canCustomizeTree:Boolean,val signupTree:String,val scene:AnuxeveSceneSettings?=null){
+data class AnuxeveWorldSettings(val treeOverride:String?=null,val music:String,val musicVisibility:String,val revision:Long,val canCustomizeTree:Boolean,val signupTree:String,val scene:AnuxeveSceneSettings?=null,val hasInactiveAtmosphere:Boolean=false){
+ fun forSaveAgainst(latest:AnuxeveWorldSettings):AnuxeveWorldSettings?{
+  if(revision!=latest.revision)return null
+  val sceneToSave=latest.scene?.let{saved->
+   val chosen=scene?:saved
+   chosen.copy(theme=if(latest.canCustomizeTree)chosen.theme else saved.theme,
+    atmosphere=if(saved.atmosphere!=null)chosen.atmosphere?:saved.atmosphere else null)
+  }
+  return latest.copy(music=music,musicVisibility=musicVisibility,scene=sceneToSave,
+   treeOverride=if(latest.canCustomizeTree)treeOverride else latest.treeOverride)
+ }
  fun valid()=(treeOverride==null||treeOverride in setOf("oak","willow","pine"))&&signupTree in setOf("oak","willow","pine")&&music in setOf("none","dawn","tide","starlight")&&musicVisibility in setOf("private","connections")&&revision>=0&&(scene==null||scene.valid())
 }
 @Serializable
@@ -447,11 +519,13 @@ data class AnuxeveSharedGrowth(val treeStyle:String,val stage:Int,val blossoms:I
  fun valid()=treeStyle in setOf("oak","willow","pine")&&stage in 0..5&&blossoms in 0..8&&birds in 0..1&&(foliage?:100) in 0..100
 }
 @Serializable
-data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null){
+data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null,
+ val sceneAtmosphere:String?=null){
  fun confirmed(viewer:String,subject:String):AnuxeveWorldReceipt{
   require(viewerId==viewer&&subjectId==subject&&music in setOf("none","dawn","tide","starlight"))
   require(scene in setOf("classic","forest","ocean","city"))
-  require(if(viewer==subject)growth==null&&settings?.valid()==true&&settings.music==music
+  require(sceneAtmosphere==null||sceneAtmosphere in setOf("natural","mist","honey","moonlit"))
+  require(if(viewer==subject)growth==null&&settings?.valid()==true&&settings.music==music&&settings.scene?.atmosphere==sceneAtmosphere
     else settings==null&&(growth?.valid()?:true)&&(music!="none"||scene!="classic"||growth!=null))
   return this
  }
@@ -460,20 +534,34 @@ data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val musi
 @Serializable
 data class AnuxeveCirclePeer(val id:String,val name:String,val username:String?=null)
 @Serializable
-data class AnuxeveCircles(val viewerId:String,val mode:String,val revision:Long,val selected:List<AnuxeveCirclePeer>,val candidates:List<AnuxeveCirclePeer>,val nextCursor:String?=null,val maxFriends:Int){
- fun confirmed(owner:String):AnuxeveCircles{
-  require(viewerId==owner&&mode in setOf("peers","close","private")&&revision>=0&&maxFriends==100)
+data class AnuxeveCircles(val viewerId:String,val mode:String,val revision:Long,val selected:List<AnuxeveCirclePeer>,
+ val candidates:List<AnuxeveCirclePeer>,val nextCursor:String?=null,val maxFriends:Int,
+ val candidateSearch:String?=null,val candidateAfter:String?=null){
+ fun confirmed(owner:String,search:String="",after:String=""):AnuxeveCircles{
+  val id=Regex("[A-Za-z0-9_-]{1,128}")
+  require(viewerId==owner&&mode in setOf("peers","close","private")&&revision in 0L until Long.MAX_VALUE&&maxFriends==100)
   require(selected.size<=maxFriends&&candidates.size<=50)
-  require(selected.map{it.id}.distinct().size==selected.size&&candidates.map{it.id}.distinct().size==candidates.size)
-  require((selected+candidates).all{it.id.isNotBlank()&&it.id!=owner})
-  return this
+  require(selected.map{it.id}.distinct().size==selected.size)
+  require((selected+candidates).all{id.matches(it.id)&&it.id!=owner})
+  require(candidates.all{it.id>after}&&candidates.zipWithNext().all{(a,b)->a.id<b.id})
+  require(nextCursor==null||(candidates.size==50&&nextCursor==candidates.last().id))
+  if(candidateSearch!=null||candidateAfter!=null){
+   require(candidateSearch==search&&candidateAfter==after)
+   return this
+  }
+  // Legacy exact requests lack an echo; never show unrelated entries.
+  return if(search.isEmpty())this else copy(candidates=candidates.filter{
+   it.name.contains(search,ignoreCase=true)||it.username?.contains(search,ignoreCase=true)==true
+  })
  }
 }
 
 @Serializable
-data class AnuxeveSecurityReceipt(val ownerId:String,val currentSession:Boolean,val otherSessions:Int,val revoked:Int){
+data class AnuxeveSecurityReceipt(val ownerId:String,val currentSession:Boolean,val otherSessions:Int,val revoked:Int,
+ val review:String?=null){
  fun confirmed(owner:String,revoke:Boolean):AnuxeveSecurityReceipt{
-  require(ownerId==owner&&currentSession&&otherSessions>=0&&revoked>=0&&(if(revoke)otherSessions==0 else revoked==0))
+  require(ownerId==owner&&currentSession&&otherSessions>=0&&revoked>=0&&(if(revoke)otherSessions==0 else revoked==0)
+   && (review==null || review.matches(Regex("^[0-9a-f]{64}$"))))
   return this
  }
 }
@@ -501,24 +589,100 @@ data class AnuxeveAnalyticsReceipt(val ownerId:String,val days:Int,val tier:Stri
 }
 
 @kotlinx.serialization.Serializable
-data class AnuxeveSupportTicket(val id:String,val ownerId:String,val subject:String,val category:String,val state:String,val priority:Int,val updatedAt:String)
+data class AnuxeveSupportTicket(val id:String,val ownerId:String,val subject:String,val category:String,val state:String,val priority:Int,val updatedAt:String,val closeReview:String?=null)
 @kotlinx.serialization.Serializable
 data class AnuxeveSupportMessage(val id:String,val role:String,val body:String,val createdAt:String)
 @kotlinx.serialization.Serializable
-data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val staff:Boolean,val tickets:List<AnuxeveSupportTicket>,val ticket:AnuxeveSupportTicket?,val messages:List<AnuxeveSupportMessage>){
+data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val staff:Boolean,val tickets:List<AnuxeveSupportTicket>,val ticket:AnuxeveSupportTicket?,val messages:List<AnuxeveSupportMessage>,val pageCursor:String?=null,val nextCursor:String?=null,val closedFromReview:String?=null,val closeClientId:String?=null,val messageReceiptVersion:Int?=null,val acceptedMessageId:String?=null,val messageClientId:String?=null,val recoveryVersion:Int?=null){
  fun confirmed(owner:String,expectedTicket:String?=null):AnuxeveSupportReceipt{
   require(ownerId==owner&&!staff&&tickets.size<=30&&messages.size<=100)
   require((tickets+listOfNotNull(ticket)).all{it.ownerId==owner&&it.id.isNotBlank()&&it.state in listOf("open","closed")&&it.priority in 0..2})
   require(expectedTicket==null||ticket?.id==expectedTicket)
+  require(pageCursor==null||pageCursor.length in 3..150)
+  require(nextCursor==null||(nextCursor.length in 3..150&&nextCursor!=pageCursor&&tickets.isNotEmpty()))
+  require((pageCursor==null&&nextCursor==null)||ticket==null)
   require(messages.all{it.id.isNotBlank()&&it.role in listOf("staff","user")&&it.body.isNotBlank()})
   return this
  }
 }
 @kotlinx.serialization.Serializable
-data class AnuxeveSupportWrite(val action:String,val ticketId:String="",val clientId:String="",val subject:String="",val category:String="help",val body:String="",val staff:Boolean=false)
+data class AnuxeveSupportWrite(val action:String,val ticketId:String="",val clientId:String="",val subject:String="",val category:String="help",val body:String="",val staff:Boolean=false,val closeReview:String?=null,val messageReceiptVersion:Int?=null)
+
+@kotlinx.serialization.Serializable
+data class AnuxeveSupportOperation(val action:String,val clientId:String,val ticketId:String){
+ fun validated():AnuxeveSupportOperation{
+  require(clientId.matches(Regex("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")))
+  require(action=="create"&&ticketId.isEmpty()||action=="reply"&&ticketId.matches(Regex("[0-9a-f]{32}")))
+  return this
+ }
+}
+@kotlinx.serialization.Serializable
+data class AnuxeveSupportOperationReceipt(
+ val version:Int,val ownerId:String,val action:String,val clientId:String,val requestTicketId:String,
+ val state:String,val ticketId:String?=null,val messageId:String?=null,
+){
+ fun confirmed(owner:String,operation:AnuxeveSupportOperation):AnuxeveSupportOperationReceipt{
+  val nativeId=Regex("[0-9a-f]{32}")
+  require(version==1&&ownerId==owner&&action==operation.action&&clientId==operation.clientId&&requestTicketId==operation.ticketId)
+  require(when(state){
+   "accepted" -> ticketId?.matches(nativeId)==true&&messageId?.matches(nativeId)==true&&(action=="create"||ticketId==requestTicketId)
+   "notObserved" -> ticketId==null&&messageId==null
+   else -> false
+  })
+  return this
+ }
+}
 
 @Serializable
-data class AnuxeveExpressionOptions(val moods:List<String>,val auras:List<String>,val bios:List<String>)
+data class AnuxeveExpressionOptions(val moods:List<String>,val auras:List<String>,val bios:List<String>,
+    val layouts:List<String>?=null,val nameMotion:Boolean?=null,val avatarExpression:Boolean?=null,
+    val bioFonts:List<String>?=null,val bioTreatment:Boolean?=null,val bioAnimation:Boolean?=null){
+    val confirmedBioFonts:List<String> get() = anuxeveBioFonts.filter{bioFonts?.contains(it)==true}
+}
+
+@kotlinx.serialization.Serializable
+data class AnuxeveActivityPresence(
+ val ownerId:String,val subjectId:String,val activity:String?=null,val sharing:Boolean?=null,
+ val eligible:Boolean?=null,val revision:Long?=null,val operationId:String?=null,
+){
+ fun confirmed(owner:String,subject:String):AnuxeveActivityPresence {
+  require(ownerId==owner&&subjectId==subject)
+  if(owner==subject)require(sharing!=null&&eligible!=null&&revision!=null&&revision>=0&&activity==null)
+  else require(sharing==null&&eligible==null&&revision==null&&operationId==null&&activity in listOf(null,"anuxeve","profile-audio"))
+  return this
+ }
+}
+
+@kotlinx.serialization.Serializable
+data class AnuxeveRoomPresence(
+ val ownerId:String,val roomId:String,val peerId:String?=null,val availability:String?=null,val lastSeenAt:String?=null,
+){
+ fun confirmed(owner:String,room:String):AnuxeveRoomPresence {
+  require(ownerId==owner&&roomId==room)
+  if(peerId==null)require(availability==null&&lastSeenAt==null)
+  else require(peerId.isNotBlank()&&peerId!=owner&&availability in listOf("available","away","dnd","offline")&&
+   (lastSeenAt==null||runCatching{java.time.Instant.parse(lastSeenAt)}.isSuccess))
+  return this
+ }
+ fun label():String?=when(availability){
+  "available"->"Online"
+  "away"->"Away"
+  "dnd"->"Do not disturb"
+  "offline"->lastSeenAt?.let { raw ->
+   val stamp=runCatching{java.time.Instant.parse(raw)}.getOrNull()
+   stamp?.let {
+    val minutes=java.time.Duration.between(it,java.time.Instant.now()).toMinutes().coerceAtLeast(0)
+    when{
+     minutes<1->"Last seen just now"
+     minutes<60->"Last seen ${minutes}m ago"
+     minutes<1440->"Last seen ${minutes/60}h ago"
+     else->"Last seen ${minutes/1440}d ago"
+    }
+   }
+  } ?: "Offline"
+  else->null
+ }
+}
 
 @kotlinx.serialization.Serializable
 data class AnuxeveLiveTyper(val roomId:String,val userId:String,val name:String)
@@ -582,12 +746,31 @@ data class NativeVoiceBio(
 ) {
     fun confirmed(owner: String, subject: String): NativeVoiceBio {
         require(voiceBioVersion == 1 && viewerId == owner && subjectId == subject && (clip?.validFor(subject) ?: true))
-        require(if (owner == subject) settings != null && settings.revision >= 0 &&
-            settings.visibility in setOf("private", "connections") else settings == null && clip != null)
+        require(if (owner == subject) settings != null && settings.revision in 0L until Long.MAX_VALUE &&
+            settings.visibility in setOf("private", "connections") &&
+            ((clip != null) == (settings.canRecord && settings.hasRecording)) else settings == null && clip != null)
         return this
     }
 }
 
+
+@Serializable
+data class NativePriorityListEntry(val peerId:String,val name:String,val username:String,val revision:Long)
+
+@Serializable
+data class NativePriorityList(
+    val priorityVersion:Int,val userId:String,val after:String,
+    val entries:List<NativePriorityListEntry>,val next:String?=null,
+) {
+    fun confirmed(owner:String, cursor:String?):NativePriorityList {
+        val id=Regex("[A-Za-z0-9_-]{1,128}")
+        require(priorityVersion==1&&userId==owner&&after==cursor.orEmpty()&&entries.size<=30)
+        require(entries.map{it.peerId}.toSet().size==entries.size)
+        require(entries.all{it.peerId!=owner&&it.peerId!=after&&id.matches(it.peerId)&&it.revision>0})
+        require(next==null||(entries.size==30&&next==entries.lastOrNull()?.peerId))
+        return this
+    }
+}
 
 @Serializable
 data class NativePriorityContact(
@@ -598,4 +781,49 @@ data class NativePriorityContact(
         require(priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible))
         return this
     }
+}
+
+@Serializable
+data class ProfileSoundtrackClip(val path: String, val durationMs: Int) {
+    fun validFor(subject: String): Boolean {
+        val prefix = "/api/uploads/profile-soundtrack/$subject/"
+        return subject.matches(Regex("[A-Za-z0-9_-]{1,128}")) && path.startsWith(prefix) &&
+            path.removePrefix(prefix).matches(Regex("[0-9a-f]{32}")) && durationMs in 500..15000
+    }
+}
+
+@Serializable
+data class ProfileSoundtrackSettings(val revision: Long, val visibility: String, val canUpload: Boolean, val hasRecording: Boolean)
+
+@Serializable
+data class ProfileSoundtrack(
+    val soundtrackVersion: Int, val viewerId: String, val subjectId: String,
+    val clip: ProfileSoundtrackClip? = null, val settings: ProfileSoundtrackSettings? = null,
+) {
+    fun confirmed(viewer: String, subject: String): ProfileSoundtrack {
+        require(soundtrackVersion == 1 && viewerId == viewer && subjectId == subject &&
+            (clip?.validFor(subject) ?: true))
+        require(if (viewer != subject) settings == null && clip != null
+            else settings != null && settings.revision >= 0 && settings.visibility in setOf("private", "connections") &&
+                (clip == null || (settings.hasRecording && settings.canUpload)))
+        return this
+    }
+}
+
+@Serializable
+data class DiscoveryBoostReceipt(
+    val boostVersion:Int,val ownerId:String,val eligible:Boolean,val active:Boolean,val revision:Long,
+    val activeUntil:String?,val nextAvailableAt:String?,val serverTime:String,val clientId:String?=null,
+) {
+    fun confirmed(owner:String, operation:String?=null):DiscoveryBoostReceipt {
+        val now=java.time.Instant.parse(serverTime)
+        val until=activeUntil?.let(java.time.Instant::parse)
+        nextAvailableAt?.let(java.time.Instant::parse)
+        require(boostVersion==1 && ownerId==owner && revision>=0 && revision<Long.MAX_VALUE && clientId==operation &&
+            active==(until!=null) && (until==null || (eligible && until.isAfter(now) && !until.isAfter(now.plusSeconds(1860)))))
+        return this
+    }
+    fun canStart():Boolean = eligible && !active && nextAvailableAt?.let {
+        !java.time.Instant.parse(it).isAfter(java.time.Instant.parse(serverTime))
+    } != false
 }

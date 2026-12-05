@@ -77,6 +77,7 @@ public enum PulseWave8Logic {
         if let value = patch.storyViewReceipts { out.storyViewReceipts = value }
         if let value = patch.typingVisible { out.typingVisible = value }
         if let value = patch.reducedMotion { out.reducedMotion = value }
+        if let value = patch.allowWhisperline { out.allowWhisperline = value }
         return out
     }
 }

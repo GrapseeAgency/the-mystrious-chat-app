@@ -204,7 +204,8 @@ final class StoryViewerMachine: ObservableObject {
         var pendingMark: PendingMark?
         var revision = 0
 
-        var current: FlatStory? { flat.indices.contains(index) ? flat[index] : nil }
+        var linkedOnly: FlatStory?
+        var current: FlatStory? { linkedOnly ?? (flat.indices.contains(index) ? flat[index] : nil) }
         /// 0...1 of the CURRENT story's progress bar.
         var progress: Double { min(1, max(0, Double(elapsedMs) / Double(StoryViewerMachine.durationMs))) }
     }
@@ -256,6 +257,7 @@ final class StoryViewerMachine: ObservableObject {
 
     func tapPrev() {
         let next = bump()
+        if next.linkedOnly != nil { apply(go(to: next.index, from: next)); return }
         guard next.index > 0 else { return } // no-op at the very first story
         apply(go(to: next.index - 1, from: next))
     }
@@ -264,6 +266,32 @@ final class StoryViewerMachine: ObservableObject {
         let next=bump()
         guard !next.dismissed,let author=next.current?.userId,let index=next.flat.firstIndex(where:{$0.id==storyId && $0.userId==author}) else{return}
         apply(go(to:index,from:next))
+    }
+
+    func openLinked(root: String, author: String, item: WireStoryItem, nowMs: Int64) {
+        var next = bump()
+        guard !next.dismissed, let current = next.current, current.id == root, current.userId == author,
+              let id = item.id, id != root, storyEpochMs(item.expiresAt) > nowMs else { return }
+        if let index = next.flat.firstIndex(where: { $0.id == id && $0.userId == author }) {
+            next.flat[index] = replacingStory(of: next.flat[index], with: item)
+            apply(go(to: index, from: next))
+        } else {
+            lastTickAt = nil
+            next.linkedOnly = replacingStory(of: current, with: item)
+            next.elapsedMs = 0
+            next.pendingMark = pendingMark(for: next)
+            state = next
+        }
+    }
+
+    func leaveOffFeedStory() {
+        let next = bump()
+        if next.linkedOnly != nil { apply(go(to: next.index, from: next)) }
+    }
+
+    private func replacingStory(of existing: FlatStory, with story: WireStoryItem) -> FlatStory {
+        FlatStory(userId: existing.userId, userName: existing.userName, userColor: existing.userColor,
+                  mine: existing.mine, groupIndex: existing.groupIndex, storyIndexInGroup: existing.storyIndexInGroup, story: story)
     }
 
     func holdStart(nowMs: Int64) {
@@ -285,7 +313,7 @@ final class StoryViewerMachine: ObservableObject {
         state = next
     }
 
-    func dragDismiss() { var next = bump(); next.dismissed = true; state = next }
+    func dragDismiss() { var next = bump(); next.dismissed = true; next.linkedOnly = nil; next.pendingMark = nil; state = next }
 
     /// Feed update - start-position pick, D2 expiry re-filter and D3 vanish
     /// reconciliation all flow through this one door.
@@ -322,6 +350,25 @@ final class StoryViewerMachine: ObservableObject {
             next.elapsedMs = 0
             next.pendingMark = pendingMark(for: next)
             state = next
+            return
+        }
+
+        if let linked = next.linkedOnly {
+            let baseId = next.flat.indices.contains(next.index) ? next.flat[next.index].id : ""
+            let baseIndex = flat.firstIndex { $0.id == baseId && $0.userId == linked.userId }
+            next.flat = flat
+            if let baseIndex, storyEpochMs(linked.story.expiresAt) > nowMs {
+                if let canonical = flat.firstIndex(where: { $0.id == linked.id && $0.userId == linked.userId }) {
+                    next.index = canonical
+                    next.linkedOnly = nil
+                    if flat[canonical].story.viewedByMe == true { next.pendingMark = nil }
+                } else {
+                    next.index = baseIndex
+                }
+                state = next
+            } else {
+                apply(go(to: baseIndex ?? max(0, min(next.index, flat.count - 1)), from: next))
+            }
             return
         }
 
@@ -363,6 +410,9 @@ final class StoryViewerMachine: ObservableObject {
                              mine: item.mine, groupIndex: item.groupIndex,
                              storyIndexInGroup: item.storyIndexInGroup, story: s)
         }
+        if let linked = next.linkedOnly, linked.id == storyId {
+            next.linkedOnly = replacingStory(of: linked, with: WireStoryItemCopy(linked.story, viewedByMe: true, viewCount: viewCount))
+        }
         next.pendingMark = next.pendingMark?.storyId == storyId ? nil : next.pendingMark
         state = next
     }
@@ -389,9 +439,10 @@ final class StoryViewerMachine: ObservableObject {
     private func go(to target: Int, from next: State) -> State {
         var out = next
         if out.dismissed { return out }
-        if target >= out.flat.count { out.dismissed = true; return out }
+        if target >= out.flat.count { out.dismissed = true; out.linkedOnly = nil; out.pendingMark = nil; return out }
         guard target >= 0 else { return out }
         lastTickAt = nil
+        out.linkedOnly = nil
         out.index = target
         out.elapsedMs = 0
         out.pendingMark = pendingMark(for: out)

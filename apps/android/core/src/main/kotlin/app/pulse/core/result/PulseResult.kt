@@ -8,6 +8,44 @@ data class ReadRetirement(val version: Int, val userId: String, val conversation
             userId == owner && conversationId == room && messageId == message && readIntent == intent
 }
 
+data class DeleteItemRefusal(val ownerId:String,val roomId:String,val messageId:String,val reason:String)
+fun PulseResult.Failure.confirmedDeleteItemRefusal(owner:String,room:String,id:String):String? {
+    val proof=deletionRefusal ?: return null
+    if(code!="message_delete_item_refused" || proof.ownerId!=owner || proof.roomId!=room || proof.messageId!=id)return null
+    return proof.reason.takeIf{(it=="window_closed" && status==403)||(it=="expired" && status==410)}
+}
+
+/** A refusal scoped to an upload or publication; an HTTP status alone proves neither. */
+data class StoryUploadExpiry(
+    val ownerId: String, val path: String, val mediaType: String,
+    val uploadKey: String?, val digest: String?, val publicationId: String?,
+)
+
+fun PulseResult.Failure.provesStoryUploadExpiry(owner: String, key: String, mime: String, bytes: ByteArray): Boolean {
+    val proof = storyUploadExpiry ?: return false
+    if (status != 410 || code != "story_upload_expired" || proof.publicationId != null ||
+        proof.ownerId != owner || proof.uploadKey != key || proof.mediaType != mime) return false
+    val extension = if (mime == "video/mp4") "mp4" else if (mime == "image/jpeg") "jpg" else return false
+    if (!proof.path.matches(Regex("[a-f0-9]{32}[.]" + extension))) return false
+    val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+    return proof.digest == digest
+}
+
+fun PulseResult.Failure.provesStoryPublicationUploadExpiry(owner: String, id: String, path: String?): Boolean {
+    val proof = storyUploadExpiry ?: return false
+    val raw = path?.removePrefix("/api/uploads/") ?: return false
+    val extension = when (proof.mediaType) {
+        "video/mp4" -> "mp4"
+        "image/jpeg" -> "jpg"
+        "image/png" -> "png"
+        "image/webp" -> "webp"
+        else -> return false
+    }
+    return status == 410 && code == "story_upload_expired" && proof.ownerId == owner &&
+        proof.publicationId == id && proof.uploadKey == null && proof.digest == null &&
+        proof.path == raw && raw.matches(Regex("[a-f0-9]{32}[.]" + extension))
+}
+
 /**
  * Railway-oriented error envelope shared by every Pulse layer.
  * `Failure.kind` maps 1:1 to the web API's error semantics (403 blocked pair,
@@ -33,6 +71,8 @@ sealed interface PulseResult<out T> {
         /** Echoed operation ID on a terminal receipt, never inferred from HTTP status alone. */
         val receiptClientId: String? = null,
         val readRetirement: ReadRetirement? = null,
+        val storyUploadExpiry: StoryUploadExpiry? = null,
+        val deletionRefusal: DeleteItemRefusal? = null,
     ) : PulseResult<Nothing> {
         fun retiresRead(owner: String, room: String, message: String, intent: String): Boolean =
             status in setOf(403, 404, 410) && readRetirement?.matches(owner, room, message, intent) == true

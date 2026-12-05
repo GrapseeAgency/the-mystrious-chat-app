@@ -1,9 +1,10 @@
 import UIKit
 import UniformTypeIdentifiers
+import ImageIO
 
 /// R42 - the system share extension: a thin intake. Reads the shared image
-/// or text from the extension context, prepares it (image → ≤1280px JPEG
-/// q0.82, exactly the main app's upload policy), writes one entry into the
+/// or text from the extension context, prepares it with the current chat
+/// photo encoding setting, writes one entry into the
 /// App Group share-in inbox, and completes. No compose UI, no network, no
 /// account access: the main app's conversation picker and durable outbox
 /// own every later step. The inbox survives process death; only a durable
@@ -11,12 +12,11 @@ import UniformTypeIdentifiers
 @objc(ShareViewController)
 final class ShareViewController: UIViewController {
 
-    private static let appGroupIdentifier = "group.app.pulse.share"
+    private static let appGroupIdentifier = ChatPhotoQuality.appGroup
     private static let inboxDirectoryName = "share-in"
     /// Mirrors the main app's media ceiling (4,500,000 base64 chars).
     private static let maxPreparedDataUrlLength = 4_500_000
-    private static let maxImageDimension: CGFloat = 1280
-    private static let imageQuality: CGFloat = 0.82
+    private static let maxImageSourceBytes = 64 * 1024 * 1024
 
     // MARK: - Intake
 
@@ -37,8 +37,15 @@ final class ShareViewController: UIViewController {
             return
         }
         if let image = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }) {
-            image.loadItem(forTypeIdentifier: UTType.image.identifier, options: nil) { [weak self] item, _ in
-                self?.finish(imageItem: item)
+            let type = image.registeredTypeIdentifiers.first { UTType($0)?.conforms(to: .image) == true } ?? UTType.image.identifier
+            image.loadFileRepresentation(forTypeIdentifier: type) { [weak self] url, _ in
+                guard let self else { return }
+                if let url { self.finish(imageItem: url as NSURL) }
+                else {
+                    image.loadItem(forTypeIdentifier: type, options: nil) { [weak self] item, _ in
+                        self?.finish(imageItem: item)
+                    }
+                }
             }
             return
         }
@@ -57,17 +64,8 @@ final class ShareViewController: UIViewController {
     }
 
     private func finish(imageItem: NSSecureCoding?) {
-        let image: UIImage?
-        if let data = imageItem as? Data {
-            image = UIImage(data: data)
-        } else if let url = imageItem as? URL {
-            image = UIImage(contentsOfFile: url.path)
-        } else if let ui = imageItem as? UIImage {
-            image = ui
-        } else {
-            image = nil
-        }
-        guard let image, let jpeg = Self.preparedJPEG(image) else {
+        let quality = ChatPhotoQuality.sharedIntake
+        guard let jpeg = Self.preparedJPEG(imageItem, quality: quality) else {
             extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
             return
         }
@@ -76,18 +74,53 @@ final class ShareViewController: UIViewController {
             fileName: nil, fileSize: jpeg.count, receivedAt: Date().timeIntervalSince1970))
     }
 
-    /// The same ≤1280px JPEG q0.82 policy the main app applies.
-    private static func preparedJPEG(_ image: UIImage) -> Data? {
+    /// Decode a bounded thumbnail for provider data/files, not a full-resolution UIImage.
+    private static func preparedJPEG(_ item: NSSecureCoding?, quality: ChatPhotoQuality) -> Data? {
+        let readOptions = [kCGImageSourceShouldCache: false] as CFDictionary
+        let source: CGImageSource?
+        if let data = item as? Data {
+            guard !data.isEmpty, data.count <= maxImageSourceBytes else { return nil }
+            source = CGImageSourceCreateWithData(data as CFData, readOptions)
+        } else if let url = item as? URL {
+            guard url.isFileURL, let values = try? url.resourceValues(forKeys: [.fileSizeKey]),
+                  let size = values.fileSize, size > 0, size <= maxImageSourceBytes else { return nil }
+            source = CGImageSourceCreateWithURL(url as CFURL, readOptions)
+        } else if let image = item as? UIImage {
+            return renderJPEG(image, quality: (image.images?.count ?? 0) > 1 ? .balanced : quality)
+        } else {
+            return nil
+        }
+        guard let source else { return nil }
+        // This intake still uses the established still-image GIF fallback.
+        let kind = CGImageSourceGetType(source).map { $0 as String }
+        let output = kind == UTType.gif.identifier ? ChatPhotoQuality.balanced : quality
+        let edge = Int(output.maxEdge)
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: edge,
+            kCGImageSourceShouldCacheImmediately: true,
+        ]
+        guard let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary),
+              thumbnail.width > 0, thumbnail.height > 0, thumbnail.width <= edge, thumbnail.height <= edge else { return nil }
+        return renderJPEG(UIImage(cgImage: thumbnail), quality: output)
+    }
+
+    private static func renderJPEG(_ image: UIImage, quality: ChatPhotoQuality) -> Data? {
         let maxSide = max(image.size.width, image.size.height)
         guard maxSide.isFinite, maxSide > 0, image.size.width > 0, image.size.height > 0 else { return nil }
-        let scale = maxSide > maxImageDimension ? maxImageDimension / maxSide : 1
+        let scale = min(1, quality.maxEdge / maxSide)
         let targetSize = CGSize(width: max(1, floor(image.size.width * scale)), height: max(1, floor(image.size.height * scale)))
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = 1
-        let rendered = UIGraphicsImageRenderer(size: targetSize, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: targetSize))
+        format.opaque = true
+        let rendered = UIGraphicsImageRenderer(size: targetSize, format: format).image { context in
+            let rect = CGRect(origin: .zero, size: targetSize)
+            context.cgContext.setFillColor(UIColor.white.cgColor)
+            context.cgContext.fill(rect)
+            image.draw(in: rect)
         }
-        guard let data = rendered.jpegData(compressionQuality: imageQuality), !data.isEmpty else { return nil }
+        guard let data = rendered.jpegData(compressionQuality: quality.compression), !data.isEmpty else { return nil }
         // The base64 form must stay under the inbox ceiling; refuse honestly.
         let prefix = "data:image/jpeg;base64,".utf8.count
         guard (data.count + 2) / 3 * 4 + prefix <= maxPreparedDataUrlLength else { return nil }

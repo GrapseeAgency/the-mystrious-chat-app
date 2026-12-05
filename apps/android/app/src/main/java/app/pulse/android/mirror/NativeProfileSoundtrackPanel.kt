@@ -1,0 +1,254 @@
+package app.pulse.android.mirror
+
+import android.content.Context
+import android.net.Uri
+import android.util.Base64
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import app.pulse.domain.repository.PulseRepository
+import app.pulse.protocol.ProfileSoundtrack
+import java.io.ByteArrayOutputStream
+import java.util.UUID
+import kotlinx.coroutines.*
+
+private suspend fun readSoundtrack(context: Context, uri: Uri): ByteArray {
+    val sourceBytes = withContext(Dispatchers.IO) {
+        val result = ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        checkNotNull(context.contentResolver.openInputStream(uri)).use { source ->
+            while (true) {
+                currentCoroutineContext().ensureActive()
+                val n = source.read(buffer)
+                if (n < 0) break
+                require(n > 0 && result.size() + n <= ProfileSoundtrackWav.MAX_INPUT) { "Choose a WAV no longer than 15 seconds." }
+                result.write(buffer, 0, n)
+            }
+        }
+        result.toByteArray()
+    }
+    return try { withContext(Dispatchers.Default) { ProfileSoundtrackWav.normalize(sourceBytes) } }
+    finally { sourceBytes.fill(0) }
+}
+
+@Composable
+internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: String, subject: String) {
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository, viewer, epoch) { repository.boundToCurrentAccount() }
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val scope = rememberCoroutineScope()
+    val own = viewer == subject
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == viewer
+    fun foreground() = current() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    var receipt by remember(bound, subject, epoch) { mutableStateOf<ProfileSoundtrack?>(null) }
+    var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
+    var uploadKey by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
+    var visibility by remember(bound, subject, epoch) { mutableStateOf("private") }
+    var action by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
+    var playback by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
+    var playing by remember(bound, subject, epoch) { mutableStateOf(false) }
+    var previewing by remember(bound, subject, epoch) { mutableStateOf(false) }
+    var pickerEpoch by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
+    var error by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
+    var confirmRemoval by remember(bound, subject, epoch) { mutableStateOf(false) }
+
+    fun stopPlayback() {
+        playback?.cancel(); playback = null; playing = false; previewing = false
+    }
+
+    fun audition() {
+        if (previewing) { stopPlayback(); return }
+        val bytes = candidate ?: return
+        if (!foreground() || !own || action != null || playback != null) return
+        previewing = true
+        error = null
+        playback = scope.launch {
+            try { withProfileAudioOutput(context){output->playCanonicalProfileAudio(output,bytes)} }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (current()) error = "The local preview couldn’t play." }
+            finally {
+                if (playback === currentCoroutineContext()[Job]) {
+                    playback = null; previewing = false
+                }
+            }
+        }
+    }
+
+    suspend fun refresh() {
+        val fresh = bound.profileSoundtrack(subject).getOrNull()
+        currentCoroutineContext().ensureActive()
+        if (!foreground()) return
+        if (receipt?.clip != fresh?.clip) stopPlayback()
+        if (candidate == null && receipt?.settings?.revision != fresh?.settings?.revision) {
+            visibility = fresh?.settings?.visibility ?: "private"
+        }
+        receipt = fresh
+    }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val launched = pickerEpoch
+        pickerEpoch = null
+        if (uri != null && launched != null && launched == epoch && current() && own &&
+            receipt?.settings?.canUpload == true && action == null) {
+            stopPlayback()
+            action = scope.launch {
+                try {
+                    val bytes = readSoundtrack(context, uri)
+                    if (current()) { candidate = bytes; uploadKey = UUID.randomUUID().toString(); error = null }
+                } catch (cancelled: CancellationException) { throw cancelled }
+                catch (e: Exception) { if (current()) error = e.message ?: "The file couldn’t be read." }
+                finally { if (action === currentCoroutineContext()[Job]) action = null }
+            }
+        }
+    }
+
+    fun save(remove:Boolean=false,sharingOnly:Boolean=false,onlyMe:Boolean=false) {
+        val settings = receipt?.settings ?: return
+        val bytes = candidate
+        val key = uploadKey
+        val existing = receipt?.clip
+        val desiredVisibility=if(remove||onlyMe)"private" else visibility
+        if (!foreground() || !own || action != null) return
+        if(sharingOnly&&(!settings.hasRecording||(desiredVisibility=="connections"&&!settings.canUpload)))return
+        if(!remove&&!sharingOnly&&(!settings.canUpload||bytes==null||key==null))return
+        stopPlayback()
+        action = scope.launch {
+            try {
+                val saved=if(sharingOnly){
+                    bound.updateProfileSoundtrackVisibility(desiredVisibility,settings.revision).getOrThrow().also{
+                        require(existing==null||it.clip?.path==existing.path||it.settings?.canUpload==false)
+                    }
+                }else{
+                    val path=if(remove)null else {
+                        val encoded=withContext(Dispatchers.Default){
+                            "data:audio/wav;base64," + Base64.encodeToString(checkNotNull(bytes),Base64.NO_WRAP)
+                        }
+                        bound.stageNativeVoiceBio(encoded,checkNotNull(key)).getOrThrow()
+                    }
+                    if(!foreground())return@launch
+                    bound.saveProfileSoundtrack(path,desiredVisibility,settings.revision).getOrThrow()
+                }
+                if (!foreground()) return@launch
+                receipt=saved;visibility=saved.settings?.visibility?:"private"
+                if(!sharingOnly){candidate=null;uploadKey=null}
+                error=null
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (e: Exception) { if (current()) error = e.message ?: "The change wasn’t confirmed. Try again." }
+            finally { if (action === currentCoroutineContext()[Job]) action = null }
+        }
+    }
+
+    LaunchedEffect(bound, subject, epoch, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (current()) {
+                if (action == null) refresh()
+                delay(15_000)
+            }
+        }
+    }
+    DisposableEffect(bound, subject, epoch, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) stopPlayback()
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer); stopPlayback(); action?.cancel()
+        }
+    }
+
+    val loaded = receipt ?: return
+    val clip = loaded.clip
+    val settings = loaded.settings
+    if (!current() || (clip == null && settings?.canUpload != true && settings?.hasRecording != true)) return
+    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Text("Custom profile audio", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+        if (clip != null) {
+            TextButton(enabled = action == null && !previewing, onClick = {
+                if (playback != null) { stopPlayback(); return@TextButton }
+                if (!foreground()) return@TextButton
+                playback = scope.launch {
+                    try {
+                        withProfileAudioOutput(context){output->
+                            val bytes=bound.profileSoundtrackBytes(subject,clip).getOrThrow()
+                            if(foreground() && receipt?.clip==clip){
+                                playing=true
+                                playCanonicalProfileAudio(output,bytes,activitySession=epoch)
+                            }
+                        }
+                    } catch (cancelled: CancellationException) { throw cancelled }
+                    catch (e: Exception) { if (current()) error = e.message ?: "This soundtrack couldn’t be played." }
+                    finally {
+                        if (playback === currentCoroutineContext()[Job]) { playback = null; playing = false }
+                    }
+                }
+            }) { Text(if (playing) "Stop audio" else if (playback != null) "Cancel loading" else "Play custom audio") }
+        }
+        if (own && settings != null) {
+            if (settings.canUpload) {
+                Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds. It’s prepared on this device. Upload only audio you have permission to share.",
+                    style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+                TextButton(enabled = action == null, onClick = {
+                    if (foreground()) {
+                        pickerEpoch = epoch
+                        picker.launch(arrayOf("audio/wav", "audio/x-wav", "audio/wave"))
+                    }
+                }) { Text(if (candidate == null) "Choose WAV" else "Replace selected file") }
+                Row {
+                    TextButton(enabled = action == null, onClick = { visibility = "private" }) {
+                        Text(if (visibility == "private") "Only me (selected)" else "Only me")
+                    }
+                    TextButton(enabled = action == null, onClick = { visibility = "connections" }) {
+                        Text(if (visibility == "connections") "Connections (selected)" else "Connections")
+                    }
+                }
+                if (candidate != null) {
+                    Column {
+                        TextButton(enabled = action == null && (playback == null || previewing), onClick = ::audition) {
+                            Text(if (previewing) "Stop private preview" else "Preview on this device")
+                        }
+                        Row {
+                            Button(enabled = action == null, onClick = { save() }) { Text("Publish custom audio") }
+                            TextButton(enabled = action == null, onClick = { stopPlayback(); candidate = null; uploadKey = null }) { Text("Discard") }
+                        }
+                    }
+                } else if (clip != null && visibility != settings.visibility) {
+                    Button(enabled = action == null, onClick = { save(sharingOnly = true) }) { Text("Update sharing") }
+                }
+            }
+            if(settings.hasRecording&&!settings.canUpload){
+                Text("Your custom audio is saved but inactive.",color=BotanicalChrome.muted)
+                if(settings.visibility=="connections"){
+                    TextButton(enabled=action==null,onClick={save(sharingOnly=true,onlyMe=true)}){Text("Keep audio, make private")}
+                }
+            }
+            if (settings.hasRecording) TextButton(enabled = action == null, onClick = { confirmRemoval = true }) { Text("Remove custom audio") }
+        }
+        if (action != null) Text("Working…", color = BotanicalChrome.muted)
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+    }
+    if (confirmRemoval) AlertDialog(
+        onDismissRequest = { confirmRemoval = false },
+        title = { Text("Remove custom audio?") },
+        text = { Text("This removes the file from your profile.") },
+        confirmButton = { TextButton(onClick = { confirmRemoval = false; save(remove = true) }) { Text("Remove") } },
+        dismissButton = { TextButton(onClick = { confirmRemoval = false }) { Text("Cancel") } },
+    )
+}

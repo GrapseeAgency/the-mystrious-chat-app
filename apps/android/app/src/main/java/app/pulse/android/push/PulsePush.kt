@@ -3,10 +3,13 @@ package app.pulse.android.push
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.media.AudioAttributes
-import android.media.RingtoneManager
 import android.content.Context
 import android.os.Build
 import android.util.Log
+import app.pulse.android.notify.MessageToneProvider
+import app.pulse.domain.notify.MessageAlertStyle
+import app.pulse.domain.notify.MessageSoundPack
+import app.pulse.domain.notify.MessageVibration
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.messaging.FirebaseMessaging
@@ -16,6 +19,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import app.pulse.domain.push.PushQuietHours
+import app.pulse.domain.push.PushRegistrationScope
 
 /**
  * R8 Task 3-c - the FCM remote-push wiring, FAIL-CLOSED by design.
@@ -40,31 +47,43 @@ object PulsePush {
 
     // Selection never bypasses a disabled main Messages channel. Android
     // owns the final sound/vibration decision for all of these channels.
-    internal fun messageAttentionChannel(context: Context, sound: Boolean, vibrate: Boolean): String? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || (sound && !vibrate)) return MESSAGES_CHANNEL_ID
-        val variant = when {
-            sound -> MESSAGES_CHANNEL_ID + "_sound_vibration"
+    internal fun messageAttentionChannel(context: Context, sound: Boolean, vibrate: Boolean, style: MessageAlertStyle): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return MESSAGES_CHANNEL_ID
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val base = manager.getNotificationChannel(MESSAGES_CHANNEL_ID) ?: return null
+        if (base.importance == NotificationManager.IMPORTANCE_NONE) return null
+        val systemSound = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && base.hasUserSetSound()
+        val allowSound = sound && base.sound != null
+        val selectedPack = if (allowSound && !systemSound) style.sound else MessageSoundPack.SYSTEM
+        if (allowSound && !vibrate && selectedPack == MessageSoundPack.SYSTEM) return MESSAGES_CHANNEL_ID
+        val baseVariant = when {
+            allowSound -> MESSAGES_CHANNEL_ID + "_sound_vibration"
             vibrate -> MESSAGES_CHANNEL_ID + "_vibration"
             else -> MESSAGES_CHANNEL_ID + "_silent"
         }
-        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (manager.getNotificationChannel(variant) == null) {
-            val label = when {
-                sound -> "Messages · Sound and vibration"
-                vibrate -> "Messages · Vibration"
-                else -> "Messages · Silent"
-            }
-            manager.createNotificationChannel(NotificationChannel(variant, label, NotificationManager.IMPORTANCE_DEFAULT).apply {
-                if (!sound) setSound(null, null)
-                else setSound(
-                    RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),
-                    AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build(),
-                )
-                enableVibration(vibrate)
+        val selectedPattern = if (vibrate) style.vibration else MessageVibration.SINGLE
+        // Preserve existing channel IDs for unchanged combinations. The finite
+        // named variants are created lazily and never delete OS customizations.
+        val variant = baseVariant + (if (selectedPack == MessageSoundPack.SYSTEM) "" else "_" + selectedPack.id) +
+            (if (selectedPattern == MessageVibration.SINGLE) "" else "_" + selectedPattern.id)
+        val id = if (allowSound && !vibrate && selectedPack != MessageSoundPack.SYSTEM)
+            MESSAGES_CHANNEL_ID + "_sound_" + selectedPack.id else variant
+        val inheritsQuietBase = base.importance < NotificationManager.IMPORTANCE_DEFAULT
+        if (manager.getNotificationChannel(id) == null) {
+            val label = listOfNotNull("Messages", selectedPack.title.takeIf { allowSound },
+                selectedPattern.title.takeIf { vibrate }, "Silent".takeIf { !allowSound && !vibrate }).joinToString(" · ")
+            manager.createNotificationChannel(NotificationChannel(id, label,
+                minOf(base.importance, NotificationManager.IMPORTANCE_DEFAULT)).apply {
+                setSound(if (allowSound && !inheritsQuietBase) MessageToneProvider.address(context, selectedPack) ?: base.sound
+                    else null, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build())
+                if (vibrate && !inheritsQuietBase) vibrationPattern = selectedPattern.waveform()
+                enableVibration(vibrate && !inheritsQuietBase)
             })
         }
-        return manager.getNotificationChannel(variant)
-            ?.takeIf { it.importance != NotificationManager.IMPORTANCE_NONE }?.id
+        val actual = manager.getNotificationChannel(id) ?: return null
+        // If Messages was subsequently quieted, an old high-importance
+        // variant must not bypass that change.
+        return actual.takeIf { it.importance != NotificationManager.IMPORTANCE_NONE && it.importance <= base.importance }?.id
     }
 
     /** Armed = a real FirebaseApp exists and tokens may be fetched. */
@@ -75,6 +94,34 @@ object PulsePush {
     /** The FCM token once handed over (pending until a viewer identity exists). */
     @Volatile
     var token: String? = null
+        private set
+
+    // Null means the preference store has not emitted yet, not "disabled".
+    private data class QuietWindow(val enabled: Boolean, val start: Int?, val end: Int?) {
+        val editing: Boolean get() = enabled && (start == null || end == null)
+        fun policy(): PushQuietHours? = if (enabled && start != null && end != null && start != end)
+            PushQuietHours(start, end, java.util.TimeZone.getDefault().id) else null
+    }
+    private val completeTime = Regex("^(?:[01]?[0-9]|2[0-3]):[0-5][0-9]$")
+    private fun quietMinutes(value: String): Int? = value.trim().takeIf(completeTime::matches)
+        ?.let { app.pulse.protocol.PulseWave8Logic.minutesOf(it) }
+    private data class Registration(val scope: PushRegistrationScope, val token: String, val policy: PushQuietHours?)
+    @Volatile private var window: QuietWindow? = null
+    @Volatile private var lastRegistration: Registration? = null
+    private val registrations = Mutex()
+
+    fun updateQuietWindow(repository: PulseRepository, enabled: Boolean, start: String, end: String) {
+        window = QuietWindow(enabled, quietMinutes(start), quietMinutes(end))
+        refreshDevicePolicy(repository)
+    }
+
+    // Foreground, timezone and preference updates never enroll a new device.
+    fun refreshDevicePolicy(repository: PulseRepository) {
+        if (!armed) return
+        val scope = repository.pushRegistrationScope() ?: return
+        val captured = token ?: return
+        register(repository, scope, captured)
+    }
 
     /**
      * R9 - publish the honest device state for the Settings → Notifications
@@ -175,7 +222,7 @@ object PulsePush {
             return false
         }
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (!nm.areNotificationsEnabled()) return false
+        if (!androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = nm.getNotificationChannel(MESSAGES_CHANNEL_ID) ?: return true
             if (channel.importance == android.app.NotificationManager.IMPORTANCE_NONE) return false
@@ -188,7 +235,7 @@ object PulsePush {
      * call repeatedly; no-ops while the feature is unarmed or no viewer
      * identity exists.
      */
-    fun syncRegistration(repository: PulseRepository) {
+    fun syncRegistration(repository: PulseRepository, force: Boolean = false) {
         if (!armed) {
             publishStatus(viewerBound = false)
             return
@@ -196,18 +243,20 @@ object PulsePush {
         val viewer = repository.viewerId
         publishStatus(viewerBound = viewer != null)
         if (viewer == null) return
+        val scope = repository.pushRegistrationScope() ?: return
         val tokenNow = token
         if (tokenNow != null) {
-            register(repository, viewer, tokenNow)
+            register(repository, scope, tokenNow, force)
             return
         }
         runCatching {
             FirebaseMessaging.getInstance().token
                 .addOnCompleteListener { task ->
-                    val fetched = task.result
-                    if (task.isSuccessful && !fetched.isNullOrBlank()) {
-                        token = fetched
-                        register(repository, viewer, fetched)
+                    if (repository.pushRegistrationScope() != scope) return@addOnCompleteListener
+                    val fetched = if (task.isSuccessful) task.result else null
+                    if (!fetched.isNullOrBlank()) {
+                        val current = token ?: fetched.also { token = it }
+                        register(repository, scope, current, force)
                         publishStatus(viewerBound = true)
                     } else {
                         Log.w(TAG, "token fetch failed: ${task.exception?.message}")
@@ -225,7 +274,7 @@ object PulsePush {
             Log.i(TAG, "token stored pending identity (armed=$armed, viewer=${viewer != null})")
             return
         }
-        register(repository, viewer, fresh)
+        refreshDevicePolicy(repository)
     }
 
     /**
@@ -247,6 +296,7 @@ object PulsePush {
     fun signOut(repository: PulseRepository) {
         val stored = token
         token = null
+        lastRegistration = null
         publishStatus(viewerBound = false)
         if (!armed || stored.isNullOrBlank()) {
             Log.i(
@@ -265,11 +315,30 @@ object PulsePush {
     }
 
     /** Best-effort upsert - failures are logged, never surfaced as success. */
-    private fun register(repository: PulseRepository, viewer: String, token: String) {
+    private fun register(repository: PulseRepository, scope: PushRegistrationScope, captured: String, force: Boolean = false) {
         io.launch {
-            runCatching { repository.registerPushToken(viewer, token) }
-                .onSuccess { Log.i(TAG, "push token registered for viewer") }
-                .onFailure { Log.w(TAG, "push register failed (will retry on next sync)", it) }
+            registrations.withLock {
+                fun current() = token == captured && repository.pushRegistrationScope() == scope
+                if (!current()) return@withLock
+                val saved = window?.takeUnless { it.editing } ?: return@withLock
+                val requested = Registration(scope, captured, saved.policy())
+                if (!force && lastRegistration == requested) return@withLock
+                val result = try {
+                    repository.registerDevicePush(scope, captured, requested.policy)
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (failed: Exception) {
+                    Result.failure(failed)
+                }
+                if (!current()) return@withLock
+                if (result.isSuccess) {
+                    // Remember what the gateway accepted, not the preferences
+                    // now on screen. A queued change always sends the newer values.
+                    lastRegistration = requested
+                } else {
+                    Log.w(TAG, "Push registration deferred until the next sync")
+                }
+            }
         }
     }
 }

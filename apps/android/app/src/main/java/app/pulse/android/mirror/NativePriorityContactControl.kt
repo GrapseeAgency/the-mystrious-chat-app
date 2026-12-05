@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -15,9 +17,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.NativePriorityContact
+import app.pulse.protocol.NativePriorityList
+import app.pulse.protocol.NativePriorityListEntry
 import kotlinx.coroutines.*
 
 @Composable
@@ -81,5 +86,92 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                 }
             },
         )
+    }
+}
+
+@Composable
+internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String,modifier:Modifier=Modifier){
+    val epoch=repository.attachmentSessionKey()
+    val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    key(bound,owner,epoch){
+        val scope=rememberCoroutineScope()
+        var expanded by remember{mutableStateOf(false)}
+        var page by remember{mutableStateOf<NativePriorityList?>(null)}
+        var busy by remember{mutableStateOf(false)}
+        var error by remember{mutableStateOf<String?>(null)}
+        var reviewed by remember{mutableStateOf<NativePriorityListEntry?>(null)}
+        var foreground by remember{mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))}
+        var visibility by remember{mutableLongStateOf(0)}
+        DisposableEffect(lifecycle){
+            val observer=LifecycleEventObserver{_,event->
+                if(event==Lifecycle.Event.ON_PAUSE||event==Lifecycle.Event.ON_STOP){
+                    foreground=false;visibility++;page=null;reviewed=null;error=null
+                }else if(event==Lifecycle.Event.ON_RESUME){foreground=true}
+            }
+            lifecycle.addObserver(observer)
+            onDispose{lifecycle.removeObserver(observer)}
+        }
+        fun owns()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
+        fun active()=owns()&&expanded&&foreground&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        suspend fun fetch(after:String?,ticket:Long){
+            val result=bound.nativePriorityContacts(after)
+            currentCoroutineContext().ensureActive()
+            if(active()&&visibility==ticket){
+                result.onSuccess{page=it}.onFailure{page=null;error="Couldn’t load priority contacts."}
+            }
+        }
+        fun load(after:String?){
+            if(!active()||busy)return
+            busy=true;error=null;page=null;reviewed=null
+            val ticket=visibility
+            scope.launch{try{fetch(after,ticket)}finally{busy=false}}
+        }
+        fun remove(entry:NativePriorityListEntry){
+            if(!active()||busy||page?.entries?.contains(entry)!=true)return
+            busy=true;error=null;reviewed=null;page=null
+            val ticket=visibility
+            scope.launch{
+                try{
+                    val result=bound.setNativePriorityContact(entry.peerId,false,entry.revision)
+                    currentCoroutineContext().ensureActive()
+                    if(active()&&visibility==ticket){
+                        if(result.isSuccess)fetch(null,ticket)
+                        else error="Removal wasn’t confirmed. Refresh before trying again."
+                    }
+                }finally{busy=false}
+            }
+        }
+        LaunchedEffect(expanded,foreground,busy){
+            if(active()&&!busy&&page==null&&error==null)load(null)
+        }
+        if(owns())Column(modifier.fillMaxWidth()){
+            Text("Add priority contacts from their profiles. Chat mute and Do Not Disturb still apply.",
+                color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
+            TextButton(enabled=!busy,onClick={
+                expanded=!expanded
+                if(!expanded){page=null;error=null;reviewed=null}
+            }){Text(if(expanded)"Hide priority contacts" else "Manage priority contacts")}
+            if(expanded&&foreground){
+                if(busy)Text("Updating priority contacts…",color=MirrorArt.TextSoft)
+                error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+                page?.let{snapshot->
+                    if(snapshot.entries.isEmpty())Text(if(snapshot.after.isEmpty())"No priority contacts." else "No more priority contacts.",color=MirrorArt.TextSoft)
+                    snapshot.entries.forEach{entry->
+                        val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
+                        TextButton(enabled=!busy,onClick={if(active())reviewed=entry}){Text("Remove $label")}
+                    }
+                    snapshot.next?.let{next->TextButton(enabled=!busy,onClick={load(next)}){Text("Next contacts")}}
+                }
+                if(!busy)TextButton(onClick={load(null)}){Text("Refresh from start")}
+            }
+        }
+        reviewed?.takeIf{active()}?.let{entry->
+            val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
+            AlertDialog(onDismissRequest={reviewed=null},title={Text("Remove priority contact?")},
+                text={Text("$label can still message you. Quiet Hours will apply normally.")},
+                dismissButton={TextButton(onClick={reviewed=null}){Text("Cancel")}},
+                confirmButton={TextButton(onClick={remove(entry)}){Text("Remove")}})
+        }
     }
 }

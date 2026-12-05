@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,12 +33,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import coil.compose.AsyncImage
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.model.UserProfile
@@ -84,10 +90,19 @@ internal fun MirrorUserPage(
     onOpenConversation: (String) -> Unit,
 ) {
     val ownerEpoch = repository.attachmentSessionKey()
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     var blockKnown by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
     var profile by remember(repository, userId, ownerEpoch) { mutableStateOf<UserProfile?>(null) }
+    var worldScene by remember(repository, userId, ownerEpoch) { mutableStateOf("classic") }
+    var worldAtmosphere by remember(repository, userId, ownerEpoch) { mutableStateOf("natural") }
+    var coverStyle by remember(repository, userId, ownerEpoch) {
+        mutableStateOf<app.pulse.protocol.AnuxeveProfileExpression?>(null)
+    }
     var loadFailed by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
+    var loadRetry by remember(repository, userId, ownerEpoch) { mutableStateOf(0) }
+    var presenceFresh by remember(repository,userId,ownerEpoch) { mutableStateOf(false) }
     var blocked by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
     var blockBusy by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
     var blockArmed by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
@@ -108,45 +123,55 @@ internal fun MirrorUserPage(
             delay(30_000)
         }
     }
-    LaunchedEffect(repository, userId, ownerEpoch) {
+    LaunchedEffect(repository, userId, ownerEpoch, loadRetry,lifecycle) {
         val epoch = ownerEpoch ?: return@LaunchedEffect
         val owned = repository.boundToCurrentAccount()
-        loadFailed = false
-        val user = owned.userProfile(userId).getOrNull()
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (repository.attachmentSessionKey() != epoch) return@LaunchedEffect
-        profile = user; loadFailed = user == null
-        blockBusy = true
-        try {
-            val result = owned.blockState(userId)
-            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (repository.attachmentSessionKey() != epoch) return@LaunchedEffect
-            result.onSuccess {
-                blocked = it
-                blockKnown = true
-                if (it) {
-                    profile = null
-                    loadFailed = true
-                }
-            }
-        } finally {
-            if (repository.attachmentSessionKey() == epoch) blockBusy = false
-        }
-        while (repository.attachmentSessionKey()==epoch) {
-            delay(15_000)
-            if (blockBusy) continue
-            if (blocked) {
-                val state = owned.blockState(userId).getOrNull()
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+            presenceFresh=false
+            try{
+                loadFailed = false
+                val user = owned.userProfile(userId).getOrNull()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repository.attachmentSessionKey() != epoch) return@LaunchedEffect
-                if (blockBusy || state != false) continue
-                blocked = false
-            }
-            val fresh=owned.userProfile(userId).getOrNull()
-            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if(repository.attachmentSessionKey()!=epoch) return@LaunchedEffect
-            profile = if (blocked) null else fresh
-            loadFailed = profile == null
+                if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
+                profile = user?.takeIf { it.id==userId && !blocked }; loadFailed = profile == null
+                blockBusy = true
+                try {
+                    val result = owned.blockState(userId)
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
+                    result.onSuccess {
+                        blocked = it
+                        blockKnown = true
+                        if (it) {
+                            profile = null
+                            loadFailed = true
+                        } else {
+                            profile = user?.takeIf { it.id==userId }
+                            loadFailed = profile == null
+                        }
+                    }
+                } finally {
+                    if (repository.attachmentSessionKey() == epoch) blockBusy = false
+                }
+                presenceFresh=profile!=null
+                while (repository.attachmentSessionKey()==epoch) {
+                    delay(15_000)
+                    if (blockBusy) continue
+                    if (blocked) {
+                        val state = owned.blockState(userId).getOrNull()
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
+                        if (blockBusy || state != false) continue
+                        blocked = false
+                    }
+                    val fresh=owned.userProfile(userId).getOrNull()
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if(repository.attachmentSessionKey()!=epoch) return@repeatOnLifecycle
+                    profile = fresh?.takeIf { it.id==userId && !blocked }
+                    loadFailed = profile == null
+                    presenceFresh=profile!=null
+                }
+            }finally{presenceFresh=false}
         }
     }
 
@@ -171,8 +196,9 @@ internal fun MirrorUserPage(
                 } else if (desired == false) {
                     val fresh = owned.userProfile(userId).getOrNull()
                     if (repository.attachmentSessionKey() == epoch && !blocked) {
-                        profile = fresh
+                        profile = fresh?.takeIf{it.id==userId}
                         loadFailed = profile == null
+                        presenceFresh=profile!=null
                     }
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -187,7 +213,9 @@ internal fun MirrorUserPage(
     }
 
     val user = profile
-    val online = user?.lastSeenIso != null && presence.contains(userId)
+    val presenceVisible=phase.isAtLeast(Lifecycle.State.RESUMED)&&presenceFresh
+    val online=presenceVisible&&user?.lastSeenIso!=null&&presence.contains(userId)&&
+        !setOf("away","offline").contains(user?.availability)
     // groups where BOTH the viewer and this person are members (real overlap)
     val sharedGroups = conversations
         .filter { it.isGroupish && it.members.any { m -> m.id == userId } }
@@ -232,6 +260,10 @@ internal fun MirrorUserPage(
                         androidx.compose.material3.TextButton(onClick = { changeBlock(false) }, enabled = !blockBusy) {
                             Text("Unblock")
                         }
+                    } else {
+                        androidx.compose.material3.TextButton(onClick={loadRetry++},enabled=!blockBusy) {
+                            Text("Retry")
+                        }
                     }
                     MirrorUserBackButton(onDismiss)
                 }
@@ -256,20 +288,40 @@ internal fun MirrorUserPage(
             }
             else -> {
                 val firstName = user.name.trim().split(" ").firstOrNull() ?: user.name
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                val scroll = rememberScrollState()
+                val parallax = coverStyle?.layout == "immersive" && !app.pulse.ui.LocalPulseReducedMotion.current
+                Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                     // cover: photo over the palette gradient (web h-44)
-                    Box(Modifier.fillMaxWidth().height(176.dp)) {
-                        Box(Modifier.fillMaxSize().background(MirrorArt.avatarBrush(user.color, false, user.id)))
-                        val coverIso = user.coverImage
-                        if (!coverIso.isNullOrBlank()) {
-                            AsyncImage(
-                                model = mirrorUploadHttp(coverIso),
-                                contentDescription = "Cover picture of ${user.name}",
-                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize(),
-                            )
+                    Box(Modifier.fillMaxWidth().height(when(coverStyle?.layout) {
+                        "immersive" -> 214.dp; "dynamic" -> 190.dp; else -> 176.dp
+                    }).clipToBounds()) {
+                        Box(Modifier.fillMaxSize().background(MirrorArt.avatarBrush(user.color, false, user.id))
+                            .graphicsLayer {
+                                if (parallax) {
+                                    scaleX = 1.09f; scaleY = 1.09f
+                                    translationY = (scroll.value * .14f).coerceIn(0f, 8.dp.toPx())
+                                }
+                            }) {
+                            val coverIso = user.coverImage
+                            if (!coverIso.isNullOrBlank()) {
+                                AsyncImage(
+                                    model = mirrorUploadHttp(coverIso),
+                                    contentDescription = "Cover picture of ${user.name}",
+                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            } else if (coverStyle?.layout in setOf("dynamic", "immersive")) {
+                                AnuxeveProfileScene(worldScene,
+                                    interactive = coverStyle?.layout == "immersive" && worldScene != "classic",
+                                    atmosphere = worldAtmosphere)
+                            }
                         }
+                        val moodTint = profileMoodTint(coverStyle?.mood)
+                        if (moodTint != Color.Transparent) Box(Modifier.fillMaxSize().background(
+                            androidx.compose.ui.graphics.Brush.verticalGradient(listOf(moodTint.copy(alpha = .16f), Color.Transparent)),
+                        ))
                     }
+                    val profileVerification = currentProfileVerification(repository, user.id)
                     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                         // avatar overlapping the cover + presence pill
                         Row(
@@ -277,18 +329,22 @@ internal fun MirrorUserPage(
                             verticalAlignment = Alignment.Bottom,
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            MirrorAvatar(
-                                name = user.name,
-                                color = user.color,
-                                isGroup = false,
-                                groupId = user.id,
-                                online = online,
-                                showPresence = true,
-                                sizeDp = 96,
-                                cornerDp = 48,
-                                photo = user.avatar,
-                                modifier = Modifier.offset(x = 0.dp, y = (-48).dp),
-                            )
+                            Box(Modifier.offset(y = (-48).dp).size(96.dp)) {
+                                MirrorAvatar(
+                                    name = user.name,
+                                    color = user.color,
+                                    isGroup = false,
+                                    groupId = user.id,
+                                    online = online,
+                                    showPresence = true,
+                                    sizeDp = 96,
+                                    cornerDp = 48,
+                                    photo = user.avatar,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                                ProfileAvatarAura(coverStyle, Modifier.fillMaxSize())
+                                ProfileVerificationRim(profileVerification, Modifier.fillMaxSize())
+                            }
                             Row(
                                 Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
                                     .background(BotanicalChrome.field).padding(horizontal = 12.dp, vertical = 8.dp),
@@ -303,11 +359,12 @@ internal fun MirrorUserPage(
                                     text = run {
                                         val seenIso = user.lastSeenIso
                                         when {
+                                            !presenceVisible -> "Status unavailable"
+                                            user.availability == "offline" -> "Offline"
                                             seenIso != null && user.availability == "dnd" -> "Do not disturb"
                                             seenIso != null && user.availability == "away" -> "Away"
                                             online && user.availability != "offline" -> "Online now"
                                             !seenIso.isNullOrBlank() -> userActiveAgoLabel(seenIso, nowTick)
-                                            user.availability == "offline" -> "Offline"
                                             else -> "Last seen hidden"
                                         }
                                     },
@@ -325,7 +382,7 @@ internal fun MirrorUserPage(
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.widthIn(max = 260.dp),
                             )
-                            MirrorLucideIcon("LBadgeCheck", tint = profileAccent, modifier = Modifier.size(20.dp))
+                            MirrorVerifiedMark(profileVerification)
                         }
                         Spacer(Modifier.height(8.dp))
                         // handle chip - tap to copy (web copyHandle)
@@ -344,7 +401,7 @@ internal fun MirrorUserPage(
                                     MirrorLucideIcon("LCheck", tint = profileAccent, modifier = Modifier.size(14.dp))
                                     Text("Copied", color = profileAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 } else {
-                                    Text("@${user.handle}", color = profileAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    PremiumProfileHandle(text="@${user.handle}",color=profileAccent,size=12.sp,weight=FontWeight.Bold,enabled=coverStyle?.nameMotion==true)
                                     MirrorLucideIcon("LCopy", tint = profileAccent, modifier = Modifier.size(12.dp))
                                 }
                             }
@@ -371,11 +428,12 @@ internal fun MirrorUserPage(
                             }
                         }
                         // about
-                        Text(
-                            text = user.about?.trim()?.ifBlank { null } ?: "No bio yet",
-                            color = secondaryInk, fontSize = 13.sp, lineHeight = 19.sp,
-                            modifier = Modifier.padding(top = 6.dp),
-                        )
+                        val bio = user.about?.trim()?.takeIf { it.isNotBlank() }
+                        ProfileBioText(bio ?: "No bio yet", coverStyle?.bioStyle.takeIf { bio != null },
+                            secondaryInk, profileAccent, modifier = Modifier.padding(top = 6.dp), size = 13.sp,
+                            typeface = coverStyle?.bioFont.takeIf { bio != null },
+                            useGradient = coverStyle?.bioGradient.takeIf { bio != null },
+                            animate = coverStyle?.bioAnimated.takeIf { bio != null })
                         Spacer(Modifier.height(16.dp))
                         // activity stamps
                         Column(
@@ -388,6 +446,7 @@ internal fun MirrorUserPage(
                             MirrorUserStampRow(
                                 "LWaves", "Last seen",
                                 when {
+                                    !presenceVisible -> "Unavailable"
                                     online -> "Online now"
                                     !seenIso2.isNullOrBlank() -> userActiveAgoLabel(seenIso2, nowTick)
                                     else -> "Hidden"
@@ -507,10 +566,13 @@ internal fun MirrorUserPage(
                         }
                         if (!isSelf && blockKnown && !blocked) {
                             AnuxeveMembershipPanel(repository,viewerId,userId)
+                            AnuxeveTrophyShelf(repository, userId)
                             NativePriorityContactControl(repository, viewerId, userId)
                             NativeVoiceBioPanel(repository, viewerId, userId)
-                            AnuxeveWorldPanel(repository,viewerId,userId)
-                            AnuxeveExpressionPanel(repository,viewerId,userId)
+                            AnuxeveWorldPanel(repository,viewerId,userId,onScene={worldScene=it},onAtmosphere={worldAtmosphere=it})
+                            NativeProfileSoundtrackPanel(repository, viewerId, userId)
+                            NativeActivityPresencePanel(repository,viewerId,userId)
+                            AnuxeveExpressionPanel(repository,viewerId,userId,onStyle={coverStyle=it})
                         }
                         // block / unblock + report (web danger rows)
                         if (!isSelf) {

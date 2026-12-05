@@ -9,6 +9,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import app.pulse.domain.model.NativeCallAlert
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import app.pulse.core.link.PulseDeepLink
@@ -28,6 +32,51 @@ object CallRingNotifier {
 
     /** Distinct from CallForegroundService's LOW "pulse_calls" ongoing channel. */
     const val CHANNEL_ID = "pulse_calls_ring"
+    private const val NATIVE_TAG="native-call:"
+    private val lock=Any()
+    private val retired=LinkedHashMap<String,Long>()
+    private val main=Handler(Looper.getMainLooper())
+
+    private fun NativeCallAlert.asExtras()=Bundle().apply{
+        putString("attentionSource",source); putString("kind",kind)
+        putString("conversationId",roomId); putString("callId",callId)
+        putString("recipientUserId",recipient); putString("origin",origin); putString("expiresAt",expiresAt)
+    }
+    private fun decode(extras:Bundle):NativeCallAlert?=NativeCallAlert.decode(
+        extras.getString("attentionSource"),extras.getString("kind"),extras.getString("callId"),
+        extras.getString("conversationId"),extras.getString("recipientUserId"),extras.getString("origin"),
+        extras.getString("expiresAt"),allowExpired=true,
+    )
+
+    /** Only exact native records posted by this process family, never legacy rings. */
+    fun deliveredNative(context:Context,owner:String,gateway:String):List<NativeCallAlert>{
+        if(Build.VERSION.SDK_INT<Build.VERSION_CODES.M)return emptyList()
+        val nm=context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        return runCatching{
+            nm.activeNotifications.asSequence().mapNotNull{n->
+                if(n.id!=0 || n.tag?.startsWith(NATIVE_TAG)!=true)return@mapNotNull null
+                decode(n.notification.extras)?.takeIf{alert->
+                    n.tag==NATIVE_TAG+alert.identityDigest() && alert.matchesScope(owner,gateway)
+                }
+            }.take(16).toList()
+        }.getOrDefault(emptyList())
+    }
+
+    /** A closed exact ring can't be recreated by an in-flight older FCM hint. */
+    fun retractNative(context:Context,alert:NativeCallAlert,isCurrent:()->Boolean){
+        val nm=context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val tag=NATIVE_TAG+alert.identityDigest()
+        synchronized(lock){
+            if(!isCurrent())return
+            val now=System.currentTimeMillis()
+            retired.entries.removeAll{it.value<=now}
+            if(alert.expiresMs>now){
+                if(retired.size>=256) retired.keys.firstOrNull()?.let(retired::remove)
+                retired[tag]=alert.expiresMs
+            }
+            runCatching{nm.cancel(tag,0)}
+        }
+    }
 
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -65,6 +114,7 @@ object CallRingNotifier {
         conversationId: String?,
         notificationId: Int,
         timeoutMillis: Long = 45_000,
+        nativeAlert:NativeCallAlert?=null,
     ): Boolean {
         if (timeoutMillis <= 0) return false
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -76,17 +126,33 @@ object CallRingNotifier {
         ensureChannel(context)
         val deepLink = conversationId?.takeIf { it.isNotBlank() }
             ?.let { PulseDeepLink.roomUri(it) }
-        val launch = deepLink?.let { uri ->
+        val nativeKey=nativeAlert?.identityDigest()
+        // The explicit launcher and separate opaque data identity prevent two
+        // rings in one chat from updating each other's pending intent.
+        val launch = if(nativeAlert!=null && nativeKey!=null){
+            context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply{
+                data=Uri.parse("pulse-native-call://alert/"+nativeKey)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                putExtra("attentionSource",nativeAlert.source)
+                putExtra("kind",nativeAlert.kind)
+                putExtra("conversationId",nativeAlert.roomId)
+                putExtra("callId",nativeAlert.callId)
+                putExtra("recipientUserId",nativeAlert.recipient)
+                putExtra("origin",nativeAlert.origin)
+                putExtra("expiresAt",nativeAlert.expiresAt)
+            } ?: return false
+        } else deepLink?.let { uri ->
             Intent(Intent.ACTION_VIEW, Uri.parse(uri)).apply {
                 setPackage(context.packageName)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
-        } ?: context.packageManager.getLaunchIntentForPackage(context.packageName)
+        } ?: context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return false
         val contentPi = PendingIntent.getActivity(
             context,
             notificationId,
             launch,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE or
+                (if(nativeAlert!=null)PendingIntent.FLAG_ONE_SHOT else 0),
         )
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
@@ -94,14 +160,36 @@ object CallRingNotifier {
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_CALL)
-            .setFullScreenIntent(contentPi, true)
             .setContentIntent(contentPi)
             .setAutoCancel(true)
-            .setTimeoutAfter(timeoutMillis.coerceAtMost(45_000))
+            .setTimeoutAfter(timeoutMillis.coerceAtMost(if(nativeAlert==null)45_000 else 120_000))
+        // Remote alerts are explicit taps. Preserve the existing Telecom-
+        // unavailable local fallback and its private full-screen presenter.
+        if(nativeAlert==null)builder.setFullScreenIntent(contentPi,true)
+        else builder.addExtras(nativeAlert.asExtras())
         return runCatching {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            nm.notify(notificationId, builder.build())
-            true
+            if(nativeKey!=null && nativeAlert!=null){
+                val tag=NATIVE_TAG+nativeKey
+                val posted=synchronized(lock){
+                    val now=System.currentTimeMillis()
+                    retired.entries.removeAll{it.value<=now}
+                    if(nativeAlert.expiresMs<=now || retired.containsKey(tag))false else{
+                        nm.notify(tag,0,builder.build())
+                        true
+                    }
+                }
+                // Pre-O platforms don't enforce the notification timeout.
+                if(posted && Build.VERSION.SDK_INT<Build.VERSION_CODES.O){
+                    main.postDelayed({
+                        if(System.currentTimeMillis()>=nativeAlert.expiresMs)runCatching{nm.cancel(tag,0)}
+                    },(nativeAlert.expiresMs-System.currentTimeMillis()).coerceAtLeast(1))
+                }
+                posted
+            }else{
+                nm.notify(notificationId,builder.build())
+                true
+            }
         }.getOrDefault(false)
     }
 

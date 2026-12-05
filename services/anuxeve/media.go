@@ -40,6 +40,7 @@ func quotaAt(ctx context.Context,tx *sql.Tx,owner string,now time.Time)(quota,er
 func (s *server) uploadQuota(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  q,err:=quotaAt(ctx,tx,owner,time.Now());if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,q);return nil
 }
 func cleanFilename(raw string)string{
@@ -70,7 +71,9 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
  data,err:=io.ReadAll(io.LimitReader(part,perFileLimit+1));part.Close()
  if err!=nil||len(data)==0||len(data)>perFileLimit{return fail(413,"File must be between 1 byte and 10 MiB.")}
  extra,err:=reader.NextPart();if extra!=nil{extra.Close()};if err!=io.EOF{return fail(400,"Exactly one file is required.")}
- hash:=sha256.Sum256(data);digest:=hex.EncodeToString(hash[:]);kind:=mediaKind(data)
+ kind:=mediaKind(data)
+ if kind=="image/gif"&&!validAttachmentGIF(data){return fail(415,"Choose a valid GIF within the size and frame limits.")}
+ hash:=sha256.Sum256(data);digest:=hex.EncodeToString(hash[:])
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,clientID))
@@ -82,6 +85,7 @@ func (s *server) sendAttachment(w http.ResponseWriter,r *http.Request)error{
   if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil
  }
  if !errors.Is(err,sql.ErrNoRows){return err}
+ if err=requireNamedDelivery(ctx,tx,room,owner);err!=nil{return err}
  if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{return err}
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err}
  if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted. Resets at midnight UTC.")}

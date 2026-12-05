@@ -72,3 +72,91 @@ struct NativePriorityContactControl: View {
         message = nil
     }
 }
+
+@MainActor
+struct NativePriorityContactsPanel:View{
+    @ObservedObject var session:PulseSession
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var expanded=false
+    @State private var busy=false
+    @State private var page:NativePriorityListReceipt?
+    @State private var error:String?
+    @State private var reviewed:NativePriorityListEntry?
+    @State private var confirming=false
+    @State private var visibility=UUID()
+
+    var body:some View{
+        VStack(alignment:.leading,spacing:6){
+            Text("Add priority contacts from their profiles. Chat mute and Do Not Disturb still apply.")
+                .font(.caption).foregroundStyle(.secondary)
+            Button(expanded ? "Hide priority contacts" : "Manage priority contacts"){
+                expanded.toggle()
+                if expanded{Task{await load(nil)}}else{page=nil;error=nil;reviewed=nil}
+            }.disabled(busy)
+            if expanded && scenePhase == .active{
+                if busy{ProgressView("Updating priority contacts…")}
+                if let error{Text(error).font(.caption).foregroundStyle(.secondary)}
+                if let page,page.userId==session.viewer?.id{
+                    if page.entries.isEmpty{
+                        Text(page.after.isEmpty ? "No priority contacts." : "No more priority contacts.").font(.caption)
+                    }
+                    ForEach(page.entries){entry in
+                        Button("Remove "+entry.label){reviewed=entry;confirming=true}.disabled(busy)
+                    }
+                    if let next=page.next{
+                        Button("Next contacts"){Task{await load(next)}}.disabled(busy)
+                    }
+                }
+                if !busy{Button("Refresh from start"){Task{await load(nil)}}}
+            }
+        }
+        .confirmationDialog("Remove priority contact?",isPresented:$confirming,titleVisibility:.visible,presenting:reviewed){entry in
+            Button("Remove",role:.destructive){Task{await remove(entry)}}
+        }message:{entry in
+            Text(entry.label+" can still message you. Quiet Hours will apply normally.")
+        }
+        .onChange(of:scenePhase){_,phase in
+            visibility=UUID();page=nil;reviewed=nil;confirming=false;error=nil
+            if phase == .active && expanded{Task{await load(nil)}}
+        }
+        .onChange(of:busy){_,isBusy in
+            if !isBusy && expanded && scenePhase == .active && page == nil && error == nil {
+                Task{await load(nil)}
+            }
+        }
+    }
+
+    private func current(_ api:PulseAPIClient,_ epoch:UUID,_ ticket:UUID)->Bool{
+        !Task.isCancelled && expanded && scenePhase == .active && session.sessionGeneration==epoch
+            && visibility==ticket && session.viewer?.id==api.userId && session.api.baseURL==api.baseURL
+    }
+    private func fetch(_ after:String?,api:PulseAPIClient,epoch:UUID,ticket:UUID) async throws{
+        let receipt=try await api.nativePriorityContacts(after:after)
+        if current(api,epoch,ticket){page=receipt}
+    }
+    private func load(_ after:String?)async{
+        let api=session.api,epoch=session.sessionGeneration,ticket=visibility
+        guard !busy,current(api,epoch,ticket) else{return}
+        page=nil;error=nil;reviewed=nil;busy=true
+        defer{busy=false}
+        do{try await fetch(after,api:api,epoch:epoch,ticket:ticket)}catch{
+            if current(api,epoch,ticket){self.error="Couldn’t load priority contacts."}
+        }
+    }
+    private func remove(_ entry:NativePriorityListEntry)async{
+        let api=session.api,epoch=session.sessionGeneration,ticket=visibility
+        guard !busy,current(api,epoch,ticket),page?.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision})==true else{return}
+        page=nil;reviewed=nil;error=nil;busy=true
+        defer{busy=false}
+        do{
+            _=try await api.setNativePriorityContact(peer:entry.peerId,enabled:false,revision:entry.revision)
+        }catch{
+            if current(api,epoch,ticket){self.error="Removal wasn’t confirmed. Refresh before trying again."}
+            return
+        }
+        guard current(api,epoch,ticket) else{return}
+        do{try await fetch(nil,api:api,epoch:epoch,ticket:ticket)}catch{
+            if current(api,epoch,ticket){self.error="Couldn’t refresh priority contacts."}
+        }
+    }
+}

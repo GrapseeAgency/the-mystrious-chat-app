@@ -11,7 +11,7 @@ import SwiftUI
 /// Full-screen story composer (Wave 4): Text/Photo pill toggle, hard 280-char
 /// caption with live counter, 8 gradient swatches (text mode), explicit Post
 /// button (Enter inserts a newline - never send-on-Enter), photo pick →
-/// compress (≤1280px JPEG q0.82) → upload → preview + optional caption,
+/// compress (≤1280px JPEG q0.82) → local preview; upload starts at Post,
 /// spinner states and user-visible errors. Success closes via [onPublished].
 struct StoryComposerView: View {
     @ObservedObject var session: PulseSession
@@ -23,7 +23,47 @@ struct StoryComposerView: View {
     @State private var music = "none"
     @State private var videoSticker = "none"
     @State private var videoFilter = "original"
+    @State private var draftVideo:LocalStoryVideo?
+    private struct LocalStoryVideo {
+        let bytes:Data
+        var uploadKey:String
+        let ownerEpoch:UUID
+        let gateway:URL
+        var uploadedPath:String?
+    }
+    @State private var showingVideoPreview = false
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var mutedPreviewAudio=StoryAudioPrivacy()
     @State private var localPreview: UIImage?
+    @State private var draftPhoto:LocalStoryPhoto?
+    private struct LocalStoryPhoto{
+        let jpeg:Data
+        var uploadKey:String
+        let ownerEpoch:UUID
+        let gateway:URL
+        var uploadedPath:String?
+    }
+    private var canPostDraft:Bool{
+        guard !cs.uploading,!cs.posting,cs.caption.utf16.count<=StoryComposerState.captionMax else{return false}
+        switch cs.mode{
+        case .photo:return draftPhoto != nil
+        case .video:return draftVideo != nil
+        case .text:return cs.canPost
+        }
+    }
+    private func prepareLocalPhoto(_ jpeg:Data) throws{
+        guard !jpeg.isEmpty,jpeg.count<=3_375_000,let image=UIImage(data:jpeg) else{
+            throw PulseAPIClient.Failure(kind:.validation,message:"Choose a smaller story photo.")
+        }
+        if draftPhoto?.jpeg != jpeg || draftPhoto?.ownerEpoch != session.sessionGeneration ||
+            draftPhoto?.gateway != session.api.baseURL {
+            draftPhoto=LocalStoryPhoto(jpeg:jpeg,uploadKey:UUID().uuidString,ownerEpoch:session.sessionGeneration,
+                                       gateway:session.api.baseURL,uploadedPath:nil)
+        }
+        localPreview=image
+        cs.imagePath=nil
+        cs.mode = .photo
+    }
     @State private var originalPhoto: Data?
     @State private var photoFilter: StoryPhotoFilter = .original
     @State private var photoSticker: StoryPhotoSticker = .none
@@ -37,6 +77,52 @@ struct StoryComposerView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
+    @State private var storyAudience: StoryAudienceReview?
+    @State private var legacyAudience = false
+    @State private var acceptedLegacyAudience = false
+    @State private var audienceUnavailable = false
+    @State private var audienceRefresh = 0
+    @State private var audienceGateway:URL?
+
+    private var audienceReady:Bool{
+        audienceGateway==session.api.baseURL && (storyAudience != nil || (legacyAudience && acceptedLegacyAudience))
+    }
+
+    private func refreshAudience() {
+        storyAudience = nil
+        audienceGateway = nil
+        legacyAudience = false
+        acceptedLegacyAudience = false
+        audienceUnavailable = false
+        audienceRefresh += 1
+    }
+
+    private var audiencePrompt: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            if let storyAudience {
+                Text("Audience: \(storyAudience.label)").font(.subheadline.weight(.semibold))
+                Text("Change the default in Anuxeve Settings → Privacy → Story audience & close friends.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                Button("Refresh audience") { refreshAudience() }.disabled(cs.posting)
+            } else if audienceUnavailable {
+                Text("Couldn’t verify the story audience. Your draft is kept.").font(.footnote)
+                Button("Retry audience") { refreshAudience() }.disabled(cs.posting)
+            } else if legacyAudience {
+                Text("This server does not provide an audience preview. Its existing story visibility setting still applies.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                if acceptedLegacyAudience {
+                    Text("Using the server’s audience").font(.subheadline.weight(.semibold))
+                } else {
+                    Button("Continue with the server’s audience") { acceptedLegacyAudience = true }
+                        .disabled(cs.posting)
+                }
+            } else {
+                ProgressView("Checking the story audience…").font(.footnote)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     var body: some View {
         ZStack {
             // PULSE EMBER (EMB-I): the sunset ground behind the composer.
@@ -46,6 +132,7 @@ struct StoryComposerView: View {
                 header
                 ScrollView {
                     VStack(spacing: 12) {
+                        audiencePrompt
                         modePills.disabled(cs.posting)
                         stage.frame(minHeight: 210, idealHeight: 260, maxHeight: 320).disabled(cs.posting)
                         captionRow.disabled(cs.posting)
@@ -100,8 +187,8 @@ struct StoryComposerView: View {
             let owner = pickerOwner
             pickerOwner = nil; photoItem = nil
             guard owner == session.sessionGeneration else { return }
-            if cs.mode == .photo { pickAndUpload(item) }
-            if cs.mode == .video { pickAndUploadVideo(item) }
+            if cs.mode == .photo { pickLocalPhoto(item) }
+            if cs.mode == .video { pickLocalVideo(item) }
         }
         .photosPicker(isPresented: $pickerPresent, selection: $photoItem, matching: cs.mode == .video ? .videos : .images)
         .task(id: session.sessionGeneration) {
@@ -110,13 +197,32 @@ struct StoryComposerView: View {
             guard !Task.isCancelled, session.sessionGeneration == generation else { return }
             canPickVideo = available
         }
-        .onDisappear { operations.stop() }
-        .onChange(of: session.sessionGeneration) { _, _ in
-            operations.stop()
-            pickerOwner = nil; pickerPresent = false
-            cs = StoryComposerState(); localPreview = nil; photoItem = nil; originalPhoto = nil; photoFilter = .original; photoSticker = .none; placement=StoryStickerPlacement();placementDraft=placement
-            onClose()
+        .task(id:"\(session.sessionGeneration)-\(session.api.baseURL)-\(audienceRefresh)"){
+            let generation=session.sessionGeneration,api=session.api,request=audienceRefresh
+            if audienceGateway != api.baseURL{acceptedLegacyAudience=false}
+            do {
+                let review=try await api.storyPublicationAudience()
+                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==api.baseURL,audienceRefresh==request else{return}
+                storyAudience=review;legacyAudience=review==nil;audienceGateway=api.baseURL
+            }catch{
+                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==api.baseURL,audienceRefresh==request else{return}
+                audienceUnavailable=true;audienceGateway=nil
+            }
         }
+        .onDisappear { operations.stop() }
+        .onChange(of: cs.mode) { _, _ in showingVideoPreview = false }
+        .onChange(of: cs.posting) { _, posting in if posting { showingVideoPreview = false } }
+        .onChange(of:session.sessionGeneration){_,_ in closeRetiredDraft()}
+        .onChange(of:session.api.baseURL){_,_ in closeRetiredDraft()}
+    }
+
+    private func closeRetiredDraft(){
+        operations.stop()
+        pickerOwner=nil;pickerPresent=false;photoItem=nil
+        cs=StoryComposerState();draftVideo=nil;showingVideoPreview=false
+        localPreview=nil;draftPhoto=nil;originalPhoto=nil
+        photoFilter = .original;photoSticker = .none;placement=StoryStickerPlacement();placementDraft=placement
+        onClose()
     }
 
     // Apply the app theme to editor controls only, never to the status
@@ -164,17 +270,17 @@ struct StoryComposerView: View {
             } label: {
                 HStack(spacing: 8) {
                     if cs.posting {
-                        ProgressView().tint(cs.canPost ? editorAccentInk : .white).controlSize(.small)
+                        ProgressView().tint(canPostDraft ? editorAccentInk : .white).controlSize(.small)
                     }
                     Text("Post")
                         .font(.system(size: 14, weight: .bold))
                 }
                 .padding(.horizontal, 16)
                 .frame(minHeight: 44)
-                .background(Capsule().fill(cs.canPost ? editorAccent : editorPill))
-                .foregroundStyle(cs.canPost ? editorAccentInk : .white)
+                .background(Capsule().fill(canPostDraft ? editorAccent : editorPill))
+                .foregroundStyle(canPostDraft ? editorAccentInk : .white)
             }
-            .disabled(!cs.canPost)
+            .disabled(!canPostDraft || !audienceReady || scenePhase != .active)
             .accessibilityLabel("Post status")
         }
     }
@@ -249,7 +355,7 @@ struct StoryComposerView: View {
                 if cs.uploading {
                     VStack(spacing: 10) {
                         ProgressView().tint(.white.opacity(0.7))
-                        Text("Uploading…")
+                        Text("Preparing photo…")
                             .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(.white.opacity(0.75))
                     }
@@ -258,22 +364,6 @@ struct StoryComposerView: View {
                         .resizable()
                         .scaledToFit()
                         .clipShape(RoundedRectangle(cornerRadius: 22))
-                } else if let path = cs.imagePath, let url = PulseEndpoints.mediaURL(path) {
-                    // R45 re-audit: this preview stays HEADERLESS on purpose.
-                    // The draft's image is uploaded but not yet posted - the
-                    // server has no story row to grant against (upload files
-                    // carry no owner record), so an authenticated fetch would
-                    // 403 the preview after a composer-state restore. The
-                    // moment the story is posted, its 24h lifetime binds and
-                    // every other surface fetches authenticated.
-                    AsyncImage(url: url) { phase in
-                        if let image = phase.image {
-                            image.resizable().scaledToFit()
-                        } else {
-                            ProgressView().tint(.white.opacity(0.6))
-                        }
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 22))
                 } else {
                     Text("Pick a photo to share")
                         .font(.system(size: 14, weight: .medium))
@@ -281,12 +371,12 @@ struct StoryComposerView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if cs.imagePath != nil || localPreview != nil {
+                if draftPhoto != nil {
                     Button {
                         PulseHaptics.tap()
                         cancelImageImport()
                         cs = cs.withImage(nil)
-                        localPreview = nil
+                        localPreview = nil;draftPhoto=nil
                         originalPhoto = nil; photoFilter = .original; photoSticker = .none; placement=StoryStickerPlacement();placementDraft=placement
                     } label: {
                         Image(systemName: "arrow.counterclockwise")
@@ -305,12 +395,15 @@ struct StoryComposerView: View {
                 VStack(spacing: 12) {
                     if cs.uploading {
                         ProgressView().tint(.white)
-                        Text("Uploading video…")
-                    } else {
-                        Image(systemName: cs.videoPath == nil ? "film" : "checkmark.circle")
+                        Text("Preparing video…")
+                    } else if !showingVideoPreview || draftVideo == nil {
+                        Image(systemName: draftVideo == nil ? "film" : "checkmark.circle")
                             .font(.system(size: 28, weight: .semibold))
-                        Text(cs.videoPath == nil ? "Choose an MP4 up to 10 MiB" : "Video uploaded and ready to post")
-                        Button(cs.videoPath == nil ? "Choose video" : "Replace video") {
+                        Text(draftVideo == nil ? "Choose an MP4 up to 10 MiB" : "Video ready to post")
+                        if draftVideo != nil {
+                            Button("Play video preview") { showingVideoPreview = true }.buttonStyle(.borderedProminent)
+                        }
+                        Button(draftVideo == nil ? "Choose video" : "Replace video") {
                             pickerOwner = session.sessionGeneration
                             pickerPresent = true
                         }
@@ -319,8 +412,36 @@ struct StoryComposerView: View {
                 }
                 .foregroundStyle(.white)
                 .padding(16)
+                if showingVideoPreview, !cs.uploading, !cs.posting, let clip=draftVideo {
+                    StoryVideoStage(storyID:clip.uploadKey, paused: scenePhase != .active || pickerPresent,
+                                    soundtrack: nil, videoSticker: videoSticker, videoFilter: videoFilter,
+                                    audioPrivacy:mutedPreviewAudio,
+                                    muted: true, load: { try await Self.writePreviewClip(clip.bytes) },
+                                    onProgress: { _, _ in }, onFinish: { showingVideoPreview = false })
+                        .id(clip.uploadKey+"|"+videoFilter)
+                        .clipShape(RoundedRectangle(cornerRadius: 22))
+                    Button("Close preview") { showingVideoPreview = false }
+                        .buttonStyle(.borderedProminent)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                        .padding(.bottom, 12)
+                }
             }
         }
+    }
+
+    private nonisolated static func writePreviewClip(_ bytes: Data) async throws -> URL {
+        try await Task.detached(priority: .userInitiated) {
+            let file = FileManager.default.temporaryDirectory
+                .appendingPathComponent("story-edit-" + UUID().uuidString)
+                .appendingPathExtension("mp4")
+            do {
+                try bytes.write(to: file, options: [.atomic, .completeFileProtection])
+                return file
+            } catch {
+                try? FileManager.default.removeItem(at: file)
+                throw error
+            }
+        }.value
     }
 
     // caption + counter
@@ -398,108 +519,186 @@ struct StoryComposerView: View {
     }
 
     private func post() {
-        guard cs.canPost else { return }
-        let submitted = cs
-        let selectedMusic = music
-        let selectedSticker = submitted.mode == .video ? videoSticker : nil
-        let selectedFilter = submitted.mode == .video ? videoFilter : nil
-        let generation = session.sessionGeneration
-        cs = cs.withPosting(true)
-        operations.run(key: "publish", operation: {
-            guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
-            let error = await stories.publish(caption: submitted.caption,
-                background: submitted.mode == .text ? submitted.background : nil,
-                imagePath: submitted.mode == .photo ? submitted.imagePath : nil, music: selectedMusic,
-                videoPath: submitted.mode == .video ? submitted.videoPath : nil, videoSticker: selectedSticker, videoFilter: selectedFilter)
-            guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
-            if let error { cs = cs.withPosting(false).withError(error); return false }
-            return true
-        }, onSuccess: onPublished)
+        guard canPostDraft,audienceReady,scenePhase == .active else{return}
+        let reviewed=storyAudience
+        let submitted=cs
+        let selectedPhoto=submitted.mode == .photo ? draftPhoto : nil
+        let selectedVideo=submitted.mode == .video ? draftVideo : nil
+        let selectedMusic=music
+        let selectedSticker=submitted.mode == .video ? videoSticker : nil
+        let selectedFilter=submitted.mode == .video ? videoFilter : nil
+        let generation=session.sessionGeneration,api=session.api
+        func current()->Bool{
+            !Task.isCancelled && session.sessionGeneration==generation &&
+                session.viewer?.id==api.userId && session.api.baseURL==api.baseURL
+        }
+        cs=cs.withPosting(true)
+        operations.run(key:"publish",operation:{
+            guard current(),scenePhase == .active else{if current(){cs=cs.withPosting(false)};return false}
+            var imagePath:String?
+            if let selectedPhoto{
+                guard selectedPhoto.ownerEpoch==generation,selectedPhoto.gateway==api.baseURL else{
+                    cs=cs.withPosting(false).withError("The server changed. Choose the photo again.")
+                    return false
+                }
+                do{
+                    if let saved=selectedPhoto.uploadedPath{imagePath=saved}
+                    else{
+                        let guaranteed=try await api.uploadStoryPhoto(selectedPhoto.jpeg,clientKey:selectedPhoto.uploadKey)
+                        guard current(),draftPhoto?.uploadKey==selectedPhoto.uploadKey else{return false}
+                        draftPhoto?.uploadedPath=guaranteed
+                        imagePath=guaranteed
+                    }
+                }catch{
+                    if current(), draftPhoto?.uploadKey == selectedPhoto.uploadKey {
+                        if let failure = error as? PulseAPIClient.Failure,
+                           failure.provesStoryUploadExpiry(owner: api.userId, key: selectedPhoto.uploadKey,
+                               mime: "image/jpeg", bytes: selectedPhoto.jpeg) {
+                            draftPhoto?.uploadKey = UUID().uuidString
+                            cs=cs.withPosting(false).withError("The upload expired. Your edits are kept. Tap Post to upload again.")
+                        } else {
+                            cs=cs.withPosting(false).withError("Couldn’t upload the photo. Your edits are kept.")
+                        }
+                    }
+                    return false
+                }
+            }
+            var videoPath:String?
+            if let selectedVideo{
+                guard selectedVideo.ownerEpoch==generation,selectedVideo.gateway==api.baseURL else{
+                    cs=cs.withPosting(false).withError("The server changed. Choose the video again.")
+                    return false
+                }
+                do{
+                    if let saved=selectedVideo.uploadedPath{videoPath=saved}
+                    else{
+                        let media=try await api.uploadStoryVideo(selectedVideo.bytes,clientKey:selectedVideo.uploadKey)
+                        let guaranteed=try PulseAvatarImage.managedPath(media)
+                        guard current(),draftVideo?.uploadKey==selectedVideo.uploadKey else{return false}
+                        draftVideo?.uploadedPath=guaranteed
+                        videoPath=guaranteed
+                    }
+                }catch{
+                    if current(), draftVideo?.uploadKey == selectedVideo.uploadKey {
+                        if let failure = error as? PulseAPIClient.Failure,
+                           failure.provesStoryUploadExpiry(owner: api.userId, key: selectedVideo.uploadKey,
+                               mime: "video/mp4", bytes: selectedVideo.bytes) {
+                            draftVideo?.uploadKey = UUID().uuidString
+                            cs=cs.withPosting(false).withError("The upload expired. Your edits are kept. Tap Post to upload again.")
+                        } else {
+                            cs=cs.withPosting(false).withError("Couldn’t upload the video. Your edits are kept.")
+                        }
+                    }
+                    return false
+                }
+            }
+            guard current() else{return false}
+            guard scenePhase == .active,audienceReady,storyAudience==reviewed else{
+                cs=cs.withPosting(false).withError("Review the audience and tap Post again.")
+                return false
+            }
+            let outcome=await stories.publish(caption:submitted.caption,background:submitted.mode == .text ? submitted.background : nil,
+                imagePath:imagePath,music:selectedMusic,videoPath:videoPath,
+                videoSticker:selectedSticker,videoFilter:selectedFilter,audience:reviewed)
+            guard current() else{return false}
+            switch outcome {
+            case .posted:
+                return true
+            case .refused(let error):
+                if reviewed != nil && error.localizedCaseInsensitiveContains("audience changed"){refreshAudience()}
+                cs=cs.withPosting(false).withError(error)
+                return false
+            case .uploadExpired:
+                if let selectedPhoto, draftPhoto?.uploadKey == selectedPhoto.uploadKey {
+                    draftPhoto?.uploadedPath = nil
+                    draftPhoto?.uploadKey = UUID().uuidString
+                }
+                if let selectedVideo, draftVideo?.uploadKey == selectedVideo.uploadKey {
+                    draftVideo?.uploadedPath = nil
+                    draftVideo?.uploadKey = UUID().uuidString
+                }
+                cs=cs.withPosting(false).withError("The upload expired. Your edits are kept. Tap Post to upload again.")
+                return false
+            }
+        },onSuccess:onPublished)
     }
 
-    /// The presentation owns both preparation and upload; a new selection invalidates
-    /// the old result. Keep the previous confirmed photo if its replacement fails.
+    /// All sticker and filter changes update the local draft only.
     private func applyFilter(_ next:StoryPhotoFilter,sticker:StoryPhotoSticker?=nil,requested:StoryStickerPlacement?=nil){
         let chosen=sticker ?? photoSticker,transform=requested ?? placement
         guard let original=originalPhoto,(next != photoFilter || chosen != photoSticker || transform != placement),!cs.posting,!cs.uploading else{return}
         cancelImageImport()
-        let generation=session.sessionGeneration,api=session.api
+        let generation=session.sessionGeneration,gateway=session.api.baseURL
         cs=cs.withUploading(true)
         operations.run(key:"photo",operation:{
             do{
                 let rendered=try await Task.detached(priority:.userInitiated){try StoryPhotoFilter.render(original,next,chosen,transform)}.value
                 try Task.checkCancellation()
-                guard session.sessionGeneration==generation else{return false}
-                let path=try await api.uploadMedia(dataUrl:PulseMediaSupport.dataUrl(mime:"image/jpeg",data:rendered))
-                try Task.checkCancellation()
-                guard session.sessionGeneration==generation else{return false}
-                localPreview=UIImage(data:rendered)
+                guard session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
+                try prepareLocalPhoto(rendered)
                 photoFilter=next;photoSticker=chosen;placement=transform;placementDraft=transform
-                cs=cs.withImage(path).withUploading(false)
+                cs=cs.withUploading(false)
                 return true
             }catch{
-                guard !Task.isCancelled,session.sessionGeneration==generation else{return false}
+                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
                 cs=cs.withUploading(false).withError("Couldn't apply that filter. Your previous photo is kept.")
                 return false
             }
         })
     }
 
-    private func pickAndUploadVideo(_ item: PhotosPickerItem) {
-        guard canPickVideo, cs.mode == .video, !cs.posting else { return }
+    private func pickLocalVideo(_ item:PhotosPickerItem){
+        guard canPickVideo,cs.mode == .video,!cs.posting else{return}
         cancelImageImport()
-        let generation = session.sessionGeneration
-        let api = session.api
-        let uploadKey = UUID().uuidString
-        cs = cs.withUploading(true)
-        operations.run(key: "video", operation: {
-            do {
-                guard let clip = try await item.loadTransferable(type: PickedStoryMP4.self) else {
-                    throw PulseAPIClient.Failure(kind: .validation, message: "Choose a playable MP4 no larger than 10 MiB.")
+        let generation=session.sessionGeneration,gateway=session.api.baseURL
+        cs=cs.withUploading(true)
+        operations.run(key:"video",operation:{
+            do{
+                guard let clip=try await item.loadTransferable(type:PickedStoryMP4.self) else{
+                    throw PulseAPIClient.Failure(kind:.validation,message:"Choose a playable MP4 no larger than 10 MiB.")
                 }
                 try Task.checkCancellation()
-                guard session.sessionGeneration == generation, cs.mode == .video else { return false }
-                let path = try await api.uploadStoryVideo(clip.bytes, clientKey: uploadKey)
-                try Task.checkCancellation()
-                guard session.sessionGeneration == generation, cs.mode == .video else { return false }
-                cs = cs.withVideo(path).withUploading(false)
+                guard session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .video else{return false}
+                if draftVideo?.bytes != clip.bytes || draftVideo?.ownerEpoch != generation || draftVideo?.gateway != gateway{
+                    draftVideo=LocalStoryVideo(bytes:clip.bytes,uploadKey:UUID().uuidString,ownerEpoch:generation,gateway:gateway,uploadedPath:nil)
+                }
+                showingVideoPreview=false
+                cs.videoPath=nil
+                cs=cs.withUploading(false)
                 return true
-            } catch {
-                guard !Task.isCancelled, session.sessionGeneration == generation, cs.mode == .video else { return false }
-                cs = cs.withUploading(false).withError((error as? PulseAPIClient.Failure)?.message ??
+            }catch{
+                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .video else{return false}
+                cs=cs.withUploading(false).withError((error as? PulseAPIClient.Failure)?.message ??
                     "Couldn’t prepare that video. Choose a playable MP4 no larger than 10 MiB.")
                 return false
             }
         })
     }
 
-    private func pickAndUpload(_ item: PhotosPickerItem) {
-        guard !cs.posting else { return }
+    private func pickLocalPhoto(_ item:PhotosPickerItem){
+        guard !cs.posting,cs.mode == .photo else{return}
         cancelImageImport()
-        let generation = session.sessionGeneration
-        let api = session.api
-        cs = cs.withUploading(true)
-        operations.run(key: "photo", operation: {
-            guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
-            do {
-                guard let photo = try await item.loadTransferable(type: PulsePickedPhoto.self) else { throw CocoaError(.fileReadCorruptFile) }
+        let generation=session.sessionGeneration,gateway=session.api.baseURL
+        cs=cs.withUploading(true)
+        operations.run(key:"photo",operation:{
+            guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway else{return false}
+            do{
+                guard let photo=try await item.loadTransferable(type:PulsePickedPhoto.self) else{throw CocoaError(.fileReadCorruptFile)}
                 try Task.checkCancellation()
-                guard session.sessionGeneration == generation else { return false }
-                let path = try await api.uploadMedia(dataUrl: PulseMediaSupport.dataUrl(mime: "image/jpeg", data: photo.jpeg))
-                try Task.checkCancellation()
-                guard session.sessionGeneration == generation else { return false }
-                localPreview = UIImage(data: photo.jpeg)
-                originalPhoto = photo.jpeg
-                photoFilter = .original; photoSticker = .none; placement=StoryStickerPlacement();placementDraft=placement
-                cs = cs.withImage(path).withUploading(false)
+                guard session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
+                try prepareLocalPhoto(photo.jpeg)
+                originalPhoto=photo.jpeg
+                photoFilter = .original;photoSticker = .none;placement=StoryStickerPlacement();placementDraft=placement
+                cs=cs.withUploading(false)
                 return true
-            } catch {
-                guard !Task.isCancelled, session.sessionGeneration == generation else { return false }
-                cs = cs.withUploading(false).withError("Couldn't prepare or upload that photo. Any previous photo is kept; try again.")
+            }catch{
+                guard !Task.isCancelled,session.sessionGeneration==generation,session.api.baseURL==gateway,cs.mode == .photo else{return false}
+                cs=cs.withUploading(false).withError("Couldn’t prepare that photo. Your previous photo is kept.")
                 return false
             }
         })
     }
+
 }
 
 

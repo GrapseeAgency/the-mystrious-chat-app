@@ -22,6 +22,8 @@ class GroupCallViewModel @Inject constructor(
     val localVideoTrack: StateFlow<org.webrtc.VideoTrack?> = engine.localVideoTrack
     val remoteVideoTracks: StateFlow<Map<String, org.webrtc.VideoTrack>> = engine.remoteVideoTracks
     val notices: SharedFlow<String> = engine.notices
+    internal val audioRoute = engine.audioRoute
+    internal fun toggleSpeaker():Boolean = engine.toggleSpeaker()
 
     /** The shell boots the engine's event collectors once per process. */
     fun start() = engine.start()

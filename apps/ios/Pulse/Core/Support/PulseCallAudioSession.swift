@@ -2,17 +2,31 @@ import Foundation
 import AVFoundation
 import Combine
 
-// Pulse - Wave 3 call audio session (AVFoundation).
-//
-// Shared design: .playAndRecord + .voiceChat (+ .defaultToSpeaker,
-// .allowBluetooth) on call start/accept; speaker toggle via
-// overrideOutputAudioPort; SAVE the prior category/options/mode and RESTORE
-// them on call end; observe route changes.
-//
-// Hardware-gated (documented honestly): the actual earpiece/speaker switch,
-// bluetooth SCO pickup and the pre-call session restoration behavior can
-// only be PROVEN on a physical device - the simulator answers these APIs
-// with defaults and never exhibits real routes.
+enum PulseCallOutput: String, Equatable {
+    case speaker="Speaker", receiver="Earpiece", bluetooth="Bluetooth", headphones="Headphones"
+    case external="External audio", system="System audio", inactive="Audio"
+
+    var icon:String {
+        switch self {
+        case .speaker: return "speaker.wave.2.fill"
+        case .receiver: return "iphone.gen3"
+        case .bluetooth,.headphones: return "headphones"
+        default: return "speaker.wave.2"
+        }
+    }
+}
+struct PulseCallRoute:Equatable {
+    var output:PulseCallOutput = .inactive
+    var canToggleSpeaker=false
+    var accessibilityLabel:String{
+        let current="Call audio: "+output.rawValue
+        if !canToggleSpeaker{return current}
+        return current+(output == .speaker ? ". Use system audio routing" : ". Switch to speaker")
+    }
+}
+
+// Call output follows AVAudioSession.currentRoute. The app doesn't make
+// speaker the default or route over wired/Bluetooth accessories.
 
 @MainActor
 public final class PulseCallAudioSession: ObservableObject {
@@ -27,28 +41,19 @@ public final class PulseCallAudioSession: ObservableObject {
     /// The pre-call session snapshot - restored exactly once, on call end.
     private var saved: SavedSession?
     private let ownershipToken = UUID()
+    private var owner:UUID?
+    private var routeEpoch=UUID()
+    private var appSpeakerOverride=false
     private var routeObserver: NSObjectProtocol?
     private var interruptionObserver: NSObjectProtocol?
 
-    /// R56 (section 7, item 11): OS-interruption parity with Android's
-    /// focus-loss policy. When the OS takes the session (phone call, Siri,
-    /// alarm), the mic must NEVER resume silently - the owner tears the
-    /// audio surface down. Fired on the MAIN actor for AVAudioSession
-    /// interruption type .began; .ended is deliberately ignored (the owner
-    /// already tore down; there is nothing to resume).
-    public var onInterruption: (() -> Void)?
+    private var onInterruption:(()->Void)?
+    @Published private(set) var route=PulseCallRoute()
+    private init() {}
 
-    /// Whether a call currently owns the session (engine drives this).
-    public private(set) var isActiveCallSession: Bool = false
-
-    /// Last observed output route description (route-change observation).
-    @Published public private(set) var currentOutputRoute: String = ""
-    /// Whether the loudspeaker override is active (CallView toggle state).
-    @Published public private(set) var speakerOverride: Bool = true
-
-    private init() {
-        observeRouteChanges()
-        observeInterruptions()
+    func ownsRoute(_ token:UUID)->Bool {owner==token && saved != nil}
+    func setInterruptionHandler(owner token:UUID,_ handler:@escaping ()->Void){
+        if ownsRoute(token){onInterruption=handler}
     }
 
     // call lifecycle
@@ -58,63 +63,63 @@ public final class PulseCallAudioSession: ObservableObject {
     /// active - cannot happen, the machine guards it) would keep the FIRST
     /// snapshot so the original session always wins the restore.
     @discardableResult
-    public func activateForCall() -> Bool {
-        if isActiveCallSession { return true }
+    public func activateForCall(owner token:UUID) -> Bool {
+        if let owner{return owner==token && saved != nil}
         guard PulseAudioOwnership.shared.acquire(ownershipToken) else { return false }
+        owner=token
+        routeEpoch=UUID()
         let session = AVAudioSession.sharedInstance()
         saved = SavedSession(category: session.category, options: session.categoryOptions, mode: session.mode)
         do {
             try session.setCategory(
                 .playAndRecord,
                 mode: .voiceChat,
-                options: [.allowBluetooth, .defaultToSpeaker]
+                options: [.allowBluetooth]
             )
             try session.setActive(true)
-            isActiveCallSession = true
-            speakerOverride = true
-            refreshRouteDescription()
+            startObserving(owner:token,epoch:routeEpoch)
+            refreshRoute()
             return true
         } catch {
-            restore()
+            restore(owner:token)
             return false
         }
     }
 
     /// Call end - restore the saved category/mode/options and deactivate with
     /// notifyOthers so background audio (music, voice-note playback) resumes.
-    public func restore() {
-        guard saved != nil || isActiveCallSession else { return }
-        let session = AVAudioSession.sharedInstance()
-        // Loudspeaker override must be cleared before the category flips back.
-        try? session.overrideOutputAudioPort(.none)
-        if let saved {
-            try? session.setCategory(saved.category, mode: saved.mode, options: saved.options)
+    public func restore(owner token:UUID) {
+        guard owner==token else{return}
+        owner=nil
+        routeEpoch=UUID()
+        if let routeObserver{NotificationCenter.default.removeObserver(routeObserver)}
+        if let interruptionObserver{NotificationCenter.default.removeObserver(interruptionObserver)}
+        routeObserver=nil;interruptionObserver=nil;onInterruption=nil
+        let session=AVAudioSession.sharedInstance()
+        if appSpeakerOverride && classify(session.currentRoute.outputs) == .speaker {
+            try? session.overrideOutputAudioPort(.none)
         }
-        try? session.setActive(false, options: [.notifyOthersOnDeactivation])
-        saved = nil
-        isActiveCallSession = false
+        appSpeakerOverride=false
+        if let saved { try? session.setCategory(saved.category, mode: saved.mode, options: saved.options) }
+        try? session.setActive(false,options:[.notifyOthersOnDeactivation])
+        saved=nil
         PulseAudioOwnership.shared.release(ownershipToken)
-        speakerOverride = false
-        currentOutputRoute = ""
+        route=PulseCallRoute()
     }
 
-    // speaker toggle
-
-    /// .defaultToSpeaker is set at activation, so the default is speaker-on;
-    /// toggling overrides the output port between .speaker and .none
-    /// (receiver/earpiece). Requires the .playAndRecord category - which the
-    /// activation above guarantees while a call is live.
-    public func setSpeaker(_ enabled: Bool) {
-        guard isActiveCallSession else { return }
-        let session = AVAudioSession.sharedInstance()
-        do {
+    func toggleSpeaker(owner token:UUID){
+        guard ownsRoute(token) else{return}
+        refreshRoute()
+        guard route.canToggleSpeaker else{return}
+        let enabled=route.output != .speaker
+        let session=AVAudioSession.sharedInstance()
+        do{
             try session.overrideOutputAudioPort(enabled ? .speaker : .none)
-            speakerOverride = enabled
-            refreshRouteDescription()
-        } catch {
-            // Route override refused - keep the published state honest.
-            refreshRouteDescription()
+            appSpeakerOverride=enabled
+        }catch{
+            // Leave selection derived from currentRoute even if the OS rejects the action.
         }
+        refreshRoute()
     }
 
     // mic permission
@@ -139,38 +144,58 @@ public final class PulseCallAudioSession: ObservableObject {
         }
     }
 
-    // route observation
-
-    private func observeRouteChanges() {
-        routeObserver = NotificationCenter.default.addObserver(
-            forName: AVAudioSession.routeChangeNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
+    // Route notifications and interruption callbacks belong to this acquisition,
+    // not merely to whichever call happens to be visible afterward.
+    private func startObserving(owner token:UUID,epoch:UUID){
+        routeObserver=NotificationCenter.default.addObserver(
+            forName:AVAudioSession.routeChangeNotification,object:nil,queue:.main
+        ){[weak self] notification in
+            let reason=(notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt)
+                .flatMap(AVAudioSession.RouteChangeReason.init(rawValue:))
             Task { @MainActor in
-                self?.refreshRouteDescription()
+                guard let self,self.ownsRoute(token),self.routeEpoch==epoch else{return}
+                if reason == .newDeviceAvailable,self.appSpeakerOverride{
+                    let session=AVAudioSession.sharedInstance()
+                    if self.classify(session.currentRoute.outputs) == .speaker{
+                        // Relinquish our pin for the system to select the new output.
+                        try? session.overrideOutputAudioPort(.none)
+                    }
+                    self.appSpeakerOverride=false
+                }
+                self.refreshRoute()
+            }
+        }
+        interruptionObserver=NotificationCenter.default.addObserver(
+            forName:AVAudioSession.interruptionNotification,object:nil,queue:.main
+        ){[weak self] notification in
+            guard let raw=notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue:raw) == .began else{return}
+            Task { @MainActor in
+                guard let self,self.ownsRoute(token),self.routeEpoch==epoch else{return}
+                self.route=PulseCallRoute(output:.system)
+                self.onInterruption?()
             }
         }
     }
 
-    private func observeInterruptions() {
-        interruptionObserver = NotificationCenter.default.addObserver(
-            forName: AVAudioSession.interruptionNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] notification in
-            guard let info = notification.userInfo,
-                  let raw = info[AVAudioSessionInterruptionTypeKey] as? UInt,
-                  let type = AVAudioSession.InterruptionType(rawValue: raw),
-                  type == .began else { return }
-            Task { @MainActor in
-                self?.onInterruption?()
-            }
+    private func classify(_ outputs:[AVAudioSessionPortDescription])->PulseCallOutput {
+        guard !outputs.isEmpty else{return .system}
+        if outputs.count != 1{return .external}
+        switch outputs[0].portType {
+        case .builtInSpeaker:return .speaker
+        case .builtInReceiver:return .receiver
+        case .bluetoothA2DP,.bluetoothHFP,.bluetoothLE:return .bluetooth
+        case .headphones,.headsetMic:return .headphones
+        default:return .external
         }
     }
 
-    private func refreshRouteDescription() {
-        let outputs = AVAudioSession.sharedInstance().currentRoute.outputs
-        currentOutputRoute = outputs.map(\.portName).joined(separator: ", ")
+    private func refreshRoute(){
+        guard owner != nil else{return}
+        let actual=classify(AVAudioSession.sharedInstance().currentRoute.outputs)
+        // A receiver can be switched explicitly. External outputs never
+        // enable this control, and a non-app speaker choice stays with the OS.
+        if actual != .speaker && actual != .receiver{appSpeakerOverride=false}
+        route=PulseCallRoute(output:actual,canToggleSpeaker:actual == .receiver || (actual == .speaker && appSpeakerOverride))
     }
 }

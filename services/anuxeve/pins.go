@@ -64,13 +64,28 @@ func analyticsAt(ctx context.Context,tx *sql.Tx,owner string,days int)(map[strin
  // Only aggregate currently retained records. Read counts exclude inferred
  // observations and viewers who currently opt out of receipts.
  var sent,received,observed,stories,views,connections int64
- err:=tx.QueryRowContext(ctx,`SELECT
- (SELECT count(*) FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.sender_id=$1 AND r.retired_at IS NULL AND m.created_at>=now()-make_interval(days=>$2) AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now())),
- (SELECT count(*) FROM messages m JOIN rooms r ON r.id=m.room_id WHERE $1 IN (r.low_id,r.high_id) AND m.sender_id<>$1 AND r.retired_at IS NULL AND m.created_at>=now()-make_interval(days=>$2) AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=r.low_id AND b.blocked=r.high_id) OR (b.blocker=r.high_id AND b.blocked=r.low_id))),
- (SELECT count(DISTINCT m.id) FROM messages m JOIN rooms r ON r.id=m.room_id JOIN message_observations o ON o.message_id=m.id AND o.account_id<>$1 AND o.source<>'migrated' WHERE m.sender_id=$1 AND r.retired_at IS NULL AND m.created_at>=now()-make_interval(days=>$2) AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true) AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$1),true) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=o.account_id) OR (b.blocked=$1 AND b.blocker=o.account_id))),
+ err:=tx.QueryRowContext(ctx,`WITH visible_messages AS (
+  SELECT m.id,m.room_id,m.sender_id FROM messages m JOIN rooms r ON r.id=m.room_id
+  WHERE `+nativeRoomVisible("$1")+` AND `+liveMessage+`
+   AND m.created_at>=now()-make_interval(days=>$2) AND NOT m.native_view_once
+   AND NOT EXISTS(SELECT 1 FROM native_mask_messages masked WHERE masked.message_id=m.id)
+ )
+ SELECT
+ (SELECT count(*) FROM visible_messages m WHERE m.sender_id=$1),
+ (SELECT count(*) FROM visible_messages m WHERE m.sender_id<>$1),
+ (SELECT count(*) FROM visible_messages m JOIN rooms r ON r.id=m.room_id WHERE m.sender_id=$1
+  AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$1),true)
+  AND EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id<>$1 AND o.source IN ('visible','all') AND o.receipt_shared IS DISTINCT FROM false
+   AND ((r.group_name IS NULL AND o.account_id IN (r.low_id,r.high_id))
+    OR EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=r.id AND g.account_id=o.account_id AND g.left_at IS NULL))
+   AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true)
+   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=o.account_id) OR (b.blocked=$1 AND b.blocker=o.account_id)))),
  (SELECT count(*) FROM stories WHERE author_id=$1 AND expires_at>now() AND created_at>=now()-make_interval(days=>$2)),
- (SELECT count(*) FROM stories s JOIN story_views v ON v.story_id=s.id JOIN accounts a ON a.id=v.viewer_id WHERE s.author_id=$1 AND s.expires_at>now() AND s.created_at>=now()-make_interval(days=>$2) AND a.story_receipts AND v.viewer_id<>$1 AND s.visibility IN ('connections','close') AND (s.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=$1 AND f.peer_id=v.viewer_id)) AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$1 AND c.high_id=v.viewer_id) OR (c.high_id=$1 AND c.low_id=v.viewer_id))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=v.viewer_id) OR (b.blocked=$1 AND b.blocker=v.viewer_id))),
- (SELECT count(*) FROM connections c WHERE c.state='accepted' AND $1 IN (c.low_id,c.high_id) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocker=c.high_id AND b.blocked=c.low_id)))`,owner,days).Scan(&sent,&received,&observed,&stories,&views,&connections)
+ (SELECT count(*) FROM stories s JOIN story_views v ON v.story_id=s.id JOIN accounts u ON u.id=v.viewer_id
+  WHERE s.author_id=$1 AND s.expires_at>now() AND s.created_at>=now()-make_interval(days=>$2)
+   AND v.viewer_id<>$1 AND `+receiptAudience+`),
+ (SELECT count(*) FROM connections c WHERE c.state='accepted' AND $1 IN (c.low_id,c.high_id)
+  AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocked=c.low_id AND b.blocker=c.high_id)))`,owner,days).Scan(&sent,&received,&observed,&stories,&views,&connections)
  if err!=nil{return nil,err}
  return map[string]any{"sent":sent,"received":received,"confirmedReads":observed,"activeStories":stories,"visibleStoryReceipts":views,"connections":connections},nil
 }
@@ -78,6 +93,7 @@ func(s *server) analytics(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  days:=7;switch r.URL.Query().Get("days"){case "","7":case "30":days=30;default:return fail(400,"Choose 7 or 30 days.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err}
  if !oneOf(m.Tier,"elite","legacy"){return fail(403,"Elite or Legacy membership required.")}
  result,err:=analyticsAt(ctx,tx,owner,days);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}

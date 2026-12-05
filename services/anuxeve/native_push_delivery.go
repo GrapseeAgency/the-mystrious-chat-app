@@ -24,6 +24,8 @@ func (s *server) queueNativeMessagePush(ctx context.Context,tx *sql.Tx,id,room s
  JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
  JOIN accounts a ON a.id=d.account_id
  WHERE m.id=$1 AND r.id=$2 AND se.revoked_at IS NULL AND se.expires_at>now() AND a.presence<>'dnd'
+ AND NOT EXISTS(SELECT 1 FROM native_mask_messages b JOIN native_mask_sessions s ON s.id=b.session_id
+  WHERE b.message_id=m.id AND `+nativeMaskIdentityHidden("s","d.account_id","m")+`)
  AND (($3 AND d.platform='android') OR ($4 AND d.platform='ios' AND d.apns_environment IS NOT NULL))
  AND `+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
@@ -61,7 +63,10 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  // contain identifiers only. A rebound device never inherits the old job.
  err:=s.db.QueryRowContext(ctx,`SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
   d.revision,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at),
-  coalesce((p.extras->>'notifSound')::boolean,true),coalesce((p.extras->>'notifVibrate')::boolean,false),
+  coalesce((p.extras->>'notifSound')::boolean,true) AND
+   (d.platform<>'ios' OR coalesce(to_jsonb(d)->>'message_sound_enabled','true')='true'),
+  coalesce((p.extras->>'notifVibrate')::boolean,false),
+  CASE WHEN d.platform='ios' THEN coalesce(to_jsonb(d)->>'message_sound_pack','system') ELSE 'system' END,
   d.quiet_start,d.quiet_end,d.quiet_timezone,
   r.group_name IS NULL AND EXISTS(
    SELECT 1 FROM native_priority_contacts pc JOIN connections c
@@ -76,10 +81,12 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  LEFT JOIN native_settings p ON p.account_id=d.account_id
  WHERE q.message_id=$1 AND q.device_id=$2 AND q.attempts=$3 AND q.expires_at>now()
  AND a.presence<>'dnd' AND se.revoked_at IS NULL AND se.expires_at>now()
+ AND NOT EXISTS(SELECT 1 FROM native_mask_messages b JOIN native_mask_sessions masked ON masked.id=b.session_id
+  WHERE b.message_id=m.id AND `+nativeMaskIdentityHidden("masked","d.account_id","m")+`)
  AND `+liveMessage+" AND "+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
  AND NOT EXISTS(SELECT 1 FROM message_observations o WHERE o.message_id=m.id AND o.account_id=d.account_id)`,job.message,job.device,job.attempt).
- Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&notice.vibrate,&start,&end,&zone,&notice.priority)
+ Scan(&notice.platform,&notice.environment,&digest,&ciphertext,&revision,&notice.room,&notice.message,&notice.recipient,&notice.expiresAt,&notice.sound,&notice.vibrate,&notice.soundPack,&start,&end,&zone,&notice.priority)
  if errors.Is(err,sql.ErrNoRows){return s.finishNativePush(ctx,job,false)}
  if err!=nil{return err}
  token,ok:=s.openNativePushToken(ciphertext,digest)

@@ -138,6 +138,9 @@ internal object MirrorArt {
     /** avatar gradient 400 -> 600 pairs (pulse-utils AVATAR_GRADIENTS). */
     fun avatarGradient(color: String?, isGroup: Boolean = false, id: String = ""): List<Color> {
         if (isGroup) return groupGradient(id)
+        if (color?.startsWith("#") == true && app.pulse.ui.PulsePalette.parse(color) != null) {
+            return app.pulse.ui.PulsePalette.gradientFor("", color)
+        }
         return when (color) {
             "rose" -> listOf(Color(0xFFFB7185), Color(0xFFE11D48))
             "amber" -> listOf(Color(0xFFFBBF24), Color(0xFFD97706))
@@ -250,11 +253,12 @@ internal object BotanicalChrome {
     val accent: Color
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6)
     val text: Color
-        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Text, 0xFFF8EFF6, 0xFFECF5F1)
+        @Composable get() = if(app.pulse.ui.LocalPulseHighContrast.current)Color.White else pick(app.pulse.ui.LocalPulseUiTheme.current,MirrorArt.Text,0xFFF8EFF6,0xFFECF5F1)
     val muted: Color
-        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Dim, 0xFFB9A7B6, 0xFFA1B7B2)
+        @Composable get() = if(app.pulse.ui.LocalPulseHighContrast.current)Color(0xFFF2ECE7) else pick(app.pulse.ui.LocalPulseUiTheme.current,MirrorArt.Dim,0xFFB9A7B6,0xFFA1B7B2)
     val panel: Color
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Panel, 0xDC211824, 0xDC172425)
+            .let{if(app.pulse.ui.LocalPulseHighContrast.current)it.copy(alpha=1f) else it}
     val roomHeader: Color
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, Color(0xB30D0906), 0xD9211824, 0xD9172425)
     val incoming: Color
@@ -266,9 +270,10 @@ internal object BotanicalChrome {
     val sheet: Color
         @Composable get() = control(Color(0xF21C1610), 0xF2211824, 0xF2172425)
     val field: Color
-        @Composable get() = control(MirrorArt.White7, 0xF236293B, 0xF22B3B3C)
+        @Composable get() = if(app.pulse.ui.LocalPulseHighContrast.current)control(Color(0xFF30241D),0xFF36293B,0xFF2B3B3C)
+            else control(MirrorArt.White7,0xF236293B,0xF22B3B3C)
     val border: Color
-        @Composable get() = control(MirrorArt.Hairline, 0x3EC9A6BF, 0x43AAC8BE)
+        @Composable get() = if(app.pulse.ui.LocalPulseHighContrast.current)Color(0xFF9F968D) else control(MirrorArt.Hairline,0x3EC9A6BF,0x43AAC8BE)
 
     @Composable
     fun control(autumn: Color, cherry: Long, birch: Long): Color =

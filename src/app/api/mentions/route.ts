@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { requireActionOwner } from '@/lib/wallet-authorization'
 import { unexpiredMessages, visibleInboxPreview } from '@/lib/message-visibility'
 import { clipUtf16 } from '@/lib/text-limits'
+import { isCoveredMagicPayload } from '@/lib/message-disclosure'
 import { db } from '@/lib/db'
 import { scanFeed, feedScope, readFeedBatch, FeedCursorError } from '@/lib/feed-pagination'
 export const dynamic = 'force-dynamic'
@@ -28,7 +29,7 @@ export async function GET(req: Request) {
             conversation: { participants: { some: { userId } } },
             AND: [{ createdAt: range.time, id: range.id }, { OR: [{ parentId: null }, { parent: { is: { parentId: null, deletedAt: null, ...unexpiredMessages(now) } } }] }],
           }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take,
-          select: { id: true, conversationId: true, content: true, createdAt: true, expiresAt: true, parentId: true, anon: true, anonAlias: true,
+          select: { id: true, conversationId: true, content: true, kind: true, payload: true, createdAt: true, expiresAt: true, parentId: true, anon: true, anonAlias: true,
             parent: { select: { conversationId: true, parentId: true, deletedAt: true, expiresAt: true } },
             sender: { select: { id: true, name: true, color: true, avatar: true } }, conversation: { select: { isGroup: true, name: true } } },
         })), position: row => ({ id: row.id, at: row.createdAt.toISOString() }),
@@ -37,7 +38,7 @@ export async function GET(req: Request) {
           if (!m || !m.content || !pattern.test(m.content.normalize('NFC'))) return null
           return { messageId: m.id, conversationId: m.conversationId, conversationName: m.conversation.name, isGroup: m.conversation.isGroup,
             author: m.anon ? { id: '', name: m.anonAlias || 'Anonymous', color: 'orange', avatar: null } : m.sender,
-            snippet: clipUtf16(m.content, 160), expiresAt: m.expiresAt?.toISOString() ?? null, createdAt: m.createdAt.toISOString() }
+            snippet: m.kind === "text" && isCoveredMagicPayload(m.payload) ? "Magic message" : clipUtf16(m.content, 160), expiresAt: m.expiresAt?.toISOString() ?? null, createdAt: m.createdAt.toISOString() }
         },
       })
     }, { isolationLevel: 'Serializable', timeout: 15000 })

@@ -2,6 +2,10 @@ package app.pulse.android.notify
 
 import app.pulse.domain.sync.incomingPreview
 import android.content.Context
+import android.app.NotificationManager
+import android.media.AudioManager
+import app.pulse.domain.notify.MessageAlertStyle
+import app.pulse.domain.notify.MessageVibration
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.os.Build
@@ -71,6 +75,9 @@ object IncomingAttention {
     // Limit replayed alerts without suppressing message storage or UI updates.
     private val recentAlerts = IncomingAlertHistory()
 
+    @Volatile var alertStyle = MessageAlertStyle()
+    @Volatile var hapticsEnabled = true
+
     /** One PulseEvent.MessageReceived - evaluates the gate chain live. */
     fun onMessageReceived(context: Context, conversationId: String, message: Message, viewerId: String?, alertPrefs: app.pulse.protocol.WirePulsePrefs) {
         if (!foreground || activeReadingRoom == conversationId) return
@@ -90,8 +97,8 @@ object IncomingAttention {
                 android.widget.Toast.LENGTH_SHORT,
             ).show()
         }
-        if (ReminderAlertPolicy.deviceSoundOn && alertPrefs.notifSound == true) playPing(context)
-        if (alertPrefs.notifVibrate == true) buzz(context)
+        playFeedback(context, ReminderAlertPolicy.deviceSoundOn && alertPrefs.notifSound == true,
+            hapticsEnabled && alertPrefs.notifVibrate == true, alertStyle)
     }
 
     /**
@@ -101,7 +108,7 @@ object IncomingAttention {
      * (playIncomingPing parity) and the buzz obeys the haptics toggle
      * (haptic(30) parity).
      */
-    fun previewAlert(context: Context, hapticsOn: Boolean) {
+    fun previewAlert(context: Context, sound: Boolean, vibrate: Boolean, style: MessageAlertStyle) {
         if (ReminderAlertPolicy.quietNow()) {
             runCatching {
                 android.widget.Toast.makeText(
@@ -112,14 +119,40 @@ object IncomingAttention {
             }
             return
         }
-        if (ReminderAlertPolicy.deviceSoundOn) playPing(context)
-        if (hapticsOn) buzz(context)
+        playFeedback(context, sound, vibrate, style)
     }
 
-    /** Default notification sound, played on the NOTIFICATION usage route. */
-    private fun playPing(context: Context) {
+    private fun playFeedback(context: Context, sound: Boolean, vibrate: Boolean, style: MessageAlertStyle) {
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        // In-app playback has no OS channel policy of its own. Fail quiet when
+        // the device interruption filter isn't fully open, and leave remote
+        // notification presentation to Android.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+            manager.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL) return
+        if (!app.pulse.android.push.PulsePush.canPostMessageNotification(context)) return
+        val audio = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+        val mode = audio.ringerMode
+        val channel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            manager.getNotificationChannel(app.pulse.android.push.PulsePush.MESSAGES_CHANNEL_ID) else null
+        if (sound && mode == AudioManager.RINGER_MODE_NORMAL &&
+            (channel == null || channel.importance >= NotificationManager.IMPORTANCE_DEFAULT)) {
+            val uri = when {
+                channel != null && channel.sound == null -> null
+                channel != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && channel.hasUserSetSound() -> channel.sound
+                else -> MessageToneProvider.address(context, style.sound) ?: channel?.sound
+                    ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            }
+            if (uri != null) playPing(context, uri)
+        }
+        if (vibrate && mode != AudioManager.RINGER_MODE_SILENT &&
+            (channel == null || channel.importance >= NotificationManager.IMPORTANCE_DEFAULT)) {
+            buzz(context, style.vibration)
+        }
+    }
+
+    /** Played as a notification, not via the music stream. */
+    private fun playPing(context: Context, uri: android.net.Uri) {
         runCatching {
-            val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION) ?: return
             val ringtone = RingtoneManager.getRingtone(context, uri) ?: return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 ringtone.setAudioAttributes(
@@ -134,7 +167,7 @@ object IncomingAttention {
     }
 
     /** Short buzz - VibratorManager on 31+, legacy Vibrator service below. */
-    private fun buzz(context: Context) {
+    private fun buzz(context: Context, pattern: MessageVibration) {
         runCatching {
             val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
@@ -143,11 +176,13 @@ object IncomingAttention {
                 context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
             }
             if (vibrator?.hasVibrator() != true) return
+            val waveform = pattern.waveform()
+            val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build()
+            @Suppress("DEPRECATION")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator.vibrate(VibrationEffect.createOneShot(180L, VibrationEffect.DEFAULT_AMPLITUDE))
+                vibrator.vibrate(VibrationEffect.createWaveform(waveform, -1), attributes)
             } else {
-                @Suppress("DEPRECATION")
-                vibrator.vibrate(180L)
+                vibrator.vibrate(waveform, -1, attributes)
             }
         }
     }

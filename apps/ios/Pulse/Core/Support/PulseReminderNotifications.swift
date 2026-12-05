@@ -145,10 +145,12 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// RootView assigns - receives the deep link parsed from the tapped
     /// notification (reminder taps produce PulseDeepLink.room).
     @MainActor var handlesForegroundMessage: ((String) -> Bool)?
-    @MainActor var handlesForegroundNativeRing: ((String, Bool) -> Bool)?
+    @MainActor var handlesForegroundNativeRing: ((PulseNativeCallAlert) -> Bool)?
     @MainActor var foregroundCanonicalMessage: ((String, String?, Bool) -> UNNotificationPresentationOptions)?
 
     @MainActor public var onDeepLink: ((PulseDeepLink) -> Void)?
+    @MainActor var onNativeCallAlert:((PulseNativeCallAlert)->Void)?
+    @MainActor private var pendingNativeCallAlert:PulseNativeCallAlert?
 
     /// Cold-start handoff: a tap delivered before RootView attached its
     /// closure is stored here and consumed on attach.
@@ -193,6 +195,17 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
             completionHandler([])
             return
         }
+        if PulseNativeCallAlert.isNativeSource(info["attentionSource"] as? String){
+            Task { @MainActor in
+                guard let alert=PulseNativeCallAlert.decode(info),
+                      alert.validFor(owner:PulseKeychain.shared.loadViewer()?.id,gateway:PulseEndpoints.gatewayBase) else{
+                    completionHandler([])
+                    return
+                }
+                completionHandler(self.handlesForegroundNativeRing?(alert)==true ? [] : [.banner,.list,.sound])
+            }
+            return
+        }
         let kind = info["kind"] as? String
         if kind == "message" || kind == "gcall" || kind == "call" {
             Task { @MainActor in
@@ -209,18 +222,6 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                 // so the OS banner would be duplicate attention on one device.
                 if kind == "message", PulseAppLock.shared.needsLock {
                     completionHandler([])
-                    return
-                }
-                let nativeGroup = kind == "gcall" && info["attentionSource"] as? String == "go-group-v1"
-                let nativeDirect = kind == "call" && info["attentionSource"] as? String == "go-direct-v1"
-                if nativeGroup || nativeDirect {
-                    guard info["recipientUserId"] as? String == recipient,
-                          let stamp = PulsePushProvenance.normalize(info["origin"] as? String),
-                          stamp == PulsePushProvenance.normalize(PulseEndpoints.gatewayBase) else {
-                        completionHandler([])
-                        return
-                    }
-                    completionHandler(self.handlesForegroundNativeRing?(recipient, nativeGroup) == true ? [] : [.banner, .list, .sound])
                     return
                 }
                 if kind == "message", info["recipientUserId"] as? String == recipient,
@@ -252,7 +253,8 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
         if let textResponse = response as? UNTextInputNotificationResponse,
            response.actionIdentifier == PulseQuickReply.replyActionId {
             let userInfo = response.notification.request.content.userInfo
-            if let conversationId = Self.roomId(from: userInfo) {
+            if !PulseNativeCallAlert.isNativeSource(userInfo["attentionSource"] as? String),
+               let conversationId = Self.roomId(from: userInfo) {
                 let text = textResponse.userText
                 Task { @MainActor in
                     PulseQuickReplyCoordinator.shared.handle(text: text, conversationId: conversationId, userInfo: userInfo)
@@ -266,11 +268,13 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
             return
         }
         let userInfo = response.notification.request.content.userInfo
-        if ["go-group-v1", "go-direct-v1"].contains(userInfo["attentionSource"] as? String ?? "") {
-            guard let expires = userInfo["expiresAt"] as? String, PulseRemediationLogic.isAlive(expires) else {
-                completionHandler()
-                return
+        if PulseNativeCallAlert.isNativeSource(userInfo["attentionSource"] as? String){
+            Task { @MainActor [weak self] in
+                defer{completionHandler()}
+                guard let alert=PulseNativeCallAlert.decode(userInfo) else{return}
+                self?.recordNativeCallTap(alert)
             }
+            return
         }
         if let link = Self.deepLink(from: userInfo) {
             Task { @MainActor [weak self] in
@@ -284,6 +288,30 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
             return
         }
         completionHandler()
+    }
+
+    @MainActor private func recordNativeCallTap(_ alert:PulseNativeCallAlert){
+        let now=Date()
+        guard PulseKeychain.shared.loadViewer()?.id==alert.recipient,alert.expires>now else{return}
+        if let configured=PulseEndpoints.gatewayBase,
+           !alert.validFor(owner:alert.recipient,gateway:configured,now:now){return}
+        // This digest-only journal prevents duplicate taps across launch.
+        let cacheKey="pulse.native-call-alert-taps.v1",defaults=UserDefaults.standard
+        var consumed=(defaults.dictionary(forKey:cacheKey) ?? [:]).compactMapValues{$0 as? TimeInterval}
+        let epoch=now.timeIntervalSince1970
+        consumed=consumed.filter{$0.value>epoch && $0.value-epoch<=120}
+        guard consumed[alert.identity]==nil,consumed.count<128 else{return}
+        consumed[alert.identity]=alert.expires.timeIntervalSince1970
+        defaults.set(consumed,forKey:cacheKey)
+        if let onNativeCallAlert{pendingNativeCallAlert=nil;onNativeCallAlert(alert)}
+        else{pendingNativeCallAlert=alert}
+    }
+
+    @MainActor func consumeNativeCallAlert()->PulseNativeCallAlert?{
+        defer{pendingNativeCallAlert=nil}
+        guard let alert=pendingNativeCallAlert,alert.expires>Date(),
+              alert.recipient==PulseKeychain.shared.loadViewer()?.id else{return nil}
+        return alert
     }
 
     /// Cold-start replay - returns (and clears) a tap that arrived before the
@@ -314,7 +342,8 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// PulseDeepLink.room(conversationId) - the exact value the pulse://room
     /// scheme produces, so tap routing stays single-sourced with F-DL.
     static func deepLink(from userInfo: [AnyHashable: Any]) -> PulseDeepLink? {
-        guard let conversationId = roomId(from: userInfo) else { return nil }
+        guard !PulseNativeCallAlert.isNativeSource(userInfo["attentionSource"] as? String),
+              let conversationId = roomId(from: userInfo) else { return nil }
         let kind = userInfo["kind"] as? String
         let jump = (userInfo["messageId"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
         return .room(conversationId: conversationId,

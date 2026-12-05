@@ -70,6 +70,13 @@ struct ThreadView: View {
     private var canSend: Bool { !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !rootUnavailable &&
         draftJournal?.isCurrentOwner == true && draftSession == session.sessionGeneration }
 
+    private var confirmationScope: String? {
+        guard let readOwner, session.isForeground, session.connected, readScenePhase == .active,
+              phase == .loaded, !rootUnavailable, lightbox == nil, discardReply == nil,
+              !session.threadAccessDenied(rootId: root.id) else { return nil }
+        return "\(session.sessionGeneration)|\(conversation.id)|\(root.id)|\(readOwner.id)"
+    }
+
     private var readCandidate: [String] {
         guard phase == .loaded, !rootUnavailable, lightbox == nil, discardReply == nil,
               readScenePhase == .active, !session.threadAccessDenied(rootId: root.id),
@@ -316,6 +323,7 @@ struct ThreadView: View {
                     // R3-A item 7 - thread bubbles format + mention-chip too.
                     memberNames: conversation.members.map(\.name),
                 )
+                .environment(\.roomConfirmationScope,confirmationScope)
                 .padding(.bottom, 4)
                 .background(GeometryReader { geometry in
                     Color.clear.preference(key: PulseRoomViewportKey.self,
@@ -365,6 +373,7 @@ struct ThreadView: View {
                         // R3-A item 7 - thread bubbles format + mention-chip too.
                         memberNames: conversation.members.map(\.name),
                     )
+                    .environment(\.roomConfirmationScope,confirmationScope)
                     .id(reply.id)
                     .background(GeometryReader { geometry in
                         Color.clear.preference(key: PulseRoomViewportKey.self,
@@ -715,7 +724,7 @@ struct ThreadView: View {
         HStack(alignment: .bottom, spacing: 10) {
             PulseComposerInput(text: Binding(get: { draft }, set: editDraft),
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
-                placeholder: "Reply in thread", session: session)
+                placeholder: "Reply in thread", session: session, accessibilityInputName: "Reply")
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
                 .background(Capsule().fill(Color(.secondarySystemBackground)))
@@ -730,6 +739,7 @@ struct ThreadView: View {
                     .foregroundStyle(canSend ? AnyShapeStyle(PulseTheme.gradient(named: "emerald")) : AnyShapeStyle(Color.secondary.opacity(0.4)))
             }
             .buttonStyle(PulseButtonStyle())
+            .accessibilityLabel("Send reply")
             .disabled(!canSend)
         }
         .padding(.horizontal, 14)

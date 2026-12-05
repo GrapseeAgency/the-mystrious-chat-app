@@ -33,6 +33,11 @@ enum PulseScheduledReplay {
             try Task.checkCancellation(); guard current() else { throw CancellationError() }
             guard try store.composerRetryAdmission.canRun(store: store) else { break }
             if !command.conversationId.isEmpty, try store.isDmRetired(command.conversationId) { continue }
+            if command.kind == "create", try store.hasPendingMaskStart(room: command.conversationId) {
+                // Retain the exact request; move only its retry turn so other rooms and cancellations proceed.
+                try store.deferScheduledCommand(command)
+                continue
+            }
             do {
                 let result: String
                 if command.kind == "create" {

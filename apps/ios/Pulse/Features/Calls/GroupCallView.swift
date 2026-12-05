@@ -78,8 +78,10 @@ struct GroupCallView: View {
                     participantGrid
                 }
                 if engine.uiState != .ended, engine.errorText == nil {
-                    controls
-                        .padding(.bottom, 26)
+                    VStack(spacing:12) {
+                        CallRouteButton(route:engine.audioRoute,size:44) { engine.toggleSpeaker() }
+                        controls
+                    }.padding(.bottom,26)
                 } else {
                     Color.clear.frame(height: 26)
                 }

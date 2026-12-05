@@ -116,9 +116,7 @@ class CallEngine @Inject constructor(
         main.post { if (peerIsCurrent(ticket)) action() }
     }
 
-    private val _speakerOn = MutableStateFlow(false)
-    /** UI mirror of the loud-speaker route (source of truth: CallAudioManager). */
-    val speakerOn: StateFlow<Boolean> = _speakerOn.asStateFlow()
+    internal val audioRoute:StateFlow<CallAudioRoute> get()=audio.route
 
     private val _micMuted = MutableStateFlow(false)
     /** UI mirror of the mic mute toggle (source of truth: the audio track). */
@@ -319,12 +317,21 @@ class CallEngine @Inject constructor(
     }
 
     /** Mute/unmute the local mic track - the wire never learns about this. */
-    fun toggleMute(): Boolean {
-        val track = localTrack
-        val next = !_micMuted.value
-        runCatching { track?.setEnabled(!next) }
-        _micMuted.value = next
-        return next
+    fun toggleMute():Boolean {
+        setMicMuted(!_micMuted.value)
+        return _micMuted.value
+    }
+
+    internal fun setMicMuted(muted:Boolean):Boolean{
+        if(!ensureOwner() || machine.snapshot.value.state !in setOf(CallState.CONNECTING,CallState.CONNECTED,CallState.OUTGOING_RINGING))
+            return false
+        val track=localTrack ?: return false
+        val actual=runCatching{
+            if(track.enabled()==muted)track.setEnabled(!muted)
+            !track.enabled()
+        }.getOrNull() ?: return false
+        _micMuted.value=actual
+        return actual==muted
     }
 
     /**
@@ -347,13 +354,8 @@ class CallEngine @Inject constructor(
         return runCatching { capturer.switchCamera(null); true }.getOrDefault(false)
     }
 
-    /** Loud-speaker route toggle (Android audio manager). */
-    fun toggleSpeaker(): Boolean {
-        val next = !_speakerOn.value
-        val applied = audio.setSpeakerOn(next)
-        _speakerOn.value = applied && next
-        return _speakerOn.value
-    }
+    /** An explicit toggle only; displayed selection follows the owned OS route. */
+    fun toggleSpeaker():Boolean = ensureOwner() && audio.toggleSpeaker()
 
     // relay signal intake
 
@@ -826,7 +828,6 @@ class CallEngine @Inject constructor(
         runCatching { audio.release() }
         runCatching { CallForegroundService.stop(context) }
         _micMuted.value = false
-        _speakerOn.value = false
     }
 
     private fun runPeerFailure() {

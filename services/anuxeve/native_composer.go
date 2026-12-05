@@ -165,9 +165,10 @@ func(s *server) nativeComposerState(w http.ResponseWriter,r *http.Request)error{
      window:=15*time.Minute
      if tier.Premium{window=24*time.Hour}
      var changed string
-     err=tx.QueryRowContext(ctx,`UPDATE messages SET body=$2,edited_at=greatest(clock_timestamp(),edited_at+interval '1 microsecond'),revision=revision+1
+     err=tx.QueryRowContext(ctx,`UPDATE messages SET body=$2,effect=CASE WHEN effect='emoji_burst' AND NOT $4 THEN 'none' ELSE effect END,
+       edited_at=greatest(clock_timestamp(),edited_at+interval '1 microsecond'),revision=revision+1
        WHERE id=$1 AND created_at>=clock_timestamp()-make_interval(secs=>$3) AND deleted_at IS NULL
-       AND (expires_at IS NULL OR expires_at>clock_timestamp()) RETURNING id`,b.TargetID,*b.Text,window.Seconds()).Scan(&changed)
+       AND (expires_at IS NULL OR expires_at>clock_timestamp()) RETURNING id`,b.TargetID,*b.Text,window.Seconds(),validBurstEmoji(*b.Text)).Scan(&changed)
      if errors.Is(err,sql.ErrNoRows){return fail(403,"The edit window has ended.")}
     }
     if err!=nil{return err}

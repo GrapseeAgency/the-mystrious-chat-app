@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 /// Section 6 - cross-gateway push provenance + retraction identity (pure kernel).
 ///
@@ -44,5 +45,53 @@ public enum PulsePushProvenance {
         let parts = [recipient, conversationId, messageId]
         guard parts.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { return nil }
         return "pulse-msg-v1/" + parts.map(encodeURIComponent).joined(separator: "/")
+    }
+}
+
+/// A Go incoming-call alert is a bounded, typed hint. Only a fresh
+/// authenticated exact ring receipt can authorize opening its room.
+struct PulseNativeCallAlert: Equatable, Sendable {
+    let kind:String
+    let callId:String
+    let roomId:String
+    let recipient:String
+    let origin:String
+    let expires:Date
+    var identity:String{
+        let bytes=Data([origin,recipient,roomId,kind,callId].joined(separator:"\u{0}").utf8)
+        return SHA256.hash(data:bytes).map{String(format:"%02x",$0)}.joined()
+    }
+
+    static func isNativeSource(_ source:String?)->Bool {
+        source=="go-direct-v1" || source=="go-group-v1"
+    }
+    private static func gatewayOrigin(_ raw:String?)->String?{
+        guard let raw,raw.utf8.count<=512,let url=URLComponents(string:raw),
+              url.scheme?.lowercased()=="https",let host=url.host,!host.isEmpty,
+              (url.percentEncodedPath.isEmpty||url.percentEncodedPath=="/"),
+              url.user==nil,url.password==nil,url.percentEncodedQuery==nil,url.fragment==nil else{return nil}
+        return PulsePushProvenance.normalize(raw)
+    }
+    static func decode(_ data:[AnyHashable:Any],now:Date=Date(),allowExpired:Bool=false)->PulseNativeCallAlert?{
+        let source=data["attentionSource"] as? String
+        guard let kind=data["kind"] as? String,
+              (kind=="call" && source=="go-direct-v1") || (kind=="gcall" && source=="go-group-v1"),
+              let call=data["callId"] as? String,call.range(of:"^[a-zA-Z0-9_-]{16,128}$",options:.regularExpression) != nil,
+              kind!="call" || call.utf8.count<=64,
+              let room=data["conversationId"] as? String,room.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil,
+              (kind=="gcall")==room.hasPrefix("g_"),
+              let owner=data["recipientUserId"] as? String,owner.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil,
+              let origin=gatewayOrigin(data["origin"] as? String),
+              let stamp=data["expiresAt"] as? String,stamp.utf8.count<=64,
+              let expiry=PulseFormat.date(stamp),allowExpired || expiry>now,expiry.timeIntervalSince(now)<=120 else{return nil}
+        return PulseNativeCallAlert(kind:kind,callId:call,roomId:room,recipient:owner,origin:origin,expires:expiry)
+    }
+
+    func matchesScope(owner:String?,gateway:String?)->Bool{
+        owner==recipient && Self.gatewayOrigin(gateway)==origin
+    }
+
+    func validFor(owner:String?,gateway:String?,now:Date=Date())->Bool{
+        matchesScope(owner:owner,gateway:gateway) && expires>now && expires.timeIntervalSince(now)<=120
     }
 }

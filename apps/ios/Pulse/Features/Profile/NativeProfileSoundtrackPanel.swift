@@ -1,0 +1,253 @@
+import AVFoundation
+import SwiftUI
+import UniformTypeIdentifiers
+
+@MainActor
+struct NativeProfileSoundtrackPanel: View {
+    @ObservedObject var session: PulseSession
+    let subject: String
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var receipt: ProfileSoundtrackReceipt?
+    @State private var candidate: Data?
+    @State private var uploadKey: String?
+    @State private var visibility = "private"
+    @State private var pickerOpen = false
+    @State private var pickerEpoch: UUID?
+    @State private var removeConfirmation = false
+    @State private var error: String?
+    @State private var action: Task<Void, Never>?
+    @State private var playback: Task<Void, Never>?
+    @State private var playbackLease:PulseProfilePlaybackLease?
+    @State private var player: AVAudioPlayer?
+    @State private var playing = false
+    @State private var previewing = false
+
+    private var own: Bool { session.viewer?.id == subject }
+    private func current(_ epoch: UUID, api: PulseAPIClient) -> Bool {
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId &&
+            session.api.baseURL == api.baseURL
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let receipt, receipt.clip != nil || receipt.settings?.canUpload == true || receipt.settings?.hasRecording == true {
+                Text("Custom profile audio").font(.headline)
+                if let clip = receipt.clip {
+                    Button(playing ? "Stop audio" : playback != nil ? "Cancel loading" : "Play custom audio") {
+                        if playback != nil { stopPlayback() } else { play(clip) }
+                    }.disabled(action != nil || previewing)
+                }
+                if own, let settings = receipt.settings {
+                    if settings.canUpload {
+                        Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds. It’s prepared on this device. Upload only audio you have permission to share.")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Button(candidate == nil ? "Choose WAV" : "Replace selected file") {
+                            pickerEpoch = session.sessionGeneration
+                            pickerOpen = true
+                        }.disabled(action != nil)
+                        Picker("Who can hear it", selection: $visibility) {
+                            Text("Only me").tag("private")
+                            Text("Connections").tag("connections")
+                        }.disabled(action != nil)
+                        if candidate != nil {
+                            Button(previewing ? "Stop private preview" : "Preview on this device") {
+                                if previewing { stopPlayback() }
+                                else if let candidate { audition(candidate) }
+                            }.disabled(action != nil || (playback != nil && !previewing))
+                            HStack {
+                                Button("Publish custom audio") { save(settings) }.buttonStyle(.borderedProminent)
+                                Button("Discard") { stopPlayback(); candidate = nil; uploadKey = nil }
+                            }.disabled(action != nil)
+                        } else if receipt.clip != nil && visibility != settings.visibility {
+                            Button("Update sharing") { save(settings, sharingOnly: true) }.disabled(action != nil)
+                        }
+                    }
+                    if settings.hasRecording && !settings.canUpload {
+                        Text("Your custom audio is saved but inactive.").font(.caption).foregroundStyle(.secondary)
+                        if settings.visibility=="connections"{
+                            Button("Keep audio, make private"){save(settings,sharingOnly:true,onlyMe:true)}.disabled(action != nil)
+                        }
+                    }
+                    if settings.hasRecording {
+                        Button("Remove custom audio", role: .destructive) { removeConfirmation = true }.disabled(action != nil)
+                    }
+                }
+                if action != nil { ProgressView("Working…") }
+                if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fileImporter(isPresented: $pickerOpen, allowedContentTypes: [.wav]) { result in
+            guard let epoch = pickerEpoch, epoch == session.sessionGeneration, own,
+                  action == nil, receipt?.settings?.canUpload == true else { return }
+            pickerEpoch = nil
+            switch result {
+            case .success(let url): importFile(url, epoch: epoch)
+            case .failure: error = "The file couldn’t be selected."
+            }
+        }
+        .confirmationDialog("Remove custom audio?", isPresented: $removeConfirmation) {
+            Button("Remove", role: .destructive) { if let settings = receipt?.settings { save(settings, remove: true) } }
+            Button("Cancel", role: .cancel) {}
+        } message: { Text("This removes the file from your profile.") }
+        .task(id: "\(session.sessionGeneration):\(subject):\(scenePhase)") {
+            let epoch = session.sessionGeneration, api = session.api
+            guard scenePhase == .active else { return }
+            while current(epoch, api) {
+                if action == nil { await refresh(epoch, api: api) }
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+            }
+        }
+        .modifier(PulseProfileOutputProtection(stop:stopPlayback))
+        .onChange(of: scenePhase) { _, value in if value != .active { stopPlayback() } }
+        .onDisappear { reset() }
+        .onChange(of: session.sessionGeneration) { _, _ in reset() }
+        .onChange(of: subject) { _, _ in reset() }
+    }
+
+    private func refresh(_ epoch: UUID, api: PulseAPIClient) async {
+        let next = try? await api.profileSoundtrack(subject: subject)
+        guard current(epoch, api), scenePhase == .active, action == nil else { return }
+        if receipt?.clip != next?.clip { stopPlayback() }
+        if candidate == nil && receipt?.settings?.revision != next?.settings?.revision {
+            visibility = next?.settings?.visibility ?? "private"
+        }
+        receipt = next
+    }
+
+    private func importFile(_ url: URL, epoch: UUID) {
+        let api = session.api
+        stopPlayback(); error = nil
+        action = Task {
+            defer { if current(epoch, api) { action = nil } }
+            do {
+                let bytes = try await Task.detached(priority: .userInitiated) { try Self.readWav(url) }.value
+                guard current(epoch, api) else { return }
+                candidate = bytes
+                uploadKey = UUID().uuidString.lowercased()
+            } catch { if current(epoch, api) { self.error = "Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds." } }
+        }
+    }
+
+    private nonisolated static func readWav(_ url: URL) throws -> Data {
+        let accessed = url.startAccessingSecurityScopedResource()
+        defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+        guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+            throw CocoaError(.fileReadUnknown)
+        }
+        let file = try FileHandle(forReadingFrom: url)
+        defer { try? file.close() }
+        var bytes = Data()
+        defer { bytes.resetBytes(in: 0..<bytes.count) }
+        while let chunk = try file.read(upToCount: 8192), !chunk.isEmpty {
+            guard bytes.count + chunk.count <= ProfileSoundtrackWav.maxInput else { throw CocoaError(.fileReadCorruptFile) }
+            bytes.append(chunk)
+        }
+        return try ProfileSoundtrackWav.normalize(bytes)
+    }
+
+    private func save(_ settings:ProfileSoundtrackReceipt.Settings,remove:Bool=false,sharingOnly:Bool=false,onlyMe:Bool=false) {
+        let desired=remove || onlyMe ? "private" : visibility
+        guard own,action==nil,scenePhase == .active else{return}
+        if sharingOnly{guard settings.hasRecording,desired=="private" || settings.canUpload else{return}}
+        else if !remove && !settings.canUpload{return}
+        let api=session.api,epoch=session.sessionGeneration
+        let selected=candidate,key=uploadKey,previous=receipt?.clip
+        stopPlayback(); error = nil
+        action = Task {
+            defer { if current(epoch, api) { action = nil } }
+            do {
+                let next:ProfileSoundtrackReceipt
+                if sharingOnly{
+                    next=try await api.updateProfileSoundtrackVisibility(desired,revision:settings.revision)
+                    guard previous==nil || next.clip?.path==previous?.path || next.settings?.canUpload==false else{
+                        throw CocoaError(.coderInvalidValue)
+                    }
+                }else{
+                    let path:String?
+                    if remove{path=nil}
+                    else if let selected,let key{
+                        path=try await api.uploadMedia(dataUrl:"data:audio/wav;base64,"+selected.base64EncodedString(),clientKey:key)
+                    }else{return}
+                    guard current(epoch,api),scenePhase == .active else{return}
+                    next=try await api.saveProfileSoundtrack(path:path,visibility:desired,revision:settings.revision)
+                }
+                guard current(epoch,api),scenePhase == .active else{return}
+                receipt=next;visibility=next.settings?.visibility ?? "private"
+                if !sharingOnly{candidate=nil;uploadKey=nil}
+            } catch let failure as PulseAPIClient.Failure {
+                if current(epoch, api) { self.error = failure.message ?? "The change wasn’t confirmed." }
+            } catch { if current(epoch, api) { self.error = "The change wasn’t confirmed. Try again." } }
+        }
+    }
+
+    private func audition(_ bytes: Data) {
+        let api = session.api, epoch = session.sessionGeneration
+        guard own, scenePhase == .active, playback == nil, action == nil else { return }
+        guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
+        playbackLease=lease
+        previewing = true
+        error = nil
+        playback = Task {
+            defer {
+                if playbackLease === lease{stopPlayback()}
+                else{lease.finish()}
+            }
+            do {
+                guard current(epoch, api), scenePhase == .active, playbackLease === lease, lease.active, candidate == bytes else { return }
+                let audio = try AVAudioPlayer(data: bytes)
+                audio.volume = 0.65
+                guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play() else {
+                    throw CocoaError(.fileReadUnknown)
+                }
+                player = audio
+                // A draft audition is local. It never marks profile audio playing.
+                try await Task.sleep(nanoseconds: UInt64((audio.duration + 0.15) * 1_000_000_000))
+            } catch is CancellationError {} catch {
+                if current(epoch, api) { error = "The local preview couldn’t play." }
+            }
+        }
+    }
+
+    private func play(_ clip: ProfileSoundtrackReceipt.Clip) {
+        let api = session.api, epoch = session.sessionGeneration
+        guard scenePhase == .active, playback == nil, action == nil else { return }
+        guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
+        playbackLease=lease
+        error = nil
+        playback = Task {
+            defer {
+                if playbackLease === lease{stopPlayback()}
+                else{lease.finish()}
+            }
+            do {
+                let bytes = try await api.profileSoundtrackBytes(subject: subject, clip: clip)
+                guard current(epoch, api), scenePhase == .active, playbackLease === lease, lease.active, receipt?.clip == clip else { return }
+                let audio = try AVAudioPlayer(data: bytes)
+                audio.volume = 0.65
+                guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play() else {
+                    throw CocoaError(.fileReadUnknown)
+                }
+                player = audio; playing = true
+                session.beginProfileActivityAudio(lease.id,generation:epoch)
+                try await Task.sleep(nanoseconds: UInt64((audio.duration + 0.15) * 1_000_000_000))
+            } catch is CancellationError {} catch {
+                if current(epoch, api) { self.error = "This soundtrack couldn’t be played." }
+            }
+        }
+    }
+
+    private func stopPlayback() {
+        playback?.cancel(); playback=nil
+        player?.volume=0;player?.stop();player=nil
+        if let playbackLease{session.endProfileActivityAudio(playbackLease.id);playbackLease.finish()}
+        playbackLease=nil
+        playing=false;previewing=false
+    }
+
+    private func reset() {
+        stopPlayback(); action?.cancel(); action = nil
+        receipt = nil; candidate = nil; uploadKey = nil; pickerEpoch = nil
+        visibility = "private"; pickerOpen = false; removeConfirmation = false; error = nil
+    }
+}

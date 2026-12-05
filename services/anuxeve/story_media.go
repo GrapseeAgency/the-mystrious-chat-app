@@ -74,9 +74,12 @@ func (s *server) publishStoryMedia(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) readStoryMedia(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var kind string;var data []byte
- err=s.db.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM story_media m JOIN stories s ON s.id=m.story_id WHERE s.id=$2 AND "+storyAllowed,owner,r.PathValue("story")).Scan(&kind,&data)
+ err=tx.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM story_media m JOIN stories s ON s.id=m.story_id WHERE s.id=$2 AND "+storyAllowed,owner,r.PathValue("story")).Scan(&kind,&data)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Story media unavailable.")};if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
  w.Header().Set("Content-Type",kind)
@@ -98,11 +101,13 @@ func (s *server) viewStory(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) storyViewers(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var exists bool
- if err=s.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM stories WHERE id=$1 AND author_id=$2 AND expires_at>now())",id,owner).Scan(&exists);err!=nil{return err}
+ if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM stories WHERE id=$1 AND author_id=$2 AND expires_at>now())",id,owner).Scan(&exists);err!=nil{return err}
  if !exists{return fail(404,"Story unavailable.")}
- rows,err:=s.db.QueryContext(ctx,"SELECT a.id,a.name,v.viewed_at FROM story_views v JOIN accounts a ON a.id=v.viewer_id WHERE v.story_id=$1 AND a.story_receipts AND EXISTS(SELECT 1 FROM stories s WHERE s.id=v.story_id AND s.expires_at>now() AND s.visibility IN ('connections','close') AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$2 AND c.high_id=v.viewer_id) OR (c.high_id=$2 AND c.low_id=v.viewer_id))) AND (s.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=$2 AND f.peer_id=v.viewer_id))) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=a.id) OR (b.blocked=$2 AND b.blocker=a.id)) ORDER BY v.viewed_at DESC LIMIT 100",id,owner)
+ rows,err:=tx.QueryContext(ctx,"SELECT u.id,u.name,v.viewed_at FROM story_views v JOIN accounts u ON u.id=v.viewer_id JOIN stories s ON s.id=v.story_id WHERE v.story_id=$1 AND s.author_id=$2 AND s.expires_at>now() AND "+receiptAudience+" ORDER BY v.viewed_at DESC,v.viewer_id LIMIT 100",id,owner)
  if err!=nil{return err};defer rows.Close();items:=[]map[string]any{}
  for rows.Next(){var id,name string;var at time.Time;if err=rows.Scan(&id,&name,&at);err!=nil{return err};items=append(items,map[string]any{"id":id,"name":name,"viewedAt":at})}
- if err=rows.Err();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"storyId":id,"viewers":items});return nil
+ if err=rows.Err();err!=nil{return err};if err=rows.Close();err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"storyId":id,"viewers":items});return nil
 }

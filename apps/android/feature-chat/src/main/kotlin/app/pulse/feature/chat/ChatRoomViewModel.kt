@@ -1,7 +1,8 @@
 package app.pulse.feature.chat
 
+import kotlinx.coroutines.flow.filter
 import app.pulse.domain.sync.reconcileResumedRoom
-import app.pulse.domain.sync.messageReadStateRefreshes
+import app.pulse.domain.sync.messageReceiptSnapshots
 import app.pulse.domain.sync.MessageHistoryCursor
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -65,19 +66,6 @@ import kotlinx.coroutines.launch
 /** One-shot room-level snackbar/toast notice (web toast parity). */
 data class RoomNotice(val text: String, val isError: Boolean = false)
 
-/**
- * R1-W2F - one-shot location fix state for the pin share (F-MD-07). The
- * last-known seed keeps the sheet honest while a fresh fix lands; the
- * permission gate lives at the UI layer (mic/camera precedent).
- */
-data class LocationFix(
-    val locating: Boolean = false,
-    val lat: Double? = null,
-    val lng: Double? = null,
-    /** No provider / LocationManager refused - the sheet offers a retry. */
-    val failed: Boolean = false,
-)
-
 /** A media attachment staged above the composer (upload lifecycle lives here). */
 data class StagedMedia(
     val kind: Kind,
@@ -98,8 +86,10 @@ data class StagedMedia(
     val caption: String = "",
     val revision: Long = 0,
     val sessionKey: String? = null,
+    val importedAudio:Boolean = false,
 ) {
     enum class Kind { IMAGE, FILE, AUDIO }
+    val isGIF: Boolean get() = kind == Kind.IMAGE && (mime == "image/gif" || localUri.startsWith("data:image/gif;base64,"))
 }
 
 /** A downloaded file the UI must hand to the system (open or share). */
@@ -135,6 +125,19 @@ class ChatRoomViewModel @Inject constructor(
         )
 
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
+
+    fun roomPresenceSession():String?=repo.attachmentSessionKey()
+    fun roomAcknowledgements(viewer:String?,epoch:String?,topic:String?)=
+        repo.boundToCurrentAccount().roomMotionReceipts()
+            .filter{epoch!=null&&it.owner==viewer&&it.room==conversationId&&it.topic==topic&&repo.attachmentSessionKey()==epoch}
+            .map{app.pulse.ui.RoomMotionAck(it.message,it.localCreatedAtMs)}
+    suspend fun roomPresenceLabel(peer:String,epoch:String):String?{
+        if(repo.attachmentSessionKey()!=epoch)return null
+        val snapshot=repo.boundToCurrentAccount().anuxeveRoomPresence(conversationId).getOrNull()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(repo.attachmentSessionKey()!=epoch)return null
+        return snapshot?.takeIf{it.peerId==peer}?.label()
+    }
 
     val personalScreenPrivacy = repo.observePersonalScreenPrivacy(conversationId)
         .stateIn(viewModelScope, SharingStarted.Eagerly, app.pulse.domain.model.PersonalScreenPrivacy())
@@ -263,7 +266,7 @@ class ChatRoomViewModel @Inject constructor(
         }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    fun messageInfoReadState(messageId: String) = repo.messageReadStateRefreshes(conversationId, messageId)
+    fun messageInfoReadState(messageId: String) = repo.messageReceiptSnapshots(conversationId, messageId)
 
     // The caller's resumed lifecycle owns cancellation; this never renews the
     // mounted read scope or changes pagination/scroll position.
@@ -730,7 +733,6 @@ class ChatRoomViewModel @Inject constructor(
                         // One-shot: web disarms the mask after a successful send
                         // (chat-room.tsx:1747-1750).
                         if (anonArmed) _anonNext.value = false
-                        app.pulse.core.fx.PulseFx.fire(app.pulse.core.fx.PulseFx.BurstKind.BURST, count = 26)
                         repo.setTyping(conversationId, viewerName(), false)
                         consumeComposer(revision)
                         afterOwnSend(receipt.message)
@@ -963,13 +965,14 @@ class ChatRoomViewModel @Inject constructor(
         }
     }
 
-    fun deleteMessage(messageId: String) {
+    fun deleteMessage(message: Message,onFreshDeletion:()->Unit) {
         val epoch = repo.attachmentSessionKey() ?: return
         viewModelScope.launch {
             if (repo.attachmentSessionKey() != epoch) return@launch
-            repo.deleteMessage(messageId)
-                .onSuccess {
+            repo.deleteMessageForPresentation(message.id,conversationId,message.topicId)
+                .onSuccess { fresh ->
                     if (repo.attachmentSessionKey() != epoch) return@onSuccess
+                    if(fresh && _activeTopicId.value==message.topicId)onFreshDeletion()
                     notify("Message deleted")
                     // The tombstone row arrives from the server truth - refetch
                     // the window so "Message deleted" renders immediately.
@@ -1200,7 +1203,7 @@ class ChatRoomViewModel @Inject constructor(
                 persistedAttachmentId = draft.selectionId
                 _state.value = _state.value.copy(staged = StagedMedia(kind = kind,
                     localUri = if (kind == StagedMedia.Kind.IMAGE) draft.dataUrl else "",
-                    fileName = draft.fileName, fileSize = draft.fileSize, viewOnce = draft.viewOnce,
+                    fileName = draft.fileName, fileSize = draft.fileSize, viewOnce = draft.viewOnce && !draft.dataUrl.startsWith("data:image/gif;base64,"),
                     selectionId = draft.selectionId, durationMs = draft.durationMs, intendedTopicId = draft.topicId,
                     saved = true, caption = draft.caption, revision = draft.revision, sessionKey = key))
             }.onFailure { notify("Saved attachment could not be restored; it has not been discarded", isError = true) }
@@ -1210,7 +1213,26 @@ class ChatRoomViewModel @Inject constructor(
     fun onImagePicked(uri: Uri) = selectAttachment(uri, StagedMedia.Kind.IMAGE)
     fun onDocumentPicked(uri: Uri) = selectAttachment(uri, StagedMedia.Kind.FILE)
 
-    private fun selectAttachment(uri: Uri, kind: StagedMedia.Kind) {
+    fun onGifPicked(uri: Uri, epoch: String) {
+        if (anonNext.value) {notify("Turn off incognito before choosing a GIF.",isError=true);return}
+        if (repo.attachmentSessionKey() == epoch && _state.value.staged == null && _state.value.editing == null) {
+            selectAttachment(uri, StagedMedia.Kind.IMAGE, gif = true)
+        }
+    }
+    fun onAudioPicked(uri:Uri,epoch:String){
+        if(anonNext.value){notify("Turn off incognito before choosing audio.",isError=true);return}
+        if(repo.attachmentSessionKey()==epoch && _state.value.staged==null && _state.value.editing==null){
+            selectAttachment(uri,StagedMedia.Kind.AUDIO,importAudio=true)
+        }
+    }
+    suspend fun downloadGif(path:String):ByteArray {
+        val epoch=repo.attachmentSessionKey() ?: error("GIF unavailable")
+        return repo.boundToCurrentAccount().downloadChatGif(path).getOrThrow().also {
+            require(repo.attachmentSessionKey()==epoch)
+        }
+    }
+
+    private fun selectAttachment(uri: Uri, kind: StagedMedia.Kind, gif: Boolean = false, importAudio:Boolean=false) {
         if (_recording.value || _state.value.staged?.kind == StagedMedia.Kind.AUDIO || _state.value.staged?.sending == true) {
             notify("Finish or discard the current recording first", isError = true)
             return
@@ -1219,7 +1241,8 @@ class ChatRoomViewModel @Inject constructor(
         attachmentEpoch++
         attachmentTask?.cancel()
         val selected = StagedMedia(kind = kind, localUri = uri.toString(), fileName = null,
-            fileSize = null, uploading = true, sessionKey = key)
+            fileSize = null, mime = if(gif) "image/gif" else null, uploading = true, sessionKey = key,
+            intendedTopicId = if(gif||importAudio) _activeTopicId.value else null, importedAudio=importAudio)
         _state.value = _state.value.copy(staged = selected)
         prepareAttachment(selected)
     }
@@ -1230,8 +1253,15 @@ class ChatRoomViewModel @Inject constructor(
         attachmentTask = viewModelScope.launch {
             try {
                 val dataUrl = when (selected.kind) {
-                    StagedMedia.Kind.AUDIO -> MediaSupport.audioToDataUrl(context, File(selected.localUri)).getOrThrow()
-                    StagedMedia.Kind.IMAGE -> MediaSupport.imageToDataUrl(context, Uri.parse(selected.localUri)).getOrThrow()
+                    StagedMedia.Kind.AUDIO -> if(selected.importedAudio){
+                        val audio=app.pulse.core.media.AnuxeveAudioAttachment.read(context,Uri.parse(selected.localUri))
+                        if(!isActive||_state.value.staged?.selectionId!=id||repo.attachmentSessionKey()!=key)return@launch
+                        _state.value=_state.value.copy(staged=_state.value.staged?.copy(durationMs=audio.durationMs,fileSize=audio.size))
+                        audio.dataURL
+                    }else MediaSupport.audioToDataUrl(context, File(selected.localUri)).getOrThrow()
+                    StagedMedia.Kind.IMAGE -> if (selected.isGIF) app.pulse.core.media.AnuxeveGif.readDataUrl(context, Uri.parse(selected.localUri))
+                        else app.pulse.ui.media.ImagePreparation.imageToDataUrl(context,Uri.parse(selected.localUri),
+                            app.pulse.ui.media.ChatPhotoQuality.from(prefsStore.chatPhotoQuality.first())).getOrThrow()
                     StagedMedia.Kind.FILE -> {
                         val doc = MediaSupport.documentToDataUrl(context, Uri.parse(selected.localUri)).getOrThrow()
                         if (!isActive || _state.value.staged?.selectionId != id) return@launch
@@ -1247,9 +1277,10 @@ class ChatRoomViewModel @Inject constructor(
                     current.intendedTopicId, current.revision), key).getOrThrow()
                 if (!isActive || _state.value.staged?.selectionId != id || repo.attachmentSessionKey() != key) return@launch
                 persistedAttachmentId = id
-                _state.value = _state.value.copy(staged = _state.value.staged?.copy(uploading = false, saved = true, error = null))
+                _state.value = _state.value.copy(staged = _state.value.staged?.copy(uploading = false, saved = true, error = null,
+                    localUri = if(selected.isGIF) dataUrl else selected.localUri))
                 _state.value.staged?.let { persistAttachmentEdits(it) }
-                if (selected.kind == StagedMedia.Kind.AUDIO) {
+                if (selected.kind == StagedMedia.Kind.AUDIO && !selected.importedAudio) {
                     File(selected.localUri).delete() // The account-private journal owns the bytes now.
                     // R42 - the take is durably staged; retire its journal row so
                     // the recovery sweep never resurrects it as a second copy.
@@ -1309,7 +1340,7 @@ class ChatRoomViewModel @Inject constructor(
             try {
                 repo.discardAttachmentDraft(conversationId, current.selectionId, key).getOrThrow()
                 if (previous != null && previous != current.selectionId) repo.discardAttachmentDraft(conversationId, previous, key).getOrThrow()
-                if (current.kind == StagedMedia.Kind.AUDIO && current.localUri.isNotEmpty()) File(current.localUri).delete()
+                if (current.kind == StagedMedia.Kind.AUDIO && !current.importedAudio && current.localUri.isNotEmpty()) File(current.localUri).delete()
                 persistedAttachmentId = null
                 if (_state.value.staged?.selectionId == current.selectionId) _state.value = _state.value.copy(staged = null)
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
@@ -1327,7 +1358,7 @@ class ChatRoomViewModel @Inject constructor(
             return
         }
         attachmentEpoch++
-        val topicId = if (staged.kind == StagedMedia.Kind.AUDIO) staged.intendedTopicId else _activeTopicId.value
+        val topicId = if (staged.kind == StagedMedia.Kind.AUDIO || staged.isGIF) staged.intendedTopicId else _activeTopicId.value
         _state.value = _state.value.copy(staged = staged.copy(sending = true, error = null))
         viewModelScope.launch {
             try {
@@ -1344,7 +1375,7 @@ class ChatRoomViewModel @Inject constructor(
     }
 
     fun setStagedViewOnce(value: Boolean) {
-        val staged = _state.value.staged?.takeIf { it.kind == StagedMedia.Kind.IMAGE && !it.sending } ?: return
+        val staged = _state.value.staged?.takeIf { it.kind == StagedMedia.Kind.IMAGE && !it.isGIF && !it.sending } ?: return
         val updated = staged.copy(viewOnce = value, revision = staged.revision + 1)
         _state.value = _state.value.copy(staged = updated)
         persistAttachmentEdits(updated)
@@ -2182,86 +2213,6 @@ class ChatRoomViewModel @Inject constructor(
 
     // ── R1-W2F - F-MD-07 location share ──────────────────────────────
 
-    /** Live one-shot fix the share sheet renders (locating → fix / failure). */
-    private val _locationFix = MutableStateFlow(LocationFix())
-    val locationFix: StateFlow<LocationFix> = _locationFix.asStateFlow()
-
-    /** Registered one-shot update listener - removed on first fix / timeout. */
-    private var locationListener: android.location.LocationListener? = null
-
-    /**
-     * One-shot location read - NO continuous tracking (a static pin needs no
-     * background location, web/iOS parity). Provider priority NETWORK → GPS →
-     * PASSIVE: coarse is fine for a pin (spec F-MD-07 PERMS). The last-known
-     * reading seeds the sheet immediately so it never renders empty while the
-     * fresh fix lands.
-     */
-    fun requestLocationFix() {
-        if (_locationFix.value.locating) return
-        val lm = context.getSystemService(Context.LOCATION_SERVICE) as? android.location.LocationManager
-        if (lm == null) {
-            _locationFix.value = LocationFix(failed = true)
-            return
-        }
-        val provider = listOf(
-            android.location.LocationManager.NETWORK_PROVIDER,
-            android.location.LocationManager.GPS_PROVIDER,
-            android.location.LocationManager.PASSIVE_PROVIDER,
-        ).firstOrNull { p -> runCatching { lm.isProviderEnabled(p) }.getOrDefault(false) }
-        if (provider == null) {
-            _locationFix.value = LocationFix(failed = true)
-            return
-        }
-        val seed = runCatching { lm.getLastKnownLocation(provider) }.getOrNull()
-        _locationFix.value = LocationFix(locating = true, lat = seed?.latitude, lng = seed?.longitude)
-        val listener = object : android.location.LocationListener {
-            override fun onLocationChanged(location: android.location.Location) {
-                _locationFix.value = LocationFix(
-                    locating = false,
-                    lat = location.latitude,
-                    lng = location.longitude,
-                )
-                cancelLocationFix()
-            }
-            // Pre-API 30 runtimes declare these abstract - explicit overrides
-            // keep old devices from throwing AbstractMethodError on status flips.
-            @Deprecated("Deprecated in Java")
-            override fun onStatusChanged(p: String?, status: Int, extras: android.os.Bundle?) = Unit
-            override fun onProviderEnabled(p: String) = Unit
-            override fun onProviderDisabled(p: String) = Unit
-        }
-        val requested = runCatching {
-            lm.requestLocationUpdates(provider, 0L, 0f, listener, context.mainLooper)
-        }.isSuccess
-        if (!requested) {
-            _locationFix.value = LocationFix(failed = true)
-            return
-        }
-        locationListener = listener
-        // Honesty timeout - a cold GPS can stall forever; give up after 12 s
-        // (a stale seed may already be showing; Retry re-runs the request).
-        viewModelScope.launch {
-            delay(LOCATION_FIX_TIMEOUT_MS)
-            val current = _locationFix.value
-            if (current.locating && current.lat == null) {
-                cancelLocationFix()
-                _locationFix.value = LocationFix(failed = true)
-            }
-        }
-    }
-
-    /** Detach the one-shot listener (also the onCleared hygiene). */
-    fun cancelLocationFix() {
-        locationListener?.let { listener ->
-            val lm = context.getSystemService(Context.LOCATION_SERVICE) as? android.location.LocationManager
-            runCatching { lm?.removeUpdates(listener) }
-        }
-        locationListener = null
-        if (_locationFix.value.locating) {
-            _locationFix.value = _locationFix.value.copy(locating = false)
-        }
-    }
-
     /**
      * Confirm-sheet → REAL kind:"location" message, payload {lat,lng,label}
      * (web sendLocation parity: content rides EMPTY - the label lives in the
@@ -2330,7 +2281,6 @@ class ChatRoomViewModel @Inject constructor(
         recordFile = null
         _recording.value = false
         // R1-W2F - the one-shot location listener must never outlive the room.
-        cancelLocationFix()
         voicePlayer.release()
         super.onCleared()
     }
@@ -2341,7 +2291,6 @@ class ChatRoomViewModel @Inject constructor(
 
 
         /** R1-W2F - one-shot location fix honesty timeout (web geolocation 9s). */
-        const val LOCATION_FIX_TIMEOUT_MS = 12_000L
 
         /** R2-A item 5 - recap activity gate (web requestRecap: liveCount < 5). */
         const val RECAP_MIN_MESSAGES = 5

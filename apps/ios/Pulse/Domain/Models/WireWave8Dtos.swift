@@ -60,6 +60,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
     public var storyViewReceipts: Bool?
     public var typingVisible: Bool?
     public var reducedMotion: Bool?
+    public var allowWhisperline: Bool?
     /// R1-W2B F-FX-05 - per-conversation theme map; the wire key is the
     /// web's dotted "chat.convThemes" (prefs-defaults.ts:35), so this field
     /// carries an explicit CodingKey. Absent/unknown entries decode nil.
@@ -67,7 +68,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case bubbleRadius, density, wallpaper, notifPreviews, notifSound
-        case notifVibrate, lastSeenVisible, readReceipts, storyViewReceipts, typingVisible, reducedMotion
+        case notifVibrate, lastSeenVisible, readReceipts, storyViewReceipts, typingVisible, reducedMotion, allowWhisperline
         case presenceMode,privateAccount
         case convThemes = "chat.convThemes"
     }
@@ -86,6 +87,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
         storyViewReceipts: Bool? = nil,
         typingVisible: Bool? = nil,
         reducedMotion: Bool? = nil,
+        allowWhisperline: Bool? = nil,
         convThemes: [String: WireConvTheme]? = nil
     ) {
         self.bubbleRadius = bubbleRadius
@@ -101,6 +103,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
         self.storyViewReceipts = storyViewReceipts
         self.typingVisible = typingVisible
         self.reducedMotion = reducedMotion
+        self.allowWhisperline = allowWhisperline
         self.convThemes = convThemes
     }
 
@@ -121,6 +124,7 @@ public struct WirePulsePrefs: Codable, Equatable, Sendable {
         if let storyViewReceipts { body["storyViewReceipts"] = storyViewReceipts }
         if let typingVisible { body["typingVisible"] = typingVisible }
         if let reducedMotion { body["reducedMotion"] = reducedMotion }
+        if let allowWhisperline { body["allowWhisperline"] = allowWhisperline }
         // F-FX-05 - the map rides the web's dotted key; only a non-nil map
         // enters the patch (server shallow-merges + sanitizeConvThemeMap).
         if let convThemes {

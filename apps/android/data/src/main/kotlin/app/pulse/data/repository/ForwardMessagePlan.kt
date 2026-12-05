@@ -13,6 +13,7 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
             require(target.isNotBlank() && owner.isNotBlank() && clientId.isNotBlank()) { "A forward destination and owner are required." }
             require(!source.id.startsWith(TEMP_MESSAGE_PREFIX) && !source.viewOnce && !source.isDeleted &&
                 source.expiresAtEpochMs?.let { it <= now } != true) { "This message can't be forwarded." }
+            require(!source.hasUnrevealedMask) { "Masked messages stay in their original conversation." }
             val kind = when (source.kind) {
                 Message.Kind.TEXT -> "text"
                 Message.Kind.IMAGE -> "image"
@@ -29,6 +30,9 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
             val payload = source.payload?.let {
                 require(it.length <= 2048) { "Forward metadata is too large." }
                 PulseJson.parseToJsonElement(it) as? JsonObject ?: throw IllegalArgumentException("Forward metadata is invalid.")
+            }
+            require((payload?.get("effect") as? JsonPrimitive)?.contentOrNull != "whisperline") {
+                "Whisperline notes stay in their original private chat."
             }
             if (kind == "sticker") {
                 val emoji = (payload?.get("emoji") as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull

@@ -19,6 +19,12 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.coroutineContext
 
+enum class ChatPhotoQuality(val wire:String,val maxEdge:Int,val jpeg:Int){
+    SAVER("saver",960,68),BALANCED("balanced",1280,82),DETAIL("detail",1280,91);
+    companion object{fun from(value:String)=entries.firstOrNull{it.wire==value}?:BALANCED}
+}
+val LocalChatPhotoQuality=androidx.compose.runtime.staticCompositionLocalOf{ChatPhotoQuality.BALANCED}
+
 /** Shared gallery/camera/story preparation. Never decode the full source just to shrink it. */
 object ImagePreparation {
     const val MAX_SOURCE_BYTES: Long = 64L * 1024 * 1024
@@ -37,7 +43,8 @@ object ImagePreparation {
         try { return block() } finally { preparationMutex.unlock() }
     }
 
-    suspend fun imageToDataUrl(context: Context, uri: Uri): Result<String> = withContext(Dispatchers.IO) {
+    suspend fun imageToDataUrl(context: Context, uri: Uri, chat:ChatPhotoQuality?=null, profileCover:Boolean=false): Result<String> = withContext(Dispatchers.IO) {
+        val maxEdge=chat?.maxEdge ?: PulseMedia.MAX_IMAGE_DIMENSION_PX
         withPreparationPermit {
             val owned = mutableListOf<Bitmap>()
             fun own(bitmap: Bitmap): Bitmap = bitmap.also { owned.add(it) }
@@ -77,13 +84,13 @@ object ImagePreparation {
                 BitmapFactory.decodeFile(file.absolutePath, bounds)
                 require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Not a readable image" }
                 var sample = 1
-                while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= PulseMedia.MAX_IMAGE_DIMENSION_PX) sample *= 2
+                while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxEdge) sample *= 2
                 coroutineContext.ensureActive()
                 var bitmap = own(BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })
                     ?: throw IOException("Could not decode the selected image"))
                 val edge = maxOf(bitmap.width, bitmap.height)
-                if (edge > PulseMedia.MAX_IMAGE_DIMENSION_PX) {
-                    val scale = PulseMedia.MAX_IMAGE_DIMENSION_PX.toDouble() / edge
+                if (edge > maxEdge) {
+                    val scale = maxEdge.toDouble() / edge
                     val scaled = own(Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt().coerceAtLeast(1),
                         (bitmap.height * scale).toInt().coerceAtLeast(1), true))
                     if (scaled !== bitmap) bitmap.recycle()
@@ -108,14 +115,36 @@ object ImagePreparation {
                     if (oriented !== bitmap) bitmap.recycle()
                     bitmap = oriented
                 }
+                if (profileCover) {
+                    // The owner profile displays a 2:1 cover. Apply EXIF first
+                    // so portrait picks crop the exact centered area rendered.
+                    val height=minOf(bitmap.height,bitmap.width/2)
+                    require(height>0) { "Choose a wider photo." }
+                    val width=height*2
+                    if(width!=bitmap.width||height!=bitmap.height){
+                        val crop=own(Bitmap.createBitmap(bitmap,(bitmap.width-width)/2,(bitmap.height-height)/2,width,height))
+                        if(crop!==bitmap)bitmap.recycle()
+                        bitmap=crop
+                    }
+                }
                 // JPEG has no alpha. Flatten explicitly instead of turning transparent pixels black.
                 val opaque = own(Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888))
                 Canvas(opaque).apply { drawColor(Color.WHITE); drawBitmap(bitmap, 0f, 0f, null) }
                 bitmap.recycle()
                 coroutineContext.ensureActive()
-                val bytes = ByteArrayOutputStream().use { output ->
-                    check(opaque.compress(Bitmap.CompressFormat.JPEG, PulseMedia.IMAGE_JPEG_QUALITY, output)) { "Could not encode the image" }
+                fun encode(quality:Int)=ByteArrayOutputStream().use { output ->
+                    check(opaque.compress(Bitmap.CompressFormat.JPEG,quality,output)) { "Could not encode the image" }
                     output.toByteArray()
+                }
+                var quality=chat?.jpeg ?: PulseMedia.IMAGE_JPEG_QUALITY
+                var bytes=encode(quality)
+                if(chat!=null||profileCover){
+                    while(bytes.size>3_375_000&&quality>55){
+                        coroutineContext.ensureActive()
+                        quality=(quality-12).coerceAtLeast(55)
+                        bytes=encode(quality)
+                    }
+                    require(bytes.size<=3_375_000){"Choose a smaller photo."}
                 }
                 coroutineContext.ensureActive()
                 Result.success("data:image/jpeg;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP))

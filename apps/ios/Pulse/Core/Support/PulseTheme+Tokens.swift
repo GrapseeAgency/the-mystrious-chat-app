@@ -136,11 +136,10 @@ extension PulseTheme {
 
     /// Conversation row fill - white/80 light, Neo carbon surface 70% dark.
     static var rowFill: Color {
-        if let material = botanicalMaterial(light: .panelBg, dark: .panelBg) { return material }
-        return adaptive(
+        if let material=botanicalMaterial(light:.panelBg,dark:.panelBg){return PulseContrast.material(material)}
+        return PulseContrast.material(adaptive(
             UIColor.white.withAlphaComponent(0.80),
-            UIColor(red: 0.051, green: 0.071, blue: 0.067, alpha: 0.70),
-        )
+            UIColor(red:0.051,green:0.071,blue:0.067,alpha:0.70)))
     }
 
     /// Row inner hairline - white/40 light, white 8% dark (Neo hairline).
@@ -178,19 +177,19 @@ extension PulseTheme {
 
     /// Panel separator - zinc-200 light, zinc-800 dark.
     static var hairlinePanel: Color {
-        if let material = botanicalMaterial(light: .panelBorder, dark: .panelBorder) { return material }
-        return adaptive(zinc(200), zinc(800))
+        PulseContrast.outline(botanicalMaterial(light:.panelBorder,dark:.panelBorder) ?? adaptive(zinc(200),zinc(800)))
     }
 
     /// Paired light and dark ink for authored chrome. On-media text and
     /// severity markers retain the colors specified by their surfaces.
     private static func botanicalText(lightAutumn: String, lightCherry: String, lightBirch: String, dark: Color, fallback: Color) -> Color {
-        switch activeUiTheme {
-        case .glass: return adaptive(PulseUiThemeColor(hex: lightAutumn).color, dark)
-        case .sakura: return adaptive(PulseUiThemeColor(hex: lightCherry).color, dark)
-        case .birch: return adaptive(PulseUiThemeColor(hex: lightBirch).color, dark)
-        default: return adaptive(fallback, dark)
+        let base:Color=switch activeUiTheme{
+        case .glass:adaptive(PulseUiThemeColor(hex:lightAutumn).color,dark)
+        case .sakura:adaptive(PulseUiThemeColor(hex:lightCherry).color,dark)
+        case .birch:adaptive(PulseUiThemeColor(hex:lightBirch).color,dark)
+        default:adaptive(fallback,dark)
         }
+        return PulseContrast.ink(base)
     }
 
     static var titleOnWash: Color {
@@ -440,8 +439,24 @@ extension PulseTheme {
         )
     }
 
+    static let profileAvatarColors: [String:String] = [
+        "emerald":"#2f9c78", "rose":"#d46c85", "amber":"#c88f43", "violet":"#9277c9",
+        "teal":"#408e8c", "orange":"#d37b4b", "pink":"#d581b3", "cyan":"#4e9da9"
+    ]
+
+    static func profileAvatarColorName(_ value: String?) -> String? {
+        guard let value=value?.lowercased() else { return nil }
+        if profileAvatarColors[value] != nil { return value }
+        return profileAvatarColors.first { $0.value == value }?.key
+    }
+
     // ── member-color helpers (web AVATAR_GRADIENTS, 400→600 pairs) ──
     private static func palette(named name: String?) -> [Color] {
+        if let value=name, value.utf8.count==7, value.hasPrefix("#"),
+           let rgb=UInt32(value.dropFirst(),radix:16) {
+            let r=Double((rgb>>16)&255)/255, g=Double((rgb>>8)&255)/255, b=Double(rgb&255)/255
+            return [Color(red:r,green:g,blue:b),Color(red:r*0.65,green:g*0.65,blue:b*0.65)]
+        }
         switch name {
         case "rose": return [rose400, rose500]
         case "amber": return [Color(red: 0.984, green: 0.749, blue: 0.141), amber600]
@@ -992,6 +1007,7 @@ struct PulseBotanicalPanelChrome: ViewModifier {
     let showsContent: Bool
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.pulseRaisedContrast) private var stronger
 
     init(showsContent: Bool = true) { self.showsContent = showsContent }
 
@@ -1001,10 +1017,10 @@ struct PulseBotanicalPanelChrome: ViewModifier {
         content
             .padding(seasonal ? 12 : 0)
             .background {
-                if seasonal { shape.fill(PulseTheme.emberChrome) }
+                if seasonal {shape.fill(stronger ? PulseContrast.material(PulseTheme.emberChrome):PulseTheme.emberChrome)}
             }
             .overlay {
-                if seasonal { shape.strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1).allowsHitTesting(false) }
+                if seasonal {shape.strokeBorder(PulseContrast.outline(PulseTheme.hairlineStrong),lineWidth:stronger ? 1.5:1).allowsHitTesting(false)}
             }
             .environment(\.colorScheme, seasonal ? .dark : systemScheme)
             .tint(seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent)

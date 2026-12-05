@@ -295,8 +295,7 @@ fun ProfileScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // Name 20sp bold centered, with the quiet verified seal (same a11y
-        // label as before) now tinted ember online.
+        // A signed-in account alone is not a verification grant.
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
@@ -310,15 +309,7 @@ fun ProfileScreen(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (viewerId != null) {
-                Spacer(Modifier.width(6.dp))
-                Icon(
-                    PulseIcons.Check,
-                    contentDescription = "Registered member",
-                    tint = EmberPalette.Online,
-                    modifier = Modifier.size(15.dp),
-                )
-            }
+
         }
 
         Spacer(Modifier.height(8.dp))

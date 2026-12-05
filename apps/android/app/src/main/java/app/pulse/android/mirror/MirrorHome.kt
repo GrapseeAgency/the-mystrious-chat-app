@@ -173,6 +173,7 @@ internal fun MirrorAvatar(
     /** Real uploaded photo path (bare filename or "/api/uploads/...") - null = initials. */
     photo: String? = null,
 ) {
+    var photoLoaded by remember(photo) { mutableStateOf(false) }
     Box(modifier = modifier.size(sizeDp.dp)) {
         Box(
             Modifier
@@ -180,21 +181,23 @@ internal fun MirrorAvatar(
                 .clip(RoundedCornerShape(cornerDp.dp))
                 .background(MirrorArt.avatarBrush(color, isGroup, groupId)),
         ) {
-            if (photo.isNullOrBlank()) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    // web: DM initials round(size*0.36), group round(size*0.34)
-                    Text(
-                        text = MirrorArt.initials(name),
-                        color = Color.White,
-                        fontSize = (sizeDp * if (isGroup) 0.34f else 0.36f).sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-            } else {
-                // web UserAvatar/GroupAvatar: the photo covers the whole tile
+            if (!photoLoaded) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                // Keep the real initials visible while a photo loads or if its
+                // authorized read no longer succeeds.
+                Text(
+                    text = MirrorArt.initials(name),
+                    color = Color.White,
+                    fontSize = (sizeDp * if (isGroup) 0.34f else 0.36f).sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+            if (!photo.isNullOrBlank()) {
                 AsyncImage(
                     model = mirrorUploadHttp(photo),
-                    contentDescription = "$name profile photo",
+                    contentDescription = if (photoLoaded) "$name profile photo" else null,
+                    onSuccess = { photoLoaded = true },
+                    onLoading = { photoLoaded = false },
+                    onError = { photoLoaded = false },
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )

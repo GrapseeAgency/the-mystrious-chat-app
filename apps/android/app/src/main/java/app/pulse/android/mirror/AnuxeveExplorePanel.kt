@@ -9,25 +9,43 @@ import androidx.compose.ui.unit.dp
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveDiscoveryPreference
 import app.pulse.protocol.AnuxeveDiscoveryPage
+import app.pulse.protocol.DiscoveryBoostReceipt
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import java.util.UUID
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 
+private data class ExploreQuery(val scope:String,val revision:Long,val text:String,val region:String?,val after:String,val retry:Int,val proofRevision:Long?)
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun AnuxeveExplorePanel(repository:PulseRepository,owner:String,onProfile:(String)->Unit){
     val epoch=repository.attachmentSessionKey()
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsState()
     val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
     var confirmed by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPreference?>(null)}
     var draft by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPreference?>(null)}
     var opened by remember(bound,epoch){mutableStateOf(false)}
     var error by remember(bound,epoch){mutableStateOf<String?>(null)}
+    var saveError by remember(bound,epoch){mutableStateOf<String?>(null)}
+    var unavailable by remember(bound,epoch){mutableStateOf(false)}
     var busy by remember(bound,epoch){mutableStateOf(false)}
     var retry by remember(bound,epoch){mutableStateOf(0)}
+    var browseRetry by remember(bound,epoch){mutableStateOf(0)}
     var input by remember(bound,epoch){mutableStateOf("")}
     var query by remember(bound,epoch){mutableStateOf("")}
+    var regionInput by remember(bound,epoch){mutableStateOf("")}
+    var regionQuery by remember(bound,epoch){mutableStateOf<String?>(null)}
+    var supportsRegionFilter by remember(bound,epoch){mutableStateOf(false)}
+    var requiresProof by remember(bound,epoch){mutableStateOf(false)}
     var after by remember(bound,epoch){mutableStateOf("")}
     var page by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPage?>(null)}
     var pageError by remember(bound,epoch){mutableStateOf<String?>(null)}
+    var pageIdentity by remember(bound,epoch){mutableStateOf<ExploreQuery?>(null)}
     val scope=rememberCoroutineScope()
     fun current()=epoch!=null && repository.attachmentSessionKey()==epoch && bound.viewerId==owner
     suspend fun load(){
@@ -35,65 +53,237 @@ internal fun AnuxeveExplorePanel(repository:PulseRepository,owner:String,onProfi
         val result=bound.anuxeveDiscoverySettings()
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if(!current())return
-        result.fold(onSuccess={confirmed=it?.preference;error=null},onFailure={confirmed=null;page=null;error=it.message?:"Discovery unavailable"})
+        result.fold(onSuccess={confirmed=it?.preference;supportsRegionFilter=it?.canShareWorldwideRegion==true
+                unavailable=it==null
+                requiresProof=requiresProof||it?.resultProofVersion==1;error=null},
+            onFailure={confirmed=null;supportsRegionFilter=false;page=null;unavailable=false;error="Couldn’t load discovery settings."})
     }
-    LaunchedEffect(bound,epoch,retry){load()}
+    LaunchedEffect(bound,epoch,opened,retry){if(opened && (confirmed==null || retry>0)){error=null;unavailable=false;load()}}
     val saved=confirmed
-    LaunchedEffect(bound,epoch,opened,saved?.revision,query,after,retry){
-        page=null;pageError=null
-        if(!opened||saved==null||saved.visibility=="off")return@LaunchedEffect
-        while(current()){
-            val result=bound.anuxeveDiscover(saved.visibility,query,after)
+    val browse=saved?.takeIf{opened&&!busy&&it.visibility!="off"&&lifecycleState.isAtLeast(Lifecycle.State.RESUMED)}?.let{pref->
+        ExploreQuery(pref.visibility,pref.revision,query,regionQuery.takeIf{pref.visibility=="global"&&supportsRegionFilter},after,browseRetry,pref.revision.takeIf{requiresProof})
+    }
+    val liveBrowse by rememberUpdatedState(browse)
+    LaunchedEffect(bound,epoch,browse){
+        page=null;pageError=null;pageIdentity=null
+        val request=browse?:return@LaunchedEffect
+        while(current()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
+            val result=bound.anuxeveDiscover(request.scope,request.text,request.after,request.region,request.proofRevision)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if(!current())return@LaunchedEffect
+            if(!current()||liveBrowse!=request||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
             result.fold(onSuccess={page=it;pageError=null},onFailure={page=null;pageError=it.message?:"Discovery unavailable"})
+            pageIdentity=request
             delay(15000)
         }
     }
-    if(saved==null && error==null)return
+    val visiblePage=page.takeIf{browse!=null&&pageIdentity==browse}
+    val visibleError=pageError.takeIf{browse!=null&&pageIdentity==browse}
+    if(!current())return
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
         TextButton(onClick={opened=!opened}){Text(if(opened)"Close Explore" else "Explore · discover people")}
         if(opened){
-            if(error!=null){Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry")};return@Column}
-            val pref=draft?:saved?:return@Column
+            if(error!=null){
+                Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry settings")};return@Column
+            }
+            if(unavailable){
+                Text("Explore is not available on this server.");return@Column
+            }
+            if(saved==null){
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    CircularProgressIndicator(Modifier.size(18.dp));Text("Loading discovery settings…")
+                }
+                return@Column
+            }
+            saveError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+            val pref=draft?:saved
             Text("Choose who can discover you. No GPS or precise location is collected.",style=MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(4.dp)){
                 listOf("off" to "Hidden","region" to "Region","global" to "Worldwide").forEach{(mode,label)->
-                    FilterChip(selected=pref.visibility==mode,onClick={draft=pref.copy(visibility=mode,region=if(mode=="region")pref.region?:"" else null)},label={Text(label)},enabled=!busy)
+                    FilterChip(selected=pref.visibility==mode,onClick={draft=pref.copy(visibility=mode,region=if(mode=="region")pref.region?:"" else null,
+                        worldwideRegion=pref.worldwideRegion.takeIf { mode=="global" })},label={Text(label)},enabled=!busy)
                 }
             }
             if(pref.visibility=="region")OutlinedTextField(value=pref.region.orEmpty(),onValueChange={draft=pref.copy(region=it.take(64))},label={Text("Province or state")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
+            if(pref.visibility=="global" && supportsRegionFilter){
+                OutlinedTextField(pref.worldwideRegion.orEmpty(),{draft=pref.copy(worldwideRegion=it.take(64))},
+                    label={Text("Share a broad region (optional)")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
+                Text("Only add a province or state if you want to appear in searches for it. Leave it blank to keep your region private.",
+                    style=MaterialTheme.typography.bodySmall)
+            }
             if(draft!=null){
-                Row{
-                    Button(enabled=!busy,onClick={
-                        if(!current())return@Button
-                        busy=true;error=null
+                val reviewNeeded=pref.revision!=saved.revision
+                val regionValid=pref.visibility!="region"||!pref.region.isNullOrBlank()
+                val worldwideValid=supportsRegionFilter||pref.worldwideRegion.isNullOrBlank()
+                if(reviewNeeded){
+                    Text("Your saved discovery settings changed. The draft hasn’t been applied.")
+                    TextButton(enabled=!busy,onClick={
+                        draft=pref.copy(revision=saved.revision)
+                        saveError=null
+                    }){Text("Review my draft against the latest settings")}
+                }
+                if(!regionValid)Text("Enter a province or state to use Region.")
+                if(!worldwideValid){
+                    Text("Remove the optional region to use this server.")
+                    TextButton(enabled=!busy,onClick={draft=pref.copy(worldwideRegion=null)}){Text("Remove region from draft")}
+                }
+                val canSave=!busy&&!reviewNeeded&&regionValid&&worldwideValid&&pref!=saved&&
+                    lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+                FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    Button(enabled=canSave,onClick={
+                        if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
+                           confirmed?.revision!=pref.revision)return@Button
+                        busy=true;saveError=null
                         scope.launch{
                             try{
-                                val result=bound.anuxeveDiscoverySave(pref)
+                                val submitted=if(supportsRegionFilter&&pref.visibility=="global")
+                                    pref.copy(worldwideRegion=pref.worldwideRegion.orEmpty().trim()) else pref
+                                val result=bound.anuxeveDiscoverySave(submitted)
                                 if(!current())return@launch
-                                result.fold(onSuccess={confirmed=it.preference;draft=null;page=null;after="";query="";input=""},onFailure={error=it.message?:"Settings not confirmed";load()})
+                                result.fold(onSuccess={confirmed=it.preference;supportsRegionFilter=it.canShareWorldwideRegion;requiresProof=requiresProof||it.resultProofVersion==1;draft=null;page=null;after="";query="";input="";
+                                    regionInput="";regionQuery=null},onFailure={saveError="Privacy change not confirmed. Review your settings before retrying.";load()})
                             }finally{busy=false}
                         }
                     }){Text("Save privacy")}
-                    TextButton(enabled=!busy,onClick={draft=null}){Text("Discard")}
+                    TextButton(enabled=!busy,onClick={draft=null;saveError=null}){Text("Discard")}
                 }
             }
             if(saved?.visibility=="off")Text("You are hidden from Explore.")
             else if(saved!=null){
+                if(saved.visibility=="global") DiscoveryBoostControl(bound, owner, epoch) { after="";browseRetry++ }
                 OutlinedTextField(input,{input=it.take(32)},label={Text("Name or username")},singleLine=true,modifier=Modifier.fillMaxWidth())
-                TextButton(onClick={after="";query=input.trim();retry++}){Text("Search")}
-                if(pageError!=null){Text(pageError.orEmpty());TextButton(onClick={retry++}){Text("Retry")}}
-                else if(page==null)Text("Finding people…")
-                else if(page?.people?.isEmpty()==true)Text("No matching people yet.")
-                else page?.people?.forEach{p->
-                    TextButton(onClick={if(current())onProfile(p.id)},modifier=Modifier.fillMaxWidth()){Text(p.name+(p.username?.let{" · @$it"}?:""))}
+                if(saved.visibility=="global" && supportsRegionFilter) {
+                    OutlinedTextField(regionInput,{regionInput=it.take(64)},label={Text("Search in a province or state")},
+                        singleLine=true,modifier=Modifier.fillMaxWidth())
                 }
-                Row{
+                TextButton(onClick={
+                    after="";query=input.trim()
+                    regionQuery=regionInput.trim().takeIf{it.isNotEmpty()&&saved.visibility=="global"&&supportsRegionFilter}
+                    browseRetry++
+                }){Text("Search")}
+                if(regionQuery!=null) TextButton(onClick={regionInput="";regionQuery=null;after=""}){Text("Clear region filter")}
+                if(visibleError!=null){
+                    Text("Couldn’t load people for this search.")
+                    FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        TextButton(onClick={browseRetry++}){Text("Retry people")}
+                        TextButton(onClick={after="";retry++;browseRetry++}){Text("Refresh discovery settings")}
+                    }
+                }
+                else if(visiblePage==null&&browse!=null)Text("Finding people…")
+                else visiblePage?.let { result ->
+                    val featured=result.spotlights.map{it.id}.toSet()
+                    if(featured.isNotEmpty()){
+                        Text("Worldwide spotlights",style=MaterialTheme.typography.titleSmall)
+                        result.spotlights.forEach{p->
+                            TextButton(onClick={if(current())onProfile(p.id)},modifier=Modifier.fillMaxWidth()){
+                                Text(p.name+(p.username?.let{" · @$it"}?:""))
+                            }
+                        }
+                    }
+                    if(result.people.isEmpty() && featured.isEmpty()){
+                        Text(if(after.isNotEmpty()) "No more people on this page."
+                            else if(query.isNotEmpty()||regionQuery!=null) "No people match these filters."
+                            else "No people are available in this view yet.")
+                        if(after.isEmpty()&&(query.isNotEmpty()||regionQuery!=null)){
+                            TextButton(onClick={input="";query="";regionInput="";regionQuery=null;browseRetry++}){Text("Clear search filters")}
+                        }
+                    }
+                    result.people.filterNot{it.id in featured}.forEach{p->
+                        TextButton(onClick={if(current()&&browse!=null&&pageIdentity==browse)onProfile(p.id)},
+                            modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),
+                                verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+                                MirrorAvatar(p.name,p.color,false,"",false,false,36,18,photo=p.avatar)
+                                Column(Modifier.weight(1f)){
+                                    Text(p.name)
+                                    p.username?.takeIf{it.isNotBlank()}?.let{Text("@"+it,style=MaterialTheme.typography.bodySmall)}
+                                }
+                            }
+                        }
+                    }
+                }
+                FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     if(after.isNotEmpty())TextButton(onClick={after=""}){Text("First page")}
-                    page?.nextCursor?.let{cursor->TextButton(onClick={after=cursor}){Text("Next page")}}
+                    visiblePage?.nextCursor?.let{cursor->TextButton(onClick={after=cursor}){Text("Next page")}}
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DiscoveryBoostControl(account: PulseRepository, owner: String, epoch: String?, onChanged: () -> Unit) {
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val scope=rememberCoroutineScope()
+    var state by remember(account,epoch){mutableStateOf<DiscoveryBoostReceipt?>(null)}
+    var pending by remember(account,epoch){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
+    var busy by remember(account,epoch){mutableStateOf(false)}
+    var confirmedRevision by remember(account,epoch){mutableStateOf<Long?>(null)}
+    var error by remember(account,epoch){mutableStateOf<String?>(null)}
+    val changed by rememberUpdatedState(onChanged)
+    fun current() = epoch!=null && account.attachmentSessionKey()==epoch && account.viewerId==owner
+    suspend fun refresh() {
+        val result=account.discoveryBoost()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(current()&&!busy&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
+            result.fold(onSuccess={state=it},onFailure={state=null})
+        }
+    }
+    LaunchedEffect(account,epoch,lifecycle,busy){
+        if(busy)return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+            while(current()){refresh();delay(15_000)}
+        }
+    }
+    LaunchedEffect(phase){
+        if(!phase.isAtLeast(Lifecycle.State.RESUMED)){confirmedRevision=null;state=null}
+    }
+    fun update(enabled:Boolean,reviewed:Long) {
+        val old=state
+        if(!current()||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        if(old==null||old.revision!=reviewed||(enabled&&!old.canStart())||(!enabled&&!old.active)){
+            error="Boost changed. Review the latest state before trying again."
+            return
+        }
+        val attempt=pending?.takeIf{it.first==enabled && it.second==old.revision}
+            ?: Triple(enabled,old.revision,UUID.randomUUID().toString())
+        pending=attempt;busy=true;error=null
+        scope.launch {
+            try {
+                if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
+                val result=account.setDiscoveryBoost(attempt.first,attempt.second,attempt.third)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(!current())return@launch
+                result.fold(onSuccess={
+                    pending=null
+                    if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){state=it;changed()}
+                },onFailure={error=it.message?:"Boost not confirmed. Try again."})
+            } finally { busy=false }
+        }
+    }
+    val info=state ?: run{
+        if(error!=null)Text(error.orEmpty(),color=MaterialTheme.colorScheme.error)
+        return
+    }
+    if(!info.eligible)return
+    Text("Worldwide boost",style=MaterialTheme.typography.titleSmall)
+    when {
+        info.active -> {
+            Text("Your free spotlight is active.")
+            TextButton(onClick={update(false,info.revision)},enabled=!busy){Text("End boost")}
+        }
+        info.canStart() -> TextButton(onClick={confirmedRevision=info.revision},enabled=!busy){Text("Boost for 30 minutes")}
+        else -> Text("Your next free boost is available 24 hours after your last start.",style=MaterialTheme.typography.bodySmall)
+    }
+    if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+    error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+    confirmedRevision?.let{reviewed->
+        AlertDialog(
+            onDismissRequest={confirmedRevision=null},
+            title={Text("Start a free Worldwide boost?")},
+            text={Text("Your profile can appear in Worldwide spotlights for 30 minutes. This costs nothing. You can end it any time.")},
+            confirmButton={TextButton(onClick={confirmedRevision=null;update(true,reviewed)}){Text("Start boost")}},
+            dismissButton={TextButton(onClick={confirmedRevision=null}){Text("Cancel")}},
+        )
     }
 }

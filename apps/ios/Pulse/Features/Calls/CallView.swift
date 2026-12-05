@@ -280,14 +280,7 @@ struct CallView: View {
                         ) {
                             engine.toggleMute()
                         }
-                        CallActionButton(
-                            label: engine.speakerOn ? "Speaker" : "Earpiece",
-                            icon: engine.speakerOn ? "speaker.wave.2.fill" : "iphone.gen3",
-                            tone: engine.speakerOn ? .selected : .neutral,
-                            size: 60,
-                        ) {
-                            engine.toggleSpeaker()
-                        }
+                        CallRouteButton(route:engine.audioRoute) { engine.toggleSpeaker() }
                         CallActionButton(label: "End", icon: "phone.down.fill", tone: .danger, size: 72) {
                             engine.endCall()
                         }
@@ -366,6 +359,18 @@ private struct HaloPulse: ViewModifier {
 
 /// Round glass action button (web CallButton parity). Internal since 3-d -
 /// the GroupCallView footer reuses the exact same control grammar.
+struct CallRouteButton: View {
+    let route:PulseCallRoute
+    var size:CGFloat=60
+    let onToggle:()->Void
+    var body:some View{
+        CallActionButton(label:route.output.rawValue,icon:route.output.icon,
+            tone:route.output == .speaker ? .selected : .neutral,size:size,action:onToggle)
+            .disabled(!route.canToggleSpeaker)
+            .accessibilityLabel(route.accessibilityLabel)
+    }
+}
+
 struct CallActionButton: View {
     enum Tone {
         case neutral

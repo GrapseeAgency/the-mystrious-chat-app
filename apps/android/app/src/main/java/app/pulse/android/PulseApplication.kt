@@ -10,8 +10,11 @@ import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 @HiltAndroidApp
 class PulseApplication : Application(), coil.ImageLoaderFactory {
@@ -41,24 +44,33 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
     @Inject
     lateinit var sessionTokenStore: app.pulse.data.local.SessionTokenStore
 
+    private val storyPhotoPath=Regex("/api/v2/stories/[a-zA-Z0-9_-]{1,128}/media")
+
     override fun newImageLoader(): coil.ImageLoader =
         coil.ImageLoader.Builder(this)
-            .okHttpClient(
-                okhttp3.OkHttpClient.Builder()
+            .callFactory {
+                val ordinary = okhttp3.OkHttpClient.Builder()
                     .addInterceptor { chain ->
                         val request = chain.request()
                         val token = sessionTokenStore.cached
                         // Full-origin pin: scheme + host + port must match the
                         // configured gateway before the bearer rides along.
-                        val toGateway = app.pulse.core.PulseEndpoints.isConfigured &&
-                            request.url.toString().startsWith(app.pulse.core.PulseEndpoints.http("/api/uploads/"))
+                        val gateway=PulseEndpoints.gatewayHttpUrl.toHttpUrlOrNull()
+                        val target=request.url
+                        val toGateway=if(gateway==null||target.scheme!=gateway.scheme||target.host!=gateway.host||target.port!=gateway.port) false
+                        else {
+                            val base=gateway.encodedPath.trimEnd('/')
+                            val relative=target.encodedPath.takeIf{it.startsWith("$base/")}?.removePrefix(base)
+                            relative!=null&&(relative.startsWith("/api/uploads/")||storyPhotoPath.matches(relative))
+                        }
                         chain.proceed(
                             if (token.isNullOrBlank() || !toGateway) request
                             else request.newBuilder().header("Authorization", "Bearer $token").build(),
                         )
                     }
-                    .build(),
-            )
+                    .build()
+                ChatPhotoCallFactory(this, ordinary)
+            }
             .crossfade(true)
             .build()
 
@@ -70,9 +82,49 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
     lateinit var groupCallEngine: app.pulse.feature.calls.GroupCallEngine
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val callAlertRefresh=kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    fun requestNativeCallAlertRefresh(){callAlertRefresh.trySend(Unit)}
+
+    private suspend fun sweepNativeCallAlerts(){
+        val repo=repository.boundToCurrentAccount()
+        val owner=repo.viewerId ?: return
+        val epoch=repo.attachmentSessionKey() ?: return
+        val gateway=PulseEndpoints.gatewayHttpUrl
+        fun current()=app.pulse.android.notify.IncomingAttention.foreground &&
+            repository.viewerId==owner && repository.attachmentSessionKey()==epoch &&
+            repo.attachmentSessionKey()==epoch && PulseEndpoints.gatewayHttpUrl==gateway
+        if(!current())return
+        val rings=app.pulse.feature.calls.CallRingNotifier.deliveredNative(this,owner,gateway)
+        for(alert in rings){
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if(!current())return
+            if(alert.expiresMs<=System.currentTimeMillis()){
+                app.pulse.feature.calls.CallRingNotifier.retractNative(this,alert,::current)
+                continue
+            }
+            val state=try{repo.nativeCallAlertState(alert)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                return
+            }catch(_:Exception){continue}
+            // Null is a scoped receipt only on Success. Network, auth and
+            // generic not-found errors never permit removing an unexpired alert.
+            if(current() && state.isSuccess && state.getOrNull()==null)
+                app.pulse.feature.calls.CallRingNotifier.retractNative(this,alert,::current)
+        }
+    }
+
+    internal fun refreshPushDevicePolicy() =
+        app.pulse.android.push.PulsePush.refreshDevicePolicy(repository)
 
     override fun onCreate() {
         super.onCreate()
+        appScope.launch {
+            for(signal in callAlertRefresh){
+                kotlinx.coroutines.delay(450) // coalesce the signaling burst
+                sweepNativeCallAlerts()
+            }
+        }
 
         // CI release smoke gate: freeze infinite animations when the smoke
         // artifact requests it (uiautomator idle). Shipping builds: false.
@@ -93,17 +145,35 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
         // OFF with empty credentials), then the honest notification channels.
         app.pulse.android.push.PulsePush.init(this)
         app.pulse.android.push.PulsePush.ensureChannels(this)
+        val timezoneChanges = object : android.content.BroadcastReceiver() {
+            override fun onReceive(context: android.content.Context?, intent: android.content.Intent?) {
+                if (intent?.action == android.content.Intent.ACTION_TIMEZONE_CHANGED) refreshPushDevicePolicy()
+            }
+        }
+        androidx.core.content.ContextCompat.registerReceiver(this, timezoneChanges,
+            android.content.IntentFilter(android.content.Intent.ACTION_TIMEZONE_CHANGED),
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        appScope.launch {
+            repository.observeConnected().distinctUntilChanged().collect { connected ->
+                if (connected) refreshPushDevicePolicy()
+            }
+        }
         // R9 - the Settings → Notifications "Remote push" row re-runs the FCM
         // registration sync through this domain seam (feature-settings cannot
         // see :app where PulsePush lives).
         app.pulse.domain.push.PulsePushStatus.resyncHook = {
-            app.pulse.android.push.PulsePush.syncRegistration(repository)
+            app.pulse.android.push.PulsePush.syncRegistration(repository, force = true)
         }
         // R14 gap 2 - the Settings "Preview alert" row runs the REAL ding/buzz
         // path (same domain seam as the push row above: feature-settings
         // cannot see :app where IncomingAttention lives).
-        app.pulse.domain.notify.PreviewAlertHook.play = { hapticsOn ->
-            app.pulse.android.notify.IncomingAttention.previewAlert(this, hapticsOn)
+        app.pulse.domain.notify.PreviewAlertHook.play = { sound, vibrate, style ->
+            app.pulse.android.notify.IncomingAttention.previewAlert(this, sound, vibrate, style)
+        }
+        appScope.launch {
+            try {
+                prefs.messageAlertStyle.collect { app.pulse.android.notify.IncomingAttention.alertStyle = it }
+            } catch (_: java.io.IOException) { /* Preserve system defaults. */ }
         }
 
         // R50-e - the haptics MASTER GATE: the settings toggle now drives
@@ -112,6 +182,7 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
         appScope.launch {
             prefs.hapticsOn.collect { on ->
                 app.pulse.ui.PulseHapticsGate.enabled = on
+                app.pulse.android.notify.IncomingAttention.hapticsEnabled = on
             }
         }
 
@@ -138,18 +209,18 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
             }
         }
         appScope.launch {
-            prefs.quietHoursOn.collect { app.pulse.android.notify.ReminderAlertPolicy.quietHoursOn = it }
+            prefs.quietWindow.distinctUntilChanged().collect { (on, start, end) ->
+                    val local = app.pulse.android.notify.ReminderAlertPolicy
+                    local.quietStart = start
+                    local.quietEnd = end
+                    local.quietHoursOn = on
+                    app.pulse.android.push.PulsePush.updateQuietWindow(repository, on, start, end)
+                }
         }
         // R14 - the device-local ding master rides the SAME mirror pattern
         // (web pulse.settings.v1 soundOn - the incoming-ding gate).
         appScope.launch {
             prefs.soundOn.collect { app.pulse.android.notify.ReminderAlertPolicy.deviceSoundOn = it }
-        }
-        appScope.launch {
-            prefs.quietStart.collect { app.pulse.android.notify.ReminderAlertPolicy.quietStart = it }
-        }
-        appScope.launch {
-            prefs.quietEnd.collect { app.pulse.android.notify.ReminderAlertPolicy.quietEnd = it }
         }
 
         // R6 - M4: incoming-message attention (foreground ding/buzz honoring
@@ -158,6 +229,16 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
         // the sender/echo/mute gates live inside IncomingAttention.
         appScope.launch {
             repository.events().collect { event ->
+                when(event){
+                    is app.pulse.domain.repository.PulseEvent.CallSignal ->
+                        if(event.signal.event in setOf("call:cancel","call:hangup","call:reject","call:answer"))
+                            requestNativeCallAlertRefresh()
+                    app.pulse.domain.repository.PulseEvent.NativeCallAlertsChanged -> requestNativeCallAlertRefresh()
+                    is app.pulse.domain.repository.PulseEvent.GroupCallSignal ->
+                        if(event.signal.event in setOf("gcall:ended","gcall:state"))
+                            requestNativeCallAlertRefresh()
+                    else->Unit
+                }
                 if (event is app.pulse.domain.repository.PulseEvent.MessageReceived) {
                     val target = repository.boundToCurrentAccount()
                     val owner = target.viewerId ?: return@collect

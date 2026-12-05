@@ -32,6 +32,7 @@ private enum MagicShakeLease {
 
 @MainActor
 struct AnuxeveShakeReveal: View {
+    var sensitivity:MagicGestureSensitivity = .standard
     let reveal: () -> Void
     @Environment(\.scenePhase) private var scenePhase
     @State private var lease: UUID?
@@ -39,11 +40,12 @@ struct AnuxeveShakeReveal: View {
     var body: some View {
         if MagicShakeLease.motion.isAccelerometerAvailable {
             Button {
-                if let lease {
-                    MagicShakeLease.stop(lease)
-                    self.lease = nil
+                if lease != nil {
+                    disarm()
                 } else if scenePhase == .active {
-                    lease = UUID()
+                    let id = UUID()
+                    MagicInputLease.take(id) { if lease == id { disarm() } }
+                    lease = id
                 }
             } label: {
                 Text(lease == nil ? "Enable shake reveal" : "Shake now · Cancel")
@@ -54,13 +56,19 @@ struct AnuxeveShakeReveal: View {
             .buttonStyle(.plain)
             .accessibilityHint(lease == nil ? "Listens for one shake for up to eight seconds." : "Stops listening for a shake.")
             .task(id: lease) {
-                guard let id = lease, scenePhase == .active,
-                      MagicShakeLease.start(id, displaced: { if lease == id { lease = nil } }) else { return }
-                defer { MagicShakeLease.stop(id) }
+                guard let id = lease, scenePhase == .active, MagicInputLease.owns(id) else { return }
+                defer {
+                    MagicShakeLease.stop(id)
+                    MagicInputLease.release(id)
+                }
+                guard MagicShakeLease.start(id, displaced: { if lease == id { disarm() } }) else {
+                    disarm()
+                    return
+                }
                 let started = ProcessInfo.processInfo.systemUptime
                 var lastSample = -Double.infinity
                 var first: (CMAcceleration, TimeInterval)?
-                while !Task.isCancelled, MagicShakeLease.owns(id), scenePhase == .active, lease == id {
+                while !Task.isCancelled, MagicInputLease.owns(id), MagicShakeLease.owns(id), scenePhase == .active, lease == id {
                     let now = ProcessInfo.processInfo.systemUptime
                     if now - started >= 8 { break }
                     if now - started >= 0.15, let sample = MagicShakeLease.motion.accelerometerData,
@@ -68,7 +76,8 @@ struct AnuxeveShakeReveal: View {
                         lastSample = sample.timestamp
                         let vector = sample.acceleration
                         let magnitude = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z
-                        if magnitude >= 1.7 * 1.7 {
+                        let limit=sensitivity.shakeThreshold
+                        if magnitude >= limit * limit {
                             if let (prior, time) = first, sample.timestamp - time <= 0.70 {
                                 let dot = prior.x * vector.x + prior.y * vector.y + prior.z * vector.z
                                 if sample.timestamp - time >= 0.075, dot <= -0.5 {
@@ -86,6 +95,7 @@ struct AnuxeveShakeReveal: View {
                 }
                 if lease == id { lease = nil }
             }
+            .onChange(of:sensitivity){_,_ in disarm()}
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { disarm() }
             }
@@ -94,7 +104,10 @@ struct AnuxeveShakeReveal: View {
     }
 
     private func disarm() {
-        if let lease { MagicShakeLease.stop(lease) }
+        if let lease {
+            MagicShakeLease.stop(lease)
+            MagicInputLease.release(lease)
+        }
         lease = nil
     }
 }

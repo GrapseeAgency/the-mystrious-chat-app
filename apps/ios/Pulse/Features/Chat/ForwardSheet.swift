@@ -29,9 +29,14 @@ struct ForwardSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                searchField
-                if let errorText { Text(errorText).font(.caption).foregroundStyle(.red).padding(.horizontal, 14) }
-                content
+                if source.mask != nil {
+                    Text("Masked messages stay in their original conversation.")
+                        .font(.footnote).foregroundStyle(.secondary).padding(14)
+                } else {
+                    searchField
+                    if let errorText { Text(errorText).font(.caption).foregroundStyle(.red).padding(.horizontal, 14) }
+                    content
+                }
             }
             .seasonalSubpage()
             .navigationTitle("Forward")
@@ -53,7 +58,7 @@ struct ForwardSheet: View {
                                 .font(.subheadline.weight(.semibold))
                         }
                     }
-                    .disabled(selected.isEmpty || sending)
+                    .disabled(selected.isEmpty || sending || source.mask != nil)
                 }
             }
         }
@@ -62,6 +67,7 @@ struct ForwardSheet: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .task(id: reloadToken) {
+            guard source.mask == nil else { return }
             if ownerEpoch == nil { ownerEpoch = session.sessionGeneration }
             await load()
         }
@@ -238,7 +244,7 @@ struct ForwardSheet: View {
     /// Commit each independent target before reporting it queued. Failed targets
     /// remain selected; retries never resend targets already accepted into storage.
     @MainActor private func send() {
-        guard !sending, !selected.isEmpty, ownerEpoch == session.sessionGeneration,
+        guard source.mask == nil, !sending, !selected.isEmpty, ownerEpoch == session.sessionGeneration,
               session.ready, let viewer = session.viewer, let store = session.store else { return }
         if let rootId = source.parentId, session.threadAccessDenied(rootId: rootId) {
             errorText = "This thread is unavailable. Nothing was forwarded."

@@ -10,6 +10,16 @@ import(
  "unicode/utf8"
 )
 
+// An exact refusal is safe to skip in a deliberate bulk sweep. A generic
+// forbidden, unavailable or auth response must not be interpreted as one.
+type nativeDeleteItemRefusal struct {
+ owner,room,id,reason string
+}
+func (e nativeDeleteItemRefusal) Error() string {
+ if e.reason=="expired"{return "Message expired."}
+ return "The edit/delete window has ended."
+}
+
 func(s *server) nativeEdit(w http.ResponseWriter,r *http.Request)error{return s.nativeMutation(w,r,false)}
 func(s *server) nativeDelete(w http.ResponseWriter,r *http.Request)error{return s.nativeMutation(w,r,true)}
 func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool)error{
@@ -21,22 +31,38 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
  var room string;err=tx.QueryRowContext(ctx,"SELECT room_id FROM messages WHERE id=$1 AND sender_id=$2",id,owner).Scan(&room);if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE id=$1 AND sender_id=$2",id,owner));if err!=nil{return err}
+ deletedNow:=false
  if m.DeletedAt!=nil{if !remove{return fail(410,"Message deleted.")}}else{
-  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now()){return fail(410,"Message expired.")}
+  if m.ExpiresAt!=nil&&!m.ExpiresAt.After(time.Now()){
+   if remove{return nativeDeleteItemRefusal{owner:owner,room:room,id:id,reason:"expired"}}
+   return fail(410,"Message expired.")
+  }
   if remove||m.Body!=b.Content{
-   tier,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};window:=15*time.Minute;if tier.Premium{window=24*time.Hour};if time.Since(m.CreatedAt)>window{return fail(403,"The edit/delete window has ended.")}
+   tier,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};window:=15*time.Minute;if tier.Premium{window=24*time.Hour}
+   if time.Since(m.CreatedAt)>window{
+    if remove{return nativeDeleteItemRefusal{owner:owner,room:room,id:id,reason:"window_closed"}}
+    return fail(403,"The edit/delete window has ended.")
+   }
    if remove{
     m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body='Deleted message',effect='none',file_name=NULL,media_type=NULL,media_size=NULL,pinned_at=NULL,pinned_by=NULL,deleted_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id));if err!=nil{return err}
     if _,err=tx.ExecContext(ctx,"DELETE FROM message_media WHERE message_id=$1",id);err!=nil{return err}
     if err=s.queueNativeReadPush(ctx,tx,room,"");err!=nil{return err}
+    deletedNow=true
    }else{
     if m.FileName!=nil{return fail(400,"Attachments cannot be edited.")}
     if err=rejectNativeObjectTextEdit(ctx,tx,id);err!=nil{return err}
-    m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body=$2,edited_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,b.Content));if err!=nil{return err}
+    m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body=$2,effect=CASE WHEN effect='emoji_burst' AND NOT $3 THEN 'none' ELSE effect END,edited_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,b.Content,validBurstEmoji(b.Content)));if err!=nil{return err}
    }
   }
  }
- v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"message":v});return nil
+ v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ payload:=map[string]any{"message":v}
+ if remove{
+  w.Header().Set("Cache-Control","private, no-store")
+  payload["deletionReceipt"]=map[string]any{"version":1,"ownerId":owner,"roomId":room,
+   "messageId":id,"topicId":v["topicId"],"deletedAt":v["deletedAt"],"applied":deletedNow}
+ }
+ respond(w,200,payload);return nil
 }
 
 // retireLockedRoom runs under the caller's account and room locks. Keep the

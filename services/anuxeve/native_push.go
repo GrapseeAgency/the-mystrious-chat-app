@@ -20,6 +20,20 @@ type nativePushRegistration struct {
  ReadStateHints int `json:"readStateHints,omitempty"`
  APNSEnvironment string `json:"apnsEnvironment,omitempty"`
  QuietHours *nativeDeviceQuietHours `json:"quietHours,omitempty"`
+ MessageSound *nativeDeviceMessageSound `json:"messageSound,omitempty"`
+}
+
+type nativeDeviceMessageSound struct {
+ Enabled *bool `json:"enabled"`
+ Pack string `json:"pack"`
+}
+
+func nativeAPNSMessageSound(pack string) string {
+ switch pack {
+ case "woodland": return "pulse_message_woodland.wav"
+ case "raindrop": return "pulse_message_raindrop.wav"
+ default: return "default"
+ }
 }
 
 func (s *server) nativePushKey(purpose string) []byte {
@@ -76,6 +90,10 @@ func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)er
    return fail(400,"Invalid APNs environment.")
   }
   if b.ReadStateHints!=0&&b.ReadStateHints!=1{return fail(400,"Unsupported read-state hints version.")}
+  if b.MessageSound!=nil&&(b.Platform!="ios"||b.MessageSound.Enabled==nil||
+     !oneOf(b.MessageSound.Pack,"system","woodland","raindrop")){
+   return fail(400,"Invalid device message sound policy.")
+  }
  }
  var start,end,zone any
  if b.QuietHours!=nil{
@@ -132,7 +150,22 @@ func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)er
  var count int
  if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_push_devices WHERE session_hash=$1",sessionHash).Scan(&count);err!=nil{return err}
  if count>8{return fail(429,"Too many registered push devices for this session.")}
+ // A rolling server deployment may not have the optional source migration
+ // yet. Keep registration functional and report support only when recorded.
+ var supportsMessageSound bool
+ if b.Platform=="ios"{
+  if err=tx.QueryRowContext(ctx,`SELECT count(*)=2 FROM pg_attribute
+   WHERE attrelid=to_regclass('native_push_devices') AND NOT attisdropped
+   AND attname IN ('message_sound_enabled','message_sound_pack')`).Scan(&supportsMessageSound);err!=nil{return err}
+  if supportsMessageSound{
+   enabled,pack:=true,"system"
+   if b.MessageSound!=nil{enabled,pack=*b.MessageSound.Enabled,b.MessageSound.Pack}
+   if _,err=tx.ExecContext(ctx,`UPDATE native_push_devices SET message_sound_enabled=$3,message_sound_pack=$4
+    WHERE id=$1 AND revision=$2`,id,revision,enabled,pack);err!=nil{return err}
+  }
+ }
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ok":true,"id":id,"revision":revision})
+ respond(w,200,map[string]any{"ok":true,"id":id,"revision":revision,
+  "deviceMessageSound":supportsMessageSound&&b.MessageSound!=nil})
  return nil
 }

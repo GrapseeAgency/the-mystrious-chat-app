@@ -7,7 +7,7 @@ import CoreFoundation
 enum PulseForwardDelivery {
     static func envelope(for source: WireChatMessage, now: Date = Date()) throws -> PulseOutboxForward {
         func refuse(_ message: String) -> PulseAPIClient.Failure { .init(kind: .validation, message: message) }
-        guard !source.id.hasPrefix("local_"), source.viewOnce != true, source.deletedAt == nil,
+        guard !source.id.hasPrefix("local_"), source.viewOnce != true, source.deletedAt == nil, source.mask == nil,
               PulseRemediationLogic.isAlive(source.expiresAt, now: now) else { throw refuse("This message can't be forwarded.") }
         guard ["text", "image", "audio", "file", "sticker", "location"].contains(source.kind) else {
             throw refuse("This message type can't be forwarded. Open its original conversation instead.")
@@ -21,6 +21,9 @@ enum PulseForwardDelivery {
             guard raw.utf16.count <= 2048, let bytes = raw.data(using: .utf8),
                   let object = try JSONSerialization.jsonObject(with: bytes) as? [String: Any] else { throw refuse("Forward metadata is invalid.") }
             payload = object
+        }
+        guard payload?["effect"] as? String != "whisperline" else {
+            throw refuse("Whisperline notes stay in their original private chat.")
         }
         if source.kind == "sticker" {
             guard let emoji = payload?["emoji"] as? String, !emoji.isEmpty, emoji.utf16.count <= 12 else { throw refuse("The sticker is unavailable.") }

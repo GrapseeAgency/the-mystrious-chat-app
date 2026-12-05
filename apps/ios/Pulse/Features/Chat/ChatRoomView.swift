@@ -2,6 +2,7 @@ import SwiftUI
 import UIKit
 import Combine
 import PhotosUI
+import UniformTypeIdentifiers
 
 /// Chat room - native rebuild of the web conversation surface. Same outcome:
 /// emerald gradient bubbles for the viewer, material bubbles for others,
@@ -41,6 +42,22 @@ struct ChatRoomView: View {
         .background(PulseReadPresentationAnchor(session: session, owner: readVisitID))
         .navigationTitle(roomTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !conversation.isGroup, conversation.isSelf != true,
+               let owner=session.viewer?.id,
+               let peer=conversation.members.first(where:{$0.id != owner}) {
+                ToolbarItem(placement:.principal) {
+                    HStack(spacing:6) {
+                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar ?? conversation.photo,size:27)
+                            .accessibilityHidden(true)
+                        VStack(alignment:.leading,spacing:1){
+                            Text(PulseDMIdentity.firstName(peer.name,fallback:roomTitle)).font(.headline).lineLimit(1)
+                            RoomPeerPresenceLabel(session:session,room:conversation.id,peer:peer.id)
+                        }
+                    }.accessibilityElement(children:.combine)
+                }
+            }
+        }
         // EMB-I - the header chrome melts into the ember ground (the same
         // #1C1410 92% surface as the dock and composer), never a mint tint.
         .toolbarBackground(PulseTheme.emberChrome.opacity(0.92), for: .navigationBar)
@@ -124,6 +141,8 @@ private struct RoomMessageRow: View {
     // stack gap by `clusterTighten` (web mt-px/mt-0.5 parity).
     let cluster: PulseCluster.Flags
     let clusterTighten: CGFloat
+    let deliveryCue:RoomMotionCue?
+    let onDelete:(WireChatMessage)->Void
     let onOpenImage: (WireChatMessage) -> Void
     let onOpenFile: (WireChatMessage) -> Void
     let onOpenThread: (WireChatMessage) -> Void
@@ -152,6 +171,7 @@ private struct RoomMessageRow: View {
                     .padding(.vertical, 4)
             }
             bubble
+            .modifier(RoomDeliveryInk(cue:deliveryCue))
             // R7 - non-head clustered rows pull the bubble up (negative top
             // padding inside the LazyVStack gap): cozy 6→2, compact 2→1 - the
             // web's mt-px/mt-0.5 clustered rhythm vs the mt-2.5 head gap.
@@ -287,10 +307,10 @@ private struct RoomMessageRow: View {
             onForward(message)
         } label: {
             Label("Forward", systemImage: "arrowshape.turn.up.right.fill")
-        }.disabled(message.deletedAt != nil || message.viewOnce == true)
+        }.disabled(message.deletedAt != nil || message.viewOnce == true || message.hasUnrevealedMask)
         if message.senderId == session.viewer?.id && message.deletedAt == nil {
             Button(role: .destructive) {
-                viewModel.delete(message, session: session)
+                onDelete(message)
             } label: {
                 Label("Delete", systemImage: "trash.fill")
             }
@@ -341,6 +361,20 @@ private struct RoomContent: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var composerFocused = false
+    @State private var maskRevealTarget: WireNativeMaskSession?
+    @StateObject private var deliveryMotion=RoomDeliveryMotionState()
+    @StateObject private var ownDeletion=RoomOwnDeletePresentation()
+    private var deletePresentationScope:String{
+        "\(session.sessionGeneration)|\(conversation.id)|\(viewModel.activeTopicId ?? "")|\(scenePhase)"
+    }
+    private var motionScope:String? {
+        guard session.ready,session.isForeground,session.connected,session.activeRoomId==conversation.id,
+              !readSurfaceObscured,!reduceMotion,!prefs.reducedMotion,!viewModel.dmBlocked else{return nil}
+        return "\(session.sessionGeneration)|\(conversation.id)|\(viewModel.activeTopicId ?? "")"
+    }
+    private var motionRows:[RoomMotionCarrier]{
+        WireChatMessage.roomMotionCarriers(viewModel.messages,viewer:session.viewer?.id)
+    }
     // Section 15 item 7 - main-river prepend preservation (ThreadView's
     // anchored-scroll contract ported to the river): scrollPosition + a
     // scrollTargetLayout give the LazyVStack stable-identity anchoring, and
@@ -366,6 +400,8 @@ private struct RoomContent: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var photoPickerOwner: UUID?
     @State private var documentPickerOwner: UUID?
+    @State private var documentPickerGIF = false
+    @State private var documentPickerAudio = false
     @State private var cameraPickerOwner: UUID?
     @State private var cameraRequest = UUID()
     @State private var showFileImporter = false
@@ -958,6 +994,13 @@ private struct RoomContent: View {
     private var chatBodyStyled1: some View {
         chatBodyStyled0
         .onChange(of: readSurfaceObscured, initial: true) { _, hidden in viewModel.readSurfaceObscured = hidden }
+        .onChange(of:motionScope,initial:true){_,scope in deliveryMotion.observe(motionRows,scope:scope)}
+        .onChange(of:motionRows){_,rows in deliveryMotion.observe(rows,scope:motionScope)}
+        .onChange(of:viewModel.deliveryReceipt){_,receipt in
+            if let receipt{deliveryMotion.acknowledge(receipt,scope:motionScope)}
+        }
+        .onChange(of:deletePresentationScope){_,_ in ownDeletion.invalidate()}
+        .onDisappear{deliveryMotion.observe([],scope:nil);ownDeletion.invalidate()}
         .sheet(isPresented: $safetyOpen) {
             if let partner = dmPartner {
                 SafetySheetView(session: session, peer: partner)
@@ -1017,6 +1060,32 @@ private struct RoomContent: View {
             // R2-B R38/R42 - server truth for both veil flags on room open.
             await viewModel.loadPrivacyState(session: session)
         }
+        .task(id: "\(session.sessionGeneration):\(session.activeRoomId ?? ""):\(scenePhase)") {
+            guard scenePhase == .active, conversation.isGroup else { return }
+            await viewModel.refreshOwnedMasks(session: session)
+            var proofIntervals = 0
+            while !Task.isCancelled && viewModel.maskControlReady {
+                if proofIntervals == 3 {
+                    await viewModel.refreshOwnedMasks(session: session, background: true)
+                    proofIntervals = 0
+                }
+                await viewModel.refreshMaskRevealProofs(session: session)
+                do { try await Task.sleep(nanoseconds: 20_000_000_000) } catch { return }
+                proofIntervals += 1
+            }
+        }
+        .confirmationDialog("Reveal your identity?", isPresented: Binding(
+            get: { maskRevealTarget != nil },
+            set: { if !$0 { maskRevealTarget = nil } }
+        ), titleVisibility: .visible, presenting: maskRevealTarget) { mask in
+            Button("Reveal identity", role: .destructive) {
+                maskRevealTarget = nil
+                viewModel.changeOwnedMask(session: session, ending: mask, reveal: true)
+            }
+            Button("Cancel", role: .cancel) { maskRevealTarget = nil }
+        } message: { mask in
+            Text("Friends still in the group who were there when \(mask.alias) sent each message can see your name. You can’t undo this.")
+        }
         .onChange(of: viewModel.jumpThreadRoot) { _, root in
             if let root {
                 threadJumpMessageId = viewModel.jumpThreadReplyId
@@ -1038,7 +1107,7 @@ private struct RoomContent: View {
             ForwardSheet(source: source, session: session)
         }
         .sheet(item: $infoTarget) { message in
-            MessageInfoSheet(messageID: message.id, viewModel: viewModel, viewerId: session.viewer?.id)
+            MessageInfoSheet(messageID: message.id, viewModel: viewModel, prefs: prefs, viewerId: session.viewer?.id)
         }
         .sheet(isPresented: $pinsOpen) {
             pinsList
@@ -1384,14 +1453,18 @@ private struct RoomContent: View {
         }
         .fileImporter(
             isPresented: $showFileImporter,
-            allowedContentTypes: PulseMediaSupport.documentTypes,
+            allowedContentTypes: documentPickerGIF ? [.gif] : (documentPickerAudio ? AnuxeveAudioAttachment.fileTypes : PulseMediaSupport.documentTypes),
             allowsMultipleSelection: false,
         ) { result in
-            let owner = documentPickerOwner
-            documentPickerOwner = nil
+            let owner = documentPickerOwner, gif = documentPickerGIF, audio = documentPickerAudio
+            documentPickerOwner = nil; documentPickerGIF = false; documentPickerAudio = false
             guard owner == session.sessionGeneration,
                   viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
-            if case .success(let urls) = result, let url = urls.first { viewModel.stageDocument(url: url) }
+            if case .success(let urls) = result, let url = urls.first {
+                if gif { viewModel.stageGIF(url: url, session: session) }
+                else if audio { viewModel.stageAudioFile(url: url, session: session) }
+                else { viewModel.stageDocument(url: url) }
+            }
         }
     }
 
@@ -1496,7 +1569,7 @@ private struct RoomContent: View {
                             Text(hit.integrationLabel ?? (hit.anon == true ? hit.displayAuthorName : hit.sender?.name) ?? "Message")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(PulseTheme.emberGlowTop)
-                            HighlightedSnippet(content: hit.content, query: searchQuery)
+                            HighlightedSnippet(content: hit.magicGesturePreview ?? hit.content, query: searchQuery)
                                 .lineLimit(2)
                         }
                     }
@@ -1522,7 +1595,7 @@ private struct RoomContent: View {
                     Image(systemName: "pin.fill")
                         .font(.caption)
                         .foregroundStyle(PulseTheme.amber)
-                    Text(newest.content.isEmpty ? "Pinned message" : newest.content)
+                    Text(newest.magicGesturePreview ?? (newest.content.isEmpty ? "Pinned message" : newest.content))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -1567,7 +1640,7 @@ private struct RoomContent: View {
                         Text(pin.integrationLabel ?? (pin.anon == true ? pin.displayAuthorName : pin.sender?.name) ?? "Pinned")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
-                        Text(pin.content.isEmpty ? "Media message" : pin.content)
+                        Text(pin.magicGesturePreview ?? (pin.content.isEmpty ? "Media message" : pin.content))
                             .font(.subheadline)
                             .foregroundStyle(.primary)
                             .lineLimit(2)
@@ -1678,6 +1751,11 @@ private struct RoomContent: View {
                                 // rows (web mt-0.5/mt-px parity).
                                 cluster: clusterFlags[index],
                                 clusterTighten: prefs.density == .cozy ? 4 : 1,
+                                deliveryCue:message.allowsOrdinaryRoomMotion ? deliveryMotion.cue(for:message.id,scope:motionScope) : nil,
+                                onDelete: { target in
+                                    let present = ownDeletion.begin(id:target.id,foreground:scenePhase == .active && session.isForeground)
+                                    viewModel.delete(target,session:session,onFreshDeletion:present)
+                                },
                                 onOpenImage: { openLightbox($0) },
                                 onOpenFile: { openFile($0) },
                                 onOpenThread: { threadJumpMessageId = nil; threadReadAuthority = PulseReadAuthority(); threadRoot = $0 },
@@ -1702,6 +1780,8 @@ private struct RoomContent: View {
                                     whoReactedOpen = true
                                 },
                             )
+                            .environment(\.roomConfirmationScope,motionScope)
+                            .environment(\.roomOwnDeleteCue,ownDeletion.cue)
                             .background(GeometryReader { geometry in
                                 Color.clear.preference(key: PulseRoomViewportKey.self,
                                     value: PulseRoomViewport(messages: [message.id: geometry.frame(in: .named("room-viewport"))]))
@@ -1711,7 +1791,7 @@ private struct RoomContent: View {
                             ProgressView()
                                 .padding(.vertical, 6)
                         }
-                        if !viewModel.typers.isEmpty {
+                        if !viewModel.typers.isEmpty && session.connected && scenePhase == .active && !readSurfaceObscured {
                             HStack(spacing: 6) {
                                 TypingDotsView()
                                 Text(typersText)
@@ -2247,6 +2327,13 @@ private struct RoomContent: View {
     /// Type-check relief: the top bars split out of the composer builder.
     @ViewBuilder
     private var composerTopBars: some View {
+        if viewModel.maskTransmissionHeld {
+            Text(viewModel.activeOwnedMask.map { "Sending as \($0.alias) · Plain text only" } ??
+                 "Resolving your mask · Nothing will send under your name")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
         // R1-W2B F-MS-29 - the quick-phrase rail sits right above the
         // composer row (web spec row: "rail chips"; tap inserts the line).
         if !viewModel.quickPhrases.isEmpty {
@@ -2254,6 +2341,17 @@ private struct RoomContent: View {
         }
         if let editing = viewModel.editingTarget {
             editBar(editing)
+        }
+        if viewModel.magicGestureArmed {
+            HStack {
+                Label("Magic Gesture · next message", systemImage: "wand.and.stars")
+                    .font(.caption.weight(.semibold))
+                Spacer(minLength: 4)
+                Button("Cancel") { viewModel.cancelMagicGesture() }
+                    .font(.caption)
+                    .frame(minHeight: 44)
+            }
+            .padding(.horizontal, 8)
         }
         if let reply = viewModel.replyTarget {
             replyBar(reply)
@@ -2304,21 +2402,12 @@ private struct RoomContent: View {
     /// composer builder (smile opens the stamp picker, text field, camera).
     private var emberComposerCapsule: some View {
         HStack(spacing: 8) {
-            // R5-A Item 1 - Smile button hosts the stamp picker
-            // (R19-a retired the draft-append emoji popover; the
-            // stamps are registry ids with designed glyphs).
-            Button {
-                PulseHaptics.tap()
-                stickerOpen = true
-            } label: {
-                Image(systemName: "face.smiling")
-                    .font(.system(size: 22, weight: .medium))
-                    .foregroundStyle(Color.white.opacity(0.80))
-                    .frame(width: 30, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Insert emoji")
+            PulseAttentionMenu(symbol: "face.smiling",
+                enabled: viewModel.editingTarget == nil && viewModel.staged == nil && !viewModel.maskTransmissionHeld,
+                makeMenu: { expressionActions },
+                visibilityChanged: { session.setTransientReadObscured(expressionMenuReadID, $0) })
+                .frame(width: 40, height: 44)
+                .accessibilityLabel("Message expressions")
 
             PulseComposerInput(text: $viewModel.draft,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
@@ -2391,11 +2480,25 @@ private struct RoomContent: View {
                 ProgressView().tint(ink)
             }
         }
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(
-            viewModel.isRecording
-                ? "Release to send voice note - slide left to cancel"
-                : (viewModel.canStartVoiceRecording ? "Record voice note" : "Send"),
+            viewModel.isRecording ? "Send voice note"
+                : (viewModel.canStartVoiceRecording ? "Record voice note" : "Send message"),
         )
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction {
+            guard !holdStarted, session.isForeground else { return }
+            if viewModel.canStartVoiceRecording && !viewModel.isRecording {
+                viewModel.startVoiceRecording(session: session)
+            } else {
+                sendSlotTap()
+            }
+        }
+        .accessibilityActions {
+            if viewModel.isRecording {
+                Button("Cancel voice note") { viewModel.cancelVoiceRecording() }
+            }
+        }
     }
 
     /// D31 press-and-hold recorder gesture - minimumDistance 0 so a plain
@@ -2434,6 +2537,10 @@ private struct RoomContent: View {
     /// TCC prompt case) or the plain send/edit/staged dispatch when text mode.
     private func sendSlotTap() {
         if holdStarted { return }
+        if viewModel.maskTransmissionHeld {
+            viewModel.send(session: session)
+            return
+        }
         if viewModel.isRecording {
             viewModel.finishAndSendVoice(session: session)
             return
@@ -2498,6 +2605,26 @@ private struct RoomContent: View {
     }
 
     @State private var attachmentMenuReadID = UUID()
+    @State private var expressionMenuReadID = UUID()
+
+    private var expressionActions: UIMenu {
+        let epoch = session.sessionGeneration
+        func item(_ title: String, _ image: String, _ action: @escaping () -> Void) -> UIAction {
+            UIAction(title: title, image: UIImage(systemName: image)) { _ in
+                guard session.sessionGeneration == epoch, session.activeRoomId == conversation.id,
+                      viewModel.acceptsAttachmentSession(session, conversationId: conversation.id),
+                      !viewModel.maskTransmissionHeld, viewModel.editingTarget == nil, viewModel.staged == nil else { return }
+                action()
+            }
+        }
+        return UIMenu(title: "", children: [
+            item("GIF from device", "photo.on.rectangle") {
+                documentPickerOwner = epoch; documentPickerAudio = false; documentPickerGIF = true; showFileImporter = true
+            },
+            item("Magic Gesture", "wand.and.stars") { viewModel.armMagicGesture() },
+            item("Stickers", "face.smiling") { stickerOpen = true },
+        ])
+    }
 
     private var attachMenu: some View {
         PulseAttentionMenu(symbol: viewModel.staged == nil ? "plus" : "minus",
@@ -2517,10 +2644,61 @@ private struct RoomContent: View {
         }
         var express: [UIMenuElement] = [
             item("Stickers", "face.smiling") { stickerOpen = true },
+            UIMenu(title: "Reaction objects", image: nil, children: PulseReactionObject.allCases.map { reaction in
+                UIAction(title: reaction.rawValue, image: reaction.poster?.withRenderingMode(.alwaysOriginal)) { _ in
+                    guard session.sessionGeneration == epoch, session.activeRoomId == conversation.id,
+                          viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
+                    viewModel.sendReactionObject(reaction, session: session)
+                }
+            }),
             UIMenu(title: "Effects", image: UIImage(systemName: "sparkles"), children: Self.expressEffects.map { effect in
-                item(effect.name.capitalized, effect.icon) { viewModel.sendEffect(effect: effect.name, session: session) }
+                item(effect.name == "magic" ? "Magic Gesture" : effect.name.capitalized, effect.icon) {
+                    if effect.name == "magic" { viewModel.armMagicGesture() }
+                    else { viewModel.sendEffect(effect: effect.name, session: session) }
+                }
             }),
         ]
+        if !conversation.isGroup {
+            express.insert(item("Send with Whisperline", "bubble.left") {
+                viewModel.sendEffect(effect: "whisperline", session: session)
+            }, at: 0)
+        }
+        if viewModel.maskControlReady {
+            var choices: [UIMenuElement] = []
+            if let pending = viewModel.pendingMaskStart {
+                choices.append(item("Retry \(pending.avatar.capitalized)", "arrow.clockwise") {
+                    viewModel.changeOwnedMask(session: session, starting: pending.avatar)
+                })
+            } else if let active = viewModel.activeOwnedMask {
+                choices.append(item("End without revealing", "pause.circle") {
+                    viewModel.changeOwnedMask(session: session, ending: active)
+                })
+            } else {
+                choices += ["hare", "heron", "moth", "fox"].map { avatar in
+                    item("Wear \(avatar.capitalized)", "theatermasks") {
+                        viewModel.changeOwnedMask(session: session, starting: avatar)
+                    }
+                }
+            }
+            let shownMasks = viewModel.maskArchive?.sessions ?? viewModel.ownedMasks
+            for mask in shownMasks where mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
+                choices.append(item("Reveal \(mask.alias)", "person.crop.circle") { maskRevealTarget = mask })
+            }
+            if viewModel.canLoadOlderMasks && viewModel.pendingMaskStart == nil {
+                choices.append(item("Older masks", "clock.arrow.circlepath") {
+                    Task { await viewModel.loadOlderMasks(session: session) }
+                })
+            }
+            if viewModel.maskArchive != nil {
+                choices.append(item("Back to recent masks", "chevron.backward") {
+                    viewModel.showRecentMasks()
+                })
+            }
+            choices.append(item("Refresh masks", "arrow.clockwise") {
+                Task { await viewModel.refreshOwnedMasks(session: session) }
+            })
+            express.insert(UIMenu(title: "Mask Mode", image: UIImage(systemName: "theatermasks"), children: choices), at: 0)
+        }
         if conversation.isGroup {
             express.append(item(viewModel.anonOn ? "Incognito on - tap to send under your name" : "Incognito",
                 viewModel.anonOn ? "theatermasks.fill" : "theatermasks") {
@@ -2530,7 +2708,10 @@ private struct RoomContent: View {
         return UIMenu(children: [
             item("Photo Library", "photo") { photoPickerOwner = session.sessionGeneration; showPhotoPicker = true },
             item("Camera", "camera") { requestCamera() },
-            item("Document", "folder") { documentPickerOwner = session.sessionGeneration; showFileImporter = true },
+            item("Document", "folder") { documentPickerAudio = false; documentPickerGIF = false; documentPickerOwner = session.sessionGeneration; showFileImporter = true },
+            item("Audio file","waveform") {
+                documentPickerOwner=epoch;documentPickerGIF=false;documentPickerAudio=true;showFileImporter=true
+            },
             item("Location", "location.fill") { locationOpen = true },
             item("Schedule send", "calendar.badge.clock") { scheduleOpen = true },
             item("Scheduled sends", "clock.arrow.circlepath") { scheduledManagerOpen = true },
@@ -2642,7 +2823,9 @@ private struct RoomContent: View {
                 switch staged.kind {
                 case .image:
                     Group {
-                        if let data = staged.previewData, let image = UIImage(data: data) {
+                        if staged.isGIF {
+                            Image(systemName:"photo.on.rectangle").foregroundStyle(accent)
+                        } else if let data = staged.previewData, let image = UIImage(data: data) {
                             Image(uiImage: image).resizable().scaledToFill()
                         } else {
                             Image(systemName: "photo")
@@ -2661,7 +2844,7 @@ private struct RoomContent: View {
                         .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(staged.kind == .image ? "Photo" : (staged.fileName ?? "Document"))
+                    Text(staged.isGIF ? "GIF" : (staged.kind == .image ? "Photo" : (staged.fileName ?? "Document")))
                         .font(.caption.weight(.semibold))
                         .lineLimit(2)
                     if let size = staged.fileSize {
@@ -2681,6 +2864,10 @@ private struct RoomContent: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Remove attachment")
+            }
+            if staged.isGIF {
+                let encodedGIF = staged.dataUrl
+                AnuxeveGIFPreview(key: staged.selectionId) { AnuxeveGIF.parseDataURL(encodedGIF) }
             }
             TextField("Caption (optional)", text: $viewModel.caption, axis: .vertical)
                 .lineLimit(1...3)
@@ -2703,7 +2890,7 @@ private struct RoomContent: View {
             // Section-5 REVIEW "View-once guarantees": the copy stays honest -
             // consumption acknowledgement HIDES the media after opening; it
             // cannot stop screenshots, copies, or bytes already disclosed.
-            if staged.kind == .image {
+            if staged.kind == .image && !staged.isGIF {
                 VStack(alignment: .leading, spacing: 2) {
                     Toggle(
                         "View once - hides after opening",
@@ -2735,7 +2922,7 @@ private struct RoomContent: View {
                 Text(reply.displayAuthorName)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(PulseTheme.emberGlowTop)
-                Text(reply.content)
+                Text(reply.magicGesturePreview ?? reply.content)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -2762,6 +2949,7 @@ private struct RoomContent: View {
 private struct MessageInfoSheet: View {
     let messageID: String
     @ObservedObject var viewModel: RoomViewModel
+    @ObservedObject var prefs: PulsePrefs
     /// Authenticated viewer; incoming-message info excludes the sender, not this reader.
     var viewerId: String? = nil
 
@@ -2776,6 +2964,11 @@ private struct MessageInfoSheet: View {
     @EnvironmentObject private var session: PulseSession
     @State private var proofRefresh = PulseCoalescedRefresh()
     @State private var infoVisible = false
+    @State private var exactReaders: [String]?
+    private var canShowReaders: Bool {
+        guard let viewerId, prefs.viewer?.id == viewerId, session.viewer?.id == viewerId else { return false }
+        return prefs.readReceipts
+    }
 
     private func refreshProof() {
         guard infoVisible, session.isForeground, session.sessionGeneration == viewModel.readSessionGeneration,
@@ -2790,6 +2983,9 @@ private struct MessageInfoSheet: View {
                 viewModel.applyMessageReadState(messageID, memberships: proof.memberships, startedAt: proof.revision,
                     snapshotVersion: proof.snapshotVersion)
                 if !proof.available { dismiss(); return }
+                exactReaders = canShowReaders ? proof.memberships : nil
+            } else {
+                exactReaders = nil
             }
             // An Info cover owns metadata refresh, not permission to mark Seen.
             await viewModel.loadPrivacyState(session: session)
@@ -2802,7 +2998,7 @@ private struct MessageInfoSheet: View {
                 PulseRoomParityLogic.ReceiptMember(id: $0.id, lastReadAtIso: $0.lastReadAt, readMembershipId: $0.readMembershipId)
             },
             viewerId: viewerId,
-            createdAtIso: message.createdAt, readByMembershipIds: message.readByMembershipIds ?? [],
+            createdAtIso: message.createdAt, readByMembershipIds: exactReaders ?? [],
             senderId: message.senderId,
         )
     }
@@ -2846,10 +3042,14 @@ private struct MessageInfoSheet: View {
             refreshProof()
         }
         .onChange(of: session.isForeground) { _, foreground in
-            if foreground { refreshProof() } else { proofRefresh.cancel() }
+            if foreground { refreshProof() } else { exactReaders = nil; proofRefresh.cancel() }
+        }
+        .onChange(of: canShowReaders) { _, enabled in
+            exactReaders = nil
+            if enabled { refreshProof() }
         }
         .onAppear { infoVisible = true; refreshProof() }
-        .onDisappear { infoVisible = false; proofRefresh.cancel() }
+        .onDisappear { infoVisible = false; exactReaders = nil; proofRefresh.cancel() }
 
         .onChange(of: viewModel.messageInfo(messageID)?.id, initial: true) { _, currentID in
             if currentID == nil { dismiss() }
@@ -2859,7 +3059,7 @@ private struct MessageInfoSheet: View {
     @ViewBuilder
     private func messageSections(_ message: WireChatMessage) -> some View {
         Section("Message") {
-            Text(message.deletedAt != nil ? "Message deleted" : message.content.isEmpty ? "Media message" : message.content)
+            Text(message.deletedAt != nil ? "Message deleted" : (message.magicGesturePreview ?? (message.content.isEmpty ? "Media message" : message.content)))
                 .font(.subheadline)
                 .listRowBackground(rowBackground)
             LabeledContent(message.id.hasPrefix("local_") ? "Queued" : "Sent", value: PulseFormat.listStamp(message.createdAt))
@@ -2876,35 +3076,51 @@ private struct MessageInfoSheet: View {
                 .listRowBackground(rowBackground)
             }
         }
-        let split = receipts(for: message)
-        let seenTitle = "Seen by · \(split.seenBy.count)"
-        Section {
-            if split.seenBy.isEmpty {
-                Text("No read receipts yet")
+        if !canShowReaders || (exactReaders == nil && !message.id.hasPrefix("local_") && !message.hasUnrevealedMask) {
+            Section("Read receipts") {
+                Text(canShowReaders ? "Read receipts are not available right now." : "Read receipts are turned off.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .listRowBackground(rowBackground)
             }
-            ForEach(split.seenBy, id: \.id) { member in
-                receiptRow(member, seen: true).listRowBackground(rowBackground)
-            }
-        } header: {
-            Text(seenTitle)
-        }
-        // A missing read receipt is NOT proof of device delivery.
-        // Privacy-disabled receipts also belong in this unknown group.
-        Section {
-            if split.deliveredTo.isEmpty {
-                Text(split.allConfirmed ? "Everyone has seen this message" : "No recipient information")
+        } else if message.hasUnrevealedMask {
+            Section("Read receipts") {
+                Text("Read receipts are hidden until the sender reveals their identity.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .listRowBackground(rowBackground)
             }
-            ForEach(split.deliveredTo, id: \.id) { member in
-                receiptRow(member, seen: false).listRowBackground(rowBackground)
+        } else {
+            let split = receipts(for: message)
+            let seenTitle = "Seen by · \(split.seenBy.count)"
+            Section {
+                if split.seenBy.isEmpty {
+                    Text("No read receipts yet")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .listRowBackground(rowBackground)
+                }
+                ForEach(split.seenBy, id: \.id) { member in
+                    receiptRow(member, seen: true).listRowBackground(rowBackground)
+                }
+            } header: {
+                Text(seenTitle)
             }
-        } header: {
-            Text("No read confirmation · \(split.deliveredTo.count)")
+            // A missing read receipt is NOT proof of device delivery.
+            // Privacy-disabled receipts also belong in this unknown group.
+            Section {
+                if split.deliveredTo.isEmpty {
+                    Text(split.allConfirmed ? "Everyone has seen this message" : "No recipient information")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .listRowBackground(rowBackground)
+                }
+                ForEach(split.deliveredTo, id: \.id) { member in
+                    receiptRow(member, seen: false).listRowBackground(rowBackground)
+                }
+            } header: {
+                Text("No read confirmation · \(split.deliveredTo.count)")
+            }
         }
         if let reactions = message.reactions, !reactions.isEmpty {
             Section("Reactions") {
@@ -3041,6 +3257,9 @@ struct BubbleView: View {
     /// `interactive = !deleted && !pending`, chat-room.tsx:7212). nil when
     /// no handler was wired - the gesture modifier is then never attached,
     /// so thread rows and decorative uses keep their exact old behavior.
+    @AppStorage(MagicGestureDeviceSettings.swipe) private var magicSwipeEnabled = true
+    private var reservesMagicSwipe: Bool { magicSwipeEnabled && message.magicGesturePreview != nil }
+
     private var heartDoubleTapAction: (() -> Void)? {
         guard onDoubleTapHeart != nil, !isDeleted, !isPending else { return nil }
         return { onDoubleTapHeart?() }
@@ -3113,14 +3332,14 @@ struct BubbleView: View {
                 // EMB-I - sender name 12pt ember glow (#FFB86B).
                 if message.integrationLabel == nil && groupChat && !mine, isClusterHead, let sender = message.sender {
                     HStack(spacing: 5) {
-                        Circle().fill(PulseTheme.color(named: sender.color)).frame(width: 6, height: 6)
+                        Circle().fill(PulseTheme.color(named: !message.hasUnrevealedMask ? sender.color : nil)).frame(width: 6, height: 6)
                         // Section-5 anonymity audit: an anon row whose alias
                         // failed to arrive still renders the masked fallback,
                         // never the raw account name.
-                        Text(message.anon == true ? message.displayAuthorName : sender.name)
+                        Text(message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : sender.name)
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
-                        if message.anon != true && message.deletedAt == nil {
+                        if !message.hasUnrevealedMask && message.anon != true && message.deletedAt == nil {
                             PulseVerifiedMark(badge: sender.verificationBadge)
                         }
                     }
@@ -3130,16 +3349,18 @@ struct BubbleView: View {
                 HStack(alignment: .bottom, spacing: 4) {
                     if mine { Spacer(minLength: 44) }
                     bubble
-                        .offset(x: swipeX)
+                        .modifier(RoomConfirmationInk(confirmed:isDeleted && !mine))
+                        .modifier(RoomOwnDeleteInk(id:message.id,tombstone:isDeleted && mine))
+                        .offset(x: reservesMagicSwipe ? 0 : swipeX)
                         .heartDoubleTapGesture(heartDoubleTapAction)
-                        .swipeReplyDrag(swipeReplyGesture, active: onSwipeReply != nil)
+                        .swipeReplyDrag(swipeReplyGesture, active: onSwipeReply != nil && !reservesMagicSwipe)
                     if !mine { Spacer(minLength: 44) }
                 }
                 .overlay(alignment: mine ? .trailing : .leading) {
                     // R7 - reply-arrow hint while dragging (web hintOpacity =
                     // clamp((toward-4)/24, 0…1); both sides share one signal,
                     // so dragging "the wrong way" keeps the hint invisible).
-                    if swipeX != 0 {
+                    if swipeX != 0 && !reservesMagicSwipe {
                         Image(systemName: mine ? "arrowshape.turn.up.right.fill" : "arrowshape.turn.up.left.fill")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
@@ -3163,16 +3384,17 @@ struct BubbleView: View {
                     .padding(.trailing, 6)
                 }
 
-                if mine && seen {
-                    Text(seenLabel)
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(PulseTheme.emberGlowTop)
-                        .padding(.trailing, 6)
-                } else if mine && !isPending && onLongPressActions {
-                    Text("Sent")
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(Color.white.opacity(0.40))
-                        .padding(.trailing, 6)
+                if mine && !isDeleted && !isPending {
+                    Group {
+                        if seen {
+                            Text(seenLabel).foregroundStyle(PulseTheme.emberGlowTop)
+                        } else if onLongPressActions {
+                            Text("Sent").foregroundStyle(Color.white.opacity(0.40))
+                        }
+                    }
+                    .font(.caption2.weight(.medium))
+                    .padding(.trailing,6)
+                    .modifier(RoomConfirmationInk(confirmed:seen))
                 }
             }
         }
@@ -3180,7 +3402,7 @@ struct BubbleView: View {
 
     private var bubble: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if let reply = message.replyTo {
+            if !isDeleted, let reply = message.replyTo {
                 replyQuote(reply)
             }
 
@@ -3198,13 +3420,13 @@ struct BubbleView: View {
                 } else { content }
                 // Wave 2 link preview - under the text, suppressed on poll
                 // rows; nothing renders until the unfurl envelope lands.
-                if message.poll == nil, let preview = message.linkPreview {
+                if message.magicGesturePreview == nil, message.poll == nil, let preview = message.linkPreview {
                     LinkPreviewCard(preview: preview)
                 }
                 // R1-W2B F-MD-06 - persisted LLM translation under the
                 // original (web TranslationLine parity: italic secondary
                 // strip with the globe glyph; chat-room.tsx:6913-6955).
-                if let translations = message.translations, let first = translations.first {
+                if message.magicGesturePreview == nil, let translations = message.translations, let first = translations.first {
                     translationStrip(first)
                 }
             }
@@ -3271,7 +3493,17 @@ struct BubbleView: View {
                 // R3-A items 6/7 - the web BubbleText outcome natively: jumbo
                 // solo-emoji rows render oversized plain text; everything else
                 // flows through the ported FORMAT_RE formatter + mention chips.
-                if let effect=PulseRemediationLogic.effectOfPayload(message.payload),["explosive","magic"].contains(effect) {
+                let effect = PulseRemediationLogic.effectOfPayload(message.payload)
+                if effect == "whisperline", !groupChat {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Label("Whisperline", systemImage: "bubble.left").font(.caption.weight(.semibold))
+                        Text(message.content).textSelection(.enabled)
+                    }
+                    .padding(8)
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(0.23), lineWidth: 1))
+                } else if effect == PulseEmojiBurstStyle.wire {
+                    PulseEmojiBurstBubble(content: message.content).id(message.id + ":" + (message.editedAt ?? ""))
+                } else if let effect, ["explosive","magic"].contains(effect) {
                     AnuxeveInteractiveMessage(content:message.content,magic:effect=="magic",mine:mine)
                         .id(message.id+":"+(message.editedAt ?? ""))
                 } else if PulseRemediationLogic.isJumboEmoji(message.content) {
@@ -3401,9 +3633,12 @@ struct BubbleView: View {
 
     private var normalImage: some View {
         VStack(alignment: .leading, spacing: 5) {
-            if let url = PulseEndpoints.mediaURL(message.imagePath) {
+            if let gif=AnuxeveGIF.uploadPath(message.imagePath), message.viewOnce != true {
+                AnuxeveGIFPreview(key:message.id+"|"+gif,remote:true){await AnuxeveGIF.download(gif)}
+            } else if let url = PulseEndpoints.mediaURL(message.imagePath) {
                 // R44 - authenticated media fetch (revocable URLs).
-                PulseMediaImage(url: url) { image in
+                ChatPhotoDownload(key:message.id+"|"+url.absoluteString){load in
+                PulseMediaImage(url: url,requireUnmetered:load.requireUnmetered,requireFreshAuthorization:true,onFailure:load.onFailure) { image in
                     Image(uiImage: image).resizable().scaledToFill()
                 } placeholder: {
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -3413,6 +3648,7 @@ struct BubbleView: View {
                 }
                 .heartDoubleTapGesture(heartDoubleTapAction)
                 .onTapGesture { onOpenImage?(message) }
+                }
             } else {
                 Label("Photo", systemImage: "photo.fill")
                     .font(.subheadline)
@@ -3897,15 +4133,72 @@ final class RoomViewModel: ObservableObject {
         let viewOnce: Bool
         var durationMs: Double? = nil
         var previewData: Data? = nil
+        var isGIF:Bool{kind == .image && dataUrl.hasPrefix(AnuxeveGIF.prefix)}
+        var isImportedAudio:Bool{kind == .audio && fileName=="Audio attachment"}
     }
 
     @Published private(set) var messages: [WireChatMessage] = [] {
         didSet { noteRiverChanged() }
     }
+    @Published private(set) var magicGestureArmed = false
+
+    func armMagicGesture() {
+        guard !maskTransmissionHeld, editingTarget == nil, staged == nil, !dmBlocked else { return }
+        magicGestureArmed = true
+        errorText = nil
+    }
+
+    func cancelMagicGesture() { magicGestureArmed = false }
+
+    @Published private(set) var ownedMasks: [WireNativeMaskSession] = []
+    @Published private(set) var maskControlReady = false
+    @Published private var maskBusy = false
+    @Published private var maskUnconfirmed = false
+    @Published private(set) var pendingMaskStart: PulsePendingMaskStart?
+    @Published private(set) var maskArchive: WireOwnedMaskPage?
+    @Published private var maskRecentBefore: String?
+    private var maskArchiveBusy = false
+    private var maskArchiveRead = UUID()
+    private var maskOlderCursor: String? { maskArchive == nil ? maskRecentBefore : maskArchive?.nextBefore }
+    var canLoadOlderMasks: Bool { maskOlderCursor != nil && !maskBusy && !maskUnconfirmed }
+
+    func showRecentMasks() {
+        maskArchiveRead = UUID()
+        maskArchive = nil
+    }
+
+    func loadOlderMasks(session: PulseSession) async {
+        guard canLoadOlderMasks, !maskArchiveBusy, let before = maskOlderCursor,
+              let owner = session.viewer?.id, maskContextCurrent(session, owner: owner) else { return }
+        let ticket = maskReadTicket
+        let archiveRead = UUID()
+        maskArchiveRead = archiveRead
+        maskArchiveBusy = true
+        defer { maskArchiveBusy = false }
+        do {
+            let page = try await session.api.nativeMaskSessions(conversationId: conversationId, before: before)
+            guard !Task.isCancelled, ticket == maskReadTicket, archiveRead == maskArchiveRead, !maskBusy,
+                  maskContextCurrent(session, owner: owner) else { return }
+            maskArchive = page
+        } catch {
+            guard !Task.isCancelled, ticket == maskReadTicket, archiveRead == maskArchiveRead,
+                  maskContextCurrent(session, owner: owner) else { return }
+            errorText = "Could not load older masks. Try again."
+        }
+    }
+    private var maskReadTicket = UUID()
+    private var maskProofBusy = false
+    private var maskProofOffset = 0
+    var activeOwnedMask: WireNativeMaskSession? {
+        ownedMasks.first { $0.endedAt == nil && $0.revealedAt == nil }
+    }
+    var maskTransmissionHeld: Bool { maskBusy || maskUnconfirmed || pendingMaskStart != nil || activeOwnedMask != nil }
+
     @Published private(set) var phase: Phase = .idle
     @Published private(set) var errorText: String?
     @Published private(set) var typers: [Typer] = []
     @Published private(set) var partnerLastReadAt: Date?
+    @Published private(set) var deliveryReceipt:RoomMotionAck?
     @Published var draft = "" {
         didSet {
             if oldValue != draft && !hydratingDraft {
@@ -4200,6 +4493,7 @@ final class RoomViewModel: ObservableObject {
             && editingTarget == nil
             && staged == nil
             && !isRecording
+            && !maskTransmissionHeld
     }
 
     init(conversation: WireConversationSummary, session: PulseSession, initialJumpMessageId: String? = nil, beginAutomaticWork: Bool = true, readVisitID: UUID = UUID()) {
@@ -4215,6 +4509,16 @@ final class RoomViewModel: ObservableObject {
         // R2-B R30-c - freeze the unread anchor from the list summary the
         // route carried (web freezes the same values at tap time).
         let viewerId = session.viewer?.id
+        if conversation.isGroup && conversation.id.hasPrefix("g_"), let owner = viewerId {
+            do {
+                guard let store = session.store else { throw CocoaError(.fileReadNoSuchFile) }
+                pendingMaskStart = try store.pendingMaskStart(owner: owner, room: conversation.id)
+                maskUnconfirmed = pendingMaskStart != nil
+            } catch {
+                // A missing/corrupt journal isn't permission to send named text.
+                maskUnconfirmed = true
+            }
+        }
         self.firstUnreadMessageId = conversation.firstUnreadMessageId
         self.roomScreenPrivacy = conversation.screenPrivacy
         for member in conversation.members where member.id != viewerId {
@@ -5075,7 +5379,7 @@ final class RoomViewModel: ObservableObject {
         // Wave 0 - 600ms debounced draft persistence (web pulse-drafts parity).
         scheduleDraftSave(session: session)
 
-        guard session.sessionGeneration == readSessionGeneration else { return }
+        guard session.sessionGeneration == readSessionGeneration , !maskTransmissionHeld else { return }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         typingStopTask?.cancel()
         if text.isEmpty {
@@ -5123,8 +5427,199 @@ final class RoomViewModel: ObservableObject {
         }
     }
 
+    private func maskContextCurrent(_ session: PulseSession, owner: String) -> Bool {
+        acceptsAttachmentSession(session, conversationId: conversationId) && session.viewer?.id == owner &&
+            session.activeRoomId == conversationId
+    }
+
+    func refreshOwnedMasks(session: PulseSession, background: Bool = false) async {
+        guard isGroupRoom, conversationId.hasPrefix("g_"), !maskBusy, (!background || !maskArchiveBusy),
+              let owner = session.viewer?.id,
+              maskContextCurrent(session, owner: owner) else { return }
+        let ticket = UUID()
+        maskReadTicket = ticket
+        let api = session.api
+        let epoch = session.sessionGeneration
+        do {
+            do {
+                guard let store = session.store else { throw CocoaError(.fileReadNoSuchFile) }
+                pendingMaskStart = try store.pendingMaskStart(owner: owner, room: conversationId)
+            } catch {
+                maskUnconfirmed = true
+                return
+            }
+            if pendingMaskStart != nil { maskUnconfirmed = true }
+            let result = try await api.nativeMaskSessions(conversationId: conversationId)
+            guard !Task.isCancelled, session.sessionGeneration == epoch, maskReadTicket == ticket,
+                  maskContextCurrent(session, owner: owner), !maskBusy else { return }
+            if !background || ownedMasks != result.sessions || maskRecentBefore != result.nextBefore {
+                showRecentMasks()
+            }
+            ownedMasks = result.sessions
+            maskRecentBefore = result.nextBefore
+            maskControlReady = true
+            // A read can race an uncertain start. Only its idempotent ACK
+            // followed by a fresh read may settle the queued start intent.
+            maskUnconfirmed = pendingMaskStart != nil
+        } catch {
+            // An old/disabled server yields no capability on a first open.
+            // A failure after learning about a mask never downgrades a draft.
+            guard !Task.isCancelled, session.sessionGeneration == epoch, maskReadTicket == ticket,
+                  maskContextCurrent(session, owner: owner) else { return }
+            if maskControlReady || pendingMaskStart != nil { maskUnconfirmed = true }
+        }
+    }
+
+    func refreshMaskRevealProofs(session: PulseSession) async {
+        guard maskControlReady, !maskProofBusy, let owner = session.viewer?.id, let store = session.store,
+              maskContextCurrent(session, owner: owner) else { return }
+        let epoch = session.sessionGeneration
+        let api = session.api
+        var candidates: [WireMaskRevealReference] = []
+        var seen = Set<String>()
+        for row in messages + pins + searchResults where row.deletedAt == nil && PulseRemediationLogic.isAlive(row.expiresAt) {
+            if let mask = row.mask, !row.id.hasPrefix("local_"), seen.insert(row.id).inserted {
+                candidates.append(WireMaskRevealReference(messageId: row.id, sessionId: mask.id))
+            }
+            if let quote = row.replyTo, let maskId = quote.maskSessionId, quote.deleted != true,
+               quote.viewOnce != true, quote.maskRevealAppliedAt == nil, PulseRemediationLogic.isAlive(quote.expiresAt),
+               seen.insert(quote.id).inserted {
+                candidates.append(WireMaskRevealReference(messageId: quote.id, sessionId: maskId))
+            }
+        }
+        guard !candidates.isEmpty else { maskProofOffset = 0; return }
+        let start = maskProofOffset % candidates.count
+        let count = min(64, candidates.count)
+        let batch = (0..<count).map { candidates[(start + $0) % candidates.count] }
+        let snapshotRequest = store.beginMessageSnapshot()
+        maskProofBusy = true
+        defer { maskProofBusy = false }
+        do {
+            let result = try await api.nativeMaskRevealProofs(conversationId: conversationId, references: batch)
+            try Task.checkCancellation()
+            guard session.sessionGeneration == epoch, session.store === store,
+                  maskContextCurrent(session, owner: owner) else { return }
+            let changed = try store.applyMaskRevealProofs(result, room: conversationId, viewer: owner,
+                                                          snapshotRequest: snapshotRequest)
+            maskProofOffset = (start + count) % candidates.count
+            guard !changed.isEmpty else { return }
+            let replacements = Dictionary(uniqueKeysWithValues: changed.map { ($0.id, $0) })
+            messages = messages.map { replacements[$0.id] ?? $0 }
+            pins = pins.map { replacements[$0.id] ?? $0 }
+            searchResults = searchResults.map { replacements[$0.id] ?? $0 }
+        } catch {
+            // Silence is not a reveal. The next foreground pass retries.
+        }
+    }
+
+    func changeOwnedMask(session: PulseSession, starting avatar: String? = nil,
+                         ending mask: WireNativeMaskSession? = nil, reveal: Bool = false) {
+        guard maskControlReady, !maskBusy, let owner = session.viewer?.id, let store = session.store,
+              maskContextCurrent(session, owner: owner) else { return }
+        if let avatar {
+            guard mask == nil, (activeOwnedMask == nil || pendingMaskStart != nil),
+                  ["hare", "heron", "moth", "fox"].contains(avatar) else { return }
+            if let pendingMaskStart, pendingMaskStart.avatar != avatar {
+                errorText = "Refresh masks before changing an unconfirmed selection."
+                return
+            }
+            let attempt = pendingMaskStart ?? PulsePendingMaskStart(avatar: avatar, id: UUID().uuidString)
+            do {
+                try store.stagePendingMaskStart(attempt, owner: owner, room: conversationId)
+                pendingMaskStart = attempt
+            } catch {
+                maskUnconfirmed = true
+                errorText = "Could not confirm the saved mask change. Refresh before sending."
+                return
+            }
+        } else {
+            guard let mask, mask.revealedAt == nil,
+                  ownedMasks.contains(mask) || maskArchive?.sessions.contains(mask) == true,
+                  pendingMaskStart == nil else { return }
+        }
+        let api = session.api, epoch = session.sessionGeneration
+        let attempt = pendingMaskStart
+        maskReadTicket = UUID()
+        maskBusy = true
+        typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
+        session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
+        Task { [weak self, weak session] in
+            guard let self, let session else { return }
+            defer { self.maskBusy = false }
+            do {
+                if let attempt {
+                    _ = try await api.startNativeMask(conversationId: self.conversationId, avatar: attempt.avatar, clientId: attempt.id)
+                } else if let mask {
+                    _ = try await api.endNativeMask(conversationId: self.conversationId, id: mask.id, reveal: reveal)
+                } else { return }
+                guard !Task.isCancelled, session.sessionGeneration == epoch,
+                      self.maskContextCurrent(session, owner: owner) else { return }
+                // Fetch full authoritative list; a replay may carry an ended
+                // mask, or another device may already have changed selection.
+                let list = try await api.nativeMaskSessions(conversationId: self.conversationId)
+                guard !Task.isCancelled, session.sessionGeneration == epoch,
+                      self.maskContextCurrent(session, owner: owner) else { return }
+                // The exact mutation receipt already proved the session changed.
+                // Older sessions do not have to appear in the fresh current snapshot.
+                if let attempt {
+                    try store.finishPendingMaskStart(attempt, owner: owner, room: self.conversationId)
+                }
+                self.ownedMasks = list.sessions
+                self.maskRecentBefore = list.nextBefore
+                self.showRecentMasks()
+                self.maskUnconfirmed = false
+                self.pendingMaskStart = nil
+                self.anonOn = false
+                self.magicGestureArmed = false
+                if reveal { await self.refreshMaskRevealProofs(session: session) }
+            } catch {
+                guard !Task.isCancelled, session.sessionGeneration == epoch,
+                      self.maskContextCurrent(session, owner: owner) else { return }
+                self.maskUnconfirmed = true
+                if let attempt, let failure = error as? PulseAPIClient.Failure, failure.code == "mask_audience",
+                   failure.status == 403 || failure.status == 409 {
+                    do {
+                        try store.finishPendingMaskStart(attempt, owner: owner, room: self.conversationId)
+                        self.pendingMaskStart = nil
+                    } catch {
+                        self.errorText = "The saved mask change could not be cleared. Refresh before sending."
+                        return
+                    }
+                    self.errorText = failure.message ?? "Choose a group of accepted friends for Mask Mode."
+                } else {
+                    self.errorText = "Mask change unconfirmed. Refresh masks or retry the same choice. Your draft is kept."
+                }
+            }
+        }
+    }
+
     func send(session: PulseSession) {
+        if maskTransmissionHeld {
+            guard !magicGestureArmed, !maskBusy, !maskUnconfirmed, let active = activeOwnedMask,
+                  let viewer = session.viewer, maskContextCurrent(session, owner: viewer.id), let store = session.store,
+                  replyTarget == nil, activeTopicId == nil, staged == nil, editingTarget == nil, !isRecording else {
+                errorText = "Confirm your mask and use plain group text without a quote or topic. Your draft is kept."
+                return
+            }
+            do {
+                let message = try PulseTextDelivery.enqueueMasked(store: store, viewer: viewer, conversationId: conversationId,
+                    content: draft, mask: active, draftJournal: draftJournal)
+                upsert(message)
+                errorText = nil
+                draft = ""
+                scheduleDraftSave(session: session)
+                session.outbox?.reloadPending()
+                session.flushOutbox()
+            } catch { errorText = "Masked message was not queued. Your draft is kept." }
+            return
+        }
         guard staged == nil, editingTarget == nil else { return }
+        if magicGestureArmed {
+            let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty else { errorText = "Enter the message first."; return }
+            sendWithEffect(effect: "magic", content: text, session: session)
+            return
+        }
         guard let viewer = session.viewer, let store = session.store, session.ready else {
             errorText = "The account store is not ready. Your draft is kept."
             return
@@ -5153,6 +5648,7 @@ final class RoomViewModel: ObservableObject {
     /// draft was consumed (sheet opened / error shown / effect sent) - FALSE
     /// when the plain send path should proceed (text transform applied).
     func interpretSlashDraft(session: PulseSession) -> Bool {
+        guard !maskTransmissionHeld, !magicGestureArmed else { return false }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.hasPrefix("/") else { return false }
         switch PulseRemediationLogic.applySlash(text) {
@@ -5199,13 +5695,36 @@ final class RoomViewModel: ObservableObject {
     /// particle burst). An empty draft surfaces the honest toast instead of
     /// a silent no-op; reply/edit/staged state blocks like the plain send.
     func sendEffect(effect: String, session: PulseSession) {
-        let body = draft.trimmingCharacters(in: .whitespaces)
+        let body = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        if effect == "whisperline" {
+            guard !isGroupRoom, !dmBlocked else { return }
+        }
+        guard effect != PulseEmojiBurstStyle.wire else { return }
         guard !body.isEmpty else {
             session.toasts.show("Type the message first - the effect rides your send")
             return
         }
         guard editingTarget == nil, staged == nil else { return }
         sendWithEffect(effect: effect, content: body, session: session)
+    }
+
+    func sendReactionObject(_ reaction: PulseReactionObject, session: PulseSession) {
+        guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return }
+        guard session.ready, !dmBlocked, !(isGroupRoom && anonOn),
+              editingTarget == nil, staged == nil,
+              let viewer = session.viewer, let store = session.store else {
+            session.toasts.show("Reaction unavailable in this chat state. Your draft is unchanged.")
+            return
+        }
+        do {
+            let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: conversationId,
+                content: reaction.rawValue, effect: PulseEmojiBurstStyle.wire, topicId: activeTopicId)
+            upsert(message)
+            session.outbox?.reloadPending()
+            session.flushOutbox()
+        } catch {
+            session.toasts.show("Reaction was not queued. Your draft is unchanged.")
+        }
     }
 
     // ── R3-A item 11 - Chanty-style message → task conversion ──
@@ -5252,6 +5771,15 @@ final class RoomViewModel: ObservableObject {
     /// F-MS-22/23 - effect-flagged send: payload { effect } rides kind text;
     /// the sender's client fires the burst locally (web fireParticles parity).
     private func sendWithEffect(effect: String, content: String, session: PulseSession) {
+        guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return }
+        guard effect != "whisperline" || (!isGroupRoom && !dmBlocked) else { return }
+        if effect == "magic" {
+            guard !dmBlocked, session.sessionGeneration == readSessionGeneration,
+                  session.activeRoomId == conversationId else {
+                errorText = "This conversation is unavailable. Your draft is kept."
+                return
+            }
+        }
         guard let viewer = session.viewer, let store = session.store, session.ready,
               editingTarget == nil, staged == nil else {
             errorText = "Message was not queued. Your draft is kept until the account store is ready."
@@ -5262,6 +5790,7 @@ final class RoomViewModel: ObservableObject {
                 content: content, effect: effect, replyTo: replyTarget, topicId: activeTopicId, anon: isGroupRoom && anonOn, draftJournal: draftJournal)
             upsert(message)
             draft = ""; replyTarget = nil
+            magicGestureArmed = false
             if isGroupRoom { anonOn = false }
             typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
             scheduleDraftSave(session: session)
@@ -5269,7 +5798,7 @@ final class RoomViewModel: ObservableObject {
             session.outbox?.reloadPending()
             session.flushOutbox()
         } catch {
-            errorText = "Message was not queued. Your draft is kept; select the effect again. " + Self.describe(error)
+            errorText = "Message was not queued. Your draft is kept. " + Self.describe(error)
         }
     }
 
@@ -5283,6 +5812,7 @@ final class RoomViewModel: ObservableObject {
 
     @discardableResult
     private func enqueueRich(kind: String, content: String, payload: [String: Any], session: PulseSession) -> Bool {
+        guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return false }
         guard let viewer = session.viewer, let store = session.store, session.ready else {
             session.toasts.show("Local storage is not ready. Nothing was queued.")
             return false
@@ -5434,19 +5964,24 @@ final class RoomViewModel: ObservableObject {
     private func handleOutboxEvent(_ event: PulseOutboxEvent) {
         switch event {
         case .delivered(let message, let conversationId, let clientId):
-            guard conversationId == self.conversationId else { return }
+            guard conversationId == self.conversationId, let session,
+                  session.sessionGeneration == readSessionGeneration,
+                  message.conversationId == conversationId, session.viewer?.id == message.senderId else { return }
+            let tempId=PulseOutboxEngine.tempMessageId(clientId:clientId)
+            let original=messages.first{$0.id==tempId && $0.senderId==message.senderId && $0.topicId==message.topicId}
+            if message.allowsOrdinaryRoomMotion, message.topicId==activeTopicId, let original, let localAt=PulseFormat.date(original.createdAt){
+                deliveryReceipt=RoomMotionAck(id:message.id,localAt:localAt)
+            }
             upsert(message)
-            messages.removeAll { $0.id == PulseOutboxEngine.tempMessageId(clientId: clientId) }
-            if message.parentId == nil, let session {
+            messages.removeAll { $0.id == tempId }
+            if message.parentId == nil {
                 loadTopics(session: session)
-                if PulseRemediationLogic.effectOfPayload(message.payload) == nil {
-                    session.particles.fire(kind: .burst, count: 22)
-                }
                 if let viewer = session.viewer, UnfurlTrigger.matches(message.content) {
                     triggerUnfurl(for: message, viewerId: viewer.id, session: session)
                 }
             }
-            if let session, let effect = PulseRemediationLogic.effectOfPayload(message.payload),
+            if original != nil, session.isForeground, session.activeRoomId==conversationId,
+               let effect = PulseRemediationLogic.effectOfPayload(message.payload),
                let name = PulseRemediationLogic.particleKind(forEffect: effect) {
                 let kind = Self.particleKind(named: name)
                 session.particles.fire(kind: kind, count: Self.particleCount(for: kind), center: CGPoint(x: 0.5, y: 0.85))
@@ -5503,7 +6038,8 @@ final class RoomViewModel: ObservableObject {
     }
 
     func isSeen(_ message: WireChatMessage) -> Bool {
-        guard message.senderId == session?.viewer?.id,
+        guard session?.mayShareOutgoingReadReceipt == true,
+              !message.hasUnrevealedMask, message.senderId == session?.viewer?.id,
               let last = messages.last(where: { $0.senderId == session?.viewer?.id }) else { return false }
         guard last.id == message.id else { return false }
         return PulseRoomParityLogic.peerReadCount(watermarks: memberWatermarks,
@@ -5592,20 +6128,24 @@ final class RoomViewModel: ObservableObject {
         }
     }
 
-    func delete(_ message: WireChatMessage, session: PulseSession) {
+    func delete(_ message: WireChatMessage, session: PulseSession, onFreshDeletion: @escaping ()->Void) {
         let epoch = session.sessionGeneration
         Task { [weak self] in
             guard let self else { return }
             do {
                 try Task.checkCancellation()
                 guard session.sessionGeneration == epoch else { return }
-                let tombstone = try await session.mutateMessage(message, action: .delete)
+                var fresh=false
+                let tombstone = try await session.mutateMessage(message, action: .delete,onFreshDeletion:{fresh=true})
                 try Task.checkCancellation()
                 guard session.sessionGeneration == epoch else { return }
                 guard tombstone.conversationId == message.conversationId else {
                     throw PulseAPIClient.Failure(kind: .validation, message: "Deletion returned another conversation.")
                 }
                 self.upsert(tombstone)
+                if fresh,session.isForeground,self.activeTopicId==message.topicId,session.activeRoomId==message.conversationId {
+                    onFreshDeletion()
+                }
                 PulseHaptics.tap()
             } catch is CancellationError {
             } catch {
@@ -5686,7 +6226,7 @@ final class RoomViewModel: ObservableObject {
                 if photoImportGeneration == ticket { uploading = false; photoImportTask = nil }
             }
             do {
-                guard let photo = try await item.loadTransferable(type: PulsePickedPhoto.self) else { throw CocoaError(.fileReadCorruptFile) }
+                guard let photo = try await item.loadTransferable(type: PulsePickedChatPhoto.self) else { throw CocoaError(.fileReadCorruptFile) }
                 guard !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch else { return }
                 stagePreparedImage(photo.jpeg)
             } catch {
@@ -5701,7 +6241,7 @@ final class RoomViewModel: ObservableObject {
         guard let session, acceptsAttachmentSession(session, conversationId: conversationId) else { return }
         cancelPhotoImport()
         guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
-        guard let jpeg = PulseMediaSupport.downscaledJPEGData(from: data) else {
+        guard let jpeg = PulseMediaSupport.downscaledJPEGData(from:data,chat:ChatPhotoQuality.selected) else {
             errorText = "Couldn't read that image"
             return
         }
@@ -5712,7 +6252,7 @@ final class RoomViewModel: ObservableObject {
         guard let session, acceptsAttachmentSession(session, conversationId: conversationId) else { return }
         cancelPhotoImport()
         guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
-        guard let jpeg = PulseMediaSupport.downscaledJPEGData(from: image) else { errorText = "Couldn't read the camera photo"; return }
+        guard let jpeg = PulseMediaSupport.downscaledJPEGData(from:image,chat:ChatPhotoQuality.selected) else { errorText = "Couldn't read the camera photo"; return }
         stagePreparedImage(jpeg)
     }
 
@@ -5728,6 +6268,78 @@ final class RoomViewModel: ObservableObject {
             viewOnce: false,
             previewData: jpeg,
         ))
+    }
+
+    func stageGIF(url: URL, session: PulseSession) {
+        guard acceptsAttachmentSession(session, conversationId: conversationId), staged == nil,
+              !maskTransmissionHeld, !dmBlocked, !anonOn, !isRecording, editingTarget == nil else { return }
+        cancelPhotoImport()
+        let ticket = photoImportGeneration, epoch = session.sessionGeneration
+        uploading = true
+        photoImportTask = Task { [weak self] in
+            guard let self else { return }
+            defer { if photoImportGeneration == ticket { uploading = false; photoImportTask = nil } }
+            let work = Task.detached(priority: .userInitiated) {
+                let data = try AnuxeveGIF.documentData(url)
+                try Task.checkCancellation()
+                return (AnuxeveGIF.dataURL(data), data.count)
+            }
+            do {
+                let (value, size) = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
+                guard !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch,
+                      staged == nil, !maskTransmissionHeld, !dmBlocked, !anonOn, !isRecording, editingTarget == nil else { return }
+                guard let store=session.store, session.ready else{
+                    errorText="The account store is not ready.";return
+                }
+                let media=StagedMedia(kind:.image,dataUrl:value,fileName:nil,fileSize:size,previewURL:nil,viewOnce:false)
+                guard try store.stageAttachmentIfVacant(PulseStore.StagedAttachmentRow(
+                    selectionId:media.selectionId,conversationId:conversationId,kind:"image",dataUrl:value,
+                    caption:caption,viewOnce:false,fileName:nil,fileSize:size,durationMs:nil,
+                    replyToId:replyTarget?.id,parentId:nil,topicId:activeTopicId,anon:false)) else{
+                    errorText="Finish or discard the saved attachment before choosing a GIF.";return
+                }
+                staged=media
+            } catch {
+                if !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch {
+                    errorText = "Choose a valid GIF within the size and frame limits."
+                }
+            }
+        }
+    }
+
+    func stageAudioFile(url: URL, session: PulseSession) {
+        guard acceptsAttachmentSession(session,conversationId:conversationId),staged==nil,
+              !maskTransmissionHeld,!dmBlocked,!anonOn,!isRecording,editingTarget==nil else {
+            errorText="Finish the current action before choosing audio.";return
+        }
+        cancelPhotoImport()
+        let ticket=photoImportGeneration,epoch=session.sessionGeneration
+        let originalReply=replyTarget?.id,originalTopic=activeTopicId
+        uploading=true
+        photoImportTask=Task { [weak self] in
+            guard let self else{return}
+            defer{if photoImportGeneration==ticket{uploading=false;photoImportTask=nil}}
+            let work=Task.detached(priority:.userInitiated){try await AnuxeveAudioAttachment.prepare(url)}
+            do {
+                let audio=try await withTaskCancellationHandler(operation:{try await work.value},onCancel:{work.cancel()})
+                guard !Task.isCancelled,photoImportGeneration==ticket,session.sessionGeneration==epoch,
+                      staged==nil,!maskTransmissionHeld,!dmBlocked,!anonOn,!isRecording,editingTarget==nil,
+                      let store=session.store,session.ready else{return}
+                let media=StagedMedia(kind:.audio,dataUrl:audio.dataURL,fileName:"Audio attachment",
+                    fileSize:audio.size,previewURL:nil,viewOnce:false,durationMs:audio.durationMS)
+                guard try store.stageAttachmentIfVacant(PulseStore.StagedAttachmentRow(selectionId:media.selectionId,
+                    conversationId:conversationId,kind:"audio",dataUrl:audio.dataURL,caption:caption,
+                    fileName:media.fileName,fileSize:audio.size,durationMs:audio.durationMS,
+                    replyToId:originalReply,topicId:originalTopic)) else{
+                    errorText="Finish the saved attachment first.";return
+                }
+                staged=media
+            }catch{
+                if !Task.isCancelled,photoImportGeneration==ticket,session.sessionGeneration==epoch{
+                    errorText="Choose audio in MP3, M4A or WAV format, up to 3.3 MB and ten minutes."
+                }
+            }
+        }
     }
 
     func stageDocument(url: URL) {
@@ -5772,7 +6384,7 @@ final class RoomViewModel: ObservableObject {
     /// turn a view-once image into a permanent image.
     func installPreparedAttachment(_ prepared: StagedMedia) {
         guard !isRecording, staged?.kind != .audio else { return }
-        let once = prepared.kind == .image && (prepared.viewOnce || (staged?.kind == .image && staged?.viewOnce == true))
+        let once = prepared.kind == .image && !prepared.isGIF && (prepared.viewOnce || (staged?.kind == .image && staged?.viewOnce == true))
         let next = StagedMedia(kind: prepared.kind, dataUrl: prepared.dataUrl, fileName: prepared.fileName,
             fileSize: prepared.fileSize, previewURL: prepared.previewURL, viewOnce: once,
             durationMs: prepared.durationMs, previewData: prepared.previewData)
@@ -5806,7 +6418,7 @@ final class RoomViewModel: ObservableObject {
         let kind: StagedMedia.Kind
         switch saved.kind { case "image": kind = .image; case "file": kind = .file; case "audio": kind = .audio; default: return }
         staged = StagedMedia(kind: kind, dataUrl: saved.dataUrl, fileName: saved.fileName,
-            fileSize: saved.fileSize, previewURL: nil, viewOnce: saved.viewOnce,
+            fileSize: saved.fileSize, previewURL: nil, viewOnce: saved.viewOnce && !saved.dataUrl.hasPrefix(AnuxeveGIF.prefix),
             durationMs: saved.durationMs)
         staged?.selectionId = saved.selectionId
         caption = saved.caption
@@ -5832,7 +6444,7 @@ final class RoomViewModel: ObservableObject {
 
     /// Wave 2 view-once - flips the staged card's burn flag (image sends).
     func setStagedViewOnce(_ on: Bool) {
-        guard let current = staged, current.kind == .image else { return }
+        guard let current = staged, current.kind == .image, !current.isGIF else { return }
         staged = StagedMedia(
             kind: current.kind,
             dataUrl: current.dataUrl,
@@ -5873,13 +6485,19 @@ final class RoomViewModel: ObservableObject {
         do {
             let kind: String
             switch media.kind { case .image: kind = "image"; case .file: kind = "file"; case .audio: kind = "audio" }
+            let exact = media.isGIF || media.isImportedAudio
+            let saved = exact ? try store.loadStagedAttachment(conversationId:conversationId) : nil
+            if exact && (saved?.selectionId != media.selectionId || anonOn || maskTransmissionHeld) {
+                errorText = "Reload the original named-chat attachment before sending.";return
+            }
             let message = try PulseAttachmentDelivery.enqueue(store: store, viewer: viewer, conversationId: conversationId,
                 content: caption.trimmingCharacters(in: .whitespacesAndNewlines), dataUrl: media.dataUrl,
                 envelope: PulseOutboxForward(kind: kind, durationMs: media.durationMs,
-                    fileName: media.fileName, fileSize: media.fileSize, topicId: activeTopicId,
+                    fileName: media.fileName, fileSize: media.fileSize,replyToId:saved?.replyToId,
+                    topicId: exact ? saved?.topicId : activeTopicId,
                     anon: isGroupRoom && anonOn, viewOnce: media.viewOnce),
                 stagedSelectionId: media.selectionId,
-                replyTo: replyTarget)
+                replyTo: exact ? nil : replyTarget, exactStagedAttachment:exact)
             upsert(message)
             stagedEditTask?.cancel()
             staged = nil; caption = ""; replyTarget = nil
@@ -5900,7 +6518,8 @@ final class RoomViewModel: ObservableObject {
     /// Mic TCC first; if the prompt swallows the finger lift the recording
     /// simply continues with the explicit bar (cancel X + slot tap to send).
     func startVoiceRecording(session: PulseSession) {
-        guard !isRecording, !uploading, voiceRecorder == nil, voicePermissionTask == nil, staged == nil else { return }
+        guard session.isForeground, !isRecording, !uploading, voiceRecorder == nil,
+              voicePermissionTask == nil, staged == nil else { return }
         voiceSession = session
         let generation = UUID(); voicePermissionGeneration = generation
         let account = session.sessionGeneration
@@ -5910,6 +6529,7 @@ final class RoomViewModel: ObservableObject {
             let granted = await VoiceRecorder.requestPermission()
             guard !Task.isCancelled, generation == voicePermissionGeneration,
                   account == session.sessionGeneration else { return }
+            guard session.isForeground else { voiceSession = nil; return }
             guard granted else {
                 voiceSession = nil
                 session.toasts.show("Microphone access is off - enable it in Settings to record voice notes")
@@ -6536,38 +7156,148 @@ extension PulseWallpaper {
 }
 
 
+/// Sculptural reaction. The message ID only controls local playback.
+private struct PulseEmojiBurstBubble: View {
+    let content: String
+    @Environment(\.accessibilityReduceMotion) private var systemMotionReduced
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appMotionReduced = false
+    @State private var playing = false
+    @State private var started = false
+
+    private var reduced: Bool { systemMotionReduced || appMotionReduced }
+
+    var body: some View {
+        Group {
+            if let reaction = PulseReactionObject(rawValue: content) {
+                if reduced {
+                    poster(reaction).frame(width: 120, height: 120)
+                        .accessibilityLabel(reaction.rawValue + " reaction")
+                } else {
+                    Button {
+                        if !playing { playing = true }
+                    } label: {
+                        ZStack {
+                            if !started || !playing { poster(reaction) }
+                            if playing {
+                                PulseBurstArtwork(reaction: reaction, onStarted: { started = true }, onFinished: {
+                                    started = false; playing = false
+                                }).allowsHitTesting(false).accessibilityHidden(true)
+                            }
+                        }.frame(width: 120, height: 120)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(reaction.rawValue + " reaction")
+                    .accessibilityHint("Plays the object breaking apart")
+                }
+            } else {
+                Text("Reaction object")
+            }
+        }
+        .onChange(of: reduced) { _, _ in
+            playing = false
+            started = false
+        }
+    }
+
+    @ViewBuilder private func poster(_ reaction: PulseReactionObject) -> some View {
+        if let image = reaction.poster { Image(uiImage: image).resizable().scaledToFit() }
+        else { Text(reaction.rawValue).font(.caption) }
+    }
+}
+
 /// Visual-only reveal and recipient-controlled letter play. Plain message
 /// data remains readable on old clients and through normal copy/search.
-private struct AnuxeveInteractiveMessage: View {
+struct AnuxeveInteractiveMessage: View {
     let content: String
     let magic: Bool
     let mine: Bool
+    @AppStorage(MagicGestureDeviceSettings.swipe) private var showSwipe = true
+    @Environment(\.scenePhase) private var revealPhase
     @AppStorage(MagicGestureDeviceSettings.shake) private var showShake = true
     @AppStorage(MagicGestureDeviceSettings.blow) private var showBlow = true
+    @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityRaw="standard"
+    private var sensitivity:MagicGestureSensitivity{MagicGestureSensitivity(rawValue:sensitivityRaw) ?? .standard}
     @State private var revealed = false
+    private func reveal() {
+        guard revealPhase == .active else { return }
+        revealed = true
+    }
 
     var body: some View {
         if magic {
             VStack(alignment: .leading, spacing: 8) {
-                if !revealed {
-                    Button { revealed = true } label: {
+                if !revealed || revealPhase != .active {
+                    Button(action: reveal) {
                         VStack(alignment: .leading, spacing: 4) {
                             Label("Magic reveal", systemImage: "wand.and.stars").font(.subheadline.weight(.semibold))
-                            Text("Swipe or tap · visual only").font(.caption)
-                        }.frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                            // The covered state never mounts real content, even behind a blur.
+                            VStack(alignment: .leading, spacing: 5) {
+                                Capsule().fill(.primary.opacity(0.36)).frame(width: 104, height: 5)
+                                Capsule().fill(.primary.opacity(0.27)).frame(width: 66, height: 5)
+                            }
+                            .blur(radius: 3)
+                            .padding(.vertical, 6)
+                            .accessibilityHidden(true)
+                            Text(showSwipe ? "Swipe or tap · visual only" : "Tap to reveal · visual only").font(.caption)
+                        }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(8)
                     }.buttonStyle(.plain)
+                    .accessibilityLabel("Reveal Magic message")
+                    .accessibilityHint("Tap to read the message.")
                     .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded {
-                        if abs($0.translation.width) > 24 { revealed = true }
-                    })
-                    if showShake { AnuxeveShakeReveal { revealed = true } }
-                    if showBlow { AnuxeveBlowReveal { revealed = true } }
+                        let horizontal = abs($0.translation.width)
+                        if showSwipe, horizontal >= sensitivity.swipeDistance, horizontal > 1.25 * abs($0.translation.height) { reveal() }
+                    }, including: showSwipe && revealPhase == .active ? .all : .subviews)
+                    .disabled(revealPhase != .active)
+                    if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal) }
+                    if showBlow { AnuxeveBlowReveal(reveal: reveal) }
                 } else {
                     Text(content).textSelection(.enabled)
-                    Button("Cover again") { revealed = false }.font(.caption).buttonStyle(.plain)
+                    Button { revealed = false } label: {
+                        Text("Cover again").font(.caption).frame(minHeight: 44).contentShape(Rectangle())
+                    }.buttonStyle(.plain)
                 }
             }
+            .onChange(of: revealPhase) { _, phase in if phase != .active { revealed = false } }
+            .onChange(of: content) { _, _ in revealed = false }
+            .onDisappear { revealed = false }
         } else {
             AnuxeveExplosiveReveal(content: content, mine: mine)
         }
+    }
+}
+
+/// A room-scoped server projection. Hidden, failed and legacy responses
+/// never fall back to an inferred last-seen or a permanent "online" label.
+struct RoomPeerPresenceLabel: View {
+    @ObservedObject var session: PulseSession
+    let room: String
+    let peer: String
+    @Environment(\.scenePhase) private var phase
+    @State private var text: String?
+
+    var body: some View {
+        Group {
+            if phase == .active, let text {
+                Text(text).font(.caption2).foregroundStyle(PulseTheme.textSecondary).lineLimit(1)
+            }
+        }
+        .task(id: "\(session.sessionGeneration)|\(room)|\(peer)|\(phase)") {
+            text = nil
+            guard phase == .active, let owner=session.viewer?.id, peer != owner else { return }
+            let epoch=session.sessionGeneration, api=session.api
+            while !Task.isCancelled {
+                let result=try? await api.anuxeveRoomPresence(room:room)
+                guard !Task.isCancelled, session.sessionGeneration==epoch, session.viewer?.id==owner else{return}
+                text=result.flatMap{$0.peerId==peer ? $0.label : nil}
+                do{try await Task.sleep(nanoseconds:10_000_000_000)}catch{return}
+            }
+        }
+    }
+}
+
+
+enum PulseDMIdentity{
+    static func firstName(_ raw:String,fallback:String)->String{
+        raw.split(whereSeparator:{$0.isWhitespace}).first.map(String.init) ?? fallback
     }
 }

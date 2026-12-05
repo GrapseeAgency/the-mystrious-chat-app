@@ -24,11 +24,11 @@ type settingsSnapshot struct {
 }
 var themeRoomRE=regexp.MustCompile("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 func defaultsNative()map[string]any{
- return map[string]any{"bubbleRadius":"lg","density":"cozy","wallpaper":"none","notifPreviews":true,"notifSound":true,"notifVibrate":false,"lastSeenVisible":true,"presenceMode":"available","storyViewReceipts":true,"privateAccount":false,"readReceipts":true,"typingVisible":true,"reducedMotion":false,"fx.webglMode":"off","chat.convThemes":map[string]any{}}
+ return map[string]any{"bubbleRadius":"lg","density":"cozy","wallpaper":"none","notifPreviews":true,"notifSound":true,"notifVibrate":false,"lastSeenVisible":true,"presenceMode":"available","storyViewReceipts":true,"privateAccount":false,"readReceipts":true,"typingVisible":true,"reducedMotion":false,"allowWhisperline":true,"fx.webglMode":"off","chat.convThemes":map[string]any{}}
 }
 func settingValue(key string,value any)bool{
  switch key{
- case "notifPreviews","notifSound","notifVibrate","lastSeenVisible","storyViewReceipts","privateAccount","readReceipts","typingVisible","reducedMotion":
+ case "notifPreviews","notifSound","notifVibrate","lastSeenVisible","storyViewReceipts","privateAccount","readReceipts","typingVisible","reducedMotion","allowWhisperline":
   _,ok:=value.(bool);return ok
  case "chat.convThemes":
   m,ok:=value.(map[string]any);if !ok||len(m)>48{return false}
@@ -126,8 +126,11 @@ func (s *server) nativePatchSettings(w http.ResponseWriter,r *http.Request)error
   p:=old.Preferences
   if touched["privateAccount"]||touched["presenceMode"]||touched["storyViewReceipts"]{
    private:=p["privateAccount"].(bool)
-   if _,err=tx.ExecContext(ctx,"UPDATE accounts SET private_account=$2,presence=$3,story_receipts=$4,discovery_revision=discovery_revision+CASE WHEN $2 AND discovery<>'off' THEN 1 ELSE 0 END,discovery=CASE WHEN $2 THEN 'off' ELSE discovery END,region=CASE WHEN $2 THEN NULL ELSE region END,revision=revision+1 WHERE id=$1",owner,private,p["presenceMode"],p["storyViewReceipts"]);err!=nil{return err}
+   if _,err=tx.ExecContext(ctx,"UPDATE accounts SET private_account=$2,presence=$3,last_active_at=CASE WHEN presence='invisible' OR $3='invisible' THEN NULL ELSE last_active_at END,story_receipts=$4,discovery_revision=discovery_revision+CASE WHEN $2 AND discovery<>'off' THEN 1 ELSE 0 END,discovery=CASE WHEN $2 THEN 'off' ELSE discovery END,region=CASE WHEN $2 THEN NULL ELSE region END,revision=revision+1 WHERE id=$1",owner,private,p["presenceMode"],p["storyViewReceipts"]);err!=nil{return err}
    if touched["storyViewReceipts"]{if _,err=tx.ExecContext(ctx,"INSERT INTO circle_revisions(owner_id,revision) VALUES($1,1) ON CONFLICT(owner_id) DO UPDATE SET revision=circle_revisions.revision+1",owner);err!=nil{return err}}
+  }
+  if touched["lastSeenVisible"]&&!p["lastSeenVisible"].(bool){
+   if _,err=tx.ExecContext(ctx,"UPDATE accounts SET last_active_at=NULL WHERE id=$1 AND last_active_at IS NOT NULL",owner);err!=nil{return err}
   }
   if touched["readReceipts"]||touched["typingVisible"]||touched["reducedMotion"]{
    if _,err=tx.ExecContext(ctx,"INSERT INTO chat_preferences(account_id,read_receipts,typing_visible,reduced_motion,revision) VALUES($1,$2,$3,$4,1) ON CONFLICT(account_id) DO UPDATE SET read_receipts=excluded.read_receipts,typing_visible=excluded.typing_visible,reduced_motion=excluded.reduced_motion,revision=chat_preferences.revision+1",owner,p["readReceipts"],p["typingVisible"],p["reducedMotion"]);err!=nil{return err}

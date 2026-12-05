@@ -313,6 +313,7 @@ val LocalPulseUiTheme = staticCompositionLocalOf { PulseUiTheme.GLASS }
 
 /** The account's Reduce Motion preference, combined with the system setting. */
 val LocalPulseReducedMotion = staticCompositionLocalOf { false }
+val LocalPulseGentleMotion = staticCompositionLocalOf { false }
 
 /** OS signal kept separate so Settings can explain what overrides the app switch. */
 val LocalPulseSystemReducedMotion = staticCompositionLocalOf { false }
@@ -481,6 +482,11 @@ fun PulseTheme(
     /** R2-C - the selected design language (web `pulse.uiTheme.v2` value). */
     uiTheme: PulseUiTheme = PulseUiTheme.GLASS,
     reducedMotion: Boolean = false,
+    animationIntensity:String="standard",
+    chatPhotoDownload:String="any",
+    chatPhotoQuality:String="balanced",
+    textSizeFloor:String="system",
+    raisedContrast:Boolean=false,
     content: @Composable () -> Unit,
 ) {
     val resolver = androidx.compose.ui.platform.LocalContext.current.contentResolver
@@ -509,13 +515,39 @@ fun PulseTheme(
             if (observing) resolver.unregisterContentObserver(observer)
         }
     }
+    val chatUnmetered=app.pulse.ui.media.rememberChatUnmetered(chatPhotoDownload=="unmetered")
+    val systemContrast=rememberPulseSystemHighContrast()
+    val highContrast=raisedContrast||systemContrast
+    val baseScheme=if(darkTheme)darkScheme(uiTheme) else lightScheme(uiTheme)
+    val scheme=if(highContrast)baseScheme.copy(
+        onSurface=pulseInkOnAccent(baseScheme.surface),
+        onSurfaceVariant=pulseInkOnAccent(baseScheme.surfaceVariant),
+        onBackground=pulseInkOnAccent(baseScheme.background),
+        outline=if(darkTheme)Color(0xFFD0D3D2) else Color(0xFF414845),
+        outlineVariant=if(darkTheme)Color(0xFF89918D) else Color(0xFF645E57),
+    )else baseScheme
+    val systemDensity=androidx.compose.ui.platform.LocalDensity.current
+    val floor=when(textSizeFloor){"larger"->1.15f;"largest"->1.30f;else->0f}
+    // Preserve the platform's own (possibly nonlinear) scaling whenever its
+    // preference is larger. Never use the app slider to shrink system text.
+    val density=remember(systemDensity,floor){
+        if(floor>systemDensity.fontScale)androidx.compose.ui.unit.Density(systemDensity.density,floor)
+        else systemDensity
+    }
     androidx.compose.runtime.CompositionLocalProvider(
+        app.pulse.ui.media.LocalChatPhotoDownload provides chatPhotoDownload,
+        app.pulse.ui.media.LocalChatPhotoQuality provides app.pulse.ui.media.ChatPhotoQuality.from(chatPhotoQuality),
+        app.pulse.ui.media.LocalChatUnmetered provides chatUnmetered,
+        androidx.compose.ui.platform.LocalDensity provides density,
         LocalPulseUiTheme provides uiTheme,
-        LocalPulseReducedMotion provides (reducedMotion || systemReducedMotion),
+        LocalPulseHighContrast provides highContrast,
+        LocalPulseSystemHighContrast provides systemContrast,
+        LocalPulseReducedMotion provides (reducedMotion || systemReducedMotion || animationIntensity=="still"),
+        LocalPulseGentleMotion provides (animationIntensity=="gentle"),
         LocalPulseSystemReducedMotion provides systemReducedMotion,
     ) {
         MaterialTheme(
-            colorScheme = if (darkTheme) darkScheme(uiTheme) else lightScheme(uiTheme),
+            colorScheme = scheme,
             shapes = shapesFor(uiTheme),
             // R35 Neo - Space Grotesk carries the whole UI (PulseType.kt);
             // mono call sites opt into PulseMonoFamily explicitly.

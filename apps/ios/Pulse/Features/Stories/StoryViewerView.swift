@@ -17,15 +17,29 @@ struct StoryViewerView: View {
     let onClose: () -> Void
 
     @StateObject private var machine: StoryViewerMachine
+    @StateObject private var audioPrivacy=StoryAudioPrivacy()
     @StateObject private var operations = PulseRoomOperations()
     @State private var ownerEpoch: UUID
     @State private var deleteError: String?
     @Environment(\.scenePhase) private var scenePhase
     @State private var viewersStoryId: String?
+    @State private var viewersCursor: String?
     @State private var deleteStoryId: String?
     @State private var holdTask: Task<Void, Never>?
     @State private var videoProgress: Double = 0
     @State private var videoReadyID: String?
+    @State private var photoAttempt=UUID()
+    @State private var displayedPhoto:PhotoKey?
+    @State private var failedPhoto:PhotoKey?
+
+    private struct PhotoKey:Hashable{
+        let story:String,path:String
+        let account:UUID,attempt:UUID,gateway:URL
+    }
+
+    private func needsPhoto(_ current:StoryViewerMachine.FlatStory)->Bool{
+        current.story.kind != "video" && (current.isImage || current.story.kind=="image" || current.story.kind=="photo")
+    }
 
     init(session: PulseSession, stories: StoriesSessionModel, startUserId: String?, onClose: @escaping () -> Void) {
         self.session = session
@@ -37,8 +51,34 @@ struct StoryViewerView: View {
     }
 
     private var playbackBlocked: Bool { scenePhase != .active || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
+    private var currentPhoto:PhotoKey?{
+        guard let current=machine.state.current,needsPhoto(current),let path=current.story.imagePath,!path.isEmpty else{return nil}
+        return PhotoKey(story:current.id,path:path,account:ownerEpoch,attempt:photoAttempt,gateway:session.api.baseURL)
+    }
+    private func authorizedPhotoURL(_ key:PhotoKey)->URL?{
+        let base=key.gateway.absoluteString.hasSuffix("/") ? String(key.gateway.absoluteString.dropLast()) : key.gateway.absoluteString
+        let raw=key.path.hasPrefix(base+"/") ? String(key.path.dropFirst(base.count)) : key.path
+        let relative:String
+        if raw=="/api/v2/stories/\(key.story)/media",
+           key.story.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil {
+            relative=raw
+        }else{
+            let prefix="/api/uploads/"
+            let file=raw.hasPrefix(prefix) ? String(raw.dropFirst(prefix.count)) : raw
+            guard file.range(of:"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,180}$",options:.regularExpression) != nil else{return nil}
+            relative=prefix+file
+        }
+        return URL(string:base+relative)
+    }
+
+    private var photoReady:Bool{currentPhoto.map{$0==displayedPhoto} ?? false}
+    private var waitingForPhoto:Bool{machine.state.current.map{needsPhoto($0) && !photoReady} ?? false}
+    private var autoPlaybackBlocked:Bool{playbackBlocked||waitingForPhoto}
+    private func resetPhoto(){
+        photoAttempt=UUID();displayedPhoto=nil;failedPhoto=nil
+    }
     private var markTaskId: String {
-        "\(ownerEpoch)|\(session.sessionGeneration)|\(playbackBlocked)|\(machine.state.pendingMark?.storyId ?? "")|\(machine.state.pendingMark?.attempt ?? 0)|\(videoReadyID ?? "")"
+        "\(ownerEpoch)|\(session.sessionGeneration)|\(playbackBlocked)|\(machine.state.pendingMark?.storyId ?? "")|\(machine.state.pendingMark?.attempt ?? 0)|\(videoReadyID ?? "")|\(photoAttempt)|\(photoReady)"
     }
     private var playbackNow: Int64 { Int64(ProcessInfo.processInfo.systemUptime * 1000) }
     @State private var viewersOpen = false
@@ -67,7 +107,7 @@ struct StoryViewerView: View {
                 }
                 .offset(y: dragY)
 
-                if machine.state.paused && !dragging {
+                if machine.state.paused && !dragging && !waitingForPhoto {
                     Text("Paused")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.white)
@@ -97,9 +137,9 @@ struct StoryViewerView: View {
                 do { try await Task.sleep(nanoseconds: 1_000_000_000) } catch { break }
             }
         }
-        .task(id: playbackBlocked) {
-            machine.setPlaybackBlocked(playbackBlocked, nowMs: playbackNow)
-            guard !playbackBlocked else { return }
+        .task(id: autoPlaybackBlocked) {
+            machine.setPlaybackBlocked(autoPlaybackBlocked, nowMs: playbackNow)
+            guard !autoPlaybackBlocked else { return }
             while !Task.isCancelled {
                 if machine.state.current?.story.kind != "video" {
                     machine.tick(nowMs: playbackNow)
@@ -108,7 +148,7 @@ struct StoryViewerView: View {
             }
         }
         .onChange(of: machine.state.current?.id) { _, id in
-            videoProgress = 0; videoReadyID = nil
+            videoProgress = 0; videoReadyID = nil; resetPhoto()
             if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
             if constellation?.id != id{constellation=nil}
         }
@@ -120,12 +160,16 @@ struct StoryViewerView: View {
                 dragStart = .distantPast
                 dragY = 0
                 machine.holdEnd(nowMs: playbackNow)
+                machine.leaveOffFeedStory()
             }
-            machine.setPlaybackBlocked(playbackBlocked, nowMs: playbackNow)
+            machine.setPlaybackBlocked(autoPlaybackBlocked, nowMs: playbackNow)
         }
+        .onChange(of:playbackBlocked){_,blocked in if blocked{resetPhoto()}}
         .task(id: markTaskId) {
-            guard !playbackBlocked, let mark = machine.state.pendingMark else { return }
-            if let active = machine.state.current, active.story.kind == "video", videoReadyID != active.id { return }
+            guard !playbackBlocked,let mark=machine.state.pendingMark,let active=machine.state.current,
+                  mark.storyId==active.id else{return}
+            if active.story.kind=="video" && videoReadyID != active.id{return}
+            if needsPhoto(active) && !photoReady{return}
             await markViewed(mark)
         }
         .onChange(of: session.sessionGeneration) { _, _ in operations.stop(); onClose() }
@@ -155,9 +199,16 @@ struct StoryViewerView: View {
         .sheet(item:$constellation){target in
             StarlinkSheet(session:session,target:target,ownerEpoch:ownerEpoch,
                 available:Set(machine.state.flat.filter{$0.userId==target.author}.map(\.id)),
-                onClose:{constellation=nil},onOpen:{id in constellation=nil;machine.jump(to:id)})
+                gateway:session.api.baseURL,onClose:{constellation=nil},onOpen:{id,item in
+                    guard scenePhase == .active, session.sessionGeneration == ownerEpoch,
+                          constellation?.id == target.id, machine.state.current?.id == target.id else { return }
+                    if let item { machine.openLinked(root:target.id,author:target.author,item:item,nowMs:Int64(Date().timeIntervalSince1970 * 1000)) }
+                    else { machine.jump(to:id) }
+                    constellation=nil
+                })
                 .presentationDetents([.large])
         }
+        .modifier(StoryAudioProtection(privacy:audioPrivacy))
     }
 
     // stage
@@ -167,9 +218,11 @@ struct StoryViewerView: View {
         if current.story.kind == "video" {
             ZStack(alignment: .bottom) {
                 if let path = current.story.videoPath {
-                    StoryVideoStage(api: session.api, storyID: current.id, path: path,
-                                    paused: playbackBlocked || machine.state.paused, soundtrack: current.story.music,
-                                    videoSticker: current.story.videoSticker, videoFilter: current.story.videoFilter) { fraction, playing in
+                    let api = session.api
+                    StoryVideoStage(storyID: current.id, paused: playbackBlocked || machine.state.paused,
+                                    soundtrack: current.story.music, videoSticker: current.story.videoSticker,
+                                    videoFilter: current.story.videoFilter,audioPrivacy:audioPrivacy,
+                                    load: { try await api.downloadStoryVideo(id: current.id, path: path) }) { fraction, playing in
                         guard session.sessionGeneration == ownerEpoch, machine.state.current?.id == current.id else { return }
                         videoProgress = fraction
                         if playing { videoReadyID = current.id }
@@ -188,19 +241,37 @@ struct StoryViewerView: View {
                         .padding(.horizontal, 24).padding(.bottom, 42)
                 }
             }
-        } else if current.isImage, let path = current.story.imagePath {
-            ZStack(alignment: .bottom) {
-                // R44 - authenticated media fetch (revocable URLs). The
-                // story's 24h lifetime is its own revocation on the server.
-                PulseMediaImage(url: PulseEndpoints.mediaURL(path)) { image in
-                    Image(uiImage: image).resizable().scaledToFit()
-                } placeholder: {
-                    ZStack {
-                        Color.black
-                    }
+        } else if needsPhoto(current) {
+            ZStack(alignment:.bottom) {
+                Group {
+                    if session.sessionGeneration==ownerEpoch && !playbackBlocked {
+                        if let key=currentPhoto,let url=authorizedPhotoURL(key),failedPhoto != key{
+                            PulseMediaImage(url:url,requireFreshAuthorization:true,onFailure:{
+                                if currentPhoto==key && !playbackBlocked && session.sessionGeneration==key.account{
+                                    failedPhoto=key;displayedPhoto=nil
+                                }
+                            }){image in
+                                Image(uiImage:image).resizable().scaledToFit()
+                                    .task(id:key){
+                                        await Task.yield()
+                                        guard !Task.isCancelled,currentPhoto==key,!playbackBlocked,session.sessionGeneration==key.account else{return}
+                                        displayedPhoto=key
+                                    }
+                            }placeholder:{
+                                ZStack{Color.black;ProgressView().tint(.white)}
+                            }
+                            .accessibilityLabel(caption.isEmpty ? "Story photo" : caption)
+                            .id(key)
+                        }else{
+                            VStack(spacing:12){
+                                Text("Photo unavailable").foregroundStyle(.white)
+                                if currentPhoto.flatMap(authorizedPhotoURL) != nil{Button("Try again"){resetPhoto()}.buttonStyle(.bordered)}
+                                Button("Next story"){machine.tapNext()}.buttonStyle(.bordered)
+                            }.padding(24)
+                        }
+                    }else{Color.black}
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityLabel(caption.isEmpty ? "Story photo" : caption)
+                .frame(maxWidth:.infinity,maxHeight:.infinity)
 
                 if !caption.isEmpty {
                     Text(caption)
@@ -240,7 +311,7 @@ struct StoryViewerView: View {
     private func header(for current: StoryViewerMachine.FlatStory) -> some View {
         VStack(spacing: 10) {
             bars(for: current)
-            if !playbackBlocked && current.story.kind != "video" { StoryMusicPreview(track: current.story.music).id(current.id) }
+            if !autoPlaybackBlocked && current.story.kind != "video" { StoryMusicPreview(track:current.story.music,audioPrivacy:audioPrivacy).id(current.id) }
             HStack(spacing: 10) {
                 RowAvatar(name: current.userName, colorName: current.userColor, size: 34)
                 VStack(alignment: .leading, spacing: 1) {
@@ -270,6 +341,7 @@ struct StoryViewerView: View {
                             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
                             let accepted = await stories.deleteStory(id: id)
                             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
+                            if accepted, machine.state.linkedOnly?.id == id { machine.leaveOffFeedStory() }
                             if !accepted { deleteError = "Deletion wasn't confirmed. Reconnect and try again. Tap to resume." }
                             return accepted
                         })
@@ -293,6 +365,7 @@ struct StoryViewerView: View {
                         Button {
                             PulseHaptics.tap()
                             confirmDelete = false
+                            viewersCursor = nil
                             viewersStoryId = current.id
                             stories.resetViewers()
                             viewersOpen = true
@@ -352,7 +425,7 @@ struct StoryViewerView: View {
 
     /// Progress bars - CURRENT GROUP only (done / animated / future).
     private func bars(for current: StoryViewerMachine.FlatStory) -> some View {
-        let groupStories = machine.state.flat.filter { $0.groupIndex == current.groupIndex }
+        let groupStories = machine.state.linkedOnly == nil ? machine.state.flat.filter { $0.groupIndex == current.groupIndex } : [current]
         return HStack(spacing: 4) {
             ForEach(groupStories) { item in
                 let fraction: CGFloat = item.storyIndexInGroup < current.storyIndexInGroup
@@ -451,19 +524,27 @@ struct StoryViewerView: View {
     // view marking (D6)
 
     private func markViewed(_ mark: StoryViewerMachine.PendingMark) async {
-        guard !Task.isCancelled, session.sessionGeneration == ownerEpoch, !playbackBlocked else { return }
+        guard !Task.isCancelled,session.sessionGeneration==ownerEpoch,!playbackBlocked,
+              let visible=machine.state.current,visible.id==mark.storyId,
+              PulseFormat.date(visible.story.expiresAt).map({$0>Date()}) == true,
+              !needsPhoto(visible)||photoReady else{return}
         let api = session.api
         // Section 9 item 9: the mark is journaled BEFORE the wire and the row
         // leaves ONLY on a confirmed ack (or a permanent refusal), so the
         // retry lifetime outlives this viewer's dismissal AND process death.
         let journal = PulseSection8Journal.shared
-        let intent = journal.enqueue(owner: api.userId, kind: "story-view", targetId: mark.storyId)
+        guard let expiresAt=visible.story.expiresAt else{return}
+        let gateway=api.baseURL.absoluteString
+        let payload=["_gateway":gateway,"expiresAt":expiresAt]
+        let intent=journal.pending(owner:api.userId).first{
+            $0.kind=="story-view" && $0.targetId==mark.storyId && $0.payload==payload
+        } ?? journal.enqueue(owner:api.userId,kind:"story-view",targetId:mark.storyId,payload:payload)
         do {
             let receipt = try await api.markStoryViewed(id: mark.storyId)
             // The API call guarantees a non-negative viewCount before returning.
             let count = receipt.viewCount ?? 0
-            guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
-            journal.confirm(owner: api.userId, clientId: intent.clientId)
+            guard !Task.isCancelled,session.sessionGeneration==ownerEpoch,session.api.baseURL==api.baseURL else{return}
+            journal.confirm(owner:api.userId,clientId:intent.clientId)
             stories.markViewedLocally(storyId: mark.storyId, viewCount: count)
             machine.viewMarkOk(storyId: mark.storyId, viewCount: count)
         } catch let failure as PulseAPIClient.Failure
@@ -495,7 +576,7 @@ struct StoryViewerView: View {
                             } else if let error = stories.viewersError {
                                 Text(error).font(.system(size: 13)).foregroundStyle(.secondary).multilineTextAlignment(.center).padding()
                             } else {
-                                Text("No views yet")
+                                Text(viewersCursor == nil ? "No views yet" : "No visible viewers on this page")
                                     .font(.system(size: 13, weight: .medium))
                                     .foregroundStyle(.secondary)
                             }
@@ -534,26 +615,34 @@ struct StoryViewerView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                if !stories.viewers.isEmpty, let error = stories.viewersError {
-                    Text(error).font(.system(size: 12)).foregroundStyle(.white).padding(12)
-                        .frame(maxWidth: .infinity).background(PulseTheme.emberChrome)
+                if viewersCursor != nil || stories.viewersNextCursor != nil {
+                    HStack {
+                        if viewersCursor != nil {
+                            Button("First page") { stories.resetViewers(); viewersCursor = nil }
+                        }
+                        if let next = stories.viewersNextCursor {
+                            Button("Next page") { stories.resetViewers(); viewersCursor = next }
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(8)
+                    .background(PulseTheme.emberChrome)
                 }
             }
             // PULSE EMBER (EMB-I): the sheet subtree pins dark on the ground.
             .environment(\.colorScheme, .dark)
             .tint(.white)
-            .navigationTitle("Viewers · \(stories.viewers.count)")
+            .navigationTitle("Viewers")
             .navigationBarTitleDisplayMode(.inline)
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .task(id: "\(viewersOpen)|\(scenePhase == .active)|\(viewersStoryId ?? "")|\(session.sessionGeneration)") {
-            guard scenePhase == .active, session.sessionGeneration == ownerEpoch else { return }
-            // D7: poll every ≤5s while the sheet is open - the count badge
-            // refreshes from each tick.
-            while viewersOpen && !Task.isCancelled {
+        .task(id: "\(viewersOpen)|\(scenePhase == .active)|\(viewersStoryId ?? "")|\(viewersCursor ?? "")|\(session.sessionGeneration)") {
+            guard scenePhase == .active, session.sessionGeneration == ownerEpoch else { stories.resetViewers(); return }
+            let requested = viewersCursor
+            while viewersOpen && !Task.isCancelled && requested == viewersCursor {
                 if let id = viewersStoryId {
-                    await stories.loadViewers(storyId: id)
+                    await stories.loadViewers(storyId: id, cursor: requested)
                 }
                 do { try await Task.sleep(nanoseconds: 5_000_000_000) } catch { break }
             }
@@ -571,28 +660,52 @@ private struct StarlinkSheet:View {
     let target:StarlinkTarget
     let ownerEpoch:UUID
     let available:Set<String>
+    let gateway:URL
     let onClose:()->Void
-    let onOpen:(String)->Void
+    let onOpen:(String,WireStoryItem?)->Void
+    @Environment(\.scenePhase) private var phase
     @State private var graph:StarlinkGraph?
     @State private var error:String?
     @State private var actionError:String?
     @State private var retry=0
+    @State private var candidateCursor:String?
     private struct Intent:Equatable{let id:String;let expected:Bool}
     @State private var intent:Intent?
-    private var current:Bool{!Task.isCancelled && session.sessionGeneration==ownerEpoch && session.api.userId==session.viewer?.id}
+    @State private var opening:String?
+    @State private var retryOpen:String?
+    private var busy:Bool { intent != nil || opening != nil }
+    private var ownsSession:Bool{!Task.isCancelled && session.sessionGeneration==ownerEpoch &&
+        session.api.baseURL==gateway && session.api.userId==session.viewer?.id}
+    private var current:Bool{ownsSession && phase == .active}
     var body:some View{
         NavigationStack{
             ScrollView{
                 VStack(alignment:.leading,spacing:16){
-                    if let error{
+                    if candidateCursor != nil && current{
+                        Button("Most recent stories"){
+                            graph=nil;error=nil;actionError=nil;candidateCursor=nil
+                        }.disabled(busy)
+                    }
+                    if !current{
+                        Text("Starlink refreshes when you return.").foregroundStyle(.secondary)
+                    }else if let error{
                         Text(error).foregroundStyle(.secondary)
                         Button("Retry"){retry+=1}
-                    }else if let g=graph{
+                    }else if let g=graph,g.candidateCursor==candidateCursor{
                         Text(g.canEdit ? "Connect your active stories into a constellation. Up to three links per story." : "The author’s active story constellation.")
                             .font(.subheadline).foregroundStyle(.secondary)
-                        StarlinkCanvas(graph:g,onSelect:{id in if current && intent==nil && id != target.id && available.contains(id){onOpen(id)}})
-                        if g.hasMore{Text("Showing the selected story and up to 23 recent stories.").font(.caption).foregroundStyle(.secondary)}
-                        if g.nodes.count==1{Text("Post another story to begin a constellation.").font(.subheadline)}
+                        let destinations=Set(g.nodes.filter { $0.id != target.id && (available.contains($0.id) || g.linked(target.id,$0.id)) }.map(\.id))
+                        StarlinkCanvas(graph:g, openable: busy ? [] : destinations, onSelect:open)
+                        if g.hasMore{Text("Showing the selected story, linked stories, and a limited page of active stories.").font(.caption).foregroundStyle(.secondary)}
+                        if let next=g.nextCandidatesCursor{
+                            Button("Older active stories"){
+                                guard current else{return}
+                                graph=nil;error=nil;actionError=nil;candidateCursor=next
+                            }.disabled(busy)
+                        }
+                        if g.nodes.count==1{
+                            Text(candidateCursor==nil ? "Post another story to begin a constellation." : "No older active stories on this page.").font(.subheadline)
+                        }
                         ForEach(Array(g.nodes.enumerated()),id:\.element.id){index,node in
                             let active=node.id==target.id,connected=g.linked(target.id,node.id)
                             HStack{
@@ -601,12 +714,16 @@ private struct StarlinkSheet:View {
                                     Text(active ? "Current story" : connected ? "Linked" : "Unlinked").font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
-                                if !active && available.contains(node.id){Button("Open"){if current{onOpen(node.id)}}.buttonStyle(.bordered).disabled(intent != nil)}
-                                if !active && g.canEdit{Button(connected ? "Unlink":"Link"){intent=Intent(id:node.id,expected:connected)}.buttonStyle(.borderedProminent).disabled(intent != nil)}
+                                if !active && destinations.contains(node.id){Button("Open"){open(node.id)}.buttonStyle(.bordered).disabled(busy)}
+                                if !active && g.canEdit{Button(connected ? "Unlink":"Link"){
+                                    if current && graph?.linked(target.id,node.id)==connected{intent=Intent(id:node.id,expected:connected)}
+                                }.buttonStyle(.borderedProminent).disabled(busy)}
                             }
                             Divider()
                         }
                         if intent != nil{ProgressView("Saving link…")}
+                        if opening != nil{ProgressView("Opening story…")}
+                        if let retryOpen,g.linked(target.id,retryOpen){Button("Retry opening"){open(retryOpen)}.disabled(busy)}
                         if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
                     }else{ProgressView("Finding stars…").frame(maxWidth:.infinity)}
                 }.padding(20)
@@ -614,49 +731,76 @@ private struct StarlinkSheet:View {
             .navigationTitle("Starlink").navigationBarTitleDisplayMode(.inline)
             .toolbar{ToolbarItem(placement:.cancellationAction){Button("Close",action:onClose)}}
         }
-        .task(id:"\(retry):\(intent != nil)"){
-            guard intent==nil else{return}
+        .task(id:"\(retry):\(intent != nil):\(phase):\(candidateCursor ?? "")"){
+            guard current,intent==nil else{return}
             while current{
                 await refresh()
                 do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
             }
         }
         .task(id:intent){await save()}
+        .task(id:opening){await openReviewedLink()}
+        .onChange(of:phase){_,fresh in
+            if fresh != .active { opening=nil;retryOpen=nil;graph=nil;error=nil;actionError=nil }
+        }
+    }
+    private func open(_ id:String){
+        guard let graph,current,!busy,id != target.id,graph.nodes.contains(where:{$0.id==id}) else{return}
+        actionError=nil;retryOpen=nil
+        if graph.linked(target.id,id){opening=id}
+        else if available.contains(id){onOpen(id,nil)}
+    }
+    private func openReviewedLink() async{
+        guard current,let id=opening else{return}
+        defer{if ownsSession,opening==id{opening=nil}}
+        let api=session.api
+        do{
+            let item=try await api.openLinkedStory(root:target.id,target:id,author:target.author)
+            guard current,opening==id else{return}
+            onOpen(id,item)
+        }catch{
+            if current,opening==id{retryOpen=id;actionError="Could not open this linked story."}
+        }
     }
     private func refresh() async{
         guard current else{return}
-        let api=session.api
+        let api=session.api,requested=candidateCursor
         do{
-            let result=try await api.starlinkGraph(storyId:target.id)
-            guard current else{return}
+            let result=try await api.starlinkGraph(storyId:target.id,candidateCursor:requested)
+            guard current,requested==candidateCursor else{return}
             graph=result.flatMap{$0.authorId==target.author ? $0:nil}
             error=graph==nil ? "Starlink is unavailable for this story.":nil
         }catch{
-            if current{graph=nil;self.error="Could not load Starlink."}
+            if current && requested==candidateCursor{graph=nil;self.error="Could not load Starlink."}
         }
     }
     private func save() async{
-        guard current,let pending=intent else{return}
+        guard ownsSession,let pending=intent else{return}
+        defer{if ownsSession{intent=nil}}
+        guard current else{return}
         let api=session.api
         actionError=nil
-        defer{if current{intent=nil}}
         do{
             let result=try await api.starlinkChange(storyId:target.id,targetId:pending.id,linked:!pending.expected,expected:pending.expected)
             guard current else{return}
-            if result.authorId==target.author{graph=result;error=nil}
+            if result.authorId==target.author{candidateCursor=nil;graph=result;error=nil}
             else{graph=nil;error="Story changed."}
         }catch{if current{actionError="Link not confirmed. Refresh and try again."}}
     }
 }
 private struct StarlinkCanvas:View {
     let graph:StarlinkGraph
+    let openable: Set<String>
     let onSelect:(String)->Void
     private func position(_ index:Int,_ size:CGSize)->CGPoint{
-        let n=graph.nodes.count,outer=n<=12 || index<12
-        let count=n<=12 ? n : outer ? 12 : n-12
-        let i=outer ? index:index-12
-        let angle=2*Double.pi*Double(i)/Double(max(1,count))-Double.pi/2
-        let radius=min(size.width,size.height)*0.39*(outer ? 1:0.5)
+        let n = graph.nodes.count
+        if n <= 1 { return CGPoint(x: size.width / 2, y: size.height / 2) }
+        let outerCount = n <= 12 ? n : min(16, (n * 2 + 2) / 3)
+        let outer = index < outerCount
+        let count = outer ? outerCount : n - outerCount
+        let slot = outer ? Double(index) : Double(index - outerCount) + 0.5
+        let angle = 2 * Double.pi * slot / Double(count) - Double.pi / 2
+        let radius = min(size.width,size.height) * 0.39 * (outer ? 1 : 0.53)
         return CGPoint(x:size.width/2+CGFloat(cos(angle))*radius,y:size.height/2+CGFloat(sin(angle))*radius)
     }
     var body:some View{
@@ -680,7 +824,11 @@ private struct StarlinkCanvas:View {
                             Circle().fill(active ? Color(red:0.95,green:0.86,blue:0.66):Color(red:0.47,green:0.59,blue:0.72)).frame(width:active ? 26:22,height:active ? 26:22)
                             Text("\(i+1)").font(.system(size:10,weight:.bold)).foregroundStyle(Color.black.opacity(0.85))
                         }
-                    }.buttonStyle(.plain).position(position(i,geo.size)).accessibilityLabel("Story \(i+1), \(node.label)")
+                    }.buttonStyle(.plain)
+                        .disabled(!openable.contains(node.id))
+                        .position(position(i,geo.size))
+                        .accessibilityLabel("Story \(i+1), \(node.label)")
+                        .accessibilityValue(active ? "Current story" : openable.contains(node.id) ? "Openable" : "Not in this feed")
                 }
             }
         }.frame(height:240)
@@ -688,15 +836,82 @@ private struct StarlinkCanvas:View {
 }
 
 
+/// One viewer-wide latch. Headphone loss immediately silences both owned
+/// tracks, and the video stays silent across subsequent stories in that viewer.
 @MainActor
-private struct StoryVideoStage: View {
-    let api: PulseAPIClient
+final class StoryAudioPrivacy:ObservableObject {
+    @Published private(set) var watching=false
+    @Published private(set) var videoSilenced=false
+    @Published private(set) var routeLoss=UUID()
+    private let token=UUID()
+    private var active:[UUID:()->Void]=[:]
+
+    func claim(_ stop:@escaping ()->Void)->(()->Void)?{
+        guard watching else{return nil}
+        if active.isEmpty{
+            guard PulseAudioOwnership.shared.acquirePlayback(token,pause:{[weak self] in
+                if Thread.isMainThread{
+                    MainActor.assumeIsolated{self?.silence()}
+                }else{
+                    DispatchQueue.main.async{self?.silence()}
+                }
+            }) else{return nil}
+        }
+        let id=UUID()
+        active[id]=stop
+        return {[weak self] in
+            guard let self,self.active.removeValue(forKey:id) != nil,self.active.isEmpty else{return}
+            PulseAudioOwnership.shared.release(self.token)
+        }
+    }
+
+    func silence(routeChanged:Bool=false){
+        videoSilenced=true
+        let stops=Array(active.values)
+        active.removeAll()
+        stops.forEach{$0()}
+        if !stops.isEmpty{PulseAudioOwnership.shared.release(token)}
+        if routeChanged{routeLoss=UUID()}
+    }
+
+    func foreground(_ activeNow:Bool){
+        watching=activeNow
+        if !activeNow,!active.isEmpty{silence()}
+    }
+
+    func allowVideo(){if watching{videoSilenced=false}}
+}
+
+/// Respond only to output loss, not an explicit system route override.
+private struct StoryAudioProtection:ViewModifier {
+    let privacy:StoryAudioPrivacy?
+    @Environment(\.scenePhase) private var phase
+    func body(content:Content)->some View{
+        content
+            .onChange(of:phase,initial:true){_,next in privacy?.foreground(next == .active)}
+            .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.routeChangeNotification).receive(on:DispatchQueue.main)){note in
+                guard let privacy,privacy.watching,PulseMediaRouteLoss.disconnected(note) else{return}
+                privacy.silence(routeChanged:true)
+            }
+            .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.interruptionNotification).receive(on:DispatchQueue.main)){note in
+                guard let privacy,privacy.watching,let raw=note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                      AVAudioSession.InterruptionType(rawValue:raw) == .began else{return}
+                privacy.silence()
+            }
+            .onDisappear{privacy?.foreground(false)}
+    }
+}
+
+@MainActor
+struct StoryVideoStage: View {
     let storyID: String
-    let path: String
     let paused: Bool
     let soundtrack: String?
     let videoSticker: String?
     let videoFilter: String?
+    @ObservedObject var audioPrivacy:StoryAudioPrivacy
+    var muted = false
+    let load: () async throws -> URL
     let onProgress: (Double, Bool) -> Void
     let onFinish: () -> Void
 
@@ -704,8 +919,11 @@ private struct StoryVideoStage: View {
     @State private var localFile: URL?
     @State private var unavailable = false
     @State private var presentationSize = CGSize.zero
+    @Environment(\.scenePhase) private var phase
+    @State private var releaseVideoAudio:(()->Void)?
 
     private var shouldPlay: Bool { player != nil && !paused && !unavailable }
+    private var wantsVideoAudio:Bool { shouldPlay && !muted && phase == .active && audioPrivacy.watching && !audioPrivacy.videoSilenced }
 
     var body: some View {
         ZStack {
@@ -727,22 +945,35 @@ private struct StoryVideoStage: View {
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }.allowsHitTesting(false)
                 }
-                if !paused {
-                    StoryMusicPreview(track: soundtrack, mixWithVideo: true) { audible in
+                if !paused && !muted {
+                    StoryMusicPreview(track:soundtrack,mixWithVideo:true,audioPrivacy:audioPrivacy) { audible in
                         player.volume = audible ? 0.25 : 1
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(.leading, 20)
                     .padding(.bottom, 106)
                 }
+                if !paused && !muted && audioPrivacy.videoSilenced {
+                    Button {
+                        audioPrivacy.allowVideo()
+                    } label:{
+                        Label("Play video sound",systemImage:"speaker.wave.2")
+                            .font(.caption.weight(.semibold)).foregroundStyle(.white)
+                            .padding(.horizontal,12).padding(.vertical,8)
+                            .background(Capsule().fill(Color.black.opacity(0.55)))
+                    }
+                    .buttonStyle(.plain).disabled(!audioPrivacy.watching)
+                    .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.bottomTrailing)
+                    .padding(.trailing,20).padding(.bottom,106)
+                }
             } else {
                 ProgressView().tint(.white)
             }
         }
-        .accessibilityLabel("Video story")
+        .accessibilityLabel(muted ? "Video editor preview" : "Video story")
         .task(id: storyID) {
             do {
-                let file = try await api.downloadStoryVideo(id: storyID, path: path)
+                let file = try await load()
                 guard !Task.isCancelled else {
                     try? FileManager.default.removeItem(at: file)
                     return
@@ -756,6 +987,7 @@ private struct StoryVideoStage: View {
                 try Task.checkCancellation()
                 let engine = AVPlayer(playerItem: item)
                 engine.actionAtItemEnd = .pause
+                engine.isMuted = true
                 player = engine
             } catch is CancellationError {
                 return
@@ -763,8 +995,17 @@ private struct StoryVideoStage: View {
                 if !Task.isCancelled { unavailable = true }
             }
         }
-        .onChange(of: shouldPlay, initial: true) { _, play in
-            if play { player?.play() } else { player?.pause() }
+        .onChange(of:shouldPlay,initial:true){_,play in
+            if play{player?.play()}else{player?.pause()}
+        }
+        .onChange(of:wantsVideoAudio,initial:true){_,enabled in
+            syncVideoAudio(enabled)
+        }
+        .onChange(of:audioPrivacy.routeLoss){_,_ in
+            // AVPlayer may have paused itself after an unplug. Continue
+            // images only; explicitly keep the decoded audio path silent.
+            player?.isMuted=true
+            if shouldPlay && phase == .active{player?.play()}
         }
         .task(id: shouldPlay) {
             guard shouldPlay, let engine = player else { return }
@@ -792,7 +1033,25 @@ private struct StoryVideoStage: View {
         .onDisappear { cleanUp() }
     }
 
+    private func syncVideoAudio(_ enabled:Bool){
+        guard let player,enabled else{
+            player?.isMuted=true
+            releaseVideoAudio?();releaseVideoAudio=nil
+            return
+        }
+        if releaseVideoAudio==nil{
+            releaseVideoAudio=audioPrivacy.claim{
+                player.isMuted=true
+                releaseVideoAudio=nil
+            }
+        }
+        player.isMuted=releaseVideoAudio==nil
+        if releaseVideoAudio==nil{audioPrivacy.silence()}
+    }
+
     private func cleanUp() {
+        player?.isMuted=true
+        releaseVideoAudio?();releaseVideoAudio=nil
         player?.pause()
         player?.replaceCurrentItem(with: nil)
         player = nil
@@ -824,10 +1083,15 @@ private struct StoryVideoCanvas: UIViewRepresentable {
     }
 }
 
+@MainActor
 struct StoryMusicPreview: View {
     let track: String?
     var mixWithVideo = false
+    var audioPrivacy:StoryAudioPrivacy?=nil
     var onAudible: (Bool) -> Void = { _ in }
+    @StateObject private var localPrivacy=StoryAudioPrivacy()
+    @State private var releaseMusicAudio:(()->Void)?
+    private var privacy:StoryAudioPrivacy{audioPrivacy ?? localPrivacy}
     @Environment(\.scenePhase) private var phase
     @State private var player: AVAudioPlayer?
     @State private var job: Task<Void,Never>?
@@ -837,14 +1101,17 @@ struct StoryMusicPreview: View {
         if let track, ["dawn", "tide", "starlight"].contains(track) {
             Button {
                 if playing { stop(); return }
+                guard let release=privacy.claim({stop()}) else{failed=true;return}
+                releaseMusicAudio=release
                 playing = true; failed = false
                 job = Task {
                     let wav = await Task.detached(priority: .userInitiated) { AnuxeveAmbient.wav(track,duration:5) }.value
-                    guard !Task.isCancelled, phase == .active else { return }
+                    guard !Task.isCancelled else{return}
+                    guard playing,phase == .active,privacy.watching else{stop();return}
                     do {
                         let next = try AVAudioPlayer(data: wav)
                         if mixWithVideo { next.numberOfLoops = -1 }
-                        guard next.play() else { playing = false; failed = true; return }
+                        guard next.play() else { failed=true;stop();return }
                         player = next
                         onAudible(true)
                         if !mixWithVideo {
@@ -858,11 +1125,17 @@ struct StoryMusicPreview: View {
                     .font(.caption.weight(.semibold)).foregroundStyle(.white)
                     .padding(.horizontal,12).padding(.vertical,8).background(Capsule().fill(Color.black.opacity(0.5)))
             }.buttonStyle(.plain)
+            .disabled(!privacy.watching)
+            .modifier(StoryAudioProtection(privacy:audioPrivacy == nil ? localPrivacy:nil))
             .onDisappear { stop() }
             .onChange(of: phase) { _, next in if next != .active { stop() } }
             .onChange(of: track) { _, _ in stop() }
-            .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in stop() }
         }
     }
-    private func stop() { job?.cancel(); job = nil; player?.stop(); player = nil; playing = false; onAudible(false) }
+    private func stop() {
+        job?.cancel();job=nil
+        player?.volume=0;player?.stop();player=nil
+        releaseMusicAudio?();releaseMusicAudio=nil
+        playing=false;onAudible(false)
+    }
 }

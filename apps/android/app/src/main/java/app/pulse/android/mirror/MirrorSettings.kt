@@ -1,5 +1,12 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.ChatLocationPrivacy
+import app.pulse.domain.notify.MessageAlertStyle
+import app.pulse.domain.notify.MessageSoundPack
+import app.pulse.domain.notify.MessageVibration
+import app.pulse.domain.notify.PreviewAlertHook
+import app.pulse.ui.media.MagicGestureSensitivity
+import app.pulse.ui.media.MagicGestureDeviceSettings
 import android.content.Context
 import android.content.Intent
 import android.media.AudioFormat
@@ -99,7 +106,7 @@ import kotlinx.coroutines.delay
  * Zero mock numbers, zero dead rows.
  */
 
-private const val SETTINGS_VERSION = "0.2.1"
+private val SETTINGS_VERSION: String get() = app.pulse.android.BuildConfig.VERSION_NAME
 private const val GITHUB_URL = "https://github.com/GrapseeAgency/the-mystrious-chat-app"
 
 private enum class SettingsSection(val label: String, val glyph: String) {
@@ -108,9 +115,11 @@ private enum class SettingsSection(val label: String, val glyph: String) {
     Chat("Chat", "PChatCenteredDots"),
     Notifications("Notifications", "PBellRinging"),
     Privacy("Privacy & Security", "PShieldCheck"),
+    Connections("Connections", "PContacts"),
     Realtime("Real-time & Voice", "PBroadcast"),
     Accessibility("Accessibility", "PPersonArmsSpread"),
     Data("Data & Storage", "PDatabase"),
+    Support("Support", "PInfoLine"),
     About("About", "PInfoLine"),
 }
 
@@ -129,6 +138,7 @@ private data class ResolvedPrefs(
     val readReceipts: Boolean,
     val typingVisible: Boolean,
     val reducedMotion: Boolean,
+    val allowWhisperline: Boolean,
     val fxWebglMode: String,
 )
 
@@ -146,6 +156,7 @@ private fun WirePulsePrefs.resolvedOrDefaults(): ResolvedPrefs = ResolvedPrefs(
     readReceipts = readReceipts == true,
     typingVisible = typingVisible == true,
     reducedMotion = reducedMotion ?: false,
+    allowWhisperline = allowWhisperline ?: true,
     fxWebglMode = fxWebglMode ?: "off",
 )
 
@@ -240,31 +251,35 @@ internal fun MirrorSettingsScreen(
     onClose: () -> Unit,
 ) {
     val recoveryScope = androidx.compose.runtime.rememberCoroutineScope()
-    val recoveryRepository = remember(repository, viewerId) { repository.boundToCurrentAccount() }
+    val recoveryEpoch = repository.attachmentSessionKey()
+    val recoveryLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val recoveryRepository = remember(repository, viewerId, recoveryEpoch) { repository.boundToCurrentAccount() }
+    fun recoveryCurrent() = recoveryEpoch != null && repository.attachmentSessionKey() == recoveryEpoch &&
+        recoveryRepository.viewerId == viewerId &&
+        recoveryLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     val recoveryBusy = remember(recoveryRepository, viewerId) { androidx.compose.runtime.mutableStateMapOf<String, Boolean>() }
     var recoveryNotice by remember(recoveryRepository, viewerId) { mutableStateOf<String?>(null) }
     fun recover(row: app.pulse.domain.model.OutboxEntry, retry: Boolean) {
         if (recoveryBusy[row.clientId] == true) return
         val target = recoveryRepository
-        val owner = viewerId
-        if (target.viewerId != owner) return
+        if (!recoveryCurrent()) return
         recoveryBusy[row.clientId] = true
         recoveryNotice = null
         recoveryScope.launch {
             try {
-                if (target.viewerId != owner) return@launch
+                if (!recoveryCurrent()) return@launch
                 val notice = if (retry) {
-                    target.retryOutboxEntry(row.clientId).getOrThrow()
+                    target.retryOutboxEntryIfUnchanged(row).getOrThrow()
                     "Original message queued for retry."
                 } else if (target.discardOutboxEntryIfUnchanged(row)) {
                     "Recovery copy discarded. An in-flight send may still arrive."
                 } else "This saved message changed. Review its current state before discarding."
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (target.viewerId == owner) recoveryNotice = notice
+                if (recoveryCurrent()) recoveryNotice = notice
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                recoveryNotice = if (retry) error.message ?: "Couldn't retry this saved message." else "Couldn't discard this saved message. It has not been reported as removed."
+                if (recoveryCurrent()) recoveryNotice = if (retry) error.message ?: "Couldn't retry this saved message." else "Couldn't discard this saved message. It has not been reported as removed."
             } finally { recoveryBusy.remove(row.clientId) }
         }
     }
@@ -289,11 +304,30 @@ internal fun MirrorSettingsScreen(
     val listFilter by session.chatsListFilter.collectAsState()
     val uiTheme by session.uiTheme.collectAsState()
     val appearanceSaveFailed by session.appearanceSaveFailed.collectAsState()
+    val animationIntensity by session.animationIntensity.collectAsState()
+    val chatPhotoDownload by session.chatPhotoDownload.collectAsState()
+    val messageAlertStyle by session.messageAlertStyle.collectAsState()
+    val messageAlertSaveFailed by session.messageAlertSaveFailed.collectAsState()
+    val chatPhotoQuality by session.chatPhotoQuality.collectAsState()
+    val photoQualityFailed by session.photoQualityFailed.collectAsState()
+    val textSizeFloor by session.textSizeFloor.collectAsState()
+    val raisedContrast by session.raisedContrast.collectAsState()
+    val contrastSaveFailed by session.contrastSaveFailed.collectAsState()
+    val textSizeSaveFailed by session.textSizeSaveFailed.collectAsState()
+    val photoDownloadSaveFailed by session.photoDownloadSaveFailed.collectAsState()
+    val motionSaveFailed by session.motionSaveFailed.collectAsState()
     val navStyle by session.navStyle.collectAsState()
     val darkOverride by session.darkOverride.collectAsState()
-    val draftSnapshots by repository.observeDrafts().collectAsState(initial = emptyMap())
-    val drafts = draftSnapshots.filterValues { it.isNotBlank() }
-    val outbox by repository.observeOutbox().collectAsState(initial = emptyList())
+    val draftSnapshots by repository.observeDrafts().collectAsState(initial = null)
+    val drafts = draftSnapshots?.filterValues { it.isNotBlank() }
+    val outbox by repository.observeOutbox().collectAsState(initial = null)
+    val localRecovery: @Composable () -> Unit = {
+        MirrorComposerRecovery(repository,viewerId)
+        MirrorLocalRecovery(repository, viewerId, drafts, outbox,
+            onDiscard = { row -> recover(row, retry = false) },
+            onRetry = { row -> recover(row, retry = true) },
+            busy = recoveryBusy.keys.toSet(), recoveryNotice = recoveryNotice)
+    }
     val connected by repository.observeConnected().collectAsState(initial = false)
     val presence by repository.observePresence().collectAsState(initial = emptySet())
 
@@ -336,9 +370,11 @@ internal fun MirrorSettingsScreen(
             else -> "Alerts off"
         },
         SettingsSection.Privacy to if (prefs.readReceipts) "Read receipts on" else "Read receipts off",
+        SettingsSection.Connections to "Spark, Flare, limits, and circles",
         SettingsSection.Realtime to if (connected) "${presence.size} online" else "Offline",
         SettingsSection.Accessibility to if (prefs.reducedMotion) "Reduced motion" else "Full motion",
         SettingsSection.Data to "${drafts.size} drafts · ${outbox.size} queued",
+        SettingsSection.Support to "Help, requests, and issue reports",
         SettingsSection.About to "v$SETTINGS_VERSION",
     )
 
@@ -393,6 +429,7 @@ internal fun MirrorSettingsScreen(
                         settingsRootRow(SettingsSection.Account, hints) { section = SettingsSection.Account }
                         settingsRootRow(SettingsSection.Appearance, hints) { section = SettingsSection.Appearance }
                         settingsRootRow(SettingsSection.Chat, hints) { section = SettingsSection.Chat }
+                        settingsRootRow(SettingsSection.Connections, hints) { section = SettingsSection.Connections }
                         settingsRootRow(SettingsSection.Notifications, hints) { section = SettingsSection.Notifications }
                     }
                     SettingsGroup("System") {
@@ -404,10 +441,11 @@ internal fun MirrorSettingsScreen(
                         settingsRootRow(SettingsSection.Data, hints) { section = SettingsSection.Data }
                     }
                     SettingsGroup("About") {
+                        settingsRootRow(SettingsSection.Support, hints) { section = SettingsSection.Support }
                         settingsRootRow(SettingsSection.About, hints) { section = SettingsSection.About }
                     }
                     Text(
-                        "Pulse v$SETTINGS_VERSION - every control here is live.",
+                        "Installed version · v$SETTINGS_VERSION",
                         color = settingsSecondaryInk,
                         fontSize = 11.sp,
                         textAlign = TextAlign.Center,
@@ -471,6 +509,8 @@ internal fun MirrorSettingsScreen(
                             darkOverride = darkOverride,
                             uiTheme = uiTheme,
                             appearanceSaveFailed = appearanceSaveFailed,
+                            animationIntensity=animationIntensity,motionSaveFailed=motionSaveFailed,
+                            onIntensity=session::setAnimationIntensity,
                             navStyle = navStyle,
                             fxMode = prefs.fxWebglMode,
                             onColorMode = { value -> session.setDarkOverride(value) },
@@ -479,22 +519,24 @@ internal fun MirrorSettingsScreen(
                             onRestoreAppearance = { session.setUiTheme(PulseUiTheme.GLASS.id) },
                         )
                         SettingsSection.Chat -> ChatSection(
+                            repository = repository,
+                            owner = viewerId,
                             prefs = prefs,
                             listFilter = listFilter,
-                            drafts = drafts.size,
-                            outbox = outbox,
-                            onDiscard = { row -> recover(row, retry = false) },
-                            onRetry = { row -> recover(row, retry = true) },
-                            busy = recoveryBusy.keys.toSet(),
-                            recoveryNotice = recoveryNotice,
-                            composerRecovery = { MirrorComposerRecovery(repository,viewerId) },
+                            localRecovery = localRecovery,
                             onPrefs = { savePrefs(it) },
                             onListFilter = { value -> session.setChatsListFilter(value) },
                         )
                         SettingsSection.Notifications -> NotificationsSection(
+                            repository = repository,
+                            owner = viewerId,
                             prefs = prefs,
                             soundOn = soundOn,
                             hapticsOn = hapticsOn,
+                            style = messageAlertStyle,
+                            saveFailed = messageAlertSaveFailed,
+                            onPack = session::setMessageSoundPack,
+                            onVibration = session::setMessageVibration,
                             quietHoursOn = quietHoursOn,
                             quietStart = quietStart,
                             quietEnd = quietEnd,
@@ -506,23 +548,31 @@ internal fun MirrorSettingsScreen(
                             onQuietEnd = { value -> session.setQuietEnd(value) },
                         )
                         SettingsSection.Privacy -> PrivacySection(repository, prefs) { savePrefs(it) }
+                        SettingsSection.Connections -> ConnectionsSection(repository)
                         SettingsSection.Realtime -> RealtimeSection(repository, connected, presence.size)
                         SettingsSection.Accessibility -> AccessibilitySection(
+                            textSizeFloor=textSizeFloor,textSizeSaveFailed=textSizeSaveFailed,onTextSize=session::setTextSizeFloor,
+                            raisedContrast=raisedContrast,contrastSaveFailed=contrastSaveFailed,onContrast=session::setRaisedContrast,
                             prefs = prefs,
                             hapticsOn = hapticsOn,
                             onPrefs = { savePrefs(it) },
                             onHaptics = { value -> session.setHapticsOn(value) },
                         )
                         SettingsSection.Data -> DataSection(
+                            photoDownload=chatPhotoDownload,photoDownloadSaveFailed=photoDownloadSaveFailed,
+                            onPhotoDownload=session::setChatPhotoDownload,
+                            photoQuality=chatPhotoQuality,photoQualityFailed=photoQualityFailed,onPhotoQuality=session::setChatPhotoQuality,
+                            readBackup = session::readDevicePreferenceBackup,
+                            restoreBackup = session::restoreDevicePreferenceBackup,
                             repository = repository,
                             viewerId = viewerId,
-                            drafts = drafts.size,
-                            outbox = outbox.size,
+                            localRecovery = localRecovery,
                             onOpenHub = {
                                 section = null
                                 onOpenHub()
                             },
                         )
+                        SettingsSection.Support -> AnuxeveSupportPanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
                         SettingsSection.About -> AboutSection()
                     }
                 }
@@ -1088,7 +1138,6 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
 
     AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=12.dp))
     AnuxeveSecurityPanel(repository,viewerId,Modifier.padding(horizontal=12.dp))
-    AnuxeveSupportPanel(repository,viewerId,Modifier.padding(horizontal=12.dp))
     SettingsGroup("Profile") {
         Row(
             Modifier
@@ -1276,6 +1325,9 @@ private fun AppearanceSection(
     darkOverride: String,
     uiTheme: String,
     appearanceSaveFailed: Boolean,
+    animationIntensity:String,
+    motionSaveFailed:Boolean,
+    onIntensity:(String)->Unit,
     navStyle: PulseNavStyle,
     fxMode: String,
     onColorMode: (String) -> Unit,
@@ -1287,7 +1339,16 @@ private fun AppearanceSection(
 ) {
     val themeMeta = UI_THEMES.firstOrNull { it.first == uiTheme } ?: UI_THEMES[0]
     val navMeta = NAV_STYLES.firstOrNull { it.first == navStyle } ?: NAV_STYLES[0]
+    val iconContext = LocalContext.current
+    val iconStyle by app.pulse.ui.DockIconSettings.observe()
 
+    SettingsGroup("Icon styles") {
+        SettingsPickerBlock("LCircleEllipsis", "Navigation icons", "Change the tab symbols without changing what they open.") {
+            SettingsPillPicker(value = iconStyle.value,
+                options = app.pulse.ui.DockIconStyle.entries.map { it.value to it.label },
+                onChange = { app.pulse.ui.DockIconSettings.choose(iconContext, app.pulse.ui.DockIconStyle.from(it)) })
+        }
+    }
     SettingsGroup("Color mode") {
         SettingsPickerBlock(
             glyph = when (darkOverride) {
@@ -1305,6 +1366,15 @@ private fun AppearanceSection(
                 onChange = onColorMode,
             )
         }
+    }
+
+    SettingsGroup("Animation intensity") {
+        SettingsPickerBlock(glyph="LSparkles",title="Motion on this device",
+            caption="Gentle softens message motion. Still stops decorative animation. Reduce motion always takes priority."){
+            SettingsPillPicker(value=animationIntensity,options=listOf("standard" to "Full","gentle" to "Gentle","still" to "Still"),
+                glyphFor={ "LSparkles" },onChange=onIntensity)
+        }
+        if(motionSaveFailed)Text("Couldn't save motion. Your previous choice is still active.",color=SubPageInk.Rose400,fontSize=12.sp)
     }
 
     SettingsGroup("App theme") {
@@ -1396,27 +1466,17 @@ private val WALLPAPERS = listOf(
 
 @Composable
 private fun ChatSection(
-
+    repository: app.pulse.domain.repository.PulseRepository,
+    owner: String?,
     prefs: ResolvedPrefs,
     listFilter: String,
-    drafts: Int,
-    outbox: List<app.pulse.domain.model.OutboxEntry>,
-    onDiscard: (app.pulse.domain.model.OutboxEntry) -> Unit,
-    onRetry: (app.pulse.domain.model.OutboxEntry) -> Unit,
-    busy: Set<String>,
-    recoveryNotice: String?,
-    composerRecovery: @Composable () -> Unit,
+    localRecovery: @Composable () -> Unit,
     onPrefs: (WirePulsePrefs) -> Unit,
     onListFilter: (String) -> Unit,
 ) {
-    var discardArmed by remember { mutableStateOf<app.pulse.domain.model.OutboxEntry?>(null) }
-    LaunchedEffect(discardArmed) {
-        if (discardArmed != null) { delay(5_000); discardArmed = null }
+    SettingsGroup("Disappearing messages") {
+        app.pulse.feature.settings.RoomTimerSettingsEntry(repository, owner)
     }
-    // R46 section-5 re-audit: "Copy text" of an outbox row is message
-    // content leaving message storage - it rides the sensitive clip flag
-    // (Android 13+ hides it from previews and cross-app overlays).
-    val copyContext = androidx.compose.ui.platform.LocalContext.current
     SettingsGroup("Message look") {
         SettingsPickerBlock(
             glyph = "LImage",
@@ -1488,7 +1548,17 @@ private fun ChatSection(
 
     val gestureContext = androidx.compose.ui.platform.LocalContext.current
     val magicGestures by MagicGestureDeviceSettings.observe()
+    SettingsGroup("Whisperline") {
+        SettingsToggleRow(glyph = "LMessageCircle", title = "Allow incoming Whisperline",
+            description = "Let people you chat with privately send Whisperline notes.",
+            checked = prefs.allowWhisperline,
+            onCheckedChange = { onPrefs(WirePulsePrefs(allowWhisperline = it)) })
+    }
     SettingsGroup("Magic Gesture") {
+        SettingsToggleRow(glyph = "LAccessibility", title = "Swipe to reveal",
+            description = "Swipe across covered Magic messages.",
+            checked = magicGestures.swipe,
+            onCheckedChange = { MagicGestureDeviceSettings.setSwipe(gestureContext, it) })
         SettingsToggleRow(glyph = "LSmartphone", title = "Shake to reveal",
             description = "Show the shake option on covered Magic messages on this device.",
             checked = magicGestures.shake,
@@ -1497,7 +1567,11 @@ private fun ChatSection(
             description = "Show the microphone option. It listens only after you arm it.",
             checked = magicGestures.blow,
             onCheckedChange = { MagicGestureDeviceSettings.setBlow(gestureContext, it) })
-        SettingsFooterNote("Tap and swipe always remain available.")
+        SettingsPickerBlock(glyph = "LAccessibility", title = "Swipe and shake strength", caption = "Does not affect tap or the microphone.") {
+            SettingsPillPicker(value = magicGestures.sensitivity.wire, options = listOf("light" to "Light", "standard" to "Standard", "firm" to "Firm"),
+                onChange = { MagicGestureDeviceSettings.setSensitivity(gestureContext, MagicGestureSensitivity.from(it)) })
+        }
+        SettingsFooterNote("Tap always works. These controls stay on this device.")
     }
 
     SettingsGroup("Chats list") {
@@ -1510,51 +1584,22 @@ private fun ChatSection(
         }
     }
 
-    composerRecovery()
-    SettingsGroup("Drafts & outbox") {
-        recoveryNotice?.let { Text(it, fontSize = 12.sp, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)) }
-        if (discardArmed != null) Text("Confirm to discard this recovery copy. An in-flight send may still arrive.",
-            fontSize = 12.sp, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7))
-        SettingsStaticRow(
-            glyph = "LFileText",
-            title = "Saved drafts",
-            caption = "Per-conversation composer drafts stored on this device.",
-            trailing = { SettingsStatusBadge("info", drafts.toString()) },
-        )
-        outbox.forEach { row ->
-            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                .clip(RoundedCornerShape(12.dp)).background(BotanicalChrome.field).padding(10.dp)) {
-                Text(if (row.failureReason == null) "Waiting to send" else "Not sent — kept for recovery",
-                    fontSize = 13.sp, color = if (row.failureReason == null) BotanicalChrome.accent else SubPageInk.Rose400)
-                Text(row.content, color = BotanicalChrome.text, fontSize = 13.sp, maxLines = 4)
-                row.failureReason?.let { Text(it, color = SubPageInk.Rose400, fontSize = 11.sp) }
-                androidx.compose.material3.TextButton(onClick = {
-                    app.pulse.ui.text.SensitiveClipboard.copy(copyContext, "outbox-content", row.content)
-                }) { Text("Copy text") }
-                Row {
-                    if (row.failureReason != null) {
-                        androidx.compose.material3.TextButton(enabled = row.clientId !in busy, onClick = {
-                            discardArmed = null
-                            onRetry(row)
-                        }) { Text(if (row.clientId in busy) "Working…" else "Retry original") }
-                    }
-                    androidx.compose.material3.TextButton(enabled = row.clientId !in busy, onClick = {
-                        if (discardArmed == row) { discardArmed = null; onDiscard(row) } else discardArmed = row
-                    }) { Text(if (discardArmed == row) "Confirm discard" else "Discard") }
-                }
-            }
-        }
-        if (outbox.isEmpty()) Text("No retained outgoing messages.", fontSize = 12.sp, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7))
-    }
+    localRecovery()
 }
 
 // NOTIFICATIONS
 
 @Composable
 private fun NotificationsSection(
+    repository: PulseRepository,
+    owner: String,
     prefs: ResolvedPrefs,
     soundOn: Boolean,
     hapticsOn: Boolean,
+    style: MessageAlertStyle,
+    saveFailed: Boolean,
+    onPack: (MessageSoundPack) -> Unit,
+    onVibration: (MessageVibration) -> Unit,
     quietHoursOn: Boolean,
     quietStart: String,
     quietEnd: String,
@@ -1594,12 +1639,23 @@ private fun NotificationsSection(
             checked = prefs.notifVibrate,
             onCheckedChange = { onPrefs(WirePulsePrefs(notifVibrate = it)) },
         )
+        SettingsPickerBlock("LVolume2", "Sound packs", "For message alerts on this device. Android notification settings can override this.") {
+            SettingsPillPicker(value = style.sound.id, options = MessageSoundPack.entries.map { it.id to it.title },
+                glyphFor = { "LVolume2" }, onChange = { onPack(MessageSoundPack.read(it)) })
+        }
+        SettingsPickerBlock("LSmartphone", "Vibration patterns", "Used when message vibration and device haptics are on.") {
+            SettingsPillPicker(value = style.vibration.id, options = MessageVibration.entries.map { it.id to it.title },
+                glyphFor = { "LSmartphone" }, onChange = { onVibration(MessageVibration.read(it)) })
+        }
+        if (saveFailed) Text("Couldn't save the alert preference.", color = SubPageInk.Rose400, fontSize = 12.sp)
         RemotePushRow()
     }
 
+    SettingsGroup("Priority contacts") {
+        NativePriorityContactsPanel(repository, owner, Modifier.padding(horizontal = 12.dp))
+    }
+
     SettingsGroup("Quiet hours") {
-        Text("Choose priority contacts from their profiles. Chat mute and Do Not Disturb still apply.",
-            color = settingsSecondaryInk, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp))
         SettingsToggleRow(
             glyph = "LMoonStar",
             title = "Quiet hours",
@@ -1630,7 +1686,6 @@ private fun NotificationsSection(
     }
 
     SettingsGroup("Test") {
-        val context = LocalContext.current
         Column(Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
             Box(
                 Modifier
@@ -1639,7 +1694,9 @@ private fun NotificationsSection(
                     .clip(RoundedCornerShape(12.dp))
                     .background(BotanicalChrome.accent.copy(alpha = 0.10f))
                     .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
-                    .clickable(role = Role.Button) { MirrorPing.play(context, soundOn = soundOn, haptics = hapticsOn) },
+                    .clickable(role = Role.Button, enabled = !quietNow && prefs.presenceMode != "dnd") {
+                        PreviewAlertHook.playPreview(soundOn && prefs.notifSound, hapticsOn && prefs.notifVibrate, style)
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1653,7 +1710,7 @@ private fun NotificationsSection(
                 }
             }
             Text(
-                "Plays the real two-note ding and fires a haptic buzz, honoring the toggles above.",
+                "Uses the selected sound and vibration, subject to device settings and quiet hours.",
                 color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 11.5.sp,
                 lineHeight = 16.sp,
@@ -1779,6 +1836,7 @@ private fun PrivacySection(
     var blockError by remember(repository, ownerEpoch) { mutableStateOf<String?>(null) }
     var showBlocked by remember(repository, ownerEpoch) { mutableStateOf(false) }
     var busyId by remember(repository, ownerEpoch) { mutableStateOf<String?>(null) }
+    var unblockReview by remember(repository, ownerEpoch) { mutableStateOf<BlockedAccount?>(null) }
     var readTicket by remember(repository, ownerEpoch) { mutableStateOf(java.util.UUID.randomUUID()) }
 
     suspend fun reloadBlocks() {
@@ -1803,6 +1861,16 @@ private fun PrivacySection(
     }
     LaunchedEffect(repository, ownerEpoch, showBlocked) { if (showBlocked) reloadBlocks() }
 
+    val locationContext = LocalContext.current
+    val locationAllowed by remember(locationContext) { ChatLocationPrivacy.state(locationContext) }.collectAsState()
+    var locationSaveFailed by remember { mutableStateOf(false) }
+    SettingsGroup("Location sharing") {
+        SettingsToggleRow(glyph = "LMapPin", title = "Allow approximate location",
+            description = "Off by default. A chat can find one approximate fix only when you ask. Sending always requires confirmation.",
+            checked = locationAllowed,
+            onCheckedChange = { locationSaveFailed = !ChatLocationPrivacy.setAllowed(locationContext, it) })
+        if (locationSaveFailed) Text("Couldn’t change location sharing.", color = SubPageInk.Rose400, fontSize = 12.sp)
+    }
     SettingsGroup("Visibility") {
         SettingsPickerBlock(
             glyph = "LEye",
@@ -1846,9 +1914,6 @@ private fun PrivacySection(
         )
     }
 
-    ConnectionSignalSettings(repository)
-    ConnectionAutoAcceptSettings(repository)
-    repository.viewerId?.let { owner -> AnuxeveCirclesPanel(repository, owner) }
     SettingsGroup("Safety") {
         Row(
             Modifier
@@ -1959,29 +2024,8 @@ private fun PrivacySection(
                                 .heightIn(min = 48.dp)
                                 .background(BotanicalChrome.selectionLow)
                                 .border(1.dp, BotanicalChrome.selectionRing, CircleShape)
-                                .clickable(enabled = busyId == null, role = Role.Button) {
-                                    val epoch = ownerEpoch ?: return@clickable
-                                    if (repository.attachmentSessionKey() != epoch) return@clickable
-                                    val owned = repository.boundToCurrentAccount()
-                                    busyId = account.id
-                                    readTicket = java.util.UUID.randomUUID(); loadingBlocks = false
-                                    actionScope.launch {
-                                        try {
-                                            owned.unblock(account.id).getOrThrow()
-                                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                                            if (repository.attachmentSessionKey() != epoch) return@launch
-                                            blocks = blocks.filterNot { it.id == account.id }
-                                            blockError = null
-                                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                                            throw cancelled
-                                        } catch (error: Exception) {
-                                            if (repository.attachmentSessionKey() == epoch)
-                                                blockError = "Unblock was not confirmed. Refresh or try again."
-                                        } finally {
-                                            if (repository.attachmentSessionKey() == epoch) busyId = null
-                                        }
-                                    }
-                                }
+                                .clickable(enabled = busyId == null && !loadingBlocks && account.blockedAtIso != null,
+                                    role = Role.Button) { unblockReview = account }
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -1997,9 +2041,52 @@ private fun PrivacySection(
             }
         }
     }
+    unblockReview?.let { selected ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { unblockReview = null },
+            title = { Text("Unblock ${selected.name}?") },
+            text = { Text("This removes only the block you reviewed. It won’t restore an old connection.") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    unblockReview = null
+                    val epoch = ownerEpoch ?: return@TextButton
+                    val stamp = selected.blockedAtIso ?: return@TextButton
+                    if (repository.attachmentSessionKey() != epoch || busyId != null ||
+                        blocks.none { it.id == selected.id && it.blockedAtIso == stamp }) return@TextButton
+                    val owned = repository.boundToCurrentAccount()
+                    busyId = selected.id
+                    readTicket = java.util.UUID.randomUUID(); loadingBlocks = false
+                    actionScope.launch {
+                        try {
+                            owned.unblockReviewed(selected.id, stamp).getOrThrow()
+                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                            if (repository.attachmentSessionKey() != epoch) return@launch
+                            blocks = blocks.filterNot { it.id == selected.id }
+                            blockError = null
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            if (repository.attachmentSessionKey() == epoch)
+                                blockError = "Unblock was not confirmed. Refresh the list before trying again."
+                        } finally {
+                            if (repository.attachmentSessionKey() == epoch) busyId = null
+                        }
+                    }
+                }) { Text("Unblock") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { unblockReview = null }) { Text("Cancel") } },
+        )
+    }
     SettingsFooterNote(
         "These sync to your Pulse account and are enforced server-side - hidden last-seen also hides your online status, hidden typing ends the relay before it reaches anyone, and blocked accounts cannot DM you.",
     )
+}
+
+@Composable
+private fun ConnectionsSection(repository: PulseRepository) {
+    ConnectionSignalSettings(repository)
+    ConnectionAutoAcceptSettings(repository)
+    repository.viewerId?.let { owner -> AnuxeveCirclesPanel(repository, owner) }
 }
 
 @Composable
@@ -2014,17 +2101,32 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
     var loading by remember(bound, epoch) { mutableStateOf(false) }
     var saving by remember(bound, epoch) { mutableStateOf(false) }
     var error by remember(bound, epoch) { mutableStateOf<String?>(null) }
+    var changeNotice by remember(bound, epoch) { mutableStateOf<String?>(null) }
+    var foregroundStamp by remember(bound, epoch) { mutableStateOf(0L) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val ownerLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycle by ownerLifecycle.currentStateFlow.collectAsState()
+    fun foreground() = ownerLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    DisposableEffect(bound, epoch, ownerLifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                foregroundStamp++
+                page = null; error = null; changeNotice = null
+            }
+        }
+        ownerLifecycle.addObserver(observer)
+        onDispose { ownerLifecycle.removeObserver(observer) }
+    }
     fun owns() = repository.viewerId == owner && bound.viewerId == owner && repository.attachmentSessionKey() == epoch
     suspend fun refresh(cursor: String) {
+        val stamp = foregroundStamp
         val answer = bound.anuxeveAutoAcceptRules(cursor)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!owns()) return
+        if (!owns() || !expanded || !foreground() || after != cursor || stamp != foregroundStamp) return
         answer.fold(onSuccess = {
             page = it
             error = if (it == null) "Auto-accept management is unavailable on this server." else null
-        }, onFailure = { error = "Couldn’t refresh auto-accept rules." })
+        }, onFailure = { page = null; error = "Couldn’t refresh auto-accept rules." })
     }
     LaunchedEffect(bound, epoch, expanded, after, reload, saving, lifecycle) {
         if (!expanded || saving || !owns() ||
@@ -2039,10 +2141,12 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
     if (!owns()) return
     SettingsGroup("Auto-accept rules") {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-            androidx.compose.material3.TextButton(enabled = !loading && !saving, onClick = { expanded = !expanded }) {
+            androidx.compose.material3.TextButton(enabled = !saving, onClick = {
+                expanded = !expanded; page = null; after = ""; error = null; changeNotice = null
+            }) {
                 Text(if (expanded) "Hide active rules" else "Review active rules", color = BotanicalChrome.accent)
             }
-            if (expanded) {
+            if (expanded && lifecycle == androidx.lifecycle.Lifecycle.State.RESUMED) {
                 Text("Set up a one-time rule from someone’s profile. Only you can see your rules.",
                     color = BotanicalChrome.muted, fontSize = 12.sp)
                 if (loading) Text("Checking rules…", color = BotanicalChrome.muted, fontSize = 12.sp)
@@ -2060,17 +2164,18 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
                             androidx.compose.material3.TextButton(
                                 enabled = !loading && !saving && error == null,
                                 onClick = {
-                                    if (!owns() || saving) return@TextButton
-                                    saving = true
+                                    if (!owns() || !expanded || !foreground() || saving || loading || error != null ||
+                                        page?.rules?.none { it.peerId == rule.peerId && it.revision == rule.revision && it.signal == rule.signal } != false
+                                    ) return@TextButton
+                                    val stamp = foregroundStamp
+                                    saving = true; changeNotice = null; page = null
                                     scope.launch {
                                         try {
                                             val result = bound.setAnuxeveAutoAcceptRule(rule.peerId, "off", rule.revision)
                                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                                            if (!owns()) return@launch
-                                            refresh(after)
-                                            if (owns() && result.getOrNull() == null && page?.rules?.any { it.peerId == rule.peerId } == true) {
-                                                error = "Revocation not confirmed. Refresh and retry."
-                                            }
+                                            if (!owns() || !foreground() || stamp != foregroundStamp) return@launch
+                                            changeNotice = if (result.getOrNull() != null) "Rule turned off."
+                                                else "Revocation was not confirmed. Check the rule before retrying."
                                         } finally { if (owns()) saving = false }
                                     }
                                 },
@@ -2078,9 +2183,10 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
                         }
                     }
                 }
+                changeNotice?.let { Text(it, color = BotanicalChrome.muted, fontSize = 12.sp) }
                 error?.let { Text(it, color = SubPageInk.Rose400, fontSize = 12.sp) }
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    androidx.compose.material3.TextButton(enabled = !loading && !saving, onClick = { reload++ }) {
+                    androidx.compose.material3.TextButton(enabled = !loading && !saving, onClick = { page = null; changeNotice = null; reload++ }) {
                         Text("Refresh")
                     }
                     if (after.isNotEmpty()) androidx.compose.material3.TextButton(
@@ -2108,13 +2214,27 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
     var busy by remember(bound, owner, epoch) { mutableStateOf(false) }
     var retry by remember(bound, owner, epoch) { mutableStateOf(0) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    var foregroundStamp by remember(bound, owner, epoch) { mutableStateOf(0L) }
+    val ownerLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycle by ownerLifecycle.currentStateFlow.collectAsState()
+    fun isResumed() = ownerLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    DisposableEffect(bound, owner, epoch, ownerLifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                foregroundStamp++
+                receipt = null; error = null; unavailable = false
+            }
+        }
+        ownerLifecycle.addObserver(observer)
+        onDispose { ownerLifecycle.removeObserver(observer) }
+    }
     fun owns() = owner != null && epoch != null && repository.viewerId == owner &&
         repository.attachmentSessionKey() == epoch && bound.viewerId == owner
     suspend fun load() {
+        val stamp = foregroundStamp
         val result = bound.anuxeveConnectionPreferences()
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!owns()) return
+        if (!owns() || !isResumed() || stamp != foregroundStamp) return
         result.fold(
             onSuccess = { observed ->
                 if (observed == null || observed.revision >= (receipt?.revision ?: -1)) {
@@ -2135,23 +2255,30 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
         }
     }
     fun save(saved: app.pulse.protocol.AnuxeveConnectionPreferencesDto, preferred: String? = null, spark: Boolean? = null, flare: Boolean? = null, limit: Int? = null) {
-        if (!owns() || busy || receipt?.revision != saved.revision || saved.matches(preferred, spark, flare, limit)) return
+        if (!owns() || !isResumed() || busy || error != null ||
+            receipt?.revision != saved.revision || saved.matches(preferred, spark, flare, limit)) return
+        val stamp = foregroundStamp
         busy = true
         scope.launch {
             try {
                 val result = bound.setAnuxeveConnectionPreferences(saved.revision, preferred, spark, flare, limit)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (owns()) {
+                if (owns() && isResumed() && stamp == foregroundStamp) {
                     val accepted = result.getOrNull()
                     if (accepted != null) receipt = accepted
                     else {
                         load()
-                        if (owns() && receipt?.matches(preferred, spark, flare, limit) != true) {
+                        if (owns() && isResumed() && stamp == foregroundStamp && receipt?.matches(preferred, spark, flare, limit) != true) {
                             error = "Change not confirmed. Refresh before trying again."
                         }
                     }
                 }
-            } finally { if (owns()) busy = false }
+            } finally {
+                if (owns()) {
+                    busy = false
+                    if (stamp != foregroundStamp) retry++
+                }
+            }
         }
     }
     if (!owns()) return
@@ -2190,11 +2317,24 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
             }
             receipt?.let { saved ->
                 saved.connectionLimit?.let { limit ->
-                    var input by remember(owner, epoch, limit) { mutableStateOf(limit.toString()) }
+                    var input by remember(owner, epoch, saved.revision, limit) { mutableStateOf(limit.toString()) }
                     val value = input.toIntOrNull()
                     Text("Connection limit", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
                     Text("Applies to future connections. Existing connections stay in place. Set 0 for no limit.",
                         color = BotanicalChrome.muted, fontSize = 12.sp)
+                    saved.activeConnections?.let { count ->
+                        Text(
+                            if (limit > 0 && count >= limit.toLong()) {
+                                "$count active · At or above your limit. New accepts are paused."
+                            } else if (limit == 0) {
+                                "$count active · No limit"
+                            } else {
+                                "$count of $limit used"
+                            },
+                            color = BotanicalChrome.muted,
+                            fontSize = 12.sp,
+                        )
+                    }
                     androidx.compose.material3.OutlinedTextField(
                         value = input,
                         onValueChange = { if (it.length <= 10 && it.all { digit -> digit in '0'..'9' }) input = it },
@@ -2281,6 +2421,8 @@ private fun RealtimeSection(repository: PulseRepository, connected: Boolean, onl
 
 @Composable
 private fun AccessibilitySection(
+    textSizeFloor:String,textSizeSaveFailed:Boolean,onTextSize:(String)->Unit,
+    raisedContrast:Boolean,contrastSaveFailed:Boolean,onContrast:(Boolean)->Unit,
     prefs: ResolvedPrefs,
     hapticsOn: Boolean,
     onPrefs: (WirePulsePrefs) -> Unit,
@@ -2288,6 +2430,44 @@ private fun AccessibilitySection(
 ) {
     val sysReduced = app.pulse.ui.LocalPulseSystemReducedMotion.current
     val effectiveReduced = app.pulse.ui.LocalPulseReducedMotion.current
+    val sensitivity by MagicGestureDeviceSettings.observe()
+    val device=LocalContext.current
+    var voiceSettingsFailed by remember { mutableStateOf(false) }
+    SettingsGroup("Voice controls") {
+        SettingsStaticRow(glyph = "LAccessibility", title = "Voice Access",
+            caption = "Android handles voice commands. Say Show labels or Show numbers, then Tap and the label or number. Anuxeve does not listen for commands.")
+        Text("In a chat, use Message and Send message. In a thread, use Reply and Send reply.",
+            color = settingsSecondaryInk, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+        TextButton(onClick = { voiceSettingsFailed = !app.pulse.ui.VoiceAccessSettings.open(device) }) {
+            Text("Open Android accessibility settings")
+        }
+        Text(if (voiceSettingsFailed) "Open Settings → Accessibility → Voice Access manually."
+            else "Choose Voice Access in Android settings if it’s available.",
+            color = settingsSecondaryInk, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+    }
+    SettingsGroup("Magic Gesture sensitivity"){
+        SettingsPickerBlock(glyph="LAccessibility",title="Swipe and shake strength",
+            caption="Only changes how much movement reveals a Magic message. Tap and microphone behavior are unchanged."){
+            SettingsPillPicker(value=sensitivity.sensitivity.wire,options=listOf("light" to "Light","standard" to "Standard","firm" to "Firm"),
+                glyphFor={"LAccessibility"},onChange={MagicGestureDeviceSettings.setSensitivity(device,MagicGestureSensitivity.from(it))})
+        }
+    }
+    SettingsGroup("Contrast"){
+        val systemContrast=app.pulse.ui.LocalPulseSystemHighContrast.current
+        SettingsToggleRow(glyph="LAccessibility",title="Increase contrast",
+            description=if(systemContrast)"Android increased contrast is active. The app cannot lower it."
+                else "Stronger text, boundaries, and solid backgrounds on supported surfaces.",
+            checked=raisedContrast||systemContrast,enabled=!systemContrast,onCheckedChange=onContrast)
+        if(contrastSaveFailed)Text("Couldn't save the contrast setting.",color=SubPageInk.Rose400,fontSize=12.sp)
+    }
+    SettingsGroup("Text size"){
+        SettingsPickerBlock(glyph="LAccessibility",title="Minimum text size",
+            caption="This device only. Larger Android system text still takes priority."){
+            SettingsPillPicker(value=textSizeFloor,options=listOf("system" to "System","larger" to "Larger","largest" to "Largest"),
+                glyphFor={"LAccessibility"},onChange=onTextSize)
+        }
+        if(textSizeSaveFailed)Text("Couldn't save text size.",color=SubPageInk.Rose400,fontSize=12.sp)
+    }
     SettingsGroup("Motion") {
         SettingsToggleRow(
             glyph = "LAccessibility",
@@ -2320,41 +2500,46 @@ private fun AccessibilitySection(
 
 @Composable
 private fun DataSection(
+    photoDownload:String,photoDownloadSaveFailed:Boolean,onPhotoDownload:(String)->Unit,
+    photoQuality:String,photoQualityFailed:Boolean,onPhotoQuality:(String)->Unit,
+    readBackup: suspend () -> app.pulse.domain.settings.DevicePreferenceBackup,
+    restoreBackup: suspend (String, app.pulse.domain.settings.DevicePreferenceBackup, app.pulse.domain.settings.DevicePreferenceBackup) -> Boolean,
     repository: PulseRepository,
     viewerId: String,
-    drafts: Int,
-    outbox: Int,
+    localRecovery: @Composable () -> Unit,
     onOpenHub: () -> Unit,
 ) {
+    SettingsGroup("Backup") {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+            app.pulse.feature.settings.DeviceBackupOptions(viewerId, readBackup, restoreBackup)
+        }
+    }
+    SettingsGroup("Cache management") {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+            app.pulse.feature.settings.CacheManagementControls()
+        }
+    }
+    SettingsGroup("Media quality"){
+        SettingsPickerBlock(glyph="LImage",title="Photos you send",
+            caption="Data saver sends smaller images. More detail uses more data. GIFs and other files are unchanged."){
+            SettingsPillPicker(value=photoQuality,options=listOf("saver" to "Data saver","balanced" to "Balanced","detail" to "More detail"),
+                glyphFor={"LImage"},onChange=onPhotoQuality)
+        }
+        if(photoQualityFailed)Text("Couldn't save photo quality.",color=SubPageInk.Rose400,fontSize=12.sp)
+    }
+    SettingsGroup("Automatic downloads"){
+        SettingsPickerBlock(glyph="LImage",title="Chat photos",
+            caption="Controls full-size chat photos on this device. GIFs, files, and view-once media still need a tap."){
+            SettingsPillPicker(value=photoDownload,options=listOf("any" to "Any network","unmetered" to "Unmetered","manual" to "Manually"),
+                glyphFor={"LImage"},onChange=onPhotoDownload)
+        }
+        if(photoDownloadSaveFailed)Text("Couldn't save the photo download setting.",color=SubPageInk.Rose400,fontSize=12.sp)
+    }
     var stats by remember(repository, viewerId) { mutableStateOf<UserStats?>(null) }
     var loading by remember(repository, viewerId) { mutableStateOf(true) }
     var failed by remember(repository, viewerId) { mutableStateOf(false) }
 
     val actionRepository = remember(repository, viewerId) { repository.boundToCurrentAccount() }
-    val actionScope = androidx.compose.runtime.rememberCoroutineScope()
-    var armed by remember(actionRepository, viewerId) { mutableStateOf<String?>(null) }
-    var busy by remember(actionRepository, viewerId) { mutableStateOf(false) }
-    var actionError by remember(actionRepository, viewerId) { mutableStateOf<String?>(null) }
-    LaunchedEffect(armed, actionRepository) {
-        if (armed != null) { delay(5_000); armed = null }
-    }
-    fun confirmLocal(action: String) {
-        if (busy || actionRepository.viewerId != viewerId) return
-        if (armed != action) { armed = action; actionError = null; return }
-        armed = null
-        busy = true
-        actionScope.launch {
-            try {
-                if (action == "drafts") actionRepository.clearAllDrafts() else actionRepository.clearOutbox()
-                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                actionError = "Couldn't complete the cleanup. Review your saved messages and try again."
-            } finally { busy = false }
-        }
-    }
-
     suspend fun loadStats() {
         loading = true
         failed = false
@@ -2482,31 +2667,7 @@ private fun DataSection(
         }
     }
 
-    SettingsGroup("Local data") {
-        if (armed != null) Text("Tap Confirm to permanently remove the selected local data. An in-flight send may still arrive.",
-            color = settingsSecondaryInk, fontSize = 12.sp)
-        actionError?.let { Text(it, color = settingsSecondaryInk, fontSize = 12.sp) }
-        SettingsActionRow(
-            glyph = "LFileText",
-            title = "Composer drafts",
-            caption = "$drafts saved on this device - clearing frees their storage.",
-            actionLabel = if (busy) "…" else if (armed == "drafts") "Confirm" else "Clear",
-            enabled = drafts > 0 && !busy,
-            onAction = { confirmLocal("drafts") },
-        )
-        SettingsActionRow(
-            glyph = "LCloudOff",
-            title = "Offline queue",
-            caption = if (outbox > 0) {
-                "$outbox retained messages, including any failed sends. Discarding removes their recovery copies."
-            } else {
-                "Empty - nothing queued right now."
-            },
-            actionLabel = if (busy) "…" else if (armed == "queue") "Confirm" else "Discard",
-            enabled = outbox > 0 && !busy,
-            onAction = { confirmLocal("queue") },
-        )
-    }
+    localRecovery()
 
     SettingsGroup("Install") {
         SettingsStaticRow(
@@ -2583,7 +2744,7 @@ private fun AboutSection() {
             SettingsStatusBadge("info", "v$SETTINGS_VERSION")
         }
         Text(
-            "Chats, groups, topics, threads, polls, games, red packets, voice rooms, stages and the Hub economy all run on the real Pulse API with zero mock data - and every control in these settings is backed by live state.",
+            "Features can depend on your account and gateway. For help with this version, open Settings → Support.",
             color = settingsSecondaryInk,
             fontSize = 12.5.sp,
             lineHeight = 18.sp,
@@ -2661,10 +2822,170 @@ private fun AboutSection() {
 }
 
 @Composable
+private fun MirrorLocalRecovery(
+    repository: PulseRepository,
+    owner: String,
+    drafts: Map<String, String>?,
+    outbox: List<app.pulse.domain.model.OutboxEntry>?,
+    onDiscard: (app.pulse.domain.model.OutboxEntry) -> Unit,
+    onRetry: (app.pulse.domain.model.OutboxEntry) -> Unit,
+    busy: Set<String>,
+    recoveryNotice: String?,
+) {
+    val epoch = repository.attachmentSessionKey()
+    val target = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val conversationFlow = remember(target, owner, epoch) { target.observeConversations() }
+    val conversations by conversationFlow.collectAsState(initial = emptyList())
+    val titles = conversations.associate { it.id to it.title }
+    var foreground by remember(target, owner, epoch, lifecycle) { mutableStateOf(Any()) }
+    var draftReview by remember(target, owner, epoch) {
+        mutableStateOf<Pair<app.pulse.domain.model.ComposerDraftToken, String>?>(null)
+    }
+    var queueReview by remember(target, owner, epoch) { mutableStateOf<app.pulse.domain.model.OutboxEntry?>(null) }
+    var workingDraft by remember(target, owner, epoch) { mutableStateOf(false) }
+    var draftNotice by remember(target, owner, epoch) { mutableStateOf<String?>(null) }
+
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && target.viewerId == owner &&
+        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    DisposableEffect(target, owner, epoch, lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                foreground = Any(); draftReview = null; queueReview = null; draftNotice = null
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            foreground = Any(); draftReview = null; queueReview = null
+        }
+    }
+    fun prepareDraft(key: String, displayed: String) {
+        if (!current() || workingDraft) return
+        val stamp = foreground
+        workingDraft = true; draftNotice = null
+        scope.launch {
+            try {
+                val token = target.captureDraftReview(key, displayed)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!current() || foreground !== stamp) return@launch
+                if (token == null) draftNotice = "This draft changed. Review the current text before discarding."
+                else draftReview = token to displayed
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                if (current() && foreground === stamp) draftNotice = "Couldn’t prepare the draft for review."
+            } finally { workingDraft = false }
+        }
+    }
+
+    if (!current() || phase != androidx.lifecycle.Lifecycle.State.RESUMED) return
+    SettingsGroup("Drafts & outbox") {
+        draftNotice?.let { Text(it, fontSize = 12.sp, color = BotanicalChrome.muted) }
+        recoveryNotice?.let { Text(it, fontSize = 12.sp, color = BotanicalChrome.muted) }
+        SettingsStaticRow(glyph = "LFileText", title = "Saved drafts", caption = "Review drafts individually before discarding.",
+            trailing = { SettingsStatusBadge("info", drafts?.size?.toString() ?: "…") })
+        drafts.orEmpty().entries.sortedBy { it.key }.forEach { (key, text) ->
+            val location = runCatching { app.pulse.domain.model.composerDraftScope(key) }.getOrNull()
+            if (location != null) {
+                val title = titles[location.first]?.takeIf { it.isNotBlank() } ?: "Conversation"
+                Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp))
+                    .background(BotanicalChrome.field).padding(10.dp)) {
+                    Text(if (location.second == null) title else "$title · Thread draft", color = BotanicalChrome.accent, fontSize = 13.sp)
+                    Text(text, color = BotanicalChrome.text, fontSize = 13.sp, maxLines = 3)
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (current()) app.pulse.ui.text.SensitiveClipboard.copy(context, "composer-draft", text)
+                    }) { Text("Copy text") }
+                    androidx.compose.material3.TextButton(onClick = { prepareDraft(key, text) }, enabled = !workingDraft) {
+                        Text("Review discard")
+                    }
+                }
+            }
+        }
+        if (drafts == null) Text("Checking drafts…", fontSize = 12.sp, color = BotanicalChrome.muted)
+        else if (drafts.isEmpty()) Text("No composer drafts.", fontSize = 12.sp, color = BotanicalChrome.muted)
+        SettingsStaticRow(glyph = "LCloudOff", title = "Offline queue", caption = "Review or retry each saved send.",
+            trailing = { SettingsStatusBadge("info", outbox?.size?.toString() ?: "…") })
+        outbox.orEmpty().forEach { row ->
+            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp))
+                .background(BotanicalChrome.field).padding(10.dp)) {
+                Text(if (row.failureReason == null) "Waiting to send" else "Not sent: kept for recovery",
+                    fontSize = 13.sp, color = if (row.failureReason == null) BotanicalChrome.accent else SubPageInk.Rose400)
+                Text(row.content, color = BotanicalChrome.text, fontSize = 13.sp, maxLines = 4)
+                row.failureReason?.let { Text(it, color = SubPageInk.Rose400, fontSize = 11.sp) }
+                androidx.compose.material3.TextButton(onClick = {
+                    if (current()) app.pulse.ui.text.SensitiveClipboard.copy(context, "outbox-content", row.content)
+                }) { Text("Copy text") }
+                Row {
+                    if (row.failureReason != null) {
+                        androidx.compose.material3.TextButton(enabled = row.clientId !in busy, onClick = {
+                            if (current() && row in outbox.orEmpty()) onRetry(row)
+                        }) { Text("Retry original") }
+                    }
+                    androidx.compose.material3.TextButton(enabled = row.clientId !in busy, onClick = {
+                        if (current() && row in outbox.orEmpty()) queueReview = row
+                    }) { Text("Review discard") }
+                }
+            }
+        }
+        if (outbox == null) Text("Checking outgoing messages…", fontSize = 12.sp, color = BotanicalChrome.muted)
+        else if (outbox.isEmpty()) Text("No retained outgoing messages.", fontSize = 12.sp, color = BotanicalChrome.muted)
+    }
+    draftReview?.let { review ->
+        val (token, text) = review
+        androidx.compose.material3.AlertDialog(onDismissRequest = { draftReview = null },
+            title = { Text("Discard this draft?") },
+            text = { Text(text, modifier = Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState())) },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = {
+                val confirmed = draftReview == review
+                draftReview = null
+                if (!confirmed || !current() || workingDraft) return@TextButton
+                if (drafts?.get(token.storageKey) != text) {
+                    draftNotice = "This draft changed. Review the current text before discarding."
+                    return@TextButton
+                }
+                val stamp = foreground
+                workingDraft = true
+                scope.launch {
+                    try {
+                        val removed = target.clearDraftIfUnchanged(token, text)
+                        if (current() && foreground === stamp) draftNotice = if (removed) "Draft discarded."
+                            else "This draft changed. Review the current text before discarding."
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                    catch (_: Exception) {
+                        if (current() && foreground === stamp) draftNotice = "Draft discard was not confirmed."
+                    } finally { workingDraft = false }
+                }
+            }) { Text("Discard draft") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { draftReview = null }) { Text("Keep") } })
+    }
+    queueReview?.let { reviewed ->
+        androidx.compose.material3.AlertDialog(onDismissRequest = { queueReview = null },
+            title = { Text("Discard this recovery copy?") },
+            text = { Text("Only this saved send is affected. A send already in flight may still arrive.") },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = {
+                val confirmed = queueReview == reviewed
+                queueReview = null
+                if (confirmed && current() && reviewed.clientId !in busy && reviewed in outbox.orEmpty()) onDiscard(reviewed)
+            }, enabled = reviewed in outbox.orEmpty() && reviewed.clientId !in busy) { Text("Discard recovery copy") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { queueReview = null }) { Text("Keep") } })
+    }
+}
+
+@Composable
 private fun MirrorComposerRecovery(repository: PulseRepository, owner: String) {
     val epoch = repository.attachmentSessionKey()
     val target = remember(repository,owner,epoch) { repository.boundToCurrentAccount() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    var foreground by remember(owner, epoch, lifecycle) { mutableStateOf(Any()) }
+    var reloadNeeded by remember(owner, epoch) { mutableStateOf(true) }
+    var measured by remember(owner, epoch) { mutableStateOf(false) }
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && target.viewerId == owner &&
+        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     // R46 section-5 re-audit: recovered composer text is message content
     // leaving message storage - the copy rides the sensitive clip flag too.
     val copyContext = androidx.compose.ui.platform.LocalContext.current
@@ -2673,38 +2994,71 @@ private fun MirrorComposerRecovery(repository: PulseRepository, owner: String) {
     var busy by remember(owner,epoch) { mutableStateOf(false) }
     var notice by remember(owner,epoch) { mutableStateOf<String?>(null) }
     var armed by remember(owner,epoch) { mutableStateOf<Pair<app.pulse.domain.model.ComposerRecoveryEntry,String>?>(null) }
+    DisposableEffect(lifecycle, target, epoch) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                foreground = Any(); armed = null; rows = emptyList(); cursor = null
+                measured = false; reloadNeeded = true; notice = null
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); foreground = Any(); armed = null }
+    }
     fun load(more: Boolean = false) {
-        if (busy) return
-        busy = true
+        if (busy || !current()) return
+        val cursorToLoad = if (more) cursor ?: return else null
+        val stamp = foreground
+        armed = null; busy = true
         scope.launch {
             try {
-                val page = target.composerRecoveryPage(if (more) cursor else null).getOrThrow()
-                if (epoch == target.attachmentSessionKey() && target.viewerId == owner) {
-                    rows = (if (more) rows else emptyList()) + page.items; cursor = page.nextCursor
+                val page = target.composerRecoveryPage(cursorToLoad).getOrThrow()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (current() && foreground === stamp && (!more || cursor == cursorToLoad)) {
+                    rows = ((if (more) rows else emptyList()) + page.items).associateBy { it.key }.values.toList()
+                    cursor = page.nextCursor
+                    measured = true
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (error: Exception) { notice = "Could not load recovery. Your original text has not been discarded." }
+            catch (_: Exception) {
+                if (current() && foreground === stamp) {
+                    measured = false; rows = emptyList(); cursor = null
+                    notice = "Could not load recovery. Your original text has not been discarded."
+                }
+            }
             finally { busy = false }
         }
     }
     fun act(row: app.pulse.domain.model.ComposerRecoveryEntry, action: String) {
-        if (busy) return
+        if (busy || !current() || !measured || rows.none { it.key == row.key && it.version == row.version }) return
         if (action != "retry" && armed != (row to action)) { armed = row to action; return }
+        val stamp = foreground
         armed = null; busy = true
         scope.launch {
             try {
                 target.recoverComposer(row,action).getOrThrow()
-                if (epoch == target.attachmentSessionKey()) notice = if (action == "remove") "Local copy removed; server actions were not undone." else "Original text retained while the request is reconciled."
+                if (current() && foreground === stamp) notice = if (action == "remove") "Local copy removed; server actions were not undone." else "Original text retained while the request is reconciled."
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (error: Exception) { notice = error.message ?: "Recovery changed. Refresh before trying again." }
-            finally { busy = false }
-            load()
+            catch (error: Exception) {
+                if (current() && foreground === stamp) notice = error.message ?: "Recovery changed. Refresh before trying again."
+            } finally {
+                if (current() && foreground === stamp) {
+                    measured = false; rows = emptyList(); cursor = null; reloadNeeded = true
+                }
+                busy = false
+            }
         }
     }
-    LaunchedEffect(owner,epoch) { load() }
+    LaunchedEffect(owner, epoch, phase, busy, reloadNeeded) {
+        if (reloadNeeded && !busy && current()) { reloadNeeded = false; load() }
+    }
+    LaunchedEffect(armed) {
+        if (armed != null) { delay(10_000); armed = null }
+    }
+    if (!current() || phase != androidx.lifecycle.Lifecycle.State.RESUMED) return
     SettingsGroup("Composer recovery") {
         androidx.compose.material3.TextButton(enabled=!busy,onClick={ load() }) { Text("Refresh recovery") }
         notice?.let { Text(it,fontSize=12.sp,color=SubPageInk.Zinc500) }
+        if (measured && rows.isEmpty()) Text("No composer recovery copies.", fontSize = 12.sp, color = BotanicalChrome.muted)
         armed?.let { (_,action) -> Text(if (action == "replace") "Confirm to replace the server draft/edit with this saved version. A further server change still causes a conflict."
             else "Removing a local copy does NOT cancel a scheduled message or undo a send/edit already accepted by the server.",fontSize=12.sp,color=SubPageInk.Amber400) }
         rows.forEach { row ->
@@ -2712,7 +3066,7 @@ private fun MirrorComposerRecovery(repository: PulseRepository, owner: String) {
                 Text(row.kind,fontSize=13.sp,color=SubPageInk.Amber400)
                 if (row.text.isNotEmpty()) Text(row.text,fontSize=12.sp,maxLines=3)
                 Text(row.notice,fontSize=11.sp,color=SubPageInk.Zinc500)
-                if (row.text.isNotEmpty()) androidx.compose.material3.TextButton(onClick={ app.pulse.ui.text.SensitiveClipboard.copy(copyContext, "composer-recovery", row.text) }) { Text("Copy text") }
+                if (row.text.isNotEmpty()) androidx.compose.material3.TextButton(onClick={ if (current()) app.pulse.ui.text.SensitiveClipboard.copy(copyContext, "composer-recovery", row.text) }) { Text("Copy text") }
                 if (row.canRetry) androidx.compose.material3.TextButton(enabled=!busy,onClick={ act(row,"retry") }) { Text("Retry original") }
                 if (row.canReplace) androidx.compose.material3.TextButton(enabled=!busy,onClick={ act(row,"replace") }) { Text(if (armed == (row to "replace")) "Confirm replacement" else "Use this version") }
                 androidx.compose.material3.TextButton(enabled=!busy,onClick={ act(row,"remove") }) { Text(if (armed == (row to "remove")) "Confirm removal" else "Remove local copy") }

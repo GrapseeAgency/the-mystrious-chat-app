@@ -119,7 +119,8 @@ object PulsePalette {
     }
 
     fun gradientFor(name: String, colorHex: String?): List<Color> {
-        val base = parse(colorHex) ?: fallbacks[abs(name.hashCode()) % fallbacks.size]
+        val canonical = colorHex?.let { app.pulse.protocol.ProfileAvatarPalette.choices[it] }
+        val base = parse(canonical ?: colorHex) ?: fallbacks[(name.hashCode() and Int.MAX_VALUE) % fallbacks.size]
         return listOf(base.copy(alpha = 0.95f), base.darken(0.35f))
     }
 

@@ -33,6 +33,8 @@ export type PulsePrefs = {
   typingVisible: boolean
   /** Reduce non-essential motion (effects/parallax) app-wide. */
   reducedMotion: boolean
+  /** Accept formatted Whisperline notes in an existing private DM. */
+  allowWhisperline: boolean
   /** WebGL ambient field mode - see src/components/fx/webgl-glow.tsx (WEBGL_MODES). */
   'fx.webglMode'?: string
   /** Per-conversation chat themes (R29-a) - sanitized by src/lib/conv-theme.ts. */
@@ -53,6 +55,7 @@ export const DEFAULT_PREFERENCES: PulsePrefs = {
   readReceipts: true,
   typingVisible: true,
   reducedMotion: false,
+  allowWhisperline: true,
   'fx.webglMode': 'off',
 }
 
@@ -106,6 +109,7 @@ export function mergePrefs(raw: unknown): PulsePrefs {
     'storyViewReceipts',
     'typingVisible',
     'reducedMotion',
+    'allowWhisperline',
   ] as const) {
     if (typeof p[k] === 'boolean') out[k] = p[k] as boolean
   }

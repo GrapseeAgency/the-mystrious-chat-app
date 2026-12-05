@@ -8,6 +8,7 @@ struct PulseComposerInput: UIViewRepresentable {
     @Binding var text: String
     @Binding var focused: Bool
     let placeholder: String
+    let accessibilityInputName: String
     let session: PulseSession
     var textColor: UIColor = .label
     var placeholderColor: UIColor = .placeholderText
@@ -16,9 +17,11 @@ struct PulseComposerInput: UIViewRepresentable {
 
     init(text: Binding<String>, focused: Binding<Bool>, placeholder: String, session: PulseSession,
          textColor: UIColor = .label, placeholderColor: UIColor = .placeholderText,
-         font: UIFont = .preferredFont(forTextStyle: .body)) {
+         font: UIFont = .preferredFont(forTextStyle: .body),
+         accessibilityInputName: String = "Message") {
         self._text = text; self._focused = focused
         self.placeholder = placeholder; self.session = session
+        self.accessibilityInputName = accessibilityInputName
         self.textColor = textColor; self.placeholderColor = placeholderColor; self.font = font
     }
 
@@ -51,7 +54,8 @@ struct PulseComposerInput: UIViewRepresentable {
         view.placeholder.font = font
         view.placeholder.textColor = placeholderColor
         view.placeholder.isHidden = !text.isEmpty
-        view.accessibilityLabel = placeholder
+        view.accessibilityLabel = accessibilityInputName
+        view.accessibilityUserInputLabels = [accessibilityInputName, "\(accessibilityInputName) field"]
         view.isEditable = enabled
         view.isSelectable = enabled
         view.desiredFocus = focused && enabled

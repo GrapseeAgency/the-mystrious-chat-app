@@ -2016,7 +2016,7 @@ private struct SearchMessageRowView: View {
     @ViewBuilder
     private var snippet: some View {
         let deleted = hit.deletedAt != nil
-        let content = hit.content ?? ""
+        let content = hit.magicGesturePreview ?? hit.content ?? ""
         let isFileHit = hit.filePath != nil
         let captionMatches = !content.isEmpty && content.localizedCaseInsensitiveContains(query)
         if deleted {
@@ -2335,7 +2335,7 @@ private struct ChatActionSheet: View {
             Button("Clear chat", role: .destructive, action: { startBulk(export: false) })
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Your messages will be deleted for everyone - messages from other people stay in the chat. This cannot be undone. Closing stops further requests, but confirmed deletions remain.")
+            Text("This deletes your eligible messages for everyone. Older messages and other people’s messages stay. This can’t be undone. Closing stops further requests, but confirmed deletions remain.")
         }
         .sheet(isPresented: Binding(get: { shareURL != nil }, set: { if !$0 { shareURL = nil } })) {
             if let shareURL {
@@ -2520,7 +2520,7 @@ private struct ChatActionSheet: View {
             if !Task.isCancelled, session.sessionGeneration == epoch { onChanged() }
         }
         do {
-            try await client.markRead(conversationId: conversation.id)
+            try await client.markRead(conversationId: conversation.id, privateRead: !session.mayShareOutgoingReadReceipt)
             guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
         } catch {
             guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
@@ -2638,36 +2638,64 @@ private struct ChatActionSheet: View {
         }
     }
 
-    /// Owner-bound sweep: stop on the first unconfirmed deletion and retain each
-    /// acknowledged tombstone. A failure is not "nothing to clear" or full success.
+    /// Skip only exact server policy refusals. An ambiguous result or a
+    /// scope change is never permission to proceed to another message.
     @MainActor private func clearChat() async {
         guard session.ready, let owner = session.viewer?.id, session.store != nil else { return }
-        let epoch = session.sessionGeneration, client = session.api
-        var cleared = 0
-        do {
+        let epoch=session.sessionGeneration,client=session.api,room=conversation.id
+        var confirmed=0,alreadyDeleted=0,outsideWindow=0,expired=0
+        func requireScope() throws {
             try Task.checkCancellation()
-            let history = try await client.fullHistory(conversationId: conversation.id)
-            try Task.checkCancellation()
-            guard session.sessionGeneration == epoch else { return }
-            let mine = history.filter { $0.senderId == owner && $0.deletedAt == nil }
-            for message in mine {
-                try Task.checkCancellation()
-                guard session.sessionGeneration == epoch else { return }
-                let tombstone = try await client.deleteOwnMessage(id: message.id)
-                try Task.checkCancellation()
-                guard session.sessionGeneration == epoch else { return }
-                guard tombstone.conversationId == conversation.id else {
-                    throw PulseAPIClient.Failure(kind: .validation, message: "Deletion returned another conversation.")
-                }
-                try session.recordMessageMutation(tombstone)
-                cleared += 1
+            guard session.sessionGeneration==epoch,session.viewer?.id==owner,session.api.baseURL==client.baseURL else{
+                throw CancellationError()
             }
-            session.toasts.show(cleared == 0 ? "Nothing to clear - none of your messages are left in this chat." : "Cleared \(cleared) message\(cleared == 1 ? "" : "s")")
+        }
+        func summary()->String{
+            var parts:[String]=[]
+            if confirmed>0{parts.append("Confirmed \(confirmed) deletions.")}
+            if alreadyDeleted>0{parts.append("\(alreadyDeleted) already deleted.")}
+            if outsideWindow>0{parts.append("\(outsideWindow) older messages were left in the chat.")}
+            if expired>0{parts.append("\(expired) messages had expired.")}
+            return parts.joined(separator:" ")
+        }
+        do {
+            try requireScope()
+            let history=try await client.fullHistory(conversationId:room)
+            try requireScope()
+            guard history.allSatisfy({$0.conversationId==room && !$0.id.isEmpty && !$0.id.hasPrefix("local_")}) else{
+                throw PulseAPIClient.Failure(kind:.validation,message:"Chat history didn’t match this conversation.")
+            }
+            for message in history where message.senderId==owner && message.deletedAt==nil {
+                try requireScope()
+                do{
+                    let response=try await client.deleteOwnMessageWithReceipt(id:message.id)
+                    try requireScope()
+                    let tombstone=response.message
+                    guard tombstone.conversationId==room else{
+                        throw PulseAPIClient.Failure(kind:.validation,message:"Deletion returned another conversation.")
+                    }
+                    try session.recordMessageMutation(tombstone)
+                    if let receipt=response.receipt,!receipt.applied,receipt.matches(owner:owner,message:tombstone){
+                        alreadyDeleted+=1
+                    }else{confirmed+=1}
+                }catch let failure as PulseAPIClient.Failure{
+                    try requireScope()
+                    switch failure.confirmedDeleteItemRefusal(owner:owner,room:room,id:message.id){
+                    case .some("window_closed"): outsideWindow+=1
+                    case .some("expired"): expired+=1
+                    default: throw failure
+                    }
+                }
+            }
+            try requireScope()
+            let result=summary()
+            session.toasts.show(result.isEmpty ? "No messages to clear." : result)
             onChanged()
             dismiss()
         } catch is CancellationError { return } catch {
-            guard session.sessionGeneration == epoch else { return }
-            bulkError = "Confirmed \(cleared) deletions before stopping. \(RoomViewModel.describe(error))"
+            guard (try? requireScope()) != nil else {return}
+            let result=summary()
+            bulkError=(result.isEmpty ? "" : result+" ")+RoomViewModel.describe(error)
             onChanged()
         }
     }
@@ -2962,7 +2990,7 @@ final class ChatsViewModel: ObservableObject {
                 previewText = "message deleted"
                 previewDeleted = true
             } else {
-                let collapsed = last.content.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+                let collapsed = (last.magicGesturePreview ?? last.content).replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
                     .trimmingCharacters(in: .whitespaces)
                 let isImage = last.imagePath != nil && collapsed.isEmpty
                 let isAudio = !isImage && last.audioPath != nil && collapsed.isEmpty
@@ -3823,6 +3851,7 @@ final class ChatsViewModel: ObservableObject {
             session.toasts.show("This chat is still updating. Please wait.")
             return
         }
+        let shareReceipt = session.mayShareOutgoingReadReceipt
         launchConversationAction(ticket, session: session) { [self] in
             var read = 0
             var failed = 0
@@ -3831,7 +3860,8 @@ final class ChatsViewModel: ObservableObject {
                 // Reconcile each attempted room, including a lost ACK/cancellation.
                 defer { session.reconcileReadAction(conv.id, all: true, epoch: epoch) }
                 // Explicit mark-all; acceptance must not erase arrivals during the request.
-                if (try? await client.markRead(conversationId: conv.id)) != nil {
+                if (try? await client.markRead(conversationId: conv.id,
+                    privateRead: !shareReceipt || !session.mayShareOutgoingReadReceipt)) != nil {
                     guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
                     acknowledgeBatchSelection([conv.id], epoch: selectionTicket)
                     read += 1

@@ -2069,7 +2069,15 @@ private fun ConversationActionSheet(
         SheetAction(PulseIcons.BellOff, "Mute always") { onMute("always") }
         if (conversation.isMuted) SheetAction(PulseIcons.BellOff, "Unmute") { onMute(null) }
         SheetAction(PulseIcons.Download, "Export as .txt", onExport)
-        SheetAction(PulseIcons.Trash, "Clear my messages", onClear)
+        var confirmClear by remember(conversation.id){mutableStateOf(false)}
+        SheetAction(PulseIcons.Trash, "Clear my messages"){confirmClear=true}
+        if(confirmClear)androidx.compose.material3.AlertDialog(
+            onDismissRequest={confirmClear=false},
+            title={Text("Clear your messages?")},
+            text={Text("This deletes your eligible messages for everyone. Older messages and other people’s messages stay. This can’t be undone.")},
+            confirmButton={androidx.compose.material3.TextButton(onClick={confirmClear=false;onClear()}){Text("Clear my messages")}},
+            dismissButton={androidx.compose.material3.TextButton(onClick={confirmClear=false}){Text("Cancel")}},
+        )
         Spacer(Modifier.height(28.dp))
     }
 }

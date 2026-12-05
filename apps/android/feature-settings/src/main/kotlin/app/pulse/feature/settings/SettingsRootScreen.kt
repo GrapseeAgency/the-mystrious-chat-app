@@ -8,6 +8,11 @@ package app.pulse.feature.settings
 // first), quiet hours is a local pulse.settings.v1 parity feature,
 // drafts/outbox/footprint/probe are live reads of real state.
 // ─────────────────────────────────────────────────────────────
+import app.pulse.ui.media.ChatLocationPrivacy
+import app.pulse.domain.notify.MessageAlertStyle
+import app.pulse.domain.notify.MessageSoundPack
+import app.pulse.domain.notify.MessageVibration
+import app.pulse.domain.notify.PreviewAlertHook
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -571,7 +576,27 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
     val appearanceSaveFailed by viewModel.appearanceSaveFailed.collectAsStateWithLifecycle()
     // R4-B item 3 - the selected navigation architecture.
     val navStyle by viewModel.navStyle.collectAsStateWithLifecycle()
+    val intensity by viewModel.animationIntensity.collectAsStateWithLifecycle()
+    val failedMotion by viewModel.motionSaveFailed.collectAsStateWithLifecycle()
+    val dockIconContext = LocalContext.current
+    val dockIconStyle by app.pulse.ui.DockIconSettings.observe()
     SectionScaffold("Appearance", onBack) {
+        AlertStyleChoices("Navigation icon style", app.pulse.ui.DockIconStyle.entries, dockIconStyle,
+            { it.label }, { app.pulse.ui.DockIconSettings.choose(dockIconContext, it) })
+        Text("Animation intensity",style=MaterialTheme.typography.titleSmall)
+        Column(Modifier.selectableGroup()){
+            listOf("standard" to "Full","gentle" to "Gentle","still" to "Still").forEach{(value,label)->
+                Row(Modifier.fillMaxWidth().selectable(intensity==value,role=Role.RadioButton){viewModel.setAnimationIntensity(value)}
+                    .padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
+                    RadioButton(selected=intensity==value,onClick=null)
+                    Text(label,modifier=Modifier.padding(start=10.dp))
+                }
+            }
+        }
+        Text("Gentle softens message motion. Still stops decorative animation. Reduce motion always takes priority.",
+            style=MaterialTheme.typography.bodySmall)
+        if(failedMotion)Text("Couldn't save motion. Your previous choice is still active.",color=MaterialTheme.colorScheme.error)
+
         Text(
             "App theme",
             style = MaterialTheme.typography.titleSmall,
@@ -755,7 +780,25 @@ fun ChatSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
     // "Default list filter" picker): same device key the chats chips write.
     val listFilter by viewModel.chatsListFilter.collectAsStateWithLifecycle()
     val haptics = app.pulse.ui.rememberGatedHaptics()
+    val magic by app.pulse.ui.media.MagicGestureDeviceSettings.observe()
     SectionScaffold("Chat", onBack) {
+        RoomTimerSettingsEntry(viewModel.roomTimerRepository, owner)
+        Text("Magic Gesture", style = MaterialTheme.typography.titleSmall)
+        RowToggle("Swipe to reveal", "Swipe across covered Magic messages.", magic.swipe) {
+            app.pulse.ui.media.MagicGestureDeviceSettings.setSwipe(copyContext, it)
+        }
+        RowToggle("Shake to reveal", "Offer shake only for explicitly armed Magic messages.", magic.shake) {
+            app.pulse.ui.media.MagicGestureDeviceSettings.setShake(copyContext, it)
+        }
+        RowToggle("Blow to reveal", "Offer the microphone only when you explicitly arm it.", magic.blow) {
+            app.pulse.ui.media.MagicGestureDeviceSettings.setBlow(copyContext, it)
+        }
+        SegPicker("Swipe and shake strength", listOf("light" to "Light", "standard" to "Standard", "firm" to "Firm"),
+            magic.sensitivity.wire) {
+            app.pulse.ui.media.MagicGestureDeviceSettings.setSensitivity(copyContext, app.pulse.ui.media.MagicGestureSensitivity.from(it))
+        }
+        Text("Tap always works. These controls stay on this device.", style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(16.dp))
         SegPicker(
             "Default list filter",
             listOf("all" to "All", "unread" to "Unread", "groups" to "Groups"),
@@ -848,6 +891,23 @@ fun ChatSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
     }
 }
 
+@Composable
+private fun <T> AlertStyleChoices(title: String, options: List<T>, selected: T,
+                                  label: (T) -> String, onSelect: (T) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        Text(title, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+        options.forEach { option ->
+            Row(Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                .selectable(selected = option == selected, role = Role.RadioButton) { onSelect(option) },
+                verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(selected = option == selected, onClick = null)
+                Spacer(Modifier.width(8.dp))
+                Text(label(option))
+            }
+        }
+    }
+}
+
 // ── Notifications ────────────────────────────────────────────
 
 @Composable
@@ -861,6 +921,8 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
     val quietStart by viewModel.quietStart.collectAsStateWithLifecycle()
     val quietEnd by viewModel.quietEnd.collectAsStateWithLifecycle()
     val quietNow = viewModel.isQuietNow()
+    val style by viewModel.messageAlertStyle.collectAsStateWithLifecycle()
+    val saveFailed by viewModel.messageAlertSaveFailed.collectAsStateWithLifecycle()
     val pushStatus by viewModel.pushStatus.collectAsStateWithLifecycle()
     // re-read the device snapshot on every section entry (cheap; the snapshot
     // only changes when the :app push wiring itself transitions)
@@ -870,6 +932,9 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
         RowToggle("Show message previews", "Message text in notification-style toasts.", prefs.notifPreviews == true, viewModel::setNotifPreviews)
         RowToggle("Play a soft pop", "Per-account pop sound for incoming messages.", prefs.notifSound == true, viewModel::setNotifSound)
         RowToggle("Vibrate", "Where the device supports it.", prefs.notifVibrate == true, viewModel::setNotifVibrate)
+        AlertStyleChoices("Sound packs", MessageSoundPack.entries, style.sound, { it.title }, viewModel::setMessageSoundPack)
+        AlertStyleChoices("Vibration patterns", MessageVibration.entries, style.vibration, { it.title }, viewModel::setMessageVibration)
+        if (saveFailed) Text("Couldn't save the alert preference.", color = MaterialTheme.colorScheme.error)
         HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
         RowToggle("Quiet hours", "Silence pings and haptics inside the window.", quietOn, viewModel::setQuietHoursOn)
         if (quietOn) {
@@ -896,8 +961,9 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
         Button(
             // R14 gap 2 - the REAL :app IncomingAttention path through the
             // domain seam (feature modules cannot see app-module code).
-            onClick = { app.pulse.domain.notify.PreviewAlertHook.playPreview(hapticsOn) },
-            enabled = !quietNow,
+            onClick = { PreviewAlertHook.playPreview(soundOn && prefs.notifSound == true,
+                hapticsOn && prefs.notifVibrate == true, style) },
+            enabled = !quietNow && prefs.presenceMode != "dnd",
             modifier = Modifier.fillMaxWidth().height(44.dp),
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
@@ -910,7 +976,7 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             Text("Preview alert", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         }
         Text(
-            "Plays the real incoming ding and fires a haptic buzz, honoring the toggles above.",
+            "Uses the selected sound and vibration. Device notification settings still apply.",
             fontSize = 11.5.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp),
@@ -1009,7 +1075,13 @@ fun PrivacySection(onBack: () -> Unit, onOpenBlocked: () -> Unit, viewModel: Set
             viewModel.clearAppLockWriteError()
         }
     }
+    val locationAllowed by remember(context) { ChatLocationPrivacy.state(context) }.collectAsStateWithLifecycle()
+    var locationSaveFailed by remember { mutableStateOf(false) }
     SectionScaffold("Privacy & Security", onBack) {
+        RowToggle("Allow approximate location",
+            "For individual chat pins. Anuxeve never reads your position in the background or shares without confirmation.",
+            locationAllowed) { locationSaveFailed = !ChatLocationPrivacy.setAllowed(context, it) }
+        if (locationSaveFailed) Text("Couldn’t change location sharing.", color = MaterialTheme.colorScheme.error)
         RowToggle("Last seen & online", "Everyone can see when you were last active. Server-enforced.", prefs.lastSeenVisible == true, viewModel::setLastSeenVisible)
         RowToggle("Read receipts", "Send and request read receipts.", prefs.readReceipts == true, viewModel::setReadReceipts)
         // Section 9 item 3: story-specific read privacy - off means the user's
@@ -1231,7 +1303,53 @@ fun AccessibilitySection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             ) == 0f
         }.getOrDefault(false)
     }
+    val gestureOptions by app.pulse.ui.media.MagicGestureDeviceSettings.observe()
+    val raisedContrast by viewModel.raisedContrast.collectAsStateWithLifecycle()
+    val contrastError by viewModel.contrastSaveFailed.collectAsStateWithLifecycle()
+    val systemContrast=app.pulse.ui.LocalPulseSystemHighContrast.current
+    val textSize by viewModel.textSizeFloor.collectAsStateWithLifecycle()
+    val textSizeError by viewModel.textSizeSaveFailed.collectAsStateWithLifecycle()
+    var voiceSettingsFailed by remember { mutableStateOf(false) }
     SectionScaffold("Accessibility", onBack) {
+        Text("Voice controls", style = MaterialTheme.typography.titleSmall)
+        Text("Use Android Voice Access. Say Show labels or Show numbers, then Tap and the label or number. Anuxeve does not listen for commands.",
+            style = MaterialTheme.typography.bodySmall)
+        Text("In a chat, use Message and Send message. In a thread, use Reply and Send reply.",
+            style = MaterialTheme.typography.bodySmall)
+        TextButton(onClick = { voiceSettingsFailed = !app.pulse.ui.VoiceAccessSettings.open(context) }) {
+            Text("Open Android accessibility settings")
+        }
+        if (voiceSettingsFailed) Text("Open Settings → Accessibility → Voice Access manually.",
+            style = MaterialTheme.typography.bodySmall)
+        if(systemContrast)Text("Android increased contrast is active.",style=MaterialTheme.typography.titleSmall)
+        else RowToggle("Increase contrast","Stronger text and boundaries on supported surfaces.",raisedContrast,
+            viewModel::setRaisedContrast)
+        if(contrastError)Text("Couldn't save contrast.",color=MaterialTheme.colorScheme.error)
+        Text("Minimum text size",style=MaterialTheme.typography.titleSmall)
+        Column(Modifier.selectableGroup()){
+            listOf("system" to "System","larger" to "Larger","largest" to "Largest").forEach{(value,label)->
+                Row(Modifier.fillMaxWidth().selectable(textSize==value,role=Role.RadioButton){viewModel.setTextSizeFloor(value)},
+                    verticalAlignment=Alignment.CenterVertically){
+                    RadioButton(selected=textSize==value,onClick=null)
+                    Text(label,modifier=Modifier.padding(start=10.dp))
+                }
+            }
+        }
+        Text("Larger Android system text still takes priority.",style=MaterialTheme.typography.bodySmall)
+        Text("Magic Gesture sensitivity",style=MaterialTheme.typography.titleSmall)
+        Column(Modifier.selectableGroup()){
+            app.pulse.ui.media.MagicGestureSensitivity.entries.forEach{setting->
+                Row(Modifier.fillMaxWidth().selectable(setting==gestureOptions.sensitivity,role=Role.RadioButton){
+                    app.pulse.ui.media.MagicGestureDeviceSettings.setSensitivity(context,setting)
+                },verticalAlignment=Alignment.CenterVertically){
+                    RadioButton(selected=setting==gestureOptions.sensitivity,onClick=null)
+                    Text(setting.wire.replaceFirstChar{it.uppercase()})
+                }
+            }
+        }
+        Text("Changes swipe and shake strength only. Tap and microphone behavior stay the same.",style=MaterialTheme.typography.bodySmall)
+        if(textSizeError)Text("Couldn't save text size.",color=MaterialTheme.colorScheme.error)
+
         RowToggle(
             "Reduce motion",
             if (systemAnimationsOff) {
@@ -1250,7 +1368,9 @@ fun AccessibilitySection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
 
 @Composable
 fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: SettingsViewModel = hiltViewModel()) {
+    val owner by viewModel.viewerId.collectAsStateWithLifecycle()
     val footprint by viewModel.footprint.collectAsStateWithLifecycle()
+    val clearingCache by viewModel.imageCacheClearing.collectAsStateWithLifecycle()
     val footprintStats by viewModel.footprintStats.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val haptics = app.pulse.ui.rememberGatedHaptics()
@@ -1259,7 +1379,37 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
         viewModel.refreshFootprint()
         viewModel.refreshFootprintStats()
     }
+    val photoDownload by viewModel.chatPhotoDownload.collectAsStateWithLifecycle()
+    val photoQuality by viewModel.chatPhotoQuality.collectAsStateWithLifecycle()
+    val failedQuality by viewModel.photoQualityFailed.collectAsStateWithLifecycle()
+    val failedPhotoDownload by viewModel.photoDownloadSaveFailed.collectAsStateWithLifecycle()
     SectionScaffold("Data & Storage", onBack) {
+        DeviceBackupOptions(owner, viewModel::readDevicePreferenceBackup, viewModel::restoreDevicePreferenceBackup)
+        Text("Photos you send",style=MaterialTheme.typography.titleSmall)
+        Column(Modifier.selectableGroup()){
+            listOf("saver" to "Data saver","balanced" to "Balanced","detail" to "More detail").forEach{(value,label)->
+                Row(Modifier.fillMaxWidth().selectable(photoQuality==value,role=Role.RadioButton){viewModel.setChatPhotoQuality(value)},
+                    verticalAlignment=Alignment.CenterVertically){
+                    RadioButton(selected=photoQuality==value,onClick=null)
+                    Text(label,modifier=Modifier.padding(start=10.dp))
+                }
+            }
+        }
+        Text("Affects chat photos, not GIFs or documents.",style=MaterialTheme.typography.bodySmall)
+        if(failedQuality)Text("Couldn't save photo quality.",color=MaterialTheme.colorScheme.error)
+        Text("Automatically load chat photos",style=MaterialTheme.typography.titleSmall)
+        Column(Modifier.selectableGroup()){
+            listOf("any" to "Any network","unmetered" to "Unmetered","manual" to "Manually").forEach{(value,label)->
+                Row(Modifier.fillMaxWidth().selectable(photoDownload==value,role=Role.RadioButton){viewModel.setChatPhotoDownload(value)},
+                    verticalAlignment=Alignment.CenterVertically){
+                    RadioButton(selected=photoDownload==value,onClick=null)
+                    Text(label,modifier=Modifier.padding(start=10.dp))
+                }
+            }
+        }
+        Text("GIFs, files, and view-once media still need a tap.",style=MaterialTheme.typography.bodySmall)
+        if(failedPhotoDownload)Text("Couldn't save the photo download setting.",color=MaterialTheme.colorScheme.error)
+
         // ── R5-B ITEM 4 - "Your footprint" live tiles (web settings-screen.tsx
         // :1496-1571): messages / photos / voice notes / chats / groups / days
         // - the same stats route the user page consumes, evaluated for the
@@ -1378,19 +1528,18 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                 .settingsPanel(RoundedCornerShape(16.dp)),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Footprint · ${formatBytes(footprint.totalBytes)}", fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
-                Text("Database · ${formatBytes(footprint.databaseBytes)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("Image cache · ${formatBytes(footprint.imageCacheBytes)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("Saved attachments · ${formatBytes(footprint.attachmentBytes)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Footprint · ${if (clearingCache) "Updating…" else footprint.totalBytes?.let(::formatBytes) ?: "Not measured"}", fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
+                Text("Database · ${footprint.databaseBytes?.let(::formatBytes) ?: "Not measured"}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Image cache · ${when {
+                    clearingCache -> "Updating…"
+                    footprint.imageDiskDisabled -> "Disk cache off"
+                    else -> footprint.imageCacheBytes?.let(::formatBytes) ?: "Not measured"
+                }}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Saved attachments · ${footprint.attachmentBytes?.let(::formatBytes) ?: "Not measured"}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 footprint.error?.let { Text(it, fontSize = 12.sp, color = EmberPalette.Signal) }
             }
         }
-        TextButton(onClick = {
-            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-            viewModel.clearImageCache { success ->
-                Toast.makeText(context, if (success) "Image cache cleared; saved attachments are kept" else "Image cache could not be cleared", Toast.LENGTH_SHORT).show()
-            }
-        }) { Text("Clear image cache") }
+        CacheManagementControls(viewModel)
         Text("App updates", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
         Card(
             colors = CardDefaults.cardColors(containerColor = Color.Transparent),

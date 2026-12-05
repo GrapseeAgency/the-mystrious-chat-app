@@ -14,7 +14,9 @@ extension Animation {
 
     /// Reduced-motion substitution: same distance, no spring energy.
     public static func pulse(_ preset: Animation, reduceMotion: Bool) -> Animation {
-        reduceMotion ? .easeInOut(duration: 0.18) : preset
+        if PulseMotion.intensity == .still{return .linear(duration:0)}
+        if reduceMotion || PulseMotion.reduceMotion{return .easeInOut(duration:0.18)}
+        return PulseMotion.intensity == .gentle ? .easeInOut(duration:0.24) : preset
     }
 }
 

@@ -4,10 +4,35 @@ import app.pulse.domain.model.Message
 
 /** IDs cannot be resurrected; consumption and edit stamps survive delayed envelopes.
  * This is not a total server revision: reactions/pins still need their own ordering. */
-fun mergeMessageState(current: Message?, incoming: Message): Message {
-    if (current != null && current.id == incoming.id && current.conversationId != incoming.conversationId) return mergeMessageState(null, current)
+fun mergeMessageState(current: Message?, incoming: Message, fromTrustedCache: Boolean = false): Message {
+    if (current != null && current.id == incoming.id && current.conversationId != incoming.conversationId) return mergeMessageState(null, current, fromTrustedCache = true)
     val prior = current?.takeIf { it.id == incoming.id }
     var result = if (prior?.isDeleted == true && !incoming.isDeleted) prior else incoming
+    val incomingMask = incoming.mask?.takeIf { it.isValid() }
+    // Explicit masked data is a tighter result than a previously cached reveal.
+    // Unlike missing metadata, it may remove an earlier identity assertion.
+    val proof = (prior?.reconciledMaskReveal ?: result.reconciledMaskReveal.takeIf { fromTrustedCache })
+        ?.takeIf { !result.isDeleted && incomingMask == null && it.messageId == result.id &&
+            it.authorId.isNotBlank() && !it.authorId.startsWith("mask_") &&
+            runCatching { java.time.Instant.parse(it.revealedAt) }.isSuccess }
+    result = result.copy(reconciledMaskReveal = proof)
+    if (proof != null) {
+        result = result.copy(authorId = proof.authorId, authorName = proof.authorName, mask = null,
+            anon = false, anonAlias = null, senderColor = null)
+    }
+    // A plain or stale envelope cannot implicitly reveal an author. Dedicated
+    // affirmative reveal evidence will be reconciled separately from edits.
+    if (proof == null && prior?.hasUnrevealedMask == true) {
+        result = result.copy(
+            authorId = prior.authorId, authorName = prior.authorName,
+            mask = prior.mask ?: result.mask,
+            anon = true, anonAlias = prior.anonAlias,
+            senderColor = null, readByMembershipIds = emptyList(),
+        )
+    }
+    if (result.hasUnrevealedMask) {
+        result = result.copy(anon = true, senderColor = null, readByMembershipIds = emptyList())
+    }
     if (prior?.viewOnce == true) result = result.copy(viewOnce = true)
     if (prior?.viewedOnce == true) result = result.copy(viewedOnce = true)
     if (prior?.viewedAt != null) result = result.copy(viewedAt = prior.viewedAt, viewOnce = true)
@@ -46,11 +71,16 @@ fun mergeMessageState(current: Message?, incoming: Message): Message {
     if (prior?.replyToId != null && prior.replyToId == result.replyToId) {
         val oldBounds = prior.quoteBounds
         val bounds = result.quoteBounds
+        val explicitlyMasked = bounds?.version == 1 && bounds.maskSessionId != null &&
+            bounds.maskRevealAppliedAt == null
         result = when {
             // A later envelope whose snippet fails the certification gate must
             // not downgrade bounds the server already certified (monotonic
             // tightening - the same policy as expiry and tombstones).
-            bounds == null && oldBounds?.version == 1 -> result.copy(quoteBounds = oldBounds)
+            bounds?.version != 1 && oldBounds?.version == 1 -> result.copy(
+                quoteBounds = oldBounds,
+                replyToAuthor = if (oldBounds.maskSessionId != null) prior.replyToAuthor else result.replyToAuthor,
+            )
             oldBounds?.version == 1 && bounds?.version == 1 -> result.copy(quoteBounds = bounds.copy(
                 deleted = bounds.deleted || oldBounds.deleted,
                 viewOnce = bounds.viewOnce || oldBounds.viewOnce,
@@ -60,7 +90,10 @@ fun mergeMessageState(current: Message?, incoming: Message): Message {
                 // root-only revocation scan keeps finding this row.
                 sourceEditedAtEpochMs = bounds.sourceEditedAtEpochMs ?: oldBounds.sourceEditedAtEpochMs,
                 sourceRootId = bounds.sourceRootId ?: oldBounds.sourceRootId,
-            ))
+                maskSessionId = if (explicitlyMasked) bounds.maskSessionId else oldBounds.maskSessionId ?: bounds.maskSessionId,
+                maskRevealAppliedAt = if (explicitlyMasked) null else oldBounds.maskRevealAppliedAt,
+                magicCovered = oldBounds.magicCovered || bounds.magicCovered,
+            ), replyToAuthor = if (oldBounds.maskSessionId != null && !explicitlyMasked) prior.replyToAuthor else result.replyToAuthor)
             else -> result
         }
     }

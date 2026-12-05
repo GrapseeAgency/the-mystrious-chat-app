@@ -15,9 +15,15 @@ type nativeReactionGroup struct {
 }
 
 func nativeReactions(ctx context.Context, tx *sql.Tx, room, viewer, id string) ([]nativeReactionGroup, error) {
+ // A self-reaction is another attribution path for an unrevealed masked
+ // author. Keep their own toggle usable, but do not list that account (or
+ // expose a count for the hidden row) to any recipient without reveal access.
  rows, err := tx.QueryContext(ctx, `SELECT n.emoji,n.account_id FROM native_message_reactions n
   JOIN messages m ON m.id=n.message_id JOIN rooms r ON r.id=m.room_id
   WHERE r.id=$1 AND m.id=$3
+   AND (n.account_id=$2 OR NOT EXISTS(
+    SELECT 1 FROM native_mask_messages b JOIN native_mask_sessions masked ON masked.id=b.session_id
+    WHERE b.message_id=m.id AND masked.owner_id=n.account_id AND `+nativeMaskIdentityHidden("masked","$2","m")+`))
    AND ((r.group_name IS NULL AND n.account_id IN(r.low_id,r.high_id))
     OR EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=r.id AND g.account_id=n.account_id AND g.left_at IS NULL))
    AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=n.account_id)

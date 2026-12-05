@@ -25,6 +25,21 @@ fun PulseRepository.messageReadStateRefreshes(room: String, message: String): Fl
     ))
 }
 
+data class MessageReceiptSnapshot(val available: Boolean, val memberships: List<String>)
+
+/** An unavailable fetch is null, not evidence that somebody read this message. */
+fun PulseRepository.messageReceiptSnapshots(room: String, message: String): Flow<MessageReceiptSnapshot?> = flow {
+    if (message.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) return@flow
+    val repository = boundToCurrentAccount()
+    emitAll(messageReadProofFlow(
+        owner = repository::attachmentSessionKey,
+        revisions = repository.observeReadStateRevision(room),
+        refresh = { repository.refreshMessageReceiptSnapshot(room, message) },
+        available = MessageReceiptSnapshot::available,
+        metadata = { repository.conversationDetail(room); Unit },
+    ))
+}
+
 /** Typed operations keep suspension/cancellation tests on the real collector,
  * without reflection across Kotlin's inline Result suspend ABI. */
 internal fun messageReadStateRefreshFlow(
@@ -32,7 +47,15 @@ internal fun messageReadStateRefreshFlow(
     revisions: Flow<Long>,
     refresh: suspend () -> Result<Boolean>,
     metadata: suspend () -> Unit,
-): Flow<Boolean> = flow {
+): Flow<Boolean> = messageReadProofFlow(owner, revisions, refresh, { it }, metadata).filterNotNull()
+
+private fun <T : Any> messageReadProofFlow(
+    owner: () -> String?,
+    revisions: Flow<Long>,
+    refresh: suspend () -> Result<T>,
+    available: (T) -> Boolean,
+    metadata: suspend () -> Unit,
+): Flow<T?> = flow {
     val epoch = owner() ?: return@flow
     coroutineScope {
         // trySend on one explicit conflated mailbox cannot leave suspended
@@ -46,11 +69,11 @@ internal fun messageReadStateRefreshFlow(
             for (ignored in pending) {
                 currentCoroutineContext().ensureActive()
                 if (owner() != epoch) throw CancellationException("Info owner retired")
-                val available = refresh().getOrNull()
+                val proof = refresh().getOrNull()
                 currentCoroutineContext().ensureActive()
                 if (owner() != epoch) throw CancellationException("Info owner retired")
-                if (available != null) emit(available)
-                if (available != false) metadata()
+                emit(proof)
+                if (proof == null || available(proof)) metadata()
             }
         } finally {
             hints.cancel(); timer.cancel(); pending.cancel()

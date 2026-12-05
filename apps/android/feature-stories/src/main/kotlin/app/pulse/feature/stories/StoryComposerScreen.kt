@@ -143,8 +143,8 @@ object StoryMedia {
 /**
  * Full-screen story composer (Wave 4): Text/Photo pill toggle, hard 280-char
  * caption with live counter, 8 gradient swatches (text mode), explicit Post
- * button (Enter inserts a newline - never send-on-Enter), photo pick →
- * compress → upload → preview + optional caption, spinner states and
+ * button (Enter inserts a newline - never send-on-Enter), local photo
+ * editing and preview until Post, progress states and
  * user-visible errors. Success closes via [onPublished].
  */
 @Composable
@@ -162,19 +162,29 @@ fun StoryComposerScreen(
 @Composable
 private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Unit, storiesVm: StoriesViewModel) {
     var cs by remember { mutableStateOf(ComposerState()) }
-    var localPreview by remember { mutableStateOf<ByteArray?>(null) }
+    var draftPhoto by remember { mutableStateOf<StoryPhotoDraft?>(null) }
     var originalPhoto by remember { mutableStateOf<String?>(null) }
     var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
     var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
     var music by remember { mutableStateOf("none") }
     var videoSticker by remember { mutableStateOf("none") }
     var videoFilter by remember { mutableStateOf("original") }
+    var draftVideo by remember { mutableStateOf<StoryVideoDraft?>(null) }
     var placement by remember {mutableStateOf(StickerPlacement())}
     var placementDraft by remember {mutableStateOf(StickerPlacement())}
     var photoJob by remember { mutableStateOf<Job?>(null) }
     val context = LocalContext.current
+    val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
+    val canPostDraft=when(cs.mode){
+        ComposerState.Mode.PHOTO -> draftPhoto!=null&&!cs.uploading&&!cs.posting
+        ComposerState.Mode.VIDEO -> draftVideo!=null&&!cs.uploading&&!cs.posting
+        ComposerState.Mode.TEXT -> cs.canPost
+    }
     val session = remember { storiesVm.composerSession() }
+    val audience = rememberStoryAudiencePrompt(session?.owner) {
+        session?.let { storiesVm.storyAudience(it) } ?: Result.failure(IllegalStateException("Sign in first."))
+    }
     var canPickVideo by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(session) {
         if (session != null) canPickVideo = storiesVm.supportsVideoStories(session)
@@ -188,19 +198,17 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 try {
                     val dataUrl = StoryMedia.imageToDataUrl(context, uri).getOrThrow()
                     currentCoroutineContext().ensureActive()
-                    val path = storiesVm.uploadStoryImage(dataUrl, session).getOrThrow()
-                    currentCoroutineContext().ensureActive()
-                    if (!storiesVm.acceptsComposer(session)) return@launch
-                    localPreview = android.util.Base64.decode(dataUrl.substringAfter(','), android.util.Base64.DEFAULT)
+                    if(!storiesVm.acceptsComposer(session)||cs.mode!=ComposerState.Mode.PHOTO)return@launch
+                    draftPhoto=StoryPhotoDraft.prepare(dataUrl,draftPhoto)
                     originalPhoto = dataUrl
                     photoFilter = PhotoFilter.ORIGINAL
                     photoSticker = PhotoSticker.NONE
                     placement=StickerPlacement();placementDraft=placement
-                    cs = cs.withImage(path).withUploading(false)
+                    cs = cs.copy(imagePath=null,mode=ComposerState.Mode.PHOTO).withUploading(false)
                 } catch (cancelled: CancellationException) { throw cancelled
                 } catch (failure: Exception) {
                     if (storiesVm.acceptsComposer(session)) cs = cs.withUploading(false)
-                        .withError(failure.message ?: "Couldn't upload that photo. Any previous photo is kept.")
+                        .withError(failure.message ?: "Couldn't prepare that photo. Any previous photo is kept.")
                 }
             }
         }
@@ -214,15 +222,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 try {
                     val bytes = readStoryMP4(context, uri)
                     currentCoroutineContext().ensureActive()
-                    val path = storiesVm.uploadStoryVideo(bytes, java.util.UUID.randomUUID().toString(), session).getOrThrow()
-                    currentCoroutineContext().ensureActive()
-                    if (storiesVm.acceptsComposer(session) && cs.mode == ComposerState.Mode.VIDEO) {
-                        cs = cs.withVideo(path).withUploading(false)
+                    if(storiesVm.acceptsComposer(session)&&cs.mode==ComposerState.Mode.VIDEO){
+                        draftVideo=StoryVideoDraft(bytes)
+                        cs=cs.copy(videoPath=null).withUploading(false)
                     }
                 } catch (cancelled: CancellationException) { throw cancelled }
                 catch (failure: Exception) {
                     if (storiesVm.acceptsComposer(session) && cs.mode == ComposerState.Mode.VIDEO) {
-                        cs = cs.withUploading(false).withError(failure.message ?: "Couldn’t upload that video.")
+                        cs = cs.withUploading(false).withError(failure.message ?: "Couldn’t prepare that video.")
                     }
                 }
             }
@@ -238,14 +245,12 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
             try{
                 val rendered=renderStoryFilter(original,next,sticker,requested)
                 currentCoroutineContext().ensureActive()
-                val path=storiesVm.uploadStoryImage(rendered,session).getOrThrow()
-                currentCoroutineContext().ensureActive()
-                if(!storiesVm.acceptsComposer(session))return@launch
-                localPreview=android.util.Base64.decode(rendered.substringAfter(','),android.util.Base64.DEFAULT)
+                if(!storiesVm.acceptsComposer(session)||cs.mode!=ComposerState.Mode.PHOTO||originalPhoto!=original)return@launch
+                draftPhoto=StoryPhotoDraft.prepare(rendered,draftPhoto)
                 photoFilter=next
                 photoSticker=sticker
                 placement=requested;placementDraft=requested
-                cs=cs.withImage(path).withUploading(false)
+                cs=cs.copy(imagePath=null,mode=ComposerState.Mode.PHOTO).withUploading(false)
             }catch(cancelled:CancellationException){throw cancelled}
             catch(failure:Exception){
                 if(storiesVm.acceptsComposer(session))cs=cs.withUploading(false).withError("Couldn't apply that filter. Your previous photo is kept.")
@@ -254,24 +259,43 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     fun post() {
-        if (!cs.canPost || session == null) return
+        if(!canPostDraft||session==null||!audience.canPost||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
+        val reviewed = audience.reviewed
         val submitted = cs
+        val selectedPhoto=draftPhoto.takeIf{submitted.mode==ComposerState.Mode.PHOTO}
+        val selectedVideo=draftVideo.takeIf{submitted.mode==ComposerState.Mode.VIDEO}
         val selectedMusic = music
         val selectedSticker = if (submitted.mode == ComposerState.Mode.VIDEO) videoSticker else "none"
         val selectedFilter = if (submitted.mode == ComposerState.Mode.VIDEO) videoFilter else "original"
         cs = cs.withPosting(true)
         scope.launch {
             try {
+                if(!storiesVm.acceptsComposer(session)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return@launch
+                val photoPath=selectedPhoto?.upload{data,key->storiesVm.uploadStoryImage(data,key,session)}
+                val videoPath=selectedVideo?.upload{data,key->storiesVm.uploadStoryVideo(data,key,session)}
+                currentCoroutineContext().ensureActive()
+                if(!storiesVm.acceptsComposer(session))return@launch
+                if(!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)||!audience.canPost||audience.reviewed!=reviewed){
+                    cs=cs.withPosting(false).withError("Review the audience and tap Post again.")
+                    return@launch
+                }
                 storiesVm.publishStory(submitted.caption,
                     if (submitted.mode == ComposerState.Mode.TEXT) submitted.background else null,
-                    if (submitted.mode == ComposerState.Mode.PHOTO) submitted.imagePath else null, session, selectedMusic,
-                    if (submitted.mode == ComposerState.Mode.VIDEO) submitted.videoPath else null, selectedSticker, selectedFilter).getOrThrow()
+                    photoPath, session, selectedMusic,
+                    videoPath, selectedSticker, selectedFilter, reviewed).getOrThrow()
                 currentCoroutineContext().ensureActive()
                 if (storiesVm.acceptsComposer(session)) onPublished()
             } catch (cancelled: CancellationException) { throw cancelled
             } catch (failure: Exception) {
-                if (storiesVm.acceptsComposer(session)) cs = cs.withPosting(false).withError(failure.message ?: "Could not post your status")
-            }
+                if (storiesVm.acceptsComposer(session)) {
+                    if (failure is app.pulse.domain.model.StoryUploadExpired) {
+                        selectedPhoto?.takeIf { it === draftPhoto }?.renewExpiredUpload()
+                        selectedVideo?.takeIf { it === draftVideo }?.renewExpiredUpload()
+                    }
+                    if (reviewed != null && failure.message?.contains("audience changed", ignoreCase = true) == true) audience.refresh()
+                    cs = cs.withPosting(false).withError(failure.message ?: "Could not post your status")
+                }
+            }finally{if(storiesVm.acceptsComposer(session))cs=cs.withPosting(false)}
         }
     }
 
@@ -305,7 +329,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 )
                 Button(
                     onClick = { post() },
-                    enabled = cs.canPost && session != null,
+                    enabled = canPostDraft && session != null && audience.canPost,
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Emerald600, contentColor = Color.White),
                 ) {
@@ -320,6 +344,8 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     Text("Post", fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
+
+            StoryAudiencePrompt(audience, enabled = !cs.posting)
 
             // Text / Photo pill toggle.
             Spacer(Modifier.height(12.dp))
@@ -404,12 +430,12 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         .background(Zinc800),
                     contentAlignment = Alignment.Center,
                 ) {
-                    val preview = localPreview ?: cs.imagePath?.let { storyImageUrl(it) }
+                    val preview = draftPhoto?.preview
                     when {
                         cs.uploading -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             CircularProgressIndicator(color = Color.White.copy(alpha = 0.7f))
                             Spacer(Modifier.height(10.dp))
-                            Text("Uploading…", color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
+                            Text("Preparing photo…", color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
                         }
                         preview != null -> AsyncImage(
                             model = preview,
@@ -431,12 +457,21 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         if (cs.uploading) {
                             CircularProgressIndicator(color = Color.White)
-                            Text("Uploading video…", color = Color.White)
+                            Text("Preparing video…", color = Color.White)
                         } else {
-                            Text(if (cs.videoPath == null) "Choose an MP4 up to 10 MiB" else "Video uploaded and ready to post", color = Color.White)
+                            val selectedPath = draftVideo?.localId
+                            val selectedBytes = draftVideo?.bytes
+                            if (selectedPath != null && selectedBytes != null && session != null) {
+                                StoryComposerVideoPreview(selectedPath, selectedBytes, videoFilter, videoSticker,
+                                    enabled = !cs.posting, owns = { storiesVm.acceptsComposer(session) },
+                                    modifier = Modifier.fillMaxWidth().weight(1f))
+                            } else {
+                                Text(if (selectedPath == null) "Choose an MP4 up to 10 MiB" else "Choose video again to preview",
+                                    color = Color.White)
+                            }
                             androidx.compose.material3.TextButton(onClick = {
                                 videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
-                            }, enabled = !cs.posting) { Text(if (cs.videoPath == null) "Choose video" else "Replace video") }
+                            }, enabled = !cs.posting) { Text(if (draftVideo == null) "Choose video" else "Replace video") }
                         }
                     }
                 }
@@ -452,7 +487,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 }
             }
 
-            if(cs.mode==ComposerState.Mode.PHOTO&&cs.imagePath!=null&&originalPhoto!=null){
+            if(cs.mode==ComposerState.Mode.PHOTO&&draftPhoto!=null&&originalPhoto!=null){
                 Text("Sticker",color=Color.White,fontSize=12.sp)
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     PhotoSticker.entries.forEach{sticker->FilterChip(selected=photoSticker==sticker,onClick={applyFilter(photoFilter,sticker)},enabled=!cs.uploading&&!cs.posting,label={Text(sticker.label)})}

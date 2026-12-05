@@ -15,10 +15,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveWorldReceipt
 import app.pulse.protocol.AnuxeveWorldSettings
@@ -26,21 +29,34 @@ import kotlinx.coroutines.*
 import kotlin.math.*
 
 private val trackNames=mapOf("none" to "No music","dawn" to "Dawn","tide" to "Tide","starlight" to "Starlight")
-private fun ambientSamples(track:String):ShortArray{
+private fun ambientSamples(track:String,atmosphere:String):ShortArray{
+ // Only the already-authorized, explicitly authored scene can tint the built-in preview.
+ // No personal time, activity or outside media is consulted.
+ val (pace,overtones,depth)=when(atmosphere){
+  "mist"->Triple(.72,.02,.11)
+  "honey"->Triple(1.12,.17,.19)
+  "moonlit"->Triple(.82,.07,.12)
+  else->Triple(1.0,0.0,.16)
+ }
  val notes=when(track){"dawn"->doubleArrayOf(130.8128,164.8138,195.9977,261.6256);"tide"->doubleArrayOf(110.0,146.8324,164.8138,220.0);else->doubleArrayOf(146.8324,185.0,220.0,293.6648)}
  val rate=24000
  return ShortArray(rate*15){i->
   val t=i.toDouble()/rate
   val envelope=min(1.0,t/1.2)*min(1.0,(15-t)/1.8)
   var sum=0.0
-  notes.forEachIndexed{n,f->sum+=sin(2*PI*f*t+0.16*sin(2*PI*(.12+n*.04)*t))*(.65+.35*sin(2*PI*(.10+n*.035)*t+n))}
+  notes.forEachIndexed{n,f->
+   val phase=2*PI*f*t+depth*sin(2*PI*(.12+n*.04)*t*pace)
+   val voice=(sin(phase)+overtones*sin(2*phase))/(1+overtones)
+   sum+=voice*(.65+.35*sin(2*PI*(.10+n*.035)*t*pace+n))
+  }
   val signal=sum/notes.size
   (signal*envelope*32767*.22).roundToInt().coerceIn(-32767,32767).toShort()
  }
 }
 
 @Composable
-internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier,onScene:((String)->Unit)?=null){
+internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier,onScene:((String)->Unit)?=null,
+ onAtmosphere:((String)->Unit)?=null){
  val epoch=repository.attachmentSessionKey()
  val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
  val context=LocalContext.current
@@ -50,50 +66,104 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  var busy by remember(bound,subject,epoch){mutableStateOf(false)}
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
  var playing by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
+ var playbackProgress by remember(bound,subject,epoch){mutableStateOf<Float?>(null)}
+ var autoStarted by remember(bound,subject,epoch){mutableStateOf(false)}
+ var softPlayback by remember(bound,subject,epoch){mutableStateOf(false)}
+ val audioPrefs=remember(context){context.getSharedPreferences("anuxeve-profile-audio", Context.MODE_PRIVATE)}
+ val autoplayKey="autoplay:$viewer"
+ var autoplay by remember(viewer){mutableStateOf(audioPrefs.getBoolean(autoplayKey,false))}
  val scope=rememberCoroutineScope()
  val own=viewer==subject
  fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==viewer
- DisposableEffect(context){
-  val lifecycle=(context as? LifecycleOwner)?.lifecycle
-  val observer=LifecycleEventObserver{_,event->if(event==Lifecycle.Event.ON_STOP)playing=null}
-  lifecycle?.addObserver(observer)
-  onDispose{lifecycle?.removeObserver(observer)}
+ val lifecycle=LocalLifecycleOwner.current.lifecycle
+ DisposableEffect(lifecycle,bound,subject,epoch){
+  val observer=LifecycleEventObserver{_,event->
+   if(event==Lifecycle.Event.ON_PAUSE){
+    playing=null;receipt=null;playbackProgress=null
+   }
+  }
+  lifecycle.addObserver(observer)
+  onDispose{lifecycle.removeObserver(observer)}
  }
- LaunchedEffect(bound,subject,epoch,retry,busy){
+ LaunchedEffect(bound,subject,epoch,retry,busy,lifecycle){
   if(busy)return@LaunchedEffect
-  while(current()){
-   val response=bound.anuxeveWorld(subject)
-   currentCoroutineContext().ensureActive();if(!current())return@LaunchedEffect
-   receipt=response.getOrNull()
-   if(receipt?.music!=playing)playing=null
-   if(response.isFailure)error=response.exceptionOrNull()?.message
-   delay(15000)
+  lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+   while(current()){
+    val response=bound.anuxeveWorld(subject)
+    currentCoroutineContext().ensureActive()
+    if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@repeatOnLifecycle
+    val fresh=response.getOrNull()
+    if(fresh?.music!=playing||(fresh?.sceneAtmosphere?:"natural")!=(receipt?.sceneAtmosphere?:"natural"))playing=null
+    receipt=fresh
+    if(response.isFailure)error=response.exceptionOrNull()?.message
+    delay(15000)
+   }
   }
  }
- LaunchedEffect(playing,bound,epoch){
+ LaunchedEffect(receipt?.music,autoplay,bound,subject,epoch,lifecycle){
+  if(own||!autoplay||autoStarted||!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
+  lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+   val track=receipt?.music?.takeIf{it!="none"}?:return@repeatOnLifecycle
+   if(autoStarted||playing!=null||!current())return@repeatOnLifecycle
+   val audio=context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+   if(audio.isMusicActive||audio.mode!=AudioManager.MODE_NORMAL)return@repeatOnLifecycle
+   autoStarted=true;softPlayback=true;playing=track
+   awaitCancellation()
+  }
+ }
+ LaunchedEffect(playing,bound,epoch,lifecycle){
+  playbackProgress=null
   val selected=playing?:return@LaunchedEffect
-  if(!current()||receipt?.music!=selected)return@LaunchedEffect
-  val manager=context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-  val listener=AudioManager.OnAudioFocusChangeListener{change->if(change<0)scope.launch{playing=null}}
-  @Suppress("DEPRECATION")
-  val focus=manager.requestAudioFocus(listener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-  if(focus!=AudioManager.AUDIOFOCUS_REQUEST_GRANTED){playing=null;error="Audio is not available.";return@LaunchedEffect}
+  if(!current()||receipt?.music!=selected||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
+  val manager=context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+  if(manager==null){playing=null;error="Audio is not available.";return@LaunchedEffect}
+  val lease=try{ProfileAudioOutput.open(context,checkNotNull(currentCoroutineContext()[Job]))}
+  catch(cancelled:CancellationException){if(playing==selected)playing=null;throw cancelled}
+  catch(failure:Exception){playing=null;error=failure.message ?: "Audio is not available.";return@LaunchedEffect}
+  val listener=AudioManager.OnAudioFocusChangeListener{change->if(change<0)lease.interrupt()}
   var audio:AudioTrack?=null
+  var focusGranted=false
   try{
-   val samples=withContext(Dispatchers.Default){ambientSamples(selected)}
-   currentCoroutineContext().ensureActive();if(!current()||receipt?.music!=selected)return@LaunchedEffect
+   @Suppress("DEPRECATION")
+   val focus=manager.requestAudioFocus(listener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+   focusGranted=focus==AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+   if(!focusGranted){playing=null;error="Audio is not available.";return@LaunchedEffect}
+   val atmosphere=receipt?.sceneAtmosphere?:"natural"
+   val samples=withContext(Dispatchers.Default){ambientSamples(selected,atmosphere)}
+   currentCoroutineContext().ensureActive()
+   if(!current()||receipt?.music!=selected||(receipt?.sceneAtmosphere?:"natural")!=atmosphere||
+      !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
    @Suppress("DEPRECATION")
    val player=AudioTrack(AudioManager.STREAM_MUSIC,24000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,samples.size*2,AudioTrack.MODE_STATIC)
    audio=player
    check(player.state==AudioTrack.STATE_INITIALIZED&&player.write(samples,0,samples.size)==samples.size)
-   player.play()
-   delay(15000)
-   playing=null
+   if(softPlayback)player.setVolume(.32f)
+   lease.start(player,epoch)
+   playbackProgress=0f
+   val deadline=android.os.SystemClock.elapsedRealtime()+16_000
+   while(current()&&playing==selected&&player.playbackHeadPosition<samples.size&&
+         android.os.SystemClock.elapsedRealtime()<deadline){
+    playbackProgress=(player.playbackHeadPosition.toFloat()/samples.size).coerceIn(0f,1f)
+    delay(120)
+   }
+   if(playing==selected)playing=null
   }catch(cancelled:CancellationException){throw cancelled}
   catch(failure:Exception){playing=null;error="Could not play the preview."}
-  finally{audio?.let{runCatching{it.stop()};it.release()};@Suppress("DEPRECATION") manager.abandonAudioFocus(listener)}
+  finally{
+   playbackProgress=null
+   lease.close()
+   audio?.let{runCatching{it.stop()};runCatching{it.release()}}
+   if(focusGranted) {
+    @Suppress("DEPRECATION")
+    runCatching { manager.abandonAudioFocus(listener) }
+   }
+   if(!isActive && playing==selected)playing=null
+  }
  }
- LaunchedEffect(receipt?.scene,bound,epoch){if(current())onScene?.invoke(receipt?.scene?:"classic")}
+ LaunchedEffect(receipt?.scene,receipt?.sceneAtmosphere,bound,epoch){if(current()){
+  onScene?.invoke(receipt?.scene?:"classic")
+  onAtmosphere?.invoke(receipt?.sceneAtmosphere?:"natural")
+ }}
  if(!current())return
  val loaded=receipt
  if(loaded==null){if(own&&error!=null)TextButton(onClick={retry++}){Text("Profile world unavailable · Retry",color=BotanicalChrome.accent)};return}
@@ -103,7 +173,11 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
   verticalArrangement=Arrangement.spacedBy(8.dp),
  ){
-  if(loaded.scene!="classic")Box(Modifier.fillMaxWidth().height(116.dp).clip(RoundedCornerShape(12.dp))){AnuxeveProfileScene(loaded.scene)}
+  if(loaded.scene!="classic" || (!own && loaded.growth != null)){
+   Box(Modifier.fillMaxWidth().height(116.dp).clip(RoundedCornerShape(12.dp))){
+    AnuxeveProfileScene(loaded.scene, allowsMotion = onScene == null, atmosphere = loaded.sceneAtmosphere ?: "natural")
+   }
+  }
   loaded.growth?.let { growth ->
    Text("Living tree",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
    AnuxeveTreeDrawing(growth.treeStyle,growth.stage,growth.blossoms,growth.birds,growth.foliage)
@@ -113,9 +187,26 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   if(loaded.music!="none"){
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
     Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
-    OutlinedButton(onClick={playing=if(playing==loaded.music)null else loaded.music}){Text(if(playing==loaded.music)"Stop" else "Play")}
+    OutlinedButton(onClick={
+     autoStarted=true;softPlayback=false
+     playing=if(playing==loaded.music)null else loaded.music
+    }){Text(if(playing==loaded.music)"Stop" else "Play")}
    }
-   if(playing!=null)LinearProgressIndicator(Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
+   loaded.sceneAtmosphere?.takeIf{it!="natural"}?.let{atmosphere->
+    Text("Sound shaped by "+atmosphere.replaceFirstChar{it.uppercase()}+" atmosphere.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+   }
+   playbackProgress?.let{fraction->
+    Text("Now playing · "+trackNames[loaded.music].orEmpty(),color=BotanicalChrome.muted)
+    LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
+   }
+   if(!own) Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+    Text("Autoplay on profiles",modifier=Modifier.weight(1f),color=BotanicalChrome.muted)
+    Switch(checked=autoplay,modifier=Modifier.semantics { contentDescription="Autoplay profile music" },onCheckedChange={
+     autoplay=it
+     audioPrefs.edit().putBoolean(autoplayKey,it).apply()
+     if(!it&&softPlayback)playing=null
+    })
+   }
   }else if(own) Text("No music selected.",color=BotanicalChrome.muted)
   val settings=loaded.settings
   if(own&&settings!=null){
@@ -128,25 +219,50 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     WorldChoices(listOf("private","connections"),d.musicVisibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(musicVisibility=it)}
     d.scene?.let{scene->
      Text("Time-based scene",color=BotanicalChrome.muted)
-     val options=if(settings.canCustomizeTree)listOf("classic","forest","ocean","city") else listOf("classic",scene.theme).distinct()
-     WorldChoices(options,scene.theme,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(theme=it))}
+     if(settings.canCustomizeTree){
+      WorldChoices(listOf("classic","forest","ocean","city"),scene.theme,!busy,{it.replaceFirstChar{c->c.uppercase()}}){
+       draft=d.copy(scene=scene.copy(theme=it))
+      }
+     }else{
+      Text(if(settings.scene?.theme?.let{it!="classic"}==true)
+       "Classic is active. Your custom scene is saved but inactive." else "Classic is active. Custom scenes require Pro, Elite or Legacy.",
+       color=BotanicalChrome.muted)
+     }
+     settings.scene?.atmosphere?.let { saved ->
+      val selected=scene.atmosphere?:saved
+      Text("Scene atmosphere",color=BotanicalChrome.muted)
+      WorldChoices(listOf("natural","mist","honey","moonlit"),selected,!busy,{it.replaceFirstChar{c->c.uppercase()}}){
+       draft=d.copy(scene=scene.copy(atmosphere=it))
+      }
+      Text("This is the atmosphere you choose, never an inferred mood.",color=BotanicalChrome.muted)
+     }
+     if(settings.hasInactiveAtmosphere)Text("Your custom atmosphere is saved but inactive.",color=BotanicalChrome.muted)
      Text("Scene and tree visibility",color=BotanicalChrome.muted)
      WorldChoices(listOf("private","connections"),scene.visibility,!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(scene=scene.copy(visibility=it))}
     }
     Text("Living tree",color=BotanicalChrome.muted)
     if(settings.canCustomizeTree)WorldChoices(listOf("signup","oak","willow","pine"),d.treeOverride?:"signup",!busy,{it.replaceFirstChar{c->c.uppercase()}}){draft=d.copy(treeOverride=it.takeUnless{x->x=="signup"})}
-    else Text("Signup tree: "+settings.signupTree+". Changing it requires Pro, Elite or Legacy.",color=BotanicalChrome.muted)
+    else Text("Signup tree: "+settings.signupTree+". "+(if(settings.treeOverride!=null)
+     "Your custom tree is saved but inactive." else "Changing it requires Pro, Elite or Legacy."),color=BotanicalChrome.muted)
+    val save=d.forSaveAgainst(settings)
+    if(save==null)Text("Settings changed elsewhere. Close and reopen this editor before saving.",color=BotanicalChrome.muted)
+    else if((d.canCustomizeTree&&!settings.canCustomizeTree)||(d.scene?.atmosphere!=null&&settings.scene?.atmosphere==null)){
+     Text("Access changed. Saving applies only the options still available.",color=BotanicalChrome.muted)
+    }
     Button(onClick={
-     if(!current()||busy)return@Button
+     if(!current()||busy||save==null)return@Button
      busy=true;error=null;playing=null
      scope.launch{
       try{
-       val result=bound.anuxeveWorldSave(d)
+       val result=bound.anuxeveWorldSave(save)
        currentCoroutineContext().ensureActive();if(!current())return@launch
-       result.fold(onSuccess={receipt=it;draft=null},onFailure={error=it.message?:"Settings not confirmed."})
+       result.fold(onSuccess={
+        draft=null
+        if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))receipt=it
+       },onFailure={error=it.message?:"Settings not confirmed."})
       }finally{busy=false}
      }
-    },enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(busy)"Saving…" else "Save profile world")}
+    },enabled=!busy&&save!=null,modifier=Modifier.fillMaxWidth()){Text(if(busy)"Saving…" else "Save profile world")}
    }
   }
   if(own)error?.let{Text(it,color=MaterialTheme.colorScheme.error)}

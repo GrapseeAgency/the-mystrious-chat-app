@@ -1,5 +1,8 @@
 package app.pulse.feature.chat
 
+import app.pulse.ui.media.ChatLocationPrivacy
+import app.pulse.ui.media.ChatLocationRequest
+import app.pulse.ui.media.rememberChatLocationRequest
 import app.pulse.ui.PulseIcons
 import android.content.Context
 import android.content.Intent
@@ -45,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -1146,7 +1150,7 @@ internal fun LocationPinBubble(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    coordinateText(pin.lat, pin.lng),
+                    String.format(java.util.Locale.US, "%.2f, %.2f", pin.lat, pin.lng),
                     color = sub,
                     fontSize = 10.5.sp,
                     maxLines = 1,
@@ -1174,15 +1178,15 @@ internal fun LocationPinBubble(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LocationShareSheet(
-    fix: LocationFix,
-    denied: Boolean,
-    onRetry: () -> Unit,
     onOpenSettings: () -> Unit,
     onConfirm: (lat: Double, lng: Double, label: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val location = rememberChatLocationRequest()
+    val allowed by remember(context) { ChatLocationPrivacy.state(context) }.collectAsState()
     var label by remember { mutableStateOf("") }
-    val ready = fix.lat != null && fix.lng != null
+    val pin = location.pin
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(),
@@ -1202,8 +1206,14 @@ internal fun LocationShareSheet(
             }
             Spacer(Modifier.height(12.dp))
             when {
-                // Permission denied - honest explainer + Settings hand-off.
-                denied -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                !allowed -> Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.",
+                    style = MaterialTheme.typography.bodySmall)
+                location.status == ChatLocationRequest.Status.IDLE -> {
+                    Text("Find an approximate position. Nothing is shared until you confirm.",
+                        style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = location::request) { Text("Find approximate location") }
+                }
+                location.status == ChatLocationRequest.Status.DENIED -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Icon(
                         PulseIcons.MapPinSlash,
                         contentDescription = null,
@@ -1220,13 +1230,13 @@ internal fun LocationShareSheet(
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         TextButton(onClick = onOpenSettings) { Text("Open Settings") }
-                        TextButton(onClick = onRetry) {
+                        TextButton(onClick = location::request) {
                             Text("Retry", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
                 // No provider / fix refused - retry re-runs the one-shot read.
-                fix.failed && !ready -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                location.status == ChatLocationRequest.Status.FAILED -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Icon(
                         PulseIcons.MapPinSlash,
                         contentDescription = null,
@@ -1241,23 +1251,12 @@ internal fun LocationShareSheet(
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(10.dp))
-                    TextButton(onClick = onRetry) {
+                    TextButton(onClick = location::request) {
                         Text("Retry", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                     }
                 }
-                ready -> {
-                    if (fix.locating) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(Modifier.size(11.dp), strokeWidth = 1.5.dp, color = MaterialTheme.colorScheme.primary)
-                            Spacer(Modifier.width(7.dp))
-                            Text(
-                                "Refreshing the fix…",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Spacer(Modifier.height(8.dp))
-                    }
+                pin != null -> {
+                    TextButton(onClick = location::request) { Text("Refresh location") }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             PulseIcons.MapPin,
@@ -1267,7 +1266,7 @@ internal fun LocationShareSheet(
                         )
                         Spacer(Modifier.width(7.dp))
                         Text(
-                            coordinateText(fix.lat ?: 0.0, fix.lng ?: 0.0),
+                            String.format(java.util.Locale.US, "%.2f, %.2f", pin.lat, pin.lng),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
@@ -1289,11 +1288,14 @@ internal fun LocationShareSheet(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
                             .clickable {
-                                onConfirm(
-                                    fix.lat ?: return@clickable,
-                                    fix.lng ?: return@clickable,
-                                    label.trim().take(80).ifBlank { LOCATION_DEFAULT_LABEL },
-                                )
+                                val confirmed = location.confirmedPin(context)
+                                if (confirmed == null) {
+                                    location.clear()
+                                    return@clickable
+                                }
+                                location.clear()
+                                onConfirm(confirmed.lat, confirmed.lng,
+                                    label.trim().take(80).ifBlank { LOCATION_DEFAULT_LABEL })
                             },
                     ) {
                         Text(

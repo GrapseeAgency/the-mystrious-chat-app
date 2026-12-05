@@ -7,6 +7,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import kotlinx.coroutines.sync.withLock
 import java.util.UUID
 
 /** One durable section-8 intent (block/unblock, report, folder/phrase write).
@@ -33,6 +34,8 @@ data class Section8Intent(
  * receipts for folders/phrases/reports) converges instead of duplicating.
  * The account database and the owner-scoped key prefix isolate devices.
  */
+internal class StoryAudiencePending : IllegalStateException()
+
 internal class Section8IntentJournal(
     private val store: JournalStore,
     private val clock: () -> Long = System::currentTimeMillis,
@@ -58,6 +61,24 @@ internal class Section8IntentJournal(
     internal constructor(db: PulseDatabase) : this(RoomJournalStore(db))
 
     private fun prefix(owner: String) = "section8-intent:v1|$owner|"
+    private val storyStarts = kotlinx.coroutines.sync.Mutex()
+
+    /** A tap after a lost response retries the same publication, not a new post. */
+    suspend fun enqueueOrReuseStory(owner: String, payload: JsonObject): Section8Intent =
+        storyStarts.withLock {
+            val candidates = pending(owner).filter { it.kind == "story-publish" && it.targetId.isEmpty() }
+            val previous = candidates.firstOrNull {
+                runCatching { Json.parseToJsonElement(it.payload) == payload }.getOrDefault(false)
+            }
+            if (previous != null) previous else {
+                val content = payload.filterKeys { it != "audience" }
+                if (candidates.any { prior ->
+                    val old = runCatching { Json.parseToJsonElement(prior.payload) as? JsonObject }.getOrNull()
+                    old?.filterKeys { it != "audience" } == content
+                }) throw StoryAudiencePending()
+                enqueue(owner, "story-publish", "", payload)
+            }
+        }
 
     suspend fun enqueue(owner: String, kind: String, targetId: String, payload: JsonObject): Section8Intent {
         val intent = Section8Intent(

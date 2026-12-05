@@ -44,6 +44,7 @@ extension WirePulsePrefs {
             storyViewReceipts:keys.contains("storyViewReceipts") ? storyViewReceipts:nil,
             typingVisible: keys.contains("typingVisible") ? typingVisible : nil,
             reducedMotion: keys.contains("reducedMotion") ? reducedMotion : nil,
+            allowWhisperline: keys.contains("allowWhisperline") ? allowWhisperline : nil,
             convThemes: keys.contains("chat.convThemes") ? convThemes : nil)
     }
 }

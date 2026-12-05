@@ -22,7 +22,7 @@ class CallViewModel @Inject constructor(
 
     val snapshot: StateFlow<CallSnapshot> = engine.snapshot
     val micMuted: StateFlow<Boolean> = engine.micMuted
-    val speakerOn: StateFlow<Boolean> = engine.speakerOn
+    internal val audioRoute = engine.audioRoute
 
     // Wave R1-W2D - video mirrors (engine-owned; UI only renders).
     val videoCaptureActive: StateFlow<Boolean> = engine.videoCaptureActive

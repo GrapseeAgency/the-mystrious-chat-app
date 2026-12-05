@@ -60,6 +60,17 @@ func (s *server) messages(w http.ResponseWriter,r *http.Request)error{
  rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND native_parent_id IS NULL AND (expires_at IS NULL OR expires_at>now()) AND ($2='' OR (created_at,id)<($3,$2)) ORDER BY created_at DESC,id DESC LIMIT $4",room,key,at,limit+1)
  if err!=nil{return err};items:=[]message{}
  for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
+ // This older endpoint returns bare messages. Redact both the author and
+ // operation ID before serialization, without affecting room/cursor ordering.
+ for i:=range items{
+  if items[i].SenderID==owner{continue}
+  // Revealing the author's name does not publish private outbox identifiers.
+  // The older history shape includes clientId; always strip it for peers of
+  // a mask-bound row, before AND after an affirmative reveal.
+  masked, pending, e:=nativeMaskHistoryBinding(ctx,tx,items[i].ID,owner);if e!=nil{return e}
+  if masked{items[i].ClientID=""}
+  if pending!=nil{items[i].SenderID=pending.senderID();items[i].PinnedBy=nil}
+ }
  var next any;if len(items)>limit{items=items[:limit];m:=items[limit-1];next=m.CreatedAt.Format(time.RFC3339Nano)+"|"+m.ID}
  // No read receipt merely for polling. Explicit viewport acknowledgement below.
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"messages":items,"nextCursor":next});return nil
@@ -72,10 +83,10 @@ func (s *server) readRoom(w http.ResponseWriter,r *http.Request)error{
  // Web mark-read is an explicit action covering the displayed boundary.
  var at time.Time;err=tx.QueryRowContext(ctx,"SELECT created_at FROM messages WHERE room_id=$1 AND id=$2 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at>now())",room,b.MessageID).Scan(&at)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
- if _,err=tx.ExecContext(ctx,"INSERT INTO message_observations(message_id,account_id,source) SELECT id,$2,'all' FROM messages WHERE room_id=$1 AND (created_at,id)<=($3,$4) AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at>now()) ON CONFLICT(message_id,account_id) DO UPDATE SET source=CASE WHEN message_observations.source='migrated' THEN 'all' ELSE message_observations.source END",room,owner,at,b.MessageID);err!=nil{return err}
+ publicChanged,err:=recordExactObservations(ctx,tx,room,owner,"all",b.MessageID,&at,false);if err!=nil{return err}
  if _,err=recordReadBoundary(ctx,tx,room,owner,at);err!=nil{return err}
  if err=rotateAttention(ctx,tx,room,owner,false);err!=nil{return err}
- if err=emitAttention(ctx,tx,room,owner,true);err!=nil{return err}
+ if err=emitAttention(ctx,tx,room,owner,publicChanged);err!=nil{return err}
  if err=s.queueNativeReadPush(ctx,tx,room,owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"messageId":b.MessageID});return nil
 }
@@ -90,8 +101,10 @@ func (s *server) send(w http.ResponseWriter,r *http.Request)error{
  if err==nil{
   if old.DeletedAt!=nil||(old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now())){return fail(410,"Message no longer available.")}
   var stored *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT request_digest,coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&stored,&expiry);err!=nil{return err}
+  if err=checkNativeSendMask(ctx,tx,old.ID,nil);err!=nil{return err}
   if old.FileName!=nil||expiry!=b.ExpirySeconds||(stored!=nil&&*stored!=messageDigest(b.Body,b.Effect,b.ExpirySeconds))||(stored==nil&&(old.Body!=b.Body||old.Effect!=b.Effect)){return fail(409,"Send identity already used.")};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"roomId":room,"message":old});return nil}
  if !errors.Is(err,sql.ErrNoRows){return err}
+ if err=requireNamedDelivery(ctx,tx,room,owner);err!=nil{return err}
  if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{return err}
  id,err:=randomHex(16);if err!=nil{return err}
  m,err:=scanMessage(tx.QueryRowContext(ctx,"INSERT INTO messages(id,room_id,sender_id,client_id,body,effect,expiry_seconds,expires_at,request_digest) VALUES($1,$2,$3,$4,$5,$6,$7,CASE WHEN $7=0 THEN NULL ELSE now()+make_interval(secs=>$7) END,$8) RETURNING "+messageColumns,id,room,owner,b.ClientID,b.Body,b.Effect,b.ExpirySeconds,messageDigest(b.Body,b.Effect,b.ExpirySeconds)));if err!=nil{return err}

@@ -15,6 +15,7 @@ struct DraftsOutboxManagerView: View {
     @ObservedObject var session: PulseSession
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
@@ -32,6 +33,7 @@ struct DraftsOutboxManagerView: View {
     @State private var draftRevisions: [String: UInt64] = [:]
     @State private var loadError: String?
     @State private var recoveryError: String?
+    @State private var recoveryReady = false
     @State private var recovery: [PulseComposerRecovery] = []
     @State private var recoveryCursor: String?
     @State private var recoveryConfirmation: PulseComposerRecovery?
@@ -55,9 +57,13 @@ struct DraftsOutboxManagerView: View {
                         .background(cardPanel)
                     }
                     if let actionNotice { Text(actionNotice).font(.footnote).foregroundStyle(PulseTheme.titleOnPanel) }
-                    recoveryCard
-                    draftsCard
-                    outboxCard
+                    if scenePhase == .active && loadedOwner != nil {
+                        recoveryCard
+                        draftsCard
+                        outboxCard
+                    } else if scenePhase == .active {
+                        ProgressView("Checking saved messages…")
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
@@ -78,7 +84,11 @@ struct DraftsOutboxManagerView: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .onAppear { reload() }
+        .onAppear { if scenePhase == .active { reload() } }
+        .onDisappear { invalidateForeground() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { reload() } else { invalidateForeground() }
+        }
         .onReceive(session.outboxEvents) { _ in reload() }
         .onChange(of: session.scheduledRecoveryRevision) { _, _ in reloadRecovery() }
         .alert(recoveryAction == "replace" ? "Use this saved version?" : "Remove local recovery?",isPresented: Binding(get: { recoveryConfirmation != nil },set: { if !$0 { recoveryConfirmation = nil } })) {
@@ -88,9 +98,7 @@ struct DraftsOutboxManagerView: View {
             Text(recoveryAction == "replace" ? "Replace the current server draft or edit with this saved text? A further server change will still cause a conflict rather than being overwritten." : "This removes only the local recovery copy. It does NOT cancel a scheduled message or undo a send or edit already accepted by the server.")
         }
         .onChange(of: session.sessionGeneration) { _, _ in
-            snapshotFence.invalidate(); recoveryConfirmationTicket = nil
-            drafts = []; queued = []; recovery = []; recoveryCursor = nil; recoveryConfirmation = nil; recoveryError = nil
-            conversationNames = [:]; draftRevisions = [:]; loadedOwner = nil; actionNotice = nil
+            invalidateForeground()
             dismiss()
         }
     }
@@ -101,6 +109,8 @@ struct DraftsOutboxManagerView: View {
             if let recoveryError {
                 Label(recoveryError, systemImage: "exclamationmark.circle")
                     .font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
+            } else if !recoveryReady {
+                ProgressView("Checking composer recovery…")
             } else if recovery.isEmpty {
                 emptyNote("No local composer recovery copies.")
             }
@@ -126,28 +136,39 @@ struct DraftsOutboxManagerView: View {
         }
     }
     private func reloadRecovery(more: Bool = false) {
+        guard scenePhase == .active else { return }
         guard let store = ownedStore(), let owner = session.viewer?.id else {
             recoveryError = "Composer recovery is unavailable in this session."
             return
         }
         do {
             let page = try store.composerRecoveryPage(owner: owner,after: more ? recoveryCursor : nil)
-            snapshotFence.invalidate()
-            recovery = (more ? recovery : []) + page.items; recoveryCursor = page.nextCursor
-            recoveryError = nil
-        } catch { recoveryError = "Recovery could not be loaded. Original text has not been discarded." }
+            resetActionReview()
+            var seen = Set<String>()
+            recovery = Array(((more ? recovery : []) + page.items).reversed().filter { seen.insert($0.id).inserted }.reversed())
+            recoveryCursor = page.nextCursor
+            recoveryReady = true; recoveryError = nil
+        } catch {
+            resetActionReview()
+            recovery = []; recoveryCursor = nil; recoveryReady = false
+            recoveryError = "Recovery could not be loaded. Original text has not been discarded."
+        }
     }
     private func performRecovery(_ row: PulseComposerRecovery, action: String, ticket: UUID) {
         guard ownedStore(ticket: ticket) != nil else { return }
         let epoch = session.sessionGeneration
         Task {
             do {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, snapshotFence.accepts(ticket) else { return }
+                guard !Task.isCancelled, scenePhase == .active, session.sessionGeneration == epoch, snapshotFence.accepts(ticket) else { return }
                 try await session.recoverComposer(row,action: action)
-                guard session.sessionGeneration == epoch else { return }
+                guard scenePhase == .active, session.sessionGeneration == epoch, snapshotFence.accepts(ticket) else { return }
                 actionNotice = action == "remove" ? "Local copy removed. Server actions were not undone." : "Original text retained while the request is reconciled."
-            } catch { if session.sessionGeneration == epoch { actionNotice = "Recovery changed or could not be confirmed. Refresh before trying again." } }
-            if session.sessionGeneration == epoch { reloadRecovery() }
+            } catch {
+                if scenePhase == .active && session.sessionGeneration == epoch && snapshotFence.accepts(ticket) {
+                    actionNotice = "Recovery changed or could not be confirmed. Refresh before trying again."
+                }
+            }
+            if scenePhase == .active && session.sessionGeneration == epoch && snapshotFence.accepts(ticket) { reloadRecovery() }
         }
     }
 
@@ -399,7 +420,20 @@ struct DraftsOutboxManagerView: View {
 
     // actions (real GRDB rows)
 
+    private func resetActionReview() {
+        snapshotFence.invalidate()
+        clearDraftsArmed = false; discardQueueArmed = false
+        recoveryConfirmation = nil; recoveryConfirmationTicket = nil
+    }
+
+    private func invalidateForeground() {
+        resetActionReview()
+        drafts = []; queued = []; recovery = []; recoveryCursor = nil; recoveryReady = false; recoveryError = nil
+        conversationNames = [:]; draftRevisions = [:]; loadedOwner = nil; actionNotice = nil; loadError = nil
+    }
+
     private func ownedStore(ticket: UUID? = nil) -> PulseStore? {
+        guard scenePhase == .active else { return nil }
         guard ticket.map({ snapshotFence.accepts($0) }) ?? true, loadedOwner == session.sessionGeneration, let store = session.store else {
             actionNotice = "This saved-message view changed or its storage is unavailable. Refresh before trying again."
             return nil
@@ -408,7 +442,8 @@ struct DraftsOutboxManagerView: View {
     }
 
     private func reload() {
-        snapshotFence.invalidate()
+        guard scenePhase == .active else { return }
+        resetActionReview()
         let epoch = session.sessionGeneration
         if loadedOwner != epoch {
             drafts = []; queued = []; conversationNames = [:]; draftRevisions = [:]
@@ -431,7 +466,10 @@ struct DraftsOutboxManagerView: View {
                 conversationNames = Dictionary(conversations.map { ($0.id, $0.title) }, uniquingKeysWith: { _, last in last })
             }
             loadError = nil
-        } catch { loadError = "Couldn't read saved messages. Your drafts and outgoing queue have not been discarded." }
+        } catch {
+            drafts = []; queued = []; conversationNames = [:]; draftRevisions = [:]
+            loadError = "Couldn't read saved messages. Your drafts and outgoing queue have not been discarded."
+        }
     }
 
     private func clearDrafts(_ rows: [DraftRow], ticket: UUID) {

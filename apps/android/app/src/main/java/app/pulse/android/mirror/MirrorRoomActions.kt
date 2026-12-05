@@ -1,5 +1,10 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.media.ChatLocationPrivacy
+import app.pulse.ui.media.ChatLocationRequest
+import app.pulse.ui.media.rememberChatLocationRequest
+import androidx.compose.runtime.collectAsState
+import androidx.compose.material3.TextButton
 import androidx.lifecycle.repeatOnLifecycle
 
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,8 +23,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.map
 import android.content.Context
-import android.location.Location
-import android.location.LocationManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -48,7 +51,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -67,7 +69,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.ContextCompat
 import app.pulse.domain.model.Message
 import app.pulse.domain.model.PollInfo
 import app.pulse.domain.model.ConversationMember
@@ -121,6 +122,7 @@ internal fun MirrorMessageActionPanel(
     onForward: () -> Unit,
     onRemind: () -> Unit,
     onInfo: () -> Unit,
+    beginDeletePresentation: (String)->(() -> Unit),
     onDeleted: () -> Unit,
     onTaskCreated: (String) -> Unit,
     onDismiss: () -> Unit,
@@ -237,7 +239,8 @@ internal fun MirrorMessageActionPanel(
                 app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", message.body)
                 onDismiss()
             }
-            MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat", enabled = !deleted && !message.viewOnce) { onDismiss(); onForward() }
+            MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
+                enabled = !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
             if (!deleted) {
                 MirrorActionRow(
                     glyph = "LStar",
@@ -307,9 +310,11 @@ internal fun MirrorMessageActionPanel(
                 destructive = true,
                 enabled = mine && !deleted && pendingOp == null,
             ) {
+                val present=beginDeletePresentation(message.id)
                 op("delete") {
-                    repository.deleteMessage(message.id).getOrThrow()
+                    val fresh=repository.deleteMessageForPresentation(message.id,conversationId,message.topicId).getOrThrow()
                     requireActionOwner()
+                    if(fresh)present()
                     onDeleted()
                     null
                 }
@@ -386,6 +391,10 @@ internal fun MirrorForwardSheet(
     var busyId by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     MirrorSheet(title = "Forward to", onDismiss = onDismiss) {
+        if (source.hasUnrevealedMask) {
+            Text("Masked messages stay in their original conversation.", color = BotanicalChrome.muted, fontSize = 13.sp)
+            return@MirrorSheet
+        }
         MirrorSheetSearchField(query = query, onQuery = { query = it })
         Spacer(Modifier.height(8.dp))
         val targets = conversations.filter { it.title.contains(query, ignoreCase = true) }
@@ -851,7 +860,9 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, onViewOnce: 
                 (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false)
             val ink = if (mine) MirrorArt.Ink else MirrorArt.Text
             val effect = interactiveMessageEffect(message)
-            if (effect != null) {
+            if (effect == EmojiBurstStyle.Wire) {
+                AnuxeveEmojiBurst(message.id, message.body, ink)
+            } else if (effect in setOf("explosive", "magic")) {
                 AnuxeveInteractiveMessage(message.id, message.body, effect == "magic", ink, mine)
             } else {
                 Text(if (canOpen) "View-once photo · Tap to open" else if (message.viewOnce && message.viewedAt != null) "Photo opened" else threadMessageLabel(message),
@@ -1030,63 +1041,49 @@ internal fun MirrorStickerSheet(
     }
 }
 
-/**
- * web LocationShareSheet - sends kind:'location' {lat,lng,label} from the
- * REAL device fix (LocationManager last-known across gps/network/passive),
- * never a canned coordinate.
- */
+/** One explicit, approximate device fix. The existing room owns the send. */
 @Composable
 internal fun MirrorLocationSheet(
     onDismiss: () -> Unit,
     onSend: (lat: Double, lng: Double, label: String) -> Unit,
 ) {
-    var fix by remember { mutableStateOf<Location?>(null) }
     var label by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
-    LaunchedEffect(Unit) {
-        val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
-        val last = runCatching {
-            lm?.allProviders?.mapNotNull { p ->
-                if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) ==
-                    android.content.pm.PackageManager.PERMISSION_GRANTED
-                ) {
-                    lm.getLastKnownLocation(p)
-                } else {
-                    null
-                }
-            }?.maxByOrNull { it.time }
-        }.getOrNull()
-        if (last != null) fix = last else error = "No location fix available - enable location and retry"
-    }
+    val location = rememberChatLocationRequest()
+    val allowed by remember(context) { ChatLocationPrivacy.state(context) }.collectAsState()
+    val pin = location.pin
     MirrorSheet(title = "Share location", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
-        val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (fix != null) {
-                Text(
-                    "Lat %.5f  -  Lng %.5f".format(fix!!.latitude, fix!!.longitude),
-                    color = BotanicalChrome.text,
-                    fontSize = 13.sp,
-                )
-                MirrorSheetInput(value = label, placeholder = "Label this place (optional)", max = 80, onValue = { label = it })
-            }
-            error?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
-            Box(
-                Modifier
-                    .clip(CircleShape)
-                    .background(if (fix == null) BotanicalChrome.field else accent)
-                    .mirrorPressClick(enabled = fix != null, onClick = {
-                        onSend(fix!!.latitude, fix!!.longitude, label.trim())
-                    })
-                    .padding(horizontal = 18.dp, vertical = 9.dp),
-            ) {
-                Text(
-                    "Send my location",
-                    color = if (fix == null) BotanicalChrome.muted else onAccent,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                )
+            when {
+                !allowed -> Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.",
+                    color = BotanicalChrome.text, fontSize = 13.sp)
+                location.status == ChatLocationRequest.Status.LOCATING ->
+                    Text("Finding an approximate position…", color = BotanicalChrome.text, fontSize = 13.sp)
+                pin != null -> {
+                    Text(String.format(java.util.Locale.US, "%.2f, %.2f", pin.lat, pin.lng),
+                        color = BotanicalChrome.text, fontSize = 13.sp)
+                    Text("This approximate pin will go to the current chat only after you send it.",
+                        color = BotanicalChrome.muted, fontSize = 12.sp)
+                    MirrorSheetInput(value = label, placeholder = "Label this place (optional)", max = 80, onValue = { label = it })
+                    TextButton(onClick = location::request) { Text("Refresh location") }
+                    Box(Modifier.clip(CircleShape).background(accent).mirrorPressClick(onClick = {
+                        val confirmed = location.confirmedPin(context)
+                        location.clear()
+                        if (confirmed != null) onSend(confirmed.lat, confirmed.lng, label.trim())
+                    }).padding(horizontal = 18.dp, vertical = 9.dp)) {
+                        Text("Send map pin", color = app.pulse.ui.pulseInkOnAccent(accent), fontWeight = FontWeight.Bold)
+                    }
+                }
+                else -> {
+                    val note = when (location.status) {
+                        ChatLocationRequest.Status.DENIED -> "Android location permission is off. Check Anuxeve’s permissions if retry does not open a request."
+                        ChatLocationRequest.Status.FAILED -> "Couldn’t find a recent position. Make sure Android location is on."
+                        else -> "Find an approximate position. Nothing is shared until you confirm."
+                    }
+                    Text(note, color = BotanicalChrome.text, fontSize = 13.sp)
+                    TextButton(onClick = location::request) { Text("Find approximate location") }
+                }
             }
         }
     }
@@ -1101,10 +1098,12 @@ internal fun MirrorMessageInfoPanel(
     message: Message,
     members: List<ConversationMember>,
     viewerId: String?,
+    showReceipts: Boolean,
+    exactReaders: List<String>?,
     onDismiss: () -> Unit,
 ) {
     val readers = app.pulse.domain.sync.messageInfoReaders(members, viewerId, message.authorId,
-        app.pulse.core.time.PulseTime.epochMs(message.createdAt), message.readByMembershipIds)
+        app.pulse.core.time.PulseTime.epochMs(message.createdAt), exactReaders.orEmpty())
     MirrorSheet(title = "Message info", onDismiss = onDismiss) {
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 380.dp)) {
             item {
@@ -1114,19 +1113,32 @@ internal fun MirrorMessageInfoPanel(
                 )
                 if (message.editedAt != null) Text("Edited", color = BotanicalChrome.muted, fontSize = 11.sp)
                 Spacer(Modifier.height(10.dp))
-                Text("Seen by · ${readers.seenBy.size}", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                if (readers.seenBy.isEmpty()) Text("No read receipts yet", color = BotanicalChrome.muted, fontSize = 12.sp)
             }
-            items(readers.seenBy, key = { "seen-${it.id}" }) { MirrorInfoReceiptRow(it, confirmed = true) }
-            item {
-                Spacer(Modifier.height(10.dp))
-                Text("No read confirmation · ${readers.unconfirmed.size}", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                if (readers.unconfirmed.isEmpty()) Text(
-                    if (readers.seenBy.isEmpty()) "No recipient information" else "Everyone has seen this message",
-                    color = BotanicalChrome.muted, fontSize = 12.sp,
-                )
+            if (!showReceipts) {
+                item { Text("Read receipts are turned off.", color = BotanicalChrome.muted, fontSize = 12.sp) }
+            } else if (message.hasUnrevealedMask) {
+                item {
+                    Text("Read receipts are hidden until the sender reveals their identity.",
+                        color = BotanicalChrome.muted, fontSize = 12.sp)
+                }
+            } else if (exactReaders == null && !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
+                item { Text("Read receipts are not available right now.", color = BotanicalChrome.muted, fontSize = 12.sp) }
+            } else {
+                item {
+                    Text("Seen by · ${readers.seenBy.size}", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    if (readers.seenBy.isEmpty()) Text("No read receipts yet", color = BotanicalChrome.muted, fontSize = 12.sp)
+                }
+                items(readers.seenBy, key = { "seen-${it.id}" }) { MirrorInfoReceiptRow(it, confirmed = true) }
+                item {
+                    Spacer(Modifier.height(10.dp))
+                    Text("No read confirmation · ${readers.unconfirmed.size}", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    if (readers.unconfirmed.isEmpty()) Text(
+                        if (readers.seenBy.isEmpty()) "No recipient information" else "Everyone has seen this message",
+                        color = BotanicalChrome.muted, fontSize = 12.sp,
+                    )
+                }
+                items(readers.unconfirmed, key = { "unknown-${it.id}" }) { MirrorInfoReceiptRow(it, confirmed = false) }
             }
-            items(readers.unconfirmed, key = { "unknown-${it.id}" }) { MirrorInfoReceiptRow(it, confirmed = false) }
             item {
                 Spacer(Modifier.height(10.dp))
                 Text("Reactions", color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)

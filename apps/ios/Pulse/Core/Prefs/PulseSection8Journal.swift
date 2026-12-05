@@ -58,6 +58,28 @@ final class PulseSection8Journal {
         return intent
     }
 
+    /// A delayed or malformed receipt must leave the original publication
+    /// recoverable. Reuse a matching pending body, scoped to its gateway.
+    func enqueueOrReuseStory(owner: String, gateway: String, payload: [String: String]) -> Intent? {
+        guard !owner.isEmpty, !gateway.isEmpty else { return nil }
+        if let data = defaults.data(forKey: key(owner)),
+           (try? JSONDecoder().decode([Intent].self, from: data)) == nil {
+            lastWriteFailed = true
+            return nil
+        }
+        var scoped = payload
+        scoped["_gateway"] = gateway
+        let candidates = read(owner).filter { $0.kind == "story-publish" }
+        if let previous = candidates.first(where: { $0.payload == scoped }) { return previous }
+        let content = scoped.filter { $0.key != "audienceMode" && $0.key != "audienceRevision" }
+        guard !candidates.contains(where: { pending in
+            pending.payload.filter { $0.key != "audienceMode" && $0.key != "audienceRevision" } == content
+        }) else { return nil }
+        let written = enqueue(owner: owner, kind: "story-publish", targetId: "", payload: scoped)
+        guard !lastWriteFailed, read(owner).contains(where: { $0.clientId == written.clientId }) else { return nil }
+        return written
+    }
+
     /// Confirmed receipts are the ONLY way a row leaves the journal.
     func confirm(owner: String, clientId: String) {
         write(owner, read(owner).filter { $0.clientId != clientId })

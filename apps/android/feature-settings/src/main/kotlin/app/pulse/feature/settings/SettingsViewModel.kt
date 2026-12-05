@@ -25,6 +25,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,7 +35,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+
+// Settings shells share the process-wide Coil loader; serialize its maintenance.
+private val imageCacheAccess = Mutex()
+private val clearingSharedImageCache = MutableStateFlow(false)
+private val sharedImageCacheGeneration = MutableStateFlow(0L)
 
 /**
  * Wave 8 - the Settings surfaces' state holder (root + all nine sections).
@@ -50,6 +58,8 @@ class SettingsViewModel @Inject constructor(
     private val prefs: PulsePrefsStore,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: Context,
 ) : ViewModel() {
+
+    internal val roomTimerRepository: PulseRepository get() = repo
 
     // viewer identity (Account section)
 
@@ -328,6 +338,86 @@ class SettingsViewModel @Inject constructor(
     val appearanceSaveFailed: StateFlow<Boolean> = _appearanceSaveFailed
     private var appearanceWriteVersion = 0L
 
+    val raisedContrast=prefs.raisedContrast.stateIn(viewModelScope,SharingStarted.Eagerly,false)
+    private val _contrastSaveFailed=MutableStateFlow(false)
+    val contrastSaveFailed=_contrastSaveFailed.asStateFlow()
+    fun setRaisedContrast(value:Boolean){
+        viewModelScope.launch{
+            _contrastSaveFailed.value=false
+            try{prefs.setRaisedContrast(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_contrastSaveFailed.value=true}
+        }
+    }
+    val textSizeFloor=prefs.textSizeFloor.stateIn(viewModelScope,SharingStarted.Eagerly,"system")
+    private val _textSizeSaveFailed=MutableStateFlow(false)
+    val textSizeSaveFailed=_textSizeSaveFailed.asStateFlow()
+    fun setTextSizeFloor(value:String){
+        viewModelScope.launch{
+            _textSizeSaveFailed.value=false
+            try{prefs.setTextSizeFloor(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_textSizeSaveFailed.value=true}
+        }
+    }
+
+    suspend fun readDevicePreferenceBackup() = prefs.readDevicePreferenceBackup()
+    suspend fun restoreDevicePreferenceBackup(owner: String, expected: app.pulse.domain.settings.DevicePreferenceBackup, value: app.pulse.domain.settings.DevicePreferenceBackup) =
+        prefs.restoreDevicePreferenceBackup(owner, expected, value)
+
+    val messageAlertStyle = prefs.messageAlertStyle.catch { error ->
+        if (error !is java.io.IOException) throw error
+        emit(app.pulse.domain.notify.MessageAlertStyle())
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, app.pulse.domain.notify.MessageAlertStyle())
+    private val _messageAlertSaveFailed = MutableStateFlow(false)
+    val messageAlertSaveFailed = _messageAlertSaveFailed.asStateFlow()
+    private fun updateMessageAlert(save: suspend () -> Unit) {
+        viewModelScope.launch {
+            _messageAlertSaveFailed.value = false
+            try { save() }
+            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { _messageAlertSaveFailed.value = true }
+        }
+    }
+    fun setMessageSoundPack(value: app.pulse.domain.notify.MessageSoundPack) =
+        updateMessageAlert { prefs.setMessageSoundPack(value) }
+    fun setMessageVibration(value: app.pulse.domain.notify.MessageVibration) =
+        updateMessageAlert { prefs.setMessageVibration(value) }
+    val chatPhotoQuality=prefs.chatPhotoQuality.stateIn(viewModelScope,SharingStarted.Eagerly,"balanced")
+    private val _photoQualityFailed=MutableStateFlow(false)
+    val photoQualityFailed=_photoQualityFailed.asStateFlow()
+    fun setChatPhotoQuality(value:String){
+        viewModelScope.launch{
+            _photoQualityFailed.value=false
+            try{prefs.setChatPhotoQuality(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_photoQualityFailed.value=true}
+        }
+    }
+    val chatPhotoDownload=prefs.chatPhotoDownload.stateIn(viewModelScope,SharingStarted.Eagerly,"any")
+    private val _photoDownloadSaveFailed=MutableStateFlow(false)
+    val photoDownloadSaveFailed=_photoDownloadSaveFailed.asStateFlow()
+    fun setChatPhotoDownload(value:String){
+        viewModelScope.launch{
+            _photoDownloadSaveFailed.value=false
+            try{prefs.setChatPhotoDownload(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_photoDownloadSaveFailed.value=true}
+        }
+    }
+    val animationIntensity=prefs.animationIntensity.stateIn(viewModelScope,SharingStarted.Eagerly,"standard")
+    private val _motionSaveFailed=MutableStateFlow(false)
+    val motionSaveFailed=_motionSaveFailed.asStateFlow()
+    fun setAnimationIntensity(value:String){
+        if(value !in setOf("standard","gentle","still"))return
+        viewModelScope.launch{
+            _motionSaveFailed.value=false
+            try{prefs.setAnimationIntensity(value)}
+            catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(_:Exception){_motionSaveFailed.value=true}
+        }
+    }
+
     fun setUiTheme(value: String) {
         val version = ++appearanceWriteVersion
         _appearanceSaveFailed.value = false
@@ -534,51 +624,94 @@ class SettingsViewModel @Inject constructor(
 
     // Data & Storage - footprint + cleanup
 
-    data class Footprint(val databaseBytes: Long = 0, val imageCacheBytes: Long = 0,
-                         val attachmentBytes: Long = 0, val error: String? = null) {
-        val totalBytes: Long get() = databaseBytes + imageCacheBytes + attachmentBytes
+    data class Footprint(
+        val databaseBytes: Long? = null,
+        val imageCacheBytes: Long? = null,
+        val attachmentBytes: Long? = null,
+        val imageDiskDisabled: Boolean = false,
+        val imageCacheConfigured: Boolean? = null,
+        val error: String? = null,
+    ) {
+        val totalBytes: Long? get() {
+            val db = databaseBytes ?: return null
+            val images = imageCacheBytes ?: if (imageDiskDisabled) 0L else return null
+            val attachments = attachmentBytes ?: return null
+            return db + images + attachments
+        }
     }
+
+    enum class ImageCacheClearResult { Cleared, Refilled, Unconfirmed, Unmeasured, NotConfigured }
 
     private val _footprint = MutableStateFlow(Footprint())
     val footprint: StateFlow<Footprint> = _footprint.asStateFlow()
-    private val cacheClearInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
+    val imageCacheClearing = clearingSharedImageCache.asStateFlow()
+    val imageCacheGeneration = sharedImageCacheGeneration.asStateFlow()
 
     fun refreshFootprint() {
-        viewModelScope.launch(Dispatchers.IO) { measureFootprint() }
-    }
-
-    private fun measureFootprint() {
-        try {
-            val dbDir = appContext.getDatabasePath("pulse.db").parentFile
-            val dbBytes = dbDir?.listFiles()
-                ?.filter { it.isFile && (it.name.startsWith("pulse.db") || it.name.startsWith("pulse-account-")) }
-                ?.sumOf { it.length() } ?: 0L
-            val cacheBytes = appContext.imageLoader.diskCache?.size ?: 0L
-            val attachmentBytes = appContext.filesDir.resolve("attachments").walkBytes()
-            _footprint.value = Footprint(dbBytes, cacheBytes, attachmentBytes)
-        } catch (_: Exception) {
-            _footprint.value = _footprint.value.copy(error = "Storage usage could not be measured; previous values are kept")
-        }
-    }
-
-    fun clearImageCache(onCleared: (Boolean) -> Unit = {}) {
-        if (!cacheClearInFlight.compareAndSet(false, true)) return
         viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val cleared = runCatching {
-                    // Let Coil update its live cache journal. Unlinking its files
-                    // underneath active requests can corrupt that journal.
-                    appContext.imageLoader.memoryCache?.clear()
-                    appContext.imageLoader.diskCache?.clear()
-                }.isSuccess
-                measureFootprint()
-                withContext(Dispatchers.Main) { onCleared(cleared) }
-            } finally { cacheClearInFlight.set(false) }
+            imageCacheAccess.withLock {
+                // A confirmed clear publishes its own post-clear sample.
+                if (!clearingSharedImageCache.value) _footprint.value = measureFootprint()
+            }
         }
     }
 
-    private fun java.io.File.walkBytes(): Long =
-        walkTopDown().filter { it.isFile }.sumOf { it.length() }
+    private data class ImageDiskUsage(val bytes: Long?, val diskDisabled: Boolean, val configured: Boolean)
+    private fun imageDiskUsage(): ImageDiskUsage? = runCatching {
+        val loader = appContext.imageLoader
+        val disk = loader.diskCache
+        ImageDiskUsage(disk?.size, disk == null, disk != null || loader.memoryCache != null)
+    }.getOrNull()
+
+    private fun measureFootprint(): Footprint {
+        val cache = imageDiskUsage()
+        val database = runCatching {
+            val dir = requireNotNull(appContext.getDatabasePath("pulse.db").parentFile)
+            if (!dir.exists()) 0L else (dir.listFiles() ?: throw IOException("Database directory unavailable"))
+                .filter { it.isFile && (it.name.startsWith("pulse.db") || it.name.startsWith("pulse-account-")) }
+                .sumOf { it.length() }
+        }.getOrNull()
+        val attachments = runCatching {
+            val dir = appContext.filesDir.resolve("attachments")
+            if (!dir.exists()) 0L else dir.walkTopDown().onFail { _, error -> throw error }
+                .filter { it.isFile }.sumOf { it.length() }
+        }.getOrNull()
+        return Footprint(database, cache?.bytes, attachments, cache?.diskDisabled == true, cache?.configured,
+            if (cache == null || database == null || attachments == null) "Some storage usage could not be measured." else null)
+    }
+
+    fun clearImageCache(onCleared: (ImageCacheClearResult) -> Unit = {}) {
+        viewModelScope.launch {
+            if (!clearingSharedImageCache.compareAndSet(expect = false, update = true)) return@launch
+            try {
+                val outcome = withContext(Dispatchers.IO) {
+                    imageCacheAccess.withLock {
+                        val loader = runCatching { appContext.imageLoader }.getOrNull()
+                        val memory = runCatching { loader?.memoryCache }
+                        val disk = runCatching { loader?.diskCache }
+                        val memoryCache = memory.getOrNull()
+                        val diskCache = disk.getOrNull()
+                        // Update the live cache journals; never unlink files in cacheDir or filesDir.
+                        val clearedMemory = runCatching { memoryCache?.clear() }.isSuccess
+                        val clearedDisk = runCatching { diskCache?.clear() }.isSuccess
+                        val measured = measureFootprint()
+                        _footprint.value = measured
+                        when {
+                            loader == null || memory.isFailure || disk.isFailure || !clearedMemory || !clearedDisk -> ImageCacheClearResult.Unconfirmed
+                            memoryCache == null && diskCache == null -> ImageCacheClearResult.NotConfigured
+                            diskCache != null && measured.imageCacheBytes == null -> ImageCacheClearResult.Unmeasured
+                            (measured.imageCacheBytes ?: 0L) > 0 -> ImageCacheClearResult.Refilled
+                            else -> ImageCacheClearResult.Cleared
+                        }
+                    }
+                }
+                onCleared(outcome)
+            } finally {
+                clearingSharedImageCache.value = false
+                sharedImageCacheGeneration.value++
+            }
+        }
+    }
 
     // Data & Storage - "Your footprint" live tiles (web settings-screen.tsx
     //    :1496-1571) - the SAME repo stats path the user page consumes

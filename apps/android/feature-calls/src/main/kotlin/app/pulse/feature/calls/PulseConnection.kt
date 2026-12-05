@@ -80,12 +80,12 @@ class PulseConnection(
 
     /**
      * The OS asked for a mute flip (system call UI / headset buttons). The
-     * engine's toggle is the single source of truth - sync once, honestly.
+     * engine updates only the matched call’s actual local microphone track.
      */
     override fun onMuteStateChanged(muted: Boolean) {
         Log.d(TAG, "telecom mute $muted")
         onMain {
-            if (ownsCurrentCall() && engine.micMuted.value != muted) engine.toggleMute()
+            if (ownsCurrentCall()) engine.setMicMuted(muted)
         }
     }
 

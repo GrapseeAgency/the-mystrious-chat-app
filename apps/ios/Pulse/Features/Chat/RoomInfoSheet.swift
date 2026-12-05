@@ -167,21 +167,21 @@ struct RoomInfoSheet: View {
                 ForEach(GroupInfoView.ttlPresets, id: \.seconds) { preset in
                     Button {
                         PulseHaptics.tap()
-                        if preset.seconds != (detail.ttlSeconds ?? 0) {
-                            setTtl(preset.seconds)
+                        if let active = detail.ttlSeconds, preset.seconds != active {
+                            setTtl(preset.seconds, reviewed: detail)
                         }
                     } label: {
                         HStack {
                             Label(preset.label, systemImage: "timer")
                             Spacer()
-                            if (detail.ttlSeconds ?? 0) == preset.seconds {
+                            if detail.ttlSeconds == preset.seconds {
                                 Image(systemName: "checkmark")
                                     .font(.caption.weight(.bold))
                                     .foregroundStyle(PulseTheme.emerald)
                             }
                         }
                     }
-                    .disabled((detail.ttlSeconds ?? 0) == preset.seconds)
+                    .disabled(detail.ttlSeconds == nil || detail.ttlSeconds == preset.seconds)
                 }
             } header: {
                 Text("Disappearing messages")
@@ -318,9 +318,9 @@ struct RoomInfoSheet: View {
         }
     }
 
-    private func setTtl(_ seconds: Int) {
+    private func setTtl(_ seconds: Int, reviewed: WireConversationSummary) {
         mutate(request: { api, owner in
-            try await api.setDisappearingTtl(conversation.id, userId: owner, ttlSeconds: seconds)
+            try await api.setDisappearingTtl(conversation.id, userId: owner, ttlSeconds: seconds, reviewed: reviewed)
         }, apply: { fresh in
             guard let applied = fresh.ttlSeconds else {
                 throw PulseAPIClient.Failure(kind: .server, message: "Disappearing messages were not confirmed.")

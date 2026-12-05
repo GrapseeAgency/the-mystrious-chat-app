@@ -145,11 +145,32 @@ func (s *server) nativeUpdateGroupMetadata(w http.ResponseWriter, r *http.Reques
 }
 
 func errorResponse(w http.ResponseWriter,err error){
+ var refusedDelete nativeDeleteItemRefusal
+ if errors.As(err,&refusedDelete){
+  w.Header().Set("Cache-Control","private, no-store")
+  status:=http.StatusForbidden;if refusedDelete.reason=="expired"{status=http.StatusGone}
+  respond(w,status,map[string]any{"error":refusedDelete.Error(),"code":"message_delete_item_refused","deletionRefusal":map[string]any{
+   "version":1,"ownerId":refusedDelete.owner,"roomId":refusedDelete.room,"messageId":refusedDelete.id,"reason":refusedDelete.reason,
+  }})
+  return
+ }
+ var storyExpiry nativeStoryUploadExpired
+ if errors.As(err,&storyExpiry){
+  w.Header().Set("Cache-Control","private, no-store")
+  proof:=map[string]any{"version":1,"ownerId":storyExpiry.owner,"path":storyExpiry.path,"mediaType":storyExpiry.mediaType}
+  if storyExpiry.publicationID!=""{proof["publicationId"]=storyExpiry.publicationID}else{
+   proof["uploadKey"]=storyExpiry.uploadKey;proof["digest"]=storyExpiry.digest
+  }
+  respond(w,http.StatusGone,map[string]any{"error":storyExpiry.Error(),"code":"story_upload_expired","storyUploadExpiry":proof})
+  return
+ }
  var schedule nativeScheduleError
  if errors.As(err,&schedule){
   respond(w,schedule.status,map[string]string{"error":schedule.message,"code":schedule.code,"clientId":schedule.client})
   return
  }
+ var maskAudience nativeMaskAudienceError
+ if errors.As(err,&maskAudience){respond(w,maskAudience.status,map[string]string{"error":maskAudience.message,"code":"mask_audience"});return}
  var thread nativeThreadError
  if errors.As(err,&thread){respond(w,thread.status,map[string]string{"error":thread.message,"code":thread.code});return}
  var slow nativeSlowModeError
@@ -194,6 +215,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/calls/config",s.callConfig)
  route(m,"POST /api/v2/native-calls/signals",s.nativeCallSend)
  route(m,"GET /api/v2/native-calls/feed",s.nativeCallFeed)
+ route(m,"GET /api/v2/native-call-alerts/{call}",s.nativeCallAlert)
  route(m,"GET /api/v2/native-group-calls/{room}/state",s.nativeGroupCallProbe)
  route(m,"POST /api/v2/native-group-calls/{room}/signals",s.nativeGroupCallSignal)
  route(m,"GET /api/v2/native-group-calls/{room}/feed",s.nativeGroupCallFeed)
@@ -220,9 +242,13 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/users/{peer}",s.nativeProfilePatch)
  route(m,"GET /api/v2/profile",s.profile)
  route(m,"POST /api/v2/presence",s.presenceHeartbeat)
+ route(m,"GET /api/anuxeve/activity/{subject}",s.nativeActivityPresence)
+ route(m,"PATCH /api/anuxeve/activity/{subject}",s.nativeActivityPresence)
  route(m,"PATCH /api/v2/profile",s.updateProfile)
  route(m,"GET /api/anuxeve/discovery",s.discoveryRead)
  route(m,"POST /api/anuxeve/discovery",s.discoverySave)
+ route(m,"GET /api/anuxeve/discovery/boost",s.nativeDiscoveryBoost)
+ route(m,"PATCH /api/anuxeve/discovery/boost",s.nativeDiscoveryBoost)
  route(m,"GET /api/anuxeve/global-chat",s.globalRead)
  route(m,"POST /api/anuxeve/global-chat",s.globalAction)
  route(m,"GET /api/anuxeve/connections",s.connections)
@@ -236,6 +262,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/users/{peer}/block",s.nativeBlock)
  route(m,"POST /api/users/{peer}/block",s.nativeBlock)
  route(m,"DELETE /api/users/{peer}/block",s.nativeBlock)
+ route(m,"POST /api/users/{peer}/block-review",s.nativeReviewedUnblock)
  route(m,"GET /api/users/{peer}/blocks",s.nativeBlocks)
  route(m,"POST /api/v2/blocks/{peer}",s.block)
  route(m,"DELETE /api/v2/blocks/{peer}",s.unblock)
@@ -254,6 +281,12 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/search",s.nativeSearch)
  route(m,"POST /api/conversations",s.nativeCreateRoom)
  route(m,"POST /api/conversations/create-v2",s.nativeCreateRoom)
+ if nativeMaskTransportReady{
+  route(m,"GET /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
+  route(m,"POST /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
+  route(m,"POST /api/v2/rooms/{room}/masked-messages",s.nativeMaskedSend)
+  route(m,"POST /api/v2/rooms/{room}/mask-reveal-proofs",s.nativeMaskRevealProofs)
+ }
  route(m,"POST /api/conversations/{room}/members",s.nativeGroupMembers)
  route(m,"PATCH /api/conversations/{room}/members",s.nativeGroupMembers)
  route(m,"DELETE /api/conversations/{room}/members",s.nativeGroupMembers)
@@ -292,6 +325,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}/read-state",s.nativeReadState)
  route(m,"GET /api/messages/{message}/read-state",s.nativeMessageReadState)
  route(m,"POST /api/conversations/{room}/read-state",s.nativeMarkRead)
+ route(m,"POST /api/conversations/{room}/read-state/private",s.nativeMarkReadPrivately)
  route(m,"PATCH /api/conversations/{room}/mark-unread",s.nativeMarkUnread)
  route(m,"PATCH /api/conversations/{room}/pin",s.pinConversation)
  route(m,"GET /api/conversations/{room}/pinned",s.pinnedMessages)
@@ -301,6 +335,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/anuxeve/membership/analytics",s.analytics)
  route(m,"GET /api/anuxeve/support",s.supportRead)
  route(m,"POST /api/anuxeve/support",s.supportWrite)
+ route(m,"POST /api/anuxeve/support/receipt",s.supportOperationReceipt)
  route(m,"GET /api/v2/rooms",s.rooms)
  route(m,"POST /api/v2/rooms",s.openRoom)
  route(m,"DELETE /api/v2/rooms/{room}",s.retireRoom)
@@ -311,6 +346,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/upload-quota",s.uploadQuota)
  route(m,"POST /api/v2/rooms/{room}/read",s.readRoom)
  route(m,"GET /api/v2/rooms/{room}/activity",s.roomActivity)
+ route(m,"GET /api/v2/rooms/{room}/presence",s.nativeRoomPresence)
  route(m,"POST /api/v2/rooms/{room}/typing",s.typing)
  route(m,"PATCH /api/v2/rooms/{room}/messages/{message}",s.editMessage)
  route(m,"DELETE /api/v2/rooms/{room}/messages/{message}",s.deleteMessage)
@@ -322,10 +358,12 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/v2/chat-preferences",s.saveChatPreferences)
  route(m,"GET /api/stories",s.nativeStories)
  route(m,"POST /api/stories",s.nativePublishStory)
+ route(m,"GET /api/stories/publication-audience",s.nativeStoryPublicationAudience)
  route(m,"POST /api/stories/video-upload",s.nativeStoryVideoUpload)
  route(m,"DELETE /api/stories/{story}",s.nativeDeleteStory)
  route(m,"POST /api/stories/{story}/view",s.nativeStoryViewed)
  route(m,"GET /api/stories/{story}/view",s.nativeStoryViewers)
+ route(m,"GET /api/stories/{story}/starlink/{target}",s.nativeLinkedStoryOpen)
  route(m,"POST /api/uploads",s.nativeStoryUpload)
  route(m,"GET /api/uploads/{file}",s.nativeStoryUploadRead)
  route(m,"GET /api/v2/stories",s.stories)
@@ -344,16 +382,25 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/tree",s.tree)
  route(m,"GET /api/v2/membership",s.membership)
  route(m,"GET /api/anuxeve/membership/{subject}",s.nativeMembership)
+ route(m,"GET /api/anuxeve/profile-verification/{subject}",s.nativeProfileVerification)
+ route(m,"GET /api/anuxeve/profile-trophies/{subject}",s.nativeTrophyShelf)
+ route(m,"POST /api/anuxeve/profile-trophies/{subject}",s.nativeTrophyShelf)
+ route(m,"PATCH /api/anuxeve/profile-trophies/{subject}/privacy",s.nativeTrophyShelf)
  route(m,"GET /api/anuxeve/membership/upload-quota",s.uploadQuota)
  route(m,"GET /api/anuxeve/tree",s.tree)
  route(m,"GET /api/anuxeve/profile-style/{subject}",s.nativeStyle)
  route(m,"POST /api/anuxeve/profile-style/{subject}",s.nativeSaveStyle)
  route(m,"GET /api/anuxeve/profile-world/{subject}",s.nativeWorld)
+ route(m,"GET /api/anuxeve/priority-contacts",s.nativePriorityContacts)
  route(m,"GET /api/anuxeve/priority-contacts/{peer}",s.nativePriorityContact)
  route(m,"PATCH /api/anuxeve/priority-contacts/{peer}",s.nativePriorityContact)
  route(m,"GET /api/anuxeve/voice-bio/{subject}",s.nativeVoiceBio)
  route(m,"PATCH /api/anuxeve/voice-bio/{subject}",s.nativeVoiceBio)
  route(m,"GET /api/uploads/voice-bio/{subject}/{asset}",s.nativeVoiceBioRead)
+ route(m,"GET /api/anuxeve/profile-soundtrack/{subject}",s.nativeProfileSoundtrack)
+ route(m,"PATCH /api/anuxeve/profile-soundtrack/{subject}",s.nativeProfileSoundtrack)
+ route(m,"PATCH /api/anuxeve/profile-soundtrack/{subject}/visibility",s.nativeProfileSoundtrackVisibility)
+ route(m,"GET /api/uploads/profile-soundtrack/{subject}/{asset}",s.nativeProfileSoundtrackRead)
  route(m,"POST /api/anuxeve/profile-world/{subject}",s.nativeSaveWorld)
  route(m,"GET /api/v2/expression",s.expression)
  route(m,"PATCH /api/v2/expression",s.saveExpression)
@@ -381,7 +428,7 @@ func main(){
  }
  cancel()
  var ready bool
- if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('global_members') AND attname='rules_version' AND NOT attisdropped) AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regclass('native_group_calls') IS NOT NULL AND to_regclass('native_group_call_members') IS NOT NULL AND to_regclass('native_group_call_attempts') IS NOT NULL AND to_regclass('native_group_call_signals') IS NOT NULL AND to_regclass('native_group_call_ring_idx') IS NOT NULL AND to_regclass('native_group_ring_push_outbox') IS NOT NULL AND to_regclass('native_direct_ring_push_outbox') IS NOT NULL AND to_regclass('connection_accept_rules') IS NOT NULL AND to_regprocedure('anuxeve_retire_pair_circles()') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL AND to_regprocedure('anuxeve_guard_thread_reply()') IS NOT NULL AND to_regprocedure('anuxeve_retire_thread_replies()') IS NOT NULL AND to_regclass('native_push_devices') IS NOT NULL AND to_regprocedure('anuxeve_unbind_revoked_push()') IS NOT NULL AND to_regclass('native_room_mutes') IS NOT NULL AND to_regclass('native_room_archives') IS NOT NULL AND to_regclass('native_composer_drafts') IS NOT NULL AND to_regclass('native_composer_operations') IS NOT NULL AND to_regprocedure('native_clear_retired_composers()') IS NOT NULL AND to_regclass('native_scheduled_messages') IS NOT NULL AND to_regprocedure('native_cancel_departed_schedules()') IS NOT NULL AND to_regclass('native_one_time_photo_grants_idx') IS NOT NULL AND to_regclass('native_voice_bios') IS NOT NULL AND to_regclass('native_priority_contacts') IS NOT NULL AND to_regclass('native_push_outbox') IS NOT NULL AND to_regclass('native_push_read_outbox') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_push_devices') AND attname='quiet_timezone' AND NOT attisdropped) AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('connections') AND attname='signal_kind' AND NOT attisdropped) AND (SELECT count(*) FROM pg_attribute WHERE attrelid=to_regclass('accounts') AND attname IN ('preferred_connection_signal','connection_signal_revision','accepts_spark_requests','accepts_flare_requests','connection_limit') AND NOT attisdropped)=5").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
+ if err=db.QueryRow("SELECT to_regclass('accounts') IS NOT NULL AND to_regclass('sessions') IS NOT NULL AND to_regclass('profile_expression') IS NOT NULL AND to_regclass('global_messages') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('global_members') AND attname='rules_version' AND NOT attisdropped) AND to_regclass('account_events') IS NOT NULL AND to_regclass('direct_calls') IS NOT NULL AND to_regclass('story_media') IS NOT NULL AND to_regclass('message_observations') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('message_observations') AND attname='receipt_shared' AND NOT attisdropped) AND to_regclass('native_settings_operations') IS NOT NULL AND to_regclass('block_operations') IS NOT NULL AND to_regclass('native_profile_operations') IS NOT NULL AND to_regclass('room_pins') IS NOT NULL AND to_regclass('support_messages') IS NOT NULL AND to_regclass('native_group_members') IS NOT NULL AND to_regclass('native_call_signals') IS NOT NULL AND to_regclass('native_group_calls') IS NOT NULL AND to_regclass('native_group_call_members') IS NOT NULL AND to_regclass('native_group_call_attempts') IS NOT NULL AND to_regclass('native_group_call_signals') IS NOT NULL AND to_regclass('native_group_call_ring_idx') IS NOT NULL AND to_regclass('native_group_ring_push_outbox') IS NOT NULL AND to_regclass('native_direct_ring_push_outbox') IS NOT NULL AND to_regclass('connection_accept_rules') IS NOT NULL AND to_regprocedure('anuxeve_retire_pair_circles()') IS NOT NULL AND to_regprocedure('anuxeve_group_broadcast_guard()') IS NOT NULL AND to_regclass('native_room_screen_privacy') IS NOT NULL AND to_regclass('native_group_photos') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('rooms') AND attname='native_expiry_revision' AND NOT attisdropped) AND to_regprocedure('anuxeve_version_room_expiry()') IS NOT NULL AND to_regprocedure('anuxeve_apply_room_expiry()') IS NOT NULL AND to_regclass('native_group_send_times') IS NOT NULL AND to_regclass('native_message_reactions') IS NOT NULL AND to_regclass('native_message_polls') IS NOT NULL AND to_regclass('native_poll_options') IS NOT NULL AND to_regclass('native_poll_votes') IS NOT NULL AND to_regprocedure('anuxeve_redact_deleted_message_payload()') IS NOT NULL AND to_regclass('native_mask_sessions') IS NOT NULL AND to_regclass('native_mask_messages') IS NOT NULL AND to_regprocedure('anuxeve_check_mask_binding()') IS NOT NULL AND to_regclass('native_saved_state') IS NOT NULL AND to_regclass('native_saved_operations') IS NOT NULL AND to_regclass('native_group_topics') IS NOT NULL AND to_regprocedure('anuxeve_guard_thread_reply()') IS NOT NULL AND to_regprocedure('anuxeve_retire_thread_replies()') IS NOT NULL AND to_regclass('native_push_devices') IS NOT NULL AND to_regprocedure('anuxeve_unbind_revoked_push()') IS NOT NULL AND to_regclass('native_room_mutes') IS NOT NULL AND to_regclass('native_room_archives') IS NOT NULL AND to_regclass('native_composer_drafts') IS NOT NULL AND to_regclass('native_composer_operations') IS NOT NULL AND to_regprocedure('native_clear_retired_composers()') IS NOT NULL AND to_regclass('native_scheduled_messages') IS NOT NULL AND to_regprocedure('native_cancel_departed_schedules()') IS NOT NULL AND to_regclass('native_one_time_photo_grants_idx') IS NOT NULL AND to_regclass('native_voice_bios') IS NOT NULL AND to_regclass('native_priority_contacts') IS NOT NULL AND to_regclass('native_push_outbox') IS NOT NULL AND to_regclass('native_push_read_outbox') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_push_devices') AND attname='quiet_timezone' AND NOT attisdropped) AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('connections') AND attname='signal_kind' AND NOT attisdropped) AND (SELECT count(*) FROM pg_attribute WHERE attrelid=to_regclass('accounts') AND attname IN ('preferred_connection_signal','connection_signal_revision','accepts_spark_requests','accepts_flare_requests','connection_limit') AND NOT attisdropped)=5").Scan(&ready);err!=nil||!ready{log.Fatal("Run explicit migration before starting the service")}
  secret,key:=os.Getenv("ANUXEVE_OTP_SECRET"),os.Getenv("ANUXEVE_OTP_DELIVERY_KEY")
  mailURL:=os.Getenv("ANUXEVE_OTP_DELIVERY_URL")
  parsed,err:=url.Parse(mailURL)
@@ -417,6 +464,7 @@ func (s *server) maintenance(ctx context.Context){
    // Buckets mix minute/hour widths; keep the newest 48 hours of either.
    _,_ = s.db.ExecContext(c,"DELETE FROM auth_challenges WHERE expires_at<now()-interval '1 hour'")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_room_mutes WHERE muted_until<=now()")
+   _,_ = s.db.ExecContext(c,"DELETE FROM native_activity_leases WHERE expires_at<=clock_timestamp()")
    _,_ = s.db.ExecContext(c,"WITH gone AS (UPDATE messages SET native_view_grant_hash=NULL,native_view_session_hash=NULL,native_view_grant_until=NULL WHERE native_view_grant_until<=now() RETURNING id) DELETE FROM message_media p USING gone WHERE p.message_id=gone.id")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_push_outbox WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_push_read_outbox WHERE expires_at<=now()")

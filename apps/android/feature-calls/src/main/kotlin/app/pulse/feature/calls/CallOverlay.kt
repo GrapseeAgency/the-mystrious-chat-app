@@ -60,7 +60,7 @@ import app.pulse.ui.initialsOf
 fun CallOverlay(vm: CallViewModel) {
     val snapshot by vm.snapshot.collectAsStateWithLifecycle()
     val micMuted by vm.micMuted.collectAsStateWithLifecycle()
-    val speakerOn by vm.speakerOn.collectAsStateWithLifecycle()
+    val audioRoute by vm.audioRoute.collectAsStateWithLifecycle()
     val videoCaptureActive by vm.videoCaptureActive.collectAsStateWithLifecycle()
     val cameraEnabled by vm.cameraEnabled.collectAsStateWithLifecycle()
     val videoNotice by vm.videoNotice.collectAsStateWithLifecycle()
@@ -208,7 +208,13 @@ fun CallOverlay(vm: CallViewModel) {
                             ) { vm.switchCamera() }
                         }
                     }
-                    // Active call controls: mute, hangup, speaker (audio path untouched).
+                    Text(
+                        text = audioRoute.output.title,
+                        color = Color.White.copy(alpha=0.82f),
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(bottom=8.dp),
+                    )
+                    // Active call controls: mute, hangup, and the observed audio route.
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -236,10 +242,11 @@ fun CallOverlay(vm: CallViewModel) {
                             }
                         }
                         CallButton(
-                            icon = if (speakerOn) PulseIcons.VolumeUp else PulseIcons.VolumeOff,
-                            description = if (speakerOn) "Switch to earpiece" else "Switch to speaker",
+                            icon = PulseIcons.VolumeUp,
+                            description = audioRoute.description,
                             container = Color(0xFF3F3F46),
-                                selected = speakerOn,
+                            selected = audioRoute.output==CallOutput.SPEAKER,
+                            enabled = audioRoute.canToggleSpeaker,
                         ) { vm.toggleSpeaker() }
                     }
                 }
@@ -310,6 +317,7 @@ private fun CallButton(
     container: Color,
     selected: Boolean = false,
     tint: Color = Color.White,
+    enabled:Boolean=true,
     onClick: () -> Unit,
 ) {
     val neutral = container == Color(0xFF3F3F46)
@@ -321,6 +329,7 @@ private fun CallButton(
     val iconInk = if (selected || container == Color(0xFFFF9F0A)) pulseInkOnAccent(surface) else tint
     IconButton(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier
             .size(72.dp)
             .background(surface, CircleShape)

@@ -42,16 +42,38 @@ public final class PulseSession: ObservableObject {
     @Published public private(set) var realtimeRefreshTick = 0
 
     @Published private(set) var incomingSparkCount = 0
+    private var sparkBadgeExpiry:Task<Void,Never>?
 
     func observeIncomingSparkCount() async {
-        let epoch = sessionGeneration, client = api
-        guard let owner = viewer?.id, owner == client.userId, ready else { return }
-        while !Task.isCancelled, sessionGeneration == epoch, viewer?.id == owner {
-            let tick = realtimeRefreshTick
-            let count = try? await client.anuxeveIncomingSparkCount()
-            guard !Task.isCancelled, sessionGeneration == epoch, viewer?.id == owner else { return }
-            incomingSparkCount = count ?? 0
-            do { try await waitForConnectionRefresh(since: tick) } catch { return }
+        let epoch=sessionGeneration,client=api
+        guard let owner=viewer?.id,owner==client.userId,ready,isForeground else{return}
+        func owns()->Bool{
+            !Task.isCancelled && isForeground && sessionGeneration==epoch &&
+                viewer?.id==owner && api.baseURL==client.baseURL
+        }
+        while owns(){
+            let tick=realtimeRefreshTick
+            do{
+                let confirmed=try await client.anuxeveIncomingSparkCount()
+                guard owns() else{return}
+                sparkBadgeExpiry?.cancel();sparkBadgeExpiry=nil
+                incomingSparkCount=confirmed ?? 0
+                if confirmed != nil{
+                    sparkBadgeExpiry=Task{[weak self] in
+                        do{try await Task.sleep(for:.seconds(30))}catch{return}
+                        guard let self,!Task.isCancelled,self.sessionGeneration==epoch,self.viewer?.id==owner,
+                              self.api.baseURL==client.baseURL else{return}
+                        self.incomingSparkCount=0
+                    }
+                }
+            }catch let failure as PulseAPIClient.Failure{
+                guard owns() else{return}
+                if [.auth,.forbidden,.notFound].contains(failure.kind){
+                    incomingSparkCount=0;sparkBadgeExpiry?.cancel();sparkBadgeExpiry=nil
+                }
+                // Transient failures do not erase a recently confirmed count.
+            }catch{guard owns() else{return}}
+            do{try await waitForConnectionRefresh(since:tick)}catch{return}
         }
     }
 
@@ -225,7 +247,8 @@ public final class PulseSession: ObservableObject {
                     guard self.generation == epoch, !Task.isCancelled, read.owner == owner else { return }
                     do {
                         try await client.markRead(conversationId: read.room, messageId: read.message,
-                            minimumReadAt: read.minimumReadAt, readIntent: read.intent)
+                            minimumReadAt: read.minimumReadAt, readIntent: read.intent,
+                            privateRead: read.shareReceipt != true || !self.mayShareOutgoingReadReceipt)
                         guard self.generation == epoch, self.viewer?.id == owner, !Task.isCancelled else { return }
                         settledRooms.insert(read.room)
                         if try store.recordConfirmedRead(read) { self.publishConfirmedRead(read) }
@@ -731,7 +754,8 @@ public final class PulseSession: ObservableObject {
     private var messageActions: [String: UUID] = [:]
 
     /// One account-owned action per message, persisted before any surface accepts it.
-    public func mutateMessage(_ requested: WireChatMessage, action: MessageAction) async throws -> WireChatMessage {
+    public func mutateMessage(_ requested: WireChatMessage, action: MessageAction,
+                              onFreshDeletion:(() -> Void)? = nil) async throws -> WireChatMessage {
         try Task.checkCancellation()
         guard ready, let viewer, let store, !requested.id.hasPrefix("local_"),
               let cached = try store.message(id: requested.id), cached.conversationId == requested.conversationId,
@@ -742,6 +766,7 @@ public final class PulseSession: ObservableObject {
         messageActions[requested.id] = ticket
         defer { if messageActions[requested.id] == ticket { messageActions.removeValue(forKey: requested.id) } }
         let incoming: WireChatMessage?
+        var deletionProof:PulseAPIClient.OwnDeletionReceipt?
         switch action {
         case .edit(let content):
             try store.enqueueComposerEdit(requested,text: content,owner: viewer.id)
@@ -752,13 +777,16 @@ public final class PulseSession: ObservableObject {
             }
             incoming = try store.message(id: requested.id)
         case .pin: incoming = try await client.pinMessage(id: requested.id, userId: viewer.id)
-        case .delete: incoming = try await client.deleteOwnMessage(id: requested.id)
+        case .delete:
+            let response=try await client.deleteOwnMessageWithReceipt(id:requested.id)
+            incoming=response.message
+            deletionProof=response.receipt
         case .unpin:
             try await client.unpinMessage(id: requested.id, userId: viewer.id)
             incoming = nil
         }
         try Task.checkCancellation()
-        guard sessionGeneration == epoch, self.viewer?.id == viewer.id else { throw CancellationError() }
+        guard sessionGeneration == epoch, self.viewer?.id == viewer.id, api.baseURL == client.baseURL else { throw CancellationError() }
         if let incoming {
             guard incoming.id == requested.id, incoming.conversationId == requested.conversationId else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "The action returned an unrelated message.")
@@ -779,6 +807,10 @@ public final class PulseSession: ObservableObject {
         } else { try applyPinRemoval(requested.id, startedAt: revision) }
         guard let retained = try store.message(id: requested.id) else {
             throw PulseAPIClient.Failure(kind: .notFound, message: "This message is no longer available.")
+        }
+        if case .delete = action, cached.deletedAt == nil, requested.deletedAt == nil,
+           requested.topicId == retained.topicId, deletionProof?.proves(owner:viewer.id,message:retained) == true {
+            onFreshDeletion?()
         }
         return retained
     }
@@ -893,15 +925,39 @@ public final class PulseSession: ObservableObject {
     public var sessionGeneration: UUID { generation }
     private var startupTask: Task<Void, Never>?
     private var notificationRefreshTask: Task<Void, Never>?
+    private var callAlertRefreshTask:Task<Void,Never>?
+    private var callAlertExpiryTask:Task<Void,Never>?
+    private var callAlertRevision=UUID()
+    private var callAlertRefreshTicket:UUID?
     private var notificationRefreshRevision: UInt64 = 0
 
     /// Visibility-only clock: no network work or whole-session re-render per tick.
     public let messageVisibilityClock = PassthroughSubject<Date, Never>()
 
+    private var profileActivityAudio: (token: UUID, generation: UUID)?
+    private var lastForegroundInteraction: TimeInterval?
+
+    func noteForegroundInteraction() {
+        if isForeground { lastForegroundInteraction = ProcessInfo.processInfo.systemUptime }
+    }
+
+    func beginProfileActivityAudio(_ token: UUID, generation epoch: UUID) {
+        if generation == epoch, isForeground { profileActivityAudio = (token, epoch) }
+    }
+
+    func endProfileActivityAudio(_ token: UUID) {
+        if profileActivityAudio?.token == token { profileActivityAudio = nil }
+    }
+
     public func setForeground(_ active: Bool) {
         let changed = isForeground != active
         isForeground = active
-        if !active { stopNativeRefreshStream() }
+        if !active {
+            stopCallAlertReconciliation()
+            profileActivityAudio = nil; lastForegroundInteraction = nil
+            sparkBadgeExpiry?.cancel();sparkBadgeExpiry=nil;incomingSparkCount=0
+            stopNativeRefreshStream()
+        } else if changed { noteForegroundInteraction() }
         if changed {
             readReceiptTask?.cancel()
             readGate.restartDwell(now: ProcessInfo.processInfo.systemUptime)
@@ -909,6 +965,7 @@ public final class PulseSession: ObservableObject {
         if active {
             requestSavedSync()
             reconcileMessageNotifications()
+            reconcileCallAlerts()
             messageVisibilityClock.send(Date())
             if changed {
                 readFailureCount = 0
@@ -1082,6 +1139,11 @@ public final class PulseSession: ObservableObject {
         if isForeground && !readAttentionBlocked { scheduleVisibleRead(after: PulseReadReceiptGate.dwell) }
     }
 
+    var mayShareOutgoingReadReceipt: Bool {
+        guard let owner = viewer?.id, prefs?.viewer?.id == owner else { return false }
+        return prefs?.readReceipts == true
+    }
+
     public func markReadIfVisible(conversationId: String?) async {
         refreshNativeReadPresentation()
         guard let conversationId, ready, isForeground,
@@ -1107,6 +1169,7 @@ public final class PulseSession: ObservableObject {
             }
         }
         let epoch = generation
+        let shareReceipt = mayShareOutgoingReadReceipt
         do {
             guard let anchor = try store?.message(id: request.boundary.messageId), anchor.conversationId == conversationId,
                   anchor.deletedAt == nil, PulseRemediationLogic.isAlive(anchor.expiresAt), !anchor.id.hasPrefix("local_") else {
@@ -1136,7 +1199,8 @@ public final class PulseSession: ObservableObject {
             try Task.checkCancellation()
             guard let store, let owner = viewer?.id else { return }
             _ = try store.enqueueRead(PulseQueuedRead(owner: owner, room: conversationId,
-                message: request.boundary.messageId, minimumReadAt: anchor.createdAt, intent: intent))
+                message: request.boundary.messageId, minimumReadAt: anchor.createdAt, intent: intent,
+                shareReceipt: shareReceipt && mayShareOutgoingReadReceipt))
             replayReadJournal()
             guard generation == epoch else { return }
             if readGate.finish(request, succeeded: true) {
@@ -1520,6 +1584,7 @@ public final class PulseSession: ObservableObject {
     /// new identity starts.
     public func stop() {
         incomingSparkCount = 0
+        sparkBadgeExpiry?.cancel();sparkBadgeExpiry=nil
         // Task 5-d - the viewer becomes nil here (the ONLY identity-teardown
         // path): the push registry row (token → THIS viewer) must not
         // outlive it. Fire-and-forget DELETE /api/push/register { token } +
@@ -1541,6 +1606,7 @@ public final class PulseSession: ObservableObject {
         savedSyncObservation?.cancel(); savedSyncObservation = nil; savedSyncStatus = nil
         savedRefreshIds.removeAll(); savedScanAfter = ""; savedFullRefresh = true; savedReplayBusy = false
         notificationRefreshTask?.cancel(); notificationRefreshTask = nil
+        stopCallAlertReconciliation()
         settingsFlushTask?.cancel(); settingsFlushTask = nil
         profileReplayTask?.cancel(); profileReplayTask = nil
         profileRefreshTask?.cancel(); profileRefreshTask = nil
@@ -1783,6 +1849,7 @@ public final class PulseSession: ObservableObject {
         nativeGroupTransport?.start()
         var fingerprint: String?
         var nextFull:TimeInterval=0,nextHeartbeat:TimeInterval=0
+        var publishedProfileAudio=false
         var nextHintRepair: TimeInterval = 0
         var failures=0
         defer {
@@ -1791,6 +1858,7 @@ public final class PulseSession: ObservableObject {
         while current() && goLiveMode{
             if !isForeground{
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
+                nextHeartbeat=0;publishedProfileAudio=false
                 do{try await Task.sleep(nanoseconds:2_000_000_000)}catch{return};continue
             }
             if nativeRefreshStream == nil {
@@ -1820,9 +1888,19 @@ public final class PulseSession: ObservableObject {
                 typers=[:]
                 for t in live.typers{registerTyping(conversationId:t.roomId,userId:t.userId,userName:t.name,isTyping:true)}
                 let now=ProcessInfo.processInfo.systemUptime
-                if now>=nextHeartbeat{try await client.anuxevePresence();nextHeartbeat=now+15}
+                let profileAudio=profileActivityAudio?.generation == epoch
+                let canRenew=profileAudio || lastForegroundInteraction.map{now-$0<75} == true
+                if !canRenew {
+                    // Existing timeout expresses Away, then Offline; keep
+                    // messages/call signaling subscribed independently.
+                    nextHeartbeat=0;publishedProfileAudio=false
+                } else if now>=nextHeartbeat || profileAudio != publishedProfileAudio {
+                    try await client.anuxevePresence(profileAudio:profileAudio)
+                    nextHeartbeat=now+15;publishedProfileAudio=profileAudio
+                }
                 guard current(),isForeground else{continue}
                 if reconnected{
+                    PulsePushRegistrationCenter.shared.retryDevicePolicyIfBound()
                     readGate.restartDwell(now:now);readFailureCount=0;scheduleVisibleRead(after:PulseReadReceiptGate.dwell)
                     flushPendingSettings();flushPendingProfilePatches();requestSavedSync();flushOutbox()
                 }
@@ -1921,13 +1999,20 @@ public final class PulseSession: ObservableObject {
             return self.generation == epoch && self.viewer?.id == viewer.id && self.goLiveMode
         }, available: { [weak self, weak media] in
             self?.isForeground == true && media?.nativeIceServers != nil
-        }, emit: { [weak groupEngine] in
+        }, emit: { [weak self, weak groupEngine] in
             groupEngine?.handleGroupCallSignal(event: $0, raw: $1)
+            if ["gcall:ended","gcall:state"].contains($0){self?.reconcileCallAlerts()}
         }, disconnected: { [weak groupEngine] in
             groupEngine?.handleSocketDisconnected()
         })
-        engine.$state.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
-        groupEngine.$uiState.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
+        engine.$state.receive(on: DispatchQueue.main).sink { [weak self] _ in
+            self?.restartReadAttention()
+            self?.reconcileCallAlerts()
+        }.store(in: &sessionCancellables)
+        groupEngine.$uiState.receive(on: DispatchQueue.main).sink { [weak self] _ in
+            self?.restartReadAttention()
+            self?.reconcileCallAlerts()
+        }.store(in: &sessionCancellables)
         groupEngine.$ring.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.restartReadAttention() }.store(in: &sessionCancellables)
 
         // 3-d - CallKit OS-call integration: the coordinator observes BOTH
@@ -2051,8 +2136,13 @@ public final class PulseSession: ObservableObject {
             await prior?.value
             guard let self,self.generation==epoch,self.nativeCallSendEpoch==sendEpoch,self.nativeCallReady,!Task.isCancelled else{return}
             defer{if self.nativeCallSendEpoch==sendEpoch{self.nativeCallPending-=1}}
-            do{try await client.anuxeveCallSend(event:event,payload:payload)}
-            catch{
+            do{
+                try await client.anuxeveCallSend(event:event,payload:payload)
+                if self.generation==epoch,self.nativeCallSendEpoch==sendEpoch,
+                   ["call:answer","call:reject","call:cancel","call:hangup"].contains(event){
+                    self.reconcileCallAlerts()
+                }
+            }catch{
                 guard self.generation==epoch,self.nativeCallSendEpoch==sendEpoch else{return}
                 if let f=error as? PulseAPIClient.Failure,f.kind == .auth{self.noteAuthFailure();return}
                 self.callEngine?.handleNativeSignalFailure(callId:callId)
@@ -2102,7 +2192,8 @@ public final class PulseSession: ObservableObject {
                 onSettled: { settledRooms.insert($0.room) },
                 send: { read in
                     try await client.markRead(conversationId: read.room, messageId: read.message,
-                        minimumReadAt: read.minimumReadAt, readIntent: read.intent)
+                        minimumReadAt: read.minimumReadAt, readIntent: read.intent,
+                            privateRead: read.shareReceipt != true || !self.mayShareOutgoingReadReceipt)
                 })
             if self.generation == epoch {
                 confirmed.forEach { self.publishConfirmedRead($0) }
@@ -2125,6 +2216,7 @@ public final class PulseSession: ObservableObject {
         outbox = engine
         PulseOutboxEngine.active = engine
         reconcileMessageNotifications()
+        reconcileCallAlerts()
         PulseKeychain.shared.saveViewer(viewer)
         if engine.count() > 0 {
             flushOutbox()
@@ -2291,10 +2383,16 @@ public final class PulseSession: ObservableObject {
     // outbound
     public func emitTyping(conversationId: String, recipients: [String], isTyping: Bool) {
         guard connected, let viewer, !conversationId.isEmpty else { return }
+        if isTyping && conversationId.hasPrefix("g_") {
+            guard let store, (try? store.hasPendingMaskStart(room: conversationId)) == false else { return }
+        }
         if goLiveMode{
             let epoch=generation,client=api
             Task{[weak self] in
                 guard let self,self.generation==epoch,self.isForeground else{return}
+                if isTyping && conversationId.hasPrefix("g_") {
+                    guard let store = self.store, (try? store.hasPendingMaskStart(room: conversationId)) == false else { return }
+                }
                 try? await client.anuxeveTyping(room:conversationId,active:isTyping)
             }
             return
@@ -2327,6 +2425,56 @@ public final class PulseSession: ObservableObject {
     public func noteInboxChanged() {
         inboxRefreshTick += 1
         reconcileMessageNotifications()
+    }
+
+    private func stopCallAlertReconciliation(){
+        callAlertRevision=UUID();callAlertRefreshTicket=nil
+        callAlertExpiryTask?.cancel();callAlertExpiryTask=nil
+        callAlertRefreshTask?.cancel();callAlertRefreshTask=nil
+    }
+
+    func reconcileCallAlerts(){
+        guard ready,isForeground,let owner=viewer?.id else{return}
+        let client=api,epoch=generation
+        callAlertRevision=UUID()
+        guard callAlertRefreshTask==nil else{return}
+        // Identity of this task is separate from the incoming invalidation
+        // revision. An old cancellation cannot clear a newer task handle.
+        let ticket=UUID()
+        callAlertRefreshTicket=ticket
+        callAlertRefreshTask=Task{ [weak self] in
+            guard let self else{return}
+            func current()->Bool{
+                !Task.isCancelled && self.ready && self.isForeground && self.generation==epoch &&
+                    self.viewer?.id==owner && self.api.baseURL==client.baseURL &&
+                    self.callAlertRefreshTicket==ticket
+            }
+            defer{
+                if self.callAlertRefreshTicket==ticket{
+                    self.callAlertRefreshTicket=nil;self.callAlertRefreshTask=nil
+                }
+            }
+            while current(){
+                do{try await Task.sleep(nanoseconds:450_000_000)}catch{return}
+                guard current() else{return}
+                let revision=self.callAlertRevision
+                let nearest=await PulsePushNotifications.reconcileDeliveredCallAlerts(using:client,isCurrent:current)
+                guard current() else{return}
+                if revision != self.callAlertRevision{continue}
+                self.callAlertExpiryTask?.cancel()
+                self.callAlertExpiryTask=nil
+                if let nearest{
+                    self.callAlertExpiryTask=Task{[weak self] in
+                        let delay=max(0.2,min(120,nearest.timeIntervalSinceNow))
+                        do{try await Task.sleep(nanoseconds:UInt64(delay*1_000_000_000))}catch{return}
+                        guard let self,self.generation==epoch,self.viewer?.id==owner,self.api.baseURL==client.baseURL,
+                              self.isForeground else{return}
+                        self.reconcileCallAlerts()
+                    }
+                }
+                return
+            }
+        }
     }
 
     private func reconcileMessageNotifications() {
@@ -2476,6 +2624,7 @@ public final class PulseSession: ObservableObject {
             connected = isOn
             // Flush trigger: socket connect / reconnect.
             if isOn {
+                PulsePushRegistrationCenter.shared.retryDevicePolicyIfBound()
                 requestSavedSync()
                 // An accepted join is a resync trigger, not replay of missed
                 // events and not new read authority for the mounted visit.
@@ -2580,10 +2729,12 @@ public final class PulseSession: ObservableObject {
             // (machine + WebRTC + single-writer log). Also relayed to feature
             // subscribers below.
             callEngine?.handleCallSignal(event: event, raw: raw)
+            if ["call:answer","call:reject","call:cancel","call:hangup"].contains(event){reconcileCallAlerts()}
         case .groupCallSignal(let event, let raw):
             // 3-d - gcall:ring/state/offer/answer/ice/ended/full → the mesh
             // group call engine (roster, deterministic offers, probe state).
             groupCallEngine?.handleGroupCallSignal(event: event, raw: raw)
+            if ["gcall:ended","gcall:state"].contains(event){reconcileCallAlerts()}
         case .voiceRoster, .voicePtt, .voiceChunk, .voiceTranscript,
              .stageState, .stageEnded, .spaceState:
             // W5-f - the rooms owner consumes the 7 rooms signals (they
@@ -2647,25 +2798,21 @@ public final class PulseSession: ObservableObject {
     /// toggle, all behind the LOCAL quiet-hours window.
     private func noteIncomingAttention(conversationId: String, message: WireChatMessage) {
         guard ready, isForeground, !PulseAppLock.shared.needsLock, let store, let viewer,
-              let preview = message.incomingPreview(viewerId: viewer.id, roomId: conversationId),
+              let prefs, let preview = message.incomingPreview(viewerId: viewer.id, roomId: conversationId),
               activeRoomId != conversationId else { return }
         do {
             if try store.cachedConversation(id: conversationId)?.isMuted == true { return }
         } catch { return } // A cache failure is not permission to ignore mute policy.
-        guard !(prefs?.isQuietHoursNow ?? false), prefs?.presenceMode != "dnd" else { return } // quiet or DND
+        guard !prefs.isQuietHoursNow, prefs.presenceMode != "dnd" else { return }
         // Replay must not repeat the sound, haptic or preview. Storage and
         // signal fanout remain independent of this bounded alert history.
         guard recentIncomingAlerts.admit(roomId: conversationId, messageId: message.id) else { return }
         // R14 5-b - the web gate chain (pulse-realtime-provider.tsx :602-605):
         // device soundOn AND quiet hours AND the per-account notifSound all
         // pass before the pop plays.
-        if prefs?.soundOn == true, prefs?.notifSound == true {
-            PulseSounds.incoming()
-        }
-        if prefs?.notifVibrate == true {
-            PulseHaptics.incoming()
-        }
-        if prefs?.notifPreviews == true {
+        if prefs.soundOn, prefs.notifSound { PulseMessageAlertFeedback.sound(prefs.messageSoundPack) }
+        if prefs.hapticsOn, prefs.notifVibrate { PulseMessageAlertFeedback.vibe(prefs.messageVibration) }
+        if prefs.notifPreviews {
             toasts.show("\(preview.senderName): \(preview.body)")
         }
     }

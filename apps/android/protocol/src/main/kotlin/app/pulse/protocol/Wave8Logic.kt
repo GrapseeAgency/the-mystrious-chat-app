@@ -34,6 +34,7 @@ object PulseWave8Logic {
         readReceipts = true,
         typingVisible = true,
         reducedMotion = false,
+        allowWhisperline = true,
         fxWebglMode = null,
     )
 
@@ -91,6 +92,7 @@ object PulseWave8Logic {
             privateAccount=if(raw.containsKey("privateAccount"))bool("privateAccount")!=false else DEFAULTS.privateAccount,
             typingVisible = bool("typingVisible") ?: DEFAULTS.typingVisible,
             reducedMotion = bool("reducedMotion") ?: DEFAULTS.reducedMotion,
+            allowWhisperline = bool("allowWhisperline") ?: DEFAULTS.allowWhisperline,
             // fx.webglMode is optional on the wire (absent = native keeps its own local FX pref)
             fxWebglMode = str("fx.webglMode", WEBGL_MODES) ?: str("fxWebglMode", WEBGL_MODES),
             // Section 13 item 4 - the conv-theme map rides the prefs blob verbatim
@@ -117,6 +119,7 @@ object PulseWave8Logic {
         privateAccount=patch.privateAccount?:current.privateAccount,
         typingVisible = patch.typingVisible ?: current.typingVisible,
         reducedMotion = patch.reducedMotion ?: current.reducedMotion,
+        allowWhisperline = patch.allowWhisperline ?: current.allowWhisperline,
         fxWebglMode = patch.fxWebglMode ?: current.fxWebglMode,
         convThemes = patch.convThemes ?: current.convThemes,
     )

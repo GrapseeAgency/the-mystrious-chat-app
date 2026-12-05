@@ -3,11 +3,12 @@ import SwiftUI
 /// Wave 6 - blocked accounts (F-CP-05, settings-screen.tsx parity): the REAL
 /// GET /api/users/{self}/blocks feed, "Blocked {Mon d}" stamps, and the
 /// unblock action with the verbatim "Account unblocked" toast. Unblock uses
-/// the Wave-6-defect-fixed route (DELETE /api/users/{id}/block?userId=).
+/// an exact reviewed block assertion from the current list.
 struct BlockedListView: View {
     @ObservedObject var session: PulseSession
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -24,6 +25,8 @@ struct BlockedListView: View {
     @State private var actionTicket = UUID()
     @State private var readTask: Task<Void, Never>?
     @State private var actionTask: Task<Void, Never>?
+    @State private var reviewedUnblock: WireBlockedAccount?
+    @State private var confirmationOpen = false
 
     var body: some View {
         NavigationStack {
@@ -68,6 +71,19 @@ struct BlockedListView: View {
                     Button("Done") { dismiss() }
                 }
             }
+        }
+        .confirmationDialog("Unblock this account?", isPresented: $confirmationOpen, titleVisibility: .visible) {
+            Button("Unblock") {
+                let reviewed = reviewedUnblock
+                reviewedUnblock = nil
+                if let reviewed { unblock(reviewed) }
+            }
+            Button("Cancel", role: .cancel) { reviewedUnblock = nil }
+        } message: {
+            Text("This removes only the block you reviewed. It won’t restore an old connection.")
+        }
+        .onChange(of: scenePhase) { _, next in
+            if next != .active { confirmationOpen = false; reviewedUnblock = nil }
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
@@ -137,7 +153,9 @@ struct BlockedListView: View {
             }
             if !dynamicTypeSize.isAccessibilitySize { Spacer() }
             Button {
-                unblock(account)
+                guard account.blockedAt != nil else { return }
+                reviewedUnblock = account
+                confirmationOpen = true
             } label: {
                 if busyId == account.id {
                     ProgressView().tint(actionAccent).controlSize(.small)
@@ -150,7 +168,7 @@ struct BlockedListView: View {
             }
             .buttonStyle(.bordered)
             .tint(actionAccent)
-            .disabled(busyId != nil)
+            .disabled(busyId != nil || loading || account.blockedAt == nil)
             .accessibilityLabel(busyId == account.id ? "Unblocking account" : "Unblock \(account.name ?? "account")")
         }
         .padding(12)
@@ -197,7 +215,8 @@ struct BlockedListView: View {
     }
 
     private func unblock(_ account: WireBlockedAccount) {
-        guard let epoch = surfaceEpoch, owns(epoch), busyId == nil else { return }
+        guard let epoch = surfaceEpoch, owns(epoch), busyId == nil, scenePhase == .active,
+              let blockedAt = account.blockedAt, blocks.contains(where: { $0.id == account.id && $0.blockedAt == blockedAt }) else { return }
         let api = session.api, ticket = UUID()
         // Claim synchronously at the tap, and invalidate any pre-write list read.
         busyId = account.id; actionTicket = ticket
@@ -205,7 +224,7 @@ struct BlockedListView: View {
         actionTask = Task { @MainActor in
             defer { if owns(epoch), actionTicket == ticket { busyId = nil; actionTask = nil } }
             do {
-                try await api.unblock(userId: account.id)
+                try await api.unblockReviewed(userId: account.id, blockedAt: blockedAt)
                 guard owns(epoch), actionTicket == ticket else { return }
                 blocks.removeAll { $0.id == account.id }
                 errorText = nil

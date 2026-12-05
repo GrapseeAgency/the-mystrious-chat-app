@@ -215,6 +215,7 @@ public struct PulsePrefsValues: Equatable, Sendable {
     public var storyViewReceipts = true
     public var typingVisible = true
     public var reducedMotion = false
+    public var allowWhisperline = true
 
     public init(
         bubbleRadius: PulseBubbleRadius = .lg,
@@ -229,7 +230,8 @@ public struct PulsePrefsValues: Equatable, Sendable {
         readReceipts: Bool = true,
         storyViewReceipts: Bool = true,
         typingVisible: Bool = true,
-        reducedMotion: Bool = false
+        reducedMotion: Bool = false,
+        allowWhisperline: Bool = true
     ) {
         self.bubbleRadius = bubbleRadius
         self.density = density
@@ -244,6 +246,7 @@ public struct PulsePrefsValues: Equatable, Sendable {
         self.storyViewReceipts = storyViewReceipts
         self.typingVisible = typingVisible
         self.reducedMotion = reducedMotion
+        self.allowWhisperline = allowWhisperline
     }
 }
 
@@ -283,6 +286,13 @@ public final class PulsePrefs: ObservableObject {
     public static let storyViewReceiptsKey = "prefs.storyViewReceipts"
     public static let typingVisibleKey = "prefs.typingVisible"
     public static let reducedMotionKey = "prefs.reducedMotion"
+    public static let animationIntensityKey = "ui.animationIntensity"
+    private static let chatPhotoPolicyKey = "chat.photoDownload"
+    static let chatPhotoQualityKey=ChatPhotoQuality.storageKey
+    static let messageSoundPackKey = "notifications.messageSoundPack"
+    static let messageVibrationKey = "notifications.messageVibration"
+    private static let textSizeFloorKey = "ui.textSizeFloor"
+    static let raisedContrastKey="ui.raisedContrast"
     public static let quietHoursOnKey = "quiet.hoursOn"
     public static let quietStartKey = "quiet.start"
     public static let quietEndKey = "quiet.end"
@@ -310,6 +320,7 @@ public final class PulsePrefs: ObservableObject {
     /// to the web store (nav-registry.ts `pulse.navStyle.v2`); the 5 excluded
     /// web ids + junk decode to capsule via PulseNavStyle.parse.
     public static let navStyleKey = "pulse.navStyle.v2"
+    static let dockIconsKey = "ui.dockIconStyle"
     /// R10-b - the biometric app lock (PulseAppLock). LOCAL-only device
     /// security: there is no web/account equivalent to sync with (same
     /// precedent as the screenPrivacy veil), so this stays a direct-defaults
@@ -388,6 +399,14 @@ public final class PulsePrefs: ObservableObject {
         storyViewReceipts = Self.bool(defaults, Self.storyViewReceiptsKey, default: true)
         typingVisible = Self.bool(defaults, Self.typingVisibleKey, default: true)
         reducedMotion = Self.bool(defaults, Self.reducedMotionKey, default: false)
+        animationIntensity=PulseAnimationIntensity(rawValue:defaults.string(forKey:Self.animationIntensityKey) ?? "") ?? .standard
+        chatPhotoPolicy=ChatPhotoPolicy(rawValue:defaults.string(forKey:Self.chatPhotoPolicyKey) ?? "") ?? .any
+        chatPhotoQuality=ChatPhotoQuality(rawValue:defaults.string(forKey:Self.chatPhotoQualityKey) ?? "") ?? .balanced
+        messageSoundPack = PulseMessageSoundPack(rawValue: defaults.string(forKey: Self.messageSoundPackKey) ?? "") ?? .system
+        messageVibration = PulseMessageVibration(rawValue: defaults.string(forKey: Self.messageVibrationKey) ?? "") ?? .single
+        textSizeFloor=PulseTextSizeFloor(rawValue:defaults.string(forKey:Self.textSizeFloorKey) ?? "") ?? .system
+        raisedContrast=defaults.bool(forKey:Self.raisedContrastKey)
+        allowWhisperline = true
         // Wave 8 - LOCAL quiet hours + haptics master (pulse.settings.v1
         // defaults: off / 22:00 / 07:00, haptics on).
         quietHoursOn = defaults.bool(forKey: Self.quietHoursOnKey)
@@ -406,11 +425,13 @@ public final class PulsePrefs: ObservableObject {
         // R4-A item 3 - nav architecture (tolerant: excluded ids/junk →
         // capsule, web parity).
         navStyle = PulseNavStyle.parse(defaults.string(forKey: Self.navStyleKey))
+        dockIconStyle = PulseDockIconStyle(rawValue: defaults.string(forKey: Self.dockIconsKey) ?? "") ?? .classic
         // R10-b - biometric app lock (local-only device security).
         appLockEnabled = defaults.bool(forKey: Self.appLockEnabledKey)
         restoreSettings(owner: settingsOwnerKey)
         notePatchSettled(successful: true, note: nil)
         Self.applyHapticGate(enabled: hapticsOn, quietNow: isQuietHoursNow)
+        if defaults === UserDefaults.standard { chatPhotoQuality.publishForShare() }
     }
 
     @Published public private(set) var viewer: PulseViewer?
@@ -434,6 +455,14 @@ public final class PulsePrefs: ObservableObject {
     @Published public private(set) var storyViewReceipts: Bool
     @Published public private(set) var typingVisible: Bool
     @Published public private(set) var reducedMotion: Bool
+    @Published public private(set) var animationIntensity:PulseAnimationIntensity
+    @Published private(set) var chatPhotoPolicy:ChatPhotoPolicy
+    @Published private(set) var chatPhotoQuality:ChatPhotoQuality
+    @Published private(set) var messageSoundPack: PulseMessageSoundPack
+    @Published private(set) var messageVibration: PulseMessageVibration
+    @Published private(set) var textSizeFloor:PulseTextSizeFloor
+    @Published private(set) var raisedContrast:Bool
+    @Published public private(set) var allowWhisperline: Bool
 
     // Wave 8 - LOCAL quiet hours + haptics master
     @Published public private(set) var quietHoursOn: Bool
@@ -451,6 +480,7 @@ public final class PulsePrefs: ObservableObject {
     @Published public private(set) var uiTheme: PulseUiThemeId
     // R4-A item 3 - the navigation architecture (nav-registry parity)
     @Published public private(set) var navStyle: PulseNavStyle
+    @Published private(set) var dockIconStyle: PulseDockIconStyle
     // R10-b - biometric app lock (local-only, PulseAppLock gate)
     @Published public private(set) var appLockEnabled: Bool
 
@@ -471,7 +501,7 @@ public final class PulsePrefs: ObservableObject {
             readReceipts: readReceipts,
             storyViewReceipts: storyViewReceipts,
             typingVisible: typingVisible,
-            reducedMotion: reducedMotion
+            reducedMotion: reducedMotion, allowWhisperline: allowWhisperline
         )
     }
 
@@ -547,6 +577,11 @@ public final class PulsePrefs: ObservableObject {
     /// R4-A item 3 - pick a navigation architecture (the raw value stored
     /// under "pulse.navStyle.v2" is byte-identical to the web's payload;
     /// RootView mirrors the change into the dock renderer).
+    func setDockIconStyle(_ value: PulseDockIconStyle) {
+        defaults.set(value.rawValue, forKey: Self.dockIconsKey)
+        dockIconStyle = value
+    }
+
     public func setNavStyle(_ style: PulseNavStyle) {
         navStyle = style
         defaults.set(style.rawValue, forKey: Self.navStyleKey)
@@ -813,6 +848,55 @@ public final class PulsePrefs: ObservableObject {
         patch { $0.typingVisible = enabled }
     }
 
+    public func setAllowWhisperline(_ enabled: Bool) {
+        refreshSettingsOwner()
+        allowWhisperline = enabled
+        patch { $0.allowWhisperline = enabled }
+    }
+
+    func setRaisedContrast(_ enabled:Bool){
+        defaults.set(enabled,forKey:Self.raisedContrastKey);raisedContrast=enabled
+    }
+
+    func setTextSizeFloor(_ floor:PulseTextSizeFloor){
+        defaults.set(floor.rawValue,forKey:Self.textSizeFloorKey);textSizeFloor=floor
+    }
+
+    var devicePreferenceBackup: PulseDevicePreferenceBackup {
+        .init(motion: animationIntensity.rawValue, textSize: textSizeFloor.rawValue,
+              contrast: raisedContrast, photoDownload: chatPhotoPolicy.rawValue, photoQuality: chatPhotoQuality.rawValue)
+    }
+
+    func restoreDevicePreferenceBackup(_ backup: PulseDevicePreferenceBackup, replacing expected: PulseDevicePreferenceBackup) throws -> Bool {
+        guard devicePreferenceBackup == expected else { return false }
+        try backup.validate()
+        guard let motion = PulseAnimationIntensity(rawValue: backup.motion),
+              let textSize = PulseTextSizeFloor(rawValue: backup.textSize),
+              let download = ChatPhotoPolicy(rawValue: backup.photoDownload),
+              let quality = ChatPhotoQuality(rawValue: backup.photoQuality) else { throw PulseDeviceBackup.Failure.invalid }
+        setAnimationIntensity(motion)
+        setTextSizeFloor(textSize)
+        setRaisedContrast(backup.contrast)
+        setChatPhotoPolicy(download)
+        setChatPhotoQuality(quality)
+        return true
+    }
+
+    func setChatPhotoQuality(_ quality:ChatPhotoQuality){
+        defaults.set(quality.rawValue,forKey:Self.chatPhotoQualityKey);chatPhotoQuality=quality
+        if defaults === UserDefaults.standard { quality.publishForShare() }
+    }
+
+    func setChatPhotoPolicy(_ policy:ChatPhotoPolicy){
+        defaults.set(policy.rawValue,forKey:Self.chatPhotoPolicyKey)
+        chatPhotoPolicy=policy
+    }
+
+    public func setAnimationIntensity(_ intensity:PulseAnimationIntensity) {
+        defaults.set(intensity.rawValue,forKey:Self.animationIntensityKey)
+        animationIntensity=intensity
+    }
+
     public func setReducedMotion(_ enabled: Bool) {
         refreshSettingsOwner()
         reducedMotion = enabled
@@ -854,6 +938,7 @@ public final class PulsePrefs: ObservableObject {
         hapticsOn = enabled
         defaults.set(enabled, forKey: Self.hapticsOnKey)
         Self.applyHapticGate(enabled: enabled, quietNow: isQuietHoursNow)
+        if !enabled { PulseMessageAlertFeedback.ceaseVibration() }
     }
 
     /// R14 5-b - the master ding gate (web pulseSettingsStore.setSoundOn
@@ -861,6 +946,23 @@ public final class PulsePrefs: ObservableObject {
     public func setSoundOn(_ enabled: Bool) {
         soundOn = enabled
         defaults.set(enabled, forKey: Self.soundOnKey)
+        if defaults === UserDefaults.standard {
+            PulsePushRegistrationCenter.shared.refreshDevicePolicy()
+        }
+    }
+
+    func setMessageSoundPack(_ value: PulseMessageSoundPack) {
+        defaults.set(value.rawValue, forKey: Self.messageSoundPackKey)
+        messageSoundPack = value
+        if defaults === UserDefaults.standard {
+            PulsePushRegistrationCenter.shared.refreshDevicePolicy()
+        }
+    }
+
+    func setMessageVibration(_ value: PulseMessageVibration) {
+        PulseMessageAlertFeedback.ceaseVibration()
+        defaults.set(value.rawValue, forKey: Self.messageVibrationKey)
+        messageVibration = value
     }
 
     /// Wave 8 - the haptic gate lives in PulseHaptics (evaluated at call
@@ -937,6 +1039,7 @@ public final class PulsePrefs: ObservableObject {
         defaults.set(merged.storyViewReceipts, forKey: Self.storyViewReceiptsKey)
         typingVisible = merged.typingVisible
         defaults.set(merged.typingVisible, forKey: Self.typingVisibleKey)
+        allowWhisperline = merged.allowWhisperline
         reducedMotion = merged.reducedMotion
         defaults.set(merged.reducedMotion, forKey: Self.reducedMotionKey)
         Self.applyHapticGate(enabled: hapticsOn, quietNow: isQuietHoursNow)
@@ -979,7 +1082,7 @@ public final class PulsePrefs: ObservableObject {
         applyServer(WirePulsePrefs(bubbleRadius: "lg", density: "cozy", wallpaper: "none",
             notifPreviews: false, notifSound: true, notifVibrate: false,
             lastSeenVisible: false, presenceMode: "invisible", privateAccount:true, readReceipts: false, typingVisible: false,
-            reducedMotion: false, convThemes: [:]))
+            reducedMotion: false, allowWhisperline: true, convThemes: [:]))
         screenPrivacy = [:]
         screenPrivacyPending = []
         screenPrivacyNotes = [:]
@@ -1008,7 +1111,7 @@ public final class PulsePrefs: ObservableObject {
             wallpaper: wallpaper.rawValue, notifPreviews: notifPreviews, notifSound: notifSound,
             notifVibrate: notifVibrate, lastSeenVisible: lastSeenVisible, presenceMode: presenceMode, privateAccount:privateAccount, readReceipts: readReceipts,
             storyViewReceipts: storyViewReceipts, typingVisible: typingVisible,
-            reducedMotion: reducedMotion, convThemes: convThemes)
+            reducedMotion: reducedMotion, allowWhisperline: allowWhisperline, convThemes: convThemes)
         if let data = try? JSONEncoder().encode(snapshot) { defaults.set(data, forKey: "pulse.settings.values.v1." + owner) }
     }
     func currentSettingsPatch(_ ticket: PulseSettingsTicket) throws -> WirePulsePrefs {
@@ -1074,6 +1177,12 @@ public final class PulsePrefs: ObservableObject {
     /// which would flip the true-defaulted toggles on first launch.
     private static func bool(_ defaults: UserDefaults, _ key: String, default defaultValue: Bool) -> Bool {
         defaults.object(forKey: key) == nil ? defaultValue : defaults.bool(forKey: key)
+    }
+
+    static func storedReceiptOptIn(for owner: String) -> Bool {
+        let defaults = UserDefaults.standard
+        guard readViewer(defaults)?.id == owner else { return false }
+        return defaults.object(forKey: readReceiptsKey) as? Bool == true
     }
 
     private static func readViewer(_ defaults: UserDefaults) -> PulseViewer? {

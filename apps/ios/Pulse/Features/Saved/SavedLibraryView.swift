@@ -359,11 +359,10 @@ struct SavedLibraryView: View {
 
     private func rowTitle(_ item: WireSavedItem) -> String {
         // Section-5 anonymity audit: the saved library obeys the anon mask.
-        let sender = item.message.integrationLabel ?? (item.message.senderId == session.viewer?.id
-            ? "You"
-            : (item.message.anon == true
-                ? item.message.displayAuthorName
-                : item.message.sender?.name ?? "Someone"))
+        let message = item.message
+        let sender = message.integrationLabel ?? (message.anon == true || message.hasUnrevealedMask
+            ? message.displayAuthorName
+            : (message.senderId == session.viewer?.id ? "You" : message.sender?.name ?? "Someone"))
         let place = item.conversation.name ?? "chat"
         return "\(sender) in \(place)"
     }
@@ -391,7 +390,7 @@ struct SavedLibraryView: View {
             prefix = ""
             fallback = "Message"
         }
-        var body = message.content.trimmingCharacters(in: .whitespacesAndNewlines)
+        var body = (message.magicGesturePreview ?? message.content).trimmingCharacters(in: .whitespacesAndNewlines)
         if body.isEmpty { body = fallback }
         if body.count > 64 { body = String(body.prefix(64)) + "…" }
         return prefix + body

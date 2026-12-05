@@ -1,5 +1,6 @@
 import type { PrismaClient, Prisma } from '../../prisma/generated-client'
 import { reactionId } from './icon-ids.ts'
+import { dropsEmojiStyle } from './message-emoji-style.ts'
 import { matchIdsFromPayloads, abandonMatchesForCarriers } from './game-carrier-lifecycle.ts'
 
 export class MessageMutationError extends Error {
@@ -53,8 +54,9 @@ export async function mutateMessage<T>(db: PrismaClient, id: string, owner: stri
           break
         }
         case 'edit': {
-          const previous = await tx.message.findUniqueOrThrow({ where: { id }, select: { editedAt: true } })
+          const previous = await tx.message.findUniqueOrThrow({ where: { id }, select: { editedAt: true, payload: true } })
           await tx.message.update({ where: { id }, data: { content: action.content,
+            ...(dropsEmojiStyle(previous.payload, action.content) ? { payload: null } : {}),
             editedAt: new Date(Math.max(now.getTime(), (previous.editedAt?.getTime() ?? -1) + 1)) }, select: { id: true } })
           break
         }

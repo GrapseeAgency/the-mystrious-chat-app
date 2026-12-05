@@ -55,6 +55,12 @@ func(s *server) deliverNativeSchedule(ctx context.Context,id,room,owner string)e
  if !current.Equal(joined){return reject("membership-changed",false)}
  if time.Since(at)>24*time.Hour{return reject("delivery-window-expired",true)}
  if ok,err:=nativeScheduleCanPost(ctx,tx,room,owner);err!=nil{return err}else if !ok{return reject("group-admin-required",true)}
+ if masked,e:=activeNativeDeliveryMask(ctx,tx,room,owner);e!=nil{return e}else if masked{
+  // This send was scheduled as named, not under an implicit mask. Let it
+  // resume after end; the normal delivery-window check still expires it.
+  if _,err=tx.ExecContext(ctx,`UPDATE native_scheduled_messages SET next_attempt_at=clock_timestamp()+interval '45 seconds'
+    WHERE id=$1`,id);err!=nil{return err};return tx.Commit()
+ }
  if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{
   var slow nativeSlowModeError
   if !errors.As(err,&slow){return err}

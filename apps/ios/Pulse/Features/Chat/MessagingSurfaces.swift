@@ -645,67 +645,113 @@ struct SlashPaletteView: View {
 
 // MARK: - R1-W2B F-MD-07 - location share
 
-/// CoreLocation one-shot fix provider. CLLocationManager guarantees its
-/// delegate callbacks on the main run loop, so plain @Published writes are
-/// safe without extra isolation plumbing.
+/// Device-only consent: no coordinate, account preference or backup copy.
+enum ChatLocationPrivacy {
+    static let changed = Notification.Name("AnuxeveChatLocationConsentChanged")
+    private static let key = "chat.location.allowed.v1"
+    static var allowed: Bool { PulseKeychain.shared.load(account: key) == Data([1]) }
+
+    @discardableResult
+    static func setAllowed(_ value: Bool) -> Bool {
+        let saved = PulseKeychain.shared.save(Data([value ? 1 : 0]), account: key)
+        NotificationCenter.default.post(name: changed, object: nil)
+        return saved && allowed == value
+    }
+}
+
+/// Main-run-loop Core Location delegate with one fresh, in-memory coarse fix
+/// per explicit request. A different request can never consume an old callback.
 final class LocationFixModel: NSObject, ObservableObject, CLLocationManagerDelegate {
     enum Status: Equatable {
         case idle, locating, ready, denied, failed
     }
 
-    @Published var status: Status = .idle
-    @Published var lat: Double?
-    @Published var lng: Double?
+    @Published private(set) var status: Status = .idle
+    @Published private(set) var lat: Double?
+    @Published private(set) var lng: Double?
+    private var manager: CLLocationManager?
+    private var fixElapsedTime: TimeInterval = 0
+    private var timeout: DispatchWorkItem?
 
-    private let manager = CLLocationManager()
-
-    override init() {
-        super.init()
-        manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-    }
-
-    /// Ask for a fix - triggers the when-in-use TCC prompt on first use,
-    /// then a single high-level location reading (no continuous tracking -
-    /// a static pin needs no background location, spec F-MD-07 PERMS).
     func requestFix() {
+        reset()
+        guard ChatLocationPrivacy.allowed else { return }
+        let active = CLLocationManager()
+        manager = active
+        active.delegate = self
+        active.desiredAccuracy = kCLLocationAccuracyKilometer
         status = .locating
-        switch manager.authorizationStatus {
-        case .denied, .restricted:
-            status = .denied
-        case .notDetermined:
-            manager.requestWhenInUseAuthorization()
-        default:
-            manager.requestLocation()
+        switch active.authorizationStatus {
+        case .denied, .restricted: finish(.denied)
+        case .notDetermined: active.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse, .authorizedAlways: fetch(active)
+        @unknown default: finish(.denied)
         }
     }
 
-    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        switch manager.authorizationStatus {
-        case .denied, .restricted:
-            status = .denied
-        case .notDetermined:
-            break
-        default:
-            if status == .locating {
-                manager.requestLocation()
-            }
+    private func fetch(_ active: CLLocationManager) {
+        guard manager === active, timeout == nil, status == .locating else { return }
+        guard ChatLocationPrivacy.allowed else { reset(); return }
+        let work = DispatchWorkItem { [weak self, weak active] in
+            guard let self, let active, self.manager === active else { return }
+            self.finish(.failed)
+        }
+        timeout = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12, execute: work)
+        active.requestLocation()
+    }
+
+    func locationManagerDidChangeAuthorization(_ candidate: CLLocationManager) {
+        guard manager === candidate, status == .locating else { return }
+        switch candidate.authorizationStatus {
+        case .denied, .restricted: finish(.denied)
+        case .authorizedWhenInUse, .authorizedAlways: fetch(candidate)
+        case .notDetermined: break
+        @unknown default: finish(.denied)
         }
     }
 
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let fix = locations.last else { return }
-        lat = fix.coordinate.latitude
-        lng = fix.coordinate.longitude
-        status = .ready
+    func locationManager(_ candidate: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard manager === candidate, status == .locating else { return }
+        guard ChatLocationPrivacy.allowed else { reset(); return }
+        guard let fix = locations.last, CLLocationCoordinate2DIsValid(fix.coordinate),
+              fix.horizontalAccuracy >= 0, abs(fix.timestamp.timeIntervalSinceNow) <= 30 else {
+            finish(.failed); return
+        }
+        // Always round to no finer than two decimal degrees, even if iOS
+        // grants full precision. Exact provider coordinates are not retained.
+        lat = (fix.coordinate.latitude * 100).rounded() / 100
+        lng = (fix.coordinate.longitude * 100).rounded() / 100
+        fixElapsedTime = ProcessInfo.processInfo.systemUptime
+        finish(.ready)
     }
 
-    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        if (error as? CLError)?.code == CLError.Code.denied {
-            status = .denied
-        } else {
-            status = .failed
-        }
+    func locationManager(_ candidate: CLLocationManager, didFailWithError error: Error) {
+        guard manager === candidate, status == .locating else { return }
+        finish((error as? CLError)?.code == .denied ? .denied : .failed)
+    }
+
+    func reviewedPin() -> (Double, Double)? {
+        let age = ProcessInfo.processInfo.systemUptime - fixElapsedTime
+        guard ChatLocationPrivacy.allowed, status == .ready, age >= 0 && age <= 60,
+              let lat, let lng else { return nil }
+        return (lat, lng)
+    }
+
+    private func finish(_ state: Status) {
+        timeout?.cancel()
+        timeout = nil
+        manager?.delegate = nil
+        manager?.stopUpdatingLocation()
+        manager = nil
+        status = state
+    }
+
+    func reset() {
+        finish(.idle)
+        lat = nil
+        lng = nil
+        fixElapsedTime = 0
     }
 }
 
@@ -725,65 +771,77 @@ struct LocationShareSheet: View {
     private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
     private var rowFill: Color? { seasonal ? PulseTheme.emberChrome : nil }
     @StateObject private var fix = LocationFixModel()
+    @Environment(\.scenePhase) private var locationScene
+    @State private var locationAllowed = ChatLocationPrivacy.allowed
     @State private var label = ""
 
-    private static let defaultLabel = "Current location"
+    private static let defaultLabel = "Approximate location"
 
     var body: some View {
         NavigationStack {
             Form {
                 Section("Pin") {
-                    switch fix.status {
-                    case .idle:
-                        Button {
-                            fix.requestFix()
-                        } label: {
-                            Label("Locate me", systemImage: "location.fill")
-                        }
-                        .listRowBackground(rowFill)
-                    case .locating:
-                        HStack(spacing: 8) {
-                            ProgressView().controlSize(.small)
-                            Text("Finding your location…").foregroundStyle(.secondary)
-                        }
-                        .listRowBackground(rowFill)
-                    case .ready:
-                        if let lat = fix.lat, let lng = fix.lng {
+                    if !locationAllowed {
+                        Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.")
+                            .foregroundStyle(.secondary)
+                            .listRowBackground(rowFill)
+                    } else {
+                        switch fix.status {
+                        case .idle:
+                            Button {
+                                fix.requestFix()
+                            } label: {
+                                Label("Find approximate location", systemImage: "location.fill")
+                            }
+                            .listRowBackground(rowFill)
+                        case .locating:
+                            HStack(spacing: 8) {
+                                ProgressView().controlSize(.small)
+                                Text("Finding your location…").foregroundStyle(.secondary)
+                            }
+                            .listRowBackground(rowFill)
+                        case .ready:
+                            if let lat = fix.lat, let lng = fix.lng {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Label(String(format: "%.2f, %.2f", lat, lng), systemImage: "location.fill")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(seasonal ? accent : PulseTheme.emerald)
+                                    Button("Refresh fix") { fix.requestFix() }
+                                        .font(.caption)
+                                }
+                                .listRowBackground(rowFill)
+                            }
+                        case .denied:
+                            Label("Location access is off - enable it in Settings to share a pin", systemImage: "location.slash")
+                                .font(.footnote)
+                                .foregroundStyle(.red)
+                                .listRowBackground(rowFill)
+                        case .failed:
                             VStack(alignment: .leading, spacing: 4) {
-                                Label(PulseRemediationLogic.coordinateText(lat: lat, lng: lng), systemImage: "location.fill")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(seasonal ? accent : PulseTheme.emerald)
-                                Button("Refresh fix") { fix.requestFix() }
-                                    .font(.caption)
+                                Label("Couldn't get a fix - try again", systemImage: "location.slash")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                Button("Retry") { fix.requestFix() }
+                                    .font(.caption.weight(.semibold))
                             }
                             .listRowBackground(rowFill)
                         }
-                    case .denied:
-                        Label("Location access is off - enable it in Settings to share a pin", systemImage: "location.slash")
-                            .font(.footnote)
-                            .foregroundStyle(.red)
-                            .listRowBackground(rowFill)
-                    case .failed:
-                        VStack(alignment: .leading, spacing: 4) {
-                            Label("Couldn't get a fix - try again", systemImage: "location.slash")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                            Button("Retry") { fix.requestFix() }
-                                .font(.caption.weight(.semibold))
-                        }
-                        .listRowBackground(rowFill)
                     }
                 }
-                Section("Label") {
-                    TextField("Label", text: $label, prompt: Text(Self.defaultLabel))
-                        .textInputAutocapitalization(.sentences)
-                        .listRowBackground(rowFill)
-                }
-                if fix.status == .ready, fix.lat != nil, fix.lng != nil {
+                if locationAllowed, fix.status == .ready {
+                    Section("Label") {
+                        TextField("Label", text: $label, prompt: Text(Self.defaultLabel))
+                            .textInputAutocapitalization(.sentences)
+                            .listRowBackground(rowFill)
+                    }
                     Section {
                         Button {
+                            guard locationScene == .active, let (lat, lng) = fix.reviewedPin() else {
+                                fix.reset(); return
+                            }
+                            fix.reset()
                             dismiss()
-                            onConfirm(fix.lat ?? 0, fix.lng ?? 0, resolvedLabel)
+                            onConfirm(lat, lng, resolvedLabel)
                         } label: {
                             Text("Send location")
                                 .frame(maxWidth: .infinity)
@@ -792,7 +850,7 @@ struct LocationShareSheet: View {
                         .disabled(fix.status != .ready)
                         .listRowBackground(rowFill)
                     } footer: {
-                        Text("Sends a map pin to this chat. Your coordinates ride the message.")
+                        Text("Sends only this approximate pin to this chat. Nothing is shared until you send.")
                     }
                 }
             }
@@ -807,8 +865,13 @@ struct LocationShareSheet: View {
                     Button("Cancel") { dismiss() }
                 }
             }
-            .onAppear {
-                if fix.status == .idle { fix.requestFix() }
+            .onDisappear { fix.reset() }
+            .onChange(of: locationScene) { _, next in
+                if next == .background { fix.reset() }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: ChatLocationPrivacy.changed)) { _ in
+                locationAllowed = ChatLocationPrivacy.allowed
+                if !locationAllowed { fix.reset() }
             }
         }
         .environment(\.colorScheme, seasonal ? .dark : systemScheme)

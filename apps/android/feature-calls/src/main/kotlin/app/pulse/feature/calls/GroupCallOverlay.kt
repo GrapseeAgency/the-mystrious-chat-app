@@ -84,6 +84,7 @@ internal fun groupColorHex(name: String?): String? = when (name?.lowercase()) {
 
 @Composable
 fun GroupCallOverlay(vm: GroupCallViewModel) {
+    val audioRoute by vm.audioRoute.collectAsStateWithLifecycle()
     val snapshot by vm.snapshot.collectAsStateWithLifecycle()
     val localVideo by vm.localVideoTrack.collectAsStateWithLifecycle()
     val remoteVideos by vm.remoteVideoTracks.collectAsStateWithLifecycle()
@@ -162,6 +163,16 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
 
             // controls (web :860-891): mic · leave · camera
             if (snapshot.phase != GroupCallEngine.UiPhase.ENDED && snapshot.error == null) {
+                androidx.compose.material3.TextButton(
+                    enabled=audioRoute.canToggleSpeaker,
+                    onClick={vm.toggleSpeaker()},
+                    modifier=Modifier.align(Alignment.CenterHorizontally)
+                        .semantics{contentDescription=audioRoute.description},
+                ){
+                    Icon(PulseIcons.VolumeUp,contentDescription=null,tint=Color.White.copy(alpha=0.72f))
+                    Spacer(Modifier.width(8.dp))
+                    Text(audioRoute.output.title,color=Color.White.copy(alpha=0.84f))
+                }
                 Row(
                     Modifier
                         .fillMaxWidth()

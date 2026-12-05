@@ -46,6 +46,7 @@ export interface ReplySnippet {
   quoteVersion?: 1
   expiresAt?: string | null
   viewOnce?: boolean
+  magicCovered?: boolean
 }
 
 /** Cached Open-Graph metadata attached to a message containing a link. */

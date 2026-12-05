@@ -28,6 +28,8 @@ public struct UserRoute: Hashable {
 }
 
 struct UserPageView: View {
+    @ScaledMetric(relativeTo:.title2) private var profileNameSize:CGFloat=22.0
+    @ScaledMetric(relativeTo:.caption) private var handleSize:CGFloat=12.0
     let initial: WireUser?
     let userId: String
     @ObservedObject var session: PulseSession
@@ -35,6 +37,16 @@ struct UserPageView: View {
 
     @State private var messageTask: Task<Void, Never>?
     @State private var blockTask: Task<Void, Never>?
+    @State private var profileRetry=0
+    @State private var retryingProfile=false
+    @State private var presenceFresh=false
+    @State private var coverStyle: AnuxeveProfileExpression?
+    @State private var worldScene = "classic"
+    @State private var worldAtmosphere = "natural"
+    @State private var verifiedProfile: WireVerificationBadge?
+    private var coverHeight: CGFloat {
+        switch coverStyle?.layout { case "immersive": 186; case "dynamic": 148; default: 120 }
+    }
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
@@ -62,7 +74,14 @@ struct UserPageView: View {
                     .disabled(model.blockBusy)
                 }
             } else if let error = model.errorText {
-                ContentUnavailableCompat(title: "Profile unavailable", systemImage: "person.slash", note: error)
+                VStack(spacing:16) {
+                    ContentUnavailableCompat(title:"Profile unavailable",systemImage:"person.slash",note:error)
+                    if retryingProfile {
+                        ProgressView("Retrying…")
+                    }else{
+                        Button("Retry"){retryingProfile=true;profileRetry+=1}.disabled(model.blockBusy||scenePhase != .active)
+                    }
+                }
             } else {
                 ProgressView("Loading profile…")
             }
@@ -72,16 +91,24 @@ struct UserPageView: View {
         .tint(profileAccent)
         .navigationTitle(model.user?.name ?? "Profile")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: "\(session.sessionGeneration)-\(userId)-\(scenePhase)") {
+        .task(id: "\(session.sessionGeneration)-\(userId)-\(scenePhase)-\(profileRetry)") {
+            presenceFresh=false
             guard scenePhase == .active else { return }
+            let epoch=session.sessionGeneration
             model.configure(session: session, userId: userId)
             await model.load()
+            guard !Task.isCancelled,scenePhase == .active,model.isConfigured(epoch:epoch,target:userId) else{return}
+            presenceFresh=model.user?.id==userId
+            retryingProfile=false
             while !Task.isCancelled {
                 do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
                 await model.refreshProfile()
+                guard !Task.isCancelled,scenePhase == .active,model.isConfigured(epoch:epoch,target:userId) else{return}
+                presenceFresh=model.user?.id==userId
             }
         }
-        .onDisappear { messageTask?.cancel(); blockTask?.cancel() }
+        .onChange(of:scenePhase){_,phase in if phase != .active{presenceFresh=false}}
+        .onDisappear { presenceFresh=false;messageTask?.cancel();blockTask?.cancel() }
         .onChange(of: session.sessionGeneration) { _, _ in messageTask?.cancel(); blockTask?.cancel() }
     }
 
@@ -101,11 +128,14 @@ struct UserPageView: View {
                 actions(user)
                 if session.viewer?.id != nil && session.viewer?.id != userId {
                     if model.blockKnown && !model.blocked {
-                        AnuxeveMembershipPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-membership")
+                        AnuxeveTrophyShelf(session: session, subject: userId).id("\(session.sessionGeneration)-\(userId)-trophies")
                         NativePriorityContactControl(session: session, peer: userId)
                         NativeVoiceBioPanel(session: session, subject: userId)
-                        AnuxeveWorldPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-world")
-                        AnuxeveExpressionPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-expression")
+                        AnuxeveWorldPanel(session:session,subject:userId,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0})
+                            .id("\(session.sessionGeneration)-\(userId)-world")
+                        NativeProfileSoundtrackPanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-soundtrack")
+                        NativeActivityPresencePanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-activity")
+                        AnuxeveExpressionPanel(session:session,subject:userId,onStyle:{coverStyle=$0}).id("\(session.sessionGeneration)-\(userId)-expression")
                     }
                 }
                 if model.reportOpen {
@@ -121,7 +151,11 @@ struct UserPageView: View {
 
     // hero
 
-    private var online: Bool { session.isOnline(userId) }
+    private var online:Bool{
+        guard presenceFresh,scenePhase == .active,let user=model.user,user.id==userId,user.lastSeenAt != nil,
+              user.availability != "offline",user.availability != "away" else{return false}
+        return session.isOnline(userId)
+    }
 
     private func hero(_ user: WireUser) -> some View {
         VStack(spacing: 10) {
@@ -135,14 +169,20 @@ struct UserPageView: View {
                 } placeholder: {
                     Rectangle().fill(PulseTheme.glassFill)
                 }
-                .frame(height: 120)
+                .frame(height: coverHeight)
                 .frame(maxWidth: .infinity)
+                .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
                         .strokeBorder(PulseTheme.hairlineSoft, lineWidth: 1)
                 )
                 .accessibilityLabel("Cover picture of \(user.name)")
+            } else if let layout = coverStyle?.layout, layout != "classic" {
+                AnuxeveProfileScene(theme: worldScene, interactive: layout == "immersive", atmosphere: worldAtmosphere)
+                    .frame(height: coverHeight)
+                    .modifier(ProfileCoverDepth(layout: layout, mood: coverStyle?.mood))
+                    .clipShape(RoundedRectangle(cornerRadius: 24))
             }
             PulseAvatar(
                 name: user.name,
@@ -151,13 +191,19 @@ struct UserPageView: View {
                 online: online,
                 size: 96,
             )
-            Text(user.name)
-                .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(PulseTheme.titleOnWash)
-                .multilineTextAlignment(.center)
+            .overlay { ProfileAvatarAura(style: coverStyle) }
+            .overlay { ProfileVerificationRim(badge: verifiedProfile) }
+            HStack(spacing: 6) {
+                Text(user.name)
+                    .font(.system(size: profileNameSize, weight: .bold))
+                    .foregroundStyle(PulseTheme.titleOnWash)
+                    .multilineTextAlignment(.center)
+                PulseVerifiedMark(badge: verifiedProfile)
+            }
+            .modifier(ProfileVerificationFeed(session: session, subject: user.id, update: { verifiedProfile = $0 }))
             if let handle = user.username {
-                Text("@\(handle)")
-                    .font(.system(size: 12, weight: .bold, design: .monospaced))
+                PremiumProfileHandle(text:"@\(handle)",enabled:coverStyle?.nameMotion==true,tint:profileAccent)
+                    .font(.system(size: handleSize, weight: .bold, design: .monospaced))
                     .foregroundStyle(profileAccent)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 5)
@@ -174,21 +220,27 @@ struct UserPageView: View {
     }
 
     private func presencePill(_ user: WireUser) -> some View {
+        let inForeground=scenePhase == .active && presenceFresh
+        let showsOnline=inForeground && online && user.lastSeenAt != nil && user.availability != "offline" && user.availability != "away"
         let label: String
-        if user.lastSeenAt != nil && user.availability == "dnd" {
+        if !inForeground {
+            label = "Status unavailable"
+        } else if user.availability == "offline" {
+            label = "Offline"
+        } else if user.lastSeenAt != nil && user.availability == "dnd" {
             label = "Do not disturb"
         } else if user.lastSeenAt != nil && user.availability == "away" {
             label = "Away"
-        } else if online && user.lastSeenAt != nil && user.availability != "offline" {
+        } else if showsOnline {
             label = "Online now"
         } else if let lastSeen = user.lastSeenAt {
             label = PulseFormat.rowTime(lastSeen)
         } else {
-            label = user.availability == "offline" ? "Offline" : "Last seen hidden"
+            label = "Last seen hidden"
         }
         return HStack(spacing: 6) {
             Circle()
-                .fill(online && user.lastSeenAt != nil && user.availability != "offline" ? PulseTheme.emerald : PulseTheme.presenceOffline)
+                .fill(showsOnline ? PulseTheme.emerald : PulseTheme.presenceOffline)
             Text(label)
                 .font(.system(size: 11, weight: .bold, design: .default))
                 .textCase(.uppercase)
@@ -222,11 +274,12 @@ struct UserPageView: View {
                     }
                 }
             }
-            Text((user.about ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                ? "No bio yet"
-                : user.about ?? "")
-                .font(.system(size: 13))
-                .foregroundStyle(PulseTheme.textSecondary)
+            let bio = user.about?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            ProfileBioText(text: bio.isEmpty ? "No bio yet" : bio,
+                style: bio.isEmpty ? nil : coverStyle?.bioStyle,
+                accent: profileAccent, foreground: PulseTheme.textSecondary,
+                typeface: bio.isEmpty ? nil : coverStyle?.bioFont,
+                useGradient: bio.isEmpty ? nil : coverStyle?.bioGradient, animate: bio.isEmpty ? nil : coverStyle?.bioAnimated)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
@@ -332,14 +385,18 @@ struct UserPageView: View {
         let joined = model.stats?.joinedAt ?? user.createdAt
         let joinedText = joined.flatMap { PulseFormat.dayLabel($0) } ?? ""
         let lastSeen: String
-        if online && user.lastSeenAt != nil {
+        if scenePhase != .active || !presenceFresh {
+            lastSeen = "Status unavailable"
+        } else if online && user.lastSeenAt != nil && user.availability != "offline" && user.availability != "away" {
             lastSeen = "Online now"
-        } else if let stamp = model.stats?.lastSeenAt {
+        } else if let stamp = user.lastSeenAt {
+            // Profile authorization is the only source of the visitor's last
+            // seen timestamp. A stats response may have a different lifetime.
             lastSeen = "Last active \(PulseFormat.rowTime(stamp))"
         } else {
-            lastSeen = "Last seen hidden"
+            lastSeen = user.availability=="offline" ? "Offline" : "Last seen hidden"
         }
-        return Text("Member since \(joinedText)  ·  \(lastSeen)")
+        return Text(joinedText.isEmpty ? lastSeen : "Member since \(joinedText)  ·  \(lastSeen)")
             .font(.system(size: 11))
             .foregroundStyle(PulseTheme.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -588,6 +645,106 @@ final class UserPageModel: ObservableObject {
         } catch {
             guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target, blockRevision == ticket else { return }
             session.toasts.show(ChatsViewModel.describe(error))
+        }
+    }
+}
+
+struct NativeActivityPresencePanel: View {
+    @ObservedObject var session: PulseSession
+    let subject: String
+    @Environment(\.scenePhase) private var phase
+    @State private var status: NativeActivityPresence?
+    @State private var pending: Intent?
+    @State private var request: Task<Void, Never>?
+    @State private var confirm = false
+    @State private var failed = false
+    @State private var reload = 0
+    private struct Intent {
+        let sharing: Bool
+        let revision: Int
+        let id: String
+    }
+
+    var body: some View {
+        Group {
+            if session.viewer?.id == subject, status != nil || failed {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Activity status").font(.subheadline.weight(.semibold))
+                    if let status {
+                        if status.sharing == true {
+                            Text(status.eligible == true
+                                ? "Your connections can see when you’re using Anuxeve or listening to profile audio."
+                                : "Activity isn’t shared while your presence is hidden. Sharing resumes when you show your presence again unless you turn it off here.")
+                                .font(.footnote)
+                            Button("Turn off sharing") { change(false) }.disabled(request != nil)
+                        } else if status.eligible == true {
+                            Text("Off. Your connections don’t see your current activity.").font(.footnote)
+                            Button("Share activity") { confirm = true }.disabled(request != nil)
+                        } else {
+                            Text("Unavailable while your presence is hidden.").font(.footnote)
+                        }
+                    }
+                    if failed {
+                        Text("Change not confirmed.").font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                        Button("Refresh activity status") { reload += 1 }
+                    }
+                    if request != nil { ProgressView() }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else if phase == .active, let kind = status?.activity {
+                Label(kind == "anuxeve" ? "Using Anuxeve" : "Listening to profile audio", systemImage: "waveform")
+                    .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+            }
+        }
+        .task(id: "\(session.sessionGeneration)|\(subject)|\(phase)|\(reload)|\(request != nil)") {
+            guard phase == .active, request == nil, let owner = session.viewer?.id else {
+                if session.viewer?.id != subject { status = nil }
+                return
+            }
+            let epoch = session.sessionGeneration, api = session.api
+            while !Task.isCancelled {
+                let result = try? await api.nativeActivity(subject: subject)
+                guard !Task.isCancelled, owns(epoch, owner), request == nil else { return }
+                status = result
+                do { try await Task.sleep(nanoseconds: owner == subject ? 15_000_000_000 : 10_000_000_000) }
+                catch { return }
+            }
+        }
+        .confirmationDialog("Share your Anuxeve activity?", isPresented: $confirm, titleVisibility: .visible) {
+            Button("Share activity") { change(true) }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("Accepted connections can see when you’re using Anuxeve or listening to profile audio. Anuxeve never reads other apps, music titles, or private messages for this.")
+        }
+        .onDisappear { request?.cancel() }
+        .onChange(of: session.sessionGeneration) { _, _ in
+            request?.cancel(); request = nil; pending = nil; status = nil; failed = false; confirm = false
+        }
+    }
+
+    private func owns(_ epoch: UUID, _ owner: String) -> Bool {
+        session.sessionGeneration == epoch && session.viewer?.id == owner
+    }
+
+    private func change(_ sharing: Bool) {
+        guard request == nil, phase == .active, session.viewer?.id == subject,
+              let revision = status?.revision, !sharing || status?.eligible == true else { return }
+        let epoch = session.sessionGeneration, api = session.api
+        let attempt: Intent
+        if let pending, pending.sharing == sharing, pending.revision == revision { attempt = pending }
+        else { attempt = Intent(sharing: sharing, revision: revision, id: UUID().uuidString.lowercased()) }
+        pending = attempt
+        failed = false
+        request = Task {
+            defer { if owns(epoch, subject) { request = nil } }
+            do {
+                let result = try await api.setNativeActivitySharing(sharing, revision: revision, operation: attempt.id)
+                guard !Task.isCancelled, owns(epoch, subject) else { return }
+                status = result; pending = nil
+            } catch {
+                guard !Task.isCancelled, owns(epoch, subject) else { return }
+                failed = true
+            }
         }
     }
 }

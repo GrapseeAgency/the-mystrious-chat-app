@@ -33,6 +33,12 @@ class ManifestEndpoints @Inject constructor(
     private val secureSessionStore: SecureSessionStore,
 ) {
 
+    /** Read the persisted manifest origin without applying it or probing the network. */
+    suspend fun readPersistedGateway():String? =
+        secureSessionStore.load()?.let{raw->
+            runCatching{PulseJson.decodeFromString(SessionVault.serializer(),raw).gatewayOverride}.getOrNull()
+        }
+
     /** Cold start: re-apply persisted overrides BEFORE any network runs. */
     suspend fun applyPersisted() {
         val json = secureSessionStore.load() ?: return

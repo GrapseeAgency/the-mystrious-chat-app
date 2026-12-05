@@ -105,6 +105,7 @@ func(s *server) nativeScheduleCreate(w http.ResponseWriter,r *http.Request)error
   if !errors.Is(err,sql.ErrNoRows){return err}
   now:=time.Now()
   if at.Before(now.Add(30*time.Second))||at.After(now.Add(30*24*time.Hour)){return fail(400,"Choose a time between 30 seconds and 30 days away.")}
+  if err=requireNamedDelivery(ctx,tx,room,owner);err!=nil{return err}
   if ok,err:=nativeScheduleCanPost(ctx,tx,room,owner);err!=nil{return err}else if !ok{return fail(403,"Only admins can schedule messages in this group.")}
   var count int
   if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_scheduled_messages WHERE owner_id=$1 AND sent_at IS NULL AND cancelled_at IS NULL",owner).Scan(&count);err!=nil{return err}

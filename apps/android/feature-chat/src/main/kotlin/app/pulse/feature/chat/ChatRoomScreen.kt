@@ -1,5 +1,8 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.sync.magicGesturePreview
+import app.pulse.domain.model.allowsOrdinaryRoomMotion
+import app.pulse.ui.roomDeliveryInk
 import app.pulse.domain.sync.visibleQuote
 import android.Manifest
 import android.content.Intent
@@ -11,6 +14,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import app.pulse.ui.roomConfirmationInk
+import app.pulse.ui.ownDeleteInk
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
@@ -213,6 +218,7 @@ fun ChatRoomScreen(
     val transcribingIds by viewModel.transcribingIds.collectAsStateWithLifecycle()
     // Wave 8 - prefs-driven room rendering (bubble corners, density, wallpaper)
     val prefs by viewModel.prefs.collectAsStateWithLifecycle()
+    val magicOptions by app.pulse.ui.media.MagicGestureDeviceSettings.observe()
     val bubbleCorner = when (prefs.bubbleRadius) { "md" -> 14.dp; "pill" -> 26.dp; else -> 20.dp }
     val densityGap = if (prefs.density == "compact") 3.dp else 6.dp
     val channelRole by viewModel.channelRole.collectAsStateWithLifecycle()
@@ -224,7 +230,6 @@ fun ChatRoomScreen(
     // R1-W2F - translation (F-MD-06), location fix (F-MD-07), conv themes (F-FX-05).
     val translatingId by viewModel.translatingId.collectAsStateWithLifecycle()
     val translated by viewModel.translated.collectAsStateWithLifecycle()
-    val locationFix by viewModel.locationFix.collectAsStateWithLifecycle()
     val convThemes by viewModel.convThemes.collectAsStateWithLifecycle()
     // R1-W2I - PiP pane focus (F-PI-03): drives the pop-out toggle in the room menu.
     val pipFocusedId by viewModel.pipFocusedConversationId.collectAsStateWithLifecycle()
@@ -302,7 +307,6 @@ fun ChatRoomScreen(
     // R5-B ITEM 1 - composer emoji picker (draft-EDIT engine, distinct from stickers).
     // R1-W2F - location share sheet (F-MD-07) + theme picker (F-FX-05).
     var locationOpen by remember { mutableStateOf(false) }
-    var locationDenied by remember { mutableStateOf(false) }
     var themeOpen by remember { mutableStateOf(false) }
     // R2-A item 5 - the composer draft staged for the /schedule armer.
     var scheduleDraft by remember(conversationId, viewerId) { mutableStateOf<String?>(null) }
@@ -521,6 +525,17 @@ fun ChatRoomScreen(
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         uri?.let(viewModel::onImagePicked)
     }
+    var gifPickerEpoch by remember { mutableStateOf<String?>(null) }
+    val gifPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val epoch=gifPickerEpoch
+        gifPickerEpoch=null
+        if(uri!=null && epoch!=null) viewModel.onGifPicked(uri,epoch)
+    }
+    var audioPickerEpoch by remember { mutableStateOf<String?>(null) }
+    val audioPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val epoch=audioPickerEpoch;audioPickerEpoch=null
+        if(uri!=null&&epoch!=null)viewModel.onAudioPicked(uri,epoch)
+    }
     val documentPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(viewModel::onDocumentPicked)
     }
@@ -618,26 +633,6 @@ fun ChatRoomScreen(
         if (conversation != null) onRoomActivated(conversationId, conversation?.title.orEmpty())
     }
 
-    // ── R1-W2F F-MD-07 - ACCESS_COARSE_LOCATION runtime gate for pin share.
-    // Mirrors the D30 camera gate: denial is an inline explainer INSIDE the
-    // location sheet (no crash, no dead end).
-    // NOTE for the manifest owner: AndroidManifest.xml needs
-    //     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    // - runtime-only; no background location is used (a static pin needs none).
-    val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) {
-            locationDenied = false
-            viewModel.requestLocationFix()
-        } else {
-            locationDenied = true
-        }
-    }
-    val onShareLocation: () -> Unit = {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
-            PackageManager.PERMISSION_GRANTED
-        if (granted) viewModel.requestLocationFix() else locationPermission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-    }
-
     /**
      * R2-A item 5 - one slash machine for BOTH the palette pick and the send
      * path (web applySlash at chat-room.tsx:296-502 + runPaletteCommand:3226):
@@ -671,7 +666,6 @@ fun ChatRoomScreen(
                 "sticker" -> stickerOpen = true
                 "location" -> {
                     locationOpen = true
-                    onShareLocation()
                 }
                 "whiteboard" -> viewModel.openWhiteboard()
                 "redpacket" -> viewModel.openRedPacket()
@@ -742,6 +736,38 @@ fun ChatRoomScreen(
         dmPeerId?.let(viewModel::loadPeerVerification)
     }
 
+    val presenceEpoch=viewModel.roomPresenceSession()
+    var peerPresence by remember(viewModel,dmPeerId,presenceEpoch){mutableStateOf<String?>(null)}
+    LaunchedEffect(viewModel,dmPeerId,presenceEpoch,lifecycleOwner){
+        val peer=dmPeerId?:return@LaunchedEffect
+        val epoch=presenceEpoch?:return@LaunchedEffect
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+            try{
+                while(viewModel.roomPresenceSession()==epoch){
+                    peerPresence=viewModel.roomPresenceLabel(peer,epoch)
+                    delay(10_000)
+                }
+            }finally{peerPresence=null}
+        }
+    }
+
+    val acknowledgements=remember(viewModel,viewerId,presenceEpoch,activeTopicId){
+        viewModel.roomAcknowledgements(viewerId,presenceEpoch,activeTopicId)
+    }
+    val carriers=remember(rowsReversed,viewerId){
+        rowsReversed.asSequence().mapNotNull{(it as? TimelineRow.Msg)?.message}
+            .filter{!it.id.startsWith(TEMP_MESSAGE_PREFIX)}.take(24).toList().asReversed().map{
+                app.pulse.ui.RoomMotionRow(it.id,PulseTime.epochMs(it.createdAt),it.authorId!=viewerId&&it.allowsOrdinaryRoomMotion())
+            }
+    }
+    val motionKey="$presenceEpoch|$conversationId|$activeTopicId"
+    val ownDeletion=app.pulse.ui.rememberOwnDeletePresentation(motionKey)
+    val motionPhase by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val roomMotionActive=motionPhase.isAtLeast(Lifecycle.State.RESUMED)&&presenceEpoch!=null&&state.connected==true&&!pipOverlayOpen&&!privacyHidden&&!readObscured&&readWindow.isWindowFocused
+    val deliveryMotion=app.pulse.ui.rememberRoomDeliveryMotion(
+        motionKey,roomMotionActive,
+        carriers,acknowledgements)
+
     // R53 - the room rides the warm glow backdrop full-bleed, while the
     // content column is CENTER-CAPPED at 560dp (tablets/foldables/landscape
     // keep the phone-artboard proportions the reference locks).
@@ -761,7 +787,9 @@ fun ChatRoomScreen(
         ) {
         RoomHeader(
             conversation = conversation,
+            peer=conversation?.members?.firstOrNull{it.id==dmPeerId},
             partnerTypingName = state.partnerTypingName,
+            peerPresence = peerPresence,
             searchOpen = state.searchOpen,
             voiceJoined = voiceJoined,
             voiceLiveCount = voiceLiveCount,
@@ -892,13 +920,17 @@ fun ChatRoomScreen(
                             MessageRow(
                                 bubbleCornerDp = bubbleCorner,
                                 message = message,
+                                confirmationScope = motionKey.takeIf { roomMotionActive },
+                                ownDeleteCue = ownDeletion.cue?.takeIf { it.id==message.id },
+                                deliveryCue = deliveryMotion.forMessage(message.id).takeIf{message.allowsOrdinaryRoomMotion()},
                                 conversation = conversation,
                                 viewerId = viewerId,
                                 partnerLastReadAt = state.partnerLastReadAt,
-                                isLastMine = lastMineId == message.id,
+                                isLastMine = prefs.readReceipts == true && lastMineId == message.id,
                                 flashing = state.flashMessageId == message.id,
                                 replyCount = replyCounts[message.id] ?: 0,
                                 downloading = state.downloadingFileId == message.id,
+                                downloadGif = viewModel::downloadGif,
                                 voicePlayer = viewModel.voicePlayer,
                                 transcribing = message.id in transcribingIds,
                                 // R1-W2F F-MD-06 - per-message LLM translation state.
@@ -965,7 +997,9 @@ fun ChatRoomScreen(
                                 tail = row.tail,
                                 // R7 item 2 - swipe the bubble toward the
                                 // trailing edge to reply (web beginReply).
-                                onReply = if (!message.isDeleted && !message.id.startsWith(TEMP_MESSAGE_PREFIX)) {
+                                // A Magic swipe must not also drag the row into a reply.
+                                onReply = if (!message.isDeleted && !message.id.startsWith(TEMP_MESSAGE_PREFIX) &&
+                                    !(magicOptions.swipe && message.magicGesturePreview != null)) {
                                     {
                                         viewModel.setReplyTo(message)
                                     }
@@ -1747,6 +1781,7 @@ fun ChatRoomScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .focusRequester(composerFocus)
+                                        .semantics { contentDescription = "Message" }
                                         .padding(horizontal = 4.dp, vertical = 14.dp),
                                     decorationBox = { inner ->
                                         Box {
@@ -1846,6 +1881,24 @@ fun ChatRoomScreen(
     if (attachOpen) {
         AttachSheet(
             onDismiss = { attachOpen = false; attachEffectsOpen = false },
+            onAudio = {
+                val epoch=viewModel.roomPresenceSession()
+                attachOpen=false
+                if(epoch!=null){
+                    audioPickerEpoch=epoch
+                    try{audioPicker.launch(app.pulse.core.media.AnuxeveAudioAttachment.pickerTypes)}
+                    catch(_:Exception){audioPickerEpoch=null;viewModel.notify("Audio picker is unavailable.",isError=true)}
+                }
+            },
+            onGif = {
+                val epoch=viewModel.roomPresenceSession()
+                attachOpen=false
+                if(epoch!=null) {
+                    gifPickerEpoch=epoch
+                    try { gifPicker.launch(arrayOf("image/gif")) }
+                    catch (_: Exception) { gifPickerEpoch=null; viewModel.notify("GIF picker is unavailable.", isError=true) }
+                }
+            },
             onPhoto = {
                 attachOpen = false
                 photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -1862,7 +1915,6 @@ fun ChatRoomScreen(
             onLocation = {
                 attachOpen = false
                 locationOpen = true
-                onShareLocation()
             },
             onPoll = {
                 attachOpen = false
@@ -2008,18 +2060,12 @@ fun ChatRoomScreen(
     // detaches any still-running one-shot listener).
     if (locationOpen) {
         LocationShareSheet(
-            fix = locationFix,
-            denied = locationDenied,
-            onRetry = { onShareLocation() },
             onOpenSettings = { openAppSettings(context) },
             onConfirm = { lat, lng, label ->
                 locationOpen = false
                 viewModel.sendLocation(lat, lng, label)
             },
-            onDismiss = {
-                locationOpen = false
-                viewModel.cancelLocationFix()
-            },
+            onDismiss = { locationOpen = false },
         )
     }
 
@@ -2271,11 +2317,15 @@ fun ChatRoomScreen(
     }
 
     infoTarget?.let { target ->
-        LaunchedEffect(target.id, lifecycleOwner, viewModel) {
+        var exactReaders by remember(target.id, viewModel, viewerId, prefs.readReceipts) { mutableStateOf<List<String>?>(null) }
+        LaunchedEffect(target.id, lifecycleOwner, viewModel, viewerId, prefs.readReceipts) {
             lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.messageInfoReadState(target.id).collect { available ->
-                    if (!available && infoTarget?.id == target.id) infoTarget = null
-                }
+                try {
+                    viewModel.messageInfoReadState(target.id).collect { proof ->
+                        if (proof?.available == false && infoTarget?.id == target.id) infoTarget = null
+                        exactReaders = proof?.memberships
+                    }
+                } finally { exactReaders = null }
             }
         }
         val current = messages.firstOrNull { it.id == target.id }
@@ -2285,6 +2335,8 @@ fun ChatRoomScreen(
             message = current,
             conversation = conversation,
             viewerId = viewerId,
+            showReceipts = prefs.readReceipts == true,
+            exactReaders = exactReaders,
             onDismiss = { infoTarget = null },
         )
     }
@@ -2312,7 +2364,7 @@ fun ChatRoomScreen(
         DeleteMessageDialog(
             message = target,
             onConfirm = {
-                viewModel.deleteMessage(target.id)
+                viewModel.deleteMessage(target,ownDeletion.begin(target.id))
                 deleteTarget = null
             },
             onDismiss = { deleteTarget = null },
@@ -2636,6 +2688,8 @@ private fun RoomSearchBar(
 private fun AttachSheet(
     onDismiss: () -> Unit,
     onPhoto: () -> Unit,
+    onGif: () -> Unit,
+    onAudio: () -> Unit,
     onCamera: () -> Unit,
     onDocument: () -> Unit,
     // R1-W2F F-MD-07 - share a live pin (one-shot fix → confirm sheet).
@@ -2660,6 +2714,8 @@ private fun AttachSheet(
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         SheetAction(PulseIcons.ImageIcon, "Photo", onPhoto)
+        SheetAction(PulseIcons.ImageIcon, "GIF from device", onGif)
+        SheetAction(PulseIcons.Paperclip,"Audio file",onAudio)
         // D30 - take a full-resolution shot with the system camera app; the
         // file flows through the same ≤1280px JPEG upload path as "Photo".
         SheetAction(PulseIcons.Camera, "Camera", onCamera)
@@ -2947,7 +3003,9 @@ private fun StagedMediaCard(
         Column(Modifier.padding(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 when (staged.kind) {
-                    StagedMedia.Kind.IMAGE -> AsyncImage(
+                    StagedMedia.Kind.IMAGE -> if (staged.isGIF) {
+                        Icon(PulseIcons.ImageIcon, contentDescription = null, modifier = Modifier.size(36.dp))
+                    } else AsyncImage(
                         model = staged.localUri,
                         contentDescription = "Attached photo",
                         contentScale = ContentScale.Crop,
@@ -2968,8 +3026,9 @@ private fun StagedMediaCard(
                 Column(Modifier.weight(1f)) {
                     Text(
                         when (staged.kind) {
-                            StagedMedia.Kind.IMAGE -> "Photo"
-                            StagedMedia.Kind.FILE, StagedMedia.Kind.AUDIO -> staged.fileName ?: "Attachment"
+                            StagedMedia.Kind.IMAGE -> if(staged.isGIF) "GIF" else "Photo"
+                            StagedMedia.Kind.AUDIO -> if(staged.importedAudio) "Audio attachment" else "Audio"
+                            StagedMedia.Kind.FILE -> staged.fileName ?: "Attachment"
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
@@ -3027,7 +3086,12 @@ private fun StagedMediaCard(
             // Section-5 REVIEW "View-once guarantees": the copy stays honest -
             // consumption acknowledgement HIDES the media after opening; it
             // cannot stop screenshots, copies, or bytes already disclosed.
-            if (staged.kind == StagedMedia.Kind.IMAGE) {
+            if (staged.isGIF && staged.saved && staged.localUri.startsWith("data:image/gif;base64,")) {
+                app.pulse.ui.media.GifPreview(key=staged.selectionId,loadBytes={
+                    app.pulse.core.media.AnuxeveGif.fromDataUrl(staged.localUri)
+                })
+            }
+            if (staged.kind == StagedMedia.Kind.IMAGE && !staged.isGIF) {
                 Row(
                     Modifier.fillMaxWidth().padding(top = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -3084,7 +3148,9 @@ private fun StagedMediaCard(
 @Composable
 private fun RoomHeader(
     conversation: Conversation?,
+    peer:app.pulse.domain.model.ConversationMember?,
     partnerTypingName: String?,
+    peerPresence: String?,
     searchOpen: Boolean,
     voiceJoined: Boolean,
     voiceLiveCount: Int,
@@ -3155,17 +3221,21 @@ private fun RoomHeader(
                     .padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PulseAvatar(
-                    name = conversation?.title ?: "…",
-                    colorHex = conversation?.accentColor,
-                    size = 34.dp,
-                    isGroup = conversation?.isGroupish == true,
-                )
+                val partyName=peer?.name?.takeIf{it.isNotBlank()} ?: conversation?.title ?: "…"
+                val firstName=peer?.name?.trim()?.takeWhile{!it.isWhitespace()}?.takeIf{it.isNotBlank()} ?: partyName
+                Box(Modifier.size(34.dp)){
+                    PulseAvatar(name=partyName,colorHex=conversation?.accentColor,size=34.dp,
+                        isGroup=conversation?.isGroupish==true)
+                    val photo=MediaSupport.mediaUrl(conversation?.avatar)
+                    if(photo!=null)AsyncImage(model=photo,contentDescription=null,
+                        modifier=Modifier.matchParentSize().clip(if(conversation?.isGroupish==true) RoundedCornerShape(12.dp) else CircleShape),
+                        contentScale=ContentScale.Crop)
+                }
                 Spacer(Modifier.width(9.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            conversation?.title ?: "…",
+                            firstName,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White,
@@ -3189,21 +3259,12 @@ private fun RoomHeader(
                     }
                     AnimatedContentCompat(partnerTypingName != null) { typing ->
                         if (typing) {
-                            // EMB: the typing state breathes (animated alpha on the word).
-                            val typingAlpha = pulseInfiniteFloat(
-                                initialValue = 0.35f,
-                                targetValue = 1f,
-                                durationMillis = 700,
-                                repeatMode = RepeatMode.Reverse,
-                                label = "typingPulse",
-                            )
-                            Text(
-                                "${partnerTypingName.orEmpty()} is typing",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = Color.White.copy(alpha = 0.55f),
-                                modifier = Modifier.alpha(typingAlpha),
-                            )
+                            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                                app.pulse.ui.RoomTypingBeats(EmberPalette.Online)
+                                Text("${partnerTypingName.orEmpty()} is typing",fontSize=11.sp,
+                                    fontWeight=FontWeight.Medium,color=Color.White.copy(alpha=0.68f),
+                                    maxLines=1,overflow=TextOverflow.Ellipsis)
+                            }
                         } else {
                             Text(
                                 when {
@@ -3211,7 +3272,7 @@ private fun RoomHeader(
                                     conversation.isGroupish -> conversation.memberNames.joinToString(", ").ifEmpty {
                                         "${conversation.memberNames.size} members"
                                     }
-                                    else -> "online"
+                                    else -> peerPresence.orEmpty()
                                 },
                                 fontSize = 11.sp,
                                 color = Color.White.copy(alpha = 0.55f),
@@ -3465,6 +3526,9 @@ private fun AnimatedContentCompat(visible: Boolean, content: @Composable (Boolea
 @Composable
 private fun MessageRow(
     message: Message,
+    deliveryCue: app.pulse.ui.RoomMotionCue?,
+    confirmationScope: String?,
+    ownDeleteCue: app.pulse.ui.OwnDeleteCue?,
     conversation: Conversation?,
     viewerId: String?,
     partnerLastReadAt: Long?,
@@ -3472,6 +3536,7 @@ private fun MessageRow(
     flashing: Boolean,
     replyCount: Int,
     downloading: Boolean,
+    downloadGif: suspend (String)->ByteArray,
     voicePlayer: VoicePlayer,
     transcribing: Boolean,
     // R1-W2F F-MD-06 - inline LLM translation for the text bubble.
@@ -3513,9 +3578,15 @@ private fun MessageRow(
     bubbleCornerDp: androidx.compose.ui.unit.Dp = 16.dp,
 ) {
     val mine = message.authorId == viewerId
+    val tombstoneInk=app.pulse.ui.rememberRoomConfirmationMotion(message.id,!mine && message.isDeleted,confirmationScope)
+    val readMembers=conversation?.members?.filter{it.id!=viewerId}.orEmpty()
+    val verifiedRead=if(mine&&isLastMine&&!message.isDeleted&&!message.hasUnrevealedMask&&!message.id.startsWith(TEMP_MESSAGE_PREFIX)){
+        app.pulse.domain.sync.confirmedReaders(readMembers,viewerId,PulseTime.epochMs(message.createdAt),message.readByMembershipIds)
+    }else emptyList()
+    val seenInk=app.pulse.ui.rememberRoomConfirmationMotion(message.id,verifiedRead.isNotEmpty(),confirmationScope)
     val system = message.kind == Message.Kind.SYSTEM || message.authorId == "system"
 
-    Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
+    Column(modifier = modifier.fillMaxWidth().roomDeliveryInk(deliveryCue), horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
         if (system) {
             // EMB: system rows are centered 11sp white 40% on the backdrop.
             Box(
@@ -3543,7 +3614,7 @@ private fun MessageRow(
         // Section-5 anonymity audit: an anon row whose alias failed to arrive
         // still renders the masked fallback, never the raw account name.
         val inBubbleSender = if (integrationLabel == null && !mine && head && conversation?.isGroupish == true && !message.isDeleted) {
-            if (message.anon) message.displayAuthorName else message.authorName
+            if (message.anon || message.hasUnrevealedMask) message.displayAuthorName else message.authorName
         } else {
             null
         }
@@ -3632,7 +3703,7 @@ private fun MessageRow(
                 if (head && !message.isDeleted) {
                     PulseAvatar(
                         name = integrationLabel ?: message.displayAuthorName,
-                        colorHex = message.senderColor,
+                        colorHex = message.senderColor.takeUnless { message.hasUnrevealedMask },
                         size = 24.dp,
                         modifier = Modifier.align(Alignment.Bottom),
                     )
@@ -3647,7 +3718,7 @@ private fun MessageRow(
             val gated = viewOncePhoto && !mine && message.viewedAt == null && !message.isDeleted
             when {
                 // Tombstone - soft-deleted rows render the honest placeholder.
-                message.isDeleted -> TombstoneBubble()
+                message.isDeleted -> TombstoneBubble(Modifier.roomConfirmationInk(tombstoneInk).ownDeleteInk(ownDeleteCue,confirmationScope!=null))
                 viewOncePhoto && mine && message.imagePath == "/api/messages/${message.id}/view-once" ->
                     Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened")
                 // Wave 7 - red packet carrier (payload {packetId,total,count,note}).
@@ -3768,7 +3839,7 @@ private fun MessageRow(
                     quoteAuthor = message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
-                    content = { ImageBubble(message = message, mine = mine, onOpen = onOpenImage) },
+                    content = { ImageBubble(message = message, mine = mine, onOpen = onOpenImage, downloadGif=downloadGif) },
                 )
                 // R1-W2F F-MD-07 - tappable pin row (payload {lat,lng,label});
                 // tap fires ACTION_VIEW geo:lat,lng. Before the imagePath/file
@@ -3894,7 +3965,7 @@ private fun MessageRow(
         }
 
         // Tick line on the LAST own message: queued clock, sent tick, seen double tick.
-        if (mine && isLastMine) {
+        if (mine && isLastMine && !message.isDeleted) {
             if (message.id.startsWith(TEMP_MESSAGE_PREFIX)) {
                 // Queued in the outbox - a clock, never a false "Seen".
                 Row(
@@ -3909,18 +3980,13 @@ private fun MessageRow(
                     )
                 }
             } else {
-                val createdAtMs = PulseTime.epochMs(message.createdAt)
-                val others = conversation?.members?.filter { it.id != viewerId }.orEmpty()
-                // Live signals trigger an owned repository refresh. Never let an
-                // unscoped old timestamp bypass a newly hidden/removed member.
-                val confirmed = app.pulse.domain.sync.confirmedReaders(others, viewerId, createdAtMs, message.readByMembershipIds)
-                val seen = confirmed.isNotEmpty()
-                val readCount = confirmed.size
+                val seen = verifiedRead.isNotEmpty()
+                val readCount = verifiedRead.size
                 val readLabel = if (conversation?.kind == Conversation.Kind.GROUP || conversation?.kind == Conversation.Kind.CHANNEL) {
                     if (readCount > 0) "Read by $readCount" else "Read"
                 } else "Seen"
                 Row(
-                    Modifier.padding(end = 4.dp, top = 1.dp),
+                    Modifier.padding(end = 4.dp, top = 1.dp).roomConfirmationInk(seenInk),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
@@ -4122,8 +4188,12 @@ internal fun Bubble(
                 Spacer(Modifier.height(6.dp))
             }
 
+            val isMagic = message.kind == Message.Kind.TEXT && !message.viewOnce &&
+                message.magicGesturePreview != null
             val isVoice = message.kind == Message.Kind.VOICE || message.audioPath != null
-            if (isVoice && voicePlayer != null) {
+            if (isMagic) {
+                app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor)
+            } else if (isVoice && voicePlayer != null) {
                 // Wave 2 interactive voice note (play/pause + waveform
                 // progress + speed chip) with the transcript strip under it.
                 VoiceBubble(
@@ -4178,7 +4248,7 @@ internal fun Bubble(
             // ── R1-W2F F-MD-06 - inline LLM translation (web TranslationLine
             // parity: italic secondary line under the bubble content; the
             // conversationId-independent map overwrites on re-translate).
-            if (translating) {
+            if (!isMagic && translating) {
                 Spacer(Modifier.height(5.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(
@@ -4194,7 +4264,7 @@ internal fun Bubble(
                     )
                 }
             }
-            if (!translatedText.isNullOrBlank()) {
+            if (!isMagic && !translatedText.isNullOrBlank()) {
                 Spacer(Modifier.height(5.dp))
                 Text(
                     translatedText,
@@ -4244,9 +4314,9 @@ internal fun Bubble(
 
 /** Soft-delete tombstone: plain italic "Message deleted" (web parity), no actions. */
 @Composable
-internal fun TombstoneBubble() {
+internal fun TombstoneBubble(modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(14.dp)
-    Surface(shape = shape, color = Color.Transparent) {
+    Surface(shape = shape, color = Color.Transparent, modifier=modifier) {
         Box(
             Modifier
                 .background(SolidColor(EmberPalette.BubbleIn), shape)
@@ -4517,7 +4587,11 @@ private fun HoldRecordSlot(
                 },
                 CircleShape,
             )
-            .clickable(enabled = !recording && !micVisible && canSend && enabled, onClick = onSend),
+            .clickable(
+                enabled = !recording && !micVisible && canSend && enabled,
+                role = androidx.compose.ui.semantics.Role.Button,
+                onClick = onSend,
+            ),
     ) {
         when {
             recording && sending -> CircularProgressIndicator(
@@ -4539,7 +4613,7 @@ private fun HoldRecordSlot(
             )
             else -> Icon(
                 PulseIcons.PaperPlane,
-                contentDescription = "Send",
+                contentDescription = "Send message",
                 tint = Color.White,
                 modifier = Modifier.size(20.dp),
             )

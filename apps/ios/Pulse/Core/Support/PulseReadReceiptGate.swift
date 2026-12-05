@@ -224,6 +224,8 @@ struct PulseQueuedRead: Codable, Sendable, Equatable {
     let message: String
     let minimumReadAt: String
     let intent: String
+    // Nil in an older journal is not permission to send a public receipt.
+    var shareReceipt: Bool? = nil
     var legacyKey: String { "read-journal:v1|\(owner)|\(intent.split(separator: ".").last.map(String.init) ?? intent)|\(message)" }
     // A new dwell with genuinely newer cached authority must not be swallowed
     // by an earlier offline observation of the same message.

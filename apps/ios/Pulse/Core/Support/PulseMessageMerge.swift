@@ -36,11 +36,40 @@ enum PulseMessageMerge {
         return merge(current, incoming: patched)
     }
 
-    static func merge(_ current: WireChatMessage?, incoming: WireChatMessage) -> WireChatMessage {
-        if let current, current.id == incoming.id, current.conversationId != incoming.conversationId { return merge(nil, incoming: current) }
+    static func merge(_ current: WireChatMessage?, incoming: WireChatMessage,
+                      fromTrustedCache: Bool = false) -> WireChatMessage {
+        if let current, current.id == incoming.id, current.conversationId != incoming.conversationId { return merge(nil, incoming: current, fromTrustedCache: true) }
         let prior = current.flatMap { $0.id == incoming.id ? $0 : nil }
         var result = incoming
         if let prior, prior.deletedAt != nil, incoming.deletedAt == nil { result = prior }
+        let persisted = prior?.reconciledMaskReveal ?? (fromTrustedCache ? result.reconciledMaskReveal : nil)
+        result.reconciledMaskReveal = nil
+        // A current explicit mask tightens a cached reveal. Missing metadata is
+        // never enough either to reveal a mask or to reverse a validated proof.
+        if let persisted, incoming.mask == nil, result.deletedAt == nil,
+           persisted.messageId == result.id, PulseFormat.date(persisted.revealedAt) != nil,
+           !persisted.authorId.isEmpty, !persisted.authorId.hasPrefix("mask_") {
+            result.mask = nil
+            result.anon = false
+            result.anonAlias = nil
+            result.senderId = persisted.authorId
+            result.sender = WireSender(id: persisted.authorId, name: persisted.authorName, username: nil, color: nil, avatar: nil)
+            result.reconciledMaskReveal = persisted
+        }
+        // Only explicit authenticated proof may lift a stored mask. A
+        // normal sync/ACK that omits it is not reveal evidence.
+        if result.reconciledMaskReveal == nil,
+           let masked = (prior?.mask != nil ? prior : nil) ?? (result.mask != nil ? result : nil),
+           let mask = masked.mask {
+            let alias = mask.alias.range(of: #"^Mask [0-9a-f]{16}$"#, options: .regularExpression) != nil
+                ? mask.alias : "Masked sender"
+            result.senderId = masked.senderId
+            result.sender = WireSender(id: masked.senderId, name: alias, username: nil, color: nil, avatar: nil)
+            result.mask = mask
+            result.anon = true
+            result.anonAlias = alias
+            result.readByMembershipIds = []
+        }
         if prior?.viewOnce == true { result.viewOnce = true }
         // Section-5 "Old Android expiry loss" parity: an unparseable incoming
         // deadline is unavailable, not an unlimited lease. When the prior parses,

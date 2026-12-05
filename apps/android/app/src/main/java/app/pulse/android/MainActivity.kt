@@ -177,6 +177,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -222,6 +223,7 @@ data class ExternalLinkRequest(
     val link: app.pulse.core.link.PulseDeepLink,
     val recipient: String?,
     val origin: String?,
+    val nativeAlert:app.pulse.domain.model.NativeCallAlert?=null,
     val ticket: String = java.util.UUID.randomUUID().toString(),
 )
 
@@ -265,6 +267,7 @@ class ShellViewModel @Inject constructor(
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
 
+    @Inject lateinit var sharePreferences: app.pulse.domain.repository.PulsePrefsStore
     @Inject lateinit var reminderDelivery: app.pulse.android.notify.ReminderDeliveryManager
 
     @Inject lateinit var repository: app.pulse.domain.repository.PulseRepository
@@ -357,8 +360,25 @@ class MainActivity : FragmentActivity() {
         if (!isChangingConfigurations) appLock.onHostStopped()
     }
 
+    private val foregroundPresenceVisit = Any()
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        app.pulse.core.presence.AnuxeveForegroundActivity.interact(foregroundPresenceVisit)
+    }
+
+    override fun onPause() {
+        app.pulse.core.presence.AnuxeveForegroundActivity.pause(foregroundPresenceVisit)
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
+        app.pulse.core.presence.AnuxeveForegroundActivity.resume(foregroundPresenceVisit)
+        (application as? PulseApplication)?.let {
+            it.requestNativeCallAlertRefresh()
+            it.refreshPushDevicePolicy()
+        }
         // R10-a - App lock: whenever Pulse reaches the foreground while the
         // toggle is on and this session hasn't unlocked, the BiometricPrompt
         // goes up over everything (the Compose gate overlay backs it up).
@@ -450,6 +470,23 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun handleIntent(intent: android.content.Intent?) {
+        val source=intent?.getStringExtra("attentionSource")
+        if(app.pulse.domain.model.NativeCallAlert.isNativeSource(source)||intent?.data?.scheme=="pulse-native-call"){
+            val alert=app.pulse.domain.model.NativeCallAlert.decode(source,intent?.getStringExtra("kind"),
+                intent?.getStringExtra("callId"),intent?.getStringExtra("conversationId"),intent?.getStringExtra("recipientUserId"),
+                intent?.getStringExtra("origin"),intent?.getStringExtra("expiresAt")) ?: return
+            // Persist only a short-lived digest, not call or account identifiers.
+            val used=getSharedPreferences("native-call-alert-taps",android.content.Context.MODE_PRIVATE)
+            val now=System.currentTimeMillis()
+            val key=alert.identityDigest()
+            val current=used.all.filterValues{it is Long && it>now && it-now<=120_000}
+            if(current.containsKey(key)||current.size>=128)return
+            val write=used.edit()
+            for(old in used.all.keys)if(!current.containsKey(old))write.remove(old)
+            if(!write.putLong(key,alert.expiresMs).commit())return
+            deepLinks.value=ExternalLinkRequest(app.pulse.core.link.PulseDeepLink.Room(alert.roomId),alert.recipient,alert.origin,alert)
+            return
+        }
         val link = app.pulse.core.link.PulseDeepLink.parse(intent?.dataString)
             ?: runCatching {
                 app.pulse.core.link.PulseDeepLink.notificationRoom(
@@ -486,7 +523,9 @@ class MainActivity : FragmentActivity() {
                         val activity = this@MainActivity
                         val mime = runCatching { activity.contentResolver.getType(stream) }.getOrNull()
                         if (mime != null && mime.startsWith("image/")) {
-                            app.pulse.feature.chat.MediaSupport.imageToDataUrl(activity, stream).fold(
+                            val quality = if (mime.equals("image/gif", ignoreCase = true)) null
+                                else app.pulse.ui.media.ChatPhotoQuality.from(sharePreferences.chatPhotoQuality.first())
+                            app.pulse.ui.media.ImagePreparation.imageToDataUrl(activity, stream, quality).fold(
                                 onSuccess = { dataUrl ->
                                     persistSharedEntry("image", null, dataUrl, null, null)
                                 },
@@ -544,6 +583,11 @@ fun PulseRoot(
     val darkRaw by session.darkOverride.collectAsStateWithLifecycle()
     val uiThemeRaw by session.uiTheme.collectAsStateWithLifecycle()
     val reduced by session.reducedMotion.collectAsStateWithLifecycle()
+    val animationIntensity by session.animationIntensity.collectAsStateWithLifecycle()
+    val chatPhotoDownload by session.chatPhotoDownload.collectAsStateWithLifecycle()
+    val chatPhotoQuality by session.chatPhotoQuality.collectAsStateWithLifecycle()
+    val textSizeFloor by session.textSizeFloor.collectAsStateWithLifecycle()
+    val raisedContrast by session.raisedContrast.collectAsStateWithLifecycle()
     val viewerName by session.viewerName.collectAsStateWithLifecycle()
     val viewerColor by session.viewerColor.collectAsStateWithLifecycle()
     val storedBase by session.serverBase.collectAsStateWithLifecycle()
@@ -567,20 +611,31 @@ fun PulseRoot(
     // open the composer or search, and share-in mounts the share sheet - all
     // over the mirror, all self-consuming.
     var pendingRoomId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
+    var pendingNativeAlert by remember(viewerId,storedBase,accountEpoch){mutableStateOf<app.pulse.domain.model.NativeCallAlert?>(null)}
     var pendingJumpMessageId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingUserId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingInvite by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingTab by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<app.pulse.android.mirror.MirrorTab?>(null) }
     var pendingAction by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
-    LaunchedEffect(deepLink, hydrated, accountReady, viewerId, accountEpoch) {
+    LaunchedEffect(deepLink, hydrated, accountReady, viewerId, accountEpoch, storedBase) {
         val request = deepLink ?: return@LaunchedEffect
         if (!hydrated) return@LaunchedEffect
+        if(request.nativeAlert!=null && !app.pulse.core.PulseEndpoints.isConfigured && !storedBase.isNullOrBlank())
+            app.pulse.core.PulseEndpoints.applyBase(storedBase)
         if ((request.recipient != null && request.recipient != viewerId) ||
+            (request.nativeAlert?.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl)==false) ||
             app.pulse.android.push.PushOriginGate.isForeign(request.origin, app.pulse.core.PulseEndpoints.gatewayHttpUrl)) {
             onConsumeDeepLink()
             return@LaunchedEffect
         }
         if (!accountReady) return@LaunchedEffect
+        val native=request.nativeAlert
+        if(native!=null){
+            pendingRoomId=null;pendingJumpMessageId=null;pendingNativeAlert=native
+            onConsumeDeepLink()
+            return@LaunchedEffect
+        }
+        pendingNativeAlert=null
         val link = request.link
         when (link) {
             is app.pulse.core.link.PulseDeepLink.Room -> {
@@ -657,7 +712,8 @@ fun PulseRoot(
     // live @handle picker). Wait for prefs hydration to avoid a flash.
     val onboarding = hydrated && viewerId == null
 
-    PulseTheme(darkTheme = dark, uiTheme = uiTheme, reducedMotion = reduced) {
+    androidx.compose.runtime.CompositionLocalProvider(app.pulse.ui.media.LocalChatPhotoSession provides accountEpoch.takeIf { accountReady && !appLocked }) {
+    PulseTheme(darkTheme = dark, uiTheme = uiTheme, reducedMotion = reduced,animationIntensity=animationIntensity,chatPhotoDownload=chatPhotoDownload,chatPhotoQuality=chatPhotoQuality,textSizeFloor=textSizeFloor,raisedContrast=raisedContrast) {
         val seasonal = app.pulse.android.mirror.botanicalAppearance(uiTheme) != null
         val pageGround = Modifier.pulseUiThemePageBackground(uiTheme, dark)
         val shellGround = if (seasonal) {
@@ -669,7 +725,7 @@ fun PulseRoot(
             AmbientField(
                 mode = FxMode.from(fxRaw),
                 dark = dark,
-                reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current,
+                reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseGentleMotion.current,
                 modifier = Modifier.fillMaxSize().alpha(if (seasonal) 0.20f else 1f),
             )
 
@@ -715,6 +771,10 @@ fun PulseRoot(
                 val liveSurface by roomsVm.surface.collectAsStateWithLifecycle()
                 val readCallState by callVm.snapshot.collectAsStateWithLifecycle()
                 val readGroupCallState by groupCallVm.snapshot.collectAsStateWithLifecycle()
+                val callRefreshContext=androidx.compose.ui.platform.LocalContext.current
+                LaunchedEffect(accountEpoch,readCallState.state,readGroupCallState.phase){
+                    (callRefreshContext.applicationContext as? PulseApplication)?.requestNativeCallAlertRefresh()
+                }
                 val readShareIn by shareInFlow.collectAsStateWithLifecycle()
                 LaunchedEffect(roomsVm) {
                     roomsVm.audioIssue.collect { issue ->
@@ -795,6 +855,9 @@ fun PulseRoot(
                     tabRequest = pendingTab,
                     onConsumeTabRequest = { pendingTab = null },
                     pendingRoomId = pendingRoomId,
+                    pendingNativeAlert = pendingNativeAlert,
+                    allowNativeAlertNavigation = !appLocked,
+                    onConsumeNativeAlert = { pendingNativeAlert=null },
                     onConsumePendingRoom = { pendingRoomId = null },
                     pendingJumpMessageId = pendingJumpMessageId,
                     onConsumePendingJumpMessage = { pendingJumpMessageId = null },
@@ -838,7 +901,7 @@ fun PulseRoot(
 
             ParticleBurstHost(
                 Modifier.fillMaxSize(),
-                reducedMotion = reduced,
+                reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseGentleMotion.current,
             )
 
             // R10-a - the App lock gate draws LAST: a full-screen overlay over
@@ -847,6 +910,7 @@ fun PulseRoot(
                 AppLockGate(appLock = appLock, onRequestUnlock = onRequestUnlock)
             }
         }
+    }
     }
 }
 

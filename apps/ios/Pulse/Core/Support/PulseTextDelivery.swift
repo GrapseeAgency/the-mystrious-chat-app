@@ -16,6 +16,9 @@ enum PulseTextDelivery {
             guard PulseRemediationLogic.effectNames.contains(effect) else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "This effect is not supported.")
             }
+            if effect == PulseEmojiBurstStyle.wire, anon || !PulseEmojiBurstStyle.accepts(text) {
+                throw PulseAPIClient.Failure(kind: .validation, message: "Choose a reaction object with Incognito off.")
+            }
             payload = String(data: try JSONSerialization.data(withJSONObject: ["effect": effect]), encoding: .utf8)
         }
         let id = UUID().uuidString
@@ -27,6 +30,27 @@ enum PulseTextDelivery {
         let consumed = try store.enqueueMessage(message, clientId: id, envelope: PulseOutboxForward(
             kind: "text", replyToId: replyTo?.id, parentId: parentId, topicId: parentId == nil ? topicId : nil, payload: payload, anon: anon), consumingDraft: consumption)
         if consumed { draftJournal?.didConsumeDraft() }
+        return message
+    }
+
+    static func enqueueMasked(store: PulseStore, viewer: PulseViewer, conversationId: String,
+                              content: String, mask: WireNativeMaskSession,
+                              draftJournal: PulseDraftJournal?) throws -> WireChatMessage {
+        guard conversationId.hasPrefix("g_"), mask.revealedAt == nil, mask.endedAt == nil,
+              !mask.id.isEmpty else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Choose an active group mask. Nothing was sent.")
+        }
+        let text = try validatedContent(content, allowEmpty: false)
+        let id = UUID().uuidString
+        var envelope = PulseOutboxForward(kind: PulseOutboxForward.maskedTextKind)
+        envelope.maskSessionId = mask.id
+        var message = TempMessages.make(conversationId: conversationId, viewer: viewer, clientId: id,
+            content: text, parentId: nil, anon: true, anonAlias: mask.alias)
+        message.mask = WirePublicMask(id: mask.id, alias: mask.alias, avatar: mask.avatar)
+        let consume = try draftJournal?.prepareSend()
+        if try store.enqueueMessage(message, clientId: id, envelope: envelope, consumingDraft: consume) {
+            draftJournal?.didConsumeDraft()
+        }
         return message
     }
 

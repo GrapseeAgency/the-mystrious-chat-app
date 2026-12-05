@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 /// REAL URLSession REST client - the exact routes the web app calls,
 /// identified by `userId` (web parity), failures mapped to the same kinds
@@ -17,6 +18,30 @@ public struct PulseAPIClient: Sendable {
     }
     private struct ReadRetirementEnvelope: Decodable { let readRetirement: ReadRetirement }
 
+    struct StoryUploadExpiry: Decodable, Equatable, Sendable {
+        let version: Int
+        let ownerId: String, path: String, mediaType: String
+        let uploadKey: String?, digest: String?, publicationId: String?
+        var hasManagedPath: Bool {
+            let suffix: String
+            switch mediaType {
+            case "image/jpeg": suffix = "jpg"
+            case "image/png": suffix = "png"
+            case "image/webp": suffix = "webp"
+            case "video/mp4": suffix = "mp4"
+            default: return false
+            }
+            return path.range(of: "^[a-f0-9]{32}[.]" + suffix + "$", options: .regularExpression) != nil
+        }
+    }
+    private struct StoryUploadExpiryEnvelope: Decodable { let storyUploadExpiry: StoryUploadExpiry }
+
+    struct DeleteItemRefusal: Decodable, Equatable, Sendable {
+        let version:Int
+        let ownerId:String,roomId:String,messageId:String,reason:String
+    }
+    private struct DeleteItemRefusalEnvelope:Decodable {let deletionRefusal:DeleteItemRefusal}
+
     public struct Failure: Error, Equatable {
         public enum Kind: Equatable { case network, auth, forbidden, rateLimited, notFound, validation, server, unknown }
         public let kind: Kind
@@ -33,6 +58,30 @@ public struct PulseAPIClient: Sendable {
         public var retryAfter: Int?
         public var receiptClientId: String?
         public var readRetirement: ReadRetirement?
+        var storyUploadExpiry: StoryUploadExpiry? = nil
+        var deletionRefusal:DeleteItemRefusal? = nil
+
+        func confirmedDeleteItemRefusal(owner:String,room:String,id:String)->String? {
+            guard code == "message_delete_item_refused",let proof=deletionRefusal,proof.version==1,
+                  proof.ownerId==owner,proof.roomId==room,proof.messageId==id else{return nil}
+            if (proof.reason=="window_closed" && status==403)||(proof.reason=="expired" && status==410){return proof.reason}
+            return nil
+        }
+
+        func provesStoryUploadExpiry(owner: String, key: String, mime: String, bytes: Data) -> Bool {
+            guard status == 410, code == "story_upload_expired", let proof = storyUploadExpiry,
+                  proof.version == 1, proof.ownerId == owner, proof.uploadKey == key, proof.mediaType == mime,
+                  proof.publicationId == nil, proof.hasManagedPath else { return false }
+            return proof.digest == SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        }
+
+        func provesStoryPublicationUploadExpiry(owner: String, id: String, path: String?) -> Bool {
+            guard status == 410, code == "story_upload_expired", let proof = storyUploadExpiry,
+                  proof.version == 1, proof.ownerId == owner, proof.publicationId == id,
+                  proof.uploadKey == nil, proof.digest == nil, proof.hasManagedPath, let path else { return false }
+            let prefix = "/api/uploads/"
+            return proof.path == (path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path)
+        }
         func retiresRead(owner: String, room: String, message: String, intent: String) -> Bool {
             [403, 404, 410].contains(status ?? 0) &&
                 readRetirement?.matches(owner: owner, room: room, message: message, intent: intent) == true
@@ -108,6 +157,37 @@ public struct PulseAPIClient: Sendable {
         }
         return r.iceServers
     }
+    func confirmNativeCallAlert(_ alert:PulseNativeCallAlert) async throws->Date{
+        guard let expiry=try await nativeCallAlertState(alert) else{
+            throw Failure(kind:.validation,message:"Call alert unavailable.")
+        }
+        return expiry
+    }
+
+    /// An exact authenticated not-ringing receipt returns nil; unknowns throw.
+    func nativeCallAlertState(_ alert:PulseNativeCallAlert) async throws->Date?{
+        struct Receipt:Decodable{
+            let version:Int
+            let ownerId:String,conversationId:String,callId:String,kind:String
+            let ringing:Bool
+            let expiresAt:String?
+        }
+        func unavailable()->Failure {Failure(kind:.validation,message:"Call alert unavailable.")}
+        guard alert.validFor(owner:userId,gateway:baseURL.absoluteString) else{throw unavailable()}
+        let receipt:Receipt=try await get("/api/v2/native-call-alerts/\(q(alert.callId))?kind=\(q(alert.kind))&roomId=\(q(alert.roomId))")
+        try Task.checkCancellation()
+        let now=Date()
+        guard receipt.version==1,receipt.ownerId==userId,receipt.conversationId==alert.roomId,
+              receipt.callId==alert.callId,receipt.kind==alert.kind else{throw unavailable()}
+        if !receipt.ringing{
+            guard receipt.expiresAt==nil else{throw unavailable()}
+            return nil
+        }
+        guard let expires=PulseFormat.date(receipt.expiresAt),expires>now,
+              expires.timeIntervalSince(now)<=120 else{throw unavailable()}
+        return expires
+    }
+
     func anuxeveCallFeed(after:Int64)async throws->AnuxeveNativeCallFeed{
         let r:AnuxeveNativeCallFeed=try await get("/api/v2/native-calls/feed?after="+String(after))
         guard r.confirmed(userId,after:after) else{throw Failure(kind:.validation,message:"Call feed not confirmed.")}
@@ -185,14 +265,20 @@ public struct PulseAPIClient: Sendable {
         return confirmed
     }
 
+    func anuxeveRoomPresence(room:String) async throws -> AnuxeveRoomPresence {
+        let result:AnuxeveRoomPresence=try await get("/api/v2/rooms/\(q(room))/presence")
+        guard result.confirmed(owner:userId,room:room) else{throw CocoaError(.coderInvalidValue)}
+        return result
+    }
+
     func anuxeveLive()async throws->AnuxeveLiveSnapshot{
         let r:AnuxeveLiveSnapshot=try await get("/api/v2/native-live")
         guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Live session not confirmed.")}
         return r
     }
-    func anuxevePresence()async throws{
+    func anuxevePresence(profileAudio:Bool)async throws{
         struct Receipt:Decodable{let ownerId:String;let ok:Bool}
-        let raw=try await postRaw("/api/v2/presence",body:[:])
+        let raw=try await postRaw("/api/v2/presence",body:["profileAudio":profileAudio])
         let r=try decoder.decode(Receipt.self,from:raw)
         guard r.ownerId==userId,r.ok else{throw Failure(kind:.validation,message:"Presence not confirmed.")}
     }
@@ -332,8 +418,9 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// N3-b - every identity on this Pulse (contacts + onboarding picker).
-    public func users() async throws -> [WireUser] {
-        let page: WireUsersPage = try await get("/api/users")
+    public func users(query: String = "") async throws -> [WireUser] {
+        let path = query.isEmpty ? "/api/users" : "/api/users?q=" + Self.queryEncoded(query)
+        let page: WireUsersPage = try await get(path)
         return page.users
     }
 
@@ -499,6 +586,95 @@ public struct PulseAPIClient: Sendable {
         return receipt
     }
 
+    public func nativeMaskSessions(conversationId: String, before: String? = nil) async throws -> WireOwnedMaskPage {
+        let invalid = Failure(kind: .server, message: "Mask history could not be confirmed.")
+        if let before, before.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) == nil { throw invalid }
+        let suffix = before.map { "?before=\($0)" } ?? ""
+        let result = try await get("/api/conversations/\(q(conversationId))/mask-sessions\(suffix)", as: WireNativeMaskSessions.self)
+        guard result.ownerId == userId, result.roomId == conversationId, let sessions = result.sessions,
+              sessions.count <= 30, Set(sessions.map(\.id)).count == sessions.count,
+              sessions.filter({ $0.endedAt == nil }).count <= (before == nil ? 1 : 0),
+              sessions.allSatisfy({ Self.validOwnedMask($0) && $0.id != before }),
+              result.nextBefore == nil || (sessions.count == 30 && result.nextBefore == sessions.last?.id) else { throw invalid }
+        return WireOwnedMaskPage(sessions: sessions, nextBefore: result.nextBefore)
+    }
+
+    private static func validOwnedMask(_ session: WireNativeMaskSession) -> Bool {
+        session.id.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil &&
+            session.alias.range(of: #"^Mask [a-f0-9]{16}$"#, options: .regularExpression) != nil &&
+            ["hare", "heron", "moth", "fox"].contains(session.avatar) &&
+            (session.revealedAt == nil || session.endedAt != nil)
+    }
+
+    public func startNativeMask(conversationId: String, avatar: String, clientId: String) async throws -> WireNativeMaskSession {
+        try await mutateNativeMask(conversationId: conversationId,
+                                   body: ["action": "start", "avatar": avatar, "clientId": clientId],
+                                   expectedId: nil, expectedAvatar: avatar)
+    }
+
+    public func endNativeMask(conversationId: String, id: String, reveal: Bool) async throws -> WireNativeMaskSession {
+        try await mutateNativeMask(conversationId: conversationId,
+                                   body: ["action": reveal ? "reveal" : "end", "id": id],
+                                   expectedId: id, expectedAvatar: nil)
+    }
+
+    private func mutateNativeMask(conversationId: String, body: [String: String], expectedId: String?,
+                                  expectedAvatar: String?) async throws -> WireNativeMaskSession {
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/mask-sessions",
+                                     body: body.mapValues { $0 as Any })
+        let result = try JSONDecoder().decode(WireNativeMaskSessions.self, from: data)
+        guard result.ownerId == userId, result.roomId == conversationId, let session = result.session,
+              Self.validOwnedMask(session), result.startClientId == body["clientId"],
+              expectedId == nil || session.id == expectedId,
+              expectedAvatar == nil || session.avatar == expectedAvatar,
+              body["action"] == "start" || session.endedAt != nil,
+              body["action"] != "reveal" || session.revealedAt != nil else {
+            throw Failure(kind: .server, message: "Mask change could not be confirmed.")
+        }
+        return session
+    }
+
+    public func nativeMaskRevealProofs(conversationId: String, references: [WireMaskRevealReference]) async throws -> [WireMaskRevealProof] {
+        let invalid = Failure(kind: .server, message: "Mask reveal proof was not confirmed.")
+        guard conversationId.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil,
+              (1...64).contains(references.count) else { throw invalid }
+        var expected: [String: String] = [:]
+        for ref in references {
+            guard !ref.messageId.isEmpty, ref.messageId.utf8.count <= 256,
+                  !ref.messageId.hasPrefix("local_"), !ref.messageId.utf8.contains(0),
+                  ref.messageId == ref.messageId.trimmingCharacters(in: .whitespacesAndNewlines),
+                  ref.sessionId.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil,
+                  expected[ref.messageId] == nil else { throw invalid }
+            expected[ref.messageId] = ref.sessionId
+        }
+        let entries = references.map { ["messageId": $0.messageId, "sessionId": $0.sessionId] }
+        let data = try await postRaw("/api/v2/rooms/\(q(conversationId))/mask-reveal-proofs", body: ["references": entries])
+        let result = try JSONDecoder().decode(WireMaskRevealEnvelope.self, from: data)
+        guard result.viewerId == userId, result.roomId == conversationId, result.proofs.count <= expected.count,
+              Set(result.proofs.map(\.messageId)).count == result.proofs.count,
+              result.proofs.allSatisfy({ proof in
+                  expected[proof.messageId] == proof.sessionId && !proof.authorId.isEmpty &&
+                      !proof.authorId.hasPrefix("mask_") && PulseFormat.date(proof.revealedAt) != nil
+              }) else { throw invalid }
+        return result.proofs
+    }
+
+    /// Use only the dedicated route. Never downgrade a failed mask to named text.
+    public func sendMaskedText(conversationId: String, clientId: String, content: String,
+                               maskSessionId: String) async throws -> WireChatMessage {
+        let data = try await postRaw("/api/v2/rooms/\(q(conversationId))/masked-messages", body: [
+            "senderId": userId, "clientId": clientId, "content": content,
+            "kind": "text", "maskSessionId": maskSessionId,
+        ])
+        let message = try WireMessageEnvelope.extractSendResult(from: data).message
+        guard message.sendClientId == clientId, message.sendMaskSessionId == maskSessionId,
+              message.senderId == userId, message.conversationId == conversationId,
+              !message.id.isEmpty, !message.id.hasPrefix("local_") else {
+            throw Failure(kind: .server, message: "Masked send receipt was not confirmed.")
+        }
+        return message
+    }
+
     public func unreadCount(conversationId: String, threadId: String? = nil, topicId: String? = nil) async throws -> Int {
         try await readScopeState(conversationId: conversationId, threadId: threadId, topicId: topicId).unread()
     }
@@ -557,21 +733,25 @@ public struct PulseAPIClient: Sendable {
         return receipt.readIntent
     }
 
-    public func markRead(conversationId: String, messageId: String? = nil, minimumReadAt: String? = nil, readIntent: String? = nil) async throws {
+    public func markRead(conversationId: String, messageId: String? = nil, minimumReadAt: String? = nil,
+                         readIntent: String? = nil, privateRead: Bool = false) async throws {
         struct Receipt: Decodable {
             let ok: Bool; let readReceiptVersion: Int; let conversationId: String; let userId: String
             let readIntent: String
             let mode: String; let messageId: String?; let lastReadAt: String
+            let privateReadVersion: Int?
         }
         let intent: String
         if let readIntent { intent = readIntent } else { intent = try await captureReadIntent(conversationId: conversationId) }
         let mode = messageId == nil ? "all" : "visible"
         var body = ["userId": userId, "mode": mode, "readIntent": intent]
         if let messageId { body["messageId"] = messageId }
-        let data = try await postRaw("/api/conversations/\(conversationId)/read-state", body: body)
+        let suffix = privateRead ? "/private" : ""
+        let data = try await postRaw("/api/conversations/\(conversationId)/read-state" + suffix, body: body)
         let receipt = try decoder.decode(Receipt.self, from: data)
         guard receipt.ok, receipt.readReceiptVersion == 3, receipt.readIntent == intent, receipt.conversationId == conversationId,
               receipt.userId == userId, receipt.mode == mode, receipt.messageId == messageId,
+              (!privateRead || receipt.privateReadVersion == 1),
               let acknowledged = PulseFormat.date(receipt.lastReadAt) else {
             throw Failure(kind: .validation, message: "Read state was not confirmed.")
         }
@@ -786,6 +966,9 @@ public struct PulseAPIClient: Sendable {
         let result = try decoder.decode(WireUploadResult.self, from: data)
         guard let filePath = result.filePath, !filePath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw Failure(kind: .validation, message: "Upload response missing filePath")
+        }
+        if dataUrl.hasPrefix(AnuxeveGIF.prefix), !AnuxeveGIF.exactPath(filePath) {
+            throw Failure(kind: .validation, message: "GIF upload was not confirmed.")
         }
         return filePath
     }
@@ -1004,6 +1187,17 @@ public struct PulseAPIClient: Sendable {
         try confirmedBlockIntent(data)
         _ = try confirmedBlock(data, target: target, desired: false)
     }
+    public func unblockReviewed(userId target: String, blockedAt: String) async throws {
+        let data = try await postRaw("/api/users/\(q(target))/block-review",
+            body: ["userId": userId, "blockedAt": blockedAt])
+        struct Review: Decodable { let reviewedBlockedAt: String }
+        let review = try decoder.decode(Review.self, from: data)
+        guard review.reviewedBlockedAt == blockedAt else {
+            throw Failure(kind: .validation, message: "The reviewed block was not confirmed.")
+        }
+        _ = try confirmedBlock(data, target: target, desired: false)
+    }
+
     /// The intent fields are only validated when present; a malformed
     /// watermark is refused client-side before any trust is extended.
     private func confirmedBlockIntent(_ data: Data) throws {
@@ -1109,7 +1303,7 @@ public struct PulseAPIClient: Sendable {
         do {
             let page: AnuxeveConnections = try await get("/api/anuxeve/connections?ownerId=\(q(userId))&after=\(q(after))")
             let ids = page.connections.map(\.peerId)
-            guard page.ownerId == userId, ids.count <= 50, Set(ids).count == ids.count,
+            guard page.ownerId == userId,page.matchesPage(filter:"all",after:after), ids.count <= 50, Set(ids).count == ids.count,
                   ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
                   ids == ids.sorted(), page.connections.allSatisfy({ ["incoming","outgoing","connected"].contains($0.state) && $0.revision > 0 && validConnectionSignal($0.signalKind) }),
                   page.nextCursor == nil || (ids.count == 50 && page.nextCursor == ids.last)
@@ -1159,7 +1353,7 @@ public struct PulseAPIClient: Sendable {
         do {
             let page: AnuxeveConnections = try await get("/api/anuxeve/connections?filter=\(q(direction))&ownerId=\(q(userId))&after=\(q(after))")
             let ids = page.connections.map(\.peerId)
-            guard page.ownerId == userId, ids.count <= 50, Set(ids).count == ids.count, ids == ids.sorted(),
+            guard page.ownerId == userId,page.matchesPage(filter:direction,after:after), ids.count <= 50, Set(ids).count == ids.count, ids == ids.sorted(),
                   ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
                   page.connections.allSatisfy({ $0.state == direction && $0.revision > 0 && validConnectionSignal($0.signalKind) }),
                   page.nextCursor == nil || (ids.count == 50 && page.nextCursor == ids.last) else {
@@ -1179,13 +1373,43 @@ public struct PulseAPIClient: Sendable {
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
 
-    public func starlinkGraph(storyId:String) async throws -> StarlinkGraph? {
+    public func starlinkGraph(storyId:String,candidateCursor:String?=nil) async throws -> StarlinkGraph? {
         do{
-            let result:StarlinkGraph=try await get("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))")
-            guard result.confirmed(viewer:userId,anchor:storyId) else{throw Failure(kind:.validation,message:"Constellation not confirmed.")}
+            let path="/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))"
+            let result:StarlinkGraph=try await get(path+(candidateCursor.map{"&candidateCursor="+q($0)} ?? ""))
+            guard result.confirmed(viewer:userId,anchor:storyId),result.candidateCursor==candidateCursor else{throw Failure(kind:.validation,message:"Constellation not confirmed.")}
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
+    func openLinkedStory(root: String, target: String, author: String) async throws -> WireStoryItem {
+        struct Receipt: Decodable {
+            let openVersion: Int
+            let viewerId: String, rootId: String, authorId: String
+            let story: WireStoryItem
+        }
+        let ids = #"^[a-zA-Z0-9_-]{1,128}$"#
+        guard root != target, !author.isEmpty, root.range(of: ids, options: .regularExpression) != nil,
+              target.range(of: ids, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Story unavailable.")
+        }
+        let receipt: Receipt = try await get("/api/stories/\(root)/starlink/\(target)?requesterId=\(q(userId))")
+        try Task.checkCancellation()
+        let item = receipt.story
+        let path = "/api/v2/stories/\(target)/media"
+        let validMedia: Bool
+        switch item.kind {
+        case "image": validMedia = item.imagePath == path && item.videoPath == nil
+        case "video": validMedia = item.videoPath == path && item.imagePath == nil
+        case "text": validMedia = item.imagePath == nil && item.videoPath == nil
+        default: validMedia = false
+        }
+        guard receipt.openVersion == 1, receipt.viewerId == userId, receipt.rootId == root, receipt.authorId == author,
+              item.id == target, validMedia, let expiry = PulseFormat.date(item.expiresAt), expiry > Date() else {
+            throw Failure(kind: .validation, message: "Story unavailable.")
+        }
+        return item
+    }
+
     public func starlinkChange(storyId:String,targetId:String,linked:Bool,expected:Bool) async throws -> StarlinkGraph{
         let data=try await postRaw("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))",body:["targetId":targetId,"linked":linked,"expectedLinked":expected])
         let result=try decoder.decode(StarlinkGraph.self,from:data)
@@ -1244,23 +1468,118 @@ public struct PulseAPIClient: Sendable {
         guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
         return r
     }
+    func trophyShelf(subject: String) async throws -> TrophyShelfState? {
+        do {
+            let shelf: TrophyShelfState = try await get("/api/anuxeve/profile-trophies/\(q(subject))")
+            guard shelf.confirmed(userId, subject) else { throw Failure(kind: .validation, message: "Trophy shelf not confirmed.") }
+            return shelf
+        } catch let error as Failure where error.status == 404 { return nil }
+    }
+
+    func makeTrophyShelfPrivate(subject:String,revision:Int) async throws -> TrophyShelfState {
+        let bytes=try await patchRaw("/api/anuxeve/profile-trophies/\(q(subject))/privacy",body:["expectedRevision":revision])
+        let state=try decoder.decode(TrophyShelfState.self,from:bytes)
+        guard subject==userId,state.confirmed(userId,subject),state.visibility=="private",
+              (revision...revision+1).contains(state.revision) else{
+            throw Failure(kind:.validation,message:"Trophy shelf privacy was not confirmed.")
+        }
+        return state
+    }
+
+    func saveTrophyShelf(subject: String, revision: Int, visibility: String, featured: String) async throws -> TrophyShelfState {
+        let bytes = try await postRaw("/api/anuxeve/profile-trophies/\(q(subject))",
+            body: ["revision": revision, "visibility": visibility, "featured": featured])
+        let shelf = try decoder.decode(TrophyShelfState.self, from: bytes)
+        guard shelf.confirmed(userId, subject), shelf.canEdit, shelf.revision == revision + 1,
+              shelf.visibility == visibility, shelf.featured == featured else {
+            throw Failure(kind: .validation, message: "Trophy shelf save was not confirmed.")
+        }
+        return shelf
+    }
+
+    func profileVerification(subject: String) async throws -> WireVerificationBadge? {
+        struct Receipt: Decodable {
+            let viewerId: String
+            let subjectId: String
+            let assertion: WireVerificationBadge?
+        }
+        let receipt: Receipt = try await get("/api/anuxeve/profile-verification/\(q(subject))")
+        guard receipt.viewerId == userId, receipt.subjectId == subject else {
+            throw Failure(kind: .validation, message: "Profile verification was not confirmed.")
+        }
+        guard let mark = receipt.assertion else { return nil }
+        guard ["standard", "community", "premium"].contains(mark.kind),
+              let expiry = PulseFormat.date(mark.validUntil), expiry.timeIntervalSinceNow <= 180 else {
+            throw Failure(kind: .validation, message: "Profile verification was not confirmed.")
+        }
+        return mark
+    }
+
     public func anuxeveCircles(search:String,after:String) async throws -> AnuxeveCircles? {
         do{
             let r:AnuxeveCircles=try await get("/api/anuxeve/story-circles?search=\(q(search))&after=\(q(after))")
-            guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Circle not confirmed.")}
-            return r
+            guard let page=r.confirmed(userId,search:search,after:after) else{throw Failure(kind:.validation,message:"Circle not confirmed.")}
+            return page
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveCirclesSave(mode:String,revision:Int,peerIds:[String]) async throws -> AnuxeveCircles{
         let data=try await postRaw("/api/anuxeve/story-circles",body:["mode":mode,"revision":revision,"peerIds":peerIds])
         let r=try decoder.decode(AnuxeveCircles.self,from:data)
-        guard r.confirmed(userId),r.mode==mode,r.revision==revision+1,Set(r.selected.map{$0.id})==Set(peerIds) else{throw Failure(kind:.validation,message:"Circle save not confirmed.")}
+        guard revision<Int.max,r.confirmed(userId) != nil,r.mode==mode,r.revision==revision+1,Set(r.selected.map{$0.id})==Set(peerIds) else{throw Failure(kind:.validation,message:"Circle save not confirmed.")}
         return r
     }
     func nativeVoiceBioBytes(subject: String, clip: NativeVoiceBioReceipt.Clip) async throws -> Data {
         guard subject.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
-              clip.valid(subject: subject), let token = authToken, !token.isEmpty else { throw CocoaError(.coderInvalidValue) }
-        let address = url(clip.path)
+              clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
+        return try await boundedProfileWav(path: clip.path)
+    }
+
+    func profileSoundtrack(subject: String) async throws -> ProfileSoundtrackReceipt? {
+        do {
+            let receipt: ProfileSoundtrackReceipt = try await get("/api/anuxeve/profile-soundtrack/\(q(subject))")
+            guard receipt.confirmed(viewer: userId, subject: subject) else { throw CocoaError(.coderInvalidValue) }
+            return receipt
+        } catch let failure as Failure where failure.status == 404 { return nil }
+    }
+
+    func updateProfileSoundtrackVisibility(_ visibility:String,revision:Int) async throws -> ProfileSoundtrackReceipt{
+        let data=try await patchRaw("/api/anuxeve/profile-soundtrack/\(q(userId))/visibility",body:[
+            "userId":userId,"visibility":visibility,"expectedRevision":revision
+        ])
+        let receipt=try decoder.decode(ProfileSoundtrackReceipt.self,from:data)
+        guard receipt.confirmed(viewer:userId,subject:userId),let settings=receipt.settings,
+              settings.hasRecording,settings.visibility==visibility,(revision...revision+1).contains(settings.revision) else{
+            throw CocoaError(.coderInvalidValue)
+        }
+        return receipt
+    }
+
+    func saveProfileSoundtrack(path: String?, visibility: String, revision: Int) async throws -> ProfileSoundtrackReceipt {
+        let body: [String: Any] = ["userId": userId, "filePath": path.map { $0 as Any } ?? NSNull(),
+                                   "visibility": visibility, "expectedRevision": revision]
+        let data = try await patchRaw("/api/anuxeve/profile-soundtrack/\(q(userId))", body: body)
+        let receipt = try decoder.decode(ProfileSoundtrackReceipt.self, from: data)
+        guard receipt.confirmed(viewer: userId, subject: userId), let settings = receipt.settings,
+              (revision...(revision + 1)).contains(settings.revision), settings.visibility == visibility else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        if let path {
+            let prefix = "/api/uploads/"
+            let raw = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
+            guard raw.hasSuffix(".wav"), receipt.clip?.path ==
+                "/api/uploads/profile-soundtrack/\(userId)/\(raw.dropLast(4))" else { throw CocoaError(.coderInvalidValue) }
+        } else if settings.hasRecording || receipt.clip != nil { throw CocoaError(.coderInvalidValue) }
+        return receipt
+    }
+
+    func profileSoundtrackBytes(subject: String, clip: ProfileSoundtrackReceipt.Clip) async throws -> Data {
+        guard clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
+        return try await boundedProfileWav(path: clip.path)
+    }
+
+    private func boundedProfileWav(path: String) async throws -> Data {
+        guard let token = authToken, !token.isEmpty else { throw CocoaError(.coderInvalidValue) }
+        let address = url(path)
         let request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token))
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
@@ -1274,6 +1593,12 @@ public struct PulseAPIClient: Sendable {
         try Task.checkCancellation()
         guard audio.count >= 16044 else { throw CocoaError(.fileReadCorruptFile) }
         return audio
+    }
+
+    func nativePriorityContacts(after:String?=nil) async throws -> NativePriorityListReceipt {
+        let value:NativePriorityListReceipt=try await get("/api/anuxeve/priority-contacts"+(after.map{"?after="+q($0)} ?? ""))
+        guard value.confirmed(owner:userId,cursor:after) else{throw CocoaError(.coderInvalidValue)}
+        return value
     }
 
     func nativePriorityContact(peer: String) async throws -> NativePriorityContactReceipt {
@@ -1310,7 +1635,17 @@ public struct PulseAPIClient: Sendable {
         ]
         let raw = try await patchRaw("/api/anuxeve/voice-bio/\(q(userId))", body: payload)
         let receipt = try decoder.decode(NativeVoiceBioReceipt.self, from: raw)
-        guard receipt.isConfirmed(viewer: userId, subject: userId) else { throw CocoaError(.coderInvalidValue) }
+        guard revision < Int.max, receipt.isConfirmed(viewer: userId, subject: userId),
+              let settings = receipt.settings, settings.visibility == visibility,
+              (revision...(revision + 1)).contains(settings.revision),
+              settings.hasRecording == (keep || path != nil) else { throw CocoaError(.coderInvalidValue) }
+        if let path {
+            let filename = path.split(separator: "/").last ?? ""
+            let asset = filename.hasSuffix(".wav") ? String(filename.dropLast(4)) : ""
+            guard receipt.clip?.path == "/api/uploads/voice-bio/\(userId)/\(asset)" else {
+                throw CocoaError(.coderInvalidValue)
+            }
+        }
         return receipt
     }
 
@@ -1324,23 +1659,47 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveWorldSave(_ settings:AnuxeveWorldSettings) async throws -> AnuxeveWorldReceipt{
         let tree:Any=settings.treeOverride.map{$0 as Any} ?? NSNull()
         var body:[String:Any]=["treeOverride":tree,"music":settings.music,"musicVisibility":settings.musicVisibility,"revision":settings.revision]
-        if let scene=settings.scene{body["scene"]=["theme":scene.theme,"visibility":scene.visibility]}
+        if let scene=settings.scene{
+            var options = ["theme":scene.theme,"visibility":scene.visibility]
+            if let atmosphere=scene.atmosphere { options["atmosphere"]=atmosphere }
+            body["scene"]=options
+        }
         let data=try await postRaw("/api/anuxeve/profile-world/\(q(userId))",body:body)
         let result=try decoder.decode(AnuxeveWorldReceipt.self,from:data)
         guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
         return result
     }
-    public func anuxeveSupport(ticketId:String?=nil) async throws -> AnuxeveSupportReceipt{
-        let r:AnuxeveSupportReceipt=try await get("/api/anuxeve/support"+(ticketId.map{"?ticketId="+q($0)} ?? ""))
-        guard r.confirmed(owner:userId,expected:ticketId) else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
+    public func anuxeveSupport(ticketId:String?=nil,cursor:String?=nil) async throws -> AnuxeveSupportReceipt{
+        let r:AnuxeveSupportReceipt=try await get("/api/anuxeve/support"+(ticketId.map{"?ticketId="+q($0)} ?? cursor.map{"?cursor="+q($0)} ?? ""))
+        guard r.confirmed(owner:userId,expected:ticketId),r.pageCursor==cursor,ticketId != nil || r.ticket == nil else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
         return r
     }
     public func anuxeveSupportWrite(_ input:AnuxeveSupportWrite) async throws -> AnuxeveSupportReceipt{
-        let raw=try await postRaw("/api/anuxeve/support",body:["action":input.action,"ticketId":input.ticketId,"clientId":input.clientId,"subject":input.subject,"category":input.category,"body":input.body])
+        var body:[String:Any]=["action":input.action,"ticketId":input.ticketId,"clientId":input.clientId,"subject":input.subject,"category":input.category,"body":input.body]
+        if let review=input.closeReview{body["closeReview"]=review}
+        if let version=input.messageReceiptVersion{body["messageReceiptVersion"]=version}
+        let raw=try await postRaw("/api/anuxeve/support",body:body)
         let r=try decoder.decode(AnuxeveSupportReceipt.self,from:raw)
         guard r.confirmed(owner:userId,expected:input.ticketId.isEmpty ? nil:input.ticketId),let ticket=r.ticket else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
-        guard input.action != "close" || ticket.state=="closed",input.action != "create" || (ticket.subject==input.subject&&ticket.category==input.category),input.action=="close" || r.messages.contains(where:{$0.role=="user"&&$0.body==input.body}) else{throw Failure(kind:.validation,message:"Support change not confirmed.")}
+        if input.action=="close" {
+            guard !input.ticketId.isEmpty,ticket.state=="closed",
+                  input.closeReview==nil || (r.closedFromReview==input.closeReview && r.closeClientId==input.clientId)
+            else{throw Failure(kind:.validation,message:"Support close not confirmed.")}
+        }else{
+            guard input.action != "create" || (ticket.subject==input.subject&&ticket.category==input.category),
+                  input.messageReceiptVersion==1,r.messageReceiptVersion==1,r.messageClientId==input.clientId,
+                  let accepted=r.acceptedMessageId,!accepted.isEmpty,
+                  r.messages.contains(where:{$0.id==accepted&&$0.role=="user"&&$0.body==input.body})
+            else{throw Failure(kind:.validation,message:"Support message not confirmed.")}
+        }
         return r
+    }
+    func anuxeveSupportOperation(_ input:AnuxeveSupportOperation) async throws -> AnuxeveSupportOperationReceipt{
+        guard input.valid else{throw Failure(kind:.validation,message:"Invalid support recovery operation.")}
+        let raw=try await postRaw("/api/anuxeve/support/receipt",body:["action":input.action,"ticketId":input.ticketId,"clientId":input.clientId])
+        let receipt=try decoder.decode(AnuxeveSupportOperationReceipt.self,from:raw)
+        guard receipt.confirms(owner:userId,input) else{throw Failure(kind:.validation,message:"Support operation not confirmed.")}
+        return receipt
     }
     public func anuxeveAnalytics(days:Int) async throws -> AnuxeveAnalyticsReceipt{
         let r:AnuxeveAnalyticsReceipt=try await get("/api/anuxeve/membership/analytics?days=\(days)")
@@ -1352,10 +1711,17 @@ public struct PulseAPIClient: Sendable {
         guard q.ownerId==userId,q.usedBytes>=0,["basic","pro","elite","legacy"].contains(q.tier),PulseFormat.date(q.resetsAt) != nil,(q.tier=="basic" ? q.limitBytes==100000000 && q.remainingBytes==max(0,100000000-q.usedBytes) : q.limitBytes==nil && q.remainingBytes==nil) else{throw Failure(kind:.validation,message:"Upload allowance not confirmed.")}
         return q
     }
-    public func anuxeveSecurity(revoke:Bool) async throws -> AnuxeveSecurityReceipt{
+    public func anuxeveSecurity(revoke:Bool,review:String?=nil) async throws -> AnuxeveSecurityReceipt{
         let receipt:AnuxeveSecurityReceipt
-        if revoke{let raw=try await postRaw("/api/anuxeve/auth/security",body:["action":"revoke-others"]);receipt=try decoder.decode(AnuxeveSecurityReceipt.self,from:raw)}else{receipt=try await get("/api/anuxeve/auth/security")}
-        guard receipt.ownerId==userId,receipt.currentSession,receipt.otherSessions>=0,receipt.revoked>=0,revoke ? receipt.otherSessions==0 : receipt.revoked==0 else{throw Failure(kind:.validation,message:"Session state not confirmed.")}
+        if revoke {
+            var body = ["action":"revoke-others"]
+            if let review { body["review"] = review }
+            let raw = try await postRaw("/api/anuxeve/auth/security", body: body)
+            receipt = try decoder.decode(AnuxeveSecurityReceipt.self, from: raw)
+        } else { receipt = try await get("/api/anuxeve/auth/security") }
+        guard receipt.ownerId==userId,receipt.currentSession,receipt.otherSessions>=0,receipt.revoked>=0,
+              (receipt.review.map { $0.range(of:"^[0-9a-f]{64}$",options:.regularExpression) != nil } ?? true),
+              revoke ? receipt.otherSessions==0 : receipt.revoked==0 else{throw Failure(kind:.validation,message:"Session state not confirmed.")}
         return receipt
     }
     public func anuxeveMembership(subject:String) async throws -> AnuxeveMembership? {
@@ -1373,10 +1739,23 @@ public struct PulseAPIClient: Sendable {
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveExpressionSave(_ style:AnuxeveProfileExpression) async throws -> AnuxeveExpressionReceipt{
-        let data=try await postRaw("/api/anuxeve/profile-style/\(q(userId))?ownerId=\(q(userId))",
-            body:["mood":style.mood,"aura":style.aura,"bioStyle":style.bioStyle,"visibility":style.visibility,"revision":style.revision])
+        var body:[String:Any]=["mood":style.mood,"aura":style.aura,"bioStyle":style.bioStyle,"visibility":style.visibility,"revision":style.revision]
+        if let layout=style.layout { body["layout"]=layout }
+        if let motion=style.nameMotion{body["nameMotion"]=motion}
+        if let expression=style.avatarExpression { body["avatarExpression"]=expression }
+        if let font=style.bioFont { body["bioFont"]=font }
+        if let gradient=style.bioGradient { body["bioGradient"]=gradient }
+        if let animated=style.bioAnimated { body["bioAnimated"]=animated }
+        let data=try await postRaw("/api/anuxeve/profile-style/\(q(userId))?ownerId=\(q(userId))",body:body)
         let r=try decoder.decode(AnuxeveExpressionReceipt.self,from:data)
         var expected=style;expected.revision+=1
+        if expected.layout == nil { expected.layout=r.style.layout }
+        if expected.nameMotion==nil{expected.nameMotion=r.style.nameMotion}
+        if expected.avatarExpression == nil { expected.avatarExpression = r.style.avatarExpression }
+        if expected.bioFont == nil { expected.bioFont = r.style.bioFont }
+        if expected.bioGradient == nil { expected.bioGradient = r.style.bioGradient }
+        if expected.bioAnimated == nil { expected.bioAnimated = r.style.bioAnimated }
+        expected.avatarMotion = r.style.avatarMotion
         guard r.confirmed(viewer:userId,subject:userId),r.style==expected else{throw Failure(kind:.validation,message:"Expression not confirmed.")}
         return r
     }
@@ -1388,15 +1767,59 @@ public struct PulseAPIClient: Sendable {
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveDiscoverySave(_ pref:AnuxeveDiscoveryPreference) async throws -> AnuxeveDiscoverySettings{
-        let data=try await postRaw("/api/anuxeve/discovery",body:["visibility":pref.visibility,"region":pref.region ?? "","revision":pref.revision])
+        var body: [String: Any] = ["visibility":pref.visibility,"region":pref.region ?? "","revision":pref.revision]
+        if let region=pref.worldwideRegion { body["worldwideRegion"]=region }
+        let data=try await postRaw("/api/anuxeve/discovery",body:body)
         let result=try decoder.decode(AnuxeveDiscoverySettings.self,from:data)
-        guard result.ownerId==userId,result.preference.valid,result.preference.revision==pref.revision+1,result.preference.visibility==pref.visibility else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
+        guard result.ownerId==userId,result.preference.valid,result.preference.revision==pref.revision+1,result.preference.visibility==pref.visibility,
+              pref.worldwideRegion==nil || result.worldwideRegionInput==pref.worldwideRegion,
+              pref.worldwideRegion?.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty != true || result.preference.worldwideRegion==nil else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
         return result
     }
-    public func anuxeveDiscover(scope:String,query:String,after:String) async throws -> AnuxeveDiscoveryPage{
-        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))")
+    func nativeActivity(subject:String) async throws -> NativeActivityPresence {
+        let receipt:NativeActivityPresence=try await get("/api/anuxeve/activity/\(q(subject))")
+        guard receipt.confirmed(owner:userId,subject:subject) else{throw CocoaError(.coderInvalidValue)}
+        return receipt
+    }
+    func setNativeActivitySharing(_ sharing:Bool,revision:Int,operation:String) async throws -> NativeActivityPresence {
+        let raw=try await patchRaw("/api/anuxeve/activity/\(q(userId))",body:[
+            "sharing":sharing,"revision":revision,"operationId":operation])
+        let receipt=try decoder.decode(NativeActivityPresence.self,from:raw)
+        guard receipt.confirmed(owner:userId,subject:userId),receipt.sharing==sharing,
+              receipt.revision==revision+1,receipt.operationId==operation else{throw CocoaError(.coderInvalidValue)}
+        return receipt
+    }
+    func discoveryBoost() async throws -> DiscoveryBoostReceipt? {
+        do {
+            let status:DiscoveryBoostReceipt=try await get("/api/anuxeve/discovery/boost")
+            guard status.confirmed(owner:userId) else{throw CocoaError(.coderInvalidValue)}
+            return status
+        } catch let error as Failure where error.status == 404 { return nil }
+    }
+    func setDiscoveryBoost(active:Bool,revision:Int,clientId:String) async throws -> DiscoveryBoostReceipt {
+        let raw=try await patchRaw("/api/anuxeve/discovery/boost",body:[
+            "userId":userId,"active":active,"expectedRevision":revision,"clientId":clientId])
+        let receipt=try decoder.decode(DiscoveryBoostReceipt.self,from:raw)
+        guard receipt.confirmed(owner:userId,operation:clientId),receipt.revision>revision,
+              active || !receipt.active else{throw CocoaError(.coderInvalidValue)}
+        return receipt
+    }
+    public func anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?=nil,proofRevision:Int?=nil) async throws -> AnuxeveDiscoveryPage{
+        let region = inRegion.map { "&inRegion=" + q($0) } ?? ""
+        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)")
+        if let proof=page.proof {
+            guard proof.version==1,proof.query.utf8.elementsEqual(query.utf8),proof.after.utf8.elementsEqual(after.utf8),
+                  proof.revision>=0,proofRevision==nil || proof.revision==proofRevision
+            else {throw Failure(kind:.validation,message:"Discovery search did not match the requested page.")}
+        }else if proofRevision != nil {
+            throw Failure(kind:.validation,message:"Discovery search was not confirmed.")
+        }
         let ids=page.people.map(\.id)
-        guard page.ownerId==userId,page.scope==scope,ids.count<=30,Set(ids).count==ids.count,ids==ids.sorted(),ids.allSatisfy({!$0.isEmpty && $0 != userId && $0>after}),page.nextCursor==nil || (ids.count==30 && page.nextCursor==ids.last) else{throw Failure(kind:.validation,message:"Discovery page not confirmed.")}
+        let featured=(page.spotlights ?? []).map(\.id)
+        guard featured.count<=6,Set(featured).count==featured.count,
+              featured.allSatisfy({!$0.isEmpty && $0 != userId}),
+              featured.isEmpty || (scope=="global" && after.isEmpty && query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && inRegion==nil),
+              page.ownerId==userId,page.scope==scope,page.regionQuery==inRegion,ids.count<=30,Set(ids).count==ids.count,ids==ids.sorted(),ids.allSatisfy({!$0.isEmpty && $0 != userId && $0>after}),page.nextCursor==nil || (ids.count==30 && page.nextCursor==ids.last) else{throw Failure(kind:.validation,message:"Discovery page not confirmed.")}
         return page
     }
 
@@ -1753,7 +2176,17 @@ public struct PulseAPIClient: Sendable {
     /// caller journaled BEFORE calling - a lost-ACK retry reuses the SAME
     /// value and the server answers with the SAME story (replayed=true)
     /// instead of duplicating. Nil keeps the legacy identity-less path.
-    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil, music: String? = nil, videoPath: String? = nil, videoSticker: String? = nil, videoFilter: String? = nil) async throws -> WireStoryItem {
+    public func storyPublicationAudience() async throws -> StoryAudienceReview? {
+        do {
+            let review: StoryAudienceReview = try await get("/api/stories/publication-audience")
+            guard review.confirmed(userId) else { throw Failure(kind: .validation, message: "Story audience was not confirmed.") }
+            return review
+        } catch let failure as Failure where failure.status == 404 { return nil }
+    }
+
+    public func postStory(caption: String, background: String?, imagePath: String?, clientId: String? = nil,
+                          music: String? = nil, videoPath: String? = nil, videoSticker: String? = nil,
+                          videoFilter: String? = nil, audience: StoryAudienceReview? = nil) async throws -> WireStoryItem {
         var body: [String: Any] = ["requesterId": userId]
         let trimmed = caption.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { body["caption"] = trimmed }
@@ -1764,17 +2197,42 @@ public struct PulseAPIClient: Sendable {
         if let videoFilter, videoFilter != "original" { body["videoFilter"] = videoFilter }
         if let clientId { body["clientId"] = clientId }
         if let music, music != "none" { body["music"] = music }
+        if let audience {
+            guard audience.confirmed(userId) else { throw Failure(kind: .validation, message: "Review the story audience again.") }
+            body["audience"] = ["mode": audience.mode, "revision": audience.revision] as [String: Any]
+        }
         let data = try await postRaw("/api/stories", body: body)
         let created = try decoder.decode(WireStoryCreated.self, from: data)
-        guard let story = created.story, let id = story.id, !id.isEmpty, (story.music ?? "none") == (music ?? "none") else {
-            throw Failure(kind: .validation, message: "Story response missing the created story")
+        let unconfirmed = Failure(kind: .server,
+            message: "The story response could not be confirmed. Retry this same publication.")
+        guard let story = created.story, let id = story.id,
+              id.range(of: #"^[a-zA-Z0-9_-]{1,128}$"#, options: .regularExpression) != nil,
+              let published = story.createdAt.flatMap(PulseFormat.date),
+              let expires = story.expiresAt.flatMap(PulseFormat.date),
+              expires > published, expires.timeIntervalSince(published) <= 86_460,
+              (story.caption ?? "").trimmingCharacters(in: .whitespacesAndNewlines) == trimmed,
+              (story.music ?? "none") == (music ?? "none") else { throw unconfirmed }
+        func normalized(_ path: String) -> String {
+            path.hasPrefix("/api/uploads/") ? String(path.dropFirst("/api/uploads/".count)) : path
+        }
+        let uploadPath = normalized(videoPath ?? imagePath ?? "")
+        let mediaPath = "/api/v2/stories/\(id)/media"
+        if let audience, created.publication?.visibility != audience.mode { throw unconfirmed }
+        if let receipt = created.publication {
+            guard receipt.version == 1, receipt.ownerId == userId, receipt.storyId == id,
+                  clientId == nil || receipt.clientId == clientId,
+                  receipt.uploadPath == uploadPath else { throw unconfirmed }
         }
         if videoPath != nil {
-            guard story.kind == "video", story.videoPath == "/api/v2/stories/\(id)/media", story.imagePath == nil,
+            guard story.kind == "video", story.videoPath == mediaPath, story.imagePath == nil,
                   (story.videoSticker ?? "none") == (videoSticker ?? "none"),
-                  (story.videoFilter ?? "original") == (videoFilter ?? "original") else {
-                throw Failure(kind: .validation, message: "Video publication was not confirmed.")
-            }
+                  (story.videoFilter ?? "original") == (videoFilter ?? "original") else { throw unconfirmed }
+        } else if imagePath != nil {
+            guard story.kind == "image", story.videoPath == nil,
+                  let returned = story.imagePath, returned == mediaPath || normalized(returned) == uploadPath else { throw unconfirmed }
+        } else {
+            guard story.kind == "text", story.imagePath == nil, story.videoPath == nil,
+                  story.background == (background ?? "emerald") else { throw unconfirmed }
         }
         return story
     }
@@ -1787,6 +2245,28 @@ public struct PulseAPIClient: Sendable {
         return health?.nativeVideoStoriesVersion == 1
     }
 
+    private func validateStoryUpload(_ result:WireUploadResult, bytes:Data, mime:String, clientKey:String) throws {
+        guard let receipt=result.receipt else{return} // older gateway: strict legacy file-path validation still applies
+        let digest=SHA256.hash(data:bytes).map{String(format:"%02x",$0)}.joined()
+        guard receipt.version==1,receipt.ownerId==userId,receipt.clientKey==clientKey,
+              receipt.mediaType==mime,receipt.digest==digest else{
+            throw Failure(kind:.server,message:"Story upload did not match the request.")
+        }
+    }
+
+    func uploadStoryPhoto(_ jpeg:Data,clientKey:String) async throws -> String {
+        guard (1...3_375_000).contains(jpeg.count) else{
+            throw Failure(kind:.validation,message:"Choose a smaller story photo.")
+        }
+        let raw=try await postRaw("/api/uploads",body:[
+            "dataUrl":"data:image/jpeg;base64,"+jpeg.base64EncodedString(),"clientKey":clientKey
+        ],timeoutCap:20)
+        let result=try decoder.decode(WireUploadResult.self,from:raw)
+        try validateStoryUpload(result,bytes:jpeg,mime:"image/jpeg",clientKey:clientKey)
+        guard let path=result.filePath else{throw Failure(kind:.server,message:"Story photo upload not confirmed.")}
+        return try PulseAvatarImage.managedPath(path)
+    }
+
     func uploadStoryVideo(_ bytes: Data, clientKey: String) async throws -> String {
         guard (1...Self.storyVideoLimit).contains(bytes.count) else {
             throw Failure(kind: .validation, message: "Choose an MP4 no larger than 10 MiB.")
@@ -1796,6 +2276,7 @@ public struct PulseAPIClient: Sendable {
             "dataUrl": "data:video/mp4;base64," + bytes.base64EncodedString()
         ], timeoutCap: 45)
         let receipt = try decoder.decode(WireUploadResult.self, from: data)
+        try validateStoryUpload(receipt,bytes:bytes,mime:"video/mp4",clientKey:clientKey)
         guard let path = receipt.filePath, path.range(of: #"^[a-f0-9]{32}\.mp4$"#, options: .regularExpression) != nil else {
             throw Failure(kind: .validation, message: "Video upload was not confirmed.")
         }
@@ -1869,10 +2350,15 @@ public struct PulseAPIClient: Sendable {
     /// POST /api/stories/{id}/view { requesterId } - idempotent view mark
     /// (owner short-circuits server-side without recording a self-view).
     public func markStoryViewed(id: String) async throws -> WireStoryViewCount {
-        let data = try await postRaw("/api/stories/\(id)/view", body: ["requesterId": userId])
+        let data = try await postRaw("/api/stories/\(q(id))/view", body: ["requesterId": userId])
         let result = try decoder.decode(WireStoryViewCount.self, from: data)
         guard let count = result.viewCount, count >= 0 else {
             throw Failure(kind: .server, message: "The gateway did not confirm the story view.")
+        }
+        if result.viewReceiptVersion != nil || result.viewerId != nil || result.storyId != nil {
+            guard result.viewReceiptVersion==1,result.viewerId==userId,result.storyId==id else {
+                throw Failure(kind:.server,message:"Story view did not match the request.")
+            }
         }
         return result
     }
@@ -1944,13 +2430,29 @@ public struct PulseAPIClient: Sendable {
     /// DELETE /api/messages/{id} { requesterId } - soft-delete MY OWN message
     /// (clear-chat; the route is sender-gated server-side).
     @discardableResult
+    struct OwnDeletionReceipt: Decodable {
+        let version:Int
+        let ownerId:String, roomId:String, messageId:String, topicId:String?, deletedAt:String
+        let applied:Bool
+        func matches(owner:String, message:WireChatMessage) -> Bool {
+            version == 1 && ownerId == owner && roomId == message.conversationId &&
+                messageId == message.id && topicId == message.topicId && deletedAt == message.deletedAt
+        }
+        func proves(owner:String,message:WireChatMessage)->Bool {applied && matches(owner:owner,message:message)}
+    }
+    private struct OwnDeletionEnvelope: Decodable { let deletionReceipt:OwnDeletionReceipt? }
+
     public func deleteOwnMessage(id: String) async throws -> WireChatMessage {
+        (try await deleteOwnMessageWithReceipt(id:id)).message
+    }
+
+    func deleteOwnMessageWithReceipt(id:String) async throws -> (message:WireChatMessage, receipt:OwnDeletionReceipt?) {
         let data = try await deleteRaw("/api/messages/\(id)", body: ["requesterId": userId])
         let message = try WireMessageEnvelope.extract(from: data)
         guard message.id == id, message.senderId == userId, message.deletedAt != nil else {
             throw Failure(kind: .validation, message: "Message deletion was not confirmed.")
         }
-        return message
+        return (message, (try? decoder.decode(OwnDeletionEnvelope.self, from:data))?.deletionReceipt)
     }
 
     /// Complete, server-bounded history including replies. Empty is success;
@@ -2136,10 +2638,16 @@ public struct PulseAPIClient: Sendable {
         public let timeZone: String
     }
 
+    public struct PushMessageSound: Equatable, Sendable {
+        public let enabled: Bool
+        public let pack: String
+    }
+
     /// POST /api/push/register { userId, platform: 'ios', token } → { ok, id }.
     /// Upsert keyed by the unique token - re-registrations rebind the user.
     public func registerPushToken(userId: String, platform: String, token: String,
-                                   apnsEnvironment: String? = nil, quietHours: PushQuietHours? = nil) async throws {
+                                   apnsEnvironment: String? = nil, quietHours: PushQuietHours? = nil,
+                                   messageSound: PushMessageSound? = nil) async throws -> Bool {
         var body: [String: Any] = [
             "userId": userId,
             "platform": platform,
@@ -2155,7 +2663,12 @@ public struct PulseAPIClient: Sendable {
                 "timeZone": quietHours.timeZone
             ] as [String: Any]
         }
-        _ = try await postRaw("/api/push/register", body: body)
+        if let messageSound {
+            body["messageSound"] = ["enabled": messageSound.enabled, "pack": messageSound.pack] as [String: Any]
+        }
+        let response = try await postRaw("/api/push/register", body: body)
+        let object = try? JSONSerialization.jsonObject(with: response)
+        return (object as? [String: Any])?["deviceMessageSound"] as? Bool == true
     }
 
     /// DELETE /api/push/register { token } → { ok } (idempotent server-side).
@@ -3249,18 +3762,45 @@ public struct PulseAPIClient: Sendable {
 
     /// PATCH /api/conversations/{id}/disappearing { userId, ttlSeconds } -
     /// participant-level TTL (presets 0 · 1d · 1w · 30d server-gated).
-    public func setDisappearingTtl(_ conversationId: String, userId: String, ttlSeconds: Int) async throws -> WireConversationSummary {
-        guard !userId.isEmpty, userId == self.userId else {
-            throw Failure(kind: .validation, message: "The room settings owner changed. Reopen chat info.")
+    public func setDisappearingTtl(_ conversationId: String, userId: String, ttlSeconds: Int,
+                                   reviewed: WireConversationSummary) async throws -> WireConversationSummary {
+        guard !userId.isEmpty, userId == self.userId, reviewed.id == conversationId,
+              reviewed.members.contains(where: { $0.id == userId }),
+              let previous = reviewed.ttlSeconds,
+              [0, 86_400, 604_800, 2_592_000].contains(previous),
+              [0, 86_400, 604_800, 2_592_000].contains(ttlSeconds) else {
+            throw Failure(kind: .validation, message: "Review the current disappearing-message timer.")
         }
-        let data = try await patchRaw(
-            "/api/conversations/\(q(conversationId))/disappearing",
-            body: ["userId": userId, "ttlSeconds": ttlSeconds],
-        )
+        struct TimerReceipt: Decodable {
+            let version: Int
+            let conversationId: String
+            let userId: String
+            let previousTtlSeconds: Int
+            let previousTtlRevision: Int64
+            let ttlSeconds: Int
+            let ttlRevision: Int64
+        }
+        struct Acknowledgement: Decodable { let timerReceipt: TimerReceipt }
+        var body: [String: Any] = ["userId": userId, "ttlSeconds": ttlSeconds]
+        if let revision = reviewed.ttlRevision {
+            guard revision >= 0, revision < Int64.max else {
+                throw Failure(kind: .validation, message: "Refresh the disappearing-message timer.")
+            }
+            body["expectedTtlSeconds"] = previous
+            body["expectedTtlRevision"] = revision
+        }
+        let data = try await patchRaw("/api/conversations/\(q(conversationId))/disappearing", body: body)
         let result = try WireConversationEnvelope.extract(from: data)
-        guard result.id == conversationId, result.members.contains(where: { $0.id == userId }), let applied = result.ttlSeconds,
-              [0, 86_400, 604_800, 2_592_000].contains(applied) else {
-            throw Failure(kind: .server, message: "Disappearing-message setting couldn't be confirmed. Refresh group info.")
+        let unconfirmed = Failure(kind: .server, message: "The timer change wasn't confirmed. Refresh chat info.")
+        guard result.id == conversationId, result.members.contains(where: { $0.id == userId }),
+              result.ttlSeconds == ttlSeconds else { throw unconfirmed }
+        if let revision = reviewed.ttlRevision {
+            let next = revision + (previous == ttlSeconds ? 0 : 1)
+            guard let proof = try? decoder.decode(Acknowledgement.self, from: data).timerReceipt,
+                  proof.version == 1, proof.conversationId == conversationId, proof.userId == userId,
+                  proof.previousTtlSeconds == previous, proof.previousTtlRevision == revision,
+                  proof.ttlSeconds == ttlSeconds, proof.ttlRevision == next,
+                  result.ttlRevision == next else { throw unconfirmed }
         }
         return result
     }
@@ -3806,8 +4346,15 @@ public struct PulseAPIClient: Sendable {
             retryAfter = [retryAfter.flatMap { $0 > 0 ? min($0, 86_400) : nil },
                 Self.retryAfterSeconds(http.value(forHTTPHeaderField: "Retry-After"), serverDate: http.value(forHTTPHeaderField: "Date"))]
                 .compactMap { $0 }.max()
-            throw Failure(kind: kind, message: message, code: code, suggestion: suggestion, status: http.statusCode, retryAfter: retryAfter, receiptClientId: receiptClientId,
+            var failure = Failure(kind: kind, message: message, code: code, suggestion: suggestion, status: http.statusCode, retryAfter: retryAfter, receiptClientId: receiptClientId,
                 readRetirement: (try? decoder.decode(ReadRetirementEnvelope.self, from: data))?.readRetirement)
+            if code == "story_upload_expired", http.statusCode == 410 {
+                failure.storyUploadExpiry = (try? decoder.decode(StoryUploadExpiryEnvelope.self, from: data))?.storyUploadExpiry
+            }
+            if code=="message_delete_item_refused",[403,410].contains(http.statusCode){
+                failure.deletionRefusal=(try? decoder.decode(DeleteItemRefusalEnvelope.self,from:data))?.deletionRefusal
+            }
+            throw failure
         }
         return data
     }
@@ -3859,13 +4406,14 @@ public struct AnuxeveConnectionPreferences: Decodable, Sendable {
     let acceptsSpark: Bool?
     let acceptsFlare: Bool?
     let connectionLimit: Int?
+    let activeConnections: Int64?
     func matches(signal: String?, spark: Bool?, flare: Bool?, limit: Int?) -> Bool {
         (signal == nil || signal == preferredSignal) &&
             (spark == nil || spark == acceptsSpark) && (flare == nil || flare == acceptsFlare) && (limit == nil || limit == connectionLimit)
     }
     func confirm(owner: String) throws -> Self {
         guard !owner.isEmpty, ownerId == owner, revision >= 0, ["spark", "flare"].contains(preferredSignal),
-              (0...Int(Int32.max)).contains(connectionLimit ?? 0) else {
+              (0...Int(Int32.max)).contains(connectionLimit ?? 0), (activeConnections ?? 0) >= 0 else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Connection preference not confirmed.")
         }
         return self
@@ -3928,6 +4476,15 @@ public struct AnuxeveConnection: Decodable, Identifiable, Sendable {
 }
 public struct AnuxeveConnections: Decodable, Sendable {
     let ownerId: String, connections: [AnuxeveConnection], nextCursor: String?
+    var pageProof:AnuxeveConnectionPageProof?=nil
+
+    func matchesPage(filter:String,after:String)->Bool{
+        guard let pageProof else{return true}
+        return pageProof.version==1 && pageProof.filter==filter && pageProof.after.utf8.elementsEqual(after.utf8)
+    }
+}
+struct AnuxeveConnectionPageProof:Decodable,Sendable{
+    let version:Int,filter:String,after:String
 }
 public struct AnuxeveTree: Decodable, Sendable {
     let ownerId: String, stage: Int, blossoms: Int, birds: Int, friends: Int, stories: Int, recentMessages: Int
@@ -3942,10 +4499,16 @@ public struct AnuxeveDiscoveryPreference:Decodable,Sendable,Equatable {
     var visibility:String
     var region:String?
     let revision:Int
-    var valid:Bool{["off","region","global"].contains(visibility) && revision>=0 && (visibility=="region" ? !(region ?? "").isEmpty && (region ?? "").count<=64 : region==nil)}
+    var worldwideRegion:String?=nil
+    var valid:Bool{["off","region","global"].contains(visibility) && revision>=0 &&
+        (visibility=="region" ? !(region ?? "").isEmpty && (region ?? "").count<=64 : region==nil) &&
+        (worldwideRegion.map { visibility=="global" && !$0.isEmpty && $0.utf16.count<=128 } ?? true)}
 }
 public struct AnuxeveDiscoverySettings:Decodable,Sendable {
     let ownerId:String,preference:AnuxeveDiscoveryPreference
+    var canShareWorldwideRegion:Bool?=nil
+    var worldwideRegionInput:String?=nil
+    var resultProofVersion:Int?=nil
 }
 public struct AnuxeveDiscoveryPerson:Decodable,Sendable,Identifiable {
     public let id:String
@@ -3953,6 +4516,41 @@ public struct AnuxeveDiscoveryPerson:Decodable,Sendable,Identifiable {
 }
 public struct AnuxeveDiscoveryPage:Decodable,Sendable{
     let ownerId:String,scope:String,people:[AnuxeveDiscoveryPerson],nextCursor:String?
+    var regionQuery:String?=nil
+    var spotlights:[AnuxeveDiscoveryPerson]?=nil
+    var proof:AnuxeveDiscoveryPageProof?=nil
+}
+struct AnuxeveDiscoveryPageProof:Decodable,Sendable{
+    let version:Int,query:String,after:String,revision:Int
+}
+
+struct NativeActivityPresence:Decodable,Sendable {
+    let ownerId:String,subjectId:String
+    let activity:String?,sharing:Bool?,eligible:Bool?,revision:Int?,operationId:String?
+    func confirmed(owner:String,subject:String)->Bool {
+        guard owner==ownerId,subject==subjectId else{return false}
+        if owner==subject{return sharing != nil && eligible != nil && revision.map{$0>=0 && $0<Int.max} == true && activity==nil}
+        return sharing==nil && eligible==nil && revision==nil && operationId==nil &&
+            (activity==nil || activity=="anuxeve" || activity=="profile-audio")
+    }
+}
+struct DiscoveryBoostReceipt: Decodable,Sendable {
+    let boostVersion:Int,ownerId:String,eligible:Bool,active:Bool,revision:Int
+    let activeUntil:String?,nextAvailableAt:String?,serverTime:String,clientId:String?
+    func confirmed(owner:String,operation:String?=nil)->Bool {
+        guard boostVersion==1,ownerId==owner,clientId==operation,revision>=0,revision<Int.max,
+              let now=PulseFormat.date(serverTime),
+              nextAvailableAt==nil || nextAvailableAt.flatMap(PulseFormat.date) != nil else{return false}
+        if active {
+            guard let until=activeUntil.flatMap(PulseFormat.date) else{return false}
+            return eligible && until>now && until.timeIntervalSince(now)<=1860
+        }
+        return activeUntil==nil
+    }
+    var canStart:Bool {
+        guard eligible,!active,let now=PulseFormat.date(serverTime) else{return false}
+        return nextAvailableAt.flatMap(PulseFormat.date).map{$0<=now} ?? true
+    }
 }
 
 
@@ -3965,6 +4563,8 @@ public struct StarlinkEdge:Decodable,Sendable,Hashable {
 }
 public struct StarlinkGraph:Decodable,Sendable{
     let viewerId:String,authorId:String,storyId:String,canEdit:Bool,nodes:[StarlinkNode],edges:[StarlinkEdge],hasMore:Bool
+    var candidateCursor:String?=nil
+    var nextCandidatesCursor:String?=nil
     func linked(_ a:String,_ b:String)->Bool{
         edges.contains{($0.lowId==a && $0.highId==b)||($0.lowId==b && $0.highId==a)}
     }
@@ -3975,24 +4575,52 @@ public struct StarlinkGraph:Decodable,Sendable{
             nodes.allSatisfy{!$0.id.isEmpty && $0.label.utf16.count<=80} &&
             edges.count<=36 && Set(edges).count==edges.count &&
             edges.allSatisfy{$0.lowId<$0.highId && ids.contains($0.lowId) && ids.contains($0.highId)} &&
-            ids.allSatisfy{id in edges.filter{$0.lowId==id || $0.highId==id}.count<=3}
+            ids.allSatisfy{id in edges.filter{$0.lowId==id || $0.highId==id}.count<=3} &&
+            (candidateCursor.map{canEdit && (3...150).contains($0.utf8.count)} ?? true) &&
+            (nextCandidatesCursor.map{canEdit && hasMore && nodes.count==24 && $0 != candidateCursor && (3...150).contains($0.utf8.count)} ?? true)
     }
 }
 
 
+private let anuxeveBioFonts = ["modern","minimal","pixel","calligraphy","legacy"]
+
 public struct AnuxeveProfileExpression:Decodable,Sendable,Equatable{
     var mood:String,aura:String,bioStyle:String,visibility:String
     var revision:Int
+    var layout:String?=nil
+    var nameMotion:Bool?=nil
+    var avatarExpression: Bool? = nil
+    var avatarMotion: Bool? = nil
+    var bioFont: String? = nil
+    var bioGradient: Bool? = nil
+    var bioAnimated: Bool? = nil
     var valid:Bool{
         ["none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore"].contains(mood) &&
         ["none","amber","jade","moon","rose","pulse","diamond"].contains(aura) &&
         ["plain","serif","mono","gradient"].contains(bioStyle) &&
-        ["private","connections"].contains(visibility) && revision>=0 && revision<Int.max
+        ["private","connections"].contains(visibility) && revision>=0 && revision<Int.max &&
+        (layout.map { ["classic","dynamic","immersive"].contains($0) } ?? true) &&
+        (bioFont.map { anuxeveBioFonts.contains($0) } ?? true) &&
+        ((bioGradient == nil) == (bioAnimated == nil)) &&
+        (avatarMotion != true || avatarExpression == true && mood != "none")
     }
 }
 public struct AnuxeveExpressionReceipt:Decodable,Sendable{
     let viewerId:String,subjectId:String,style:AnuxeveProfileExpression,bio:String
     let options:AnuxeveExpressionOptions?
+    func allowedDraft(_ draft:AnuxeveProfileExpression)->AnuxeveProfileExpression{
+        var projected=draft
+        if !(options?.auras ?? ["none","amber","jade","moon","rose"]).contains(draft.aura){projected.aura=style.aura}
+        if !(options?.bios ?? ["plain","serif","mono"]).contains(draft.bioStyle){projected.bioStyle=style.bioStyle}
+        if !(options?.confirmedBioFonts ?? []).contains(draft.bioFont ?? ""){projected.bioFont=style.bioFont}
+        if options?.bioTreatment != true{projected.bioGradient=style.bioGradient}
+        if options?.bioAnimation != true{projected.bioAnimated=style.bioAnimated}
+        if !(options?.layouts ?? ["classic"]).contains(draft.layout ?? ""){projected.layout=style.layout}
+        if options?.nameMotion != true{projected.nameMotion=style.nameMotion}
+        if options?.avatarExpression != true{projected.avatarExpression=style.avatarExpression}
+        projected.avatarMotion=(projected.mood != "none" && projected.avatarExpression==true) ? style.avatarMotion : nil
+        return projected
+    }
     func confirmed(viewer:String,subject:String)->Bool{
         viewerId==viewer && subjectId==subject && style.valid && (viewer==subject || style.visibility=="connections")
     }
@@ -4033,6 +4661,21 @@ struct AnuxeveCollectible:Decodable,Sendable,Identifiable{
 struct AnuxeveMembershipProgress:Decodable,Sendable{
  let connections:Int,loyaltyTarget:String,communityAccountAge30Days:Bool
 }
+struct TrophyShelfState: Decodable, Sendable {
+    let version: Int, viewerId: String, subjectId: String, canEdit: Bool
+    let revision: Int, visibility: String, featured: String, earned: [String]
+    var dormant:Bool?=nil
+
+    func confirmed(_ viewer: String, _ subject: String) -> Bool {
+        version == 1 && viewerId == viewer && subjectId == subject && canEdit == (viewer == subject && dormant != true) &&
+        (dormant != true || (viewer==subject && featured.isEmpty && earned.isEmpty)) &&
+        revision >= 0 && revision < (1 << 62) && ["private", "connections"].contains(visibility) &&
+        (canEdit || dormant==true || visibility == "connections") && earned.count <= 2 && Set(earned).count == earned.count &&
+        earned.allSatisfy { $0 == "connections-100" || $0 == "loyalty-6-months" } &&
+        (featured.isEmpty || earned.contains(featured))
+    }
+}
+
 public struct AnuxeveMembership:Decodable,Sendable{
  let viewerId:String,subjectId:String,tier:String,verification:AnuxeveVerification,badge:String,collectibles:[AnuxeveCollectible],ownProgress:AnuxeveMembershipProgress?
  func confirmed(viewer:String,subject:String)->Bool{
@@ -4105,12 +4748,33 @@ public struct AnuxeveGlobalReceipt:Decodable,Sendable{
 }
 
 
-public struct AnuxeveSceneSettings:Decodable,Sendable,Equatable{var theme:String,visibility:String;var valid:Bool{["classic","forest","ocean","city"].contains(theme)&&["private","connections"].contains(visibility)}}
+public struct AnuxeveSceneSettings: Decodable, Sendable, Equatable {
+ var theme:String,visibility:String
+ var atmosphere:String?=nil
+ var valid:Bool{
+  ["classic","forest","ocean","city"].contains(theme)&&["private","connections"].contains(visibility)&&
+  (atmosphere.map { ["natural","mist","honey","moonlit"].contains($0) } ?? true)
+ }
+}
 public struct AnuxeveWorldSettings:Decodable,Sendable,Equatable{
  var scene:AnuxeveSceneSettings?
  var treeOverride:String?
  var music:String,musicVisibility:String
  let revision:Int,canCustomizeTree:Bool,signupTree:String
+ var hasInactiveAtmosphere:Bool?=nil
+ func forSave(against latest:Self)->Self?{
+  guard revision==latest.revision else{return nil}
+  var next=latest
+  next.music=music;next.musicVisibility=musicVisibility
+  if latest.canCustomizeTree{next.treeOverride=treeOverride}
+  if let saved=latest.scene{
+   var chosen=scene ?? saved
+   if !latest.canCustomizeTree{chosen.theme=saved.theme}
+   chosen.atmosphere=saved.atmosphere==nil ? nil : chosen.atmosphere ?? saved.atmosphere
+   next.scene=chosen
+  }
+  return next
+ }
  var valid:Bool{
   (treeOverride==nil || ["oak","willow","pine"].contains(treeOverride!)) && ["oak","willow","pine"].contains(signupTree) &&
   ["none","dawn","tide","starlight"].contains(music) && ["private","connections"].contains(musicVisibility) && revision>=0 && revision<Int.max && (scene?.valid ?? true)
@@ -4130,10 +4794,12 @@ public struct AnuxeveWorldReceipt:Decodable,Sendable{
  let viewerId:String,subjectId:String,music:String,settings:AnuxeveWorldSettings?
  let scene:String?
  let growth:AnuxeveSharedGrowth?
+ var sceneAtmosphere:String?=nil
  func confirmed(viewer:String,subject:String)->Bool{
   viewerId==viewer && subjectId==subject && ["none","dawn","tide","starlight"].contains(music) &&
   ["classic","forest","ocean","city"].contains(scene ?? "classic") &&
-  (viewer==subject ? growth == nil && settings?.valid==true && settings?.music==music :
+  (sceneAtmosphere.map { ["natural","mist","honey","moonlit"].contains($0) } ?? true) &&
+  (viewer==subject ? growth == nil && settings?.valid==true && settings?.music==music && settings?.scene?.atmosphere==sceneAtmosphere :
    settings==nil && (growth?.valid ?? true) && (music != "none" || (scene ?? "classic") != "classic" || growth != nil))
  }
 }
@@ -4143,15 +4809,34 @@ public struct AnuxeveCirclePeer:Decodable,Sendable,Identifiable,Equatable{
  let name:String,username:String?
 }
 public struct AnuxeveCircles:Decodable,Sendable{
- let viewerId:String,mode:String,revision:Int,selected:[AnuxeveCirclePeer],candidates:[AnuxeveCirclePeer],nextCursor:String?,maxFriends:Int
- func confirmed(_ owner:String)->Bool{
-  viewerId==owner && ["peers","close","private"].contains(mode) && revision>=0 && revision<Int.max && maxFriends==100 &&
-  selected.count<=maxFriends && candidates.count<=50 && Set(selected.map{$0.id}).count==selected.count &&
-  Set(candidates.map{$0.id}).count==candidates.count && (selected+candidates).allSatisfy{!$0.id.isEmpty && $0.id != owner}
+ let viewerId:String,mode:String,revision:Int,selected:[AnuxeveCirclePeer],nextCursor:String?,maxFriends:Int
+ private(set) var candidates:[AnuxeveCirclePeer]
+ let candidateSearch:String?,candidateAfter:String?
+ func confirmed(_ owner:String,search:String="",after:String="")->AnuxeveCircles?{
+  let id="^[A-Za-z0-9_-]{1,128}$"
+  guard viewerId==owner,["peers","close","private"].contains(mode),revision>=0,revision<Int.max,maxFriends==100,
+        selected.count<=maxFriends,candidates.count<=50,Set(selected.map{$0.id}).count==selected.count,
+        (selected+candidates).allSatisfy({$0.id != owner && $0.id.range(of:id,options:.regularExpression) != nil}),
+        candidates.allSatisfy({$0.id>after}),
+        zip(candidates,candidates.dropFirst()).allSatisfy({$0.0.id<$0.1.id}),
+        nextCursor==nil || (candidates.count==50 && nextCursor==candidates.last?.id) else{return nil}
+  if candidateSearch != nil || candidateAfter != nil{
+   return candidateSearch==search && candidateAfter==after ? self : nil
+  }
+  if search.isEmpty{return self}
+  var page=self
+  page.candidates=candidates.filter{
+   $0.name.range(of:search,options:[.caseInsensitive,.literal]) != nil ||
+   $0.username?.range(of:search,options:[.caseInsensitive,.literal]) != nil
+  }
+  return page
  }
 }
 
-public struct AnuxeveSecurityReceipt:Decodable,Sendable{let ownerId:String,currentSession:Bool,otherSessions:Int,revoked:Int}
+public struct AnuxeveSecurityReceipt:Decodable,Sendable{
+    let ownerId:String,currentSession:Bool,otherSessions:Int,revoked:Int
+    var review:String?=nil
+}
 
 public struct AnuxeveUploadQuota:Decodable,Sendable{let ownerId:String,tier:String,utcDay:String,usedBytes:Int64,limitBytes:Int64?,remainingBytes:Int64?,resetsAt:String}
 
@@ -4170,6 +4855,7 @@ public struct AnuxeveAnalyticsReceipt:Decodable,Sendable{
 public struct AnuxeveSupportTicket:Decodable,Sendable,Identifiable{
  public let id:String,ownerId:String,subject:String,category:String,state:String,updatedAt:String
  public let priority:Int
+ public let closeReview:String?
 }
 public struct AnuxeveSupportMessage:Decodable,Sendable,Identifiable{
  public let id:String,role:String,body:String,createdAt:String
@@ -4179,18 +4865,77 @@ public struct AnuxeveSupportReceipt:Decodable,Sendable{
  public let canStaff:Bool,staff:Bool
  public let tickets:[AnuxeveSupportTicket],messages:[AnuxeveSupportMessage]
  public let ticket:AnuxeveSupportTicket?
+ public let pageCursor:String?,nextCursor:String?
+ public let closedFromReview:String?,closeClientId:String?
+ public let messageReceiptVersion:Int?
+ public let acceptedMessageId:String?,messageClientId:String?
+ public let recoveryVersion:Int?
  func confirmed(owner:String,expected:String?)->Bool{
   ownerId==owner && !staff && tickets.count<=30 && messages.count<=100 && (expected==nil || ticket?.id==expected) &&
+  (pageCursor.map{(3...150).contains($0.utf8.count)} ?? true) &&
+  (nextCursor.map{(3...150).contains($0.utf8.count) && $0 != pageCursor && !tickets.isEmpty} ?? true) &&
+  ((pageCursor==nil && nextCursor==nil) || ticket==nil) &&
   (tickets+(ticket.map{[$0]} ?? [])).allSatisfy{$0.ownerId==owner && !$0.id.isEmpty && ["open","closed"].contains($0.state) && (0...2).contains($0.priority)} &&
   messages.allSatisfy{!$0.id.isEmpty && ["user","staff"].contains($0.role) && !$0.body.isEmpty}
  }
 }
 public struct AnuxeveSupportWrite:Equatable,Sendable{
  public var action:String,ticketId:String="",clientId:String="",subject:String="",category:String="help",body:String=""
+ public var closeReview:String?=nil
+ public var messageReceiptVersion:Int?=nil
+}
+
+struct AnuxeveSupportOperation:Codable,Sendable,Equatable{
+ let action:String,clientId:String,ticketId:String
+ var valid:Bool{
+  clientId.utf8.count==36&&UUID(uuidString:clientId) != nil &&
+  ((action=="create"&&ticketId.isEmpty)||(action=="reply"&&Self.nativeId(ticketId)))
+ }
+ static func nativeId(_ value:String?)->Bool{
+  guard let value,value.utf8.count==32 else{return false}
+  return value.utf8.allSatisfy{(48...57).contains($0)||(97...102).contains($0)}
+ }
+}
+struct AnuxeveSupportOperationReceipt:Decodable,Sendable{
+ let version:Int
+ let ownerId:String,action:String,clientId:String,requestTicketId:String,state:String
+ let ticketId:String?,messageId:String?
+ func confirms(owner:String,_ input:AnuxeveSupportOperation)->Bool{
+  guard version==1,ownerId==owner,action==input.action,clientId==input.clientId,requestTicketId==input.ticketId else{return false}
+  if state=="notObserved"{return ticketId==nil&&messageId==nil}
+  return state=="accepted"&&AnuxeveSupportOperation.nativeId(ticketId)&&AnuxeveSupportOperation.nativeId(messageId)&&
+    (action=="create"||ticketId==requestTicketId)
+ }
 }
 
 public struct AnuxeveExpressionOptions:Decodable,Sendable{
  let moods:[String],auras:[String],bios:[String]
+ var layouts:[String]?=nil
+ var nameMotion:Bool?=nil
+ var avatarExpression:Bool?=nil
+ var bioFonts:[String]?=nil
+ var bioTreatment:Bool?=nil
+ var bioAnimation:Bool?=nil
+ var confirmedBioFonts:[String]{anuxeveBioFonts.filter{bioFonts?.contains($0)==true}}
+}
+
+struct AnuxeveRoomPresence:Decodable,Sendable{
+    let ownerId:String,roomId:String,peerId:String?,availability:String?,lastSeenAt:String?
+    func confirmed(owner:String,room:String)->Bool{
+        guard ownerId==owner,roomId==room else{return false}
+        guard let peerId else{return availability==nil && lastSeenAt==nil}
+        return !peerId.isEmpty && peerId != owner && availability.map{["available","away","dnd","offline"].contains($0)} == true &&
+            (lastSeenAt == nil || PulseFormat.date(lastSeenAt) != nil)
+    }
+    var label:String?{
+        switch availability {
+        case "available":return "Online"
+        case "away":return "Away"
+        case "dnd":return "Do not disturb"
+        case "offline":return lastSeenAt.map{"Last seen "+PulseFormat.rowTime($0)} ?? "Offline"
+        default:return nil
+        }
+    }
 }
 
 struct AnuxeveLiveTyper:Decodable,Sendable,Equatable{let roomId:String,userId:String,name:String}
@@ -4246,6 +4991,39 @@ struct AnuxeveNativeCallFeed:Decodable,Sendable{
 }
 
 
+struct ProfileSoundtrackReceipt: Decodable, Sendable {
+    struct Clip: Decodable, Sendable, Equatable {
+        let path: String
+        let durationMs: Int
+        func valid(subject: String) -> Bool {
+            let prefix = "/api/uploads/profile-soundtrack/\(subject)/"
+            return subject.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil &&
+                path.hasPrefix(prefix) && (500...15000).contains(durationMs) &&
+                String(path.dropFirst(prefix.count)).range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil
+        }
+    }
+    struct Settings: Decodable, Sendable {
+        let revision: Int
+        let visibility: String
+        let canUpload: Bool
+        let hasRecording: Bool
+    }
+    let soundtrackVersion: Int
+    let viewerId: String
+    let subjectId: String
+    let clip: Clip?
+    let settings: Settings?
+    func confirmed(viewer: String, subject: String) -> Bool {
+        guard soundtrackVersion == 1, viewerId == viewer, subjectId == subject,
+              clip?.valid(subject: subject) ?? true else { return false }
+        if viewer != subject { return settings == nil && clip != nil }
+        guard let settings else { return false }
+        return settings.revision >= 0 && ["private", "connections"].contains(settings.visibility) &&
+            (clip == nil || (settings.canUpload && settings.hasRecording))
+    }
+}
+
+
 struct NativeVoiceBioReceipt: Decodable, Sendable {
     struct Clip: Decodable, Sendable, Equatable {
         let path: String
@@ -4271,10 +5049,29 @@ struct NativeVoiceBioReceipt: Decodable, Sendable {
         guard voiceBioVersion == 1, viewerId == viewer, subjectId == subject, clip?.valid(subject: subject) ?? true else { return false }
         if viewer != subject { return settings == nil && clip != nil }
         guard let settings else { return false }
-        return settings.revision >= 0 && ["private", "connections"].contains(settings.visibility)
+        return settings.revision >= 0 && settings.revision < Int.max &&
+            ["private", "connections"].contains(settings.visibility) &&
+            ((clip != nil) == (settings.canRecord && settings.hasRecording))
     }
 }
 
+
+struct NativePriorityListEntry:Decodable,Sendable,Identifiable{
+    let peerId:String,name:String,username:String,revision:Int
+    var id:String{peerId}
+    var label:String{name.isEmpty ? (username.isEmpty ? "Contact" : "@"+username) : name}
+}
+
+struct NativePriorityListReceipt:Decodable,Sendable{
+    let priorityVersion:Int,userId:String,after:String
+    let entries:[NativePriorityListEntry],next:String?
+    func confirmed(owner:String,cursor:String?)->Bool{
+        priorityVersion==1 && userId==owner && after==(cursor ?? "") && entries.count<=30 &&
+        Set(entries.map(\.peerId)).count==entries.count &&
+        entries.allSatisfy{$0.peerId != owner && $0.peerId != after && $0.revision>0 && $0.peerId.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil} &&
+        (next==nil || (entries.count==30 && next==entries.last?.peerId))
+    }
+}
 
 struct NativePriorityContactReceipt: Decodable, Sendable {
     let priorityVersion: Int

@@ -24,12 +24,15 @@ struct SettingsView: View {
     @AppStorage(PulseMirrorAuditGate.key) private var mirrorAudit = PulseMirrorAuditGate.defaultValue
     // 3-d - the honest remote-push registration state (Notifications card).
     @ObservedObject private var pushCenter = PulsePushRegistrationCenter.shared
+    @State private var locationSharingAllowed = ChatLocationPrivacy.allowed
+    @State private var locationSharingSaveFailed = false
     // R14 5-b - the Device network row (web navigator.onLine parity).
     @StateObject private var networkMonitor = PulseNetworkMonitor()
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.colorSchemeContrast) private var systemContrast
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -43,9 +46,12 @@ struct SettingsView: View {
     // Wave 6 - blocked accounts (F-CP-05, P-SE-05).
     @State private var blockedOpen = false
     // Wave 8 - new section surfaces + local UI state.
+    @AppStorage(MagicGestureDeviceSettings.swipe) private var swipeReveal = true
     @AppStorage(MagicGestureDeviceSettings.shake) private var showShakeReveal = true
     @AppStorage(MagicGestureDeviceSettings.blow) private var showBlowReveal = true
+    @AppStorage(MagicGestureDeviceSettings.sensitivity) private var magicSensitivity="standard"
     @State private var draftsOutboxOpen = false
+    @State private var roomTimerOpen = false
     @State private var editProfileOpen = false
     @State private var draftCount = 0
     @State private var queuedCount = 0
@@ -103,11 +109,13 @@ struct SettingsView: View {
                         accountCard
                         appearanceCard
                         chatCard
+                        connectionsCard
                         notificationsCard
                         privacyCard
                         realtimeCard
                         accessibilityCard
                         dataCard
+                        supportCard
                         aboutCard
                     }
                     .padding(.horizontal, 16)
@@ -135,6 +143,7 @@ struct SettingsView: View {
         .sheet(isPresented: $blockedOpen) {
             BlockedListView(session: session)
         }
+        .sheet(isPresented: $roomTimerOpen) { RoomTimerSettingsPicker(session: session) }
         .sheet(isPresented: $draftsOutboxOpen) {
             DraftsOutboxManagerView(session: session)
         }
@@ -163,7 +172,7 @@ struct SettingsView: View {
 
     private var accountCard: some View {
         settingsCard(title: "Account", icon: "person.crop.circle.fill") {
-            if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration);AnuxeveSecurityPanel(session:session).id(session.sessionGeneration);AnuxeveSupportPanel(session:session).id(session.sessionGeneration)}
+            if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration);AnuxeveSecurityPanel(session:session).id(session.sessionGeneration)}
             HStack(spacing: 12) {
                 PulseAvatar(
                     name: prefs.viewer?.name ?? "You",
@@ -340,6 +349,12 @@ struct SettingsView: View {
                 get: { prefs.appearance },
                 set: { prefs.setAppearance($0) }
             ), options: [("light", "Light"), ("dark", "Dark"), ("system", "System")])
+            settingsChoices("Animation intensity", selection:Binding(
+                get:{prefs.animationIntensity.rawValue},
+                set:{if let mode=PulseAnimationIntensity(rawValue:$0){prefs.setAnimationIntensity(mode)}}
+            ),options:[("standard","Full"),("gentle","Gentle"),("still","Still")])
+            Text("Gentle softens message motion. Still stops decorative animation. Reduce Motion always takes priority.")
+                .font(.caption).foregroundStyle(.secondary)
 
             // R2-D - the five locked design languages (web ui-theme.ts R25
             // parity; the selection persists under the web's exact
@@ -399,6 +414,10 @@ struct SettingsView: View {
             // adaptations (NavDockStyles.swift). Label cards like the
             // design-language grid; live previews not required.
             VStack(alignment: .leading, spacing: 8) {
+                settingsChoices("Navigation icon style", selection: Binding(get: { prefs.dockIconStyle }, set: prefs.setDockIconStyle),
+                    options: PulseDockIconStyle.allCases.map { ($0, $0.label) })
+                Text("Changes tab symbols without changing their destinations. A text-only dock still uses text.")
+                    .font(.footnote).foregroundStyle(.secondary)
                 Text("Navigation style")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
@@ -585,13 +604,26 @@ struct SettingsView: View {
 
     private var chatCard: some View {
         settingsCard(title: "Chat", icon: "bubble.left.and.bubble.right.fill") {
+            Button { roomTimerOpen = true } label: {
+                settingsLinkRow(icon: "timer", label: "Auto-delete timer",
+                    caption: "Choose a chat and set its timer for new messages.", value: "Per chat")
+            }
+            .buttonStyle(.plain)
+            .disabled(session.viewer == nil)
+            toggleRow(icon: "bubble.left", title: "Allow incoming Whisperline",
+                description: "Let people you chat with privately send Whisperline notes.",
+                isOn: prefs.allowWhisperline) { prefs.setAllowWhisperline($0) }
+            toggleRow(icon: "hand.draw", title: "Swipe to reveal",
+                description: "Swipe across covered Magic messages.", isOn: swipeReveal) { swipeReveal = $0 }
             toggleRow(icon: "iphone.radiowaves.left.and.right", title: "Shake to reveal",
                 description: "Show the shake option on covered Magic messages on this device.",
                 isOn: showShakeReveal) { showShakeReveal = $0 }
             toggleRow(icon: "mic", title: "Blow to reveal",
                 description: "Show the microphone option. It listens only after you arm it.",
                 isOn: showBlowReveal) { showBlowReveal = $0 }
-            Text("Tap and swipe always remain available.").font(.caption).foregroundStyle(.secondary)
+            settingsChoices("Swipe and shake strength", selection: $magicSensitivity,
+                options: [("light", "Light"), ("standard", "Standard"), ("firm", "Firm")])
+            Text("Tap always works. These controls stay on this device.").font(.caption).foregroundStyle(.secondary)
 
             settingsChoices("Bubble corners", selection: Binding(
                 get: { prefs.bubbleRadius },
@@ -646,10 +678,19 @@ struct SettingsView: View {
 
             Divider().padding(.vertical, 4)
 
-            Text("Choose priority contacts from their profiles. Chat mute and Do Not Disturb still apply.")
-                .font(.caption).foregroundStyle(.secondary)
+            NativePriorityContactsPanel(session:session).id(session.sessionGeneration)
             // Wave 8 - LOCAL quiet hours (pulse.settings.v1 parity):
             // silences incoming sounds/vibration/preview toasts in-window.
+            settingsChoices("Sound packs", selection: Binding(get: { prefs.messageSoundPack }, set: prefs.setMessageSoundPack),
+                options: PulseMessageSoundPack.allCases.map { ($0, $0.label) })
+            Text(pushCenter.messageSoundPolicySynced
+                ? "This sound pack is synced for message pushes. Your iPhone notification settings still apply."
+                : "The in-app sound is set. The native gateway has not confirmed this device’s push sound setting.")
+                .font(.footnote).foregroundStyle(.secondary)
+            settingsChoices("Vibration patterns", selection: Binding(get: { prefs.messageVibration }, set: prefs.setMessageVibration),
+                options: PulseMessageVibration.allCases.map { ($0, $0.label) })
+            Text("Applies to in-app alerts. For push notifications, iOS controls vibration.")
+                .font(.footnote).foregroundStyle(.secondary)
             toggleRow(icon: "moon.stars.fill", title: "Quiet hours", description: "Silence sounds and vibration inside the window.", isOn: prefs.quietHoursOn) {
                 prefs.setQuietHoursOn($0)
             }
@@ -694,9 +735,9 @@ struct SettingsView: View {
             Button {
                 // Preview alert - honors the toggles above exactly like the
                 // incoming path (quiet hours AND the soundOn master gate).
-                if !prefs.isQuietHoursNow {
-                    if prefs.soundOn, prefs.notifSound { PulseSounds.incoming() }
-                    if prefs.notifVibrate { PulseHaptics.incoming() }
+                if !prefs.isQuietHoursNow, prefs.presenceMode != "dnd" {
+                    if prefs.soundOn, prefs.notifSound { PulseMessageAlertFeedback.sound(prefs.messageSoundPack) }
+                    if prefs.hapticsOn, prefs.notifVibrate { PulseMessageAlertFeedback.vibe(prefs.messageVibration) }
                 }
             } label: {
                 Label("Preview alert", systemImage: "play")
@@ -706,7 +747,7 @@ struct SettingsView: View {
                     .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(PulseTheme.emberGlowTop.opacity(0.10)))
             }
             .buttonStyle(.plain)
-            Text("Plays the incoming pop and fires a buzz, honoring the toggles above and quiet hours.")
+            Text("Uses the selected sound and vibration, honoring the toggles above and quiet hours.")
                 .font(.system(size: 11.5))
                 .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
 
@@ -791,14 +832,28 @@ struct SettingsView: View {
         return String(format: "%02d:%02d", hour, minute)
     }
 
-    // ── Privacy & Security ───────────────────────────────────
-
-    private var privacyCard: some View {
-        settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
+    private var connectionsCard: some View {
+        settingsCard(title: "Connections", icon: "person.2.fill") {
             ConnectionSignalPreferencesView(session: session).id(session.sessionGeneration)
             ConnectionAutoAcceptSettingsView(session: session).id(session.sessionGeneration)
             if let owner = session.viewer?.id {
                 AnuxeveCirclesPanel(session: session, owner: owner).id(session.sessionGeneration)
+            }
+        }
+    }
+
+    // ── Privacy & Security ───────────────────────────────────
+
+    private var privacyCard: some View {
+        settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
+            toggleRow(icon: "location", title: "Allow approximate location",
+                description: "For individual chat pins. Anuxeve reads one position only when requested and never shares without confirmation.",
+                isOn: locationSharingAllowed) {
+                locationSharingSaveFailed = !ChatLocationPrivacy.setAllowed($0)
+                locationSharingAllowed = ChatLocationPrivacy.allowed
+            }
+            if locationSharingSaveFailed {
+                Text("Couldn’t change location sharing.").font(.footnote).foregroundStyle(.red)
             }
             settingsChoices("Availability", selection: Binding(
                 get: { prefs.presenceMode },
@@ -977,6 +1032,34 @@ struct SettingsView: View {
 
     private var accessibilityCard: some View {
         settingsCard(title: "Accessibility", icon: "accessibility") {
+            DisclosureGroup("Voice controls") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("On your iPhone, open Settings → Accessibility → Voice Control and turn it on.")
+                    Text("Say “Show names” or “Show numbers,” then “Tap” and the name or number. In a chat, try “Tap Message,” then dictate. Say “Tap Send message” to send.")
+                    Text("In a thread, say “Tap Reply” to focus the reply field and “Tap Send reply” when it’s ready.")
+                    Text("Voice Control belongs to iOS. Anuxeve does not listen for commands or request microphone access for this setting.")
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.vertical, 6)
+            }
+            .accessibilityHint("Shows how to use iPhone Voice Control")
+            settingsChoices("Minimum text size",selection:Binding(
+                get:{prefs.textSizeFloor.rawValue},
+                set:{if let floor=PulseTextSizeFloor(rawValue:$0){prefs.setTextSizeFloor(floor)}}
+            ),options:[("system","System"),("larger","Larger"),("largest","Largest")])
+            Text("Larger iOS system text still takes priority.").font(.caption).foregroundStyle(.secondary)
+            if systemContrast == .increased {
+                settingsRow(icon:"circle.lefthalf.filled",label:"Contrast",value:"iOS Increase Contrast")
+            }else{
+                toggleRow(icon:"circle.lefthalf.filled",title:"Increase contrast",
+                    description:"Stronger text, boundaries, and solid backgrounds on supported surfaces.",
+                    isOn:prefs.raisedContrast){prefs.setRaisedContrast($0)}
+            }
+            settingsChoices("Magic Gesture sensitivity",selection:$magicSensitivity,
+                options:[("light","Light"),("standard","Standard"),("firm","Firm")])
+            Text("Changes swipe and shake strength only. Tap and microphone behavior stay the same.")
+                .font(.caption).foregroundStyle(.secondary)
             toggleRow(icon: "accessibility", title: "Reduced motion", description: "Calm the interface - instant transitions, no ambient particles or message effects.", isOn: prefs.reducedMotion) {
                 prefs.setReducedMotion($0)
             }
@@ -1130,6 +1213,22 @@ struct SettingsView: View {
 
     private var dataCard: some View {
         settingsCard(title: "Data & Storage", icon: "externaldrive.fill") {
+            if let owner = session.viewer?.id {
+                PulseDeviceBackupOptions(prefs: prefs, session: session, owner: owner).id(session.sessionGeneration)
+            }
+            Divider().padding(.vertical, 4)
+            PulseCacheManagement()
+            settingsChoices("Photos you send",selection:Binding(
+                get:{prefs.chatPhotoQuality.rawValue},
+                set:{if let quality=ChatPhotoQuality(rawValue:$0){prefs.setChatPhotoQuality(quality)}}
+            ),options:[("saver","Data saver"),("balanced","Balanced"),("detail","More detail")])
+            Text("Affects chat photos, not GIFs or documents.").font(.caption).foregroundStyle(.secondary)
+            settingsChoices("Automatically load chat photos",selection:Binding(
+                get:{prefs.chatPhotoPolicy.rawValue},
+                set:{if let policy=ChatPhotoPolicy(rawValue:$0){prefs.setChatPhotoPolicy(policy)}}
+            ),options:[("any","Any network"),("unmetered","Unmetered"),("manual","Manually")])
+            Text("Applies to full-size chat photos on this device. GIFs, files, and view-once media still need a tap.")
+                .font(.caption).foregroundStyle(.secondary)
             // R5-A Item 4 - the footprint tiles sit ABOVE the SQLite line
             // (web order: "Your footprint" section, then the local-data rows).
             footprintSection
@@ -1204,6 +1303,31 @@ struct SettingsView: View {
     }
 
     // ── About ────────────────────────────────────────────────
+
+    private var supportCard: some View {
+        settingsCard(title: "Support", icon: "questionmark.circle") {
+            DisclosureGroup("Help Center") {
+                VStack(alignment: .leading, spacing: 9) {
+                    help("Reset your password", "Choose Forgot password on the sign-in screen. Enter the recovery code there. Never send a code or password to support.")
+                    help("Review drafts and queued sends", "Open Settings → Data & Storage and choose Review. Check drafts and queued messages before deleting or retrying them.")
+                    help("Review story visibility", "Open Settings → Privacy → Story audience & close friends. Review who can see your story before you post.")
+                    help("Clear the network cache", "Open Settings → Data & Storage. This does not delete your messages, drafts, or saved files.")
+                }.padding(.vertical, 6)
+            }
+            if session.viewer?.id != nil {
+                AnuxeveSupportPanel(session: session).id(session.sessionGeneration)
+            } else {
+                Text("Sign in to contact support or report an issue.").font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func help(_ title: String, _ answer: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(.subheadline.weight(.semibold))
+            Text(answer).font(.footnote).foregroundStyle(.secondary)
+        }
+    }
 
     private var aboutCard: some View {
         settingsCard(title: "About", icon: "app.badge.fill") {
@@ -1634,44 +1758,96 @@ final class PulseNetworkMonitor: ObservableObject {
 }
 
 @MainActor
-private struct AnuxeveSecurityPanel:View{
- @ObservedObject var session:PulseSession
- @State private var data:AnuxeveSecurityReceipt?
- @State private var notice=""
- @State private var retry=0
- @State private var armed=false
- @State private var revoke=false
- @State private var busy=false
- var body:some View{
-  VStack(alignment:.leading,spacing:8){
-   Text("Account security").font(.headline)
-   if busy {
-    ProgressView(revoke ? "Revoking other sessions…" : "Loading session count…")
-   } else {
-    Text(data.map{"\($0.otherSessions) other accepted credentials"} ?? "Session count unavailable").font(.subheadline)
-   }
-   Text("Counts sign-in credentials, not unique devices. Revocation keeps this credential active.").font(.caption).foregroundStyle(.secondary)
-   Button("Refresh"){revoke=false;retry+=1}.disabled(busy)
-   if (data?.otherSessions ?? 0)>0{
-    Button(armed ? "Confirm revoke other sessions":"Revoke other sessions",role:.destructive){if armed{revoke=true;retry+=1}else{armed=true}}.disabled(busy)
-    if armed{Button("Cancel"){armed=false}.disabled(busy)}
-   }
-   if !notice.isEmpty{Text(notice).font(.caption)}
-  }
-  .frame(maxWidth:.infinity,alignment:.leading)
-  .modifier(PulseBotanicalPanelChrome())
-  .task(id:retry){
-   let epoch=session.sessionGeneration,api=session.api,action=revoke
-   busy=true;notice=""
-   defer{if session.sessionGeneration==epoch{busy=false}}
-   do{
-    let value=try await api.anuxeveSecurity(revoke:action)
-    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==api.userId else{return}
-    data=value;armed=false;revoke=false
-    if action{notice="Other credentials revoked."}
-   }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};data=nil;armed=false;revoke=false;notice="Session state not confirmed. Refresh to retry."}
-  }
- }
+private struct AnuxeveSecurityPanel: View {
+    @ObservedObject var session: PulseSession
+    @Environment(\.scenePhase) private var phase
+    @State private var data: AnuxeveSecurityReceipt?
+    @State private var notice: String?
+    @State private var confirmation: AnuxeveSecurityReceipt?
+    @State private var showConfirmation = false
+    @State private var busy = false
+    @State private var revoking = false
+    @State private var action: Task<Void, Never>?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Account security").font(.headline)
+            if busy {
+                ProgressView(revoking ? "Revoking other sessions…" : "Loading session count…")
+            } else {
+                Text(data.map { "\($0.otherSessions) other sign-in credentials" } ?? "Session count unavailable")
+                    .font(.subheadline)
+            }
+            Text("Counts sign-in credentials, not unique devices. This device stays signed in.")
+                .font(.caption).foregroundStyle(.secondary)
+            Button("Refresh") { request() }.disabled(busy)
+            if let data, data.otherSessions > 0 {
+                Button("Revoke other sessions", role: .destructive) {
+                    confirmation = data
+                    showConfirmation = true
+                }.disabled(busy)
+            }
+            if let notice { Text(notice).font(.caption) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(PulseBotanicalPanelChrome())
+        .confirmationDialog("Revoke other sessions?", isPresented: $showConfirmation, titleVisibility: .visible) {
+            Button("Revoke", role: .destructive) {
+                let reviewed = confirmation
+                confirmation = nil
+                if let reviewed { request(reviewed) }
+            }
+            Button("Cancel", role: .cancel) { confirmation = nil }
+        } message: {
+            if let confirmation {
+                Text(confirmation.review != nil
+                    ? "Revoke the \(confirmation.otherSessions) reviewed sign-ins. If the list changes, nothing will be revoked."
+                    : "This gateway can revoke all other active sign-ins, including those that may have appeared since the last refresh.")
+            }
+        }
+        .onAppear { if data == nil { request() } }
+        .onChange(of: phase) { _, next in
+            if next != .active { confirmation = nil; showConfirmation = false }
+        }
+        .onDisappear {
+            confirmation = nil
+            showConfirmation = false
+            action?.cancel()
+            action = nil
+            busy = false
+        }
+    }
+
+    private func request(_ reviewed: AnuxeveSecurityReceipt? = nil) {
+        guard session.ready, !busy else { return }
+        if let reviewed {
+            guard phase == .active, reviewed.review == data?.review, reviewed.otherSessions == data?.otherSessions else { return }
+        }
+        let epoch = session.sessionGeneration
+        let api = session.api
+        let undoOthers = reviewed != nil
+        busy = true
+        revoking = undoOthers
+        notice = nil
+        action = Task {
+            defer {
+                if !Task.isCancelled && session.sessionGeneration == epoch { busy = false; action = nil }
+            }
+            do {
+                let value = try await api.anuxeveSecurity(revoke: undoOthers, review: reviewed?.review)
+                guard !Task.isCancelled, session.sessionGeneration == epoch, session.viewer?.id == api.userId else { return }
+                data = value
+                if undoOthers { notice = "Other credentials revoked." }
+            } catch {
+                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                data = nil
+                let message = (error as? PulseAPIClient.Failure)?.message ?? ""
+                notice = message.localizedCaseInsensitiveContains("sessions changed")
+                    ? "Other sessions changed. Refresh and review before revoking."
+                    : "Session state not confirmed. Refresh to retry."
+            }
+        }
+    }
 }
 
 @MainActor
@@ -1685,76 +1861,100 @@ private struct ConnectionAutoAcceptSettingsView: View {
     @State private var loading = false
     @State private var revoking: AnuxeveAutoAcceptEntry?
     @State private var error: String?
+    @State private var changeNotice: String?
+    @State private var foregroundStamp = UUID()
+
+    private var visible: Bool { expanded && scenePhase == .active }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             DisclosureGroup("Auto-accept rules", isExpanded: $expanded) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Set up a one-time rule from someone’s profile. Only you can see your rules.")
-                        .font(.caption).foregroundStyle(PulseTheme.textSecondary)
-                    if loading { ProgressView("Checking rules…") }
-                    if !loading, error == nil, page?.rules.isEmpty == true { Text("No active rules on this page.").font(.caption) }
-                    ForEach(page?.rules ?? []) { row in
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text(row.name.isEmpty ? row.username : row.name)
-                                Text("@\(row.username) · Next \(connectionSignalName(row.signal))").font(.caption)
+                if visible {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Set up a one-time rule from someone’s profile. Only you can see your rules.")
+                            .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                        if loading { ProgressView("Checking rules…") }
+                        if !loading, error == nil, page?.rules.isEmpty == true { Text("No active rules on this page.").font(.caption) }
+                        ForEach(page?.rules ?? []) { row in
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(row.name.isEmpty ? row.username : row.name)
+                                    Text("@\(row.username) · Next \(connectionSignalName(row.signal))").font(.caption)
+                                }
+                                Spacer()
+                                Button("Turn off") {
+                                    guard visible, !loading, revoking == nil, error == nil,
+                                          page?.rules.contains(where: { $0.peerId == row.peerId && $0.revision == row.revision && $0.signal == row.signal }) == true else { return }
+                                    changeNotice = nil; revoking = row
+                                }.disabled(loading || revoking != nil || error != nil)
+                                    .accessibilityLabel("Turn off auto-accept for \(row.name.isEmpty ? row.username : row.name)")
                             }
-                            Spacer()
-                            Button("Turn off") { revoking = row }.disabled(loading || revoking != nil || error != nil)
-                                .accessibilityLabel("Turn off auto-accept for \(row.name.isEmpty ? row.username : row.name)")
                         }
+                        if let changeNotice { Text(changeNotice).font(.caption).foregroundStyle(.secondary) }
+                        if let error { Text(error).font(.caption).foregroundStyle(.red) }
+                        HStack {
+                            Button("Refresh") { page = nil; changeNotice = nil; reload += 1 }.disabled(loading || revoking != nil)
+                            if !after.isEmpty {
+                                Button("First page") { page = nil; after = "" }.disabled(loading || revoking != nil)
+                            }
+                            if let next = page?.nextCursor {
+                                Button("Next page") { page = nil; after = next }.disabled(loading || revoking != nil || error != nil)
+                            }
+                        }.font(.caption)
                     }
-                    if let error { Text(error).font(.caption).foregroundStyle(.red) }
-                    HStack {
-                        Button("Refresh") { reload += 1 }.disabled(loading || revoking != nil)
-                        if !after.isEmpty {
-                            Button("First page") { page = nil; after = "" }.disabled(loading || revoking != nil)
-                        }
-                        if let next = page?.nextCursor {
-                            Button("Next page") { page = nil; after = next }.disabled(loading || revoking != nil || error != nil)
-                        }
-                    }.font(.caption)
                 }
             }.disabled(revoking != nil)
         }
-        .task(id: "\(expanded):\(after):\(reload):\(scenePhase):\(revoking != nil)") {
-            let api = session.api, epoch = session.sessionGeneration
+        .onChange(of: expanded) { _, _ in
+            foregroundStamp = UUID()
+            page = nil; after = ""; error = nil; loading = false; changeNotice = nil
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                foregroundStamp = UUID(); page = nil; error = nil; loading = false; revoking = nil; changeNotice = nil
+            }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in
+            foregroundStamp = UUID(); page = nil; after = ""; error = nil; loading = false; revoking = nil; changeNotice = nil
+        }
+        .task(id: "\(expanded):\(after):\(reload):\(scenePhase):\(revoking != nil):\(session.sessionGeneration):\(foregroundStamp)") {
+            let api = session.api, epoch = session.sessionGeneration, stamp = foregroundStamp, cursor = after
             guard expanded, scenePhase == .active, revoking == nil, owns(api, epoch) else { return }
-            while owns(api, epoch), revoking == nil {
+            while owns(api, epoch), visible, foregroundStamp == stamp, after == cursor, revoking == nil {
                 let tick = session.realtimeRefreshTick
                 loading = page == nil
-                await refresh(api, epoch)
-                if session.sessionGeneration == epoch { loading = false }
+                await refresh(api, epoch, stamp, cursor)
+                if owns(api, epoch) && foregroundStamp == stamp && after == cursor { loading = false }
                 do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
             }
         }
         .task(id: revoking?.peerId) {
             guard let row = revoking else { return }
-            let api = session.api, epoch = session.sessionGeneration
-            guard owns(api, epoch) else { return }
-            defer { if session.sessionGeneration == epoch { revoking = nil } }
+            let api = session.api, epoch = session.sessionGeneration, stamp = foregroundStamp
+            defer { if session.sessionGeneration == epoch && foregroundStamp == stamp { revoking = nil } }
+            guard owns(api, epoch), visible,
+                  page?.rules.contains(where: { $0.peerId == row.peerId && $0.revision == row.revision && $0.signal == row.signal }) == true else { return }
+            page = nil
             let receipt = try? await api.setAnuxeveAutoAcceptRule(peer: row.peerId, signal: "off", revision: row.revision)
-            guard owns(api, epoch) else { return }
-            await refresh(api, epoch)
-            if owns(api, epoch), receipt == nil, page?.rules.contains(where: { $0.peerId == row.peerId }) == true {
-                error = "Revocation not confirmed. Refresh and retry."
-            }
+            guard owns(api, epoch), visible, foregroundStamp == stamp else { return }
+            changeNotice = receipt == nil ? "Revocation was not confirmed. Check the rule before retrying." : "Rule turned off."
         }
     }
 
     private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
-        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL
     }
 
-    private func refresh(_ api: PulseAPIClient, _ epoch: UUID) async {
+    private func refresh(_ api: PulseAPIClient, _ epoch: UUID, _ stamp: UUID, _ cursor: String) async {
         do {
-            let result = try await api.anuxeveAutoAcceptRules(after: after)
-            guard owns(api, epoch) else { return }
+            let result = try await api.anuxeveAutoAcceptRules(after: cursor)
+            guard owns(api, epoch), visible, foregroundStamp == stamp, after == cursor, revoking == nil else { return }
             page = result
             error = result == nil ? "Auto-accept management is unavailable on this server." : nil
         } catch {
-            if owns(api, epoch) { self.error = "Couldn’t refresh auto-accept rules." }
+            if owns(api, epoch), visible, foregroundStamp == stamp, after == cursor, revoking == nil {
+                page = nil; self.error = "Couldn’t refresh auto-accept rules."
+            }
         }
     }
 }
@@ -1770,7 +1970,13 @@ private struct ConnectionSignalPreferencesView: View {
         var flare: Bool? = nil
         var limit: Int? = nil
     }
-    @State private var pending: Change?
+    private struct ReviewedChange: Equatable {
+        let id = UUID()
+        let revision: Int
+        let change: Change
+    }
+    @State private var pending: ReviewedChange?
+    @State private var foregroundStamp = UUID()
     @State private var retry = 0
     @State private var loading = true
     @State private var unavailable = false
@@ -1784,7 +1990,7 @@ private struct ConnectionSignalPreferencesView: View {
             if let receipt {
                 Picker("Preferred connection request", selection: Binding(
                     get: { receipt.preferredSignal },
-                    set: { if pending == nil, $0 != receipt.preferredSignal { pending = Change(signal: $0) } }
+                    set: { queue(Change(signal: $0), from: receipt) }
                 )) {
                     Text("Spark").tag("spark")
                     Text("Flare").tag("flare")
@@ -1794,18 +2000,18 @@ private struct ConnectionSignalPreferencesView: View {
                     Text("Incoming requests").font(.subheadline.weight(.semibold))
                     Toggle("Allow Spark requests", isOn: Binding(
                         get: { spark },
-                        set: { if pending == nil, $0 != spark { pending = Change(spark: $0) } }
+                        set: { queue(Change(spark: $0), from: receipt) }
                     )).disabled(loading || pending != nil || error != nil)
                     Toggle("Allow Flare requests", isOn: Binding(
                         get: { flare },
-                        set: { if pending == nil, $0 != flare { pending = Change(flare: $0) } }
+                        set: { queue(Change(flare: $0), from: receipt) }
                     )).disabled(loading || pending != nil || error != nil)
                     Text("Turning a request type off affects new requests only.").font(.caption)
                 }
                 if let limit = receipt.connectionLimit {
-                    ConnectionLimitEditor(limit: limit, disabled: loading || pending != nil || error != nil) {
-                        if pending == nil { pending = Change(limit: $0) }
-                    }.id("\(receipt.ownerId):\(limit)")
+                    ConnectionLimitEditor(limit: limit, activeConnections: receipt.activeConnections, disabled: loading || pending != nil || error != nil) {
+                        queue(Change(limit: $0), from: receipt)
+                    }.id("\(receipt.ownerId):\(receipt.revision):\(limit)")
                 }
             }
             if loading || pending != nil { ProgressView("Checking preference…") }
@@ -1815,60 +2021,89 @@ private struct ConnectionSignalPreferencesView: View {
                 Button("Refresh preference") { retry += 1 }.disabled(loading || pending != nil)
             }
         }
-        .task(id: "\(retry):\(scenePhase):\(pending != nil)") {
-            let api = session.api, epoch = session.sessionGeneration
-            guard scenePhase == .active, pending == nil, owns(api, epoch) else { return }
-            while owns(api, epoch), pending == nil {
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { invalidateForeground() }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in invalidateForeground() }
+        .onDisappear { invalidateForeground() }
+        .task(id: "\(retry):\(scenePhase):\(pending != nil):\(session.sessionGeneration):\(foregroundStamp)") {
+            let api = session.api, epoch = session.sessionGeneration, stamp = foregroundStamp
+            guard pending == nil, owns(api, epoch, stamp) else { return }
+            while owns(api, epoch, stamp), pending == nil {
                 let tick = session.realtimeRefreshTick
                 loading = true
-                await read(api, epoch)
-                if owns(api, epoch) { loading = false }
+                await read(api, epoch, stamp)
+                if owns(api, epoch, stamp) { loading = false }
                 do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
             }
         }
         .task(id: pending) {
-            let api = session.api, epoch = session.sessionGeneration
-            guard owns(api, epoch), let pending, let receipt else { return }
-            defer { if owns(api, epoch) { self.pending = nil } }
+            let api = session.api, epoch = session.sessionGeneration, stamp = foregroundStamp
+            guard let reviewed = pending else { return }
+            defer { if session.sessionGeneration == epoch && pending?.id == reviewed.id { self.pending = nil } }
+            guard owns(api, epoch, stamp), receipt?.revision == reviewed.revision else { return }
+            let change = reviewed.change
             do {
-                let accepted = try await api.setAnuxeveConnectionPreferences(revision: receipt.revision, signal: pending.signal, spark: pending.spark, flare: pending.flare, limit: pending.limit)
-                guard owns(api, epoch) else { return }
+                let accepted = try await api.setAnuxeveConnectionPreferences(revision: reviewed.revision, signal: change.signal,
+                    spark: change.spark, flare: change.flare, limit: change.limit)
+                guard owns(api, epoch, stamp), self.pending?.id == reviewed.id else { return }
                 self.receipt = accepted
             } catch {
-                guard owns(api, epoch) else { return }
-                await read(api, epoch)
-                guard owns(api, epoch), self.receipt?.matches(signal: pending.signal, spark: pending.spark, flare: pending.flare, limit: pending.limit) != true else { return }
+                guard owns(api, epoch, stamp), self.pending?.id == reviewed.id else { return }
+                await read(api, epoch, stamp, reviewed: reviewed)
+                guard owns(api, epoch, stamp), self.pending?.id == reviewed.id,
+                      self.receipt?.matches(signal: change.signal, spark: change.spark, flare: change.flare, limit: change.limit) != true else { return }
                 self.error = "Change not confirmed. Refresh before trying again."
             }
         }
     }
-    private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
-        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId
+    private func invalidateForeground() {
+        foregroundStamp = UUID(); pending = nil; receipt = nil
+        loading = true; unavailable = false; error = nil
     }
-    private func read(_ api: PulseAPIClient, _ epoch: UUID) async {
+    private func queue(_ change: Change, from reviewed: AnuxeveConnectionPreferences) {
+        guard scenePhase == .active, session.viewer?.id == reviewed.ownerId, pending == nil, !loading, error == nil,
+              receipt?.revision == reviewed.revision,
+              !reviewed.matches(signal: change.signal, spark: change.spark, flare: change.flare, limit: change.limit) else { return }
+        pending = ReviewedChange(revision: reviewed.revision, change: change)
+    }
+    private func owns(_ api: PulseAPIClient, _ epoch: UUID, _ stamp: UUID) -> Bool {
+        !Task.isCancelled && scenePhase == .active && foregroundStamp == stamp &&
+        session.sessionGeneration == epoch && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL
+    }
+    private func read(_ api: PulseAPIClient, _ epoch: UUID, _ stamp: UUID, reviewed: ReviewedChange? = nil) async {
         do {
             let result = try await api.anuxeveConnectionPreferences()
-            guard owns(api, epoch) else { return }
+            guard owns(api, epoch, stamp), pending?.id == reviewed?.id else { return }
             if result == nil || (result?.revision ?? -1) >= (receipt?.revision ?? -1) {
                 receipt = result; unavailable = result == nil; error = nil
             }
         } catch {
-            if owns(api, epoch) { self.error = "Could not check the preference." }
+            if owns(api, epoch, stamp), pending?.id == reviewed?.id { self.error = "Could not check the preference." }
         }
     }
 }
 
 private struct ConnectionLimitEditor: View {
     let limit: Int
+    let activeConnections: Int64?
     let disabled: Bool
     let save: (Int) -> Void
     @State private var text: String
 
-    init(limit: Int, disabled: Bool, save: @escaping (Int) -> Void) {
+    init(limit: Int, activeConnections: Int64?, disabled: Bool, save: @escaping (Int) -> Void) {
         self.limit = limit
+        self.activeConnections = activeConnections
         self.disabled = disabled
         self.save = save
         _text = State(initialValue: String(limit))
+    }
+
+    private var capacityLabel: String? {
+        guard let count = activeConnections else { return nil }
+        if limit == 0 { return "\(count) active · No limit" }
+        if count >= Int64(limit) { return "\(count) active · At or above your limit. New accepts are paused." }
+        return "\(count) of \(limit) used"
     }
 
     var body: some View {
@@ -1877,6 +2112,7 @@ private struct ConnectionLimitEditor: View {
             Text("Connection limit").font(.subheadline.weight(.semibold))
             Text("Applies to future connections. Existing connections stay in place. Set 0 for no limit.")
                 .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+            if let capacityLabel { Text(capacityLabel).font(.caption).foregroundStyle(PulseTheme.textSecondary) }
             TextField("Maximum connections", text: Binding(
                 get: { text },
                 set: { candidate in
@@ -1899,22 +2135,47 @@ private struct AnuxeveSupportPanel:View{
  @ObservedObject var session:PulseSession
  @State private var data:AnuxeveSupportReceipt?
  @State private var subject="",message="",category="help"
- @State private var pending:AnuxeveSupportWrite?
+ @State private var unresolved:AnuxeveSupportOperation?
+ @State private var journalReady=false
+ @State private var confirmForget=false
  @State private var busy=false
  @State private var error:String?
  @State private var confirmClose=false
+ @State private var closeReview:CloseReview?
+ @State private var closeNeedsRefresh=false
+ @Environment(\.scenePhase) private var scenePhase
+ private struct CloseReview{
+  let owner:String, gateway:URL, epoch:UUID
+  let ticket:String, version:String, subject:String
+ }
  @State private var failedRead=false
  @State private var loadTarget:String?
+ @State private var loadCursor:String?
  @Environment(\.pulseBotanicalTheme) private var botanicalTheme
  @FocusState private var focused: Field?
  private enum Field:Hashable{case subject,details,reply}
  private var accent:Color{botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop}
+ private var supportsRecovery:Bool{data?.messageReceiptVersion==1&&data?.recoveryVersion==1}
+ private var canConfirmMessages:Bool{supportsRecovery&&journalReady&&unresolved==nil&&scenePhase == .active}
  private var seasonal:Bool{botanicalTheme.seasonalAppearance != nil}
  var body:some View{
   VStack(alignment:.leading,spacing:10){
-   Text("Support").font(.headline).accessibilityAddTraits(.isHeader)
+   Text(category == "issue" ? "Report an issue" : "Contact support")
+    .font(.headline).accessibilityAddTraits(.isHeader)
    Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.").font(.caption).foregroundStyle(.secondary)
    if let error{Text(error).font(.caption).foregroundStyle(.red)}
+   if !journalReady,!busy{
+    Text("Support send recovery is unavailable on this device.").font(.caption).foregroundStyle(.secondary)
+    Button("Retry opening recovery"){reloadJournal()}
+   }
+   if let unresolved{
+    Text("A previous send hasn’t been reconciled. Checking does not resend it.").font(.caption).foregroundStyle(.secondary)
+    Button("Check last send"){Task{await checkLastSend(unresolved)}}.disabled(busy||scenePhase != .active)
+    Button("Stop tracking on this device"){confirmForget=true}.disabled(busy||scenePhase != .active)
+   }
+   if data != nil,!supportsRecovery{
+    Text("This server can show requests but can’t confirm new messages. Update the server to send.").font(.caption).foregroundStyle(.secondary)
+   }
    if let ticket=data?.ticket{
     Button("Back to requests"){Task{await load(nil)}}.disabled(busy)
     Text(ticket.subject).font(.subheadline.weight(.semibold))
@@ -1922,28 +2183,64 @@ private struct AnuxeveSupportPanel:View{
     ForEach(data?.messages ?? []){m in VStack(alignment:.leading,spacing:3){Text(m.role=="staff" ? "Support team":"You").font(.caption).foregroundStyle(.secondary);Text(m.body).font(.subheadline)}}
     if ticket.state=="open"{
      supportField("Reply",field:.reply){TextField("Reply",text:$message,axis:.vertical).lineLimit(2...5).focused($focused,equals:.reply)}
-     Button("Send reply"){Task{await write("reply")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.count>2000)
-     Button("Close request",role:.destructive){confirmClose=true}.disabled(busy)
+     Button("Send reply"){Task{await write("reply")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy || !canConfirmMessages || message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.count>2000)
+     if let revision=ticket.closeReview,!closeNeedsRefresh,data?.staff==false{
+      Button("Close request",role:.destructive){
+       guard let owner=session.viewer?.id,scenePhase == .active,session.ready else{return}
+       closeReview=CloseReview(owner:owner,gateway:session.api.baseURL,epoch:session.sessionGeneration,
+                               ticket:ticket.id,version:revision,subject:ticket.subject)
+       confirmClose=true
+      }.disabled(busy||scenePhase != .active)
+     }else if closeNeedsRefresh{
+      Text("Refresh before closing this request.").font(.caption).foregroundStyle(.secondary)
+     }else{
+      Text("Reviewed closing isn’t available on this server.").font(.caption).foregroundStyle(.secondary)
+     }
     }
    }else{
-    ForEach(data?.tickets ?? []){t in Button(t.subject+" · "+t.state){Task{await load(t.id)}}.disabled(busy)}
+    if let page=data{
+     if page.tickets.isEmpty{
+      Text(page.pageCursor==nil ? "No support requests yet." : "No older requests on this page.").font(.caption).foregroundStyle(.secondary)
+     }
+     ForEach(page.tickets){t in Button(t.subject+" · "+t.state){Task{await load(t.id)}}.disabled(busy)}
+     if page.pageCursor != nil{
+      Button("Most recent requests"){Task{await load(nil)}}.disabled(busy)
+     }
+     if let next=page.nextCursor{
+      Button("Older requests"){Task{await load(nil,cursor:next)}}.disabled(busy)
+     }
+    }
     if data != nil{
      Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy)
      supportField("Subject",field:.subject){TextField("Subject",text:$subject).focused($focused,equals:.subject)}
      supportField("Details",field:.details){TextField("Details",text:$message,axis:.vertical).lineLimit(3...6).focused($focused,equals:.details)}
-     Button("Submit request"){Task{await write("create")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy||subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.count>120||message.count>2000)
+     Button("Submit request"){Task{await write("create")}}.buttonStyle(.borderedProminent).tint(accent).disabled(busy || !canConfirmMessages || subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||message.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.count>120||message.count>2000)
     }
    }
    if busy{
     ProgressView(data == nil ? "Loading support…" : "Updating support…").tint(accent)
    }else{
-    Button(failedRead ? "Retry loading support" : "Refresh support"){Task{await load(failedRead ? loadTarget : data?.ticket?.id)}}
+    Button(failedRead ? "Retry loading support" : "Refresh support"){Task{await load(failedRead ? loadTarget : data?.ticket?.id,cursor:failedRead ? loadCursor : nil)}}
    }
   }
   .frame(maxWidth:.infinity,alignment:.leading)
   .modifier(PulseBotanicalPanelChrome())
-  .task(id:session.sessionGeneration){await load(nil)}
-  .confirmationDialog("Close this support request?",isPresented:$confirmClose,titleVisibility:.visible){Button("Close request",role:.destructive){Task{await write("close")}}}
+  .task(id:session.sessionGeneration){reloadJournal();await load(nil)}
+  .onChange(of:scenePhase){_,phase in
+   if phase != .active {confirmClose=false;closeReview=nil;confirmForget=false}
+  }
+  .alert("Stop tracking this send?",isPresented:$confirmForget,presenting:unresolved){reference in
+   Button("Stop tracking",role:.destructive){forgetLastSend(reference)}
+   Button("Keep tracking",role:.cancel){}
+  }message:{_ in
+   Text("This does not cancel the request. It may still arrive, and sending again could create a duplicate.")
+  }
+  .confirmationDialog("Close this support request?",isPresented:$confirmClose,titleVisibility:.visible,presenting:closeReview){review in
+   Button("Close request",role:.destructive){closeReview=nil;Task{await close(review)}}
+   Button("Cancel",role:.cancel){closeReview=nil}
+  }message:{review in
+   Text("“\(review.subject)” will remain readable, but you won’t be able to reply.")
+  }
  }
  private func supportField<Content:View>(_ label:String,field:Field,@ViewBuilder content:()->Content)->some View{
   let shape=RoundedRectangle(cornerRadius:12,style:.continuous)
@@ -1960,30 +2257,181 @@ private struct AnuxeveSupportPanel:View{
     .background(shape.fill(seasonal ? PulseTheme.emberQuietFill(fallback:.clear) : Color.secondary.opacity(0.1)))
     .overlay(shape.strokeBorder(focused==field ? accent : PulseTheme.hairlineStrong).allowsHitTesting(false))
   }
-  .disabled(busy)
+  .disabled(busy||unresolved != nil)
  }
- private func load(_ id:String?)async{
+ private func load(_ id:String?,cursor:String?=nil)async{
   guard !busy,let owner=session.viewer?.id else{return}
-  busy=true;error=nil;failedRead=false;loadTarget=id
+  busy=true;error=nil;failedRead=false;loadTarget=id;loadCursor=cursor
   let epoch=session.sessionGeneration,api=session.api
   defer{busy=false}
   do{
-   let receipt=try await api.anuxeveSupport(ticketId:id)
+   let receipt=try await api.anuxeveSupport(ticketId:id,cursor:cursor)
    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
-   if data?.ticket?.id != receipt.ticket?.id{message="";pending=nil;focused=nil}
-   data=receipt
+   if data?.ticket?.id != receipt.ticket?.id{message="";focused=nil}
+   data=receipt;confirmClose=false;closeReview=nil;closeNeedsRefresh=false
   }catch{
    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
    failedRead=true;self.error="Couldn't load support. Your draft is unchanged."
   }
  }
- private func write(_ action:String)async{
-  guard !busy,let owner=session.viewer?.id else{return}
-  var draft=AnuxeveSupportWrite(action:action,ticketId:data?.ticket?.id ?? "",subject:action=="create" ? subject.trimmingCharacters(in:.whitespacesAndNewlines):"",category:category,body:action=="close" ? "":message.trimmingCharacters(in:.whitespacesAndNewlines))
-  if var p=pending{let id=p.clientId;p.clientId="";if p==draft{draft.clientId=id}}
-  if draft.clientId.isEmpty{draft.clientId=UUID().uuidString}
-  pending=draft;busy=true;error=nil;failedRead=false;let epoch=session.sessionGeneration,api=session.api
+ private func close(_ review:CloseReview)async{
+  func current()->Bool{
+   session.ready && session.viewer?.id==review.owner && session.sessionGeneration==review.epoch &&
+   session.api.baseURL==review.gateway
+  }
+  guard !busy,!closeNeedsRefresh,current(),scenePhase == .active,data?.staff==false,
+        let ticket=data?.ticket,ticket.id==review.ticket,ticket.state=="open",ticket.closeReview==review.version else{return}
+  let api=session.api
+  let input=AnuxeveSupportWrite(action:"close",ticketId:review.ticket,clientId:UUID().uuidString,closeReview:review.version)
+  busy=true;error=nil;failedRead=false
   defer{busy=false}
-  do{let r=try await api.anuxeveSupportWrite(draft);guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return};data=r;pending=nil;subject="";message=""}catch{if !Task.isCancelled,session.sessionGeneration==epoch{self.error="Request not confirmed. Retry the same request."}}
+  do{
+   let receipt=try await api.anuxeveSupportWrite(input)
+   guard !Task.isCancelled,current() else{return}
+   guard receipt.ownerId==review.owner,!receipt.staff,receipt.ticket?.id==review.ticket,receipt.ticket?.state=="closed",
+         receipt.closedFromReview==review.version,receipt.closeClientId==input.clientId else{
+    closeNeedsRefresh=true
+    error="Close not confirmed. Refresh the request and review it before trying again."
+    return
+   }
+   data=receipt;message="";focused=nil
+  }catch{
+   guard !Task.isCancelled,current() else{return}
+   closeNeedsRefresh=true
+   self.error="Close not confirmed. Refresh the request and review it before trying again."
+  }
  }
+ private func recoveryJournal()->PulseSupportOperationJournal?{
+  guard session.ready,let owner=session.viewer?.id else{return nil}
+  return PulseSupportOperationJournal(owner:owner,gateway:session.api.baseURL)
+ }
+ private func reloadJournal(){
+  guard let journal=recoveryJournal() else{journalReady=false;return}
+  do{unresolved=try journal.pending();journalReady=true}
+  catch{journalReady=false}
+ }
+ private func sameAccount(_ journal:PulseSupportOperationJournal,_ epoch:UUID)->Bool{
+  session.ready&&session.sessionGeneration==epoch&&session.viewer?.id==journal.owner&&session.api.baseURL==journal.gateway
+ }
+ private func write(_ action:String)async{
+  guard !busy,canConfirmMessages,let journal=recoveryJournal() else{return}
+  let epoch=session.sessionGeneration,api=session.api
+  let reference=AnuxeveSupportOperation(action:action,clientId:UUID().uuidString,ticketId:action=="reply" ? (data?.ticket?.id ?? "") : "")
+  guard reference.valid else{return}
+  let input=AnuxeveSupportWrite(action:action,ticketId:reference.ticketId,clientId:reference.clientId,
+   subject:action=="create" ? subject.trimmingCharacters(in:.whitespacesAndNewlines) : "",category:category,
+   body:message.trimmingCharacters(in:.whitespacesAndNewlines),messageReceiptVersion:1)
+  busy=true;error=nil;failedRead=false
+  defer{busy=false}
+  do{
+   try journal.record(reference)
+   unresolved=reference
+   guard !Task.isCancelled,sameAccount(journal,epoch),scenePhase == .active else{return}
+   let receipt=try await api.anuxeveSupportWrite(input)
+   guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
+   data=receipt;message="";subject="";focused=nil
+   do{try journal.remove(reference);unresolved=nil}
+   catch{self.error="The send was accepted, but tracking couldn’t be cleared. Check the last send."}
+  }catch{
+   guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
+   reloadJournal()
+   self.error="Send not confirmed. Check the last send before trying again."
+  }
+ }
+ private func checkLastSend(_ reference:AnuxeveSupportOperation)async{
+  guard !busy,unresolved==reference,scenePhase == .active,let journal=recoveryJournal() else{return}
+  let epoch=session.sessionGeneration,api=session.api
+  busy=true;error=nil;failedRead=false
+  defer{busy=false}
+  do{
+   let proof=try await api.anuxeveSupportOperation(reference)
+   guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
+   guard proof.state=="accepted",let id=proof.ticketId else{
+    error="The server hasn’t confirmed this send. It could still arrive."
+    return
+   }
+   guard let receipt=try? await api.anuxeveSupport(ticketId:id),receipt.messages.contains(where:{$0.id==proof.messageId&&$0.role=="user"}) else{
+    if !Task.isCancelled,sameAccount(journal,epoch){error="The send was accepted, but the request couldn’t be opened. Check again to load it."}
+    return
+   }
+   guard !Task.isCancelled,sameAccount(journal,epoch) else{return}
+   try journal.remove(reference)
+   data=receipt;unresolved=nil;message="";subject="";focused=nil;error="Last send confirmed."
+  }catch{
+   if !Task.isCancelled,sameAccount(journal,epoch){self.error="Couldn’t check the last send. No message was resent."}
+  }
+ }
+ private func forgetLastSend(_ reference:AnuxeveSupportOperation){
+  guard !busy,unresolved==reference,scenePhase == .active,let journal=recoveryJournal() else{return}
+  do{
+   try journal.remove(reference);unresolved=nil;error="Stopped tracking the last send on this device."
+  }catch{self.error="Couldn’t stop tracking the last send."}
+ }
+}
+
+@MainActor
+private struct RoomTimerSettingsPicker: View {
+    @ObservedObject var session: PulseSession
+    @Environment(\.dismiss) private var dismiss
+    @State private var rooms: [WireConversationSummary]?
+    @State private var selected: WireConversationSummary?
+    @State private var loadError: String?
+    @State private var retry = 0
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let selected {
+                    NativeDisappearingTimer(room: selected.id, session: session) {}
+                        .id(selected.id)
+                } else if let rooms {
+                    if rooms.isEmpty { Text("No chats available.").foregroundStyle(.secondary) }
+                    ForEach(rooms, id: \.id) { room in
+                        Button(title(for: room)) { selected = room }
+                    }
+                } else if let loadError {
+                    Text(loadError).foregroundStyle(.secondary)
+                    Button("Reload chats") { retry += 1 }
+                } else {
+                    ProgressView().accessibilityLabel("Loading chats")
+                }
+            }
+            .navigationTitle(selected.map { title(for: $0) } ?? "Auto-delete timer")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if selected != nil {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Chats") { selected = nil }
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(retry)") {
+            let epoch = session.sessionGeneration, client = session.api, owner = session.api.userId
+            if !session.isForeground { rooms = nil; selected = nil; return }
+            guard !owner.isEmpty, session.viewer?.id == owner else { dismiss(); return }
+            rooms = nil; loadError = nil
+            func owns() -> Bool {
+                !Task.isCancelled && session.isForeground && session.sessionGeneration == epoch &&
+                session.viewer?.id == owner && session.api.baseURL == client.baseURL && session.api.authToken == client.authToken
+            }
+            do {
+                let received = try await client.conversations()
+                guard owns() else { return }
+                var seen = Set<String>()
+                rooms = received.filter { room in
+                    room.isSelf != true && room.members.contains(where: { $0.id == owner }) && seen.insert(room.id).inserted
+                }
+            } catch {
+                guard owns() else { return }
+                loadError = RoomViewModel.describe(error)
+            }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in dismiss() }
+    }
+
+    private func title(for room: WireConversationSummary) -> String {
+        room.name ?? room.members.first(where: { $0.id != session.viewer?.id })?.name ?? "Chat"
+    }
 }

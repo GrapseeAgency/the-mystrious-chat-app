@@ -1,3 +1,4 @@
+import { dropsEmojiStyle } from './message-emoji-style.ts'
 import { createHash } from 'node:crypto'
 import type { Prisma, PrismaClient } from '../../prisma/generated-client'
 import { threadRootAvailable } from './message-visibility.ts'
@@ -80,7 +81,9 @@ export function writeComposer(db: PrismaClient, owner: string, kind: ComposerKin
     if (outcome === 'applied') {
       if (kind === 'edit') {
         const editedAt = new Date(Math.max(clock().getTime(), (current.message!.editedAt?.getTime() ?? -1) + 1))
-        await tx.message.update({ where: { id: target }, data: { content: text, editedAt }, select: { id: true } })
+        const previous = await tx.message.findUniqueOrThrow({ where: { id: target }, select: { payload: true } })
+        await tx.message.update({ where: { id: target }, data: { content: text, editedAt,
+          ...(dropsEmojiStyle(previous.payload, text) ? { payload: null } : {}) }, select: { id: true } })
       } else {
         const revision = (BigInt(current.counter) + BigInt(1)).toString()
         if (revision.length > 40) throw new ComposerError(409, 'Draft revision exhausted; the draft was not changed.')

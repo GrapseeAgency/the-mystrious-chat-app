@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -105,16 +106,16 @@ class BlockedListViewModel @Inject constructor(
         }
     }
 
-    fun unblock(id: String) {
+    fun unblock(id: String, reviewedAt: String) {
         val epoch = owner() ?: return
-        if (_state.value.busyId != null || _state.value.rows.none { it.id == id }) return
+        if (_state.value.busyId != null || _state.value.rows.none { it.id == id && it.blockedAtIso == reviewedAt }) return
         val owned = repo.boundToCurrentAccount()
         val ticket = java.util.UUID.randomUUID()
         actionTicket = ticket; readTicket = java.util.UUID.randomUUID()
         _state.value = _state.value.copy(busyId = id, loading = false)
         viewModelScope.launch {
             try {
-                owned.unblock(id).getOrThrow()
+                owned.unblockReviewed(id, reviewedAt).getOrThrow()
                 coroutineContext.ensureActive()
                 if (repo.attachmentSessionKey() != epoch || actionTicket != ticket) return@launch
                 _state.value = _state.value.copy(rows = _state.value.rows.filterNot { it.id == id }, error = false)
@@ -138,6 +139,24 @@ fun BlockedListScreen(
     viewModel: BlockedListViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var confirmation by androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf<app.pulse.domain.model.BlockedAccount?>(null)
+    }
+    confirmation?.let { selected ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmation = null },
+            title = { Text("Unblock ${selected.name}?") },
+            text = { Text("This removes only the block you reviewed. It won’t restore an old connection.") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    confirmation = null
+                    selected.blockedAtIso?.let { viewModel.unblock(selected.id, it) }
+                }) { Text("Unblock") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmation = null }) { Text("Cancel") } },
+        )
+    }
+
 
     Column(
         Modifier
@@ -205,8 +224,8 @@ fun BlockedListScreen(
                             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                         } else {
                             Button(
-                                onClick = { viewModel.unblock(row.id) },
-                                enabled = state.busyId == null,
+                                onClick = { confirmation = row },
+                                enabled = state.busyId == null && row.blockedAtIso != null && !state.loading,
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
                                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,

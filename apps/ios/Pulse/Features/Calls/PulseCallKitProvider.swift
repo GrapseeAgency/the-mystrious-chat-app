@@ -15,8 +15,7 @@ import Combine
 //       answer arrival → reportOutgoingCall(startedConnectingAt) / connected
 //       end            → reportCall(endedAt:reason:)
 //     The CXProviderDelegate ACTIONS drive the engines (answer → accept /
-//     join, end → decline/end/leave, mute → track flip, hold → honest
-//     mute-based hold), so the system call UI and the in-app UI can never
+//     join, end → decline/end/leave, mute → the owned mic track), so the system call UI and the in-app UI can never
 //     disagree.
 //
 //   • No double-ring: while CallKit owns the INCOMING presentation
@@ -54,8 +53,6 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         let outgoing: Bool
         var reportedConnecting = false
         var reportedConnected = false
-        /// Tri-state for the honest hold approximation (nil = untouched).
-        var mutedForHold = false
     }
 
     private var provider: CXProvider?
@@ -256,6 +253,7 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
         update.remoteHandle = CXHandle(type: .generic, value: callerName)
         update.localizedCallerName = callerName
         update.hasVideo = hasVideo
+        update.supportsHolding=false
         ownsIncomingPresentation = true
         ensureProvider().reportNewIncomingCall(with: uuid, update: update) { [weak self] error in
             Task { @MainActor in
@@ -303,6 +301,12 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
                     self.ensureProvider().reportCall(with: uuid, endedAt: Date(), reason: .remoteEnded)
                     return
                 }
+                let update=CXCallUpdate()
+                update.supportsHolding=false
+                update.remoteHandle=CXHandle(type:.generic,value:callerName)
+                update.localizedCallerName=callerName
+                update.hasVideo=hasVideo
+                self.ensureProvider().reportCall(with:uuid,updated:update)
                 if self.live?.reportedConnecting != true {
                     self.ensureProvider().reportOutgoingCall(with: uuid, startedConnectingAt: Date())
                     self.live?.reportedConnecting = true
@@ -398,37 +402,8 @@ public final class PulseCallKitCoordinator: NSObject, ObservableObject {
     }
 
     func performMuteAction(uuid: UUID, muted: Bool) -> Bool {
-        guard let info = live, info.uuid == uuid, ownsEngineCall(info) else { return false }
-        if info.isGroup {
-            guard let group = groupEngine else { return false }
-            // Toggle when micEnabled == muted → lands on micEnabled == !muted.
-            if group.micEnabled == muted { group.toggleMic() }
-        } else if let engine {
-            if engine.micEnabled == muted { engine.toggleMute() }
-        }
-        return true
-    }
-
-    /// Honest hold approximation: the engines have no media pause, so hold
-    /// mutes the mic (remembering the pre-hold state) and unhold restores it.
-    func performHoldAction(uuid: UUID, onHold: Bool) -> Bool {
-        guard var info = live, info.uuid == uuid, ownsEngineCall(info) else { return false }
-        if onHold {
-            guard !info.mutedForHold else { return true }
-            let micEnabledNow: Bool = info.isGroup
-                ? (groupEngine?.micEnabled ?? true)
-                : (engine?.micEnabled ?? true)
-            if micEnabledNow {
-                if info.isGroup { groupEngine?.toggleMic() } else { engine?.toggleMute() }
-                info.mutedForHold = true
-            }
-        } else if info.mutedForHold {
-            let muted = info.isGroup ? groupEngine?.micEnabled == false : engine?.micEnabled == false
-            if muted { if info.isGroup { groupEngine?.toggleMic() } else { engine?.toggleMute() } }
-            info.mutedForHold = false
-        }
-        live = info
-        return true
+        guard let info=live,info.uuid==uuid,ownsEngineCall(info) else{return false}
+        return info.isGroup ? groupEngine?.setMicMuted(muted)==true : engine?.setMicMuted(muted)==true
     }
 
     func providerDidReset() {
@@ -482,10 +457,9 @@ private final class PulseCallKitProviderDelegate: NSObject, CXProviderDelegate {
     }
 
     func provider(_ provider: CXProvider, perform action: CXSetHeldCallAction) {
-        let onHold = action.isOnHold, uuid = action.callUUID
-        Task { @MainActor in
-            if coordinator?.performHoldAction(uuid: uuid, onHold: onHold) == true { action.fulfill() } else { action.fail() }
-        }
+        // Hold isn't implemented. Never emulate it by later restoring an
+        // earlier microphone state over a newer user mute decision.
+        action.fail()
     }
 
     func provider(_ provider: CXProvider, didActivate audioSession: AVAudioSession) {

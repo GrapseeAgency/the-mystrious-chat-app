@@ -13,9 +13,14 @@ func (s *server) roomActivity(w http.ResponseWriter,r *http.Request)error{
  own,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return err};other,err:=readChatPrefs(ctx,tx,peer);if err!=nil{return err}
  var seen *time.Time;seenIDs:=[]string{}
  if own.ReadReceipts&&other.ReadReceipts{
-  if err=tx.QueryRowContext(ctx,"SELECT (SELECT read_at FROM room_reads WHERE room_id=$1 AND account_id=$2)",room,peer).Scan(&seen);err!=nil{return err}
-  rows,e:=tx.QueryContext(ctx,"SELECT m.id FROM messages m JOIN message_observations o ON o.message_id=m.id WHERE m.room_id=$1 AND m.sender_id=$2 AND o.account_id=$3 AND o.source<>'migrated' AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>now()) ORDER BY m.created_at DESC,m.id DESC LIMIT 200",room,owner,peer);if e!=nil{return e}
-  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return e};seenIDs=append(seenIDs,id)};e=rows.Err();rows.Close();if e!=nil{return e}
+  // Never expose the private unread watermark: derive both legacy fields
+  // from the same exact, still-visible public observations.
+  rows,e:=tx.QueryContext(ctx,`SELECT m.id,m.created_at FROM messages m JOIN message_observations o ON o.message_id=m.id
+   WHERE m.room_id=$1 AND m.sender_id=$2 AND o.account_id=$3 AND o.source IN ('visible','all')
+    AND o.receipt_shared IS DISTINCT FROM false AND `+liveMessage+`
+    AND NOT EXISTS(SELECT 1 FROM native_mask_messages masked WHERE masked.message_id=m.id)
+   ORDER BY m.created_at DESC,m.id DESC LIMIT 200`,room,owner,peer);if e!=nil{return e}
+  for rows.Next(){var id string;var created time.Time;if e=rows.Scan(&id,&created);e!=nil{rows.Close();return e};if len(seenIDs)==0{seen=&created};seenIDs=append(seenIDs,id)};e=rows.Err();rows.Close();if e!=nil{return e}
  }
  var typing bool
  if other.TypingVisible{
@@ -34,6 +39,11 @@ func (s *server) typing(w http.ResponseWriter,r *http.Request)error{
  var visible bool
  if err=tx.QueryRowContext(ctx,"SELECT presence<>'invisible' FROM accounts WHERE id=$1",owner).Scan(&visible);err!=nil{return err}
  active:=b.Active&&p.TypingVisible&&visible
+ if active&&nativeGroupID(room){
+  var masked bool
+  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM native_mask_sessions WHERE room_id=$1 AND owner_id=$2 AND ended_at IS NULL)",room,owner).Scan(&masked);err!=nil{return err}
+  active=!masked
+ }
  if active{
   if _,err=tx.ExecContext(ctx,"INSERT INTO room_typing(room_id,account_id,expires_at) VALUES($1,$2,now()+interval '5 seconds') ON CONFLICT(room_id,account_id) DO UPDATE SET expires_at=excluded.expires_at",room,owner);err!=nil{return err}
  }else{

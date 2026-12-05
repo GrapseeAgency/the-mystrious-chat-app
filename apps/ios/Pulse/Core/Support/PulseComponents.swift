@@ -56,29 +56,36 @@ public struct PulseAvatar: View {
     }
 }
 
-/// Three drifting dots for "typing…" - bouncy ease, respects nothing since it
-/// is content signaling, but scales down under Reduce Motion instead of animating.
+/// Three nonverbal typing beats; the adjacent label owns accessibility.
 public struct TypingDotsView: View {
-    @State private var animating = false
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.scenePhase) private var phase
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced=false
 
     public init() {}
 
     public var body: some View {
-        HStack(spacing: 3) {
-            ForEach(0..<3, id: \.self) { index in
-                Circle()
-                    .fill(PulseTheme.emberOnline)
-                    .frame(width: 5, height: 5)
-                    .offset(y: animating ? -2.5 : 1.5)
-                    .animation(
-                        .easeInOut(duration: 0.45)
-                            .repeatForever()
-                            .delay(Double(index) * 0.15),
-                        value: animating,
-                    )
+        Group {
+            if systemReduced || appReduced || intensity == .still || phase != .active {
+                dots(at:nil)
+            } else {
+                TimelineView(.animation(minimumInterval:1.0/30.0)) { frame in
+                    dots(at:frame.date.timeIntervalSinceReferenceDate)
+                }
             }
-        }
-        .onAppear { animating = true }
+        }.accessibilityHidden(true)
+    }
+
+    private func dots(at time:Double?) -> some View {
+        HStack(spacing:3){
+            ForEach(0..<3,id:\.self){index in
+                let intensity=time.map{(cos(($0/1.16-Double(index)*0.16)*2*Double.pi)+1)/2} ?? 0.8
+                Circle().fill(PulseTheme.emberOnline).frame(width:4,height:4)
+                    .opacity(0.52+intensity*0.48)
+                    .offset(y:time==nil ? 0 : CGFloat(-intensity*(self.intensity == .gentle ? 0.8 : 2)))
+            }
+        }.frame(height:10)
     }
 }
 

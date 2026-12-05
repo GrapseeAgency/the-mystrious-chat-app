@@ -162,7 +162,7 @@ func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(str
 
 type nativePushMessage struct {
  platform,environment,token,room,message,recipient,kind string
- callID,callMode string
+ callID,callMode,soundPack string
  expiresAt time.Time
  sound,vibrate,quiet,priority bool
 }
@@ -196,7 +196,10 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   if err!=nil{return nativePushResult{retry:true}}
   aps:=map[string]any{"alert":map[string]string{"title":data["title"],"body":data["body"]},"content-available":1,"category":"PULSE_MSG"}
   if oneOf(n.kind,"gcall","call"){delete(aps,"category");delete(aps,"content-available")}
-  if n.sound{aps["sound"]="default"}
+  if n.sound{
+   aps["sound"]="default"
+   if !oneOf(n.kind,"gcall","call","read-state"){aps["sound"]=nativeAPNSMessageSound(n.soundPack)}
+  }
   pushType,priority:="alert","10"
   if n.quiet&&!n.priority||n.kind=="read-state"{
    aps=map[string]any{"content-available":1}

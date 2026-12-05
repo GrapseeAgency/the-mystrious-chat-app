@@ -16,6 +16,18 @@ export function quoteDisclosure(parent: { content: string; deletedAt: Date | nul
   return { content: deleted ? '' : parent.viewOnce ? 'View-once message' : parent.content, deleted }
 }
 
+/** Prevent a derived preview from displaying a covered Magic Gesture body. */
+export function isCoveredMagicPayload(raw: string | null): boolean {
+  if (!raw || raw.length > 2048) return false
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed) &&
+      (parsed as Record<string, unknown>).effect === 'magic'
+  } catch {
+    return false
+  }
+}
+
 /** Quotes are independent cached disclosures: include their own privacy bounds,
  * never the represented account name for anonymous or machine-authored rows. */
 export function quoteSnippet(parent: {
@@ -31,8 +43,10 @@ export function quoteSnippet(parent: {
   const expiresAt = deadlines.length ? new Date(Math.min(...deadlines.map(d => d.getTime()))) : null
   const disclosure = quoteDisclosure({ ...parent, expiresAt, deletedAt: invalid ? now : parent.deletedAt }, now)
   const senderName = disclosure.deleted ? 'Unavailable message' : messageDisplayName(parent)
-  return { id: parent.id, ...disclosure, senderName, quoteVersion: 1,
-    expiresAt: expiresAt?.toISOString() ?? null, viewOnce: parent.viewOnce }
+  const magicCovered = !disclosure.deleted && !parent.viewOnce && isCoveredMagicPayload(parent.payload)
+  return { id: parent.id, ...disclosure, content: magicCovered ? 'Magic message' : disclosure.content,
+    senderName, quoteVersion: 1, expiresAt: expiresAt?.toISOString() ?? null,
+    viewOnce: parent.viewOnce, magicCovered }
 }
 
 /** A display caption, not a guarantee that the wire sender account is anonymous. */

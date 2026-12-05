@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import app.pulse.core.audio.AudioOwnership
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.NativeVoiceBio
@@ -76,15 +77,12 @@ private suspend fun recordIntro(stop: AtomicBoolean): ByteArray = withContext(Di
     }
 }
 
-private suspend fun playIntro(bytes: ByteArray) = withContext(Dispatchers.IO) {
+internal suspend fun playCanonicalProfileAudio(outputLease:ProfileAudioOutput,bytes: ByteArray, activitySession: String? = null) = withContext(Dispatchers.IO) {
     check(bytes.size in 16_044..480_044 && bytes.size % 2 == 0)
     val wave = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
     check(String(bytes, 0, 4, Charsets.US_ASCII) == "RIFF" && String(bytes, 36, 4, Charsets.US_ASCII) == "data" &&
         wave.getInt(24) == voiceRate && wave.getShort(22).toInt() == 1 && wave.getShort(34).toInt() == 16 &&
         wave.getInt(40) == bytes.size - 44)
-    val ownership = UUID.randomUUID().toString()
-    val job = currentCoroutineContext()[Job]
-    check(AudioOwnership.shared.acquirePlayback(ownership) { job?.cancel() }) { "Audio is in use." }
     var output: AudioTrack? = null
     try {
         val frames = ShortArray((bytes.size - 44) / 2) { wave.getShort(44 + 2 * it) }
@@ -93,11 +91,12 @@ private suspend fun playIntro(bytes: ByteArray) = withContext(Dispatchers.IO) {
             AudioFormat.ENCODING_PCM_16BIT, bytes.size - 44, AudioTrack.MODE_STATIC)
         output = track
         check(track.state == AudioTrack.STATE_INITIALIZED && track.write(frames, 0, frames.size) == frames.size)
-        track.play()
+        currentCoroutineContext().ensureActive()
+        outputLease.start(track,activitySession)
         delay((bytes.size - 44) * 1000L / (2 * voiceRate) + 200L)
     } finally {
-        output?.let { runCatching { it.stop() }; it.release() }
-        AudioOwnership.shared.release(ownership)
+        outputLease.close()
+        output?.let { runCatching { it.stop() }; runCatching { it.release() } }
     }
 }
 
@@ -114,6 +113,9 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     var receipt by remember(bound, subject, epoch) { mutableStateOf<NativeVoiceBio?>(null) }
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
     var uploadKey by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
+    var candidateRevision by remember(bound, subject, epoch) { mutableStateOf<Long?>(null) }
+    var mutationVersion by remember(bound, subject, epoch) { mutableStateOf(0L) }
+    var permissionRequested by remember(bound, subject, epoch) { mutableStateOf(false) }
     var visibility by remember(bound, subject, epoch) { mutableStateOf("private") }
     var error by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var recording by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
@@ -123,9 +125,11 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     val stopRecording = remember(bound, subject, epoch) { AtomicBoolean(false) }
 
     suspend fun refresh() {
+        val version = mutationVersion
         val next = bound.nativeVoiceBio(subject).getOrNull()
         currentCoroutineContext().ensureActive()
-        if (!owns()) return
+        if (!owns() || version != mutationVersion || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        if (next?.settings?.canRecord != true) recording?.cancel()
         if (receipt?.clip != next?.clip) { playback?.cancel(); playback = null }
         if (candidate == null && receipt?.settings?.revision != next?.settings?.revision) {
             visibility = next?.settings?.visibility ?: "private"
@@ -134,16 +138,18 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     }
 
     fun startRecording() {
-        if (!owns() || recording != null || mutation != null || receipt?.settings?.canRecord != true ||
+        val settings = receipt?.settings ?: return
+        if (!owns() || !own || recording != null || mutation != null || !settings.canRecord ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
         playback?.cancel(); playback = null
-        stopRecording.set(false); error = null; candidate = null; uploadKey = null
+        stopRecording.set(false); error = null; candidate = null; uploadKey = null; candidateRevision = null
         recording = scope.launch {
             try {
                 val result = recordIntro(stopRecording)
                 if (owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     candidate = result
+                    candidateRevision = settings.revision
                     uploadKey = UUID.randomUUID().toString()
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -153,41 +159,49 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     }
 
     val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) startRecording() else if (owns()) error = "Allow microphone access to record an intro."
+        val wasRequested = permissionRequested
+        permissionRequested = false
+        if (wasRequested && owns()) error = if (granted) "Tap Record intro to start." else "Allow microphone access to record an intro."
     }
 
     fun play(clip: NativeVoiceBioClip? = null, local: ByteArray? = null) {
-        if (!owns() || playback != null || recording != null || mutation != null) return
+        if (!owns() || playback != null || recording != null || mutation != null ||
+            !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         error = null
         playback = scope.launch {
             try {
-                val bytes = local ?: bound.nativeVoiceBioBytes(subject, checkNotNull(clip)).getOrThrow()
-                if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
-                if (clip != null && receipt?.clip != clip) return@launch
-                playIntro(bytes)
+                withProfileAudioOutput(context){output->
+                    val bytes=local ?: bound.nativeVoiceBioBytes(subject,checkNotNull(clip)).getOrThrow()
+                    if(owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                        (clip==null || receipt?.clip==clip))playCanonicalProfileAudio(output,bytes)
+                }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (owns()) error = "This recording couldn’t be played." }
             finally { if (owns() && playback === currentCoroutineContext()[Job]) playback = null }
         }
     }
 
-    fun save(settings: NativeVoiceBioSettings, remove: Boolean, keep: Boolean) {
-        if (!owns() || mutation != null || recording != null) return
+    fun save(settings: NativeVoiceBioSettings, remove: Boolean, keep: Boolean, makePrivate: Boolean = false) {
+        if (!owns() || !own || mutation != null || recording != null ||
+            !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
+            receipt?.settings?.revision != settings.revision) return
+        if (!remove && !keep && (candidateRevision != settings.revision || !settings.canRecord)) return
         val local = if (remove || keep) null else candidate ?: return
-        val chosen = if (remove) "private" else visibility
+        val chosen = if (remove || makePrivate) "private" else visibility
         val key = uploadKey
         playback?.cancel(); playback = null; error = null
+        mutationVersion++
         mutation = scope.launch {
             try {
                 val path = local?.let { bytes ->
                     val dataUrl = withContext(Dispatchers.Default) { "data:audio/wav;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP) }
                     bound.stageNativeVoiceBio(dataUrl,checkNotNull(key)).getOrThrow()
                 }
-                if (!owns()) return@launch
+                if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                 val updated = bound.saveNativeVoiceBio(path, keep, chosen, settings.revision).getOrThrow()
-                if (!owns()) return@launch
+                if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                 receipt = updated
-                candidate = null; uploadKey = null
+                candidate = null; uploadKey = null; candidateRevision = null
                 visibility = updated.settings?.visibility ?: "private"
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
@@ -199,16 +213,22 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         }
     }
 
-    LaunchedEffect(bound, subject, epoch) {
-        while (owns()) {
-            if (mutation == null && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) refresh()
-            delay(15_000)
+    LaunchedEffect(bound, subject, epoch, lifecycle, mutation != null) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (owns()) {
+                if (mutation == null) refresh()
+                delay(15_000)
+            }
         }
     }
     DisposableEffect(bound, subject, epoch, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                recording?.cancel(); playback?.cancel()
+                receipt = null; removal = false
+            }
             if (event == Lifecycle.Event.ON_STOP) {
-                recording?.cancel(); playback?.cancel(); candidate = null; uploadKey = null
+                candidate = null; uploadKey = null; candidateRevision = null
             }
         }
         lifecycle.addObserver(observer)
@@ -234,14 +254,18 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             TextButton(onClick = {
                 if (recording != null) stopRecording.set(true)
                 else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startRecording()
-                else mic.launch(Manifest.permission.RECORD_AUDIO)
+                else { permissionRequested = true; mic.launch(Manifest.permission.RECORD_AUDIO) }
             }, enabled = mutation == null) { Text(if (recording == null) "Record intro" else "Finish recording", color = if (recording == null) BotanicalChrome.accent else SubPageInk.Rose400) }
             if (candidate != null) {
                 TextButton(onClick = { if (playback != null) playback?.cancel() else play(local = candidate) },
                     enabled = mutation == null) { Text(if (playback == null) "Preview recording" else "Stop preview") }
+                val stale = candidateRevision != settings.revision
+                if (stale) Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.",
+                    color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { save(settings, false, false) }, enabled = mutation == null) { Text("Publish") }
-                    TextButton(onClick = { playback?.cancel(); candidate = null; uploadKey = null }, enabled = mutation == null) { Text("Discard", color = MaterialTheme.colorScheme.error) }
+                    Button(onClick = { save(settings, false, false) }, enabled = mutation == null && !stale) { Text("Publish") }
+                    TextButton(onClick = { playback?.cancel(); candidate = null; uploadKey = null; candidateRevision = null },
+                        enabled = mutation == null) { Text("Discard", color = MaterialTheme.colorScheme.error) }
                 }
             } else if (settings.hasRecording && settings.visibility != visibility) {
                 TextButton(onClick = { save(settings, false, true) }, enabled = mutation == null) { Text("Save visibility") }
@@ -249,6 +273,10 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             Text("Up to 15 seconds.", color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
         }
         if (own && settings?.hasRecording == true) {
+            if (!settings.canRecord && settings.visibility == "connections") {
+                TextButton(onClick = { save(settings, remove = false, keep = true, makePrivate = true) },
+                    enabled = mutation == null) { Text("Keep recording, make private") }
+            }
             TextButton(onClick = { removal = true }, enabled = mutation == null) { Text("Remove voice bio", color = MaterialTheme.colorScheme.error) }
             if (removal) AlertDialog(
                 onDismissRequest = { removal = false },

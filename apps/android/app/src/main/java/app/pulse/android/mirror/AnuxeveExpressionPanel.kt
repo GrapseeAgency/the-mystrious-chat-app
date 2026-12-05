@@ -1,7 +1,19 @@
 package app.pulse.android.mirror
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.animation.core.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
@@ -32,10 +44,16 @@ import kotlinx.coroutines.launch
 private fun auraColor(aura:String)=when(aura){
     "amber"->Color(0xFFD6AD66);"jade"->Color(0xFF72B5A1);"moon"->Color(0xFFA8B9EC);"rose"->Color(0xFFD8A2B3);"pulse"->Color(0xFF9772E8);"diamond"->Color(0xFF85DCEC);else->Color(0xFF87909B)
 }
+private fun treatmentCanChangeLegacyGradient(draft:AnuxeveProfileExpression, current:AnuxeveProfileExpression)=
+    (draft.bioStyle=="gradient")!=(current.bioStyle=="gradient")
+
 private fun human(value:String)=value.replaceFirstChar{it.uppercase()}
 
 @Composable
-internal fun AnuxeveExpressionPanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier){
+internal fun AnuxeveExpressionPanel(
+    repository:PulseRepository, viewer:String, subject:String, modifier:Modifier=Modifier,
+    onStyle: ((AnuxeveProfileExpression?) -> Unit)? = null,
+){
     val own=viewer==subject
     val epoch=repository.attachmentSessionKey()
     val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
@@ -45,18 +63,45 @@ internal fun AnuxeveExpressionPanel(repository:PulseRepository,viewer:String,sub
     var actionError by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
     var busy by remember(bound,subject,epoch){mutableStateOf(false)}
     var retry by remember(bound,subject,epoch){mutableStateOf(0)}
+    var foregroundEpoch by remember(bound,subject,epoch){mutableStateOf(0L)}
+    var visitorReceipt by remember(bound,subject,epoch){mutableStateOf(0L)}
     val scope=rememberCoroutineScope()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     fun current()=epoch!=null && repository.attachmentSessionKey()==epoch && bound.viewerId==viewer
     suspend fun refresh(){
-        if(!current())return
+        if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        val phase=foregroundEpoch
         val result=bound.anuxeveExpression(subject)
         currentCoroutineContext().ensureActive()
-        if(!current())return
-        result.fold(onSuccess={receipt=it;error=null},onFailure={receipt=null;error=it.message?:"Profile expression unavailable."})
+        if(!current()||foregroundEpoch!=phase||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        result.fold(onSuccess={receipt=it;error=null;if(!own)visitorReceipt++},
+            onFailure={receipt=null;error=it.message?:"Profile expression unavailable."})
     }
-    LaunchedEffect(bound,subject,epoch,retry,busy){
+    val latestStyleCallback by rememberUpdatedState(onStyle)
+    LaunchedEffect(bound,subject,epoch,retry,busy,lifecycle){
         if(busy)return@LaunchedEffect
-        while(current()){refresh();delay(15000)}
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while(current()){refresh();delay(15000)}
+        }
+    }
+    LaunchedEffect(visitorReceipt, bound, subject, epoch){
+        if(own||receipt==null)return@LaunchedEffect
+        val version=visitorReceipt
+        delay(25_000)
+        if(current()&&visitorReceipt==version)receipt=null
+    }
+    LaunchedEffect(receipt?.style, subject, epoch){
+        if(current())latestStyleCallback?.invoke(receipt?.style.takeIf{lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)})
+    }
+    DisposableEffect(bound, subject, epoch, lifecycle) {
+        val observer=LifecycleEventObserver { _, event ->
+            if(event==Lifecycle.Event.ON_PAUSE){
+                foregroundEpoch++; receipt=null; error=null
+                if(current())latestStyleCallback?.invoke(null)
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); latestStyleCallback?.invoke(null) }
     }
     val loaded=receipt
     if(!current()||(loaded==null&&(!own||error==null)))return
@@ -65,7 +110,12 @@ internal fun AnuxeveExpressionPanel(repository:PulseRepository,viewer:String,sub
             Text(error.orEmpty(),color=BotanicalChrome.muted)
             TextButton(onClick={retry++}){Text("Retry", color = BotanicalChrome.accent)}
         }else{
-            val style=draft?:loaded.style
+            val original=draft
+            val style=original?.let{loaded.allowedDraft(it)}?:loaded.style
+            val stale=original!=null&&original.revision!=loaded.style.revision
+            val accessChanged=original!=null&&(original.aura!=style.aura||original.bioStyle!=style.bioStyle||
+                original.layout!=style.layout||original.nameMotion!=style.nameMotion||original.bioFont!=style.bioFont||
+                original.bioGradient!=style.bioGradient||original.bioAnimated!=style.bioAnimated)
             Row(verticalAlignment=Alignment.CenterVertically){
                 Text("Profile expression",color=MirrorArt.Text,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
                 if(own)TextButton(enabled=!busy,onClick={draft=if(draft==null)loaded.style else null;actionError=null}){Text(if(draft==null)"Customize" else "Cancel", color = BotanicalChrome.accent)}
@@ -74,18 +124,77 @@ internal fun AnuxeveExpressionPanel(repository:PulseRepository,viewer:String,sub
             if(own&&draft!=null){
                 ExpressionChoices("Mood",loaded.options?.moods?:listOf("none","calm","joyful","reflective","focused","dreamy"),style.mood,!busy){draft=style.copy(mood=it)}
                 ExpressionChoices("Aura",loaded.options?.auras?:listOf("none","amber","jade","moon","rose"),style.aura,!busy){draft=style.copy(aura=it)}
-                ExpressionChoices("Bio typography",loaded.options?.bios?:listOf("plain","serif","mono"),style.bioStyle,!busy){draft=style.copy(bioStyle=it)}
+                val fonts=loaded.options?.confirmedBioFonts.orEmpty()
+                if(fonts.isNotEmpty()&&style.bioFont!=null){
+                    ExpressionChoices("Bio font",fonts,style.bioFont.orEmpty(),!busy){draft=style.copy(bioFont=it)}
+                }
+                val bios=loaded.options?.bios?:listOf("plain","serif","mono")
+                val treatmentReady=loaded.options?.bioTreatment==true&&style.bioGradient!=null&&style.bioAnimated!=null
+                if(style.bioFont==null||style.bioFont=="legacy"){
+                    val legacyBios=if(treatmentReady)bios.filterNot{it=="gradient"} else bios
+                    val legacyStyle=if(treatmentReady&&style.bioStyle=="gradient")"plain" else style.bioStyle
+                    ExpressionChoices("Bio typography",legacyBios,legacyStyle,!busy){option->
+                        if(option!=legacyStyle)draft=style.copy(bioStyle=option)
+                    }
+                }else if(!treatmentReady&&"gradient" in bios){
+                    val activeEffect=if(style.bioStyle=="gradient")"gradient" else "solid"
+                    ExpressionChoices("Bio effect",listOf("solid","gradient"),activeEffect,!busy){effect->
+                        if(effect!=activeEffect)draft=style.copy(bioStyle=if(effect=="gradient")"gradient" else "plain")
+                    }
+                }
+                if(treatmentReady){
+                    Row(verticalAlignment=Alignment.CenterVertically){
+                        Text("Gradient bio text",modifier=Modifier.weight(1f))
+                        Switch(checked=style.bioGradient==true,enabled=!busy,onCheckedChange={draft=style.copy(bioGradient=it)})
+                    }
+                    if(loaded.options?.bioAnimation==true){
+                        Row(verticalAlignment=Alignment.CenterVertically){
+                            Text("Animate bio text",modifier=Modifier.weight(1f))
+                            Switch(checked=style.bioAnimated==true,enabled=!busy,onCheckedChange={draft=style.copy(bioAnimated=it)})
+                        }
+                    }
+                }
+                loaded.options?.layouts?.takeIf { it.isNotEmpty() }?.let { options ->
+                    ExpressionChoices("Layout",options,style.layout ?: "classic",!busy){draft=style.copy(layout=it)}
+                }
+                if(loaded.options?.nameMotion==true){
+                    Row(verticalAlignment=Alignment.CenterVertically,
+                        horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        Text("Animate profile handle",modifier=Modifier.weight(1f))
+                        Switch(checked=style.nameMotion==true,enabled=!busy,
+                            onCheckedChange={draft=style.copy(nameMotion=it)})
+                    }
+                }
+                if (loaded.options?.avatarExpression == true) {
+                    Row(verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Show the mood you choose on your avatar", modifier = Modifier.weight(1f))
+                        Switch(checked = style.avatarExpression == true, enabled = !busy,
+                            onCheckedChange = { draft = style.copy(avatarExpression = it) })
+                    }
+                    Text("Uses only your chosen mood and profile expression visibility. No face analysis or microphone input.",
+                        color = MirrorArt.TextSoft, fontSize = 12.sp)
+                }
                 ExpressionChoices("Visibility",listOf("private","connections"),style.visibility,!busy){draft=style.copy(visibility=it)}
                 Text("Private by default. Connections can see your expression only if you choose Connections. Your existing bio has its own visibility rules.",color=MirrorArt.TextSoft,fontSize=12.sp)
-                Button(enabled=!busy,onClick={
-                    if(!current())return@Button
-                    val requested=draft?:return@Button
+                if(stale)Text("Expression changed elsewhere. Cancel and reopen this editor before saving.",color=MirrorArt.TextSoft)
+                else if(accessChanged)Text("Access changed. Only options still available will be saved.",color=MirrorArt.TextSoft)
+                Button(enabled=!busy&&!stale,onClick={
+                    if(!current()||stale||draft==null||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@Button
+                    val phase=foregroundEpoch
+                    val legacyGradientChanges = treatmentCanChangeLegacyGradient(style, loaded.style)
+                    val requested=style.copy(
+                        bioFont=style.bioFont.takeUnless{it==loaded.style.bioFont},
+                        bioGradient=style.bioGradient.takeUnless{it==loaded.style.bioGradient&&!legacyGradientChanges},
+                        bioAnimated=style.bioAnimated.takeUnless{it==loaded.style.bioAnimated&&
+                            (!legacyGradientChanges||loaded.options?.bioAnimation!=true)},
+                    )
                     busy=true;actionError=null
                     scope.launch{
                         try{
                             val result=bound.anuxeveExpressionSave(requested)
                             currentCoroutineContext().ensureActive()
-                            if(!current())return@launch
+                            if(!current()||foregroundEpoch!=phase||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
                             result.fold(onSuccess={receipt=it;draft=null},onFailure={actionError=it.message?:"Expression not confirmed. Cancel and refresh before retrying."})
                         }finally{busy=false}
                     }
@@ -123,6 +232,212 @@ private fun ExpressionArt(style:AnuxeveProfileExpression,bio:String){
             listOf(51f to 25f,148f to 69f,159f to 29f,43f to 64f).forEach{(x,y)->drawCircle(tint.copy(alpha=.65f),1.7f*scale,point(x,y))}
         }
         if(style.mood!="none")Text(human(style.mood),color=tint,fontWeight=FontWeight.SemiBold)
-        if(bio.isNotBlank())Text(bio,color=if(style.bioStyle=="gradient")tint else MirrorArt.Text,fontFamily=when(style.bioStyle){"serif"->FontFamily.Serif;"mono"->FontFamily.Monospace;else->FontFamily.Default},textAlign=TextAlign.Center,fontSize=14.sp)
+        if (bio.isNotBlank()) ProfileBioText(bio, style.bioStyle, MirrorArt.Text, tint, align = TextAlign.Center, typeface = style.bioFont, useGradient = style.bioGradient, animate = style.bioAnimated)
     }
+}
+
+
+@Composable
+internal fun ProfileAvatarAura(style: AnuxeveProfileExpression?, modifier: Modifier = Modifier) {
+    Box(modifier) {
+        ProfileAuraRing(style, Modifier.matchParentSize())
+        if (style?.avatarExpression == true && style.mood != "none") {
+            MoodAvatarMark(style.mood, style.avatarMotion == true,
+                Modifier.align(Alignment.BottomStart).padding(2.dp))
+        }
+    }
+}
+
+@Composable
+private fun ProfileAuraRing(style: AnuxeveProfileExpression?, modifier: Modifier) {
+    val aura = style?.aura?.takeUnless { it == "none" } ?: return
+    val tint = auraColor(aura)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val state by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val animate = state.isAtLeast(Lifecycle.State.RESUMED) &&
+        !app.pulse.ui.LocalPulseReducedMotion.current && aura in setOf("pulse", "diamond")
+    val angle = if (animate) {
+        val animation = rememberInfiniteTransition(label = "profile aura")
+        animation.animateFloat(0f, 360f, infiniteRepeatable(tween(6200, easing = LinearEasing)), label = "light").value
+    } else 0f
+    var touch by remember(aura) { mutableStateOf(0L) }
+    val glow = remember { Animatable(0f) }
+    LaunchedEffect(touch, animate) {
+        if (touch == 0L || !animate || aura != "diamond") {
+            glow.snapTo(0f)
+        } else {
+            glow.snapTo(1f)
+            glow.animateTo(0f, tween(620, easing = LinearOutSlowInEasing))
+        }
+    }
+    val surface = if (aura == "diamond" && animate) modifier
+        .clip(CircleShape)
+        .semantics { contentDescription = "Pulse the profile aura" }
+        .clickable(role = Role.Button, onClickLabel = "Pulse aura") { touch++ }
+    else modifier
+    Canvas(surface) {
+        val radius = size.minDimension / 2 - 2.dp.toPx()
+        if (radius <= 0f) return@Canvas
+        if (aura in setOf("pulse", "diamond")) {
+            val brush = Brush.sweepGradient(listOf(tint.copy(alpha = .38f), tint, Color.White.copy(alpha = .94f), tint.copy(alpha = .38f)))
+            drawCircle(tint.copy(alpha = .22f), radius + 2.dp.toPx(), style = Stroke(3.dp.toPx()))
+            val bloom = glow.value
+            if (bloom > 0f) drawCircle(tint.copy(alpha = bloom * .64f), radius - 1.dp.toPx(),
+                style = Stroke((2f + 3f * bloom).dp.toPx()))
+            drawArc(brush, angle, 330f, false, topLeft = center - Offset(radius, radius),
+                size = Size(radius * 2, radius * 2), style = Stroke(2.8.dp.toPx()))
+        } else {
+            drawCircle(tint.copy(alpha = .86f), radius, style = Stroke(2.dp.toPx()))
+        }
+    }
+}
+
+/** Profile-only, owner-authored expression. Does not inspect a photo or the microphone. */
+@Composable
+private fun MoodAvatarMark(mood: String, animationEntitled: Boolean, modifier: Modifier = Modifier) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val canMove = animationEntitled && phase.isAtLeast(Lifecycle.State.RESUMED) &&
+        !app.pulse.ui.LocalPulseReducedMotion.current
+    val pulse = remember { Animatable(1f) }
+    LaunchedEffect(mood, canMove) {
+        if (canMove) {
+            pulse.snapTo(0.87f)
+            pulse.animateTo(1f, tween(320, easing = LinearOutSlowInEasing))
+        } else pulse.snapTo(1f)
+    }
+    val tint = profileMoodTint(mood).let { if (mood == "dark") Color(0xFFBAAACE) else it }
+    Canvas(modifier.size(27.dp).semantics { contentDescription = "Profile mood: ${human(mood)}" }) {
+        val radius = size.minDimension / 2f * pulse.value
+        val edge = radius * 0.89f
+        drawCircle(Color(0xFF201D28), radius)
+        drawCircle(tint.copy(alpha = .74f), edge, style = Stroke(radius * .09f))
+        val eyeY = center.y - radius * .16f
+        for (side in listOf(-1, 1)) {
+            val x = center.x + side * radius * .25f
+            if (mood in setOf("dreamy", "calm", "dreamcore")) {
+                drawLine(tint, Offset(x - .11f * radius, eyeY), Offset(x + .11f * radius, eyeY),
+                    .10f * radius, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            } else drawCircle(tint, radius * .10f, Offset(x, eyeY))
+        }
+        val mouth = Path().apply {
+            moveTo(center.x - radius * .26f, center.y + radius * .18f)
+            val tilt = if (mood in setOf("joyful", "vibrant")) .48f else if (mood in setOf("focused", "dark")) .18f else .32f
+            quadraticBezierTo(center.x, center.y + radius * tilt, center.x + radius * .26f, center.y + radius * .18f)
+        }
+        drawPath(mouth, tint, style = Stroke(.105f * radius, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+    }
+}
+
+internal fun profileMoodTint(mood: String?): Color = when (mood) {
+    "calm" -> Color(0xFFBDD2C8)
+    "joyful" -> Color(0xFFE6B678)
+    "reflective" -> Color(0xFF8099BD)
+    "focused" -> Color(0xFFB9C4A4)
+    "dreamy" -> Color(0xFFC3A0CC)
+    "vibrant" -> Color(0xFFEB986E)
+    "dark" -> Color(0xFF29213F)
+    "dreamcore" -> Color(0xFF9892CA)
+    else -> Color.Transparent
+}
+
+@Composable
+internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier){
+    val epoch=repository.attachmentSessionKey()
+    val account=remember(repository,epoch,viewer){repository.boundToCurrentAccount()}
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val scope=rememberCoroutineScope()
+    val own=viewer==subject
+    var status by remember(account,epoch,subject){mutableStateOf<app.pulse.protocol.AnuxeveActivityPresence?>(null)}
+    var pending by remember(account,epoch,subject){mutableStateOf<Triple<Boolean,Long,String>?>(null)}
+    var busy by remember(account,epoch,subject){mutableStateOf(false)}
+    var confirm by remember(account,epoch,subject){mutableStateOf(false)}
+    var failed by remember(account,epoch,subject){mutableStateOf(false)}
+    var retry by remember(account,epoch,subject){mutableStateOf(0)}
+    fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&account.viewerId==viewer
+    LaunchedEffect(account,epoch,subject,lifecycle,busy,retry){
+        if(busy)return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+            try{
+                while(current()){
+                    val result=account.nativeActivity(subject)
+                    currentCoroutineContext().ensureActive()
+                    if(!current())break
+                    status=result.getOrNull()
+                    delay(if(own)15_000L else 10_000L)
+                }
+            }finally{if(!own)status=null}
+        }
+    }
+    fun setSharing(enabled:Boolean){
+        val revision=status?.revision?:pending?.second?:return
+        if(!current()||busy||enabled&&status?.eligible!=true)return
+        val attempt=pending?.takeIf{it.first==enabled&&it.second==revision}
+            ?:Triple(enabled,revision,java.util.UUID.randomUUID().toString())
+        pending=attempt;busy=true;failed=false
+        scope.launch {
+            try{
+                val result=account.setNativeActivitySharing(attempt.first,attempt.second,attempt.third)
+                currentCoroutineContext().ensureActive()
+                if(!current())return@launch
+                result.onSuccess{status=it;pending=null}.onFailure{failed=true}
+            }finally{busy=false}
+        }
+    }
+    if(!own){
+        val label=when(status?.activity){
+            "anuxeve"->"Using Anuxeve";"profile-audio"->"Listening to profile audio";else->return
+        }
+        Text(label,modifier=modifier,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    val state=status
+    if(state==null&&!failed)return
+    Column(modifier.fillMaxWidth().padding(vertical=8.dp)){
+        Text("Activity status",style=MaterialTheme.typography.titleSmall)
+        if(state!=null){
+            Text(when{
+                state.eligible!=true&&state.sharing==true->"Activity isn’t shared while your presence is hidden. Sharing resumes when you show your presence again unless you turn it off here."
+                state.eligible!=true->"Unavailable while your presence is hidden."
+                state.sharing==true->"Your connections can see when you’re using Anuxeve or listening to profile audio."
+                else->"Off. Your connections don’t see your current activity."
+            },style=MaterialTheme.typography.bodySmall)
+            if(state.sharing==true)TextButton(onClick={setSharing(false)},enabled=!busy){Text("Turn off sharing")}
+            else if(state.eligible==true)TextButton(onClick={confirm=true},enabled=!busy){Text("Share activity")}
+        }
+        if(failed){
+            Text("Change not confirmed.",color=MaterialTheme.colorScheme.error)
+            TextButton(onClick={retry++}){Text("Refresh activity status")}
+        }
+        if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+    }
+    if(confirm)AlertDialog(onDismissRequest={confirm=false},title={Text("Share your Anuxeve activity?")},
+        text={Text("Accepted connections can see when you’re using Anuxeve or listening to profile audio. Anuxeve never reads other apps, music titles, or private messages for this.")},
+        confirmButton={TextButton(onClick={confirm=false;setSharing(true)}){Text("Share activity")}},
+        dismissButton={TextButton(onClick={confirm=false}){Text("Cancel")}})
+}
+
+/** The only animation source is the current server-confirmed profile receipt. */
+@Composable
+internal fun PremiumProfileHandle(text:String,color:Color,size:androidx.compose.ui.unit.TextUnit,weight:FontWeight,enabled:Boolean){
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val state by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val reduced=app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+    val gentle=app.pulse.ui.LocalPulseGentleMotion.current
+    val lighting=remember(text){Animatable(0f)}
+    var played by remember(text){mutableStateOf(false)}
+    LaunchedEffect(text,state,enabled,reduced){
+        if(!enabled)played=false
+        if(!enabled||reduced||!state.isAtLeast(Lifecycle.State.RESUMED)){
+            lighting.snapTo(0f);return@LaunchedEffect
+        }
+        if(played){lighting.snapTo(0f);return@LaunchedEffect}
+        played=true
+        lighting.snapTo(0f)
+        lighting.animateTo(0.52f,tween(300,easing=FastOutSlowInEasing))
+        lighting.animateTo(0f,tween(700,easing=FastOutSlowInEasing))
+    }
+    val base=if(enabled&&!reduced&&state.isAtLeast(Lifecycle.State.RESUMED))lighting.value*(if(gentle)0.45f else 1f) else 0f
+    Text(text,color=androidx.compose.ui.graphics.lerp(color,BotanicalChrome.text,base),
+        fontSize=size,fontWeight=weight,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
 }

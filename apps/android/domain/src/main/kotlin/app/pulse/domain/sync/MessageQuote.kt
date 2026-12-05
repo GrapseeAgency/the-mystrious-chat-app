@@ -11,7 +11,7 @@ fun Message.visibleQuote(nowMillis: Long = System.currentTimeMillis()): QuotePre
     if (bounds?.version != 1) return QuotePreview("Reply", "Quoted message unavailable")
     if (bounds.deleted || bounds.expiresAtEpochMs?.let { it <= nowMillis } == true)
         return QuotePreview("Unavailable message", "Quoted message unavailable")
-    return QuotePreview(replyToAuthor ?: "Reply", if (bounds.viewOnce) "View-once message" else replyToBody.orEmpty())
+    return QuotePreview(replyToAuthor ?: "Reply", if (bounds.viewOnce) "View-once message" else if (bounds.magicCovered) "Magic message" else replyToBody.orEmpty())
 }
 
 /** Clear sensitive derived fields, retaining the source id for navigation. */
@@ -21,7 +21,11 @@ fun Message.redactQuote(nowMillis: Long = System.currentTimeMillis()): Message {
     if (bounds?.version != 1) return copy(replyToBody = "", replyToAuthor = "Reply")
     if (bounds.deleted || bounds.expiresAtEpochMs?.let { it <= nowMillis } == true)
         return copy(replyToBody = "", replyToAuthor = "Unavailable message", quoteBounds = bounds.copy(deleted = true))
-    return if (bounds.viewOnce) copy(replyToBody = "View-once message") else this
+    return when {
+        bounds.viewOnce -> copy(replyToBody = "View-once message")
+        bounds.magicCovered -> copy(replyToBody = "Magic message")
+        else -> this
+    }
 }
 
 /** A cached source may tighten a server quote, never certify a legacy snippet
@@ -48,14 +52,18 @@ fun Message.restrictQuote(source: Message?, root: Message? = null, nowMillis: Lo
     val refreshed = sourceEditedAt != null && (bounds.sourceEditedAtEpochMs == null || sourceEditedAt > bounds.sourceEditedAtEpochMs) &&
         source.body.isNotBlank() && !invalid
     val nextBody = if (refreshed && !(bounds.viewOnce || source.viewOnce)) source.body else replyToBody
+    val sourceMask = source.mask?.takeIf { it.isValid() }
     return copy(
         quoteBounds = bounds.copy(deleted = bounds.deleted || invalid,
             viewOnce = bounds.viewOnce || source.viewOnce || source.viewedAt != null, expiresAtEpochMs = expiry,
             sourceEditedAtEpochMs = maxOf(bounds.sourceEditedAtEpochMs ?: Long.MIN_VALUE, sourceEditedAt ?: Long.MIN_VALUE)
                 .takeIf { it != Long.MIN_VALUE },
-            sourceRootId = learnedRoot),
+            sourceRootId = learnedRoot, maskSessionId = sourceMask?.id ?: bounds.maskSessionId,
+            maskRevealAppliedAt = bounds.maskRevealAppliedAt.takeIf { sourceMask == null },
+            magicCovered = bounds.magicCovered || source.magicGesturePreview != null),
         replyToBody = nextBody,
         // A partial/older source must not replace a server-provided anonymous alias with a real account name.
-        replyToAuthor = if (source.anon) source.displayAuthorName else replyToAuthor,
+        replyToAuthor = if (sourceMask != null || (source.anon && bounds.maskRevealAppliedAt == null))
+            source.displayAuthorName else replyToAuthor,
     ).redactQuote(nowMillis)
 }

@@ -130,7 +130,8 @@ struct PulseApp: App {
                     isCurrent: ownsColdWake,
                     send: { read in
                         try await api.markRead(conversationId: read.room, messageId: read.message,
-                            minimumReadAt: read.minimumReadAt, readIntent: read.intent)
+                            minimumReadAt: read.minimumReadAt, readIntent: read.intent,
+                            privateRead: read.shareReceipt != true || !PulsePrefs.storedReceiptOptIn(for: viewer.id))
                     })
             }
             engine.onBadgeRefresh = {

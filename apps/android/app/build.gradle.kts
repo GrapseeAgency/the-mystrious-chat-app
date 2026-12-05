@@ -15,7 +15,14 @@ val pulseVersionName = (project.findProperty("pulseVersionName") as String?) ?: 
 
 android {
     namespace = "app.pulse.android"
+    // The system notification audio route opens these through an asset FD.
+    androidResources { noCompress += "wav" }
     compileSdk = 35
+    // One Unicode qualification table shared by the gateway and both composers.
+    sourceSets.getByName("main").assets.srcDir(project.file("../../../services/anuxeve/emoji"))
+    sourceSets.getByName("main").assets.srcDir(project.file("../../shared/message-effects"))
+    sourceSets.getByName("main").res.srcDir(project.file("../../shared/profile-fonts/res"))
+    sourceSets.getByName("main").assets.srcDir(project.file("../../shared/profile-fonts/licenses"))
 
     defaultConfig {
         // R59 native-audit: -PpulseAppId installs the SAME build side by side

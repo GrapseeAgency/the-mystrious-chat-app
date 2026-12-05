@@ -31,8 +31,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -71,8 +74,15 @@ private val StageBlack = EmberPalette.BackdropBase
 private val BarTrack = Color.White.copy(alpha = 0.32f)
 
 /** {gateway}/api/uploads/{path} - the image-story source (spec §wire). Shared with the composer. */
-internal fun storyImageUrl(imagePath: String): String =
-    PulseEndpoints.http(if (imagePath.startsWith("/api/uploads/")) imagePath else "/api/uploads/" + imagePath.removePrefix("/"))
+internal fun storyImageUrl(imagePath:String,storyId:String?=null):String?{
+    val native=Regex("/api/v2/stories/([a-zA-Z0-9_-]{1,128})/media").matchEntire(imagePath)
+    if(native!=null){
+        val id=native.groupValues[1]
+        return imagePath.takeIf{storyId==null||id==storyId}?.let(PulseEndpoints::http)
+    }
+    val file=imagePath.removePrefix("/api/uploads/").removePrefix("/")
+    return file.takeIf{it.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9._-]{0,180}"))}?.let{PulseEndpoints.http("/api/uploads/$it")}
+}
 
 /**
  * Full-screen story viewer (Wave 4). A thin renderer over the pure
@@ -101,11 +111,9 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     val groups by storiesVm.groups.collectAsStateWithLifecycle()
     val flags by storiesVm.flags.collectAsStateWithLifecycle()
     val machine = remember(startUserId) { StoryViewerStateMachine(startUserId) }
+    val audioPrivacy=rememberStoryAudioPrivacy()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val state by machine.state.collectAsStateWithLifecycle()
-    val viewers by storiesVm.viewers.collectAsStateWithLifecycle()
-    val viewersLoading by storiesVm.viewersLoading.collectAsStateWithLifecycle()
-    val viewersError by storiesVm.viewersError.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
     var deleting by remember { mutableStateOf(false) }
@@ -134,6 +142,17 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     }
 
     val blocked = viewersOpen || constellationTarget != null || confirmDelete || deleting || deleteError != null
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    LaunchedEffect(machine,phase) {
+        if(!phase.isAtLeast(Lifecycle.State.RESUMED))machine.on(StoryViewerInput.LeaveOffFeedStory)
+    }
+    val activePhoto=state.current?.story?.takeIf(::requiresStoryPhoto)
+    val photoVisible=!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)&&session!=null&&storiesVm.acceptsComposer(session)
+    var photoAttempt by remember(activePhoto?.id,activePhoto?.imagePath,session?.owner,photoVisible){mutableStateOf(0)}
+    var photoReady by remember(activePhoto?.id,activePhoto?.imagePath,session?.owner,photoVisible,photoAttempt){mutableStateOf(false)}
+    val waitingForPhoto=activePhoto!=null&&!photoReady
+    val autoBlocked=blocked||waitingForPhoto
+
     LaunchedEffect(machine, lifecycle, groups, flags.loadedOnce) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (isActive) {
@@ -143,14 +162,15 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }
     }
     // Foreground + modal gate is independent of the hold gesture gate.
-    LaunchedEffect(machine, lifecycle, blocked) {
+    LaunchedEffect(machine, lifecycle, autoBlocked) {
         machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
-        if (blocked) return@LaunchedEffect
+        if (autoBlocked) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             machine.on(StoryViewerInput.PlaybackBlocked(false, SystemClock.elapsedRealtime()))
             try {
                 while (isActive) {
-                    if (machine.state.value.current?.story?.isVideo != true) {
+                    val visible=machine.state.value.current?.story
+                    if (visible?.isVideo != true && visible?.kind != "video") {
                         machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
                     }
                     delay(16)
@@ -163,11 +183,18 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
     // D6: mark non-mine stories as viewed the moment they are DISPLAYED
     // (not after 5s); confirmation and the single retry are driven by the machine.
-    LaunchedEffect(state.pendingMark, lifecycle, blocked, videoReadyId, state.current?.story?.id) {
+    LaunchedEffect(state.pendingMark,lifecycle,blocked,videoReadyId,photoReady,photoVisible,activePhoto?.imagePath,state.current?.story?.id) {
         val mark = state.pendingMark ?: return@LaunchedEffect
         if (blocked || session == null) return@LaunchedEffect
-        if (state.current?.story?.isVideo == true && videoReadyId != mark.storyId) return@LaunchedEffect
+        val selected=state.current?.story ?: return@LaunchedEffect
+        if(selected.id!=mark.storyId)return@LaunchedEffect
+        if((selected.isVideo||selected.kind=="video")&&videoReadyId!=mark.storyId)return@LaunchedEffect
+        if(requiresStoryPhoto(selected)&&(!photoVisible||!photoReady))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            val latest=machine.state.value.current?.story
+            if(!storiesVm.acceptsComposer(session)||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
+                viewersOpen||constellationTarget!=null||confirmDelete||deleting||deleteError!=null||
+                (selected.expiresAtEpochMs>0 && selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
             val result = storiesVm.markViewed(mark.storyId, session)
             currentCoroutineContext().ensureActive()
             result.fold(onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },
@@ -256,7 +283,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
             }
 
             current.story.isVideo && session != null -> androidx.compose.runtime.key(current.story.id) {
-                VideoStoryStage(current.story, lifecycle, state.paused || blocked,
+                VideoStoryStage(current.story, lifecycle, state.paused || blocked, audioPrivacy=audioPrivacy,
                     owns = { storiesVm.acceptsComposer(session) },
                     load = { storiesVm.downloadStoryVideo(current.story.id, requireNotNull(current.story.videoPath), session).getOrThrow() },
                     onProgress = { point, playing ->
@@ -271,10 +298,29 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     })
             }
 
-            current.story.isImage -> ImageStage(
-                imagePath = current.story.imagePath.orEmpty(),
-                caption = current.story.caption,
-            )
+            current.story.kind=="video" -> Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center) {
+                Text("Video unavailable",color=Color.White)
+            }
+
+            requiresStoryPhoto(current.story) -> {
+                if(photoVisible) androidx.compose.runtime.key(current.story.id,current.story.imagePath,photoAttempt) {
+                    StoryPhotoStage(
+                        storyId=current.story.id,
+                        imagePath=current.story.imagePath,
+                        caption=current.story.caption,
+                        onDisplayed={
+                            val latest=machine.state.value.current?.story
+                            if(latest?.id==current.story.id&&latest?.imagePath==current.story.imagePath&&session!=null&&
+                                storiesVm.acceptsComposer(session)&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+                                !viewersOpen&&constellationTarget==null&&!confirmDelete&&!deleting&&deleteError==null){
+                                photoReady=true
+                            }
+                        },
+                        onRetry={photoAttempt++},
+                        onSkip={machine.on(StoryViewerInput.TapNext)},
+                    )
+                }else Box(Modifier.fillMaxSize().background(StageBlack))
+            }
 
             else -> TextStage(
                 background = current.story.background,
@@ -294,8 +340,9 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    group?.stories.orEmpty().forEachIndexed { i, _ ->
+                    (if(state.linkedOnly!=null) listOf(current.story) else group?.stories.orEmpty()).forEachIndexed { i, _ ->
                         val fraction = when {
+                            state.linkedOnly != null -> if (current.story.isVideo) videoProgress else state.progress
                             i < current.storyIndexInGroup -> 1f
                             i == current.storyIndexInGroup -> if (current.story.isVideo) videoProgress else state.progress
                             else -> 0f
@@ -343,6 +390,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                                     try {
                                         storiesVm.deleteStory(id, session).getOrThrow()
                                         currentCoroutineContext().ensureActive()
+                                        if(storiesVm.acceptsComposer(session)&&machine.state.value.linkedOnly?.story?.id==id)
+                                            machine.on(StoryViewerInput.LeaveOffFeedStory)
                                     } catch (cancelled: CancellationException) { throw cancelled
                                     } catch (failure: Exception) {
                                         if (storiesVm.acceptsComposer(session)) deleteError = failure.message ?: "Deletion wasn't confirmed. Reconnect and retry."
@@ -354,10 +403,10 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     },
                     onClose = onClose,
                 )
-                if (!blocked && !current.story.isVideo) androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music) }
+                if (!autoBlocked && !current.story.isVideo && current.story.kind!="video") androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music,audioPrivacy=audioPrivacy) }
             }
 
-            if (state.paused) {
+            if (state.paused && !waitingForPhoto) {
                 Text(
                     if (deleting) "Deleting…" else "Paused",
                     color = Color.White,
@@ -376,78 +425,31 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     if(constellationTarget!=null && session!=null && current!=null){
         StarlinkSheet(storyId=constellationTarget!!,authorId=current.userId,session=session,storiesVm=storiesVm,
             available=state.flat.filter{it.userId==current.userId}.map{it.story.id}.toSet(),
-            onClose={constellationTarget=null},onOpen={id->constellationTarget=null;machine.on(StoryViewerInput.JumpTo(id))})
+            onClose={constellationTarget=null},onOpen={id, linked->
+                val anchor=constellationTarget
+                if(anchor!=null&&machine.state.value.current?.story?.id==anchor&&storiesVm.acceptsComposer(session)){
+                    if(linked!=null)machine.on(StoryViewerInput.OpenLinked(anchor,current.userId,linked,System.currentTimeMillis()))
+                    else machine.on(StoryViewerInput.JumpTo(id))
+                    constellationTarget=null
+                }
+            })
     }
     if (deleteError != null) ModalBottomSheet(onDismissRequest = { deleteError = null }, containerColor = EmberPalette.BubbleOut) {
         Text(deleteError.orEmpty(), color = Color.White, modifier = Modifier.padding(20.dp))
     }
-    if (viewersOpen && viewersTarget != null) {
-        // D7: the sheet polls every ≤5s while open and the count badge
-        // (header eye) reflects the fresh list size on close.
-        LaunchedEffect(viewersTarget, lifecycle) {
-            val target = viewersTarget ?: return@LaunchedEffect
-            if (session == null) return@LaunchedEffect
-            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                while (isActive) {
-                    storiesVm.loadViewers(target, session)
-                    delay(5_000)
-                }
-            }
-        }
+    val viewersId = viewersTarget
+    if (viewersOpen && viewersId != null && session != null) {
         ModalBottomSheet(
-            onDismissRequest = {
-                viewersOpen = false
-                storiesVm.resetViewers()
-            },
-            // R35 Neo - elevated carbon sheet fill (locked token #0d1211).
+            onDismissRequest = { viewersOpen = false; storiesVm.resetViewers() },
             containerColor = EmberPalette.BubbleOut,
         ) {
-            Text(
-                "Viewers · ${viewers.size}",
-                color = Color.White,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
-            )
-            viewersError?.let { Text(it, color = Color.White, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) }
-            if (viewers.isEmpty() && viewersError == null) {
-                Text(
-                    if (viewersLoading) "Loading…" else "No views yet",
-                    color = Color(0xFFA1A1AA),
-                    fontSize = 13.sp,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
-                )
-            } else {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    viewers.forEach { viewer ->
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 20.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            PulseAvatar(name = viewer.name, colorHex = viewer.color, size = 36.dp)
-                            Spacer(Modifier.width(10.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(viewer.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                                viewer.username?.takeIf { it.isNotBlank() }?.let {
-                                    Text("@$it", color = Color(0xFFA1A1AA), fontSize = 12.sp)
-                                }
-                            }
-                            Text(
-                                storyRelativeTime(
-                                    runCatching { Instant.parse(viewer.viewedAtIso).toEpochMilli() }.getOrDefault(0L),
-                                ),
-                                color = Color(0xFFA1A1AA),
-                                fontSize = 12.sp,
-                            )
-                        }
-                    }
-                }
-            }
+            Text("Viewers", color = Color.White, fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+            StoryViewerWindow(viewersId, session.account, session.owner, owns = { storiesVm.acceptsComposer(session) })
             Spacer(Modifier.height(18.dp))
         }
     }
+
 }
 
 @Composable
@@ -539,17 +541,45 @@ private fun HeaderIconButton(
     }
 }
 
-/** Image story - {gateway}/api/uploads/{path} full-screen CONTAIN + caption pill (≤3 lines). */
+fun requiresStoryPhoto(story:app.pulse.domain.model.StoryItem):Boolean=
+    story.kind!="video" && !story.isVideo && (story.isImage || story.kind=="image" || story.kind=="photo")
+
+/** Photo receipts follow a successful authorized image frame, not a black placeholder. */
 @Composable
-private fun ImageStage(imagePath: String, caption: String) {
+fun StoryPhotoStage(storyId:String,imagePath:String?,caption:String,onDisplayed:()->Unit,onRetry:()->Unit,onSkip:()->Unit,showCaption:Boolean=true) {
+    val context=androidx.compose.ui.platform.LocalContext.current
+    val request=remember(context,storyId,imagePath){
+        imagePath?.let{storyImageUrl(it,storyId)}?.let{url->
+            coil.request.ImageRequest.Builder(context).data(url)
+                .memoryCachePolicy(coil.request.CachePolicy.DISABLED)
+                .diskCachePolicy(coil.request.CachePolicy.DISABLED)
+                .crossfade(false).build()
+        }
+    }
+    var loaded by remember(request){mutableStateOf(false)}
+    var failed by remember(request){mutableStateOf(request==null)}
+    val displayed by androidx.compose.runtime.rememberUpdatedState(onDisplayed)
+    LaunchedEffect(loaded){
+        if(loaded){withFrameNanos{};currentCoroutineContext().ensureActive();displayed()}
+    }
     Box(Modifier.fillMaxSize().background(StageBlack)) {
-        coil.compose.AsyncImage(
-            model = storyImageUrl(imagePath),
-            contentDescription = caption.ifBlank { "Story photo" },
-            contentScale = ContentScale.Fit,
-            modifier = Modifier.fillMaxSize(),
-        )
-        if (caption.isNotBlank()) {
+        if(request!=null&&!failed){
+            coil.compose.AsyncImage(
+                model=request,contentDescription=caption.ifBlank{"Story photo"},contentScale=ContentScale.Fit,
+                modifier=Modifier.fillMaxSize(),onSuccess={loaded=true},onError={failed=true},
+            )
+        }
+        if(failed){
+            Column(Modifier.align(Alignment.Center).padding(24.dp),
+                horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
+                Text("Photo unavailable",color=Color.White)
+                if(request!=null)TextButton(onClick=onRetry){Text("Try again")}
+                TextButton(onClick=onSkip){Text("Next story")}
+            }
+        }else if(!loaded){
+            CircularProgressIndicator(Modifier.align(Alignment.Center),color=Color.White.copy(alpha=0.7f))
+        }
+        if (showCaption && caption.isNotBlank()) {
             Text(
                 caption,
                 color = Color.White,
@@ -602,6 +632,86 @@ fun VideoStoryStage(
     showCaption: Boolean = true,
     showSoundtrackControl: Boolean = true,
     soundtrackAudible: Boolean = false,
+    audioPrivacy:StoryAudioPrivacy?=null,
+    owns: () -> Boolean,
+    load: suspend () -> String,
+    onProgress: (Float, Boolean) -> Unit,
+    onFinish: () -> Unit,
+) = StoryVideoPlayback(
+    identity = story.id, caption = story.caption, music = story.music,
+    sticker = story.videoSticker, videoFilter = story.videoFilter,
+    lifecycle = lifecycle, paused = paused, muted = false, showCaption = showCaption,
+    showSoundtrackControl = showSoundtrackControl, soundtrackAudible = soundtrackAudible,
+    audioPrivacy=audioPrivacy, owns = owns, load = load, onProgress = onProgress, onFinish = onFinish,
+)
+
+@Composable
+fun StoryComposerVideoPreview(
+    uploadedPath: String,
+    bytes: ByteArray,
+    filter: String,
+    sticker: String,
+    enabled: Boolean,
+    owns: () -> Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    var preview by remember(uploadedPath) { mutableStateOf(false) }
+    LaunchedEffect(enabled) { if (!enabled) preview = false }
+    Box(modifier, contentAlignment = Alignment.Center) {
+        if (preview && enabled && owns()) {
+            // Keep the original upload untouched; render the same pixels and
+            // overlay as the recipient viewer, from the exact selected bytes.
+            androidx.compose.runtime.key(uploadedPath, filter) {
+                StoryVideoPlayback(
+                    identity = uploadedPath, caption = "", music = null, sticker = sticker,
+                    videoFilter = filter, lifecycle = lifecycle, paused = false, muted = true,
+                    showCaption = false, showSoundtrackControl = false, soundtrackAudible = false,
+                    owns = owns, load = {
+                        var temporary: java.io.File? = null
+                        try {
+                            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                val file = java.io.File.createTempFile("story-edit-", ".mp4", context.cacheDir)
+                                temporary = file
+                                file.writeBytes(bytes)
+                                currentCoroutineContext().ensureActive()
+                                file.absolutePath
+                            }
+                        } catch (failure: Exception) {
+                            temporary?.delete()
+                            throw failure
+                        }
+                    }, onProgress = { _, _ -> }, onFinish = { preview = false },
+                )
+            }
+            TextButton(
+                onClick = { preview = false },
+                modifier = Modifier.align(Alignment.BottomCenter)
+                    .background(Color.Black.copy(alpha = .72f), RoundedCornerShape(12.dp)),
+            ) { Text("Close preview", color = Color.White) }
+        } else {
+            TextButton(onClick = { if (owns()) preview = true }, enabled = enabled) {
+                Text("Play video preview")
+            }
+        }
+    }
+}
+
+@Composable
+private fun StoryVideoPlayback(
+    identity: String,
+    caption: String,
+    music: String?,
+    sticker: String?,
+    videoFilter: String?,
+    lifecycle: Lifecycle,
+    paused: Boolean,
+    muted: Boolean,
+    showCaption: Boolean,
+    showSoundtrackControl: Boolean,
+    soundtrackAudible: Boolean,
+    audioPrivacy:StoryAudioPrivacy?=null,
     owns: () -> Boolean,
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
@@ -609,22 +719,34 @@ fun VideoStoryStage(
 ) {
     var local by remember { mutableStateOf<String?>(null) }
     var view by remember { mutableStateOf<android.widget.VideoView?>(null) }
-    var engine by remember(story.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
-    var texture by remember(story.id) { mutableStateOf<FilteredStoryVideoTexture?>(null) }
-    val filter = story.videoFilter?.takeIf { it in setOf("warm", "cool", "mono") }
-    var mixing by remember(story.id) { mutableStateOf(false) }
-    var aspect by remember(story.id) { mutableStateOf<Float?>(null) }
+    var engine by remember(identity) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    var texture by remember(identity) { mutableStateOf<FilteredStoryVideoTexture?>(null) }
+    val filter = videoFilter?.takeIf { it in setOf("warm", "cool", "mono") }
+    var mixing by remember(identity) { mutableStateOf(false) }
+    var aspect by remember(identity) { mutableStateOf<Float?>(null) }
     var prepared by remember { mutableStateOf(false) }
     var unavailable by remember { mutableStateOf(false) }
     val finish by androidx.compose.runtime.rememberUpdatedState(onFinish)
     val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
     val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused)
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
-    LaunchedEffect(engine, mixing, soundtrackAudible) {
-        val volume = if (mixing || soundtrackAudible) 0.25f else 1f
-        runCatching { engine?.setVolume(volume, volume) }
+    val privacy=if(muted)null else audioPrivacy ?: rememberStoryAudioPrivacy()
+    var leased by remember(engine,privacy){mutableStateOf(false)}
+    val canSound=privacy!=null && privacy.watching && !privacy.videoSilenced && !paused && prepared && !unavailable
+    androidx.compose.runtime.DisposableEffect(engine,privacy,canSound){
+        val player=engine
+        fun hush(){runCatching{player?.setVolume(0f,0f)};leased=false}
+        val wanted=player!=null && canSound && ownsCurrent()
+        val release=if(wanted)privacy?.claim(::hush) else null
+        leased=release!=null
+        if(wanted && release==null)privacy?.silence()
+        onDispose{hush();release?.invoke()}
     }
-    LaunchedEffect(story.id) {
+    LaunchedEffect(engine,mixing,soundtrackAudible,leased,canSound){
+        val volume=if(!leased||!canSound||!ownsCurrent())0f else if(mixing||soundtrackAudible)0.25f else 1f
+        runCatching{engine?.setVolume(volume,volume)}
+    }
+    LaunchedEffect(identity) {
         try {
             val file = load()
             try {
@@ -641,7 +763,7 @@ fun VideoStoryStage(
             unavailable = true
         }
     }
-    androidx.compose.runtime.DisposableEffect(story.id) {
+    androidx.compose.runtime.DisposableEffect(identity) {
         onDispose {
             view?.stopPlayback()
             texture?.close()
@@ -683,8 +805,9 @@ fun VideoStoryStage(
             filter != null -> androidx.compose.ui.viewinterop.AndroidView(
                 modifier = Modifier.fillMaxSize(),
                 factory = { context ->
-                    FilteredStoryVideoTexture(context, file, filter,
+                    FilteredStoryVideoTexture(context, file, filter, needsAudioFocus=!muted,
                         onPrepared = { media, ratio ->
+                            media?.setVolume(0f,0f)
                             engine = media
                             prepared = media != null
                             aspect = ratio
@@ -699,9 +822,12 @@ fun VideoStoryStage(
                 modifier = Modifier.fillMaxSize(),
                 factory = { context ->
                     android.widget.VideoView(context).apply {
+                        if(muted && android.os.Build.VERSION.SDK_INT>=26)
+                            setAudioFocusRequest(android.media.AudioManager.AUDIOFOCUS_NONE)
                         isFocusable = false
-                        contentDescription = "Video story"
+                        contentDescription = if (muted) "Video editor preview" else "Video story"
                         setOnPreparedListener { player ->
+                            player.setVolume(0f,0f)
                             engine = player
                             if (player.videoWidth > 0 && player.videoHeight > 0) {
                                 aspect = player.videoWidth.toFloat() / player.videoHeight
@@ -721,15 +847,21 @@ fun VideoStoryStage(
                 },
             )
         }
-        if (showSoundtrackControl && prepared && !paused && !unavailable && ownsCurrent() && story.music != null && story.music != "none") {
+        if (showSoundtrackControl && prepared && !paused && !unavailable && ownsCurrent() && music != null && music != "none") {
             Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
                 .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
-                StoryMusicPreview(story.music, mixWithVideo = true, onAudible = { mixing = it })
+                StoryMusicPreview(music,mixWithVideo=true,audioPrivacy=privacy,onAudible={mixing=it})
+            }
+        }
+        if(prepared && !unavailable && !paused && privacy!=null && privacy.videoSilenced && ownsCurrent()){
+            TextButton(enabled=privacy.watching,onClick={privacy.allowVideo()},
+                modifier=Modifier.align(Alignment.BottomEnd).padding(end=20.dp,bottom=106.dp)
+                    .background(Color.Black.copy(alpha=0.66f),RoundedCornerShape(20.dp))){
+                Text("Play video sound",color=Color.White)
             }
         }
         if (prepared && !unavailable) {
             val ratio = aspect
-            val sticker = story.videoSticker
             if (ratio != null && sticker != null) {
                 androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
                     val width = minOf(maxWidth, maxHeight * ratio)
@@ -742,8 +874,8 @@ fun VideoStoryStage(
                 }
             }
         }
-        if (showCaption && story.caption.isNotBlank()) {
-            Text(story.caption, color = Color.White, maxLines = 3,
+        if (showCaption && caption.isNotBlank()) {
+            Text(caption, color = Color.White, maxLines = 3,
                 modifier = Modifier.align(Alignment.BottomCenter)
                     .padding(horizontal = 24.dp, vertical = 48.dp)
                     .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(12.dp))

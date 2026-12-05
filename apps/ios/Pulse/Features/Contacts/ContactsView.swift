@@ -82,7 +82,12 @@ struct ContactsView: View {
             }
             .searchable(text: $viewModel.query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Find people")
             .refreshable { await viewModel.load(session: session) }
-            .task(id: "\(session.sessionGeneration)-\(directoryRetry)") { await viewModel.load(session: session) }
+            .task(id: "\(session.sessionGeneration)-\(directoryRetry)-\(viewModel.query)") {
+                if !viewModel.query.isEmpty {
+                    do { try await Task.sleep(for: .milliseconds(280)) } catch { return }
+                }
+                await viewModel.load(session: session)
+            }
             .navigationDestination(for: UserRoute.self) { route in
                 UserPageView(
                     initial: viewModel.users.first(where: { $0.id == route.userId }),
@@ -145,6 +150,10 @@ struct ContactsView: View {
     private var filtered: [WireUser] {
         let needle = viewModel.query.trimmingCharacters(in: .whitespaces).lowercased()
         guard !needle.isEmpty else { return viewModel.users }
+        if needle.hasPrefix("@") {
+            let handle = String(needle.dropFirst())
+            return viewModel.users.filter { ($0.username ?? "").lowercased().hasPrefix(handle) }
+        }
         return viewModel.users.filter {
             $0.name.lowercased().contains(needle) || ($0.username ?? "").lowercased().contains(needle)
         }
@@ -209,7 +218,7 @@ struct ContactsView: View {
     }
 
     private var listFooter: some View {
-        Text("\(session.onlineUserIds.count) online · \(filtered.count) people - tap a row for the full profile; stats, safety number, block and report live there.")
+        Text("\(filtered.filter { session.onlineUserIds.contains($0.id) }.count) online · \(filtered.count) results. Tap a row to open the profile.")
             .font(.caption)
             .foregroundStyle(.secondary)
     }
@@ -478,6 +487,7 @@ final class ContactsViewModel: ObservableObject {
     @Published private(set) var openingPeerId: String?
     private var directoryRevision: UInt = 0
     private var directoryOwner: UUID?
+    private var loadedDirectoryQuery: String?
     private var openingRevision: UInt = 0
     private var openingTask: Task<Void, Never>?
 
@@ -489,14 +499,18 @@ final class ContactsViewModel: ObservableObject {
             errorText = nil
             query = ""
         }
+        let requested = String(query.trimmingCharacters(in: .whitespacesAndNewlines).prefix(64))
+        if loadedDirectoryQuery != requested { users = []; errorText = nil }
         directoryRevision &+= 1
         let revision = directoryRevision
         loading = users.isEmpty
         defer { if directoryRevision == revision { loading = false } }
         do {
-            let fresh = try await api.users()
-            guard !Task.isCancelled, directoryRevision == revision, session.sessionGeneration == epoch else { return }
+            let fresh = try await api.users(query: requested)
+            guard !Task.isCancelled, directoryRevision == revision, session.sessionGeneration == epoch,
+                  String(query.trimmingCharacters(in: .whitespacesAndNewlines).prefix(64)) == requested else { return }
             users = fresh
+            loadedDirectoryQuery = requested
             errorText = nil
         } catch {
             guard !Task.isCancelled, directoryRevision == revision, session.sessionGeneration == epoch else { return }
@@ -586,105 +600,239 @@ final class ContactsViewModel: ObservableObject {
 struct AnuxeveExplorePanel: View {
     @ObservedObject var session:PulseSession
     let onProfile:(AnuxeveDiscoveryPerson)->Void
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var textSize
+    private struct ExploreQuery:Hashable{
+        let epoch:UUID
+        let scope:String, text:String, after:String
+        let revision:Int, retry:Int
+        let region:String?
+        let proofRevision:Int?
+    }
+    @State private var pageIdentity:ExploreQuery?
     @State private var confirmed:AnuxeveDiscoveryPreference?
     @State private var draft:AnuxeveDiscoveryPreference?
     @State private var opened=false
     @State private var error:String?
+    @State private var saveError:String?
+    @State private var unsupported=false
+    @State private var settingsEpoch:UUID?
+    @State private var settingsGateway:URL?
+    private var currentSettings:Bool{settingsEpoch==session.sessionGeneration&&settingsGateway==session.api.baseURL}
     @State private var pageError:String?
     @State private var page:AnuxeveDiscoveryPage?
     @State private var input=""
     @State private var query=""
+    @State private var regionInput=""
+    @State private var regionQuery:String?
+    @State private var supportsRegionFilter=false
+    @State private var requiresProof=false
     @State private var after=""
     @State private var retry=0
     @State private var browseRetry=0
     @State private var saveIntent:AnuxeveDiscoveryPreference?
+    private var browseKey:ExploreQuery?{
+        guard opened,scenePhase == .active,currentSettings,saveIntent==nil,let pref=confirmed,pref.visibility != "off" else{return nil}
+        return ExploreQuery(epoch:session.sessionGeneration,scope:pref.visibility,text:query,after:after,
+            revision:pref.revision,retry:browseRetry,region:pref.visibility=="global" && supportsRegionFilter ? regionQuery : nil,
+            proofRevision:requiresProof ? pref.revision : nil)
+    }
     var body:some View {
+        let request=browseKey
+        let controls=textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment:.leading,spacing:8))
+            : AnyLayout(HStackLayout(spacing:8))
         VStack(alignment:.leading,spacing:12){
-            if confirmed != nil || error != nil{
+            if session.viewer != nil{
                 Button(opened ? "Close Explore":"Explore · discover people"){opened.toggle()}
                     .buttonStyle(.borderless)
                 if opened{
-                    if let error{Text(error).font(.caption);Button("Retry"){retry+=1}}
-                    if let pref=draft ?? confirmed{
+                    if currentSettings,let error{Text(error).font(.caption);Button("Retry settings"){retry+=1}}
+                    if currentSettings,unsupported{Text("Explore is not available on this server.").font(.caption)}
+                    if !currentSettings || (confirmed==nil&&error==nil && !unsupported){ProgressView("Loading discovery settings…")}
+                    if currentSettings,let pref=draft ?? confirmed{
+                        if let saveError{Text(saveError).font(.caption).foregroundStyle(.secondary)}
                         Text("Choose who can discover you. No GPS or precise location is collected.").font(.caption).foregroundStyle(.secondary)
-                        Picker("Discovery visibility",selection:Binding(get:{pref.visibility},set:{v in
-                            var next=pref;next.visibility=v;next.region=v=="region" ? pref.region ?? "":nil;draft=next
-                        })){
-                            Text("Hidden").tag("off");Text("Region").tag("region");Text("Worldwide").tag("global")
-                        }.pickerStyle(.segmented).disabled(saveIntent != nil)
+                        let visibility=Binding(get:{pref.visibility},set:{v in
+                            var next=pref;next.visibility=v;next.region=v=="region" ? pref.region ?? "":nil
+                            if v != "global" { next.worldwideRegion=nil }
+                            draft=next
+                        })
+                        if textSize.isAccessibilitySize{
+                            Picker("Discovery visibility",selection:visibility){visibilityOptions}
+                                .pickerStyle(.menu).disabled(saveIntent != nil)
+                        }else{
+                            Picker("Discovery visibility",selection:visibility){visibilityOptions}
+                                .pickerStyle(.segmented).disabled(saveIntent != nil)
+                        }
                         if pref.visibility=="region"{
                             TextField("Province or state",text:Binding(get:{pref.region ?? ""},set:{v in var next=pref;next.region=String(v.prefix(64));draft=next})).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
                         }
-                        if draft != nil{
-                            HStack{
+                        if pref.visibility=="global" && supportsRegionFilter {
+                            TextField("Share a broad region (optional)",text:Binding(get:{pref.worldwideRegion ?? ""},set:{v in
+                                var next=pref;next.worldwideRegion=String(v.prefix(64));draft=next
+                            })).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
+                            Text("Only add a province or state if you want to appear in searches for it. Leave it blank to keep your region private.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        if draft != nil,let saved=confirmed{
+                            let reviewNeeded=pref.revision != saved.revision
+                            let regionValid=pref.visibility != "region" || !(pref.region ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
+                            let worldwideValid=supportsRegionFilter || (pref.worldwideRegion ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
+                            if reviewNeeded{
+                                Text("Your saved discovery settings changed. The draft hasn’t been applied.").font(.caption)
+                                Button("Review my draft against the latest settings"){
+                                    draft=AnuxeveDiscoveryPreference(visibility:pref.visibility,region:pref.region,
+                                        revision:saved.revision,worldwideRegion:pref.worldwideRegion)
+                                    saveError=nil
+                                }.disabled(saveIntent != nil)
+                            }
+                            if !regionValid{Text("Enter a province or state to use Region.").font(.caption)}
+                            if !worldwideValid{
+                                Text("Remove the optional region to use this server.").font(.caption)
+                                Button("Remove region from draft"){var next=pref;next.worldwideRegion=nil;draft=next}
+                                    .disabled(saveIntent != nil)
+                            }
+                            controls{
                                 Button("Save privacy"){saveIntent=pref}.buttonStyle(.borderedProminent)
-                                Button("Discard"){draft=nil}.buttonStyle(.borderless)
+                                    .disabled(reviewNeeded || !regionValid || !worldwideValid || pref==saved || scenePhase != .active)
+                                Button("Discard"){draft=nil;saveError=nil}.buttonStyle(.borderless)
                             }.disabled(saveIntent != nil)
                         }
                         if confirmed?.visibility=="off"{Text("You are hidden from Explore.").font(.caption)}
                         else if confirmed != nil{
-                            HStack{
-                                TextField("Name or username",text:$input).textFieldStyle(.roundedBorder)
-                                Button("Search"){after="";query=String(input.prefix(32));browseRetry+=1}.buttonStyle(.borderless)
+                            if confirmed?.visibility=="global" {
+                                DiscoveryBoostControl(session:session) { after="";browseRetry+=1 }
+                                    .id("\(session.sessionGeneration):\(session.api.baseURL)")
                             }
-                            if let pageError{Text(pageError).font(.caption);Button("Retry"){browseRetry+=1}}
-                            else if let page{
-                                if page.people.isEmpty{Text("No matching people yet.").font(.caption)}
-                                ForEach(page.people){p in
+                            TextField("Name or username",text:$input).textFieldStyle(.roundedBorder)
+                            if confirmed?.visibility=="global" && supportsRegionFilter {
+                                TextField("Search in a province or state",text:$regionInput).textFieldStyle(.roundedBorder)
+                            }
+                            controls {
+                                Button("Search"){
+                                    after="";query=String(input.prefix(32))
+                                    let broad=String(regionInput.prefix(64)).trimmingCharacters(in:.whitespacesAndNewlines)
+                                    regionQuery=confirmed?.visibility=="global" && supportsRegionFilter && !broad.isEmpty ? broad : nil
+                                    browseRetry+=1
+                                }
+                                if regionQuery != nil { Button("Clear region filter"){regionInput="";regionQuery=nil;after=""} }
+                            }.buttonStyle(.borderless)
+                            if browseKey != nil,pageIdentity==browseKey,let pageError{
+                                Text(pageError).font(.caption)
+                                controls{
+                                    Button("Retry people"){browseRetry+=1}
+                                    Button("Refresh discovery settings"){after="";retry+=1;browseRetry+=1}
+                                }
+                            }
+                            else if browseKey != nil,pageIdentity==browseKey,let page{
+                                let featured=page.spotlights ?? []
+                                let featuredIDs=Set(featured.map(\.id))
+                                if !featured.isEmpty {
+                                    Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
+                                    ForEach(featured){p in
+                                        Button(p.name+(p.username.map{" · @"+$0} ?? "")){onProfile(p)}
+                                            .buttonStyle(.borderless)
+                                    }
+                                }
+                                if page.people.isEmpty && featured.isEmpty{
+                                    Text(!after.isEmpty ? "No more people on this page." :
+                                        (!query.isEmpty || regionQuery != nil ? "No people match these filters." : "No people are available in this view yet.")).font(.caption)
+                                    if after.isEmpty && (!query.isEmpty || regionQuery != nil){
+                                        Button("Clear search filters"){input="";query="";regionInput="";regionQuery=nil;browseRetry+=1}
+                                    }
+                                }
+                                ForEach(page.people.filter{!featuredIDs.contains($0.id)}){p in
                                     Button{onProfile(p)}label:{
                                         HStack{
                                             PulseAvatar(name:p.name,color:PulseTheme.color(named:p.color),photoURL:PulseTheme.photoURL(p.avatar),size:36)
                                             VStack(alignment:.leading){Text(p.name);if let username=p.username{Text("@"+username).font(.caption).foregroundStyle(.secondary)}}
                                             Spacer();Image(systemName:"chevron.right").font(.caption)
                                         }
+                                        .frame(minHeight:44)
+                                        .contentShape(Rectangle())
                                     }.buttonStyle(.plain)
                                 }
-                                HStack{
+                                controls{
                                     if !after.isEmpty{Button("First page"){after=""}}
                                     if let cursor=page.nextCursor{Button("Next page"){after=cursor}}
                                 }.buttonStyle(.borderless)
-                            }else{ProgressView("Finding people…")}
+                            }else if browseKey != nil{ProgressView("Finding people…")}
                         }
                     }
                 }
             }
         }
-        .task(id:"\(session.sessionGeneration):\(retry)"){await load()}
-        .task(id:"\(session.sessionGeneration):\(opened):\(confirmed?.revision ?? -1):\(query):\(after):\(browseRetry)"){await browse()}
+        .task(id:"\(session.sessionGeneration):\(session.api.baseURL):\(opened):\(retry)"){
+            if opened && (!currentSettings || confirmed==nil || retry>0){await load()}
+        }
+        .task(id:request){await browse(request)}
         .task(id:saveIntent){await save()}
     }
+    @ViewBuilder private var visibilityOptions:some View{
+        Text("Hidden").tag("off");Text("Region").tag("region");Text("Worldwide").tag("global")
+    }
     private func current(_ gen:UUID,_ client:PulseAPIClient)->Bool{
-        !Task.isCancelled && gen==session.sessionGeneration && client.userId==session.viewer?.id
+        !Task.isCancelled && gen==session.sessionGeneration && client.userId==session.viewer?.id && client.baseURL==session.api.baseURL
     }
     private func load() async{
         let gen=session.sessionGeneration,client=session.api
         guard client.userId==session.viewer?.id else{return}
-        do{let r=try await client.anuxeveDiscoverySettings();guard current(gen,client) else{return};confirmed=r?.preference;error=nil}
-        catch{if current(gen,client){confirmed=nil;page=nil;self.error="Discovery settings unavailable."}}
+        if !currentSettings{
+            confirmed=nil;draft=nil;page=nil;error=nil;saveError=nil;unsupported=false;saveIntent=nil
+            query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
+        }else if confirmed==nil{error=nil;unsupported=false}
+        do{
+            let r=try await client.anuxeveDiscoverySettings()
+            guard current(gen,client) else{return}
+            confirmed=r?.preference;supportsRegionFilter=r?.canShareWorldwideRegion==true
+            error=nil;unsupported=r==nil;settingsEpoch=gen;settingsGateway=client.baseURL
+            requiresProof=requiresProof || r?.resultProofVersion==1
+        }catch{
+            if current(gen,client){
+                confirmed=nil;page=nil;unsupported=false;self.error="Couldn’t load discovery settings."
+                settingsEpoch=gen;settingsGateway=client.baseURL
+            }
+        }
     }
-    private func browse() async{
-        page=nil;pageError=nil
-        guard opened,let pref=confirmed,pref.visibility != "off" else{return}
-        let gen=session.sessionGeneration,client=session.api
-        while current(gen,client){
+    private func browse(_ request:ExploreQuery?) async{
+        guard !Task.isCancelled,browseKey==request else{return}
+        page=nil;pageError=nil;pageIdentity=nil
+        guard let request else{return}
+        let client=session.api
+        while current(request.epoch,client) && browseKey==request{
             do{
-                let result=try await client.anuxeveDiscover(scope:pref.visibility,query:query,after:after)
-                guard current(gen,client) else{return}
-                page=result;pageError=nil
-            }catch{if current(gen,client){page=nil;pageError="Could not load people."}}
+                let result=try await client.anuxeveDiscover(scope:request.scope,query:request.text,after:request.after,inRegion:request.region,proofRevision:request.proofRevision)
+                guard current(request.epoch,client),browseKey==request else{return}
+                page=result;pageError=nil;pageIdentity=request
+            }catch{
+                guard current(request.epoch,client),browseKey==request else{return}
+                page=nil;pageError="Couldn’t load people for this search.";pageIdentity=request
+            }
             do{try await Task.sleep(for:.seconds(15))}catch{return}
         }
     }
     private func save() async{
-        guard let pref=saveIntent else{return}
+        guard let pref=saveIntent,currentSettings,scenePhase == .active,confirmed?.revision==pref.revision else{
+            if !Task.isCancelled{saveIntent=nil}
+            return
+        }
+        saveError=nil
         let gen=session.sessionGeneration,client=session.api
-        defer{if current(gen,client){saveIntent=nil}}
+        defer{if current(gen,client),saveIntent==pref{saveIntent=nil}}
         do{
-            let r=try await client.anuxeveDiscoverySave(pref)
+            var submitted=pref
+            if supportsRegionFilter,pref.visibility=="global" {
+                submitted.worldwideRegion=(pref.worldwideRegion ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
+            }
+            let r=try await client.anuxeveDiscoverySave(submitted)
             guard current(gen,client) else{return}
-            confirmed=r.preference;draft=nil;error=nil;page=nil;query="";input="";after=""
+            confirmed=r.preference;supportsRegionFilter=r.canShareWorldwideRegion==true;requiresProof=requiresProof || r.resultProofVersion==1
+            draft=nil;error=nil;page=nil;query="";input="";after="";regionInput="";regionQuery=nil
         }catch{
-            if current(gen,client){await load();self.error="Privacy change was not confirmed. Refresh and retry."}
+            if current(gen,client){
+                await load()
+                if current(gen,client){saveError="Privacy change not confirmed. Review your settings before retrying."}
+            }
         }
     }
 }
@@ -832,4 +980,90 @@ struct AnuxeveGlobalChatPanel:View{
  private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
   !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
  }
+}
+
+@MainActor
+private struct DiscoveryBoostControl:View {
+    @ObservedObject var session:PulseSession
+    var onChanged:()->Void
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var state:DiscoveryBoostReceipt?
+    @State private var pending:Attempt?
+    @State private var work:Attempt?
+    @State private var confirm=false
+    @State private var reviewedRevision:Int?
+    @State private var error:String?
+    private struct Attempt:Equatable {
+        let active:Bool,revision:Int,id:String,owner:String,epoch:UUID,gateway:URL
+    }
+
+    var body:some View {
+        VStack(alignment:.leading,spacing:5){
+            if let state,state.eligible {
+                Text("Worldwide boost").font(.subheadline.weight(.semibold))
+                if state.active {
+                    Text("Your free spotlight is active.").font(.caption)
+                    Button("End boost"){update(false,reviewed:state.revision)}.disabled(work != nil)
+                } else if state.canStart {
+                    Button("Boost for 30 minutes"){reviewedRevision=state.revision;confirm=true}.disabled(work != nil)
+                } else {
+                    Text("Your next free boost is available 24 hours after your last start.").font(.caption)
+                }
+                if work != nil { ProgressView() }
+            }
+            if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
+        }
+        .onChange(of:scenePhase){_,phase in
+            if phase != .active{confirm=false;reviewedRevision=nil;state=nil}
+        }
+        .confirmationDialog("Start a free Worldwide boost?",isPresented:$confirm,titleVisibility:.visible,presenting:reviewedRevision){reviewed in
+            Button("Start boost"){reviewedRevision=nil;update(true,reviewed:reviewed)}
+            Button("Cancel",role:.cancel){reviewedRevision=nil}
+        } message: {_ in
+            Text("Your profile can appear in Worldwide spotlights for 30 minutes. This costs nothing. You can end it any time.")
+        }
+        .task(id:"\(session.sessionGeneration):\(scenePhase):\(work != nil)"){
+            guard scenePhase == .active,work==nil else{return}
+            let epoch=session.sessionGeneration,api=session.api
+            while current(epoch,api) {
+                do {
+                    let fresh=try await api.discoveryBoost()
+                    if current(epoch,api),work==nil,scenePhase == .active{state=fresh}
+                }catch{
+                    if current(epoch,api),work==nil,scenePhase == .active{state=nil}
+                }
+                do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+            }
+        }
+        .task(id:work){
+            guard let attempt=work else{return}
+            let epoch=attempt.epoch,api=session.api
+            defer{if work==attempt{work=nil}}
+            guard scenePhase == .active,api.userId==attempt.owner,api.baseURL==attempt.gateway,current(epoch,api) else{return}
+            do {
+                let receipt=try await api.setDiscoveryBoost(active:attempt.active,revision:attempt.revision,clientId:attempt.id)
+                guard current(epoch,api) else{return}
+                pending=nil
+                if scenePhase == .active{state=receipt;onChanged()}
+            } catch let failure as PulseAPIClient.Failure {
+                if current(epoch,api){self.error=failure.message ?? "Boost not confirmed. Try again."}
+            } catch {
+                if current(epoch,api){self.error="Boost not confirmed. Try again."}
+            }
+        }
+    }
+    private func update(_ active:Bool,reviewed:Int){
+        guard work==nil,scenePhase == .active,let owner=session.viewer?.id else{return}
+        guard let state,state.revision==reviewed,(active ? state.canStart:state.active) else{
+            error="Boost changed. Review the latest state before trying again.";return
+        }
+        let epoch=session.sessionGeneration,gateway=session.api.baseURL
+        let attempt=pending.flatMap{
+            $0.active==active && $0.revision==reviewed && $0.owner==owner && $0.epoch==epoch && $0.gateway==gateway ? $0:nil
+        } ?? Attempt(active:active,revision:reviewed,id:UUID().uuidString.lowercased(),owner:owner,epoch:epoch,gateway:gateway)
+        pending=attempt;work=attempt;error=nil
+    }
+    private func current(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
+        !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId && session.api.baseURL==api.baseURL
+    }
 }

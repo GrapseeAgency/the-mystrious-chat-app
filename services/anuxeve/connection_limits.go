@@ -37,12 +37,20 @@ func hasConnectionCapacity(ctx context.Context, tx *sql.Tx, id string) (bool, er
 	return !full, err
 }
 
-const connectionCapacityQuery = `SELECT EXISTS(
- SELECT 1 FROM (
+const visibleAcceptedConnections = `SELECT 1 FROM (
   SELECT high_id AS peer FROM connections WHERE low_id=$1 AND state='accepted'
   UNION ALL
   SELECT low_id AS peer FROM connections WHERE high_id=$1 AND state='accepted'
  ) active WHERE NOT EXISTS(
   SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=active.peer) OR (b.blocker=active.peer AND b.blocked=$1)
- ) LIMIT 1 OFFSET $2
-)`
+ )`
+
+const connectionCapacityQuery = `SELECT EXISTS(` + visibleAcceptedConnections + ` LIMIT 1 OFFSET $2)`
+
+// This is private to the Settings owner. Count the same rows the acceptance
+// gate uses, so a blocked pair or pending request never takes a slot.
+func countActiveConnections(ctx context.Context, tx *sql.Tx, owner string) (int64, error) {
+	var count int64
+	err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM (`+visibleAcceptedConnections+`) active`, owner).Scan(&count)
+	return count, err
+}

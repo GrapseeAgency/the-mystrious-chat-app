@@ -77,12 +77,39 @@ func (s *server) applyBlock(w http.ResponseWriter,r *http.Request,desired *bool,
  if b.ClientID!=""{result["stale"]=stale;result["replayed"]=replayed;result["intentAt"]=at}
  respond(w,200,result);return nil
 }
+// A reviewed unblock can never clear a replacement block set on another device.
+func(s *server) nativeReviewedUnblock(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err}
+ peer,ctx:=r.PathValue("peer"),r.Context()
+ low,high,err:=pair(owner,peer);if err!=nil{return err}
+ var b struct{UserID string `json:"userId"`;Expected string `json:"blockedAt"`}
+ if err=decode(w,r,&b);err!=nil{return err}
+ if b.UserID!=owner{return fail(403,"Account mismatch.")}
+ expected,err:=time.Parse(time.RFC3339Nano,b.Expected);if err!=nil{return fail(400,"Refresh the blocked list before unblocking.")}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,low,high);err!=nil{return err}
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var actual time.Time
+ err=tx.QueryRowContext(ctx,"SELECT created_at FROM blocks WHERE blocker=$1 AND blocked=$2",owner,peer).Scan(&actual)
+ if err==nil{
+  if !actual.Equal(expected){return fail(409,"The block changed. Refresh the list before unblocking.")}
+  if _,err=tx.ExecContext(ctx,unblockRetiringConnection,owner,peer,low,high);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,`INSERT INTO block_watermarks(blocker,blocked,intent_at) VALUES($1,$2,clock_timestamp())
+   ON CONFLICT(blocker,blocked) DO UPDATE SET intent_at=GREATEST(block_watermarks.intent_at,excluded.intent_at)`,owner,peer);err!=nil{return err}
+ }else if !errors.Is(err,sql.ErrNoRows){return err}
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,map[string]any{"ok":true,"blockReceiptVersion":1,"actorId":owner,"targetId":peer,"blocked":false,"reviewedBlockedAt":b.Expected})
+ return nil
+}
+
 func (s *server) nativeBlocks(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  if r.PathValue("peer")!=owner||r.URL.Query().Get("userId")!=owner{return fail(403,"Block lists are self-service only.")}
  limit:=100;if raw:=r.URL.Query().Get("limit");raw!=""{n,e:=strconv.Atoi(raw);if e!=nil||n<1||n>500{return fail(400,"Invalid page size.")};limit=n}
  var at time.Time;var key string
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  if cursor:=r.URL.Query().Get("cursor");cursor!=""{
   parts:=strings.SplitN(cursor,"|",2);if len(parts)!=2||parts[1]==""||len(parts[1])>128{return fail(400,"Invalid block cursor.")};key=parts[1];at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid block cursor.")}
   var found bool;if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM blocks WHERE blocker=$1 AND blocked=$2 AND created_at=$3)",owner,key,at).Scan(&found);err!=nil{return err};if !found{return fail(400,"Unknown cursor.")}
@@ -92,5 +119,7 @@ func (s *server) nativeBlocks(w http.ResponseWriter,r *http.Request)error{
  for rows.Next(){var id,name,username,color string;var created time.Time;if err=rows.Scan(&id,&name,&username,&color,&created);err!=nil{rows.Close();return err};items=append(items,map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":nil,"blockedAt":nativeStamp(created)})}
  err=rows.Err();rows.Close();if err!=nil{return err};var next any
  if len(items)>limit{items=items[:limit];last:=items[limit-1];next=last["blockedAt"].(string)+"|"+last["id"].(string)}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"blockListVersion":1,"userId":owner,"blocks":items,"nextCursor":next,"hasMore":next!=nil});return nil
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
+ respond(w,200,map[string]any{"blockListVersion":1,"userId":owner,"blocks":items,"nextCursor":next,"hasMore":next!=nil});return nil
 }

@@ -122,6 +122,13 @@ object PulseWave7Logic {
         return decoded.takeIf { it.effect in EFFECT_NAMES }
     }
 
+    /** Presentation only. Never replace the full message body in storage. */
+    fun magicGesturePreview(kind: String, payload: String?): String? {
+        if (!kind.equals("text", ignoreCase = true) || payload.isNullOrEmpty() || payload.length > 2048) return null
+        val effect = runCatching { PulseJson.decodeFromString(EffectPayloadDto.serializer(), payload).effect }.getOrNull()
+        return "Magic message".takeIf { effect == "magic" }
+    }
+
     /** F-MS-23 whitelist - confetti · lasers · echo · sparkles (web parity). */
     val EFFECT_NAMES: Set<String> = setOf("confetti", "lasers", "echo", "sparkles")
 

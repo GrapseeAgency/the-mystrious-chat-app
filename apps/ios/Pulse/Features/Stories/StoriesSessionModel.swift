@@ -25,6 +25,7 @@ public final class StoriesSessionModel: ObservableObject {
     @Published public private(set) var flags = Flags()
     @Published public private(set) var viewers: [WireStoryViewer] = []
     @Published public private(set) var viewersLoading = false
+    @Published public private(set) var viewersNextCursor: String?
     @Published public private(set) var viewersError: String?
     private var viewersStoryId: String?
 
@@ -84,20 +85,41 @@ public final class StoriesSessionModel: ObservableObject {
             guard ownsSession, !Task.isCancelled else { return }
             switch intent.kind {
             case "story-publish":
+                if let gateway = intent.payload["_gateway"], gateway != api.baseURL.absoluteString { continue }
+                let audience: StoryAudienceReview?
+                if let mode = intent.payload["audienceMode"] {
+                    guard let raw = intent.payload["audienceRevision"], let rev = Int(raw) else { continue }
+                    let stored = StoryAudienceReview(reviewVersion: 1, ownerId: owner, mode: mode, revision: rev)
+                    guard stored.confirmed(owner) else { continue }
+                    audience = stored
+                } else { audience = nil }
                 do {
                     _ = try await api.postStory(
                         caption: intent.payload["caption"] ?? "",
                         background: intent.payload["background"],
                         imagePath: intent.payload["imagePath"],
                         clientId: intent.clientId, music: intent.payload["music"], videoPath: intent.payload["videoPath"],
-                        videoSticker: intent.payload["videoSticker"], videoFilter: intent.payload["videoFilter"])
+                        videoSticker: intent.payload["videoSticker"], videoFilter: intent.payload["videoFilter"], audience: audience)
                     guard ownsSession, !Task.isCancelled else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
-                } catch let failure as PulseAPIClient.Failure where failure.kind == .validation {
+                } catch let failure as PulseAPIClient.Failure where Self.terminalPublicationRefusal(failure, owner: owner, id: intent.clientId, path: intent.payload["videoPath"] ?? intent.payload["imagePath"]) {
                     guard ownsSession, !Task.isCancelled else { return }
-                    journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
-                } catch { break } // transport-class: keep for the next flush
+                    journal.confirm(owner: owner, clientId: intent.clientId) // explicit server refusal
+                } catch { break } // an unconfirmed receipt stays recoverable
             case "story-view":
+                guard let gateway=intent.payload["_gateway"],let expiry=PulseFormat.date(intent.payload["expiresAt"]) else {
+                    // An older orphan cannot name the server on which the
+                    // story was displayed. Never replay it to another origin.
+                    if Date().timeIntervalSince1970*1_000-Double(intent.intentAtMs)>86_400_000 {
+                        journal.confirm(owner:owner,clientId:intent.clientId)
+                    }
+                    continue
+                }
+                if expiry<=Date(){
+                    journal.confirm(owner:owner,clientId:intent.clientId)
+                    continue
+                }
+                guard gateway==api.baseURL.absoluteString,session.api.baseURL==api.baseURL else{continue}
                 do {
                     _ = try await api.markStoryViewed(id: intent.targetId)
                     guard ownsSession, !Task.isCancelled else { return }
@@ -375,9 +397,17 @@ public final class StoriesSessionModel: ObservableObject {
     /// wire; a lost ACK (or a process death between acceptance and the cache
     /// refresh - item 4) replays the SAME clientId and converges on the SAME
     /// server row instead of duplicating.
+    public enum PublicationOutcome {
+        case posted
+        case refused(String)
+        case uploadExpired
+    }
+
     @discardableResult
-    public func publish(caption: String, background: String?, imagePath: String?, music: String? = nil, videoPath: String? = nil, videoSticker: String? = nil, videoFilter: String? = nil) async -> String? {
-        guard session.sessionGeneration == ownerEpoch else { return "The original story session ended." }
+    public func publish(caption: String, background: String?, imagePath: String?, music: String? = nil,
+                        videoPath: String? = nil, videoSticker: String? = nil, videoFilter: String? = nil,
+                        audience: StoryAudienceReview? = nil) async -> PublicationOutcome {
+        guard session.sessionGeneration == ownerEpoch else { return .refused("The original story session ended.") }
         let epoch = session.sessionGeneration
         let api = session.api
         let journal = PulseSection8Journal.shared
@@ -390,27 +420,56 @@ public final class StoriesSessionModel: ObservableObject {
         if let videoSticker, videoSticker != "none" { payload["videoSticker"] = videoSticker }
         if let videoFilter, videoFilter != "original" { payload["videoFilter"] = videoFilter }
         if let music, music != "none" { payload["music"] = music }
-        let intent = journal.enqueue(owner: api.userId, kind: "story-publish", targetId: "", payload: payload)
+        if let audience {
+            guard audience.confirmed(api.userId) else { return .refused("Review the story audience again.") }
+            payload["audienceMode"] = audience.mode
+            payload["audienceRevision"] = String(audience.revision)
+        }
+        guard let intent = journal.enqueueOrReuseStory(owner: api.userId, gateway: api.baseURL.absoluteString, payload: payload) else {
+            // If an earlier response was interrupted, resolve it without
+            // minting a second publication under a newly reviewed audience.
+            Task { [weak self] in await self?.flushStoryIntents() }
+            return .refused("Could not save a new publication. If an earlier attempt is pending, wait for it before posting again.")
+        }
         do {
             try Task.checkCancellation()
-            _ = try await api.postStory(caption: caption, background: background, imagePath: imagePath, clientId: intent.clientId, music: music, videoPath: videoPath, videoSticker: videoSticker, videoFilter: videoFilter)
+            _ = try await api.postStory(caption: caption, background: background, imagePath: imagePath,
+                clientId: intent.clientId, music: music, videoPath: videoPath, videoSticker: videoSticker,
+                videoFilter: videoFilter, audience: audience)
             try Task.checkCancellation()
-            guard session.sessionGeneration == epoch else { return "The original story session ended." }
+            guard session.sessionGeneration == epoch else { return .refused("The original story session ended.") }
             journal.confirm(owner: api.userId, clientId: intent.clientId)
             // Feed refresh is not part of the publication acknowledgement.
             Task { [weak self] in
                 guard let self, self.session.sessionGeneration == epoch else { return }
                 await self.refresh(quiet: true)
             }
-            return nil
+            return .posted
         } catch let failure as PulseAPIClient.Failure {
-            if failure.kind == .validation {
-                journal.confirm(owner: api.userId, clientId: intent.clientId) // permanent refusal
+            guard ownsSession, session.sessionGeneration == epoch, session.api.baseURL == api.baseURL, !Task.isCancelled else {
+                return .refused("The original story session ended.")
             }
-            return failure.message ?? "Could not post your status"
+            let exactExpiry = failure.provesStoryPublicationUploadExpiry(owner: api.userId, id: intent.clientId, path: videoPath ?? imagePath)
+            if Self.terminalPublicationRefusal(failure, owner: api.userId, id: intent.clientId, path: videoPath ?? imagePath) {
+                journal.confirm(owner: api.userId, clientId: intent.clientId)
+                if exactExpiry, !journal.pending(owner: api.userId).contains(where: { $0.clientId == intent.clientId }) {
+                    return .uploadExpired
+                }
+            }
+            if failure.code == "story_upload_expired" {
+                return .refused("The previous publication is still being confirmed.")
+            }
+            return .refused(failure.message ?? "Could not post your status")
         } catch {
-            return "Could not post your status"
+            return .refused("Could not post your status")
         }
+    }
+
+    private static func terminalPublicationRefusal(_ failure: PulseAPIClient.Failure, owner: String, id: String, path: String?) -> Bool {
+        if failure.code == "story_upload_expired" {
+            return failure.provesStoryPublicationUploadExpiry(owner: owner, id: id, path: path)
+        }
+        return [400, 403, 404, 409, 410, 422].contains(failure.status ?? 0)
     }
 
     // viewer actions
@@ -476,7 +535,7 @@ public final class StoriesSessionModel: ObservableObject {
     // owner viewers sheet (D7)
 
     /// One fetch - the sheet re-issues it every ≤5s while open.
-    public func loadViewers(storyId: String) async {
+    public func loadViewers(storyId: String, cursor: String? = nil) async {
         guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
         if viewersStoryId != storyId { resetViewers(); viewersStoryId = storyId }
         let ticket = UUID()
@@ -484,29 +543,25 @@ public final class StoriesSessionModel: ObservableObject {
         let api = session.api
         viewersLoading = true
         do {
-            // Section 9 item 2: bounded viewer pages walked to completion; a
-            // huge audience never lands in one unbounded response.
-            var collected: [WireStoryViewer] = []
-            var cursor: String? = nil
-            var pages = 0
-            while pages < 20 {
-                guard ownsSession, !Task.isCancelled, viewersGeneration == ticket else { return }
-                let page = try await api.storyViewersPage(id: storyId, limit: 100, cursor: cursor)
-                collected += page.viewers ?? []
-                pages += 1
-                guard page.hasMore == true, let next = page.nextCursor, !next.isEmpty else { break }
-                cursor = next
+            let page = try await api.storyViewersPage(id: storyId, limit: 100, cursor: cursor)
+            let collected = page.viewers ?? []
+            guard collected.count <= 100,
+                  collected.allSatisfy({ !($0.userId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
+                  Set(collected.compactMap(\.userId)).count == collected.count,
+                  page.hasMore != true || (page.nextCursor?.isEmpty == false && page.nextCursor != cursor) else {
+                throw PulseAPIClient.Failure(kind: .server, message: "The gateway did not return a valid viewers page.")
             }
-            guard collected.allSatisfy({ !($0.userId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
-                  Set(collected.compactMap(\.userId)).count == collected.count else {
-                throw PulseAPIClient.Failure(kind: .server, message: "The gateway did not return a valid viewers list.")
-            }
-            guard !Task.isCancelled, viewersGeneration == ticket, session.sessionGeneration == ownerEpoch else { return }
-            viewers = collected; viewersError = nil
+            guard !Task.isCancelled, viewersGeneration == ticket, session.sessionGeneration == ownerEpoch,
+                  session.api.baseURL == api.baseURL else { return }
+            viewers = collected
+            viewersNextCursor = page.hasMore == true ? page.nextCursor : nil
+            viewersError = nil
         } catch {
             guard !Task.isCancelled, viewersGeneration == ticket, session.sessionGeneration == ownerEpoch else { return }
-            if Self.discardsViewers(after: error) { viewers = [] }
-            viewersError = (error as? PulseAPIClient.Failure)?.message ?? "Viewers couldn't be loaded. Reconnect to retry."
+            // Names are a revocable read-receipt disclosure, not useful offline data.
+            viewers = []
+            viewersNextCursor = nil
+            viewersError = (error as? PulseAPIClient.Failure)?.message ?? "Viewers couldn't be confirmed. Reconnect to retry."
         }
         viewersLoading = false
     }
@@ -520,6 +575,7 @@ public final class StoriesSessionModel: ObservableObject {
         viewersGeneration = UUID()
         viewersStoryId = nil
         viewers = []
+        viewersNextCursor = nil
         viewersError = nil
         viewersLoading = false
     }

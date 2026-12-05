@@ -11,6 +11,8 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.withLock
 
+internal fun maskStartJournalPrefix(owner: String) = "mask-start:v1|${owner.length}|$owner"
+
 /** Original schedule time/body are instructions, never a retry-time template. */
 internal class ScheduledJournal(private val db: PulseDatabase) {
     private val dao get() = db.wave7Dao()
@@ -21,6 +23,10 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
     private fun ack(key: String) = key.replaceFirst("composer-schedule:","composer-schedule-ack:")
     private fun head(command: ScheduledCommandDto) = "composer-schedule-head:v1|${command.owner}|${command.conversationId}"
     private fun referenceKey(owner: String, scheduledId: String) = "composer-schedule-reference:v1|$owner|$scheduledId"
+    private suspend fun maskStartPending(command: ScheduledCommandDto) =
+        command.kind == "create" && command.conversationId.startsWith("g_") &&
+            dao.get(maskStartJournalPrefix(command.owner) + command.conversationId) != null
+
     private suspend fun retired(room: String): Boolean =
         room.isNotEmpty() && dao.get("anuxeve-retired-dm:v1|$room") != null
 
@@ -85,6 +91,7 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
         val prior = (dao.get(key) ?: dao.get(held(key)))?.let(::decode)
         check(prior == null || prior.copy(notice=null) == command.copy(notice=null)) { "The original schedule instructions must not change" }
         if (command.kind == "create") {
+            check(!maskStartPending(command)) { "Confirm the pending mask change in this chat before scheduling." }
             val previous = dao.get(head(command))
             check(previous == null || previous.json == command.clientId) { "An earlier schedule in this chat still needs confirmation. Resolve it in Drafts & outbox before choosing another time." }
             dao.upsert(Wave7CacheEntity(head(command),command.clientId,0))
@@ -122,6 +129,13 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
                     purgeRetiredRoom(owner, command.conversationId)
                     continue
                 }
+                if (maskStartPending(command)) {
+                    // Rotate only the durable retry order, not the command. A pending mask
+                    // must not block another room's schedule or an explicit cancellation.
+                    dao.deferReadIntent(row.key, row.json, prefix(owner))
+                    continue
+                }
+                currentCoroutineContext().ensureActive(); if (!current()) break
                 try {
                     val result = if (command.kind == "create") when(val response = api.scheduleMessage(command.conversationId,owner,command.text,command.scheduledAt,command.clientId)) {
                         is PulseResult.Success -> PulseJson.encodeToString(ScheduledItemDto.serializer(),response.value)

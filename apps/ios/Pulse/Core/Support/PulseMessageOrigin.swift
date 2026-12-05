@@ -49,11 +49,19 @@ extension WireChatMessage {
         guard let viewerId, !viewerId.isEmpty, conversationId == roomId, !isOutgoingFor(viewerId),
               !id.hasPrefix("local_"), deletedAt == nil, parentId == nil else { return nil }
         if let expiresAt, PulseFormat.date(expiresAt).map({ $0 > now }) != true { return nil }
-        return (displayAuthorName, viewOnce == true ? "View-once message" : expiresAt != nil ? "Disappearing message" : content.isEmpty ? "Sent an attachment" : content)
+        return (displayAuthorName, viewOnce == true ? "View-once message" : expiresAt != nil ? "Disappearing message" : magicGesturePreview ?? (content.isEmpty ? "Sent an attachment" : content))
     }
 
+    var magicGesturePreview: String? {
+        kind == "text" && (payload?.utf8.count ?? 0) <= 2048 &&
+            PulseRemediationLogic.effectOfPayload(payload) == "magic" ? "Magic message" : nil
+    }
+
+    var hasUnrevealedMask: Bool { mask != nil || senderId.hasPrefix("mask_") }
+
     var displayAuthorName: String {
-        if anon == true {
+        if let mask { return mask.alias }
+        if hasUnrevealedMask || anon == true {
             let alias = anonAlias?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             return alias.isEmpty ? "Anonymous" : alias
         }

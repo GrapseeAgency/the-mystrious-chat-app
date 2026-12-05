@@ -236,7 +236,7 @@ public enum PulseRemediationLogic {
         case help
     }
 
-    static let effectNames: Set<String> = ["confetti", "lasers", "echo", "sparkles", "explosive", "magic"]
+    static let effectNames: Set<String> = ["confetti", "lasers", "echo", "sparkles", "explosive", "magic", PulseEmojiBurstStyle.wire, "whisperline"]
     /// R21-a bot commands pass through as plain messages (server answers).
     static let botCommands: Set<String> = ["math", "flip", "8ball", "rps", "dice", "time", "wallet"]
 
@@ -290,7 +290,7 @@ public enum PulseRemediationLogic {
         case "effects":
             let wordParts = arg.split(separator: " ", maxSplits: 1)
             let effectWord = wordParts.first.map { $0.lowercased() } ?? ""
-            guard effectNames.contains(effectWord) else {
+            guard effectNames.contains(effectWord), effectWord != "whisperline", effectWord != PulseEmojiBurstStyle.wire else {
                 return .error("Usage: /effects confetti|lasers|echo|sparkles|explosive|magic [text]")
             }
             let text = wordParts.count > 1 ? String(wordParts[1]).trimmingCharacters(in: .whitespaces) : ""

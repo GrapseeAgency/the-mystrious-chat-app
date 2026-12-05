@@ -27,11 +27,15 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
@@ -47,6 +51,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -492,6 +499,7 @@ internal fun MirrorEditProfilePage(
     val gate = remember(repository, viewerId) { app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() } }
     var pendingPhoto by remember(gate) { mutableStateOf<app.pulse.domain.sync.RoomControlGate.Ticket?>(null) }
     var photoBusy by remember { mutableStateOf(false) }
+    var removeAvatarReview by remember(gate) { mutableStateOf<Pair<String,String>?>(null) }
     var loading by remember { mutableStateOf(true) }
     var loadAttempt by remember { mutableStateOf(0) }
     var notice by remember { mutableStateOf<String?>(null) }
@@ -564,14 +572,49 @@ internal fun MirrorEditProfilePage(
                     val confirmed = repository.patchProfile(ProfilePatch(avatar = path)).getOrThrow()
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (!gate.isCurrent(ticket)) return@launch
-                    check(confirmed.id == viewerId) { "Profile response did not match this account" }
+                    check(confirmed.id == viewerId && confirmsProfileMedia(path, confirmed.avatar)) {
+                        "Couldn’t confirm the profile photo. Refresh before retrying."
+                    }
                     profile = profile?.copy(avatar = confirmed.avatar)
+                    onProfileConfirmed(confirmed, ProfilePatch(avatar=path))
                     notice = "Profile photo updated"
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
                     if (gate.isCurrent(ticket)) notice = error.message ?: "Could not confirm the photo update"
                 } finally { if (gate.isCurrent(ticket)) { gate.finishWrite(ticket); photoBusy = false } }
             }
         } else if (uri != null) notice = "Selection was interrupted. Choose the photo again."
+    }
+
+    fun removeAvatar(review:Pair<String,String>) {
+        if(saving||photoBusy||handleOpen||repository.attachmentSessionKey()!=review.first||profile?.avatar!=review.second)return
+        val ticket=gate.beginWrite() ?: return
+        photoBusy=true
+        scope.launch {
+            try{
+                if(!gate.isCurrent(ticket))return@launch
+                val patch=ProfilePatch(avatar="")
+                val returned=repository.patchProfile(patch).getOrThrow()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(!gate.isCurrent(ticket))return@launch
+                check(returned.id==viewerId&&confirmsProfileMedia("",returned.avatar)){
+                    "Couldn’t confirm photo removal. Refresh before retrying."
+                }
+                profile=profile?.copy(avatar=returned.avatar)
+                onProfileConfirmed(returned,patch)
+                notice="Profile photo removed"
+            }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+            catch(failed:Exception){if(gate.isCurrent(ticket))notice=failed.message ?: "Could not remove the photo"}
+            finally{if(gate.isCurrent(ticket)){gate.finishWrite(ticket);photoBusy=false}}
+        }
+    }
+    removeAvatarReview?.takeIf{repository.attachmentSessionKey()==it.first&&profile?.avatar==it.second}?.let{review->
+        AlertDialog(
+            onDismissRequest={removeAvatarReview=null},
+            title={Text("Remove your profile photo?")},
+            text={Text("Your initials and avatar color will appear instead.")},
+            confirmButton={TextButton(onClick={removeAvatarReview=null;removeAvatar(review)}){Text("Remove photo")}},
+            dismissButton={TextButton(onClick={removeAvatarReview=null}){Text("Keep photo")}},
+        )
     }
 
     Column(
@@ -656,7 +699,7 @@ internal fun MirrorEditProfilePage(
             ) {
                 Box(Modifier.padding(top = 8.dp)) {
                     MirrorAvatar(
-                        name = if (name.isNotBlank()) name else viewerId,
+                        name = name.ifBlank { profile?.name.orEmpty() },
                         color = color,
                         isGroup = false,
                         groupId = "",
@@ -669,9 +712,9 @@ internal fun MirrorEditProfilePage(
                     Box(
                         Modifier
                             .align(Alignment.BottomEnd)
-                            .size(28.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
-                            .background(MirrorArt.Accent)
+                            .semantics { contentDescription = "Change profile photo" }
                             .clickable(enabled = !saving && !photoBusy && !handleOpen) {
                                 gate.beginWrite()?.let { ticket ->
                                     pendingPhoto = ticket; photoBusy = true
@@ -681,15 +724,23 @@ internal fun MirrorEditProfilePage(
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorPhosphorIcon("PPhoto", tint = Color(0xFF241304), modifier = Modifier.size(14.dp))
+                        Box(Modifier.size(30.dp).clip(CircleShape).background(MirrorArt.Accent),contentAlignment=Alignment.Center) {
+                            MirrorPhosphorIcon("PPhoto", tint = Color(0xFF241304), modifier = Modifier.size(14.dp))
+                        }
                     }
                 }
                 Text(
-                    "Tap the camera to change your profile photo",
+                    if (photoBusy) "Updating profile photo…" else "Tap the camera to change your profile photo",
                     color = SubPageInk.Zinc600,
                     fontSize = 11.sp,
                     modifier = Modifier.padding(top = 8.dp),
                 )
+            }
+
+            profile?.avatar?.takeIf{it.isNotBlank()}?.let{path->
+                TextButton(enabled=!saving&&!photoBusy&&!handleOpen,onClick={
+                    repository.attachmentSessionKey()?.let{owner->removeAvatarReview=owner to path}
+                }){Text("Remove profile photo",color=MirrorArt.Red)}
             }
 
             EditGroup("Identity") {
@@ -744,28 +795,31 @@ internal fun MirrorEditProfilePage(
                 }
             }
 
-            EditGroup("Avatar") {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    for (c in AVATAR_COLORS) {
-                        val selected = color == c
-                        Box(
-                            Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(Brush.verticalGradient(MirrorArt.avatarGradient(c)))
-                                .border(
-                                    2.dp,
-                                    if (selected) MirrorArt.Accent else Color.Transparent,
-                                    CircleShape,
-                                )
-                                .clickable { color = c },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (selected) {
-                                MirrorLucideIcon("LCheck", tint = Color.White, modifier = Modifier.size(16.dp))
+            EditGroup("Avatar color") {
+                val palette = app.pulse.protocol.ProfileAvatarPalette
+                Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (choices in AVATAR_COLORS.chunked(4)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            for (c in choices) {
+                                val hex = palette.choices.getValue(c)
+                                val selected = palette.selectedName(color) == c
+                                Box(
+                                    Modifier.size(48.dp)
+                                        .selectable(selected, enabled = !saving && !photoBusy, role = Role.RadioButton) { if (!selected) color = hex }
+                                        .semantics { contentDescription = c.replaceFirstChar { it.uppercase() } },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Box(
+                                        Modifier.size(36.dp).clip(CircleShape)
+                                            .background(Brush.verticalGradient(MirrorArt.avatarGradient(hex)))
+                                            .border(2.dp, if (selected) MirrorArt.Accent else Color.Transparent, CircleShape),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        if (selected) {
+                                            MirrorLucideIcon("LCheck", tint = Color.White, modifier = Modifier.size(16.dp))
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -1139,7 +1193,19 @@ internal fun MirrorSignOutDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
 }
 
 /** Compress the picked image to a base64 data URL (cover/avatar size budget). */
-internal suspend fun mirrorProfileUriToDataUrl(context: Context, uri: Uri): String {
+internal suspend fun mirrorProfileUriToDataUrl(context: Context, uri: Uri, cover: Boolean = false): String {
     require(uri.scheme == "content") { "Choose a photo from the system picker" }
-    return app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, uri).getOrThrow()
+    return app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, uri, profileCover = cover).getOrThrow()
+}
+
+
+/** Verify both a stored asset and explicit removal against the positive response. */
+internal fun confirmsProfileMedia(requested: String, confirmed: String?): Boolean {
+    if(requested.isEmpty())return confirmed.isNullOrBlank()
+    fun managed(path: String): String? {
+        val file=path.removePrefix("/api/uploads/")
+        return file.takeIf { it.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9._-]{0,180}")) }
+    }
+    val expected=managed(requested) ?: return false
+    return confirmed?.let(::managed)==expected
 }

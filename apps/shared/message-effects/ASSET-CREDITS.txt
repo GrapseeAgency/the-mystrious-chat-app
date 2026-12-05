@@ -1,0 +1,9 @@
+Prism, Ember, Drift — Anuxeve reaction objects, rendered with Three.js 0.185.1.
+Uses the Three.js ConvexObjectBreaker fracture addon, RoomEnvironment and
+AnimationMixer, all under the Three-MIT-License.txt notice.
+
+Reference Three.js project: the authors' convex object break demo:
+https://threejs.org/examples/physics_ammo_break.html
+The authored solids, staging and chosen fracture timing are local adaptations.
+No Unicode emoji glyphs, emoji fonts, particle stickers, video overlays, or external
+image/texture downloads are used. The app only loads locally bundled frames.

@@ -18,29 +18,41 @@ import UIKit
 /// servers. External URLs always ride headerless.
 public struct PulseMediaImage<Placeholder: View, Content: View>: View {
     private let url: URL?
+    private let requireFreshAuthorization: Bool
+    private let requireUnmetered:Bool
+    private let onFailure: (() -> Void)?
     private let content: (UIImage) -> Content
     private let placeholder: () -> Placeholder
     @State private var image: UIImage?
+    @State private var loadedURL: URL?
 
-    public init(url: URL?, @ViewBuilder content: @escaping (UIImage) -> Content,
+    public init(url: URL?, requireUnmetered:Bool=false, requireFreshAuthorization: Bool = false, onFailure: (() -> Void)? = nil,
+                @ViewBuilder content: @escaping (UIImage) -> Content,
                 @ViewBuilder placeholder: @escaping () -> Placeholder) {
         self.url = url
+        self.requireFreshAuthorization = requireFreshAuthorization
+        self.requireUnmetered=requireUnmetered
+        self.onFailure=onFailure
         self.content = content
         self.placeholder = placeholder
     }
 
     public var body: some View {
         Group {
-            if let image {
+            if let image,loadedURL==url {
                 content(image)
             } else {
                 placeholder()
             }
         }
-        .task(id: url) {
-            guard let url, image == nil else { return }
-            let fetched = await PulseMediaFetch.fetch(url)
-            if !Task.isCancelled { image = fetched }
+        .task(id:(url?.absoluteString ?? "")+"|"+String(requireUnmetered)+"|"+String(requireFreshAuthorization)) {
+            guard let url else { image=nil;onFailure?();return }
+            image=nil
+            let fetched = await PulseMediaFetch.fetch(url, requireUnmetered: requireUnmetered, requireFreshAuthorization: requireFreshAuthorization)
+            if !Task.isCancelled {
+                loadedURL=url;image=fetched
+                if fetched == nil { onFailure?() }
+            }
         }
     }
 }
@@ -49,11 +61,29 @@ public struct PulseMediaImage<Placeholder: View, Content: View>: View {
 /// referencing a static member directly on the generic `PulseMediaImage`
 /// struct leaves Placeholder/Content uninferred (CI round 1 of this round).
 public enum PulseMediaFetch {
-    /// One shared session; the token is read per request so rotations apply
-    /// immediately. Never throws for missing tokens (header-less window).
-    public static func fetch(_ url: URL) async -> UIImage? {
-        let request = authorizedRequest(for: url)
-        guard let (data, response) = try? await URLSession.shared.data(for: request),
+    // A shared transport for protected chat and story photos, but never a shared URL
+    // cache. Each presentation must reach the server's current access check.
+    private static let freshPhotoSession: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        configuration.httpCookieStorage = nil
+        configuration.urlCredentialStorage = nil
+        return URLSession(configuration: configuration)
+    }()
+
+    public static func fetch(_ url: URL, requireUnmetered: Bool = false, requireFreshAuthorization: Bool = false) async -> UIImage? {
+        var request = authorizedRequest(for: url)
+        if requireFreshAuthorization {
+            request.cachePolicy = .reloadIgnoringLocalCacheData
+            request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        }
+        if requireUnmetered{
+            request.allowsExpensiveNetworkAccess=false
+            request.allowsConstrainedNetworkAccess=false
+        }
+        let transport = requireFreshAuthorization ? freshPhotoSession : URLSession.shared
+        guard let (data, response) = try? await transport.data(for: request),
               let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { return nil }
         return UIImage(data: data)
     }

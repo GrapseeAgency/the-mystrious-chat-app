@@ -805,19 +805,23 @@ internal fun MirrorRoomInfoPage(
     }
 
     fun commitTtl(ttlSeconds: Int) {
-        if (ttlPending) return
+        val reviewed = meta ?: return
+        if (ttlPending || ttlSeconds == reviewed.ttlSeconds) return
         metaTicket++
         ttlPending = true
         scope.launch {
-            val res = repositoryResult { repository.setDisappearingTtl(conversationId, ttlSeconds) }
+            val res = repositoryResult { repository.setDisappearingTtl(conversationId, ttlSeconds,
+                app.pulse.domain.model.RoomTimerReview(reviewed.ttlSeconds, reviewed.ttlRevision)) }
             metaTicket++
             ttlPending = false
             res.onSuccess { applied ->
+                meta = meta?.copy(ttlSeconds = applied.seconds, ttlRevision = applied.revision)
                 showNote(
-                    if (applied == 0) "Disappearing messages off" else "New messages vanish after ${infoTtlLong(applied)}",
+                    if (applied.seconds == 0) "Disappearing messages off" else "New messages vanish after ${infoTtlLong(applied.seconds)}",
                     false,
                 )
             }.onFailure {
+                meta = null
                 showNote(it.message ?: "Could not update disappearing messages", true)
             }
             refreshMeta()

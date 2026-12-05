@@ -5,6 +5,12 @@ import UniformTypeIdentifiers
 import ImageIO
 import CoreTransferable
 
+extension ChatPhotoQuality {
+    static var selected:ChatPhotoQuality{
+        ChatPhotoQuality(rawValue:UserDefaults.standard.string(forKey:PulsePrefs.chatPhotoQualityKey) ?? "") ?? .balanced
+    }
+}
+
 /// Wave 1 media messaging support - the pure helpers behind the composer's
 /// attach flow (spec §1.1 media upload contract):
 ///   • images are downscaled to ≤1280px and re-encoded JPEG q0.82 BEFORE the
@@ -46,10 +52,10 @@ enum PulseMediaSupport {
     /// Camera already supplies a UIImage. Render only the bounded output instead
     /// of allocating another full-resolution JPEG and decoding it again.
     @MainActor
-    static func downscaledJPEGData(from image: UIImage) -> Data? {
+    static func downscaledJPEGData(from image: UIImage,chat quality:ChatPhotoQuality?=nil) -> Data? {
         let width = image.size.width * image.scale, height = image.size.height * image.scale
         guard width.isFinite, height.isFinite, width > 0, height > 0 else { return nil }
-        let scale = min(1, maxImageDimension / max(width, height))
+        let scale = min(1, (quality?.maxEdge ?? maxImageDimension) / max(width, height))
         let size = CGSize(width: max(1, (width * scale).rounded(.down)), height: max(1, (height * scale).rounded(.down)))
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1; format.opaque = true
@@ -57,35 +63,45 @@ enum PulseMediaSupport {
             UIColor.white.setFill(); context.fill(CGRect(origin: .zero, size: size))
             image.draw(in: CGRect(origin: .zero, size: size))
         }
-        return rendered.jpegData(compressionQuality: imageQuality)
+        var compression=quality?.compression ?? imageQuality
+        var data=rendered.jpegData(compressionQuality:compression)
+        if quality != nil{
+            while let current=data,current.count>3_375_000,compression>0.55{
+                compression=max(0.55,compression-0.12)
+                data=rendered.jpegData(compressionQuality:compression)
+            }
+            if (data?.count ?? 0)>3_375_000{return nil}
+        }
+        return data
     }
 
-    static func downscaledJPEGData(from data: Data) -> Data? {
+    static func downscaledJPEGData(from data: Data,chat quality:ChatPhotoQuality?=nil) -> Data? {
         guard data.count <= maxImageSourceBytes,
               let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
-        return withDecodeGate { downscaledJPEGData(source: source) }
+        return withDecodeGate { downscaledJPEGData(source:source,chat:quality) }
     }
 
     /// PhotosPicker supplies a temporary file. Decode it inside the transfer closure,
     /// while its access is valid, without loading a full-resolution Data/UIImage first.
-    static func downscaledJPEGData(from url: URL) -> Data? {
+    static func downscaledJPEGData(from url: URL,chat quality:ChatPhotoQuality?=nil) -> Data? {
         guard url.isFileURL,
               let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
               size <= maxImageSourceBytes,
               let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
-        return withDecodeGate { downscaledJPEGData(source: source) }
+        return withDecodeGate { downscaledJPEGData(source:source,chat:quality) }
     }
 
-    private static func downscaledJPEGData(source: CGImageSource) -> Data? {
+    private static func downscaledJPEGData(source: CGImageSource,chat quality:ChatPhotoQuality?) -> Data? {
+        let edge=Int(quality?.maxEdge ?? maxImageDimension)
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: Int(maxImageDimension),
+            kCGImageSourceThumbnailMaxPixelSize: edge,
             kCGImageSourceShouldCacheImmediately: true,
         ]
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary),
               image.width > 0, image.height > 0,
-              image.width <= Int(maxImageDimension), image.height <= Int(maxImageDimension),
+              image.width<=edge,image.height<=edge,
               let context = CGContext(data: nil, width: image.width, height: image.height,
                 bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                 bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
@@ -95,11 +111,21 @@ enum PulseMediaSupport {
         context.fill(rect)
         context.draw(image, in: rect)
         guard let opaque = context.makeImage() else { return nil }
-        let data = NSMutableData()
-        guard let destination = CGImageDestinationCreateWithData(data as CFMutableData, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
-        CGImageDestinationAddImage(destination, opaque, [kCGImageDestinationLossyCompressionQuality: imageQuality] as CFDictionary)
-        guard CGImageDestinationFinalize(destination) else { return nil }
-        return data as Data
+        func encode(_ compression:CGFloat)->Data?{
+            let data=NSMutableData()
+            guard let destination=CGImageDestinationCreateWithData(data as CFMutableData,UTType.jpeg.identifier as CFString,1,nil) else{return nil}
+            CGImageDestinationAddImage(destination,opaque,[kCGImageDestinationLossyCompressionQuality:compression] as CFDictionary)
+            return CGImageDestinationFinalize(destination) ? data as Data : nil
+        }
+        var compression=quality?.compression ?? imageQuality
+        var result=encode(compression)
+        if quality != nil{
+            while let current=result,current.count>3_375_000,compression>0.55{
+                compression=max(0.55,compression-0.12);result=encode(compression)
+            }
+            if (result?.count ?? 0)>3_375_000{return nil}
+        }
+        return result
     }
 
     // documents
@@ -219,6 +245,21 @@ struct PulsePickedPhoto: Transferable {
     }
 }
 
+/// Chat attachment transfer preserves the device preset without changing
+/// profile, signup, story, or share-extension photo preparation.
+struct PulsePickedChatPhoto:Transferable {
+    let jpeg:Data
+    static var transferRepresentation:some TransferRepresentation{
+        FileRepresentation(importedContentType:.image){received in
+            try Task.checkCancellation()
+            guard let jpeg=PulseMediaSupport.downscaledJPEGData(from:received.file,chat:ChatPhotoQuality.selected)
+            else{throw CocoaError(.fileReadCorruptFile)}
+            try Task.checkCancellation()
+            return PulsePickedChatPhoto(jpeg:jpeg)
+        }
+    }
+}
+
 /// Identifiable wrappers so `.fullScreenCover(item:)` can drive the media
 /// surfaces (image lightbox, QuickLook document preview) from room state.
 struct MediaLightboxTarget: Identifiable {
@@ -303,6 +344,7 @@ struct MediaLightboxView: View {
 
     var singleUse = false
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.chatPhotoEnvironment) private var photoEnvironment
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var captureActive = UIScreen.main.isCaptured
 
@@ -326,17 +368,15 @@ struct MediaLightboxView: View {
                             if singleUse {
                                 if scenePhase == .active && !captureActive { SingleUsePhoto(url: url) }
                             } else {
-                                // R45 re-audit: the lightbox is a
-                                // message-referenced media fetch - ride the
-                                // authenticated path so a tombstone/expiry
-                                // revokes the previously reachable URL.
-                                PulseMediaImage(url: url) { image in
-                                    Image(uiImage: image).resizable().scaledToFit()
-                                } placeholder: {
-                                    ProgressView()
-                                        .tint(themedChrome ? PulseTheme.emberGlowTop : Color.white)
-                                        .accessibilityLabel("Loading photo")
-                                        .frame(width: 240, height: 240)
+                                ChatPhotoDownload(key: url.absoluteString, explicitOpen: true) { load in
+                                    PulseMediaImage(url: url, requireFreshAuthorization: true, onFailure: load.onFailure) { image in
+                                        Image(uiImage: image).resizable().scaledToFit()
+                                    } placeholder: {
+                                        ProgressView()
+                                            .tint(themedChrome ? PulseTheme.emberGlowTop : Color.white)
+                                            .accessibilityLabel("Loading photo")
+                                            .frame(width: 240, height: 240)
+                                    }
                                 }
                             }
                         }
@@ -359,7 +399,7 @@ struct MediaLightboxView: View {
                         .padding(.horizontal, 24)
                         .padding(.bottom, 12)
                 }
-            }.opacity(singleUse && (scenePhase != .active || captureActive) ? 0 : 1)
+            }.opacity(scenePhase != .active || (singleUse ? captureActive : photoEnvironment.session == nil) ? 0 : 1)
         }
         .overlay(alignment: .topTrailing) {
             Button {
@@ -381,7 +421,10 @@ struct MediaLightboxView: View {
             .padding(.top, 8)
             .accessibilityLabel("Close")
         }
-        .onChange(of: scenePhase) { _, phase in if singleUse && phase != .active { dismiss() } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background || (singleUse && phase != .active) { dismiss() }
+        }
+        .onChange(of: photoEnvironment.session) { _, _ in if !singleUse { dismiss() } }
         .onReceive(NotificationCenter.default.publisher(for: UIScreen.capturedDidChangeNotification)) { _ in
             captureActive = UIScreen.main.isCaptured
             if singleUse && captureActive { dismiss() }

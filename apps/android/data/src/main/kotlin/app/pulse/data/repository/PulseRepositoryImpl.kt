@@ -1,5 +1,6 @@
 package app.pulse.data.repository
 
+import app.pulse.domain.model.allowsOrdinaryRoomMotion
 import app.pulse.protocol.validateSavedJournalRow
 import app.pulse.protocol.validateSavedState
 import app.pulse.domain.sync.withConversationExpiry
@@ -20,6 +21,11 @@ import androidx.room.withTransaction
 import app.pulse.data.local.PulseDatabase
 import android.content.Context
 import android.util.Log
+import app.pulse.core.result.provesStoryUploadExpiry
+import app.pulse.core.result.provesStoryPublicationUploadExpiry
+import app.pulse.domain.model.StoryUploadExpired
+import app.pulse.core.result.confirmedDeleteItemRefusal
+import app.pulse.domain.repository.ClearOwnMessagesOutcome
 import app.pulse.core.result.PulseResult
 import app.pulse.core.time.PulseTime
 import app.pulse.data.local.CallLogDao
@@ -219,7 +225,6 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
-import kotlinx.serialization.json.put
 
 /** Stories live exactly 24h - the same TTL the gateway stamps (route.ts STORY_TTL_MS). */
 private const val STORY_TTL_MS: Long = 24L * 60 * 60 * 1000
@@ -279,6 +284,15 @@ class PulseRepositoryImpl constructor(
 ) : PulseRepository {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val deliveryMotion = MutableSharedFlow<app.pulse.domain.model.RoomMotionReceipt>(extraBufferCapacity=32)
+    private fun markRoomDelivery(local:Message?,accepted:Message){
+        if(local==null||!accepted.allowsOrdinaryRoomMotion()||local.authorId!=accepted.authorId||
+            local.conversationId!=accepted.conversationId||local.topicId!=accepted.topicId)return
+        val created=app.pulse.core.time.PulseTime.epochMs(local.createdAt)
+        if(created<=0)return
+        deliveryMotion.tryEmit(app.pulse.domain.model.RoomMotionReceipt(accepted.authorId,
+            accepted.conversationId,accepted.topicId,accepted.id,created))
+    }
     private val eventsBus = MutableSharedFlow<PulseEvent>(
         replay = 0, extraBufferCapacity = 128,
     )
@@ -340,7 +354,9 @@ class PulseRepositoryImpl constructor(
      * ORIGINAL identity; only a confirmed receipt removes the journal row. */
     private suspend fun flushSection8Intents() {
         val owner = viewerId ?: return
+        val epoch = attachmentSession
         for (intent in section8Journal.pending(owner)) {
+            if (viewerId != owner || attachmentSession != epoch) return
             val receipt = when (intent.kind) {
                 "block" -> api.blockUser(intent.targetId, owner, intent.clientId,
                     java.time.Instant.ofEpochMilli(intent.intentAtMs).toString())
@@ -377,7 +393,11 @@ class PulseRepositoryImpl constructor(
                         intent.clientId, (body["music"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
                         (body["videoPath"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
                         (body["videoSticker"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "none",
-                        (body["videoFilter"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "original")
+                        (body["videoFilter"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "original",
+                        body["audience"]?.let {
+                            app.pulse.protocol.PulseJson.decodeFromJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), it)
+                                .also { stored -> check(stored.confirmed(owner)) }
+                        })
                 }
                 "story-view" -> api.markStoryViewed(intent.targetId, owner)
                 "story-delete" -> api.deleteStory(intent.targetId, owner)
@@ -441,6 +461,7 @@ class PulseRepositoryImpl constructor(
                 "profile-patch" -> api.patchUser(intent.targetId, section8Journal.toProfilePatchBody(intent))
                 else -> null
             }
+            if (viewerId != owner || attachmentSession != epoch) return
             when (receipt) {
                 is PulseResult.Success -> {
                     section8Journal.confirm(owner, intent.clientId)
@@ -450,12 +471,19 @@ class PulseRepositoryImpl constructor(
                         try { storySnapshots.remove("stories:$owner", intent.targetId) } catch (_: Exception) { /* next flush retries the purge */ }
                     }
                 }
-                is PulseResult.Failure -> if (receipt.kind in PERMANENT_SECTION8_FAILURES ||
+                is PulseResult.Failure -> if (intent.kind == "story-publish" && receipt.code == "story_upload_expired") {
+                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).jsonObject
+                    val path = ((body["videoPath"] ?: body["imagePath"]) as? kotlinx.serialization.json.JsonPrimitive)?.content
+                    if (receipt.provesStoryPublicationUploadExpiry(owner, intent.clientId, path)) {
+                        section8Journal.confirm(owner, intent.clientId)
+                    } else return
+                } else if (receipt.kind in PERMANENT_SECTION8_FAILURES ||
                     // A profile patch refused with a 4xx verdict (durable-identity
                     // mismatch, taken handle, malformed field) can never succeed on
                     // replay - drop the intent honestly and let the profile feed
                     // refresh converge on server truth.
-                    (intent.kind == "profile-patch" && receipt.status in setOf(400, 409))) {
+                    (intent.kind == "profile-patch" && receipt.status in setOf(400, 409)) ||
+                    (intent.kind == "story-publish" && receipt.status in setOf(409, 410))) {
                     // A permanent refusal can never succeed; retire the row honestly.
                     section8Journal.confirm(owner, intent.clientId)
                     if (intent.kind == "profile-patch") eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
@@ -568,6 +596,7 @@ class PulseRepositoryImpl constructor(
         var nextHintRepair=0L
         var streamHint=false
         var nextHeartbeat=0L
+        var publishedProfileAudio=false
         var failures=0
         var oldTypers=emptyList<app.pulse.protocol.AnuxeveLiveTyper>()
         val hints = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
@@ -580,6 +609,7 @@ class PulseRepositoryImpl constructor(
                     stream = null
                     hints.tryReceive()
                     streamHint=false
+                    nextHeartbeat=0L;publishedProfileAudio=false
                     connectedFlow.value=false;onlineIds.value=emptySet()
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                     oldTypers=emptyList();fingerprint=null
@@ -604,6 +634,7 @@ class PulseRepositoryImpl constructor(
                 }
                 val result=api.anuxeveLive(owner)
                 if(!current())return
+                if(!foregroundProcess())continue
                 if(result is PulseResult.Failure){
                     connectedFlow.value=false;onlineIds.value=emptySet();fingerprint=null
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
@@ -616,7 +647,15 @@ class PulseRepositoryImpl constructor(
                 val reconnected=!connectedFlow.value
                 connectedFlow.value=true;onlineIds.value=snapshot.onlineIds.toSet();failures=0
                 val now=android.os.SystemClock.elapsedRealtime()
-                if(now>=nextHeartbeat){api.anuxevePresence(owner);nextHeartbeat=now+15_000}
+                val profileAudio=app.pulse.core.audio.AudioOwnership.shared.isProfileAudioPlaying(epoch)
+                if(!app.pulse.core.presence.AnuxeveForegroundActivity.canRenewPresence(profileAudio)){
+                    // Presence expires naturally; don't stop transport or push
+                    // recovery just because the untouched app is idle.
+                    nextHeartbeat=0L;publishedProfileAudio=false
+                }else if(now>=nextHeartbeat||profileAudio!=publishedProfileAudio){
+                    val heartbeat=api.anuxevePresence(owner,profileAudio)
+                    if(heartbeat is PulseResult.Success){nextHeartbeat=now+15_000;publishedProfileAudio=profileAudio}
+                }
                 if(!current())return
                 oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                 snapshot.typers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,true))}
@@ -1002,10 +1041,11 @@ class PulseRepositoryImpl constructor(
         is PulseResult.Success -> if(r.value.enabled && r.value.available!=true) Result.failure(IllegalStateException("Account verification is unavailable")) else Result.success(r.value.enabled)
         is PulseResult.Failure -> Result.failure(IllegalStateException(r.message ?: "Account service unavailable"))
     }
-    override suspend fun anuxeveAuthStart(action:String,fields:Map<String,String>): Result<app.pulse.protocol.AnuxeveChallengeDto> {
+    override suspend fun anuxeveAuthStart(action:String,fields:Map<String,String>,expectedOrigin:String?): Result<app.pulse.protocol.AnuxeveChallengeDto> {
         val origin=protectedOrigin() ?: return Result.failure(IllegalStateException("Protected accounts require HTTPS and a signed-out session"))
         if(action !in setOf("signup-start","reset-start"))return Result.failure(IllegalArgumentException("Unknown account action"))
-        val result=api.anuxeveAuthStart(action,fields)
+        if(expectedOrigin!=null&&expectedOrigin!=origin)return Result.failure(IllegalStateException("Server changed"))
+        val result=api.onProtectedAccountOrigin(origin){it.anuxeveAuthStart(action,fields)}
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if(origin!=protectedOrigin())return Result.failure(IllegalStateException("Server changed"))
         return when(result){
@@ -1013,30 +1053,64 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(OnboardingError.of(result))
         }
     }
-    override suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): Result<User> {
+    override suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): Result<User> =
+        enterProtected(action,fields,null).map{it.user}
+
+    override suspend fun anuxeveSignupWithAvatar(fields:Map<String,String>,avatarDataUrl:String?,expectedOrigin:String,expectedColor:String):
+        Result<PulseRepository.ProtectedSignupResult> =
+        enterProtected("signup-verify",fields,avatarDataUrl,expectedOrigin,expectedColor)
+
+    private suspend fun enterProtected(action:String,fields:Map<String,String>,avatarDataUrl:String?,expectedOrigin:String?=null,expectedColor:String?=null):
+        Result<PulseRepository.ProtectedSignupResult> {
+        if(avatarDataUrl!=null&&(!avatarDataUrl.startsWith("data:image/jpeg;base64,")||avatarDataUrl.length>4_500_000)){
+            return Result.failure(IllegalArgumentException("Choose a valid profile photo."))
+        }
         val origin=protectedOrigin() ?: return Result.failure(IllegalStateException("Protected accounts require HTTPS and a signed-out session"))
         if(action !in setOf("signup-verify","login"))return Result.failure(IllegalArgumentException("Unknown account action"))
-        return when(val r=api.anuxeveAuthEnter(action,fields)){
+        if(expectedOrigin!=null&&origin!=expectedOrigin)return Result.failure(IllegalStateException("Server changed. Restart sign up."))
+        if(expectedColor!=null&&expectedColor !in app.pulse.protocol.ProfileAvatarPalette.choices.values)
+            return Result.failure(IllegalArgumentException("Choose an avatar color."))
+        val result=if(action=="signup-verify")api.onProtectedAccountOrigin(origin){it.anuxeveAuthEnter(action,fields)}
+            else api.anuxeveAuthEnter(action,fields)
+        return when(val r=result){
             is PulseResult.Success->{
                 val user=r.value.user ?: return Result.failure(IllegalStateException("Account not confirmed"))
                 val token=r.value.token?.takeIf{Regex("^[a-f0-9]{64}$").matches(it)}
                     ?: return Result.failure(IllegalStateException("Session not confirmed"))
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if(origin!=protectedOrigin())return Result.failure(IllegalStateException("Account or server changed"))
+                if(expectedColor!=null&&!expectedColor.equals(user.color,ignoreCase=true)){
+                    return Result.failure(IllegalStateException("Account created, but the avatar color wasn’t confirmed. Sign in to finish your profile."))
+                }
                 try{
+                    val avatarSaved = avatarDataUrl!=null&&action=="signup-verify"&&try{
+                        api.attachOnboardingAvatar(origin,token,user.id,avatarDataUrl)
+                    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}catch(_:Exception){false}
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if(origin!=protectedOrigin())return Result.failure(IllegalStateException("Account or server changed"))
                     sessionTokenStore.save(token)
-                    Result.success(user.toDomain())
+                    Result.success(PulseRepository.ProtectedSignupResult(user.toDomain(),avatarSaved))
                 }catch(e:kotlinx.coroutines.CancellationException){throw e}
                 catch(e:Exception){Result.failure(IllegalStateException("Could not save your session",e))}
             }
             is PulseResult.Failure->Result.failure(OnboardingError.of(r))
         }
     }
-    override suspend fun anuxeveAuthReset(fields:Map<String,String>): Result<Unit> {
-        val origin=protectedOrigin() ?: return Result.failure(IllegalStateException("Protected accounts require HTTPS and a signed-out session"))
-        val r=api.anuxeveAuthReset(fields)
+    override suspend fun anuxeveResetStart(email:String,expectedOrigin:String):Result<app.pulse.protocol.AnuxeveChallengeDto> {
+        if(expectedOrigin!=protectedOrigin())return Result.failure(IllegalStateException("Account or server changed"))
+        val result=api.onProtectedAccountOrigin(expectedOrigin){it.anuxeveAuthStart("reset-start",mapOf("email" to email))}
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(origin!=protectedOrigin())return Result.failure(IllegalStateException("Server changed"))
+        if(expectedOrigin!=protectedOrigin())return Result.failure(IllegalStateException("Account or server changed"))
+        return when(result){
+            is PulseResult.Success->Result.success(result.value)
+            is PulseResult.Failure->Result.failure(OnboardingError.of(result))
+        }
+    }
+    override suspend fun anuxeveAuthReset(fields:Map<String,String>,expectedOrigin:String): Result<Unit> {
+        if(expectedOrigin!=protectedOrigin())return Result.failure(IllegalStateException("Account or server changed"))
+        val r=api.onProtectedAccountOrigin(expectedOrigin){it.anuxeveAuthReset(fields)}
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(expectedOrigin!=protectedOrigin())return Result.failure(IllegalStateException("Account or server changed"))
         return when(r){
             is PulseResult.Success->if(r.value.ok)Result.success(Unit) else Result.failure(IllegalStateException("Password reset not confirmed"))
             is PulseResult.Failure->Result.failure(OnboardingError.of(r))
@@ -1085,15 +1159,17 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun discardOutboxEntryIfUnchanged(entry: OutboxEntry): Boolean {
         val owner = viewerId ?: return false
-        val pending = outboxDao.byClientId(entry.clientId)
         val removed = database.withTransaction {
+            val current = outboxDao.byClientId(entry.clientId) ?: return@withTransaction null
+            // The manager projection intentionally omits private attachment storage keys.
+            if (current.toEntry().copy(uploadKey = null) != entry.copy(uploadKey = null)) return@withTransaction null
             val rows = outboxDao.discardOwnedSnapshot(owner, entry.conversationId, entry.clientId, entry.createdAt, entry.failureReason)
-            if (rows == 0) return@withTransaction 0
+            if (rows == 0) return@withTransaction null
             messageDao.deleteById(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + entry.clientId)
-            rows
-        }
-        if (removed > 0) finishAttachmentDiscard(entry.clientId, pending?.uploadKey)
-        return removed > 0
+            current
+        } ?: return false
+        finishAttachmentDiscard(entry.clientId, removed.uploadKey)
+        return true
     }
 
     /** R42 - a user-discarded attachment entry drops its consumption receipt
@@ -1106,11 +1182,23 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun retryOutboxEntry(clientId: String): Result<Unit> {
+    override suspend fun retryOutboxEntry(clientId: String): Result<Unit> = retryLocalOutboxEntry(clientId, null)
+
+    override suspend fun retryOutboxEntryIfUnchanged(entry: OutboxEntry): Result<Unit> =
+        retryLocalOutboxEntry(entry.clientId, entry)
+
+    private suspend fun retryLocalOutboxEntry(clientId: String, reviewed: OutboxEntry?): Result<Unit> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in to the original account"))
         return try {
             val retried = database.withTransaction {
+                if (reviewed != null) {
+                    val current = outboxDao.byClientId(clientId)?.toEntry()?.copy(uploadKey = null)
+                    check(reviewed.failureReason != null && current == reviewed.copy(uploadKey = null)) {
+                        "This saved send changed. Review its current state before retrying."
+                    }
+                }
                 val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
+                if (echo != null && echo.authorId == owner) requireResolvedMaskStart(owner, echo.conversationId)
                 echo?.threadRootId?.let { rootId ->
                     check(!threadIsDenied(rootId) && app.pulse.domain.sync.threadRootAvailable(
                         messageDao.byId(rootId)?.toDomain(), echo.conversationId, rootId)) {
@@ -1615,6 +1703,8 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    override suspend fun anuxeveRoomPresence(room:String) =
+        ownedAccountRequest{owner->api.anuxeveRoomPresence(owner,room)}
     override fun observePresence(): Flow<Set<String>> = onlineIds.asStateFlow()
 
     override fun observeConnected(): Flow<Boolean> = connectedFlow.asStateFlow()
@@ -1624,6 +1714,7 @@ class PulseRepositoryImpl constructor(
     override fun requiresGroupCallRelay(): Boolean = goLiveMode
 
     override fun events(): Flow<PulseEvent> = eventsBus.asSharedFlow()
+    override fun roomMotionReceipts() = deliveryMotion.asSharedFlow()
 
     // Mutation authority and GET ordering are different clocks. Merely starting
     // another GET (which may fail) cannot retire a valid pending snapshot.
@@ -1840,11 +1931,11 @@ class PulseRepositoryImpl constructor(
                     database.withTransaction {
                         kotlin.coroutines.coroutineContext.ensureActive()
                         requireScope()
-                        if (dmRetired(conversationId)) return@withTransaction emptyList<Pair<String, Message>>()
+                        if (dmRetired(conversationId)) return@withTransaction emptyList<Triple<String,Message,Message>>()
                         check(wave7Dao.get(key)?.json == cursor) { "Recovery checkpoint changed" }
                         val stored = cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark)
                             .associateBy { it.id }
-                        val settled = mutableListOf<Pair<String, Message>>()
+                        val settled = mutableListOf<Triple<String,Message,Message>>()
                         if (go) for (wire in page.messages) {
                             val clientId = wire.sendClientId ?: continue
                             if (wire.senderId != owner) continue
@@ -1858,7 +1949,7 @@ class PulseRepositoryImpl constructor(
                             outboxDao.deleteByClientId(clientId)
                             messageDao.deleteById(localId)
                             attachmentConsumptionDao.deleteOutcome(clientId, "queued")
-                            settled.add(clientId to canonical)
+                            settled.add(Triple(clientId,canonical,local.toDomain()))
                         }
                         requireScope()
                         if (next == null) wave7Dao.delete(key)
@@ -1868,7 +1959,8 @@ class PulseRepositoryImpl constructor(
                 }
                 requireScope()
                 if (dmRetired(conversationId)) break
-                for ((clientId, canonical) in recovered) {
+                for ((clientId, canonical, local) in recovered) {
+                    markRoomDelivery(local,canonical)
                     eventsBus.tryEmit(PulseEvent.OutboxFlushed(clientId, canonical))
                 }
                 if (next == null) break
@@ -1884,10 +1976,17 @@ class PulseRepositoryImpl constructor(
     }
 
     // users / identity
-    override suspend fun users(query: String): Result<List<User>> = when (val r = api.users()) {
+    override suspend fun users(query: String): Result<List<User>> = when (val r = api.users(query.trim())) {
         is PulseResult.Success -> Result.success(
             r.value.users.map { it.toDomain() }
-                .filter { query.isBlank() || it.name.contains(query, ignoreCase = true) || it.handle.contains(query, ignoreCase = true) },
+                .filter {
+                    val term = query.trim()
+                    when {
+                        term.isBlank() -> true
+                        term.startsWith("@") -> it.handle.startsWith(term.drop(1), ignoreCase = true)
+                        else -> it.name.contains(term, ignoreCase = true) || it.handle.contains(term, ignoreCase = true)
+                    }
+                },
         )
         is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
     }
@@ -2112,6 +2211,7 @@ class PulseRepositoryImpl constructor(
             topicId = if (parentId == null) topicId else null,
         )
         persistComposerSend(draftToken) {
+            requireResolvedMaskStart(owner, conversationId)
             check(notificationOwner == null || notificationOwner.matches(viewerId, attachmentSessionKey())) {
                 "The notification account changed; nothing was queued"
             }
@@ -2190,6 +2290,7 @@ class PulseRepositoryImpl constructor(
         persistComposerSend(draftToken) {
             check(parentId == null || !threadIsDenied(parentId)) { "This thread is unavailable. Your draft is still saved." }
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
+            requireResolvedMaskStart(owner, conversationId)
             messageDao.upsertAll(listOf(MessageEntity.from(temp.copy(payload = payload)).copy(kind = if (kind == "audio") "VOICE" else kind.uppercase(java.util.Locale.ROOT))))
             outboxDao.insert(OutboxEntity(
                 conversationId = conversationId, clientId = clientId, content = body, createdAt = nowIso,
@@ -2209,6 +2310,290 @@ class PulseRepositoryImpl constructor(
                 anon = anon.takeIf { it },
                 payload = richPayload,
             )
+        }
+    }
+
+    override suspend fun ownedMaskSessions(roomId: String, before: String?) =
+        ownedMaskRequest(roomId) { bound, owner ->
+            val page = bound.maskSessions(roomId, owner, before).confirmedMaskResult()
+            val sessions = checkNotNull(page.sessions)
+            check(sessions.size <= 30 && sessions.count { it.endedAt == null } <= (if (before == null) 1 else 0) &&
+                sessions.distinctBy { it.id }.size == sessions.size && sessions.none { it.id == before } &&
+                (page.nextBefore == null || (sessions.size == 30 && page.nextBefore == sessions.last().id))) {
+                "Mask history could not be confirmed."
+            }
+            app.pulse.domain.model.OwnedMaskPage(sessions.map { it.ownedMaskSession(roomId, owner) }, page.nextBefore)
+        }
+
+    private fun ownedMaskStartPrefix(owner: String) = maskStartJournalPrefix(owner)
+    private fun ownedMaskStartKey(owner: String, room: String) = ownedMaskStartPrefix(owner) + room
+
+    private suspend fun hasPendingMaskStart(owner: String, room: String) =
+        room.startsWith("g_") && wave7Dao.get(ownedMaskStartKey(owner, room)) != null
+
+    private suspend fun requireResolvedMaskStart(owner: String, room: String) {
+        check(!hasPendingMaskStart(owner, room)) { "Confirm the pending mask change in this chat before sending." }
+    }
+
+    private fun validPendingMaskStart(avatar: String, clientId: String) =
+        avatar in setOf("hare", "heron", "moth", "fox") &&
+            clientId.matches(Regex("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"))
+
+    override suspend fun pendingOwnedMaskStart(roomId: String): Result<Pair<String, String>?> = try {
+        val owner = checkNotNull(viewerId)
+        val epoch = attachmentSession
+        requireConversationOwner(owner, epoch)
+        val raw = wave7Dao.get(ownedMaskStartKey(owner, roomId))?.json
+        requireConversationOwner(owner, epoch)
+        Result.success(raw?.let {
+            val avatar = it.substringBefore('|')
+            val operation = it.substringAfter('|', "")
+            check(validPendingMaskStart(avatar, operation)) { "Mask journal could not be read." }
+            avatar to operation
+        })
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
+
+    override suspend fun finishOwnedMaskStart(roomId: String, avatar: String, clientId: String): Result<Unit> = try {
+        val owner = checkNotNull(viewerId)
+        val epoch = attachmentSession
+        require(validPendingMaskStart(avatar, clientId))
+        database.withTransaction {
+            requireConversationOwner(owner, epoch)
+            val key = ownedMaskStartKey(owner, roomId)
+            val raw = "$avatar|$clientId"
+            check(wave7Dao.get(key)?.json == raw) { "The saved mask change was superseded." }
+            wave7Dao.acknowledgeReadIntent(key, raw)
+            requireConversationOwner(owner, epoch)
+        }
+        Result.success(Unit)
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
+
+    override suspend fun startOwnedMask(roomId: String, avatar: String, clientId: String) =
+        ownedMaskRequest(roomId) { bound, owner ->
+            require(validPendingMaskStart(avatar, clientId)) { "Choose a mask before starting." }
+            val epoch = attachmentSession
+            val key = ownedMaskStartKey(owner, roomId)
+            val raw = "$avatar|$clientId"
+            database.withTransaction {
+                requireConversationOwner(owner, epoch)
+                wave7Dao.insertReadIntent(Wave7CacheEntity(key, raw, System.currentTimeMillis()))
+                check(wave7Dao.get(key)?.json == raw) { "Refresh the previous mask change before retrying." }
+                requireConversationOwner(owner, epoch)
+            }
+            requireConversationOwner(owner, epoch)
+            check(api.authenticatedBindingMatches(bound)) { "Your signed-in session changed." }
+            val result = bound.startMask(roomId, owner, avatar, clientId)
+            if (result is PulseResult.Failure && result.code == "mask_audience" && result.status in setOf(403, 409)) {
+                throw app.pulse.domain.model.MaskAudienceRefusal(
+                    result.message ?: "Mask Mode is only available in a group of accepted friends.",
+                )
+            }
+            val session = result.confirmedMaskResult()
+            // A delayed retry can be accepted for a mask that has since ended.
+            session.ownedMaskSession(roomId, owner)
+        }
+
+    override suspend fun endOwnedMask(selection: app.pulse.domain.model.OwnedMaskSelection, reveal: Boolean) =
+        ownedMaskRequest(selection.roomId) { bound, owner ->
+            require(owner == selection.ownerId && selection.presentation.isValid()) {
+                "Return to the original account and group."
+            }
+            val response = bound.endMask(selection.roomId, owner, selection.presentation.id, reveal).confirmedMaskResult()
+            check(response.ownedMask(selection.roomId, owner) == selection) { "The updated mask was not confirmed." }
+        }
+
+    private fun app.pulse.protocol.NativeMaskSessionDto.ownedMaskSession(room: String, owner: String) =
+        app.pulse.domain.model.OwnedMaskSession(ownedMask(room, owner), endedAt != null, revealedAt != null)
+            .also { check(!it.revealed || it.ended) }
+
+    private fun app.pulse.protocol.NativeMaskSessionDto.ownedMask(room: String, owner: String) =
+        app.pulse.domain.model.OwnedMaskSelection(room, owner,
+            app.pulse.domain.model.MessageMask(id, alias, avatar).also { check(it.isValid()) })
+
+    private fun <T> PulseResult<T>.confirmedMaskResult(): T = when (this) {
+        is PulseResult.Success -> value
+        is PulseResult.Failure -> throw IllegalStateException("The mask state could not be confirmed. Try again.")
+    }
+
+    private suspend fun <T> ownedMaskRequest(
+        room: String,
+        request: suspend (PulseApi, String) -> T,
+    ): Result<T> = try {
+        val owner = checkNotNull(viewerId) { "Sign in to use Mask Mode." }
+        val epoch = attachmentSession
+        require(room.matches(Regex("g_[A-Za-z0-9_-]{1,126}"))) { "Mask Mode is available in eligible groups." }
+        val conversation = conversationDao.byId(room)?.toDomain()
+        check(conversation != null && conversation.kind == app.pulse.domain.model.Conversation.Kind.GROUP &&
+            owner in conversation.memberIds && !dmRetired(room)) { "Refresh the group and try again." }
+        requireConversationOwner(owner, epoch)
+        val bound = checkNotNull(api.boundAuthenticatedClient()) { "Sign in to use Mask Mode." }
+        requireConversationOwner(owner, epoch)
+        val result = request(bound, owner)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner, epoch)
+        check(api.authenticatedBindingMatches(bound)) { "Your signed-in session changed. Refresh the group." }
+        Result.success(result)
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
+
+    override suspend fun reconcileMaskReveals(
+        roomId: String,
+        references: List<app.pulse.protocol.NativeMaskRevealReference>,
+    ): Result<Unit> = ownedMaskRequest(roomId) { bound, owner ->
+        if (references.isEmpty()) return@ownedMaskRequest
+        val epoch = attachmentSession
+        val fence = messageFetchFence()
+        val proofs = bound.maskRevealProofs(roomId, owner, references).confirmedMaskResult()
+        if (proofs.isEmpty()) return@ownedMaskRequest
+        messageCacheMutex.withLock {
+            val changed = database.withTransaction {
+                requireConversationOwner(owner, epoch)
+                check(api.authenticatedBindingMatches(bound) && !dmRetired(roomId))
+                // The inbox refresh may have removed access while the proof
+                // was in flight. Do not restore a removed room via an old ACK.
+                val room = conversationDao.byId(roomId)?.toDomain()
+                if (room?.kind != app.pulse.domain.model.Conversation.Kind.GROUP || owner !in room.memberIds) {
+                    return@withTransaction emptySet<String>()
+                }
+                val now = System.currentTimeMillis()
+                var quoteBudget = 384
+                val updatedIds = mutableSetOf<String>()
+                for (proof in proofs) {
+                    if (!acceptsMessageSnapshot(proof.messageId, fence)) continue
+                    val raw = messageDao.byId(proof.messageId)
+                    val source = raw?.toDomain()
+                    if (raw != null && source != null && source.conversationId == roomId && source.threadRootId == null && source.topicId == null &&
+                        !source.isDeleted && source.expiresAtEpochMs?.let { it <= now } != true &&
+                        source.mask?.id == proof.sessionId && source.reconciledMaskReveal == null) {
+                        // Only the checked transaction may advance identity without an ordinary message merge.
+                        messageDao.replaceMerged(listOf(MessageEntity.from(source.copy(
+                            authorId = proof.authorId, authorName = proof.authorName, senderColor = null,
+                            mask = null, anon = false, anonAlias = null, reconciledMaskReveal = proof,
+                        ), raw.reactionsJson)))
+                        updatedIds += source.id
+                    }
+                    if (quoteBudget <= 0) continue
+                    val binding = "\"maskSessionId\":\"${proof.sessionId}\""
+                    val quotes = messageDao.unreconciledMaskQuotes(roomId, proof.messageId, binding, now, minOf(64, quoteBudget))
+                    quoteBudget -= quotes.size
+                    for (row in quotes) {
+                        if (!acceptsMessageSnapshot(row.id, fence)) continue
+                        val quote = row.toDomain()
+                        val bounds = quote.quoteBounds ?: continue
+                        if (bounds.version != 1 || bounds.deleted || bounds.viewOnce || bounds.maskRevealAppliedAt != null ||
+                            bounds.maskSessionId != proof.sessionId || bounds.expiresAtEpochMs?.let { it <= now } == true) continue
+                        val json = PulseJson.encodeToString(app.pulse.domain.model.QuoteBounds.serializer(),
+                            bounds.copy(maskRevealAppliedAt = proof.revealedAt))
+                        messageDao.updateQuote(row.id, quote.replyToBody, proof.authorName, json)
+                        updatedIds += row.id
+                    }
+                }
+                requireConversationOwner(owner, epoch)
+                updatedIds
+            }
+            // Older overlapping history/search responses may not reverse proof.
+            for (id in changed) messageEventRevisions[id] = messageEventClock.incrementAndGet()
+            if (changed.isNotEmpty()) messageCacheChanges.value = messageEventClock.get()
+        }
+    }
+
+    override suspend fun enqueueMaskedText(
+        selection: app.pulse.domain.model.OwnedMaskSelection,
+        body: String,
+        draftToken: app.pulse.domain.model.ComposerDraftToken?,
+    ): Result<SendReceipt> = try {
+        val owner = checkNotNull(viewerId) { "Sign in before sending." }
+        val epoch = attachmentSession
+        val room = selection.roomId
+        val mask = selection.presentation
+        val origin = api.recoveryGateway()
+        require(selection.ownerId == owner && mask.isValid() && room.matches(Regex("g_[A-Za-z0-9_-]{1,126}")) &&
+            origin.isNotBlank()) { "Return to the account and group that own this mask." }
+        require(draftToken == null || draftToken.owns(room, owner, null)) { "Your original draft is still saved." }
+        val content = body.trim()
+        require(content.isNotBlank() && Character.codePointCount(content, 0, content.length) <= 8000) { "Enter a valid text message." }
+        val clientId = java.util.UUID.randomUUID().toString()
+        val temp = Message(
+            id = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId, conversationId = room,
+            authorId = owner, authorName = mask.alias, kind = Message.Kind.TEXT, body = content,
+            createdAt = java.time.Instant.now().toString(), mask = mask, anon = true, anonAlias = mask.alias,
+        )
+        val intent = kotlinx.serialization.json.buildJsonObject {
+            put("maskSessionId", kotlinx.serialization.json.JsonPrimitive(mask.id))
+            put("origin", kotlinx.serialization.json.JsonPrimitive(origin))
+        }.toString()
+        persistComposerSend(draftToken) {
+            requireConversationOwner(owner, epoch)
+            requireResolvedMaskStart(owner, room)
+            check(api.recoveryGateway() == origin) { "The message gateway changed; nothing was queued." }
+            val conversation = conversationDao.byId(room)?.toDomain()
+            check(conversation != null && conversation.kind == app.pulse.domain.model.Conversation.Kind.GROUP &&
+                owner in conversation.memberIds && !dmRetired(room)) { "Refresh this group before sending." }
+            messageDao.upsertAll(listOf(MessageEntity.from(temp)))
+            outboxDao.insert(OutboxEntity(conversationId = room, clientId = clientId, content = content,
+                createdAt = temp.createdAt, kind = MaskedTextKind, wirePayload = intent))
+            requireConversationOwner(owner, epoch)
+        }
+        eventsBus.tryEmit(PulseEvent.OutboxQueued(clientId, room))
+        scope.launch {
+            try { flushOutbox() }
+            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) { Log.w(TAG, "Masked message remains queued", error); scheduleSelfHeal() }
+        }
+        Result.success(SendReceipt(message = temp, streak = null))
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
+
+    private suspend fun attemptMaskedOutbox(
+        row: OutboxEntity, stored: MessageEntity, owner: String, epoch: String,
+    ): Result<Message> {
+        val queued = stored.toDomain()
+        val intent = runCatching {
+            PulseJson.parseToJsonElement(row.wirePayload.orEmpty()) as? kotlinx.serialization.json.JsonObject
+        }.getOrNull()
+        fun string(key: String): String? = (intent?.get(key) as? kotlinx.serialization.json.JsonPrimitive)
+            ?.takeIf { it.isString }?.content
+        val mask = queued.mask
+        val maskId = string("maskSessionId")
+        val origin = string("origin")
+        if (intent?.keys != setOf("maskSessionId", "origin") || mask == null || mask.id != maskId ||
+            origin.isNullOrBlank() || row.uploadKey != null || row.content != queued.body ||
+            queued.kind != Message.Kind.TEXT || queued.replyToId != null || queued.threadRootId != null ||
+            queued.topicId != null || queued.payload != null || queued.imagePath != null ||
+            queued.audioPath != null || queued.filePath != null || queued.viewOnce ||
+            !row.conversationId.matches(Regex("g_[A-Za-z0-9_-]{1,126}"))
+        ) return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Saved mask intent is invalid. Nothing was sent."))
+        if (outboxDao.pendingByClientId(row.clientId) != row) {
+            return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "The queued mask operation changed."))
+        }
+        requireConversationOwner(owner, epoch)
+        val credential = sessionTokenStore.cached
+        if (credential.isNullOrBlank() || sessionTokenStore.invalidated.value || api.recoveryGateway() != origin) {
+            return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,
+                "Return to the original signed-in gateway, then retry from your outbox."))
+        }
+        if (hasPendingMaskStart(owner, row.conversationId)) return maskStartHeld()
+        return when (val response = api.sendMaskedText(row.conversationId, owner, row.content,
+            row.clientId, mask.id, origin, credential)) {
+            is PulseResult.Success -> {
+                requireConversationOwner(owner, epoch)
+                val message = response.value.messageOrThrow()
+                // An ACK with no mask may be a post-reveal replay. Keep the saved
+                // presentation until the separately authenticated reveal arrives.
+                val received = message.mask
+                if (received != null && received != mask) return Result.failure(
+                    OutboxDeliveryException(OutboxFailureClass.RETRY, "The mask receipt is unconfirmed."))
+                Result.success(message.copy(mask = mask, anon = true, anonAlias = mask.alias,
+                    authorName = mask.alias, senderColor = null, readByMembershipIds = emptyList()))
+            }
+            is PulseResult.Failure -> {
+                requireConversationOwner(owner, epoch)
+                holdMessageRetries(response, row.conversationId)
+                Result.failure(OutboxDeliveryException(response.outboxFailureClass(messageEndpoint = true),
+                    response.message ?: "Masked delivery was not confirmed."))
+            }
         }
     }
 
@@ -2263,6 +2648,10 @@ class PulseRepositoryImpl constructor(
                     val reason = "Thread access was refused. Reopen the thread before retrying this saved reply."
                     dropOutboxEntry(clientId, reason)
                     return@tryImmediate Result.failure<SendReceipt>(IllegalStateException(reason))
+                }
+                if (hasPendingMaskStart(temp.authorId, temp.conversationId)) {
+                    eventsBus.tryEmit(PulseEvent.OutboxQueued(clientId, temp.conversationId))
+                    return@tryImmediate Result.success(SendReceipt(message = temp, streak = null))
                 }
                 when (val response = send()) {
                     is PulseResult.Success -> {
@@ -2436,6 +2825,7 @@ class PulseRepositoryImpl constructor(
                 check(pending?.conversationId == conversationId && echo?.authorId == owner) { "Attachment changed or was already queued; check the chat" }
                 return@withTransaction checkNotNull(echo).toDomain()
             }
+            requireResolvedMaskStart(owner, conversationId)
             val record = checkNotNull(saved)
             // Hashing/decoding multi-MB files must not hold Room's writer lock.
             // The immutable reference and metadata must still match that read.
@@ -2663,6 +3053,7 @@ class PulseRepositoryImpl constructor(
                 requireAttachmentSession(sessionKey)
                 return@withTransaction checkNotNull(echo).toDomain()
             }
+            requireResolvedMaskStart(owner, conversationId)
             val temp = Message(id = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId,
                 conversationId = conversationId, authorId = owner, authorName = owner, kind = kindOf(validated.kind),
                 body = validated.caption, createdAt = java.time.Instant.now().toString(),
@@ -2730,8 +3121,9 @@ class PulseRepositoryImpl constructor(
         )
         try {
             database.withTransaction {
+                requireResolvedMaskStart(owner, conversationId)
                 check(!dmRetired(temp.conversationId)){"Conversation retired"}
-            messageDao.upsertAll(listOf(MessageEntity.from(temp)))
+                messageDao.upsertAll(listOf(MessageEntity.from(temp)))
                 outboxDao.insert(OutboxEntity(conversationId = conversationId, clientId = operationId,
                     content = body, kind = wireKind, createdAt = temp.createdAt))
             }
@@ -2746,6 +3138,9 @@ class PulseRepositoryImpl constructor(
     }
 
     /** GET /api/uploads/{file} → bytes written under cacheDir/downloads. */
+    override suspend fun downloadChatGif(path: String) =
+        ownedAccountRequest(typedFailure=true){ api.downloadChatGif(path) }
+
     override suspend fun downloadMedia(filePath: String): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             val bytes = when (val r = api.downloadMedia(filePath)) {
@@ -3093,9 +3488,11 @@ class PulseRepositoryImpl constructor(
     private val messageActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     private suspend fun mutateOwnedMessage(messageId: String, kind: app.pulse.domain.sync.MessageMutationKind,
-        content: String? = null): Result<Message> {
+        content: String? = null, presentationScope: Pair<String,String?>? = null,
+        onFreshDeletion: (() -> Unit)? = null): Result<Message> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
+        val gateway = api.recoveryGateway()
         if (!messageActions.add(messageId)) return Result.failure(IllegalStateException("This message is still updating."))
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
@@ -3106,13 +3503,24 @@ class PulseRepositoryImpl constructor(
             if (kind != app.pulse.domain.sync.MessageMutationKind.PIN) {
                 check(requested.authorId == owner) { "Only the sender can change this message." }
             }
+            if(presentationScope!=null)check(requested.conversationId==presentationScope.first && requested.topicId==presentationScope.second) {
+                "The message moved. Open it again before deleting."
+            }
+            var deletionProof:app.pulse.data.remote.PulseApi.DeletionReceipt?=null
             val watermark = messageEventClock.get()
             val response = when (kind) {
                 app.pulse.domain.sync.MessageMutationKind.EDIT -> error("Edits must use the durable composer journal")
                 app.pulse.domain.sync.MessageMutationKind.PIN -> api.pinMessage(messageId, owner)
-                app.pulse.domain.sync.MessageMutationKind.DELETE -> api.deleteMessage(messageId, owner)
+                app.pulse.domain.sync.MessageMutationKind.DELETE -> when(val result=api.deleteMessageWithReceipt(messageId,owner)){
+                    is PulseResult.Success->{
+                        deletionProof=result.value.receipt
+                        PulseResult.Success(result.value.message)
+                    }
+                    is PulseResult.Failure->result
+                }
             }
             requireConversationOwner(owner, epoch)
+            if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Message gateway changed")
             val incoming = when (response) {
                 is PulseResult.Failure -> return Result.failure(apiExceptionOf(response))
                 is PulseResult.Success -> response.value.toDomain()
@@ -3135,6 +3543,10 @@ class PulseRepositoryImpl constructor(
                 }
             }
             requireConversationOwner(owner, epoch)
+            if(onFreshDeletion!=null && presentationScope!=null && !requested.isDeleted && retained.isDeleted &&
+                retained.topicId==presentationScope.second &&
+                deletionProof?.proves(owner,presentationScope.first,messageId,presentationScope.second,retained.deletedAt)==true)
+                onFreshDeletion()
             return Result.success(retained)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
             return Result.failure(error)
@@ -3379,6 +3791,7 @@ class PulseRepositoryImpl constructor(
                     check(app.pulse.domain.sync.threadRootAvailable(root, conversationId, rootId)) { "This thread is unavailable. Your reply is still saved." }
                     val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
                     check(echo != null && echo.authorId == owner && echo.conversationId == conversationId && echo.threadRootId == rootId) { "This reply does not belong to this thread" }
+                    requireResolvedMaskStart(owner, conversationId)
                     check(outboxDao.retryFailed(clientId, owner) == 1) { "This reply is no longer awaiting recovery" }
                 }
                 // Keep the original clientId, envelope and upload receipt. Never create another send.
@@ -3668,6 +4081,35 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
         }
 
+    override suspend fun uploadStoryPhoto(dataUrl:String,clientKey:String):Result<String> {
+        val prefix="data:image/jpeg;base64,"
+        if(!dataUrl.startsWith(prefix)||dataUrl.length>prefix.length+4_500_000||
+            !clientKey.matches(Regex("[a-zA-Z0-9_-]{16,128}"))){
+            return Result.failure(IllegalArgumentException("Choose a smaller story photo."))
+        }
+        val expectedOwner=viewerId ?: return Result.failure(IllegalStateException("No active account"))
+        val epoch=attachmentSession
+        return ownedAccountRequest(typedFailure=true, scopedFailure={ owner,failure ->
+            if(failure.code != "story_upload_expired") null else {
+                val bytes=android.util.Base64.decode(dataUrl.substring(prefix.length),android.util.Base64.DEFAULT)
+                if(failure.provesStoryUploadExpiry(owner,clientKey,"image/jpeg",bytes)) StoryUploadExpired() else null
+            }
+        }){owner->
+            if(owner!=expectedOwner)throw kotlinx.coroutines.CancellationException("Story photo owner changed")
+            api.uploadMedia(dataUrl,clientKey)
+        }.mapCatching { receipt->
+            requireConversationOwner(expectedOwner,epoch)
+            receipt.receipt?.let{proof->
+                val bytes=android.util.Base64.decode(dataUrl.substring(prefix.length),android.util.Base64.DEFAULT)
+                check(proof.matches(expectedOwner,clientKey,"image/jpeg",bytes)){"Story photo upload did not match the request"}
+            }
+            val path=receipt.filePath
+            val file=path?.removePrefix("/api/uploads/")
+            check(file?.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9._-]{0,180}"))==true){ "Story photo upload not confirmed" }
+            checkNotNull(path)
+        }
+    }
+
     /** All forward kinds enter the same durable queue BEFORE any network request. */
     override suspend fun forwardMessage(targetConversationId: String, source: Message): Result<Message> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
@@ -3689,6 +4131,7 @@ class PulseRepositoryImpl constructor(
                 check(sourceRoom?.memberIds?.contains(owner) == true && targetRoom?.memberIds?.contains(owner) == true) {
                     "Refresh the source and destination chats before forwarding."
                 }
+                requireResolvedMaskStart(owner, targetConversationId)
                 val plan = ForwardMessagePlan.create(current, targetConversationId, owner, clientId, System.currentTimeMillis())
                 messageDao.upsertAll(listOf(MessageEntity.from(plan.message)))
                 outboxDao.insert(OutboxEntity(conversationId = targetConversationId, clientId = clientId,
@@ -3722,6 +4165,16 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
         }
 
+    override suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):Result<Long?>{
+        val gateway=api.recoveryGateway()
+        val result=ownedAccountRequest(typedFailure=true){owner->
+            if(!alert.validFor(owner,gateway))PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Call alert unavailable.")
+            else api.nativeCallAlertState(alert)
+        }
+        if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Call gateway changed")
+        return result
+    }
+
     override suspend fun conversationDetail(conversationId: String): Result<Conversation> =
         readConversationSnapshot(conversationId) { _, _ -> Result.success(Unit) }.map { it.second }
 
@@ -3742,6 +4195,7 @@ class PulseRepositoryImpl constructor(
                 val personalPrivacy = dto.myScreenPrivacy
                 if (dto.id != conversationId || dto.members.none { it.id == owner } ||
                     ttl == null || slow == null || broadcast == null || roomPrivacy == null || personalPrivacy == null ||
+                    dto.ttlRevision?.let { it < 0 } == true ||
                     ttl !in listOf(0, 86_400, 604_800, 2_592_000) || slow !in listOf(0, 5, 10, 30, 60, 300)) {
                     Result.failure(PulseApiException("SERVER", "Room settings were incomplete. Refresh before changing them."))
                 } else {
@@ -3767,6 +4221,7 @@ class PulseRepositoryImpl constructor(
                             deadStreakCount = streakCountOf(dto.deadStreak),
                             lostStreakCount = streakCountOf(dto.lostStreak),
                             lostStreakBest = streakBestOf(dto.lostStreak),
+                            ttlRevision = dto.ttlRevision,
                         ),
                     )
                 }
@@ -4144,21 +4599,21 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int): Result<Int> = withRoomMutation(conversationId) { owner, epoch ->
-        when (val r = api.setDisappearingTtl(conversationId, owner, ttlSeconds)) {
-            is PulseResult.Success -> {
-                requireConversationOwner(owner, epoch)
-                val applied = r.value.ttlSeconds
-                if (r.value.id != conversationId || applied == null) {
-                    Result.failure(IllegalStateException("Disappearing-message setting was not confirmed"))
-                } else {
+    override suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int): Result<Int> =
+        Result.failure(IllegalStateException("Review the current disappearing-message timer."))
+
+    override suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int,
+        reviewed: app.pulse.domain.model.RoomTimerReview): Result<app.pulse.domain.model.RoomTimerReview> =
+        withRoomMutation(conversationId) { owner, epoch ->
+            when (val r = api.setDisappearingTtl(conversationId, owner, ttlSeconds, reviewed)) {
+                is PulseResult.Success -> {
+                    requireConversationOwner(owner, epoch)
                     cacheConversation(r.value, owner, epoch)
-                    Result.success(applied)
+                    Result.success(app.pulse.domain.model.RoomTimerReview(ttlSeconds, r.value.ttlRevision))
                 }
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
             }
-            is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
         }
-    }
 
     override suspend fun setSlowMode(conversationId: String, seconds: Int): Result<Int> = withRoomMutation(conversationId) { owner, _ ->
         when (val r = api.setSlowMode(conversationId, owner, seconds)) {
@@ -4175,6 +4630,7 @@ class PulseRepositoryImpl constructor(
         val epoch = attachmentSession
         return try {
             requireConversationOwner(owner, epoch)
+            requireResolvedMaskStart(owner, conversationId)
             val intent = scheduledCreationIntent(owner, conversationId, content, scheduledAtIso)
             val id = prefsLocalStore.beginRoomCreation(intent)
             requireConversationOwner(owner, epoch)
@@ -4225,7 +4681,11 @@ class PulseRepositoryImpl constructor(
     // offline outbox engine (Wave 0 - web pulse-outbox parity)
 
     override suspend fun enqueueOutbox(entry: OutboxEntry): Result<Unit> = try {
+        val owner = checkNotNull(viewerId) { "Sign in to the original account." }
+        val epoch = attachmentSession
         database.withTransaction {
+            requireConversationOwner(owner, epoch)
+            requireResolvedMaskStart(owner, entry.conversationId)
             check(!dmRetired(entry.conversationId)){"Conversation retired"}
             outboxDao.insert(OutboxEntity.from(entry))
         }
@@ -4253,7 +4713,8 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun outboxReady(excludingRooms: Set<String>): List<OutboxEntry> {
         val owner = viewerId ?: return emptyList()
-        return outboxDao.readyHeadsForOwner(owner, (excludingRooms + dispatchGate.blockedConversations()).toList()).map { it.toEntry() }
+        return outboxDao.readyHeadsForOwner(owner, ownedMaskStartPrefix(owner),
+            (excludingRooms + dispatchGate.blockedConversations()).toList()).map { it.toEntry() }
     }
 
     override suspend fun pendingOutboxCount(): Int = viewerId?.let { outboxDao.pendingCountForOwner(it) } ?: 0
@@ -4268,7 +4729,16 @@ class PulseRepositoryImpl constructor(
         if (owner.isNullOrBlank() || sessionTokenStore.cached.isNullOrBlank() ||
             stored == null || stored.authorId != owner || stored.conversationId != entry.conversationId
         ) return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "Sign in to the message's original account to send it"))
+        if (current.conversationId != entry.conversationId || current.clientId != entry.clientId) {
+            return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Saved operation scope changed."))
+        }
+        if (hasPendingMaskStart(owner, entry.conversationId)) return maskStartHeld()
         var temp = checkNotNull(stored)
+        if (current.kind == MaskedTextKind || entry.kind == MaskedTextKind || temp.toDomain().hasUnrevealedMask) {
+            if (current.kind != MaskedTextKind || entry.kind != MaskedTextKind) return Result.failure(
+                OutboxDeliveryException(OutboxFailureClass.DROP, "Saved mask intent changed. Nothing was sent."))
+            return attemptMaskedOutbox(current, temp, owner, attachmentSession)
+        }
         if (temp.threadRootId?.let { threadIsDenied(it) } == true) {
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,
                 "Thread access was refused. Reopen the thread before retrying this saved reply."))
@@ -4327,6 +4797,7 @@ class PulseRepositoryImpl constructor(
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,
                 "Thread access was refused. The uploaded receipt and saved reply are kept for explicit retry."))
         }
+        if (hasPendingMaskStart(owner, entry.conversationId)) return maskStartHeld()
         return when (val r = api.sendMessage(
             entry.conversationId, owner, entry.content, clientId = entry.clientId,
             replyToId = temp.replyToId, parentId = temp.threadRootId,
@@ -4345,6 +4816,9 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    private fun maskStartHeld(): Result<Message> = Result.failure(OutboxDeliveryException(
+        OutboxFailureClass.ROOM_RETRY, "Confirm the pending mask change in this chat before sending."))
+
     private suspend fun commitSendAcknowledgement(clientId: String, real: Message, room: String,
         owner: String, epoch: String): Message {
         check(real.conversationId == room && real.authorId == owner && !real.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
@@ -4355,20 +4829,22 @@ class PulseRepositoryImpl constructor(
                 kotlin.coroutines.coroutineContext.ensureActive()
                 requireConversationOwner(owner, epoch)
                 if(dmRetired(room))throw kotlinx.coroutines.CancellationException("Conversation retired before acknowledgement")
+                val local=messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX+clientId)?.toDomain()
                 val accepted = app.pulse.domain.sync.retainAcknowledgedReadState(messageDao.byId(real.id)?.toDomain(), real)
                 messageDao.upsertAll(listOf(MessageEntity.from(accepted, reactionsJsonOf(accepted))))
                 messageDao.deleteById(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
                 outboxDao.deleteByClientId(clientId)
                 val current = checkNotNull(messageDao.byId(real.id)).toDomain()
                 requireConversationOwner(owner, epoch)
-                current
+                current to local
             }
             messageEventRevisions[real.id] = messageEventClock.incrementAndGet()
             messageCacheChanges.value = messageEventClock.get()
             committed
         }
         requireConversationOwner(owner, epoch)
-        return retained
+        markRoomDelivery(retained.second, retained.first)
+        return retained.first
     }
 
     override suspend fun resolveOutboxDelivery(entry: OutboxEntry, real: Message) {
@@ -4606,6 +5082,21 @@ class PulseRepositoryImpl constructor(
         if (draftVersions[conversationId]?.get() == revision) flushComposerIntents()
     }
 
+    override suspend fun captureDraftReview(storageKey: String, displayedText: String): app.pulse.domain.model.ComposerDraftToken? =
+        draftMutex.withLock {
+            val owner = viewerId ?: return@withLock null
+            val epoch = attachmentSession
+            if (displayedText.isBlank()) return@withLock null
+            val (room, root) = app.pulse.domain.model.composerDraftScope(storageKey)
+            if (room.isBlank() || app.pulse.domain.model.threadDraftKey(room, root) != storageKey) return@withLock null
+            val counter = draftVersions.getOrPut(storageKey) { java.util.concurrent.atomic.AtomicLong() }
+            val revision = counter.get()
+            val actual = draftWrites.currentSnapshot(storageKey, null) ?: persistedDraftOrCheckpoint(storageKey)
+            if (counter.get() != revision || displayedText != actual || viewerId != owner || attachmentSession != epoch || dmRetired(room))
+                return@withLock null
+            app.pulse.domain.model.ComposerDraftToken(room, owner, revision, root)
+        }
+
     override suspend fun clearDraftIfUnchanged(token: app.pulse.domain.model.ComposerDraftToken, text: String): Boolean =
         draftMutex.withLock {
             if (token.ownerId != viewerId) return@withLock false
@@ -4670,7 +5161,7 @@ class PulseRepositoryImpl constructor(
 
     @kotlinx.serialization.Serializable
     private data class QueuedRead(val owner: String, val room: String, val message: String,
-        val minimumReadAt: String, val intent: String)
+        val minimumReadAt: String, val intent: String, val shareReceipt: Boolean = false)
     private val readReplayMutex = Mutex()
     private var readReplayRetryAt = 0L // guarded by readReplayMutex
 
@@ -4691,10 +5182,14 @@ class PulseRepositoryImpl constructor(
         }
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
 
-    override suspend fun refreshMessageReadState(conversationId: String, messageId: String): Result<Boolean> {
+    override suspend fun refreshMessageReadState(conversationId: String, messageId: String): Result<Boolean> =
+        refreshMessageReceiptSnapshot(conversationId, messageId).map { it.available }
+
+    override suspend fun refreshMessageReceiptSnapshot(conversationId: String, messageId: String): Result<app.pulse.domain.sync.MessageReceiptSnapshot> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
-        if (messageId.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) return Result.success(true)
+        if (messageId.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX))
+            return Result.success(app.pulse.domain.sync.MessageReceiptSnapshot(true, emptyList()))
         return try {
             val (watermark, snapshotVersion) = messageCacheMutex.withLock {
                 requireConversationOwner(owner, epoch)
@@ -4729,7 +5224,7 @@ class PulseRepositoryImpl constructor(
                     true
                 }.also { messageCacheChanges.value = messageEventClock.get() }
             }.let { accepted ->
-                if (accepted) Result.success(available)
+                if (accepted) Result.success(app.pulse.domain.sync.MessageReceiptSnapshot(available, proof))
                 else Result.failure(IllegalStateException("Message read snapshot was superseded"))
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
@@ -4771,7 +5266,9 @@ class PulseRepositoryImpl constructor(
                     continue
                 }
                 // Replay only the durable original intent, never prepare a fresh fence.
-                val response = api.markRead(read.room, owner, read.message, read.minimumReadAt, read.intent)
+                val privateRead = !read.shareReceipt || pulsePrefs.first().readReceipts != true
+                requireConversationOwner(owner, epoch)
+                val response = api.markRead(read.room, owner, read.message, read.minimumReadAt, read.intent, privateRead)
                 requireConversationOwner(owner, epoch)
                 val failure = (response as? PulseResult.Failure)?.let { apiExceptionOf(it) }
                 if (response is PulseResult.Success || (response as? PulseResult.Failure)
@@ -4819,12 +5316,14 @@ class PulseRepositoryImpl constructor(
                     anchor.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true)) {
                 return Result.failure(PulseApiException("VALIDATION", "The displayed read boundary is no longer available.", 400))
             }
+            val shareReceipt = pulsePrefs.first().readReceipts == true
+            requireConversationOwner(owner, epoch)
             val journal = if (messageId != null && anchor != null) {
                 val intent = readIntent ?: captureReadIntent(conversationId).getOrThrow()
                 kotlin.coroutines.coroutineContext.ensureActive()
                 requireConversationOwner(owner, epoch)
                 val key = app.pulse.domain.sync.readObservationJournalKey(owner, messageId, intent)
-                val json = PulseJson.encodeToString(QueuedRead.serializer(), QueuedRead(owner, conversationId, messageId, anchor.createdAt, intent))
+                val json = PulseJson.encodeToString(QueuedRead.serializer(), QueuedRead(owner, conversationId, messageId, anchor.createdAt, intent, shareReceipt))
                 kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
                     wave7Dao.insertReadIntent(Wave7CacheEntity(key, json, System.currentTimeMillis()))
                     requireNotNull(wave7Dao.get(key))
@@ -4840,7 +5339,7 @@ class PulseRepositoryImpl constructor(
             requireConversationOwner(owner, epoch)
             conversationSnapshots.invalidate(conversationId)
             val result = try {
-                when (val response = api.markRead(conversationId, owner, messageId, anchor?.createdAt, readIntent)) {
+                when (val response = api.markRead(conversationId, owner, messageId, anchor?.createdAt, readIntent, privateRead = !shareReceipt)) {
                     is PulseResult.Success -> Result.success(Unit)
                     is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
                 }
@@ -4871,6 +5370,12 @@ class PulseRepositoryImpl constructor(
         val owner = viewerId ?: return
         val epoch = attachmentSession
         if(conversationId.isBlank())return
+        if (typing && conversationId.startsWith("g_")) {
+            val pending = try { hasPendingMaskStart(owner, conversationId) }
+                catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                catch (_: Exception) { true }
+            if (pending || viewerId != owner || attachmentSession != epoch) return
+        }
         if(goLiveMode){
             if(connectedFlow.value&&viewerId==owner&&attachmentSession==epoch)api.anuxeveTyping(owner,conversationId,typing)
             return
@@ -5026,6 +5531,9 @@ class PulseRepositoryImpl constructor(
         api.blockUser(userId, owner, receipt.clientId, java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
     }.map { Unit }
 
+    override suspend fun unblockReviewed(userId: String, blockedAt: String): Result<Unit> =
+        ownedAccountRequest(typedFailure = true) { owner -> api.unblockReviewed(userId, owner, blockedAt) }.map { Unit }
+
     override suspend fun unblock(userId: String): Result<Unit> = section8Intent("unblock", userId) { owner, receipt ->
         api.unblockUser(userId, owner, receipt.clientId, java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
     }.map { Unit }
@@ -5132,7 +5640,9 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
-        ownedAccountRequest(typedFailure = true) { api.uploadStoryVideo(bytes, clientId) }
+        ownedAccountRequest(typedFailure = true, scopedFailure = { owner,failure ->
+            if(failure.provesStoryUploadExpiry(owner,clientId,"video/mp4",bytes)) StoryUploadExpired() else null
+        }) { owner -> api.uploadStoryVideo(owner,bytes,clientId) }
 
     override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> {
         var target: File? = null
@@ -5162,33 +5672,56 @@ class PulseRepositoryImpl constructor(
         publishStoryMedia(caption, background, imagePath, music, null)
 
     override suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
-        createVideoStoryWithStyle(caption, videoPath, "none", "none")
+        createVideoStoryWithStyle(caption, videoPath, "none", "none", "original")
 
     override suspend fun createVideoStoryWithStyle(caption: String, videoPath: String, music: String, sticker: String, filter: String): Result<StoryItem> =
         publishStoryMedia(caption, null, null, music, videoPath, sticker, filter)
 
-    private suspend fun publishStoryMedia(caption: String, background: String?, imagePath: String?, music: String, videoPath: String?, videoSticker: String = "none", videoFilter: String = "original"): Result<StoryItem> {
+    override suspend fun storyPublicationAudience(): Result<app.pulse.protocol.StoryAudienceReview?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first."))
+        val epoch = attachmentSession
+        val result = api.storyPublicationAudience(owner)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner, epoch)
+        return anuxevePreview(result)
+    }
+
+    override suspend fun publishStoryWithAudience(caption: String, background: String?, imagePath: String?, music: String,
+        videoPath: String?, videoSticker: String, videoFilter: String,
+        audience: app.pulse.protocol.StoryAudienceReview): Result<StoryItem> =
+        publishStoryMedia(caption, background, imagePath, music, videoPath, videoSticker, videoFilter, audience)
+
+    private suspend fun publishStoryMedia(caption: String, background: String?, imagePath: String?, music: String, videoPath: String?,
+        videoSticker: String = "none", videoFilter: String = "original", audience: app.pulse.protocol.StoryAudienceReview? = null): Result<StoryItem> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
+        if (audience != null && !audience.confirmed(owner)) return Result.failure(IllegalStateException("Review the story audience again."))
         val epoch = attachmentSession
         // Section 9 item 1: the publication identity is journaled BEFORE the
         // wire; every retry (lost ACK, process death between acceptance and
         // the cache refresh - item 4) replays the SAME clientId and converges
-        // on the SAME server row. A journal write failure degrades honestly
-        // to the legacy identity-less path instead of blocking publication.
-        val intent = runCatching {
-            section8Journal.enqueue(owner, "story-publish", "", kotlinx.serialization.json.buildJsonObject {
-                put("caption", kotlinx.serialization.json.JsonPrimitive(caption))
+        // the SAME server row. Refuse to post without that recovery identity.
+        val intent = try {
+            section8Journal.enqueueOrReuseStory(owner, kotlinx.serialization.json.buildJsonObject {
+                put("caption", kotlinx.serialization.json.JsonPrimitive(caption.trim()))
                 if (background != null) put("background", kotlinx.serialization.json.JsonPrimitive(background))
                 if (imagePath != null) put("imagePath", kotlinx.serialization.json.JsonPrimitive(imagePath))
                 if (videoPath != null) put("videoPath", kotlinx.serialization.json.JsonPrimitive(videoPath))
                 if (videoSticker != "none") put("videoSticker", kotlinx.serialization.json.JsonPrimitive(videoSticker))
                 if (videoFilter != "original") put("videoFilter", kotlinx.serialization.json.JsonPrimitive(videoFilter))
                 if (music != "none") put("music", kotlinx.serialization.json.JsonPrimitive(music))
+                if (audience != null) put("audience",
+                    app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), audience))
             })
-        }.getOrNull()
-        if ((music != "none" || videoPath != null) && intent == null) return Result.failure(IllegalStateException("Could not save publication identity"))
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (pending: StoryAudiencePending) {
+            return Result.failure(IllegalStateException("The previous publication is still being confirmed. Wait before posting this draft again."))
+        } catch (failure: Exception) {
+            return Result.failure(IllegalStateException("Could not save this publication. Nothing was posted.", failure))
+        }
         requireConversationOwner(owner, epoch)
-        val response = api.postStory(owner, caption, background, imagePath, intent?.clientId, music, videoPath, videoSticker, videoFilter)
+        val response = api.postStory(owner, caption, background, imagePath, intent.clientId, music, videoPath,
+            videoSticker, videoFilter, audience)
         requireConversationOwner(owner, epoch)
         return when (val r = response) {
             is PulseResult.Success -> {
@@ -5197,13 +5730,22 @@ class PulseRepositoryImpl constructor(
                 if (item == null) {
                     Result.failure(IllegalStateException("VALIDATION: story missing in 201 body"))
                 } else {
-                    intent?.let { section8Journal.confirm(owner, it.clientId) }
+                    section8Journal.confirm(owner, intent.clientId)
                     Result.success(item)
                 }
             }
             is PulseResult.Failure -> {
-                // A permanent refusal can never succeed on replay; retire the row.
-                if (r.kind in PERMANENT_SECTION8_FAILURES) intent?.let { section8Journal.confirm(owner, it.clientId) }
+                if (r.code == "story_upload_expired") {
+                    if (r.provesStoryPublicationUploadExpiry(owner, intent.clientId, videoPath ?: imagePath)) {
+                        section8Journal.confirm(owner, intent.clientId)
+                        return Result.failure(StoryUploadExpired())
+                    }
+                    return Result.failure(IllegalStateException("The previous publication is still being confirmed."))
+                }
+                // Preserve legacy handling without authorizing replacement of the upload.
+                if (r.kind in PERMANENT_SECTION8_FAILURES || r.status in setOf(409, 410)) {
+                    section8Journal.confirm(owner, intent.clientId)
+                }
                 Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
             }
         }
@@ -5234,6 +5776,15 @@ class PulseRepositoryImpl constructor(
         }
         return result
     }
+
+    override suspend fun storyViewerWindow(storyId: String, cursor: String?): Result<app.pulse.domain.model.FeedPage<StoryViewer>> =
+        ownedAccountRequest(typedFailure = true) { api.storyViewersPage(storyId, it, STORY_VIEWERS_PAGE_LIMIT, cursor) }.mapCatching { dto ->
+            check(dto.viewers.size <= STORY_VIEWERS_PAGE_LIMIT && (dto.nextCursor == null || dto.nextCursor != cursor)) {
+                "The viewer continuation was not confirmed."
+            }
+            app.pulse.domain.model.FeedPage(dto.viewers.map { StoryViewer(it.userId, it.name, it.username, it.color, it.viewedAt) },
+                dto.nextCursor.takeIf { dto.hasMore }, dto.hasMore)
+        }
 
     override suspend fun storyViewers(storyId: String): Result<List<StoryViewer>> {
         // Section 9 item 2: the owner sheet walks bounded viewer pages to
@@ -5375,7 +5926,7 @@ class PulseRepositoryImpl constructor(
                     isGroup = hit.isGroup,
                     senderName = if (hit.anon) hit.anonAlias ?: "Anonymous" else hit.sender?.name ?: "",
                     senderColor = if (hit.anon) null else hit.sender?.color,
-                    content = hit.content,
+                    content = app.pulse.protocol.PulseWave7Logic.magicGesturePreview(hit.kind, hit.payload) ?: hit.content,
                     createdAt = hit.createdAt,
                     deleted = hit.deletedAt != null,
                     imageOnly = hit.imagePath != null && hit.content.isBlank(),
@@ -5441,6 +5992,12 @@ class PulseRepositoryImpl constructor(
     override suspend fun deleteMessage(messageId: String): Result<Unit> =
         mutateOwnedMessage(messageId, app.pulse.domain.sync.MessageMutationKind.DELETE).map { Unit }
 
+    override suspend fun deleteMessageForPresentation(messageId:String,roomId:String,topicId:String?):Result<Boolean> {
+        var newlyConfirmed=false
+        return mutateOwnedMessage(messageId,app.pulse.domain.sync.MessageMutationKind.DELETE,
+            presentationScope=roomId to topicId,onFreshDeletion={newlyConfirmed=true}).map{newlyConfirmed}
+    }
+
     override suspend fun exportChat(conversationId: String): Result<String> = withContext(Dispatchers.IO) {
         val owner = viewerId ?: return@withContext Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
@@ -5490,43 +6047,61 @@ class PulseRepositoryImpl constructor(
         } catch (error: Exception) { output?.delete(); Result.failure(error) } finally { historyActions.remove(conversationId) }
     }
 
-    override suspend fun clearMyMessages(conversationId: String): Result<Int> {
+    override suspend fun clearMyMessages(conversationId:String):Result<Int> =
+        clearMyMessagesWithOutcome(conversationId).map{it.confirmed}
+
+    override suspend fun clearMyMessagesWithOutcome(conversationId: String): Result<ClearOwnMessagesOutcome> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
         if (!historyActions.add(conversationId)) return Result.failure(IllegalStateException("An export or clear is already running for this chat."))
-        var cleared = 0
+        val gateway=api.recoveryGateway()
+        var counts=ClearOwnMessagesOutcome()
+        suspend fun requireClearScope(){
+            requireConversationOwner(owner,epoch)
+            if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Message gateway changed")
+        }
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
             val history = fullHistory(conversationId).getOrThrow()
-            requireConversationOwner(owner, epoch)
+            requireClearScope()
+            check(history.all{it.conversationId==conversationId && it.id.isNotBlank() &&
+                !it.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)}){"Chat history didn’t match this conversation."}
             val mine = history.filter { it.authorId == owner && !it.isDeleted }
             for (message in mine) {
                 kotlin.coroutines.coroutineContext.ensureActive()
-                requireConversationOwner(owner, epoch)
-                val response = api.deleteMessage(message.id, owner)
-                requireConversationOwner(owner, epoch)
+                requireClearScope()
+                val response = api.deleteMessageWithReceipt(message.id, owner)
+                requireClearScope()
                 when (response) {
                     is PulseResult.Success -> {
-                        val tombstone = response.value.toDomain()
+                        val tombstone = response.value.message.toDomain()
                         check(tombstone.id == message.id && tombstone.conversationId == conversationId &&
                             tombstone.authorId == owner && tombstone.isDeleted) { "Message deletion was not confirmed." }
                         messageCacheMutex.withLock {
                             database.withTransaction {
-                                requireConversationOwner(owner, epoch)
+                                requireClearScope()
                                 messageEventRevisions[message.id] = messageEventClock.incrementAndGet()
                                 messageDao.upsertAll(listOf(MessageEntity.from(tombstone, reactionsJsonOf(tombstone))))
-                                requireConversationOwner(owner, epoch)
+                                requireClearScope()
                             }
                             messageCacheChanges.value = messageEventClock.get()
                         }
-                        cleared += 1
+                        val receipt=response.value.receipt
+                        counts=if(receipt!=null && !receipt.applied && receipt.matches(owner,conversationId,
+                            message.id,message.topicId,tombstone.deletedAt))counts.copy(alreadyDeleted=counts.alreadyDeleted+1)
+                        else counts.copy(confirmed=counts.confirmed+1)
                     }
-                    is PulseResult.Failure -> throw apiExceptionOf(response)
+                    is PulseResult.Failure -> when(response.confirmedDeleteItemRefusal(owner,conversationId,message.id)){
+                        "window_closed" -> counts=counts.copy(outsideWindow=counts.outsideWindow+1)
+                        "expired" -> counts=counts.copy(expired=counts.expired+1)
+                        else -> throw apiExceptionOf(response)
+                    }
                 }
             }
-            return Result.success(cleared)
+            return Result.success(counts)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-            return Result.failure(IllegalStateException("Confirmed $cleared deletions before stopping. ${error.message ?: "Remaining deletions were not confirmed. Retry to reconcile."}", error))
+            val partial=if(counts==ClearOwnMessagesOutcome())"" else counts.summary()+" "
+            return Result.failure(IllegalStateException(partial+(error.message ?: "Remaining deletions were not confirmed."),error))
         } finally {
             historyActions.remove(conversationId)
             if (viewerId == owner && attachmentSession == epoch) scheduleConversationsRefresh()
@@ -5936,7 +6511,11 @@ class PulseRepositoryImpl constructor(
                 requireConversationOwner(owner,epoch)
                 check(signal.from==owner&&directCallReady.value){"Call signaling unavailable"}
                 when(val result=api.anuxeveCallSend(owner,signal)){
-                    is PulseResult.Success -> requireConversationOwner(owner,epoch)
+                    is PulseResult.Success -> {
+                        requireConversationOwner(owner,epoch)
+                        if(signal.event in setOf("call:answer","call:reject","call:cancel","call:hangup"))
+                            eventsBus.tryEmit(PulseEvent.NativeCallAlertsChanged)
+                    }
                     is PulseResult.Failure -> {
                         requireConversationOwner(owner,epoch)
                         directCallReady.value=false
@@ -6065,6 +6644,26 @@ class PulseRepositoryImpl constructor(
         return when (val r = api.registerPushToken(userId, token)) {
             is PulseResult.Success -> Result.success(Unit)
             is PulseResult.Failure -> Result.failure(IllegalStateException(r.message ?: "push register failed"))
+        }
+    }
+
+    override fun pushRegistrationScope(): app.pulse.domain.push.PushRegistrationScope? {
+        val owner = viewerId ?: return null
+        val origin = api.recoveryGateway().takeIf { it.isNotBlank() } ?: return null
+        if (sessionTokenStore.invalidated.value) return null
+        return app.pulse.domain.push.PushRegistrationScope(owner, attachmentSession, origin)
+    }
+
+    override suspend fun registerDevicePush(scope: app.pulse.domain.push.PushRegistrationScope, token: String,
+        quietHours: app.pulse.domain.push.PushQuietHours?): Result<Unit> {
+        val unavailable = IllegalStateException("Device registration context changed")
+        if (pushRegistrationScope() != scope) return Result.failure(unavailable)
+        val credential = sessionTokenStore.load()?.takeIf { it.isNotBlank() } ?: return Result.failure(unavailable)
+        fun current() = pushRegistrationScope() == scope && sessionTokenStore.cached == credential
+        return when (val r = api.registerBoundPushToken(scope, token, quietHours, credential, ::current)) {
+            is PulseResult.Success -> if (pushRegistrationScope() == scope && sessionTokenStore.cached == credential)
+                Result.success(Unit) else Result.failure(unavailable)
+            is PulseResult.Failure -> Result.failure(IllegalStateException("Gateway did not accept device registration (${r.kind})"))
         }
     }
 
@@ -6225,7 +6824,9 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
         }
 
-    private suspend fun <T> ownedAccountRequest(denyGameRead: Boolean = false, denyScheduledRead: Boolean = false, typedFailure: Boolean = false, operation: suspend (String) -> PulseResult<T>): Result<T> {
+    private suspend fun <T> ownedAccountRequest(denyGameRead: Boolean = false, denyScheduledRead: Boolean = false, typedFailure: Boolean = false,
+        scopedFailure: ((String, PulseResult.Failure) -> Exception?)? = null,
+        operation: suspend (String) -> PulseResult<T>): Result<T> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
@@ -6235,7 +6836,7 @@ class PulseRepositoryImpl constructor(
         return when (result) {
             is PulseResult.Success -> Result.success(result.value)
             is PulseResult.Failure -> Result.failure(
-                if (denyGameRead && result.kind in setOf(PulseResult.Failure.Kind.AUTH, PulseResult.Failure.Kind.FORBIDDEN, PulseResult.Failure.Kind.NOT_FOUND))
+                scopedFailure?.invoke(owner, result) ?: if (denyGameRead && result.kind in setOf(PulseResult.Failure.Kind.AUTH, PulseResult.Failure.Kind.FORBIDDEN, PulseResult.Failure.Kind.NOT_FOUND))
                     app.pulse.domain.sync.PrivateGameUnavailableException(result.message ?: "Private game is no longer available.")
                 else if (denyScheduledRead && result.kind in setOf(PulseResult.Failure.Kind.AUTH, PulseResult.Failure.Kind.FORBIDDEN, PulseResult.Failure.Kind.NOT_FOUND))
                     app.pulse.domain.sync.PrivateScheduleUnavailableException(result.message ?: "Scheduled messages are no longer available.")
@@ -6856,13 +7457,23 @@ class PulseRepositoryImpl constructor(
         return anuxevePreview(api.anuxeveTree(owner))
     }
 
-    override suspend fun starlinkGraph(storyId:String):Result<app.pulse.protocol.StarlinkGraph?>{
+    override suspend fun starlinkGraph(storyId:String,candidateCursor:String?):Result<app.pulse.protocol.StarlinkGraph?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession
-        val result=api.starlinkGraph(owner,storyId)
+        val result=api.starlinkGraph(owner,storyId,candidateCursor)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
         return anuxevePreview(result)
+    }
+    override suspend fun openLinkedStory(rootId:String,targetId:String,authorId:String):Result<StoryItem>{
+        val gateway=api.recoveryGateway()
+        val result=ownedAccountRequest(typedFailure=true){owner->api.openLinkedStory(owner,rootId,targetId,authorId)}
+        if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Story gateway changed")
+        return result.mapCatching{item->
+            val expiry=isoToEpochMs(item.expiresAt)
+            check(expiry!=null && expiry>System.currentTimeMillis()){"Story unavailable."}
+            checkNotNull(item.toStoryItem())
+        }
     }
     override suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean):Result<app.pulse.protocol.StarlinkGraph>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
@@ -7029,6 +7640,34 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Action not confirmed"))}
     }
+    override suspend fun trophyShelf(subject: String): Result<app.pulse.protocol.TrophyShelfState?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first."))
+        val epoch = attachmentSession
+        val result = api.trophyShelf(owner, subject)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner, epoch)
+        return anuxevePreview(result)
+    }
+
+    override suspend fun makeTrophyShelfPrivate(subject:String,revision:Long) =
+        ownedAccountRequest(typedFailure = true) { owner -> api.makeTrophyShelfPrivate(owner,subject,revision) }
+
+    override suspend fun saveTrophyShelf(subject: String, revision: Long, visibility: String,
+        featured: String): Result<app.pulse.protocol.TrophyShelfState> =
+        ownedAccountRequest(typedFailure = true) { owner -> api.saveTrophyShelf(owner, subject, revision, visibility, featured) }
+
+    override suspend fun profileVerification(subject: String): Result<app.pulse.domain.model.VerificationBadge?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first."))
+        val epoch = attachmentSession
+        val result = api.profileVerification(owner, subject)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner, epoch)
+        return anuxevePreview(result).map { proof ->
+            proof?.assertion?.let {
+                app.pulse.domain.model.VerificationBadge(it.kind, java.time.Instant.parse(it.validUntil).toEpochMilli())
+            }
+        }
+    }
     override suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession;val result=api.anuxeveCircles(owner,search,after)
@@ -7041,6 +7680,9 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Circle save not confirmed"))}
     }
+    override suspend fun nativePriorityContacts(after:String?) =
+        ownedAccountRequest(typedFailure=true) { owner -> api.nativePriorityContacts(owner,after) }
+
     override suspend fun nativePriorityContact(peer: String) =
         ownedAccountRequest(typedFailure = true) { owner -> api.nativePriorityContact(owner, peer) }
 
@@ -7068,6 +7710,22 @@ class PulseRepositoryImpl constructor(
     override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
         ownedAccountRequest(typedFailure = true) { api.nativeVoiceBioBytes(subject, clip) }
 
+    override suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> {
+        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch = attachmentSession
+        val result = api.profileSoundtrack(owner, subject)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner, epoch)
+        return anuxevePreview(result)
+    }
+    override suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long) =
+        ownedAccountRequest(typedFailure=true) { owner -> api.updateProfileSoundtrackVisibility(owner,visibility,revision) }
+
+    override suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long) =
+        ownedAccountRequest(typedFailure = true) { owner -> api.saveProfileSoundtrack(owner, path, visibility, revision) }
+    override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
+        ownedAccountRequest(typedFailure = true) { api.profileSoundtrackBytes(subject, clip) }
+
     override suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession;val result=api.anuxeveWorld(owner,subject)
@@ -7080,10 +7738,10 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Profile world not confirmed"))}
     }
-    override suspend fun anuxeveSupport(ticketId:String?):Result<app.pulse.protocol.AnuxeveSupportReceipt>{
+    override suspend fun anuxeveSupport(ticketId:String?,cursor:String?):Result<app.pulse.protocol.AnuxeveSupportReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession
-        val result=api.anuxeveSupport(owner,ticketId)
+        val result=api.anuxeveSupport(owner,ticketId,cursor)
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Support unavailable"))}
     }
@@ -7093,6 +7751,48 @@ class PulseRepositoryImpl constructor(
         val result=api.anuxeveSupportWrite(owner,input)
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Support unavailable"))}
+    }
+    private fun supportOperationJournal(): SupportOperationJournal {
+        val account = checkNotNull(reminderOwner)
+        check(account.userId == viewerId)
+        val file = java.io.File(checkNotNull(database.openHelper.databaseName)).name
+        check(file.startsWith("pulse-account-"))
+        return SupportOperationJournal(java.io.File(context.noBackupFilesDir, "support-operations/$file.json"))
+    }
+
+    override suspend fun anuxeveSupportPending(): app.pulse.protocol.AnuxeveSupportOperation? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val owner=checkNotNull(viewerId)
+            val epoch=attachmentSession
+            requireConversationOwner(owner,epoch)
+            supportOperationJournal().read().also { requireConversationOwner(owner,epoch) }
+        }
+
+    override suspend fun recordAnuxeveSupportPending(input:app.pulse.protocol.AnuxeveSupportOperation) =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val owner=checkNotNull(viewerId)
+            val epoch=attachmentSession
+            requireConversationOwner(owner,epoch)
+            supportOperationJournal().record(input)
+            requireConversationOwner(owner,epoch)
+        }
+
+    override suspend fun forgetAnuxeveSupportPending(input:app.pulse.protocol.AnuxeveSupportOperation) =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val owner=checkNotNull(viewerId)
+            val epoch=attachmentSession
+            requireConversationOwner(owner,epoch)
+            supportOperationJournal().remove(input)
+            requireConversationOwner(owner,epoch)
+        }
+
+    override suspend fun anuxeveSupportOperation(input:app.pulse.protocol.AnuxeveSupportOperation):Result<app.pulse.protocol.AnuxeveSupportOperationReceipt>{
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        requireConversationOwner(owner,epoch)
+        val result=api.anuxeveSupportOperation(owner,input.validated())
+        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
+        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException("Support send not confirmed"))}
     }
     override suspend fun anuxeveAnalytics(days:Int):Result<app.pulse.protocol.AnuxeveAnalyticsReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
@@ -7108,10 +7808,10 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Upload allowance unavailable"))}
     }
-    override suspend fun anuxeveSecurity(revoke:Boolean):Result<app.pulse.protocol.AnuxeveSecurityReceipt>{
+    override suspend fun anuxeveSecurity(revoke:Boolean,review:String?):Result<app.pulse.protocol.AnuxeveSecurityReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession
-        val result=api.anuxeveSecurity(owner,revoke)
+        val result=api.anuxeveSecurity(owner,revoke,review)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Account security not confirmed"))}
@@ -7158,10 +7858,24 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Settings not confirmed"))
         }
     }
-    override suspend fun anuxeveDiscover(scope:String,query:String,after:String):Result<app.pulse.protocol.AnuxeveDiscoveryPage> {
+    override suspend fun nativeActivity(subject:String) =
+        ownedAccountRequest(typedFailure=true){owner->api.nativeActivity(owner,subject)}
+    override suspend fun setNativeActivitySharing(sharing:Boolean,revision:Long,id:String) =
+        ownedAccountRequest(typedFailure=true){owner->api.setNativeActivitySharing(owner,sharing,revision,id)}
+    override suspend fun discoveryBoost():Result<app.pulse.protocol.DiscoveryBoostReceipt?> {
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession
-        val result=api.anuxeveDiscover(owner,scope,query,after)
+        val result=api.discoveryBoost(owner)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireConversationOwner(owner,epoch)
+        return anuxevePreview(result)
+    }
+    override suspend fun setDiscoveryBoost(active:Boolean,revision:Long,clientId:String) =
+        ownedAccountRequest(typedFailure=true){owner->api.setDiscoveryBoost(owner,active,revision,clientId)}
+    override suspend fun anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):Result<app.pulse.protocol.AnuxeveDiscoveryPage> {
+        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
+        val epoch=attachmentSession
+        val result=api.anuxeveDiscover(owner,scope,query,after,inRegion,proofRevision)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
         return when(result){
@@ -7387,7 +8101,8 @@ fun ConversationSummaryDto.toDomain(viewerId: String?, previous: Conversation? =
         kind = kind,
         title = title,
         avatar = photo ?: others.firstOrNull()?.avatar,
-        lastMessagePreview = if (last == null) null else if (last.viewOnce == true) "View-once message" else collapsed,
+        lastMessagePreview = if (last == null) null else if (last.viewOnce == true) "View-once message"
+            else app.pulse.protocol.PulseWave7Logic.magicGesturePreview(last.kind, last.payload) ?: collapsed,
         lastMessageAuthorName = last?.toDomain()?.displayAuthorName,
         lastMessageKind = last?.kind,
         // Web row stamp prefers the last message's time, falling back to updatedAt.
@@ -7502,7 +8217,7 @@ fun FullUserDto.toUserProfile(): UserProfile = UserProfile(
     statusText = statusText,
     createdAtIso = createdAt,
     lastSeenIso = lastSeenAt,
-    availability = availability?.takeIf{it in setOf("available","away","dnd")},
+    availability = availability?.takeIf{it in setOf("available","away","dnd","offline")},
 )
 
 /** One directory row (GET /api/channels) → the channels-page model. */
@@ -7525,6 +8240,8 @@ fun FolderDto.toFolderSummary(): FolderSummary = FolderSummary(
     emoji = folderIconId(emoji),
     conversationIds = conversationIds,
 )
+
+private const val MaskedTextKind = "masked_text"
 
 fun ChatMessageDto.toDomain(): Message = Message(
     readByMembershipIds = readByMembershipIds.distinct(),
@@ -7577,6 +8294,8 @@ fun ChatMessageDto.toDomain(): Message = Message(
     // the deterministic alias, and the purge deadline (ISO → epoch ms).
     anon = anon == true,
     anonAlias = anonAlias,
+    mask = mask?.let { app.pulse.domain.model.MessageMask(it.id, it.alias, it.avatar) }
+        ?.takeIf { it.isValid() },
     expiresAtEpochMs = messageExpiryEpochMs(expiresAt),
     // Section-5 "Old Android expiry loss": keep the authoritative wire value
     // so a row whose deadline fails to parse can be rebuilt, not lost.
@@ -7662,6 +8381,7 @@ class OnboardingError(
     val code: String?,
     val suggestion: String?,
     message: String?,
+    val retryAfter: Int? = null,
 ) : Exception(message ?: "Request failed") {
     val isUsernameTaken: Boolean get() = code == "username_taken"
     val isNameClash: Boolean get() = status == 409 && !isUsernameTaken
@@ -7671,7 +8391,7 @@ class OnboardingError(
             // Transport-level failures carry raw engine strings ("CLEARTEXT
             // communication … not permitted") - humans get real copy instead.
             val human = if (f.status == null) "Can't reach the Pulse server - check your connection." else f.message
-            return OnboardingError(f.status, f.code, f.suggestion, human)
+            return OnboardingError(f.status, f.code, f.suggestion, human, f.retryAfter)
         }
     }
 }
@@ -7696,5 +8416,7 @@ internal fun app.pulse.protocol.ReplySnippetDto.privacyBounds(): app.pulse.domai
         ?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
     val complete = quoteVersion == 1 && deleted != null && viewOnce != null &&
         (raw == kotlinx.serialization.json.JsonNull || expiry != null)
-    return app.pulse.domain.model.QuoteBounds(if (complete) 1 else 0, expiry, deleted == true, viewOnce == true)
+    return app.pulse.domain.model.QuoteBounds(if (complete) 1 else 0, expiry, deleted == true, viewOnce == true,
+        maskSessionId = maskSessionId?.takeIf { complete && deleted != true && it.matches(Regex("[0-9a-f]{32}")) },
+        magicCovered = complete && magicCovered)
 }

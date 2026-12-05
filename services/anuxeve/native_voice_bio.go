@@ -132,25 +132,33 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
   same:=state.Visibility==b.Visibility&&(state.ID==nil&&id==nil||state.ID!=nil&&id!=nil&&*state.ID==*id)
   if !same{
    if *b.Expected!=state.Revision{return fail(409,"The voice bio changed. Refresh and retry.")}
-   var data []byte
-   var duration *int
    if b.Keep{
-    err=tx.QueryRowContext(ctx,"SELECT payload,duration_ms FROM native_voice_bios WHERE account_id=$1 AND asset_id=$2",owner,*id).Scan(&data,&duration)
-    if err!=nil{return err}
-   }else if id!=nil{
-    err=tx.QueryRowContext(ctx,`SELECT payload FROM native_story_uploads WHERE id=$1 AND owner_id=$2
-     AND story_id IS NULL AND message_id IS NULL AND media_type='audio/wav' AND payload IS NOT NULL AND expires_at>now() FOR UPDATE`,*id,owner).Scan(&data)
-    if errors.Is(err,sql.ErrNoRows){return fail(404,"Staged recording unavailable.")}
-    if err!=nil{return err}
-    clean,ms,err:=normalizeVoiceBio(data)
-    if err!=nil{return err}
-    data,duration=clean,&ms
-    if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET payload=NULL WHERE id=$1 AND owner_id=$2",*id,owner);err!=nil{return err}
+    // A visibility change never needs the recording itself.
+    updated,updateErr:=tx.ExecContext(ctx,`UPDATE native_voice_bios SET visibility=$4,revision=revision+1
+     WHERE account_id=$1 AND asset_id=$2 AND revision=$3`,owner,*id,state.Revision,b.Visibility)
+    if updateErr!=nil{return updateErr}
+    n,updateErr:=updated.RowsAffected();if updateErr!=nil{return updateErr}
+    if n!=1{return fail(409,"The voice bio changed. Refresh and retry.")}
+    state.Visibility=b.Visibility
+    state.Revision++
+   }else{
+    var data []byte
+    var duration *int
+    if id!=nil{
+     err=tx.QueryRowContext(ctx,`SELECT payload FROM native_story_uploads WHERE id=$1 AND owner_id=$2
+      AND story_id IS NULL AND message_id IS NULL AND media_type='audio/wav' AND payload IS NOT NULL AND expires_at>now() FOR UPDATE`,*id,owner).Scan(&data)
+     if errors.Is(err,sql.ErrNoRows){return fail(404,"Staged recording unavailable.")}
+     if err!=nil{return err}
+     clean,ms,err:=normalizeVoiceBio(data)
+     if err!=nil{return err}
+     data,duration=clean,&ms
+     if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET payload=NULL WHERE id=$1 AND owner_id=$2",*id,owner);err!=nil{return err}
+    }
+    if _,err=tx.ExecContext(ctx,`INSERT INTO native_voice_bios(account_id,asset_id,payload,duration_ms,visibility,revision)
+     VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(account_id) DO UPDATE SET asset_id=excluded.asset_id,payload=excluded.payload,
+     duration_ms=excluded.duration_ms,visibility=excluded.visibility,revision=excluded.revision`,owner,id,data,duration,b.Visibility,state.Revision+1);err!=nil{return err}
+    state=nativeVoiceBioState{ID:id,DurationMS:duration,Visibility:b.Visibility,Revision:state.Revision+1}
    }
-   if _,err=tx.ExecContext(ctx,`INSERT INTO native_voice_bios(account_id,asset_id,payload,duration_ms,visibility,revision)
-    VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(account_id) DO UPDATE SET asset_id=excluded.asset_id,payload=excluded.payload,
-    duration_ms=excluded.duration_ms,visibility=excluded.visibility,revision=excluded.revision`,owner,id,data,duration,b.Visibility,state.Revision+1);err!=nil{return err}
-   state=nativeVoiceBioState{ID:id,DurationMS:duration,Visibility:b.Visibility,Revision:state.Revision+1}
    if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
   }
  }
@@ -163,6 +171,8 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
  result:=map[string]any{"voiceBioVersion":1,"viewerId":owner,"subjectId":subject,"clip":clip}
  if own{result["settings"]=map[string]any{"revision":state.Revision,"visibility":state.Visibility,"canRecord":eligible,"hasRecording":state.ID!=nil}}
  if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Vary","Authorization")
  respond(w,200,result)
  return nil
 }

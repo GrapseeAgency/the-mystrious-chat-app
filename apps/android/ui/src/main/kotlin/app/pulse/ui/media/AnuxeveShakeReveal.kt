@@ -1,4 +1,4 @@
-package app.pulse.android.mirror
+package app.pulse.ui.media
 
 import android.content.Context
 import android.hardware.Sensor
@@ -27,31 +27,34 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
-/** Called on the main thread. At most one armed row owns the sensor. */
-private object MagicShakeLease {
+/** Called on the main thread. At most one armed Magic row owns either gesture. */
+internal object MagicInputLease {
     private var stopOwner: (() -> Unit)? = null
 
     fun take(stop: () -> Unit) {
-        stopOwner?.invoke()
+        val previous = stopOwner
         stopOwner = stop
+        if (previous !== stop) previous?.invoke()
     }
 
+    fun owns(stop: () -> Unit): Boolean = stopOwner === stop
+
     fun release(stop: () -> Unit) {
-        if (stopOwner === stop) stopOwner = null
+        if (owns(stop)) stopOwner = null
     }
 }
 
 @Composable
-internal fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, reveal: () -> Unit) {
+internal fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensitivity:MagicGestureSensitivity, reveal: () -> Unit) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val manager = remember(context) { context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager }
         ?: return
     val sensor = remember(manager) { manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) } ?: return
     val latestReveal by rememberUpdatedState(reveal)
-    var armed by remember(messageId, content) { mutableStateOf(false) }
+    var armed by remember(messageId, content,sensitivity) { mutableStateOf(false) }
 
-    if (armed) DisposableEffect(messageId, content, manager, sensor, lifecycle) {
+    if (armed) DisposableEffect(messageId, content, manager, sensor, lifecycle,sensitivity) {
         val handler = Handler(Looper.getMainLooper())
         val started = android.os.SystemClock.elapsedRealtimeNanos()
         var listening = false
@@ -65,12 +68,13 @@ internal fun AnuxeveShakeReveal(messageId: String, content: String, color: Color
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
             override fun onSensorChanged(event: SensorEvent) {
-                if (!listening || !armed || event.timestamp - started < 150_000_000L ||
+                if (!listening || !armed || !MagicInputLease.owns(stop) || event.timestamp - started < 150_000_000L ||
                     !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
                 val x = event.values[0] / SensorManager.GRAVITY_EARTH
                 val y = event.values[1] / SensorManager.GRAVITY_EARTH
                 val z = event.values[2] / SensorManager.GRAVITY_EARTH
-                if (x * x + y * y + z * z < 1.7f * 1.7f) return
+                val threshold=sensitivity.shakeG
+                if (x*x+y*y+z*z < threshold*threshold) return
                 val gap = event.timestamp - firstTime
                 if (firstTime == 0L || gap > 700_000_000L) {
                     firstTime = event.timestamp
@@ -89,14 +93,14 @@ internal fun AnuxeveShakeReveal(messageId: String, content: String, color: Color
                 manager.unregisterListener(listener)
             }
             handler.removeCallbacks(timeout)
-            MagicShakeLease.release(stop)
+            MagicInputLease.release(stop)
             armed = false
         }
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_DESTROY) stop()
         }
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            MagicShakeLease.take(stop)
+            MagicInputLease.take(stop)
             listening = manager.registerListener(listener, sensor, 25_000, handler)
             if (listening) {
                 lifecycle.addObserver(observer)

@@ -178,7 +178,7 @@ final class MirrorViewModel: ObservableObject {
         } else if last?.imagePath != nil {
             raw = "Photo"
         } else {
-            raw = last?.content ?? "No messages yet"
+            raw = last?.magicGesturePreview ?? last?.content ?? "No messages yet"
         }
         let mine = last?.isOutgoingFor(viewerId) == true
         let authorPrefix: String
@@ -358,15 +358,139 @@ enum MirrorISO {
     }()
 }
 
+private enum MirrorDockSheet: String, Identifiable {
+    case settings, calls, saved, stories
+    var id: String { rawValue }
+}
+
+private struct MirrorNativeRoomRoute: Identifiable {
+    let id = UUID()
+    let conversation: WireConversationSummary
+    let jump: String?
+}
+
 struct MirrorRootView: View {
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     @StateObject private var model = MirrorViewModel()
     @State private var tab: Int = 0
     @State private var openRow: MirrorViewModel.MirrorRow?
-    // R106 - hoisted so the dock FAB and the home kebab present the SAME
-    // New chat surface (the web FAB contract: one tap = start a chat).
+    @State private var nativeRoute: MirrorNativeRoomRoute?
     @State private var homeSheet: MirrorHomeSheet?
+    @State private var dockSheet: MirrorDockSheet?
+    @State private var storyComposerOpen = false
+    @State private var searchRequested = false
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.colorScheme) private var scheme
+
+    private var activeTab: PulseTab {
+        switch tab {
+        case 1: return .contacts
+        case 2: return .hub
+        case 3: return .profile
+        default: return .chats
+        }
+    }
+
+    private func activate(_ destination: PulseTab) {
+        switch destination {
+        case .chats: tab = 0
+        case .contacts: tab = 1
+        case .hub: tab = 2
+        case .profile: tab = 3
+        case .calls: dockSheet = .calls
+        }
+    }
+
+    private func compose() {
+        tab = 0
+        homeSheet = .newChat
+    }
+
+    private var dockContext: PulseDockContext {
+        PulseDockContext(
+            unread: model.totalUnread, dark: scheme == .dark,
+            reduceMotion: systemReduceMotion || prefs.reducedMotion || prefs.animationIntensity == .still,
+            onTab: activate, onCompose: compose, onSettings: { dockSheet = .settings },
+            onSearch: { activate(.chats); searchRequested = true }, onCalls: { dockSheet = .calls },
+            onSaved: { dockSheet = .saved }, onStories: { dockSheet = .stories },
+            onHub: { activate(.hub) }, incomingSparks: session.incomingSparkCount, iconStyle: prefs.dockIconStyle
+        )
+    }
+
+    @ViewBuilder private var panel: some View {
+        switch tab {
+        case 3:
+            MirrorProfileView(model: model, session: session, prefs: prefs,
+                onSettings: { dockSheet = .settings }, onSaved: { dockSheet = .saved },
+                onExploreProfile: { user in
+                    activate(.contacts)
+                    session.requestOpenUser(user)
+                })
+        case 1:
+            ContactsView(session: session, onOpenRoom: { room in
+                guard let owner = session.viewer?.id else { return }
+                openRow = MirrorViewModel.buildRow(summary: room, viewerId: owner)
+            })
+        case 2:
+            AnuxeveNotificationsView(session: session, onOpenRoom: { room in
+                guard let owner = session.viewer?.id else { return }
+                openRow = MirrorViewModel.buildRow(summary: room, viewerId: owner)
+            })
+        default:
+            MirrorHomeView(model: model, session: session, activeSheet: $homeSheet,
+                searchRequested: $searchRequested, onOpen: { openRow = $0 },
+                onStories: { dockSheet = .stories },
+                onNewStory: {
+                    if session.stories != nil { storyComposerOpen = true }
+                    else { dockSheet = .stories }
+                })
+        }
+    }
+
+    @ViewBuilder private var alternateDock: some View {
+        switch prefs.navStyle {
+        case .capsule: EmptyView()
+        case .floatingTop: FloatingTopDock(context: dockContext, active: activeTab)
+        case .floatingDock: FloatingDockDock(context: dockContext, active: activeTab)
+        case .pill: PillNavDock(context: dockContext, active: activeTab)
+        case .bottomBar: BottomBarDock(context: dockContext, active: activeTab)
+        case .tabBar: TabBarDock(context: dockContext, active: activeTab)
+        case .floatingTabBar: FloatingTabBarDock(context: dockContext, active: activeTab)
+        case .commandBar: CommandBarDock(context: dockContext, active: activeTab)
+        case .rail: RailDock(context: dockContext, active: activeTab)
+        case .island: IslandDock(context: dockContext, active: activeTab)
+        case .radial: RadialDock(context: dockContext, active: activeTab)
+        case .gesture: GestureDock(context: dockContext, active: activeTab)
+        case .contextualDock: ContextualDock(context: dockContext, active: activeTab)
+        }
+    }
+
+    private var shell: some View {
+        VStack(spacing: 0) {
+            if prefs.navStyle.zone == .top { alternateDock }
+            HStack(spacing: 0) {
+                if prefs.navStyle.zone == .side { alternateDock }
+                VStack(spacing: 0) {
+                    panel
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            if prefs.navStyle == .capsule {
+                MirrorDock(tab: $tab, unread: model.totalUnread, incomingSparks: session.incomingSparkCount,
+                    iconStyle: prefs.dockIconStyle, onFab: compose)
+            } else if prefs.navStyle == .radial {
+                Color.clear.frame(height: 68)
+            } else if prefs.navStyle.zone == .bottom || prefs.navStyle.zone == .overlay {
+                alternateDock
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .bottom) {
+            if prefs.navStyle == .radial { alternateDock }
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -376,44 +500,69 @@ struct MirrorRootView: View {
                 LinearGradient(colors: [MirrorArt.sceneTop, MirrorArt.sceneMid, MirrorArt.bg], startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea()
             }
-            if let row = openRow {
+            if let route = nativeRoute {
+                // Existing anchored room renderer owns exact jump and reader lifecycle.
+                NavigationStack {
+                    ChatRoomView(conversation: route.conversation, session: session, prefs: prefs,
+                        jumpMessageId: route.jump, readVisitID: route.id, onLeft: { nativeRoute = nil })
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button("Back to chats", systemImage: "chevron.left") { nativeRoute = nil }
+                            }
+                        }
+                }
+                .id(route.id)
+            } else if let row = openRow {
                 MirrorRoomView(row: row, session: session, onBack: { openRow = nil })
                     .id("\(row.id):\(session.sessionGeneration)")
             } else {
-                VStack(spacing: 0) {
-                    switch tab {
-                    case 0: MirrorHomeView(model: model, session: session, activeSheet: $homeSheet, onOpen: { openRow = $0 })
-                    case 3: MirrorProfileView(model: model, session: session, prefs: prefs)
-                    case 1: ContactsView(session:session,onOpenRoom:{room in
-                        guard let owner=session.viewer?.id else{return}
-                        openRow=MirrorViewModel.buildRow(summary:room,viewerId:owner)
-                    })
-                    case 2: AnuxeveNotificationsView(session:session,onOpenRoom:{room in
-                        guard let owner=session.viewer?.id else{return}
-                        openRow=MirrorViewModel.buildRow(summary:room,viewerId:owner)
-                    })
-                    default: MirrorHomeView(model:model,session:session,activeSheet:$homeSheet,onOpen:{openRow=$0})
-                    }
-                    Spacer(minLength: 0)
-                }
-                VStack {
-                    Spacer()
-                    // R106 - the FAB is live: land on Chats and open the
-                    // real New chat sheet (the same surface as the kebab).
-                    MirrorDock(tab: $tab, unread: model.totalUnread, incomingSparks: session.incomingSparkCount, onFab: {
-                        tab = 0
-                        homeSheet = .newChat
-                    })
-                }
+                shell
             }
         }
-        // R106 - the home sheets mount at the root so the hoisted binding
-        // presents from either the kebab or the FAB.
         .sheet(item: $homeSheet) { sheet in
             MirrorHomeSheetView(sheet: sheet, model: model, session: session, onOpenRow: { row in
                 homeSheet = nil
                 openRow = row
             })
+        }
+        .sheet(item: $dockSheet) { sheet in
+            switch sheet {
+            case .settings:
+                SettingsView(session: session, prefs: prefs, onOpenHub: { dockSheet = nil; activate(.hub) })
+            case .calls:
+                CallsHistoryView(session: session, onOpenConversation: { room in
+                    dockSheet = nil
+                    session.pendingLinkedRoomId = room
+                })
+            case .saved:
+                SavedLibraryView(session: session) { conversation, message in
+                    dockSheet = nil
+                    session.requestOpenRoom(conversation, jumpMessageId: message)
+                }
+            case .stories:
+                StoriesView(session: session)
+            }
+        }
+        .fullScreenCover(isPresented: $storyComposerOpen) {
+            if let stories = session.stories {
+                StoryComposerView(session: session, stories: stories, onPublished: {
+                    storyComposerOpen = false
+                }, onClose: { storyComposerOpen = false })
+            } else {
+                StoriesView(session: session)
+            }
+        }
+        .onReceive(session.$pendingOpenRoom) { request in
+            guard let request, session.ready, session.viewer?.id != nil else { return }
+            let jump = session.pendingJumpMessageId
+            _ = session.consumePendingOpenRoom()
+            session.consumePendingJumpMessageId()
+            dockSheet = nil
+            homeSheet = nil
+            storyComposerOpen = false
+            openRow = nil
+            tab = 0
+            nativeRoute = MirrorNativeRoomRoute(conversation: request, jump: jump)
         }
         .onAppear { model.start(session: session) }
         .onDisappear { model.stop() }
@@ -427,7 +576,10 @@ struct MirrorHomeView: View {
     @ObservedObject var session: PulseSession
     // R106 - owned by MirrorRootView so the FAB presents the same sheets.
     @Binding var activeSheet: MirrorHomeSheet?
+    @Binding var searchRequested: Bool
     let onOpen: (MirrorViewModel.MirrorRow) -> Void
+    let onStories: () -> Void
+    let onNewStory: () -> Void
 
     // R64 - live filters (web rails), search, kebab menu, row long-press
     @State private var chip: Int = 0
@@ -490,17 +642,14 @@ struct MirrorHomeView: View {
                                 .frame(width: 44, height: 44)
                         }
                         Button {
-                            // R106 - honest answer instead of a dead icon:
-                            // the stories composer lives in the full app.
                             PulseHaptics.tap()
-                            session.toasts.show("Stories record from the full app - exit the preview from Profile to use the composer.")
+                            onNewStory()
                         } label: {
                             Image(systemName: "camera").font(.system(size: 20)).foregroundColor(MirrorArt.text)
                                 .frame(width: 44, height: 44)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Camera")
-                        .accessibilityHint("The stories composer lives in the full app")
+                        .accessibilityLabel("Add story")
                         Button {
                             kebabOpen = true
                         } label: {
@@ -539,6 +688,14 @@ struct MirrorHomeView: View {
                         }
                         .padding(.horizontal, 12).padding(.bottom, 8)
                     }
+
+                    Button(action: onStories) {
+                        Label("Stories", systemImage: "sparkles")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 14)
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 6) {
@@ -580,6 +737,9 @@ struct MirrorHomeView: View {
         }
         .sheet(item: $optionsRow) { row in
             MirrorRowOptions(row: row, session: session, onDone: { model.refresh() })
+        }
+        .onChange(of: searchRequested, initial: true) { _, requested in
+            if requested { searching = true; searchRequested = false }
         }
         // R106 - the MirrorHomeSheet sheets moved to MirrorRootView (the
         // hoisted binding serves both the kebab and the FAB).
@@ -1212,6 +1372,49 @@ private extension Optional where Wrapped == String {
     }
 }
 
+// Original unit-grid silhouettes; none use an account photo or initials.
+struct MirrorMaskGlyph: View {
+    let avatar: String
+    var size: CGFloat = 24
+
+    private struct Glyph {
+        let outline: [(CGFloat, CGFloat)]
+        let details: [[(CGFloat, CGFloat)]]
+    }
+
+    private static let glyphs: [String: Glyph] = [
+        "hare": Glyph(outline: [(4,15), (7,11), (5,4), (7,2), (10,10), (12,10), (14,2), (16,4), (15,11), (19,15), (17,19), (12,22), (7,19)], details: [[(8,15), (10,16)], [(14,16), (16,15)], [(11,18), (12,19), (13,18)]]),
+        "heron": Glyph(outline: [(4,21), (9,16), (11,15), (8,11), (8,8), (11,5), (16,6), (22,10), (15,10), (13,11), (17,15), (17,18), (13,21)], details: [[(10,18), (14,16)], [(12,8), (13,8)]]),
+        "moth": Glyph(outline: [(12,9), (8,5), (3,4), (3,8), (5,13), (4,17), (7,20), (10,19), (12,16), (14,19), (17,20), (20,17), (19,13), (21,8), (21,4), (16,5)], details: [[(12,11), (9,6)], [(12,11), (15,6)], [(7,10), (10,13)], [(17,10), (14,13)], [(12,12), (12,15)]]),
+        "fox": Glyph(outline: [(3,4), (9,8), (15,8), (21,4), (20,14), (17,17), (12,21), (7,17), (4,14)], details: [[(6,8), (9,11)], [(18,8), (15,11)], [(7,13), (10,14)], [(14,14), (17,13)], [(11,17), (12,18), (13,17)]]),
+    ]
+
+    var body: some View {
+        Canvas { context, bounds in
+            guard let glyph = Self.glyphs[avatar] else { return }
+            let unit = min(bounds.width, bounds.height) / 28
+            func path(_ points: [(CGFloat, CGFloat)], closed: Bool) -> Path {
+                var path = Path()
+                for (index, point) in points.enumerated() {
+                    let p = CGPoint(x: bounds.width / 2 + (point.0 - 12) * unit,
+                                    y: bounds.height / 2 + (point.1 - 12) * unit)
+                    if index == 0 { path.move(to: p) } else { path.addLine(to: p) }
+                }
+                if closed { path.closeSubpath() }
+                return path
+            }
+            context.fill(Path(ellipseIn: CGRect(origin: .zero, size: bounds)), with: .color(MirrorArt.faint.opacity(0.18)))
+            context.fill(path(glyph.outline, closed: true), with: .color(MirrorArt.text))
+            for line in glyph.details {
+                context.stroke(path(line, closed: false), with: .color(MirrorArt.bg),
+                               style: StrokeStyle(lineWidth: unit, lineCap: .round))
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+}
+
 struct MirrorAvatarTile: View {
     let name: String
     let color: String?
@@ -1248,41 +1451,52 @@ struct MirrorProfileView: View {
     @ObservedObject var model: MirrorViewModel
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
+    let onSettings: () -> Void
+    let onSaved: () -> Void
+    let onExploreProfile: (String) -> Void
+    @State private var profileStyle: AnuxeveProfileExpression?
+    @State private var profileScene = "classic"
+    @State private var profileAtmosphere = "natural"
     // R106 - the cover kebab is a live menu (web parity: Saved / Share /
     // Settings stay reachable from the profile corner).
     @State private var coverKebabOpen = false
     @State private var sharePresented = false
     @State private var shareBody = ""
-    @AppStorage(PulseMirrorAuditGate.key) private var mirrorAudit = PulseMirrorAuditGate.defaultValue
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
             ScrollView {
                 VStack(spacing: 0) {
-                    MirrorProfileCover(coverPath: model.profile?.coverImage, onKebab: { coverKebabOpen = true })
-                    MirrorProfileIdentity(model: model, session: session, prefs: prefs)
+                    MirrorProfileCover(coverPath: model.profile?.coverImage, scene: profileScene, atmosphere: profileAtmosphere, style: profileStyle,
+                        onKebab: { coverKebabOpen = true })
+                    MirrorProfileIdentity(model: model, session: session, prefs: prefs, profileStyle: profileStyle,
+                        updateStyle: { profileStyle = $0 }, updateScene: { profileScene = $0 },
+                        updateAtmosphere: { profileAtmosphere = $0 },
+                        onSettings: onSettings, onSaved: onSaved, onExploreProfile: onExploreProfile)
                 }
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
             }
             if coverKebabOpen {
                 MirrorProfileKebab(
+                    canShare: !MirrorHandleText(model:model,session:session).isEmpty,
                     onDismiss: { coverKebabOpen = false },
                     onSaved: {
                         coverKebabOpen = false
-                        session.toasts.show("The saved library lives in the full app - exit the preview to browse saved messages.")
+                        onSaved()
                     },
                     onShare: {
                         coverKebabOpen = false
-                        shareBody = ProfileView.shareMessage(
-                            handle: MirrorHandleText(model: model, session: session),
-                            userId: session.viewer?.id)
-                        sharePresented = true
+                        guard let owner=session.viewer?.id else{return}
+                        let message=ProfileView.shareMessage(handle:MirrorHandleText(model:model,session:session),userId:owner)
+                        guard !message.isEmpty else{return}
+                        shareBody=message
+                        sharePresented=true
                     },
                     onSettings: {
                         coverKebabOpen = false
                         PulseHaptics.tap()
-                        mirrorAudit = false
+                        onSettings()
                     }
                 )
             }
@@ -1290,14 +1504,15 @@ struct MirrorProfileView: View {
         .sheet(isPresented: $sharePresented) {
             ActivityShareSheet(items: [shareBody])
         }
+        .onChange(of:session.sessionGeneration){_,_ in
+            shareBody="";sharePresented=false
+        }
     }
 }
 
-/// R106 - the profile corner kebab menu (the web profile keeps Saved /
-/// Settings / Share reachable here; every row is live in the preview:
-/// Saved answers honestly, Share opens the native share sheet, Settings
-/// exits to the full app where real settings live).
+/// Profile corner actions open the same native Settings, Saved, and share surfaces.
 private struct MirrorProfileKebab: View {
+    let canShare: Bool
     let onDismiss: () -> Void
     let onSaved: () -> Void
     let onShare: () -> Void
@@ -1310,8 +1525,8 @@ private struct MirrorProfileKebab: View {
                 .onTapGesture { onDismiss() }
             VStack(alignment: .leading, spacing: 0) {
                 MirrorKebabRow(icon: "star", label: "Saved messages", action: onSaved)
-                MirrorKebabRow(icon: "square.and.arrow.up", label: "Share profile", action: onShare)
-                MirrorKebabRow(icon: "gearshape", label: "Settings (exit preview)", action: onSettings)
+                if canShare{MirrorKebabRow(icon:"square.and.arrow.up",label:"Share profile",action:onShare)}
+                MirrorKebabRow(icon: "gearshape", label: "Settings", action: onSettings)
             }
             .frame(width: 240)
             .modifier(MirrorSeasonalMenuChrome())
@@ -1325,6 +1540,9 @@ private struct MirrorProfileKebab: View {
 /// Cover band with ridges + corner kebab (reference 1 top).
 private struct MirrorProfileCover: View {
     let coverPath: String?
+    let scene: String
+    let atmosphere: String
+    let style: AnuxeveProfileExpression?
     let onKebab: () -> Void
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -1332,10 +1550,13 @@ private struct MirrorProfileCover: View {
                 if let coverPath, !coverPath.isEmpty {
                     PulseMediaImage(url: PulseTheme.photoURL(coverPath)) { image in
                         Image(uiImage: image).resizable().scaledToFill()
-                    } placeholder: { AnuxeveProfileScene() }
-                } else { AnuxeveProfileScene() }
+                    } placeholder: { AnuxeveProfileScene(theme: scene) }
+                } else { AnuxeveProfileScene(theme: scene, interactive: style?.layout == "immersive", atmosphere: atmosphere) }
             }
-            .frame(height: 132).frame(maxWidth: .infinity).clipped()
+            .frame(height: style?.layout == "immersive" ? 186 : style?.layout == "dynamic" ? 148 : 132)
+            .frame(maxWidth: .infinity)
+            .modifier(ProfileCoverDepth(layout: style?.layout, mood: style?.mood))
+            .clipped()
             Button(action: onKebab) {
                 Image(systemName: "ellipsis")
                     .font(.system(size: 18)).foregroundColor(MirrorArt.text)
@@ -1354,6 +1575,13 @@ private struct MirrorProfileIdentity: View {
     @ObservedObject var model: MirrorViewModel
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
+    let profileStyle: AnuxeveProfileExpression?
+    let updateStyle: (AnuxeveProfileExpression?) -> Void
+    let updateScene: (String) -> Void
+    let updateAtmosphere: (String) -> Void
+    let onSettings: () -> Void
+    let onSaved: () -> Void
+    let onExploreProfile: (String) -> Void
     // R105 - the escape hatch: the SAME "ui.mirrorAudit" key RootView routes
     // on. Flipping it off here pops the whole mirror instantly (RootView
     // re-renders into the native shell) - nobody gets trapped in the preview.
@@ -1361,26 +1589,32 @@ private struct MirrorProfileIdentity: View {
     // R106 - the real editor sheet + the sign-out confirmation.
     @State private var editOpen = false
     @State private var signOutArmed = false
+    @State private var verifiedProfile: WireVerificationBadge?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            MirrorProfileAvatar(model: model, session: session)
+            MirrorProfileAvatar(model: model, session: session, prefs: prefs, style: profileStyle, verification: verifiedProfile)
 
             HStack(spacing: 6) {
                 Text(model.profile?.name ?? session.viewer?.name ?? "")
                     .font(.system(size: 22, weight: .bold)).foregroundColor(MirrorArt.text)
-                Image(systemName: "seal.fill").font(.system(size: 13)).foregroundColor(MirrorArt.sealAmber)
+                PulseVerifiedMark(badge: verifiedProfile)
             }
             .padding(.top, 8)
+            .modifier(ProfileVerificationFeed(session: session, subject: session.viewer?.id, update: { verifiedProfile = $0 }))
 
-            Text("@" + MirrorHandleText(model: model, session: session))
+            let handle = MirrorHandleText(model: model, session: session)
+            PremiumProfileHandle(text: handle.isEmpty ? "No handle yet" : "@" + handle,
+                enabled: !handle.isEmpty && profileStyle?.nameMotion == true, tint: MirrorArt.accent2)
                 .font(.system(size: 13, weight: .semibold)).foregroundColor(MirrorArt.accent2)
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(MirrorArt.chip).clipShape(Capsule())
                 .padding(.top, 10)
 
             if let about = model.profile?.about, !about.isEmpty {
-                Text(about).font(.system(size: 14)).foregroundColor(MirrorArt.textSoft).padding(.top, 10)
+                ProfileBioText(text: about, style: profileStyle?.bioStyle, accent: MirrorArt.accent2,
+                    foreground: MirrorArt.textSoft, typeface: profileStyle?.bioFont, useGradient: profileStyle?.bioGradient, animate: profileStyle?.bioAnimated)
+                    .padding(.top, 10)
             }
 
             MirrorProfilePills(
@@ -1389,28 +1623,39 @@ private struct MirrorProfileIdentity: View {
                 onEdit: { editOpen = true })
 
             MirrorStatsCardView(model: model)
+            if let owner = session.viewer?.id {
+                AnuxeveMembershipPanel(session: session, subject: owner).id(session.sessionGeneration)
+                AnuxeveTrophyShelf(session: session, subject: owner).id(session.sessionGeneration)
+                AnuxeveWorldPanel(session: session, subject: owner, onScene: updateScene, onAtmosphere: updateAtmosphere).id(session.sessionGeneration)
+                AnuxeveExpressionPanel(session: session, subject: owner, onStyle: updateStyle).id(session.sessionGeneration)
+                NativeVoiceBioPanel(session: session, subject: owner).id(session.sessionGeneration)
+                NativeProfileSoundtrackPanel(session: session, subject: owner).id(session.sessionGeneration)
+            }
             AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
             AnuxeveExplorePanel(session:session,onProfile:{p in
-                session.noteRoomNavigationIntent()
-                session.pendingUserRoute = UserRoute(userId:p.id,name:p.name)
+                onExploreProfile(p.id)
             }).id(session.sessionGeneration)
 
             MirrorSectionLabel(text: "SAVED")
             MirrorCard {
-                MirrorAccountRow(icon: "star", iconTint: MirrorArt.starAmber, title: "Saved messages", subtitle: "Long-press any message in a chat, then Save", titleTint: MirrorArt.text)
+                Button(action: onSaved) {
+                    MirrorAccountRow(icon: "star", iconTint: MirrorArt.starAmber, title: "Saved messages",
+                        subtitle: "Open your saved messages", titleTint: MirrorArt.text)
+                }.buttonStyle(.plain)
             }
 
-            // R105 - the preview's own settings surface. The exit row is
-            // live (flips the gate); the native shell's Settings sheet
-            // carries everything else - this preview owns no durable
-            // settings of its own, and the row subtitle says exactly that.
             MirrorSectionLabel(text: "SETTINGS")
             MirrorCard {
+                Button(action: onSettings) {
+                    MirrorAccountRow(icon: "gearshape", iconTint: MirrorArt.accent, title: "Settings",
+                        subtitle: "Manage this account and device", titleTint: MirrorArt.text)
+                }.buttonStyle(.plain)
+                Rectangle().fill(MirrorArt.hairline).frame(height: 1)
                 Button {
                     PulseHaptics.tap()
                     mirrorAudit = false
                 } label: {
-                    MirrorAccountRow(icon: "arrow.uturn.backward", iconTint: MirrorArt.accent, title: "Exit artboard preview", subtitle: "Back to the full app - full settings live there", titleTint: MirrorArt.text)
+                    MirrorAccountRow(icon: "arrow.uturn.backward", iconTint: MirrorArt.accent, title: "Exit artboard preview", subtitle: "Return to the standard layout", titleTint: MirrorArt.text)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Exit artboard preview")
@@ -1472,33 +1717,45 @@ private struct MirrorProfileIdentity: View {
 
 @MainActor
 private func MirrorHandleText(model: MirrorViewModel, session: PulseSession) -> String {
-    if let handle = model.profile?.username, !handle.isEmpty { return handle }
+    if let profile=model.profile,profile.id==session.viewer?.id,let handle=profile.username,!handle.isEmpty{return handle}
     if let viewerHandle = session.viewer?.username, !viewerHandle.isEmpty { return viewerHandle }
-    return (model.profile?.name ?? "").lowercased()
+    return ""
 }
 
 /// The ringed 84dp avatar with presence dot, overlapping the cover.
 private struct MirrorProfileAvatar: View {
     @ObservedObject var model: MirrorViewModel
     @ObservedObject var session: PulseSession
+    @ObservedObject var prefs: PulsePrefs
+    let style: AnuxeveProfileExpression?
+    let verification: WireVerificationBadge?
 
     var body: some View {
         let gradient = MirrorArt.avatarGradient(model.profile?.color ?? session.viewer?.color)
-        let online = session.onlineUserIds.contains(session.viewer?.id ?? "-")
-        return ZStack(alignment: .bottomTrailing) {
+        CurrentOwnerPresence(session:session,prefs:prefs){presence in
+        ZStack(alignment: .bottomTrailing) {
             Circle()
                 .fill(LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing))
                 .frame(width: 92, height: 92)
                 .overlay(Circle().fill(MirrorArt.gapInk).frame(width: 87, height: 87))
-                .overlay(
-                    Text(verbatim: MirrorArt.initials(model.profile?.name ?? session.viewer?.name ?? "?"))
-                        .font(.system(size: 28, weight: .semibold)).foregroundColor(.white)
-                )
-            Circle()
-                .fill(online ? MirrorArt.presenceOnline : MirrorArt.presenceOffline)
-                .frame(width: 22, height: 22)
-                .overlay(Circle().strokeBorder(MirrorArt.bg, lineWidth: 3))
-                .offset(x: 2, y: 2)
+                .overlay {
+                    PulseAvatar(name: model.profile?.name ?? session.viewer?.name ?? "You",
+                        color: PulseTheme.color(named: model.profile?.color ?? session.viewer?.color),
+                        photoURL: PulseTheme.photoURL(model.profile?.avatar ?? session.viewer?.avatar),
+                        online: false, size: 85)
+                }
+                .overlay { ProfileAvatarAura(style: style) }
+                .overlay { ProfileVerificationRim(badge: verification) }
+            if presence.showsDot {
+                Circle()
+                    .fill(presence.online ? MirrorArt.presenceOnline : MirrorArt.presenceOffline)
+                    .frame(width: 22, height: 22)
+                    .overlay(Circle().strokeBorder(MirrorArt.bg, lineWidth: 3))
+                    .offset(x: 2, y: 2)
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityLabel(presence.label)
         }
         .offset(y: -44)
         .padding(.bottom, -30)
@@ -1514,29 +1771,42 @@ private struct MirrorProfilePills: View {
     let onEdit: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
+        ViewThatFits(in:.horizontal){
+            HStack(spacing:10){pills}
+            VStack(spacing:8){pills}
+        }.padding(.top,14)
+    }
+
+    @ViewBuilder private var pills:some View {
             Button(action: onEdit) {
                 HStack(spacing: 8) {
-                    Image(systemName: "pencil").font(.system(size: 13, weight: .bold)).foregroundColor(MirrorArt.pillInk)
-                    Text("Edit profile").font(.system(size: 13, weight: .bold)).foregroundColor(MirrorArt.pillInk)
+                    Image(systemName: "pencil").font(.subheadline.weight(.semibold)).foregroundColor(MirrorArt.pillInk)
+                    Text("Edit profile").font(.subheadline.weight(.semibold)).foregroundColor(MirrorArt.pillInk)
                 }
-                .padding(.horizontal, 16).frame(height: 40)
+                .padding(.horizontal, 16).padding(.vertical,7).frame(minHeight:44)
                 .background(MirrorArt.fabGradient).clipShape(Capsule())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Edit profile")
             .accessibilityHint("Opens the profile editor")
-            ShareLink(item: ProfileView.shareMessage(handle: handle, userId: userId)) {
-                HStack(spacing: 8) {
-                    Image(systemName: "dot.radioworld.left.and.right").font(.system(size: 13)).foregroundColor(MirrorArt.text)
-                    Text("Share").font(.system(size: 13, weight: .bold)).foregroundColor(MirrorArt.text)
+            if !handle.isEmpty,userId != nil{
+                ShareLink(item: ProfileView.shareMessage(handle: handle, userId: userId)) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "dot.radioworld.left.and.right").font(.system(size: 13)).foregroundColor(MirrorArt.text)
+                        Text("Share").font(.subheadline.weight(.semibold)).foregroundColor(MirrorArt.text)
+                    }
+                    .padding(.horizontal, 16).padding(.vertical,7).frame(minHeight:44)
+                    .background(MirrorArt.chip).clipShape(Capsule())
                 }
-                .padding(.horizontal, 16).frame(height: 40)
-                .background(MirrorArt.chip).clipShape(Capsule())
+                .accessibilityLabel("Share profile, find me on Pulse at \(handle)")
+            }else{
+                Button(action:onEdit){
+                    Label("Add a handle to share",systemImage:"square.and.arrow.up")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal,14).frame(minHeight:44)
+                        .background(MirrorArt.chip).clipShape(Capsule())
+                }.buttonStyle(.plain)
             }
-            .accessibilityLabel("Share profile, find me on Pulse at \(handle)")
-        }
-        .padding(.top, 14)
     }
 }
 
@@ -1647,6 +1917,7 @@ struct MirrorDock: View {
     @Binding var tab: Int
     let unread: Int
     let incomingSparks: Int
+    let iconStyle: PulseDockIconStyle
     let onFab: () -> Void
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
@@ -1654,8 +1925,8 @@ struct MirrorDock: View {
     var body: some View {
         HStack(spacing: 10) {
             HStack(spacing: 0) {
-                MirrorDockItem(icon:"ellipsis.bubble",label:"Home",active:tab==0,badge:unread){tab=0}
-                MirrorDockItem(icon:"safari",label:"Explore",active:tab==1,badge:0){tab=1}
+                MirrorDockItem(icon:"ellipsis.bubble",filled:"ellipsis.bubble.fill",style:iconStyle,label:"Home",active:tab==0,badge:unread){tab=0}
+                MirrorDockItem(icon:"safari",filled:"safari.fill",style:iconStyle,label:"Explore",active:tab==1,badge:0){tab=1}
                 Button(action:onFab){
                     Image(systemName: "plus").font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(seasonal ? PulseTheme.emberChrome : MirrorArt.text)
@@ -1664,8 +1935,8 @@ struct MirrorDock: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("New chat")
-                MirrorDockItem(icon:"bell",label:"Alerts",active:tab==2,badge:incomingSparks){tab=2}
-                MirrorDockItem(icon: "person.crop.circle", label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
+                MirrorDockItem(icon:"bell",filled:"bell.fill",style:iconStyle,label:"Alerts",active:tab==2,badge:incomingSparks){tab=2}
+                MirrorDockItem(icon: "person.crop.circle", filled: "person.crop.circle.fill", style: iconStyle, label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
             }
             .frame(height: 64)
             .background(MirrorArt.panel)
@@ -1679,6 +1950,8 @@ struct MirrorDock: View {
 
 struct MirrorDockItem: View {
     let icon: String
+    let filled: String
+    let style: PulseDockIconStyle
     let label: String
     let active: Bool
     let badge: Int
@@ -1689,7 +1962,8 @@ struct MirrorDockItem: View {
         Button(action: action) {
             VStack(spacing: 3) {
                 ZStack(alignment: .topTrailing) {
-                    Image(systemName: icon).font(.system(size: 20)).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
+                    Image(systemName: style.symbol(outline: icon, filled: filled, active: false))
+                        .font(.system(size: 20)).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
                     if badge > 0 {
                         Text(badge > 9 ? "9+" : "\(badge)")
                             .font(.system(size: 10, weight: .bold)).foregroundColor(.white)
@@ -1709,6 +1983,7 @@ struct MirrorDockItem: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text(label))
         .accessibilityAddTraits(active ? .isSelected : [])
         .accessibilityValue(badge == 0 ? "" : label == "Alerts" ? "\(badge) pending Spark requests" : "\(badge) unread chats")
     }
@@ -1878,6 +2153,19 @@ struct MirrorRoomView: View {
     @State private var messages: [WireChatMessage] = []
     @State private var memberNames: [String] = []
     @State private var memberRows: [WireConversationMember] = []
+    @StateObject private var deliveryMotion=RoomDeliveryMotionState()
+    @StateObject private var ownDeletion=RoomOwnDeletePresentation()
+    @State private var deleteOwnTarget:String?
+    private var deletePresentationScope:String{"\(session.sessionGeneration)|\(row.id)|\(scenePhase)"}
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appMotionReduced=false
+    @AppStorage(PulsePrefs.readReceiptsKey) private var receiptVisibility = false
+    private var motionScope:String? {
+        guard session.ready,session.isForeground,session.connected,scenePhase == .active,
+              session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID),
+              !menuOpen,!trayOpen,activeSheet==nil,deleteOwnTarget==nil,!appMotionReduced,!reduceMotion else{return nil}
+        return "\(session.sessionGeneration)|\(row.id)"
+    }
+    private var motionRows:[RoomMotionCarrier]{WireChatMessage.roomMotionCarriers(messages,viewer:session.viewer?.id)}
     @State private var receiptMembersRefresh = PulseCoalescedRefresh()
     @State private var draftText = ""
     @State private var draftJournal: PulseDraftJournal?
@@ -1907,6 +2195,14 @@ struct MirrorRoomView: View {
     @State private var anonNext = false
     @State private var docPickerOpen = false
     @State private var pendingAttachment: (dataUrl: String, envelope: PulseOutboxForward)?
+    @State private var gifPickerEpoch: UUID?
+    @State private var audioPickerEpoch: UUID?
+    @State private var cameraPickerEpoch: UUID?
+    @State private var cameraRequestID = UUID()
+    @State private var cameraOpen = false
+    @State private var localAttachment: PulseStore.StagedAttachmentRow?
+    @State private var localAttachmentEpoch: UUID?
+    @State private var localAttachmentCaption = ""
     @State private var photoPickerOpen = false
     @State private var photoItem: PhotosPickerItem?
     @State private var recording = false
@@ -1918,9 +2214,16 @@ struct MirrorRoomView: View {
     @State private var recordTimer: Timer?
 
     private var bubbleMax: CGFloat { UIScreen.main.bounds.width * 0.78 }
+    private var headerPeer:WireConversationMember?{
+        guard !row.isGroup,let viewer=session.viewer?.id else{return nil}
+        return memberRows.first{$0.id != viewer}
+    }
 
     var body: some View {
         VStack(spacing: 0) {
+            if let staged=localAttachment, localAttachmentEpoch==session.sessionGeneration {
+                localAttachmentReview(staged)
+            }
             if let pending = pendingAttachment {
                 recoveredAttachmentPanel(fileName: pending.envelope.fileName)
                     .padding(.horizontal, 8)
@@ -1933,10 +2236,26 @@ struct MirrorRoomView: View {
                         Image(systemName: "chevron.left").font(.system(size: 20)).foregroundColor(MirrorArt.textSoft)
                             .frame(width: 44, height: 44)
                     }
-                    MirrorAvatarTile(name: row.title, color: row.color, isGroup: row.isGroup, id: row.id, online: false, showPresence: !row.isGroup, size: 40, corner: 20)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(row.title).font(.system(size: 16, weight: .semibold)).foregroundColor(MirrorArt.text).lineLimit(1)
-                        Text(row.subtitle).font(.system(size: 11)).foregroundColor(MirrorArt.dim).lineLimit(1)
+                    if let peer=headerPeer {
+                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar,size:40).accessibilityHidden(true)
+                    }else{
+                        MirrorAvatarTile(name:row.title,color:row.color,isGroup:row.isGroup,id:row.id,online:false,
+                            showPresence:false,size:40,corner:20).accessibilityHidden(true)
+                    }
+                    VStack(alignment:.leading,spacing:1){
+                        Text(headerPeer.map{PulseDMIdentity.firstName($0.name,fallback:row.title)} ?? row.title)
+                            .font(.headline).foregroundColor(MirrorArt.text).lineLimit(1)
+                        if session.connected && scenePhase == .active,
+                           let typer=session.typers(in:row.id,excluding:session.viewer?.id).first {
+                            HStack(spacing:4) {
+                                TypingDotsView()
+                                Text(typer.userName+" is typing").font(.system(size:11)).foregroundColor(MirrorArt.accent2).lineLimit(1)
+                            }
+                        } else if row.isGroup {
+                            Text(row.subtitle).font(.system(size: 11)).foregroundColor(MirrorArt.dim).lineLimit(1)
+                        } else if let peer=headerPeer {
+                            RoomPeerPresenceLabel(session:session,room:row.id,peer:peer.id)
+                        }
                     }
                     Spacer(minLength: 6)
                     // R106 - the header dials are LIVE (web parity: DMs dial
@@ -1964,6 +2283,8 @@ struct MirrorRoomView: View {
                         Image(systemName: "ellipsis").font(.system(size: 18)).foregroundColor(MirrorArt.textSoft)
                             .frame(width: 44, height: 44)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Chat options")
                 }
                 .padding(.horizontal, 6).frame(minHeight: 56)
                 Rectangle().fill(MirrorArt.hairline).frame(height: 1)
@@ -1997,14 +2318,21 @@ struct MirrorRoomView: View {
                                     isGroup: row.isGroup,
                                     head: head,
                                     memberNames: memberNames,
-                                    receiptMembers: memberRows,
+                                    receiptMembers: receiptVisibility && session.mayShareOutgoingReadReceipt ? memberRows : [],
                                     viewerId: session.viewer?.id ?? "",
                                     bubbleMax: bubbleMax,
                                     mediaBaseURL: session.api.baseURL,
                                     api: session.api,
                                     onToast: { session.toasts.show($0) },
-                                    onToggleReaction: { emoji in react(message.id, emoji) }
+                                    onToggleReaction: { emoji in react(message.id, emoji) },
+                                    onRequestDelete: message.senderId==session.viewer?.id && message.deletedAt==nil &&
+                                        !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
+                                        ? {deleteOwnTarget=message.id} : nil
                                 )
+                                .modifier(RoomDeliveryInk(cue:message.allowsOrdinaryRoomMotion ?
+                                    deliveryMotion.cue(for:message.id,scope:motionScope):nil))
+                                .environment(\.roomConfirmationScope,motionScope)
+                                .environment(\.roomOwnDeleteCue,ownDeletion.cue)
                                 .padding(.top, head ? 10 : 2)
                                 .id(message.id)
                                 .background(GeometryReader { geometry in
@@ -2110,16 +2438,18 @@ struct MirrorRoomView: View {
                                 .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(trayOpen ? "Close attachments" : "Open attachments")
                         PulseComposerInput(text: Binding(get: { draft }, set: { draft = $0 }),
                             focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                             placeholder: "Type here", session: session,
                             textColor: UIColor(MirrorArt.text), placeholderColor: UIColor(MirrorArt.dim), font: .systemFont(ofSize: 15))
                             .padding(.vertical, 6)
-                        Button { photoPickerOpen = true } label: {
+                        Button { requestMirrorCamera() } label: {
                             Image(systemName: "camera").font(.system(size: 17)).foregroundColor(MirrorArt.dim)
                                 .frame(width: 36, height: 36)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Camera")
                     }
                     .padding(.horizontal, 4).padding(.vertical, 6)
                     .frame(minHeight: 48)
@@ -2148,6 +2478,7 @@ struct MirrorRoomView: View {
                             .rotationEffect(.degrees(hasSendPayload ? 0 : (trayOpen ? 45 : 0)))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(hasSendPayload ? "Send message" : (trayOpen ? "Close more actions" : "More message actions"))
                 }
                 .padding(.horizontal, 12).padding(.vertical, 12)
             }
@@ -2198,14 +2529,42 @@ struct MirrorRoomView: View {
         // R102 - real tray surfaces: documents via the system picker, photos
         // via PhotosPicker, and the 1s recording ticker.
         .photosPicker(isPresented: $photoPickerOpen, selection: $photoItem, matching: .images)
+        .fullScreenCover(isPresented:$cameraOpen,onDismiss:{cameraPickerEpoch=nil}){
+            CameraPicker(onCapture:{image in
+                let recorded=cameraPickerEpoch
+                cameraPickerEpoch=nil
+                guard recorded==session.sessionGeneration else{return}
+                stageMirrorCamera(image)
+            },onCancel:{cameraPickerEpoch=nil}).ignoresSafeArea()
+        }
         .fileImporter(
             isPresented: $docPickerOpen,
-            allowedContentTypes: PulseMediaSupport.documentTypes,
+            allowedContentTypes: gifPickerEpoch != nil ? [.gif] : (audioPickerEpoch != nil ? AnuxeveAudioAttachment.fileTypes : PulseMediaSupport.documentTypes),
             allowsMultipleSelection: false
         ) { result in
+            let gifEpoch=gifPickerEpoch,audioEpoch=audioPickerEpoch
+            gifPickerEpoch=nil;audioPickerEpoch=nil
             if case .success(let urls) = result, let url = urls.first {
-                sendDocument(from: url)
+                if let gifEpoch {
+                    if gifEpoch==session.sessionGeneration{stageMirrorGIF(url)}
+                }else if let audioEpoch{
+                    if audioEpoch==session.sessionGeneration{stageMirrorAudio(url)}
+                }else{sendDocument(from:url)}
             }
+        }
+        .task(id:"attachment|\(row.id)|\(session.sessionGeneration)|\(session.ready)"){
+            localAttachment=nil;localAttachmentEpoch=nil;localAttachmentCaption=""
+            guard session.ready, let store=session.store,
+                  let saved=try? store.loadStagedAttachment(conversationId:row.id),
+                  (saved.kind=="image" || (saved.kind=="audio" && saved.fileName=="Audio attachment")),
+                  !saved.viewOnce,!saved.anon else{return}
+            localAttachment=saved;localAttachmentEpoch=session.sessionGeneration;localAttachmentCaption=saved.caption
+        }
+        .onChange(of:localAttachmentCaption){_,value in
+            guard let gif=localAttachment,localAttachmentEpoch==session.sessionGeneration,let store=session.store else{return}
+            let limited=String(value.prefix(2000))
+            if limited != value {localAttachmentCaption=limited;return}
+            try? store.editStagedAttachment(selectionId:gif.selectionId,caption:limited,viewOnce:false)
         }
         .onChange(of: photoItem) { item in
             handlePhotoPick(item)
@@ -2217,12 +2576,31 @@ struct MirrorRoomView: View {
                 updateReadBoundary()
             }
         }
+        .confirmationDialog("Delete this message for everyone?",isPresented:Binding(
+            get:{deleteOwnTarget != nil},set:{if !$0{deleteOwnTarget=nil}}
+        ),titleVisibility:.visible,presenting:deleteOwnTarget){id in
+            Button("Delete for everyone",role:.destructive){
+                deleteOwnTarget=nil
+                deleteOwnMessage(id)
+            }
+            Button("Cancel",role:.cancel){deleteOwnTarget=nil}
+        }
+        .onChange(of:deletePresentationScope){_,_ in ownDeletion.invalidate();deleteOwnTarget=nil}
+        .onDisappear{ownDeletion.invalidate()}
+        .onChange(of:motionScope,initial:true){_,scope in deliveryMotion.observe(motionRows,scope:scope)}
+        .onChange(of:motionRows){_,rows in deliveryMotion.observe(rows,scope:motionScope)}
         .onReceive(session.outboxEvents) { event in
             switch event {
             case .delivered(let message, let conversationId, let clientId):
-                guard conversationId == row.id else { return }
+                guard conversationId==row.id,message.conversationId==row.id,message.senderId==session.viewer?.id else{return}
+                let tempId=PulseOutboxEngine.tempMessageId(clientId:clientId)
+                if message.allowsOrdinaryRoomMotion,
+                   let original=messages.first(where:{$0.id==tempId && $0.senderId==message.senderId}),
+                   let at=PulseFormat.date(original.createdAt){
+                    deliveryMotion.acknowledge(RoomMotionAck(id:message.id,localAt:at),scope:motionScope)
+                }
                 roomOperations.invalidateReads()
-                messages.removeAll { $0.id == PulseOutboxEngine.tempMessageId(clientId: clientId) }
+                messages.removeAll { $0.id == tempId }
                 acceptCarrier(message)
             case .dropped(let clientId, let conversationId):
                 guard conversationId == row.id else { return }
@@ -2336,6 +2714,31 @@ struct MirrorRoomView: View {
         session.setVisibleReadBoundaries(conversationId: row.id, messageIds: ids)
     }
 
+    private func deleteOwnMessage(_ id:String){
+        guard scenePhase == .active,session.isForeground,
+              session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID),
+              !roomOperations.pending.contains("delete-own"),
+              let original=messages.first(where:{$0.id==id && $0.conversationId==row.id}),
+              original.senderId==session.viewer?.id,original.deletedAt==nil else{return}
+        let epoch=session.sessionGeneration
+        let present=ownDeletion.begin(id:id,foreground:true)
+        roomOperations.run(key:"delete-own",operation:{
+            do{
+                var fresh=false
+                let tombstone=try await session.mutateMessage(original,action:.delete,onFreshDeletion:{fresh=true})
+                guard !Task.isCancelled,session.sessionGeneration==epoch else{return false}
+                acceptCarrier(tombstone)
+                if fresh,scenePhase == .active,session.isForeground,
+                   session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID){present()}
+                return true
+            }catch is CancellationError{return false}
+            catch{
+                if session.sessionGeneration==epoch{session.toasts.show("Deletion wasn’t confirmed.")}
+                return false
+            }
+        })
+    }
+
     private func acceptCarrier(_ message: WireChatMessage) {
         guard message.conversationId == row.id else { return }
         roomOperations.invalidateReads()
@@ -2400,10 +2803,11 @@ struct MirrorRoomView: View {
     // Keep the send affordance while an effect is armed, but require text:
     // the server rejects empty text even when an effect payload is present.
     private var hasSendPayload: Bool {
-        pendingAttachment != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || armedEffect != nil
+        localAttachment != nil || pendingAttachment != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || armedEffect != nil
     }
 
     private func send() {
+        if localAttachment != nil {sendLocalAttachment();return}
         if pendingAttachment != nil { sendPendingAttachment(); return }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
@@ -2578,6 +2982,19 @@ struct MirrorRoomView: View {
     // Every tile wires a real send or a real surface.
     private var createTiles: [MirrorTrayTileSpec] {
         [
+            MirrorTrayTileSpec(icon:"camera",label:"Camera",help:"Take a photo and review it",tone:MirrorTrayTone.violet){
+                closeTray();requestMirrorCamera()
+            },
+            MirrorTrayTileSpec(icon:"photo",label:"Photos",help:"Pick a photo from your library",tone:MirrorTrayTone.sky){
+                closeTray();photoPickerOpen=true
+            },
+            MirrorTrayTileSpec(icon:"waveform",label:"Audio file",help:"Choose an MP3, M4A or WAV",tone:MirrorTrayTone.amber){
+                closeTray()
+                guard !anonNext,!recording,localAttachment==nil,pendingAttachment==nil,session.ready else{
+                    session.toasts.show("Finish the current action before choosing audio.");return
+                }
+                gifPickerEpoch=nil;audioPickerEpoch=session.sessionGeneration;docPickerOpen=true
+            },
             MirrorTrayTileSpec(icon: "doc", label: "Document", help: "Share a PDF, TXT, CSV or ZIP", tone: MirrorTrayTone.orange) {
                 closeTray()
                 docPickerOpen = true
@@ -2660,6 +3077,13 @@ struct MirrorRoomView: View {
             MirrorTrayTileSpec(icon: "mic", label: "Voice note", help: "Hold-free recording with a live timer", tone: MirrorTrayTone.amber) {
                 closeTray()
                 startVoiceRecording()
+            },
+            MirrorTrayTileSpec(icon:"photo.on.rectangle",label:"GIF",help:"Choose a GIF from this device",tone:MirrorTrayTone.violet){
+                closeTray()
+                guard !anonNext, !recording, pendingAttachment==nil, localAttachment==nil, session.ready else {
+                    session.toasts.show("Finish the current action before choosing a GIF.");return
+                }
+                audioPickerEpoch=nil;gifPickerEpoch=session.sessionGeneration;docPickerOpen=true
             },
             MirrorTrayTileSpec(icon: "face.smiling", label: "Sticker", help: "Send a stamp from the packs", tone: MirrorTrayTone.amber) {
                 closeTray()
@@ -2846,8 +3270,144 @@ struct MirrorRoomView: View {
         }
     }
 
+    private func stageMirrorGIF(_ url:URL) {
+        let epoch=session.sessionGeneration
+        guard session.ready,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil else{return}
+        roomOperations.run(key:"gif-import",operation:{
+            let work=Task.detached(priority:.userInitiated){
+                let bytes=try AnuxeveGIF.documentData(url)
+                return (AnuxeveGIF.dataURL(bytes),bytes.count)
+            }
+            do {
+                let (encoded,size)=try await withTaskCancellationHandler(operation:{try await work.value},onCancel:{work.cancel()})
+                guard !Task.isCancelled,session.sessionGeneration==epoch,session.ready,
+                      session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID),
+                      localAttachment==nil,pendingAttachment==nil,!anonNext,!recording,
+                      let store=session.store else{return false}
+                let saved=PulseStore.StagedAttachmentRow(selectionId:UUID().uuidString,conversationId:row.id,
+                    kind:"image",dataUrl:encoded,fileSize:size)
+                guard try store.stageAttachmentIfVacant(saved) else {
+                    session.toasts.show("Finish the saved attachment first.");return false
+                }
+                localAttachment=saved;localAttachmentEpoch=epoch;localAttachmentCaption=""
+                return true
+            } catch {
+                if !Task.isCancelled,session.sessionGeneration==epoch{session.toasts.show("Couldn't save a valid GIF within the size and frame limits.")}
+                return false
+            }
+        })
+    }
+
+    @ViewBuilder
+    private func localAttachmentReview(_ saved:PulseStore.StagedAttachmentRow)->some View{
+        let gif=saved.dataUrl.hasPrefix(AnuxeveGIF.prefix)
+        let term=gif ? "GIF" : (saved.kind=="audio" ? "audio" : "photo")
+        VStack(alignment:.leading,spacing:6) {
+            if gif {
+                AnuxeveGIFPreview(key:saved.selectionId){AnuxeveGIF.parseDataURL(saved.dataUrl)}
+            } else if saved.kind=="audio" {
+                Label("Audio attachment",systemImage:"waveform")
+                if let duration=saved.durationMs{Text("\(Int(ceil(duration/1000))) sec").font(.caption2)}
+            } else {
+                MirrorStagedPhoto(dataURL:saved.dataUrl).id(saved.selectionId)
+            }
+            TextField("Caption (optional)",text:$localAttachmentCaption).font(.caption)
+            HStack{
+                Button("Send "+term){sendLocalAttachment()}
+                Button("Discard "+term,role:.destructive){discardLocalAttachment()}
+            }.font(.caption.weight(.semibold))
+        }.padding(12).modifier(PulseBotanicalPanelChrome())
+    }
+
+    private func requestMirrorCamera(){
+        guard session.ready,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil,
+              session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID) else{
+            session.toasts.show("Finish the current action before opening Camera.");return
+        }
+        let epoch=session.sessionGeneration, ticket=UUID()
+        cameraRequestID=ticket;cameraPickerEpoch=epoch
+        CameraPicker.requestAccess { granted in
+            DispatchQueue.main.async {
+                guard cameraRequestID==ticket,cameraPickerEpoch==epoch,session.sessionGeneration==epoch,
+                      session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID) else{return}
+                if granted{cameraOpen=true}
+                else{
+                    cameraPickerEpoch=nil
+                    session.toasts.show("Camera is unavailable. You can choose a photo instead.")
+                }
+            }
+        }
+    }
+
+    private func stageMirrorCamera(_ image:UIImage){
+        guard session.ready,session.viewer != nil,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil,
+              let store=session.store else{return}
+        guard let jpeg=PulseMediaSupport.downscaledJPEGData(from:image,chat:ChatPhotoQuality.selected) else{
+            session.toasts.show("Couldn't prepare the camera photo.");return
+        }
+        stageMirrorJPEG(jpeg,store:store)
+    }
+
+    private func stageMirrorJPEG(_ jpeg:Data,store:PulseStore){
+        do{
+            let saved=PulseStore.StagedAttachmentRow(selectionId:UUID().uuidString,conversationId:row.id,
+                kind:"image",dataUrl:PulseMediaSupport.dataUrl(mime:"image/jpeg",data:jpeg),fileSize:jpeg.count)
+            guard try store.stageAttachmentIfVacant(saved) else{
+                session.toasts.show("Finish the saved attachment first.");return
+            }
+            localAttachment=saved;localAttachmentEpoch=session.sessionGeneration;localAttachmentCaption=""
+        }catch{session.toasts.show("The photo couldn't be saved.")}
+    }
+
+    private func stageMirrorAudio(_ url:URL){
+        let epoch=session.sessionGeneration
+        guard session.ready,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil else{return}
+        roomOperations.run(key:"audio-import",operation:{
+            let work=Task.detached(priority:.userInitiated){try await AnuxeveAudioAttachment.prepare(url)}
+            do{
+                let audio=try await withTaskCancellationHandler(operation:{try await work.value},onCancel:{work.cancel()})
+                guard !Task.isCancelled,session.sessionGeneration==epoch,session.ready,
+                      session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID),
+                      localAttachment==nil,pendingAttachment==nil,!anonNext,!recording,let store=session.store else{return false}
+                let saved=PulseStore.StagedAttachmentRow(selectionId:UUID().uuidString,conversationId:row.id,
+                    kind:"audio",dataUrl:audio.dataURL,fileName:"Audio attachment",fileSize:audio.size,durationMs:audio.durationMS)
+                guard try store.stageAttachmentIfVacant(saved) else{
+                    session.toasts.show("Finish the saved attachment first.");return false
+                }
+                localAttachment=saved;localAttachmentEpoch=epoch;localAttachmentCaption=""
+                return true
+            }catch{
+                if !Task.isCancelled,session.sessionGeneration==epoch{
+                    session.toasts.show("Choose MP3, M4A or WAV audio, up to 3.3 MB and ten minutes.")
+                }
+                return false
+            }
+        })
+    }
+
+    private func sendLocalAttachment(){
+        guard !anonNext,localAttachmentEpoch==session.sessionGeneration,let gif=localAttachment,
+              session.ready,let viewer=session.viewer,let store=session.store else{return}
+        do {
+            let message=try PulseAttachmentDelivery.enqueue(store:store,viewer:viewer,conversationId:row.id,
+                content:localAttachmentCaption,dataUrl:gif.dataUrl,envelope:PulseOutboxForward(kind:gif.kind,durationMs:gif.durationMs,
+                    replyToId:gif.replyToId,topicId:gif.topicId),
+                stagedSelectionId:gif.selectionId,exactStagedAttachment:true)
+            acceptCarrier(message);localAttachment=nil;localAttachmentEpoch=nil;localAttachmentCaption=""
+            session.outbox?.reloadPending();session.flushOutbox()
+        } catch {session.toasts.show("Attachment could not be queued. Your saved selection is kept.")}
+    }
+
+    private func discardLocalAttachment(){
+        guard localAttachmentEpoch==session.sessionGeneration,let gif=localAttachment,let store=session.store else{return}
+        do {
+            try store.discardStagedAttachment(conversationId:row.id,selectionId:gif.selectionId)
+            localAttachment=nil;localAttachmentEpoch=nil;localAttachmentCaption=""
+        } catch {session.toasts.show("Attachment could not be discarded.")}
+    }
+
     private func sendDocument(from url: URL) {
-        guard pendingAttachment == nil, !recording else {
+        guard pendingAttachment == nil, localAttachment == nil, !recording else {
             session.toasts.show("Finish the current recording or attachment first.")
             return
         }
@@ -2870,19 +3430,18 @@ struct MirrorRoomView: View {
     private func handlePhotoPick(_ item: PhotosPickerItem?) {
         guard let item else { return }
         photoItem = nil
-        guard pendingAttachment == nil, !recording, !roomOperations.pending.contains("photo-import") else {
+        guard pendingAttachment == nil, localAttachment == nil, !recording, !roomOperations.pending.contains("photo-import") else {
             session.toasts.show("Finish the current attachment first.")
             return
         }
         let generation = session.sessionGeneration
-        let anonymous = row.isGroup && anonNext
         roomOperations.run(key: "photo-import", operation: {
             do {
-                guard let photo = try await item.loadTransferable(type: PulsePickedPhoto.self) else { throw CocoaError(.fileReadCorruptFile) }
+                guard let photo = try await item.loadTransferable(type: PulsePickedChatPhoto.self) else { throw CocoaError(.fileReadCorruptFile) }
                 try Task.checkCancellation()
-                guard generation == session.sessionGeneration else { return false }
-                prepareAttachment(dataUrl: PulseMediaSupport.dataUrl(mime: "image/jpeg", data: photo.jpeg),
-                    envelope: PulseOutboxForward(kind: "image", anon: anonymous))
+                guard generation==session.sessionGeneration,!anonNext,!recording,pendingAttachment==nil,
+                      localAttachment==nil,let store=session.store,session.ready else {return false}
+                stageMirrorJPEG(photo.jpeg,store:store)
                 return true
             } catch {
                 if !Task.isCancelled && generation == session.sessionGeneration { session.toasts.show("Couldn't read that photo.") }
@@ -2892,7 +3451,7 @@ struct MirrorRoomView: View {
     }
 
     private func startVoiceRecording() {
-        guard !recording, voiceRecorder == nil, pendingAttachment == nil, !roomOperations.pending.contains("photo-import") else { return }
+        guard !recording, voiceRecorder == nil, pendingAttachment == nil, localAttachment == nil, !roomOperations.pending.contains("photo-import") else { return }
         let generation = session.sessionGeneration
         roomOperations.run(key: "voice-permission", operation: {
             let granted = await VoiceRecorder.requestPermission()
@@ -3062,6 +3621,8 @@ struct MirrorAttachmentPreviewButton: View {
 }
 
 struct MirrorBubble: View {
+    @ScaledMetric(relativeTo:.caption) private var senderTextSize:CGFloat=12.0
+    @ScaledMetric(relativeTo:.caption2) private var statusTextSize:CGFloat=10.0
     let message: WireChatMessage
     let mine: Bool
     let isGroup: Bool
@@ -3076,9 +3637,11 @@ struct MirrorBubble: View {
     let api: PulseAPIClient
     let onToast: (String) -> Void
     let onToggleReaction: (String) -> Void
+    var onRequestDelete:(()->Void)? = nil
 
     private var receiptStatus: String {
         if message.id.hasPrefix("local_") { return "Queued" }
+        guard !message.hasUnrevealedMask else { return "Sent" }
         let split = PulseRoomParityLogic.receiptSplit(
             members: receiptMembers.map { .init(id: $0.id, lastReadAtIso: $0.lastReadAt, readMembershipId: $0.readMembershipId) },
             viewerId: viewerId, createdAtIso: message.createdAt, readByMembershipIds: message.readByMembershipIds ?? [])
@@ -3109,8 +3672,13 @@ struct MirrorBubble: View {
             if !mine && isGroup {
                 if head {
                     // Section-5 anonymity audit: the mirror avatar obeys the anon mask.
-                    MirrorAvatarTile(name: message.integrationLabel ?? (message.anon == true ? message.displayAuthorName : message.sender?.name ?? "?"), color: message.sender?.color, isGroup: false, id: message.senderId, online: false, showPresence: false, size: 24, corner: 12)
-                        .padding(.trailing, 6).padding(.bottom, 20)
+                    Group {
+                        if let mask = message.mask {
+                            MirrorMaskGlyph(avatar: mask.avatar)
+                        } else {
+                            MirrorAvatarTile(name: message.integrationLabel ?? (message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : message.sender?.name ?? "?"), color: message.hasUnrevealedMask ? nil : message.sender?.color, isGroup: false, id: message.senderId, online: false, showPresence: false, size: 24, corner: 12)
+                        }
+                    }.padding(.trailing, 6).padding(.bottom, 20)
                 } else {
                     Color.clear.frame(width: 30, height: 1)
                 }
@@ -3136,16 +3704,22 @@ struct MirrorBubble: View {
                 } else {
                     VStack(alignment: .leading, spacing: 0) {
                         // R54-c: sender name INSIDE the incoming group bubble
-                        if let origin = message.integrationLabel {
+                        if let mask = message.mask, mine || head {
+                            Text("\(message.displayAuthorName) · \(mask.avatar.capitalized)")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundColor(mine ? MirrorArt.onBubbleOut : MirrorArt.textSoft)
+                                .padding(.bottom, 2)
+                                .lineLimit(1)
+                        } else if let origin = message.integrationLabel {
                             Text(origin).font(.system(size: 10, weight: .semibold)).foregroundColor(MirrorArt.accent2).padding(.bottom, 2)
                         } else if !mine && isGroup && head {
                             // Section-5 anonymity audit: mirror bubbles render the
                             // masked attribution, never the raw account name.
-                            Text(message.anon == true ? message.displayAuthorName : message.sender?.name ?? "")
-                                .font(.system(size: 12, weight: .semibold)).foregroundColor(MirrorArt.textSoft)
+                            Text(message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : message.sender?.name ?? "")
+                                .font(.system(size: senderTextSize, weight: .semibold)).foregroundColor(MirrorArt.textSoft)
                                 .padding(.bottom, 2)
                         }
-                        if let reply = message.replyTo {
+                        if message.deletedAt == nil, let reply = message.replyTo {
                             TimelineView(.periodic(from: .now, by: 1)) { clock in
                                 let visible = reply.presentation(at: clock.date)
                                 HStack(alignment: .top, spacing: 0) {
@@ -3173,14 +3747,20 @@ struct MirrorBubble: View {
                         } else if let label = PulseAttachmentDelivery.pendingLabel(message) {
                             Label(label, systemImage: "arrow.up.doc")
                         } else if message.kind == "image", let imagePath = message.imagePath {
+                            if let gif=AnuxeveGIF.uploadPath(imagePath), message.viewOnce != true {
+                                AnuxeveGIFPreview(key:message.id+"|"+gif,remote:true){await AnuxeveGIF.download(gif)}
+                            } else {
                             // R44 - authenticated media fetch (revocable URLs).
-                            PulseMediaImage(url: attachmentURL(imagePath)) { image in
+                            ChatPhotoDownload(key:message.id+"|"+imagePath){load in
+                            PulseMediaImage(url: attachmentURL(imagePath),requireUnmetered:load.requireUnmetered,requireFreshAuthorization:true,onFailure:load.onFailure) { image in
                                 Image(uiImage: image).resizable().aspectRatio(contentMode: .fill)
                             } placeholder: {
                                 Rectangle().fill(MirrorArt.chip)
                             }
                             .frame(maxWidth: 240, maxHeight: 300)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            }
                             if !message.content.isEmpty {
                                 Text(MirrorBubbleText.make(message.content, mine: mine, memberNames: memberNames))
                                     .padding(2)
@@ -3190,6 +3770,9 @@ struct MirrorBubble: View {
                                 fileName: String(path.split(separator: "/").last ?? ""),
                                 title: message.fileName ?? "Open document", systemImage: "doc", outgoing: mine)
                             if !message.content.isEmpty { Text(message.content) }
+                        } else if message.magicGesturePreview != nil, message.viewOnce != true {
+                            AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
+                                .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if let path = message.audioPath {
                             MirrorAttachmentPreviewButton(url: attachmentURL(path),
                                 fileName: String(path.split(separator: "/").last ?? "voice.m4a"),
@@ -3202,11 +3785,24 @@ struct MirrorBubble: View {
                             // meta row: the read ticks
                             HStack(spacing: 0) {
                                 Spacer(minLength: 0)
-                                Text(receiptStatus).font(.system(size: 10)).padding(.trailing, 4)
+                                Text(receiptStatus).font(.system(size: statusTextSize)).padding(.trailing, 4)
                                 Image(systemName: message.id.hasPrefix("local_") ? "clock" : (receiptStatus == "Sent" ? "checkmark" : "checkmark.circle.fill"))
                                     .font(.system(size: 12)).foregroundColor(MirrorArt.onBubbleOut)
                                     .accessibilityLabel(receiptStatus)
+                                if let onRequestDelete {
+                                    Menu {
+                                        Button(role:.destructive,action:onRequestDelete){
+                                            Label("Delete for everyone",systemImage:"trash")
+                                        }
+                                    } label:{
+                                        Image(systemName:"ellipsis").font(.system(size:13,weight:.semibold))
+                                            .foregroundStyle(MirrorArt.onBubbleOut)
+                                            .frame(width:36,height:32)
+                                            .contentShape(Rectangle())
+                                    }.accessibilityLabel("Message actions")
+                                }
                             }
+                            .modifier(RoomConfirmationInk(confirmed:receiptStatus != "Sent" && receiptStatus != "Queued"))
                             .padding(.top, 2)
                         }
                     }
@@ -3214,6 +3810,8 @@ struct MirrorBubble: View {
                     .padding(.vertical, message.kind == "image" && message.imagePath != nil ? 4 : 8)
                     .background(mine ? MirrorArt.bubbleOut : MirrorArt.bubbleIn)
                     .clipShape(bubbleShape)
+                    .modifier(RoomConfirmationInk(confirmed:message.deletedAt != nil && !mine))
+                    .modifier(RoomOwnDeleteInk(id:message.id,tombstone:message.deletedAt != nil && mine))
                 }
                 // reactions: -mt overlap chips
                 if !chips.isEmpty && message.deletedAt == nil {
@@ -3268,6 +3866,21 @@ enum MirrorRoomSheet: String, Identifiable {
     // R103 - whiteboard + red packet boards/packets on the live wire
     case whiteboard, redpacket
     var id: String { rawValue }
+}
+
+private struct MirrorStagedPhoto:View {
+    let dataURL:String
+    @State private var image:UIImage?
+    var body:some View{
+        Group {
+            if let image{Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:240,maxHeight:160)}
+            else{Label("Staged photo",systemImage:"photo")}
+        }.task{
+            guard dataURL.hasPrefix("data:image/jpeg;base64,"),dataURL.utf8.count<=4_500_000,
+                  let data=Data(base64Encoded:String(dataURL.dropFirst("data:image/jpeg;base64,".count))) else{return}
+            image=UIImage(data:data)
+        }
+    }
 }
 
 struct MirrorRoomKebab: View {
@@ -3359,6 +3972,7 @@ struct MirrorRoomSheetView: View {
         case .info:
             MirrorPanel(title: row.isGroup ? "Group info" : "Chat info") {
                 MirrorPanelScroll {
+                    NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     ForEach(memberRows, id: \.id) { member in
                         MirrorPanelUserRow(
                             name: member.name,
@@ -3384,7 +3998,7 @@ struct MirrorRoomSheetView: View {
                     }
                     ForEach(Array(hits), id: \.id) { hit in
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(hit.content ?? "").font(.system(size: 13)).foregroundColor(MirrorArt.textSoft).lineLimit(2)
+                            Text(hit.magicGesturePreview ?? hit.content ?? "").font(.system(size: 13)).foregroundColor(MirrorArt.textSoft).lineLimit(2)
                             Text(MirrorRowTime.short(hit.createdAt))
                                 .font(.system(size: 10)).foregroundColor(MirrorArt.faint)
                         }
@@ -4184,30 +4798,53 @@ private struct MirrorLocationBuilder: View {
     let row: MirrorViewModel.MirrorRow
     let onCreated: (WireChatMessage) -> Void
     @Environment(\.dismiss) private var dismiss
-    @StateObject private var locator = MirrorLocationOnce()
+    @Environment(\.scenePhase) private var scene
+    @StateObject private var locator = LocationFixModel()
+    @State private var allowed = ChatLocationPrivacy.allowed
     @State private var busy = false
 
     var body: some View {
         MirrorPanel(title: "Share location") {
             VStack(alignment: .leading, spacing: 10) {
-                if locator.denied {
-                    MirrorPanelHint("LOCATION ACCESS IS OFF - ENABLE IT IN SETTINGS TO SEND A PIN")
-                } else if let coordinate = locator.coordinate {
-                    MirrorPanelHint("CURRENT POSITION - ONE-TAP PIN")
-                    Text(String(format: "%.5f, %.5f", coordinate.latitude, coordinate.longitude))
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(MirrorArt.textSoft)
-                    MirrorTrayAction(label: "Send map pin", disabled: busy) { send(coordinate) }
+                if !allowed {
+                    MirrorPanelHint("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.")
                 } else {
-                    MirrorPanelHint("LOCATING...")
+                    switch locator.status {
+                    case .idle:
+                        MirrorPanelHint("Find an approximate position. Nothing is shared until you confirm.")
+                        MirrorTrayAction(label: "Find approximate location") { locator.requestFix() }
+                    case .locating:
+                        ProgressView("Finding an approximate position…")
+                    case .ready:
+                        if let lat = locator.lat, let lng = locator.lng {
+                            Text(String(format: "%.2f, %.2f", lat, lng))
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundColor(MirrorArt.textSoft)
+                        }
+                        MirrorPanelHint("This approximate pin goes only to the current chat.")
+                        Button("Refresh location") { locator.requestFix() }
+                        MirrorTrayAction(label: "Send map pin", disabled: busy) { send() }
+                    case .denied:
+                        MirrorPanelHint("iPhone location permission is off. Check Anuxeve’s permissions in iPhone Settings.")
+                        MirrorTrayAction(label: "Try again") { locator.requestFix() }
+                    case .failed:
+                        MirrorPanelHint("Couldn’t find a recent position. Make sure iPhone Location Services are on.")
+                        MirrorTrayAction(label: "Try again") { locator.requestFix() }
+                    }
                 }
             }
         }
-        .onAppear { locator.request() }
+        .onDisappear { locator.reset() }
+        .onChange(of: scene) { _, next in if next == .background { locator.reset() } }
+        .onReceive(NotificationCenter.default.publisher(for: ChatLocationPrivacy.changed)) { _ in
+            allowed = ChatLocationPrivacy.allowed
+            if !allowed { locator.reset() }
+        }
     }
 
-    private func send(_ coordinate: CLLocationCoordinate2D) {
-        guard !busy else { return }
+    private func send() {
+        guard !busy, scene == .active else { return }
+        guard let (lat, lng) = locator.reviewedPin() else { locator.reset(); return }
         busy = true
         guard let viewer = session.viewer, let store = session.store, session.ready else {
             busy = false
@@ -4216,7 +4853,8 @@ private struct MirrorLocationBuilder: View {
         }
         do {
             let message = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: row.id,
-                kind: "location", payload: ["lat": coordinate.latitude, "lng": coordinate.longitude, "label": "My location"])
+                kind: "location", payload: ["lat": lat, "lng": lng, "label": "Approximate location"])
+            locator.reset()
             onCreated(message)
             session.outbox?.reloadPending()
             session.flushOutbox()
@@ -4225,49 +4863,6 @@ private struct MirrorLocationBuilder: View {
             busy = false
             session.toasts.show("Message was not queued. " + RoomViewModel.describe(error))
         }
-    }
-}
-
-/// One-shot CoreLocation helper: when-in-use TCC prompt, single fix.
-private final class MirrorLocationOnce: NSObject, ObservableObject, CLLocationManagerDelegate {
-    private let manager = CLLocationManager()
-    @Published var coordinate: CLLocationCoordinate2D?
-    @Published var denied = false
-
-    override init() {
-        super.init()
-        manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-    }
-
-    func request() {
-        switch manager.authorizationStatus {
-        case .denied, .restricted:
-            denied = true
-        case .notDetermined:
-            manager.requestWhenInUseAuthorization()
-        default:
-            manager.requestLocation()
-        }
-    }
-
-    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        switch manager.authorizationStatus {
-        case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
-        case .denied, .restricted:
-            denied = true
-        default:
-            break
-        }
-    }
-
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        coordinate = locations.first?.coordinate
-    }
-
-    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        denied = true
     }
 }
 
@@ -4976,5 +5571,111 @@ struct PulseVerifiedMark: View {
             .foregroundStyle(tint)
             .accessibilityLabel(label)
             .fixedSize()
+    }
+}
+
+
+/// Participant-controlled timer for the same native service used by standard
+/// chat. A failed or interrupted change never restores a stale picker.
+struct NativeDisappearingTimer: View {
+    let room: String
+    @ObservedObject var session: PulseSession
+    let onChanged: () -> Void
+    @State private var detail: WireConversationSummary?
+    @State private var loadError: String?
+    @State private var busy = true
+    @State private var action: Task<Void, Never>?
+    @State private var ticket = UUID()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Label("Disappearing messages", systemImage: "timer")
+                .font(.subheadline.weight(.semibold))
+            Text("Applies only to new messages.")
+                .font(.caption).foregroundStyle(.secondary)
+            if let reviewed = detail, let current = reviewed.ttlSeconds {
+                ForEach(GroupInfoView.ttlPresets, id: \.seconds) { preset in
+                    Button {
+                        choose(preset.seconds, reviewed: reviewed)
+                    } label: {
+                        HStack {
+                            Text(preset.label)
+                            Spacer()
+                            if current == preset.seconds { Image(systemName: "checkmark") }
+                        }
+                    }
+                    .disabled(busy || current == preset.seconds)
+                    .accessibilityAddTraits(current == preset.seconds ? .isSelected : [])
+                }
+            } else if busy {
+                ProgressView().accessibilityLabel("Loading disappearing-message timer")
+            } else if let loadError {
+                Text(loadError).font(.caption).foregroundStyle(.secondary)
+                Button("Reload timer") { startRead() }
+            }
+        }
+        .padding(.vertical, 8)
+        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(room)") {
+            action?.cancel(); action = nil
+            detail = nil
+            guard session.isForeground else { ticket = UUID(); return }
+            await load()
+        }
+        .onDisappear {
+            ticket = UUID(); detail = nil
+            action?.cancel(); action = nil
+        }
+    }
+
+    private func owns(_ epoch: UUID, _ owner: String, _ client: PulseAPIClient) -> Bool {
+        !Task.isCancelled && session.isForeground && session.sessionGeneration == epoch &&
+        session.viewer?.id == owner && session.api.baseURL == client.baseURL && session.api.authToken == client.authToken
+    }
+
+    private func startRead() {
+        guard !busy else { return }
+        action?.cancel()
+        action = Task { await load() }
+    }
+
+    private func load(preserving notice: String? = nil) async {
+        let read = UUID(), epoch = session.sessionGeneration, client = session.api
+        let owner = client.userId
+        guard !owner.isEmpty, owns(epoch, owner, client) else { return }
+        ticket = read; detail = nil; busy = true; loadError = nil
+        do {
+            let snapshot = try await client.conversationDetail(id: room, userId: owner)
+            guard ticket == read, owns(epoch, owner, client) else { return }
+            guard snapshot.id == room, snapshot.members.contains(where: { $0.id == owner }),
+                  let seconds = snapshot.ttlSeconds, GroupInfoView.ttlPresets.contains(where: { $0.seconds == seconds }) else {
+                loadError = "The timer isn't available for this chat."; busy = false; return
+            }
+            detail = snapshot
+            if let notice { session.toasts.show(notice) }
+            busy = false
+        } catch {
+            guard ticket == read, owns(epoch, owner, client) else { return }
+            loadError = notice ?? RoomViewModel.describe(error); busy = false
+        }
+    }
+
+    private func choose(_ seconds: Int, reviewed: WireConversationSummary) {
+        let epoch = session.sessionGeneration, client = session.api, owner = session.api.userId
+        guard !busy, detail == reviewed, owns(epoch, owner, client) else { return }
+        let write = UUID(); ticket = write; busy = true
+        action?.cancel()
+        action = Task {
+            do {
+                let accepted = try await client.setDisappearingTtl(room, userId: owner, ttlSeconds: seconds, reviewed: reviewed)
+                guard ticket == write, owns(epoch, owner, client) else { return }
+                detail = accepted; busy = false
+                session.noteInboxChanged()
+                onChanged()
+            } catch {
+                guard ticket == write, owns(epoch, owner, client) else { return }
+                session.noteInboxChanged()
+                await load(preserving: RoomViewModel.describe(error))
+            }
+        }
     }
 }

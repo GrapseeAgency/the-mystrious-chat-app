@@ -52,13 +52,17 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
     /// server - purely cache-side, tolerant when absent (v1 rows).
     public let sourceEditedAt: String?
     public let sourceRootId: String?
+    public let maskSessionId: String?
+    let maskRevealAppliedAt: String?
+    let magicCovered: Bool?
 
     public var content: String { presentation().content }
     public var senderName: String { presentation().senderName }
 
     public init(id: String, content: String, senderName: String, deleted: Bool?,
                 quoteVersion: Int? = nil, expiresAt: String? = nil, viewOnce: Bool? = nil,
-                sourceEditedAt: String? = nil, sourceRootId: String? = nil) {
+                sourceEditedAt: String? = nil, sourceRootId: String? = nil, maskSessionId: String? = nil,
+                maskRevealAppliedAt: String? = nil, magicCovered: Bool? = nil) {
         self.id = id
         let valid = quoteVersion == 1 && deleted != nil && viewOnce != nil &&
             (expiresAt == nil || expiresAt.flatMap(PulseFormat.date) != nil)
@@ -68,7 +72,15 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         self.deleted = deleted
         self.sourceEditedAt = sourceEditedAt
         self.sourceRootId = sourceRootId
-        self.rawContent = !valid || deleted == true ? "" : viewOnce == true ? "View-once message" : content
+        self.maskSessionId = valid && deleted != true ? maskSessionId.flatMap {
+            $0.range(of: #"^[0-9a-f]{32}$"#, options: .regularExpression) != nil ? $0 : nil
+        } : nil
+        self.maskRevealAppliedAt = self.maskSessionId == nil ? nil : maskRevealAppliedAt.flatMap {
+            PulseFormat.date($0) == nil ? nil : $0
+        }
+        self.magicCovered = valid && magicCovered == true ? true : nil
+        self.rawContent = !valid || deleted == true ? "" : viewOnce == true ? "View-once message" :
+            self.magicCovered == true ? "Magic message" : content
         self.rawSenderName = !valid ? "Reply" : deleted == true ? "Unavailable message" : senderName
     }
 
@@ -85,11 +97,16 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         let expiry = [expiresAt, prior.expiresAt].compactMap { $0 }.min {
             (PulseFormat.date($0) ?? .distantPast) < (PulseFormat.date($1) ?? .distantPast)
         }
-        return WireReplySnippet(id: id, content: rawContent, senderName: rawSenderName,
+        let explicitlyMasked = maskSessionId != nil && maskRevealAppliedAt == nil
+        return WireReplySnippet(id: id, content: rawContent,
+            senderName: prior.maskSessionId == nil || explicitlyMasked ? rawSenderName : prior.rawSenderName,
             deleted: deleted == true || prior.deleted == true, quoteVersion: 1, expiresAt: expiry,
             viewOnce: viewOnce == true || prior.viewOnce == true,
             sourceEditedAt: sourceEditedAt ?? prior.sourceEditedAt,
-            sourceRootId: sourceRootId ?? prior.sourceRootId)
+            sourceRootId: sourceRootId ?? prior.sourceRootId,
+            maskSessionId: explicitlyMasked ? maskSessionId : prior.maskSessionId ?? maskSessionId,
+            maskRevealAppliedAt: explicitlyMasked ? nil : prior.maskRevealAppliedAt,
+            magicCovered: magicCovered == true || prior.magicCovered == true)
     }
 
     /// Known cached privacy can only tighten a versioned server quote. Do not
@@ -117,14 +134,26 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         let refreshedBody = newerEdit && !invalid && !singleUse && !source.content.isEmpty ? source.content : rawContent
         let learnedRoot = root?.id ?? source.parentId ?? sourceRootId
         return WireReplySnippet(id: id, content: refreshedBody,
-            senderName: source.anon == true ? source.displayAuthorName : rawSenderName,
+            senderName: source.mask != nil || (source.anon == true && maskRevealAppliedAt == nil)
+                ? source.displayAuthorName : rawSenderName,
             deleted: deleted == true || invalid || malformed || expired, quoteVersion: 1,
             expiresAt: malformed ? nil : expiry, viewOnce: singleUse,
             sourceEditedAt: newerEdit ? source.editedAt : sourceEditedAt,
-            sourceRootId: learnedRoot)
+            sourceRootId: learnedRoot, maskSessionId: source.mask?.id ?? maskSessionId,
+            maskRevealAppliedAt: source.mask == nil ? maskRevealAppliedAt : nil, magicCovered: magicCovered == true || source.magicGesturePreview != nil)
     }
 
-    private enum CodingKeys: String, CodingKey { case id, content, senderName, deleted, quoteVersion, expiresAt, viewOnce, sourceEditedAt, sourceRootId }
+    func applyingMaskReveal(_ proof: WireMaskRevealProof, at now: Date) -> WireReplySnippet {
+        guard quoteVersion == 1, deleted != true, viewOnce != true, id == proof.messageId,
+              maskSessionId == proof.sessionId, maskRevealAppliedAt == nil,
+              expiresAt.map({ PulseFormat.date($0).map { $0 > now } ?? false }) ?? true else { return self }
+        return WireReplySnippet(id: id, content: rawContent, senderName: proof.authorName,
+            deleted: deleted, quoteVersion: quoteVersion, expiresAt: expiresAt, viewOnce: viewOnce,
+            sourceEditedAt: sourceEditedAt, sourceRootId: sourceRootId, maskSessionId: maskSessionId,
+            maskRevealAppliedAt: proof.revealedAt, magicCovered: magicCovered)
+    }
+
+    private enum CodingKeys: String, CodingKey { case id, content, senderName, deleted, quoteVersion, expiresAt, viewOnce, sourceEditedAt, sourceRootId, maskSessionId, maskRevealAppliedAt, magicCovered }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(id: try c.decode(String.self, forKey: .id),
@@ -135,7 +164,10 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
                   expiresAt: try c.decodeIfPresent(String.self, forKey: .expiresAt),
                   viewOnce: try c.decodeIfPresent(Bool.self, forKey: .viewOnce),
                   sourceEditedAt: try c.decodeIfPresent(String.self, forKey: .sourceEditedAt),
-                  sourceRootId: try c.decodeIfPresent(String.self, forKey: .sourceRootId))
+                  sourceRootId: try c.decodeIfPresent(String.self, forKey: .sourceRootId),
+                  maskSessionId: try c.decodeIfPresent(String.self, forKey: .maskSessionId),
+                  maskRevealAppliedAt: try c.decodeIfPresent(String.self, forKey: .maskRevealAppliedAt),
+                  magicCovered: try c.decodeIfPresent(Bool.self, forKey: .magicCovered))
     }
     public func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
@@ -149,6 +181,9 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         try c.encodeIfPresent(viewOnce, forKey: .viewOnce)
         try c.encodeIfPresent(sourceEditedAt, forKey: .sourceEditedAt)
         try c.encodeIfPresent(sourceRootId, forKey: .sourceRootId)
+        try c.encodeIfPresent(maskSessionId, forKey: .maskSessionId)
+        try c.encodeIfPresent(maskRevealAppliedAt, forKey: .maskRevealAppliedAt)
+        try c.encodeIfPresent(magicCovered, forKey: .magicCovered)
     }
 }
 
@@ -293,15 +328,19 @@ public struct WireChatMessage: Codable, Hashable, Sendable, Identifiable {
     public var readByMembershipIds: [String]? = nil
     /// Go recovery exposes this identifier only to the original sender.
     public var sendClientId: String? = nil
+    public var mask: WirePublicMask? = nil
+    public var sendMaskSessionId: String? = nil
+    /// Local account-scoped reconciliation metadata. Network merges ignore it.
+    var reconciledMaskReveal: WireMaskRevealProof? = nil
     public let id: String
     public let conversationId: String
-    public let senderId: String
+    public internal(set) var senderId: String
     public var content: String
     public let kind: String
     public let createdAt: String
     public var editedAt: String?
     public let deletedAt: String?
-    public let sender: WireSender?
+    public internal(set) var sender: WireSender?
     public let reactions: [WireReactionGroup]?
     public var replyTo: WireReplySnippet?
     public let parentId: String?
@@ -313,8 +352,8 @@ public struct WireChatMessage: Codable, Hashable, Sendable, Identifiable {
     public let fileSize: Int?
     public var pinnedAt: String?
     public var viewOnce: Bool?
-    public let anon: Bool?
-    public let anonAlias: String?
+    public internal(set) var anon: Bool?
+    public internal(set) var anonAlias: String?
     // W2-DATA-B - Wave 2 additive fields (all optional: old relays never
     // send them and the decoder must stay tolerant both ways).
     /// View-once burn stamp - the FIRST non-sender open, wire ISO string.
@@ -447,6 +486,10 @@ public struct WireSavedStateReceipt: Codable, Sendable {
 public struct WireUploadResult: Codable, Sendable {
     public let filePath: String?
     public let imagePath: String?
+    var receipt:WireUploadMediaReceipt?=nil
+}
+struct WireUploadMediaReceipt:Codable,Sendable{
+    let version:Int,ownerId:String,clientKey:String,mediaType:String,digest:String
 }
 
 // W2-DATA-B - Wave 2 wire shapes (polls, previews, saved, topics)
@@ -696,6 +739,7 @@ public struct WireConversationSummary: Codable, Hashable, Sendable {
     public var mutedUntil: String?
     public var archivedAt: String?
     public let ttlSeconds: Int?
+    public var ttlRevision: Int64? = nil
     public let broadcastMode: Bool?
     public let isSelf: Bool?
     public let myDraft: String?
@@ -829,9 +873,39 @@ public struct WireStoriesPage: Codable, Sendable {
 
 /// 201 POST /api/stories response - { story, replayed } (Section 9 item 1:
 /// replayed=true = the SAME journaled identity had already been accepted).
+public struct StoryAudienceReview: Codable, Equatable, Sendable {
+    public let reviewVersion: Int
+    public let ownerId: String
+    public let mode: String
+    public let revision: Int
+
+    func confirmed(_ owner: String) -> Bool {
+        reviewVersion == 1 && ownerId == owner && revision >= 0 && ["connections", "close", "private"].contains(mode)
+    }
+
+    var label: String {
+        switch mode {
+        case "connections": return "Connections"
+        case "close": return "Close friends"
+        case "private": return "Only me"
+        default: return "Unconfirmed"
+        }
+    }
+}
+
 public struct WireStoryCreated: Codable, Sendable {
     public let story: WireStoryItem?
     public let replayed: Bool?
+    public var publication: WireStoryPublicationReceipt? = nil
+}
+
+public struct WireStoryPublicationReceipt: Codable, Sendable {
+    let version: Int
+    let ownerId: String
+    let clientId: String
+    let storyId: String
+    let uploadPath: String
+    var visibility: String? = nil
 }
 
 /// POST /api/stories/{id}/view response - { viewCount, receiptVisible, owner? }.
@@ -841,6 +915,9 @@ public struct WireStoryViewCount: Codable, Sendable {
     /// (their live storyViewReceipts privacy). Legacy acks decode as true.
     public let receiptVisible: Bool?
     public let owner: Bool?
+    var viewReceiptVersion: Int? = nil
+    var viewerId: String? = nil
+    var storyId: String? = nil
 }
 
 /// One row of the owner-only viewers list (oldest viewer first).
@@ -904,6 +981,13 @@ public struct WireSearchMessage: Codable, Hashable, Sendable {
     public var viewOnce: Bool? = nil
     public var anon: Bool? = nil
     public var anonAlias: String? = nil
+
+    public var payload: String? = nil
+
+    var magicGesturePreview: String? {
+        (kind ?? "text") == "text" && (payload?.utf8.count ?? 0) <= 2048 &&
+            PulseRemediationLogic.effectOfPayload(payload) == "magic" ? "Magic message" : nil
+    }
 
     public func isVisibleSearchHit(now: Date = Date()) -> Bool {
         guard deletedAt == nil, viewOnce != true else { return false }
@@ -984,6 +1068,7 @@ extension WireConversationSummary {
     static func preview(of m: WireChatMessage) -> String {
         if m.deletedAt != nil { return "Message deleted" }
         if m.viewOnce == true { return "View-once message" }
+        if let covered = m.magicGesturePreview { return covered }
         switch m.kind {
         case "image": return "Photo"
         case "voice": return "Voice message"
@@ -1000,7 +1085,7 @@ extension WireChatMessage {
     /// initializer is internal, which is fine - every caller is in-module.
     public func deletedCopy() -> WireChatMessage {
         WireChatMessage(
-            id: id, conversationId: conversationId, senderId: senderId,
+            mask: mask, id: id, conversationId: conversationId, senderId: senderId,
             content: "", kind: kind, createdAt: createdAt,
             editedAt: editedAt, deletedAt: deletedAt ?? createdAt,
             sender: sender, reactions: [], replyTo: nil,

@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import UIKit
 import UserNotifications
 
@@ -103,6 +104,48 @@ public enum PulsePushNotifications {
             return alert.identifier
         }
         if !identifiers.isEmpty { center.removeDeliveredNotifications(withIdentifiers: identifiers) }
+    }
+
+    /// Revalidate delivered native-call hints independently of message badges.
+    /// Unknown transport/auth results keep the alert. Return the nearest
+    /// deadline so the foreground can also sweep a ring that simply expires.
+    @MainActor
+    static func reconcileDeliveredCallAlerts(using client:PulseAPIClient,isCurrent:()->Bool) async -> Date? {
+        let center=UNUserNotificationCenter.current()
+        let origin=client.baseURL.absoluteString
+        let delivered=await center.deliveredNotifications()
+        guard !Task.isCancelled,isCurrent() else{return nil}
+        var nextExpiry:Date?
+        var proofReads=0
+        for notification in delivered {
+            guard !Task.isCancelled,isCurrent() else{return nil}
+            guard let alert=PulseNativeCallAlert.decode(notification.request.content.userInfo,allowExpired:true),
+                  alert.matchesScope(owner:client.userId,gateway:origin) else{continue}
+            let id=notification.request.identifier
+            var retract=alert.expires<=Date()
+            if !retract,proofReads<16 {
+                proofReads+=1
+                do { retract=(try await client.nativeCallAlertState(alert))==nil }
+                catch { /* No proof; expiry remains independently authoritative. */ }
+            }
+            guard !Task.isCancelled,isCurrent() else{return nil}
+            if retract || alert.expires<=Date(){
+                // Never let an older proof remove a replacement delivered
+                // while we were waiting on the network.
+                let latest=await center.deliveredNotifications()
+                guard !Task.isCancelled,isCurrent() else{return nil}
+                if latest.contains(where:{item in
+                    guard item.request.identifier==id,
+                          let observed=PulseNativeCallAlert.decode(item.request.content.userInfo,allowExpired:true) else{return false}
+                    return observed.identity==alert.identity
+                }){
+                    center.removeDeliveredNotifications(withIdentifiers:[id])
+                }
+            }else if nextExpiry.map({alert.expires<$0}) ?? true{
+                nextExpiry=alert.expires
+            }
+        }
+        return nextExpiry
     }
 
     @MainActor
@@ -316,7 +359,12 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     private var lastRegisteredUserId: String?
     private var lastRegisteredToken: String?
     private var lastRegisteredQuietHours: PulseAPIClient.PushQuietHours?
+    private var lastRegisteredMessageSound: PulseAPIClient.PushMessageSound?
+    private var lastRegisteredMessageSoundSupported = false
+    @Published private(set) var messageSoundPolicySynced = false
     private var lastRegisteredOrigin: String?
+    private var lastRegisteredCredentialDigest: SHA256.Digest?
+    private var timeZoneObserver: NSObjectProtocol?
     private var registrationPending = false
     private var registrationGeneration = 0
     private var registrationTask: Task<Void, Never>?
@@ -329,6 +377,13 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         if let stored = UserDefaults.standard.string(forKey: Self.tokenKey), !stored.isEmpty {
             deviceTokenHex = stored
             status = .tokenCaptured
+        }
+        timeZoneObserver = NotificationCenter.default.addObserver(
+            forName: .NSSystemTimeZoneDidChange, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.retryDevicePolicyIfBound()
+            }
         }
     }
 
@@ -409,10 +464,10 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     /// prompts - requestAuthorization returns the determined verdict.
     func reprobeIfGranted() {
         switch status {
-        case .registered:
-            refreshDevicePolicy()
+        case .registered, .tokenCaptured, .registering:
+            scheduleRegistration()
             return
-        case .registering, .authorizing, .tokenCaptured:
+        case .authorizing:
             return
         case .permissionDenied, .idle, .gatewayUnconfigured, .failed:
             break
@@ -453,6 +508,7 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             status = .failed("The push token arrived empty.")
             return
         }
+        if deviceTokenHex != hex { messageSoundPolicySynced = false }
         deviceTokenHex = hex
         UserDefaults.standard.set(hex, forKey: Self.tokenKey)
         status = .tokenCaptured
@@ -476,6 +532,7 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     /// A new identity started - the token must re-bind to THIS user.
     public func noteViewerChanged() {
         lastRegisteredUserId = nil
+        messageSoundPolicySynced = false
         scheduleRegistration()
     }
 
@@ -498,7 +555,11 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         lastRegisteredUserId = nil
         lastRegisteredToken = nil
         lastRegisteredQuietHours = nil
+        lastRegisteredMessageSound = nil
+        lastRegisteredMessageSoundSupported = false
+        messageSoundPolicySynced = false
         lastRegisteredOrigin = nil
+        lastRegisteredCredentialDigest = nil
         UserDefaults.standard.removeObject(forKey: Self.tokenKey)
         status = .idle
         guard let hex, !hex.isEmpty else {
@@ -523,7 +584,16 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         }
     }
 
+    func retryDevicePolicyIfBound() {
+        guard deviceTokenHex != nil, status != .permissionDenied, status != .authorizing else { return }
+        scheduleRegistration()
+    }
+
     func refreshDevicePolicy() {
+        messageSoundPolicySynced = false
+        // Re-submit on a deliberate preference change even if values were
+        // moved back before the previous request settled.
+        lastRegisteredMessageSound = nil
         scheduleRegistration()
     }
 
@@ -550,6 +620,7 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         guard defaults.bool(forKey: PulsePrefs.quietHoursOnKey) else { return nil }
         let start = PulseWave8Logic.minutesOf(defaults.string(forKey: PulsePrefs.quietStartKey) ?? "22:00")
         let end = PulseWave8Logic.minutesOf(defaults.string(forKey: PulsePrefs.quietEndKey) ?? "07:00")
+        guard start != end else { return nil }
         return .init(startMinute: start, endMinute: end, timeZone: TimeZone.autoupdatingCurrent.identifier)
     }
 
@@ -568,16 +639,29 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             return
         }
         let quietHours = deviceQuietHours()
+        let defaults = UserDefaults.standard
+        let messageSound = PulseAPIClient.PushMessageSound(
+            enabled: defaults.object(forKey: PulsePrefs.soundOnKey) as? Bool ?? true,
+            pack: (PulseMessageSoundPack(rawValue: defaults.string(forKey: PulsePrefs.messageSoundPackKey) ?? "") ?? .system).rawValue
+        )
         let origin = api.baseURL.absoluteString
+        let credentialDigest = api.authToken.map { SHA256.hash(data: Data($0.utf8)) }
+        func stillBound() -> Bool {
+            guard !Task.isCancelled, deviceTokenHex == hex, let current = self.apiProvider?() else { return false }
+            return current.userId == userId && current.baseURL.absoluteString == origin && current.authToken == api.authToken
+        }
         if lastRegisteredUserId == userId, lastRegisteredToken == hex, lastRegisteredOrigin == origin,
-           lastRegisteredQuietHours == quietHours, status == .registered {
+           lastRegisteredCredentialDigest == credentialDigest,
+           lastRegisteredQuietHours == quietHours, lastRegisteredMessageSound == messageSound, status == .registered {
+            messageSoundPolicySynced = lastRegisteredMessageSoundSupported
             return // already bound with this device policy
         }
         status = .registering
+        messageSoundPolicySynced = false
         do {
-            try await api.registerPushToken(userId: userId, platform: "ios", token: hex,
-                apnsEnvironment: Self.declaredApnsEnvironment, quietHours: quietHours)
-            if Task.isCancelled {
+            let soundSupported = try await api.registerPushToken(userId: userId, platform: "ios", token: hex,
+                apnsEnvironment: Self.declaredApnsEnvironment, quietHours: quietHours, messageSound: messageSound)
+            if !stillBound() {
                 // Task 5-d - deactivate() (sign-out) or a re-schedule
                 // superseded this run AFTER the request may have landed: the
                 // server row may exist again, but the identity it belonged to
@@ -590,11 +674,15 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             lastRegisteredUserId = userId
             lastRegisteredToken = hex
             lastRegisteredQuietHours = quietHours
+            lastRegisteredMessageSound = messageSound
+            lastRegisteredMessageSoundSupported = soundSupported
+            messageSoundPolicySynced = soundSupported && !registrationPending
             lastRegisteredOrigin = origin
+            lastRegisteredCredentialDigest = credentialDigest
             status = .registered
             NSLog("Pulse push: device registered for user %@", userId)
         } catch {
-            if Task.isCancelled {
+            if !stillBound() {
                 // Superseded/deactivated mid-flight - no state writes after
                 // deactivate() has already reset everything.
                 NSLog("Pulse push: register cancelled (superseded/deactivated)")

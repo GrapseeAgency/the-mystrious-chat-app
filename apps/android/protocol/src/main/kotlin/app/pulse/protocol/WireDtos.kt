@@ -43,6 +43,8 @@ data class ReplySnippetDto(
     val quoteVersion: Int? = null,
     val expiresAt: JsonElement = kotlinx.serialization.json.JsonPrimitive("__missing__"),
     val viewOnce: Boolean? = null,
+    val maskSessionId: String? = null,
+    val magicCovered: Boolean = false,
 )
 
 @Serializable
@@ -86,6 +88,8 @@ data class ChatMessageDto(
     val readByMembershipIds: List<String> = emptyList(),
     // Present only for the authenticated sender on Go's recovery target.
     val sendClientId: String? = null,
+    val mask: NativePublicMaskDto? = null,
+    val sendMaskSessionId: String? = null,
 )
 
 @Serializable
@@ -253,7 +257,31 @@ data class UploadResultDto(
     val filePath: String? = null,
     /** Legacy alias the image flow uses - same value as filePath for images. */
     val imagePath: String? = null,
+    val receipt:UploadMediaReceipt?=null,
 )
+
+@Serializable
+data class UploadMediaReceipt(val version:Int,val ownerId:String,val clientKey:String,val mediaType:String,val digest:String){
+    fun matches(owner:String,key:String,mime:String,bytes:ByteArray):Boolean{
+        if(version!=1||ownerId!=owner||clientKey!=key||mediaType!=mime)return false
+        val expected=java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") {
+            (it.toInt() and 255).toString(16).padStart(2,'0')
+        }
+        return digest==expected
+    }
+}
+
+@Serializable
+data class ProfileVerificationDto(val viewerId: String, val subjectId: String, val assertion: VerificationBadgeDto? = null) {
+    fun confirmed(viewer: String, subject: String): ProfileVerificationDto {
+        require(viewer == viewerId && subject == subjectId)
+        assertion?.let {
+            require(it.kind in setOf("standard", "community", "premium"))
+            require(java.time.Instant.parse(it.validUntil).isBefore(java.time.Instant.now().plusSeconds(180)))
+        }
+        return this
+    }
+}
 
 @Serializable
 data class VerificationBadgeDto(val kind: String, val validUntil: String)
@@ -301,6 +329,7 @@ data class ConversationSummaryDto(
     val archivedAt: String? = null,
     @Serializable(with = OptionalRoomPolicyInteger::class)
     val ttlSeconds: Int? = null,
+    val ttlRevision: Long? = null,
     @Serializable(with = OptionalRoomPolicyBoolean::class)
     val broadcastMode: Boolean? = null,
     @Serializable(with = OptionalRoomPolicyBoolean::class)
@@ -453,6 +482,7 @@ data class SearchHitDto(
     val viewOnce: Boolean = false,
     val anon: Boolean = false,
     val anonAlias: String? = null,
+    val payload: String? = null,
 )
 
 @Serializable
@@ -532,6 +562,15 @@ data class StoryItemDto(
 )
 
 @Serializable
+data class StarlinkOpenReceipt(
+    val openVersion: Int,
+    val viewerId: String,
+    val rootId: String,
+    val authorId: String,
+    val story: StoryItemDto,
+)
+
+@Serializable
 data class StoryGroupDto(
     val user: SenderDto? = null,
     val mine: Boolean = false,
@@ -555,9 +594,33 @@ data class StoriesPageDto(
  * duplicate, so the caller treats it as a confirmed publication.
  */
 @Serializable
+data class StoryAudienceReview(val reviewVersion: Int, val ownerId: String, val mode: String, val revision: Long) {
+    fun confirmed(owner: String) = reviewVersion == 1 && ownerId == owner && revision >= 0 &&
+        mode in setOf("connections", "close", "private")
+
+    val label: String get() = when (mode) {
+        "connections" -> "Connections"
+        "close" -> "Close friends"
+        "private" -> "Only me"
+        else -> "Unconfirmed"
+    }
+}
+
+@Serializable
 data class StoryCreatedDto(
     val story: StoryItemDto? = null,
     val replayed: Boolean = false,
+    val publication: StoryPublicationReceiptDto? = null,
+)
+
+@Serializable
+data class StoryPublicationReceiptDto(
+    val version: Int,
+    val ownerId: String,
+    val clientId: String,
+    val storyId: String,
+    val uploadPath: String,
+    val visibility: String? = null,
 )
 
 /** POST /api/stories/{id}/view { requesterId } → { viewCount, receiptVisible, owner? }. */
@@ -568,6 +631,9 @@ data class StoryViewAckDto(
     // (their own live storyViewReceipts privacy). Legacy rows default true.
     val receiptVisible: Boolean = true,
     val owner: Boolean? = null,
+    val viewReceiptVersion: Int? = null,
+    val viewerId: String? = null,
+    val storyId: String? = null,
 )
 
 /** GET /api/stories/{id}/view?requesterId= (owner-only 403) → { viewers } oldest-first. */

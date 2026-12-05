@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import app.pulse.ui.roomConfirmationInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +53,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -370,6 +373,11 @@ class ThreadViewModel @Inject constructor(
 
     // file download + open/share (same hand-off as the room)
 
+    suspend fun downloadGif(path:String):ByteArray {
+        val epoch=repo.attachmentSessionKey() ?: error("GIF unavailable")
+        return repo.downloadChatGif(path).getOrThrow().also { require(repo.attachmentSessionKey()==epoch) }
+    }
+
     fun openFile(message: Message, share: Boolean) {
         val path = message.filePath ?: return
         if (_state.value.unavailable || !threadRootAvailable(parent.value, conversationId, rootId) || message.isDeleted ||
@@ -491,6 +499,11 @@ fun ThreadScreen(
 
     val draft = state.draft
     var lightboxTarget by remember { mutableStateOf<Message?>(null) }
+    val motionPhase by revealLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val motionFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    val confirmationScope = if(readingEnabled && !state.unavailable && lightboxTarget==null &&
+        discardConfirm==null && motionFocused && motionPhase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+        viewerId!=null && parent!=null) "$viewerId|${parent.id}" else null
     var openingViewOnce by remember(viewModel.rootId) { mutableStateOf(false) }
     fun openViewOnce(target: Message) {
         if (openingViewOnce || lightboxTarget != null) return
@@ -684,8 +697,10 @@ fun ThreadScreen(
                         ) {
                             ThreadContentBubble(
                                 message = root,
+                                confirmationScope = confirmationScope,
                                 viewerId = viewerId,
                                 downloading = false,
+                                downloadGif = viewModel::downloadGif,
                                 voicePlayer = viewModel.voicePlayer,
                                 memberNames = memberNames,
                                 onConsumeViewOnce = { target ->
@@ -708,8 +723,10 @@ fun ThreadScreen(
                     ) {
                         ThreadContentBubble(
                             message = reply,
+                            confirmationScope = confirmationScope,
                             viewerId = viewerId,
                             downloading = state.downloadingFileId == reply.id,
+                            downloadGif = viewModel::downloadGif,
                             voicePlayer = viewModel.voicePlayer,
                             memberNames = memberNames,
                             onConsumeViewOnce = { target ->
@@ -787,6 +804,7 @@ fun ThreadScreen(
                     cursorBrush = SolidColor(PulsePalette.Emerald),
                     modifier = Modifier
                         .weight(1f)
+                        .semantics { contentDescription = "Reply" }
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f), RoundedCornerShape(22.dp))
                         .padding(horizontal = 16.dp, vertical = 11.dp),
                     decorationBox = { inner ->
@@ -801,6 +819,7 @@ fun ThreadScreen(
                 Spacer(Modifier.width(6.dp))
                 val canSend = draft.isNotBlank() && !state.sending && !state.unavailable && threadRootAvailable(parent, viewModel.conversationId, viewModel.rootId)
                 IconButton(
+                    enabled = canSend,
                     onClick = {
                         if (!canSend) return@IconButton
                         viewModel.send()
@@ -843,8 +862,10 @@ fun ThreadScreen(
 @Composable
 private fun ThreadContentBubble(
     message: Message,
+    confirmationScope: String?,
     viewerId: String?,
     downloading: Boolean,
+    downloadGif: suspend (String)->ByteArray,
     voicePlayer: VoicePlayer,
     memberNames: List<String> = emptyList(),
     onConsumeViewOnce: (Message) -> Unit,
@@ -853,6 +874,7 @@ private fun ThreadContentBubble(
     onOpenFile: () -> Unit,
 ) {
     val mine = message.authorId == viewerId
+    val tombstoneInk=app.pulse.ui.rememberRoomConfirmationMotion(message.id,message.isDeleted,confirmationScope)
     message.integrationLabel?.let { origin ->
         Text(origin, style = MaterialTheme.typography.labelSmall, color = PulsePalette.Emerald, fontWeight = FontWeight.SemiBold)
     }
@@ -861,7 +883,7 @@ private fun ThreadContentBubble(
     val burned = viewOncePhoto && !mine && message.viewedAt != null
     val gated = viewOncePhoto && !mine && message.viewedAt == null && !message.isDeleted
     when {
-        message.isDeleted -> TombstoneBubble()
+        message.isDeleted -> TombstoneBubble(Modifier.roomConfirmationInk(tombstoneInk))
         viewOncePhoto && mine && message.imagePath == "/api/messages/${message.id}/view-once" ->
             Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened")
         message.poll != null || message.kind == Message.Kind.POLL -> PollCard(
@@ -877,7 +899,7 @@ private fun ThreadContentBubble(
             mine = mine,
             onOpen = { onConsumeViewOnce(message) },
         )
-        message.imagePath != null -> ImageBubble(message = message, mine = mine, onOpen = onOpenImage)
+        message.imagePath != null -> ImageBubble(message = message, mine = mine, onOpen = onOpenImage, downloadGif=downloadGif)
         // R1-W2F F-MD-07 - pins render the same tappable row in threads
         // (threads reply on any row kind; the room render lives in the river).
         message.kind == Message.Kind.LOCATION -> LocationPinBubble(message = message, mine = mine)

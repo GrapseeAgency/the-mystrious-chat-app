@@ -41,7 +41,19 @@ func nativeSender(ctx context.Context,tx *sql.Tx,id string)(map[string]any,error
  return out,err
 }
 func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(map[string]any,error){
- sender,err:=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}
+ _,mask,err:=nativeMaskHistoryBinding(ctx,tx,m.ID,owner);if err!=nil{return nil,err}
+ publicID:=m.SenderID
+ var sender map[string]any
+ var alias any
+ if mask!=nil{
+  alias=mask.Alias
+  // Keep owner-only message ownership (alignment/edit/delete/idempotency),
+  // without handing the row that account's real avatar, badge or name.
+  sender=mask.sender()
+  if m.SenderID!=owner{publicID=mask.senderID()}
+  sender["id"]=publicID
+ }
+ if sender==nil{sender,err=nativeSender(ctx,tx,m.SenderID);if err!=nil{return nil,err}}
  body:=m.Body;kind:="text";var payload,image,file,audio,reply any;var name,size,duration any
  var topicID,parentID,viewedBy *string;var viewedAt *time.Time;var viewOnce bool
  deleted:=m.DeletedAt
@@ -57,12 +69,12 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
   }
   var nativeKind,upload,replyID,rich *string;var ms *int64
   if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1),native_rich_payload::text,(SELECT t.id FROM native_group_topics t WHERE t.id=messages.native_topic_id AND t.room_id=messages.room_id AND t.retired_at IS NULL),native_parent_id,native_view_once,native_viewed_at,native_viewed_by FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload,&rich,&topicID,&parentID,&viewOnce,&viewedAt,&viewedBy);err!=nil{return nil,err}
-  if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID);if err!=nil{return nil,err}}
+  if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID,owner);if err!=nil{return nil,err}}
   if nativeKind!=nil{kind=*nativeKind};duration=ms
   if rich!=nil&&oneOf(kind,"sticker","location"){payload=*rich}
   if m.FileName!=nil&&m.MediaType!=nil{
    p:="/api/v2/rooms/"+room+"/attachments/"+m.ID
-   if upload!=nil{p=*upload+"."+nativeMediaExt(*m.MediaType)}
+   if upload!=nil{p=*upload+"."+nativeMediaExt(*m.MediaType)}else if *m.MediaType=="image/gif"{p+="?media=gif"}
    if viewOnce{p="/api/messages/"+m.ID+"/view-once"}
    if nativeKind==nil{kind="file";if strings.HasPrefix(*m.MediaType,"image/"){kind="image"}}
    switch kind{case "image":image=p;case "audio":audio=p;default:file=p;name=m.FileName;size=m.MediaSize}
@@ -72,8 +84,10 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  receipts:=[]string{}
  reactions:=[]nativeReactionGroup{}
  if deleted==nil{
-  receipts,err=nativeMessageReceipts(ctx,tx,room,owner,m.ID)
-  if err!=nil{return nil,err}
+  if mask==nil{
+   receipts,err=nativeMessageReceipts(ctx,tx,room,owner,m.ID)
+   if err!=nil{return nil,err}
+  }else{m.PinnedBy=nil}
   reactions,err=nativeReactions(ctx,tx,room,owner,m.ID)
   if err!=nil{return nil,err}
  }
@@ -85,7 +99,7 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
  }
  var sendClientID any
  if m.SenderID==owner&&clientIDRE.MatchString(m.ClientID){sendClientID=m.ClientID}
- return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"topicId":topicID,"parentId":parentID,"senderId":m.SenderID,"sender":sender,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"viewOnce":viewOnce,"viewedAt":viewedAt,"viewedBy":viewedBy,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":reactions,"poll":poll,"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
+ return map[string]any{"id":m.ID,"sendClientId":sendClientID,"conversationId":room,"topicId":topicID,"parentId":parentID,"senderId":publicID,"sender":sender,"anon":mask!=nil,"anonAlias":alias,"mask":mask,"content":body,"kind":kind,"payload":payload,"createdAt":nativeStamp(m.CreatedAt),"updatedAt":nativeStamp(updated),"editedAt":m.EditedAt,"deletedAt":deleted,"expiresAt":m.ExpiresAt,"imagePath":image,"viewOnce":viewOnce,"viewedAt":viewedAt,"viewedBy":viewedBy,"audioPath":audio,"durationMs":duration,"replyTo":reply,"filePath":file,"fileName":name,"fileSize":size,"reactions":reactions,"poll":poll,"pinnedAt":m.PinnedAt,"pinnedBy":m.PinnedBy,"readByMembershipIds":receipts},nil
 }
 // Shared by timeline and exact Info snapshots so the two never disagree
 // about migrated observations, departed members or read-receipt privacy.
@@ -93,10 +107,12 @@ func nativeMessageReceipts(ctx context.Context, tx *sql.Tx, room, owner, id stri
  rows, err := tx.QueryContext(ctx, `SELECT o.account_id FROM message_observations o
   JOIN messages m ON m.id=o.message_id JOIN rooms r ON r.id=m.room_id
   WHERE r.id=$1 AND o.message_id=$3 AND o.source IN ('visible','all')
+   AND NOT EXISTS(SELECT 1 FROM native_mask_messages b JOIN native_mask_sessions s ON s.id=b.session_id
+    WHERE b.message_id=m.id AND `+nativeMaskIdentityHidden("s","$2","m")+`)
    AND ((r.group_name IS NULL AND o.account_id IN (r.low_id,r.high_id))
     OR EXISTS(SELECT 1 FROM native_group_members g WHERE g.room_id=r.id AND g.account_id=o.account_id AND g.left_at IS NULL))
    AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=o.account_id) OR (b.blocker=o.account_id AND b.blocked=$2))
-   AND (o.account_id=$2 OR (coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true)
+   AND (o.account_id=$2 OR (o.receipt_shared IS DISTINCT FROM false AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=o.account_id),true)
     AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)))
   ORDER BY o.account_id`, room, owner, id)
  if err != nil { return nil, err }
@@ -125,8 +141,8 @@ func unreadForScope(ctx context.Context,tx *sql.Tx,room,owner,topic,thread strin
  err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT manual_unread FROM room_attention WHERE room_id=$1 AND account_id=$2),false)",room,owner).Scan(&p.Manual);return p,err
 }
 func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]any,error){
- var low,high,groupName,photoID,photoMediaType *string;var created,updated time.Time;var broadcast,screenPrivacy,myScreenPrivacy bool;var ttlSeconds,slowModeSeconds int
- err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,group_screen_privacy,p.id,p.media_type,r.native_expiry_seconds,r.group_slow_mode_seconds,COALESCE((SELECT enabled FROM native_room_screen_privacy p WHERE p.room_id=r.id AND p.account_id=$2),true),created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r LEFT JOIN native_group_photos p ON p.room_id=r.id WHERE r.id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&screenPrivacy,&photoID,&photoMediaType,&ttlSeconds,&slowModeSeconds,&myScreenPrivacy,&created,&updated)
+ var low,high,groupName,photoID,photoMediaType *string;var created,updated time.Time;var broadcast,screenPrivacy,myScreenPrivacy bool;var ttlSeconds,slowModeSeconds int;var ttlRevision int64
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,group_name,group_broadcast,group_screen_privacy,p.id,p.media_type,r.native_expiry_seconds,r.native_expiry_revision,r.group_slow_mode_seconds,COALESCE((SELECT enabled FROM native_room_screen_privacy p WHERE p.room_id=r.id AND p.account_id=$2),true),created_at,greatest(created_at,changed_at,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),created_at)) FROM rooms r LEFT JOIN native_group_photos p ON p.room_id=r.id WHERE r.id=$1 AND "+nativeRoomVisible("$2"),room,owner).Scan(&low,&high,&groupName,&broadcast,&screenPrivacy,&photoID,&photoMediaType,&ttlSeconds,&ttlRevision,&slowModeSeconds,&myScreenPrivacy,&created,&updated)
  if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Conversation unavailable.")};if err!=nil{return nil,err}
  members:=[]map[string]any{}
  roles:=map[string]string{};ids:=[]string{}
@@ -155,7 +171,7 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
     AND d.joined_at=CASE WHEN r.group_name IS NULL THEN r.created_at ELSE g.joined_at END)`,room,owner).Scan(&draft);err!=nil{return nil,err}
  var photo any
  if photoID!=nil&&photoMediaType!=nil{photo="/api/uploads/"+*photoID+"."+nativeMediaExt(*photoMediaType)}
- return map[string]any{"photo":photo,"pinnedAt":pinned,"archivedAt":archived,"myDraft":draft,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
+ return map[string]any{"photo":photo,"pinnedAt":pinned,"archivedAt":archived,"myDraft":draft,"mutedUntil":muted,"myMutedUntil":muted,"id":room,"isGroup":groupName!=nil,"isSelf":false,"broadcastMode":broadcast,"screenPrivacy":screenPrivacy,"myScreenPrivacy":myScreenPrivacy,"ttlSeconds":ttlSeconds,"ttlRevision":ttlRevision,"slowModeSeconds":slowModeSeconds,"name":groupName,"createdAt":created,"updatedAt":updated,"members":members,"lastMessage":last,"unreadCount":p.Count,"firstUnreadMessageId":p.First,"unreadExpirations":p.Expirations,"myManualUnread":p.Manual},nil
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()

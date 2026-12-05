@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// All graphemes remain available. Only the current small page animates,
-/// so long messages do not create thousands of simultaneous native views.
+/// In-thread interaction only. The data is always the recipient's real text;
+/// authored Three.js path samples move the existing glyphs without a web scene.
 @MainActor
 struct AnuxeveExplosiveReveal: View {
     let content: String
@@ -9,15 +9,12 @@ struct AnuxeveExplosiveReveal: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     private var reduced: Bool { systemReduced || appReduced }
-    private struct Arrival: Equatable {
-        let page: Int
-        let reduced: Bool
-    }
     @State private var opened = false
     @State private var reading: Bool
     @State private var pageIndex = 0
-    @State private var gathered = Set<Int>()
-    @State private var entered = true
+    @State private var gatheredByPage: [Int: Set<Int>] = [:]
+    @State private var orderByPage: [[Int]] = []
+    @State private var flightStart: Date?
 
     init(content: String, mine: Bool) {
         self.content = content
@@ -26,10 +23,9 @@ struct AnuxeveExplosiveReveal: View {
     }
 
     private var pages: [[Character]] {
-        guard opened else { return [] }
         let letters = Array(content)
-        return stride(from: 0, to: letters.count, by: 24).map {
-            Array(letters[$0..<min($0 + 24, letters.count)])
+        return stride(from: 0, to: letters.count, by: 12).map {
+            Array(letters[$0..<min($0 + 12, letters.count)])
         }
     }
 
@@ -44,21 +40,27 @@ struct AnuxeveExplosiveReveal: View {
             } else {
                 let allPages = pages
                 let page = allPages.indices.contains(pageIndex) ? allPages[pageIndex] : []
-                let available = page.indices.filter { !page[$0].isWhitespace && !gathered.contains($0) }
-                Text(available.isEmpty ? "Letters gathered" : "Drag down or tap each letter to gather it")
+                let gathered = gatheredByPage[pageIndex] ?? []
+                let order = orderByPage.indices.contains(pageIndex) ? orderByPage[pageIndex] : []
+                let available = order.filter { !gathered.contains($0) }
+                Text(available.isEmpty ? "Letters gathered" : flightStart == nil || reduced
+                    ? "Drag letters to the tray or tap to gather them" : "Letters in flight")
                     .font(.caption)
                 if available.isEmpty {
                     Text(String(page)).textSelection(.enabled)
                 } else {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 5)], spacing: 5) {
-                        ForEach(available, id: \.self) { index in
-                            ExplosiveLetter(letter: String(page[index])) { _ = gathered.insert(index) }
-                                .offset(y: entered || reduced ? 0 : (index.isMultiple(of: 2) ? -15 : 15))
-                                .rotationEffect(.degrees(entered || reduced ? 0 : Double(index % 5 - 2) * 9))
-                                .opacity(entered || reduced ? 1 : 0.45)
+                    TimelineView(.animation(minimumInterval: 1.0 / 60, paused: flightStart == nil || reduced)) { timeline in
+                        let fraction = reduced ? 1 : flightStart.map {
+                            min(1, max(0, timeline.date.timeIntervalSince($0) / ExplosiveFlight.duration))
+                        } ?? 1
+                        ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction) { index in
+                            gatheredByPage[pageIndex, default: []].insert(index)
                         }
+                        .id(pageIndex)
                     }
-                    .id(pageIndex)
+                    Text(page.enumerated().map { index, letter in
+                        gathered.contains(index) || letter.isWhitespace ? String(letter) : "·"
+                    }.joined())
                 }
                 if allPages.count > 1 {
                     HStack(spacing: 10) {
@@ -67,28 +69,37 @@ struct AnuxeveExplosiveReveal: View {
                         if pageIndex + 1 < allPages.count { action("Next") { changePage(by: 1) } }
                     }
                 }
-                action("Read full message") { reading = true }
+                action("Read full message") { flightStart = nil; reading = true }
             }
         }
-        .task(id: Arrival(page: opened && !reading ? pageIndex : -1, reduced: reduced)) {
-            guard opened, !reading, !reduced else { entered = true; return }
-            entered = false
-            do { try await Task.sleep(nanoseconds: 30_000_000) } catch { return }
-            guard !Task.isCancelled, !reduced else { return }
-            withAnimation(.easeOut(duration: 0.24)) { entered = true }
+        .task(id: flightStart) {
+            guard let start = flightStart else { return }
+            do { try await Task.sleep(nanoseconds: 720_000_000) } catch { return }
+            if start == flightStart { flightStart = nil }
         }
+        .onDisappear { flightStart = nil }
     }
 
     private func open() {
         pageIndex = 0
-        gathered.removeAll()
+        gatheredByPage.removeAll()
+        orderByPage = pages.map { page in
+            var slots = page.indices.filter { !page[$0].isWhitespace }
+            if slots.count > 1 {
+                for i in stride(from: slots.count - 1, through: 1, by: -1) {
+                    slots.swapAt(i, Int.random(in: 0..<i))
+                }
+            }
+            return slots
+        }
         reading = false
         opened = true
+        flightStart = reduced ? nil : Date()
     }
 
     private func changePage(by delta: Int) {
-        pageIndex += delta
-        gathered.removeAll()
+        pageIndex = min(max(0, pageIndex + delta), max(0, pages.count - 1))
+        flightStart = reduced || !(gatheredByPage[pageIndex] ?? []).isEmpty ? nil : Date()
     }
 
     private func action(_ title: String, activate: @escaping () -> Void) -> some View {
@@ -99,24 +110,95 @@ struct AnuxeveExplosiveReveal: View {
     }
 }
 
+private struct ExplosiveLetterField: View {
+    let page: [Character]
+    let order: [Int]
+    let gathered: Set<Int>
+    let fraction: Double
+    let gather: (Int) -> Void
+    private let columns = 3
+    private let rowHeight: CGFloat = 46
+    private let trayHeight: CGFloat = 48
+
+    var body: some View {
+        let rows = (order.count + columns - 1) / columns
+        let trayTop = CGFloat(rows) * rowHeight + 8
+        let ordered = order.sorted()
+        GeometryReader { space in
+            let tileWidth = space.size.width / CGFloat(columns)
+            let tray = CGRect(x: 0, y: trayTop, width: space.size.width, height: trayHeight)
+            ZStack(alignment: .topLeading) {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(.primary.opacity(0.055))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(0.28)))
+                    .overlay(Text("Gather letters here").font(.caption2))
+                    .frame(width: tray.width, height: tray.height)
+                    .position(x: tray.midX, y: tray.midY)
+                    .allowsHitTesting(false)
+                ForEach(Array(order.enumerated()), id: \.element) { destination, index in
+                    if !gathered.contains(index), let source = ordered.firstIndex(of: index) {
+                        let x = CGFloat(destination % columns) * tileWidth
+                        let y = CGFloat(destination / columns) * rowHeight
+                        let pose = Self.pose(index: index, fraction: fraction)
+                        let dx = (CGFloat(source % columns) * tileWidth - x) * (1 - pose.x)
+                        let dy = (CGFloat(source / columns) * rowHeight - y) * (1 - pose.x)
+                            + pose.y * min(tileWidth, rowHeight)
+                        ExplosiveLetter(letter: String(page[index]), tileWidth: tileWidth, tileHeight: rowHeight,
+                            ready: fraction >= 1, tray: tray, gather: { gather(index) })
+                            .rotationEffect(.degrees(Double(pose.z) * 35))
+                            .position(
+                                x: tileWidth / 2 + min(max(x + dx, 0), max(0, space.size.width - tileWidth)),
+                                y: rowHeight / 2 + min(max(y + dy, 0), max(0, tray.maxY - rowHeight))
+                            )
+                    }
+                }
+            }
+            .frame(width: space.size.width, height: tray.maxY, alignment: .topLeading)
+            .coordinateSpace(name: "anuxeve-letter-tray")
+        }
+        .frame(height: trayTop + trayHeight)
+    }
+
+    private static func pose(index: Int, fraction: Double) -> (x: CGFloat, y: CGFloat, z: CGFloat) {
+        let track = ExplosiveFlight.tracks[index % ExplosiveFlight.tracks.count]
+        let frame = min(1, max(0, fraction)) * Double(ExplosiveFlight.sampleCount - 1)
+        let left = Int(frame)
+        let right = min(left + 1, ExplosiveFlight.sampleCount - 1)
+        let mix = CGFloat(frame - Double(left))
+        func channel(_ offset: Int) -> CGFloat {
+            track[3 * left + offset] * (1 - mix) + track[3 * right + offset] * mix
+        }
+        return (channel(0), channel(1), channel(2))
+    }
+}
+
 private struct ExplosiveLetter: View {
     let letter: String
+    let tileWidth: CGFloat
+    let tileHeight: CGFloat
+    let ready: Bool
+    let tray: CGRect
     let gather: () -> Void
-    @GestureState private var drag: CGFloat = 0
+    @GestureState private var drag: CGSize = .zero
 
     var body: some View {
         Button(action: gather) {
             Text(letter)
                 .font(.subheadline.weight(.semibold))
-                .frame(minWidth: 44, minHeight: 44)
-                .background(RoundedRectangle(cornerRadius: 7).strokeBorder(.primary.opacity(0.28)))
+                .frame(minWidth: min(34, tileWidth), minHeight: 32)
+                .background(RoundedRectangle(cornerRadius: 8).fill(.primary.opacity(0.085)))
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.18)))
+                .frame(width: tileWidth, height: tileHeight)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Gather " + letter))
-        .offset(y: drag)
-        .simultaneousGesture(DragGesture(minimumDistance: 8)
-            .updating($drag) { value, state, _ in state = min(32, max(0, value.translation.height)) }
-            .onEnded { if $0.translation.height >= 22 { gather() } })
+        .disabled(!ready)
+        .offset(drag)
+        .simultaneousGesture(DragGesture(minimumDistance: 8, coordinateSpace: .named("anuxeve-letter-tray"))
+            .updating($drag) { value, state, _ in
+                if ready { state = value.translation }
+            }
+            .onEnded { if ready && tray.contains($0.location) { gather() } })
     }
 }

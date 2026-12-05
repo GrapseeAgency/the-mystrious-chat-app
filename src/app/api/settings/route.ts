@@ -134,7 +134,7 @@ export async function PATCH(req: Request) {
   if (Object.prototype.hasOwnProperty.call(patch,'presenceMode') && !['available','away','dnd','invisible'].includes(patch.presenceMode as string)) {
     return NextResponse.json({error:'Unknown availability mode.'},{status:400})
   }
-  for (const key of ['readReceipts', 'lastSeenVisible', 'typingVisible', 'notifPreviews', 'storyViewReceipts','privateAccount']) {
+  for (const key of ['readReceipts', 'lastSeenVisible', 'typingVisible', 'notifPreviews', 'storyViewReceipts','privateAccount','allowWhisperline']) {
     if (Object.prototype.hasOwnProperty.call(patch, key) && typeof patch[key] !== 'boolean') {
       return NextResponse.json({ error: `${key} must be a boolean.` }, { status: 400 })
     }

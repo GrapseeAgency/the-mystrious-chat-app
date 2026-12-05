@@ -276,7 +276,9 @@ data class MessageEntity(
             anonAlias = anonAlias,
             expiresAtEpochMs = if (storedExpiry == Long.MIN_VALUE && rawHealed != null) rawHealed else storedExpiry,
             expiresAtRaw = expiresAtRaw,
-        ))
+            mask = readMask(payloadJson),
+            reconciledMaskReveal = readMaskProof(payloadJson)?.takeIf { it.messageId == id && it.authorId == authorId },
+        ), fromTrustedCache = true)
     }
 
     companion object {
@@ -287,6 +289,22 @@ data class MessageEntity(
         private const val KEY_READERS = "pulse:readMemberships"
         private const val KEY_ANON = "pulse:anon"
         private const val KEY_ALIAS = "pulse:anonAlias"
+        private const val KEY_MASK = "pulse:ownedMaskProjection"
+        private const val KEY_MASK_PROOF = "pulse:ownedMaskReveal"
+
+        private fun readMaskProof(raw: String?): app.pulse.protocol.NativeMaskRevealProof? = runCatching {
+            val obj = app.pulse.protocol.PulseJson.parseToJsonElement(raw ?: "{}") as? kotlinx.serialization.json.JsonObject
+            obj?.get(KEY_MASK_PROOF)?.let {
+                app.pulse.protocol.PulseJson.decodeFromString(app.pulse.protocol.NativeMaskRevealProof.serializer(), it.toString())
+            }
+        }.getOrNull()
+
+        private fun readMask(raw: String?): app.pulse.domain.model.MessageMask? = runCatching {
+            val obj = app.pulse.protocol.PulseJson.parseToJsonElement(raw ?: "{}") as? kotlinx.serialization.json.JsonObject
+            obj?.get(KEY_MASK)?.let {
+                app.pulse.protocol.PulseJson.decodeFromString(app.pulse.domain.model.MessageMask.serializer(), it.toString())
+            }?.takeIf { it.isValid() }
+        }.getOrNull()
         private const val KEY_EXPIRES = "pulse:expiresAtMs"
         // Section-5 "Old Android expiry loss": the raw wire string rides the
         // same frozen payload so a row whose deadline failed to parse can be
@@ -309,7 +327,7 @@ data class MessageEntity(
                 (obj[KEY_EXPIRES] as? kotlinx.serialization.json.JsonPrimitive)?.longOrNull ?: Long.MIN_VALUE
             else null
             val expiresRaw = (obj[KEY_EXPIRES_RAW] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
-            val clean = kotlinx.serialization.json.JsonObject(obj - KEY_ANON - KEY_ALIAS - KEY_EXPIRES - KEY_EXPIRES_RAW - KEY_READERS)
+            val clean = kotlinx.serialization.json.JsonObject(obj - KEY_ANON - KEY_ALIAS - KEY_MASK - KEY_MASK_PROOF - KEY_EXPIRES - KEY_EXPIRES_RAW - KEY_READERS)
                 .let { if (it.isEmpty()) null else it.toString() }
             Tuple5(clean, anon, alias, expires, expiresRaw)
         }
@@ -329,12 +347,18 @@ data class MessageEntity(
                     app.pulse.protocol.PulseJson.parseToJsonElement(raw) as? kotlinx.serialization.json.JsonObject
                 }.getOrNull()
             } ?: kotlinx.serialization.json.JsonObject(emptyMap())
-            val reserved = setOf(KEY_ANON, KEY_ALIAS, KEY_EXPIRES, KEY_EXPIRES_RAW, KEY_READERS)
+            val reserved = setOf(KEY_ANON, KEY_ALIAS, KEY_MASK, KEY_MASK_PROOF, KEY_EXPIRES, KEY_EXPIRES_RAW, KEY_READERS)
             val withKeys = kotlinx.serialization.json.buildJsonObject {
                 base.forEach { (k, v) ->
                     if (k !in reserved) put(k, v)
                 }
                 put(KEY_READERS, kotlinx.serialization.json.JsonArray(m.readByMembershipIds.distinct().map { kotlinx.serialization.json.JsonPrimitive(it) }))
+                m.mask?.takeIf { it.isValid() }?.let {
+                    put(KEY_MASK, app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.domain.model.MessageMask.serializer(), it))
+                }
+                m.reconciledMaskReveal?.let {
+                    put(KEY_MASK_PROOF, app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.protocol.NativeMaskRevealProof.serializer(), it))
+                }
                 if (m.anon) put(KEY_ANON, kotlinx.serialization.json.JsonPrimitive(true))
                 if (!m.anonAlias.isNullOrBlank()) put(KEY_ALIAS, kotlinx.serialization.json.JsonPrimitive(m.anonAlias))
                 m.expiresAtEpochMs?.let {
@@ -967,6 +991,15 @@ interface MessageDao {
     @Query("SELECT * FROM messages WHERE replyToId IS NOT NULL AND id > :after AND quoteBoundsJson LIKE :pattern ORDER BY id LIMIT 200")
     suspend fun quoteDependentsOfRoot(pattern: String, after: String): List<MessageEntity>
 
+    @Query("""
+        SELECT * FROM messages WHERE conversationId=:room AND replyToId=:target AND deletedAt IS NULL
+          AND (expiresAtEpochMs IS NULL OR expiresAtEpochMs>:now)
+          AND NOT EXISTS (SELECT 1 FROM wave7_cache d WHERE d.`key`='thread-access-denied:v1|' || messages.threadRootId)
+          AND instr(quoteBoundsJson,:binding)>0 AND instr(quoteBoundsJson,'maskRevealAppliedAt')=0
+        ORDER BY id LIMIT :limit
+    """)
+    suspend fun unreconciledMaskQuotes(room: String, target: String, binding: String, now: Long, limit: Int): List<MessageEntity>
+
     @Query("UPDATE messages SET replyToBody = :body, replyToAuthor = :author, quoteBoundsJson = :bounds WHERE id = :id")
     suspend fun updateQuote(id: String, body: String?, author: String?, bounds: String?)
 
@@ -1075,11 +1108,12 @@ interface OutboxDao {
     @Query("SELECT o.* FROM outbox o JOIN messages m ON m.id = 'local_' || o.clientId " +
         "WHERE m.authorId = :owner AND m.conversationId = o.conversationId AND o.failureReason IS NULL " +
         "AND o.conversationId NOT IN (:excludedRooms) AND NOT EXISTS (" +
+        "SELECT 1 FROM wave7_cache journal WHERE journal.`key` = :maskStartPrefix || o.conversationId) AND NOT EXISTS (" +
         "SELECT 1 FROM outbox earlier JOIN messages em ON em.id = 'local_' || earlier.clientId " +
         "WHERE earlier.conversationId = o.conversationId AND earlier.id < o.id AND earlier.failureReason IS NULL " +
         "AND em.authorId = :owner AND em.conversationId = earlier.conversationId) " +
         "ORDER BY o.attempts ASC, o.id ASC LIMIT 1")
-    suspend fun readyHeadsForOwner(owner: String, excludedRooms: List<String> = emptyList()): List<OutboxEntity>
+    suspend fun readyHeadsForOwner(owner: String, maskStartPrefix: String, excludedRooms: List<String> = emptyList()): List<OutboxEntity>
 
     @Query("SELECT COUNT(*) FROM outbox o JOIN messages m ON m.id = 'local_' || o.clientId " +
         "WHERE m.authorId = :owner AND m.conversationId = o.conversationId AND o.failureReason IS NULL")
@@ -1376,7 +1410,7 @@ interface Wave7Dao {
     suspend fun delete(key: String)
 
     // Access refusals are durable metadata, not disposable feature snapshots.
-    @Query("DELETE FROM wave7_cache WHERE substr(`key`, 1, 24) != 'thread-access-denied:v1|' AND substr(`key`, 1, 16) != 'read-journal:v1|' AND substr(`key`, 1, 14) != 'read-fence:v1|' AND `key` NOT LIKE 'saved-intent:v1|%' AND `key` NOT LIKE 'saved-version:v1|%' AND `key` NOT LIKE 'saved-canonical:v1|%' AND `key` NOT LIKE 'saved-head:v1|%' AND `key` NOT LIKE 'saved-sync-notice:v1|%' AND `key` NOT LIKE 'composer-%' AND `key` NOT LIKE 'anuxeve-retired-dm:v1|%'")
+    @Query("DELETE FROM wave7_cache WHERE substr(`key`, 1, 24) != 'thread-access-denied:v1|' AND substr(`key`, 1, 16) != 'read-journal:v1|' AND substr(`key`, 1, 14) != 'read-fence:v1|' AND `key` NOT LIKE 'saved-intent:v1|%' AND `key` NOT LIKE 'saved-version:v1|%' AND `key` NOT LIKE 'saved-canonical:v1|%' AND `key` NOT LIKE 'saved-head:v1|%' AND `key` NOT LIKE 'saved-sync-notice:v1|%' AND `key` NOT LIKE 'composer-%' AND `key` NOT LIKE 'anuxeve-retired-dm:v1|%' AND `key` NOT LIKE 'mask-start:v1|%' AND `key` NOT LIKE 'section8-intent:v1|%'")
     suspend fun clearAll()
 }
 

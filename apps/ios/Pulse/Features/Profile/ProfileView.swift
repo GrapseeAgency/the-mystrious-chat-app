@@ -13,6 +13,8 @@ import AVFoundation
 /// stays real (GET /api/hub/wallet, GET /api/users/{id}/stats). Every
 /// action, sheet and endpoint from the previous build is byte-preserved.
 struct ProfileView: View {
+    @ScaledMetric(relativeTo:.title2) private var profileNameSize:CGFloat=20.0
+    @ScaledMetric(relativeTo:.caption) private var handleSize:CGFloat=13.0
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     // R39 - the user ask: Hub and Settings live in the profile corner menu
@@ -40,11 +42,23 @@ struct ProfileView: View {
     @State private var idCopied = false
     @State private var signOutArmed = false
     @State private var worldScene="classic"
+    @State private var worldAtmosphere="natural"
+    @State private var coverStyle: AnuxeveProfileExpression?
+    @State private var verifiedProfile: WireVerificationBadge?
+    private var coverHeight: CGFloat {
+        switch coverStyle?.layout { case "immersive": 186; case "dynamic": 148; default: 116 }
+    }
     // R39 - profile cover picture (web parity): pick, upload, remove.
     @State private var coverItem: PhotosPickerItem?
     @State private var coverOwner: ProfileMutationGate.Owner?
     @State private var coverGate = ProfileMutationGate()
     @State private var coverTask: Task<Void, Never>?
+    @State private var coverRemoval:CoverRemovalReview?
+    @State private var confirmCoverRemoval=false
+    private struct CoverRemovalReview{
+        let owner:ProfileMutationGate.Owner
+        let path:String
+    }
     private var coverBusy: Bool { coverGate.active != nil }
 
     @MainActor private var currentCoverOwner: ProfileMutationGate.Owner? {
@@ -74,11 +88,14 @@ struct ProfileView: View {
                         statsRow
                         if let owner=session.viewer?.id{
                             AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)
+                            AnuxeveTrophyShelf(session: session, subject: owner).id(session.sessionGeneration)
                             NativeVoiceBioPanel(session: session, subject: owner)
-                            AnuxeveWorldPanel(session:session,subject:owner,onScene:{worldScene=$0}).id(session.sessionGeneration)
+                            AnuxeveWorldPanel(session:session,subject:owner,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0}).id(session.sessionGeneration)
+                            NativeProfileSoundtrackPanel(session:session,subject:owner).id(session.sessionGeneration)
                             AnuxeveCirclesPanel(session:session,owner:owner).id(session.sessionGeneration)
                         }
-                        if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner).id(session.sessionGeneration)}
+                        if let owner=session.viewer?.id{NativeActivityPresencePanel(session:session,subject:owner).id(session.sessionGeneration)}
+                        if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner,onStyle:{coverStyle=$0}).id(session.sessionGeneration)}
                         AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
                         actionCapsules
                         savedCard
@@ -119,7 +136,19 @@ struct ProfileView: View {
             if coverOwner == nil { coverOwner = currentCoverOwner }
             if let coverOwner { coverGate.bind(coverOwner) }
         }
+        .alert("Remove your cover photo?",isPresented:$confirmCoverRemoval,presenting:coverRemoval){review in
+            Button("Remove cover",role:.destructive){
+                coverRemoval=nil
+                guard currentCoverOwner==review.owner,prefs.viewer?.coverImage==review.path,
+                      let ticket=coverGate.begin(current:currentCoverOwner) else{return}
+                coverTask=Task{await removeCover(ticket:ticket,reviewedPath:review.path)}
+            }
+            Button("Keep photo",role:.cancel){coverRemoval=nil}
+        }message:{_ in
+            Text("Your profile will show its standard cover instead.")
+        }
         .onDisappear {
+            coverRemoval=nil;confirmCoverRemoval=false
             coverTask?.cancel()
             coverTask = nil
             coverGate.invalidate()
@@ -204,8 +233,9 @@ struct ProfileView: View {
                 } placeholder: {
                     Rectangle().fill(PulseTheme.glassFill)
                 }
-                .frame(height: 116)
+                .frame(height: coverHeight)
                 .frame(maxWidth: .infinity)
+                .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
@@ -238,8 +268,9 @@ struct ProfileView: View {
                     .disabled(coverBusy)
                     Button {
                         PulseHaptics.tap()
-                        guard let ticket = coverGate.begin(current: currentCoverOwner) else { return }
-                        coverTask = Task { await removeCover(ticket: ticket) }
+                        guard let owner=currentCoverOwner,let path=prefs.viewer?.coverImage,!path.isEmpty else{return}
+                        coverRemoval=CoverRemovalReview(owner:owner,path:path)
+                        confirmCoverRemoval=true
                     } label: {
                         Image(systemName: "trash")
                             .font(.system(size: 11, weight: .semibold))
@@ -247,15 +278,19 @@ struct ProfileView: View {
                             .padding(7)
                             .background(Capsule().fill(.black.opacity(0.35)))
                             .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 1))
+                            .frame(minWidth:44,minHeight:44)
+                            .contentShape(Rectangle())
                     }
+                    .accessibilityLabel("Remove cover photo")
                     .disabled(coverBusy)
                 }
                 .padding(10)
             }
         } else {
             VStack(spacing: 8) {
-                AnuxeveProfileScene(theme:worldScene)
-                    .frame(height: 116)
+                AnuxeveProfileScene(theme: worldScene, interactive: coverStyle?.layout == "immersive", atmosphere: worldAtmosphere)
+                    .frame(height: coverHeight)
+                    .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
                     .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             PhotosPicker(selection: $coverItem, matching: .images) {
                 HStack(spacing: 6) {
@@ -298,14 +333,16 @@ struct ProfileView: View {
             let path = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg))
             guard acceptsCover(ticket) else { return }
             // Section 13 item 9 - the durable receipt carries the profile revision.
+            let managed=try PulseAvatarImage.managedPath(path)
             let receipt = try await api.updateProfileDurable(
                 userId: viewer.id,
-                body: ["coverImage": try PulseAvatarImage.managedPath(path)],
+                body: ["coverImage": managed],
             )
             let user = receipt.user
             guard acceptsCover(ticket) else { return }
-            guard user.id == viewer.id, let current = prefs.viewer else {
-                throw PulseAPIClient.Failure(kind: .server, message: "Profile response did not match this account.")
+            guard user.id==viewer.id,let current=prefs.viewer,let returned=user.coverImage,
+                  (try? PulseAvatarImage.managedPath(returned))==managed else {
+                throw PulseAPIClient.Failure(kind:.server,message:"Couldn’t confirm the cover photo. Refresh before retrying.")
             }
             prefs.noteProfileRevision(receipt.revision)
             prefs.setViewer(PulseViewer(id: current.id, name: current.name, username: current.username,
@@ -320,17 +357,17 @@ struct ProfileView: View {
     }
 
     /// R39 - cover removal mirrors the web remove mutation (PATCH "").
-    @MainActor private func removeCover(ticket: ProfileMutationGate.Ticket) async {
+    @MainActor private func removeCover(ticket: ProfileMutationGate.Ticket, reviewedPath:String) async {
         defer { coverGate.finish(ticket) }
-        guard acceptsCover(ticket), let viewer = prefs.viewer else { return }
+        guard acceptsCover(ticket),let viewer=prefs.viewer,viewer.coverImage==reviewedPath else{return}
         let api = session.api
         do {
             // Section 13 item 9 - the durable receipt carries the profile revision.
             let receipt = try await api.updateProfileDurable(userId: viewer.id, body: ["coverImage": ""])
             let user = receipt.user
             guard acceptsCover(ticket) else { return }
-            guard user.id == viewer.id, let current = prefs.viewer else {
-                throw PulseAPIClient.Failure(kind: .server, message: "Profile response did not match this account.")
+            guard user.id==viewer.id,let current=prefs.viewer,(user.coverImage?.isEmpty ?? true) else {
+                throw PulseAPIClient.Failure(kind:.server,message:"Couldn’t confirm cover removal. Refresh before retrying.")
             }
             prefs.noteProfileRevision(receipt.revision)
             prefs.setViewer(PulseViewer(id: current.id, name: current.name, username: current.username,
@@ -349,20 +386,17 @@ struct ProfileView: View {
     private var identityBlock: some View {
         VStack(spacing: 8) {
             coverBand
-            avatarBadge
+            avatarBadge.overlay { ProfileVerificationRim(badge: verifiedProfile) }
             HStack(spacing: 6) {
                 Text(prefs.viewer?.name ?? "No identity")
-                    .font(.system(size: 20, weight: .bold))
+                    .font(.system(size: profileNameSize, weight: .bold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
-                // Quiet trust mark (web PulseSeal), ember tint.
-                Image(systemName: "checkmark.seal.fill")
-                    .font(.system(size: 14))
-                    .foregroundStyle(PulseTheme.emberGlowTop)
-                    .accessibilityLabel("Registered member")
+                PulseVerifiedMark(badge: verifiedProfile)
             }
             handleLine
         }
+        .modifier(ProfileVerificationFeed(session: session, subject: session.viewer?.id, update: { verifiedProfile = $0 }))
         .frame(maxWidth: .infinity)
         .padding(.top, 4)
     }
@@ -395,24 +429,27 @@ struct ProfileView: View {
 
     /// 96pt avatar; online renders the #FF9F0A dot ringed in the ground.
     private var avatarBadge: some View {
-        PulseAvatar(
-            name: prefs.viewer?.name ?? "You",
-            color: PulseTheme.color(named: prefs.viewer?.color),
-            photoURL: PulseTheme.photoURL(prefs.viewer?.avatar),
-            online: session.isOnline(prefs.viewer?.id ?? ""),
-            size: 96,
-        )
-        .overlay(alignment: .bottomTrailing) {
-            if session.isOnline(prefs.viewer?.id ?? "") {
-                Circle()
-                    .fill(PulseTheme.emberOnline)
-                    .frame(width: 18, height: 18)
-                    .overlay(Circle().strokeBorder(PulseTheme.emberDotRing, lineWidth: 3))
-                    .offset(x: 2, y: 2)
-                    .accessibilityHidden(true)
+        CurrentOwnerPresence(session:session,prefs:prefs){presence in
+            PulseAvatar(
+                name: prefs.viewer?.name ?? "You",
+                color: PulseTheme.color(named: prefs.viewer?.color),
+                photoURL: PulseTheme.photoURL(prefs.viewer?.avatar),
+                online: presence.online,
+                size: 96,
+            )
+            .overlay { ProfileAvatarAura(style: coverStyle) }
+            .overlay(alignment: .bottomTrailing) {
+                if presence.showsDot {
+                    Circle()
+                        .fill(presence.online ? PulseTheme.emberOnline : PulseTheme.presenceOffline)
+                        .frame(width: 18, height: 18)
+                        .overlay(Circle().strokeBorder(PulseTheme.emberDotRing, lineWidth: 3))
+                        .offset(x: 2, y: 2)
+                        .accessibilityHidden(true)
+                }
             }
+            .accessibilityLabel(presence.label)
         }
-        .accessibilityLabel(session.isOnline(prefs.viewer?.id ?? "") ? "Online" : "Offline")
     }
 
     /// @handle when it exists (tap to copy - the chip behavior moved into
@@ -424,8 +461,10 @@ struct ProfileView: View {
             HStack(spacing: 5) {
                 Image(systemName: handleCopied ? "checkmark" : "at")
                     .font(.system(size: 11, weight: .bold))
-                Text(handleCopied ? "Copied" : (prefs.viewer?.username.map { "@\($0)" } ?? "Set your handle"))
-                    .font(.system(size: 13, weight: .medium, design: .monospaced))
+                PremiumProfileHandle(text:handleCopied ? "Copied" : (prefs.viewer?.username.map { "@\($0)" } ?? "Set your handle"),
+                    enabled:coverStyle?.nameMotion==true && prefs.viewer?.username != nil && !handleCopied,
+                    tint:Color.white.opacity(0.55))
+                    .font(.system(size: handleSize, weight: .medium, design: .monospaced))
                     .lineLimit(1)
             }
             .foregroundStyle(Color.white.opacity(0.55))
@@ -461,9 +500,12 @@ struct ProfileView: View {
                     .foregroundStyle(Color.white.opacity(0.85))
                     .lineLimit(1)
             }
-            Text(prefs.viewerAbout?.isEmpty == false ? prefs.viewerAbout! : "No bio yet")
-                .font(.system(size: 13))
-                .foregroundStyle(prefs.viewerAbout?.isEmpty == false ? Color.white.opacity(0.55) : Color.white.opacity(0.40))
+            let bio = prefs.viewerAbout?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            ProfileBioText(text: bio.isEmpty ? "No bio yet" : bio,
+                style: bio.isEmpty ? nil : coverStyle?.bioStyle,
+                accent: PulseTheme.emberGlowTop, foreground: bio.isEmpty ? .white.opacity(0.40) : .white.opacity(0.72),
+                typeface: bio.isEmpty ? nil : coverStyle?.bioFont,
+                useGradient: bio.isEmpty ? nil : coverStyle?.bioGradient, animate: bio.isEmpty ? nil : coverStyle?.bioAnimated)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -525,44 +567,47 @@ struct ProfileView: View {
     /// Quick actions - one signal, one ghost. Share rides the existing
     /// ShareLink deep-link message; no handle → honest inert ghost.
     private var actionCapsules: some View {
-        HStack(spacing: 10) {
-            Button {
-                editProfileOpen = true
-            } label: {
-                Label("Edit profile", systemImage: "pencil")
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .frame(height: 38)
-                    .background(Capsule().fill(PulseTheme.emberSignalGradient))
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Edit profile")
-
-            if let handle = prefs.viewer?.username, !handle.isEmpty {
-                ShareLink(item: Self.shareMessage(handle: handle, userId: prefs.viewer?.id)) {
-                    Label("Share", systemImage: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .frame(height: 38)
-                        .background(Capsule().fill(Color.white.opacity(0.08)))
-                        .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
-                }
-                .accessibilityLabel("Share profile, find me on Pulse at \(handle)")
-            } else {
-                Label("Claim a @handle to share", systemImage: "square.and.arrow.up")
-                    .font(.system(size: 12.5, weight: .medium))
-                    .foregroundStyle(Color.white.opacity(0.40))
-                    .padding(.horizontal, 16)
-                    .frame(height: 38)
-                    .background(Capsule().fill(Color.white.opacity(0.08)))
-                    .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
-            }
+        ViewThatFits(in:.horizontal){
+            HStack(spacing:10){profileActions}
+            VStack(spacing:8){profileActions}
         }
     }
 
-    // ── data loads (unchanged behavior) ──────────────────────
+    @ViewBuilder private var profileActions:some View {
+        Button {
+            editProfileOpen = true
+        } label: {
+            Label("Edit profile", systemImage: "pencil")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .padding(.vertical,7).frame(minHeight:44)
+                .background(Capsule().fill(PulseTheme.emberSignalGradient))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Edit profile")
+
+        if let handle = prefs.viewer?.username, !handle.isEmpty {
+            ShareLink(item: Self.shareMessage(handle: handle, userId: prefs.viewer?.id)) {
+                Label("Share", systemImage: "square.and.arrow.up")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical,7).frame(minHeight:44)
+                    .background(Capsule().fill(Color.white.opacity(0.08)))
+                    .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+            }
+            .accessibilityLabel("Share profile, find me on Pulse at \(handle)")
+        } else {
+            Label("Claim a @handle to share", systemImage: "square.and.arrow.up")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Color.white.opacity(0.40))
+                .padding(.horizontal, 16)
+                .padding(.vertical,7).frame(minHeight:44)
+                .background(Capsule().fill(Color.white.opacity(0.08)))
+                .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+        }
+    }
 
     /// The @handle tap → clipboard + haptic (web copyHandle). No handle →
     /// opens the editor (web opens the handle sheet).
@@ -983,8 +1028,11 @@ struct ProfileView: View {
     /// the pulse://user/{id} deep link when the viewer id exists (the app
     /// scheme registered in project.yml; PulseDeepLink routes it back in).
     static func shareMessage(handle: String, userId: String?) -> String {
-        var text = "Find me on Pulse - @\(handle)"
-        if let userId, !userId.isEmpty {
+        let trimmed=handle.trimmingCharacters(in:.whitespacesAndNewlines)
+        let clean=trimmed.hasPrefix("@") ? String(trimmed.dropFirst()) : trimmed
+        guard !clean.isEmpty else{return ""}
+        var text = "Find me on Pulse - @\(clean)"
+        if let userId, userId.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil {
             text += "\n\(PulseDeepLink.scheme)://user/\(userId)"
         }
         return text
@@ -996,10 +1044,25 @@ struct ProfileView: View {
 /// server-side timezone disclosure. TimelineView handles resume and day changes.
 struct AnuxeveProfileScene: View {
     var theme:String="classic"
+    var allowsMotion = true
+    var interactive = false
+    var atmosphere = "natural"
+    @State private var pan: CGFloat = 0
+    @GestureState private var drag: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+
+    private var panning: Bool {
+        interactive && theme != "classic" && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
+    }
+
     private func color(_ hex: UInt32) -> Color {
         Color(red: Double((hex >> 16) & 255)/255, green: Double((hex >> 8) & 255)/255, blue: Double(hex & 255)/255)
     }
     var body: some View {
+        let canPan = panning
+        let settled = pan
+        let moving = drag
         TimelineView(.periodic(from: .now, by: 30)) { timeline in
             let hour = Calendar.autoupdatingCurrent.component(.hour, from: timeline.date)
             let palette: [UInt32] = {
@@ -1011,9 +1074,18 @@ struct AnuxeveProfileScene: View {
                 }
             }()
             let night = !(5..<21).contains(hour)
+            let animated = allowsMotion && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
             ZStack {
                 LinearGradient(colors: [color(palette[0]), color(palette[1])], startPoint: .top, endPoint: .bottom)
-                Canvas { context, size in
+                if atmosphere != "natural" {
+                    let tone: Color = atmosphere == "mist" ? color(0xFFB9D5E3).opacity(0.33)
+                        : atmosphere == "honey" ? color(0xFFEFB66B).opacity(0.25)
+                        : color(0xFF645A9E).opacity(0.36)
+                    LinearGradient(colors: [tone, .clear], startPoint: .top, endPoint: .bottom)
+                }
+                TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { frame in
+                  let phase = animated ? frame.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 640) : 0
+                  Canvas { context, size in
                     let w = size.width, h = size.height, scale = min(w/360, h/132)
                     func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
                     let center: CGPoint = {
@@ -1021,7 +1093,10 @@ struct AnuxeveProfileScene: View {
                         case 5..<10: return pt(0.306,0.447)
                         case 10..<17: return pt(0.5,0.182)
                         case 17..<21: return pt(0.667,0.568)
-                        default: return pt(0.675,0.235)
+                        default:
+                            let moon = pt(0.675,0.235)
+                            return CGPoint(x:moon.x + CGFloat(sin(phase * 0.38)) * 3 * scale,
+                                           y:moon.y + CGFloat(sin(phase * 0.59)) * 2 * scale)
                         }
                     }()
                     func circle(_ center: CGPoint, _ radius: CGFloat) -> Path {
@@ -1029,8 +1104,9 @@ struct AnuxeveProfileScene: View {
                     }
                     let light = color(palette[4])
                     if night {
-                        for (x,y) in [(0.067,0.14),(0.15,0.30),(0.24,0.11),(0.35,0.25),(0.43,0.10),(0.52,0.36),(0.77,0.15),(0.87,0.32),(0.94,0.09)] {
-                            context.fill(circle(pt(CGFloat(x),CGFloat(y)),1.15), with: .color(light.opacity(0.8)))
+                        for (index, star) in [(0.067,0.14),(0.15,0.30),(0.24,0.11),(0.35,0.25),(0.43,0.10),(0.52,0.36),(0.77,0.15),(0.87,0.32),(0.94,0.09)].enumerated() {
+                            let alpha = animated ? 0.63 + 0.23 * sin(phase * 1.20 + Double(index) * 1.61) : 0.78
+                            context.fill(circle(pt(CGFloat(star.0),CGFloat(star.1)),1.15), with: .color(light.opacity(alpha)))
                         }
                         var moon = Path()
                         moon.move(to: CGPoint(x:center.x+8*scale,y:center.y-17*scale))
@@ -1042,8 +1118,16 @@ struct AnuxeveProfileScene: View {
                         context.fill(circle(center,29), with: .color(light.opacity(0.14)))
                         context.fill(circle(center,17), with: .color(light))
                         var birds = Path()
-                        birds.move(to:pt(0.05,0.26)); birds.addQuadCurve(to:pt(0.106,0.26),control:pt(0.078,0.197)); birds.addQuadCurve(to:pt(0.161,0.26),control:pt(0.133,0.197))
-                        birds.move(to:pt(0.222,0.364)); birds.addQuadCurve(to:pt(0.272,0.364),control:pt(0.247,0.31)); birds.addQuadCurve(to:pt(0.322,0.364),control:pt(0.297,0.31))
+                        for (index, bird) in [(0.106,0.26),(0.272,0.364)].enumerated() {
+                            let i = Double(index)
+                            let drift = animated ? 0.031 * sin(phase * 0.52 + i * 0.8) : 0
+                            let lift = animated ? 0.015 * sin(phase * 0.77 + i) : 0
+                            let wing = CGFloat(0.056 + (animated ? 0.016 * sin(phase * 3.2 + i) : 0))
+                            let x = CGFloat(bird.0 + drift), y = CGFloat(bird.1 + lift)
+                            birds.move(to:pt(x - 0.055,y))
+                            birds.addQuadCurve(to:pt(x,y),control:pt(x - 0.028,y - wing))
+                            birds.addQuadCurve(to:pt(x + 0.055,y),control:pt(x + 0.028,y - wing))
+                        }
                         context.stroke(birds, with:.color(color(palette[3]).opacity(0.7)), style:StrokeStyle(lineWidth:1.4*scale,lineCap:.round))
                         var clouds = Path()
                         clouds.move(to:pt(0.76,0.38)); clouds.addLine(to:pt(0.92,0.38))
@@ -1065,11 +1149,39 @@ struct AnuxeveProfileScene: View {
                     }else if theme=="forest"{
                         for (i,x) in [0.067,0.145,0.258,0.797,0.90,0.97].enumerated(){let x=CGFloat(x),top=0.51+CGFloat(i%3)*0.07;var tree=Path();tree.move(to:pt(x,top));for p in [(x-0.055,0.8),(x-0.023,0.8),(x-0.07,0.96),(x+0.07,0.96),(x+0.023,0.8),(x+0.055,0.8)]{tree.addLine(to:pt(p.0,p.1))};tree.closeSubpath();context.fill(tree,with:.color(color(palette[3])))}
                     }
+                  }
                 }
             }
+            .visualEffect { image, geometry in
+                let fraction = min(0.04, max(-0.04, settled + moving / max(1, geometry.size.width) * 0.22))
+                image.scaleEffect(x: canPan ? 1.10 : 1.0, y: 1)
+                    .offset(x: canPan ? geometry.size.width * fraction : 0)
+            }
+            .clipped()
         }
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
+        .contentShape(Rectangle())
+        .simultaneousGesture(DragGesture(minimumDistance: 12)
+            .updating($drag) { value, state, _ in
+                if panning && abs(value.translation.width) > abs(value.translation.height) * 1.3 {
+                    state = value.translation.width
+                }
+            }
+            .onEnded { value in
+                if panning && abs(value.translation.width) > abs(value.translation.height) * 1.3 {
+                    pan = min(0.04, max(-0.04, pan + value.translation.width / 1600))
+                }
+            })
+        .accessibilityLabel("Interactive profile scene")
+        .accessibilityActions {
+            if panning {
+                Button("Look left") { pan = min(0.04, pan + 0.02) }
+                Button("Look right") { pan = max(-0.04, pan - 0.02) }
+                Button("Center scene") { pan = 0 }
+            }
+        }
+        .accessibilityHidden(!panning)
+        .allowsHitTesting(panning)
+        .onChange(of: theme) { _, _ in pan = 0 }
     }
 }
 
@@ -1135,6 +1247,7 @@ struct AnuxevePeerPanel: View {
     @State private var retry = 0
     @State private var removeRevision: Int?
     @State private var showAutoAccept = false
+    @State private var foregroundStamp = UUID()
     private struct Intent: Equatable {
         let action: String
         let revision: Int
@@ -1206,35 +1319,41 @@ struct AnuxevePeerPanel: View {
             }
             Button("Keep connection", role: .cancel) { removeRevision = nil }
         }
-        .task(id: "\(session.sessionGeneration):\(peer):\(scenePhase):\(pending != nil):\(retry)") {
-            let generation = session.sessionGeneration, client = session.api
-            guard scenePhase == .active, pending == nil, owns(client, generation) else { return }
-            while owns(client, generation) {
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { clearReviewedConnection() }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in clearReviewedConnection() }
+        .task(id: "\(session.sessionGeneration):\(peer):\(scenePhase):\(pending != nil):\(retry):\(foregroundStamp)") {
+            let generation = session.sessionGeneration, client = session.api, stamp = foregroundStamp
+            guard scenePhase == .active, pending == nil, owns(client, generation, stamp) else { return }
+            while owns(client, generation, stamp) {
                 let tick = session.realtimeRefreshTick
-                await refresh(client, generation)
+                await refresh(client, generation, stamp)
                 do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
             }
         }
         .task(id: pending) {
             guard let intent = pending else { return }
-            let generation = session.sessionGeneration, client = session.api
-            guard owns(client, generation) else { return }
-            defer { if owns(client, generation) { pending = nil } }
+            let generation = session.sessionGeneration, client = session.api, stamp = foregroundStamp
+            guard owns(client, generation, stamp) else { return }
+            defer { if owns(client, generation, stamp) { pending = nil } }
             do {
                 if intent.action.hasPrefix("auto:") {
                     let signal = String(intent.action.dropFirst(5))
+                    guard pair?.autoAcceptRule?.revision == intent.revision,
+                          signal == "off" || pair?.state == "none" else { return }
                     let rule = try await client.setAnuxeveAutoAcceptRule(peer: peer, signal: signal, revision: intent.revision)
-                    guard owns(client, generation) else { return }
+                    guard owns(client, generation, stamp) else { return }
                     pair?.autoAcceptRule = rule
                     return
                 }
                 let receipt = try await client.anuxeveChange(peer, action: intent.action, revision: intent.revision)
-                guard owns(client, generation) else { return }
+                guard owns(client, generation, stamp) else { return }
                 pair = receipt
             } catch {
-                guard owns(client, generation) else { return }
+                guard owns(client, generation, stamp) else { return }
                 let observed = try? await client.anuxevePair(peer)
-                guard owns(client, generation) else { return }
+                guard owns(client, generation, stamp) else { return }
                 if intent.action.hasPrefix("auto:") {
                     if let observed { pair = observed }
                     guard let current = observed?.autoAcceptRule, current.signal == String(intent.action.dropFirst(5)),
@@ -1253,8 +1372,13 @@ struct AnuxevePeerPanel: View {
             }
         }
     }
+    private func clearReviewedConnection() {
+        foregroundStamp = UUID()
+        showAutoAccept = false; pending = nil; removeRevision = nil
+        pair = nil; readError = nil; actionError = nil
+    }
     private func setRule(_ signal: String, _ revision: Int) {
-        guard pending == nil, readError == nil, pair?.autoAcceptRule?.revision == revision,
+        guard scenePhase == .active, pending == nil, readError == nil, pair?.autoAcceptRule?.revision == revision,
               signal == "off" || pair?.state == "none" else { return }
         actionError = nil
         pending = Intent(action: "auto:" + signal, revision: revision)
@@ -1268,22 +1392,23 @@ struct AnuxevePeerPanel: View {
         default: return readError == nil ? "Checking connection…" : "No connection actions are available."
         }
     }
-    private func owns(_ client: PulseAPIClient, _ generation: UUID) -> Bool {
-        !Task.isCancelled && session.sessionGeneration == generation && session.viewer?.id == client.userId
+    private func owns(_ client: PulseAPIClient, _ generation: UUID, _ stamp: UUID) -> Bool {
+        !Task.isCancelled && scenePhase == .active && foregroundStamp == stamp &&
+            session.sessionGeneration == generation && session.viewer?.id == client.userId && session.api.baseURL == client.baseURL
     }
     private func submit(_ action: String, _ revision: Int) {
-        guard pending == nil, readError == nil, pair?.revision == revision else { return }
+        guard scenePhase == .active, pending == nil, readError == nil, pair?.revision == revision else { return }
         actionError = nil
         pending = Intent(action: action, revision: revision)
     }
-    private func refresh(_ client: PulseAPIClient, _ generation: UUID) async {
+    private func refresh(_ client: PulseAPIClient, _ generation: UUID, _ stamp: UUID) async {
         do {
             let value = try await client.anuxevePair(peer)
-            guard owns(client, generation), pending == nil else { return }
+            guard owns(client, generation, stamp), pending == nil else { return }
             pair = value
             readError = value == nil ? "This connection is unavailable." : nil
         } catch {
-            guard owns(client, generation), pending == nil else { return }
+            guard owns(client, generation, stamp), pending == nil else { return }
             readError = "Could not refresh the connection."
         }
     }
@@ -1442,18 +1567,26 @@ struct AnuxeveSocialPanel: View {
 struct AnuxeveExpressionPanel:View{
     @ObservedObject var session:PulseSession
     let subject:String
+    var onStyle: ((AnuxeveProfileExpression?) -> Void)? = nil
+    @Environment(\.scenePhase) private var scenePhase
     @State private var receipt:AnuxeveExpressionReceipt?
     @State private var draft:AnuxeveProfileExpression?
     @State private var error:String?
     @State private var actionError:String?
     @State private var retry=0
     @State private var intent:AnuxeveProfileExpression?
+    @State private var foregroundEpoch=0
+    @State private var visitorReceipt=UUID()
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var own:Bool{session.viewer?.id==subject}
     var body:some View{
         VStack(alignment:.leading,spacing:12){
             if let loaded=receipt{
-                let style=draft ?? loaded.style
+                let style=draft.map{loaded.allowedDraft($0)} ?? loaded.style
+                let stale=draft.map{$0.revision != loaded.style.revision} ?? false
+                let accessChanged=draft.map{$0.aura != style.aura || $0.bioStyle != style.bioStyle ||
+                    $0.layout != style.layout || $0.nameMotion != style.nameMotion || $0.bioFont != style.bioFont ||
+                    $0.bioGradient != style.bioGradient || $0.bioAnimated != style.bioAnimated} ?? false
                 HStack{
                     Text("Profile expression").font(.headline)
                     Spacer()
@@ -1463,10 +1596,76 @@ struct AnuxeveExpressionPanel:View{
                 if own && draft != nil{
                     choice("Mood",values:loaded.options?.moods ?? ["none","calm","joyful","reflective","focused","dreamy"],value:style.mood){v in var next=style;next.mood=v;draft=next}
                     choice("Aura",values:loaded.options?.auras ?? ["none","amber","jade","moon","rose"],value:style.aura){v in var next=style;next.aura=v;draft=next}
-                    choice("Bio typography",values:loaded.options?.bios ?? ["plain","serif","mono"],value:style.bioStyle){v in var next=style;next.bioStyle=v;draft=next}
+                    if let font=style.bioFont, let fonts=loaded.options?.confirmedBioFonts, !fonts.isEmpty {
+                        choice("Bio font",values:fonts,value:font){v in var next=style;next.bioFont=v;draft=next}
+                    }
+                    let bios=loaded.options?.bios ?? ["plain","serif","mono"]
+                    let treatmentReady=loaded.options?.bioTreatment==true && style.bioGradient != nil && style.bioAnimated != nil
+                    if style.bioFont==nil || style.bioFont=="legacy" {
+                        let legacyBios=treatmentReady ? bios.filter{$0 != "gradient"} : bios
+                        let legacyStyle=treatmentReady && style.bioStyle=="gradient" ? "plain" : style.bioStyle
+                        choice("Bio typography",values:legacyBios,value:legacyStyle){v in
+                            guard v != legacyStyle else{return}
+                            var next=style;next.bioStyle=v;draft=next
+                        }
+                    } else if !treatmentReady && bios.contains("gradient") {
+                        let activeEffect = style.bioStyle=="gradient" ? "gradient" : "solid"
+                        choice("Bio effect",values:["solid","gradient"],value:activeEffect){v in
+                            guard v != activeEffect else{return}
+                            var next=style;next.bioStyle=v=="gradient" ? "gradient" : "plain";draft=next
+                        }
+                    }
+                    if treatmentReady {
+                        Toggle("Gradient bio text",isOn:Binding(get:{style.bioGradient==true},set:{enabled in
+                            var next=style;next.bioGradient=enabled;draft=next
+                        })).disabled(intent != nil)
+                        if loaded.options?.bioAnimation==true {
+                            Toggle("Animate bio text",isOn:Binding(get:{style.bioAnimated==true},set:{enabled in
+                                var next=style;next.bioAnimated=enabled;draft=next
+                            })).disabled(intent != nil)
+                        }
+                    }
+                    if let layouts=loaded.options?.layouts, !layouts.isEmpty {
+                        choice("Layout",values:layouts,value:style.layout ?? "classic"){v in
+                            var next=style;next.layout=v;draft=next
+                        }
+                    }
+                    if loaded.options?.nameMotion==true{
+                        Toggle("Animate profile handle",isOn:Binding(get:{style.nameMotion==true},set:{enabled in
+                            var next=style;next.nameMotion=enabled;draft=next
+                        })).disabled(intent != nil)
+                    }
+                    if loaded.options?.avatarExpression == true {
+                        Toggle("Show the mood you choose on your avatar", isOn: Binding(
+                            get: { style.avatarExpression == true }, set: { enabled in
+                                var next = style
+                                next.avatarExpression = enabled
+                                draft = next
+                            }
+                        )).disabled(intent != nil)
+                        Text("Uses only your chosen mood and profile expression visibility. No face analysis or microphone input.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     choice("Visibility",values:["private","connections"],value:style.visibility){v in var next=style;next.visibility=v;draft=next}
                     Text("Private by default. Connections can see your expression only if you choose Connections. Your existing bio has its own visibility rules.").font(.caption).foregroundStyle(.secondary)
-                    Button(intent==nil ? "Save expression":"Saving…"){intent=draft}.buttonStyle(.borderedProminent).disabled(intent != nil)
+                    if stale{
+                        Text("Expression changed elsewhere. Cancel and reopen this editor before saving.").font(.caption)
+                    }else if accessChanged{
+                        Text("Access changed. Only options still available will be saved.").font(.caption)
+                    }
+                    Button(intent==nil ? "Save expression":"Saving…"){
+                        if !stale{
+                            var next=style
+                            if next.bioFont==loaded.style.bioFont{next.bioFont=nil}
+                            let legacyGradientChanges=(next.bioStyle=="gradient") != (loaded.style.bioStyle=="gradient")
+                            if next.bioGradient==loaded.style.bioGradient && !legacyGradientChanges{next.bioGradient=nil}
+                            if next.bioAnimated==loaded.style.bioAnimated && (!legacyGradientChanges || loaded.options?.bioAnimation != true){
+                                next.bioAnimated=nil
+                            }
+                            intent=next
+                        }
+                    }
+                        .buttonStyle(.borderedProminent).disabled(intent != nil || stale)
                 }
                 if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
             }else if own,let error{
@@ -1476,15 +1675,33 @@ struct AnuxeveExpressionPanel:View{
         }
         .modifier(PulseBotanicalPanelChrome(showsContent: receipt != nil || (own && error != nil)))
         .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
-        .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil)"){
-            let epoch=session.sessionGeneration,api=session.api
-            guard intent==nil else{return}
-            while !Task.isCancelled && session.sessionGeneration==epoch{
+        .onChange(of: receipt?.style, initial: true) { _, style in onStyle?(scenePhase == .active ? style : nil) }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                foregroundEpoch+=1; receipt=nil; error=nil
+                onStyle?(nil)
+            }
+        }
+        .onDisappear { onStyle?(nil) }
+        .task(id:visitorReceipt){
+            guard !own, receipt != nil else{return}
+            let version=visitorReceipt
+            do{try await Task.sleep(for:.seconds(25))}catch{return}
+            if !Task.isCancelled && visitorReceipt==version{receipt=nil;onStyle?(nil)}
+        }
+        .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil):\(scenePhase)"){
+            let epoch=session.sessionGeneration,api=session.api,phase=foregroundEpoch
+            guard intent==nil, scenePhase == .active else{return}
+            while current(epoch,api) && foregroundEpoch==phase && scenePhase == .active{
                 do{
                     let r=try await api.anuxeveExpression(subject:subject)
-                    guard current(epoch,api) else{return}
+                    guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active else{return}
                     receipt=r;error=nil
-                }catch{guard current(epoch,api) else{return};receipt=nil;self.error="Profile expression unavailable."}
+                    if !own && r != nil{visitorReceipt=UUID()}
+                }catch{
+                    guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active else{return}
+                    receipt=nil;self.error="Profile expression unavailable."
+                }
                 do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
             }
         }
@@ -1495,14 +1712,19 @@ struct AnuxeveExpressionPanel:View{
     }
     private func save() async{
         guard let requested=intent,own else{return}
-        let epoch=session.sessionGeneration,api=session.api
+        let epoch=session.sessionGeneration,api=session.api,phase=foregroundEpoch
         actionError=nil
         defer{if current(epoch,api){intent=nil}}
+        guard scenePhase == .active else{return}
         do{
             let r=try await api.anuxeveExpressionSave(requested)
-            guard current(epoch,api) else{return}
+            guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active else{return}
             receipt=r;draft=nil;error=nil
-        }catch{if current(epoch,api){actionError="Expression not confirmed. Cancel and refresh before retrying."}}
+        }catch{
+            if current(epoch,api),foregroundEpoch==phase,scenePhase == .active{
+                actionError="Expression not confirmed. Cancel and refresh before retrying."
+            }
+        }
     }
     private func choice(_ label:String,values:[String],value:String,onSelect:@escaping(String)->Void)->some View{
         Picker(label,selection:Binding(get:{value},set:onSelect)){
@@ -1543,7 +1765,8 @@ private struct AnuxeveExpressionArt:View{
             }.frame(height:96).accessibilityHidden(true)
             if style.mood != "none"{Text(style.mood.capitalized).font(.subheadline.weight(.semibold)).foregroundStyle(tint)}
             if !bio.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty{
-                Text(bio).font(.system(.subheadline,design:style.bioStyle=="serif" ? .serif : style.bioStyle=="mono" ? .monospaced : .default)).foregroundStyle(style.bioStyle=="gradient" ? AnyShapeStyle(LinearGradient(colors:[tint,.white,tint],startPoint:.leading,endPoint:.trailing)) : AnyShapeStyle(Color.primary)).multilineTextAlignment(.center)
+                ProfileBioText(text: bio, style: style.bioStyle, accent: tint, foreground: .primary, size: .subheadline, typeface: style.bioFont, useGradient: style.bioGradient, animate: style.bioAnimated)
+                    .multilineTextAlignment(.center)
             }
         }.frame(maxWidth:.infinity).padding(12)
         .background(RadialGradient(colors:[tint.opacity(0.15),.clear],center:.center,startRadius:0,endRadius:140),in:RoundedRectangle(cornerRadius:14))
@@ -1555,13 +1778,14 @@ private struct AnuxeveExpressionArt:View{
 struct AnuxeveMembershipPanel:View{
  @ObservedObject var session:PulseSession
  let subject:String
+ @Environment(\.scenePhase) private var phase
  @State private var info:AnuxeveMembership?
  @State private var quota:AnuxeveUploadQuota?
  @State private var error=false
  @State private var retry=0
  var body:some View{
   VStack(alignment:.leading,spacing:10){
-   if let value=info{
+   if phase == .active,let value=info,value.viewerId==session.viewer?.id,value.viewerId==subject{
     let own=value.viewerId==subject
     if own{Text("Membership · "+value.tier.capitalized).font(.headline)}
     if value.badge != "none"{
@@ -1590,26 +1814,42 @@ struct AnuxeveMembershipPanel:View{
       Text(p.communityAccountAge30Days ? "30-day account milestone reached; community approval is separate.":"Community verification requires a separate review.").font(.caption).foregroundStyle(.secondary)
      }
     }
-   }else if error && session.viewer?.id==subject{
-    Button("Membership unavailable · Retry"){retry+=1}
+   }else if phase == .active && session.viewer?.id==subject{
+    if error{Button("Membership unavailable · Retry"){retry+=1}}
+    else{ProgressView("Loading membership…")}
    }
   }
   .frame(maxWidth:.infinity,alignment:.leading)
-  .modifier(PulseBotanicalPanelChrome(showsContent:
-    info.map { $0.viewerId == subject || $0.badge != "none" } ?? (error && session.viewer?.id == subject)
-  ))
-  .task(id:"\(session.sessionGeneration):\(subject):\(retry)"){
+  .modifier(PulseBotanicalPanelChrome(showsContent:phase == .active && session.viewer?.id==subject))
+  .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(phase)"){
+   guard !Task.isCancelled else{return}
+   info=nil;quota=nil;error=false
    let epoch=session.sessionGeneration,api=session.api
-   while !Task.isCancelled && session.sessionGeneration==epoch{
+   guard owns(api,epoch) else{return}
+   while owns(api,epoch){
     do{
      let value=try await api.anuxeveMembership(subject:subject)
-     guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==api.userId else{return}
-     info=value;error=false
-     if api.userId==subject,value != nil{let q=try? await api.anuxeveUploadQuota();guard !Task.isCancelled,session.sessionGeneration==epoch else{return};quota=q}
-    }catch{guard !Task.isCancelled,session.sessionGeneration==epoch else{return};info=nil;self.error=true}
+     guard owns(api,epoch) else{return}
+     let allowance:AnuxeveUploadQuota?
+     if value != nil{allowance=try? await api.anuxeveUploadQuota()}else{allowance=nil}
+     guard owns(api,epoch) else{return}
+     info=value
+     if let allowance,allowance.ownerId==subject,allowance.tier==value?.tier,
+        let resets=PulseFormat.date(allowance.resetsAt),resets>Date(){
+      quota=allowance
+     }else{quota=nil}
+     error=value==nil
+    }catch{
+     guard owns(api,epoch) else{return}
+     info=nil;quota=nil;self.error=true
+    }
     do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
    }
   }
+ }
+ private func owns(_ api:PulseAPIClient,_ epoch:UUID)->Bool{
+  !Task.isCancelled && phase == .active && session.sessionGeneration==epoch &&
+    session.viewer?.id==subject && api.userId==subject && session.api.baseURL==api.baseURL
  }
  private func status(_ title:String,_ active:Bool)->some View{
   HStack{Text(title);Spacer();Text(active ? "Confirmed":"Not verified").foregroundStyle(.secondary)}.font(.caption)
@@ -1618,7 +1858,16 @@ struct AnuxeveMembershipPanel:View{
 
 
 enum AnuxeveAmbient{
- nonisolated static func wav(_ track:String, duration:Int=15)->Data{
+ nonisolated static func wav(_ track:String, atmosphere:String="natural", duration:Int=15)->Data{
+  // This comes only from the owner's authorized scene choice, not an inferred mood.
+  let colour:(Double,Double,Double)
+  switch atmosphere{
+  case "mist": colour=(0.72,0.02,0.11)
+  case "honey": colour=(1.12,0.17,0.19)
+  case "moonlit": colour=(0.82,0.07,0.12)
+  default: colour=(1.0,0.0,0.16)
+  }
+  let (pace,overtones,depth)=colour
   let notes:[Double]=track=="dawn" ? [130.8128,164.8138,195.9977,261.6256] : track=="tide" ? [110,146.8324,164.8138,220] : [146.8324,185,220,293.6648]
   let rate=24000,count=rate*duration
   var bytes=Data()
@@ -1630,7 +1879,9 @@ enum AnuxeveAmbient{
    let t=Double(i)/Double(rate),envelope=min(1,t/1.2)*min(1,(Double(duration)-t)/1.8)
    var signal=0.0
    for (n,f) in notes.enumerated(){
-    signal+=sin(2*Double.pi*f*t+0.16*sin(2*Double.pi*(0.12+Double(n)*0.04)*t))*(0.65+0.35*sin(2*Double.pi*(0.10+Double(n)*0.035)*t+Double(n)))
+    let phase=2*Double.pi*f*t+depth*sin(2*Double.pi*(0.12+Double(n)*0.04)*t*pace)
+    let voice=(sin(phase)+overtones*sin(2*phase))/(1+overtones)
+    signal+=voice*(0.65+0.35*sin(2*Double.pi*(0.10+Double(n)*0.035)*t*pace+Double(n)))
    }
    let value=Int16(clamping:Int((signal/Double(notes.count)*envelope*32767*0.22).rounded()))
    u16(UInt16(bitPattern:value))
@@ -1643,15 +1894,22 @@ struct AnuxeveWorldPanel:View{
  @ObservedObject var session:PulseSession
  let subject:String
  var onScene:((String)->Void)?=nil
+ var onAtmosphere:((String)->Void)?=nil
  @Environment(\.scenePhase) private var scenePhase
  @State private var receipt:AnuxeveWorldReceipt?
  @State private var draft:AnuxeveWorldSettings?
  @State private var intent:AnuxeveWorldSettings?
  @State private var playing:String?
  @State private var player:AVAudioPlayer?
+ @State private var audioLease:PulseProfilePlaybackLease?
+ @State private var playbackProgress:Double?
+ @State private var autoplay=false
+ @State private var autoStarted=false
+ @State private var softPlayback=false
  @State private var error:String?
  @State private var retry=0
  private var own:Bool{session.viewer?.id==subject}
+ private var autoplayKey:String?{session.viewer.map{"anuxeve.profile-audio.autoplay." + $0.id}}
  private var showsContent: Bool {
   guard let receipt else { return own && error != nil }
   return own || error != nil || receipt.growth != nil || receipt.music != "none" || (receipt.scene ?? "classic") != "classic"
@@ -1659,7 +1917,9 @@ struct AnuxeveWorldPanel:View{
  var body:some View{
   VStack(alignment:.leading,spacing:10){
    if let r=receipt{
-    if let scene=r.scene,scene != "classic"{AnuxeveProfileScene(theme:scene).frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))}
+    if let scene=r.scene, scene != "classic" || (!own && r.growth != nil) {
+     AnuxeveProfileScene(theme:scene, allowsMotion:onScene == nil, atmosphere:r.sceneAtmosphere ?? "natural").frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))
+    }
     if let growth=r.growth {
      Text("Living tree").font(.headline)
      AnuxeveTreeCanvas(treeStyle:growth.treeStyle,stage:growth.stage,blossoms:growth.blossoms,birds:growth.birds,foliage:growth.foliage)
@@ -1667,8 +1927,26 @@ struct AnuxeveWorldPanel:View{
     }
     if own || r.music != "none" { Text("Profile music").font(.headline) }
     if r.music != "none"{
-     HStack{Text(r.music.capitalized+" · 15 sec");Spacer();Button(playing==r.music ? "Stop":"Play"){playing=playing==r.music ? nil:r.music}.buttonStyle(.bordered)}
-     if playing != nil{ProgressView("Playing profile music")}
+     HStack{
+      Text(r.music.capitalized+" · 15 sec");Spacer()
+      Button(playing==r.music ? "Stop":"Play"){
+       autoStarted=true;softPlayback=false
+       playing=playing==r.music ? nil:r.music
+      }.buttonStyle(.bordered)
+     }
+     if let atmosphere=r.sceneAtmosphere,atmosphere != "natural"{
+      Text("Sound shaped by "+atmosphere.capitalized+" atmosphere.").font(.caption).foregroundStyle(.secondary)
+     }
+     if let progress=playbackProgress {
+      ProgressView("Now playing · "+r.music.capitalized,value:progress).font(.caption)
+     }
+     if !own {
+      Toggle("Autoplay on profiles",isOn:Binding(get:{autoplay},set:{enabled in
+       autoplay=enabled
+       if let key=autoplayKey{UserDefaults.standard.set(enabled,forKey:key)}
+       if !enabled && softPlayback{playing=nil}
+      })).font(.caption)
+     }
     }else if own{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
     if let settings=r.settings,own{
      Button(draft==nil ? "Customize music and tree":"Cancel"){draft=draft==nil ? settings:nil;error=nil}.disabled(intent != nil)
@@ -1680,9 +1958,23 @@ struct AnuxeveWorldPanel:View{
        ForEach(["private","connections"],id:\.self){Text($0.capitalized).tag($0)}
       }
       if let scene=d.scene{
-       Picker("Time-based scene",selection:Binding(get:{scene.theme},set:{var next=d;next.scene?.theme=$0;draft=next})){
-        ForEach(settings.canCustomizeTree ? ["classic","forest","ocean","city"] : Array(Set(["classic",scene.theme])).sorted(),id:\.self){Text($0.capitalized).tag($0)}
+       if settings.canCustomizeTree{
+        Picker("Time-based scene",selection:Binding(get:{scene.theme},set:{var next=d;next.scene?.theme=$0;draft=next})){
+         ForEach(["classic","forest","ocean","city"],id:\.self){Text($0.capitalized).tag($0)}
+        }
+       }else{
+        Text(settings.scene.map{$0.theme != "classic"} == true
+         ? "Classic is active. Your custom scene is saved but inactive."
+         : "Classic is active. Custom scenes require Pro, Elite or Legacy.").font(.caption)
        }
+       if let saved=settings.scene?.atmosphere {
+        let atmosphere=scene.atmosphere ?? saved
+        Picker("Scene atmosphere",selection:Binding(get:{atmosphere},set:{var next=d;next.scene?.atmosphere=$0;draft=next})){
+         ForEach(["natural","mist","honey","moonlit"],id:\.self){Text($0.capitalized).tag($0)}
+        }
+        Text("This is the atmosphere you choose, never an inferred mood.").font(.caption).foregroundStyle(.secondary)
+       }
+       if settings.hasInactiveAtmosphere == true{Text("Your custom atmosphere is saved but inactive.").font(.caption)}
        Picker("Scene and tree visibility",selection:Binding(get:{scene.visibility},set:{var next=d;next.scene?.visibility=$0;draft=next})){
         Text("Only me").tag("private");Text("Connections").tag("connections")
        }
@@ -1691,8 +1983,20 @@ struct AnuxeveWorldPanel:View{
        Picker("Living tree",selection:Binding(get:{d.treeOverride ?? "signup"},set:{var next=d;next.treeOverride=$0=="signup" ? nil:$0;draft=next})){
         ForEach(["signup","oak","willow","pine"],id:\.self){Text($0.capitalized).tag($0)}
        }
-      }else{Text("Signup tree: "+settings.signupTree.capitalized+". Changing it requires Pro, Elite or Legacy.").font(.caption)}
-      Button(intent==nil ? "Save profile world":"Saving…"){playing=nil;intent=d}.buttonStyle(.borderedProminent)
+      }else{
+       Text("Signup tree: "+settings.signupTree.capitalized+". "+(settings.treeOverride == nil
+        ? "Changing it requires Pro, Elite or Legacy." : "Your custom tree is saved but inactive.")).font(.caption)
+      }
+      let save=d.forSave(against:settings)
+      if save==nil{
+       Text("Settings changed elsewhere. Close and reopen this editor before saving.").font(.caption)
+      }else if (d.canCustomizeTree && !settings.canCustomizeTree) || (d.scene?.atmosphere != nil && settings.scene?.atmosphere == nil){
+       Text("Access changed. Saving applies only the options still available.").font(.caption)
+      }
+      Button(intent==nil ? "Save profile world":"Saving…"){
+       guard let save else{return}
+       playing=nil;intent=save
+      }.buttonStyle(.borderedProminent).disabled(save==nil)
      }
     }
    }else if own,let error{Button("Profile world unavailable · Retry"){retry+=1};Text(error).font(.caption)}
@@ -1701,16 +2005,16 @@ struct AnuxeveWorldPanel:View{
   .frame(maxWidth:.infinity,alignment:.leading)
   .modifier(PulseBotanicalPanelChrome(showsContent: showsContent))
   .disabled(intent != nil)
-  .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil)"){
-   guard intent==nil else{return}
+  .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(intent != nil):\(scenePhase)"){
+   guard !Task.isCancelled,intent==nil,scenePhase == .active else{return}
    let epoch=session.sessionGeneration,api=session.api
    while !Task.isCancelled && session.sessionGeneration==epoch{
     do{
      let r=try await api.anuxeveWorld(subject:subject)
-     guard owns(epoch,api) else{return}
-     receipt=r;onScene?(r?.scene ?? "classic")
-     if r?.music != playing{playing=nil}
-    }catch{guard owns(epoch,api) else{return};receipt=nil;onScene?("classic");playing=nil;self.error="Profile world unavailable."}
+     guard owns(epoch,api),scenePhase == .active else{return}
+     if r?.music != playing || (r?.sceneAtmosphere ?? "natural") != (receipt?.sceneAtmosphere ?? "natural"){playing=nil}
+     receipt=r;onScene?(r?.scene ?? "classic");onAtmosphere?(r?.sceneAtmosphere ?? "natural")
+    }catch{guard owns(epoch,api),scenePhase == .active else{return};receipt=nil;onScene?("classic");onAtmosphere?("natural");playing=nil;self.error="Profile world unavailable."}
     do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
    }
   }
@@ -1719,88 +2023,306 @@ struct AnuxeveWorldPanel:View{
    let epoch=session.sessionGeneration,api=session.api
    defer{if owns(epoch,api){intent=nil}}
    error=nil
-   do{let r=try await api.anuxeveWorldSave(d);guard owns(epoch,api) else{return};receipt=r;onScene?(r.scene ?? "classic");draft=nil}
+   do{
+    let r=try await api.anuxeveWorldSave(d)
+    guard owns(epoch,api) else{return}
+    draft=nil
+    if scenePhase == .active{receipt=r;onScene?(r.scene ?? "classic");onAtmosphere?(r.sceneAtmosphere ?? "natural")}
+   }
    catch{if owns(epoch,api){self.error="Settings not confirmed. Cancel and refresh before retrying."}}
   }
+  .task(id:autoplayKey){
+   autoplay=autoplayKey.map{UserDefaults.standard.bool(forKey:$0)} ?? false
+  }
+  .task(id:"\(session.sessionGeneration):\(subject):\(autoplay):\(scenePhase):\(receipt?.music ?? "")"){
+   guard !own,autoplay,!autoStarted,playing==nil,scenePhase == .active,
+         let track=receipt?.music,track != "none" else{return}
+   let audio=AVAudioSession.sharedInstance()
+   guard !audio.isOtherAudioPlaying,!audio.secondaryAudioShouldBeSilencedHint else{return}
+   autoStarted=true;softPlayback=true;playing=track
+  }
   .task(id:playing){
+   playbackProgress=nil
    guard let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
    let epoch=session.sessionGeneration,api=session.api
+   guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopAmbient) else{playing=nil;error="Audio is in use.";return}
+   audioLease=lease
+   defer{
+    if audioLease === lease{stopAmbient()}
+    else{lease.finish()}
+   }
    do{
-    let data=await Task.detached(priority:.userInitiated){AnuxeveAmbient.wav(selected)}.value
-    guard owns(epoch,api),playing==selected,scenePhase == .active else{return}
+    let atmosphere=receipt?.sceneAtmosphere ?? "natural"
+    let data=await Task.detached(priority:.userInitiated){AnuxeveAmbient.wav(selected,atmosphere:atmosphere)}.value
+    guard owns(epoch,api),audioLease === lease,lease.active,playing==selected,
+          (receipt?.sceneAtmosphere ?? "natural")==atmosphere,scenePhase == .active else{return}
     let audio=try AVAudioPlayer(data:data)
-    audio.volume=0.7
+    audio.volume=softPlayback ? 0.27 : 0.7
     guard audio.play() else{throw CocoaError(.fileReadUnknown)}
     player=audio
-    do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{audio.stop();return}
-    audio.stop();if playing==selected{playing=nil;player=nil}
+    session.beginProfileActivityAudio(lease.id,generation:epoch)
+    defer{
+     audio.stop()
+     if player === audio { player=nil;playbackProgress=nil }
+    }
+    while owns(epoch,api),playing==selected,scenePhase == .active,audio.isPlaying {
+     playbackProgress=min(1,max(0,audio.currentTime/max(0.001,audio.duration)))
+     do{try await Task.sleep(nanoseconds:120_000_000)}catch{return}
+    }
+    if owns(epoch,api),playing==selected{playing=nil}
    }catch{if owns(epoch,api){playing=nil;self.error="Could not play the preview."}}
   }
-  .onChange(of:scenePhase){_,phase in if phase != .active{playing=nil;player?.stop();player=nil}}
-  .onDisappear{playing=nil;player?.stop();player=nil}
+  .modifier(PulseProfileOutputProtection(stop:stopAmbient))
+  .onChange(of:scenePhase){_,phase in
+   if phase != .active{
+    receipt=nil;stopAmbient()
+    onScene?("classic");onAtmosphere?("natural")
+   }
+  }
+  .onChange(of:subject){_,_ in stopAmbient();receipt=nil;autoStarted=false}
+  .onChange(of:session.sessionGeneration){_,_ in stopAmbient();receipt=nil;autoStarted=false}
+  .onDisappear{stopAmbient();onScene?("classic");onAtmosphere?("natural")}
  }
- private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{!Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId}
+ private func stopAmbient(){
+  if playing != nil || audioLease != nil{autoStarted=true}
+  playing=nil;player?.volume=0;player?.stop();player=nil;playbackProgress=nil
+  if let audioLease{session.endProfileActivityAudio(audioLease.id);audioLease.finish()}
+  audioLease=nil
+ }
+ private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{!Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId && session.api.baseURL==api.baseURL}
 }
 
 @MainActor
-struct AnuxeveCirclesPanel:View{
- @ObservedObject var session:PulseSession
- let owner:String
- @State private var data:AnuxeveCircles?
- @State private var mode="peers"
- @State private var selected:[AnuxeveCirclePeer]=[]
- @State private var candidates:[AnuxeveCirclePeer]=[]
- @State private var search="",after="",error=""
- @State private var expanded=false,busy=false
- @State private var request=0
- @Environment(\.pulseBotanicalTheme) private var botanicalTheme
- var body:some View{
-  VStack(alignment:.leading,spacing:10){
-   Button{expanded.toggle()}label:{HStack{Text("Story audience & close friends").font(.headline);Spacer();Image(systemName:expanded ? "chevron.up":"chevron.down")}}.buttonStyle(.plain).accessibilityValue(expanded ? "Expanded" : "Collapsed")
-   if expanded{
-    if let data{
-     Text("The default applies to new stories. Changes to your close friends list also affect active close-friends stories.").font(.caption).foregroundStyle(.secondary)
-     Picker("Story audience",selection:$mode){Text("Connections").tag("peers");Text("Close friends").tag("close");Text("Only me").tag("private")}.pickerStyle(.menu)
-     Text("Close friends · \(selected.count)/100").font(.subheadline.weight(.semibold))
-     ForEach(selected){p in HStack{Text(p.name);Spacer();Button("Remove"){selected.removeAll{$0.id==p.id}}.font(.caption)}}
-     TextField("Search accepted connections",text:$search).textFieldStyle(.roundedBorder)
-     Button("Search"){after="";request+=1}
-     ForEach(candidates.filter{p in !selected.contains(where:{$0.id==p.id})}){p in HStack{Text(p.name);Spacer();Button("Add"){if selected.count<100{selected.append(p)}}.disabled(selected.count>=100)}}
-     if let cursor=data.nextCursor{Button("More connections"){after=cursor;request+=1}}
-     Button(busy ? "Saving…" : "Save audience"){save()}.buttonStyle(.borderedProminent).disabled(busy || !error.isEmpty)
-     Button("Reload saved settings"){after="";self.data=nil;request+=1}
-    }else if error.isEmpty{ProgressView()}
-    if !error.isEmpty{Text(error).font(.caption).foregroundStyle(.red);Button("Retry"){request+=1}}
-   }
-  }
-  .modifier(PulseBotanicalPanelChrome())
-  .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
-  .task(id:"\(expanded)-\(request)-\(session.sessionGeneration)"){
-   guard expanded else{return}
-   let epoch=session.sessionGeneration,api=session.api
-   do{
-    let value=try await api.anuxeveCircles(search:search,after:after)
-    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
-    guard let value else{error="Story circles unavailable.";return}
-    if data==nil{mode=value.mode;selected=value.selected}
-    else if data?.revision != value.revision{error="Settings changed elsewhere. Reload saved settings.";return}
-    data=value;candidates=value.candidates;error=""
-   }catch{if !Task.isCancelled && session.sessionGeneration==epoch{self.error="Could not load story circles."}}
-  }
- }
- private func save(){
-  guard let data,!busy else{return}
-  busy=true
-  let epoch=session.sessionGeneration,api=session.api,requestedMode=mode,ids=selected.map{$0.id}
-  Task{@MainActor in
-   defer{if session.sessionGeneration==epoch{busy=false}}
-   do{
-    let r=try await api.anuxeveCirclesSave(mode:requestedMode,revision:data.revision,peerIds:ids)
-    guard session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
-    self.data=r;mode=r.mode;selected=r.selected;candidates=r.candidates;after="";search="";error=""
-   }catch{if session.sessionGeneration==epoch{self.error="Save not confirmed. Reload before retrying."}}
-  }
- }
+struct AnuxeveCirclesPanel: View {
+    private struct PageRequest: Equatable {
+        let id = UUID()
+        let search, after: String
+    }
+
+    private struct SaveReview {
+        let id = UUID()
+        let stamp: UUID
+        let revision: Int
+        let mode: String
+        let ids: [String]
+        let added: Int
+        let removed: Int
+        var summary: String {
+            let label = mode == "close" ? "Close friends" : (mode == "private" ? "Only me" : "Connections")
+            return "Default for new stories: \(label). Adding \(added) and removing \(removed) close friends. These membership changes also affect active close-friends stories."
+        }
+    }
+
+    @ObservedObject var session: PulseSession
+    let owner: String
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @State private var baseline: AnuxeveCircles?
+    @State private var page: AnuxeveCircles?
+    @State private var pageStamp: UUID?
+    @State private var pending: PageRequest?
+    @State private var mode = "peers"
+    @State private var selected: [AnuxeveCirclePeer] = []
+    @State private var search = ""
+    @State private var expanded = false
+    @State private var conflict = false
+    @State private var error: String?
+    @State private var review: SaveReview?
+    @State private var saveRequest: SaveReview?
+    private var saveID: UUID? { saveRequest?.id }
+    @State private var foregroundEpoch = UUID()
+
+    private var visible: Bool {
+        expanded && scenePhase == .active && session.viewer?.id == owner
+    }
+    private var editable: Bool {
+        visible && pageStamp != nil && saveID == nil && !conflict && error == nil
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                expanded.toggle()
+                clearPage()
+                if !conflict { error = nil }
+                if expanded { startPage() }
+            } label: {
+                HStack {
+                    Text("Story audience & close friends").font(.headline)
+                    Spacer()
+                    Image(systemName: expanded ? "chevron.up" : "chevron.down")
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+            .disabled(saveID != nil)
+            if visible {
+                if pending != nil || (baseline == nil && error == nil) { ProgressView() }
+                if baseline != nil && !conflict { controls }
+                if let error {
+                    Text(error).font(.caption).foregroundStyle(.red)
+                    if !conflict { Button("Retry") { startPage() }.disabled(saveID != nil) }
+                }
+                if baseline != nil || conflict {
+                    Button("Discard draft and reload saved settings") {
+                        baseline = nil; mode = "peers"; selected = []; conflict = false
+                        startPage()
+                    }.disabled(saveID != nil)
+                }
+            }
+        }
+        .modifier(PulseBotanicalPanelChrome())
+        .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { foregroundEpoch = UUID(); review = nil; clearPage() }
+            else if error == nil { startPage() }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in
+            foregroundEpoch = UUID()
+            expanded = false; baseline = nil; mode = "peers"; selected = []; search = ""
+            conflict = false; error = nil; review = nil; saveRequest = nil
+            clearPage()
+        }
+        .onDisappear { foregroundEpoch = UUID(); clearPage(); expanded = false; review = nil; saveRequest = nil }
+        .alert("Save story audience?", isPresented: Binding(
+            get: { review != nil },
+            set: { if !$0 { review = nil } }
+        ), presenting: review) { request in
+            Button("Save audience") {
+                review = nil
+                if editable, pageStamp == request.stamp, baseline?.revision == request.revision,
+                   mode == request.mode, selected.map(\.id) == request.ids {
+                    saveRequest = request
+                }
+            }
+            Button("Keep editing", role: .cancel) { review = nil }
+        } message: { request in
+            Text(request.summary)
+        }
+        .task(id: pending) { await load() }
+        .task(id: saveID) { await save() }
+    }
+
+    private var controls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("The default applies to new stories. Changes to your close friends list also affect active close-friends stories.")
+                .font(.caption).foregroundStyle(.secondary)
+            Picker("Story audience", selection: $mode) {
+                Text("Connections").tag("peers")
+                Text("Close friends").tag("close")
+                Text("Only me").tag("private")
+            }.pickerStyle(.menu).disabled(!editable)
+            Text("Close friends · \(selected.count)/100").font(.subheadline.weight(.semibold))
+            if pageStamp != nil {
+                ForEach(selected) { peer in
+                    HStack {
+                        Text(peerDisplayName(peer))
+                        Spacer()
+                        Button("Remove") { if editable { selected.removeAll { $0.id == peer.id } } }.font(.caption).disabled(!editable)
+                    }
+                }
+            }
+            TextField("Search accepted connections", text: Binding(get: { search }, set: {
+                if $0.utf8.count <= 256 { search = $0; clearPage(); error = nil }
+            })).textFieldStyle(.roundedBorder).disabled(saveID != nil)
+            Button("Search") { startPage() }.disabled(saveID != nil)
+            if let page, let stamp = pageStamp {
+                ForEach(page.candidates.filter { peer in !selected.contains { $0.id == peer.id } }) { peer in
+                    HStack {
+                        Text(peerDisplayName(peer))
+                        Spacer()
+                        Button("Add") {
+                            if editable, pageStamp == stamp, selected.count < 100, !selected.contains(where: { $0.id == peer.id }) {
+                                selected.append(peer)
+                            }
+                        }.disabled(!editable || selected.count >= 100)
+                    }
+                }
+                if let after = page.nextCursor {
+                    Button("More connections") { if pageStamp == stamp { startPage(after: after) } }.disabled(!editable)
+                }
+            }
+            let changed = baseline.map { !matchesDraft($0) } ?? false
+            Button(saveID == nil ? "Review audience" : "Saving…") {
+                guard editable, changed, let baseline, let stamp = pageStamp else { return }
+                let ids = selected.map(\.id)
+                let before = Set(baseline.selected.map(\.id)), after = Set(ids)
+                review = SaveReview(stamp: stamp, revision: baseline.revision, mode: mode, ids: ids,
+                                    added: after.subtracting(before).count, removed: before.subtracting(after).count)
+            }.buttonStyle(.borderedProminent).disabled(!editable || !changed)
+        }
+    }
+
+    private func peerDisplayName(_ peer: AnuxeveCirclePeer) -> String {
+        let name = peer.name.isEmpty ? nil : peer.name
+        let handle = peer.username.flatMap { $0.isEmpty ? nil : "@\($0)" }
+        let combined = [name, handle].compactMap { $0 }.joined(separator: " · ")
+        return combined.isEmpty ? "Connection" : combined
+    }
+
+    private func matchesDraft(_ receipt: AnuxeveCircles) -> Bool {
+        mode == receipt.mode && Set(selected.map(\.id)) == Set(receipt.selected.map(\.id))
+    }
+
+    private func clearPage() { pending = nil; page = nil; pageStamp = nil }
+    private func startPage(after: String = "") {
+        guard visible, !conflict, saveID == nil else { return }
+        clearPage()
+        error = nil
+        pending = PageRequest(search: search, after: after)
+    }
+
+    private func current(_ epoch: UUID, _ api: PulseAPIClient, _ phase: UUID) -> Bool {
+        !Task.isCancelled && visible && foregroundEpoch == phase &&
+        session.sessionGeneration == epoch && session.api.baseURL == api.baseURL
+    }
+
+    private func load() async {
+        guard let request = pending, visible else { return }
+        let epoch = session.sessionGeneration, api = session.api, phase = foregroundEpoch
+        do {
+            let value = try await api.anuxeveCircles(search: request.search, after: request.after)
+            guard current(epoch, api, phase), pending == request, search == request.search else { return }
+            pending = nil
+            guard let value else { error = "Story circles unavailable."; return }
+            let dirty = baseline.map { !matchesDraft($0) } ?? false
+            let matchesSaved = matchesDraft(value)
+            if dirty, baseline?.revision != value.revision, !matchesSaved {
+                conflict = true; error = "Saved settings changed elsewhere. Reload to discard this draft."
+                return
+            }
+            if !dirty || matchesSaved { mode = value.mode; selected = value.selected }
+            baseline = value; page = value; pageStamp = request.id
+        } catch {
+            guard current(epoch, api, phase), pending == request else { return }
+            pending = nil; self.error = "Could not load story circles."
+        }
+    }
+
+    private func save() async {
+        guard let request = saveRequest else { return }
+        let id = request.id
+        let epoch = session.sessionGeneration, api = session.api, phase = foregroundEpoch
+        defer {
+            if session.sessionGeneration == epoch && saveID == id {
+                saveRequest = nil
+                if visible && page == nil && error == nil { startPage() }
+            }
+        }
+        guard current(epoch, api, phase), pageStamp == request.stamp, !conflict,
+              let baseline, baseline.revision == request.revision, !matchesDraft(baseline),
+              mode == request.mode, selected.map(\.id) == request.ids else { return }
+        clearPage()
+        do {
+            let receipt = try await api.anuxeveCirclesSave(mode: request.mode, revision: request.revision, peerIds: request.ids)
+            guard current(epoch, api, phase), saveID == id else { return }
+            self.baseline = receipt; mode = receipt.mode; selected = receipt.selected
+            search = ""; page = receipt; pageStamp = id; error = nil
+        } catch {
+            guard current(epoch, api, phase), saveID == id else { return }
+            self.error = "Save not confirmed. Check saved settings before retrying."
+        }
+    }
 }
 
 @MainActor
@@ -1819,7 +2341,7 @@ private struct AnuxeveAnalyticsPanel:View{
     ForEach(Array([("Messages sent",m.sent),("Messages received",m.received),("Messages with confirmed reads",m.confirmedReads),("Active stories",m.activeStories),("Visible story receipts",m.visibleStoryReceipts),("Current connections",m.connections)].enumerated()),id:\.offset){entry in
      HStack{Text(entry.element.0);Spacer();Text(String(entry.element.1)).monospacedDigit()}.font(.caption)
     }
-    Text("Retained messages and current privacy permissions only. Stories and connections reflect current activity.").font(.caption).foregroundStyle(.secondary)
+    Text("Only messages you can currently access are counted. View-once and masked messages are excluded.").font(.caption).foregroundStyle(.secondary)
    }else if failed{Button("Analytics unavailable · Retry"){retry+=1}}else{ProgressView()}
   }.task(id:"\(session.sessionGeneration):\(days):\(retry)"){
    let epoch=session.sessionGeneration,api=session.api,period=days
@@ -1834,4 +2356,163 @@ private struct AnuxeveAnalyticsPanel:View{
    }
   }
  }
+}
+
+
+/// The saved immersive layout adds depth to the cover only, never to
+/// buttons or scroll content. Reduced Motion leaves the larger layout static.
+struct ProfileCoverDepth: ViewModifier {
+    let layout: String?
+    var mood: String? = nil
+    @Environment(\.accessibilityReduceMotion) private var reducedMotion
+
+    private var moodTint: Color {
+        switch mood {
+        case "calm": Color(red:0.74,green:0.82,blue:0.78)
+        case "joyful": Color(red:0.90,green:0.71,blue:0.47)
+        case "reflective": Color(red:0.50,green:0.60,blue:0.74)
+        case "focused": Color(red:0.73,green:0.77,blue:0.64)
+        case "dreamy": Color(red:0.76,green:0.63,blue:0.80)
+        case "vibrant": Color(red:0.92,green:0.60,blue:0.43)
+        case "dark": Color(red:0.16,green:0.13,blue:0.25)
+        case "dreamcore": Color(red:0.60,green:0.57,blue:0.79)
+        default: .clear
+        }
+    }
+
+    func body(content: Content) -> some View {
+        Group {
+            if layout == "immersive" && !reducedMotion {
+                content.visualEffect { artwork, proxy in
+                    let shift = min(8, max(0, -proxy.frame(in: .global).minY * 0.14))
+                    artwork.scaleEffect(1.10).offset(y: shift)
+                }
+            } else {
+                content
+            }
+        }.overlay {
+            if mood != nil && mood != "none" {
+                LinearGradient(colors: [moodTint.opacity(0.16), .clear], startPoint: .top, endPoint: .bottom)
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+}
+
+struct ProfileAvatarAura: View {
+    let style: AnuxeveProfileExpression?
+    @Environment(\.accessibilityReduceMotion) private var reducedMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var touchAt: Date?
+
+    private var motionAllowed: Bool { !reducedMotion && !PulseMotion.reduceMotion && scenePhase == .active }
+    private var interactive: Bool { style?.aura == "diamond" && motionAllowed }
+
+    private func tint(_ aura: String) -> Color {
+        switch aura {
+        case "amber": Color(red: 0.84, green: 0.68, blue: 0.40)
+        case "jade": Color(red: 0.45, green: 0.71, blue: 0.63)
+        case "moon": Color(red: 0.66, green: 0.73, blue: 0.93)
+        case "rose": Color(red: 0.85, green: 0.64, blue: 0.70)
+        case "pulse": Color(red: 0.59, green: 0.45, blue: 0.91)
+        case "diamond": Color(red: 0.52, green: 0.86, blue: 0.93)
+        default: .clear
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            Color.clear
+            if let aura = style?.aura, aura != "none" {
+                let color = tint(aura)
+                if aura == "pulse" || aura == "diamond" {
+                    let moves = motionAllowed
+                    TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !moves)) { frame in
+                        let angle = moves ? frame.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 6.2) * 360 / 6.2 : 0
+                        let elapsed = touchAt.map { frame.date.timeIntervalSince($0) } ?? 1
+                        let bloom = moves ? max(0, min(1, 1 - elapsed / 0.62)) : 0
+                        Circle().strokeBorder(AngularGradient(gradient: Gradient(colors: [
+                            color.opacity(0.38), color, .white.opacity(0.94), color.opacity(0.38)
+                        ]), center: .center, angle: .degrees(angle)), lineWidth: 2.8)
+                        .overlay { Circle().strokeBorder(color.opacity(bloom * 0.64), lineWidth: 2 + bloom * 3) }
+                    }
+                } else {
+                    Circle().strokeBorder(color.opacity(0.86), lineWidth: 2)
+                }
+            }
+        }
+        .overlay {
+            if interactive {
+                Button { touchAt = Date() } label: {
+                    Circle().fill(Color.clear).contentShape(Circle())
+                }.buttonStyle(.plain).accessibilityLabel("Pulse the profile aura")
+            }
+        }
+        .accessibilityHidden(!interactive)
+        .allowsHitTesting(interactive)
+        .overlay(alignment: .bottomLeading) {
+            if let style, style.avatarExpression == true, style.mood != "none" {
+                ProfileMoodAvatarMark(mood: style.mood, moves: motionAllowed && style.avatarMotion == true)
+                    .padding(2)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+}
+
+/// A profile-only mood mark based on the author's chosen value, never inference.
+private struct ProfileMoodAvatarMark: View {
+    let mood: String
+    let moves: Bool
+    @State private var scale: CGFloat = 1
+
+    private var tint: Color {
+        switch mood {
+        case "joyful": Color(red: 0.90, green: 0.71, blue: 0.47)
+        case "vibrant": Color(red: 0.92, green: 0.60, blue: 0.43)
+        case "reflective": Color(red: 0.53, green: 0.65, blue: 0.83)
+        case "focused": Color(red: 0.73, green: 0.77, blue: 0.64)
+        case "dreamy", "dreamcore", "dark": Color(red: 0.75, green: 0.66, blue: 0.83)
+        default: Color(red: 0.74, green: 0.83, blue: 0.78)
+        }
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            let r = size.width / 2
+            let center = CGPoint(x: r, y: r)
+            func circle(x: CGFloat, y: CGFloat, radius: CGFloat) -> Path {
+                Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: 2 * radius, height: 2 * radius))
+            }
+            context.fill(circle(x: r, y: r, radius: r),
+                with: .color(Color(red: 0.125, green: 0.114, blue: 0.157)))
+            context.stroke(circle(x: r, y: r, radius: 0.89 * r), with: .color(tint.opacity(0.74)), lineWidth: r * 0.09)
+            let y = center.y - 0.16 * r
+            for side in [CGFloat(-1), CGFloat(1)] {
+                let x = center.x + side * 0.25 * r
+                if ["dreamy", "dreamcore", "calm"].contains(mood) {
+                    var eye = Path()
+                    eye.move(to: CGPoint(x: x - 0.11 * r, y: y))
+                    eye.addLine(to: CGPoint(x: x + 0.11 * r, y: y))
+                    context.stroke(eye, with: .color(tint), style: StrokeStyle(lineWidth: 0.1 * r, lineCap: .round))
+                } else {
+                    context.fill(circle(x: x, y: y, radius: 0.1 * r), with: .color(tint))
+                }
+            }
+            var mouth = Path()
+            let tilt: CGFloat = ["joyful", "vibrant"].contains(mood) ? 0.48 : ["focused", "dark"].contains(mood) ? 0.18 : 0.32
+            let lip = center.y + 0.18 * r
+            mouth.move(to: CGPoint(x: center.x - 0.26 * r, y: lip))
+            mouth.addQuadCurve(to: CGPoint(x: center.x + 0.26 * r, y: lip),
+                control: CGPoint(x: center.x, y: center.y + tilt * r))
+            context.stroke(mouth, with: .color(tint), style: StrokeStyle(lineWidth: 0.105 * r, lineCap: .round))
+        }
+        .frame(width: 27, height: 27)
+        .scaleEffect(scale)
+        .task(id: "\(mood):\(moves)") {
+            scale = moves ? 0.87 : 1
+            if moves { withAnimation(.easeOut(duration: 0.32)) { scale = 1 } }
+        }
+    }
 }

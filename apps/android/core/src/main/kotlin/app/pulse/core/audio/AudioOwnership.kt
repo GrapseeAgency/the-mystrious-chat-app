@@ -4,6 +4,13 @@ package app.pulse.core.audio
 class AudioOwnership {
     private var owner: String? = null
     private var stopPlayback: (() -> Unit)? = null
+    private var profileAudioSession: String? = null
+
+    @Synchronized fun noteProfileAudioPlaying(token: String, session: String) {
+        if (owner == token) profileAudioSession = session
+    }
+
+    @Synchronized fun isProfileAudioPlaying(session: String): Boolean = owner != null && profileAudioSession == session
 
     @Synchronized fun acquire(token: String): Boolean {
         if (owner != null && owner != token) return false
@@ -26,7 +33,7 @@ class AudioOwnership {
     }
 
     @Synchronized fun release(token: String) {
-        if (owner == token) { owner = null; stopPlayback = null }
+        if (owner == token) { owner = null; stopPlayback = null; profileAudioSession = null }
     }
     companion object { val shared = AudioOwnership() }
 }

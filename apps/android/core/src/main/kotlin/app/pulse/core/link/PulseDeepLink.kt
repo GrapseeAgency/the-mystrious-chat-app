@@ -41,6 +41,9 @@ sealed interface PulseDeepLink {
                 }
             }
 
+        fun userUri(userId: String): String? =
+            userId.takeIf { it.matches(Regex("[a-zA-Z0-9_-]{1,128}")) }?.let { "$SCHEME://user/$it" }
+
         private fun encode(value: String): String = java.net.URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 
         /** FCM's OS-rendered notification opens the launcher with data extras,

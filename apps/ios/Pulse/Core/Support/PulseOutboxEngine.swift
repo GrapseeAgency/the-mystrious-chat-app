@@ -11,6 +11,8 @@ import Network
 /// uploaded path is persisted before sending so a lost message ACK never reuploads.
 public protocol PulseOutboxSending: Sendable {
     func uploadMedia(dataUrl: String, clientKey: String?) async throws -> String
+    func sendMaskedText(conversationId: String, clientId: String, content: String,
+                        maskSessionId: String) async throws -> WireChatMessage
     func sendMessage(
         conversationId: String,
         clientId: String,
@@ -50,6 +52,11 @@ public protocol PulseOutboxSending: Sendable {
 }
 
 public extension PulseOutboxSending {
+    func sendMaskedText(conversationId: String, clientId: String, content: String,
+                        maskSessionId: String) async throws -> WireChatMessage {
+        throw PulseAPIClient.Failure(kind: .validation, message: "This gateway cannot deliver masked text.")
+    }
+
     func sendMessageWithStreak(
         conversationId: String,
         clientId: String,
@@ -84,6 +91,9 @@ extension PulseAPIClient: PulseOutboxSending {}
 /// kind (documents ride kind "file" with their name/size). Encoded as the
 /// outbox row's payloadJson; the engine decodes it on flush.
 public struct PulseOutboxForward: Codable, Equatable, Sendable {
+    // Old drains must see an unknown kind and refuse, not silently send text.
+    public static let maskedTextKind = "masked_text"
+    public var maskSessionId: String? = nil
     public var kind: String?
     public var imagePath: String?
     public var audioPath: String?
@@ -395,14 +405,15 @@ public final class PulseOutboxEngine: ObservableObject {
         }
 
         var servedRooms = Set<String>()
+        var heldMaskRooms = Set<String>()
         for _ in 0..<Self.maxEntries {
             if Task.isCancelled || !canWork { break }
             let entry: OutboxRow
             do {
-                var next = try store.nextPendingOutbox(excludingConversations: blockedConversations().union(servedRooms))
+                var next = try store.nextPendingOutbox(excludingConversations: blockedConversations().union(servedRooms).union(heldMaskRooms))
                 if next == nil && !servedRooms.isEmpty {
                     servedRooms.removeAll()
-                    next = try store.nextPendingOutbox(excludingConversations: blockedConversations())
+                    next = try store.nextPendingOutbox(excludingConversations: blockedConversations().union(heldMaskRooms))
                 }
                 guard let next else { break }
                 entry = next
@@ -411,11 +422,35 @@ public final class PulseOutboxEngine: ObservableObject {
             var postingMessage = false
             do {
                 guard try store.isPendingOutbox(clientId: entry.clientId) else { continue }
+                if try store.hasPendingMaskStart(room: entry.conversationId) {
+                    heldMaskRooms.insert(entry.conversationId)
+                    continue
+                }
                 // R1-W2B D28 - a forward entry re-POSTs its stored kind +
                 // media paths (web ForwardPayload parity); plain sends keep
                 // the text-only body.
                 var forward = PulseOutboxForward.decode(entry.payloadJson)
                 if entry.payloadJson != nil && forward == nil { throw CocoaError(.coderReadCorrupt) }
+                if entry.kind == PulseOutboxForward.maskedTextKind || forward?.kind == PulseOutboxForward.maskedTextKind ||
+                    forward?.maskSessionId != nil {
+                    guard let envelope = forward, envelope.kind == PulseOutboxForward.maskedTextKind,
+                          let maskId = envelope.maskSessionId, !maskId.isEmpty,
+                          envelope.uploadDataUrl == nil, envelope.replyToId == nil, envelope.parentId == nil,
+                          envelope.topicId == nil, envelope.payload == nil, envelope.anon != true,
+                          envelope.viewOnce != true, envelope.imagePath == nil,
+                          envelope.audioPath == nil, envelope.filePath == nil else {
+                        throw CocoaError(.coderReadCorrupt)
+                    }
+                    guard try store.isPendingOutbox(clientId: entry.clientId) else { continue }
+                    postingMessage = true
+                    let message = try await sender.sendMaskedText(conversationId: entry.conversationId,
+                        clientId: entry.clientId, content: entry.content, maskSessionId: maskId)
+                    guard canWork, !Task.isCancelled else { return false }
+                    let real = try store.resolveDelivery(clientId: entry.clientId, message: message)
+                    _ = refreshPendingCount()
+                    onEvent?(.delivered(message: real, conversationId: entry.conversationId, clientId: entry.clientId))
+                    continue
+                }
                 try requireThreadAccess(forward?.parentId)
                 if let dataUrl = forward?.uploadDataUrl {
                     guard var uploaded = forward, ["image", "file", "audio"].contains(uploaded.kind ?? "") else {
@@ -440,6 +475,10 @@ public final class PulseOutboxEngine: ObservableObject {
                 // Denial/discard can arrive during upload. Keep its durable receipt, but do not POST.
                 guard try store.isPendingOutbox(clientId: entry.clientId) else { continue }
                 try requireThreadAccess(forward?.parentId)
+                if try store.hasPendingMaskStart(room: entry.conversationId) {
+                    heldMaskRooms.insert(entry.conversationId)
+                    continue
+                }
                 postingMessage = true
                 let receipt = try await sender.sendMessageWithStreak(
                     conversationId: entry.conversationId,

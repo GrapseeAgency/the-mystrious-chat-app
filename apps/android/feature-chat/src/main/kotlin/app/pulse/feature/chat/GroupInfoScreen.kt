@@ -113,6 +113,7 @@ class GroupInfoViewModel @Inject constructor(
 
     data class UiState(
         val loading: Boolean = false,
+        val ttlPending: Boolean = false,
         /** Live server meta (roles/TTL/broadcast/slow mode/invite). */
         val meta: GroupMeta? = null,
         /** Roster picker rows (directory minus existing members). */
@@ -130,11 +131,19 @@ class GroupInfoViewModel @Inject constructor(
         .map { list -> list.firstOrNull { it.id == conversationId } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    private var metaReadTicket = 0L
+
     fun load() {
+        if (_state.value.ttlPending) return
+        val ticket = ++metaReadTicket
+        val owner = repo.viewerId
+        val epoch = repo.attachmentSessionKey()
+        _state.value = _state.value.copy(loading = true)
         viewModelScope.launch {
-            _state.value = _state.value.copy(loading = true)
-            val meta = runCatching { repo.groupMeta(conversationId).getOrNull() }.getOrNull()
-            _state.value = _state.value.copy(loading = false, meta = meta)
+            val meta = repo.groupMeta(conversationId).getOrNull()
+            if (metaReadTicket == ticket && repo.viewerId == owner && repo.attachmentSessionKey() == epoch) {
+                _state.value = _state.value.copy(loading = false, meta = meta)
+            }
         }
     }
 
@@ -171,14 +180,33 @@ class GroupInfoViewModel @Inject constructor(
     }
 
     /** F-MS-19 - server presets 0 · 86 400 · 604 800 · 2 592 000 (route truth). */
-    fun setTtl(ttlSeconds: Int) {
+    fun setTtl(ttlSeconds: Int, reviewed: GroupMeta) {
+        if (_state.value.ttlPending || reviewed.ttlSeconds == ttlSeconds || _state.value.meta != reviewed) return
+        metaReadTicket++
+        _state.value = _state.value.copy(ttlPending = true, loading = false)
+        val owner = repo.viewerId
+        val epoch = repo.attachmentSessionKey()
         viewModelScope.launch {
-            repo.setDisappearingTtl(conversationId, ttlSeconds)
-                .onSuccess { resolved ->
-                    notify(if (resolved > 0) "New messages disappear (${ttlLabel(resolved)})" else "Disappearing messages off")
-                    load()
-                }
-                .onFailure { notify(it.message ?: "Couldn't update disappearing messages", isError = true) }
+            try {
+                repo.setDisappearingTtl(conversationId, ttlSeconds,
+                    app.pulse.domain.model.RoomTimerReview(reviewed.ttlSeconds, reviewed.ttlRevision))
+                    .onSuccess { applied ->
+                        if (repo.viewerId == owner && repo.attachmentSessionKey() == epoch) {
+                            _state.value = _state.value.copy(meta = _state.value.meta?.copy(
+                                ttlSeconds = applied.seconds, ttlRevision = applied.revision))
+                            notify(if (applied.seconds > 0) "New messages disappear (${ttlLabel(applied.seconds)})" else "Disappearing messages off")
+                        }
+                    }
+                    .onFailure {
+                        if (repo.viewerId == owner && repo.attachmentSessionKey() == epoch) {
+                            _state.value = _state.value.copy(meta = null)
+                            notify(it.message ?: "Couldn't update disappearing messages. Review the current timer.", isError = true)
+                        }
+                    }
+            } finally {
+                _state.value = _state.value.copy(ttlPending = false)
+            }
+            if (repo.viewerId == owner && repo.attachmentSessionKey() == epoch) load()
         }
     }
 
@@ -915,9 +943,10 @@ fun GroupInfoScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             TTL_PRESETS.forEach { preset ->
-                                val active = (meta?.ttlSeconds ?: 0) == preset
+                                val active = meta?.ttlSeconds == preset
                                 AssistChip(
-                                    onClick = { viewModel.setTtl(preset) },
+                                    onClick = { meta?.let { viewModel.setTtl(preset, it) } },
+                                    enabled = meta != null && !state.loading && !state.ttlPending && !active,
                                     label = {
                                         Text(
                                             if (preset == 0) "Off" else GroupInfoViewModel.ttlLabel(preset),

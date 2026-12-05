@@ -4,6 +4,8 @@ import { stat } from 'node:fs/promises'
 import path from 'node:path'
 import { requireActionActor, requireActionOwner } from '@/lib/wallet-authorization'
 import { db } from '@/lib/db'
+import { mergePrefs } from '@/lib/prefs-defaults'
+import { isBurstEmoji } from '@/lib/message-emoji-style'
 import { messageDeliveryDecision } from '@/lib/scheduled-delivery'
 import { createAutomationReply, markAutomationNotifyDelivered } from '@/lib/automation-delivery'
 import { threadRootAvailable } from '@/lib/message-visibility'
@@ -291,6 +293,10 @@ export async function POST(req: Request, { params }: RouteCtx) {
   const { id } = await params
 
   const body = await safeJson(req)
+  // A client must never fall back to a named message on this transport.
+  if (Object.hasOwn(body, 'maskSessionId')) {
+    return NextResponse.json({ error: 'Masked sending is unavailable here. Nothing was sent.' }, { status: 409 })
+  }
   const senderId = strField(body.senderId)
   if (!senderId) {
     return NextResponse.json({ error: 'senderId is required.' }, { status: 400 })
@@ -336,7 +342,7 @@ export async function POST(req: Request, { params }: RouteCtx) {
   // Rich message kinds - sticker packs, live location cards, documents and
   // full-screen effects all ride the kind+payload pair (kind defaults to "text").
   const MESSAGE_KINDS = ['text', 'image', 'audio', 'sticker', 'location', 'file', 'poll'] as const
-  const EFFECTS = ['confetti', 'lasers', 'echo', 'sparkles', 'explosive', 'magic'] as const
+  const EFFECTS = ['confetti', 'lasers', 'echo', 'sparkles', 'explosive', 'magic', 'whisperline', 'emoji_burst'] as const
   const kind = strField(body.kind) || 'text'
   if (!(MESSAGE_KINDS as readonly string[]).includes(kind)) {
     return NextResponse.json(
@@ -346,14 +352,22 @@ export async function POST(req: Request, { params }: RouteCtx) {
   }
   let poll: { question: string; options: string[] } | null = null
   let payload: string | null = null
+  let whisperline = false
   if (body.payload !== undefined && body.payload !== null) {
     if (typeof body.payload !== 'object' || Array.isArray(body.payload)) {
       return NextResponse.json({ error: 'payload must be an object.' }, { status: 400 })
     }
     const p = body.payload as Record<string, unknown>
-    if (p.effect === 'explosive' || p.effect === 'magic') {
+    whisperline = p.effect === 'whisperline'
+    if (p.effect === 'explosive' || p.effect === 'magic' || p.effect === 'emoji_burst' || whisperline) {
       if (kind !== 'text' || !strField(body.content) || body.viewOnce === true || Object.keys(p).some(key=>key !== 'effect')) {
         return NextResponse.json({error:'Interactive effects require an ordinary text message.'},{status:400})
+      }
+      if (p.effect === 'emoji_burst' && (body.anon === true || !isBurstEmoji(content))) {
+        return NextResponse.json({ error: 'Choose a reaction object with Incognito off.' }, { status: 400 })
+      }
+      if (whisperline && (conv.isGroup || body.anon === true || strField(body.topicId))) {
+        return NextResponse.json({ error: 'Whisperline is for private chats only.' }, { status: 400 })
       }
     }
     if (['bot', 'webhook', 'webhookName', 'webhookColor'].some(key => Object.hasOwn(p, key))) {
@@ -637,6 +651,25 @@ export async function POST(req: Request, { params }: RouteCtx) {
     }
     if (policy.state === 'cancel') throw new MessageOperationError(403, `Message not sent: ${policy.reason}.`, undefined, policy.reason)
     const expiresAt = policy.expiresAt
+    if (whisperline) {
+      // Read the recipient and their setting in the same SQLite transaction
+      // that creates the note and receipt, never for an acknowledged retry.
+      const room = await tx.conversation.findUnique({ where: { id }, select: { isGroup: true } })
+      const members = await tx.conversationParticipant.findMany({
+        where: { conversationId: id }, take: 3, select: { userId: true },
+      })
+      const peer = members.find(member => member.userId !== senderId)
+      if (!room || room.isGroup || members.length !== 2 || !peer || !members.some(member => member.userId === senderId)) {
+        throw new MessageOperationError(403, 'Whisperline is unavailable in this conversation.')
+      }
+      const recipient = await tx.user.findUnique({ where: { id: peer.userId }, select: { preferences: true } })
+      let allows = false
+      if (recipient) {
+        try { allows = mergePrefs(recipient.preferences ? JSON.parse(recipient.preferences) : null).allowWhisperline }
+        catch { /* Refuse a private note if the preference record cannot be interpreted. */ }
+      }
+      if (!allows) throw new MessageOperationError(403, 'Whisperline is unavailable in this conversation.')
+    }
     if (parentId) {
       const root = await tx.message.findUnique({ where: { id: parentId },
         select: { conversationId: true, deletedAt: true, parentId: true, expiresAt: true } })
@@ -723,8 +756,8 @@ export async function POST(req: Request, { params }: RouteCtx) {
   // (which re-plans with current policy before every retry).
   void deliverLivePush(db, message.id)
 
-  // A poll question is not a bot command or an automation trigger.
-  if (kind !== 'poll') {
+  // Private notes and poll questions do not feed bots, AI, or automations.
+  if (kind !== 'poll' && !whisperline) {
     // Pulse AI companion: fire-and-forget evaluation (DMs + @mentions in groups).
     // Stands down when the deterministic bot engine owns this message, so a
     // single user message never earns two replies.

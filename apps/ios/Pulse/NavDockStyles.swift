@@ -53,6 +53,26 @@ enum PulseDockMetrics {
     static let railWidth: CGFloat = 68
 }
 
+enum PulseDockIconStyle: String, CaseIterable {
+    case classic, outline, solid
+
+    var label: String {
+        switch self {
+        case .classic: return "Classic"
+        case .outline: return "Outline"
+        case .solid: return "Solid"
+        }
+    }
+
+    func symbol(outline: String, filled: String, active: Bool) -> String {
+        switch self {
+        case .classic: return active ? filled : outline
+        case .outline: return outline
+        case .solid: return filled
+        }
+    }
+}
+
 /// One destination in the shared dock model (web NAV_ITEMS :68-73 -
 /// id/label/badge registry; icons are the SF Symbols mirrors already used
 /// by the shipped capsule dock).
@@ -94,6 +114,11 @@ struct PulseDockContext {
     // nav style (the user audit: the three dots only had Settings).
     var onHub: () -> Void = {}
     var incomingSparks = 0
+    var iconStyle: PulseDockIconStyle = .classic
+
+    func glyph(_ destination: PulseNavDestination, active: Bool) -> String {
+        iconStyle.symbol(outline: destination.icon, filled: destination.filled, active: active)
+    }
 
     func badgeCount(for tab: PulseTab) -> Int {
         switch tab {
@@ -299,7 +324,7 @@ struct FloatingTopDock: View {
             context.onTab(item.tab)
         } label: {
             VStack(spacing: 3) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 22, weight: isActive ? .semibold : .regular))
                     .scaleEffect(isActive ? 1.08 : 1)
                     .offset(y: isActive ? -1 : 0)
@@ -427,7 +452,7 @@ struct PillNavDock: View {
             context.onTab(item.tab)
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 17, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
                         if context.badgeCount(for: item.tab) > 0 {
@@ -541,7 +566,7 @@ struct BottomBarDock: View {
             context.onTab(item.tab)
         } label: {
             VStack(spacing: 4) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 22, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
                         if context.badgeCount(for: item.tab) > 0 {
@@ -641,7 +666,7 @@ struct TabBarDock: View {
             context.onTab(item.tab)
         } label: {
             VStack(spacing: 3) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 21, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
                         if context.badgeCount(for: item.tab) > 0 {
@@ -736,7 +761,7 @@ struct FloatingTabBarDock: View {
             context.onTab(item.tab)
         } label: {
             VStack(spacing: 4) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 21, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
                         if context.badgeCount(for: item.tab) > 0 {
@@ -886,7 +911,7 @@ struct RailDock: View {
             context.onTab(item.tab)
         } label: {
             VStack(spacing: 4) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 20, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
                         if context.badgeCount(for: item.tab) > 0 {
@@ -990,7 +1015,7 @@ struct IslandDock: View {
     /// Closed state ≙ web :1021-1035 - active icon + label + grip glyph.
     private var closedPill: some View {
         HStack(spacing: 8) {
-            Image(systemName: activeItem.filled)
+            Image(systemName: context.glyph(activeItem, active: true))
                 .font(.system(size: 22, weight: .semibold))
                 // web :1082 dark truth - the closed-pill icon is amber-400.
                 .foregroundStyle(DockSeasonInk.soft)
@@ -1029,7 +1054,7 @@ struct IslandDock: View {
             withAnimation(.pulse(.pulseSnappy, reduceMotion: context.reduceMotion)) { expanded = false }
         } label: {
             VStack(spacing: 2) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 20, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
                         if context.badgeCount(for: item.tab) > 0 {
@@ -1142,7 +1167,7 @@ struct FloatingDockDock: View {
             context.onTab(item.tab)
         } label: {
             VStack(spacing: 4) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 24, weight: .medium))
                     // The magnify emphasis - the active tile grows while the
                     // rest stay dock-sized (web hover-magnify parity).
@@ -1381,7 +1406,7 @@ struct RadialDock: View {
             withAnimation(.pulse(.pulseSnappy, reduceMotion: context.reduceMotion)) { expanded = false }
         } label: {
             VStack(spacing: 3) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 20, weight: .semibold))
                     // web :1136 - the active leaf icon is amber-600.
                     .foregroundStyle(isActive ? DockSeasonInk.action : Color.white)
@@ -1430,7 +1455,7 @@ struct RadialDock: View {
             withAnimation(.pulse(.pulseSnappy, reduceMotion: context.reduceMotion)) { expanded.toggle() }
         } label: {
             HStack(spacing: 8) {
-                Image(systemName: expanded ? "xmark" : activeItem.filled)
+                Image(systemName: expanded ? "xmark" : context.glyph(activeItem, active: true))
                     .font(.system(size: 18, weight: .bold))
                 if !expanded {
                     Text(activeItem.label)
@@ -1572,7 +1597,7 @@ struct GestureDock: View {
             context.onTab(item.tab)
         } label: {
             HStack(spacing: 10) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(isActive ? DockSeasonInk.soft : PulseTheme.zinc(400))
                     .frame(width: 22)
@@ -1644,7 +1669,7 @@ struct ContextualDock: View {
             context.onTab(item.tab)
         } label: {
             VStack(spacing: 3) {
-                Image(systemName: isActive ? item.filled : item.icon)
+                Image(systemName: context.glyph(item, active: isActive))
                     .font(.system(size: 20, weight: isActive ? .semibold : .regular))
                     .overlay(alignment: .topTrailing) {
                         if context.badgeCount(for: item.tab) > 0 {

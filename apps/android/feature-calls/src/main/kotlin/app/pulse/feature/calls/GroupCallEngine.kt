@@ -197,6 +197,8 @@ class GroupCallEngine @Inject constructor(
     private val peerRemoteDescSet = HashMap<String, Boolean>()
     private val pendingIce = HashMap<String, MutableList<IceCandidateWire>>()
     private val audio = CallAudioManager(context)
+    internal val audioRoute:StateFlow<CallAudioRoute> get()=audio.route
+    internal fun toggleSpeaker():Boolean = ownsCall(generation) && audio.toggleSpeaker()
 
     private var started = false
     val openConversationId: String get() = activeConversationId
@@ -398,11 +400,14 @@ class GroupCallEngine @Inject constructor(
 
     /** Mute/unmute the local mic track (web toggleMic - the wire never learns). */
     fun toggleMic(): Boolean {
-        val track = localAudioTrack
-        val next = !(track?.enabled() ?: _snapshot.value.micEnabled)
-        runCatching { track?.setEnabled(next) }
-        _snapshot.value = _snapshot.value.copy(micEnabled = next)
-        return next
+        if(!ownsCall(generation))return _snapshot.value.micEnabled
+        val track=localAudioTrack ?: return _snapshot.value.micEnabled
+        val actual=runCatching{
+            track.setEnabled(!track.enabled())
+            track.enabled()
+        }.getOrNull() ?: return _snapshot.value.micEnabled
+        _snapshot.value = _snapshot.value.copy(micEnabled=actual)
+        return actual
     }
 
     /** Camera toggle (web toggleCamera - track.enabled flip, video kind only). */

@@ -96,6 +96,7 @@ import kotlinx.coroutines.flow.Flow
 /** Live events pushed by the relay - the UDF event side of the repository. */
 sealed interface PulseEvent {
     data object PrivateFeedsChanged : PulseEvent
+    data object NativeCallAlertsChanged : PulseEvent
     /**
      * Section 13 item 7 - the viewer's settings blob changed on the server
      * (this device's patch echoed back, or another device's write). The prefs
@@ -160,6 +161,29 @@ interface PulsePrefsStore {
     val fxMode: Flow<String>
     val darkOverride: Flow<String>
     val reducedMotion: Flow<Boolean>
+    val raisedContrast:Flow<Boolean> get()=kotlinx.coroutines.flow.flowOf(false)
+    suspend fun setRaisedContrast(value:Boolean){throw UnsupportedOperationException("Contrast is unavailable")}
+    val textSizeFloor:Flow<String> get()=kotlinx.coroutines.flow.flowOf("system")
+    suspend fun setTextSizeFloor(value:String){throw UnsupportedOperationException("Text size is unavailable")}
+    suspend fun readDevicePreferenceBackup(): app.pulse.domain.settings.DevicePreferenceBackup =
+        throw UnsupportedOperationException("Device settings backup unavailable")
+    suspend fun restoreDevicePreferenceBackup(owner: String, expected: app.pulse.domain.settings.DevicePreferenceBackup, value: app.pulse.domain.settings.DevicePreferenceBackup): Boolean {
+        throw UnsupportedOperationException("Device settings restore unavailable")
+    }
+    val messageAlertStyle: Flow<app.pulse.domain.notify.MessageAlertStyle>
+        get() = kotlinx.coroutines.flow.flowOf(app.pulse.domain.notify.MessageAlertStyle())
+    suspend fun setMessageSoundPack(value: app.pulse.domain.notify.MessageSoundPack) {
+        throw UnsupportedOperationException("Sound pack preference unavailable")
+    }
+    suspend fun setMessageVibration(value: app.pulse.domain.notify.MessageVibration) {
+        throw UnsupportedOperationException("Vibration pattern preference unavailable")
+    }
+    val chatPhotoQuality:Flow<String> get()=kotlinx.coroutines.flow.flowOf("balanced")
+    suspend fun setChatPhotoQuality(value:String){throw UnsupportedOperationException("Photo quality is unavailable")}
+    val chatPhotoDownload:Flow<String> get()=kotlinx.coroutines.flow.flowOf("any")
+    suspend fun setChatPhotoDownload(value:String){throw UnsupportedOperationException("Photo downloads are unavailable")}
+    val animationIntensity:Flow<String> get()=kotlinx.coroutines.flow.flowOf("standard")
+    suspend fun setAnimationIntensity(value:String) { throw UnsupportedOperationException("Animation intensity is unavailable") }
     /** Persisted chats-list filter - "all" | "unread" | "groups" (web ChatsListFilter). */
     val chatsListFilter: Flow<String>
     /** Optional user-set gateway origin ("https://host") - null/empty = offline-first. */
@@ -187,6 +211,8 @@ interface PulsePrefsStore {
     val quietStart: Flow<String>
     /** Quiet window end 'HH:mm' 24h LOCAL time - may be < start → overnight (default 07:00). */
     val quietEnd: Flow<String>
+    val quietWindow: Flow<Triple<Boolean, String, String>>
+        get() = kotlinx.coroutines.flow.combine(quietHoursOn, quietStart, quietEnd) { on, start, end -> Triple(on, start, end) }
 
     /**
      * R10-a - biometric App lock (device-local, never rides the server blob):
@@ -262,6 +288,18 @@ class SettingsPersistenceFailure(cause: Throwable) : Exception(
     "Settings could not be saved on this device. Choose the setting again.", cause,
 )
 
+data class ClearOwnMessagesOutcome(val confirmed:Int=0,val alreadyDeleted:Int=0,val outsideWindow:Int=0,val expired:Int=0) {
+    fun summary():String {
+        val parts=buildList {
+            if(confirmed>0)add("Confirmed $confirmed deletions.")
+            if(alreadyDeleted>0)add("$alreadyDeleted already deleted.")
+            if(outsideWindow>0)add("$outsideWindow older messages were left in the chat.")
+            if(expired>0)add("$expired messages had expired.")
+        }
+        return parts.joinToString(" ").ifBlank{"No messages to clear."}
+    }
+}
+
 /** Contract every Pulse data source (remote-first, Room cache) must honor. */
 interface PulseRepository {
     /** Bind the client to a viewer identity (REST userId + socket join). Idempotent per id. */
@@ -283,8 +321,11 @@ interface PulseRepository {
 
     fun observeConversations(query: String = ""): Flow<List<Conversation>>
     fun observeMessages(conversationId: String): Flow<List<Message>>
+    suspend fun anuxeveRoomPresence(room:String):Result<app.pulse.protocol.AnuxeveRoomPresence> =
+        Result.failure(IllegalStateException("Presence unavailable"))
     fun observePresence(): Flow<Set<String>>
     fun events(): Flow<PulseEvent>
+    fun roomMotionReceipts():Flow<app.pulse.domain.model.RoomMotionReceipt> = kotlinx.coroutines.flow.emptyFlow()
 
     /** Live relay connection truth - false = the offline banner tells the truth. */
     fun observeConnected(): Flow<Boolean>
@@ -324,9 +365,14 @@ interface PulseRepository {
      */
     suspend fun login(name: String): Result<User>
     suspend fun anuxeveAuthMode(): Result<Boolean> = Result.failure(UnsupportedOperationException("Account service unavailable"))
-    suspend fun anuxeveAuthStart(action:String,fields:Map<String,String>): Result<app.pulse.protocol.AnuxeveChallengeDto> = Result.failure(UnsupportedOperationException("Account service unavailable"))
+    suspend fun anuxeveAuthStart(action:String,fields:Map<String,String>,expectedOrigin:String?=null): Result<app.pulse.protocol.AnuxeveChallengeDto> = Result.failure(UnsupportedOperationException("Account service unavailable"))
+    data class ProtectedSignupResult(val user:User,val avatarSaved:Boolean)
+    suspend fun anuxeveSignupWithAvatar(fields:Map<String,String>,avatarDataUrl:String?,expectedOrigin:String,expectedColor:String):Result<ProtectedSignupResult> =
+        Result.failure(UnsupportedOperationException("Signup photo is unavailable"))
     suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): Result<User> = Result.failure(UnsupportedOperationException("Account service unavailable"))
-    suspend fun anuxeveAuthReset(fields:Map<String,String>): Result<Unit> = Result.failure(UnsupportedOperationException("Account service unavailable"))
+    suspend fun anuxeveResetStart(email:String,expectedOrigin:String):Result<app.pulse.protocol.AnuxeveChallengeDto> =
+        Result.failure(UnsupportedOperationException("Password recovery unavailable"))
+    suspend fun anuxeveAuthReset(fields:Map<String,String>,expectedOrigin:String): Result<Unit> = Result.failure(UnsupportedOperationException("Account service unavailable"))
 
     /**
      * Identity forget/switch - the stored session credential must not
@@ -344,6 +390,10 @@ interface PulseRepository {
     /** Explicit retry of this owner's rejected intent; preserves its original ID/envelope. */
     suspend fun retryOutboxEntry(clientId: String): Result<Unit> =
         Result.failure(UnsupportedOperationException("Outbox retry is unavailable"))
+
+    /** Retry only the exact failed envelope the manager displayed. */
+    suspend fun retryOutboxEntryIfUnchanged(entry: OutboxEntry): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed outbox retry is unavailable"))
 
     /** Data & Storage manager - drop this owner's held outbox rows. */
     suspend fun clearOutbox()
@@ -408,6 +458,8 @@ interface PulseRepository {
     /** Canonical single-row Seen repair; false means definitive loss of access, never unread. */
     suspend fun refreshMessageReadState(conversationId: String, messageId: String): Result<Boolean> =
         Result.failure(UnsupportedOperationException("Message read state is unavailable"))
+    suspend fun refreshMessageReceiptSnapshot(conversationId: String, messageId: String): Result<app.pulse.domain.sync.MessageReceiptSnapshot> =
+        Result.failure(UnsupportedOperationException("Message read proof is unavailable"))
     /** Replayed per-room invalidation after HTTP settlement, independent of socket delivery. */
     fun observeReadStateRevision(conversationId: String): Flow<Long> = kotlinx.coroutines.flow.flowOf(0L)
     /** Push hints request canonical scoped reads; they never carry accepted counts. */
@@ -426,6 +478,8 @@ interface PulseRepository {
     suspend fun archive(conversationId: String, archived: Boolean): Result<Unit>
     suspend fun block(userId: String): Result<Unit>
     suspend fun unblock(userId: String): Result<Unit>
+    suspend fun unblockReviewed(userId: String, blockedAt: String): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed unblock unavailable."))
     suspend fun report(userId: String, reason: String, details: String?): Result<Unit>
 
     // N10 home-page era (HOMEPAGE-SPEC §8/§14)
@@ -462,6 +516,15 @@ interface PulseRepository {
 
     /** GET /api/stories/{id}/view?requesterId= - owner-only viewers list, oldest first (403 otherwise). */
     suspend fun storyViewers(storyId: String): Result<List<StoryViewer>>
+    suspend fun storyViewerWindow(storyId: String, cursor: String? = null): Result<app.pulse.domain.model.FeedPage<StoryViewer>> =
+        if (cursor == null) storyViewers(storyId).map { app.pulse.domain.model.FeedPage(it.take(100), null, false) }
+        else Result.failure(UnsupportedOperationException("Viewer pagination unavailable."))
+
+    suspend fun storyPublicationAudience(): Result<app.pulse.protocol.StoryAudienceReview?> = Result.success(null)
+    suspend fun publishStoryWithAudience(caption: String, background: String?, imagePath: String?, music: String,
+        videoPath: String?, videoSticker: String, videoFilter: String,
+        audience: app.pulse.protocol.StoryAudienceReview): Result<StoryItem> =
+        Result.failure(UnsupportedOperationException("Reviewed story publication is unavailable."))
 
     /** DELETE /api/stories/{id}?requesterId= - owner-only removal ({ok:true} / 403 / 404). */
     suspend fun deleteStory(storyId: String): Result<Unit>
@@ -492,11 +555,17 @@ interface PulseRepository {
     /** DELETE /api/messages/{id} {requesterId} - sender-gated soft delete. */
     suspend fun deleteMessage(messageId: String): Result<Unit>
 
+    /** An older service can confirm the deletion without authorizing a fresh animation. */
+    suspend fun deleteMessageForPresentation(messageId:String,roomId:String,topicId:String?):Result<Boolean> =
+        deleteMessage(messageId).map { false }
+
     /** Export the room transcript to a .txt file in app cache - returns the file name. */
     suspend fun exportChat(conversationId: String): Result<String>
 
     /** Soft-delete MY OWN non-deleted messages sequentially - returns the cleared count. */
     suspend fun clearMyMessages(conversationId: String): Result<Int>
+    suspend fun clearMyMessagesWithOutcome(conversationId:String):Result<ClearOwnMessagesOutcome> =
+        clearMyMessages(conversationId).map{ClearOwnMessagesOutcome(confirmed=it)}
 
     /** Ephemeral session fence, not a credential; preparation must capture it before suspending. */
     fun attachmentSessionKey(): String? = null
@@ -586,6 +655,9 @@ interface PulseRepository {
     suspend fun saveDraft(conversationId: String, text: String)
     /** Debounced mirror of an already-staged revision; must not reserve a new edit. */
     suspend fun saveStagedDraft(conversationId: String, text: String, token: app.pulse.domain.model.ComposerDraftToken) {}
+
+    /** Open a manager review only for the exact text the owner just selected. */
+    suspend fun captureDraftReview(storageKey: String, displayedText: String): app.pulse.domain.model.ComposerDraftToken? = null
 
     /** Manager deletion may consume only the displayed text and captured revision. */
     suspend fun clearDraftIfUnchanged(token: app.pulse.domain.model.ComposerDraftToken, text: String): Boolean = false
@@ -685,6 +757,8 @@ interface PulseRepository {
 
     /** POST /api/uploads {dataUrl} → the stored filePath (media send URLs ride it). */
     suspend fun uploadMedia(dataUrl: String): Result<String>
+    suspend fun uploadStoryPhoto(dataUrl:String,clientKey:String):Result<String> =
+        Result.failure(UnsupportedOperationException("Story photo upload unavailable"))
 
     /** Forward = re-POST the source's content + media fields into the target conversation. */
     suspend fun forwardMessage(targetConversationId: String, source: Message): Result<Message>
@@ -694,6 +768,14 @@ interface PulseRepository {
 
     /** GET /api/conversations/{id}?userId= - detail incl. members (read watermarks); upserts Room. */
     suspend fun conversationDetail(conversationId: String): Result<Conversation>
+
+    /** Read-only authorization of an exact ringing notification; never joins. */
+    suspend fun confirmNativeCallAlert(alert:app.pulse.domain.model.NativeCallAlert):Result<Long> =
+        nativeCallAlertState(alert).mapCatching{checkNotNull(it){"Call alert unavailable."}}
+
+    /** Success(null) alone is a scoped authoritative "not ringing" verdict. */
+    suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):Result<Long?> =
+        Result.failure(IllegalStateException("Call alert unavailable."))
 
     /**
      * Send a MEDIA message (image/file) - online-only, NEVER queued (spec §1.2:
@@ -717,6 +799,8 @@ interface PulseRepository {
     ): Result<Message>
 
     /** GET /api/uploads/{file} → bytes saved under cacheDir/downloads - returns the absolute path. */
+    suspend fun downloadChatGif(path: String): Result<ByteArray> =
+        Result.failure(IllegalStateException("GIF unavailable"))
     suspend fun downloadMedia(filePath: String): Result<String>
 
     /** Reply counts for river parent bubbles ("N replies ↳") - one batched Room query. */
@@ -815,6 +899,9 @@ interface PulseRepository {
 
     /** PATCH /api/conversations/{id}/disappearing { ttlSeconds } - presets 0/86400/604800/2592000. */
     suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int): Result<Int>
+    suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int,
+        reviewed: app.pulse.domain.model.RoomTimerReview): Result<app.pulse.domain.model.RoomTimerReview> =
+        Result.failure(UnsupportedOperationException("Review the current disappearing-message timer."))
 
     /** PATCH /api/conversations/{id}/slow-mode { seconds } - admin-only; presets 0/5/10/30/60/300. */
     suspend fun setSlowMode(conversationId: String, seconds: Int): Result<Int>
@@ -854,6 +941,33 @@ interface PulseRepository {
         topicId: String? = null,
         draftToken: app.pulse.domain.model.ComposerDraftToken? = null,
     ): Result<SendReceipt>
+
+    /** Only the authenticated owner may list the room’s current and past masks. */
+    suspend fun ownedMaskSessions(roomId: String, before: String? = null): Result<app.pulse.domain.model.OwnedMaskPage> =
+        Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
+
+    /** Durable owner-and-room start, never automatically resubmitted after a restart. */
+    suspend fun pendingOwnedMaskStart(roomId: String): Result<Pair<String, String>?> =
+        Result.failure(UnsupportedOperationException("Mask journal is unavailable."))
+
+    suspend fun finishOwnedMaskStart(roomId: String, avatar: String, clientId: String): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Mask journal is unavailable."))
+
+    suspend fun startOwnedMask(roomId: String, avatar: String, clientId: String): Result<app.pulse.domain.model.OwnedMaskSession> =
+        Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
+
+    suspend fun endOwnedMask(selection: app.pulse.domain.model.OwnedMaskSelection, reveal: Boolean): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
+
+    suspend fun reconcileMaskReveals(roomId: String, references: List<app.pulse.protocol.NativeMaskRevealReference>): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
+
+    /** Queues plain group text under an explicit owned mask; never substitutes a named send. */
+    suspend fun enqueueMaskedText(
+        selection: app.pulse.domain.model.OwnedMaskSelection,
+        body: String,
+        draftToken: app.pulse.domain.model.ComposerDraftToken?,
+    ): Result<SendReceipt> = Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
 
     // Wave 2 messaging depth (spec WAVE2 §0 - all routes exist on the wire)
 
@@ -978,6 +1092,12 @@ interface PulseRepository {
     /** POST /api/push/register { userId, platform: 'android', token } - upsert the FCM token. */
     suspend fun registerPushToken(userId: String, token: String): Result<Unit>
 
+    /** Frozen account/transport context for device policy registration. */
+    fun pushRegistrationScope(): app.pulse.domain.push.PushRegistrationScope? = null
+    suspend fun registerDevicePush(scope: app.pulse.domain.push.PushRegistrationScope, token: String,
+        quietHours: app.pulse.domain.push.PushQuietHours?): Result<Unit> =
+        Result.failure(IllegalStateException("Device policy registration unavailable"))
+
     /** DELETE /api/push/register { token } - unregister (token rotation/sign-out). */
     suspend fun unregisterPushToken(token: String): Result<Unit>
 
@@ -1028,8 +1148,20 @@ interface PulseRepository {
     suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion> = Result.failure(UnsupportedOperationException("Bilateral deletion unavailable"))
     suspend fun anuxeveGlobalPage(before:String):Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
     suspend fun anuxeveGlobalAction(action:app.pulse.protocol.AnuxeveGlobalAction):Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
+    suspend fun trophyShelf(subject: String): Result<app.pulse.protocol.TrophyShelfState?> = Result.success(null)
+    suspend fun makeTrophyShelfPrivate(subject:String,revision:Long):Result<app.pulse.protocol.TrophyShelfState> =
+        Result.failure(UnsupportedOperationException("Trophy shelf privacy unavailable"))
+
+    suspend fun saveTrophyShelf(subject: String, revision: Long, visibility: String, featured: String): Result<app.pulse.protocol.TrophyShelfState> =
+        Result.failure(UnsupportedOperationException("Trophy shelf unavailable."))
+
+    suspend fun profileVerification(subject: String): Result<app.pulse.domain.model.VerificationBadge?> =
+        Result.success(null)
     suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?> = Result.success(null)
     suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
+    suspend fun nativePriorityContacts(after:String?=null):Result<app.pulse.protocol.NativePriorityList> =
+        Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
+
     suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
     suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long): Result<app.pulse.protocol.NativePriorityContact> =
@@ -1042,21 +1174,45 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip): Result<ByteArray> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
+    suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
+        Result.success(null)
+    suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long):Result<app.pulse.protocol.ProfileSoundtrack> =
+        Result.failure(UnsupportedOperationException("Soundtrack sharing unavailable"))
+
+    suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long): Result<app.pulse.protocol.ProfileSoundtrack> =
+        Result.failure(UnsupportedOperationException("Custom soundtrack unavailable"))
+    suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip): Result<ByteArray> =
+        Result.failure(UnsupportedOperationException("Custom soundtrack unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
     suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings):Result<app.pulse.protocol.AnuxeveWorldReceipt> = Result.failure(UnsupportedOperationException("Profile world unavailable"))
-    suspend fun anuxeveSupport(ticketId:String?=null):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))
+    suspend fun anuxeveSupport(ticketId:String?=null,cursor:String?=null):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))
     suspend fun anuxeveSupportWrite(input:app.pulse.protocol.AnuxeveSupportWrite):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))
+    suspend fun anuxeveSupportPending(): app.pulse.protocol.AnuxeveSupportOperation? = throw UnsupportedOperationException("Support recovery unavailable")
+    suspend fun recordAnuxeveSupportPending(input: app.pulse.protocol.AnuxeveSupportOperation): Unit = throw UnsupportedOperationException("Support recovery unavailable")
+    suspend fun forgetAnuxeveSupportPending(input: app.pulse.protocol.AnuxeveSupportOperation): Unit = throw UnsupportedOperationException("Support recovery unavailable")
+    suspend fun anuxeveSupportOperation(input: app.pulse.protocol.AnuxeveSupportOperation): Result<app.pulse.protocol.AnuxeveSupportOperationReceipt> =
+        Result.failure(UnsupportedOperationException("Support recovery unavailable"))
     suspend fun anuxeveAnalytics(days:Int):Result<app.pulse.protocol.AnuxeveAnalyticsReceipt> = Result.failure(UnsupportedOperationException("Analytics unavailable"))
     suspend fun anuxeveUploadQuota():Result<app.pulse.protocol.AnuxeveUploadQuota> = Result.failure(UnsupportedOperationException("Upload allowance unavailable"))
-    suspend fun anuxeveSecurity(revoke:Boolean):Result<app.pulse.protocol.AnuxeveSecurityReceipt> = Result.failure(UnsupportedOperationException("Account security unavailable"))
+    suspend fun anuxeveSecurity(revoke:Boolean,review:String?=null):Result<app.pulse.protocol.AnuxeveSecurityReceipt> = Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?> = Result.success(null)
     suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?> = Result.success(null)
     suspend fun anuxeveExpressionSave(style:app.pulse.protocol.AnuxeveProfileExpression):Result<app.pulse.protocol.AnuxeveExpressionReceipt> = Result.failure(UnsupportedOperationException("Profile expression unavailable"))
-    suspend fun starlinkGraph(storyId:String):Result<app.pulse.protocol.StarlinkGraph?> = Result.success(null)
+    suspend fun starlinkGraph(storyId:String,candidateCursor:String?=null):Result<app.pulse.protocol.StarlinkGraph?> = Result.success(null)
+    suspend fun openLinkedStory(rootId:String,targetId:String,authorId:String):Result<StoryItem> =
+        Result.failure(UnsupportedOperationException("Story unavailable."))
     suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean):Result<app.pulse.protocol.StarlinkGraph> = Result.failure(UnsupportedOperationException("Starlink unavailable"))
     suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> = Result.success(null)
     suspend fun anuxeveDiscoverySave(pref:app.pulse.protocol.AnuxeveDiscoveryPreference):Result<app.pulse.protocol.AnuxeveDiscoverySettings> = Result.failure(UnsupportedOperationException("Discovery unavailable"))
-    suspend fun anuxeveDiscover(scope:String,query:String,after:String):Result<app.pulse.protocol.AnuxeveDiscoveryPage> = Result.failure(UnsupportedOperationException("Discovery unavailable"))
+    suspend fun nativeActivity(subject:String):Result<app.pulse.protocol.AnuxeveActivityPresence> =
+        Result.failure(IllegalStateException("Activity unavailable"))
+    suspend fun setNativeActivitySharing(sharing:Boolean,revision:Long,id:String):Result<app.pulse.protocol.AnuxeveActivityPresence> =
+        Result.failure(IllegalStateException("Activity unavailable"))
+
+    suspend fun discoveryBoost():Result<app.pulse.protocol.DiscoveryBoostReceipt?> = Result.success(null)
+    suspend fun setDiscoveryBoost(active:Boolean,revision:Long,clientId:String):Result<app.pulse.protocol.DiscoveryBoostReceipt> =
+        Result.failure(UnsupportedOperationException("Worldwide boost unavailable"))
+    suspend fun anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?=null,proofRevision:Long?=null):Result<app.pulse.protocol.AnuxeveDiscoveryPage> = Result.failure(UnsupportedOperationException("Discovery unavailable"))
 
     /** GET /api/users/{id}/safety?userId= - 12×5 digits + this viewer's verify stamp. */
     suspend fun safetyState(peerId: String): Result<SafetyState>

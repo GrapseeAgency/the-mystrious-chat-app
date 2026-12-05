@@ -5,67 +5,195 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveCircles
 import app.pulse.protocol.AnuxeveCirclePeer
 import kotlinx.coroutines.*
 
+private fun AnuxeveCirclePeer.displayName(): String {
+    val handle = username?.takeIf { it.isNotBlank() }?.let { "@$it" }
+    return listOfNotNull(name.takeIf { it.isNotBlank() }, handle).joinToString(" · ").ifBlank { "Connection" }
+}
+
+private data class CircleSaveReview(val page: AnuxeveCircles, val mode: String, val ids: List<String>)
+
+private data class CirclePageRequest(val sequence: Long, val search: String, val after: String)
+
 @Composable
-internal fun AnuxeveCirclesPanel(repository:PulseRepository,owner:String,modifier:Modifier=Modifier){
- val epoch=repository.attachmentSessionKey()
- val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
- fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
- var expanded by remember(bound,epoch){mutableStateOf(false)}
- var data by remember(bound,epoch){mutableStateOf<AnuxeveCircles?>(null)}
- var mode by remember(bound,epoch){mutableStateOf("peers")}
- var selected by remember(bound,epoch){mutableStateOf<List<AnuxeveCirclePeer>>(emptyList())}
- var search by remember(bound,epoch){mutableStateOf("")}
- var after by remember(bound,epoch){mutableStateOf("")}
- var request by remember(bound,epoch){mutableStateOf(0)}
- var busy by remember(bound,epoch){mutableStateOf(false)}
- var error by remember(bound,epoch){mutableStateOf<String?>(null)}
- val scope=rememberCoroutineScope()
- LaunchedEffect(bound,epoch,expanded,request){
-  if(!expanded||!current())return@LaunchedEffect
-  val result=bound.anuxeveCircles(search,after)
-  currentCoroutineContext().ensureActive();if(!current())return@LaunchedEffect
-  result.fold(onSuccess={r->
-   if(r==null)error="Story circles unavailable."
-   else if(data!=null&&data?.revision!=r.revision)error="Settings changed elsewhere. Reload saved settings."
-   else{if(data==null){mode=r.mode;selected=r.selected};data=r;error=null}
-  },onFailure={error=it.message?:"Could not load circles."})
- }
- Column(modifier.fillMaxWidth().padding(vertical=8.dp).profileSeasonalPanel().padding(12.dp)){
-  TextButton(onClick={expanded=!expanded}){Text("Story audience & close friends", color = BotanicalChrome.accent)}
-  if(expanded){
-   val r=data
-   if(r==null&&error==null)CircularProgressIndicator(color=BotanicalChrome.accent)
-   if(r!=null){
-    Text("The default applies to new stories. Changes to your close friends list also affect active close-friends stories.",color=MirrorArt.TextSoft)
-    listOf("peers" to "Connections","close" to "Close friends","private" to "Only me").forEach{(key,label)->
-     Row{RadioButton(selected=mode==key,onClick={mode=key},enabled=!busy,colors=RadioButtonDefaults.colors(selectedColor=BotanicalChrome.accent,unselectedColor=BotanicalChrome.muted));Text(label,modifier=Modifier.padding(top=14.dp),color=MirrorArt.Text)}
+internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, modifier: Modifier = Modifier) {
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val scope = rememberCoroutineScope()
+    var foreground by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
+    var foregroundEpoch by remember(lifecycle, bound, epoch) { mutableStateOf(0L) }
+    var expanded by remember(bound, epoch) { mutableStateOf(false) }
+    var baseline by remember(bound, epoch) { mutableStateOf<AnuxeveCircles?>(null) }
+    var page by remember(bound, epoch) { mutableStateOf<AnuxeveCircles?>(null) }
+    var mode by remember(bound, epoch) { mutableStateOf("peers") }
+    var selected by remember(bound, epoch) { mutableStateOf<List<AnuxeveCirclePeer>>(emptyList()) }
+    var search by remember(bound, epoch) { mutableStateOf("") }
+    var pending by remember(bound, epoch) { mutableStateOf<CirclePageRequest?>(null) }
+    var sequence by remember(bound, epoch) { mutableStateOf(0L) }
+    var review by remember(bound, epoch) { mutableStateOf<CircleSaveReview?>(null) }
+    var busy by remember(bound, epoch) { mutableStateOf(false) }
+    var conflict by remember(bound, epoch) { mutableStateOf(false) }
+    var error by remember(bound, epoch) { mutableStateOf<String?>(null) }
+
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
+    fun visible() = current() && expanded && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    fun matchesDraft(receipt: AnuxeveCircles) = mode == receipt.mode &&
+        selected.map { it.id }.toSet() == receipt.selected.map { it.id }.toSet()
+    fun clearPage() { pending = null; page = null }
+    fun startPage(after: String = "") {
+        if (!visible() || busy || conflict) return
+        page = null; error = null
+        pending = CirclePageRequest(++sequence, search, after)
     }
-    Text("Close friends · ${selected.size}/100",color=MirrorArt.Text)
-    selected.forEach{p->Row{Text(p.name,modifier=Modifier.weight(1f).padding(top=12.dp),color=MirrorArt.Text);TextButton(onClick={selected=selected.filterNot{it.id==p.id}},enabled=!busy){Text("Remove")}}}
-    OutlinedTextField(value=search,onValueChange={search=it.take(64)},singleLine=true,label={Text("Search accepted connections")},modifier=Modifier.fillMaxWidth(),enabled=!busy)
-    TextButton(onClick={after="";request++},enabled=!busy){Text("Search")}
-    r.candidates.filter{p->selected.none{it.id==p.id}}.forEach{p->
-     Row{Text(p.name,modifier=Modifier.weight(1f).padding(top=12.dp),color=MirrorArt.Text);TextButton(onClick={if(selected.size<100)selected=selected+p},enabled=!busy&&selected.size<100){Text("Add")}}
+
+    DisposableEffect(lifecycle, bound, epoch) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> foreground = true
+                Lifecycle.Event.ON_PAUSE -> {
+                    foreground = false
+                    foregroundEpoch++
+                    review = null
+                    clearPage()
+                }
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
     }
-    r.nextCursor?.let{cursor->TextButton(onClick={after=cursor;request++},enabled=!busy){Text("More connections")}}
-    Button(onClick={
-     if(!current()||busy)return@Button
-     busy=true;error=null
-     val requestedMode=mode;val ids=selected.map{it.id}
-     scope.launch{try{
-      val result=bound.anuxeveCirclesSave(requestedMode,r.revision,ids)
-      currentCoroutineContext().ensureActive();if(!current())return@launch
-      result.fold(onSuccess={data=it;mode=it.mode;selected=it.selected;after="";search=""},onFailure={error=it.message?:"Save not confirmed."})
-     }finally{busy=false}}
-    },enabled=!busy&&error==null){Text(if(busy)"Saving…" else "Save audience")}
-   }
-   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
-   TextButton(onClick={data=null;after="";error=null;request++},enabled=!busy){Text("Reload saved settings")}
-  }
- }
+    LaunchedEffect(bound, epoch, expanded, foreground, busy) {
+        if (visible() && !busy && pending == null && page == null && error == null) startPage()
+    }
+    LaunchedEffect(bound, epoch, pending) {
+        val request = pending ?: return@LaunchedEffect
+        val phase = foregroundEpoch
+        if (!visible()) return@LaunchedEffect
+        val result = bound.anuxeveCircles(request.search, request.after)
+        currentCoroutineContext().ensureActive()
+        if (!visible() || foregroundEpoch != phase || pending != request || search != request.search) return@LaunchedEffect
+        pending = null
+        result.fold(onSuccess = { receipt ->
+            if (receipt == null) {
+                error = "Story circles unavailable."
+            } else {
+                val original = baseline
+                val dirty = original != null && !matchesDraft(original)
+                val matchesSaved = matchesDraft(receipt)
+                if (dirty && original?.revision != receipt.revision && !matchesSaved) {
+                    conflict = true
+                    error = "Saved settings changed elsewhere. Reload to discard this draft."
+                } else {
+                    if (!dirty || matchesSaved) { mode = receipt.mode; selected = receipt.selected }
+                    baseline = receipt
+                    page = receipt
+                }
+            }
+        }, onFailure = { error = it.message ?: "Could not load circles." })
+    }
+
+    fun save(request: CircleSaveReview) {
+        val saved = baseline ?: return
+        if (!visible() || busy || conflict || error != null || page !== request.page ||
+            saved.revision != request.page.revision || request.mode != mode ||
+            request.ids != selected.map { it.id } || matchesDraft(saved)) return
+        val phase = foregroundEpoch
+        busy = true; clearPage(); error = null
+        scope.launch {
+            try {
+                val result = bound.anuxeveCirclesSave(request.mode, saved.revision, request.ids)
+                currentCoroutineContext().ensureActive()
+                if (!current() || phase != foregroundEpoch || !visible()) return@launch
+                result.fold(onSuccess = {
+                    baseline = it; mode = it.mode; selected = it.selected; search = ""; page = it
+                }, onFailure = { error = "Save not confirmed. Check saved settings before retrying." })
+            } finally { busy = false }
+        }
+    }
+    review?.let { request ->
+        if (visible() && page === request.page) {
+            val before = request.page.selected.map { it.id }.toSet()
+            val after = request.ids.toSet()
+            val label = when (request.mode) {
+                "close" -> "Close friends"
+                "private" -> "Only me"
+                else -> "Connections"
+            }
+            AlertDialog(
+                onDismissRequest = { review = null },
+                title = { Text("Save story audience?") },
+                text = {
+                    Text("Default for new stories: $label. Adding ${(after - before).size} and removing ${(before - after).size} close friends. These membership changes also affect active close-friends stories.")
+                },
+                confirmButton = { TextButton(onClick = { review = null; save(request) }) { Text("Save audience") } },
+                dismissButton = { TextButton(onClick = { review = null }) { Text("Keep editing") } },
+            )
+        }
+    }
+
+    Column(modifier.fillMaxWidth().padding(vertical = 8.dp).profileSeasonalPanel().padding(12.dp)) {
+        TextButton(enabled = !busy, onClick = { expanded = !expanded; clearPage(); if (!conflict) error = null }) {
+            Text("Story audience & close friends", color = BotanicalChrome.accent)
+        }
+        if (!expanded || !foreground || !current()) return@Column
+        val saved = baseline
+        val shown = page
+        val editable = shown != null && !busy && !conflict && error == null
+        if (pending != null || (saved == null && error == null)) CircularProgressIndicator(color = BotanicalChrome.accent)
+        if (saved != null && !conflict) {
+            Text("The default applies to new stories. Changes to your close friends list also affect active close-friends stories.", color = MirrorArt.TextSoft)
+            listOf("peers" to "Connections", "close" to "Close friends", "private" to "Only me").forEach { (key, label) ->
+                Row {
+                    RadioButton(selected = mode == key, onClick = { mode = key }, enabled = editable,
+                        colors = RadioButtonDefaults.colors(selectedColor = BotanicalChrome.accent, unselectedColor = BotanicalChrome.muted))
+                    Text(label, modifier = Modifier.padding(top = 14.dp), color = MirrorArt.Text)
+                }
+            }
+            Text("Close friends · ${selected.size}/100", color = MirrorArt.Text)
+            if (shown != null) selected.forEach { peer ->
+                Row {
+                    Text(peer.displayName(), modifier = Modifier.weight(1f).padding(top = 12.dp), color = MirrorArt.Text)
+                    TextButton(onClick = { selected = selected.filterNot { it.id == peer.id } }, enabled = editable) { Text("Remove") }
+                }
+            }
+            OutlinedTextField(value = search, onValueChange = {
+                if (it.toByteArray(Charsets.UTF_8).size <= 256) { search = it; clearPage(); error = null }
+            }, singleLine = true, label = { Text("Search accepted connections") }, modifier = Modifier.fillMaxWidth(), enabled = !busy)
+            TextButton(onClick = { startPage() }, enabled = !busy) { Text("Search") }
+            if (shown != null) {
+                shown.candidates.filter { p -> selected.none { it.id == p.id } }.forEach { peer ->
+                    Row {
+                        Text(peer.displayName(), modifier = Modifier.weight(1f).padding(top = 12.dp), color = MirrorArt.Text)
+                        TextButton(onClick = {
+                            if (visible() && page === shown && !busy && selected.size < 100 &&
+                                selected.none { it.id == peer.id }) selected = selected + peer
+                        }, enabled = editable && selected.size < 100) { Text("Add") }
+                    }
+                }
+                shown.nextCursor?.let { cursor ->
+                    TextButton(onClick = { if (page === shown) startPage(cursor) }, enabled = editable) { Text("More connections") }
+                }
+            }
+            Button(onClick = {
+                if (!editable || !visible() || busy || page !== shown || shown == null ||
+                    baseline?.revision != saved.revision || matchesDraft(saved)) return@Button
+                review = CircleSaveReview(shown, mode, selected.map { it.id })
+            }, enabled = editable && !matchesDraft(saved)) { Text(if (busy) "Saving…" else "Review audience") }
+        }
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (error != null && !conflict) TextButton(onClick = { startPage() }, enabled = !busy) { Text("Retry") }
+        if (saved != null || conflict) {
+            TextButton(onClick = {
+                baseline = null; selected = emptyList(); mode = "peers"; conflict = false; startPage()
+            }, enabled = !busy) { Text("Discard draft and reload saved settings") }
+        }
+    }
 }

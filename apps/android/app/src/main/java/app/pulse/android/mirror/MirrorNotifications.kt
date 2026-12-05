@@ -27,7 +27,8 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.takeWhile
 
 @Composable
-internal fun MirrorNotifications(repository:PulseRepository,owner:String,conversations:List<Conversation>,onOpenRoom:(String)->Unit,onOpenProfile:(String)->Unit){
+internal fun MirrorNotifications(repository:PulseRepository,owner:String,conversations:List<Conversation>,
+    inboxConfirmed:Boolean?,retryInbox:()->Unit,onOpenRoom:(String)->Unit,onOpenProfile:(String)->Unit){
     val epoch=repository.attachmentSessionKey()
     val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
     var page by remember(bound,epoch){mutableStateOf<AnuxeveConnectionsDto?>(null)}
@@ -41,7 +42,8 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     val busy = pending != null
     var retry by remember(bound,epoch){mutableStateOf(0)}
     val scope=rememberCoroutineScope()
-    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val lifecycleOwner=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycle by lifecycleOwner.currentStateFlow.collectAsState()
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
     LaunchedEffect(bound,epoch,after,retry,busy,lifecycle,outgoing){
         if(busy || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
@@ -50,7 +52,8 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         bound.connectionRefreshes().takeWhile { current() && cursor == after && sent == outgoing }.collect {
             val result = if (sent) bound.anuxeveOutgoingSparks(cursor) else bound.anuxeveIncomingSparks(cursor)
             currentCoroutineContext().ensureActive()
-            if (!current() || cursor != after || sent != outgoing || busy) return@collect
+            if (!current() || cursor != after || sent != outgoing || busy ||
+                !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@collect
             result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh Spark requests."})
             loading=false
             delay(1500)
@@ -140,12 +143,19 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = foreground),
                             border = BorderStroke(1.dp, if (sending) foreground else BotanicalChrome.border),
                             onClick = {
-                                if (!current() || busy || error != null) return@OutlinedButton
+                                if (!current() || busy || error != null ||
+                                    !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) ||
+                                    page?.connections?.none { it.peerId==entry.peerId && it.revision==entry.revision } != false) return@OutlinedButton
+                                val reviewedCursor=after
+                                val reviewedSent=outgoing
                                 pending = entry.peerId to action
                                 actionError = null
                                 confirmed = null
                                 scope.launch {
                                     try {
+                                        if(!current()||after!=reviewedCursor||outgoing!=reviewedSent||
+                                            !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)||
+                                            page?.connections?.none{it.peerId==entry.peerId&&it.revision==entry.revision} != false)return@launch
                                         val result = bound.anuxeveChange(entry.peerId, action, entry.revision)
                                         currentCoroutineContext().ensureActive()
                                         if (!current()) return@launch
@@ -202,7 +212,20 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
             }
         }
         item { Text("Unread conversations", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text) }
-        if (unread.isEmpty()) item {
+        if(inboxConfirmed==null){
+            item { NotificationCard {
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
+                    CircularProgressIndicator(Modifier.size(18.dp),color=accent)
+                    Text("Checking unread conversations…",color=supporting)
+                }
+            } }
+        } else if(inboxConfirmed==false){
+            item { NotificationCard {
+                Text(if(unread.isEmpty()) "Couldn’t confirm unread conversations."
+                    else "Couldn’t refresh. Showing saved unread conversations.",color=supporting)
+                TextButton(onClick=retryInbox){Text("Retry conversations",color=accent)}
+            } }
+        } else if (unread.isEmpty()) item {
             NotificationCard {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     MirrorLucideIcon("LCheck", tint = accent, modifier = Modifier.size(18.dp))

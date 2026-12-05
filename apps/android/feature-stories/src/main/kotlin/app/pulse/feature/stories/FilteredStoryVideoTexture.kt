@@ -37,6 +37,7 @@ internal class FilteredStoryVideoTexture(
     context: Context,
     private val localPath: String,
     filter: String,
+    private val needsAudioFocus:Boolean,
     private val onPrepared: (MediaPlayer?, Float?) -> Unit,
     private val onFailure: () -> Unit,
     private val onComplete: () -> Unit,
@@ -72,7 +73,7 @@ internal class FilteredStoryVideoTexture(
     fun play(): Boolean {
         val active = player ?: return false
         if (!prepared || destroyed) return false
-        if (!focusHeld) {
+        if (needsAudioFocus && !focusHeld) {
             focusHeld = focus.acquire()
             if (!focusHeld) return false
         }

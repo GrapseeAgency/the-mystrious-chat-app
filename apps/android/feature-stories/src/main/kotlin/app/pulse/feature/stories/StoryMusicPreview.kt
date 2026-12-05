@@ -13,13 +13,15 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.sin
 
 /** Explicit original ambient audio. Video playback can loop the motif without taking a second audio focus lease. */
 @Composable
-fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: (Boolean) -> Unit = {}) {
+fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivacy:StoryAudioPrivacy?=null,
+                      onAudible: (Boolean) -> Unit = {}) {
     val frequencies = when(track) {
         "dawn" -> doubleArrayOf(130.8128,164.8138,195.9977,261.6256)
         "tide" -> doubleArrayOf(110.0,146.8324,164.8138,220.0)
@@ -27,6 +29,7 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: 
         else -> return
     }
     val context = LocalContext.current
+    val privacy=audioPrivacy ?: rememberStoryAudioPrivacy()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var playing by remember(track) { mutableStateOf(false) }
     var failed by remember(track) { mutableStateOf(false) }
@@ -36,7 +39,18 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: 
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             var output: AudioTrack? = null
             val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
-            val focus = StoryAudioFocus(context, attributes, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) { playing = false }
+            fun silence(){
+                output?.let{player->runCatching{player.setVolume(0f);player.pause()}}
+                playing=false
+                onPlayback(false)
+            }
+            val release=privacy.claim(::silence)
+            if(release==null){failed=true;playing=false;return@repeatOnLifecycle}
+            val handler=android.os.Handler(android.os.Looper.getMainLooper())
+            var focusCurrent=true
+            val focus = StoryAudioFocus(context, attributes, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) {
+                handler.post{if(focusCurrent)silence()}
+            }
             var granted = false
             try {
                 if (!mixWithVideo) {
@@ -52,6 +66,8 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: 
                         (signal*envelope*0.16*Short.MAX_VALUE).toInt().toShort()
                     }
                 }
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(!playing||!privacy.watching)return@repeatOnLifecycle
                 val format = AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
                 val player = AudioTrack(attributes, format, samples.size * 2, AudioTrack.MODE_STATIC,
@@ -66,12 +82,14 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, onAudible: 
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (_: Exception) { failed = true }
             finally {
-                output?.let { runCatching { it.stop() }; it.release() }
+                focusCurrent=false
+                output?.let { runCatching { it.stop() }; runCatching { it.release() } }
+                release()
                 onPlayback(false)
                 if (granted) focus.release()
                 playing = false
             }
         }
     }
-    TextButton(onClick = { failed = false; playing = !playing }) { Text(if (playing) "Stop" else if (failed) "Retry sound" else "Play music") }
+    TextButton(onClick = { failed = false; playing = !playing }, enabled=privacy.watching) { Text(if (playing) "Stop" else if (failed) "Retry sound" else "Play music") }
 }

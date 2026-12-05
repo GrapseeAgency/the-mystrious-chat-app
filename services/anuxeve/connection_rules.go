@@ -126,24 +126,23 @@ func mayAutoAccept(ctx context.Context, tx *sql.Tx, sender, recipient, signal st
 	return true, nil
 }
 
-// Relation acceptance retires prior grants without exposing whether one was
-// used. Their revisions survive, so a delayed save cannot re-enable a rule.
-func clearConnectionRules(ctx context.Context, tx *sql.Tx, low, high string) error {
-	_, err := tx.ExecContext(ctx, `UPDATE connection_accept_rules SET signal='off',
-		revision=CASE WHEN revision<9223372036854775807 THEN revision+1 ELSE revision END
-		WHERE signal<>'off' AND ((owner_id=$1 AND peer_id=$2) OR (owner_id=$2 AND peer_id=$1))`, low, high)
+// Close the reviewed window for enabling a future rule whenever a pair
+// returns to none. Existing grants remain armed after a decline/cancel unless
+// the connection was accepted, which consumes grants in both directions.
+func retireConnectionRuleWindow(ctx context.Context, tx *sql.Tx, low, high string, accepted bool) error {
+	_, err := tx.ExecContext(ctx, `INSERT INTO connection_accept_rules(owner_id,peer_id,signal,revision)
+		VALUES($1,$2,'off',1),($2,$1,'off',1)
+		ON CONFLICT(owner_id,peer_id) DO UPDATE SET signal='off',revision=CASE
+		WHEN connection_accept_rules.revision<9223372036854775807 THEN connection_accept_rules.revision+1
+		ELSE connection_accept_rules.revision END
+		WHERE $3::boolean OR connection_accept_rules.signal='off'`, low, high, accepted)
 	return err
 }
 
 // Blocking revokes both grants and retires stale edits even for previously
 // unconfigured pairs.
 func blockConnectionRules(ctx context.Context, tx *sql.Tx, low, high string) error {
-	_, err := tx.ExecContext(ctx, `INSERT INTO connection_accept_rules(owner_id,peer_id,signal,revision)
-		VALUES($1,$2,'off',1),($2,$1,'off',1)
-		ON CONFLICT(owner_id,peer_id) DO UPDATE SET signal='off',revision=CASE
-		WHEN connection_accept_rules.revision<9223372036854775807 THEN connection_accept_rules.revision+1
-		ELSE connection_accept_rules.revision END`, low, high)
-	return err
+	return retireConnectionRuleWindow(ctx, tx, low, high, true)
 }
 
 type connectionRuleListItem struct {

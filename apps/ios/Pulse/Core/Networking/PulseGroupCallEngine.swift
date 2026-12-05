@@ -134,6 +134,8 @@ public final class PulseGroupCallEngine: ObservableObject {
     private var pendingRing = false
     private var ringTask: Task<Void, Never>?
     private var ownsAudioSession = false
+    private let audioOwner:UUID
+    @Published private(set) var audioRoute=PulseCallRoute()
     private var sharedAudio: RTCAudioTrack?
     private var cameraLive = false
     private var joinedConv: String?
@@ -168,8 +170,8 @@ public final class PulseGroupCallEngine: ObservableObject {
         connectedProvider: @escaping () -> Bool,
         voiceCallBusy: @escaping () -> Bool,
         toasts: ToastCenter,
-        activateAudioSession: @escaping @MainActor () -> Bool = { PulseCallAudioSession.shared.activateForCall() },
-        restoreAudioSession: @escaping @MainActor () -> Void = { PulseCallAudioSession.shared.restore() }
+        activateAudioSession: (@MainActor () -> Bool)? = nil,
+        restoreAudioSession: (@MainActor () -> Void)? = nil
     ) {
         self.viewer = viewer
         self.signaling = signaling
@@ -178,9 +180,17 @@ public final class PulseGroupCallEngine: ObservableObject {
         self.connectedProvider = connectedProvider
         self.voiceCallBusy = voiceCallBusy
         self.toasts = toasts
-        self.activateAudioSession = activateAudioSession
-        self.restoreAudioSession = restoreAudioSession
+        let audioOwner=UUID()
+        self.audioOwner=audioOwner
+        self.activateAudioSession = activateAudioSession ?? { PulseCallAudioSession.shared.activateForCall(owner:audioOwner) }
+        self.restoreAudioSession = restoreAudioSession ?? { PulseCallAudioSession.shared.restore(owner:audioOwner) }
         Self.active = self
+
+        PulseCallAudioSession.shared.$route
+            .sink { [weak self] route in
+                guard let self else{return}
+                self.audioRoute=PulseCallAudioSession.shared.ownsRoute(self.audioOwner) ? route : PulseCallRoute()
+            }.store(in:&cancellables)
 
         // 1s heartbeat: duration ticker + ring timeout guard.
         Timer.publish(every: 1, on: .main, in: .common)
@@ -289,11 +299,16 @@ public final class PulseGroupCallEngine: ObservableObject {
 
     /// Mute = the ONE shared audio track's isEnabled flip - every mesh peer
     /// sees it at once (web track.enabled on the single stream parity).
-    public func toggleMic() {
-        guard isInCall else { return }
-        micEnabled.toggle()
-        media.setSharedAudioEnabled(micEnabled)
-        PulseHaptics.tap()
+    public func toggleMic(){
+        if setMicMuted(micEnabled){PulseHaptics.tap()}
+    }
+
+    @discardableResult
+    func setMicMuted(_ muted:Bool)->Bool{
+        guard isInCall,ownsAudioSession,let track=sharedAudio else{return false}
+        track.isEnabled = !muted
+        micEnabled=track.isEnabled
+        return micEnabled == !muted
     }
 
     /// Camera (video) toggle - the shared camera track's isEnabled flip.
@@ -385,7 +400,7 @@ public final class PulseGroupCallEngine: ObservableObject {
         // R56 (section 7, item 11): while THIS engine owns the shared audio
         // session, an OS interruption (phone call, Siri, alarm) leaves the
         // call honestly - the mic never resumes silently (Android parity).
-        PulseCallAudioSession.shared.onInterruption = { [weak self] in
+        PulseCallAudioSession.shared.setInterruptionHandler(owner:audioOwner){ [weak self] in
             self?.handleAudioInterruption()
         }
         guard let audio = media.makeSharedAudioTrack() else {
@@ -857,15 +872,19 @@ public final class PulseGroupCallEngine: ObservableObject {
         cameraEnabled = true
         if ownsAudioSession {
             ownsAudioSession = false
-            PulseCallAudioSession.shared.onInterruption = nil
             restoreAudioSession()
         }
     }
 
     /// R56 (section 7, item 11): OS interruption while the group call owns the
     /// shared session - leave honestly with the same notice Android shows.
+    func toggleSpeaker(){
+        guard ownsAudioSession else{return}
+        PulseCallAudioSession.shared.toggleSpeaker(owner:audioOwner)
+    }
+
     private func handleAudioInterruption() {
-        guard ownsAudioSession, joinedConv != nil else { return }
+        guard ownsAudioSession else { return }
         toasts.show("Audio interrupted by another app. Rejoin when ready.")
         leaveCall()
     }

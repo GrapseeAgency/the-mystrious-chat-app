@@ -75,7 +75,11 @@ internal fun MirrorContacts(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     var openingUser by remember { mutableStateOf<String?>(null) }
-    var people by remember(viewerId) { mutableStateOf<List<User>>(emptyList()) }
+    val epoch = repository.attachmentSessionKey()
+    val directory = remember(repository, viewerId, epoch) { repository.boundToCurrentAccount() }
+    var query by remember(viewerId, epoch) { mutableStateOf("") }
+    var loadedQuery by remember(viewerId, epoch) { mutableStateOf("") }
+    var people by remember(viewerId, epoch) { mutableStateOf<List<User>>(emptyList()) }
     var loadError by remember(viewerId) { mutableStateOf(false) }
     var loading by remember(viewerId) { mutableStateOf(true) }
     var loadRevision by remember { mutableStateOf(0) }
@@ -87,20 +91,33 @@ internal fun MirrorContacts(
     val onlineIds by repository.observePresence().collectAsState(initial = emptySet())
     val conversations by repository.observeConversations().collectAsState(initial = emptyList())
 
-    LaunchedEffect(viewerId, loadRevision) {
+    val requested = query.trim()
+    LaunchedEffect(directory, viewerId, epoch, requested, loadRevision) {
+        if (epoch == null || viewerId.isBlank()) return@LaunchedEffect
         loading = true
-        repository.users("").onSuccess { loaded ->
+        loadError = false
+        if (requested.isNotBlank()) kotlinx.coroutines.delay(280)
+        val response = directory.users(requested)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (repository.attachmentSessionKey() != epoch || directory.attachmentSessionKey() != epoch) return@LaunchedEffect
+        response.onSuccess { loaded ->
             people = loaded.filter { it.id != viewerId }
-            loadError = false
+            loadedQuery = requested
         }.onFailure { loadError = true }
         loading = false
-        val me = repository.me()
-        viewerName = me?.name.orEmpty()
-        viewerAbout = me?.bio.orEmpty()
-        viewerColor = me?.color
+    }
+    LaunchedEffect(directory, viewerId, epoch) {
+        if (epoch == null) return@LaunchedEffect
+        val me = directory.me()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (repository.attachmentSessionKey() == epoch) {
+            viewerName = me?.name.orEmpty()
+            viewerAbout = me?.bio.orEmpty()
+            viewerColor = me?.color
+        }
     }
 
-    val others = people
+    val others = if (requested == loadedQuery) people else emptyList()
     val onlineCount = others.count { it.id in onlineIds }
     val accent = BotanicalChrome.accent
     val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
@@ -148,7 +165,7 @@ internal fun MirrorContacts(
                         fontSize = 12.sp, modifier = Modifier.clickable { loadRevision++ }.padding(vertical = 8.dp))
                     Text(
                         others.size.toString() + (if (others.size == 1) " person" else " people") +
-                            " on this Pulse · $onlineCount online",
+                            " in these results · $onlineCount online",
                         color = secondary,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
@@ -181,6 +198,9 @@ internal fun MirrorContacts(
                     MirrorLucideIcon("LUserPlus", tint = accent, modifier = Modifier.size(16.dp))
                     Text("Add", color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
+            }
+            Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
+                MirrorSheetInput(value = query, placeholder = "Find by name or @username", max = 64, onValue = { query = it })
             }
             Box(
                 Modifier

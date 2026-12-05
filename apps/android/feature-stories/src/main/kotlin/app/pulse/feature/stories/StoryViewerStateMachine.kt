@@ -36,7 +36,9 @@ sealed interface StoryViewerInput {
     data class Tick(val nowMs: Long) : StoryViewerInput
     data object TapNext : StoryViewerInput
     data object TapPrev : StoryViewerInput
+    data object LeaveOffFeedStory : StoryViewerInput
     data class JumpTo(val storyId:String):StoryViewerInput
+    data class OpenLinked(val rootId:String,val authorId:String,val item:StoryItem,val nowMs:Long):StoryViewerInput
     data class HoldStart(val nowMs: Long) : StoryViewerInput
     data class HoldEnd(val nowMs: Long) : StoryViewerInput
     data class PlaybackBlocked(val blocked: Boolean, val nowMs: Long) : StoryViewerInput
@@ -74,8 +76,9 @@ class StoryViewerStateMachine(
         val pendingMark: PendingViewMark? = null,
         /** Monotonic counter - screens key effects off it instead of data classes. */
         val revision: Long = 0L,
+        val linkedOnly: FlatStory? = null,
     ) {
-        val current: FlatStory? get() = flat.getOrNull(index)
+        val current: FlatStory? get() = linkedOnly ?: flat.getOrNull(index)
         /** 0f..1f of the CURRENT story's progress bar. */
         val progress: Float get() = (elapsedMs.toFloat() / DURATION_MS).coerceIn(0f, 1f)
 
@@ -107,8 +110,11 @@ class StoryViewerStateMachine(
         return when (input) {
             is StoryViewerInput.Tick -> onTick(base, input.nowMs)
             is StoryViewerInput.TapNext -> goTo(base, base.index + 1)
-            is StoryViewerInput.TapPrev -> if (base.index > 0) goTo(base, base.index - 1) else base
+            is StoryViewerInput.TapPrev -> if (base.linkedOnly != null) goTo(base, base.index)
+                else if (base.index > 0) goTo(base, base.index - 1) else base
             is StoryViewerInput.JumpTo -> base.flat.indexOfFirst{it.story.id==input.storyId && it.userId==base.current?.userId}.let{if(it>=0 && !base.dismissed) goTo(base,it) else base}
+            is StoryViewerInput.LeaveOffFeedStory -> if(base.linkedOnly!=null)goTo(base,base.index) else base
+            is StoryViewerInput.OpenLinked -> openLinked(base,input)
             is StoryViewerInput.HoldStart -> {
                 held = true
                 base.copy(paused = true).also { lastTickAt = input.nowMs }
@@ -121,11 +127,27 @@ class StoryViewerStateMachine(
                 blocked = input.blocked
                 base.copy(paused = held || blocked).also { lastTickAt = input.nowMs }
             }
-            is StoryViewerInput.DragDismiss -> base.copy(dismissed = true)
+            is StoryViewerInput.DragDismiss -> base.copy(dismissed = true, linkedOnly = null, pendingMark = null)
             is StoryViewerInput.GroupsUpdated -> onGroupsUpdated(base, input.groups, input.nowMs)
             is StoryViewerInput.ViewMarkOk -> onViewMarkOk(base, input.storyId, input.viewCount)
             is StoryViewerInput.ViewMarkFailed -> onViewMarkFailed(base, input.storyId)
         }
+    }
+
+    private fun openLinked(state:State,input:StoryViewerInput.OpenLinked):State {
+        val anchor=state.current ?: return state
+        if(state.dismissed || anchor.story.id!=input.rootId || anchor.userId!=input.authorId ||
+            input.item.id==input.rootId || input.item.expiresAtEpochMs<=input.nowMs)return state
+        val index=state.flat.indexOfFirst{it.story.id==input.item.id && it.userId==input.authorId}
+        if(index>=0){
+            val fresh=state.flat.mapIndexed{i,entry->if(i==index)entry.copy(story=input.item) else entry}
+            return goTo(state.copy(flat=fresh),index)
+        }
+        // Keep an off-page link only while it is the current presentation.
+        // The loaded feed is the return point, not a cache for this story.
+        lastTickAt=null
+        val shown=state.copy(linkedOnly=anchor.copy(story=input.item),elapsedMs=0L)
+        return shown.copy(pendingMark=pendingMarkFor(shown))
     }
 
     private fun onTick(state: State, nowMs: Long): State {
@@ -144,10 +166,10 @@ class StoryViewerStateMachine(
     /** Move to a flat index; past-the-end closes the viewer (web `next()` semantics). */
     private fun goTo(state: State, target: Int): State {
         if (state.dismissed) return state
-        if (target >= state.flat.size) return state.copy(dismissed = true)
+        if (target >= state.flat.size) return state.copy(dismissed = true, linkedOnly = null, pendingMark = null)
         if (target < 0) return state
         lastTickAt = null
-        val next = state.copy(index = target, elapsedMs = 0L)
+        val next = state.copy(index = target, elapsedMs = 0L, linkedOnly = null)
         return next.copy(pendingMark = pendingMarkFor(next))
     }
 
@@ -173,6 +195,18 @@ class StoryViewerStateMachine(
             return next.copy(pendingMark = pendingMarkFor(next))
         }
 
+        state.linkedOnly?.let{linked->
+            val baseId=state.flat.getOrNull(state.index)?.story?.id
+            val baseIndex=flat.indexOfFirst{it.story.id==baseId && it.userId==linked.userId}
+            if(baseIndex>=0 && linked.story.expiresAtEpochMs>nowMs){
+                val canonical=flat.indexOfFirst{it.story.id==linked.story.id && it.userId==linked.userId}
+                return if(canonical>=0)state.copy(groups=groups,flat=flat,index=canonical,linkedOnly=null,
+                    pendingMark=state.pendingMark?.takeUnless{flat[canonical].story.viewedByMe})
+                else state.copy(groups=groups,flat=flat,index=baseIndex)
+            }
+            val cleared=state.copy(linkedOnly=null,pendingMark=null)
+            return goTo(cleared.copy(groups=groups,flat=flat),baseIndex.takeIf{it>=0} ?: state.index.coerceAtMost(flat.lastIndex).coerceAtLeast(0))
+        }
         val currentId = state.current?.story?.id
         val found = currentId?.let { id -> flat.indexOfFirst { it.story.id == id } } ?: -1
         return when {
@@ -223,6 +257,9 @@ class StoryViewerStateMachine(
             groups = groups,
             flat = flat,
             pendingMark = state.pendingMark?.takeIf { it.storyId != storyId },
+            linkedOnly = state.linkedOnly?.let { item ->
+                if(item.story.id==storyId)item.copy(story=item.story.copy(viewedByMe=true,viewCount=viewCount)) else item
+            },
         )
     }
 

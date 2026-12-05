@@ -21,27 +21,17 @@ func nativeProfileView(ctx context.Context,tx *sql.Tx,viewer,subject string)(map
  err:=tx.QueryRowContext(ctx,"SELECT a.id,a.name,a.username,a.color,a.about,a.presence,a.avatar_path,a.cover_path,a.status_icon,a.status_text,a.created_at,a.last_active_at,a.private_account,coalesce((n.extras->>'lastSeenVisible')::boolean,true),a.revision FROM accounts a LEFT JOIN native_settings n ON n.account_id=a.id WHERE a.id=$1",subject).Scan(&id,&name,&username,&color,&about,&presence,&avatar,&cover,&icon,&status,&created,&active,&private,&showSeen,&rev)
  if errors.Is(err,sql.ErrNoRows){return nil,0,fail(404,"Profile unavailable.")};if err!=nil{return nil,0,err}
  full:=viewer==subject||!private
+ presenceAudience:=viewer==subject
  if viewer!=subject{
   low,high,e:=pair(viewer,subject);if e!=nil{return nil,0,e}
   b,e:=blocked(ctx,tx,viewer,subject);if e!=nil{return nil,0,e};if b{return nil,0,fail(404,"Profile unavailable.")}
-  c,e:=getConnection(ctx,tx,low,high);if e!=nil{return nil,0,e};full=full||c.State=="accepted"
+  c,e:=getConnection(ctx,tx,low,high);if e!=nil{return nil,0,e};presenceAudience=c.State=="accepted";full=full||presenceAudience
  }
  if !full{about="";cover=nil;icon=nil;status=nil;active=nil;showSeen=false}
  var availability any
  online:=false
- if showSeen&&presence!="invisible"{
-  availability="offline"
-  if active!=nil{
-   age:=time.Since(*active)
-   online=age>=0&&age<45*time.Second
-   if age>=0&&age<5*time.Minute{
-    switch{
-    case presence=="dnd":availability="dnd"
-    case presence=="away"||!online:availability="away"
-    default:availability="available"
-    }
-   }
-  }
+ if showSeen&&presenceAudience&&presence!="invisible"{
+  availability,online=nativeAvailability(presence,active)
  }else{active=nil}
  m,err:=membershipAt(ctx,tx,subject);if err!=nil{return nil,0,err}
  return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar,"coverImage":cover,"about":about,"bio":about,"createdAt":created,"lastSeenAt":active,"lastSeen":active,"availability":availability,"statusEmoji":icon,"statusText":status,"verified":m.Badge!="none","badge":m.Badge,"online":online},rev,nil
@@ -51,7 +41,7 @@ func (s *server) nativeProfileRead(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,viewer);err!=nil{return err}
  u,rev,err:=nativeProfileView(ctx,tx,viewer,r.PathValue("peer"));if err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"user":u,"revision":rev});return nil
+ if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,map[string]any{"user":u,"revision":rev});return nil
 }
 func profileColor(v string)string{
  colors:=map[string]string{"emerald":"#2f9c78","rose":"#d46c85","amber":"#c88f43","violet":"#9277c9","teal":"#408e8c","orange":"#d37b4b","pink":"#d581b3","cyan":"#4e9da9"}
@@ -72,11 +62,11 @@ func claimProfilePhoto(ctx context.Context,tx *sql.Tx,owner,path string)error{
  if path!="/api/uploads/"+id+"."+ext{return fail(400,"Photo path mismatch.")}
  return nil
 }
-func (s *server) profileMediaRead(ctx context.Context,viewer,id,raw string)(string,[]byte,error){
+func profileMediaRead(ctx context.Context,tx *sql.Tx,viewer,id,raw string)(string,[]byte,error){
  var kind string;var data []byte
  // Only current profile references authorize access; retired photos are not
  // public URLs. Cover visibility and blocks are checked in the same query.
- err:=s.db.QueryRowContext(ctx,`SELECT p.media_type,p.payload FROM profile_media p JOIN accounts a ON a.id=p.owner_id
+ err:=tx.QueryRowContext(ctx,`SELECT p.media_type,p.payload FROM profile_media p JOIN accounts a ON a.id=p.owner_id
  WHERE p.id=$2 AND (a.avatar_path=$3 OR (a.cover_path=$3 AND (NOT a.private_account OR a.id=$1 OR EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=$1 AND c.high_id=a.id) OR (c.high_id=$1 AND c.low_id=a.id))))))
  AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))`,viewer,id,"/api/uploads/"+raw).Scan(&kind,&data)
  return kind,data,err
@@ -128,6 +118,8 @@ func (s *server) checkUsername(w http.ResponseWriter,r *http.Request)error{
 func (s *server) nativeDirectory(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();q:=r.URL.Query()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  if handle:=strings.ToLower(strings.TrimPrefix(strings.TrimSpace(q.Get("username")),"@"));handle!=""{
   if !usernameRE.MatchString(handle){return fail(400,"Invalid username.")}
   var id string;err=tx.QueryRowContext(ctx,"SELECT id FROM accounts WHERE username=$1",handle).Scan(&id);if errors.Is(err,sql.ErrNoRows){return fail(404,"Account unavailable.")};if err!=nil{return err}
@@ -142,7 +134,14 @@ func (s *server) nativeDirectory(w http.ResponseWriter,r *http.Request)error{
  }
  limit:=100;if raw:=q.Get("limit");raw!=""{n,e:=strconv.Atoi(raw);if e!=nil||n<1||n>500{return fail(400,"Invalid directory limit.")};limit=n}
  after:=q.Get("after");if len(after)>128{return fail(400,"Invalid cursor.")}
- rows,err:=tx.QueryContext(ctx,"SELECT a.id FROM accounts a WHERE "+visible+" AND a.id COLLATE \"C\">$2 ORDER BY a.id COLLATE \"C\" LIMIT $3",owner,after,limit+1);if err!=nil{return err}
+ rawQuery:=strings.TrimSpace(q.Get("q"))
+ handlesOnly:=strings.HasPrefix(rawQuery,"@")
+ term:=strings.ToLower(strings.TrimSpace(strings.TrimPrefix(rawQuery,"@")))
+ if len(term)>256{return fail(400,"Use a shorter name or username.")}
+ for _,c:=range term{if c<32||c==127{return fail(400,"Invalid directory search.")}}
+ rows,err:=tx.QueryContext(ctx,"SELECT a.id FROM accounts a WHERE "+visible+` AND a.id COLLATE "C">$2
+  AND ($4='' OR ($5 AND strpos(a.username,$4)=1) OR (NOT $5 AND (strpos(lower(a.name),$4)>0 OR strpos(a.username,$4)>0)))
+  ORDER BY a.id COLLATE "C" LIMIT $3`,owner,after,limit+1,term,handlesOnly);if err!=nil{return err}
  ids:=[]string{};for rows.Next(){var id string;if err=rows.Scan(&id);err!=nil{rows.Close();return err};ids=append(ids,id)};err=rows.Err();rows.Close();if err!=nil{return err}
  var next any;if len(ids)>limit{ids=ids[:limit];next=ids[len(ids)-1]}
  users:=[]map[string]any{};for _,id:=range ids{u,_,e:=nativeProfileView(ctx,tx,owner,id);if e!=nil{return e};users=append(users,u)}
@@ -150,6 +149,57 @@ func (s *server) nativeDirectory(w http.ResponseWriter,r *http.Request)error{
 }
 func (s *server) presenceHeartbeat(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
- _,err=s.db.ExecContext(ctx,"UPDATE accounts SET last_active_at=now() WHERE id=$1 AND presence<>'invisible' AND coalesce((SELECT (extras->>'lastSeenVisible')::boolean FROM native_settings WHERE account_id=$1),true) AND (last_active_at IS NULL OR last_active_at<now()-interval '8 seconds') AND EXISTS(SELECT 1 FROM sessions WHERE account_id=$1 AND token_hash=$2 AND revoked_at IS NULL AND expires_at>now())",owner,hashToken(bearer(r)));if err!=nil{return err}
+ var signal struct{ProfileAudio bool `json:"profileAudio"`}
+ if r.ContentLength!=0{if err=decode(w,r,&signal);err!=nil{return err}}
+ kind:="anuxeve";if signal.ProfileAudio{kind="profile-audio"}
+ // Serialize with privacy changes so an in-flight heartbeat cannot republish
+ // the timestamp from a settings snapshot taken before sharing was disabled.
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ if err=lockAccounts(ctx,tx,owner);err!=nil{return err}
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ _,err=tx.ExecContext(ctx,"UPDATE accounts SET last_active_at=now() WHERE id=$1 AND presence<>'invisible' AND (SELECT extras->'lastSeenVisible' FROM native_settings WHERE account_id=$1) IS DISTINCT FROM 'false'::jsonb AND (last_active_at IS NULL OR last_active_at<now()-interval '8 seconds')",owner);if err!=nil{return err}
+ if err=renewNativeForegroundActivity(ctx,tx,owner,hashToken(bearer(r)),kind);err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"ok":true,"ownerId":owner});return nil
+}
+
+// Room headers need only the exact DM peer's presence, not a profile or a
+// directory read. An old room is not a grant to follow a former connection.
+func(s *server) nativeRoomPresence(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err}
+ room:=r.PathValue("room");if len(room)==0||len(room)>128||nativeGroupID(room){return fail(404,"Presence unavailable.")}
+ ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var peer,mode string
+ var active *time.Time
+ err=tx.QueryRowContext(ctx,`SELECT a.id,a.presence,a.last_active_at FROM rooms r
+  JOIN accounts a ON a.id=CASE WHEN r.low_id=$1 THEN r.high_id ELSE r.low_id END
+  LEFT JOIN native_settings n ON n.account_id=a.id
+  WHERE r.id=$2 AND r.retired_at IS NULL AND r.group_name IS NULL AND $1 IN(r.low_id,r.high_id)
+   AND a.presence<>'invisible' AND n.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb
+   AND EXISTS(SELECT 1 FROM connections c WHERE c.low_id=r.low_id AND c.high_id=r.high_id AND c.state='accepted')
+   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocker=a.id AND b.blocked=$1))`,owner,room).Scan(&peer,&mode,&active)
+ if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
+ var visible *string
+ var availability any
+ if err==nil{
+  visible=&peer
+  availability,_=nativeAvailability(mode,active)
+ }
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"peerId":visible,"availability":availability,"lastSeenAt":active});return nil
+}
+
+func nativeAvailability(mode string,active *time.Time)(string,bool){
+ if active==nil{return "offline",false}
+ age:=time.Since(*active)
+ if age<0||age>=5*time.Minute{return "offline",false}
+ online:=mode!="away"&&age<45*time.Second
+ switch{
+ case mode=="dnd":return "dnd",online
+ case !online:return "away",false
+ default:return "available",true
+ }
 }

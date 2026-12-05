@@ -33,6 +33,15 @@ targets:
     platform: iOS
     sources:
       - Pulse
+      - Shared/ChatPhotoQuality.swift
+      - path: ../../services/anuxeve/emoji
+        buildPhase: resources
+      - path: ../shared/message-effects
+        buildPhase: resources
+      - path: ../shared/profile-fonts/res/font
+        buildPhase: resources
+      - path: ../shared/profile-fonts/licenses
+        buildPhase: resources
     dependencies:
       - package: GRDB
       - package: SocketIO
@@ -46,10 +55,18 @@ targets:
       path: .generated/Pulse-Info.plist
       properties:
         CFBundleDisplayName: Pulse
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: app.pulse.device-preference-backup
+            UTTypeDescription: Anuxeve encrypted device settings
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [anuxeve]
+              public.mime-type: [application/octet-stream]
         # Bundle marketing versions are numeric; suffixes belong to Git tags.
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
+        UIAppFonts: [pixelify_sans.ttf, dancing_script.ttf]
         # R8 push/callkit readiness — UIBackgroundModes lets the signed app
         # receive remote-notification + voip pushes (PushKit/CallKit path);
         # delivery still arms only when the Apple credentials exist.
@@ -62,7 +79,7 @@ targets:
         # description covers every camera surface (photos, video notes, calls).
         NSCameraUsageDescription: Pulse uses the camera for photos, video notes and video calls.
         # R1-W2B F-MD-07 — one-shot when-in-use fix for the location pin share.
-        NSLocationWhenInUseUsageDescription: Pulse uses your location once to share a map pin in a chat.
+        NSLocationWhenInUseUsageDescription: Pulse uses an approximate position only when you request a map pin. Nothing is shared until you send.
         # Wave 0 — outbox background refresh (matches PulseApp.outboxTaskID).
         BGTaskSchedulerPermittedIdentifiers: ["app.pulse.chat.outbox"]
         # Wave 6 — pulse:// deep links (invite / user / room / R10-b new), F-DL.
@@ -107,6 +124,7 @@ targets:
     platform: iOS
     sources:
       - ShareExtension
+      - Shared/ChatPhotoQuality.swift
     entitlements:
       path: ShareExtension/ShareExtension.entitlements
       properties:

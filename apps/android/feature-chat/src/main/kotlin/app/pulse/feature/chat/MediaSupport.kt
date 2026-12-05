@@ -275,6 +275,18 @@ object MediaSupport {
     }
 }
 
+/**
+ * Message photos must reach the attachment gate on a new load. A previously
+ * authorized decoded bitmap must not stand in for current room access.
+ */
+fun chatPhotoRequest(context: Context, url: String?, requireUnmetered: Boolean = false): coil.request.ImageRequest =
+    coil.request.ImageRequest.Builder(context)
+        .data(url)
+        .memoryCachePolicy(coil.request.CachePolicy.DISABLED)
+        .diskCachePolicy(coil.request.CachePolicy.DISABLED)
+        .apply { if (requireUnmetered) tag(app.pulse.ui.media.UnmeteredChatPhotoRequest) }
+        .build()
+
 /** Coil image bubble - fixed max size, crossfade, tap → lightbox. */
 @Composable
 internal fun ImageBubble(
@@ -282,8 +294,10 @@ internal fun ImageBubble(
     mine: Boolean,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
+    downloadGif: (suspend (String)->ByteArray)? = null,
 ) {
     val url = MediaSupport.mediaUrl(message.imagePath)
+    val gif = app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath)
     val shape = RoundedCornerShape(14.dp)
     Surface(
         shape = shape,
@@ -291,8 +305,17 @@ internal fun ImageBubble(
         modifier = modifier,
     ) {
         Column(Modifier.padding(5.dp)) {
-            coil.compose.AsyncImage(
-                model = url,
+            if (gif != null) {
+                if (!message.viewOnce && downloadGif != null) {
+                    app.pulse.ui.media.GifPreview(key=message.id+"|"+gif, remote=true, loadBytes={downloadGif(gif)})
+                } else Text("GIF unavailable")
+            } else app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+url){ requireUnmetered, onFailure ->
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val model = remember(context, url, requireUnmetered) {
+                    chatPhotoRequest(context, url, requireUnmetered)
+                }
+                coil.compose.AsyncImage(
+                model = model, onError = { onFailure() },
                 contentDescription = message.body.ifBlank { "Photo" },
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -301,7 +324,7 @@ internal fun ImageBubble(
                     .clip(shape)
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .clickable(onClick = onOpen),
-            )
+            ) }
             if (message.body.isNotBlank()) {
                 Spacer(Modifier.height(5.dp))
                 Text(
@@ -569,19 +592,20 @@ fun ImageLightbox(
     )
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val context = androidx.compose.ui.platform.LocalContext.current
-    val imageModel = remember(message.id, message.imagePath, message.viewOnce) {
-        if (message.viewOnce) coil.request.ImageRequest.Builder(context)
-            .data(MediaSupport.mediaUrl(message.imagePath))
-            .memoryCachePolicy(coil.request.CachePolicy.DISABLED)
-            .diskCachePolicy(coil.request.CachePolicy.DISABLED).build()
-        else MediaSupport.mediaUrl(message.imagePath)
-    }
+    val session = app.pulse.ui.media.LocalChatPhotoSession.current
+    val openedSession = remember(message.id) { session }
+    val url = MediaSupport.mediaUrl(message.imagePath)
+    val imageModel = remember(context, url, session) { chatPhotoRequest(context, url) }
     androidx.compose.runtime.DisposableEffect(lifecycle, message.id, message.viewOnce) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (message.viewOnce && event == androidx.lifecycle.Lifecycle.Event.ON_STOP) dismiss.value()
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) dismiss.value()
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
+    }
+    if (!message.viewOnce && (session == null || openedSession != session)) {
+        androidx.compose.runtime.LaunchedEffect(message.id) { dismiss.value() }
+        return
     }
     androidx.compose.runtime.LaunchedEffect(message.id, message.expiresAtEpochMs) {
         val deadline = message.expiresAtEpochMs ?: return@LaunchedEffect
@@ -626,37 +650,47 @@ fun ImageLightbox(
                 .padding(12.dp),
             contentAlignment = Alignment.Center,
         ) {
-            coil.compose.AsyncImage(
-                model = imageModel,
-                contentDescription = message.body.ifBlank { "Photo" },
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(8.dp))
-                    .graphicsLayer(
-                        scaleX = scale,
-                        scaleY = scale,
-                        translationX = offsetX,
-                        translationY = offsetY,
-                    )
-                    .pointerInput(Unit) {
-                        detectTransformGestures { _, pan, zoom, _ ->
-                            val next = (scale * zoom).coerceIn(1f, 5f)
-                            scale = next
-                            if (next > 1f) {
-                                // Pan lives only while zoomed, clamped to the
-                                // overflow each scale step makes visible.
-                                val boundX = stageSize.width * (next - 1f) / 2f
-                                val boundY = stageSize.height * (next - 1f) / 2f
-                                offsetX = (offsetX + pan.x).coerceIn(-boundX, boundX)
-                                offsetY = (offsetY + pan.y).coerceIn(-boundY, boundY)
-                            } else {
-                                offsetX = 0f
-                                offsetY = 0f
+            val photo: @Composable (() -> Unit) -> Unit = { onFailure ->
+                coil.compose.AsyncImage(
+                    model = imageModel,
+                    onError = { onFailure() },
+                    contentDescription = message.body.ifBlank { "Photo" },
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(8.dp))
+                        .graphicsLayer(
+                            scaleX = scale,
+                            scaleY = scale,
+                            translationX = offsetX,
+                            translationY = offsetY,
+                        )
+                        .pointerInput(Unit) {
+                            detectTransformGestures { _, pan, zoom, _ ->
+                                val next = (scale * zoom).coerceIn(1f, 5f)
+                                scale = next
+                                if (next > 1f) {
+                                    // Pan lives only while zoomed, clamped to the
+                                    // overflow each scale step makes visible.
+                                    val boundX = stageSize.width * (next - 1f) / 2f
+                                    val boundY = stageSize.height * (next - 1f) / 2f
+                                    offsetX = (offsetX + pan.x).coerceIn(-boundX, boundX)
+                                    offsetY = (offsetY + pan.y).coerceIn(-boundY, boundY)
+                                } else {
+                                    offsetX = 0f
+                                    offsetY = 0f
+                                }
                             }
-                        }
-                    },
-            )
+                        },
+                )
+            }
+            if (message.viewOnce) {
+                photo {}
+            } else {
+                app.pulse.ui.media.ChatPhotoDownload(message.id + "|" + url, explicitOpen = true) { _, onFailure ->
+                    photo(onFailure)
+                }
+            }
             if (!message.viewOnce) {
                 Box(Modifier.align(Alignment.TopEnd).safeDrawingPadding()) {
                     IconButton(

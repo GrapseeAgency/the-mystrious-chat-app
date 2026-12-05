@@ -7,10 +7,10 @@ import(
  "net/http"
  "time"
 )
-type worldExtras struct{TreeOverride *string;MusicVisibility,SceneVisibility string}
+type worldExtras struct{TreeOverride *string;MusicVisibility,SceneVisibility,Atmosphere string}
 func readWorldExtras(ctx context.Context,tx *sql.Tx,owner,visibility string)(worldExtras,error){
  var x worldExtras
- err:=tx.QueryRowContext(ctx,"SELECT (SELECT tree_override FROM profile_expression WHERE account_id=$1),coalesce((SELECT music_visibility FROM profile_expression WHERE account_id=$1),$2),coalesce((SELECT scene_visibility FROM profile_expression WHERE account_id=$1),$2)",owner,visibility).Scan(&x.TreeOverride,&x.MusicVisibility,&x.SceneVisibility)
+ err:=tx.QueryRowContext(ctx,"SELECT (SELECT tree_override FROM profile_expression WHERE account_id=$1),coalesce((SELECT music_visibility FROM profile_expression WHERE account_id=$1),$2),coalesce((SELECT scene_visibility FROM profile_expression WHERE account_id=$1),$2),coalesce((SELECT to_jsonb(profile_expression)->>'scene_atmosphere' FROM profile_expression WHERE account_id=$1),'natural')",owner,visibility).Scan(&x.TreeOverride,&x.MusicVisibility,&x.SceneVisibility,&x.Atmosphere)
  return x,err
 }
 func expressionWrite(ctx context.Context,tx *sql.Tx,owner string,e expression,x worldExtras)error{
@@ -22,35 +22,114 @@ func expressionAudience(ctx context.Context,tx *sql.Tx,owner,subject string)erro
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err};b,err:=blocked(ctx,tx,owner,subject);if err!=nil{return err}
  if b||c.State!="accepted"{return fail(404,"Profile unavailable.")};return nil
 }
-type nativeStyleData struct{Mood string `json:"mood"`;Aura string `json:"aura"`;BioStyle string `json:"bioStyle"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`}
-func styleReceipt(owner,subject,bio string,e expression,m membershipView)map[string]any{
+type nativeStyleData struct{Mood string `json:"mood"`;Aura string `json:"aura"`;BioStyle string `json:"bioStyle"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`;Layout string `json:"layout,omitempty"`;NameMotion *bool `json:"nameMotion,omitempty"`;AvatarExpression *bool `json:"avatarExpression,omitempty"`;AvatarMotion *bool `json:"avatarMotion,omitempty"`;BioFont *string `json:"bioFont,omitempty"`;BioGradient *bool `json:"bioGradient,omitempty"`;BioAnimated *bool `json:"bioAnimated,omitempty"`}
+func styleReceipt(owner,subject,bio string,e expression,m membershipView,motionReady,avatarReady,bioFontReady,bioTreatmentReady bool)map[string]any{
  e=effectiveExpression(e,m)
- aura:=[]string{"none","amber","jade","moon","rose"};bios:=[]string{"plain","serif","mono"}
- if m.Premium{aura=append(aura,"pulse");bios=append(bios,"gradient")};if oneOf(m.Tier,"elite","legacy"){aura=append(aura,"diamond")}
- style:=nativeStyleData{e.Mood,e.Aura,e.BioStyle,e.Visibility,e.Revision}
- return map[string]any{"viewerId":owner,"subjectId":subject,"style":style,"bio":bio,"options":map[string]any{"moods":[]string{"none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore"},"auras":aura,"bios":bios}}
+ style:=nativeStyleData{Mood:e.Mood,Aura:e.Aura,BioStyle:e.BioStyle,Visibility:e.Visibility,Revision:e.Revision,Layout:e.Layout}
+ if motionReady{style.NameMotion=&e.NameMotion}
+ if bioFontReady{style.BioFont=&e.BioFont}
+ if bioTreatmentReady{
+  // Old rows keep their original appearance until the owner explicitly sets a treatment.
+  gradient:=e.BioStyle=="gradient"
+  animated:=gradient
+  if e.BioGradient!=nil{gradient=*e.BioGradient}
+  if e.BioAnimated!=nil{animated=*e.BioAnimated}
+  animated=animated&&m.Premium
+  style.BioGradient=&gradient;style.BioAnimated=&animated
+ }
+ if avatarReady{
+  style.AvatarExpression=&e.AvatarExpression
+  animated:=e.AvatarExpression&&e.Mood!="none"&&m.Premium
+  style.AvatarMotion=&animated
+ }
+ receipt:=map[string]any{"viewerId":owner,"subjectId":subject,"style":style,"bio":bio}
+ if owner==subject{
+  aura:=[]string{"none","amber","jade","moon","rose"};bios:=[]string{"plain","serif","mono"};layouts:=[]string{"classic"}
+  if m.Premium{aura=append(aura,"pulse");bios=append(bios,"gradient");layouts=append(layouts,"dynamic")}
+  if oneOf(m.Tier,"elite","legacy"){aura=append(aura,"diamond");layouts=append(layouts,"immersive")}
+  options:=map[string]any{"moods":[]string{"none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore"},"auras":aura,"bios":bios,"layouts":layouts,"nameMotion":motionReady&&m.Premium,"avatarExpression":avatarReady}
+  if bioFontReady{options["bioFonts"]=[]string{"modern","minimal","pixel","calligraphy","legacy"}}
+  if bioTreatmentReady{options["bioTreatment"]=true;options["bioAnimation"]=m.Premium}
+  receipt["options"]=options
+ }
+ return receipt
 }
 func(s *server) nativeStyle(w http.ResponseWriter,r *http.Request)error{return s.nativeStyleAction(w,r,false)}
 func(s *server) nativeSaveStyle(w http.ResponseWriter,r *http.Request)error{return s.nativeStyleAction(w,r,true)}
 func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.PathValue("subject");if named:=r.URL.Query().Get("ownerId");named!=""&&named!=owner{return fail(403,"Account mismatch.")};if write&&owner!=subject{return fail(403,"Only the owner can edit this profile.")}
- tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- if write{if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}}
+ var opts *sql.TxOptions
+ if !write{opts=&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead}}
+ tx,err:=s.db.BeginTx(ctx,opts);if err!=nil{return err};defer tx.Rollback()
+ if write{if err=lockAccounts(ctx,tx,owner);err!=nil{return err}}
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  if err=expressionAudience(ctx,tx,owner,subject);err!=nil{return err}
  var bio string;if err=tx.QueryRowContext(ctx,"SELECT about FROM accounts WHERE id=$1",subject).Scan(&bio);err!=nil{return err}
  e,err:=readExpression(ctx,tx,subject);if err!=nil{return err};m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
  if !write&&owner!=subject&&e.Visibility!="connections"{return fail(404,"Profile expression unavailable.")}
+ var motionReady,avatarReady,bioFontReady,bioTreatmentReady bool
+ if err=tx.QueryRowContext(ctx,`SELECT count(*) FILTER(WHERE attname='name_motion')=1,
+  count(*) FILTER(WHERE attname='avatar_expression')=1,
+  count(*) FILTER(WHERE attname='bio_font')=1,
+  count(*) FILTER(WHERE attname IN ('bio_gradient','bio_animated'))=2 FROM pg_attribute
+  WHERE attrelid=to_regclass('profile_expression') AND NOT attisdropped
+  AND attname IN ('name_motion','avatar_expression','bio_font','bio_gradient','bio_animated')`).Scan(&motionReady,&avatarReady,&bioFontReady,&bioTreatmentReady);err!=nil{return err}
  if write{
   var b nativeStyleData;if err=decode(w,r,&b);err!=nil{return err}
   if b.Revision!=e.Revision{return fail(409,"Profile changed. Refresh and retry.")}
   x,err:=readWorldExtras(ctx,tx,subject,e.Visibility);if err!=nil{return err}
-  e=effectiveExpression(e,m);e.Mood=b.Mood;e.Aura=b.Aura;e.BioStyle=b.BioStyle;e.Visibility=b.Visibility;e.Revision++
+  stored:=e
+  active:=effectiveExpression(stored,m)
+  e=active;e.Mood=b.Mood;e.Aura=b.Aura;e.BioStyle=b.BioStyle;e.Visibility=b.Visibility;e.Revision++
+  if b.Layout!=""{e.Layout=b.Layout}
+  if b.NameMotion!=nil{
+   if !motionReady{return fail(409,"Username motion is unavailable.")}
+   e.NameMotion=*b.NameMotion
+  }
+  if b.BioFont!=nil{
+   if !bioFontReady{return fail(409,"Bio typefaces are unavailable.")}
+   if !oneOf(*b.BioFont,"legacy","modern","minimal","pixel","calligraphy"){return fail(400,"Invalid bio typeface.")}
+   e.BioFont=*b.BioFont
+  }
+  if b.BioGradient!=nil||b.BioAnimated!=nil{
+   if !bioTreatmentReady{return fail(409,"Bio treatments are unavailable.")}
+   if b.BioAnimated!=nil&&*b.BioAnimated&&!m.Premium{return fail(403,"Membership required.")}
+   if b.BioGradient!=nil{e.BioGradient=b.BioGradient}
+   if b.BioAnimated!=nil{e.BioAnimated=b.BioAnimated}
+  }
+  if b.AvatarMotion!=nil{return fail(400,"Avatar animation is managed by the server.")}
+  if b.AvatarExpression!=nil{
+   if !avatarReady{return fail(409,"Avatar expression is unavailable.")}
+   e.AvatarExpression=*b.AvatarExpression
+  }
   if !e.valid(){return fail(400,"Invalid profile style.")};if !e.allowed(m){return fail(403,"Membership required.")}
+  // The native editor submits an effective projection. A change to mood
+  // or visibility must not replace unrelated, dormant authored choices.
+  e.Theme=stored.Theme // Scene theme belongs to the world editor.
+  if e.Aura==active.Aura{e.Aura=stored.Aura}
+  if e.BioStyle==active.BioStyle{e.BioStyle=stored.BioStyle}
+  if e.Layout==active.Layout{e.Layout=stored.Layout}
+  if e.NameMotion==active.NameMotion{e.NameMotion=stored.NameMotion}
   if err=expressionWrite(ctx,tx,owner,e,x);err!=nil{return err}
+  if motionReady{
+   if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET name_motion=$2 WHERE account_id=$1`,owner,e.NameMotion);err!=nil{return err}
+  }
+  if b.BioGradient!=nil || b.BioAnimated!=nil{
+   if _,err=tx.ExecContext(ctx,`UPDATE profile_expression
+    SET bio_gradient=coalesce($2,bio_gradient),bio_animated=coalesce($3,bio_animated) WHERE account_id=$1`,owner,b.BioGradient,b.BioAnimated);err!=nil{return err}
+  }
+  if b.BioFont!=nil{
+   if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET bio_font=$2 WHERE account_id=$1`,owner,e.BioFont);err!=nil{return err}
+  }
+  if avatarReady{
+   if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET avatar_expression=$2 WHERE account_id=$1`,owner,e.AvatarExpression);err!=nil{return err}
+  }
  }
- if err=tx.Commit();err!=nil{return err};respond(w,200,styleReceipt(owner,subject,bio,e,m));return nil
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,styleReceipt(owner,subject,bio,e,m,motionReady,avatarReady,bioFontReady,bioTreatmentReady));return nil
 }
-type nativeScene struct{Theme string `json:"theme"`;Visibility string `json:"visibility"`}
+type nativeScene struct{Theme string `json:"theme"`;Visibility string `json:"visibility"`;Atmosphere *string `json:"atmosphere,omitempty"`}
 type nativeWorldInput struct{TreeOverride *string `json:"treeOverride"`;Music string `json:"music"`;MusicVisibility string `json:"musicVisibility"`;Revision int64 `json:"revision"`;Scene *nativeScene `json:"scene,omitempty"`}
 func(s *server) nativeWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,false)}
 func(s *server) nativeSaveWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,true)}
@@ -64,18 +143,40 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  if err=expressionAudience(ctx,tx,owner,subject);err!=nil{return err}
  var signup string;if err=tx.QueryRowContext(ctx,"SELECT tree_style FROM accounts WHERE id=$1",subject).Scan(&signup);err!=nil{return err}
  e,err:=readExpression(ctx,tx,subject);if err!=nil{return err};x,err:=readWorldExtras(ctx,tx,subject,e.Visibility);if err!=nil{return err};m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
+ var atmosphereReady bool
+ if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('profile_expression')
+  AND attname='scene_atmosphere' AND NOT attisdropped)`).Scan(&atmosphereReady);err!=nil{return err}
+ mayArrangeAtmosphere:=atmosphereReady&&m.Premium&&oneOf(m.Tier,"elite","legacy")
  if write{
   var b nativeWorldInput;if err=decode(w,r,&b);err!=nil{return err}
   if b.Revision!=e.Revision{return fail(409,"Profile changed. Refresh and retry.")}
   if !oneOf(b.Music,"none","dawn","tide","starlight")||!oneOf(b.MusicVisibility,"private","connections")||b.TreeOverride!=nil&&!oneOf(*b.TreeOverride,"oak","willow","pine"){return fail(400,"Invalid profile world.")}
   if b.Scene!=nil&&(!oneOf(b.Scene.Theme,"classic","forest","ocean","city")||!oneOf(b.Scene.Visibility,"private","connections")){return fail(400,"Invalid scene.")}
-  if !m.Premium&&(b.TreeOverride!=nil&&(x.TreeOverride==nil||*b.TreeOverride!=*x.TreeOverride)||b.Scene!=nil&&b.Scene.Theme!="classic"&&b.Scene.Theme!=e.Theme){return fail(403,"Custom tree and scenes require membership.")}
-  x.TreeOverride=b.TreeOverride;x.MusicVisibility=b.MusicVisibility;e.Music=b.Music
-  if b.Scene!=nil{e.Theme=b.Scene.Theme;x.SceneVisibility=b.Scene.Visibility};e.Revision++
+  if !m.Premium{
+   // Reject an old paid editor's changes rather than clear choices on downgrade.
+   if (b.TreeOverride==nil)!=(x.TreeOverride==nil)||
+      b.TreeOverride!=nil&&x.TreeOverride!=nil&&*b.TreeOverride!=*x.TreeOverride||
+      b.Scene!=nil&&b.Scene.Theme!=e.Theme{return fail(403,"Custom tree and scenes require membership.")}
+  }else{x.TreeOverride=b.TreeOverride}
+  x.MusicVisibility=b.MusicVisibility;e.Music=b.Music
+  var chosen *string
+  if b.Scene!=nil{
+   e.Theme=b.Scene.Theme;x.SceneVisibility=b.Scene.Visibility;chosen=b.Scene.Atmosphere
+   if chosen!=nil{
+    if !mayArrangeAtmosphere{return fail(403,"Custom atmosphere is unavailable for this profile.")}
+    if !oneOf(*chosen,"natural","mist","honey","moonlit"){return fail(400,"Choose a supported atmosphere.")}
+    x.Atmosphere=*chosen
+   }
+  };e.Revision++
   if err=expressionWrite(ctx,tx,owner,e,x);err!=nil{return err}
+  if chosen!=nil{
+   if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET scene_atmosphere=$2 WHERE account_id=$1`,owner,x.Atmosphere);err!=nil{return err}
+  }
  }
  theme:=effectiveExpression(e,m).Theme;music:=e.Music;var settings any;var growth *nativeSharedGrowth
- if owner==subject{settings=map[string]any{"treeOverride":x.TreeOverride,"music":music,"musicVisibility":x.MusicVisibility,"revision":e.Revision,"canCustomizeTree":m.Premium,"signupTree":signup,"scene":nativeScene{e.Theme,x.SceneVisibility}}}else{
+ var projectedAtmosphere *string
+ if mayArrangeAtmosphere&&(owner==subject||x.SceneVisibility=="connections"){projectedAtmosphere=&x.Atmosphere}
+ if owner==subject{settings=map[string]any{"treeOverride":x.TreeOverride,"music":music,"musicVisibility":x.MusicVisibility,"revision":e.Revision,"canCustomizeTree":m.Premium,"signupTree":signup,"hasInactiveAtmosphere":atmosphereReady&&!mayArrangeAtmosphere&&x.Atmosphere!="natural","scene":nativeScene{Theme:e.Theme,Visibility:x.SceneVisibility,Atmosphere:projectedAtmosphere}}}else{
   if x.MusicVisibility!="connections"{music="none"}
   if x.SceneVisibility!="connections"{theme="classic"}else{
    growth,err=readSharedGrowth(ctx,tx,owner,subject,signup,x,m)
@@ -83,7 +184,9 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   }
   if music=="none"&&theme=="classic"&&growth==nil{return fail(404,"Profile world unavailable.")}
  }
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"settings":settings,"growth":growth});return nil
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth});return nil
 }
 
 // Visitors receive visual parameters, never private chat activity or the

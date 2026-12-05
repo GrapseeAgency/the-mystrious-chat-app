@@ -1,0 +1,252 @@
+package app.pulse.feature.settings
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import app.pulse.domain.settings.DevicePreferenceBackup
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+@Composable
+fun DeviceBackupOptions(
+    owner: String?,
+    read: suspend () -> DevicePreferenceBackup,
+    restore: suspend (String, DevicePreferenceBackup, DevicePreferenceBackup) -> Boolean,
+) {
+    if (owner.isNullOrBlank()) return
+    // Closing settings or replacing its account destroys all transfer state.
+    key(owner) { DeviceBackupControls(owner, read, restore) }
+}
+
+private data class BackupReview(val current: DevicePreferenceBackup, val replacement: DevicePreferenceBackup)
+
+@Composable
+private fun DeviceBackupControls(
+    owner: String,
+    read: suspend () -> DevicePreferenceBackup,
+    restore: suspend (String, DevicePreferenceBackup, DevicePreferenceBackup) -> Boolean,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var operation by remember { mutableStateOf<String?>(null) }
+    var passphrase by remember { mutableStateOf("") }
+    var repeatPassphrase by remember { mutableStateOf("") }
+    var importBytes by remember { mutableStateOf<ByteArray?>(null) }
+    var exportBytes by remember { mutableStateOf<ByteArray?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf<String?>(null) }
+    var pendingReview by remember { mutableStateOf<BackupReview?>(null) }
+    fun resetEntry() {
+        passphrase = ""
+        repeatPassphrase = ""
+        operation = null
+    }
+
+    val writeDocument = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        val contents = exportBytes
+        exportBytes = null
+        if (uri == null || contents == null) {
+            busy = false
+            return@rememberLauncherForActivityResult
+        }
+        scope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val stream = context.contentResolver.openOutputStream(uri, "wt")
+                        ?: throw IOException("Document unavailable")
+                    stream.use { it.write(contents) }
+                }
+                status = "Encrypted settings backup saved."
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                status = "Couldn’t save the backup. Choose another destination and try again."
+            } finally {
+                busy = false
+            }
+        }
+    }
+    val openDocument = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) {
+            busy = false
+            return@rememberLauncherForActivityResult
+        }
+        scope.launch {
+            try {
+                importBytes = withContext(Dispatchers.IO) {
+                    val input = context.contentResolver.openInputStream(uri) ?: throw IOException("Document unavailable")
+                    input.use {
+                        val bytes = ByteArrayOutputStream()
+                        val chunk = ByteArray(2048)
+                        while (true) {
+                            val count = it.read(chunk)
+                            if (count < 0) break
+                            if (count == 0 || bytes.size() + count > DeviceBackupCodec.MAX_BYTES)
+                                throw IOException("Invalid backup size")
+                            bytes.write(chunk, 0, count)
+                        }
+                        bytes.toByteArray()
+                    }
+                }
+                operation = "open"
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                status = "Couldn’t read this backup file."
+            } finally {
+                busy = false
+            }
+        }
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text("Backup options", style = MaterialTheme.typography.titleSmall)
+        Text("Save or restore an encrypted file with motion, text size, contrast, and two chat-photo preferences. Chats, drafts, media, and permissions are not included.",
+            style = MaterialTheme.typography.bodySmall)
+        TextButton(enabled = !busy && operation == null && pendingReview == null, onClick = {
+            status = null
+            operation = "create"
+        }) { Text("Create encrypted settings backup") }
+        TextButton(enabled = !busy && operation == null && pendingReview == null, onClick = {
+            status = null
+            busy = true
+            runCatching { openDocument.launch(arrayOf("application/octet-stream", "*/*")) }.onFailure {
+                busy = false
+                status = "Android’s file picker is unavailable."
+            }
+        }) { Text("Choose a settings backup") }
+        if (busy) {
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+            Text("Processing backup…", style = MaterialTheme.typography.bodySmall)
+        }
+        status?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+    }
+
+    operation?.let { kind ->
+        val creating = kind == "create"
+        AlertDialog(
+            onDismissRequest = { importBytes = null; resetEntry() },
+            title = { Text(if (creating) "Protect your backup" else "Unlock backup") },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(if (creating) "Use a unique passphrase of 12 or more characters. It isn’t stored and can’t be recovered."
+                        else "Enter the passphrase you used when creating this file.")
+                    OutlinedTextField(passphrase, { passphrase = it.take(256) }, singleLine = true,
+                        label = { Text("Passphrase") }, visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+                    if (creating) {
+                        OutlinedTextField(repeatPassphrase, { repeatPassphrase = it.take(256) }, singleLine = true,
+                            label = { Text("Confirm passphrase") }, visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = DeviceBackupCodec.acceptable(passphrase) && (!creating || passphrase == repeatPassphrase),
+                    onClick = {
+                        val phrase = passphrase
+                        val input = importBytes
+                        importBytes = null
+                        resetEntry()
+                        busy = true
+                        scope.launch {
+                            try {
+                                if (creating) {
+                                    val selection = read()
+                                    exportBytes = withContext(Dispatchers.Default) { DeviceBackupCodec.seal(selection, phrase) }
+                                    writeDocument.launch("Anuxeve-device-settings.anuxeve")
+                                } else {
+                                    val source = input ?: throw IOException("Backup unavailable")
+                                    val replacement = withContext(Dispatchers.Default) { DeviceBackupCodec.open(source, phrase) }
+                                    pendingReview = BackupReview(read(), replacement)
+                                    busy = false
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                exportBytes = null
+                                busy = false
+                                status = if (creating) "Couldn’t prepare the backup." else
+                                    "Couldn’t unlock the file. The passphrase may be wrong or the backup may be invalid."
+                            }
+                        }
+                    }) { Text(if (creating) "Choose where to save" else "Review settings") }
+            },
+            dismissButton = { TextButton(onClick = { importBytes = null; resetEntry() }) { Text("Cancel") } },
+        )
+    }
+
+    pendingReview?.let { review ->
+        val replacement = review.replacement
+        AlertDialog(
+            onDismissRequest = { pendingReview = null },
+            title = { Text("Replace these device settings?") },
+            text = {
+                Column(Modifier.heightIn(min = 56.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    val current = review.current
+                    Text(backupChange("Motion", motionLabel(current.motion), motionLabel(replacement.motion)))
+                    Text(backupChange("Minimum text", current.textSize.replaceFirstChar { it.uppercase() },
+                        replacement.textSize.replaceFirstChar { it.uppercase() }))
+                    Text(backupChange("Increased contrast", if (current.contrast) "On" else "Off",
+                        if (replacement.contrast) "On" else "Off"))
+                    Text(backupChange("Photo downloads", downloadLabel(current.photoDownload), downloadLabel(replacement.photoDownload)))
+                    Text(backupChange("Photo quality", qualityLabel(current.photoQuality), qualityLabel(replacement.photoQuality)))
+                    Text("Other settings and your chats won’t change.", style = MaterialTheme.typography.bodySmall)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingReview = null
+                    busy = true
+                    scope.launch {
+                        try {
+                            status = if (restore(owner, review.current, replacement)) "Device settings restored."
+                            else "The account or device settings changed. Open the backup again to review before restoring."
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            status = "Couldn’t restore these settings."
+                        } finally {
+                            busy = false
+                        }
+                    }
+                }) { Text("Restore five settings") }
+            },
+            dismissButton = { TextButton(onClick = { pendingReview = null }) { Text("Cancel") } },
+        )
+    }
+}
+
+private fun backupChange(name: String, current: String, replacement: String): String =
+    if (current == replacement) "$name: $current (unchanged)" else "$name: $current → $replacement"
+
+private fun motionLabel(value: String) = when (value) { "gentle" -> "Gentle"; "still" -> "Still"; else -> "Full" }
+private fun downloadLabel(value: String) = when (value) { "unmetered" -> "Unmetered"; "manual" -> "Manual"; else -> "Any network" }
+private fun qualityLabel(value: String) = when (value) { "saver" -> "Data saver"; "detail" -> "More detail"; else -> "Balanced" }

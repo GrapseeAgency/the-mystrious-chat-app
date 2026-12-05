@@ -58,7 +58,8 @@ private final class MagicBlowCapture {
         let session = AVAudioSession.sharedInstance()
         guard session.category != .playAndRecord, session.category != .record,
               session.mode != .voiceChat, session.mode != .videoChat,
-              session.isInputAvailable, !session.isOtherAudioPlaying else { return false }
+              session.isInputAvailable, !session.isOtherAudioPlaying,
+              PulseAudioOwnership.shared.acquire(owner) else { return false }
         id = owner
         displaced = handler
         sessionBefore = (session.category, session.mode, session.categoryOptions)
@@ -95,6 +96,7 @@ private final class MagicBlowCapture {
     func stop(_ owner: UUID) {
         guard id == owner else { return }
         id = nil
+        defer { PulseAudioOwnership.shared.release(owner) }
         let running = engine
         engine = nil
         running?.stop()
@@ -114,6 +116,7 @@ struct AnuxeveBlowReveal: View {
     let reveal: () -> Void
     @Environment(\.scenePhase) private var scenePhase
     @State private var intent: UUID?
+    @State private var permissionRequest: UUID?
     @State private var listening = false
     @State private var feedback: String?
 
@@ -122,43 +125,51 @@ struct AnuxeveBlowReveal: View {
             Button {
                 if intent != nil {
                     cancel()
-                } else if scenePhase == .active {
-                    feedback = nil
-                    intent = UUID()
+                } else {
+                    armOrRequestPermission()
                 }
             } label: {
-                Text(listening ? "Blow now · Cancel" : intent == nil ? "Enable blow reveal" : "Cancel")
+                Text(listening ? "Blow now · Cancel" : permissionRequest != nil ? "Waiting for permission" :
+                    intent == nil ? "Enable blow reveal" : "Cancel")
                     .font(.caption)
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Uses the microphone briefly on this device; tap or swipe also works.")
+            .disabled(permissionRequest != nil)
+            .accessibilityHint("Uses the microphone briefly on this device; you can also tap to reveal.")
             if let feedback { Text(feedback).font(.caption2) }
         }
+        .task(id: permissionRequest) {
+            guard let request = permissionRequest else { return }
+            let granted = await AVCaptureDevice.requestAccess(for: .audio)
+            guard !Task.isCancelled, permissionRequest == request else { return }
+            permissionRequest = nil
+            // Permission does not carry the user's intent through the OS sheet.
+            // No capture lease or recorder exists until a new explicit tap.
+            feedback = granted ? "Microphone allowed. Tap again to listen briefly." :
+                "Microphone unavailable. You can still tap to reveal."
+        }
         .task(id: intent) {
-            guard let ticket = intent else { return }
-            guard await AVCaptureDevice.requestAccess(for: .audio) else {
-                if !Task.isCancelled, intent == ticket {
-                    feedback = "Microphone unavailable. You can still tap or swipe."
-                    cancel()
-                }
+            guard let ticket = intent, MagicInputLease.owns(ticket) else { return }
+            guard scenePhase == .active, UIApplication.shared.applicationState == .active,
+                  AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else {
+                cancel()
                 return
             }
-            for _ in 0..<10 where UIApplication.shared.applicationState != .active {
-                do { try await Task.sleep(nanoseconds: 50_000_000) } catch { return }
-            }
-            guard !Task.isCancelled, intent == ticket else { return }
-            guard UIApplication.shared.applicationState == .active else { cancel(); return }
             let capture = MagicBlowCapture.shared
             guard capture.start(ticket, displaced: {
                 if intent == ticket { cancel() }
             }, detected: {
-                guard intent == ticket else { return }
+                guard intent == ticket, MagicInputLease.owns(ticket) else { return }
+                guard scenePhase == .active, UIApplication.shared.applicationState == .active else {
+                    cancel()
+                    return
+                }
                 cancel()
                 reveal()
             }) else {
-                feedback = "Microphone busy. You can still tap or swipe."
+                feedback = "Microphone busy. You can still tap to reveal."
                 cancel()
                 return
             }
@@ -171,14 +182,34 @@ struct AnuxeveBlowReveal: View {
             }
         }
         .onChange(of: scenePhase) { _, next in
-            if next == .background || (next != .active && listening) { cancel() }
+            if next != .active { cancel() }
+            if next == .background { permissionRequest = nil }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in cancel() }
-        .onDisappear { cancel() }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification)) { _ in cancel() }
+        .onDisappear { permissionRequest = nil; cancel() }
+    }
+
+    private func armOrRequestPermission() {
+        guard scenePhase == .active, UIApplication.shared.applicationState == .active, permissionRequest == nil else { return }
+        feedback = nil
+        switch AVCaptureDevice.authorizationStatus(for: .audio) {
+        case .authorized:
+            let ticket = UUID()
+            MagicInputLease.take(ticket) { if intent == ticket { cancel() } }
+            intent = ticket
+        case .notDetermined:
+            permissionRequest = UUID()
+        default:
+            feedback = "Allow microphone access in Settings or tap to reveal."
+        }
     }
 
     private func cancel() {
-        if let intent { MagicBlowCapture.shared.stop(intent) }
+        if let intent {
+            MagicBlowCapture.shared.stop(intent)
+            MagicInputLease.release(intent)
+        }
         listening = false
         intent = nil
     }

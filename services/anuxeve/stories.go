@@ -12,10 +12,12 @@ func scanStory(row scanner)(story,error){var v story;err:=row.Scan(&v.ID,&v.Auth
 const storyColumns="s.id,s.author_id,a.name,s.caption,s.background,s.music,s.visibility,s.created_at,s.expires_at,s.media_type,s.media_size,s.visual_filter,s.sticker"
 func (s *server) stories(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err}
- rows,err:=s.db.QueryContext(r.Context(),"SELECT "+storyColumns+" FROM stories s JOIN accounts a ON a.id=s.author_id WHERE "+storyAllowed+" ORDER BY s.created_at DESC,s.id DESC LIMIT 100",owner)
+ ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ rows,err:=tx.QueryContext(ctx,"SELECT "+storyColumns+" FROM stories s JOIN accounts a ON a.id=s.author_id WHERE "+storyAllowed+" ORDER BY s.created_at DESC,s.id DESC LIMIT 100",owner)
  if err!=nil{return err};defer rows.Close();items:=[]story{}
  for rows.Next(){v,e:=scanStory(rows);if e!=nil{return e};items=append(items,v)}
- if err=rows.Err();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"stories":items});return nil
+ if err=rows.Err();err!=nil{return err};if err=rows.Close();err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"stories":items});return nil
 }
 func (s *server) publishStory(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()

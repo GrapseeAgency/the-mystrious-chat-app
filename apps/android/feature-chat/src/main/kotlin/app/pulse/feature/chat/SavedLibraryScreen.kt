@@ -1,5 +1,7 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.sync.magicGesturePreview
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -394,7 +396,7 @@ private fun SavedRow(
     val message = item.message
     val mine = message.authorId == viewerId
     val convName = item.conversationName ?: "chat"
-    val sender = message.integrationLabel ?: if (mine) "You" else message.displayAuthorName.ifBlank { "Someone" }
+    val sender = message.integrationLabel ?: if (mine && !message.anon && !message.hasUnrevealedMask) "You" else message.displayAuthorName.ifBlank { "Someone" }
     val title = "$sender in $convName"
     // R35 Neo - plain kind prefixes (the old glyph prefixes are gone).
     val prefix = when {
@@ -403,7 +405,7 @@ private fun SavedRow(
         message.filePath != null -> ""
         else -> ""
     }
-    val base = when {
+    val base = message.magicGesturePreview ?: when {
         message.body.isNotBlank() -> message.body
         message.imagePath != null -> "Photo"
         message.audioPath != null -> "Voice note"

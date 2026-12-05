@@ -41,6 +41,7 @@ struct GroupInfoView: View {
     @State private var leaveOpen = false
     @State private var confirmAction: MemberAction?
     @State private var ttlOpen = false
+    @State private var ttlReview: WireConversationSummary?
     @State private var slowModeOpen = false
     @State private var broadcastOpen = false
     @State private var inviteCode: String?
@@ -266,17 +267,6 @@ struct GroupInfoView: View {
                         )
                     }
                     Button {
-                        ttlOpen = true
-                    } label: {
-                        HStack {
-                            Label("Disappearing messages", systemImage: "timer")
-                            Spacer()
-                            Text(Self.ttlLabel(detail.ttlSeconds))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    Button {
                         slowModeOpen = true
                     } label: {
                         HStack {
@@ -288,6 +278,22 @@ struct GroupInfoView: View {
                         }
                     }
                 }
+            }
+            // The server allows any current participant to set this group timer.
+            Section {
+                Button {
+                    ttlReview = detail
+                    ttlOpen = true
+                } label: {
+                    HStack {
+                        Label("Disappearing messages", systemImage: "timer")
+                        Spacer()
+                        Text(detail.ttlSeconds == nil ? "Not loaded" : Self.ttlLabel(detail.ttlSeconds))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .disabled(detail.ttlSeconds == nil || busy)
             }
 
     }
@@ -577,8 +583,12 @@ struct GroupInfoView: View {
             isPresented: $ttlOpen,
             titleVisibility: .visible,
         ) {
-            ForEach(Self.ttlPresets, id: \.seconds) { preset in
-                Button(preset.seconds == (detail.ttlSeconds ?? 0) ? preset.label + " (current)" : preset.label) { setTtl(preset.seconds) }
+            if let reviewed = ttlReview, let active = reviewed.ttlSeconds {
+                ForEach(Self.ttlPresets, id: \.seconds) { preset in
+                    Button(preset.seconds == active ? preset.label + " (current)" : preset.label) {
+                        if preset.seconds != active { setTtl(preset.seconds, reviewed: reviewed) }
+                    }
+                }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -858,9 +868,10 @@ struct GroupInfoView: View {
         }
     }
 
-    private func setTtl(_ seconds: Int) {
+    private func setTtl(_ seconds: Int, reviewed: WireConversationSummary) {
+        ttlReview = nil
         mutate(request: { api, owner in
-            try await api.setDisappearingTtl(conversation.id, userId: owner, ttlSeconds: seconds)
+            try await api.setDisappearingTtl(conversation.id, userId: owner, ttlSeconds: seconds, reviewed: reviewed)
         }, apply: { fresh in
             guard let applied = fresh.ttlSeconds else {
                 throw PulseAPIClient.Failure(kind: .server, message: "Disappearing-message setting couldn't be confirmed")

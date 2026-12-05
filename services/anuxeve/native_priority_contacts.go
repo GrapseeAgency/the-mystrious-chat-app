@@ -57,3 +57,43 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
   "eligible":eligible,"enabled":enabled})
  return nil
 }
+
+type nativePriorityListEntry struct {
+ PeerID string `json:"peerId"`
+ Name string `json:"name"`
+ Username string `json:"username"`
+ Revision int64 `json:"revision"`
+}
+
+func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)error{
+ owner,err:=s.actor(r);if err!=nil{return err}
+ after:=r.URL.Query().Get("after")
+ if after!=""&&!nativeCursorID.MatchString(after){return fail(400,"Invalid priority contact page.")}
+ ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead})
+ if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ const pageSize=30
+ rows,err:=tx.QueryContext(ctx,`SELECT p.peer_id,a.name,a.username,p.revision
+  FROM native_priority_contacts p JOIN accounts a ON a.id=p.peer_id
+  WHERE p.account_id=$1 AND p.enabled AND ($2='' OR p.peer_id>$2)
+   AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND c.revision=p.connection_revision
+    AND ((c.low_id=$1 AND c.high_id=p.peer_id) OR (c.high_id=$1 AND c.low_id=p.peer_id)))
+   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=p.peer_id)
+    OR (b.blocked=$1 AND b.blocker=p.peer_id))
+  ORDER BY p.peer_id LIMIT $3`,owner,after,pageSize+1)
+ if err!=nil{return err};defer rows.Close()
+ entries:=make([]nativePriorityListEntry,0,pageSize+1)
+ for rows.Next(){
+  var item nativePriorityListEntry
+  if err=rows.Scan(&item.PeerID,&item.Name,&item.Username,&item.Revision);err!=nil{return err}
+  entries=append(entries,item)
+ }
+ if err=rows.Err();err!=nil{return err}
+ if err=rows.Close();err!=nil{return err}
+ var next any
+ if len(entries)>pageSize{entries=entries[:pageSize];next=entries[len(entries)-1].PeerID}
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"priorityVersion":1,"userId":owner,"after":after,"entries":entries,"next":next})
+ return nil
+}

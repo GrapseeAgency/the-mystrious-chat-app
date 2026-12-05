@@ -294,11 +294,20 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
-    suspend fun protectedStart(action:String, fields:Map<String,String>):Result<app.pulse.protocol.AnuxeveChallengeDto> = repo.anuxeveAuthStart(action,fields)
-    suspend fun protectedReset(fields:Map<String,String>):Result<Unit> = repo.anuxeveAuthReset(fields)
-    suspend fun protectedEnter(action:String, fields:Map<String,String>):Result<Unit> {
+    suspend fun protectedStart(action:String,fields:Map<String,String>,origin:String):Result<app.pulse.protocol.AnuxeveChallengeDto> =
+        repo.anuxeveAuthStart(action,fields,origin)
+    suspend fun protectedResetStart(email:String,origin:String):Result<app.pulse.protocol.AnuxeveChallengeDto> =
+        repo.anuxeveResetStart(email,origin)
+    suspend fun protectedReset(fields:Map<String,String>,origin:String):Result<Unit> = repo.anuxeveAuthReset(fields,origin)
+    suspend fun protectedEnter(action:String,fields:Map<String,String>,avatar:String?=null,signupOrigin:String?=null,expectedColor:String?=null,onAvatarProblem:()->Unit={}):Result<Unit> {
         val origin=app.pulse.core.PulseEndpoints.gatewayHttpUrl
-        val result=repo.anuxeveAuthEnter(action,fields)
+        val result=if(action=="signup-verify"){
+            if(signupOrigin!=origin||expectedColor==null)return Result.failure(IllegalStateException("Server changed. Restart sign up."))
+            repo.anuxeveSignupWithAvatar(fields,avatar,origin,expectedColor).map{
+                if(avatar!=null&&!it.avatarSaved)onAvatarProblem()
+                it.user
+            }
+        }else repo.anuxeveAuthEnter(action,fields)
         if(result.isFailure)return Result.failure(result.exceptionOrNull()!!)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if(origin!=app.pulse.core.PulseEndpoints.gatewayHttpUrl)return Result.failure(IllegalStateException("Server changed"))

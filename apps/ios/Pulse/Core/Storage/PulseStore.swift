@@ -2,6 +2,15 @@ import CryptoKit
 import Foundation
 import GRDB
 
+struct PulsePendingMaskStart: Codable, Equatable, Sendable {
+    let avatar: String
+    let id: String
+
+    var isValid: Bool {
+        ["hare", "heron", "moth", "fox"].contains(avatar) && UUID(uuidString: id) != nil
+    }
+}
+
 /// GRDB (SQLite) local cache - the iOS mirror of Android's Room schema.
 /// Offline-first: reads come from here, refreshes upsert from the wire.
 ///
@@ -493,6 +502,68 @@ public final class PulseStore: Sendable {
         }
     }
 
+    private static func pendingMaskStartPrefix(owner: String) -> String {
+        "mask-start:v1|\(owner.utf8.count)|\(owner)"
+    }
+
+    private static func hasPendingMaskStart(_ db: Database, owner: String, room: String) throws -> Bool {
+        guard room.hasPrefix("g_") else { return false }
+        return try Int.fetchOne(db, sql: "SELECT EXISTS (SELECT 1 FROM wave7Cache WHERE key = ?)",
+            arguments: [pendingMaskStartPrefix(owner: owner) + room]) == 1
+    }
+
+    private static func requireResolvedMaskStart(_ db: Database, owner: String, room: String) throws {
+        if try hasPendingMaskStart(db, owner: owner, room: room) {
+            throw PulseAPIClient.Failure(kind: .validation,
+                message: "Confirm the pending mask change in this chat before sending.")
+        }
+    }
+
+    func hasPendingMaskStart(room: String) throws -> Bool {
+        guard let composerOwner else { return false }
+        return try dbQueue.read { db in
+            try Self.hasPendingMaskStart(db, owner: composerOwner, room: room)
+        }
+    }
+
+    private func pendingMaskStartKey(owner: String, room: String) -> String {
+        // Length prefix keeps scope unambiguous even for unexpected identifiers.
+        Self.pendingMaskStartPrefix(owner: owner) + room
+    }
+
+    private static func decodePendingMaskStart(_ json: String) throws -> PulsePendingMaskStart {
+        let pending = try JSONDecoder().decode(PulsePendingMaskStart.self, from: Data(json.utf8))
+        guard pending.isValid else { throw CocoaError(.fileReadCorruptFile) }
+        return pending
+    }
+
+    func pendingMaskStart(owner: String, room: String) throws -> PulsePendingMaskStart? {
+        try loadWave7Cache(key: pendingMaskStartKey(owner: owner, room: room)).map {
+            try Self.decodePendingMaskStart($0.json)
+        }
+    }
+
+    func stagePendingMaskStart(_ pending: PulsePendingMaskStart, owner: String, room: String) throws {
+        guard pending.isValid else { throw CocoaError(.fileWriteInvalidFileName) }
+        let key = pendingMaskStartKey(owner: owner, room: room)
+        let json = String(decoding: try JSONEncoder().encode(pending), as: UTF8.self)
+        try dbQueue.write { db in
+            try db.execute(sql: "INSERT OR IGNORE INTO wave7Cache (key,json,updatedAt) VALUES (?,?,?)",
+                arguments: [key, json, Int64(Date().timeIntervalSince1970 * 1000)])
+            guard let raw = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key = ?", arguments: [key]),
+                  try Self.decodePendingMaskStart(raw) == pending else { throw CocoaError(.fileWriteFileExists) }
+        }
+    }
+
+    func finishPendingMaskStart(_ pending: PulsePendingMaskStart, owner: String, room: String) throws {
+        let key = pendingMaskStartKey(owner: owner, room: room)
+        try dbQueue.write { db in
+            guard let raw = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key = ?", arguments: [key]),
+                  try Self.decodePendingMaskStart(raw) == pending else { throw CocoaError(.fileReadCorruptFile) }
+            try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [key])
+        }
+    }
+
     func pendingReads(owner: String) throws -> [PulseQueuedRead] {
         try dbQueue.read { db in
             let prefix = "read-journal:v1|\(owner)|"
@@ -927,6 +998,75 @@ public final class PulseStore: Sendable {
         return try Self.projectCachedQuotes([m], db: db).first ?? m
     }
 
+    /// Only the authenticated exact-pair endpoint may enter this cache operation.
+    /// Applying a reveal is monotonic and must not replace text, expiry, quote
+    /// content, read evidence, or account-specific access.
+    func applyMaskRevealProofs(_ proofs: [WireMaskRevealProof], room: String, viewer: String,
+                               snapshotRequest: UInt64? = nil, now: Date = Date()) throws -> [WireChatMessage] {
+        guard composerOwner == viewer, room.hasPrefix("g_"), proofs.count <= 64,
+              Set(proofs.map(\.messageId)).count == proofs.count else { throw CocoaError(.coderInvalidValue) }
+        guard !proofs.isEmpty else { return [] }
+        return try dbQueue.write { db in
+            // Recheck inside the account store transaction. An authoritative
+            // inbox refresh can remove the group while the proof is in flight.
+            guard try !Self.dmRetired(db, room),
+                  let row = try PulseConversationRow.fetchOne(db, key: room),
+                  let raw = row.wireJson,
+                  let conversation = try? JSONDecoder().decode(WireConversationSummary.self, from: Data(raw.utf8)),
+                  conversation.id == room, conversation.isGroup,
+                  conversation.members.contains(where: { $0.id == viewer }) else { return [] }
+            var changed: [String: WireChatMessage] = [:]
+            let encoder = JSONEncoder()
+            var quoteBudget = 384
+            for proof in proofs {
+                guard messageSnapshotVersions.accepts(proof.messageId, request: snapshotRequest),
+                      !proof.messageId.hasPrefix("local_"), !proof.authorId.hasPrefix("mask_"),
+                      !proof.authorId.isEmpty, PulseFormat.date(proof.revealedAt) != nil else { continue }
+                if let row = try Row.fetchOne(db, sql: """
+                    SELECT * FROM message WHERE id=? AND conversationId=? AND deletedAt IS NULL
+                      AND (expiresAtEpoch IS NULL OR expiresAtEpoch>?) AND parentId IS NULL AND topicId IS NULL
+                    """, arguments: [proof.messageId, room, now.timeIntervalSince1970]),
+                   var source = Self.messageRow(from: row), source.deletedAt == nil, source.mask?.id == proof.sessionId,
+                   source.reconciledMaskReveal == nil {
+                    source.reconciledMaskReveal = proof
+                    source.mask = nil
+                    source.anon = false
+                    source.anonAlias = nil
+                    source.senderId = proof.authorId
+                    source.sender = WireSender(id: proof.authorId, name: proof.authorName, username: nil, color: nil, avatar: nil)
+                    try db.execute(sql: "UPDATE message SET authorId=?, authorName=?, senderColor=NULL, wireJson=? WHERE id=? AND conversationId=?",
+                        arguments: [proof.authorId, proof.authorName,
+                                    String(decoding: try encoder.encode(source), as: UTF8.self), source.id, room])
+                    changed[source.id] = source
+                }
+                // Update matching snippets even when the quoted message has
+                // fallen out of the cached window. Never recreate a quote.
+                guard quoteBudget > 0 else { continue }
+                let binding = "\"maskSessionId\":\"\(proof.sessionId)\""
+                let quotes = try Row.fetchAll(db, sql: """
+                    SELECT * FROM message WHERE conversationId=? AND replyToId=? AND deletedAt IS NULL
+                      AND (expiresAtEpoch IS NULL OR expiresAtEpoch>?)
+                      AND NOT EXISTS (SELECT 1 FROM wave7Cache a WHERE a.key='thread-access-denied:v1|' || message.parentId)
+                      AND instr(wireJson, ?) > 0 AND instr(wireJson, '"maskRevealAppliedAt"') = 0
+                    ORDER BY id LIMIT ?
+                    """, arguments: [room, proof.messageId, now.timeIntervalSince1970, binding, min(64, quoteBudget)])
+                quoteBudget -= quotes.count
+                for row in quotes {
+                    guard var entry = Self.messageRow(from: row), let original = entry.replyTo,
+                          messageSnapshotVersions.accepts(entry.id, request: snapshotRequest) else { continue }
+                    let updated = original.applyingMaskReveal(proof, at: now)
+                    guard updated != original else { continue }
+                    entry.replyTo = updated
+                    try db.execute(sql: "UPDATE message SET wireJson=? WHERE id=? AND conversationId=?",
+                        arguments: [String(decoding: try encoder.encode(entry), as: UTF8.self), entry.id, room])
+                    changed[entry.id] = entry
+                }
+            }
+            messageSnapshotVersions.note(Array(changed.keys), request: snapshotRequest)
+            return Array(changed.values)
+        }
+    }
+
     /// Persist operation and optimistic bubble before any network I/O.
     public func enqueueMessage(_ message: WireChatMessage, clientId: String, envelope: PulseOutboxForward,
                                forwarding source: WireChatMessage? = nil) throws {
@@ -936,7 +1076,7 @@ public final class PulseStore: Sendable {
     @discardableResult
     func enqueueMessage(_ message: WireChatMessage, clientId: String, envelope: PulseOutboxForward,
                         consumingDraft token: PulseDraftConsumption? = nil, consumingStaged stagedSelectionId: String? = nil,
-                        forwarding source: WireChatMessage? = nil) throws -> Bool {
+                        exactStagedAttachment:Bool = false, forwarding source: WireChatMessage? = nil) throws -> Bool {
         guard composerOwner == nil || composerOwner == message.senderId else { throw CocoaError(.coderInvalidValue) }
         guard let payload = PulseOutboxForward.encode(envelope) else { throw CocoaError(.coderInvalidValue) }
         if let token, token.storageIdentity != storageIdentity || token.conversationId != message.conversationId || token.parentId != message.parentId || token.parentId != envelope.parentId {
@@ -944,11 +1084,26 @@ public final class PulseStore: Sendable {
         }
         let commit: (Bool) throws -> Void = { consume in
             try self.dbQueue.write { db in
+                try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
+                if exactStagedAttachment || envelope.uploadDataUrl?.hasPrefix(AnuxeveGIF.prefix)==true {
+                    // A stale review panel or a repeat Send cannot turn a
+                    // consumed or changed attachment into a new delivery.
+                    guard let bytes=envelope.uploadDataUrl, let stagedSelectionId, stagedSelectionId==clientId,
+                          let row=try Row.fetchOne(db,sql:"SELECT \(Self.stagedColumns) FROM stagedAttachment WHERE conversationId=? AND selectionId=?",
+                            arguments:[message.conversationId,stagedSelectionId]),
+                          let stored=Self.stagedRow(row), stored.kind==envelope.kind,stored.dataUrl==bytes,stored.durationMs==envelope.durationMs,
+                          !stored.viewOnce,!stored.anon,stored.topicId==envelope.topicId,
+                          stored.replyToId==envelope.replyToId else{throw CocoaError(.userCancelled)}
+                }
                 if let source {
                     guard let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [source.id]),
                           let current = Self.messageRow(from: row), current.conversationId == source.conversationId,
                           current.deletedAt == nil, current.viewOnce != true,
                           PulseRemediationLogic.isAlive(current.expiresAt) else { throw ThreadAccessError() }
+                    guard current.mask == nil else {
+                        throw PulseAPIClient.Failure(kind: .forbidden,
+                            message: "Masked messages stay in their original conversation.")
+                    }
                     if let root = current.parentId {
                         if try Self.threadIsDenied(db, rootId: root) { throw ThreadAccessError() }
                         guard let parent = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [root]),
@@ -1221,7 +1376,7 @@ public final class PulseStore: Sendable {
             // Corrupt full envelopes must not fall back to missing privacy flags.
             return (try? JSONDecoder().decode(WireChatMessage.self, from: Data(wire.utf8)))
                 .map { incoming in
-                    var safe = PulseMessageMerge.merge(nil, incoming: incoming)
+                    var safe = PulseMessageMerge.merge(nil, incoming: incoming, fromTrustedCache: true)
                     // Legacy column-only terminal writes must also constrain
                     // dependent quotes, not just the next write of this source.
                     if let deleted: String = row["deletedAt"], !deleted.isEmpty { safe = safe.deletedCopy() }
@@ -1564,6 +1719,7 @@ public final class PulseStore: Sendable {
                       existing.kind == kind, existing.payloadJson == payloadJson else { throw CocoaError(.coderInvalidValue) }
                 return
             }
+            if let composerOwner { try Self.requireResolvedMaskStart(db, owner: composerOwner, room: conversationId) }
             try row.insert(db)
         }
     }
@@ -1626,10 +1782,13 @@ public final class PulseStore: Sendable {
         let rooms = excludingConversations.sorted()
         let placeholders = Array(repeating: "?", count: rooms.count).joined(separator: ",")
         let exclusion = rooms.isEmpty ? "" : " AND conversationId NOT IN (\(placeholders))"
+        let maskExclusion = composerOwner == nil ? "" :
+            " AND NOT EXISTS (SELECT 1 FROM wave7Cache journal WHERE journal.key = ? || outbox.conversationId)"
+        let bindings = rooms + (composerOwner.map { [Self.pendingMaskStartPrefix(owner: $0)] } ?? [])
         return try dbQueue.read { db in
-            try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE failureReason IS NULL" + exclusion +
+            try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE failureReason IS NULL" + exclusion + maskExclusion +
                 " AND NOT EXISTS (SELECT 1 FROM outbox earlier WHERE earlier.conversationId = outbox.conversationId AND earlier.failureReason IS NULL AND earlier.id < outbox.id) ORDER BY attempts ASC, id ASC LIMIT 1",
-                arguments: StatementArguments(rooms))
+                arguments: StatementArguments(bindings))
         }
     }
 
@@ -1672,6 +1831,7 @@ public final class PulseStore: Sendable {
         guard message.id == "local_" + clientId else { throw CocoaError(.coderInvalidValue) }
         if let threadRootId, message.parentId != threadRootId { return false }
         return try dbQueue.write { db in
+            try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
             if let rootId = message.parentId {
                 guard try !Self.threadIsDenied(db, rootId: rootId), message.parentId == rootId,
                       let retained = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ? AND conversationId = ? AND failureReason IS NOT NULL", arguments: [clientId, message.conversationId]),
@@ -1812,6 +1972,24 @@ public final class PulseStore: Sendable {
                     staged.caption, staged.viewOnce, staged.fileName, staged.fileSize, staged.durationMs,
                     staged.replyToId, staged.parentId, staged.topicId, staged.anon, staged.revision,
                     Date().timeIntervalSince1970])
+        }
+    }
+
+    /// Opening a new picker never silently replaces an attachment staged
+    /// by another surface or restored from a previous session.
+    @discardableResult
+    func stageAttachmentIfVacant(_ staged: StagedAttachmentRow) throws -> Bool {
+        try dbQueue.write { db in
+            guard try !Self.dmRetired(db,staged.conversationId) else{throw CocoaError(.userCancelled)}
+            try db.execute(sql: """
+                INSERT INTO stagedAttachment (\(Self.stagedColumns), createdAt)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(conversationId) DO NOTHING
+                """, arguments: [staged.selectionId, staged.conversationId, staged.kind, staged.dataUrl,
+                    staged.caption, staged.viewOnce, staged.fileName, staged.fileSize, staged.durationMs,
+                    staged.replyToId, staged.parentId, staged.topicId, staged.anon, staged.revision,
+                    Date().timeIntervalSince1970])
+            return db.changesCount == 1
         }
     }
 
@@ -2903,6 +3081,7 @@ extension PulseStore {
             let previous = try Self.scheduledCommand(db,key: command.key) ?? Self.scheduledCommand(db,key: command.heldKey)
             guard previous == nil || previous!.sameInstructions(command) else { throw CocoaError(.coderInvalidValue) }
             if command.kind == "create" {
+                try Self.requireResolvedMaskStart(db, owner: command.owner, room: command.conversationId)
                 let prior = try String.fetchOne(db,sql: "SELECT json FROM wave7Cache WHERE key=?",arguments: [command.headKey])
                 guard prior == nil || prior == command.clientId else {
                     throw PulseAPIClient.Failure(kind: .validation,message: "An earlier schedule in this chat still needs confirmation. Resolve it in Drafts & outbox before choosing another time.")

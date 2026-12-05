@@ -13,6 +13,7 @@ import (
  "fmt"
  "math/big"
  "net/http"
+ "strconv"
  "regexp"
  "strings"
  "time"
@@ -47,12 +48,27 @@ func (s *server) verify(ctx context.Context,p,stored string)(bool,error){
  key,err:=s.derive(ctx,p,salt);return valid&&hmac.Equal(key,expected),err
 }
 func (s *server) digest(parts ...string)string{raw,_:=json.Marshal(parts);m:=hmac.New(sha256.New,s.secret);m.Write(raw);return hex.EncodeToString(m.Sum(nil))}
-func (s *server) throttle(ctx context.Context,kind,key string,max int,window time.Duration)error{
- bucket:=time.Now().Unix()/int64(window/time.Second)
+func (s *server) throttleRemaining(ctx context.Context,kind,key string,max int,window time.Duration)(int64,error){
+ seconds:=int64(window/time.Second)
+ bucket:=time.Now().Unix()/seconds
  scope:=s.digest("rate-v2",kind,key)
  var n int
  err:=s.db.QueryRowContext(ctx,"INSERT INTO auth_throttle(scope,bucket,count) VALUES($1,$2,1) ON CONFLICT(scope,bucket) DO UPDATE SET count=auth_throttle.count+1 RETURNING count",scope,bucket).Scan(&n)
- if err!=nil{return err};if n>max{return fail(429,"Too many attempts. Try later.")};return nil
+ if err!=nil{return 0,err}
+ if n<=max{return 0,nil}
+ wait:=(bucket+1)*seconds-time.Now().Unix();if wait<1{wait=1}
+ return wait,nil
+}
+func (s *server) throttle(ctx context.Context,kind,key string,max int,window time.Duration)error{
+ wait,err:=s.throttleRemaining(ctx,kind,key,max,window);if err!=nil{return err}
+ if wait>0{return fail(429,"Too many attempts. Try later.")};return nil
+}
+func (s *server) recoveryThrottle(w http.ResponseWriter,ctx context.Context,kind,key string,max int,window time.Duration)error{
+ wait,err:=s.throttleRemaining(ctx,kind,key,max,window);if err!=nil{return err}
+ if wait==0{return nil}
+ w.Header().Set("Retry-After",strconv.FormatInt(wait,10))
+ w.Header().Set("Cache-Control","private, no-store")
+ return fail(429,"Too many attempts. Try later.")
 }
 func (s *server) admission(ctx context.Context,kind,email string)error{
  if err:=s.throttle(ctx,kind+"-global","all",60,time.Minute);err!=nil{return err}
@@ -65,7 +81,9 @@ type confirmation struct{ChallengeID string `json:"challengeId"`;Code string `js
 type user struct{ID string `json:"id"`;Name string `json:"name"`;Username string `json:"username"`;Color string `json:"color"`;About string `json:"about"`;TreeStyle string `json:"treeStyle"`;Avatar *string `json:"avatar"`;Bio string `json:"bio"`}
 const userColumns="id,name,username,color,about,tree_style,avatar_path"
 type scanner interface{Scan(...any)error}
-func scanUser(row scanner)(user,error){var u user;err:=row.Scan(&u.ID,&u.Name,&u.Username,&u.Color,&u.About,&u.TreeStyle,&u.Avatar);u.Bio=u.About;return u,err}
+// Match userColumns; larger account projections must append to this scan shape.
+func userScanDest(u *user)[]any{return []any{&u.ID,&u.Name,&u.Username,&u.Color,&u.About,&u.TreeStyle,&u.Avatar}}
+func scanUser(row scanner)(user,error){var u user;err:=row.Scan(userScanDest(&u)...);u.Bio=u.About;return u,err}
 func (s *server) issue(w http.ResponseWriter,r *http.Request,purpose,email string,payload *signupPayload,deliver bool)error{
  ctx:=r.Context();id,err:=randomHex(24);if err!=nil{return err}
  n,err:=rand.Int(rand.Reader,big.NewInt(1000000));if err!=nil{return err};code:=fmt.Sprintf("%06d",n.Int64())
@@ -74,16 +92,22 @@ func (s *server) issue(w http.ResponseWriter,r *http.Request,purpose,email strin
  if _,err=s.db.ExecContext(ctx,"INSERT INTO auth_challenges(id,purpose,email,digest,payload,expires_at) VALUES($1,$2,$3,$4,$5,now()+interval '10 minutes')",id,purpose,email,s.digest("anuxeve-otp-v1",id,purpose,email,code),data);err!=nil{return err}
  if deliver{
   b,_:=json.Marshal(map[string]any{"to":email,"purpose":purpose,"code":code,"expiresInSeconds":600})
-  req,e:=http.NewRequestWithContext(ctx,"POST",s.mailURL,bytes.NewReader(b));if e!=nil{return e}
-  req.Header.Set("Content-Type","application/json");req.Header.Set("Authorization","Bearer "+s.mailKey)
-  response,e:=s.mail.Do(req)
-  if e!=nil||response.StatusCode<200||response.StatusCode>=300{
-   if response!=nil{response.Body.Close()}
+  req,e:=http.NewRequestWithContext(ctx,"POST",s.mailURL,bytes.NewReader(b))
+  var response *http.Response
+  if e==nil{
+   req.Header.Set("Content-Type","application/json");req.Header.Set("Authorization","Bearer "+s.mailKey)
+   response,e=s.mail.Do(req)
+  }
+  delivered:=e==nil&&response!=nil&&response.StatusCode>=200&&response.StatusCode<300
+  if response!=nil{response.Body.Close()}
+  if !delivered&&purpose!="reset"{
    cleanup,cancel:=context.WithTimeout(context.Background(),2*time.Second);defer cancel();_,_=s.db.ExecContext(cleanup,"DELETE FROM auth_challenges WHERE id=$1",id)
    return fail(503,"Could not send verification email.")
   }
-  response.Body.Close()
+  // Reset responses have the same status and shape regardless of broker result.
+  // Keep the challenge until expiry: a timeout can follow provider acceptance.
  }
+ w.Header().Set("Cache-Control","private, no-store")
  respond(w,202,map[string]any{"challengeId":id,"expiresInSeconds":600});return nil
 }
 func (s *server) signupStart(w http.ResponseWriter,r *http.Request)error{
@@ -92,7 +116,7 @@ func (s *server) signupStart(w http.ResponseWriter,r *http.Request)error{
  dob,e:=time.Parse("2006-01-02",b.BirthDate);today:=time.Now().UTC()
  years:=today.Year()-dob.Year();if today.Month()<dob.Month()||(today.Month()==dob.Month()&&today.Day()<dob.Day()){years--}
  if b.Email==""||utf8.RuneCountInString(b.Name)<1||utf8.RuneCountInString(b.Name)>60||!usernameRE.MatchString(b.Username)||!validPassword(b.Password)||e!=nil||years<18||years>120||(b.TreeStyle!="oak"&&b.TreeStyle!="willow"&&b.TreeStyle!="pine"){return fail(400,"Check signup details and adult age requirement.")}
- if !colorRE.MatchString(b.Color){b.Color="#b98764"}
+ if color:=profileColor(b.Color);color!=""{b.Color=color}else{b.Color="#b98764"}
  if err:=s.admission(r.Context(),"signup",b.Email);err!=nil{return err}
  var exists bool;if err:=s.db.QueryRowContext(r.Context(),"SELECT EXISTS(SELECT 1 FROM accounts WHERE email=$1)",b.Email).Scan(&exists);err!=nil{return err}
  if exists{return s.issue(w,r,"signup",b.Email,nil,false)}
@@ -131,6 +155,7 @@ func (s *server) signupVerify(w http.ResponseWriter,r *http.Request)error{
  token,err:=mint(ctx,tx,id);if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM auth_challenges WHERE email=$1 AND purpose='signup'",email);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
  respond(w,201,map[string]any{"user":u,"token":token});return nil
 }
 func (s *server) login(w http.ResponseWriter,r *http.Request)error{
@@ -145,27 +170,44 @@ func (s *server) login(w http.ResponseWriter,r *http.Request)error{
  if current!=hash{return fail(401,"Email or password incorrect.")}
  u,err:=scanUser(tx.QueryRowContext(ctx,"SELECT "+userColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
  token,err:=mint(ctx,tx,id);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"user":u,"token":token});return nil
 }
 func (s *server) resetStart(w http.ResponseWriter,r *http.Request)error{
  var b struct{Email string `json:"email"`};if err:=decode(w,r,&b);err!=nil{return err};email:=emailValue(b.Email)
  if email==""{return fail(400,"Enter a valid email.")}
- if err:=s.admission(r.Context(),"reset",email);err!=nil{return err}
+ if err:=s.recoveryThrottle(w,r.Context(),"reset-global","all",60,time.Minute);err!=nil{return err}
+ if err:=s.recoveryThrottle(w,r.Context(),"reset-email",email,5,time.Hour);err!=nil{return err}
  var exists bool;if err:=s.db.QueryRowContext(r.Context(),"SELECT EXISTS(SELECT 1 FROM accounts WHERE email=$1)",email).Scan(&exists);err!=nil{return err}
  return s.issue(w,r,"reset",email,nil,exists)
 }
 func (s *server) resetVerify(w http.ResponseWriter,r *http.Request)error{
  var b confirmation;if err:=decode(w,r,&b);err!=nil{return err};ctx:=r.Context()
  if !validPassword(b.Password){return fail(400,"Use 15 or more characters, at most 256 bytes.")}
- if err:=s.throttle(ctx,"reset-verify","all",60,time.Minute);err!=nil{return err}
+ if err:=s.recoveryThrottle(w,ctx,"reset-verify","all",60,time.Minute);err!=nil{return err}
  hash,err:=s.passwordHash(ctx,b.Password);if err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- email,_,err:=s.consume(ctx,tx,"reset",b);if err!=nil{return err}
- var id string;err=tx.QueryRowContext(ctx,"UPDATE accounts SET password_hash=$1 WHERE email=$2 RETURNING id",hash,email).Scan(&id)
+ // Resolve the account without taking the challenge lock. Like sign-in and
+ // session revocation, acquire the account first when it exists. Two valid
+ // codes for the same account cannot hold sibling challenge rows while
+ // waiting for each other’s account transaction to delete those rows.
+ if !challengeRE.MatchString(b.ChallengeID)||!codeRE.MatchString(b.Code){return fail(400,"Enter the six-digit code.")}
+ var hintedEmail string
+ err=tx.QueryRowContext(ctx,"SELECT email FROM auth_challenges WHERE id=$1 AND purpose='reset'",b.ChallengeID).Scan(&hintedEmail)
  if errors.Is(err,sql.ErrNoRows){return fail(400,"Invalid or expired code.")};if err!=nil{return err}
+ var id string
+ err=tx.QueryRowContext(ctx,"SELECT id FROM accounts WHERE email=$1 FOR UPDATE",hintedEmail).Scan(&id)
+ if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
+ email,_,err:=s.consume(ctx,tx,"reset",b);if err!=nil{return err}
+ if id==""||email!=hintedEmail{return fail(400,"Invalid or expired code.")}
+ updated,err:=tx.ExecContext(ctx,"UPDATE accounts SET password_hash=$1 WHERE id=$2 AND email=$3",hash,id,email)
+ if err!=nil{return err}
+ if n,e:=updated.RowsAffected();e!=nil{return e}else if n!=1{return fail(400,"Invalid or expired code.")}
  if _,err=tx.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE account_id=$1 AND revoked_at IS NULL",id);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM auth_challenges WHERE email=$1",email);err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]bool{"ok":true});return nil
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store")
+ respond(w,200,map[string]bool{"ok":true});return nil
 }
 func (s *server) actor(r *http.Request)(string,error){
  token:=bearer(r);if token==""{return "",fail(401,"Sign in.")}
@@ -173,7 +215,12 @@ func (s *server) actor(r *http.Request)(string,error){
  if errors.Is(err,sql.ErrNoRows){return "",fail(401,"Sign in again.")};return id,err
 }
 func (s *server) session(w http.ResponseWriter,r *http.Request)error{
- id,err:=s.actor(r);if err!=nil{return err};u,err:=scanUser(s.db.QueryRowContext(r.Context(),"SELECT "+userColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
+ token:=bearer(r);if token==""{return fail(401,"Sign in.")}
+ // Match the active session and its account in the same database statement.
+ u,err:=scanUser(s.db.QueryRowContext(r.Context(),"SELECT "+userColumns+` FROM accounts a
+  JOIN sessions s ON s.account_id=a.id
+  WHERE s.token_hash=$1 AND s.revoked_at IS NULL AND s.expires_at>now()`,hashToken(token)))
+ if errors.Is(err,sql.ErrNoRows){return fail(401,"Sign in again.")};if err!=nil{return err}
  respond(w,200,map[string]any{"user":u});return nil
 }
 func (s *server) logout(w http.ResponseWriter,r *http.Request)error{
@@ -182,18 +229,56 @@ func (s *server) logout(w http.ResponseWriter,r *http.Request)error{
  if _,err:=s.db.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE token_hash=$1 AND revoked_at IS NULL",hashToken(token));err!=nil{return err}
  respond(w,200,map[string]bool{"ok":true});return nil
 }
-func (s *server) security(w http.ResponseWriter,r *http.Request)error{return s.securityAction(w,r,false)}
+func (s *server) security(w http.ResponseWriter,r *http.Request)error{return s.securityAction(w,r,false,"")}
 func (s *server) revokeOthers(w http.ResponseWriter,r *http.Request)error{
- var b struct{Action string `json:"action"`};if err:=decode(w,r,&b);err!=nil{return err};if b.Action!="revoke-others"{return fail(400,"Choose revoke-others.")};return s.securityAction(w,r,true)
+ var b struct{Action string `json:"action"`;Review string `json:"review,omitempty"`}
+ if err:=decode(w,r,&b);err!=nil{return err}
+ if b.Action!="revoke-others"||(b.Review!=""&&!tokenRE.MatchString(b.Review)){return fail(400,"Refresh the session review first.")}
+ return s.securityAction(w,r,true,b.Review)
 }
-func (s *server) securityAction(w http.ResponseWriter,r *http.Request,revoke bool)error{
+
+// Return a one-way, account- and credential-specific receipt for the
+// exact remembered set. Session digests and provider metadata never leave
+// the server. Upgraded clients use it as a compare-and-revoke precondition.
+func(s *server) securityReview(ctx context.Context,tx *sql.Tx,id,current string)(int64,string,string,error){
+ window:=time.Now().Unix()/120
+ mac:=hmac.New(sha256.New,s.secret)
+ previous:=hmac.New(sha256.New,s.secret)
+ for _,entry:=range []struct{target interface{Write([]byte)(int,error)};window int64}{{mac,window},{previous,window-1}}{
+  fmt.Fprintf(entry.target,"anuxeve/security-review/v1|%d|%d:%s|%s|",entry.window,len(id),id,current)
+ }
+ rows,err:=tx.QueryContext(ctx,`SELECT token_hash FROM sessions WHERE account_id=$1 AND token_hash<>$2
+  AND revoked_at IS NULL AND expires_at>now() ORDER BY token_hash`,id,current)
+ if err!=nil{return 0,"","",err};defer rows.Close()
+ var count int64
+ for rows.Next(){
+  var key string;if err=rows.Scan(&key);err!=nil{return 0,"","",err}
+  fmt.Fprintf(mac,"%d:%s|",len(key),key);fmt.Fprintf(previous,"%d:%s|",len(key),key)
+  count++
+ }
+ if err=rows.Err();err!=nil{return 0,"","",err}
+ return count,hex.EncodeToString(mac.Sum(nil)),hex.EncodeToString(previous.Sum(nil)),nil
+}
+
+func (s *server) securityAction(w http.ResponseWriter,r *http.Request,revoke bool,approved string)error{
  id,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
- // All session mint/reset and revoke-other operations lock the account row.
- var lock string;if err=tx.QueryRowContext(ctx,"SELECT id FROM accounts WHERE id=$1 FOR UPDATE",id).Scan(&lock);err!=nil{return err}
- hash:=hashToken(bearer(r));var valid bool
- if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM sessions WHERE token_hash=$1 AND account_id=$2 AND revoked_at IS NULL AND expires_at>now())",hash,id).Scan(&valid);err!=nil{return err}
- if !valid{return fail(401,"Sign in again.")}
- var other,revoked int64
- if revoke{res,e:=tx.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE account_id=$1 AND token_hash<>$2 AND revoked_at IS NULL AND expires_at>now()",id,hash);if e!=nil{return e};revoked,e=res.RowsAffected();if e!=nil{return e}}else{if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM sessions WHERE account_id=$1 AND token_hash<>$2 AND revoked_at IS NULL AND expires_at>now()",id,hash).Scan(&other);err!=nil{return err}}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":id,"currentSession":true,"otherSessions":other,"revoked":revoked});return nil
+ // Serialize with login, reset and other revoke requests. A later session
+ // cannot be swept into an earlier user's reviewed batch.
+ if err=lockAccounts(ctx,tx,id);err!=nil{return err}
+ if err=validSession(ctx,tx,r,id);err!=nil{return err}
+ hash:=hashToken(bearer(r))
+ other,review,previous,err:=s.securityReview(ctx,tx,id,hash);if err!=nil{return err}
+ var revoked int64
+ if revoke{
+  if approved!=""&&!hmac.Equal([]byte(approved),[]byte(review))&&!hmac.Equal([]byte(approved),[]byte(previous)){
+   return fail(409,"Other sessions changed. Refresh and review before revoking.")
+  }
+  res,e:=tx.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE account_id=$1 AND token_hash<>$2 AND revoked_at IS NULL AND expires_at>now()",id,hash)
+  if e!=nil{return e};revoked,e=res.RowsAffected();if e!=nil{return e}
+  other,review,_,err=s.securityReview(ctx,tx,id,hash);if err!=nil{return err}
+ }
+ if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
+ respond(w,200,map[string]any{"ownerId":id,"currentSession":true,"otherSessions":other,"revoked":revoked,"review":review})
+ return nil
 }

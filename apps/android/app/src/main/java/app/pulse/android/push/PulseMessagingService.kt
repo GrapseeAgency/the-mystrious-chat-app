@@ -40,8 +40,11 @@ import kotlinx.coroutines.flow.first
 class PulseMessagingService : FirebaseMessagingService() {
 
     @Inject lateinit var prefs: app.pulse.domain.repository.PulsePrefsStore
+    @Inject lateinit var manifestEndpoints:app.pulse.data.remote.ManifestEndpoints
 
     @Inject lateinit var repository: app.pulse.domain.repository.PulseRepository
+    @Inject lateinit var callEngine:dagger.Lazy<app.pulse.feature.calls.CallEngine>
+    @Inject lateinit var groupCallEngine:dagger.Lazy<app.pulse.feature.calls.GroupCallEngine>
 
     private val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -75,9 +78,11 @@ class PulseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(message: RemoteMessage) {
         val data = message.data
-        if (foreignGateway(data["origin"])) return
+        val nativeSource=app.pulse.domain.model.NativeCallAlert.isNativeSource(data["attentionSource"])
+        if(!nativeSource && foreignGateway(data["origin"])) return
         val recipient = data["recipientUserId"]
         val kind = data["kind"] ?: "message"
+        if(nativeSource && kind !in setOf("call","gcall"))return
         // Retraction and read-state are invalidations, not expiring content.
         if (kind != "retract" && kind != "read-state") data["expiresAt"]?.let { expiry ->
             if ((app.pulse.domain.sync.messageExpiryEpochMs(expiry) ?: Long.MIN_VALUE) <= System.currentTimeMillis()) return
@@ -128,13 +133,23 @@ class PulseMessagingService : FirebaseMessagingService() {
                 // Socket/push dedup: a foregrounded app with a live socket already
                 // rings in-app from the realtime event; a second OS banner would be
                 // duplicate attention on the same device.
-                val goGroup = kind == "gcall" && data["attentionSource"] == "go-group-v1"
-                val goDirect = kind == "call" && data["attentionSource"] == "go-direct-v1"
-                if (goGroup || goDirect) {
-                    if (data["callId"].isNullOrBlank() || deadline == null) return
-                    val stamp = PushOriginGate.normalize(data["origin"])
-                    if (recipient != owner || stamp == null ||
-                        stamp != PushOriginGate.normalize(app.pulse.core.PulseEndpoints.gatewayHttpUrl)) return
+                // A cold FCM callback can run before PulseApplication
+                // hydrates its in-memory gateway. Read the same persisted
+                // precedence without reconfiguring anything from push data.
+                val gateway=if(nativeSource){
+                    app.pulse.core.PulseEndpoints.gatewayHttpUrl.takeIf{it.isNotBlank()} ?: runCatching{
+                        kotlinx.coroutines.runBlocking{ kotlinx.coroutines.withTimeoutOrNull(1_200){
+                            prefs.serverBase.first()?.takeIf{it.isNotBlank()} ?: manifestEndpoints.readPersistedGateway()
+                        } }
+                    }.getOrNull()
+                }else null
+                val alert=if(nativeSource){
+                    val parsed=app.pulse.domain.model.NativeCallAlert.decode(data["attentionSource"],kind,data["callId"],
+                        conversationId,recipient,data["origin"],data["expiresAt"]) ?: return
+                    if(!parsed.validFor(owner,gateway))return
+                    parsed
+                }else null
+                if (alert!=null) {
                     val quiet = runCatching { kotlinx.coroutines.runBlocking {
                         kotlinx.coroutines.withTimeoutOrNull(1_000) {
                             combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd) { enabled, start, end ->
@@ -145,15 +160,27 @@ class PulseMessagingService : FirebaseMessagingService() {
                     if (quiet != false) return
                 }
                 val handledInApp = app.pulse.android.notify.IncomingAttention.foreground && runCatching {
-                    kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(500) {
-                        (when {
-                            goGroup -> repository.observeGroupCallConnected()
-                            goDirect -> repository.observeCallConnected()
-                            else -> repository.observeConnected()
-                        }).first()
-                    } == true }
+                    when{
+                        alert!=null&&alert.kind=="gcall"->{
+                            val snapshot=groupCallEngine.get().snapshot.value
+                            val ring=snapshot.ring
+                            snapshot.meId==alert.recipient && ring!=null && ring.conversationId==alert.roomId &&
+                                ring.callId==alert.callId && ring.expiresAtMs>System.currentTimeMillis()
+                        }
+                        alert!=null&&alert.kind=="call"->{
+                            val snapshot=callEngine.get().snapshot.value
+                            repository.viewerId==alert.recipient &&
+                                snapshot.state==app.pulse.domain.model.CallState.INCOMING_RINGING &&
+                                snapshot.conversationId==alert.roomId && snapshot.callId==alert.callId
+                        }
+                        else->kotlinx.coroutines.runBlocking{
+                            kotlinx.coroutines.withTimeoutOrNull(500){repository.observeConnected().first()}==true
+                        }
+                    }
                 }.getOrDefault(false)
                 if (handledInApp) return
+                if(alert!=null && !alert.validFor(repository.viewerId ?: owner,
+                    app.pulse.core.PulseEndpoints.gatewayHttpUrl.takeIf{it.isNotBlank()} ?: gateway))return
                 val callerName = data["callerName"].orEmpty()
                 val callKind = data["callKind"] ?: "voice"
                 CallRingNotifier.showIncoming(
@@ -169,6 +196,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     conversationId = conversationId,
                     notificationId = CALL_NOTIFICATION_BASE + (conversationId?.hashCode()?.and(0x3FFFFFFF) ?: 0),
                     timeoutMillis = deadline?.let { it - System.currentTimeMillis() } ?: 45_000,
+                    nativeAlert=alert,
                 )
             }
 
@@ -200,6 +228,8 @@ class PulseMessagingService : FirebaseMessagingService() {
         }
     }
 
+    private data class LocalMessagePolicy(val quiet:Boolean,val sound:Boolean,val owner:String?,val dnd:Boolean)
+
     /** The default-importance message push with the room deep-link tap. */
     private fun showMessageNotification(
         title: String, body: String, conversationId: String?, messageId: String?,
@@ -210,19 +240,29 @@ class PulseMessagingService : FirebaseMessagingService() {
         // Read the same persisted window and fail quiet if it is unavailable.
         val device = runCatching { kotlinx.coroutines.runBlocking {
             kotlinx.coroutines.withTimeoutOrNull(1_000) {
-                combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd, prefs.soundOn, prefs.viewerId) {
-                    enabled, start, end, sound, localOwner ->
-                    Triple(app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end), sound, localOwner)
+                val identityAndMode=combine(prefs.viewerId,repository.pulsePrefs){localOwner,accountPrefs->
+                    localOwner to (accountPrefs.presenceMode=="dnd")
+                }
+                val basic = combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd, prefs.soundOn, identityAndMode) {
+                    enabled, start, end, sound, identity ->
+                    LocalMessagePolicy(app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end),
+                        sound, identity.first, identity.second)
+                }
+                combine(basic, prefs.hapticsOn, prefs.messageAlertStyle) { gates, haptics, style ->
+                    Triple(gates, haptics, style)
                 }.first()
             }
-        } }.getOrNull()
-        if (!priority && device?.first != false) return
-        if (accountSound != null && device?.third != recipientUserId) return
+        } }.getOrNull() ?: return
+        val (local, haptics, style) = device
+        // Priority can bypass a quiet-hours schedule, never explicit DND.
+        // This local check also catches a queued push after DND was enabled.
+        if (recipientUserId.isNullOrBlank() || local.owner != recipientUserId || local.dnd || (!priority && local.quiet)) return
         if (repository.viewerId?.let { it != recipientUserId } == true) return
         PulsePush.ensureChannels(this)
-        val sound = accountSound == true && device?.second == true
+        val sound = accountSound == true && local.sound
+        val allowVibration = vibrate && haptics
         val channel = if (accountSound == null) PulsePush.MESSAGES_CHANNEL_ID
-            else PulsePush.messageAttentionChannel(this, sound, vibrate) ?: return
+            else PulsePush.messageAttentionChannel(this, sound, allowVibration, style) ?: return
         val deepLink = conversationId?.takeIf { it.isNotBlank() }?.let { conv ->
             PulseDeepLink.roomUri(conv, messageId)
         }
@@ -261,8 +301,11 @@ class PulseMessagingService : FirebaseMessagingService() {
                     setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
                 }
                 if (accountSound != null && android.os.Build.VERSION.SDK_INT < 26) {
-                    setDefaults((if (sound) NotificationCompat.DEFAULT_SOUND else 0) or
-                        (if (vibrate) NotificationCompat.DEFAULT_VIBRATE else 0))
+                    if (sound) {
+                        val tone = app.pulse.android.notify.MessageToneProvider.address(this@PulseMessagingService, style.sound)
+                        if (tone == null) setDefaults(NotificationCompat.DEFAULT_SOUND) else setSound(tone)
+                    }
+                    if (allowVibration) setVibrate(style.vibration.waveform())
                 }
             }
         // R10-a - quick reply (RemoteInput): the action routes through

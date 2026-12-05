@@ -18,6 +18,41 @@ CREATE TABLE IF NOT EXISTS accounts (
  created_at timestamptz NOT NULL DEFAULT now(),
  CHECK((discovery='region')=(region IS NOT NULL))
 );
+-- Worldwide discovery may separately opt in to a broad published region.
+-- Never populate this from the older region-only preference.
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS worldwide_region text;
+CREATE INDEX IF NOT EXISTS accounts_worldwide_region_idx
+ ON accounts(worldwide_region,id COLLATE "C") WHERE discovery='global' AND NOT private_account;
+CREATE OR REPLACE FUNCTION anuxeve_clear_worldwide_region() RETURNS trigger LANGUAGE plpgsql AS $region$
+BEGIN
+ IF NEW.discovery<>'global' OR NEW.private_account THEN NEW.worldwide_region=NULL; END IF;
+ RETURN NEW;
+END $region$;
+DROP TRIGGER IF EXISTS anuxeve_clear_worldwide_region ON accounts;
+CREATE TRIGGER anuxeve_clear_worldwide_region BEFORE INSERT OR UPDATE OF discovery,private_account,worldwide_region ON accounts
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_clear_worldwide_region();
+CREATE TABLE IF NOT EXISTS native_discovery_boosts (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ active_until timestamptz,
+ cooldown_until timestamptz,
+ revision bigint NOT NULL CHECK(revision > 0),
+ client_id text,
+ desired boolean,
+ CHECK((client_id IS NULL)=(desired IS NULL))
+);
+CREATE INDEX IF NOT EXISTS native_discovery_boost_until_idx
+ ON native_discovery_boosts(active_until DESC,account_id);
+CREATE OR REPLACE FUNCTION anuxeve_end_ineligible_discovery_boost() RETURNS trigger LANGUAGE plpgsql AS $boost$
+BEGIN
+ IF NEW.discovery<>'global' OR NEW.private_account THEN
+  UPDATE native_discovery_boosts SET active_until=clock_timestamp(),revision=revision+1,client_id=NULL,desired=NULL
+   WHERE account_id=NEW.id AND active_until>clock_timestamp();
+ END IF;
+ RETURN NULL;
+END $boost$;
+DROP TRIGGER IF EXISTS anuxeve_end_ineligible_discovery_boost ON accounts;
+CREATE TRIGGER anuxeve_end_ineligible_discovery_boost AFTER UPDATE OF discovery,private_account ON accounts
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_end_ineligible_discovery_boost();
 CREATE TABLE IF NOT EXISTS sessions (
  token_hash text PRIMARY KEY,
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
@@ -96,7 +131,7 @@ CREATE TABLE IF NOT EXISTS messages(
  sender_id text NOT NULL REFERENCES accounts(id),
  client_id text NOT NULL,
  body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 8000),
- effect text NOT NULL DEFAULT 'none' CHECK(effect IN ('none','explosive','magic')),
+ effect text NOT NULL DEFAULT 'none' CHECK(effect IN ('none','explosive','magic','emoji_burst','whisperline')),
  created_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE(room_id,sender_id,client_id)
 );
@@ -226,6 +261,19 @@ ALTER TABLE messages DROP CONSTRAINT IF EXISTS messages_expiry_seconds_check;
 ALTER TABLE messages ADD CONSTRAINT messages_expiry_seconds_check CHECK(expiry_seconds IN (0,3600,86400,604800,2592000));
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS native_expiry_seconds integer NOT NULL DEFAULT 0
  CHECK(native_expiry_seconds IN (0,86400,604800,2592000));
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS native_expiry_revision bigint NOT NULL DEFAULT 0
+ CHECK(native_expiry_revision>=0);
+-- Keep versioning correct even while older compatible gateways still write.
+CREATE OR REPLACE FUNCTION anuxeve_version_room_expiry() RETURNS trigger LANGUAGE plpgsql AS $timer$
+BEGIN
+ IF NEW.native_expiry_seconds IS DISTINCT FROM OLD.native_expiry_seconds THEN
+  NEW.native_expiry_revision:=OLD.native_expiry_revision+1;
+ END IF;
+ RETURN NEW;
+END $timer$;
+DROP TRIGGER IF EXISTS anuxeve_room_expiry_revision ON rooms;
+CREATE TRIGGER anuxeve_room_expiry_revision BEFORE UPDATE OF native_expiry_seconds
+ ON rooms FOR EACH ROW EXECUTE FUNCTION anuxeve_version_room_expiry();
 CREATE OR REPLACE FUNCTION anuxeve_apply_room_expiry() RETURNS trigger LANGUAGE plpgsql AS $expiry$
 DECLARE room_ttl integer;
 BEGIN
@@ -464,6 +512,11 @@ CREATE TABLE IF NOT EXISTS message_observations(
  source text NOT NULL CHECK(source IN ('visible','all','migrated')),
  PRIMARY KEY(message_id,account_id)
 );
+-- NULL marks an observation written before the consent flag existed.
+-- Apply the default after adding the column: old writers cannot publish new
+-- receipts during a mixed-version rollout, and existing rows are not rewritten.
+ALTER TABLE message_observations ADD COLUMN IF NOT EXISTS receipt_shared boolean;
+ALTER TABLE message_observations ALTER COLUMN receipt_shared SET DEFAULT false;
 CREATE INDEX IF NOT EXISTS message_observations_owner_idx ON message_observations(account_id,message_id);
 CREATE TABLE IF NOT EXISTS migration_markers(name text PRIMARY KEY);
 -- Preserve existing unread exclusions once; historical timestamps are not
@@ -574,6 +627,19 @@ ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_kind text;
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_rich_payload jsonb CHECK(
  native_rich_payload IS NULL OR (native_kind IS NOT NULL AND native_kind IN ('sticker','location') AND jsonb_typeof(native_rich_payload)='object')
 );
+-- Keep the explicit emoji style separate from movable-letter effects.
+DO $emoji_burst$
+BEGIN
+ IF NOT EXISTS (
+  SELECT 1 FROM pg_constraint WHERE conrelid='messages'::regclass
+   AND conname='messages_effect_check'
+   AND position('whisperline' in pg_get_constraintdef(oid)) > 0
+ ) THEN
+  ALTER TABLE messages DROP CONSTRAINT IF EXISTS messages_effect_check;
+  ALTER TABLE messages ADD CONSTRAINT messages_effect_check
+   CHECK(effect IN ('none','explosive','magic','emoji_burst','whisperline'));
+ END IF;
+END $emoji_burst$;
 -- Do not retain precise coordinates or sticker payloads in soft-deleted rows.
 CREATE OR REPLACE FUNCTION anuxeve_redact_deleted_message_payload() RETURNS trigger LANGUAGE plpgsql AS $redact$
 BEGIN
@@ -856,6 +922,9 @@ CREATE INDEX IF NOT EXISTS native_push_outbox_expiry_idx ON native_push_outbox(e
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_start int CHECK(quiet_start BETWEEN 0 AND 1439);
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_end int CHECK(quiet_end BETWEEN 0 AND 1439);
 ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS quiet_timezone text CHECK(length(quiet_timezone) BETWEEN 1 AND 128);
+ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS message_sound_enabled boolean NOT NULL DEFAULT true;
+ALTER TABLE native_push_devices ADD COLUMN IF NOT EXISTS message_sound_pack text NOT NULL DEFAULT 'system'
+ CHECK(message_sound_pack IN ('system','woodland','raindrop'));
 
 -- Archive state belongs to one room participant.
 CREATE TABLE IF NOT EXISTS native_room_archives (
@@ -983,6 +1052,19 @@ CREATE TABLE IF NOT EXISTS native_voice_bios (
  CHECK(duration_ms IS NULL OR duration_ms BETWEEN 500 AND 15000)
 );
 
+-- Custom soundtrack clips are separate from spoken bios and message media.
+CREATE TABLE IF NOT EXISTS native_profile_soundtracks (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ asset_id text UNIQUE,
+ payload bytea,
+ duration_ms int,
+ visibility text NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','connections')),
+ revision bigint NOT NULL CHECK(revision > 0),
+ CHECK((asset_id IS NULL)=(payload IS NULL) AND (asset_id IS NULL)=(duration_ms IS NULL)),
+ CHECK(payload IS NULL OR octet_length(payload) BETWEEN 16044 AND 480044),
+ CHECK(duration_ms IS NULL OR duration_ms BETWEEN 500 AND 15000)
+);
+
 CREATE TABLE IF NOT EXISTS native_priority_contacts (
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
  peer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
@@ -1074,3 +1156,140 @@ CREATE TABLE IF NOT EXISTS native_direct_ring_push_outbox (
 );
 CREATE INDEX IF NOT EXISTS native_direct_ring_push_ready_idx ON native_direct_ring_push_outbox(next_attempt_at,expires_at);
 COMMIT;
+
+BEGIN;
+-- Mask sessions are owner scoped. Message enrollment is deliberately separate
+-- from session management so partial client rollout cannot disclose authors.
+CREATE TABLE IF NOT EXISTS native_mask_sessions (
+ id text PRIMARY KEY CHECK(id ~ '^[0-9a-f]{32}$'),
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ avatar text NOT NULL CHECK(avatar IN ('hare','heron','moth','fox')),
+ alias text NOT NULL CHECK(alias ~ '^Mask [0-9a-f]{16}$'),
+ started_at timestamptz NOT NULL DEFAULT now(),
+ ended_at timestamptz,
+ revealed_at timestamptz,
+ CHECK(ended_at IS NULL OR ended_at >= started_at),
+ CHECK(revealed_at IS NULL OR (ended_at IS NOT NULL AND revealed_at >= ended_at)),
+ UNIQUE(room_id,owner_id,client_id),
+ UNIQUE(room_id,alias)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS native_mask_one_active
+ ON native_mask_sessions(room_id,owner_id) WHERE ended_at IS NULL;
+CREATE INDEX IF NOT EXISTS native_mask_owner_recent
+ ON native_mask_sessions(room_id,owner_id,started_at DESC,id DESC);
+
+-- Leaving or removal ends a selection but is never consent to reveal. Tying
+-- this to the membership row also fences administrative import/re-add paths.
+CREATE OR REPLACE FUNCTION anuxeve_end_mask_on_group_membership_change() RETURNS trigger
+ LANGUAGE plpgsql AS $mask_membership$
+BEGIN
+ IF TG_OP='UPDATE' THEN
+  IF OLD.left_at IS NOT DISTINCT FROM NEW.left_at AND OLD.joined_at IS NOT DISTINCT FROM NEW.joined_at THEN
+   RETURN NEW;
+  END IF;
+ END IF;
+ UPDATE native_mask_sessions SET ended_at=greatest(started_at,clock_timestamp())
+ WHERE room_id=OLD.room_id AND owner_id=OLD.account_id AND ended_at IS NULL;
+ IF TG_OP='DELETE' THEN RETURN OLD; END IF;
+ RETURN NEW;
+END $mask_membership$;
+DROP TRIGGER IF EXISTS anuxeve_mask_membership_end ON native_group_members;
+CREATE TRIGGER anuxeve_mask_membership_end AFTER UPDATE OF left_at,joined_at OR DELETE ON native_group_members
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_end_mask_on_group_membership_change();
+
+
+-- Server-only linkage. No send route may write it until all public
+-- projections honor it. The trigger seals the room and owner relation.
+CREATE TABLE IF NOT EXISTS native_mask_messages (
+ message_id text PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE,
+ session_id text NOT NULL REFERENCES native_mask_sessions(id) ON DELETE RESTRICT
+);
+CREATE INDEX IF NOT EXISTS native_mask_messages_by_session ON native_mask_messages(session_id,message_id);
+CREATE OR REPLACE FUNCTION anuxeve_check_mask_binding() RETURNS trigger LANGUAGE plpgsql AS $mask_binding$
+BEGIN
+ IF TG_OP='UPDATE' THEN
+  RAISE integrity_constraint_violation USING MESSAGE='Mask binding cannot be reassigned';
+ END IF;
+ IF NOT EXISTS (
+  SELECT 1 FROM messages m JOIN native_mask_sessions s ON s.id=NEW.session_id
+   AND s.room_id=m.room_id AND s.owner_id=m.sender_id AND s.ended_at IS NULL AND s.revealed_at IS NULL
+  JOIN native_group_members g ON g.room_id=m.room_id AND g.account_id=m.sender_id AND g.left_at IS NULL
+  WHERE m.id=NEW.message_id AND m.native_kind='text' AND m.effect='none' AND NOT m.native_view_once AND m.native_topic_id IS NULL
+    AND m.native_parent_id IS NULL AND m.reply_to_id IS NULL AND m.file_name IS NULL
+    AND m.deleted_at IS NULL
+ ) THEN
+  RAISE integrity_constraint_violation USING MESSAGE='Mask binding must match an active session and an ordinary root text';
+ END IF;
+ RETURN NEW;
+END $mask_binding$;
+DROP TRIGGER IF EXISTS anuxeve_mask_binding_guard ON native_mask_messages;
+CREATE TRIGGER anuxeve_mask_binding_guard BEFORE INSERT OR UPDATE ON native_mask_messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_check_mask_binding();
+COMMIT;
+
+BEGIN;
+-- One current coarse activity per authenticated session, never a history.
+CREATE TABLE IF NOT EXISTS native_activity_sharing (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ sharing boolean NOT NULL DEFAULT false,
+ revision bigint NOT NULL CHECK(revision>0),
+ operation text NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS native_activity_leases (
+ session_hash text PRIMARY KEY REFERENCES sessions(token_hash) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES native_activity_sharing(account_id) ON DELETE CASCADE,
+ kind text NOT NULL CHECK(kind IN ('anuxeve','profile-audio')),
+ revision bigint NOT NULL CHECK(revision>0),
+ expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS native_activity_by_owner ON native_activity_leases(account_id,expires_at);
+CREATE INDEX IF NOT EXISTS native_activity_expiry ON native_activity_leases(expires_at);
+
+-- Exiting Invisible or reenabling timestamps is not permission to share
+-- activity again. Old foreground requests carry an invalidated revision.
+CREATE OR REPLACE FUNCTION anuxeve_retire_activity_sharing() RETURNS trigger
+ LANGUAGE plpgsql AS $retire_activity$
+DECLARE subject text;
+BEGIN
+ IF TG_TABLE_NAME='accounts' THEN
+  IF NEW.presence<>'invisible' OR OLD.presence='invisible' THEN RETURN NEW; END IF;
+  subject:=NEW.id;
+ ELSE
+  IF NEW.extras->'lastSeenVisible' IS DISTINCT FROM 'false'::jsonb OR
+     OLD.extras->'lastSeenVisible' IS NOT DISTINCT FROM 'false'::jsonb THEN RETURN NEW; END IF;
+  subject:=NEW.account_id;
+ END IF;
+ UPDATE native_activity_sharing SET sharing=false,revision=revision+1,operation='' WHERE account_id=subject AND sharing;
+ DELETE FROM native_activity_leases WHERE account_id=subject;
+ RETURN NEW;
+END $retire_activity$;
+DROP TRIGGER IF EXISTS anuxeve_retire_activity_hidden ON accounts;
+CREATE TRIGGER anuxeve_retire_activity_hidden AFTER UPDATE OF presence ON accounts
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_retire_activity_sharing();
+DROP TRIGGER IF EXISTS anuxeve_retire_activity_no_seen ON native_settings;
+CREATE TRIGGER anuxeve_retire_activity_no_seen AFTER UPDATE OF extras ON native_settings
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_retire_activity_sharing();
+COMMIT;
+
+-- Profile-only opt-in, projected only while the owner remains entitled.
+ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS name_motion boolean NOT NULL DEFAULT false;
+ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS avatar_expression boolean NOT NULL DEFAULT false;
+ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS scene_atmosphere text NOT NULL DEFAULT 'natural'
+ CHECK(scene_atmosphere IN ('natural','mist','honey','moonlit'));
+
+CREATE TABLE IF NOT EXISTS native_trophy_shelves(
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ revision bigint NOT NULL DEFAULT 0 CHECK(revision>=0),
+ visibility text NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','connections')),
+ featured text NOT NULL DEFAULT '' CHECK(featured IN ('','connections-100','loyalty-6-months'))
+);
+
+-- Add a native typeface without reinterpreting legacy bio_style or gradient.
+ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS bio_font text NOT NULL DEFAULT 'legacy'
+ CHECK(bio_font IN ('legacy','modern','minimal','pixel','calligraphy'));
+
+-- Nullable values preserve the native legacy profile look without a data backfill.
+ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS bio_gradient boolean,
+ ADD COLUMN IF NOT EXISTS bio_animated boolean;

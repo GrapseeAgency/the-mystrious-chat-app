@@ -23,6 +23,7 @@ dependencies {
     implementation(project(":protocol"))
     implementation(project(":core"))
     implementation(project(":ui"))
+    implementation(libs.androidx.core.ktx)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

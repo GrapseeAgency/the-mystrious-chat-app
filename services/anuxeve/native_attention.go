@@ -21,9 +21,45 @@ func rotateAttention(ctx context.Context,tx *sql.Tx,room,owner string,manual boo
 func recordReadBoundary(ctx context.Context,tx *sql.Tx,room,owner string,at time.Time)(time.Time,error){
  err:=tx.QueryRowContext(ctx,"INSERT INTO room_reads(room_id,account_id,read_at) VALUES($1,$2,$3) ON CONFLICT(room_id,account_id) DO UPDATE SET read_at=greatest(room_reads.read_at,excluded.read_at) RETURNING read_at",room,owner,at).Scan(&at);return at,err
 }
+// Local unread reconciliation is independent of publication. A real read
+// performed with sharing off stays private even if the user re-enables it.
+// A migrated watermark is not an explicit read: a later real read may replace
+// it once, while repeats cannot promote a private observation into a receipt.
+func recordExactObservations(ctx context.Context, tx *sql.Tx, room, owner, source string, messageID any, through *time.Time, private bool) (bool, error) {
+ var publicChanged bool
+ err := tx.QueryRowContext(ctx, `WITH changed AS (
+  INSERT INTO message_observations(message_id,account_id,source,receipt_shared)
+  SELECT m.id,$2,$3, NOT $6::boolean AND m.sender_id<>$2 AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)
+  FROM messages m WHERE m.room_id=$1 AND `+liveMessage+`
+   AND CASE WHEN $5::timestamptz IS NOT NULL THEN (m.created_at,m.id)<=($5::timestamptz,$4::text)
+            WHEN $4::text IS NOT NULL THEN m.id=$4::text ELSE true END
+  ON CONFLICT(message_id,account_id) DO UPDATE
+   SET source=excluded.source,receipt_shared=excluded.receipt_shared,observed_at=now()
+   WHERE message_observations.source='migrated'
+  RETURNING message_id,receipt_shared
+ )
+ SELECT EXISTS(SELECT 1 FROM changed c WHERE c.receipt_shared
+  AND NOT EXISTS(SELECT 1 FROM native_mask_messages mm WHERE mm.message_id=c.message_id))`,
+  room,owner,source,messageID,through,private).Scan(&publicChanged)
+ return publicChanged,err
+}
+
 func emitAttention(ctx context.Context,tx *sql.Tx,room,owner string,receipt bool)error{
  if _,err:=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
- if receipt{_,err:=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) SELECT account_id FROM (SELECT low_id AS account_id FROM rooms WHERE id=$1 UNION SELECT high_id FROM rooms WHERE id=$1 UNION SELECT account_id FROM native_group_members WHERE room_id=$1 AND left_at IS NULL) peers WHERE account_id IS NOT NULL AND account_id<>$2 AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=$2),true)",room,owner);return err};return nil
+ if !receipt{return nil}
+ // A generic inbox event can still disclose that activity happened.
+ // Deliver it only to members allowed to see ordinary read receipts.
+ _,err:=tx.ExecContext(ctx,`INSERT INTO account_events(account_id)
+  SELECT p.account_id FROM rooms r CROSS JOIN LATERAL (
+   SELECT r.low_id AS account_id WHERE r.group_name IS NULL
+   UNION SELECT r.high_id WHERE r.group_name IS NULL
+   UNION SELECT g.account_id FROM native_group_members g WHERE g.room_id=r.id AND g.left_at IS NULL
+  ) p WHERE r.id=$1 AND p.account_id IS NOT NULL AND p.account_id<>$2
+   AND `+nativeRoomVisible("p.account_id")+`
+   AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker=p.account_id AND b.blocked=$2)
+    OR (b.blocked=p.account_id AND b.blocker=$2))
+   AND coalesce((SELECT read_receipts FROM chat_preferences WHERE account_id=p.account_id),true)`,room,owner)
+ return err
 }
 func(s *server) nativeReadIntent(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
@@ -85,6 +121,12 @@ func (s *server) nativeMessageReadState(w http.ResponseWriter, r *http.Request) 
 }
 
 func(s *server) nativeMarkRead(w http.ResponseWriter,r *http.Request)error{
+ return s.nativeMarkReadWithPrivacy(w,r,false)
+}
+func(s *server) nativeMarkReadPrivately(w http.ResponseWriter,r *http.Request)error{
+ return s.nativeMarkReadWithPrivacy(w,r,true)
+}
+func(s *server) nativeMarkReadWithPrivacy(w http.ResponseWriter,r *http.Request,private bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  var b struct{UserID string `json:"userId"`;Mode string `json:"mode"`;MessageID *string `json:"messageId,omitempty"`;ReadIntent string `json:"readIntent"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")}
@@ -96,17 +138,20 @@ func(s *server) nativeMarkRead(w http.ResponseWriter,r *http.Request)error{
  if b.Mode=="visible"{
   err=tx.QueryRowContext(ctx,"SELECT created_at FROM messages m WHERE room_id=$1 AND id=$2 AND "+liveMessage,room,*b.MessageID).Scan(&at)
   if errors.Is(err,sql.ErrNoRows){respond(w,404,map[string]any{"error":"Message unavailable.","readRetirement":map[string]any{"version":1,"userId":owner,"conversationId":room,"messageId":b.MessageID,"readIntent":b.ReadIntent}});return nil};if err!=nil{return err}
-  if _,err=tx.ExecContext(ctx,"INSERT INTO message_observations(message_id,account_id,source) VALUES($1,$2,'visible') ON CONFLICT(message_id,account_id) DO UPDATE SET source='visible'",*b.MessageID,owner);err!=nil{return err}
  }else{
   if !fresh{return fail(409,"A newer read action has superseded this intent.")}
   if err=tx.QueryRowContext(ctx,"SELECT coalesce(max(m.created_at),now()) FROM messages m WHERE room_id=$1 AND "+liveMessage,room).Scan(&at);err!=nil{return err}
-  if _,err=tx.ExecContext(ctx,"INSERT INTO message_observations(message_id,account_id,source) SELECT m.id,$2,'all' FROM messages m WHERE room_id=$1 AND "+liveMessage+" ON CONFLICT(message_id,account_id) DO UPDATE SET source=CASE WHEN message_observations.source='migrated' THEN 'all' ELSE message_observations.source END",room,owner);err!=nil{return err}
  }
+ var focus any
+ if b.MessageID!=nil{focus=*b.MessageID}
+ publicChanged,err:=recordExactObservations(ctx,tx,room,owner,b.Mode,focus,nil,private);if err!=nil{return err}
  at,err=recordReadBoundary(ctx,tx,room,owner,at);if err!=nil{return err}
  if fresh{if b.Mode=="all"{err=rotateAttention(ctx,tx,room,owner,false)}else{_,err=tx.ExecContext(ctx,"UPDATE room_attention SET manual_unread=false WHERE room_id=$1 AND account_id=$2",room,owner)};if err!=nil{return err}}
- if err=emitAttention(ctx,tx,room,owner,true);err!=nil{return err}
+ if err=emitAttention(ctx,tx,room,owner,publicChanged);err!=nil{return err}
  if err=s.queueNativeReadPush(ctx,tx,room,owner);err!=nil{return err};if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ok":true,"readReceiptVersion":3,"conversationId":room,"userId":owner,"mode":b.Mode,"messageId":b.MessageID,"readIntent":b.ReadIntent,"lastReadAt":at});return nil
+ result:=map[string]any{"ok":true,"readReceiptVersion":3,"conversationId":room,"userId":owner,"mode":b.Mode,"messageId":b.MessageID,"readIntent":b.ReadIntent,"lastReadAt":at}
+ if private{result["privateReadVersion"]=1}
+ respond(w,200,result);return nil
 }
 func(s *server) nativeMarkUnread(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")

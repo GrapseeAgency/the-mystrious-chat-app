@@ -446,16 +446,13 @@ class ChatsViewModel @Inject constructor(
     }
 
     fun clearChat(conversationId: String) {
+        val epoch=repo.attachmentSessionKey() ?: return
+        val account=repo.boundToCurrentAccount()
         viewModelScope.launch {
-            repo.clearMyMessages(conversationId)
-                .onSuccess { cleared ->
-                    if (cleared == 0) {
-                        notify("Nothing to clear - none of your messages are left in this chat.")
-                    } else {
-                        notify("Cleared $cleared ${if (cleared == 1) "message" else "messages"}")
-                    }
-                }
-                .onFailure { notify(it.message ?: "Could not clear this chat", isError = true) }
+            if(repo.attachmentSessionKey()!=epoch)return@launch
+            account.clearMyMessagesWithOutcome(conversationId)
+                .onSuccess { if(repo.attachmentSessionKey()==epoch)notify(it.summary()) }
+                .onFailure { if(repo.attachmentSessionKey()==epoch)notify(it.message ?: "Could not clear this chat",isError=true) }
         }
     }
 }

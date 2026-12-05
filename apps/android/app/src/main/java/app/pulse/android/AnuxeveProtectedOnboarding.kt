@@ -1,16 +1,31 @@
 package app.pulse.android
 
+import android.os.SystemClock
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private data class SignupAvatarReview(val origin:String,val challenge:String,val color:String,val photo:String?)
+private data class RecoveryChallenge(val origin:String,val email:String,val id:String,val expiresAt:Long)
 
 /** Deliberately use ephemeral state for credentials, not saved-instance state. */
 @Composable
@@ -23,16 +38,151 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
     var password by remember {mutableStateOf("")}
     var color by remember {mutableStateOf("emerald")}
     var tree by remember {mutableStateOf("oak")}
-    var challenge by remember {mutableStateOf("")}
+    var signup by remember {mutableStateOf<SignupAvatarReview?>(null)}
+    var recovery by remember {mutableStateOf<RecoveryChallenge?>(null)}
+    var recoveryWork by remember {mutableStateOf<Any?>(null)}
+    var requestAt by remember {mutableStateOf(0L)}
+    var verifyAt by remember {mutableStateOf(0L)}
+    var recoveryNow by remember {mutableStateOf(SystemClock.elapsedRealtime())}
     var code by remember {mutableStateOf("")}
     var busy by remember {mutableStateOf(false)}
     var error by remember {mutableStateOf<String?>(null)}
     var notice by remember {mutableStateOf<String?>(null)}
     val scope=rememberCoroutineScope()
-    fun go(next:String){step=next;error=null;notice=null;code="";if(next=="identity"||next=="login"||next=="reset"){password="";challenge=""}}
+    val context=LocalContext.current
+    var avatar by remember{mutableStateOf<String?>(null)}
+    var avatarPreview by remember{mutableStateOf<android.net.Uri?>(null)}
+    var avatarWork by remember{mutableStateOf<Job?>(null)}
+    var avatarPickerTicket by remember{mutableStateOf<String?>(null)}
+    val photoPicker=rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()){uri->
+        val origin=avatarPickerTicket;avatarPickerTicket=null
+        if(uri!=null&&step=="profile"&&!busy&&origin==app.pulse.core.PulseEndpoints.gatewayHttpUrl){
+            avatarWork?.cancel()
+            avatarWork=scope.launch{
+                try{
+                    val prepared=app.pulse.ui.media.ImagePreparation.imageToDataUrl(context,uri).getOrThrow()
+                    if(step=="profile"&&origin==app.pulse.core.PulseEndpoints.gatewayHttpUrl){avatar=prepared;avatarPreview=uri}
+                }catch(cancelled:CancellationException){throw cancelled}
+                catch(_:Exception){if(step=="profile")error="Couldn't prepare the selected photo."}
+                finally{avatarWork=null}
+            }
+        }
+    }
+    fun go(next:String){
+        step=next;error=null;notice=null;code=""
+        if(next=="identity"||next=="login"||next=="reset"){
+            recovery=null;recoveryWork=null;password="";signup=null;avatar=null;avatarPreview=null;avatarPickerTicket=null
+            avatarWork?.cancel();avatarWork=null
+        }
+    }
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle){
+        val observer=LifecycleEventObserver{_,event->
+            if(event==Lifecycle.Event.ON_STOP&&(step=="reset"||step=="resetVerify")){code="";password=""}
+        }
+        lifecycle.addObserver(observer)
+        onDispose{lifecycle.removeObserver(observer)}
+    }
+    val recoveryUntil=recovery?.expiresAt ?: 0L
+    LaunchedEffect(step,requestAt,verifyAt,recoveryUntil){
+        while(step=="reset"||step=="resetVerify"){
+            recoveryNow=SystemClock.elapsedRealtime()
+            val target=listOf(requestAt,verifyAt,recoveryUntil).filter{it>recoveryNow}.minOrNull() ?: break
+            delay(minOf(target-recoveryNow,1_000L))
+        }
+    }
+    fun activeOrigin()=app.pulse.core.PulseEndpoints.gatewayHttpUrl
+    fun recoverOnNewServer(){
+        go("reset")
+        error="The server changed. Request a new recovery code here."
+    }
+    fun requestRecovery(renew:Boolean){
+        if(busy||SystemClock.elapsedRealtime()<requestAt)return
+        val old=recovery
+        if(renew&&(old==null||old.origin!=activeOrigin())){recoverOnNewServer();return}
+        val address=if(renew)checkNotNull(old).email else email.trim()
+        if(address.isBlank()||address.length>254||!address.contains('@')){error="Enter a valid email address.";return}
+        val origin=old?.origin?.takeIf{renew} ?: activeOrigin()
+        if(!origin.startsWith("https://",ignoreCase=true)){error="Password recovery requires an HTTPS server.";return}
+        val started=SystemClock.elapsedRealtime()
+        val operation=Any()
+        recoveryWork=operation;requestAt=started+30_000;recoveryNow=started
+        if(renew){recovery=null;step="reset";email=address}
+        busy=true;error=null;notice=null;password="";code=""
+        scope.launch{
+            try{
+                val receipt=vm.protectedResetStart(address,origin).getOrThrow()
+                if(recoveryWork!==operation)return@launch
+                if(activeOrigin()!=origin){recoverOnNewServer();return@launch}
+                recovery=RecoveryChallenge(origin,address,receipt.challengeId,started+receipt.expiresInSeconds*1_000L)
+                step="resetVerify"
+                notice="If a recovery code can be sent, check your email. Use the code from the most recent request."
+            }catch(cancelled:CancellationException){throw cancelled}
+            catch(failure:Exception){
+                if(recoveryWork!==operation)return@launch
+                if(activeOrigin()!=origin){recoverOnNewServer();return@launch}
+                val response=failure as? app.pulse.data.repository.OnboardingError
+                if(response?.status==429){
+                    val now=SystemClock.elapsedRealtime()
+                    requestAt=maxOf(requestAt,now+(response.retryAfter ?: 30).coerceIn(1,3_600)*1_000L)
+                    recoveryNow=now
+                }
+                error=when(response?.status){
+                    400 -> "Enter a valid email address."
+                    429 -> "Too many recovery requests. Wait before requesting another code."
+                    else -> "Couldn’t confirm the code request. Wait before trying again."
+                }
+            }finally{
+                if(recoveryWork===operation)recoveryWork=null
+                busy=false
+            }
+        }
+    }
     fun validPassword()=password.codePointCount(0,password.length)>=15 && password.toByteArray(Charsets.UTF_8).size<=256
+    fun completeRecovery(){
+        if(busy||SystemClock.elapsedRealtime()<verifyAt)return
+        val binding=recovery ?: run{go("reset");return}
+        if(binding.origin!=activeOrigin()){recoverOnNewServer();return}
+        if(SystemClock.elapsedRealtime()>=binding.expiresAt){
+            code="";password="";error="This code may have expired. Request a new recovery code.";return
+        }
+        if(!validPassword()){error="Use at least 15 characters and at most 256 UTF-8 bytes.";return}
+        if(!Regex("^[0-9]{6}$").matches(code)){error="Enter the six-digit code.";return}
+        val input=mapOf("challengeId" to binding.id,"code" to code,"password" to password)
+        val operation=Any()
+        recoveryWork=operation;busy=true;error=null;notice=null
+        scope.launch{
+            try{
+                vm.protectedReset(input,binding.origin).getOrThrow()
+                if(recoveryWork!==operation||recovery!=binding)return@launch
+                if(activeOrigin()!=binding.origin){recoverOnNewServer();return@launch}
+                go("login");notice="Password changed. Sign in again."
+            }catch(cancelled:CancellationException){throw cancelled}
+            catch(failure:Exception){
+                if(recoveryWork!==operation||recovery!=binding)return@launch
+                if(activeOrigin()!=binding.origin){recoverOnNewServer();return@launch}
+                code="";password=""
+                val response=failure as? app.pulse.data.repository.OnboardingError
+                if(response?.status==429){
+                    val now=SystemClock.elapsedRealtime()
+                    verifyAt=now+(response.retryAfter ?: 30).coerceIn(1,3_600)*1_000L
+                    recoveryNow=now
+                }
+                error=when(response?.status){
+                    400 -> "Invalid or expired code. Check it or request a new one."
+                    429 -> "Too many attempts. Wait before trying again."
+                    else -> "Couldn’t confirm the password change. Try signing in with the new password, or request a new code."
+                }
+            }finally{
+                if(recoveryWork===operation)recoveryWork=null
+                busy=false
+            }
+        }
+    }
     fun submit(){
-        if(busy)return
+        if(busy||avatarWork!=null)return
+        if(step=="reset"){requestRecovery(renew=false);return}
+        if(step=="resetVerify"){completeRecovery();return}
         error=null;notice=null
         when(step){
             "identity"->{
@@ -42,20 +192,32 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
             }
             "credentials"->{if(!validPassword()||!email.contains("@")){error="Enter a valid email and password of at least 15 characters.";return};step="profile";return}
         }
-        if(step in setOf("login","resetVerify")&&!validPassword()){error="Use at least 15 characters and at most 256 UTF-8 bytes.";return}
-        if(step in setOf("verify","resetVerify")&&!Regex("^[0-9]{6}$").matches(code)){error="Enter the six-digit code.";return}
+        if(step=="login"&&!validPassword()){error="Use at least 15 characters and at most 256 UTF-8 bytes.";return}
+        if(step=="verify"&&!Regex("^[0-9]{6}$").matches(code)){error="Enter the six-digit code.";return}
         busy=true
         scope.launch {
             try{
                 when(step){
                     "profile"->{
-                        val r=vm.protectedStart("signup-start",mapOf("name" to name,"username" to username,"birthDate" to birth,"email" to email,"password" to password,"color" to color,"treeStyle" to tree)).getOrThrow()
-                        challenge=r.challengeId;password="";code="";step="verify";notice="If registration is available, check your email."
+                        val origin=activeOrigin()
+                        val selected=app.pulse.protocol.ProfileAvatarPalette.choices.getValue(color)
+                        val photo=avatar
+                        val r=vm.protectedStart("signup-start",mapOf("name" to name,"username" to username,"birthDate" to birth,"email" to email,"password" to password,"color" to selected,"treeStyle" to tree),origin).getOrThrow()
+                        if(origin!=activeOrigin()){go("identity");error="Server changed. Restart sign up.";return@launch}
+                        signup=SignupAvatarReview(origin,r.challengeId,selected,photo)
+                        password="";code="";step="verify";notice="If registration is available, check your email."
                     }
-                    "verify"->{vm.protectedEnter("signup-verify",mapOf("challengeId" to challenge,"code" to code)).getOrThrow();password="";code=""}
+                    "verify"->{
+                        val reviewed=signup ?: run{go("identity");return@launch}
+                        if(reviewed.origin!=activeOrigin()){go("identity");error="Server changed. Restart sign up.";return@launch}
+                        vm.protectedEnter("signup-verify",mapOf("challengeId" to reviewed.challenge,"code" to code),
+                            reviewed.photo,reviewed.origin,reviewed.color){
+                            android.widget.Toast.makeText(context,"Account created. Add your photo from Profile.",android.widget.Toast.LENGTH_LONG).show()
+                        }.getOrThrow()
+                        password="";code="";avatar=null;avatarPreview=null;signup=null
+                    }
                     "login"->{vm.protectedEnter("login",mapOf("email" to email,"password" to password)).getOrThrow();password=""}
-                    "reset"->{challenge=vm.protectedStart("reset-start",mapOf("email" to email)).getOrThrow().challengeId;step="resetVerify";notice="If an account exists, check your email."}
-                    "resetVerify"->{vm.protectedReset(mapOf("challengeId" to challenge,"code" to code,"password" to password)).getOrThrow();go("login");notice="Password changed. Sign in again."}
+
                 }
             }catch(e:kotlinx.coroutines.CancellationException){throw e}
             catch(e:Exception){error=e.message ?: "Account request failed. Try again."}
@@ -78,6 +240,27 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
         if(step in setOf("credentials","login","resetVerify"))
             OutlinedTextField(password,{password=it.take(256)},label={Text(if(step=="resetVerify")"New password" else "Password")},enabled=!busy,singleLine=true,visualTransformation=PasswordVisualTransformation(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Password),modifier=Modifier.fillMaxWidth())
         if(step=="profile"){
+            Text("Profile photo (optional)")
+            val selectedColor=app.pulse.protocol.ProfileAvatarPalette.choices.getValue(color)
+            Box(Modifier.size(76.dp)){
+                app.pulse.ui.PulseAvatar(name,selectedColor,size=76.dp)
+                avatarPreview?.let{uri->
+                    coil.compose.AsyncImage(model=uri,contentDescription="Selected profile photo",
+                        contentScale=androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier=Modifier.fillMaxSize().then(Modifier.clip(androidx.compose.foundation.shape.CircleShape)))
+                }
+            }
+            Text(if(avatar!=null)"Photo selected. It saves after email verification."
+                else "Use a photo or keep your initials.",style=MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                TextButton(enabled=!busy&&avatarWork==null,onClick={
+                    avatarPickerTicket=app.pulse.core.PulseEndpoints.gatewayHttpUrl
+                    try{photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))}
+                    catch(_:Exception){avatarPickerTicket=null;error="Photo picker is unavailable."}
+                }){Text(if(avatar==null)"Choose photo" else "Change photo")}
+                if(avatar!=null)TextButton(enabled=!busy&&avatarWork==null,onClick={avatar=null;avatarPreview=null}){Text("Remove")}
+            }
+            if(avatarWork!=null)LinearProgressIndicator(Modifier.fillMaxWidth())
             Text("Avatar color")
             listOf("emerald","rose","amber","violet","teal","orange","pink","cyan").chunked(2).forEach { palette ->
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){palette.forEach{c->FilterChip(selected=color==c,onClick={color=c},label={Text(c)},enabled=!busy)}}
@@ -91,14 +274,25 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
         }
         notice?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
         error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
-        Button(onClick={submit()},enabled=!busy,modifier=Modifier.fillMaxWidth().height(48.dp)){
+        val recoveryExpired=step=="resetVerify"&&recovery?.let{recoveryNow>=it.expiresAt}==true
+        val waiting=step in setOf("reset","resetVerify")&&recoveryNow<requestAt
+        val verifyingWait=step=="resetVerify"&&recoveryNow<verifyAt
+        if(recoveryExpired)Text("This code may have expired. Request a new code.",style=MaterialTheme.typography.bodySmall)
+        if(verifyingWait)Text("Wait before checking another code.",style=MaterialTheme.typography.bodySmall)
+        Button(onClick={submit()},enabled=!busy&&avatarWork==null&&!recoveryExpired&&!verifyingWait&&!(step=="reset"&&waiting),modifier=Modifier.fillMaxWidth().height(48.dp)){
             Text(if(busy)"Working…" else when(step){"profile"->"Send verification code";"verify"->"Create account";"login"->"Sign in";"reset"->"Send recovery code";"resetVerify"->"Reset password";else->"Continue"})
         }
         when(step){
             "identity"->TextButton(onClick={go("login")},enabled=!busy){Text("Already have an account? Sign in")}
             "login"->{TextButton(onClick={go("identity")},enabled=!busy){Text("Create account")};TextButton(onClick={go("reset")},enabled=!busy){Text("Forgot password?")}}
+            "resetVerify"->{
+                TextButton(onClick={requestRecovery(renew=true)},enabled=!busy&&!waiting){Text("Request a new code")}
+                TextButton(onClick={go("reset")},enabled=!busy){Text("Edit email")}
+                TextButton(onClick={go("login")},enabled=!busy){Text("Back to sign in")}
+            }
             "credentials","profile"->TextButton(onClick={go(if(step=="profile")"credentials" else "identity")},enabled=!busy){Text("Back")}
             else->TextButton(onClick={go(if(step=="verify")"identity" else "login")},enabled=!busy){Text(if(step=="verify")"Restart sign up" else "Back to sign in")}
         }
+        if(waiting)Text("Wait briefly before requesting another code.",style=MaterialTheme.typography.bodySmall)
     }
 }

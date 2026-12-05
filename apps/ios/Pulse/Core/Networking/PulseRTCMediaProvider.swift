@@ -66,6 +66,7 @@ public protocol PulseCallPeerConnecting: AnyObject {
     func addRemoteCandidate(candidate: String, sdpMid: String?, sdpMLineIndex: Int32?) async throws
     /// Mute = audio track enabled toggle (web parity: track.enabled).
     func setAudioEnabled(_ enabled: Bool)
+    func applyAudioEnabled(_ enabled:Bool)->Bool
     /// Wave R1-W2D - REAL camera path. Creates + attaches a front-camera
     /// RTCCameraVideoCapturer track (1280×720@30 preferred) BEFORE the SDP
     /// dance. Returns false when no usable camera exists → audio-only.
@@ -79,6 +80,10 @@ public protocol PulseCallPeerConnecting: AnyObject {
     /// The remote video track once it arrives (nil = not yet / audio-only).
     func remoteVideoTrack() -> RTCVideoTrack?
     func close()
+}
+
+public extension PulseCallPeerConnecting {
+    func applyAudioEnabled(_ enabled:Bool)->Bool { false }
 }
 
 /// The engine's view of the media layer: mic/camera permission + peer
@@ -489,7 +494,13 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
     }
 
     func setAudioEnabled(_ enabled: Bool) {
-        audioTrack?.isEnabled = enabled
+        _ = applyAudioEnabled(enabled)
+    }
+
+    func applyAudioEnabled(_ enabled:Bool)->Bool {
+        guard let audioTrack else{return false}
+        audioTrack.isEnabled=enabled
+        return audioTrack.isEnabled==enabled
     }
 
     // REAL camera path (Wave R1-W2D)

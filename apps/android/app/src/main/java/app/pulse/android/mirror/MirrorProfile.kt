@@ -2,11 +2,19 @@ package app.pulse.android.mirror
 
 import android.content.Intent
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -33,11 +41,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,6 +68,51 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
 
+private enum class OwnedProfilePresence(val label:String,val showDot:Boolean=true){
+    ONLINE("Online"), AWAY("Away"), DND("Do not disturb"), OFFLINE("Offline"),
+    HIDDEN("Presence hidden",false), UNKNOWN("Presence unavailable",false);
+}
+
+@Composable
+private fun rememberOwnedProfilePresence(repository:PulseRepository,owner:String,epoch:String?):OwnedProfilePresence{
+    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val preferences by repository.pulsePrefs.collectAsState(initial=null)
+    val mode=preferences?.presenceMode
+    val permitted=preferences?.lastSeenVisible==true && (mode=="available"||mode=="away"||mode=="dnd")
+    val hidden=preferences?.lastSeenVisible==false || mode=="invisible"
+    var observed by remember(repository,owner,epoch,mode,permitted){mutableStateOf(OwnedProfilePresence.UNKNOWN)}
+    LaunchedEffect(repository,owner,epoch,mode,permitted,lifecycle){
+        if(epoch==null||!permitted||repository.viewerId!=owner)return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+            observed=OwnedProfilePresence.UNKNOWN
+            try{
+                while(repository.attachmentSessionKey()==epoch&&repository.viewerId==owner){
+                    // A profile read is not a heartbeat and cannot make us online.
+                    val profile=kotlinx.coroutines.withTimeoutOrNull(5_000){repository.userProfile(owner).getOrNull()}
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if(repository.attachmentSessionKey()!=epoch||repository.viewerId!=owner)return@repeatOnLifecycle
+                    val state=profile?.takeIf{it.id==owner}?.availability
+                        ?.takeIf{mode=="available"||it==mode||it=="offline"}
+                    observed=when(state){
+                        "available"->OwnedProfilePresence.ONLINE
+                        "away"->OwnedProfilePresence.AWAY
+                        "dnd"->OwnedProfilePresence.DND
+                        "offline"->OwnedProfilePresence.OFFLINE
+                        else->OwnedProfilePresence.UNKNOWN
+                    }
+                    kotlinx.coroutines.delay(10_000)
+                }
+            }finally{observed=OwnedProfilePresence.UNKNOWN}
+        }
+    }
+    return when{
+        hidden->OwnedProfilePresence.HIDDEN
+        phase!=Lifecycle.State.RESUMED||!permitted||epoch==null||repository.attachmentSessionKey()!=epoch->OwnedProfilePresence.UNKNOWN
+        else->observed
+    }
+}
+
 /**
  * Profile surface (web profile-tab.tsx R26-d parity): cover ridges, ringed
  * avatar, handle chip, status line, bio, Edit profile / Share pills, the
@@ -63,11 +122,11 @@ import kotlinx.coroutines.launch
  * coverImage); Share fires the OS share sheet with clipboard fallback;
  * sign-out carries the web's confirm dialog. Zero dead controls.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun MirrorProfile(
     viewerId: String,
     repository: PulseRepository,
-    iAmOnline: Boolean,
     onSignOut: () -> Unit,
     onOpenHub: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -76,9 +135,18 @@ internal fun MirrorProfile(
 ) {
     val context = LocalContext.current
     var worldScene by remember(viewerId){mutableStateOf("classic")}
-    var profile by remember { mutableStateOf<UserProfile?>(null) }
-    var stats by remember { mutableStateOf<UserStats?>(null) }
-    var coins by remember { mutableStateOf<Long?>(null) }
+    var worldAtmosphere by remember(repository, viewerId) { mutableStateOf("natural") }
+    var coverStyle by remember(viewerId, repository.attachmentSessionKey()) {
+        mutableStateOf<app.pulse.protocol.AnuxeveProfileExpression?>(null)
+    }
+    val ownerEpoch=repository.attachmentSessionKey()
+    val ownPresence=rememberOwnedProfilePresence(repository,viewerId,ownerEpoch)
+    var profile by remember(repository,viewerId,ownerEpoch) { mutableStateOf<UserProfile?>(null) }
+    var stats by remember(repository,viewerId,ownerEpoch) { mutableStateOf<UserStats?>(null) }
+    var coins by remember(repository,viewerId,ownerEpoch) { mutableStateOf<Long?>(null) }
+    var profileFailed by remember(repository,viewerId,ownerEpoch) { mutableStateOf(false) }
+    var profileLoading by remember(repository,viewerId,ownerEpoch) { mutableStateOf(true) }
+    var profileRetry by remember(repository,viewerId,ownerEpoch) { mutableStateOf(0) }
     var kebabOpen by remember { mutableStateOf(false) }
     var signOutOpen by remember { mutableStateOf(false) }
     var coverBusy by remember { mutableStateOf(false) }
@@ -93,13 +161,15 @@ internal fun MirrorProfile(
     }
 
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val gate = remember(repository, viewerId) { app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() } }
+    val gate = remember(repository, viewerId, ownerEpoch) { app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() } }
     var coverTicket by remember(gate) { mutableStateOf<app.pulse.domain.sync.RoomControlGate.Ticket?>(null) }
+    var coverRemovalReview by remember(gate) { mutableStateOf<Pair<String,String>?>(null) }
     androidx.compose.runtime.DisposableEffect(gate) { onDispose { gate.invalidate() } }
     fun note(text: String) { android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_LONG).show() }
 
-    LaunchedEffect(repository, viewerId) {
+    LaunchedEffect(repository, viewerId, ownerEpoch, profileRetry) {
         val ticket = gate.beginRead() ?: return@LaunchedEffect
+        profileLoading=true;profileFailed=false
         // Independent panels: a slow/failed profile or statistics request must
         // not prevent the wallet request from starting (or vice versa).
         launch {
@@ -107,9 +177,13 @@ internal fun MirrorProfile(
                 if (!gate.isCurrent(ticket)) return@launch
                 val loaded = repository.userProfile(viewerId).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (gate.isCurrent(ticket) && loaded.id == viewerId) profile = loaded
+                if(gate.isCurrent(ticket)){
+                    if(loaded.id==viewerId)profile=loaded else profileFailed=true
+                }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Exception) {
-                if (gate.isCurrent(ticket)) note("Couldn't refresh the profile")
+                if(gate.isCurrent(ticket))profileFailed=true
+            } finally {
+                if(gate.isCurrent(ticket))profileLoading=false
             }
         }
         launch {
@@ -139,7 +213,7 @@ internal fun MirrorProfile(
             try {
                 if (!gate.isCurrent(ticket)) return@launch
                 val path = if (uri != null) {
-                    val dataUrl = mirrorProfileUriToDataUrl(context, uri)
+                    val dataUrl = mirrorProfileUriToDataUrl(context, uri, cover = true)
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (!gate.isCurrent(ticket)) return@launch
                     repository.uploadMedia(dataUrl).getOrThrow()
@@ -149,7 +223,9 @@ internal fun MirrorProfile(
                 val confirmed = repository.patchProfile(ProfilePatch(coverImage = path)).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!gate.isCurrent(ticket)) return@launch
-                check(confirmed.id == viewerId) { "Profile response did not match this account" }
+                check(confirmed.id == viewerId && confirmsProfileMedia(path, confirmed.coverImage)) {
+                    "Couldn’t confirm the cover change. Refresh before retrying."
+                }
                 profile = profile?.copy(coverImage = confirmed.coverImage) ?: confirmed
                 note(if (uri == null) "Cover removed" else "Cover updated")
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
@@ -166,11 +242,43 @@ internal fun MirrorProfile(
             else changeCover(ticket, uri)
         } else if (uri != null) note("Selection was interrupted. Choose the cover again.")
     }
-    val removeCover = {
-        gate.beginWrite()?.let { ticket -> coverBusy = true; changeCover(ticket, null) }
-        kotlin.Unit
+    val removeCover: () -> Unit = {
+        val owner=repository.attachmentSessionKey()
+        val oldCover=profile?.coverImage
+        if(!coverBusy&&owner!=null&&!oldCover.isNullOrBlank())coverRemovalReview=owner to oldCover
+    }
+    coverRemovalReview?.takeIf{repository.attachmentSessionKey()==it.first&&profile?.coverImage==it.second}?.let{review->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest={coverRemovalReview=null},
+            title={Text("Remove your cover photo?")},
+            text={Text("Your profile will show its standard cover instead.")},
+            confirmButton={androidx.compose.material3.TextButton(onClick={
+                coverRemovalReview=null
+                if(!coverBusy&&repository.attachmentSessionKey()==review.first&&profile?.coverImage==review.second){
+                    gate.beginWrite()?.let{ticket->coverBusy=true;changeCover(ticket,null)}
+                }
+            }){Text("Remove cover")}},
+            dismissButton={androidx.compose.material3.TextButton(onClick={coverRemovalReview=null}){Text("Keep photo")}},
+        )
     }
 
+    if(profile==null){
+        Box(Modifier.fillMaxSize().then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current,Modifier))
+            .statusBarsPadding().padding(24.dp),contentAlignment=Alignment.Center){
+            Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(10.dp)){
+                if(profileLoading&&!profileFailed){
+                    androidx.compose.material3.CircularProgressIndicator(color=BotanicalChrome.accent)
+                    Text("Loading your profile…",color=BotanicalChrome.text)
+                }else{
+                    Text("Couldn’t load your profile",color=BotanicalChrome.text,fontWeight=FontWeight.SemiBold)
+                    androidx.compose.material3.TextButton(onClick={profileRetry++}){Text("Retry")}
+                    androidx.compose.material3.TextButton(onClick=onOpenSettings){Text("Open settings")}
+                }
+            }
+        }
+        return
+    }
+    val profileVerification = currentProfileVerification(repository, viewerId)
     val scroll = rememberScrollState()
     Box(Modifier.fillMaxSize().then(botanicalSurface(
         app.pulse.ui.LocalPulseUiTheme.current, Modifier,
@@ -186,11 +294,16 @@ internal fun MirrorProfile(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(Modifier.widthIn(max = 560.dp)) {
+                if(profileFailed){
+                    androidx.compose.material3.TextButton(enabled=!coverBusy,onClick={profileRetry++}){
+                        Text("Couldn’t refresh profile · Retry",color=BotanicalChrome.accent)
+                    }
+                }
                 MirrorCoverHeader(
                     hasCover = profile?.coverImage != null,
                     coverBusy = coverBusy,
                     coverPath = profile?.coverImage,
-                    sceneTheme=worldScene,
+                    sceneTheme=worldScene, atmosphere=worldAtmosphere, layoutStyle=coverStyle?.layout, profileMood=coverStyle?.mood, scrollOffset={scroll.value},
                     onKebab = { kebabOpen = true },
                     onAddCover = {
                         gate.beginWrite()?.let { ticket ->
@@ -234,8 +347,9 @@ internal fun MirrorProfile(
                                         color = profile?.color,
                                         isGroup = false,
                                         groupId = "",
-                                        online = iAmOnline,
-                                        showPresence = true,
+                                        online = ownPresence==OwnedProfilePresence.ONLINE,
+                                        showPresence = ownPresence.showDot,
+                                        modifier = Modifier.semantics { stateDescription=ownPresence.label },
                                         sizeDp = 84,
                                         cornerDp = 42,
                                         // R72 - the uploaded avatar photo renders
@@ -244,6 +358,8 @@ internal fun MirrorProfile(
                                     )
                                 }
                             }
+                            ProfileAvatarAura(coverStyle, Modifier.fillMaxSize())
+                            ProfileVerificationRim(profileVerification, Modifier.fillMaxSize())
                         }
 
                         // name + quiet trust mark
@@ -258,7 +374,7 @@ internal fun MirrorProfile(
                                 modifier = Modifier.weight(1f, fill = false),
                             )
                             Spacer(Modifier.width(6.dp))
-                            MirrorPhosphorIcon("PSeal", tint = MirrorArt.SealAmber, modifier = Modifier.size(16.dp))
+                            MirrorVerifiedMark(profileVerification)
                         }
 
                         Spacer(Modifier.height(10.dp))
@@ -282,18 +398,17 @@ internal fun MirrorProfile(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             MirrorPhosphorIcon("PAt", tint = MirrorArt.Accent2, modifier = Modifier.size(13.dp))
-                            Text(
-                                if (!profile?.handle.isNullOrBlank()) "@${profile?.handle}" else "Set your handle",
-                                color = MirrorArt.Accent2,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
+                            PremiumProfileHandle(
+                                text=profile?.handle?.takeIf{it.isNotBlank()}?.let{"@$it"} ?: "Set your handle",
+                                color=MirrorArt.Accent2,size=13.sp,weight=FontWeight.SemiBold,
+                                enabled=coverStyle?.nameMotion==true && !profile?.handle.isNullOrBlank(),
                             )
                         }
 
                         // status glyph + text (web parity row)
                         if (!profile?.statusEmoji.isNullOrBlank() || !profile?.statusText.isNullOrBlank()) {
                             Spacer(Modifier.height(10.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.widthIn(max=380.dp).padding(horizontal=12.dp),verticalAlignment = Alignment.CenterVertically) {
                                 mirrorStatusGlyphName(profile?.statusEmoji)?.let { glyph ->
                                     MirrorLucideIcon(glyph, tint = MirrorArt.Accent, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))
@@ -303,24 +418,25 @@ internal fun MirrorProfile(
                                     color = MirrorArt.TextSoft,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f,fill=false),
                                 )
                             }
                         }
 
-                        Text(
-                            // web: "No bio yet" placeholder (profile-tab.tsx:753)
-                            profile?.about?.trim()?.ifBlank { null } ?: "No bio yet",
-                            color = MirrorArt.TextSoft, fontSize = 14.sp, lineHeight = 18.sp,
-                        )
+                        val bio = profile?.about?.trim()?.takeIf { it.isNotBlank() }
+                        ProfileBioText(bio ?: "No bio yet", coverStyle?.bioStyle.takeIf { bio != null },
+                            MirrorArt.TextSoft, BotanicalChrome.accent, lineHeight = 18.sp,
+                            typeface = coverStyle?.bioFont.takeIf { bio != null },
+                            useGradient = coverStyle?.bioGradient.takeIf { bio != null },
+                            animate = coverStyle?.bioAnimated.takeIf { bio != null })
 
                         Spacer(Modifier.height(14.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp,Alignment.CenterHorizontally),
+                            verticalArrangement=Arrangement.spacedBy(8.dp)) {
                             // Edit profile - ember pill, dark ink text (artboard truth)
                             Row(
                                 Modifier
-                                    .height(40.dp)
+                                    .heightIn(min=48.dp)
                                     .clip(CircleShape)
                                     .background(
                                         BotanicalChrome.control(Color.Transparent, 0xFFA74877, 0xFF4B7668).let { themed ->
@@ -329,7 +445,7 @@ internal fun MirrorProfile(
                                         },
                                     )
                                     .clickable(onClick = onEditProfile)
-                                    .padding(horizontal = 16.dp),
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
@@ -339,12 +455,15 @@ internal fun MirrorProfile(
                             // Share - glass pill, OS share sheet + clipboard fallback
                             Row(
                                 Modifier
-                                    .height(40.dp)
+                                    .heightIn(min=48.dp)
                                     .clip(CircleShape)
                                     .background(MirrorArt.Chip)
                                     .border(1.dp, MirrorArt.Hairline, CircleShape)
                                     .clickable {
-                                        val handle = profile?.handle
+                                        val confirmed = profile?.takeIf {
+                                            it.id==viewerId && ownerEpoch!=null && repository.attachmentSessionKey()==ownerEpoch
+                                        }
+                                        val handle = confirmed?.handle?.trim()?.removePrefix("@")
                                         if (handle.isNullOrBlank()) {
                                             android.widget.Toast.makeText(
                                                 context,
@@ -353,7 +472,8 @@ internal fun MirrorProfile(
                                             ).show()
                                             onEditProfile()
                                         } else {
-                                            val text = "Find me on Pulse - @$handle"
+                                            val link = confirmed?.id?.let { app.pulse.core.link.PulseDeepLink.userUri(it) }
+                                            val text = listOfNotNull("Find me on Pulse - @$handle",link).joinToString("\n")
                                             runCatching {
                                                 val send = Intent(Intent.ACTION_SEND).apply {
                                                     type = "text/plain"
@@ -365,7 +485,7 @@ internal fun MirrorProfile(
                                             }
                                         }
                                     }
-                                    .padding(horizontal = 16.dp),
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
@@ -385,10 +505,13 @@ internal fun MirrorProfile(
                 }
 
                 AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
+                AnuxeveTrophyShelf(repository, viewerId, Modifier.padding(horizontal = 20.dp))
                 NativeVoiceBioPanel(repository, viewerId, viewerId, Modifier.padding(horizontal = 20.dp))
-                AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp),onScene={worldScene=it})
+                AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp),onScene={worldScene=it},onAtmosphere={worldAtmosphere=it})
+                NativeProfileSoundtrackPanel(repository, viewerId, viewerId)
                 AnuxeveCirclesPanel(repository,viewerId,Modifier.padding(horizontal=20.dp))
-                AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
+                NativeActivityPresencePanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
+                AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp)){coverStyle=it}
                 AnuxeveSocialPanel(repository, viewerId, Modifier.padding(horizontal = 20.dp))
                 MirrorSectionLabel("SAVED")
                 Column(Modifier.padding(horizontal = 12.dp)) {
@@ -464,6 +587,10 @@ private fun MirrorCoverHeader(
     coverBusy: Boolean,
     coverPath: String? = null,
     sceneTheme:String="classic",
+    atmosphere:String = "natural",
+    layoutStyle:String?=null,
+    profileMood:String?=null,
+    scrollOffset:()->Int={0},
     onKebab: () -> Unit,
     onAddCover: () -> Unit,
     onRemoveCover: () -> Unit,
@@ -471,7 +598,8 @@ private fun MirrorCoverHeader(
     Box(
         Modifier
             .fillMaxWidth()
-            .height(132.dp),
+            .height(when(layoutStyle){"immersive"->204.dp;"dynamic"->164.dp;else->132.dp})
+            .clipToBounds(),
     ) {
         Canvas(Modifier.fillMaxSize()) {
             // base vertical wash (#2B1C10 -> #191009)
@@ -483,17 +611,25 @@ private fun MirrorCoverHeader(
                 y += 6f
             }
         }
-        if (!hasCover || coverPath.isNullOrBlank()) AnuxeveProfileScene(sceneTheme)
-        // R72 - the uploaded cover picture renders over the palette wash
-        // (web profile-tab.tsx 609-615 renders me.coverImage the same way)
-        if (hasCover && !coverPath.isNullOrBlank()) {
-            coil.compose.AsyncImage(
-                model = mirrorUploadHttp(coverPath),
-                contentDescription = "Profile cover picture",
-                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+        val move = layoutStyle == "immersive" && !app.pulse.ui.LocalPulseReducedMotion.current
+        Box(Modifier.fillMaxSize().graphicsLayer {
+            if (move) {
+                scaleX = 1.09f; scaleY = 1.09f
+                translationY = (scrollOffset() * .14f).coerceIn(0f, 8.dp.toPx())
+            }
+        }) {
+            if (!hasCover || coverPath.isNullOrBlank()) AnuxeveProfileScene(sceneTheme,
+                interactive = layoutStyle == "immersive" && sceneTheme != "classic",
+                atmosphere = atmosphere)
+            else coil.compose.AsyncImage(
+                model = mirrorUploadHttp(coverPath), contentDescription = "Profile cover picture",
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
             )
         }
+        val moodTint = profileMoodTint(profileMood)
+        if (moodTint != Color.Transparent) Box(Modifier.fillMaxSize().background(
+            androidx.compose.ui.graphics.Brush.verticalGradient(listOf(moodTint.copy(alpha = .16f), Color.Transparent)),
+        ))
         // the signal line - hairline bright edge grounding the cover
         Box(
             Modifier
@@ -691,14 +827,30 @@ private fun MirrorMonthYear(iso: String?): String {
     return "$month $year"
 }
 
-/** Automatic local-time profile cover. No GPS, no network, no perpetual animation. */
+/** Local-clock scene. Motion runs only in a resumed profile and respects reduced motion. */
 @Composable
-internal fun AnuxeveProfileScene(theme:String="classic") {
+internal fun AnuxeveProfileScene(theme: String = "classic", allowsMotion: Boolean = true, interactive: Boolean = false, atmosphere: String = "natural") {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val reduceMotion = app.pulse.ui.LocalPulseReducedMotion.current
     var hour by remember { mutableStateOf(java.time.LocalTime.now().hour) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            hour = java.time.LocalTime.now().hour
-            kotlinx.coroutines.delay(30_000)
+    var frameSeconds by remember { mutableStateOf(0.0) }
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                hour = java.time.LocalTime.now().hour
+                kotlinx.coroutines.delay(30_000)
+            }
+        }
+    }
+    val animate = allowsMotion && !reduceMotion
+    LaunchedEffect(lifecycle, animate) {
+        if (!animate) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            val start = withFrameNanos { it }
+            while (true) {
+                frameSeconds = withFrameNanos { (it - start) / 1_000_000_000.0 }
+                kotlinx.coroutines.delay(40)
+            }
         }
     }
     val scene = when (hour) {
@@ -708,8 +860,40 @@ internal fun AnuxeveProfileScene(theme:String="classic") {
         else -> listOf(Color(0xFF101B36), Color(0xFF344765), Color(0xFF34465A), Color(0xFF192C3E), Color(0xFFE8ECDC))
     }
     val night = hour !in 5..20
-    Canvas(Modifier.fillMaxSize()) {
+    var pan by remember(theme) { mutableStateOf(0f) }
+    val panning = interactive && !reduceMotion && theme != "classic"
+    val gesture = if (panning) Modifier
+        .semantics {
+            contentDescription = "Interactive profile scene"
+            customActions = listOf(
+                CustomAccessibilityAction("Look left") { pan = (pan + 0.02f).coerceIn(-0.04f, 0.04f); true },
+                CustomAccessibilityAction("Look right") { pan = (pan - 0.02f).coerceIn(-0.04f, 0.04f); true },
+                CustomAccessibilityAction("Center scene") { pan = 0f; true },
+            )
+        }
+        .pointerInput(theme) {
+            detectHorizontalDragGestures { change, delta ->
+                change.consume()
+                pan = (pan + delta / size.width.coerceAtLeast(1) * .22f).coerceIn(-.04f, .04f)
+            }
+        }
+    else Modifier
+    Box(Modifier.fillMaxSize().clipToBounds().then(gesture)) {
+    Canvas(Modifier.fillMaxSize().graphicsLayer {
+        if (panning) {
+            scaleX = 1.10f
+            translationX = size.width * pan
+        }
+    }) {
+        val phase = if (animate) frameSeconds else 0.0
         drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(scene.take(2)))
+        val tint = when (atmosphere) {
+            "mist" -> Color(0xFFB9D5E3).copy(alpha = .33f)
+            "honey" -> Color(0xFFEFB66B).copy(alpha = .25f)
+            "moonlit" -> Color(0xFF645A9E).copy(alpha = .36f)
+            else -> Color.Transparent
+        }
+        if (tint != Color.Transparent) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tint, Color.Transparent)))
         val w = size.width
         val h = size.height
         val scale = minOf(w / 360f, h / 132f)
@@ -717,11 +901,13 @@ internal fun AnuxeveProfileScene(theme:String="classic") {
             in 5..9 -> Offset(w * .306f, h * .447f)
             in 10..16 -> Offset(w * .5f, h * .182f)
             in 17..20 -> Offset(w * .667f, h * .568f)
-            else -> Offset(w * .675f, h * .235f)
+            else -> Offset(w * .675f + scale * 3f * kotlin.math.sin(phase * .38).toFloat(),
+                h * .235f + scale * 2f * kotlin.math.sin(phase * .59).toFloat())
         }
         if (night) {
-            listOf(.067f to .14f, .15f to .30f, .24f to .11f, .35f to .25f, .43f to .10f, .52f to .36f, .77f to .15f, .87f to .32f, .94f to .09f).forEach { (x, y) ->
-                drawCircle(scene[4].copy(alpha = .8f), 1.15f * scale, Offset(x * w, y * h))
+            listOf(.067f to .14f, .15f to .30f, .24f to .11f, .35f to .25f, .43f to .10f, .52f to .36f, .77f to .15f, .87f to .32f, .94f to .09f).forEachIndexed { index, (x, y) ->
+                val alpha = if (!animate) .78f else .63f + .23f * kotlin.math.sin(phase * 1.20 + index * 1.61).toFloat()
+                drawCircle(scene[4].copy(alpha = alpha), 1.15f * scale, Offset(x * w, y * h))
             }
             val moon = androidx.compose.ui.graphics.Path().apply {
                 moveTo(center.x + 8f * scale, center.y - 17f * scale)
@@ -734,8 +920,16 @@ internal fun AnuxeveProfileScene(theme:String="classic") {
             drawCircle(scene[4].copy(alpha = .14f), 29f * scale, center)
             drawCircle(scene[4], 17f * scale, center)
             val birds = androidx.compose.ui.graphics.Path().apply {
-                moveTo(w*.05f,h*.26f); quadraticBezierTo(w*.078f,h*.197f,w*.106f,h*.26f); quadraticBezierTo(w*.133f,h*.197f,w*.161f,h*.26f)
-                moveTo(w*.222f,h*.364f); quadraticBezierTo(w*.247f,h*.31f,w*.272f,h*.364f); quadraticBezierTo(w*.297f,h*.31f,w*.322f,h*.364f)
+                listOf(.106f to .26f, .272f to .364f).forEachIndexed { i, (x, y) ->
+                    val drift = if (!animate) 0f else .031f * kotlin.math.sin(phase * .52 + i * .8).toFloat()
+                    val lift = if (!animate) 0f else .015f * kotlin.math.sin(phase * .77 + i).toFloat()
+                    val wing = .056f + (if (!animate) 0f else .016f * kotlin.math.sin(phase * 3.2 + i).toFloat())
+                    val cx = w * (x + drift)
+                    val cy = h * (y + lift)
+                    moveTo(cx - .055f * w, cy)
+                    quadraticBezierTo(cx - .028f * w, cy - wing * h, cx, cy)
+                    quadraticBezierTo(cx + .028f * w, cy - wing * h, cx + .055f * w, cy)
+                }
             }
             drawPath(birds, scene[3].copy(alpha=.7f), style=androidx.compose.ui.graphics.drawscope.Stroke(width=1.4f*scale, cap=androidx.compose.ui.graphics.StrokeCap.Round))
             drawLine(Color.White.copy(alpha=.26f), Offset(w*.76f,h*.38f),Offset(w*.92f,h*.38f),3f*scale,androidx.compose.ui.graphics.StrokeCap.Round)
@@ -779,6 +973,7 @@ internal fun AnuxeveProfileScene(theme:String="classic") {
                 drawPath(tree,scene[3])
             }
         }
+    }
     }
 }
 
@@ -829,13 +1024,29 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     var removeRevision by remember(bound, peer, epoch) { mutableStateOf<Long?>(null) }
     var showAutoAccept by remember(bound, peer, epoch) { mutableStateOf(false) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val ownerLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycle by ownerLifecycle.currentStateFlow.collectAsState()
+    var ruleForegroundStamp by remember(bound, peer, epoch) { mutableStateOf(0L) }
+    fun resumed() = ownerLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    androidx.compose.runtime.DisposableEffect(ownerLifecycle, bound, peer, epoch) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                ruleForegroundStamp++
+                showAutoAccept = false
+                readError = "Checking connection…"
+                actionError = null
+            }
+        }
+        ownerLifecycle.addObserver(observer)
+        onDispose { ownerLifecycle.removeObserver(observer) }
+    }
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
     suspend fun refresh() {
-        if (!current()) return
+        if (!current() || !resumed()) return
+        val stamp = ruleForegroundStamp
         val result = bound.anuxevePair(peer)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!current() || pending != null) return
+        if (!current() || !resumed() || stamp != ruleForegroundStamp || pending != null) return
         result.fold(
             { value ->
                 pair = value
@@ -880,22 +1091,23 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     }
 
     fun setRule(signal: String, revision: Long) {
-        if (!current() || pending != null || readError != null ||
-            pair?.autoAcceptRule?.revision != revision) return
+        if (!current() || !resumed() || pending != null || readError != null ||
+            pair?.autoAcceptRule?.revision != revision || (signal != "off" && pair?.state != "none")) return
+        val stamp = ruleForegroundStamp
         pending = "auto-accept"
         actionError = null
         scope.launch {
             try {
                 val changed = bound.setAnuxeveAutoAcceptRule(peer, signal, revision).getOrNull()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (!current()) return@launch
+                if (!current() || !resumed() || stamp != ruleForegroundStamp) return@launch
                 if (changed != null) {
                     pair = pair?.copy(autoAcceptRule = changed)
                     showAutoAccept = false
                 } else {
                     val observed = bound.anuxevePair(peer).getOrNull()
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                    if (!current()) return@launch
+                    if (!current() || !resumed() || stamp != ruleForegroundStamp) return@launch
                     if (observed != null) pair = observed
                     val currentRule = observed?.autoAcceptRule
                     if (currentRule != null && currentRule.signal == signal &&
@@ -971,7 +1183,7 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
         actionError?.let { Text(it, color = BotanicalChrome.muted, fontSize = 12.sp) }
     }
     val rule = value?.autoAcceptRule
-    if (showAutoAccept && rule != null) {
+    if (showAutoAccept && resumed() && rule != null) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { if (pending == null) showAutoAccept = false },
             title = { Text("Auto-accept from this person") },

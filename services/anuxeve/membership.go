@@ -20,32 +20,38 @@ func membershipAt(ctx context.Context,tx *sql.Tx,owner string)(membershipView,er
 func (s *server) membership(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  respond(w,200,map[string]any{"ownerId":owner,"membership":m});return nil
 }
 type expression struct{
  Theme string `json:"theme"`;Aura string `json:"aura"`;Mood string `json:"mood"`;BioStyle string `json:"bioStyle"`;Layout string `json:"layout"`;Music string `json:"music"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`
+ NameMotion bool `json:"-"`
+ AvatarExpression bool `json:"-"`
+ BioFont string `json:"-"` // optional native-only fields; not part of the legacy contract
+ BioGradient, BioAnimated *bool `json:"-"`
 }
 func (e expression) valid()bool{return oneOf(e.Theme,"classic","forest","ocean","city")&&oneOf(e.Aura,"none","amber","jade","moon","rose","pulse","diamond")&&oneOf(e.Mood,"none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore")&&oneOf(e.BioStyle,"plain","serif","mono","gradient")&&oneOf(e.Layout,"classic","dynamic","immersive")&&oneOf(e.Music,"none","dawn","tide","starlight")&&oneOf(e.Visibility,"private","connections")&&e.Revision>=0}
 func (e expression) allowed(m membershipView)bool{
  elite:=m.Tier=="elite"||m.Tier=="legacy"
- if !m.Premium&&(e.Theme!="classic"||e.Aura=="pulse"||e.Aura=="diamond"||e.BioStyle=="gradient"||e.Layout!="classic"){return false}
+ if !m.Premium&&(e.Theme!="classic"||e.Aura=="pulse"||e.Aura=="diamond"||e.BioStyle=="gradient"||e.Layout!="classic"||e.NameMotion){return false}
  if !elite&&(e.Aura=="diamond"||e.Layout=="immersive"){return false}
  return true
 }
 func effectiveExpression(e expression,m membershipView)expression{
- if !m.Premium{e.Theme="classic";if e.Aura=="pulse"||e.Aura=="diamond"{e.Aura="amber"};if e.BioStyle=="gradient"{e.BioStyle="plain"};e.Layout="classic"}
+ if !m.Premium{e.NameMotion=false;e.Theme="classic";if e.Aura=="pulse"||e.Aura=="diamond"{e.Aura="amber"};if e.BioStyle=="gradient"{e.BioStyle="plain"};e.Layout="classic"}
  if m.Tier!="elite"&&m.Tier!="legacy"{if e.Aura=="diamond"{e.Aura="pulse"};if e.Layout=="immersive"{e.Layout="dynamic"}}
  return e
 }
 func readExpression(ctx context.Context,tx *sql.Tx,id string)(expression,error){
- var e expression;err:=tx.QueryRowContext(ctx,"SELECT theme,aura,mood,bio_style,layout,music,visibility,revision FROM profile_expression WHERE account_id=$1",id).Scan(&e.Theme,&e.Aura,&e.Mood,&e.BioStyle,&e.Layout,&e.Music,&e.Visibility,&e.Revision)
- if errors.Is(err,sql.ErrNoRows){return expression{"classic","amber","calm","plain","classic","none","private",0},nil}
+ var e expression;err:=tx.QueryRowContext(ctx,"SELECT theme,aura,mood,bio_style,layout,music,visibility,revision,coalesce((to_jsonb(profile_expression)->>'name_motion')::boolean,false),coalesce((to_jsonb(profile_expression)->>'avatar_expression')::boolean,false),coalesce(to_jsonb(profile_expression)->>'bio_font','legacy'),(to_jsonb(profile_expression)->>'bio_gradient')::boolean,(to_jsonb(profile_expression)->>'bio_animated')::boolean FROM profile_expression WHERE account_id=$1",id).Scan(&e.Theme,&e.Aura,&e.Mood,&e.BioStyle,&e.Layout,&e.Music,&e.Visibility,&e.Revision,&e.NameMotion,&e.AvatarExpression,&e.BioFont,&e.BioGradient,&e.BioAnimated)
+ if errors.Is(err,sql.ErrNoRows){return expression{Theme:"classic",Aura:"amber",Mood:"calm",BioStyle:"plain",BioFont:"legacy",Layout:"classic",Music:"none",Visibility:"private"},nil}
  return e,err
 }
 func (s *server) expression(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.URL.Query().Get("subject");if subject==""{subject=owner}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
  e,err:=readExpression(ctx,tx,subject);if err!=nil{return err}
  var u user

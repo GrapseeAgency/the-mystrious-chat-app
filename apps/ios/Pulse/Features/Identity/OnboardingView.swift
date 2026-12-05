@@ -1,4 +1,6 @@
 import SwiftUI
+import PhotosUI
+import UIKit
 
 // ─────────────────────────────────────────────────────────────
 // Pulse onboarding - native mirror of the web OnboardingScreen,
@@ -987,11 +989,37 @@ struct AnuxeveProtectedOnboarding: View {
     @State private var password=""
     @State private var color="emerald"
     @State private var tree="oak"
-    @State private var challenge=""
+    @State private var signup:SignupAvatarReview?
+    private struct SignupAvatarReview {
+        let origin:URL, epoch:UUID
+        let challenge:String, color:String
+        let photo:Data?
+    }
     @State private var code=""
     @State private var notice:String?
     @State private var error:String?
     @State private var work:UUID?
+    @Environment(\.scenePhase) private var recoveryScenePhase
+    @State private var recovery:RecoveryChallenge?
+    @State private var recoveryCommand:RecoveryCommand?
+    @State private var recoveryNow=ProcessInfo.processInfo.systemUptime
+    @State private var recoveryRequestAt:TimeInterval=0
+    @State private var recoveryVerifyAt:TimeInterval=0
+    private struct RecoveryChallenge:Equatable{
+        let origin:URL, epoch:UUID
+        let email:String, id:String
+        let expiresAt:TimeInterval
+    }
+    private enum RecoveryCommand{
+        case request(origin:URL,epoch:UUID,email:String,started:TimeInterval)
+        case verify(RecoveryChallenge,code:String,password:String)
+    }
+    private var recoveryWaiting:Bool{recoveryNow<recoveryRequestAt}
+    private var recoveryVerifyWaiting:Bool{recoveryNow<recoveryVerifyAt}
+    private var recoveryExpired:Bool{recovery.map{recoveryNow >= $0.expiresAt} ?? false}
+    @State private var avatarPicker:PhotosPickerItem?
+    @State private var avatarDraft:Data?
+    @State private var avatarLoading=false
     private var heading:String {
         switch step {
         case .identity:return "1 · Your identity"
@@ -1022,11 +1050,27 @@ struct AnuxeveProtectedOnboarding: View {
                     Text("At least 15 characters.").font(.caption).foregroundStyle(.secondary)
                 }
                 if step == .profile {
+                    Text("Profile photo (optional)").font(.headline)
+                    if let avatarDraft,let image=UIImage(data:avatarDraft){
+                        Image(uiImage:image).resizable().scaledToFill().frame(width:74,height:74).clipShape(Circle())
+                            .accessibilityLabel("Selected profile photo")
+                    }else{
+                        PulseAvatar(name:name,color:PulseTheme.color(named:PulseTheme.profileAvatarColors[color]),size:74)
+                            .accessibilityLabel("Avatar preview")
+                    }
+                    if avatarLoading{ProgressView().accessibilityLabel("Preparing profile photo")}
+                    HStack{
+                        PhotosPicker(selection:$avatarPicker,matching:.images){Text(avatarDraft==nil ? "Choose photo":"Change photo")}
+                            .disabled(work != nil || avatarLoading)
+                        if avatarDraft != nil{Button("Remove",role:.destructive){avatarDraft=nil}.disabled(work != nil || avatarLoading)}
+                    }
+                    Text(avatarDraft==nil ? "Keep your initials or choose a photo.":"This photo saves only after email verification.")
+                        .font(.caption).foregroundStyle(.secondary)
                     Text("Avatar color").font(.headline)
                     LazyVGrid(columns:[GridItem(.adaptive(minimum:68))]){
                         ForEach(["emerald","rose","amber","violet","teal","orange","pink","cyan"],id:\.self){c in
                             Button {color=c} label:{
-                                VStack {Circle().fill(PulseTheme.color(named:c)).frame(width:36,height:36).overlay{if color==c{Image(systemName:"checkmark").foregroundStyle(.white)}};Text(c.capitalized).font(.caption)}
+                                VStack {Circle().fill(PulseTheme.color(named:PulseTheme.profileAvatarColors[c])).frame(width:36,height:36).overlay{if color==c{Image(systemName:"checkmark").foregroundStyle(.white)}};Text(c.capitalized).font(.caption)}
                             }.buttonStyle(.plain).accessibilityAddTraits(color==c ? .isSelected:[]).disabled(work != nil)
                         }
                     }
@@ -1040,9 +1084,16 @@ struct AnuxeveProtectedOnboarding: View {
                 }
                 if let notice {Text(notice).font(.footnote).foregroundStyle(.secondary)}
                 if let error {Text(error).font(.footnote).foregroundStyle(.red)}
+                if step == .resetVerify,recoveryExpired{
+                    Text("This code may have expired. Request a new code.").font(.caption).foregroundStyle(.secondary)
+                }
+                if step == .resetVerify,recoveryVerifyWaiting{
+                    Text("Wait before checking another code.").font(.caption).foregroundStyle(.secondary)
+                }
                 Button(action:submit) {
                     Text(work != nil ? "Working…" : buttonTitle).frame(maxWidth:.infinity,minHeight:44)
-                }.buttonStyle(.borderedProminent).disabled(work != nil)
+                }.buttonStyle(.borderedProminent)
+                    .disabled(work != nil || (step == .reset && recoveryWaiting) || (step == .resetVerify && (recoveryExpired || recoveryVerifyWaiting)))
                 Group{
                     switch step{
                     case .identity:Button("Already have an account? Sign in"){go(.login)}
@@ -1050,16 +1101,42 @@ struct AnuxeveProtectedOnboarding: View {
                     case .credentials:Button("Back"){go(.identity)}
                     case .profile:Button("Back"){go(.credentials)}
                     case .verify:Button("Restart sign up"){go(.identity)}
+                    case .resetVerify:
+                        Button("Request a new code"){beginRecovery(renew:true)}.disabled(recoveryWaiting)
+                        Button("Edit email"){go(.reset)}
+                        Button("Back to sign in"){go(.login)}
                     default:Button("Back to sign in"){go(.login)}
                     }
                 }.buttonStyle(.borderless).disabled(work != nil)
+                if recoveryWaiting && (step == .reset || step == .resetVerify){
+                    Text("Wait briefly before requesting another code.").font(.caption).foregroundStyle(.secondary)
+                }
             }.textFieldStyle(.roundedBorder).padding(24).frame(maxWidth:500)
             .frame(maxWidth:.infinity)
         }
+        .task(id:avatarPicker){if let item=avatarPicker{await prepareAvatar(item)}}
+        .onChange(of:step){_,next in if next != .profile {avatarPicker=nil;avatarLoading=false}}
         .task(id:work){await run()}
+        .task(id:"\(step):\(recoveryRequestAt):\(recoveryVerifyAt):\(recovery?.expiresAt ?? 0)"){
+            while !Task.isCancelled && (step == .reset || step == .resetVerify){
+                recoveryNow=ProcessInfo.processInfo.systemUptime
+                let target=[recoveryRequestAt,recoveryVerifyAt,recovery?.expiresAt ?? 0].filter{$0>recoveryNow}.min()
+                guard let target else{return}
+                do{try await Task.sleep(for:.milliseconds(Int64(min(1_000,(target-recoveryNow)*1_000).rounded(.up))))}
+                catch{return}
+            }
+        }
+        .onChange(of:session.api.baseURL){_,_ in
+            if step == .reset || step == .resetVerify {resetForServerChange()}
+        }
+        .onChange(of:recoveryScenePhase){_,phase in
+            if phase == .background && (step == .reset || step == .resetVerify){code="";password=""}
+        }
     }
     private func submit(){
-        guard work==nil else{return}
+        guard work==nil,!avatarLoading else{return}
+        if step == .reset{beginRecovery(renew:false);return}
+        if step == .resetVerify{submitRecoveryCode();return}
         error=nil;notice=nil
         if step == .identity{
             let age=Calendar.current.dateComponents([.year],from:birth,to:Date()).year ?? -1
@@ -1069,44 +1146,169 @@ struct AnuxeveProtectedOnboarding: View {
             guard validPassword,email.contains("@") else{error="Enter a valid email and password of at least 15 characters.";return}
             step = .profile
         }else{
-            if [.login,.resetVerify].contains(step),!validPassword{error="Use at least 15 characters and at most 256 UTF-8 bytes.";return}
-            if [.verify,.resetVerify].contains(step),code.range(of:"^[0-9]{6}$",options:.regularExpression)==nil{error="Enter the six-digit code.";return}
+            if step == .login,!validPassword{error="Use at least 15 characters and at most 256 UTF-8 bytes.";return}
+            if step == .verify,code.range(of:"^[0-9]{6}$",options:.regularExpression)==nil{error="Enter the six-digit code.";return}
             work=UUID()
         }
     }
     private var validPassword:Bool{password.unicodeScalars.count>=15 && password.utf8.count<=256}
     private func run() async{
-        guard work != nil else{return}
-        let generation=session.sessionGeneration,client=PulseAPIClient(baseURL:session.api.baseURL,userId:"")
+        guard let operation=work else{return}
+        if let command=recoveryCommand{
+            recoveryCommand=nil
+            await runRecovery(command,operation:operation)
+            return
+        }
+        let generation=session.sessionGeneration,origin=session.api.baseURL
+        let signupTransport:URLSession? = (step == .profile || step == .verify) ? protectedTransport() : nil
+        defer{signupTransport?.invalidateAndCancel();if work==operation{work=nil}}
+        let client=PulseAPIClient(baseURL:origin,session:signupTransport ?? .shared)
         do{
             switch step{
             case .profile:
+                guard recoveryOriginOK(origin),let chosen=PulseTheme.profileAvatarColors[color] else{
+                    error="Choose an avatar color and use an HTTPS server.";return
+                }
+                let photo=avatarDraft
                 let fmt=DateFormatter();fmt.calendar=Calendar(identifier:.gregorian);fmt.locale=Locale(identifier:"en_US_POSIX");fmt.dateFormat="yyyy-MM-dd"
-                let value=try await client.anuxeveAuthStart("signup-start",fields:["name":name,"username":username,"birthDate":fmt.string(from:birth),"email":email,"password":password,"color":color,"treeStyle":tree])
-                guard current(generation,client) else{return}
-                challenge=value;password="";code="";step = .verify;notice="If registration is available, check your email."
+                let value=try await client.anuxeveAuthStart("signup-start",fields:["name":name,"username":username,"birthDate":fmt.string(from:birth),"email":email,"password":password,"color":chosen,"treeStyle":tree])
+                guard current(generation,client),work==operation else{return}
+                signup=SignupAvatarReview(origin:origin,epoch:generation,challenge:value,color:chosen,photo:photo)
+                password="";code="";step = .verify;notice="If registration is available, check your email."
             case .verify,.login:
-                let action=step == .verify ? "signup-verify":"login"
-                let fields=step == .verify ? ["challengeId":challenge,"code":code]:["email":email,"password":password]
+                let reviewed:SignupAvatarReview?
+                if step == .verify{
+                    guard let signup,signup.origin==origin,signup.epoch==generation else{
+                        go(.identity);error="Server changed. Restart sign up.";return
+                    }
+                    reviewed=signup
+                }else{reviewed=nil}
+                let action=reviewed == nil ? "login":"signup-verify"
+                let fields=reviewed.map{["challengeId":$0.challenge,"code":code]} ?? ["email":email,"password":password]
                 let receipt=try await client.anuxeveAuthEnter(action,fields:fields)
-                guard current(generation,client),let token=receipt.token else{return}
-                let viewer=PulseViewer(from:receipt.user)
+                guard current(generation,client),work==operation,let token=receipt.token else{return}
+                if let reviewed,receipt.user.color?.lowercased() != reviewed.color {
+                    go(.login);error="Account created, but the avatar color wasn’t confirmed. Sign in to finish your profile.";return
+                }
+                var confirmed=receipt.user,avatarFailed=false
+                if let photo=reviewed?.photo{
+                    if let updated=await saveVerifiedSignupAvatar(photo,user:receipt.user,token:token,base:origin){
+                        confirmed=updated
+                    }else{avatarFailed=true}
+                    guard current(generation,client),work==operation else{return}
+                }
+                signup=nil
+                avatarDraft=nil;avatarPicker=nil
+                let viewer=PulseViewer(from:confirmed)
                 prefs.setViewer(viewer);PulseKeychain.shared.saveSessionToken(token)
                 guard PulseKeychain.shared.loadSessionToken()==token else{prefs.setViewer(nil);error="Could not securely store the session.";work=nil;return}
-                password="";code="";session.start(as:viewer);onPicked()
-            case .reset:
-                let value=try await client.anuxeveAuthStart("reset-start",fields:["email":email])
-                guard current(generation,client) else{return}
-                challenge=value;step = .resetVerify;notice="If an account exists, check your email."
-            case .resetVerify:
-                try await client.anuxeveAuthReset(["challengeId":challenge,"code":code,"password":password])
-                guard current(generation,client) else{return}
-                go(.login);notice="Password changed. Sign in again."
+                password="";code="";session.start(as:viewer)
+                if avatarFailed{session.toasts.show("Account created. Add your photo from Profile.")}
+                onPicked()
             default:break
             }
         }catch let failure as PulseAPIClient.Failure {if current(generation,client){error=failure.message ?? "Account request failed."}}
         catch{if current(generation,client){self.error="Account request failed. Try again."}}
         if current(generation,client){work=nil}
+    }
+    private func resetForServerChange(){
+        work=nil
+        go(.reset)
+        error="The server changed. Request a new recovery code here."
+    }
+    private func recoveryOriginOK(_ origin:URL)->Bool{
+        origin.scheme?.lowercased()=="https" && origin.host?.isEmpty==false && origin.user==nil &&
+        origin.password==nil && origin.query==nil && origin.fragment==nil
+    }
+    private func beginRecovery(renew:Bool){
+        let started=ProcessInfo.processInfo.systemUptime
+        guard work==nil,started>=recoveryRequestAt else{return}
+        let origin=session.api.baseURL,epoch=session.sessionGeneration
+        if renew && (recovery?.origin != origin || recovery?.epoch != epoch){resetForServerChange();return}
+        let address=(renew ? (recovery?.email ?? "") : email).trimmingCharacters(in:.whitespacesAndNewlines)
+        guard recoveryOriginOK(origin) else{error="Password recovery requires an HTTPS server.";return}
+        guard address.utf8.count<=254,address.contains("@") else{error="Enter a valid email address.";return}
+        if renew{email=address;recovery=nil;step = .reset}
+        recoveryRequestAt=started+30;recoveryNow=started
+        code="";password="";notice=nil;error=nil
+        recoveryCommand = .request(origin:origin,epoch:epoch,email:address,started:started)
+        work=UUID()
+    }
+    private func submitRecoveryCode(){
+        guard work==nil,ProcessInfo.processInfo.systemUptime>=recoveryVerifyAt else{return}
+        guard let recovery else{go(.reset);return}
+        guard session.api.baseURL==recovery.origin,session.sessionGeneration==recovery.epoch else{resetForServerChange();return}
+        guard ProcessInfo.processInfo.systemUptime<recovery.expiresAt else{
+            code="";password="";error="This code may have expired. Request a new recovery code.";return
+        }
+        guard validPassword else{error="Use at least 15 characters and at most 256 UTF-8 bytes.";return}
+        guard code.range(of:"^[0-9]{6}$",options:.regularExpression) != nil else{error="Enter the six-digit code.";return}
+        recoveryCommand = .verify(recovery,code:code,password:password)
+        error=nil;notice=nil;work=UUID()
+    }
+    private func runRecovery(_ command:RecoveryCommand,operation:UUID)async{
+        let origin:URL,epoch:UUID,isVerify:Bool
+        switch command{
+        case let .request(base,generation,_,_):origin=base;epoch=generation;isVerify=false
+        case let .verify(binding,_,_):origin=binding.origin;epoch=binding.epoch;isVerify=true
+        }
+        func valid()->Bool{
+            !Task.isCancelled && work==operation && session.api.baseURL==origin && session.sessionGeneration==epoch
+        }
+        defer{if work==operation{work=nil}}
+        guard valid() else{
+            if work==operation,!Task.isCancelled{resetForServerChange()}
+            return
+        }
+        let transport=protectedTransport()
+        defer{transport.invalidateAndCancel()}
+        let client=PulseAPIClient(baseURL:origin,session:transport)
+        do{
+            switch command{
+            case let .request(_,_,address,started):
+                let id=try await client.anuxeveAuthStart("reset-start",fields:["email":address])
+                guard valid() else{if work==operation,!Task.isCancelled{resetForServerChange()};return}
+                recovery=RecoveryChallenge(origin:origin,epoch:epoch,email:address,id:id,expiresAt:started+600)
+                step = .resetVerify
+                notice="If a recovery code can be sent, check your email. Use the code from the most recent request."
+            case let .verify(binding,otp,secret):
+                guard recovery==binding else{return}
+                try await client.anuxeveAuthReset(["challengeId":binding.id,"code":otp,"password":secret])
+                guard valid(),recovery==binding else{if work==operation,!Task.isCancelled{resetForServerChange()};return}
+                go(.login);notice="Password changed. Sign in again."
+            }
+        }catch{
+            guard valid() else{if work==operation,!Task.isCancelled{resetForServerChange()};return}
+            let response=error as? PulseAPIClient.Failure
+            let status=response?.status
+            if status==429{
+                let now=ProcessInfo.processInfo.systemUptime
+                let next=now+TimeInterval(min(3_600,max(1,response?.retryAfter ?? 30)))
+                if isVerify{recoveryVerifyAt=next}else{recoveryRequestAt=max(recoveryRequestAt,next)}
+                recoveryNow=now
+            }
+            if isVerify{
+                code="";password=""
+                switch status{
+                case 400:self.error="Invalid or expired code. Check it or request a new one."
+                case 429:self.error="Too many attempts. Wait before trying again."
+                default:self.error="Couldn’t confirm the password change. Try signing in with the new password, or request a new code."
+                }
+            }else{
+                switch status{
+                case 400:self.error="Enter a valid email address."
+                case 429:self.error="Too many recovery requests. Wait before requesting another code."
+                default:self.error="Couldn’t confirm the code request. Wait before trying again."
+                }
+            }
+        }
+    }
+    private func protectedTransport()->URLSession{
+        let configuration=URLSessionConfiguration.ephemeral
+        configuration.urlCache=nil;configuration.httpCookieStorage=nil;configuration.urlCredentialStorage=nil
+        configuration.httpShouldSetCookies=false
+        configuration.timeoutIntervalForResource=20
+        return URLSession(configuration:configuration,delegate:SignupAvatarNoRedirect(),delegateQueue:nil)
     }
     private var buttonTitle:String{
         switch step{
@@ -1118,11 +1320,53 @@ struct AnuxeveProtectedOnboarding: View {
         default:return "Continue"
         }
     }
+    private func saveVerifiedSignupAvatar(_ data:Data,user:WireUser,token:String,base:URL) async->WireUser?{
+        guard data.count<=3_375_000,base.scheme?.lowercased()=="https",!token.isEmpty else{return nil}
+        let config=URLSessionConfiguration.ephemeral
+        config.urlCache=nil;config.timeoutIntervalForResource=18
+        let network=URLSession(configuration:config,delegate:SignupAvatarNoRedirect(),delegateQueue:nil)
+        defer{network.invalidateAndCancel()}
+        let client=PulseAPIClient(baseURL:base,userId:user.id,authToken:token,session:network)
+        let operation=UUID().uuidString
+        do{
+            let file=try await client.uploadMedia(dataUrl:PulseMediaSupport.dataUrl(mime:"image/jpeg",data:data),clientKey:operation)
+            guard !Task.isCancelled,file.utf8.count==36,file.range(of:"^[a-f0-9]{32}\\.jpg$",options:.regularExpression) != nil else{return nil}
+            let path="/api/uploads/"+file
+            let latest=try await client.updateProfileCore(userId:user.id,body:["avatar":path],clientId:operation).user
+            return latest.id==user.id&&latest.avatar==path ? latest:nil
+        }catch{return nil}
+    }
+
+    private func prepareAvatar(_ item:PhotosPickerItem) async{
+        guard step == .profile,work==nil else{return}
+        let epoch=session.sessionGeneration,base=session.api.baseURL
+        avatarLoading=true
+        defer{if avatarPicker==item{avatarLoading=false;avatarPicker=nil}}
+        do{
+            guard let photo=try await item.loadTransferable(type:PulsePickedPhoto.self) else{throw CocoaError(.fileReadCorruptFile)}
+            guard !Task.isCancelled,avatarPicker==item,step == .profile,work==nil,
+                session.sessionGeneration==epoch,session.api.baseURL==base else{return}
+            avatarDraft=photo.jpeg
+        }catch{
+            if !Task.isCancelled,avatarPicker==item,step == .profile,
+               session.sessionGeneration==epoch,session.api.baseURL==base{error="Couldn't prepare the selected photo."}
+        }
+    }
+
     private func current(_ generation:UUID,_ client:PulseAPIClient)->Bool{
         !Task.isCancelled && session.sessionGeneration==generation && session.api.baseURL==client.baseURL
     }
     private func go(_ next:Step){
         step=next;error=nil;notice=nil;code=""
-        if [.identity,.login,.reset].contains(next){password="";challenge=""}
+        if [.identity,.login,.reset].contains(next){
+            recovery=nil;recoveryCommand=nil;password="";signup=nil;avatarDraft=nil;avatarPicker=nil;avatarLoading=false
+        }
+    }
+}
+
+private final class SignupAvatarNoRedirect:NSObject,URLSessionTaskDelegate{
+    func urlSession(_ session:URLSession,task:URLSessionTask,willPerformHTTPRedirection response:HTTPURLResponse,
+                    newRequest request:URLRequest,completionHandler:@escaping (URLRequest?)->Void){
+        completionHandler(nil)
     }
 }
