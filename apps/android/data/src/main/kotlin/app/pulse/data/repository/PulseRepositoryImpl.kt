@@ -358,6 +358,23 @@ class PulseRepositoryImpl constructor(
         val publicationScope = pushRegistrationScope()?.takeIf { it.owner == owner && it.epoch == epoch }
         for (intent in section8Journal.pending(owner)) {
             if (viewerId != owner || attachmentSession != epoch) return
+            if (intent.kind == "profile-patch") {
+                val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
+                val fields = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                if (intent.targetId != owner || (fields["_gateway"] as? JsonPrimitive)?.content != binding.account.gateway) continue
+                val revision = (fields["_revision"] as? JsonPrimitive)?.content?.toLongOrNull() ?: continue
+                val result = inSignedGateway(binding) { it.patchUser(owner, section8Journal.toProfilePatchBody(intent), revision) }
+                requireSignedRoomRead(binding)
+                if (result is PulseResult.Success || result is PulseResult.Failure && result.status in setOf(400, 409)) {
+                    database.withTransaction {
+                        requireSignedRoomRead(binding)
+                        section8Journal.confirm(owner, intent.clientId)
+                        requireSignedRoomRead(binding)
+                    }
+                    eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                } else return
+                continue
+            }
             if (intent.kind in setOf("block", "unblock", "report")) {
                 val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
                 val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
@@ -577,7 +594,6 @@ class PulseRepositoryImpl constructor(
                 // Section 13 item 9 - a journaled profile patch replays with the
                 // SAME clientId: the server answers from its stored receipt
                 // (replayed=true) or re-applies the identical instructions.
-                "profile-patch" -> api.patchUser(intent.targetId, section8Journal.toProfilePatchBody(intent))
                 else -> null
             }
             if (viewerId != owner || attachmentSession != epoch) return
@@ -8863,8 +8879,12 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun patchProfile(patch: ProfilePatch): Result<UserProfile> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to edit your profile."))
+        val owner = binding.account.owner
+        val revision = signedGatewayResult(inSignedGateway(binding) { it.profileWriteBasis(owner) })
+            .getOrElse { return Result.failure(it) }
+        requireSignedRoomRead(binding)
+        if (goLiveMode && revision == null) return Result.failure(IllegalStateException("The current profile could not be reviewed."))
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         val fields = buildJsonObject {
             patch.name?.let { put("name", it) }
@@ -8879,19 +8899,36 @@ class PulseRepositoryImpl constructor(
             patch.statusText?.let { put("statusText", it) }
             // username is "explicit key" on the wire: null = untouched, "" = clear.
             patch.username?.let { put("username", it) }
+            put("_gateway", binding.account.gateway)
+            if (revision != null) put("_revision", revision)
         }
         // Section 13 item 9 - the intent is durable BEFORE the wire and the SAME
         // clientId rides every attempt: a lost ACK replays the identical
         // instructions after a process death (flushSection8Intents), the server
         // answers with its stored receipt or re-applies idempotently.
-        val intent = section8Journal.enqueue(owner, "profile-patch", owner, fields)
+        val intent = database.withTransaction {
+            requireSignedRoomRead(binding)
+            val existing = section8Journal.pending(owner).lastOrNull {
+                it.kind == "profile-patch" && it.targetId == owner && it.payload == fields.toString()
+            }
+            (existing ?: section8Journal.enqueue(owner, "profile-patch", owner, fields)).also { requireSignedRoomRead(binding) }
+        }
         val body = section8Journal.toProfilePatchBody(intent)
-        val response = api.patchUser(owner, body)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Profile account changed")
+        val response = inSignedGateway(binding) { it.patchUser(owner, body, revision) }
+        requireSignedRoomRead(binding)
+        suspend fun retire() = database.withTransaction {
+            requireSignedRoomRead(binding)
+            section8Journal.confirm(owner, intent.clientId)
+            requireSignedRoomRead(binding)
+        }
         return when (val r = response) {
             is PulseResult.Success -> if (r.value.user.id == owner) {
-                section8Journal.confirm(owner, intent.clientId)
+                retire()
+                val current = r.value.currentRevision
+                if (current != null && current != r.value.revision) {
+                    eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                    return Result.failure(IllegalStateException("Your profile has newer changes. Refresh before editing."))
+                }
                 Log.i(TAG, "profile revision ${r.value.revision} (replayed=${r.value.replayed == true})")
                 Result.success(r.value.user.toUserProfile()).also { eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
             } else Result.failure(IllegalStateException("Profile response did not match this account"))
@@ -8900,7 +8937,7 @@ class PulseRepositoryImpl constructor(
                 // malformed field) can never succeed on replay - drop the intent
                 // honestly; the wire's verbatim copy reaches the caller.
                 if (r.kind in PERMANENT_SECTION8_FAILURES || r.status in setOf(400, 409)) {
-                    section8Journal.confirm(owner, intent.clientId)
+                    retire()
                 }
                 Result.failure(
                     OnboardingError.of(r).takeIf { r.status == 400 || r.status == 409 }

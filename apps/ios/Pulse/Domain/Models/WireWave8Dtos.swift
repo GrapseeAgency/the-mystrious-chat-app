@@ -202,4 +202,14 @@ public struct WireProfileReceipt: Sendable {
     public let user: WireUser
     public let revision: Int64?
     public let replayed: Bool?
+    public let currentRevision: Int64?
+    public let hasSignedScope: Bool
+
+    public init(user: WireUser, revision: Int64?, replayed: Bool?, currentRevision: Int64? = nil, hasSignedScope: Bool = false) {
+        self.user = user
+        self.revision = revision
+        self.replayed = replayed
+        self.currentRevision = currentRevision
+        self.hasSignedScope = hasSignedScope
+    }
 }

@@ -115,20 +115,47 @@ func (s *server) nativeProfileCover(w http.ResponseWriter,r *http.Request)error{
  _,_=w.Write(data);return nil
 }
 func (s *server) nativeProfilePatch(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if r.PathValue("peer")!=owner{return fail(403,"Account mismatch.")};ctx:=r.Context()
  var body map[string]any;if err=decode(w,r,&body);err!=nil{return err};if body==nil{return fail(400,"Invalid profile.")}
  client:="";if v,ok:=body["clientId"];ok{client,ok=v.(string);if !ok||!clientIDRE.MatchString(client){return fail(400,"Invalid profile operation identity.")};delete(body,"clientId")}
  delete(body,"intentAt")
  if len(body)==0{return fail(400,"No profile changes.")}
- raw,err:=json.Marshal(body);if err!=nil{return err};hash:=sha256.Sum256(raw);digest:=hex.EncodeToString(hash[:])
+ var expected *int64
+ if r.URL.Query().Has("profileRevision") {
+  revision,e:=strconv.ParseInt(r.URL.Query().Get("profileRevision"),10,64)
+  if e!=nil||revision<0||revision==1<<63-1||client==""{return fail(400,"Review your current profile before saving.")}
+  expected=&revision
+ }
+ raw,err:=json.Marshal(body);if err!=nil{return err}
+ if expected!=nil{raw=append(raw,[]byte("|reviewed:"+strconv.FormatInt(*expected,10))...)}
+ hash:=sha256.Sum256(raw);digest:=hex.EncodeToString(hash[:])
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ var current int64
+ if expected!=nil {
+  if err=tx.QueryRowContext(ctx,"SELECT revision FROM accounts WHERE id=$1",owner).Scan(&current);err!=nil{return err}
+ }
+ proof:=func(actual int64) map[string]any {
+  return map[string]any{"version":1,"viewerId":owner,"clientId":client,"expectedRevision":*expected,"currentRevision":actual}
+ }
  if client!=""{
   var d string;var prior []byte
   err=tx.QueryRowContext(ctx,"SELECT digest,receipt FROM native_profile_operations WHERE account_id=$1 AND client_id=$2",owner,client).Scan(&d,&prior)
-  if err==nil{if d!=digest{return fail(409,"Profile operation identity already used.")};var result map[string]any;if err=json.Unmarshal(prior,&result);err!=nil{return err};result["replayed"]=true;if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil}
+  if err==nil{
+   if d!=digest{return fail(409,"Profile operation identity already used.")}
+   var result map[string]json.RawMessage;if err=json.Unmarshal(prior,&result);err!=nil{return err}
+   result["replayed"]=json.RawMessage("true")
+   if expected!=nil{
+    scoped,e:=json.Marshal(proof(current));if e!=nil{return e}
+    result["profileWriteScope"]=scoped
+   }
+   if err=tx.Commit();err!=nil{return err}
+   respond(w,200,result);return nil
+  }
   if !errors.Is(err,sql.ErrNoRows){return err}
  }
+ if expected!=nil&&current!=*expected{return fail(409,"Your profile changed. Review the current version before saving.")}
  for k,raw:=range body{
   v,ok:=raw.(string);if !ok&&raw!=nil{return fail(400,"Invalid profile field: "+k)};v=strings.TrimSpace(v)
   column:="";var value any=v
@@ -148,6 +175,7 @@ func (s *server) nativeProfilePatch(w http.ResponseWriter,r *http.Request)error{
  if _,err=tx.ExecContext(ctx,"DELETE FROM profile_media p USING accounts a WHERE p.owner_id=$1 AND a.id=$1 AND coalesce(a.avatar_path,'') NOT LIKE '/api/uploads/'||p.id||'.%' AND coalesce(a.cover_path,'') NOT LIKE '/api/uploads/'||p.id||'.%'",owner);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
  u,rev,err:=nativeProfileView(ctx,tx,owner,owner);if err!=nil{return err};result:=map[string]any{"user":u,"revision":rev}
+ if expected!=nil{result["replayed"]=false;result["profileWriteScope"]=proof(rev)}
  if client!=""{data,e:=json.Marshal(result);if e!=nil{return e};if _,err=tx.ExecContext(ctx,"INSERT INTO native_profile_operations(account_id,client_id,digest,receipt) VALUES($1,$2,$3,$4::jsonb)",owner,client,digest,string(data));err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
 }

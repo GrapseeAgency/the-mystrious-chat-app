@@ -316,7 +316,7 @@ struct ProfileView: View {
     @MainActor private func setCover(_ item: PhotosPickerItem, ticket: ProfileMutationGate.Ticket) async {
         defer { coverGate.finish(ticket) }
         guard acceptsCover(ticket), let viewer = prefs.viewer else { return }
-        let api = session.api
+        let api = session.api, store = session.store, epoch = session.sessionGeneration
         guard let photo = try? await item.loadTransferable(type: PulsePickedPhoto.self),
               let jpeg = PulseCoverImage.jpegData(from: photo.jpeg) else {
             guard acceptsCover(ticket) else { return }
@@ -332,13 +332,15 @@ struct ProfileView: View {
             let receipt = try await api.updateProfileDurable(
                 userId: viewer.id,
                 body: ["coverImage": managed],
+                current: { acceptsCover(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) }
             )
             let user = receipt.user
-            guard acceptsCover(ticket) else { return }
+            guard acceptsCover(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             guard user.id==viewer.id,let current=prefs.viewer,let returned=user.coverImage,
                   (try? PulseAvatarImage.managedPath(returned))==managed else {
                 throw PulseAPIClient.Failure(kind:.server,message:"Couldn’t confirm the cover photo. Refresh before retrying.")
             }
+            if let current = prefs.profileRevision, let revision = receipt.revision, revision < current { return }
             prefs.noteProfileRevision(receipt.revision)
             prefs.setViewer(PulseViewer(id: current.id, name: current.name, username: current.username,
                 color: current.color, avatar: current.avatar, coverImage: user.coverImage))
@@ -355,15 +357,16 @@ struct ProfileView: View {
     @MainActor private func removeCover(ticket: ProfileMutationGate.Ticket, reviewedPath:String) async {
         defer { coverGate.finish(ticket) }
         guard acceptsCover(ticket),let viewer=prefs.viewer,viewer.coverImage==reviewedPath else{return}
-        let api = session.api
+        let api = session.api, store = session.store, epoch = session.sessionGeneration
         do {
-            // Section 13 item 9 - the durable receipt carries the profile revision.
-            let receipt = try await api.updateProfileDurable(userId: viewer.id, body: ["coverImage": ""])
+            let receipt = try await api.updateProfileDurable(userId: viewer.id, body: ["coverImage": ""],
+                current: { acceptsCover(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) })
             let user = receipt.user
-            guard acceptsCover(ticket) else { return }
+            guard acceptsCover(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             guard user.id==viewer.id,let current=prefs.viewer,(user.coverImage?.isEmpty ?? true) else {
                 throw PulseAPIClient.Failure(kind:.server,message:"Couldn’t confirm cover removal. Refresh before retrying.")
             }
+            if let current = prefs.profileRevision, let revision = receipt.revision, revision < current { return }
             prefs.noteProfileRevision(receipt.revision)
             prefs.setViewer(PulseViewer(id: current.id, name: current.name, username: current.username,
                 color: current.color, avatar: current.avatar, coverImage: user.coverImage))

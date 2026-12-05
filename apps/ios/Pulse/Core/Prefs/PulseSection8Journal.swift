@@ -184,6 +184,21 @@ final class PulseSection8Journal {
         return body
     }
 
+    /// Never assign an older, unscoped write to whichever server is active.
+    func enqueueReviewedProfile(owner: String, gateway: String, revision: Int64?, fields: [String: String]) -> Intent? {
+        guard !owner.isEmpty, !gateway.isEmpty, !fields.isEmpty else { return nil }
+        if let data = defaults.data(forKey: key(owner)),
+           (try? JSONDecoder().decode([Intent].self, from: data)) == nil { return nil }
+        var body = fields
+        body["_gateway"] = gateway
+        if let revision { body["_revision"] = String(revision) }
+        if let previous = read(owner).last(where: { $0.kind == "profile-patch" && $0.targetId == owner && $0.payload == body }) {
+            return previous
+        }
+        let intent = enqueue(owner: owner, kind: "profile-patch", targetId: owner, payload: body)
+        return !lastWriteFailed && read(owner).contains(where: { $0.clientId == intent.clientId }) ? intent : nil
+    }
+
     // MARK: Section 13 item 9 - profile patches
 
     /// PATCH /api/users/{id} replay body: the ORIGINAL profile field

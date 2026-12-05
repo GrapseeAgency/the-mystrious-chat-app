@@ -143,6 +143,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -2712,38 +2713,55 @@ class PulseApi(
 
     /** GET /api/users/{id} → { user: AppUser } (the full profile page payload). */
     suspend fun fullUser(userId: String, viewer: String? = null): PulseResult<FullUserDto> =
-        get("/api/users/" + roomReadPath(userId), fresh = viewer != null) { raw ->
+        get("/api/users/" + roomReadPath(userId), fresh = viewer != null) { parseScopedProfile(it, userId, viewer).first }
+
+    suspend fun profileWriteBasis(userId: String): PulseResult<Long?> =
+        get("/api/users/" + roomReadPath(userId), fresh = true) { parseScopedProfile(it, userId, userId).second }
+
+    private fun parseScopedProfile(raw: String, userId: String, viewer: String?): Pair<FullUserDto, Long?> {
             val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Profile is missing.")
             val profile = requireNotNull(PulseJson.decodeFromString(UserEnvelopeDto.serializer(), raw).user)
             require(profile.id == userId && profile.name.isNotBlank()) { "Profile did not match the reviewed account." }
-            if (root.containsKey("profileScope")) {
+            val revision = (root["revision"] as? JsonPrimitive)?.content?.toLongOrNull()
+            val scoped = root.containsKey("profileScope")
+            if (scoped) {
                 val proof = root["profileScope"] as? JsonObject ?: error("Profile scope is missing.")
-                val revision = (root["revision"] as? JsonPrimitive)?.content?.toLongOrNull()
                 require(!viewer.isNullOrBlank() && revision != null && revision >= 0 && proof["version"] == JsonPrimitive(1) &&
                     proof["viewerId"] == JsonPrimitive(viewer) && proof["subjectId"] == JsonPrimitive(userId) &&
                     proof["revision"] == JsonPrimitive(revision)) { "Profile scope did not match." }
             }
-            profile
+            return profile to revision.takeIf { scoped }
         }
 
     /** Section 13 item 9 - PATCH /api/users/{id} receipt: the updated profile
      * plus the monotonic profileRev the SAME commit produced (and the durable
      * `replayed` verdict when the write was a lost-ACK replay). Both new fields
      * stay null when an old server omits them. */
-    data class ProfilePatchReceipt(val user: FullUserDto, val revision: Long? = null, val replayed: Boolean? = null)
+    data class ProfilePatchReceipt(val user: FullUserDto, val revision: Long? = null, val replayed: Boolean? = null, val currentRevision: Long? = null)
 
-    private fun decodeProfilePatchReceipt(text: String): ProfilePatchReceipt {
-        val root = PulseJson.parseToJsonElement(text) as? JsonObject
-        val user = PulseJson.decodeFromString(UserEnvelopeDto.serializer(), text).user ?: FullUserDto()
-        val revision = (root?.get("revision") as? JsonPrimitive)?.content?.toLongOrNull()
-        val replayed = (root?.get("replayed") as? JsonPrimitive)?.content?.toBooleanStrictOrNull()
-        return ProfilePatchReceipt(user, revision, replayed)
+    private fun decodeProfilePatchReceipt(text: String, owner: String, clientId: JsonElement?, expected: Long?): ProfilePatchReceipt {
+        val root = PulseJson.parseToJsonElement(text) as? JsonObject ?: error("Missing profile receipt")
+        val user = requireNotNull(PulseJson.decodeFromString(UserEnvelopeDto.serializer(), text).user)
+        require(user.id == owner)
+        val revision = (root["revision"] as? JsonPrimitive)?.content?.toLongOrNull()
+        val replayed = (root["replayed"] as? JsonPrimitive)?.content?.toBooleanStrictOrNull()
+        val scope = root["profileWriteScope"] as? JsonObject
+        val current = (scope?.get("currentRevision") as? JsonPrimitive)?.content?.toLongOrNull()
+        if (expected != null) {
+            require(scope != null && current != null && revision != null && replayed != null &&
+                scope["version"] == JsonPrimitive(1) && scope["viewerId"] == JsonPrimitive(owner) &&
+                scope["clientId"] == clientId && scope["expectedRevision"] == JsonPrimitive(expected) &&
+                revision == expected + 1 && current >= revision && (replayed || current == revision)) {
+                "Profile operation could not be confirmed."
+            }
+        }
+        return ProfilePatchReceipt(user, revision, replayed, current)
     }
 
     /** PATCH /api/users/{id} - only non-null fields ride the body ('' clears where the wire allows). */
-    suspend fun patchUser(userId: String, body: JsonObject): PulseResult<ProfilePatchReceipt> =
-        patch("/api/users/" + java.net.URLEncoder.encode(userId, "UTF-8"), body) {
-            decodeProfilePatchReceipt(it)
+    suspend fun patchUser(userId: String, body: JsonObject, expected: Long? = null): PulseResult<ProfilePatchReceipt> =
+        patch("/api/users/" + roomReadPath(userId) + (expected?.let { "?profileRevision=$it" } ?: ""), body) {
+            decodeProfilePatchReceipt(it, userId, body["clientId"], expected)
         }
 
     /** GET /api/users/{id}/stats → { stats } (messages/reactions/photos/voiceNotes/chats/groups). */

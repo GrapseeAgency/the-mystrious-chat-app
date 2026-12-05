@@ -1607,27 +1607,29 @@ public final class PulseSession: ObservableObject {
     private func flushPendingProfilePatches() {
         profileReplayTask?.cancel()
         guard let owner = viewer?.id, ready, api.userId == owner else { return }
-        let epoch = generation, client = api
+        let epoch = generation, client = api, accountStore = store
+        let gateway = PulseWalletOperations.gatewayKey(client.baseURL)
+        guard ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
         profileReplayTask = Task { [weak self] in
+            guard let self else { return }
+            func current() -> Bool {
+                !Task.isCancelled && self.ownsSignedRoomRead(client, generation: epoch, store: accountStore)
+            }
             for intent in PulseSection8Journal.shared.pending(owner: owner) where intent.kind == "profile-patch" {
-                guard let self, !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner else { return }
+                guard current() else { return }
+                guard intent.targetId == owner, intent.payload["_gateway"] == gateway,
+                      let raw = intent.payload["_revision"], let expected = Int64(raw), expected >= 0 else { continue }
                 do {
-                    // The SAME clientId + original instructions: a stored
-                    // operation answers replayed: true instead of duplicating.
-                    let mutation = try await client.updateProfileCore(userId: intent.targetId,
-                        body: PulseSection8Journal.shared.profilePatchBody(intent), clientId: intent.clientId)
+                    let mutation = try await client.updateProfileCore(userId: owner,
+                        body: PulseSection8Journal.shared.profilePatchBody(intent), clientId: intent.clientId, expected: expected)
+                    guard current() else { return }
                     PulseSection8Journal.shared.confirm(owner: owner, clientId: intent.clientId)
-                    self.prefs?.noteProfileRevision(mutation.revision)
+                    self.prefs?.noteProfileRevision(mutation.currentRevision ?? mutation.revision)
+                    self.refreshOwnProfile(replacingOlderRead: true)
                 } catch let failure as PulseAPIClient.Failure {
-                    let status = failure.status ?? 0
-                    if status != 0, status != 401, status != 429, (400..<500).contains(status) {
-                        // Permanent refusal: drop the intent with the honest
-                        // surfaced error; it is never retried forever.
-                        PulseSection8Journal.shared.confirm(owner: owner, clientId: intent.clientId)
-                        self.toasts.show(failure.message ?? "A saved profile change was refused by the server and will not retry.")
-                    } else {
-                        return // transport/auth/rate: stop this pass, keep pending
-                    }
+                    guard current(), let status = failure.status, [400, 409].contains(status) else { return }
+                    PulseSection8Journal.shared.confirm(owner: owner, clientId: intent.clientId)
+                    self.toasts.show(failure.message ?? "A saved profile change was refused. Review your current profile.")
                 } catch { return }
             }
         }
@@ -1636,20 +1638,25 @@ public final class PulseSession: ObservableObject {
     // Section 13 item 7 - own-profile live refresh
 
     private var profileRefreshTask: Task<Void, Never>?
+    private var profileRefreshTicket = UUID()
     /// private-feeds:changed for the viewer's own id: re-fetch the canonical
     /// profile and adopt it exactly like the editor + boot validation do.
     /// Mid-edit pushes never touch editor @State; a concurrent refresh
     /// coalesces through the single task slot.
-    private func refreshOwnProfile() {
-        guard let owner = viewer?.id, ready, profileRefreshTask == nil else { return }
+    private func refreshOwnProfile(replacingOlderRead: Bool = false) {
+        guard let owner = viewer?.id, ready, profileRefreshTask == nil || replacingOlderRead else { return }
         let client = api, epoch = generation, accountStore = store
         guard ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+        let ticket = UUID()
+        profileRefreshTicket = ticket
+        profileRefreshTask?.cancel()
         profileRefreshTask = Task { [weak self] in
             guard let self else { return }
-            defer { if self.generation == epoch { self.profileRefreshTask = nil } }
+            defer { if self.profileRefreshTicket == ticket { self.profileRefreshTask = nil } }
             do {
                 let receipt = try await client.confirmedProfile(owner)
-                guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
+                guard !Task.isCancelled, self.profileRefreshTicket == ticket,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
                       let prefs = self.prefs, prefs.viewer?.id == owner else { return }
                 if let current = prefs.profileRevision, let revision = receipt.revision, revision < current { return }
                 let user = receipt.user
@@ -1721,7 +1728,7 @@ public final class PulseSession: ObservableObject {
         stopCallAlertReconciliation()
         settingsFlushTask?.cancel(); settingsFlushTask = nil
         profileReplayTask?.cancel(); profileReplayTask = nil
-        profileRefreshTask?.cancel(); profileRefreshTask = nil
+        profileRefreshTicket = UUID(); profileRefreshTask?.cancel(); profileRefreshTask = nil
         readReplayID = UUID()
         readReplayTask?.cancel()
         readReplayTask = nil

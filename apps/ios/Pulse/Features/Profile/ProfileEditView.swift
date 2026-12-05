@@ -682,9 +682,13 @@ struct ProfileEditView: View {
                 if !cover { stageDraft(.photo, value: path) }
             }
             guard accepts(ticket) else { return }
-            let receipt = try await api.updateProfileDurable(userId: ticket.owner.userId, body: [cover ? "coverImage" : "avatar": path])
+            let store = session.store, epoch = session.sessionGeneration
+            let receipt = try await api.updateProfileDurable(userId: ticket.owner.userId, body: [cover ? "coverImage" : "avatar": path],
+                current: { accepts(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) })
             let user = receipt.user
-            guard accepts(ticket), let current = prefs.viewer else { return }
+            guard accepts(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store),
+                  let current = prefs.viewer else { return }
+            if let current = prefs.profileRevision, let revision = receipt.revision, revision < current { return }
             guard user.id == ticket.owner.userId else {
                 throw PulseAPIClient.Failure(kind: .server, message: "Profile response did not match this account. Refresh before retrying.")
             }
@@ -736,9 +740,13 @@ struct ProfileEditView: View {
         let handle = handleState.value.trimmingCharacters(in: .whitespaces)
         if handleDirty { body["username"] = handle }
         do {
-            let receipt = try await api.updateProfileDurable(userId: ticket.owner.userId, body: body)
+            let store = session.store, epoch = session.sessionGeneration
+            let receipt = try await api.updateProfileDurable(userId: ticket.owner.userId, body: body,
+                current: { accepts(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) })
             let user = receipt.user
-            guard accepts(ticket), let current = prefs.viewer else { return }
+            guard accepts(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store),
+                  let current = prefs.viewer else { return }
+            if let current = prefs.profileRevision, let revision = receipt.revision, revision < current { return }
             guard user.id == ticket.owner.userId else {
                 throw PulseAPIClient.Failure(kind: .server, message: "Profile response did not match this account. Refresh before retrying.")
             }

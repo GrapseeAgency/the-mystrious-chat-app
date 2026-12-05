@@ -176,7 +176,7 @@ internal class Section8IntentJournal(
     fun toProfilePatchBody(intent: Section8Intent): JsonObject {
         val payload = Json.parseToJsonElement(intent.payload).let { it as JsonObject }
         return buildJsonObject {
-            payload.forEach { (key, value) -> put(key, value) }
+            payload.filterKeys { !it.startsWith("_") }.forEach { (key, value) -> put(key, value) }
             put("clientId", intent.clientId)
         }
     }

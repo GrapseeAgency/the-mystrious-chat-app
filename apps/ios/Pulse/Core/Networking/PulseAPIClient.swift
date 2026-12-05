@@ -1553,7 +1553,8 @@ public struct PulseAPIClient: Sendable {
             guard authToken?.isEmpty == false, scope.version == 1, scope.viewerId == userId, scope.subjectId == subject,
                   scope.revision == result.revision else { throw failure }
         }
-        return WireProfileReceipt(user: result.user, revision: result.revision, replayed: nil)
+        return WireProfileReceipt(user: result.user, revision: result.revision, replayed: nil,
+                                  hasSignedScope: result.profileScope != nil)
     }
 
     /// GET /api/users?limit=&after= - bounded contact directory.
@@ -2337,44 +2338,70 @@ public struct PulseAPIClient: Sendable {
     /// profile_operation_mismatch / username_taken) drops the intent with the
     /// honest surfaced error - never retried forever. 401/429 and transport
     /// failures keep the intent pending.
-    public func updateProfileDurable(userId target: String, body: [String: Any]) async throws -> WireProfileReceipt {
+    public func updateProfileDurable(userId target: String, body: [String: Any],
+                                     current: @escaping @MainActor () -> Bool = { true }) async throws -> WireProfileReceipt {
+        guard target == userId, authToken?.isEmpty == false, await current() else { throw CancellationError() }
+        let basis = try await confirmedProfile(target)
+        guard await current(), !Task.isCancelled else { throw CancellationError() }
+        let revision = basis.hasSignedScope ? basis.revision : nil
         var payload: [String: String] = [:]
         for key in Self.profilePatchFields { if let value = body[key] as? String { payload[key] = value } }
-        let intent = await PulseSection8Journal.shared.enqueue(owner: userId, kind: "profile-patch", targetId: target, payload: payload)
+        let gateway = PulseWalletOperations.gatewayKey(baseURL)
+        guard let intent = await PulseSection8Journal.shared.enqueueReviewedProfile(owner: userId,
+            gateway: gateway, revision: revision, fields: payload) else {
+            throw Failure(kind: .server, message: "This profile change could not be saved for a safe retry.")
+        }
+        guard await current(), !Task.isCancelled else { throw CancellationError() }
         do {
-            let receipt = try await updateProfileCore(userId: target, body: body, clientId: intent.clientId)
+            let fields = await PulseSection8Journal.shared.profilePatchBody(intent)
+            let receipt = try await updateProfileCore(userId: target, body: fields, clientId: intent.clientId, expected: revision)
+            guard await current(), !Task.isCancelled else { throw CancellationError() }
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
+            if let present = receipt.currentRevision, present != receipt.revision {
+                throw Failure(kind: .server, message: "Your profile has newer changes. Refresh before editing.")
+            }
             return receipt
         } catch let failure as Failure {
-            let status = failure.status ?? 0
-            if status != 0, status != 401, status != 429, (400..<500).contains(status) {
-                await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId) // permanent refusal
+            guard await current(), !Task.isCancelled else { throw CancellationError() }
+            if let status = failure.status, [400, 409].contains(status) {
+                await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             }
             throw failure
         }
     }
 
-    /// The profile fields the durable journal persists (PATCH /api/users/{id}
-    /// contract - everything else in the body is transport-only).
     static let profilePatchFields = ["name", "about", "color", "avatar", "coverImage", "statusEmoji", "statusText", "username"]
 
-    /// Core send with an EXPLICIT identity (the replay path passes the
-    /// journaled clientId; nil keeps the legacy identity-less call).
-    func updateProfileCore(userId target: String, body: [String: Any], clientId: String?) async throws -> WireProfileReceipt {
+    /// Exact operation acknowledgements are validated here, but only the
+    /// owning current session can retire an on-device journal entry.
+    func updateProfileCore(userId target: String, body: [String: Any], clientId: String?, expected: Int64? = nil) async throws -> WireProfileReceipt {
+        guard target == userId, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
         var body = body
         if let clientId { body["clientId"] = clientId }
-        let data = try await patchRaw("/api/users/\(target)", body: body)
-        let mutation = try decoder.decode(WireProfileMutation.self, from: data)
-        guard let user = mutation.user else {
-            throw Failure(kind: .server, message: "The profile change was not confirmed for this account.")
+        let path = "/api/users/\(q(target))" + (expected.map { "?profileRevision=\($0)" } ?? "")
+        let data = try await patchRaw(path, body: body, rejectsRedirects: true)
+        struct Scope: Decodable {
+            let version: Int
+            let viewerId, clientId: String
+            let expectedRevision, currentRevision: Int64
         }
-        // Section 13 item 9 - an identity-bearing send that the server
-        // confirmed IS the retirement of the journaled intent ("a 2xx
-        // receipt is the ONLY retirement" as one wire-layer invariant).
-        // updateProfileDurable and the session flush re-confirm afterwards;
-        // confirm is an idempotent removal by clientId.
-        if let clientId { await PulseSection8Journal.shared.confirm(owner: userId, clientId: clientId) }
-        return WireProfileReceipt(user: user, revision: mutation.revision, replayed: mutation.replayed)
+        struct Envelope: Decodable {
+            let user: WireUser?
+            let revision: Int64?
+            let replayed: Bool?
+            let profileWriteScope: Scope?
+        }
+        let mutation = try decoder.decode(Envelope.self, from: data)
+        let failure = Failure(kind: .server, message: "The profile change was not confirmed for this account.")
+        guard let user = mutation.user, user.id == target else { throw failure }
+        if let expected {
+            guard expected < Int64.max, let scope = mutation.profileWriteScope, let revision = mutation.revision,
+                  let replayed = mutation.replayed, scope.version == 1, scope.viewerId == target, scope.clientId == clientId,
+                  scope.expectedRevision == expected, revision == expected + 1,
+                  scope.currentRevision >= revision, replayed || scope.currentRevision == revision else { throw failure }
+        }
+        return WireProfileReceipt(user: user, revision: mutation.revision, replayed: mutation.replayed,
+                                  currentRevision: mutation.profileWriteScope?.currentRevision)
     }
 
     func validateFeedPage(version: Int?, more: Bool?, next: String?, cursor: String?) throws {
