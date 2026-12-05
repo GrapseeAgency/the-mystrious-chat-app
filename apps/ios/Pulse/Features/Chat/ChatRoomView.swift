@@ -6125,7 +6125,9 @@ final class RoomViewModel: ObservableObject {
         quickPhraseTask = Task { [weak self] in
             do {
                 let rows = try await client.quickPhrases()
-                guard let self, session.sessionGeneration == epoch, self.quickPhraseReads.accepts(ticket) else { return }
+                guard let self, !Task.isCancelled, session.sessionGeneration == epoch,
+                      session.viewer?.id == client.userId, session.api.baseURL == client.baseURL,
+                      session.api.authToken == client.authToken, self.quickPhraseReads.accepts(ticket) else { return }
                 self.quickPhrases = rows
             } catch {
                 // Failed/cancelled refresh is not an empty private phrase list.

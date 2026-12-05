@@ -2160,60 +2160,70 @@ class ChatRoomViewModel @Inject constructor(
     private var phraseReadRevision = 0L
     private var phraseReadJob: kotlinx.coroutines.Job? = null
 
-    /** Failed refreshes preserve confirmed chips; pre-mutation reads cannot undo writes. */
+    /** Each list and mutation uses the same original signed account and transport. */
     fun loadPhrases() {
         if (_phrasesBusy.value) return
         val epoch = repo.attachmentSessionKey() ?: return
-        val owner = repo.viewerId ?: return
-        val target = repo.boundToCurrentAccount()
-        if (target.viewerId != owner) return
+        val target = repo.boundQuickPhrases() ?: return
         val ticket = ++phraseReadRevision
         phraseReadJob?.cancel()
         phraseReadJob = viewModelScope.launch {
             try {
-                if (repo.attachmentSessionKey() != epoch || repo.viewerId != owner) return@launch
+                if (repo.attachmentSessionKey() != epoch || target.attachmentSessionKey() != epoch) return@launch
                 val fetched = target.phrases().getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repo.attachmentSessionKey() == epoch && ticket == phraseReadRevision) _phrases.value = fetched
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (repo.attachmentSessionKey() == epoch && ticket == phraseReadRevision) notify(error.message ?: "Couldn't refresh quick phrases", isError = true)
+                if (repo.attachmentSessionKey() == epoch && target.attachmentSessionKey() == epoch && ticket == phraseReadRevision) {
+                    _phrases.value = fetched
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                if (repo.attachmentSessionKey() == epoch && ticket == phraseReadRevision) {
+                    notify(error.message ?: "Couldn't refresh quick phrases", isError = true)
+                }
+            }
+        }
+    }
+
+    private fun mutatePhrases(confirmed: () -> Unit = {}, operation: suspend (PulseRepository) -> Unit) {
+        val epoch = repo.attachmentSessionKey() ?: return
+        val target = repo.boundQuickPhrases() ?: return
+        if (_phrasesBusy.value) return
+        _phrasesBusy.value = true
+        val writeTicket = ++phraseReadRevision
+        phraseReadJob?.cancel()
+        viewModelScope.launch {
+            fun current() = repo.attachmentSessionKey() == epoch && target.attachmentSessionKey() == epoch
+            try {
+                if (!current()) return@launch
+                operation(target)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (current()) confirmed()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                if (current()) notify(error.message ?: "Couldn't update this phrase", isError = true)
+            } finally {
+                if (phraseReadRevision == writeTicket) {
+                    _phrasesBusy.value = false
+                    if (current()) loadPhrases() else _phrases.value = emptyList()
+                }
             }
         }
     }
 
     fun addPhrase(text: String, confirmed: () -> Unit = {}) {
         val trimmed = text.trim()
-        val epoch = repo.attachmentSessionKey() ?: return
-        if (trimmed.isEmpty() || trimmed.length > 120 || _phrasesBusy.value) return
-        _phrasesBusy.value = true; phraseReadRevision++; phraseReadJob?.cancel()
-        viewModelScope.launch {
-            try {
-                if (repo.attachmentSessionKey() != epoch) return@launch
-                val phrase = repo.addPhrase(trimmed).getOrThrow()
-                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repo.attachmentSessionKey() != epoch) return@launch
-                _phrases.value = _phrases.value.filterNot { it.id == phrase.id } + phrase
-                confirmed()
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (repo.attachmentSessionKey() == epoch) notify(error.message ?: "Couldn't add the phrase", isError = true)
-            } finally { if (repo.attachmentSessionKey() == epoch) _phrasesBusy.value = false }
-        }
+        if (trimmed.isEmpty() || trimmed.codePointCount(0, trimmed.length) > 120 || _phrases.value.size >= 12) return
+        mutatePhrases(confirmed) { it.addPhrase(trimmed).getOrThrow() }
     }
 
-    fun deletePhrase(phraseId: String) {
-        val epoch = repo.attachmentSessionKey() ?: return
-        if (_phrasesBusy.value) return
-        _phrasesBusy.value = true; phraseReadRevision++; phraseReadJob?.cancel()
-        viewModelScope.launch {
-            try {
-                if (repo.attachmentSessionKey() != epoch) return@launch
-                repo.deletePhrase(phraseId).getOrThrow()
-                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repo.attachmentSessionKey() == epoch) _phrases.value = _phrases.value.filterNot { it.id == phraseId }
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (repo.attachmentSessionKey() == epoch) notify(error.message ?: "Couldn't delete the phrase", isError = true)
-            } finally { if (repo.attachmentSessionKey() == epoch) _phrasesBusy.value = false }
-        }
+    fun editPhrase(phrase: app.pulse.domain.model.QuickPhrase, text: String, confirmed: () -> Unit) {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty() || trimmed.codePointCount(0, trimmed.length) > 120 || phrase.text == trimmed) return
+        mutatePhrases(confirmed) { it.editPhrase(phrase, trimmed).getOrThrow() }
+    }
+
+    fun deletePhrase(phrase: app.pulse.domain.model.QuickPhrase) {
+        mutatePhrases { it.deleteReviewedPhrase(phrase).getOrThrow() }
     }
 
     // ── R2-A item 5 - AI recap (web chat-room.tsx:2178-2208) ─────────

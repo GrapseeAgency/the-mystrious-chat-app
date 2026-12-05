@@ -1458,6 +1458,12 @@ interface PulseRepository {
     // R1-W2A - quick phrases (F-MS-29)
 
     /** GET /api/users/{viewerId}/phrases - the composer quick-phrase rail (position asc). */
+    fun boundQuickPhrases(): PulseRepository? = null
+    suspend fun editPhrase(phrase: QuickPhrase, text: String): Result<QuickPhrase> =
+        Result.failure(UnsupportedOperationException("Quick phrase editing is unavailable."))
+    suspend fun deleteReviewedPhrase(phrase: QuickPhrase): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed phrase deletion is unavailable."))
+
     suspend fun phrases(): Result<List<QuickPhrase>>
 
     /** POST /api/users/{viewerId}/phrases { text } - server caps 12 rows × 120 chars. */

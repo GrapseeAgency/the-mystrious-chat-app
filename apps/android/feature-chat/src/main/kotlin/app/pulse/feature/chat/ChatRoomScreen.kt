@@ -2118,13 +2118,16 @@ fun ChatRoomScreen(
     // (repo.addPhrase/deletePhrase - GET/POST/DELETE /api/users/{id}/phrases);
     // the rail refreshes through the same VM state the composer chips render.
     if (viewModel.phrasesOpen) {
-        PhrasesSheet(
-            phrases = phrases,
-            busy = phrasesBusy,
-            onDismiss = { viewModel.closePhrases() },
-            onAdd = viewModel::addPhrase,
-            onDelete = viewModel::deletePhrase,
-        )
+        androidx.compose.runtime.key(viewerId) {
+            PhrasesSheet(
+                phrases = phrases,
+                busy = phrasesBusy,
+                onDismiss = { viewModel.closePhrases() },
+                onAdd = viewModel::addPhrase,
+                onEdit = viewModel::editPhrase,
+                onDelete = viewModel::deletePhrase,
+            )
+        }
     }
 
     // R1-W2F F-MD-07 - location confirm sheet (fix lives in the VM; dismissal

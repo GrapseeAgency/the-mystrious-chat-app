@@ -4823,50 +4823,140 @@ public struct PulseAPIClient: Sendable {
         return try WireMessageEnvelope.extract(from: data)
     }
 
-    /// GET /api/users/{id}/phrases → { phrases: [{id,text,position}] }
-    /// (phrases/route.ts:19-33, position asc, ≤12 rows).
+    private func nativeQuickPhrase(_ id: String) -> Bool {
+        id.range(of: #"^qp_[0-9a-f]{32}$"#, options: .regularExpression) != nil
+    }
+
+    private struct QuickPhraseProof: Decodable {
+        let phrasesVersion: Int?
+        let userId: String?
+        let clientId: String?
+        let phraseId: String?
+        let previousRevision: Int64?
+        let ok: Bool?
+        let deleted: Bool?
+        let listRev: Int?
+    }
+
+    private func phraseProof(_ bytes: Data, clientId: String? = nil) throws -> QuickPhraseProof {
+        let proof = try decoder.decode(QuickPhraseProof.self, from: bytes)
+        guard proof.phrasesVersion == 1, proof.userId == userId, (proof.listRev ?? -1) >= 0,
+              clientId == nil || proof.clientId == clientId else {
+            throw Failure(kind: .validation, message: "The signed phrase receipt did not match this account.")
+        }
+        return proof
+    }
+
     public func quickPhrases() async throws -> [WireQuickPhrase] {
-        let page: WirePhrasesPage = try await get("/api/users/\(q(userId))/phrases")
-        guard let phrases = page.phrases, Set(phrases.map(\.id)).count == phrases.count,
+        var request = URLRequest(url: url("/api/users/\(q(userId))/phrases"))
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        let bytes = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WirePhrasesPage.self, from: bytes)
+        guard let phrases = page.phrases, phrases.count <= 12, Set(phrases.map(\.id)).count == phrases.count,
               phrases.allSatisfy({ !$0.id.isEmpty && !$0.text.isEmpty && ($0.position ?? -1) >= 0 }),
               (page.listRev ?? -1) >= 0 else {
             throw Failure(kind: .server, message: "Quick phrases were not confirmed.")
         }
+        let marker = try decoder.decode(QuickPhraseProof.self, from: bytes)
+        if marker.phrasesVersion != nil || phrases.contains(where: { nativeQuickPhrase($0.id) }) {
+            _ = try phraseProof(bytes)
+            guard phrases.allSatisfy({ nativeQuickPhrase($0.id) && ($0.phraseRevision ?? 0)>0 }) else {
+                throw Failure(kind: .validation, message: "Invalid signed phrase list.")
+            }
+        }
         return phrases
     }
 
-    /// POST /api/users/{id}/phrases { text } → 201 { phrase } (append at
-    /// end; 400 on >120 chars or >12 rows - server copy surfaces verbatim).
-    /// Section 8 item 10: a journaled clientId replays the same row after a
-    /// lost ACK; the receipt must carry the rail revision.
+    private func runPhraseIntent<T>(kind: String, phraseId: String, text: String?, revision: Int64?,
+        operation: (String) async throws -> T) async throws -> T {
+        var payload: [String: String] = ["_gateway": baseURL.absoluteString]
+        if let text { payload["text"] = text.trimmingCharacters(in: .whitespacesAndNewlines) }
+        if let revision { payload["revision"] = String(revision) }
+        guard authToken?.isEmpty == false, let intent = await PulseSection8Journal.shared.enqueueOrReusePhrase(
+            owner: userId, kind: kind, target: phraseId, payload: payload) else {
+            throw Failure(kind: .validation, message: "Could not save this quick phrase request.")
+        }
+        do {
+            try Task.checkCancellation()
+            let result = try await operation(intent.clientId)
+            try Task.checkCancellation()
+            await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
+            return result
+        } catch let failure as Failure where [400,403,404].contains(failure.status ?? 0) ||
+            failure.status == 410 && failure.code == "phrase_operation_gone" && failure.receiptClientId == intent.clientId {
+            try Task.checkCancellation()
+            await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
+            throw failure
+        }
+    }
+
     public func createQuickPhrase(text: String, clientId: String? = nil) async throws -> WireQuickPhrase {
-        var body: [String: Any] = ["text": text]
-        if let clientId { body["clientId"] = clientId }
-        let data = try await postRaw("/api/users/\(q(userId))/phrases", body: body)
-        let envelope = try decoder.decode(WirePhraseEnvelope.self, from: data)
-        if let clientId {
-            guard envelope.replayed != nil, (envelope.listRev ?? -1) >= 0 else {
-                throw Failure(kind: .server, message: "Phrase replay receipt was not confirmed.")
+        if let clientId { return try await postQuickPhrase(text: text, id: nil, revision: nil, clientId: clientId) }
+        return try await runPhraseIntent(kind: "phrase-create", phraseId: "", text: text, revision: nil) {
+            try await postQuickPhrase(text: text, id: nil, revision: nil, clientId: $0)
+        }
+    }
+
+    func editQuickPhrase(id: String, text: String, revision: Int64?, clientId: String? = nil) async throws -> WireQuickPhrase {
+        if let clientId { return try await postQuickPhrase(text: text, id: id, revision: revision, clientId: clientId) }
+        return try await runPhraseIntent(kind: "phrase-edit", phraseId: id, text: text, revision: revision) {
+            try await postQuickPhrase(text: text, id: id, revision: revision, clientId: $0)
+        }
+    }
+
+    private func postQuickPhrase(text: String, id: String?, revision: Int64?, clientId: String) async throws -> WireQuickPhrase {
+        var body: [String: Any] = ["text": text, "clientId": clientId]
+        let path = "/api/users/\(q(userId))/phrases"
+        let bytes: Data
+        if let id {
+            body["phraseId"] = id
+            if let revision { body["expectedRevision"] = revision }
+            bytes = try await patchRaw(path, body: body, rejectsRedirects: true)
+        } else {
+            bytes = try await postRaw(path, body: body, rejectsRedirects: true)
+        }
+        let envelope = try decoder.decode(WirePhraseEnvelope.self, from: bytes)
+        guard let phrase = envelope.phrase, envelope.replayed != nil, (envelope.listRev ?? -1) >= 0,
+              !phrase.id.isEmpty, !phrase.text.isEmpty, (phrase.position ?? -1) >= 0, id == nil || phrase.id == id else {
+            throw Failure(kind: .validation, message: "The phrase change was not confirmed.")
+        }
+        let native = nativeQuickPhrase(phrase.id)
+        if native {
+            let proof = try phraseProof(bytes, clientId: clientId)
+            guard proof.phraseId == phrase.id, (phrase.phraseRevision ?? 0)>0,
+                  id == nil || (revision != nil && proof.previousRevision == revision) else {
+                throw Failure(kind: .validation, message: "The phrase revision was not confirmed.")
             }
         }
-        guard let phrase = envelope.phrase,
-              !phrase.id.isEmpty, !phrase.text.isEmpty, phrase.text == text.trimmingCharacters(in: .whitespacesAndNewlines),
-              (phrase.position ?? -1) >= 0 else {
-            throw Failure(kind: .server, message: "Phrase creation was not confirmed.")
+        guard (native && envelope.replayed == true) || phrase.text == text.trimmingCharacters(in: .whitespacesAndNewlines) else {
+            throw Failure(kind: .validation, message: "The confirmed phrase did not match the request.")
         }
         return phrase
     }
 
-    /// DELETE /api/users/{id}/phrases?phraseId= → { ok } (owner-guarded).
-    public func deleteQuickPhrase(_ phraseId: String, clientId: String? = nil) async throws {
-        struct Receipt: Decodable { let ok: Bool; let deleted: Bool; let userId: String; let phraseId: String; let listRev: Int? }
-        var path = "/api/users/\(q(userId))/phrases?phraseId=\(q(phraseId))"
-        if let clientId { path += "&clientId=\(q(clientId))" }
-        let data = try await deleteRaw(path, body: ["userId": userId])
-        let receipt = try decoder.decode(Receipt.self, from: data)
-        guard receipt.ok, receipt.deleted, receipt.userId == userId, receipt.phraseId == phraseId,
-              (clientId == nil || (receipt.listRev ?? -1) >= 0) else {
-            throw Failure(kind: .server, message: "Phrase deletion was not confirmed.")
+    public func deleteQuickPhrase(_ phraseId: String, clientId: String? = nil, revision: Int64? = nil) async throws {
+        if let clientId { try await deleteQuickPhraseCore(phraseId, revision: revision, clientId: clientId); return }
+        try await runPhraseIntent(kind: "phrase-delete", phraseId: phraseId, text: nil, revision: revision) {
+            try await deleteQuickPhraseCore(phraseId, revision: revision, clientId: $0)
+        }
+    }
+
+    private func deleteQuickPhraseCore(_ phraseId: String, revision: Int64?, clientId: String) async throws {
+        let native = nativeQuickPhrase(phraseId)
+        if native && revision == nil { throw Failure(kind: .validation, message: "Review the current phrase before deleting.") }
+        var path = "/api/users/\(q(userId))/phrases?phraseId=\(q(phraseId))&clientId=\(q(clientId))"
+        if let revision { path += "&expectedRevision=\(revision)" }
+        var request = URLRequest(url: url(path))
+        request.httpMethod = "DELETE"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["userId": userId])
+        let bytes = try await send(request, rejectsRedirects: true)
+        let receipt: QuickPhraseProof
+        if native { receipt = try phraseProof(bytes, clientId: clientId) }
+        else { receipt = try decoder.decode(QuickPhraseProof.self, from: bytes) }
+        guard receipt.ok == true, receipt.deleted == true, receipt.userId == userId, receipt.phraseId == phraseId,
+              (receipt.listRev ?? -1) >= 0, !native || receipt.previousRevision == revision else {
+            throw Failure(kind: .validation, message: "Phrase deletion was not confirmed.")
         }
     }
 

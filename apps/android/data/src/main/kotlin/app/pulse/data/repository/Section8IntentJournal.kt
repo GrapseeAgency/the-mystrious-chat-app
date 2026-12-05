@@ -106,6 +106,14 @@ internal class Section8IntentJournal(
             } ?: enqueue(owner, "reminder-create", room, payload)
         }
 
+    suspend fun enqueueOrReusePhrase(owner: String, kind: String, phrase: String, payload: JsonObject): Section8Intent =
+        calendarWrites.withLock {
+            pending(owner).firstOrNull {
+                it.kind == kind && it.targetId == phrase &&
+                    runCatching { Json.parseToJsonElement(it.payload) == payload }.getOrDefault(false)
+            } ?: enqueue(owner, kind, phrase, payload)
+        }
+
     suspend fun enqueue(owner: String, kind: String, targetId: String, payload: JsonObject): Section8Intent {
         val intent = Section8Intent(
             kind = kind,

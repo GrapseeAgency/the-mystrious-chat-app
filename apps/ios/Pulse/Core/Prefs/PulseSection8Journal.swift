@@ -113,6 +113,17 @@ final class PulseSection8Journal {
         return !lastWriteFailed && read(owner).contains(where: { $0.clientId == pending.clientId }) ? pending : nil
     }
 
+    func enqueueOrReusePhrase(owner: String, kind: String, target: String, payload: [String: String]) -> Intent? {
+        guard !owner.isEmpty, payload["_gateway"]?.isEmpty == false else { return nil }
+        if let data = defaults.data(forKey: key(owner)),
+           (try? JSONDecoder().decode([Intent].self, from: data)) == nil { return nil }
+        if let match = read(owner).first(where: { $0.kind == kind && $0.targetId == target && $0.payload == payload }) {
+            return match
+        }
+        let intent = enqueue(owner: owner, kind: kind, targetId: target, payload: payload)
+        return !lastWriteFailed && read(owner).contains(where: { $0.clientId == intent.clientId }) ? intent : nil
+    }
+
     /// Confirmed receipts are the ONLY way a row leaves the journal.
     func confirm(owner: String, clientId: String) {
         write(owner, read(owner).filter { $0.clientId != clientId })

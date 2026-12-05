@@ -3953,13 +3953,24 @@ class PulseApi(
 
     // quick phrases (F-MS-29)
 
+    private val nativePhraseId = Regex("qp_[0-9a-f]{32}")
+    private fun checkPhraseOwner(root: JsonObject, owner: String, operation: String? = null) {
+        require(root["phrasesVersion"] == JsonPrimitive(1) && root["userId"] == JsonPrimitive(owner) &&
+            (operation == null || root["clientId"] == JsonPrimitive(operation))) { "The signed phrase receipt did not match." }
+    }
+
     /** GET /api/users/{id}/phrases → { phrases: [{id,text,position}] } (position asc). */
     suspend fun phrases(userId: String): PulseResult<PhrasesPageDto> =
-        get("/api/users/" + java.net.URLEncoder.encode(userId, "UTF-8") + "/phrases") {
-            val root = PulseJson.parseToJsonElement(it) as? JsonObject
-            require(root?.get("phrases") is JsonArray) { "Quick phrases were not confirmed." }
-            require(((root!!["listRev"] as? JsonPrimitive)?.content?.toIntOrNull() ?: -1) >= 0) { "Quick-phrase revision was not confirmed." }
+        get("/api/users/" + java.net.URLEncoder.encode(userId, "UTF-8") + "/phrases", fresh = true) {
+            val root = PulseJson.parseToJsonElement(it) as? JsonObject ?: error("Quick phrase response is missing.")
+            require(root["phrases"] is JsonArray) { "Quick phrases were not confirmed." }
+            require(((root["listRev"] as? JsonPrimitive)?.content?.toIntOrNull() ?: -1) >= 0) { "Quick-phrase revision was not confirmed." }
             PulseJson.decodeFromString(PhrasesPageDto.serializer(), it).also { page ->
+                if (root.containsKey("phrasesVersion") || page.phrases.any { nativePhraseId.matches(it.id) }) {
+                    checkPhraseOwner(root, userId)
+                    require(page.phrases.size <= 12 && page.phrases.all { row -> nativePhraseId.matches(row.id) &&
+                        row.phraseRevision?.let { it > 0 } == true })
+                }
                 require(page.phrases.all { row -> row.id.isNotBlank() && row.text.isNotBlank() && row.position >= 0 } &&
                     page.phrases.map { row -> row.id }.distinct().size == page.phrases.size) { "Invalid quick-phrase list." }
             }
@@ -3974,7 +3985,14 @@ class PulseApi(
             // phrase, which the repository used to turn into a blank-ID success.
             PulseJson.decodeFromString(PhraseEnvelopeDto.serializer(), it).also { receipt ->
                 val phrase = requireNotNull(receipt.phrase) { "Phrase creation was not confirmed." }
-                require(phrase.id.isNotBlank() && phrase.text == text.trim() && phrase.text.isNotBlank() && phrase.position >= 0) {
+                val native = nativePhraseId.matches(phrase.id)
+                if (native) {
+                    val proof = PulseJson.parseToJsonElement(it).jsonObject
+                    checkPhraseOwner(proof, userId, requireNotNull(clientId))
+                    require(proof["phraseId"] == JsonPrimitive(phrase.id) && phrase.phraseRevision?.let { rev -> rev > 0 } == true)
+                }
+                require(phrase.id.isNotBlank() && (native && receipt.replayed || phrase.text == text.trim()) &&
+                    phrase.text.isNotBlank() && phrase.position >= 0) {
                     "Phrase creation was not confirmed."
                 }
                 if (clientId != null) {
@@ -3985,17 +4003,41 @@ class PulseApi(
             }
         }
 
-    suspend fun deletePhrase(userId: String, phraseId: String, clientId: String? = null): PulseResult<OkDto> =
+    suspend fun editPhrase(owner: String, phraseId: String, text: String, expected: Long?, clientId: String): PulseResult<PhraseEnvelopeDto> =
+        patch("/api/users/${anuxeveQuery(owner)}/phrases", buildJsonObject {
+            put("phraseId", phraseId); put("text", text); put("clientId", clientId)
+            expected?.let { put("expectedRevision", it) }
+        }) { raw ->
+            val result = PulseJson.decodeFromString(PhraseEnvelopeDto.serializer(), raw)
+            val phrase = requireNotNull(result.phrase)
+            val native = nativePhraseId.matches(phraseId)
+            if (native) {
+                val proof = PulseJson.parseToJsonElement(raw).jsonObject
+                checkPhraseOwner(proof, owner, clientId)
+                require(expected != null && proof["previousRevision"] == JsonPrimitive(expected) &&
+                    (result.replayed || phrase.phraseRevision in listOf(expected, expected + 1)))
+            }
+            require(phrase.id == phraseId && (native && result.replayed || phrase.text == text.trim()) &&
+                phrase.text.isNotBlank() && phrase.position >= 0 && result.listRev >= 0)
+            result
+        }
+
+    suspend fun deletePhrase(userId: String, phraseId: String, clientId: String? = null, expected: Long? = null): PulseResult<OkDto> =
         deleteWithJson(
             "/api/users/" + java.net.URLEncoder.encode(userId, "UTF-8") + "/phrases?phraseId=" +
                 java.net.URLEncoder.encode(phraseId, "UTF-8") +
-                (clientId?.let { "&clientId=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""),
+                (clientId?.let { "&clientId=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "") +
+                (expected?.let { "&expectedRevision=$it" } ?: ""),
             buildJsonObject { },
         ) {
             val root = PulseJson.parseToJsonElement(it) as? JsonObject ?: error("Phrase receipt is missing.")
             require(root["ok"]?.toString() == "true" && root["deleted"]?.toString() == "true" &&
                 (root["userId"] as? JsonPrimitive)?.content == userId &&
                 (root["phraseId"] as? JsonPrimitive)?.content == phraseId) { "Phrase deletion was not confirmed." }
+            if (nativePhraseId.matches(phraseId)) {
+                checkPhraseOwner(root, userId, requireNotNull(clientId))
+                require(expected != null && root["previousRevision"] == JsonPrimitive(expected))
+            }
             if (clientId != null) {
                 require(((root["listRev"] as? JsonPrimitive)?.content?.toIntOrNull() ?: -1) >= 0) { "Phrase revision was not confirmed." }
             }

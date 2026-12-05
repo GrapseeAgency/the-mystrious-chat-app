@@ -907,12 +907,16 @@ struct QuickPhrasesSheet: View {
     @State private var loadError: String?
     @State private var ticket = UUID()
     @State private var loading = true
+    @State private var editing: WireQuickPhrase?
+    @State private var editText = ""
+    @State private var deleting: WireQuickPhrase?
+    @State private var mutationTask: Task<Void, Never>?
 
     private static let maxPhrases = 12
     private static let maxChars = 120
 
     private var canAdd: Bool {
-        !busy && !draft.trimmingCharacters(in: .whitespaces).isEmpty && draft.utf16.count <= Self.maxChars && phrases.count < Self.maxPhrases
+        !busy && !loading && loadError == nil && !draft.trimmingCharacters(in: .whitespaces).isEmpty && draft.utf16.count <= Self.maxChars && phrases.count < Self.maxPhrases
     }
 
     var body: some View {
@@ -925,12 +929,14 @@ struct QuickPhrasesSheet: View {
                                 .font(.subheadline)
                         }
                         .listRowBackground(rowBackground)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                delete(phrase)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button(role: .destructive) { deleting = phrase } label: { Label("Delete", systemImage: "trash") }
+                            Button { editing = phrase; editText = phrase.text } label: { Label("Edit", systemImage: "pencil") }
+                                .tint(accent)
+                        }
+                        .contextMenu {
+                            Button("Edit phrase") { editing = phrase; editText = phrase.text }
+                            Button("Delete phrase", role: .destructive) { deleting = phrase }
                         }
                     }
                     if loading && phrases.isEmpty {
@@ -946,6 +952,15 @@ struct QuickPhrasesSheet: View {
                     Text("One-tap lines above the composer. Up to \(Self.maxPhrases) phrases, \(Self.maxChars) characters each.")
                 }
                 if let loadError { Section { Button("\(loadError) Retry") { Task { await load() } } } }
+                if let phrase = editing {
+                    Section("Edit phrase") {
+                        TextField("Phrase", text: $editText, axis: .vertical).lineLimit(1...3)
+                        Button("Save changes") { edit(phrase) }
+                            .disabled(busy || editText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                                editText.unicodeScalars.count > Self.maxChars || editText == phrase.text)
+                        Button("Cancel", role: .cancel) { editing = nil }
+                    }
+                }
                 Section("Add a phrase") {
                     TextField("Type a phrase…", text: $draft, axis: .vertical)
                         .lineLimit(1...3)
@@ -960,6 +975,12 @@ struct QuickPhrasesSheet: View {
                     .listRowBackground(rowBackground)
                 }
             }
+            .confirmationDialog("Delete this phrase?", isPresented: Binding(
+                get: { deleting != nil }, set: { if !$0 { deleting = nil } }
+            ), presenting: deleting) { phrase in
+                Button("Delete phrase", role: .destructive) { delete(phrase) }
+                Button("Cancel", role: .cancel) { deleting = nil }
+            } message: { phrase in Text(phrase.text) }
             .disabled(busy)
             .listStyle(.insetGrouped)
             .scrollContentBackground(seasonal ? .hidden : .automatic)
@@ -973,13 +994,20 @@ struct QuickPhrasesSheet: View {
                 }
             }
             .refreshable { await load() }
-            .task(id: session.sessionGeneration) {
-                phrases = []; draft = ""; busy = false
+            .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString)") {
+                mutationTask?.cancel()
+                phrases = []; draft = ""; editing = nil; deleting = nil; busy = false
                 await load()
             }
-            .onDisappear { ticket = UUID() }
+            .onDisappear { ticket = UUID(); mutationTask?.cancel() }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    private func current(_ epoch: UUID, _ api: PulseAPIClient, _ request: UUID) -> Bool {
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken &&
+            api.authToken?.isEmpty == false && ticket == request
     }
 
     private func load() async {
@@ -988,52 +1016,54 @@ struct QuickPhrasesSheet: View {
         ticket = request; loading = true
         do {
             let rows = try await api.quickPhrases()
-            guard !Task.isCancelled, session.sessionGeneration == epoch, ticket == request else { return }
+            guard current(epoch, api, request) else { return }
             phrases = rows; loadError = nil; loading = false
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, ticket == request else { return }
+            guard current(epoch, api, request) else { return }
             loadError = "Could not refresh quick phrases."; loading = false
+        }
+    }
+
+    private func mutate(operation: @escaping (PulseAPIClient) async throws -> Void, accepted: @escaping () -> Void = {}) {
+        guard !busy else { return }
+        let epoch = session.sessionGeneration, api = session.api, request = UUID()
+        ticket = request
+        guard current(epoch, api, request) else { return }
+        busy = true
+        mutationTask = Task { @MainActor in
+            defer { if ticket == request { busy = false } }
+            do {
+                try await operation(api)
+                guard current(epoch, api, request) else { return }
+                accepted()
+                PulseHaptics.success()
+                onChanged()
+            } catch {
+                guard current(epoch, api, request) else { return }
+                session.toasts.show(RoomViewModel.describe(error))
+            }
+            if current(epoch, api, request) {
+                busy = false
+                await load()
+            }
         }
     }
 
     private func add() {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !busy, !text.isEmpty, text.utf16.count <= 120, phrases.count < 12 else { return }
-        let epoch = session.sessionGeneration, api = session.api, request = UUID()
-        ticket = request; busy = true
-        Task {
-            defer { if session.sessionGeneration == epoch && ticket == request { busy = false } }
-            do {
-                let phrase = try await api.createQuickPhrase(text: text)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, ticket == request else { return }
-                phrases.removeAll { $0.id == phrase.id }; phrases.append(phrase)
-                if draft.trimmingCharacters(in: .whitespacesAndNewlines) == text { draft = "" }
-                loadError = nil; loading = false
-                PulseHaptics.success()
-                onChanged()
-            } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, ticket == request else { return }
-                session.toasts.show(RoomViewModel.describe(error))
-            }
-        }
+        guard canAdd else { return }
+        mutate(operation: { api in _ = try await api.createQuickPhrase(text: text) },
+            accepted: { if draft.trimmingCharacters(in: .whitespacesAndNewlines) == text { draft = "" } })
+    }
+
+    private func edit(_ phrase: WireQuickPhrase) {
+        let text = editText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, text.unicodeScalars.count <= Self.maxChars, text != phrase.text else { return }
+        mutate(operation: { api in _ = try await api.editQuickPhrase(id: phrase.id, text: text, revision: phrase.phraseRevision) },
+            accepted: { editing = nil })
     }
 
     private func delete(_ phrase: WireQuickPhrase) {
-        guard !busy else { return }
-        let epoch = session.sessionGeneration, api = session.api, request = UUID()
-        ticket = request; busy = true
-        Task {
-            defer { if session.sessionGeneration == epoch && ticket == request { busy = false } }
-            do {
-                try await api.deleteQuickPhrase(phrase.id)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, ticket == request else { return }
-                phrases.removeAll { $0.id == phrase.id }
-                PulseHaptics.tap()
-                onChanged()
-            } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, ticket == request else { return }
-                session.toasts.show(RoomViewModel.describe(error))
-            }
-        }
+        mutate(operation: { api in try await api.deleteQuickPhrase(phrase.id, revision: phrase.phraseRevision) })
     }
 }

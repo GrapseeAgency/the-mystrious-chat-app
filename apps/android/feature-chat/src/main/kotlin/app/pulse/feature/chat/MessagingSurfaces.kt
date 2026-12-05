@@ -948,9 +948,29 @@ internal fun PhrasesSheet(
     busy: Boolean,
     onDismiss: () -> Unit,
     onAdd: (String, () -> Unit) -> Unit,
-    onDelete: (String) -> Unit,
+    onEdit: (QuickPhrase, String, () -> Unit) -> Unit,
+    onDelete: (QuickPhrase) -> Unit,
 ) {
     var text by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf<QuickPhrase?>(null) }
+    var deleting by remember { mutableStateOf<QuickPhrase?>(null) }
+    var replacement by remember { mutableStateOf("") }
+    editing?.let { phrase ->
+        androidx.compose.material3.AlertDialog(onDismissRequest = { if (!busy) editing = null },
+            title = { Text("Edit phrase") }, text = {
+                BasicField(replacement, { if (it.length <= 120) replacement = it }, placeholder = "Phrase",
+                    modifier = Modifier.fillMaxWidth())
+            }, confirmButton = {
+                TextButton(enabled = !busy && replacement.isNotBlank() && replacement.trim() != phrase.text,
+                    onClick = { onEdit(phrase, replacement) { editing = null } }) { Text("Save phrase") }
+            }, dismissButton = { TextButton(onClick = { editing = null }, enabled = !busy) { Text("Cancel") } })
+    }
+    deleting?.let { phrase ->
+        androidx.compose.material3.AlertDialog(onDismissRequest = { deleting = null }, title = { Text("Delete phrase?") },
+            text = { Text(phrase.text) }, confirmButton = {
+                TextButton(enabled = !busy, onClick = { deleting = null; onDelete(phrase) }) { Text("Delete") }
+            }, dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } })
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1001,7 +1021,7 @@ internal fun PhrasesSheet(
                     },
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .clickable(enabled = text.isNotBlank() && !busy) {
+                        .clickable(enabled = text.isNotBlank() && !busy && phrases.size < 12) {
                             val draft = text
                             onAdd(draft.trim()) { if (text == draft) text = "" }
                         }
@@ -1034,8 +1054,9 @@ internal fun PhrasesSheet(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
+                        TextButton(enabled = !busy, onClick = { editing = phrase; replacement = phrase.text }) { Text("Edit") }
                         IconButton(
-                            onClick = { onDelete(phrase.id) },
+                            onClick = { deleting = phrase },
                             enabled = !busy,
                             modifier = Modifier.size(32.dp),
                         ) {

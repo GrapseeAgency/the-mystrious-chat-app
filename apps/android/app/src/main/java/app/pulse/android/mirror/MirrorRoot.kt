@@ -1400,27 +1400,36 @@ private fun MirrorRoomScaffold(
         }
     }
 
-    fun updatePhrase(text: String? = null, removeId: String? = null) {
+    fun updatePhrase(text: String? = null, target: app.pulse.domain.model.QuickPhrase? = null,
+        confirmed: () -> Unit = {}) {
         if (!visible || phraseBusy) return
-        phraseBusy = true; phraseRevision++
+        val signed = repository.boundQuickPhrases() ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
+        phraseBusy = true
+        val change = ++phraseRevision
         scope.launch {
+            fun current() = visible && repository.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch
             try {
-                if (text != null) {
-                    val added = withContext(Dispatchers.IO) { repository.addPhrase(text).getOrThrow() }
-                    currentCoroutineContext().ensureActive()
-                    phraseRevision++
-                    if (visible) phrases = phrases.filterNot { it.id == added.id } + added
-                } else if (removeId != null) {
-                    withContext(Dispatchers.IO) { repository.deletePhrase(removeId).getOrThrow() }
-                    currentCoroutineContext().ensureActive()
-                    phraseRevision++
-                    if (visible) phrases = phrases.filterNot { it.id == removeId }
+                withContext(Dispatchers.IO) {
+                    when {
+                        target != null && text != null -> signed.editPhrase(target, text).getOrThrow()
+                        target != null -> signed.deleteReviewedPhrase(target).getOrThrow()
+                        text != null -> signed.addPhrase(text).getOrThrow()
+                        else -> Unit
+                    }
                 }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                notice(error.message ?: "Couldn't confirm the quick-phrase change")
-            } finally { phraseBusy = false }
+                currentCoroutineContext().ensureActive()
+                if (current()) confirmed()
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                if (current()) notice(error.message ?: "Couldn't confirm the quick-phrase change")
+            } finally {
+                if (phraseRevision == change) phraseBusy = false
+            }
+            if (current()) {
+                val loaded = signed.phrases().getOrNull()
+                if (current() && phraseRevision == change && loaded != null) phrases = loaded
+            }
         }
     }
 
@@ -1429,9 +1438,12 @@ private fun MirrorRoomScaffold(
         if (!readingEnabled) return@LaunchedEffect
         val revision = phraseRevision
         try {
-            val loaded = withContext(Dispatchers.IO) { repository.phrases().getOrThrow() }
+            val signed = repository.boundQuickPhrases() ?: return@LaunchedEffect
+            val epoch = signed.attachmentSessionKey() ?: return@LaunchedEffect
+            val loaded = withContext(Dispatchers.IO) { signed.phrases().getOrThrow() }
             currentCoroutineContext().ensureActive()
-            if (visible && phraseRevision == revision && !phraseBusy) phrases = loaded
+            if (visible && repository.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch &&
+                phraseRevision == revision && !phraseBusy) phrases = loaded
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -1513,8 +1525,10 @@ private fun MirrorRoomScaffold(
                 isBroadcast = convo.kind == Conversation.Kind.CHANNEL,
                 avatarPath = convo.avatar,
                 onBack = onClose,
-                onAddPhrase = { text -> updatePhrase(text = text) },
-                onDeletePhrase = { phraseId -> updatePhrase(removeId = phraseId) },
+                phraseBusy = phraseBusy,
+                onAddPhrase = { text, confirmed -> updatePhrase(text = text, confirmed = confirmed) },
+                onEditPhrase = { phrase, text, confirmed -> updatePhrase(text = text, target = phrase, confirmed = confirmed) },
+                onDeletePhrase = { phrase -> updatePhrase(target = phrase) },
                 onTyping = { typing ->
                     typingJob?.cancel()
                     typingJob = scope.launch {

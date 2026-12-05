@@ -701,6 +701,7 @@ data class QuickPhrase(
     val id: String,
     val text: String,
     val position: Int = 0,
+    val revision: Long? = null,
 )
 
 /**

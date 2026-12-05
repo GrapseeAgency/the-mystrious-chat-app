@@ -444,8 +444,10 @@ internal fun MirrorRoom(
     onOpenReminder: (MirrorReminderTarget) -> Unit,
     onJumpConsumed: () -> Unit = {},
     onBack: () -> Unit,
-    onAddPhrase: (String) -> Unit,
-    onDeletePhrase: (String) -> Unit,
+    phraseBusy: Boolean,
+    onAddPhrase: (String, () -> Unit) -> Unit,
+    onEditPhrase: (QuickPhrase, String, () -> Unit) -> Unit,
+    onDeletePhrase: (QuickPhrase) -> Unit,
     onTyping: (Boolean) -> Unit,
     onCall: (video: Boolean) -> Unit,
     onRoomInfo: () -> Unit,
@@ -3549,7 +3551,9 @@ internal fun MirrorRoom(
     if (phraseManagerOpen) {
         MirrorPhraseManager(
             phrases = phrases,
+            busy = phraseBusy,
             onAdd = onAddPhrase,
+            onEdit = onEditPhrase,
             onDelete = onDeletePhrase,
             onDismiss = { phraseManagerOpen = false },
         )
@@ -4378,13 +4382,26 @@ private fun MirrorRoomHeaderIcon(glyph: String, description: String, onClick: ()
 @Composable
 private fun MirrorPhraseManager(
     phrases: List<QuickPhrase>,
-    onAdd: (String) -> Unit,
-    onDelete: (String) -> Unit,
+    busy: Boolean,
+    onAdd: (String, () -> Unit) -> Unit,
+    onEdit: (QuickPhrase, String, () -> Unit) -> Unit,
+    onDelete: (QuickPhrase) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var draft by remember { mutableStateOf("") }
     val accent = BotanicalChrome.accent
-    val canSave = draft.isNotBlank() && phrases.size < 12
+    var editing by remember { mutableStateOf<QuickPhrase?>(null) }
+    var deleting by remember { mutableStateOf<QuickPhrase?>(null) }
+    val canSave = !busy && draft.isNotBlank() && (editing != null || phrases.size < 12)
+    deleting?.let { phrase ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { deleting = null }, title = { Text("Delete phrase?") }, text = { Text(phrase.text) },
+            confirmButton = { androidx.compose.material3.TextButton(enabled = !busy, onClick = {
+                deleting = null; onDelete(phrase)
+            }) { Text("Delete") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+        )
+    }
     Box(
         Modifier
             .fillMaxSize()
@@ -4420,7 +4437,7 @@ private fun MirrorPhraseManager(
                     fontWeight = FontWeight.SemiBold,
                 )
             }
-            Column(Modifier.heightIn(max = 208.dp)) {
+            Column(Modifier.heightIn(max = 208.dp).verticalScroll(rememberScrollState())) {
                 for (phrase in phrases) {
                     Row(
                         Modifier
@@ -4437,11 +4454,14 @@ private fun MirrorPhraseManager(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
+                        androidx.compose.material3.TextButton(enabled = !busy, onClick = { editing = phrase; draft = phrase.text }) {
+                            Text("Edit", color = accent, fontSize = 11.sp)
+                        }
                         Box(
                             Modifier
                                 .size(24.dp)
                                 .clip(CircleShape)
-                                .clickable(role = Role.Button, onClickLabel = "Delete phrase") { onDelete(phrase.id) },
+                                .clickable(enabled = !busy, role = Role.Button, onClickLabel = "Delete phrase") { deleting = phrase },
                             contentAlignment = Alignment.Center,
                         ) {
                             MirrorLucideIcon("LX", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
@@ -4458,6 +4478,9 @@ private fun MirrorPhraseManager(
                     )
                 }
             }
+            if (editing != null) androidx.compose.material3.TextButton(enabled = !busy, onClick = {
+                editing = null; draft = ""
+            }) { Text("Cancel edit") }
             Row(
                 Modifier.fillMaxWidth().padding(top = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -4477,7 +4500,7 @@ private fun MirrorPhraseManager(
                     }
                     BasicTextField(
                         value = draft,
-                        onValueChange = { draft = it },
+                        onValueChange = { if (it.length <= 120) draft = it },
                         textStyle = TextStyle(color = MirrorArt.Text, fontSize = 12.5.sp),
                         cursorBrush = androidx.compose.ui.graphics.SolidColor(accent),
                         modifier = Modifier.fillMaxWidth(),
@@ -4492,14 +4515,15 @@ private fun MirrorPhraseManager(
                         .clickable(enabled = canSave, role = Role.Button) {
                             val text = draft.trim()
                             if (text.isNotEmpty()) {
-                                onAdd(text)
-                                draft = ""
+                                val selected = editing
+                                val clear: () -> Unit = { if (draft.trim() == text && editing == selected) { draft = ""; editing = null } }
+                                if (selected == null) onAdd(text, clear) else onEdit(selected, text, clear)
                             }
                         }
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Save", color = if (canSave) app.pulse.ui.pulseInkOnAccent(accent) else BotanicalChrome.muted, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(if (editing == null) "Save" else "Update", color = if (canSave) app.pulse.ui.pulseInkOnAccent(accent) else BotanicalChrome.muted, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

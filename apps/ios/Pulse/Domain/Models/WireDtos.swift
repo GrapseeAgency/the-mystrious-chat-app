@@ -670,6 +670,7 @@ public struct WireQuickPhrase: Codable, Hashable, Sendable, Identifiable {
     public let id: String
     public let text: String
     public let position: Int?
+    public var phraseRevision: Int64? = nil
 }
 
 /// GET /api/users/{id}/phrases → { phrases: [...] }.

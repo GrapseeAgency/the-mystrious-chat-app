@@ -1533,3 +1533,27 @@ DROP TRIGGER IF EXISTS native_kanban_release_departed_assignee ON native_group_m
 CREATE TRIGGER native_kanban_release_departed_assignee AFTER UPDATE OF left_at ON native_group_members
  FOR EACH ROW EXECUTE FUNCTION native_kanban_release_departed_assignee();
 COMMIT;
+-- Private user-authored composer snippets; never send from this service.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_phrase_lists (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ revision bigint NOT NULL DEFAULT 0 CHECK(revision>=0)
+);
+CREATE TABLE IF NOT EXISTS native_quick_phrases (
+ id text PRIMARY KEY,
+ account_id text NOT NULL REFERENCES native_phrase_lists(account_id) ON DELETE CASCADE,
+ phrase text NOT NULL CHECK(char_length(phrase) BETWEEN 1 AND 120),
+ position bigint NOT NULL CHECK(position BETWEEN 0 AND 2147483647),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0)
+);
+CREATE INDEX IF NOT EXISTS native_quick_phrases_owner_idx ON native_quick_phrases(account_id,position,id);
+CREATE TABLE IF NOT EXISTS native_phrase_operations (
+ account_id text NOT NULL REFERENCES native_phrase_lists(account_id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ action text NOT NULL CHECK(action IN ('create','edit','delete')),
+ phrase_id text NOT NULL,
+ digest text NOT NULL,
+ PRIMARY KEY(account_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS native_phrase_operations_item_idx ON native_phrase_operations(account_id,phrase_id);
+COMMIT;

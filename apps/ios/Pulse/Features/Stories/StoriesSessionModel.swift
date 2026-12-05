@@ -81,7 +81,7 @@ public final class StoriesSessionModel: ObservableObject {
         let api = session.api
         let owner = api.userId
         for intent in journal.pending(owner: owner)
-        where intent.kind.hasPrefix("story-") || intent.kind.hasSuffix("-create") || intent.kind.hasPrefix("app-") {
+        where intent.kind.hasPrefix("story-") || intent.kind.hasSuffix("-create") || intent.kind.hasPrefix("app-") || intent.kind.hasPrefix("phrase-") {
             guard ownsSession, !Task.isCancelled else { return }
             switch intent.kind {
             case "story-publish":
@@ -158,6 +158,27 @@ public final class StoriesSessionModel: ObservableObject {
                     }
                 } catch let failure as PulseAPIClient.Failure where failure.kind == .forbidden || failure.kind == .validation {
                     guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
+                    journal.confirm(owner: owner, clientId: intent.clientId)
+                } catch { break }
+            case "phrase-create", "phrase-edit", "phrase-delete":
+                guard intent.payload["_gateway"] == api.baseURL.absoluteString, api.authToken != nil,
+                      session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { continue }
+                let revision = intent.payload["revision"].flatMap(Int64.init)
+                do {
+                    switch intent.kind {
+                    case "phrase-create":
+                        _ = try await api.createQuickPhrase(text: intent.payload["text"] ?? "", clientId: intent.clientId)
+                    case "phrase-edit":
+                        _ = try await api.editQuickPhrase(id: intent.targetId, text: intent.payload["text"] ?? "",
+                            revision: revision, clientId: intent.clientId)
+                    default:
+                        try await api.deleteQuickPhrase(intent.targetId, clientId: intent.clientId, revision: revision)
+                    }
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
+                    journal.confirm(owner: owner, clientId: intent.clientId)
+                } catch let failure as PulseAPIClient.Failure where [400,403,404].contains(failure.status ?? 0) ||
+                    failure.status == 410 && failure.code == "phrase_operation_gone" && failure.receiptClientId == intent.clientId {
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "event-create":

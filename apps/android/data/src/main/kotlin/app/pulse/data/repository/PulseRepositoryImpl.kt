@@ -376,11 +376,28 @@ class PulseRepositoryImpl constructor(
                         (body["emoji"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "",
                         intent.clientId)
                 }
-                "phrase-create" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    api.createPhrase(owner, (body["text"] as kotlinx.serialization.json.JsonPrimitive).content, intent.clientId)
+                "phrase-create", "phrase-edit", "phrase-delete" -> {
+                    val binding = captureSignedGateway() ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                    if (binding.account.owner != owner || binding.account.epoch != epoch ||
+                        (body["_gateway"] as? JsonPrimitive)?.content != binding.account.gateway) continue
+                    val expected = (body["revision"] as? JsonPrimitive)?.content?.toLongOrNull()
+                    val words = (body["text"] as? JsonPrimitive)?.content.orEmpty()
+                    val result = inSignedGateway(binding) {
+                        when (intent.kind) {
+                            "phrase-create" -> it.createPhrase(owner, words, intent.clientId)
+                            "phrase-edit" -> it.editPhrase(owner, intent.targetId, words, expected, intent.clientId)
+                            else -> it.deletePhrase(owner, intent.targetId, intent.clientId, expected)
+                        }
+                    }
+                    if (!signedGatewayCurrent(binding)) return
+                    if (result is PulseResult.Failure && result.status == 410 &&
+                        result.code == "phrase_operation_gone" && result.receiptClientId == intent.clientId) {
+                        section8Journal.confirm(owner, intent.clientId)
+                        continue
+                    }
+                    result
                 }
-                "phrase-delete" -> api.deletePhrase(owner, intent.targetId, intent.clientId)
                 // Section 9: durable story operations replay with the SAME
                 // identity - publish (item 1/4), view mark (item 9) and the
                 // delete tombstone (item 5). The server answers are idempotent
@@ -6987,7 +7004,7 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun quickPhrases(): List<Pair<String, String>> =
-        ownedAccountRequest { api.quickPhrases(it) }.getOrThrow()
+        phrases().getOrNull()?.map { it.id to it.text }.orEmpty()
 
     override suspend fun flushCallLogQueue(): Result<Int> {
         // Preserve pre-migration legacy rows for explicit migration; never replay them into Go.
@@ -7605,22 +7622,64 @@ class PulseRepositoryImpl constructor(
 
     // R1-W2A - quick phrases (F-MS-29)
 
-    override suspend fun phrases(): Result<List<QuickPhrase>> =
-        ownedAccountRequest { api.phrases(it) }.map { page ->
-            page.phrases.map { QuickPhrase(id = it.id, text = it.text, position = it.position) }.sortedBy { it.position }
+    override fun boundQuickPhrases(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun phrases(): Result<List<QuickPhrase>> =
+                signedGatewayResult(inSignedGateway(binding) { it.phrases(owner) }).map { page ->
+                    page.phrases.map { QuickPhrase(it.id, it.text, it.position, it.phraseRevision) }.sortedBy { it.position }
+                }
+            override suspend fun addPhrase(text: String): Result<QuickPhrase> =
+                phraseWrite(binding, "phrase-create", "", text, null) { transport, clientId ->
+                    transport.createPhrase(owner, text, clientId)
+                }.map { phraseModel(requireNotNull(it.phrase)) }
+            override suspend fun editPhrase(phrase: QuickPhrase, text: String): Result<QuickPhrase> =
+                phraseWrite(binding, "phrase-edit", phrase.id, text, phrase.revision) { transport, clientId ->
+                    transport.editPhrase(owner, phrase.id, text, phrase.revision, clientId)
+                }.map { phraseModel(requireNotNull(it.phrase)) }
+            override suspend fun deleteReviewedPhrase(phrase: QuickPhrase): Result<Unit> =
+                phraseWrite(binding, "phrase-delete", phrase.id, null, phrase.revision) { transport, clientId ->
+                    transport.deletePhrase(owner, phrase.id, clientId, phrase.revision)
+                }.map { Unit }
         }
-
-    override suspend fun addPhrase(text: String): Result<QuickPhrase> = section8Intent("phrase-create", "",
-        payload = kotlinx.serialization.json.buildJsonObject { put("text", text) }) { owner, receipt ->
-        api.createPhrase(owner, text, receipt.clientId)
-    }.map { receipt ->
-        val phrase = requireNotNull(receipt.phrase)
-        QuickPhrase(id = phrase.id, text = phrase.text, position = phrase.position)
     }
 
-    override suspend fun deletePhrase(phraseId: String): Result<Unit> = section8Intent("phrase-delete", phraseId) { owner, receipt ->
-        api.deletePhrase(owner, phraseId, receipt.clientId)
-    }.map { Unit }
+    private fun phraseModel(phrase: app.pulse.protocol.QuickPhraseDto) =
+        QuickPhrase(phrase.id, phrase.text, phrase.position, phrase.phraseRevision)
+
+    private suspend fun <T> phraseWrite(binding: SignedGatewayBinding, kind: String, phrase: String, text: String?,
+        revision: Long?, run: suspend (PulseApi, String) -> PulseResult<T>): Result<T> {
+        val owner = binding.account.owner
+        if (!signedGatewayCurrent(binding)) return Result.failure(IllegalStateException("Open the original signed-in phrases."))
+        val payload = buildJsonObject {
+            put("_gateway", binding.account.gateway)
+            text?.trim()?.let { put("text", it) }
+            revision?.let { put("revision", it) }
+        }
+        val intent = try { section8Journal.enqueueOrReusePhrase(owner, kind, phrase, payload) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (e: Exception) { return Result.failure(e) }
+        val reply = inSignedGateway(binding) { run(it, intent.clientId) }
+        if (signedGatewayCurrent(binding) && (reply is PulseResult.Success ||
+            reply is PulseResult.Failure && (reply.status in setOf(400,403,404) ||
+                reply.status == 410 && reply.code == "phrase_operation_gone" && reply.receiptClientId == intent.clientId))) {
+            section8Journal.confirm(owner, intent.clientId)
+        }
+        return signedGatewayResult(reply)
+    }
+
+    override suspend fun phrases(): Result<List<QuickPhrase>> =
+        boundQuickPhrases()?.phrases() ?: Result.failure(IllegalStateException("Open the original signed-in phrases."))
+    override suspend fun addPhrase(text: String): Result<QuickPhrase> =
+        boundQuickPhrases()?.addPhrase(text) ?: Result.failure(IllegalStateException("Open the original signed-in phrases."))
+    override suspend fun editPhrase(phrase: QuickPhrase, text: String): Result<QuickPhrase> =
+        boundQuickPhrases()?.editPhrase(phrase, text) ?: Result.failure(IllegalStateException("Open the original signed-in phrases."))
+    override suspend fun deleteReviewedPhrase(phrase: QuickPhrase): Result<Unit> =
+        boundQuickPhrases()?.deleteReviewedPhrase(phrase) ?: Result.failure(IllegalStateException("Open the original signed-in phrases."))
+    override suspend fun deletePhrase(phraseId: String): Result<Unit> =
+        deleteReviewedPhrase(QuickPhrase(phraseId, ""))
 
     override suspend fun createGame(conversationId: String, opponentId: String?): Result<GameMatchCreateResultDto> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No room owner"))

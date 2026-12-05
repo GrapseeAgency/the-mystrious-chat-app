@@ -347,6 +347,7 @@ data class QuickPhraseDto(
     val id: String = "",
     val text: String = "",
     val position: Int = 0,
+    val phraseRevision: Long? = null,
 )
 
 @Serializable
