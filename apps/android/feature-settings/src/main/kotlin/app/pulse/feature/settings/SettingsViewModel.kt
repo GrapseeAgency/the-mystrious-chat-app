@@ -680,32 +680,40 @@ class SettingsViewModel @Inject constructor(
             if (cache == null || database == null || attachments == null) "Some storage usage could not be measured." else null)
     }
 
-    fun clearImageCache(onCleared: (ImageCacheClearResult) -> Unit = {}) {
+    fun clearImageCache(stillAuthorized: () -> Boolean, onCleared: (ImageCacheClearResult) -> Unit) {
         viewModelScope.launch {
             if (!clearingSharedImageCache.compareAndSet(expect = false, update = true)) return@launch
             try {
                 val outcome = withContext(Dispatchers.IO) {
                     imageCacheAccess.withLock {
+                        currentCoroutineContext().ensureActive()
+                        if (!stillAuthorized()) return@withLock null
                         val loader = runCatching { appContext.imageLoader }.getOrNull()
                         val memory = runCatching { loader?.memoryCache }
                         val disk = runCatching { loader?.diskCache }
                         val memoryCache = memory.getOrNull()
                         val diskCache = disk.getOrNull()
-                        // Update the live cache journals; never unlink files in cacheDir or filesDir.
+                        // Recheck after loader initialization, immediately before touching either cache.
+                        currentCoroutineContext().ensureActive()
+                        if (!stillAuthorized()) return@withLock null
+                        // Use the live cache journals, not the app or attachment directories.
                         val clearedMemory = runCatching { memoryCache?.clear() }.isSuccess
                         val clearedDisk = runCatching { diskCache?.clear() }.isSuccess
+                        val remainingMemory = runCatching { memoryCache?.size }.getOrNull()
+                        val remainingDisk = runCatching { diskCache?.size }.getOrNull()
                         val measured = measureFootprint()
                         _footprint.value = measured
                         when {
                             loader == null || memory.isFailure || disk.isFailure || !clearedMemory || !clearedDisk -> ImageCacheClearResult.Unconfirmed
                             memoryCache == null && diskCache == null -> ImageCacheClearResult.NotConfigured
-                            diskCache != null && measured.imageCacheBytes == null -> ImageCacheClearResult.Unmeasured
-                            (measured.imageCacheBytes ?: 0L) > 0 -> ImageCacheClearResult.Refilled
+                            (remainingMemory ?: 0) > 0 || (remainingDisk ?: 0L) > 0L -> ImageCacheClearResult.Refilled
+                            (diskCache != null && remainingDisk == null) ||
+                                (memoryCache != null && remainingMemory == null) -> ImageCacheClearResult.Unmeasured
                             else -> ImageCacheClearResult.Cleared
                         }
                     }
                 }
-                onCleared(outcome)
+                if (outcome != null) onCleared(outcome)
             } finally {
                 clearingSharedImageCache.value = false
                 sharedImageCacheGeneration.value++

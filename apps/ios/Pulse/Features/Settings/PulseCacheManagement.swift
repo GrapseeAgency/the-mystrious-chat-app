@@ -1,15 +1,41 @@
 import SwiftUI
 
+/// A queued clear may start only while its review still belongs to this view.
+private final class CacheClearPermit: @unchecked Sendable {
+    private let lock = NSLock()
+    private var valid = true
+
+    func revoke() {
+        lock.lock()
+        valid = false
+        lock.unlock()
+    }
+
+    func claim() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        guard valid else { return false }
+        valid = false
+        return true
+    }
+}
+
 /// The shared URL-loading cache is distinct from retained attachment files,
 /// recording and upload journals, ephemeral sessions, and the SQLite store.
 private actor PulseURLCacheMaintenance {
     static let shared = PulseURLCacheMaintenance()
     func diskUsage() -> Int { URLCache.shared.currentDiskUsage }
-    func clear() throws -> Int {
-        try Task.checkCancellation()
+    struct Sample: Sendable {
+        let disk: Int
+        let memory: Int
+    }
+
+    func clear(using permit: CacheClearPermit) throws -> Sample {
         let cache = URLCache.shared
+        try Task.checkCancellation()
+        guard permit.claim() else { throw CancellationError() }
         cache.removeAllCachedResponses()
-        return cache.currentDiskUsage
+        return Sample(disk: cache.currentDiskUsage, memory: cache.currentMemoryUsage)
     }
 }
 
@@ -22,6 +48,7 @@ struct PulseCacheManagement: View {
     @State private var confirm = false
     @State private var confirmedForeground: UUID?
     @State private var operation: UUID?
+    @State private var permit: CacheClearPermit?
     @State private var note: String?
 
     var body: some View {
@@ -53,7 +80,9 @@ struct PulseCacheManagement: View {
         .confirmationDialog("Clear network cache?", isPresented: $confirm, titleVisibility: .visible) {
             Button("Clear network cache", role: .destructive) {
                 guard phase == .active, confirmedForeground == foreground, operation == nil else { return }
-                note = nil; bytes = nil; sample = UUID(); operation = UUID()
+                note = nil; bytes = nil; sample = UUID()
+                permit = CacheClearPermit()
+                operation = UUID()
             }
             Button("Cancel", role: .cancel) { confirmedForeground = nil }
         } message: {
@@ -62,6 +91,8 @@ struct PulseCacheManagement: View {
     }
 
     private func invalidateReview() {
+        permit?.revoke()
+        permit = nil
         foreground = UUID()
         confirmedForeground = nil
         confirm = false
@@ -82,18 +113,20 @@ struct PulseCacheManagement: View {
         let stamp = foreground
         defer {
             if operation == ticket {
+                permit?.revoke()
+                permit = nil
                 operation = nil
                 if phase == .active && bytes == nil { sample = UUID() }
             }
         }
-        guard !Task.isCancelled, phase == .active, confirmedForeground == stamp else { return }
+        guard !Task.isCancelled, phase == .active, confirmedForeground == stamp, let permit else { return }
         confirmedForeground = nil
         do {
-            let remaining = try await PulseURLCacheMaintenance.shared.clear()
+            let remaining = try await PulseURLCacheMaintenance.shared.clear(using: permit)
             guard !Task.isCancelled, phase == .active, foreground == stamp, operation == ticket else { return }
-            bytes = remaining
-            note = remaining == 0 ? "Network cache cleared." :
-                "Some network responses are on disk again after clearing."
+            bytes = remaining.disk
+            note = remaining.disk == 0 && remaining.memory == 0 ? "Network cache cleared." :
+                "Some network responses were cached again after clearing."
         } catch is CancellationError {
             return
         } catch {

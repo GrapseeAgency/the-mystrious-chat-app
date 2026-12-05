@@ -1223,7 +1223,7 @@ struct SettingsView: View {
                 PulseDeviceBackupOptions(prefs: prefs, session: session, owner: owner).id(session.sessionGeneration)
             }
             Divider().padding(.vertical, 4)
-            PulseCacheManagement()
+            PulseCacheManagement().id(session.sessionGeneration)
             settingsChoices("Photos you send",selection:Binding(
                 get:{prefs.chatPhotoQuality.rawValue},
                 set:{if let quality=ChatPhotoQuality(rawValue:$0){prefs.setChatPhotoQuality(quality)}}

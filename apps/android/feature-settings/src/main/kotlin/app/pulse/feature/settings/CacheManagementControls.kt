@@ -23,6 +23,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Only disposable, process-wide Coil cache entries are affected. */
 @Composable
@@ -34,20 +35,21 @@ fun CacheManagementControls(viewModel: SettingsViewModel = hiltViewModel()) {
     val generation by viewModel.imageCacheGeneration.collectAsStateWithLifecycle()
     val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val owner by viewModel.viewerId.collectAsStateWithLifecycle()
-    var confirmation by remember(lifecycle, viewModel, owner) { mutableStateOf<Any?>(null) }
+    var confirmation by remember(lifecycle, viewModel, owner) { mutableStateOf<AtomicBoolean?>(null) }
     var result by remember(lifecycle, viewModel, owner) { mutableStateOf<String?>(null) }
-    var foreground by remember(lifecycle, viewModel, owner) { mutableStateOf(Any()) }
+    var foreground by remember(lifecycle, viewModel, owner) { mutableStateOf(AtomicBoolean(true)) }
     fun isResumed() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
     DisposableEffect(lifecycle, viewModel, owner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
-                foreground = Any()
+                foreground.set(false)
+                foreground = AtomicBoolean(true)
                 confirmation = null
             }
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer); foreground = Any(); confirmation = null }
+        onDispose { lifecycle.removeObserver(observer); foreground.set(false); confirmation = null }
     }
     LaunchedEffect(viewModel, phase, generation) {
         if (phase.isAtLeast(Lifecycle.State.RESUMED)) viewModel.refreshFootprint()
@@ -82,12 +84,14 @@ fun CacheManagementControls(viewModel: SettingsViewModel = hiltViewModel()) {
                 confirmation = null
                 if (!confirmed || !sameOwner || !isResumed() || busy) return@TextButton
                 result = null
-                viewModel.clearImageCache { status ->
+                viewModel.clearImageCache(
+                    stillAuthorized = { reviewed.get() && viewModel.viewerId.value == owner },
+                ) { status ->
                     if (foreground === reviewed && isResumed() && viewModel.viewerId.value == owner) {
                         result = when (status) {
                             SettingsViewModel.ImageCacheClearResult.Cleared -> "Image cache cleared."
-                            SettingsViewModel.ImageCacheClearResult.Refilled -> "Some cached images are on disk again after clearing."
-                            SettingsViewModel.ImageCacheClearResult.Unmeasured -> "Cleared, but remaining disk usage couldn’t be measured."
+                            SettingsViewModel.ImageCacheClearResult.Refilled -> "Some images were cached again after clearing."
+                            SettingsViewModel.ImageCacheClearResult.Unmeasured -> "Cleared, but remaining cache usage couldn’t be measured."
                             SettingsViewModel.ImageCacheClearResult.Unconfirmed -> "Couldn’t confirm that the entire image cache was cleared."
                             SettingsViewModel.ImageCacheClearResult.NotConfigured -> "There’s no image cache configured to clear."
                         }
