@@ -25,6 +25,7 @@ import (
 var migrations embed.FS
 
 type server struct {
+ maskTransportEnabled bool // default off; set only after the Mask schema contract is verified
  db *sql.DB
  secret []byte
  mailURL, mailKey string
@@ -285,7 +286,7 @@ func (s *server) routes() http.Handler{
  // so disabling transport cannot strand an already active mask.
  route(m,"GET /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
  route(m,"POST /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
- if nativeMaskTransportReady{
+ if s.maskTransportEnabled{
   route(m,"POST /api/v2/rooms/{room}/masked-messages",s.nativeMaskedSend)
   route(m,"POST /api/v2/rooms/{room}/mask-reveal-proofs",s.nativeMaskRevealProofs)
  }
@@ -436,6 +437,12 @@ func main(){
  parsed,err:=url.Parse(mailURL)
  if len(secret)<32||len(key)<32||err!=nil||parsed.Scheme!="https"||parsed.Host==""||parsed.User!=nil||parsed.Fragment!=""{log.Fatal("OTP delivery configuration required")}
  s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),uploads:make(chan struct{},4),streams:make(chan struct{},64),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
+ if nativeMaskTransportReady{
+  ctx,cancel:=context.WithTimeout(context.Background(),3*time.Second)
+  ready,err:=nativeMaskSchemaReady(ctx,db)
+  cancel()
+  if err!=nil||!ready{log.Print("Mask transport unavailable until its schema contract is ready")}else{s.maskTransportEnabled=true}
+ }
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()

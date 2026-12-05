@@ -681,7 +681,7 @@ public struct PulseAPIClient: Sendable {
     /// Use only the dedicated route. Never downgrade a failed mask to named text.
     public func sendMaskedText(conversationId: String, clientId: String, content: String,
                                maskSessionId: String) async throws -> WireChatMessage {
-        let data = try await postRaw("/api/v2/rooms/\(q(conversationId))/masked-messages", body: [
+        let data = try await postRaw("/api/v2/rooms/\(q(conversationId))/masked-messages?maskVersion=2", body: [
             "senderId": userId, "clientId": clientId, "content": content,
             "kind": "text", "maskSessionId": maskSessionId,
         ])

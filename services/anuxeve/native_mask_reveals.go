@@ -30,7 +30,7 @@ type nativeMaskRevealProof struct {
 // It is for bounded foreground rendering, not a durable message mutation.
 func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) error {
 	privateNativeMessageResponse(w)
-	if !nativeMaskTransportReady {
+	if !s.maskTransportEnabled {
 		return fail(404, "Mask reconciliation unavailable.")
 	}
 	viewer, err := s.actor(r)

@@ -756,7 +756,7 @@ class PulseApi(
         origin: String, credential: String,
     ): PulseResult<app.pulse.protocol.MessageSendEnvelopeDto> =
         post(
-            "/api/v2/rooms/$conversationId/masked-messages",
+            "/api/v2/rooms/$conversationId/masked-messages?maskVersion=2",
             buildJsonObject {
                 put("senderId", senderId)
                 put("clientId", clientId)

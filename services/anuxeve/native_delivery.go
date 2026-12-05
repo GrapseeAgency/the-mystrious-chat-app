@@ -65,7 +65,8 @@ func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
  return s.nativeSendOwned(w,r,owner,b)
 }
 func(s *server) nativeMaskedSend(w http.ResponseWriter,r *http.Request)error{
- if !nativeMaskTransportReady{return fail(404,"Masked sending is unavailable.")}
+ privateNativeMessageResponse(w)
+ if !s.maskTransportEnabled||r.URL.Query().Get("maskVersion")!=nativeMaskClientVersion{return fail(404,"Masked sending is unavailable.")}
  owner,err:=s.actor(r);if err!=nil{return err}
  var b nativeSendInput;if err=decode(w,r,&b);err!=nil{return err}
  if b.MaskSessionID==nil{return fail(400,"Choose an active mask; nothing was sent.")}
@@ -117,7 +118,7 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   var stored,legacy *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT native_request_digest,request_digest,coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&stored,&legacy,&expiry);err!=nil{return err}
   if stored!=nil{if *stored!=digest{return fail(409,"Send identity already used.")}}else if b.Kind!="text"||b.ReplyToID!=nil||b.ParentID!=nil||old.FileName!=nil||(legacy!=nil&&*legacy!=messageDigest(b.Content,effect,expiry))||(legacy==nil&&(old.Body!=b.Content||old.Effect!=effect)){return fail(409,"Send identity already used.")}
  }else if errors.Is(err,sql.ErrNoRows){
-  if b.MaskSessionID!=nil&&!nativeMaskTransportReady{return fail(409,"Masked sending is unavailable; nothing was sent.")}
+  if b.MaskSessionID!=nil&&!s.maskTransportEnabled{return fail(409,"Masked sending is unavailable; nothing was sent.")}
   if b.MaskSessionID==nil{if err=requireNamedDelivery(ctx,tx,room,owner);err!=nil{return err}}
   if effect==whisperlineEffect{
    if b.TopicID!=nil{return fail(400,"Whisperline is for private chats only.")}

@@ -12,6 +12,25 @@ import (
 // selection, durable sends, and convergence after an affirmative reveal.
 const nativeMaskTransportReady = false
 
+const nativeMaskClientVersion = "2"
+
+// Must pass before registering send/reveal routes. Recovery remains useful
+// on the base schema: it does not depend on the reveal-audience column.
+func nativeMaskSchemaReady(ctx context.Context, db *sql.DB) (bool, error) {
+	var ready bool
+	err := db.QueryRowContext(ctx, `SELECT
+		EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_mask_sessions')
+		  AND attname='reveal_audience' AND atttypid='jsonb'::regtype AND attnotnull AND NOT attisdropped)
+		AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_mask_messages')
+		  AND tgname='anuxeve_mask_binding_guard' AND tgenabled IN ('O','A') AND NOT tgisinternal)
+		AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_group_members')
+		  AND tgname='anuxeve_mask_membership_end' AND tgenabled IN ('O','A') AND NOT tgisinternal)
+		AND EXISTS (SELECT 1 FROM pg_index WHERE indrelid=to_regclass('native_mask_sessions')
+		  AND indexrelid=to_regclass('native_mask_one_active') AND indisunique AND indisvalid AND indisready
+		  AND indpred IS NOT NULL)`).Scan(&ready)
+	return ready, err
+}
+
 type nativeMaskSession struct {
 	ID         string     `json:"id"`
 	Avatar     string     `json:"avatar"`
@@ -146,8 +165,8 @@ func startNativeMask(ctx context.Context, tx *sql.Tx, room, owner, avatar, clien
 func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request) error {
 	privateNativeMessageResponse(w)
 	q := r.URL.Query()
-	recoveryOnly := !nativeMaskTransportReady
-	if recoveryOnly && q.Get("maskVersion") != "2" {
+	recoveryOnly := !s.maskTransportEnabled
+	if q.Get("maskVersion") != nativeMaskClientVersion {
 		return fail(404, "Mask session unavailable.")
 	}
 	if recoveryOnly && q.Has("before") {
@@ -174,7 +193,7 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 			return err
 		}
 		if input.Action == "inspect" {
-			if q.Get("maskVersion") != "2" || q.Has("before") || input.ID != "" || input.Avatar != "" ||
+			if q.Has("before") || input.ID != "" || input.Avatar != "" ||
 				!clientIDRE.MatchString(input.ClientID) {
 				return fail(400, "Invalid pending Mask operation.")
 			}
@@ -196,7 +215,8 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 		return err
 	}
 	defer tx.Rollback()
-	if err = lockNativeGroup(ctx, tx, r, owner, room, false); err != nil {
+	allowBlocked := !snapshot && input.Action == "end"
+	if err = lockNativeGroup(ctx, tx, r, owner, room, allowBlocked); err != nil {
 		return err
 	}
 	out := map[string]any{"roomId": room, "ownerId": owner, "transportAvailable": !recoveryOnly}
