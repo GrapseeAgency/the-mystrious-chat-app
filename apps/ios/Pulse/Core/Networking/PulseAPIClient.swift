@@ -951,18 +951,20 @@ public struct PulseAPIClient: Sendable {
 
     @discardableResult
     public func setPinned(conversationId: String, pinned: Bool) async throws -> ConversationPreferenceReceipt {
-        let data = try await patchRaw("/api/conversations/\(q(conversationId))/pin", body: ["userId": userId, "pinned": pinned])
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await patchRaw("/api/conversations/\(q(conversationId))/pin", body: ["userId": userId, "pinned": pinned], rejectsRedirects: true)
         return try preferenceReceipt(data, room: conversationId, action: "pin", enabled: pinned)
     }
 
     /// Server-confirmed absolute timestamp; do not restart the mute on a slow reply.
     @discardableResult
     public func setMuted(conversationId: String, until preset: String?) async throws -> ConversationPreferenceReceipt {
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         guard preset.map({ ["8h", "1w", "always"].contains($0) }) ?? true else {
             throw Failure(kind: .validation, message: "Unknown mute duration.")
         }
         let body: [String: Any] = ["userId": userId, "until": preset ?? NSNull()]
-        let data = try await patchRaw("/api/conversations/\(q(conversationId))/mute", body: body)
+        let data = try await patchRaw("/api/conversations/\(q(conversationId))/mute", body: body, rejectsRedirects: true)
         return try preferenceReceipt(data, room: conversationId, action: "mute", enabled: preset != nil, preset: preset)
     }
 
@@ -972,7 +974,8 @@ public struct PulseAPIClient: Sendable {
 
     @discardableResult
     public func archive(conversationId: String, archived: Bool) async throws -> ConversationPreferenceReceipt {
-        let data = try await patchRaw("/api/conversations/\(q(conversationId))/archive", body: ["userId": userId, "archived": archived])
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await patchRaw("/api/conversations/\(q(conversationId))/archive", body: ["userId": userId, "archived": archived], rejectsRedirects: true)
         return try preferenceReceipt(data, room: conversationId, action: "archive", enabled: archived)
     }
 

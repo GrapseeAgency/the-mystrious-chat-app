@@ -6048,34 +6048,51 @@ class PulseRepositoryImpl constructor(
 
     private suspend fun confirmedPreferenceChange(
         id: String,
-        request: suspend (String) -> PulseResult<PulseApi.ConversationPreferenceAcknowledgement>,
+        request: suspend (PulseApi, String) -> PulseResult<PulseApi.ConversationPreferenceAcknowledgement>,
         apply: (Conversation, PulseApi.ConversationPreferenceAcknowledgement) -> Conversation,
-    ): Result<Unit> = withRoomMutation(id) { owner, epoch ->
-        when (val receipt = request(owner)) {
-            is PulseResult.Success -> {
-                requireConversationOwner(owner, epoch)
-                mutateConversation(id, checkOwner = { requireConversationOwner(owner, epoch) }) { apply(it, receipt.value) }
-                Result.success(Unit)
+    ): Result<Unit> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        return withRoomMutation(id) { owner, epoch ->
+            if (binding.account.owner != owner || binding.account.epoch != epoch) {
+                throw kotlinx.coroutines.CancellationException("Conversation preference session ended")
             }
-            is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
+            requireSignedRoomRead(binding)
+            val baseline = inboxSnapshotMutex.withLock { inboxCommittedRequest to inboxRefreshVersion.get() }
+            val receipt = inSignedGateway(binding) { request(it, owner) }
+            requireSignedRoomRead(binding)
+            when (receipt) {
+                is PulseResult.Success -> {
+                    inboxSnapshotMutex.withLock {
+                        requireSignedRoomRead(binding)
+                        if (baseline.first == inboxCommittedRequest && baseline.second == inboxRefreshVersion.get()) {
+                            mutateConversation(id, checkOwner = { requireSignedRoomRead(binding) }) { apply(it, receipt.value) }
+                        }
+                        // A snapshot landed meanwhile. Its projection stays in
+                        // place until the mutation wrapper's fresh reconciliation.
+                    }
+                    Result.success(Unit)
+                }
+                is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
+            }
         }
     }
+
     override suspend fun togglePin(conversationId: String, pinned: Boolean): Result<Unit> =
-        confirmedPreferenceChange(conversationId, request = { api.setConversationPinned(conversationId, it, pinned) },
+        confirmedPreferenceChange(conversationId, request = { bound, owner -> bound.setConversationPinned(conversationId, owner, pinned) },
             apply = { row, receipt -> row.copy(isPinned = receipt.timestamp != null) })
 
     override suspend fun setMuted(conversationId: String, muted: Boolean): Result<Unit> =
         setMutedUntil(conversationId, if (muted) "8h" else null)
 
     override suspend fun setMutedUntil(conversationId: String, until: String?): Result<Unit> =
-        confirmedPreferenceChange(conversationId, request = { api.setConversationMuted(conversationId, it, until) },
+        confirmedPreferenceChange(conversationId, request = { bound, owner -> bound.setConversationMuted(conversationId, owner, until) },
             apply = { row, receipt ->
                 val deadline = receipt.epochMillis ?: 0L
                 row.copy(mutedUntilEpoch = deadline, isMuted = deadline > System.currentTimeMillis())
             })
 
     override suspend fun archive(conversationId: String, archived: Boolean): Result<Unit> =
-        confirmedPreferenceChange(conversationId, request = { api.setConversationArchived(conversationId, it, archived) },
+        confirmedPreferenceChange(conversationId, request = { bound, owner -> bound.setConversationArchived(conversationId, owner, archived) },
             apply = { row, receipt -> row.copy(isArchived = receipt.timestamp != null) })
 
     override suspend fun markUnread(conversationId: String, on: Boolean): Result<Unit> {

@@ -9,6 +9,7 @@ import (
 // A verified receipt and the same timestamp in room summaries make mutes
 // account-scoped across devices. The queue also drops pre-mute alerts on recheck.
 func(s *server) nativeRoomMute(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  var b struct{

@@ -2484,30 +2484,32 @@ private struct ChatActionSheet: View {
     // ── actions (exact verbs + bodies per spec §14) ─────────
 
     private func togglePin() async {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         PulseHaptics.tap()
         dismiss()
         do {
             try await client.setPinned(conversationId: conversation.id, pinned: !conversation.isPinned)
-            await MainActor.run { guard !Task.isCancelled, session.sessionGeneration == epoch else { return }; onChanged() }
+            await MainActor.run { guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }; onChanged() }
         } catch {
-            await MainActor.run { guard !Task.isCancelled, session.sessionGeneration == epoch else { return }; session.toasts.show("Could not update the pin") }
+            await MainActor.run { guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }; session.toasts.show("Could not update the pin") }
         }
     }
 
     private func toggleArchive() async {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         PulseHaptics.tap()
         dismiss()
         do {
             try await client.archive(conversationId: conversation.id, archived: !conversation.isArchived)
             await MainActor.run {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 session.toasts.show(conversation.isArchived ? "Chat unarchived" : "Chat archived")
                 onChanged()
             }
         } catch {
-            await MainActor.run { guard !Task.isCancelled, session.sessionGeneration == epoch else { return }; session.toasts.show("Could not update the archive") }
+            await MainActor.run { guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }; session.toasts.show("Could not update the archive") }
         }
     }
 
@@ -2550,13 +2552,14 @@ private struct ChatActionSheet: View {
     }
 
     private func setMuted(until preset: String?) async {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         PulseHaptics.tap()
         dismiss()
         do {
             let receipt = try await client.setMuted(conversationId: conversation.id, until: preset)
             await MainActor.run {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 if let preset {
                     if preset == "always" {
                         session.toasts.show("Muted - always")
@@ -2569,7 +2572,7 @@ private struct ChatActionSheet: View {
                 onChanged()
             }
         } catch {
-            await MainActor.run { guard !Task.isCancelled, session.sessionGeneration == epoch else { return }; session.toasts.show("Could not update the mute") }
+            await MainActor.run { guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }; session.toasts.show("Could not update the mute") }
         }
     }
 
@@ -3681,14 +3684,15 @@ final class ChatsViewModel: ObservableObject {
 
     private func launchConversationAction(_ ticket: ConversationActionTicket, session: PulseSession,
                                           operation: @escaping @MainActor () async -> Void) {
+        let client = session.api, store = session.store
         conversationActionTasks[ticket.id] = Task { @MainActor [weak self] in
             guard let self else { return }
             defer {
-                let current = self.isConversationActionCurrent(ticket) && session.sessionGeneration == ticket.epoch
+                let current = self.isConversationActionCurrent(ticket) && session.ownsSignedRoomRead(client, generation: ticket.epoch, store: store)
                 self.finishConversationActions(ticket)
                 if current && !Task.isCancelled { session.noteInboxChanged() }
             }
-            guard !Task.isCancelled, session.sessionGeneration == ticket.epoch, self.isConversationActionCurrent(ticket) else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: ticket.epoch, store: store), self.isConversationActionCurrent(ticket) else { return }
             await operation()
         }
     }
@@ -3701,7 +3705,8 @@ final class ChatsViewModel: ObservableObject {
     // ── single-row actions (confirmed, owner-bound) ──────────
 
     func togglePin(_ conv: WireConversationSummary, session: PulseSession) {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let ids: Set<String> = [conv.id]
         guard let ticket = beginConversationActions(ids, epoch: epoch) else {
             session.toasts.show("This chat is still updating. Please wait.")
@@ -3710,19 +3715,23 @@ final class ChatsViewModel: ObservableObject {
         launchConversationAction(ticket, session: session) { [self] in
             let wasPinned = conv.isPinned
             do {
+                let baseline = summaries.first(where: { $0.id == conv.id })?.pinnedAt
                 let receipt = try await client.setPinned(conversationId: conv.id, pinned: !wasPinned)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
-                updateSummaries({ $0.withPinnedAt(receipt.timestamp) }, ids: [conv.id])
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
+                if summaries.first(where: { $0.id == conv.id })?.pinnedAt == baseline {
+                    updateSummaries({ $0.withPinnedAt(receipt.timestamp) }, ids: [conv.id])
+                }
                 session.toasts.show(wasPinned ? "Unpinned" : "Pinned to top")
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
                 session.toasts.show("Could not update the pin")
             }
         }
     }
 
     func setMuted(_ conv: WireConversationSummary, _ until: String?, session: PulseSession) {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let ids: Set<String> = [conv.id]
         guard let ticket = beginConversationActions(ids, epoch: epoch) else {
             session.toasts.show("This chat is still updating. Please wait.")
@@ -3730,9 +3739,12 @@ final class ChatsViewModel: ObservableObject {
         }
         launchConversationAction(ticket, session: session) { [self] in
             do {
+                let baseline = summaries.first(where: { $0.id == conv.id })?.mutedUntil
                 let receipt = try await client.setMuted(conversationId: conv.id, until: until)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
-                updateSummaries({ $0.withMutedUntil(receipt.timestamp) }, ids: [conv.id])
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
+                if summaries.first(where: { $0.id == conv.id })?.mutedUntil == baseline {
+                    updateSummaries({ $0.withMutedUntil(receipt.timestamp) }, ids: [conv.id])
+                }
                 if let until {
                     if until == "always" {
                         session.toasts.show("Muted - always")
@@ -3743,14 +3755,15 @@ final class ChatsViewModel: ObservableObject {
                     session.toasts.show("Notifications unmuted")
                 }
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
                 session.toasts.show("Could not update the mute")
             }
         }
     }
 
     func setArchived(_ conv: WireConversationSummary, _ archived: Bool, session: PulseSession) {
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let ids: Set<String> = [conv.id]
         guard let ticket = beginConversationActions(ids, epoch: epoch) else {
             session.toasts.show("This chat is still updating. Please wait.")
@@ -3758,13 +3771,16 @@ final class ChatsViewModel: ObservableObject {
         }
         launchConversationAction(ticket, session: session) { [self] in
             do {
+                let baseline = summaries.first(where: { $0.id == conv.id })?.archivedAt
                 let receipt = try await client.archive(conversationId: conv.id, archived: archived)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
-                updateSummaries({ $0.withArchived(receipt.timestamp) }, ids: [conv.id])
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
+                if summaries.first(where: { $0.id == conv.id })?.archivedAt == baseline {
+                    updateSummaries({ $0.withArchived(receipt.timestamp) }, ids: [conv.id])
+                }
                 PulseHaptics.success()
                 session.toasts.show(archived ? "Chat archived" : "Chat unarchived")
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
                 session.toasts.show("Could not update the archive")
             }
         }
@@ -3804,7 +3820,8 @@ final class ChatsViewModel: ObservableObject {
     func batchArchive(session: PulseSession) {
         let convs = selectedConvs
         guard !convs.isEmpty else { return }
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let selectionTicket = selectionEpoch
         let actionIDs = Set(convs.map(\.id))
         guard let ticket = beginConversationActions(actionIDs, epoch: epoch, batch: .archive) else {
@@ -3814,16 +3831,19 @@ final class ChatsViewModel: ObservableObject {
         launchConversationAction(ticket, session: session) { [self] in
             var archived = 0
             for conv in convs {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
                 // Same PATCH /archive the sheet + swipe chips use.
+                let baseline = summaries.first(where: { $0.id == conv.id })?.archivedAt
                 if let receipt = try? await client.archive(conversationId: conv.id, archived: true) {
-                    guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
-                    updateSummaries({ $0.withArchived(receipt.timestamp) }, ids: [conv.id])
+                    guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
+                    if summaries.first(where: { $0.id == conv.id })?.archivedAt == baseline {
+                        updateSummaries({ $0.withArchived(receipt.timestamp) }, ids: [conv.id])
+                    }
                     archived += 1
                     acknowledgeBatchSelection([conv.id], epoch: selectionTicket)
                 }
             }
-            guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
             if archived == convs.count {
                 PulseHaptics.success()
                 session.toasts.show("Archived \(archived) chat\(archived == 1 ? "" : "s")")
@@ -3836,7 +3856,8 @@ final class ChatsViewModel: ObservableObject {
     func batchMute8h(session: PulseSession) {
         let convs = selectedConvs
         guard !convs.isEmpty else { return }
-        let client = session.api, epoch = session.sessionGeneration
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let selectionTicket = selectionEpoch
         let actionIDs = Set(convs.map(\.id))
         guard let ticket = beginConversationActions(actionIDs, epoch: epoch, batch: .mute) else {
@@ -3846,15 +3867,18 @@ final class ChatsViewModel: ObservableObject {
         launchConversationAction(ticket, session: session) { [self] in
             var muted = 0
             for conv in convs {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
+                let baseline = summaries.first(where: { $0.id == conv.id })?.mutedUntil
                 if let receipt = try? await client.setMuted(conversationId: conv.id, until: "8h") {
-                    guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
-                    updateSummaries({ $0.withMutedUntil(receipt.timestamp) }, ids: [conv.id])
+                    guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
+                    if summaries.first(where: { $0.id == conv.id })?.mutedUntil == baseline {
+                        updateSummaries({ $0.withMutedUntil(receipt.timestamp) }, ids: [conv.id])
+                    }
                     muted += 1
                     acknowledgeBatchSelection([conv.id], epoch: selectionTicket)
                 }
             }
-            guard !Task.isCancelled, session.sessionGeneration == epoch, isConversationActionCurrent(ticket) else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), isConversationActionCurrent(ticket) else { return }
             if muted > 0 {
                 PulseHaptics.success()
                 session.toasts.show(muted == convs.count ? "Muted \(muted) chats for 8 hours" :

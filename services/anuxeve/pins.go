@@ -11,6 +11,7 @@ func pinLimits(m membershipView)(int,int){
  if m.Tier=="elite"||m.Tier=="legacy"{return 30,20};return 5,3
 }
 func(s *server) pinConversation(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  var b struct{UserID string `json:"userId"`;Pinned *bool `json:"pinned"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")};if b.Pinned==nil{return fail(400,"Choose a pin state.")}

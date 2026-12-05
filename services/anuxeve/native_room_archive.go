@@ -8,6 +8,7 @@ import (
 
 // Archiving changes only the viewer's inbox, never their mute or access.
 func(s *server) nativeRoomArchive(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  var b struct{UserID string `json:"userId"`;Archived *bool `json:"archived"`}

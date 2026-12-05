@@ -2775,17 +2775,18 @@ struct MirrorRoomView: View {
     }
 
     private func setRoomMuted(until: String?) {
-        let client = session.api, epoch = session.sessionGeneration, room = row.id
+        let client = session.api, epoch = session.sessionGeneration, room = row.id, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let task = roomOperations.run(key: "mute", operation: {
-            defer { if session.sessionGeneration == epoch { session.noteInboxChanged() } }
+            defer { if session.ownsSignedRoomRead(client, generation: epoch, store: store) { session.noteInboxChanged() } }
             do {
                 let receipt = try await client.setMuted(conversationId: room, until: until)
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return false }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return false }
                 if let date = receipt.date { session.toasts.show("Muted until \(PulseFormat.listStamp(date))") }
                 else { session.toasts.show("Notifications unmuted") }
                 return true
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return false }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return false }
                 session.toasts.show("Couldn't confirm the mute. Refresh this chat before retrying.")
                 return false
             }

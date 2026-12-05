@@ -289,8 +289,9 @@ struct RoomInfoSheet: View {
     private func mutate<Value: Sendable>(optimistic: () -> Void = {},
         request: @escaping @MainActor (PulseAPIClient, String) async throws -> Value,
         apply: @escaping @MainActor (Value) throws -> Void) {
-        let epoch = session.sessionGeneration, client = session.api, owner = viewerId
-        guard owns(epoch), !owner.isEmpty, prefs.viewer?.id == owner, client.userId == owner,
+        let epoch = session.sessionGeneration, client = session.api, owner = viewerId, store = session.store
+        func signed() -> Bool { session.ownsSignedRoomRead(client, generation: epoch, store: store) }
+        guard signed(), owns(epoch), !owner.isEmpty, prefs.viewer?.id == owner, client.userId == owner,
               PulseWalletOperations.gatewayKey(client.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL),
               let ticket = mutationGate.begin(owner: epoch, resource: conversation.id) else { return }
         loadTicket = UUID(); loadTask?.cancel()
@@ -299,17 +300,17 @@ struct RoomInfoSheet: View {
             defer {
                 if mutationGate.finish(ticket) { mutationTask = nil }
                 // A cancelled/lost reply may still follow a committed write.
-                if session.sessionGeneration == epoch { session.noteInboxChanged() }
+                if signed() { session.noteInboxChanged() }
             }
             do {
-                guard owns(epoch), mutationGate.isCurrent(ticket, owner: epoch, resource: conversation.id) else { return }
+                guard signed(), owns(epoch), mutationGate.isCurrent(ticket, owner: epoch, resource: conversation.id) else { return }
                 let result = try await request(client, owner)
-                guard owns(epoch), prefs.viewer?.id == owner,
+                guard signed(), owns(epoch), prefs.viewer?.id == owner,
                       mutationGate.isCurrent(ticket, owner: epoch, resource: conversation.id) else { return }
                 loadTicket = UUID()
                 try apply(result)
             } catch {
-                guard owns(epoch), mutationGate.isCurrent(ticket, owner: epoch, resource: conversation.id) else { return }
+                guard signed(), owns(epoch), mutationGate.isCurrent(ticket, owner: epoch, resource: conversation.id) else { return }
                 session.toasts.show(RoomViewModel.describe(error))
                 // Do not roll back to a possibly obsolete pre-request snapshot.
                 detail = nil; phase = .loading
