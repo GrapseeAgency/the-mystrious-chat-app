@@ -4304,10 +4304,24 @@ public struct PulseAPIClient: Sendable {
 
     /// GET /api/leaderboard?conversationId=&userId= (room) or bare (global top 50).
     public func leaderboard(conversationId: String?) async throws -> WireLeaderboardPage {
-        if let conversationId {
-            return try await get("/api/leaderboard?conversationId=\(q(conversationId))&userId=\(q(userId))")
+        guard let conversationId, !conversationId.isEmpty, authToken?.isEmpty == false else {
+            throw Failure(kind: .forbidden, message: "Rankings are private to each room.")
         }
-        return try await get("/api/leaderboard")
+        let path = "/api/leaderboard?conversationId=\(q(conversationId))&userId=\(q(userId))"
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WireLeaderboardPage.self, from: data)
+        guard let rows = page.rows, Set(rows.map(\.userId)).count == rows.count,
+              rows.allSatisfy({ !($0.userId ?? "").isEmpty && ($0.messageCount ?? -1) >= 0 &&
+                  ($0.gameWins ?? -1) >= 0 && ($0.tournamentPoints ?? -1) >= 0 }) else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        if let version = page.leaderboardVersion {
+            guard version == 1, page.userId == userId, page.scope == "room", page.conversationId == conversationId,
+                  rows.count <= 250 else { throw CocoaError(.coderInvalidValue) }
+        }
+        try Task.checkCancellation()
+        return page
     }
 
     // MARK: hub economy (F-HB)

@@ -2260,7 +2260,6 @@ fun ChatRoomScreen(
     if (viewModel.leaderboardOpen) {
         LeaderboardSheet(
             loadRoom = { viewModel.leaderboard(viewModel.conversationId) },
-            loadGlobal = { viewModel.leaderboard(null) },
             onDismiss = { viewModel.leaderboardOpen = false },
         )
     }

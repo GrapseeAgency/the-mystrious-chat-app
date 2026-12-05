@@ -4305,12 +4305,19 @@ class PulseApi(
 
     /** GET /api/leaderboard?conversationId=&userId= (room) or bare (global top 50). */
     suspend fun leaderboard(conversationId: String?, userId: String?): PulseResult<LeaderboardPageDto> {
-        val q = StringBuilder()
-        if (conversationId != null) {
-            q.append("?conversationId=").append(java.net.URLEncoder.encode(conversationId, "UTF-8"))
-            q.append("&userId=").append(java.net.URLEncoder.encode(userId ?: "", "UTF-8"))
+        if (conversationId.isNullOrBlank() || userId.isNullOrBlank()) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Rankings are private to each room.")
         }
-        return get("/api/leaderboard$q") { PulseJson.decodeFromString(LeaderboardPageDto.serializer(), it) }
+        return get("/api/leaderboard?conversationId=" + anuxeveQuery(conversationId) + "&userId=" + anuxeveQuery(userId), fresh = true) { raw ->
+            val root = PulseJson.parseToJsonElement(raw).jsonObject
+            require(root["rows"] is JsonArray)
+            val page = PulseJson.decodeFromString(LeaderboardPageDto.serializer(), raw)
+            if (page.leaderboardVersion != null) require(page.leaderboardVersion == 1 && page.scope == "room" &&
+                page.userId == userId && page.conversationId == conversationId && page.rows.size <= 250)
+            require(page.rows.all { row -> row.userId.isNotBlank() && row.messageCount >= 0 && row.gameWins >= 0 && row.tournamentPoints >= 0 } &&
+                page.rows.map { it.userId }.distinct().size == page.rows.size)
+            page
+        }
     }
 
     /** GET /api/hub/wallet?userId=[&ledger=30] - upserts a zero wallet; ledger desc. */

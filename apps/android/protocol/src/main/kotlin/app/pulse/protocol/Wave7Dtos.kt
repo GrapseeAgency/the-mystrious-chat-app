@@ -507,7 +507,13 @@ data class LeaderboardRowDto(
 )
 
 @Serializable
-data class LeaderboardPageDto(val rows: List<LeaderboardRowDto> = emptyList())
+data class LeaderboardPageDto(
+    val rows: List<LeaderboardRowDto> = emptyList(),
+    val leaderboardVersion: Int? = null,
+    val userId: String? = null,
+    val conversationId: String? = null,
+    val scope: String? = null,
+)
 
 // Hub economy (F-HB-01…10)
 

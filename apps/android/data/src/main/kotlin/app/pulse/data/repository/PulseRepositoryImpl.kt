@@ -7901,11 +7901,11 @@ class PulseRepositoryImpl constructor(
     override suspend fun joinReviewedTournament(tournamentId: String, expected: Long?): Result<TournamentJoinResultDto> =
         boundRoomGames()?.joinReviewedTournament(tournamentId, expected) ?: gameScopeUnavailable()
 
-    override suspend fun leaderboard(conversationId: String?): Result<LeaderboardPageDto> =
-        when (val r = api.leaderboard(conversationId, viewerId)) {
-            is PulseResult.Success -> Result.success(r.value)
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+    override suspend fun leaderboard(conversationId: String?): Result<LeaderboardPageDto> {
+        if (conversationId.isNullOrBlank()) return Result.failure(IllegalStateException("Rankings are private to each room."))
+        val binding = captureSignedGateway() ?: return gameScopeUnavailable()
+        return privateGameRead(inSignedGateway(binding) { it.leaderboard(conversationId, binding.account.owner) })
+    }
 
     private val walletSnapshotRequests = kotlinx.coroutines.sync.Mutex()
     private val personalTaskRequests = kotlinx.coroutines.sync.Mutex()

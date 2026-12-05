@@ -903,31 +903,34 @@ fun RemindersSheet(
 @Composable
 fun LeaderboardSheet(
     loadRoom: suspend () -> LeaderboardPageDto?,
-    loadGlobal: suspend () -> LeaderboardPageDto?,
     onDismiss: () -> Unit,
 ) {
-    var scope by remember { mutableStateOf(true) } // true = this room, false = global
+    var reload by remember { mutableStateOf(0) }
+    var loading by remember { mutableStateOf(true) }
     var page by remember { mutableStateOf<LeaderboardPageDto?>(null) }
-    LaunchedEffect(scope) { page = if (scope) loadRoom() else loadGlobal() }
-
+    LaunchedEffect(reload) {
+        loading = true; page = null
+        page = loadRoom()
+        loading = false
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Column(Modifier.padding(horizontal = 18.dp).verticalScroll(rememberScrollState())) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Leaderboard", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
-                TextButton(onClick = { scope = !scope }) { Text(if (scope) "This room" else "Global") }
+            Text("Room leaderboard", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text("Activity stays in this room.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            when {
+                loading -> Text("Loading standings…")
+                page == null -> {
+                    Text("Could not load room standings.")
+                    TextButton(onClick = { reload++ }) { Text("Try again") }
+                }
+                page?.rows?.isEmpty() == true -> Text("No confirmed activity to rank yet.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            val rows = page?.rows ?: emptyList()
-            if (rows.isEmpty()) Text("No standings yet - send messages, win games, join tournaments.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            rows.forEachIndexed { i, r ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+            page?.rows.orEmpty().forEachIndexed { i, row ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("#${i + 1}", color = PulsePalette.Emerald, fontWeight = FontWeight.Bold, modifier = Modifier.width(34.dp))
-                    Text(r.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("${r.tournamentPoints}p · ${r.gameWins}W · ${r.xp} XP", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(row.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${row.tournamentPoints} pts · ${row.gameWins} wins · ${row.messageCount} posts",
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             Spacer(Modifier.height(20.dp))

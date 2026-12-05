@@ -1677,12 +1677,7 @@ struct Wave7RemindersSheet: View {
 
 struct Wave7LeaderboardSheet: View {
     let loadRoom: () async -> WireLeaderboardPage?
-    let loadGlobal: () async -> WireLeaderboardPage?
-    @Environment(\.dismiss) private var dismiss
-
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
-    @State private var scopeGlobal = false
-    @State private var resultScope: Bool?
     @State private var loading = true
     @State private var loadFailed = false
     @State private var reload = 0
@@ -1695,45 +1690,38 @@ struct Wave7LeaderboardSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    Button(scopeGlobal ? "This room" : "Global") { scopeGlobal.toggle() }
-                }
-                if loading || resultScope != scopeGlobal {
+                Section { Text("Activity stays in this room.").foregroundStyle(PulseTheme.textSecondary) }
+                if loading {
                     Section { ProgressView("Loading standings…").tint(rankAccent) }
                 } else if loadFailed {
                     Section {
-                        Text("Could not load standings.").foregroundStyle(PulseTheme.textSecondary)
-                        Button("Retry") { loading = true; reload += 1 }
+                        Text("Could not load room standings.").foregroundStyle(PulseTheme.textSecondary)
+                        Button("Try again") { reload += 1 }
                     }
                 } else if rows.isEmpty {
-                    Section { Text("No standings yet.").foregroundStyle(PulseTheme.textSecondary) }
+                    Section { Text("No confirmed activity to rank yet.").foregroundStyle(PulseTheme.textSecondary) }
                 }
-                ForEach(Array(((loading || resultScope != scopeGlobal) ? [] : rows).enumerated()), id: \.offset) { i, row in
+                ForEach(Array((loading ? [] : rows).enumerated()), id: \.offset) { i, row in
                     HStack {
-                        Text("#\(i + 1)")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(rankAccent)
+                        Text("#\(i + 1)").font(.subheadline.weight(.bold)).foregroundStyle(rankAccent)
                             .frame(width: 40, alignment: .leading)
-                        Text(row.name ?? "")
-                            .lineLimit(1)
+                        Text(row.name ?? "").lineLimit(1)
                         Spacer()
-                        Text("\(row.tournamentPoints ?? 0)p · \(row.gameWins ?? 0)W · \(row.xp ?? 0) XP")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Text("\(row.tournamentPoints ?? 0) pts · \(row.gameWins ?? 0) wins · \(row.messageCount ?? 0) posts")
+                            .font(.caption).foregroundStyle(.secondary)
                     }
                 }
             }
             .modifier(Wave7SeasonalToolChrome())
-            .navigationTitle("Leaderboard")
+            .navigationTitle("Room leaderboard")
             .navigationBarTitleDisplayMode(.inline)
-            .task(id: "\(scopeGlobal):\(reload)") {
-                let requestedScope = scopeGlobal
+            .task(id: reload) {
                 loading = true
-                let page = await (requestedScope ? loadGlobal() : loadRoom())
-                guard !Task.isCancelled, requestedScope == scopeGlobal else { return }
+                rows = []
+                let page = await loadRoom()
+                guard !Task.isCancelled else { return }
                 rows = page?.rows ?? []
                 loadFailed = page == nil
-                resultScope = requestedScope
                 loading = false
             }
         }

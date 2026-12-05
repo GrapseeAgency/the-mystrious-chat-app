@@ -394,6 +394,10 @@ public struct WireLeaderboardRow: Codable, Hashable, Sendable {
 }
 
 public struct WireLeaderboardPage: Codable, Sendable {
+    public var leaderboardVersion: Int? = nil
+    public var userId: String? = nil
+    public var conversationId: String? = nil
+    public var scope: String? = nil
     public let rows: [WireLeaderboardRow]?
 }
 

@@ -358,6 +358,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}/scheduled",s.nativeScheduleList)
  route(m,"POST /api/conversations/{room}/scheduled/create-v2",s.nativeScheduleCreate)
  route(m,"DELETE /api/scheduled/{schedule}",s.nativeScheduleCancel)
+ route(m,"GET /api/leaderboard",s.nativeRoomLeaderboard)
  route(m,"GET /api/tournaments",s.nativeTournaments)
  route(m,"POST /api/tournaments",s.createNativeTournament)
  route(m,"POST /api/tournaments/create",s.createNativeTournament)

@@ -1425,8 +1425,13 @@ private struct RoomContent: View {
         }
         .sheet(isPresented: $leaderboardOpen) {
             Wave7LeaderboardSheet(
-                loadRoom: { try? await session.api.leaderboard(conversationId: conversation.id) },
-                loadGlobal: { try? await session.api.leaderboard(conversationId: nil) },
+                loadRoom: {
+                    let client = session.api, epoch = session.sessionGeneration
+                    let page = try? await client.leaderboard(conversationId: conversation.id)
+                    guard !Task.isCancelled, session.sessionGeneration == epoch, session.viewer?.id == client.userId,
+                          session.api.baseURL == client.baseURL, session.api.authToken == client.authToken else { return nil }
+                    return page
+                },
             )
         }
     }

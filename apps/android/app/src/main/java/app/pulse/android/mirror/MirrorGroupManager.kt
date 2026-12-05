@@ -1033,25 +1033,27 @@ private fun MgrLeaderboardSection(
     viewerId: String,
     onOpenFull: () -> Unit,
 ) {
-    var rows by remember { mutableStateOf<List<LeaderboardRowDto>?>(null) }
-    var loadError by remember { mutableStateOf(false) }
+    val epoch = repository.attachmentSessionKey()
+    var rows by remember(repository, conversationId, viewerId, epoch) { mutableStateOf<List<LeaderboardRowDto>?>(null) }
+    var loadError by remember(repository, conversationId, viewerId, epoch) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     fun load() {
         scope.launch(Dispatchers.IO) {
             val result = mgrRepositoryResult { repository.leaderboard(conversationId) }
             withContext(Dispatchers.Main) {
+                if (epoch == null || repository.viewerId != viewerId || repository.attachmentSessionKey() != epoch) return@withContext
                 result.fold(
                     onSuccess = {
                         rows = it.rows
                         loadError = false
                     },
-                    onFailure = { loadError = true },
+                    onFailure = { rows = null; loadError = true },
                 )
             }
         }
     }
-    LaunchedEffect(conversationId) { load() }
+    LaunchedEffect(conversationId, epoch) { load() }
 
     Column(Modifier.fillMaxWidth()) {
         MgrSectionHeader(icon = "LBarChart3", label = "Leaderboard", count = rows?.size?.toString() ?: "")
@@ -1129,7 +1131,7 @@ private fun MgrLeaderboardSection(
                             modifier = Modifier.weight(1f),
                         )
                         Text(
-                            "${row.xp} XP",
+                            "${row.gameWins} wins",
                             color = MirrorArt.Accent2,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
@@ -1143,7 +1145,7 @@ private fun MgrLeaderboardSection(
     }
 }
 
-/** web leaderboard-sheet.tsx - the full drawer with XP bars + mini-stats. */
+/** web leaderboard-sheet.tsx - the full drawer with confirmed room activity. */
 @Composable
 private fun MgrLeaderboardDrawer(
     repository: PulseRepository,
@@ -1153,25 +1155,27 @@ private fun MgrLeaderboardDrawer(
 ) {
     val accent = BotanicalChrome.accent
     val secondaryInk = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
-    var page by remember { mutableStateOf<LeaderboardPageDto?>(null) }
-    var loadError by remember { mutableStateOf(false) }
+    val epoch = repository.attachmentSessionKey()
+    var page by remember(repository, conversationId, viewerId, epoch) { mutableStateOf<LeaderboardPageDto?>(null) }
+    var loadError by remember(repository, conversationId, viewerId, epoch) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     fun load() {
         scope.launch(Dispatchers.IO) {
             val result = mgrRepositoryResult { repository.leaderboard(conversationId) }
             withContext(Dispatchers.Main) {
+                if (epoch == null || repository.viewerId != viewerId || repository.attachmentSessionKey() != epoch) return@withContext
                 result.fold(
                     onSuccess = {
                         page = it
                         loadError = false
                     },
-                    onFailure = { loadError = true },
+                    onFailure = { page = null; loadError = true },
                 )
             }
         }
     }
-    LaunchedEffect(conversationId) {
+    LaunchedEffect(conversationId, epoch) {
         load()
         while (true) {
             delay(20_000)
@@ -1208,7 +1212,7 @@ private fun MgrLeaderboardDrawer(
             }
             Column(Modifier.weight(1f)) {
                 Text("Leaderboard", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("Points - wins - XP · live every 20s", color = secondaryInk, fontSize = 11.sp)
+                Text("Room points · wins · posts", color = secondaryInk, fontSize = 11.sp)
             }
             MgrIconButton("Close leaderboard", onClick = onDismiss) {
                 MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp))
@@ -1243,7 +1247,7 @@ private fun MgrLeaderboardDrawer(
                 textAlign = TextAlign.Center,
             )
             rows != null -> {
-                val maxXp = rows!!.maxOfOrNull { it.xp } ?: 0L
+                val maxPosts = rows!!.maxOfOrNull { it.messageCount } ?: 0L
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -1252,7 +1256,7 @@ private fun MgrLeaderboardDrawer(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     rows!!.forEachIndexed { index, row ->
-                        MgrLeaderboardRow(row, index, maxXp, viewerId)
+                        MgrLeaderboardRow(row, index, maxPosts, viewerId)
                     }
                 }
             }
@@ -1262,10 +1266,10 @@ private fun MgrLeaderboardDrawer(
 }
 
 @Composable
-private fun MgrLeaderboardRow(row: LeaderboardRowDto, index: Int, maxXp: Long, viewerId: String) {
+private fun MgrLeaderboardRow(row: LeaderboardRowDto, index: Int, maxPosts: Long, viewerId: String) {
     val accent = BotanicalChrome.accent
     val isMe = row.userId == viewerId
-    val pct = if (maxXp > 0) ((row.xp * 100L) / maxXp).toInt().coerceIn(4, 100) else 0
+    val pct = if (maxPosts > 0) ((row.messageCount * 100L) / maxPosts).toInt().coerceIn(4, 100) else 0
     Column(
         Modifier
             .fillMaxWidth()
@@ -1339,13 +1343,13 @@ private fun MgrLeaderboardRow(row: LeaderboardRowDto, index: Int, maxXp: Long, v
             }
             Spacer(Modifier.width(8.dp))
             Column(horizontalAlignment = Alignment.End) {
-                Text("${row.xp}", color = accent, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
-                Text("XP", color = MirrorArt.Faint, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
+                Text("${row.messageCount}", color = accent, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                Text("POSTS", color = MirrorArt.Faint, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
             }
         }
         Spacer(Modifier.height(6.dp))
         Text(
-            "${row.messageCount} msg · ${row.gameWins} win${if (row.gameWins == 1L) "" else "s"} · ${row.tournamentPoints} pt${if (row.tournamentPoints == 1L) "" else "s"}",
+            "${row.gameWins} win${if (row.gameWins == 1L) "" else "s"} · ${row.tournamentPoints} pt${if (row.tournamentPoints == 1L) "" else "s"}",
             color = MirrorArt.Faint,
             fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold,
