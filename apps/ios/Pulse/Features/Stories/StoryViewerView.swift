@@ -1083,6 +1083,55 @@ private struct StoryVideoCanvas: UIViewRepresentable {
     }
 }
 
+private enum StorySoundtrackAudio {
+    static let duration = 5
+    static let playableTracks = ["dawn", "tide", "starlight", "rainlight", "emberwood"]
+
+    // Keep the waveform stable for the same published identifier on both
+    // platforms. Profile ambience is a separate rendering, not a Story player.
+    nonisolated static func wav(_ track: String) throws -> Data {
+        let notes: [Double]
+        switch track {
+        case "dawn": notes = [130.8128, 164.8138, 195.9977, 261.6256]
+        case "tide": notes = [110, 146.8324, 164.8138, 220]
+        case "starlight": notes = [146.8324, 185, 220, 293.6648]
+        case "rainlight": notes = [174.6141, 261.6256, 293.6648, 349.2282]
+        case "emberwood": notes = [98, 146.8324, 196, 246.9417]
+        default: throw CocoaError(.coderInvalidValue)
+        }
+        let pace = track == "rainlight" ? 1.30 : track == "emberwood" ? 0.65 : 1.0
+        let harmonic = track == "emberwood"
+        let rate = 24_000, samples = duration * rate
+        var bytes = Data(capacity: 44 + samples * 2)
+        func ascii(_ value: String) { bytes.append(contentsOf: value.utf8) }
+        func short(_ value: UInt16) {
+            bytes.append(UInt8(truncatingIfNeeded: value))
+            bytes.append(UInt8(truncatingIfNeeded: value >> 8))
+        }
+        func word(_ value: UInt32) {
+            short(UInt16(truncatingIfNeeded: value))
+            short(UInt16(truncatingIfNeeded: value >> 16))
+        }
+        ascii("RIFF"); word(UInt32(36 + samples * 2)); ascii("WAVEfmt "); word(16)
+        short(1); short(1); word(UInt32(rate)); word(UInt32(rate * 2)); short(2); short(16)
+        ascii("data"); word(UInt32(samples * 2))
+        for index in 0..<samples {
+            if index % 2_048 == 0 { try Task.checkCancellation() }
+            let t = Double(index) / Double(rate)
+            let envelope = min(1.0, t / 0.6, (Double(duration) - t) / 0.8)
+            var signal = 0.0
+            for (n, f) in notes.enumerated() {
+                let phase = 2 * Double.pi * f * t
+                let voice = harmonic ? (sin(phase) + 0.10 * sin(2 * phase)) / 1.10 : sin(phase)
+                signal += voice * (0.5 + 0.5 * sin(2 * Double.pi * (0.18 + Double(n) * 0.07) * t * pace))
+            }
+            let sample = floor(signal / Double(notes.count) * (envelope * 0.16) * Double(Int16.max) + 0.5)
+            short(UInt16(bitPattern: Int16(clamping: Int(sample))))
+        }
+        return bytes
+    }
+}
+
 @MainActor
 struct StoryMusicPreview: View {
     let track: String?
@@ -1108,7 +1157,7 @@ struct StoryMusicPreview: View {
     }
 
     var body: some View {
-        if let track, ["dawn", "tide", "starlight", "rainlight", "emberwood"].contains(track) {
+        if let track, StorySoundtrackAudio.playableTracks.contains(track) {
             Button {
                 if playing { stop(); return }
                 guard mayPlay else { return }
@@ -1116,20 +1165,27 @@ struct StoryMusicPreview: View {
                 releaseMusicAudio=release
                 playing = true; failed = false
                 job = Task {
-                    let wav = await Task.detached(priority: .userInitiated) { AnuxeveAmbient.wav(track,duration:5) }.value
-                    guard !Task.isCancelled else{return}
-                    guard playing, mayPlay else { stop(); return }
+                    let render = Task.detached(priority: .userInitiated) { try StorySoundtrackAudio.wav(track) }
                     do {
+                        let wav = try await withTaskCancellationHandler {
+                            try await render.value
+                        } onCancel: {
+                            render.cancel()
+                        }
+                        try Task.checkCancellation()
+                        guard playing, mayPlay else { stop(); return }
                         let next = try AVAudioPlayer(data: wav)
                         if mixWithVideo { next.numberOfLoops = -1 }
                         guard next.play() else { failed=true;stop();return }
                         player = next
                         onAudible(true)
                         if !mixWithVideo {
-                            try await Task.sleep(nanoseconds: 5_000_000_000)
+                            try await Task.sleep(for: .seconds(StorySoundtrackAudio.duration))
                             if !Task.isCancelled { stop() }
                         }
-                    } catch is CancellationError {} catch { failed = true; stop() }
+                    } catch is CancellationError {} catch {
+                        if !Task.isCancelled { failed = true; stop() }
+                    }
                 }
             } label: {
                 Label(title(track), systemImage: playing ? "speaker.slash" : "music.note")
@@ -1141,6 +1197,7 @@ struct StoryMusicPreview: View {
             .onDisappear { stop() }
             .onChange(of: phase) { _, next in if next != .active { stop() } }
             .onChange(of: track) { _, _ in stop() }
+            .onChange(of: mixWithVideo) { _, _ in stop() }
         }
     }
     private func stop() {

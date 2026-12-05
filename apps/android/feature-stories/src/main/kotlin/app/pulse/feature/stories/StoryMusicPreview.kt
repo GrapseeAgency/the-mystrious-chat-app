@@ -17,6 +17,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.sin
+import kotlin.math.roundToInt
 
 fun storySoundtrackChoices(catalogVersion: Int?): List<String> =
     if (catalogVersion == 2) listOf("none", "dawn", "tide", "starlight", "rainlight", "emberwood")
@@ -27,14 +28,14 @@ fun storySoundtrackChoices(catalogVersion: Int?): List<String> =
 fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivacy:StoryAudioPrivacy?=null,
                       draftPlaybackAllowed: (() -> Boolean)? = null,
                       onAudible: (Boolean) -> Unit = {}) {
-    val frequencies = when(track) {
+    val frequencies = remember(track) { when(track) {
         "dawn" -> doubleArrayOf(130.8128,164.8138,195.9977,261.6256)
         "tide" -> doubleArrayOf(110.0,146.8324,164.8138,220.0)
         "starlight" -> doubleArrayOf(146.8324,185.0,220.0,293.6648)
         "rainlight" -> doubleArrayOf(174.6141,261.6256,293.6648,349.2282)
         "emberwood" -> doubleArrayOf(98.0,146.8324,196.0,246.9417)
-        else -> return
-    }
+        else -> null
+    } } ?: return
     val context = LocalContext.current
     val privacy=audioPrivacy ?: rememberStoryAudioPrivacy()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -76,16 +77,20 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
                 }
                 val rate = 24000
                 val samples = withContext(Dispatchers.Default) {
+                    val work = kotlinx.coroutines.currentCoroutineContext()
+                    val pace = when(track) { "rainlight" -> 1.30; "emberwood" -> 0.65; else -> 1.0 }
+                    val warmHarmonic = track == "emberwood"
                     ShortArray(rate * 5) { i ->
+                        if (i % 2_048 == 0) work.ensureActive()
                         val t = i.toDouble() / rate
-                        val envelope = minOf(1.0,t/0.6,(5.0-t)/0.8)
-                        val pace = when(track) { "rainlight" -> 1.30; "emberwood" -> 0.65; else -> 1.0 }
-                        val signal = frequencies.mapIndexed { n,f ->
-                            val phase = 2*PI*f*t
-                            val voice = if (track == "emberwood") (sin(phase)+0.10*sin(2*phase))/1.10 else sin(phase)
-                            voice*(0.5+0.5*sin(2*PI*(0.18+n*0.07)*t*pace))
-                        }.sum()/frequencies.size
-                        (signal*envelope*0.16*Short.MAX_VALUE).toInt().toShort()
+                        val envelope = minOf(1.0, t / 0.6, (5.0 - t) / 0.8)
+                        var signal = 0.0
+                        for (n in frequencies.indices) {
+                            val phase = 2 * PI * frequencies[n] * t
+                            val voice = if (warmHarmonic) (sin(phase) + 0.10 * sin(2 * phase)) / 1.10 else sin(phase)
+                            signal += voice * (0.5 + 0.5 * sin(2 * PI * (0.18 + n * 0.07) * t * pace))
+                        }
+                        (signal / frequencies.size * (envelope * 0.16) * Short.MAX_VALUE).roundToInt().toShort()
                     }
                 }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
