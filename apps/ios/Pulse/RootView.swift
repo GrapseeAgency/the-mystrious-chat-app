@@ -144,7 +144,7 @@ struct RootView: View {
         .environment(\.pulseAnimationIntensity,prefs.animationIntensity)
         .environment(\.dynamicTypeSize,prefs.textSizeFloor.applying(systemDynamicType))
         .environment(\.pulseRaisedContrast,prefs.raisedContrast || systemContrast == .increased)
-        .environment(\.chatPhotoEnvironment,ChatPhotoEnvironment(policy:prefs.chatPhotoPolicy,unmetered:chatPhotoNetwork.unmetered,
+        .environment(\.chatPhotoEnvironment,ChatPhotoEnvironment(policy:prefs.chatPhotoPolicy,path:chatPhotoNetwork.path,
             session: session.ready && !appLock.needsLock ? session.sessionGeneration : nil))
         .onChange(of:prefs.chatPhotoPolicy,initial:true){_,policy in chatPhotoNetwork.watch(policy == .unmetered)}
         .tint(PulseTheme.accent(for: prefs.uiTheme))

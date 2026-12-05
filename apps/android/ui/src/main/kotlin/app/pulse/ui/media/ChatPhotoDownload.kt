@@ -18,7 +18,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.util.concurrent.atomic.AtomicBoolean
 
 val LocalChatPhotoDownload=staticCompositionLocalOf{"any"}
-val LocalChatUnmetered=staticCompositionLocalOf{false}
+data class ChatPhotoPath(val eligible:Boolean=false,val revision:Long=0L)
+val LocalChatUnmetered=staticCompositionLocalOf{ChatPhotoPath()}
 val LocalChatPhotoSession=staticCompositionLocalOf<String?>{null}
 
 /** A Coil/OkHttp request tag. Never serialized to a URL or HTTP header. */
@@ -27,10 +28,10 @@ object UnmeteredChatPhotoRequest
 /** Reads only the current path's metering bit, no network name or telemetry. */
 @Suppress("DEPRECATION")
 @Composable
-fun rememberChatUnmetered(watch:Boolean):Boolean{
+fun rememberChatUnmetered(watch:Boolean):ChatPhotoPath{
     val context=LocalContext.current.applicationContext
     val owner=LocalLifecycleOwner.current
-    var allowed by remember(context,watch){mutableStateOf(false)}
+    var path by remember(context,watch){mutableStateOf(ChatPhotoPath())}
     DisposableEffect(context,owner,watch){
         val manager=context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
         if(!watch||manager==null||Build.VERSION.SDK_INT<Build.VERSION_CODES.M)
@@ -38,13 +39,15 @@ fun rememberChatUnmetered(watch:Boolean):Boolean{
         val live=AtomicBoolean(true)
         val handler=Handler(Looper.getMainLooper())
         val update=Runnable{
-            if(live.get())allowed=runCatching{
+            if(!live.get())return@Runnable
+            val eligible=runCatching{
                 val network=manager.activeNetwork
                 val capabilities=network?.let(manager::getNetworkCapabilities)
                 capabilities != null && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
                     capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) &&
                     !manager.isActiveNetworkMetered && manager.activeNetwork==network
             }.getOrDefault(false)
+            if(path.eligible!=eligible)path=ChatPhotoPath(eligible,path.revision+1)
         }
         fun changed(){
             handler.removeCallbacks(update)
@@ -69,37 +72,43 @@ fun rememberChatUnmetered(watch:Boolean):Boolean{
             if(registered)runCatching{manager.unregisterNetworkCallback(callback)}
         }
     }
-    return watch&&allowed
+    return if(watch) path else ChatPhotoPath()
 }
 
 @Composable
 fun ChatPhotoDownload(key:String,explicitOpen:Boolean=false,content:@Composable (requireUnmetered:Boolean,onFailure:()->Unit)->Unit){
+    val photoKey=key
     val policy=LocalChatPhotoDownload.current
-    val unmetered=LocalChatUnmetered.current
+    val path=LocalChatUnmetered.current
     val session=LocalChatPhotoSession.current
     val lifecycle=LocalLifecycleOwner.current.lifecycle
     var visible by remember(lifecycle){mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))}
-    var requested by remember(key,session,lifecycle){mutableStateOf(false)}
-    var failed by remember(key,session,lifecycle,policy,unmetered){mutableStateOf(false)}
-    var attempt by remember(key,session,lifecycle){mutableStateOf(0L)}
-    DisposableEffect(lifecycle,key,session){
+    var requested by remember(photoKey,session,lifecycle){mutableStateOf(false)}
+    var attempt by remember(photoKey,session,lifecycle){mutableStateOf(0L)}
+    DisposableEffect(lifecycle,photoKey,session){
         val observer=LifecycleEventObserver{_,event->
-            if(event==Lifecycle.Event.ON_PAUSE){visible=false;requested=false;failed=false;attempt++}
+            if(event==Lifecycle.Event.ON_PAUSE){visible=false;requested=false;attempt++}
             else if(event==Lifecycle.Event.ON_RESUME)visible=true
         }
         lifecycle.addObserver(observer)
         onDispose{lifecycle.removeObserver(observer)}
     }
-    val automatic=explicitOpen||policy=="any"||(policy=="unmetered"&&unmetered)
-    if(visible&&session!=null&&!failed&&(automatic||requested)){
-        val restricted=!explicitOpen&&policy=="unmetered"&&!requested
-        val ticket=attempt
-        androidx.compose.runtime.key(key,session,restricted,ticket){
-            content(restricted){
-                if(visible&&attempt==ticket){failed=true;requested=false}
+    if(visible&&session!=null){
+        val activeAutomaticPolicy=policy.takeUnless{explicitOpen||requested}
+        val permitted=activeAutomaticPolicy==null||activeAutomaticPolicy=="any"||
+            (activeAutomaticPolicy=="unmetered"&&path.eligible)
+        val restricted=activeAutomaticPolicy=="unmetered"
+        val retry:()->Unit={attempt++;requested=true}
+        if(permitted){
+            // Give each load its own state. Errors from a removed Coil painter
+            // cannot block a fresh request or clear a later explicit tap.
+            androidx.compose.runtime.key(photoKey,session,explicitOpen,activeAutomaticPolicy,path.revision.takeIf{restricted},attempt){
+                var failed by remember{mutableStateOf(false)}
+                if(failed)TextButton(onClick=retry){Text("Try loading photo")}
+                else content(restricted){failed=true}
             }
+        }else{
+            TextButton(onClick=retry){Text("Load photo")}
         }
-    }else if(visible&&session!=null){
-        TextButton(onClick={attempt++;requested=true;failed=false}){Text(if(failed)"Try loading photo" else "Load photo")}
     }
 }
