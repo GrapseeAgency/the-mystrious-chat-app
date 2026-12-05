@@ -68,7 +68,8 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
     var previewing by remember(bound, subject, epoch) { mutableStateOf(false) }
     var pickerEpoch by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var error by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
-    var confirmRemoval by remember(bound, subject, epoch) { mutableStateOf(false) }
+    var removalRevision by remember(bound, subject, epoch) { mutableStateOf<Long?>(null) }
+    var receiptFence by remember(bound, subject, epoch) { mutableStateOf(UUID.randomUUID()) }
 
     fun stopPlayback() {
         playback?.cancel(); playback = null; playing = false; previewing = false
@@ -93,9 +94,11 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
     }
 
     suspend fun refresh() {
+        val fence = receiptFence
         val fresh = bound.profileSoundtrack(subject).getOrNull()
         currentCoroutineContext().ensureActive()
-        if (!foreground()) return
+        if (!foreground() || action != null || receiptFence != fence) return
+        if (fresh?.settings?.revision != removalRevision) removalRevision = null
         if (receipt?.clip != fresh?.clip) stopPlayback()
         if (candidate == null && receipt?.settings?.revision != fresh?.settings?.revision) {
             visibility = fresh?.settings?.visibility ?: "private"
@@ -109,10 +112,16 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
         if (uri != null && launched != null && launched == epoch && current() && own &&
             receipt?.settings?.canUpload == true && action == null) {
             stopPlayback()
+            receiptFence = UUID.randomUUID()
             action = scope.launch {
                 try {
                     val bytes = readSoundtrack(context, uri)
-                    if (current()) { candidate = bytes; uploadKey = UUID.randomUUID().toString(); error = null }
+                    if (current()) {
+                        candidate = bytes
+                        uploadKey = UUID.randomUUID().toString()
+                        visibility = "private"
+                        error = null
+                    }
                 } catch (cancelled: CancellationException) { throw cancelled }
                 catch (e: Exception) { if (current()) error = e.message ?: "The file couldn’t be read." }
                 finally { if (action === currentCoroutineContext()[Job]) action = null }
@@ -120,18 +129,21 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
         }
     }
 
-    fun save(remove:Boolean=false,sharingOnly:Boolean=false,onlyMe:Boolean=false) {
+    fun save(remove:Boolean=false,sharingOnly:Boolean=false,onlyMe:Boolean=false,reviewedRevision:Long?=null) {
         val settings = receipt?.settings ?: return
         val bytes = candidate
         val key = uploadKey
         val existing = receipt?.clip
         val desiredVisibility=if(remove||onlyMe)"private" else visibility
         if (!foreground() || !own || action != null) return
+        if (remove && reviewedRevision != settings.revision) return
         if(sharingOnly&&(!settings.hasRecording||(desiredVisibility=="connections"&&!settings.canUpload)))return
         if(!remove&&!sharingOnly&&(!settings.canUpload||bytes==null||key==null))return
         stopPlayback()
+        receiptFence = UUID.randomUUID()
         action = scope.launch {
             try {
+                if (!foreground()) return@launch
                 val saved=if(sharingOnly){
                     bound.updateProfileSoundtrackVisibility(desiredVisibility,settings.revision).getOrThrow().also{
                         require(existing==null||it.clip?.path==existing.path||it.settings?.canUpload==false)
@@ -141,6 +153,7 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                         val encoded=withContext(Dispatchers.Default){
                             "data:audio/wav;base64," + Base64.encodeToString(checkNotNull(bytes),Base64.NO_WRAP)
                         }
+                        if (!foreground()) return@launch
                         bound.stageNativeVoiceBio(encoded,checkNotNull(key)).getOrThrow()
                     }
                     if(!foreground())return@launch
@@ -166,7 +179,10 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
     }
     DisposableEffect(bound, subject, epoch, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) stopPlayback()
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                removalRevision = null
+                stopPlayback()
+            }
         }
         lifecycle.addObserver(observer)
         onDispose {
@@ -225,8 +241,15 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                             Text(if (previewing) "Stop private preview" else "Preview on this device")
                         }
                         Row {
-                            Button(enabled = action == null, onClick = { save() }) { Text("Publish custom audio") }
-                            TextButton(enabled = action == null, onClick = { stopPlayback(); candidate = null; uploadKey = null }) { Text("Discard") }
+                            Button(enabled = action == null, onClick = { save() }) {
+                                Text(if (visibility == "connections") "Publish to connections" else "Save private audio")
+                            }
+                            TextButton(enabled = action == null, onClick = {
+                                stopPlayback()
+                                candidate = null
+                                uploadKey = null
+                                visibility = receipt?.settings?.visibility ?: "private"
+                            }) { Text("Discard") }
                         }
                     }
                 } else if (clip != null && visibility != settings.visibility) {
@@ -239,16 +262,18 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                     TextButton(enabled=action==null,onClick={save(sharingOnly=true,onlyMe=true)}){Text("Keep audio, make private")}
                 }
             }
-            if (settings.hasRecording) TextButton(enabled = action == null, onClick = { confirmRemoval = true }) { Text("Remove custom audio") }
+            if (settings.hasRecording && candidate == null) TextButton(enabled = action == null, onClick = {
+                if (foreground() && candidate == null) removalRevision = settings.revision
+            }) { Text("Remove custom audio") }
         }
         if (action != null) Text("Working…", color = BotanicalChrome.muted)
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     }
-    if (confirmRemoval) AlertDialog(
-        onDismissRequest = { confirmRemoval = false },
+    removalRevision?.let { reviewed -> AlertDialog(
+        onDismissRequest = { removalRevision = null },
         title = { Text("Remove custom audio?") },
         text = { Text("This removes the file from your profile.") },
-        confirmButton = { TextButton(onClick = { confirmRemoval = false; save(remove = true) }) { Text("Remove") } },
-        dismissButton = { TextButton(onClick = { confirmRemoval = false }) { Text("Cancel") } },
-    )
+        confirmButton = { TextButton(onClick = { removalRevision = null; save(remove = true, reviewedRevision = reviewed) }) { Text("Remove") } },
+        dismissButton = { TextButton(onClick = { removalRevision = null }) { Text("Cancel") } },
+    ) }
 }

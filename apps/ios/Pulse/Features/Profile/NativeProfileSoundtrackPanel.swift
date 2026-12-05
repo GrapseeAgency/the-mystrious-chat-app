@@ -13,7 +13,8 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var visibility = "private"
     @State private var pickerOpen = false
     @State private var pickerEpoch: UUID?
-    @State private var removeConfirmation = false
+    @State private var removalRevision: Int?
+    @State private var receiptFence = UUID()
     @State private var error: String?
     @State private var action: Task<Void, Never>?
     @State private var playback: Task<Void, Never>?
@@ -55,8 +56,15 @@ struct NativeProfileSoundtrackPanel: View {
                                 else if let candidate { audition(candidate) }
                             }.disabled(action != nil || (playback != nil && !previewing))
                             HStack {
-                                Button("Publish custom audio") { save(settings) }.buttonStyle(.borderedProminent)
-                                Button("Discard") { stopPlayback(); candidate = nil; uploadKey = nil }
+                                Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
+                                    save(settings)
+                                }.buttonStyle(.borderedProminent)
+                                Button("Discard") {
+                                    stopPlayback()
+                                    candidate = nil
+                                    uploadKey = nil
+                                    visibility = receipt.settings?.visibility ?? "private"
+                                }
                             }.disabled(action != nil)
                         } else if receipt.clip != nil && visibility != settings.visibility {
                             Button("Update sharing") { save(settings, sharingOnly: true) }.disabled(action != nil)
@@ -68,8 +76,9 @@ struct NativeProfileSoundtrackPanel: View {
                             Button("Keep audio, make private"){save(settings,sharingOnly:true,onlyMe:true)}.disabled(action != nil)
                         }
                     }
-                    if settings.hasRecording {
-                        Button("Remove custom audio", role: .destructive) { removeConfirmation = true }.disabled(action != nil)
+                    if settings.hasRecording, candidate == nil {
+                        Button("Remove custom audio", role: .destructive) { removalRevision = settings.revision }
+                            .disabled(action != nil || scenePhase != .active)
                     }
                 }
                 if action != nil { ProgressView("Working…") }
@@ -86,10 +95,15 @@ struct NativeProfileSoundtrackPanel: View {
             case .failure: error = "The file couldn’t be selected."
             }
         }
-        .confirmationDialog("Remove custom audio?", isPresented: $removeConfirmation) {
-            Button("Remove", role: .destructive) { if let settings = receipt?.settings { save(settings, remove: true) } }
+        .confirmationDialog("Remove custom audio?", isPresented: Binding(
+            get: { removalRevision != nil },
+            set: { if !$0 { removalRevision = nil } }
+        ), presenting: removalRevision) { reviewed in
+            Button("Remove", role: .destructive) {
+                if let settings = receipt?.settings { save(settings, remove: true, reviewedRevision: reviewed) }
+            }
             Button("Cancel", role: .cancel) {}
-        } message: { Text("This removes the file from your profile.") }
+        } message: { _ in Text("This removes the file from your profile.") }
         .task(id: "\(session.sessionGeneration):\(subject):\(scenePhase)") {
             let epoch = session.sessionGeneration, api = session.api
             guard scenePhase == .active else { return }
@@ -99,15 +113,19 @@ struct NativeProfileSoundtrackPanel: View {
             }
         }
         .modifier(PulseProfileOutputProtection(stop:stopPlayback))
-        .onChange(of: scenePhase) { _, value in if value != .active { stopPlayback() } }
+        .onChange(of: scenePhase) { _, value in
+            if value != .active { removalRevision = nil; stopPlayback() }
+        }
         .onDisappear { reset() }
         .onChange(of: session.sessionGeneration) { _, _ in reset() }
         .onChange(of: subject) { _, _ in reset() }
     }
 
     private func refresh(_ epoch: UUID, api: PulseAPIClient) async {
+        let fence = receiptFence
         let next = try? await api.profileSoundtrack(subject: subject)
-        guard current(epoch, api), scenePhase == .active, action == nil else { return }
+        guard current(epoch, api), scenePhase == .active, action == nil, receiptFence == fence else { return }
+        if next?.settings?.revision != removalRevision { removalRevision = nil }
         if receipt?.clip != next?.clip { stopPlayback() }
         if candidate == nil && receipt?.settings?.revision != next?.settings?.revision {
             visibility = next?.settings?.visibility ?? "private"
@@ -118,6 +136,7 @@ struct NativeProfileSoundtrackPanel: View {
     private func importFile(_ url: URL, epoch: UUID) {
         let api = session.api
         stopPlayback(); error = nil
+        receiptFence = UUID()
         action = Task {
             defer { if current(epoch, api) { action = nil } }
             do {
@@ -125,6 +144,7 @@ struct NativeProfileSoundtrackPanel: View {
                 guard current(epoch, api) else { return }
                 candidate = bytes
                 uploadKey = UUID().uuidString.lowercased()
+                visibility = "private"
             } catch { if current(epoch, api) { self.error = "Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds." } }
         }
     }
@@ -146,17 +166,20 @@ struct NativeProfileSoundtrackPanel: View {
         return try ProfileSoundtrackWav.normalize(bytes)
     }
 
-    private func save(_ settings:ProfileSoundtrackReceipt.Settings,remove:Bool=false,sharingOnly:Bool=false,onlyMe:Bool=false) {
+    private func save(_ settings:ProfileSoundtrackReceipt.Settings,remove:Bool=false,sharingOnly:Bool=false,onlyMe:Bool=false,reviewedRevision:Int?=nil) {
         let desired=remove || onlyMe ? "private" : visibility
         guard own,action==nil,scenePhase == .active else{return}
+        if remove, reviewedRevision != settings.revision { return }
         if sharingOnly{guard settings.hasRecording,desired=="private" || settings.canUpload else{return}}
         else if !remove && !settings.canUpload{return}
         let api=session.api,epoch=session.sessionGeneration
         let selected=candidate,key=uploadKey,previous=receipt?.clip
         stopPlayback(); error = nil
+        receiptFence = UUID()
         action = Task {
             defer { if current(epoch, api) { action = nil } }
             do {
+                guard current(epoch,api),scenePhase == .active else{return}
                 let next:ProfileSoundtrackReceipt
                 if sharingOnly{
                     next=try await api.updateProfileSoundtrackVisibility(desired,revision:settings.revision)
@@ -248,6 +271,7 @@ struct NativeProfileSoundtrackPanel: View {
     private func reset() {
         stopPlayback(); action?.cancel(); action = nil
         receipt = nil; candidate = nil; uploadKey = nil; pickerEpoch = nil
-        visibility = "private"; pickerOpen = false; removeConfirmation = false; error = nil
+        receiptFence = UUID()
+        visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
     }
 }
