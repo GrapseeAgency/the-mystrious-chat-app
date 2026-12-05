@@ -2342,8 +2342,10 @@ public final class PulseSession: ObservableObject {
         engine.onBadgeRefresh = { [weak self] in
             guard let self, self.ready, self.generation == readHintEpoch, let store = self.store else { return false }
             let epoch = self.generation, inboxRevision = self.inboxRefreshTick, liveRevision = self.realtimeRefreshTick
-            return await PulsePushNotifications.refreshUnreadBadge(using: self.api, store: store, isCurrent: {
-                self.generation == epoch && self.inboxRefreshTick == inboxRevision && self.realtimeRefreshTick == liveRevision
+            let client = self.api
+            return await PulsePushNotifications.refreshUnreadBadge(using: client, store: store, isCurrent: {
+                self.ownsSignedRoomRead(client, generation: epoch, store: store) &&
+                    self.inboxRefreshTick == inboxRevision && self.realtimeRefreshTick == liveRevision
             }, onSnapshot: { rooms in
                 self.publishInboxSnapshot(rooms, epoch: epoch)
             })
@@ -2647,22 +2649,25 @@ public final class PulseSession: ObservableObject {
             defer { if self.generation == epoch { self.notificationRefreshTask = nil } }
             var failures = 0
             repeat {
-                guard !Task.isCancelled, self.ready, self.isForeground, self.generation == epoch else { return }
+                guard !Task.isCancelled, self.ready, self.isForeground,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 // Batch read/socket bursts before a full-inbox query. Capture
                 // the revision AFTER the delay; do not debounce cancellation or
                 // weaken the Retry-After sleep below.
                 do { try await Task.sleep(nanoseconds: 500_000_000) }
                 catch { return }
-                guard !Task.isCancelled, self.ready, self.isForeground, self.generation == epoch else { return }
+                guard !Task.isCancelled, self.ready, self.isForeground,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 let revision = self.notificationRefreshRevision
                 let inboxRevision = self.inboxRefreshTick, liveRevision = self.realtimeRefreshTick
                 let result = await PulsePushNotifications.refreshUnreadBadgeState(using: client, store: store, isCurrent: {
-                    self.ready && self.isForeground && self.generation == epoch && self.viewer?.id == client.userId &&
+                    self.ready && self.isForeground && self.ownsSignedRoomRead(client, generation: epoch, store: store) &&
                         self.inboxRefreshTick == inboxRevision && self.realtimeRefreshTick == liveRevision
                 }, failures: failures + 1, onSnapshot: { rooms in
                     self.publishInboxSnapshot(rooms, epoch: epoch)
                 })
-                guard !Task.isCancelled, self.ready, self.isForeground, self.generation == epoch else { return }
+                guard !Task.isCancelled, self.ready, self.isForeground,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 if !result.complete, let delay = result.retryDelay {
                     failures = min(failures + 1, 7)
                     // A concurrent invalidation stays coalesced, but must not

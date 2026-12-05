@@ -156,15 +156,30 @@ public enum PulsePushNotifications {
     static func reconcileDeliveredMessages(using client: PulseAPIClient, isCurrent: () -> Bool,
                                             failures: Int = 1) async -> PulseMessageAlertReconciliation {
         let center = UNUserNotificationCenter.current()
-        let alerts = await center.deliveredNotifications().compactMap { notification -> PulseDeliveredMessageAlert? in
+        let origin = client.baseURL.absoluteString
+        let observed = await center.deliveredNotifications().compactMap { notification -> (PulseDeliveredMessageAlert, Date)? in
             let info = notification.request.content.userInfo
-            guard !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: client.baseURL.absoluteString) else { return nil }
-            return PulseDeliveredMessageAlert(identifier: notification.request.identifier,
-                userInfo: info, owner: client.userId)
+            guard !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: origin),
+                  let alert = PulseDeliveredMessageAlert(identifier: notification.request.identifier,
+                    userInfo: info, owner: client.userId) else { return nil }
+            return (alert, notification.date)
         }
-        return await reconcileDeliveredMessageAlerts(alerts, isCurrent: isCurrent, failures: failures,
+        let originals = Dictionary(observed.map { ($0.0.identifier, $0) }, uniquingKeysWith: {
+            $0.1 < $1.1 ? $1 : $0
+        })
+        return await reconcileDeliveredMessageAlerts(originals.values.map { $0.0 }, isCurrent: isCurrent, failures: failures,
             unread: { room, message in
                 try await client.notificationMessageUnread(conversationId: room, messageId: message)
+            }, confirmDelivery: { id in
+                guard let (expected, delivery) = originals[id], isCurrent() else { return false }
+                let latest = await center.deliveredNotifications()
+                guard !Task.isCancelled, isCurrent() else { return false }
+                guard let now = latest.first(where: { $0.request.identifier == id }) else { return false }
+                let info = now.request.content.userInfo
+                guard now.date == delivery, !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: origin),
+                      let alert = PulseDeliveredMessageAlert(identifier: id, userInfo: info, owner: client.userId),
+                      alert.room == expected.room, alert.message == expected.message else { return false }
+                return true
             }, remove: { center.removeDeliveredNotifications(withIdentifiers: [$0]) })
     }
 
@@ -172,6 +187,7 @@ public enum PulsePushNotifications {
     static func reconcileDeliveredMessageAlerts(_ alerts: [PulseDeliveredMessageAlert],
         isCurrent: () -> Bool, failures: Int = 1,
         unread: (String, String) async throws -> Bool,
+        confirmDelivery: ((String) async -> Bool)? = nil,
         remove: (String) -> Void) async -> PulseMessageAlertReconciliation {
         var result = PulseMessageAlertReconciliation(complete: true, retryDelay: nil)
         for alert in alerts {
@@ -184,7 +200,17 @@ public enum PulsePushNotifications {
                 guard !Task.isCancelled, isCurrent() else {
                     return PulseMessageAlertReconciliation(complete: false, retryDelay: nil)
                 }
-                if !remainsUnread { remove(alert.identifier) }
+                if !remainsUnread {
+                    if let confirmDelivery, !(await confirmDelivery(alert.identifier)) {
+                        result.complete = false
+                        result.retryDelay = max(result.retryDelay ?? 0, 1)
+                        continue
+                    }
+                    guard !Task.isCancelled, isCurrent() else {
+                        return PulseMessageAlertReconciliation(complete: false, retryDelay: nil)
+                    }
+                    remove(alert.identifier)
+                }
             } catch {
                 result.complete = false
                 if let delay = PulseVisibleReadRetry.delay(after: error, failures: failures) {

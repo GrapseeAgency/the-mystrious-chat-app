@@ -484,6 +484,9 @@ interface PulseRepository {
         owner: app.pulse.domain.sync.NotificationReplyOwner): Result<SendReceipt> =
         Result.failure(IllegalStateException("Open the original account to reply"))
     suspend fun markRead(conversationId: String): Result<Unit>
+    /** Bind a notification proof to the account that may open or retract the alert. */
+    fun boundMessageNotificationProofs(): PulseRepository? = this
+
     /** Displayed server message boundary; never acknowledge unseen arrivals. */
     suspend fun notificationMessageUnread(conversationId: String, messageId: String): Result<Boolean> =
         Result.failure(UnsupportedOperationException("Notification state is unavailable"))

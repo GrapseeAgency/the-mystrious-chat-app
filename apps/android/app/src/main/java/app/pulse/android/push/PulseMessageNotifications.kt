@@ -37,8 +37,11 @@ object PulseMessageNotifications {
 
     suspend fun reconcile(context: Context, repository: PulseRepository, isCurrent: suspend () -> Boolean): Boolean {
         if (Build.VERSION.SDK_INT < 23) return true // No supported active-notification query on API 21/22.
-        val owner = repository.viewerId ?: return false
-        val epoch = repository.attachmentSessionKey() ?: return false
+        val proofApi = repository.boundMessageNotificationProofs() ?: return false
+        val owner = proofApi.viewerId ?: return false
+        val epoch = proofApi.attachmentSessionKey() ?: return false
+        fun proofIsCurrent() = proofApi.attachmentSessionKey() == epoch &&
+            repository.viewerId == owner && repository.attachmentSessionKey() == epoch
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         // A failed system-service query is not evidence of an empty tray.
         // Keep the durable worker pending just as for an unknown server proof.
@@ -47,17 +50,26 @@ object PulseMessageNotifications {
         val clearedConversations = mutableSetOf<String>()
         for (alert in alerts) {
             currentCoroutineContext().ensureActive()
-            if (!isCurrent() || repository.viewerId != owner || repository.attachmentSessionKey() != epoch) return false
+            if (!isCurrent() || !proofIsCurrent()) return false
             val identity = MessageNotificationIdentity.parse(alert.tag) ?: continue
             if (identity.ownerId != owner) continue
-            val unread = repository.notificationMessageUnread(identity.conversationId, identity.messageId).getOrNull()
+            val unread = proofApi.notificationMessageUnread(identity.conversationId, identity.messageId).getOrNull()
             if (unread == null) complete = false
             if (unread == false) {
                 currentCoroutineContext().ensureActive()
-                if (!isCurrent() || repository.viewerId != owner || repository.attachmentSessionKey() != epoch) return false
-                // The exact tag cannot address a newer message arriving while the proof was fetched.
-                manager.cancel(alert.tag, alert.id)
-                clearedConversations.add(identity.conversationId)
+                if (!isCurrent() || !proofIsCurrent()) return false
+                // A same-tag replacement is a new delivery, even if it is
+                // for the same message. Check and cancel under our posting lock.
+                val cleared = synchronized(this) {
+                    if (!proofIsCurrent()) return@synchronized false
+                    val latest = runCatching { manager.activeNotifications.toList() }.getOrNull()
+                        ?: return@synchronized false
+                    val candidate = latest.firstOrNull { it.tag == alert.tag && it.id == alert.id }
+                    if (candidate != null && candidate.postTime != alert.postTime) return@synchronized false
+                    if (candidate != null) manager.cancel(alert.tag, alert.id)
+                    true
+                }
+                if (cleared) clearedConversations.add(identity.conversationId) else complete = false
             }
         }
         // R77 - the per-conversation group summaries die once their LAST unread
@@ -65,7 +77,7 @@ object PulseMessageNotifications {
         // unread children would be a silent attention loss).
         for (conversationId in clearedConversations) {
             currentCoroutineContext().ensureActive()
-            if (!isCurrent() || repository.viewerId != owner || repository.attachmentSessionKey() != epoch) return false
+            if (!isCurrent() || !proofIsCurrent()) return false
             if (!runCatching { clearEmptySummary(manager, owner, conversationId) }.getOrDefault(false)) complete = false
         }
         return complete

@@ -5657,8 +5657,30 @@ class PulseRepositoryImpl constructor(
     override suspend fun readStateSnapshot(conversationId: String, threadId: String?, topicId: String?): Result<Int> =
         ownedPeerRequest { api.readStateSnapshot(conversationId, it, threadId, topicId) }
 
-    override suspend fun notificationMessageUnread(conversationId: String, messageId: String): Result<Boolean> =
-        ownedPeerRequest { api.notificationMessageUnread(conversationId, it, messageId) }
+    override fun boundMessageNotificationProofs(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override val viewerId: String get() = binding.account.owner
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundMessageNotificationProofs(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun notificationMessageUnread(conversationId: String, messageId: String): Result<Boolean> =
+                signedMessageNotificationProof(binding, conversationId, messageId)
+        }
+    }
+
+    override suspend fun notificationMessageUnread(conversationId: String, messageId: String): Result<Boolean> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in notification session"))
+        return signedMessageNotificationProof(binding, conversationId, messageId)
+    }
+
+    private suspend fun signedMessageNotificationProof(
+        binding: SignedGatewayBinding, room: String, message: String,
+    ): Result<Boolean> {
+        requireSignedRoomRead(binding)
+        val response = inSignedGateway(binding) { it.notificationMessageUnread(room, binding.account.owner, message) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(response)
+    }
 
     override suspend fun readScopeState(conversationId: String, threadId: String?, topicId: String?): Result<app.pulse.domain.model.ReadScopeState> =
         ownedPeerRequest { api.readScopeState(conversationId, it, threadId, topicId) }.map { snapshot ->

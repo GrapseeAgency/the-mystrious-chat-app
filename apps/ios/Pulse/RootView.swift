@@ -982,9 +982,10 @@ struct RootView: View {
             }
             func messageCurrent() -> Bool {
                 guard let messageTap else { return true }
-                return !Task.isCancelled && linkedRoomTicket == ticket && session.sessionGeneration == epoch &&
+                return !Task.isCancelled && linkedRoomTicket == ticket &&
+                    session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) &&
                     session.roomNavigationGeneration == navigation && tab == originTab && session.ready &&
-                    session.viewer?.id == messageTap.owner && session.api.baseURL == api.baseURL &&
+                    session.viewer?.id == messageTap.owner &&
                     scenePhase == .active && !appLock.needsLock && messageTap.expires > Date()
             }
             func callCurrent(_ alert: PulseNativeCallAlert) -> Bool {

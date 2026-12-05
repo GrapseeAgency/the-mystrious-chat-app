@@ -857,7 +857,8 @@ public struct PulseAPIClient: Sendable {
             let notificationStateVersion: Int; let conversationId: String; let userId: String
             let messageId: String; let messageUnread: Bool
         }
-        let proof = try await get("/api/conversations/\(q(conversationId))/read-state?userId=\(q(userId))&messageId=\(q(messageId))", as: Proof.self)
+        let proof: Proof = try await signedFreshRead("/api/conversations/\(q(conversationId))/read-state?userId=\(q(userId))&messageId=\(q(messageId))")
+        try Task.checkCancellation()
         guard proof.notificationStateVersion == 1, proof.userId == userId, proof.conversationId == conversationId,
               proof.messageId == messageId else { throw Failure(kind: .validation, message: "Notification state was not confirmed.") }
         return proof.messageUnread

@@ -930,7 +930,7 @@ class PulseApi(
     /** Only a bound, explicit negative proof may retire a delivered notification. */
     suspend fun notificationMessageUnread(conversationId: String, userId: String, messageId: String): PulseResult<Boolean> {
         fun q(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
-        return get("/api/conversations/${q(conversationId)}/read-state?userId=${q(userId)}&messageId=${q(messageId)}") { raw ->
+        return get("/api/conversations/${q(conversationId)}/read-state?userId=${q(userId)}&messageId=${q(messageId)}", fresh = true) { raw ->
             val fields = PulseJson.parseToJsonElement(raw) as? JsonObject
             requireReadContract(fields?.get("notificationStateVersion") == JsonPrimitive(1) &&
                 fields?.get("conversationId") == JsonPrimitive(conversationId) && fields?.get("userId") == JsonPrimitive(userId) &&

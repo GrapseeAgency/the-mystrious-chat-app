@@ -534,13 +534,15 @@ internal fun MirrorRoot(
             allowNativeAlertNavigation &&
             callAlertLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
             alert.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl))
-        fun currentMessage() = !request.messageNotification || (allowNativeAlertNavigation &&
+        val messageProofApi = if (request.messageNotification) api.boundMessageNotificationProofs() else null
+        fun currentMessage() = !request.messageNotification || (messageProofApi != null &&
+            messageProofApi.attachmentSessionKey() == request.ownerEpoch && allowNativeAlertNavigation &&
             callAlertLifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
         if(!currentAlert() || !currentMessage()){roomOpenRequest=null;return@LaunchedEffect}
         try {
             if (request.messageNotification) {
                 val messageId = requireNotNull(request.jumpId)
-                val unread = api.notificationMessageUnread(request.id, messageId).getOrThrow()
+                val unread = requireNotNull(messageProofApi).notificationMessageUnread(request.id, messageId).getOrThrow()
                 currentCoroutineContext().ensureActive()
                 if (!currentMessage() || !request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) return@LaunchedEffect
                 if (!unread) {
