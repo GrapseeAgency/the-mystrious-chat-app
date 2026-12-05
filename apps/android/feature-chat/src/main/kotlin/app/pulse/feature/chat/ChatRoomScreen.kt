@@ -522,8 +522,20 @@ fun ChatRoomScreen(
     }
 
     // Downloaded file hand-off - system viewer or share sheet (spec row 9).
+    val documentLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(viewModel, documentLifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) viewModel.cancelDocumentOpen()
+        }
+        documentLifecycle.addObserver(observer)
+        onDispose { documentLifecycle.removeObserver(observer); viewModel.cancelDocumentOpen() }
+    }
     LaunchedEffect(state.openedFile) {
         val file = state.openedFile ?: return@LaunchedEffect
+        if (!documentLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+            viewModel.cancelDocumentOpen(); return@LaunchedEffect
+        }
+        if (!viewModel.claimOpenedFile(file)) return@LaunchedEffect
         runCatching {
             val intent = if (file.share) {
                 MediaSupport.buildShareIntent(context, file.path, file.mime, null)
@@ -531,8 +543,7 @@ fun ChatRoomScreen(
                 MediaSupport.buildOpenIntent(context, file.path, file.mime)
             }
             context.startActivity(intent)
-        }
-        viewModel.consumeOpenedFile()
+        }.onFailure { file.copy.discard() }
     }
 
     // Attachment pickers - photo picker + system documents (spec row 9).

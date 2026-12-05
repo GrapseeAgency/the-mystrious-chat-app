@@ -338,6 +338,88 @@ enum PulseMediaOpener {
         }
     }
 
+    /// Read the exact message through the room endpoint even when cached wire
+    /// data still carries a legacy upload filename. Never chase that filename.
+    nonisolated static func scopedDocument(_ message: WireChatMessage, client: PulseAPIClient) async throws -> URL {
+        let unavailable = PulseAPIClient.Failure(kind: .validation, message: "Document unavailable.")
+        guard let path = message.filePath, message.kind == "file", message.deletedAt == nil, message.viewOnce != true,
+              message.expiresAt.map({ PulseFormat.date($0).map { $0 > Date() } ?? false }) ?? true,
+              message.conversationId.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
+              !message.id.hasPrefix("local_"),
+              message.id.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
+              let credential = client.authToken, !credential.isEmpty else { throw unavailable }
+        let route = "/api/v2/rooms/\(message.conversationId)/attachments/\(message.id)"
+        let prefix = "/api/uploads/"
+        let legacy = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
+        guard path == route || legacy.range(of: #"^[a-f0-9]{32}[.](pdf|zip|txt|csv|bin)$"#, options: .regularExpression) != nil,
+              let url = URL(string: route, relativeTo: client.baseURL)?.absoluteURL,
+              url.scheme == "https", url.host == client.baseURL.host, url.port == client.baseURL.port,
+              url.user == nil, url.fragment == nil else { throw unavailable }
+        let limit = Int64(PulseMediaSupport.maxDocumentBytes)
+        let expectedBytes = message.fileSize.map { Int64($0) }
+        if let size = expectedBytes, !(1...limit).contains(size) { throw unavailable }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+        request.setValue("Bearer " + credential, forHTTPHeaderField: "Authorization")
+        request.setValue("no-store", forHTTPHeaderField: "Cache-Control")
+        request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil; configuration.httpCookieStorage = nil; configuration.httpShouldSetCookies = false
+        configuration.timeoutIntervalForResource = 22
+        let network = URLSession(configuration: configuration, delegate: ChatDocumentNoRedirect(), delegateQueue: nil)
+        defer { network.invalidateAndCancel() }
+        let (stream, response) = try await network.bytes(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200,
+              response.expectedContentLength <= limit else { throw unavailable }
+        if let size = expectedBytes, response.expectedContentLength >= 0, response.expectedContentLength != size { throw unavailable }
+        let ext: String
+        switch response.mimeType?.lowercased() {
+        case "application/pdf": ext = "pdf"
+        case "application/zip": ext = "zip"
+        case "text/plain": ext = "txt"
+        case "text/csv": ext = "csv"
+        case "application/octet-stream": ext = "bin"
+        default: throw unavailable
+        }
+        let base = FileManager.default.temporaryDirectory
+        let before = Date().addingTimeInterval(-1800)
+        if let old = try? FileManager.default.contentsOfDirectory(at: base, includingPropertiesForKeys: [.contentModificationDateKey]) {
+            for entry in old where entry.lastPathComponent.hasPrefix("pulse-chatdoc-") {
+                if let timestamp = try? entry.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate, timestamp < before {
+                    try? FileManager.default.removeItem(at: entry)
+                }
+            }
+        }
+        let directory = base.appendingPathComponent("pulse-chatdoc-" + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        var success = false
+        defer { if !success { try? FileManager.default.removeItem(at: directory) } }
+        let stem = ((message.fileName ?? "document") as NSString).deletingPathExtension
+        let safe = safePreviewName(stem)
+        let local = directory.appendingPathComponent(safe + "." + ext)
+        guard FileManager.default.createFile(atPath: local.path, contents: nil, attributes: [.protectionKey: FileProtectionType.complete]) else { throw unavailable }
+        let file = try FileHandle(forWritingTo: local)
+        defer { try? file.close() }
+        var buffer = Data()
+        buffer.reserveCapacity(32 * 1024)
+        var total: Int64 = 0
+        for try await byte in stream {
+            try Task.checkCancellation()
+            total += 1
+            guard total <= limit, expectedBytes.map({ total <= $0 }) ?? true else { throw unavailable }
+            buffer.append(byte)
+            if buffer.count == 32 * 1024 {
+                try file.write(contentsOf: buffer)
+                buffer.removeAll(keepingCapacity: true)
+            }
+        }
+        guard total > 0, expectedBytes.map({ total == $0 }) ?? true,
+              response.expectedContentLength < 0 || response.expectedContentLength == total else { throw unavailable }
+        if !buffer.isEmpty { try file.write(contentsOf: buffer) }
+        try Task.checkCancellation()
+        success = true
+        return local
+    }
+
     static func safePreviewName(_ name: String) -> String {
         let clean = name.components(separatedBy: .controlCharacters).joined()
             .replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: "\\", with: "-")
@@ -527,5 +609,105 @@ private struct SingleUsePhoto: View {
             } catch { if !Task.isCancelled { failed = true } }
         }
         .onDisappear { image = nil }
+    }
+}
+
+private final class ChatDocumentNoRedirect: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    willPerformHTTPRedirection response: HTTPURLResponse, newRequest: URLRequest,
+                    completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
+
+@MainActor
+struct SignedChatDocumentButton<LabelContent: View>: View {
+    private struct Source: Equatable {
+        let scope: PulseProfileSignedScope
+        let message: String
+        let path: String
+        let expiry: String?
+    }
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    @ViewBuilder var label: (Bool) -> LabelContent
+    @Environment(\.scenePhase) private var phase
+    @State private var task: Task<Void, Never>?
+    @State private var attempt: UUID?
+    @State private var target: QuickLookTarget?
+    @State private var failure = false
+
+    private var source: Source? {
+        guard phase == .active, session.ready, session.isForeground, message.kind == "file",
+              message.deletedAt == nil, message.viewOnce != true,
+              message.expiresAt.map({ PulseFormat.date($0).map { $0 > Date() } ?? false }) ?? true,
+              let path = message.filePath,
+              let signed = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
+                                                   subject: message.conversationId) else { return nil }
+        return Source(scope: signed, message: message.id, path: path, expiry: message.expiresAt)
+    }
+
+    var body: some View {
+        Button(action: open) { label(attempt != nil) }
+            .buttonStyle(.plain)
+            .disabled(attempt != nil || source == nil)
+            .accessibilityValue(attempt == nil ? "" : "Downloading")
+            .sheet(item: $target) { item in
+                QuickLookView(url: item.url)
+                    .ignoresSafeArea()
+                    .onAppear { session.setTransientReadObscured(item.id, true) }
+                    .onDisappear {
+                        session.setTransientReadObscured(item.id, false)
+                        try? FileManager.default.removeItem(at: item.url.deletingLastPathComponent())
+                    }
+            }
+            .alert("Couldn't download the file", isPresented: $failure) { Button("OK", role: .cancel) {} }
+            .onChange(of: source) { _, _ in retire() }
+            .onDisappear { retire() }
+            .task(id: message.expiresAt) {
+                guard let timestamp = message.expiresAt, let expiry = PulseFormat.date(timestamp) else { return }
+                while !Task.isCancelled {
+                    let wait = expiry.timeIntervalSinceNow
+                    if wait <= 0 { retire(); return }
+                    do { try await Task.sleep(nanoseconds: UInt64(min(wait, 3600) * 1_000_000_000)) } catch { return }
+                }
+            }
+    }
+
+    private func open() {
+        guard task == nil, let source else { return }
+        let client = session.api
+        let identity = UUID()
+        let snapshot = message
+        attempt = identity
+        failure = false
+        task = Task {
+            defer { if attempt == identity { attempt = nil; task = nil } }
+            var local: URL?
+            defer {
+                if let local { try? FileManager.default.removeItem(at: local.deletingLastPathComponent()) }
+            }
+            do {
+                local = try await PulseMediaOpener.scopedDocument(snapshot, client: client)
+                guard !Task.isCancelled, attempt == identity, self.source == source, let prepared = local else { return }
+                if let current = try? session.store?.message(id: source.message),
+                   current.deletedAt != nil || current.filePath != source.path ||
+                   (current.expiresAt.map { PulseFormat.date($0).map { $0 <= Date() } ?? true } ?? false) { return }
+                if let root = snapshot.parentId, session.threadAccessDenied(rootId: root) { return }
+                target = QuickLookTarget(url: prepared)
+                local = nil
+            } catch {
+                if !Task.isCancelled, attempt == identity, self.source == source { failure = true }
+            }
+        }
+    }
+
+    private func retire() {
+        task?.cancel(); task = nil; attempt = nil; failure = false
+        if let target {
+            session.setTransientReadObscured(target.id, false)
+            try? FileManager.default.removeItem(at: target.url.deletingLastPathComponent())
+        }
+        target = nil
     }
 }

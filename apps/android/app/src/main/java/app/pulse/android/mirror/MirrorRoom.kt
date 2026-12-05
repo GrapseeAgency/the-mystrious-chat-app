@@ -80,6 +80,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -4837,7 +4838,48 @@ private fun MirrorBubbleRow(
                                 )
                             }
                             message.kind == Message.Kind.FILE && message.filePath != null -> {
+                                val documentEpoch = repository?.attachmentSessionKey()
+                                val documentAccount = remember(repository, documentEpoch, message.conversationId) { repository?.boundChatDocuments() }
+                                val documentLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+                                val documentContext = androidx.compose.ui.platform.LocalContext.current
+                                val documentScope = rememberCoroutineScope()
+                                var documentJob by remember(message.id, message.filePath, documentAccount) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+                                var documentError by remember(message.id, message.filePath, documentAccount) { mutableStateOf(false) }
+                                fun mayOpen() = documentEpoch != null && documentAccount?.attachmentSessionKey() == documentEpoch &&
+                                    documentLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+                                    !message.isDeleted && !message.viewOnce &&
+                                    (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+                                DisposableEffect(message.id, message.filePath, message.deletedAt, documentAccount, documentLifecycle) {
+                                    val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+                                        if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) documentJob?.cancel()
+                                    }
+                                    documentLifecycle.addObserver(observer)
+                                    onDispose { documentLifecycle.removeObserver(observer); documentJob?.cancel() }
+                                }
+                                fun openDocument(share: Boolean) {
+                                    val account = documentAccount ?: return
+                                    if (!mayOpen() || documentJob?.isActive == true) return
+                                    documentError = false
+                                    documentJob = documentScope.launch {
+                                        var local: app.pulse.domain.repository.ChatDocumentCopy? = null
+                                        try {
+                                            val prepared = account.openChatDocument(message).getOrThrow()
+                                            local = prepared
+                                            if (!mayOpen()) return@launch
+                                            val intent = if (share) app.pulse.feature.chat.MediaSupport.buildShareIntent(
+                                                documentContext, prepared.path, prepared.mime, null
+                                            ) else app.pulse.feature.chat.MediaSupport.buildOpenIntent(
+                                                documentContext, prepared.path, prepared.mime
+                                            )
+                                            documentContext.startActivity(intent)
+                                            local = null
+                                        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                                        catch (_: Exception) { if (mayOpen()) documentError = true }
+                                        finally { local?.discard(); documentJob = null }
+                                    }
+                                }
                                 Row(
+                                    modifier = Modifier.clickable(enabled = mayOpen() && documentJob?.isActive != true) { openDocument(false) },
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
@@ -4860,12 +4902,20 @@ private fun MirrorBubbleRow(
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                         Text(
-                                            "File - ${(message.fileSize ?: 0L) / 1024} KB",
+                                            when {
+                                                documentJob?.isActive == true -> "Preparing document…"
+                                                documentError -> "Couldn’t open · Tap to retry"
+                                                else -> "File · ${(message.fileSize ?: 0L) / 1024} KB"
+                                            },
                                             color = if (mine) MirrorArt.InkSoft else MirrorArt.Dim,
                                             fontSize = 10.sp,
                                         )
                                     }
                                 }
+                                if (mayOpen()) TextButton(
+                                    onClick = { openDocument(true) },
+                                    enabled = documentJob?.isActive != true,
+                                ) { Text("Share document") }
                                 if (message.body.isNotBlank()) {
                                     Text(
                                         mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),

@@ -824,6 +824,11 @@ interface PulseRepository {
     fun boundChatGif(): PulseRepository? = null
     suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> =
         Result.failure(IllegalStateException("GIF unavailable"))
+    /** Scope a private document hand-off to the original signed-in room. */
+    fun boundChatDocuments(): PulseRepository? = null
+    suspend fun openChatDocument(message: app.pulse.domain.model.Message): Result<ChatDocumentCopy> =
+        Result.failure(IllegalStateException("Document unavailable."))
+
     /** GET /api/uploads/{file} → bytes saved under cacheDir/downloads. */
     suspend fun downloadMedia(filePath: String): Result<String>
 
@@ -1525,4 +1530,13 @@ interface PulseRepository {
 
     /** Last good reminders page from the local snapshot cache, or null. */
     suspend fun cachedReminders(): RemindersPageDto?
+}
+
+/** An app-owned temporary copy, granted to another app only at the explicit hand-off. */
+data class ChatDocumentCopy(val path: String, val mime: String) {
+    fun discard() {
+        val file = java.io.File(path)
+        val parent = file.parentFile ?: return
+        if (parent.name.startsWith("chatdoc-")) { file.delete(); parent.delete() }
+    }
 }

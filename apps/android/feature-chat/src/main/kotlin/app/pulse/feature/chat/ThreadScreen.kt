@@ -47,6 +47,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -115,6 +116,8 @@ class ThreadViewModel @Inject constructor(
 ) : ViewModel() {
     private val repo = repository.boundToCurrentAccount()
     private val gifPlaybackRepository = repository.boundChatGif()
+    private val documentRepository = repository.boundChatDocuments()
+    private var documentJob: kotlinx.coroutines.Job? = null
 
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
     val rootId: String = savedStateHandle.get<String>("rootId").orEmpty()
@@ -349,6 +352,7 @@ class ThreadViewModel @Inject constructor(
             } else null
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             val targetGone = (failure as? PulseApiException)?.code in setOf("message_missing", "message_gone")
+            if (denied || targetGone) cancelDocumentOpen()
             _state.value = _state.value.copy(loading = false, error = failure.message, offlineJumpId = offlineTarget,
                 loadedReplyIds = if (targetGone) emptySet() else _state.value.loadedReplyIds,
                 unavailable = _state.value.unavailable || denied,
@@ -382,39 +386,45 @@ class ThreadViewModel @Inject constructor(
         }
     }
 
+    private fun documentVisible(message: Message): Boolean {
+        val current = if (message.id == rootId) parent.value else replies.value.firstOrNull { it.id == message.id }
+        return documentRepository?.attachmentSessionKey() != null && conversationId == message.conversationId &&
+            !_state.value.unavailable && threadRootAvailable(parent.value, conversationId, rootId) &&
+            current != null && current.filePath == message.filePath && !current.isDeleted && !current.viewOnce &&
+            (current.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+    }
+
     fun openFile(message: Message, share: Boolean) {
-        val path = message.filePath ?: return
-        if (_state.value.unavailable || !threadRootAvailable(parent.value, conversationId, rootId) || message.isDeleted ||
-            (message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true)) return
-        if (_state.value.downloadingFileId != null) return
+        val bound = documentRepository ?: return
+        if (!documentVisible(message) || documentJob?.isActive == true || _state.value.openedFile != null) return
         _state.value = _state.value.copy(downloadingFileId = message.id)
-        viewModelScope.launch {
-            repo.downloadMedia(path)
-                .onSuccess { absolutePath ->
-                    val current = if (message.id == rootId) parent.value else replies.value.firstOrNull { it.id == message.id }
-                    if (_state.value.unavailable || !threadRootAvailable(parent.value, conversationId, rootId) || current == null || current.isDeleted ||
-                        (current.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true)) {
-                        _state.value = _state.value.copy(downloadingFileId = null)
-                        return@onSuccess
-                    }
-                    _state.value = _state.value.copy(
-                        downloadingFileId = null,
-                        openedFile = FileReady(
-                            path = absolutePath,
-                            mime = PulseMedia.mimeForFileName(message.fileName ?: absolutePath.substringAfterLast('/')),
-                            share = share,
-                        ),
-                    )
-                }
-                .onFailure {
-                    _state.value = _state.value.copy(downloadingFileId = null)
-                    notify("Couldn't download the file", isError = true)
-                }
+        documentJob = viewModelScope.launch {
+            var copy: app.pulse.domain.repository.ChatDocumentCopy? = null
+            try {
+                val prepared = bound.openChatDocument(message).getOrThrow()
+                copy = prepared
+                if (!documentVisible(message)) return@launch
+                _state.value = _state.value.copy(openedFile = FileReady(prepared, message, share))
+                copy = null
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { if (documentVisible(message)) notify("Couldn't download the file", isError = true) }
+            finally {
+                copy?.discard()
+                _state.value = _state.value.copy(downloadingFileId = null)
+            }
         }
     }
 
-    fun consumeOpenedFile() {
-        if (_state.value.openedFile != null) _state.value = _state.value.copy(openedFile = null)
+    fun claimOpenedFile(file: FileReady): Boolean {
+        if (_state.value.openedFile != file) return false
+        _state.value = _state.value.copy(openedFile = null)
+        return documentVisible(file.message).also { if (!it) file.copy.discard() }
+    }
+
+    fun cancelDocumentOpen() {
+        documentJob?.cancel()
+        _state.value.openedFile?.copy?.discard()
+        _state.value = _state.value.copy(openedFile = null)
     }
 
     /** Render only after this request receives a one-time grant. */
@@ -608,8 +618,20 @@ fun ThreadScreen(
         viewModel.consumeNotice()
     }
 
+    val documentLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(viewModel, documentLifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) viewModel.cancelDocumentOpen()
+        }
+        documentLifecycle.addObserver(observer)
+        onDispose { documentLifecycle.removeObserver(observer); viewModel.cancelDocumentOpen() }
+    }
     LaunchedEffect(state.openedFile) {
         val file = state.openedFile ?: return@LaunchedEffect
+        if (!documentLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+            viewModel.cancelDocumentOpen(); return@LaunchedEffect
+        }
+        if (!viewModel.claimOpenedFile(file)) return@LaunchedEffect
         runCatching {
             val intent = if (file.share) {
                 MediaSupport.buildShareIntent(context, file.path, file.mime, null)
@@ -617,8 +639,7 @@ fun ThreadScreen(
                 MediaSupport.buildOpenIntent(context, file.path, file.mime)
             }
             context.startActivity(intent)
-        }
-        viewModel.consumeOpenedFile()
+        }.onFailure { file.copy.discard() }
     }
 
     Column(

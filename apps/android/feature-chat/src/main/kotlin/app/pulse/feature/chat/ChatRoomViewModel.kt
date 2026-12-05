@@ -94,7 +94,10 @@ data class StagedMedia(
 }
 
 /** A downloaded file the UI must hand to the system (open or share). */
-data class FileReady(val path: String, val mime: String, val share: Boolean)
+data class FileReady(val copy: app.pulse.domain.repository.ChatDocumentCopy, val message: Message, val share: Boolean) {
+    val path: String get() = copy.path
+    val mime: String get() = copy.mime
+}
 
 /**
  * Chat room state holder - messages, live typing/presence, sends + reactions
@@ -127,6 +130,8 @@ class ChatRoomViewModel @Inject constructor(
 
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
     private val gifPlaybackRepository = repo.boundChatGif()
+    private val documentRepository = repo.boundChatDocuments()
+    private var documentJob: kotlinx.coroutines.Job? = null
 
     fun roomPresenceSession():String?=repo.attachmentSessionKey()
     fun roomAcknowledgements(viewer:String?,epoch:String?,topic:String?)=
@@ -1437,31 +1442,44 @@ class ChatRoomViewModel @Inject constructor(
 
     // ── file download + open/share (FileProvider hand-off) ─────
 
+    private fun documentVisible(message: Message): Boolean {
+        val current = messages.value.firstOrNull { it.id == message.id }
+        return documentRepository?.attachmentSessionKey() != null && conversationId == message.conversationId &&
+            current != null && current.filePath == message.filePath && !current.isDeleted && !current.viewOnce &&
+            (current.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+    }
+
     fun openFile(message: Message, share: Boolean) {
-        val path = message.filePath ?: return
-        if (_state.value.downloadingFileId != null) return
+        val bound = documentRepository ?: return
+        if (!documentVisible(message) || documentJob?.isActive == true || _state.value.openedFile != null) return
         _state.value = _state.value.copy(downloadingFileId = message.id)
-        viewModelScope.launch {
-            repo.downloadMedia(path)
-                .onSuccess { absolutePath ->
-                    _state.value = _state.value.copy(
-                        downloadingFileId = null,
-                        openedFile = FileReady(
-                            path = absolutePath,
-                            mime = PulseMedia.mimeForFileName(message.fileName ?: absolutePath.substringAfterLast('/')),
-                            share = share,
-                        ),
-                    )
-                }
-                .onFailure {
-                    _state.value = _state.value.copy(downloadingFileId = null)
-                    notify("Couldn't download the file", isError = true)
-                }
+        documentJob = viewModelScope.launch {
+            var copy: app.pulse.domain.repository.ChatDocumentCopy? = null
+            try {
+                val prepared = bound.openChatDocument(message).getOrThrow()
+                copy = prepared
+                if (!documentVisible(message)) return@launch
+                _state.value = _state.value.copy(openedFile = FileReady(prepared, message, share))
+                copy = null
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { if (documentVisible(message)) notify("Couldn't download the file", isError = true) }
+            finally {
+                copy?.discard()
+                _state.value = _state.value.copy(downloadingFileId = null)
+            }
         }
     }
 
-    fun consumeOpenedFile() {
-        if (_state.value.openedFile != null) _state.value = _state.value.copy(openedFile = null)
+    fun claimOpenedFile(file: FileReady): Boolean {
+        if (_state.value.openedFile != file) return false
+        _state.value = _state.value.copy(openedFile = null)
+        return documentVisible(file.message).also { if (!it) file.copy.discard() }
+    }
+
+    fun cancelDocumentOpen() {
+        documentJob?.cancel()
+        _state.value.openedFile?.copy?.discard()
+        _state.value = _state.value.copy(openedFile = null)
     }
 
     // ── Wave 2: voice recording (spec §1 row 1 / row 11) ───────────────

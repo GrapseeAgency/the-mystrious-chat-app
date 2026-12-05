@@ -1401,6 +1401,65 @@ class PulseApi(
         }
     }
 
+    suspend fun downloadChatDocument(path: String, directory: java.io.File, name: String, expected: Long?): PulseResult<app.pulse.domain.repository.ChatDocumentCopy> =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Document unavailable.")
+            val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return@withContext unavailable
+            val limit = 10L * 1024 * 1024
+            if (expected != null && expected !in 1L..limit) return@withContext unavailable
+            var connection: java.net.HttpURLConnection? = null
+            try {
+                val link = java.net.URL(url(path))
+                if (link.protocol != "https" || link.userInfo != null || link.ref != null) return@withContext unavailable
+                val http = (link.openConnection() as java.net.HttpURLConnection).also { connection = it }
+                http.instanceFollowRedirects = false
+                http.useCaches = false
+                http.connectTimeout = 5_000
+                http.readTimeout = 8_000
+                http.setRequestProperty("Authorization", "Bearer $token")
+                http.setRequestProperty("Cache-Control", "no-store")
+                http.setRequestProperty("Accept-Encoding", "identity")
+                if (http.responseCode != 200) return@withContext unavailable
+                val length = http.getHeaderField("Content-Length")?.toLongOrNull()
+                if (length != null && (length !in 1L..limit || expected != null && length != expected)) return@withContext unavailable
+                val mime = http.contentType?.substringBefore(';')?.trim()?.lowercase() ?: return@withContext unavailable
+                val extension = when (mime) {
+                    "application/pdf" -> "pdf"
+                    "application/zip" -> "zip"
+                    "text/plain" -> "txt"
+                    "text/csv" -> "csv"
+                    "application/octet-stream" -> "bin"
+                    else -> return@withContext unavailable
+                }
+                val safe = name.substringBeforeLast('.').take(90).map { c ->
+                    if (c.isLetterOrDigit() || c == '-' || c == '_' || c == ' ') c else '_'
+                }.joinToString("").trim().ifBlank { "document" }
+                val target = java.io.File(directory, "$safe.$extension")
+                val deadline = android.os.SystemClock.elapsedRealtime() + 20_000
+                var total = 0L
+                http.inputStream.use { input ->
+                    target.outputStream().use { output ->
+                        val buffer = ByteArray(32 * 1024)
+                        while (true) {
+                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                            if (android.os.SystemClock.elapsedRealtime() >= deadline) return@withContext unavailable
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            if (read == 0 || total + read > limit || expected != null && total + read > expected) return@withContext unavailable
+                            total += read
+                            output.write(buffer, 0, read)
+                        }
+                    }
+                }
+                if (total <= 0 || length != null && length != total || expected != null && expected != total) return@withContext unavailable
+                PulseResult.Success(app.pulse.domain.repository.ChatDocumentCopy(target.absolutePath, mime))
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "Document download not confirmed.")
+            } finally { connection?.disconnect() }
+        }
+
     suspend fun downloadMedia(filePath: String): PulseResult<ByteArray> {
         if (gateway().isBlank()) return offlineFailure
         return try {

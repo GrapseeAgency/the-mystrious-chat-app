@@ -3169,6 +3169,47 @@ class PulseRepositoryImpl constructor(
         boundChatGif()?.downloadChatGif(path, roomId) ?: Result.failure(IllegalStateException("Reopen this chat to play its GIF."))
 
 
+    override fun boundChatDocuments(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundChatDocuments(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun openChatDocument(message: app.pulse.domain.model.Message): Result<app.pulse.domain.repository.ChatDocumentCopy> =
+                fetchChatDocument(binding, message)
+        }
+    }
+
+    private suspend fun fetchChatDocument(binding: SignedGatewayBinding, message: app.pulse.domain.model.Message):
+            Result<app.pulse.domain.repository.ChatDocumentCopy> = withContext(Dispatchers.IO) {
+        val room = message.conversationId
+        val id = message.id
+        val route = "/api/v2/rooms/$room/attachments/$id"
+        val citedPath = message.filePath
+        fun live() = signedGatewayCurrent(binding) && !message.isDeleted && !message.viewOnce &&
+            (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+        fun unavailable() = Result.failure<app.pulse.domain.repository.ChatDocumentCopy>(IllegalStateException("Document unavailable."))
+        if (!live() || message.kind != app.pulse.domain.model.Message.Kind.FILE ||
+            !room.matches(Regex("[A-Za-z0-9_-]{1,128}")) || !id.matches(Regex("[A-Za-z0-9_-]{1,128}")) ||
+            id.startsWith("local_") || citedPath == null || (citedPath != route && !citedPath.removePrefix("/api/uploads/")
+                .matches(Regex("[a-f0-9]{32}[.](pdf|zip|txt|csv|bin)")))) return@withContext unavailable()
+        val root = java.io.File(context.cacheDir, "downloads")
+        if (!root.isDirectory && !root.mkdirs() && !root.isDirectory) return@withContext unavailable()
+        val before = System.currentTimeMillis() - 30 * 60_000L
+        root.listFiles()?.filter { it.isDirectory && it.name.startsWith("chatdoc-") && it.lastModified() in 1L until before }
+            ?.forEach { it.deleteRecursively() }
+        val temporary = java.io.File(root, "chatdoc-" + java.util.UUID.randomUUID())
+        if (!temporary.mkdir()) return@withContext unavailable()
+        var keep = false
+        try {
+            val response = inSignedGateway(binding) {
+                it.downloadChatDocument(route, temporary, message.fileName.orEmpty(), message.fileSize)
+            }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (!live()) return@withContext unavailable()
+            signedGatewayResult(response).also { keep = it.isSuccess }
+        } finally { if (!keep) temporary.deleteRecursively() }
+    }
+
     override suspend fun downloadMedia(filePath: String): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             val bytes = when (val r = api.downloadMedia(filePath)) {

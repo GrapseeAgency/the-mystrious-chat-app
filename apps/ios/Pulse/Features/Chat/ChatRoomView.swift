@@ -144,7 +144,6 @@ private struct RoomMessageRow: View {
     let deliveryCue:RoomMotionCue?
     let onDelete:(WireChatMessage)->Void
     let onOpenImage: (WireChatMessage) -> Void
-    let onOpenFile: (WireChatMessage) -> Void
     let onOpenThread: (WireChatMessage) -> Void
     let onForward: (WireChatMessage) -> Void
     let onInfo: (WireChatMessage) -> Void
@@ -211,7 +210,6 @@ private struct RoomMessageRow: View {
         replyCount: viewModel.replyCount(for: message),
         bubbleRadius: bubbleRadius,
         onOpenImage: onOpenImage,
-        onOpenFile: onOpenFile,
         onOpenThread: onOpenThread,
         viewerId: session.viewer?.id,
         voicePlayback: viewModel.playback.state,
@@ -397,7 +395,6 @@ private struct RoomContent: View {
     @State private var lightbox: MediaLightboxTarget?
     @State private var lightboxMessageId: String?
     @State private var viewOnceTask: Task<Void, Never>?
-    @State private var quicklook: QuickLookTarget?
     @State private var searchOpen = false
     @State private var searchQuery = ""
     @State private var photoItem: PhotosPickerItem?
@@ -462,7 +459,7 @@ private struct RoomContent: View {
 
     private var readSurfaceObscured: Bool {
         let messageSurface = threadRoot != nil || forwardSource != nil || infoTarget != nil ||
-            lightbox != nil || quicklook != nil || reactionTarget != nil || whoReactedOpen
+            lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
             safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen ||
             stickerOpen || locationOpen || themeOpen || phrasesOpen || leaderboardOpen
@@ -1421,16 +1418,6 @@ private struct RoomContent: View {
             let current = try? session.store?.message(id: id, now: now)
             if current == nil || current?.deletedAt != nil { lightbox = nil; lightboxMessageId = nil }
         }
-        .fullScreenCover(item: $quicklook) { target in
-            QuickLookView(url: target.url)
-                .ignoresSafeArea()
-                .onDisappear {
-                    // Section-5 "Copies outside message storage": the QuickLook
-                    // preview is a downloaded copy under tmp/pulse-preview-*.
-                    // It dies with the sheet, not at tmp garbage time.
-                    try? FileManager.default.removeItem(at: target.url.deletingLastPathComponent())
-                }
-        }
         .onDisappear {
             // Wave 2 - honest teardown: a recording or playback must never
             // outlive the room (roomVisible off / conversation change).
@@ -1760,7 +1747,6 @@ private struct RoomContent: View {
                                     viewModel.delete(target,session:session,onFreshDeletion:present)
                                 },
                                 onOpenImage: { openLightbox($0) },
-                                onOpenFile: { openFile($0) },
                                 onOpenThread: { threadJumpMessageId = nil; threadReadAuthority = PulseReadAuthority(); threadRoot = $0 },
                                 onForward: { forwardSource = $0 },
                                 onInfo: { infoTarget = $0 },
@@ -2038,18 +2024,6 @@ private struct RoomContent: View {
         }
         lightboxMessageId = message.id
         lightbox = MediaLightboxTarget(url: url, caption: message.content, expiresAt: message.expiresAt, singleUse: singleUse)
-    }
-
-    private func openFile(_ message: WireChatMessage) {
-        guard let url = PulseMediaOpener.url(for: message) else { return }
-        Task {
-            do {
-                let local = try await PulseMediaOpener.downloadForPreview(url: url, fileName: message.fileName)
-                quicklook = QuickLookTarget(url: local)
-            } catch {
-                session.toasts.show("Couldn't download the file")
-            }
-        }
     }
 
     private var typersText: String {
@@ -3241,7 +3215,6 @@ struct BubbleView: View {
     /// radii; the tail corner stays 6). Defaults to the web's 'lg'.
     var bubbleRadius: PulseBubbleRadius = .lg
     var onOpenImage: ((WireChatMessage) -> Void)? = nil
-    var onOpenFile: ((WireChatMessage) -> Void)? = nil
     var onOpenThread: ((WireChatMessage) -> Void)? = nil
     // Wave 2 - voice playback/transcribe, poll voting/close, view-once reveal.
     var viewerId: String? = nil
@@ -3740,29 +3713,31 @@ struct BubbleView: View {
     }
 
     /// Document bubble - name + humanized size, tap → download + QuickLook.
+    @ViewBuilder
     private var fileContent: some View {
-        Button {
-            onOpenFile?(message)
-        } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "document.fill")
-                    .font(.title3)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(message.fileName ?? "Document")
-                        .font(.subheadline.weight(.medium))
-                        .lineLimit(1)
-                    if let size = message.fileSize {
-                        Text(PulseMediaSupport.humanized(bytes: size))
-                            .font(.caption2)
-                            .opacity(0.75)
-                    }
-                }
-                Image(systemName: "arrow.down.circle")
-                    .font(.footnote)
-                    .opacity(0.8)
+        if let gifSession {
+            SignedChatDocumentButton(session: gifSession, message: message) { busy in
+                documentLabel(busy: busy)
             }
+        } else {
+            documentLabel(busy: false)
         }
-        .buttonStyle(.plain)
+    }
+
+    private func documentLabel(busy: Bool) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "document.fill").font(.title3)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(message.fileName ?? "Document").font(.subheadline.weight(.medium)).lineLimit(1)
+                if let size = message.fileSize {
+                    Text(PulseMediaSupport.humanized(bytes: size)).font(.caption2).opacity(0.75)
+                }
+            }
+            if busy { ProgressView().controlSize(.small) }
+            else { Image(systemName: "arrow.down.circle").font(.footnote).opacity(0.8) }
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 
     private var voiceChip: some View {

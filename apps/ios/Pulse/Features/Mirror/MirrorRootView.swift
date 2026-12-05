@@ -3937,10 +3937,19 @@ struct MirrorBubble: View {
                                 Text(MirrorBubbleText.make(message.content, mine: mine, memberNames: memberNames))
                                     .padding(2)
                             }
-                        } else if let path = message.filePath {
-                            MirrorAttachmentPreviewButton(url: attachmentURL(path),
-                                fileName: String(path.split(separator: "/").last ?? ""),
-                                title: message.fileName ?? "Open document", systemImage: "doc", outgoing: mine)
+                        } else if message.filePath != nil {
+                            if let gifSession {
+                                SignedChatDocumentButton(session: gifSession, message: message) { busy in
+                                    HStack(spacing: 8) {
+                                        if busy { ProgressView().controlSize(.small) }
+                                        else { Image(systemName: "doc").accessibilityHidden(true) }
+                                        Text(message.fileName ?? "Open document").lineLimit(2)
+                                    }
+                                    .foregroundStyle(mine ? MirrorArt.onBubbleOut : MirrorArt.textSoft)
+                                    .padding(.horizontal, 8).frame(minHeight: 44, alignment: .leading)
+                                    .contentShape(Rectangle())
+                                }
+                            } else { Text(message.fileName ?? "Document") }
                             if !message.content.isEmpty { Text(message.content) }
                         } else if message.magicGesturePreview != nil, message.viewOnce != true {
                             AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
