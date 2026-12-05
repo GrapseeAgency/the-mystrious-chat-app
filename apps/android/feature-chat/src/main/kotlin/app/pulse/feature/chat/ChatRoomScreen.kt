@@ -966,8 +966,8 @@ fun ChatRoomScreen(
                                 onTranscribe = viewModel::transcribeVoice,
                                 onVotePoll = viewModel::votePoll,
                                 onClosePoll = viewModel::closePoll,
-                                onGameMove = { matchId, cell -> viewModel.gameMove(matchId, cell) },
-                                onGameJoin = { matchId -> viewModel.joinGame(matchId) },
+                                onGameMove = { matchId, cell, revision -> viewModel.gameMove(matchId, cell, revision) },
+                                onGameJoin = { matchId, revision -> viewModel.joinGame(matchId, revision) },
                                 onGameLoad = { matchId -> viewModel.gameDetail(matchId) },
                                 // R7 item 3 - rematch POSTs a fresh challenge.
                                 onGameRematch = { match -> viewModel.rematch(match) },
@@ -3632,8 +3632,8 @@ private fun MessageRow(
     onOpenFile: () -> Unit,
     onOpenThread: () -> Unit,
     // ── Wave 7 rich-object hooks ──
-    onGameMove: suspend (String, Int) -> app.pulse.protocol.GameDetailDto? = { _, _ -> null },
-    onGameJoin: suspend (String) -> app.pulse.protocol.GameDetailDto? = { null },
+    onGameMove: suspend (String, Int, Long?) -> app.pulse.protocol.GameDetailDto? = { _, _, _ -> null },
+    onGameJoin: suspend (String, Long?) -> app.pulse.protocol.GameDetailDto? = { _, _ -> null },
     onGameLoad: suspend (String) -> app.pulse.protocol.GameDetailDto? = { null },
     // R7 item 3 - rematch on finished matches (web game-tictactoe-card.tsx).
     onGameRematch: suspend (app.pulse.protocol.GameMatchDto) -> Boolean = { false },
@@ -3839,8 +3839,8 @@ private fun MessageRow(
                             viewerId = viewerId ?: "",
                             initial = null,
                             load = { onGameLoad(gp?.matchId ?: "") },
-                            onMove = { cell -> onGameMove(gp?.matchId ?: "", cell) },
-                            onJoin = { onGameJoin(gp?.matchId ?: "") },
+                            onMove = { cell, revision -> onGameMove(gp?.matchId ?: "", cell, revision) },
+                            onJoin = { revision -> onGameJoin(gp?.matchId ?: "", revision) },
                             // R7 item 3 - the loaded match drives the rematch POST.
                             onRematch = { match -> onGameRematch(match) },
                         )

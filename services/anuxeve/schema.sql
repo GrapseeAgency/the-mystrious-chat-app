@@ -1682,3 +1682,33 @@ CREATE TABLE IF NOT EXISTS native_personal_task_create_ops (
  PRIMARY KEY(owner_id,client_id)
 );
 COMMIT;
+-- Private-room tic-tac-toe, with no stakes or balance operations.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_room_games (
+ id text PRIMARY KEY CHECK(id ~ '^gm_[0-9a-f]{32}$'),
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ message_id text NOT NULL UNIQUE REFERENCES messages(id) ON DELETE CASCADE,
+ player_x text NOT NULL REFERENCES accounts(id),
+ player_o text REFERENCES accounts(id),
+ x_joined_at timestamptz NOT NULL,
+ o_joined_at timestamptz,
+ board text NOT NULL DEFAULT '         ' CHECK(board ~ '^[ XO]{9}$'),
+ turn text NOT NULL DEFAULT 'X' CHECK(turn IN ('X','O')),
+ status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','x_won','o_won','draw','abandoned')),
+ move_count integer NOT NULL DEFAULT 0 CHECK(move_count BETWEEN 0 AND 9),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ CHECK(player_o IS NULL OR player_o<>player_x),
+ CHECK((player_o IS NULL)=(o_joined_at IS NULL)),
+ CHECK(move_count=char_length(replace(board,' ','')))
+);
+CREATE INDEX IF NOT EXISTS native_room_game_history ON native_room_games(room_id,created_at DESC,id COLLATE "C" DESC);
+CREATE TABLE IF NOT EXISTS native_room_game_create_ops (
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ game_id text NOT NULL UNIQUE,
+ digest text NOT NULL,
+ PRIMARY KEY(owner_id,client_id)
+);
+COMMIT;

@@ -77,6 +77,13 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
   if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID,owner);if err!=nil{return nil,err}}
   if nativeKind!=nil{kind=*nativeKind};duration=ms
   if rich!=nil&&oneOf(kind,"sticker","location"){payload=*rich}
+  if kind=="game"{
+   var matchID string
+   matchErr:=tx.QueryRowContext(ctx,`SELECT id FROM native_room_games WHERE message_id=$1 AND room_id=$2`,m.ID,room).Scan(&matchID)
+   if errors.Is(matchErr,sql.ErrNoRows){kind="text";body="Game unavailable."
+   }else if matchErr!=nil{return nil,matchErr
+   }else{encoded,e:=json.Marshal(map[string]string{"matchId":matchID,"game":"tictactoe"});if e!=nil{return nil,e};payload=string(encoded)}
+  }
   if m.FileName!=nil&&m.MediaType!=nil{
    p:="/api/v2/rooms/"+room+"/attachments/"+m.ID
    if upload!=nil{p=*upload+"."+nativeMediaExt(*m.MediaType)}else if *m.MediaType=="image/gif"{p+="?media=gif"}

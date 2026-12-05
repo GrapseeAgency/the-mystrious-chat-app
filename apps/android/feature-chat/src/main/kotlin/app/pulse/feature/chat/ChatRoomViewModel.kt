@@ -1907,14 +1907,14 @@ class ChatRoomViewModel @Inject constructor(
     // suspend fetchers used by the in-bubble cards (polling parity)
 
     suspend fun gameDetail(matchId: String): GameDetailDto? =
-        repo.boundToCurrentAccount().game(matchId).getOrThrow()
+        (repo.boundRoomGames() ?: repo.boundToCurrentAccount()).game(matchId).getOrThrow()
 
-    suspend fun gameMove(matchId: String, cell: Int): GameDetailDto? =
-        gameRequest { repo.gameMove(matchId, cell).getOrThrow() }
+    suspend fun gameMove(matchId: String, cell: Int, expected: Long?): GameDetailDto? =
+        gameRequest { repo.moveReviewedGame(matchId, cell, expected).getOrThrow() }
             .onFailure { notify(it.message ?: "Move rejected", isError = true) }.getOrNull()
 
-    suspend fun joinGame(matchId: String): GameDetailDto? =
-        gameRequest { repo.joinGame(matchId).getOrThrow() }
+    suspend fun joinGame(matchId: String, expected: Long?): GameDetailDto? =
+        gameRequest { repo.joinReviewedGame(matchId, expected).getOrThrow() }
             .onFailure { notify(it.message ?: "Could not join", isError = true) }.getOrNull()
 
     suspend fun redPacketDetail(packetId: String): RedPacketDetailDto? =

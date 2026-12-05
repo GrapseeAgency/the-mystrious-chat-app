@@ -1525,6 +1525,9 @@ interface PulseRepository {
     suspend fun game(matchId: String): Result<GameDetailDto>
 
     /** POST move {cell 0..8} - 409s surface verbatim. */
+    fun boundRoomGames(): PulseRepository? = null
+    suspend fun moveReviewedGame(matchId: String, cell: Int, expected: Long?): Result<GameDetailDto> = gameMove(matchId, cell)
+    suspend fun joinReviewedGame(matchId: String, expected: Long?): Result<GameDetailDto> = joinGame(matchId)
     suspend fun gameMove(matchId: String, cell: Int): Result<GameDetailDto>
 
     /** POST join - first-come O seat. */

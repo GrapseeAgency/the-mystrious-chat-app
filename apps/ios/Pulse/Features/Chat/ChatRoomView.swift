@@ -1454,20 +1454,39 @@ private struct RoomContent: View {
             }
         }
         .onAppear {
-            let cardAPI = session.api
+            let cardAPI = session.api, cardEpoch = session.sessionGeneration
+            @MainActor func ownsGameCard() -> Bool {
+                !Task.isCancelled && session.sessionGeneration == cardEpoch && session.viewer?.id == cardAPI.userId &&
+                    session.api.baseURL == cardAPI.baseURL && session.api.authToken == cardAPI.authToken &&
+                    cardAPI.authToken?.isEmpty == false
+            }
             wave7.onCarrierMessage = { carrier in
                 viewModel.injectCarrier(carrier)
             }
             wave7.cardRedPacketLoad = { id in try? await cardAPI.redPacketDetail(id) }
-            wave7.cardGameLoad = { id in try await cardAPI.gameDetail(id) }
+            wave7.cardGameLoad = { id in
+                guard ownsGameCard() else { throw CancellationError() }
+                let detail = try await cardAPI.gameDetail(id)
+                guard ownsGameCard(), detail.match?.conversationId == conversation.id else { throw CancellationError() }
+                return detail
+            }
             wave7.cardTournamentLoad = { id in try await cardAPI.tournamentDetail(id) }
             wave7.cardGrab = { id in wave7.grabRedPacket(api: cardAPI, packetId: id) }
-            wave7.cardMove = { matchId, cell in await wave7.moveGame(api: cardAPI, matchId: matchId, cell: cell) }
-            wave7.cardJoinGame = { matchId in await wave7.joinGame(api: cardAPI, matchId: matchId) }
+            wave7.cardMove = { matchId, cell, revision in
+                guard ownsGameCard() else { return nil }
+                let detail = await wave7.moveGame(api: cardAPI, matchId: matchId, cell: cell, expected: revision)
+                return ownsGameCard() && detail?.match?.conversationId == conversation.id ? detail : nil
+            }
+            wave7.cardJoinGame = { matchId, revision in
+                guard ownsGameCard() else { return nil }
+                let detail = await wave7.joinGame(api: cardAPI, matchId: matchId, expected: revision)
+                return ownsGameCard() && detail?.match?.conversationId == conversation.id ? detail : nil
+            }
             // R7 - rematch: card hands the opponent id, the room supplies
             // conversation.id + api (in-flight spinner + toast ride wave7).
             wave7.cardRematch = { opponentId in
-                await wave7.rematchGame(api: cardAPI, conversationId: conversation.id, opponentId: opponentId)
+                guard ownsGameCard() else { return false }
+                return await wave7.rematchGame(api: cardAPI, conversationId: conversation.id, opponentId: opponentId)
             }
             wave7.cardJoinTournament = { tid in await wave7.joinTournament(api: cardAPI, tournamentId: tid) }
             wave7.cardFinishTournament = { tid in await wave7.finishTournament(api: cardAPI, tournamentId: tid) }
@@ -3626,8 +3645,8 @@ struct BubbleView: View {
                 matchId: gp.matchId,
                 viewerId: viewerId ?? "",
                 load: { id in try await wave7.cardGameLoad(id) },
-                onMove: { cell in await wave7.cardMove(gp.matchId, cell) },
-                onJoin: { await wave7.cardJoinGame(gp.matchId) },
+                onMove: { cell, revision in await wave7.cardMove(gp.matchId, cell, revision) },
+                onJoin: { revision in await wave7.cardJoinGame(gp.matchId, revision) },
                 // R7 - rematch POSTs /api/games against the finished match's
                 // opponent; toast + carrier message ride the wave7 hub.
                 wave7: wave7,

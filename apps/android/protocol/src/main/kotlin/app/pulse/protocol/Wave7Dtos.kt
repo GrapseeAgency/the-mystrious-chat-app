@@ -398,6 +398,7 @@ data class GameMatchDto(
     val moveCount: Int = 0,
     val createdAt: String? = null,
     val updatedAt: String? = null,
+    val revision: Long? = null,
 )
 
 @Serializable

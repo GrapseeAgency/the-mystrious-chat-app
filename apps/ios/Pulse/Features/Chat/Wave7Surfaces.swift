@@ -38,8 +38,8 @@ final class Wave7RoomActions: ObservableObject {
     var cardGameLoad: (String) async throws -> WireGameDetail? = { _ in nil }
     var cardTournamentLoad: (String) async throws -> WireTournamentSummary? = { _ in nil }
     var cardGrab: (String) -> Void = { _ in }
-    var cardMove: (String, Int) async -> WireGameDetail? = { _, _ in nil }
-    var cardJoinGame: (String) async -> WireGameDetail? = { _ in nil }
+    var cardMove: (String, Int, Int?) async -> WireGameDetail? = { _, _, _ in nil }
+    var cardJoinGame: (String, Int?) async -> WireGameDetail? = { _, _ in nil }
     var cardJoinTournament: (String) async -> Bool = { _ in false }
     var cardFinishTournament: (String) async -> Bool = { _ in false }
     var cardOpenDetail: (String) -> Void = { _ in }
@@ -142,10 +142,10 @@ final class Wave7RoomActions: ObservableObject {
         }
     }
 
-    func moveGame(api: PulseAPIClient, matchId: String, cell: Int) async -> WireGameDetail? {
+    func moveGame(api: PulseAPIClient, matchId: String, cell: Int, expected: Int?) async -> WireGameDetail? {
         do {
             try Task.checkCancellation()
-            let result = try await api.gameMove(matchId, cell: cell)
+            let result = try await api.gameMove(matchId, cell: cell, expected: expected)
             try Task.checkCancellation()
             return result
         } catch {
@@ -153,10 +153,10 @@ final class Wave7RoomActions: ObservableObject {
             return nil
         }
     }
-    func joinGame(api: PulseAPIClient, matchId: String) async -> WireGameDetail? {
+    func joinGame(api: PulseAPIClient, matchId: String, expected: Int?) async -> WireGameDetail? {
         do {
             try Task.checkCancellation()
-            let result = try await api.joinGame(matchId)
+            let result = try await api.joinGame(matchId, expected: expected)
             try Task.checkCancellation()
             return result
         } catch {
@@ -544,8 +544,8 @@ struct Wave7TicTacToeCard: View {
     let matchId: String
     let viewerId: String
     let load: (String) async throws -> WireGameDetail?
-    let onMove: (Int) async -> WireGameDetail?
-    let onJoin: () async -> WireGameDetail?
+    let onMove: (Int, Int?) async -> WireGameDetail?
+    let onJoin: (Int?) async -> WireGameDetail?
     // R7 - rematch (web game-tictactoe-card.tsx:452-476): the hub carries the
     // in-flight spinner/toast and the cardRematch sink the room wires.
     var wave7: Wave7RoomActions? = nil
@@ -598,7 +598,11 @@ struct Wave7TicTacToeCard: View {
                     .foregroundStyle(Color.orange)
             }
             if openSeat {
-                Button("Take the O seat") { mutate { await onJoin() } }
+                let reviewed = match
+                Button("Take the O seat") {
+                    guard match == reviewed else { return }
+                    mutate { await onJoin(reviewed.revision) }
+                }
                     .buttonStyle(.bordered)
                     .disabled(!operations.pending.isEmpty || loadFailed)
             }
@@ -676,7 +680,8 @@ struct Wave7TicTacToeCard: View {
         switch match.status {
         case "x_won": return "X wins - \(detail?.playerX?.name ?? "X")"
         case "o_won": return "O wins - \(detail?.playerO?.name ?? "O")"
-        case "draw": return "Draw - both +10 XP"
+        case "draw": return "Draw"
+        case "abandoned": return "Match ended"
         default:
             if match.playerOId == nil && mySide == nil { return "Open challenge - tap a seat to join" }
             if match.playerOId == nil { return "Tic-tac-toe - open challenge" }
@@ -690,10 +695,11 @@ struct Wave7TicTacToeCard: View {
                 HStack(spacing: 0) {
                     ForEach(0..<3, id: \.self) { col in
                         let idx = row * 3 + col
-                        let mark = PulseWave7Logic.cellAt(match.board, idx)
+                        let reviewed = match
+                        let mark = PulseWave7Logic.cellAt(reviewed.board, idx)
                         Button {
-                            guard myTurn, mark == " ", match.status == "active" else { return }
-                            mutate { await onMove(idx) }
+                            guard match == reviewed, myTurn, mark == " ", reviewed.status == "active" else { return }
+                            mutate { await onMove(idx, reviewed.revision) }
                         } label: {
                             Text(mark == "X" ? "X" : mark == "O" ? "O" : " ")
                                 .font(.system(size: 28, weight: .bold))

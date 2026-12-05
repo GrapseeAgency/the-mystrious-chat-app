@@ -7769,25 +7769,65 @@ class PulseRepositoryImpl constructor(
     override suspend fun deletePhrase(phraseId: String): Result<Unit> =
         deleteReviewedPhrase(QuickPhrase(phraseId, ""))
 
-    override suspend fun createGame(conversationId: String, opponentId: String?): Result<GameMatchCreateResultDto> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No room owner"))
+    override fun boundRoomGames(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundRoomGames(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun createGame(conversationId: String, opponentId: String?): Result<GameMatchCreateResultDto> =
+                createScopedGame(binding, conversationId, opponentId)
+            override suspend fun games(conversationId: String): Result<GamesPageDto> =
+                privateGameRead(inSignedGateway(binding) { it.games(conversationId, owner) })
+            override suspend fun game(matchId: String): Result<GameDetailDto> =
+                privateGameRead(inSignedGateway(binding) { it.game(matchId, owner) })
+            override suspend fun moveReviewedGame(matchId: String, cell: Int, expected: Long?): Result<GameDetailDto> =
+                signedGatewayResult(inSignedGateway(binding) { it.gameMove(matchId, owner, cell, expected) })
+            override suspend fun joinReviewedGame(matchId: String, expected: Long?): Result<GameDetailDto> =
+                signedGatewayResult(inSignedGateway(binding) { it.joinGame(matchId, owner, expected) })
+        }
+    }
+
+    private fun <T> privateGameRead(reply: PulseResult<T>): Result<T> =
+        if (reply is PulseResult.Failure && reply.kind in setOf(PulseResult.Failure.Kind.AUTH,
+            PulseResult.Failure.Kind.FORBIDDEN, PulseResult.Failure.Kind.NOT_FOUND)) {
+            Result.failure(app.pulse.domain.sync.PrivateGameUnavailableException(reply.message ?: "Private game is no longer available."))
+        } else signedGatewayResult(reply)
+
+    private fun <T> gameScopeUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen this game on the original signed-in gateway."))
+
+    override suspend fun createGame(conversationId: String, opponentId: String?): Result<GameMatchCreateResultDto> =
+        boundRoomGames()?.createGame(conversationId, opponentId) ?: gameScopeUnavailable()
+
+    private suspend fun createScopedGame(binding: SignedGatewayBinding, conversationId: String, opponentId: String?): Result<GameMatchCreateResultDto> {
+        val owner = binding.account.owner
         val opponent = opponentId?.trim()?.takeIf { it.isNotEmpty() }
-        val intent = kotlinx.serialization.json.JsonArray(listOf(owner, "game", conversationId, opponent.orEmpty()).map { kotlinx.serialization.json.JsonPrimitive(it) }).toString()
-        return roomCreation(intent, send = { id -> api.createGame(owner, conversationId, opponent, id) }, carrier = { it.message })
+        val intent = kotlinx.serialization.json.JsonArray(listOf(owner, "game", conversationId, opponent.orEmpty()).map { JsonPrimitive(it) }).toString()
+        if (!signedGatewayCurrent(binding)) return gameScopeUnavailable()
+        return roomCreation(intent,
+            send = { id -> inSignedGateway(binding) { it.createGame(owner, conversationId, opponent, id) } },
+            carrier = {
+                check(signedGatewayCurrent(binding)) { "The original game gateway changed." }
+                it.message
+            }, scopeCurrent = { signedGatewayCurrent(binding) })
     }
 
     /** Persist the retry identity before POST; cache its confirmed carrier before
      * retiring it. Cancellation/storage failure leaves the same operation retryable. */
-    private suspend fun <T> roomCreation(intent: String, send: suspend (String) -> PulseResult<T>, carrier: (T) -> app.pulse.protocol.ChatMessageDto?): Result<T> {
+    private suspend fun <T> roomCreation(intent: String, send: suspend (String) -> PulseResult<T>, carrier: (T) -> app.pulse.protocol.ChatMessageDto?, scopeCurrent: () -> Boolean = { true }): Result<T> {
         return try {
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            check(scopeCurrent()) { "The original room gateway changed." }
             val id = prefsLocalStore.beginRoomCreation(intent)
             when (val result = send(id)) {
                 is PulseResult.Success -> {
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    check(scopeCurrent()) { "The original room gateway changed." }
                     val message = requireNotNull(carrier(result.value)) { "Creation message is missing" }
                     upsertMessage(message.toDomain())
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    check(scopeCurrent()) { "The original room gateway changed." }
                     prefsLocalStore.finishRoomCreation(intent, id)
                     scheduleConversationsRefresh()
                     Result.success(result.value)
@@ -7811,16 +7851,19 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun games(conversationId: String): Result<GamesPageDto> =
-        ownedAccountRequest(denyGameRead = true) { api.games(conversationId, it) }
+        boundRoomGames()?.games(conversationId) ?: gameScopeUnavailable()
 
     override suspend fun game(matchId: String): Result<GameDetailDto> =
-        ownedAccountRequest(denyGameRead = true) { api.game(matchId, it) }
+        boundRoomGames()?.game(matchId) ?: gameScopeUnavailable()
 
-    override suspend fun gameMove(matchId: String, cell: Int): Result<GameDetailDto> =
-        ownedAccountRequest { api.gameMove(matchId, it, cell) }
+    override suspend fun gameMove(matchId: String, cell: Int): Result<GameDetailDto> = moveReviewedGame(matchId, cell, null)
+    override suspend fun joinGame(matchId: String): Result<GameDetailDto> = joinReviewedGame(matchId, null)
 
-    override suspend fun joinGame(matchId: String): Result<GameDetailDto> =
-        ownedAccountRequest { api.joinGame(matchId, it) }
+    override suspend fun moveReviewedGame(matchId: String, cell: Int, expected: Long?): Result<GameDetailDto> =
+        boundRoomGames()?.moveReviewedGame(matchId, cell, expected) ?: gameScopeUnavailable()
+
+    override suspend fun joinReviewedGame(matchId: String, expected: Long?): Result<GameDetailDto> =
+        boundRoomGames()?.joinReviewedGame(matchId, expected) ?: gameScopeUnavailable()
 
     override suspend fun createTournament(conversationId: String, name: String): Result<TournamentCreateResultDto> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No room owner"))

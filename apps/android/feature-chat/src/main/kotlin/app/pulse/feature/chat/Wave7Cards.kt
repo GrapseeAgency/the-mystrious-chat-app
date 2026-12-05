@@ -225,8 +225,8 @@ fun TicTacToeCard(
     viewerId: String,
     initial: GameDetailDto?,
     load: suspend () -> GameDetailDto?,
-    onMove: suspend (Int) -> GameDetailDto?,
-    onJoin: suspend () -> GameDetailDto?,
+    onMove: suspend (Int, Long?) -> GameDetailDto?,
+    onJoin: suspend (Long?) -> GameDetailDto?,
     // R7 item 3 - rematch (web game-tictactoe-card.tsx:213-236 + 452-476):
     // posts a fresh challenge against the ORIGINAL opponent; the new invite
     // message arrives via the normal message stream.
@@ -244,8 +244,8 @@ private fun TicTacToeContent(
     viewerId: String,
     initial: GameDetailDto?,
     load: suspend () -> GameDetailDto?,
-    onMove: suspend (Int) -> GameDetailDto?,
-    onJoin: suspend () -> GameDetailDto?,
+    onMove: suspend (Int, Long?) -> GameDetailDto?,
+    onJoin: suspend (Long?) -> GameDetailDto?,
     // R7 item 3 - rematch (web game-tictactoe-card.tsx:213-236 + 452-476):
     // posts a fresh challenge against the ORIGINAL opponent; the new invite
     // message arrives via the normal message stream.
@@ -308,7 +308,7 @@ private fun TicTacToeContent(
                 pending -> "Confirming…"
                 m.status == "x_won" -> "X wins - ${detail?.playerX?.name ?: "X"}"
                 m.status == "o_won" -> "O wins - ${detail?.playerO?.name ?: "O"}"
-                m.status == "draw" -> "Draw - both +10 XP"
+                m.status == "draw" -> "Draw"
                 m.playerOId == null -> "Open challenge - tap a seat to join"
                 myTurn -> "Your turn ($mySide)"
                 else -> "Turn: ${m.turn}"
@@ -353,7 +353,7 @@ private fun TicTacToeContent(
                                     .weight(1f)
                                     .fillMaxWidth()
                                     .height(56.dp)
-                                    .clickable(enabled = myTurn && mark == ' ' && m.status == "active") { mutate { onMove(idx) } },
+                                    .clickable(enabled = myTurn && mark == ' ' && m.status == "active") { mutate { onMove(idx, m.revision) } },
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
@@ -395,7 +395,7 @@ private fun TicTacToeContent(
         }
         if (openSeat) {
             Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = { mutate { onJoin() } }, enabled = !pending && !failed, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+            OutlinedButton(onClick = { mutate { onJoin(m.revision) } }, enabled = !pending && !failed, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                 Text("Take the O seat")
             }
         }

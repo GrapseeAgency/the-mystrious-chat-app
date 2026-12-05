@@ -4070,13 +4070,14 @@ public struct PulseAPIClient: Sendable {
     }
 
     public func createGame(conversationId: String, opponentId: String?) async throws -> WireGameMatchCreateResult {
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
         let opponent = opponentId?.trimmingCharacters(in: .whitespacesAndNewlines)
         let normalizedOpponent = opponent?.isEmpty == false ? opponent : nil
         let intent = creationIntent("game", room: conversationId, argument: normalizedOpponent ?? "")
         let id = try await creationOperations.begin(intent)
         var body: [String: Any] = ["userId": userId, "conversationId": conversationId, "game": "tictactoe", "clientId": id]
         if let normalizedOpponent { body["opponentId"] = normalizedOpponent }
-        let data = try await postRoomCreation("/api/games/create", body: body, intent: intent, id: id)
+        let data = try await postRoomCreation("/api/games/create", body: body, intent: intent, id: id, rejectsRedirects: true)
         let result = try envelope(WireGameMatchCreateResult.self, from: data)
         guard result.clientId == id, let match = result.match, !match.id.isEmpty, match.conversationId == conversationId,
               match.playerXId == userId,
@@ -4086,6 +4087,7 @@ public struct PulseAPIClient: Sendable {
               PulseWave7Logic.gamePayload(message.payload)?.matchId == match.id else {
             throw Failure(kind: .server, message: "Challenge receipt was not confirmed; retry the same instructions.")
         }
+        if match.id.hasPrefix("gm_") { try requireGameScope(data, room: conversationId) }
         _ = try confirmedGame(WireGameDetail(match: match, playerX: nil, playerO: nil), id: match.id)
         try Task.checkCancellation()
         return result // caller must accept the carrier before retiring the intent
@@ -4103,9 +4105,10 @@ public struct PulseAPIClient: Sendable {
         let conversationId: String
     }
     private func gameReadData(_ path: String) async throws -> (Data, String) {
-        var request = URLRequest(url: url(path + "?userId=\(q(userId))"))
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
+        var request = URLRequest(url: url(path + "?userId=\(q(userId))"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
         request.httpMethod = "GET"
-        let data = try await send(request)
+        let data = try await send(request, rejectsRedirects: true)
         guard let scope = try? envelope(GameReadScope.self, from: data), scope.gameReadVersion == 1,
               scope.userId == userId, !scope.conversationId.isEmpty else {
             throw Failure(kind: .server, message: "Private game state could not be verified. Update the gateway before retrying.")
@@ -4129,7 +4132,14 @@ public struct PulseAPIClient: Sendable {
         var path = "/api/games?conversationId=\(q(conversationId))&userId=\(q(userId))"
         if let limit { path += "&limit=\(limit)" }
         if let cursor { path += "&cursor=\(q(cursor))" }
-        let page: WireGamesPage = try await get(path)
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        try requireGameScope(data, room: conversationId)
+        let page = try envelope(WireGamesPage.self, from: data)
+        guard Set(page.matches.map(\.id)).count == page.matches.count,
+              page.matches.allSatisfy({ $0.conversationId == conversationId && !$0.id.isEmpty }) else {
+            throw CocoaError(.coderInvalidValue)
+        }
         if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
             throw Failure(kind: .server, message: "The gateway did not return a game history cursor.")
         }
@@ -4137,9 +4147,12 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// POST /api/games/{id}/move { userId, cell 0..8 } → { match, playerX, playerO }.
-    public func gameMove(_ matchId: String, cell: Int) async throws -> WireGameDetail {
-        let data = try await postRaw("/api/games/\(q(matchId))/move", body: ["userId": userId, "cell": cell])
+    public func gameMove(_ matchId: String, cell: Int, expected: Int? = nil) async throws -> WireGameDetail {
+        var body: [String: Any] = ["userId": userId, "cell": cell]
+        if let expected { body["expectedRevision"] = expected }
+        let data = try await postRaw("/api/games/\(q(matchId))/move", body: body, rejectsRedirects: true)
         let result = try confirmedGame(envelope(WireGameDetail.self, from: data), id: matchId)
+        if matchId.hasPrefix("gm_") { try requireReviewedGameAction(data, result: result, expected: expected) }
         let side: Character? = result.match?.playerXId == userId ? "X" : result.match?.playerOId == userId ? "O" : nil
         guard (0...8).contains(cell), let side, let board = result.match?.board, Array(board)[cell] == side else {
             throw Failure(kind: .server, message: "Move was not confirmed; refresh the board.")
@@ -4148,15 +4161,35 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// POST /api/games/{id}/join { userId } - first-come O seat.
-    public func joinGame(_ matchId: String) async throws -> WireGameDetail {
-        let data = try await postRaw("/api/games/\(q(matchId))/join", body: ["userId": userId])
+    public func joinGame(_ matchId: String, expected: Int? = nil) async throws -> WireGameDetail {
+        var body: [String: Any] = ["userId": userId]
+        if let expected { body["expectedRevision"] = expected }
+        let data = try await postRaw("/api/games/\(q(matchId))/join", body: body, rejectsRedirects: true)
         let result = try confirmedGame(envelope(WireGameDetail.self, from: data), id: matchId)
+        if matchId.hasPrefix("gm_") { try requireReviewedGameAction(data, result: result, expected: expected) }
         guard result.match?.playerOId == userId else { throw Failure(kind: .server, message: "Seat was not confirmed; refresh the board.") }
         return result
     }
 
+    private func requireGameScope(_ data: Data, room: String) throws {
+        let scope = try envelope(GameReadScope.self, from: data)
+        guard scope.gameReadVersion == 1, scope.userId == userId, scope.conversationId == room else {
+            throw Failure(kind: .validation, message: "Game room and account were not confirmed.")
+        }
+    }
+
+    private func requireReviewedGameAction(_ data: Data, result: WireGameDetail, expected: Int?) throws {
+        struct Proof: Decodable { let previousRevision: Int }
+        guard let game = result.match, let room = game.conversationId, let expected, expected > 0,
+              let accepted = game.revision, accepted >= expected, accepted - expected <= 1,
+              (try envelope(Proof.self, from: data)).previousRevision == expected else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        try requireGameScope(data, room: room)
+    }
+
     private func confirmedGame(_ result: WireGameDetail, id: String) throws -> WireGameDetail {
-        guard let match = result.match, match.id == id, let x = match.playerXId, !x.isEmpty,
+        guard let match = result.match, match.id == id, (!id.hasPrefix("gm_") || (match.revision ?? 0) > 0), let x = match.playerXId, !x.isEmpty,
               let board = match.board, board.count == 9, board.allSatisfy({ "XO ".contains($0) }),
               match.moveCount == board.filter({ $0 != " " }).count,
               let turn = match.turn, ["X", "O"].contains(turn),

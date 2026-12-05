@@ -279,6 +279,7 @@ public struct WireGamePlayer: Codable, Hashable, Sendable {
 }
 
 public struct WireGameMatch: Codable, Hashable, Sendable {
+    public var revision: Int? = nil
     public let id: String
     public let conversationId: String?
     public let game: String?

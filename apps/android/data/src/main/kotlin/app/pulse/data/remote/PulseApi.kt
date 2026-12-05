@@ -3430,7 +3430,8 @@ class PulseApi(
         val result = PulseJson.decodeFromString(GameDetailDto.serializer(), json)
         val match = result.match
         if (fields == null || !fields.keys.containsAll(listOf("board", "turn", "status", "moveCount", "playerXId")) ||
-            match.id != id || match.playerXId.isBlank() || match.board.length != 9 || match.board.any { it !in "XO " } ||
+            match.id != id || (id.startsWith("gm_") && (match.revision ?: 0L) <= 0) ||
+            match.playerXId.isBlank() || match.board.length != 9 || match.board.any { it !in "XO " } ||
             match.moveCount != match.board.count { it != ' ' } || match.turn !in listOf("X", "O") ||
             match.status !in listOf("active", "x_won", "o_won", "draw", "abandoned")) {
             throw kotlinx.serialization.SerializationException("Invalid game state; refresh before playing")
@@ -4144,6 +4145,9 @@ class PulseApi(
             val result = PulseJson.decodeFromString(GameMatchCreateResultDto.serializer(), it)
             val match = result.match ?: throw kotlinx.serialization.SerializationException("Challenge was not confirmed")
             matchOf(it, match.id)
+            if (match.id.startsWith("gm_")) {
+                require((match.revision ?: 0L) > 0 && requireGameRead(it, userId, conversationId) == conversationId)
+            }
             if (match.id.isBlank() || match.conversationId != conversationId || match.playerXId != userId || (match.playerOId != opponentId && !(clientId != null && result.replayed && opponentId == null)) ||
                 result.message?.id.isNullOrBlank() || result.message?.conversationId != conversationId || result.message?.senderId != userId || result.message?.kind != "game") {
                 throw kotlinx.serialization.SerializationException("Challenge was not confirmed; check the chat before retrying")
@@ -4162,7 +4166,7 @@ class PulseApi(
         var path = "/api/games?conversationId=" + java.net.URLEncoder.encode(conversationId, "UTF-8") + "&userId=" + java.net.URLEncoder.encode(userId, "UTF-8")
         if (limit != null) path += "&limit=" + limit
         if (cursor != null) path += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(path) {
+        return get(path, fresh = true) {
             requireGameRead(it, userId, conversationId)
             require(PulseJson.parseToJsonElement(it).jsonObject["matches"] is JsonArray)
             PulseJson.decodeFromString(GamesPageDto.serializer(), it).also { page ->
@@ -4176,27 +4180,42 @@ class PulseApi(
 
     /** GET /api/games/{id} → { match, playerX, playerO }. */
     suspend fun game(matchId: String, userId: String): PulseResult<GameDetailDto> =
-        get("/api/games/" + java.net.URLEncoder.encode(matchId, "UTF-8") + "?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
+        get("/api/games/" + java.net.URLEncoder.encode(matchId, "UTF-8") + "?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"), fresh = true) {
             val room = requireGameRead(it, userId)
             matchOf(it, matchId).also { row -> require(row.match.conversationId == room) }
         }
 
     /** POST /api/games/{id}/move { userId, cell 0..8 } - 409s for turn/occupied/race surface verbatim. */
-    suspend fun gameMove(matchId: String, userId: String, cell: Int): PulseResult<GameDetailDto> =
-        post("/api/games/" + java.net.URLEncoder.encode(matchId, "UTF-8") + "/move", jsonOf("userId" to userId, "cell" to cell)) {
+    suspend fun gameMove(matchId: String, userId: String, cell: Int, expected: Long? = null): PulseResult<GameDetailDto> =
+        post("/api/games/" + java.net.URLEncoder.encode(matchId, "UTF-8") + "/move", buildJsonObject {
+            put("userId", userId); put("cell", cell); expected?.let { put("expectedRevision", it) }
+        }) {
             val result = matchOf(it, matchId)
+            if (matchId.startsWith("gm_")) requireNativeGameAction(it, userId, result.match, expected)
             val side = if (result.match.playerXId == userId) 'X' else if (result.match.playerOId == userId) 'O' else null
             if (cell !in 0..8 || side == null || result.match.board[cell] != side) throw kotlinx.serialization.SerializationException("Move was not confirmed; refresh the board")
             result
         }
 
     /** POST /api/games/{id}/join { userId } - first-come O seat; 409 when taken. */
-    suspend fun joinGame(matchId: String, userId: String): PulseResult<GameDetailDto> =
-        post("/api/games/" + java.net.URLEncoder.encode(matchId, "UTF-8") + "/join", jsonOf("userId" to userId)) {
+    suspend fun joinGame(matchId: String, userId: String, expected: Long? = null): PulseResult<GameDetailDto> =
+        post("/api/games/" + java.net.URLEncoder.encode(matchId, "UTF-8") + "/join", buildJsonObject {
+            put("userId", userId); expected?.let { put("expectedRevision", it) }
+        }) {
             val result = matchOf(it, matchId)
+            if (matchId.startsWith("gm_")) requireNativeGameAction(it, userId, result.match, expected)
             if (result.match.playerOId != userId) throw kotlinx.serialization.SerializationException("Seat was not confirmed; refresh the board")
             result
         }
+
+    private fun requireNativeGameAction(raw: String, owner: String, match: app.pulse.protocol.GameMatchDto, expected: Long?) {
+        val root = PulseJson.parseToJsonElement(raw).jsonObject
+        val accepted = match.revision
+        require(expected != null && expected > 0 && accepted != null && accepted >= expected && accepted - expected <= 1 &&
+            root["previousRevision"] == JsonPrimitive(expected) && requireGameRead(raw, owner, match.conversationId) == match.conversationId) {
+            "The reviewed game move or seat was not confirmed."
+        }
+    }
 
     /** POST /api/tournaments { userId, conversationId, name ≤40 } → { tournament, message }. */
     suspend fun createTournament(userId: String, conversationId: String, name: String, clientId: String? = null): PulseResult<TournamentCreateResultDto> =

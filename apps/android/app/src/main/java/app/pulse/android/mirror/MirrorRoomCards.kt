@@ -684,7 +684,8 @@ private fun MirrorTicTacToeContent(
     repository: PulseRepository,
     onRematch: () -> Unit,
 ) {
-    val owned = remember(repository) { repository.boundToCurrentAccount() }
+    val gameAccountEpoch = repository.attachmentSessionKey()
+    val owned = remember(repository, gameAccountEpoch) { repository.boundRoomGames() ?: repository.boundToCurrentAccount() }
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
     val refreshGate = remember { app.pulse.domain.sync.RoomRefreshGate() }
@@ -800,11 +801,8 @@ private fun MirrorTicTacToeContent(
     }
     val winSet = match.winLine?.toSet() ?: emptySet()
 
-    // board cells - server truth overlaid with the optimistic pending move
+    // Pending moves show a status label, not a mark the server hasn't confirmed.
     val glyphs = match.board.take(9).padEnd(9, ' ').toCharArray()
-    if (pendingCell >= 0 && glyphs[pendingCell] == ' ' && mySide != null) {
-        glyphs[pendingCell] = mySide
-    }
 
     val statusText = when {
         pendingCell >= 0 -> "Confirming move…"
@@ -915,7 +913,7 @@ private fun MirrorTicTacToeContent(
                                     refreshGate.beginWrite()
                                     scope.launch {
                                         try {
-                                            roomRequest { owned.gameMove(matchId, i) }
+                                            roomRequest { owned.moveReviewedGame(matchId, i, match.revision) }
                                                 .onSuccess { data = it; failed = false }
                                                 .onFailure { errorNote = it.message ?: "Move was not confirmed. Refreshing the board." }
                                         } finally { pendingCell = -1; refreshGate.endWrite() }
@@ -977,13 +975,13 @@ private fun MirrorTicTacToeContent(
                         .clip(CircleShape)
                         .background(accent)
                         .clickable(enabled = !joining) {
-                            if (joining || pendingCell >= 0 || rematching) return@clickable
+                            if (joining || pendingCell >= 0 || rematching || data?.match != match) return@clickable
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             joining = true; errorNote = null
                             refreshGate.beginWrite()
                             scope.launch {
                                 try {
-                                    roomRequest { owned.joinGame(matchId) }
+                                    roomRequest { owned.joinReviewedGame(matchId, match.revision) }
                                         .onSuccess { data = it; failed = false }
                                         .onFailure { errorNote = it.message ?: "Could not join this match." }
                                 } finally { joining = false; refreshGate.endWrite() }
