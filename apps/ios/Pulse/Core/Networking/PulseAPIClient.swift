@@ -3617,7 +3617,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func goGroupState(room: String) async throws -> GoGroupState {
-        let result: GoGroupStateReceipt = try await get(goGroupPath(room, "state"), rejectsRedirects: true)
+        let result: GoGroupStateReceipt = try await signedFreshRead(goGroupPath(room, "state"))
         guard result.ownerId == userId, result.version == 1, result.state.confirmed(room: room) else {
             throw Failure(kind: .validation, message: "Group call state was not confirmed.")
         }
@@ -3625,7 +3625,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func goGroupSend(room: String, event: String, call: String, attempt: String, body: [String: Any]) async throws -> GoGroupSignalReceipt {
-        let data = try await postRaw(goGroupPath(room, "signals"), body: body)
+        let data = try await postRaw(goGroupPath(room, "signals"), body: body, rejectsRedirects: true)
         let result = try decoder.decode(GoGroupSignalReceipt.self, from: data)
         guard result.ownerId == userId, result.version == 1, result.conversationId == room,
               result.joinAttemptId == attempt, result.event == event, result.accepted,
@@ -3637,7 +3637,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func goGroupRing(room: String, call: String, attempt: String) async throws {
-        let data = try await postRaw(goGroupPath(room, "ring"), body: ["callId": call, "joinAttemptId": attempt])
+        let data = try await postRaw(goGroupPath(room, "ring"), body: ["callId": call, "joinAttemptId": attempt], rejectsRedirects: true)
         let result = try decoder.decode(GoGroupSignalReceipt.self, from: data)
         guard result.ownerId == userId, result.version == 1, result.conversationId == room,
               result.joinAttemptId == attempt, result.callId == call, result.accepted else {
@@ -3646,7 +3646,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func goGroupFeed(room: String, call: String, attempt: String, after: Int64) async throws -> GoGroupFeed {
-        let result: GoGroupFeed = try await get(goGroupPath(room, "feed") +
+        let result: GoGroupFeed = try await signedFreshRead(goGroupPath(room, "feed") +
             "?callId=\(q(call))&joinAttemptId=\(q(attempt))&after=\(after)")
         let state = result.state
         guard result.ownerId == userId, result.version == 1, result.joinAttemptId == attempt,
@@ -3678,7 +3678,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func goGroupRings() async throws -> GoGroupRings {
-        let result: GoGroupRings = try await get("/api/v2/native-group-calls/rings")
+        let result: GoGroupRings = try await signedFreshRead("/api/v2/native-group-calls/rings")
         guard result.ownerId == userId, result.version == 1, result.rings.count <= 20,
               Set(result.rings.map(\.callId)).count == result.rings.count,
               result.rings.allSatisfy({ $0.conversationId.hasPrefix("g_") && GoGroupState.identity($0.callId) &&

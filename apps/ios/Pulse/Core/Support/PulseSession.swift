@@ -2141,9 +2141,10 @@ public final class PulseSession: ObservableObject {
             guard let self, self.generation == epoch, self.goLiveMode else { return nil }
             return self.nativeGroupTransport
         }
-        nativeGroupTransport = PulseGoGroupCalls(client: client, current: { [weak self] in
-            guard let self else { return false }
-            return self.generation == epoch && self.viewer?.id == viewer.id && self.goLiveMode
+        let groupStore = store
+        nativeGroupTransport = PulseGoGroupCalls(client: client, current: { [weak self, weak groupStore] in
+            guard let self, let groupStore else { return false }
+            return self.goLiveMode && self.ownsSignedRoomRead(client, generation: epoch, store: groupStore)
         }, available: { [weak self, weak media] in
             self?.isForeground == true && media?.nativeIceServers != nil
         }, emit: { [weak self, weak groupEngine] in

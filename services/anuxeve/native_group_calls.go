@@ -98,6 +98,7 @@ func readNativeGroupCall(ctx context.Context, tx *sql.Tx, room string) (nativeGr
 }
 
 func (s *server) nativeGroupCallProbe(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
@@ -134,6 +135,7 @@ func (s *server) nativeGroupCallProbe(w http.ResponseWriter, r *http.Request) er
 }
 
 func (s *server) nativeGroupCallSignal(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
@@ -380,6 +382,7 @@ func (s *server) relayNativeGroupCall(ctx context.Context, tx *sql.Tx, room, own
 }
 
 func (s *server) nativeGroupCallFeed(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err

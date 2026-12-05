@@ -30,7 +30,7 @@ internal class GoGroupCallTransport(
 ) {
     private data class Admission(
         val room: String, val attempt: String, val kind: String, val expected: String?,
-        val state: GoGroupState, val cursor: Long = 0,
+        val state: GoGroupState, val cursor: Long = 0, val confirmedAt: Long = SystemClock.elapsedRealtime(),
     )
     private val write = Mutex()
     @Volatile private var admission: Admission? = null
@@ -147,13 +147,20 @@ internal class GoGroupCallTransport(
                 try {
                     val now = SystemClock.elapsedRealtime()
                     if (now >= nextRings) {
-                        val page = client.goGroupRings(owner).valueOrThrow()
+                        nextRings = now + 2_000
+                        val ringsReply = client.goGroupRings(owner)
                         checkCurrent()
                         if (!available()) continue
-                        lastConfirmed = true
-                        ready(true)
-                        updateRings(page.rings)
-                        nextRings = now + 2_000
+                        if (ringsReply is PulseResult.Success) {
+                            lastConfirmed = true
+                            ready(true)
+                            updateRings(ringsReply.value.rings, ringsReply.value.confirmsAbsence)
+                        } else if (ringsReply is PulseResult.Failure) {
+                            // Incoming-rings availability does not decide whether
+                            // an already-admitted call still has a valid feed.
+                            if (admission == null || ringsReply.status == 401) ringsReply.valueOrThrow()
+                            nextRings = now + maxOf(2_000L, (ringsReply.retryAfter ?: 0) * 1_000L)
+                        }
                     }
                     val a = admission
                     var backlog = false
@@ -165,7 +172,7 @@ internal class GoGroupCallTransport(
                             val page = response.valueOrThrow()
                             val accepted = write.withLock {
                                 if (admission?.attempt != a.attempt) false else {
-                                    admission = a.copy(state = page.state, cursor = page.nextCursor)
+                                    admission = a.copy(state = page.state, cursor = page.nextCursor, confirmedAt = SystemClock.elapsedRealtime())
                                     true
                                 }
                             }
@@ -184,10 +191,17 @@ internal class GoGroupCallTransport(
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (e: Exception) {
-                    clear()
+                    checkCurrent()
+                    val failure = e as? GroupTransportError
+                    val elapsed = admission?.let { SystemClock.elapsedRealtime() - it.confirmedAt }
+                    val retryMs = (failure?.retrySeconds ?: 0) * 1_000L
+                    val held = elapsed != null && elapsed + maxOf(2_000L, retryMs) <= 12_000L &&
+                        failure?.status !in setOf(401, 403, 404, 410)
+                    if (!held) clear()
                     nextRings = 0L
                     failures = (failures + 1).coerceAtMost(4)
-                    delay(maxOf(1_000L shl failures, ((e as? GroupTransportError)?.retrySeconds ?: 0) * 1_000L))
+                    val backoff = if (held) (1_000L shl failures).coerceAtMost(2_000L) else (1_000L shl failures)
+                    delay(maxOf(backoff, retryMs))
                 }
             }
         } finally {
@@ -209,23 +223,25 @@ internal class GoGroupCallTransport(
         rings = emptyMap()
     }
 
-    private suspend fun updateRings(items: List<GoGroupRing>) {
+    private suspend fun updateRings(items: List<GoGroupRing>, confirmsAbsence: Boolean) {
         val now = System.currentTimeMillis()
         surfaced.entries.removeAll { it.value <= now }
-        val next = items.associateBy { it.callId }
+        fun live(ring: GoGroupRing) = (messageExpiryEpochMs(ring.expiresAt) ?: 0L) > now
+        val fresh = items.filter(::live).associateBy { it.callId }
+        val next = if (confirmsAbsence) fresh else rings.filterValues(::live) + fresh
         for ((id, old) in rings) if (id !in next && id != admission?.expected && id != admission?.state?.callId) {
             emit(old.ended())
         }
         rings = next
-        for (item in items) {
+        for (item in fresh.values) {
             val until = messageExpiryEpochMs(item.expiresAt) ?: continue
             if (until > now && surfaced.putIfAbsent(item.callId, until) == null) emit(item.asSignal())
         }
     }
 
-    private class GroupTransportError(message: String?, val retrySeconds: Int?) : IllegalStateException(message)
+    private class GroupTransportError(message: String?, val retrySeconds: Int?, val status: Int?) : IllegalStateException(message)
     private fun <T> PulseResult<T>.valueOrThrow(): T = when (this) {
         is PulseResult.Success -> value
-        is PulseResult.Failure -> throw GroupTransportError(message, retryAfter)
+        is PulseResult.Failure -> throw GroupTransportError(message, retryAfter, status)
     }
 }

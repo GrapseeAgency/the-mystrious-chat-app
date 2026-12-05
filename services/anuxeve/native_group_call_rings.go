@@ -8,6 +8,7 @@ import (
 )
 
 func (s *server) nativeGroupCallRing(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
@@ -110,6 +111,7 @@ type nativeGroupRingCaller struct {
 }
 
 func (s *server) nativeGroupCallRings(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
@@ -136,20 +138,22 @@ func (s *server) nativeGroupCallRings(w http.ResponseWriter, r *http.Request) er
  AND NOT EXISTS (SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=$1 AND m.muted_until>now())
  AND NOT EXISTS (SELECT 1 FROM native_group_call_members x WHERE x.call_id=c.id AND x.account_id=$1
   AND x.seen_at>now()-interval '45 seconds' AND EXISTS(SELECT 1 FROM sessions ss WHERE ss.token_hash=x.session_hash AND ss.account_id=$1 AND ss.revoked_at IS NULL AND ss.expires_at>now()))
- ORDER BY c.ring_until DESC,c.id LIMIT 20`, owner)
+ ORDER BY c.ring_until DESC,c.id LIMIT 21`, owner)
 	if err != nil {
 		return err
 	}
 	defer rows.Close()
-	rings := make([]nativeGroupCallRing, 0)
+	rings := make([]nativeGroupCallRing, 0, 20)
+	scanned := 0
 	for rows.Next() {
+		scanned++
 		var item nativeGroupCallRing
 		var until time.Time
 		if err = rows.Scan(&item.ID, &item.Room, &item.Kind, &item.Title, &until,
 			&item.Caller.ID, &item.Caller.Name, &item.Caller.Color, &item.Caller.Avatar); err != nil {
 			return err
 		}
-		if until.After(time.Now()) {
+		if scanned <= 20 && until.After(time.Now()) {
 			item.Expires = nativeStamp(until)
 			rings = append(rings, item)
 		}
@@ -163,6 +167,6 @@ func (s *server) nativeGroupCallRings(w http.ResponseWriter, r *http.Request) er
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 200, map[string]any{"ownerId": owner, "version": 1, "rings": rings})
+	respond(w, 200, map[string]any{"ownerId": owner, "version": 1, "rings": rings, "complete": scanned <= 20})
 	return nil
 }

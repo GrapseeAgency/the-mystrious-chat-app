@@ -86,6 +86,8 @@ struct GoGroupRing: Decodable {
 struct GoGroupRings: Decodable {
     let ownerId: String, version: Int
     let rings: [GoGroupRing]
+    let complete: Bool?
+    var confirmsAbsence: Bool { complete ?? (rings.count < 20) }
 }
 
 /// Account-owned bridge. No roster or ring can become live without a confirmed
@@ -97,6 +99,7 @@ final class PulseGoGroupCalls {
         let expected: String?
         var state: GoGroupState?
         var cursor: Int64 = 0
+        var confirmedAt: TimeInterval = 0
     }
     private let client: PulseAPIClient
     private let current: () -> Bool
@@ -223,6 +226,7 @@ final class PulseGoGroupCalls {
                         return
                     }
                     self.admission?.state = state
+                    self.admission?.confirmedAt = ProcessInfo.processInfo.systemUptime
                     self.emit("gcall:state", state.raw)
                 }
             } catch {
@@ -249,11 +253,19 @@ final class PulseGoGroupCalls {
             do {
                 let now = ProcessInfo.processInfo.systemUptime
                 if now >= nextRingRead {
-                    let page = try await client.goGroupRings()
-                    guard current(), available(), !Task.isCancelled else { continue }
-                    ready = true
-                    updateRings(page.rings)
                     nextRingRead = now + 2
+                    do {
+                        let page = try await client.goGroupRings()
+                        guard current(), available(), !Task.isCancelled else { continue }
+                        ready = true
+                        updateRings(page.rings, confirmsAbsence: page.confirmsAbsence)
+                    } catch {
+                        guard current(), available(), !Task.isCancelled else { continue }
+                        let failure = error as? PulseAPIClient.Failure
+                        if admission == nil || failure?.status == 401 { throw error }
+                        nextRingRead = now + TimeInterval(max(2, failure?.retryAfter ?? 0))
+                        // A failed rings lookup is not negative proof for an admitted call.
+                    }
                 }
                 var backlog = false
                 if let a = admission, let prior = a.state {
@@ -262,6 +274,7 @@ final class PulseGoGroupCalls {
                     if admission?.attempt == a.attempt {
                         admission?.state = page.state
                         admission?.cursor = page.nextCursor
+                        admission?.confirmedAt = ProcessInfo.processInfo.systemUptime
                         if page.state != prior { emit("gcall:state", page.state.raw) }
                         for signal in page.signals where admission?.attempt == a.attempt {
                             emit(signal.event, signal.payload.raw)
@@ -273,24 +286,34 @@ final class PulseGoGroupCalls {
                 try await Task.sleep(nanoseconds: backlog ? 70_000_000 : (admission == nil ? 1_000_000_000 : 650_000_000))
             } catch {
                 guard current(), !Task.isCancelled else { return }
-                reset()
+                let failure = error as? PulseAPIClient.Failure
+                let terminal = [401, 403, 404, 410].contains(failure?.status ?? 0)
+                let retry = failure?.retryAfter ?? 0
+                let held = !terminal && admission.map {
+                    $0.confirmedAt > 0 && ProcessInfo.processInfo.systemUptime - $0.confirmedAt + TimeInterval(max(2, retry)) <= 12
+                } == true
+                if !held { reset() }
                 nextRingRead = 0
                 failures = min(failures + 1, 4)
-                try? await Task.sleep(nanoseconds: UInt64(1 << failures) * 1_000_000_000)
+                let delay = held ? min(1 << failures, 2) : (1 << failures)
+                let seconds = max(delay, retry)
+                try? await Task.sleep(nanoseconds: UInt64(seconds) * 1_000_000_000)
             }
         }
     }
 
-    private func updateRings(_ items: [GoGroupRing]) {
+    private func updateRings(_ items: [GoGroupRing], confirmsAbsence: Bool) {
         let now = Date()
         surfaced = surfaced.filter { $0.value > now }
-        let next = Dictionary(uniqueKeysWithValues: items.map { ($0.callId, $0) })
+        func live(_ ring: GoGroupRing) -> Bool { (PulseFormat.date(ring.expiresAt) ?? .distantPast) > now }
+        let fresh = Dictionary(uniqueKeysWithValues: items.filter(live).map { ($0.callId, $0) })
+        let next = confirmsAbsence ? fresh : rings.filter { live($0.value) }.merging(fresh) { _, new in new }
         for (call, ring) in rings where next[call] == nil &&
             admission?.state?.callId != call && admission?.expected != call {
             emit("gcall:ended", ["conversationId": ring.conversationId, "callId": call])
         }
         rings = next
-        for ring in items where surfaced[ring.callId] == nil {
+        for ring in items where fresh[ring.callId] != nil && surfaced[ring.callId] == nil {
             guard let expires = PulseFormat.date(ring.expiresAt), expires > now else { continue }
             surfaced[ring.callId] = expires
             emit("gcall:ring", ring.raw)

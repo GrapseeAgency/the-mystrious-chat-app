@@ -696,17 +696,17 @@ class PulseRepositoryImpl constructor(
         }
         if(!current()||!goLiveMode)return
         scope.launch { runGoCallTransport(owner,epoch) }
-        api.boundGroupCallClient()?.let { client ->
-            fun groupSessionCurrent() = current() && goLiveMode && api.groupCallBindingMatches(client)
-            val bridge = GoGroupCallTransport(client, owner,
-                current = ::groupSessionCurrent,
-                available = { foregroundProcess() && goCallIceJson != null },
-                ready = { value -> if (current()) groupCallReady.value = value },
-                deliver = { signal -> if (groupSessionCurrent()) eventsBus.emit(PulseEvent.GroupCallSignal(signal)) })
-            synchronized(this@PulseRepositoryImpl) {
-                if (groupSessionCurrent()) goGroupCallTransport = bridge
-            }
-            scope.launch {
+        scope.launch {
+            inSignedGateway(binding) { client ->
+                fun groupSessionCurrent() = current() && goLiveMode
+                val bridge = GoGroupCallTransport(client, owner,
+                    current = ::groupSessionCurrent,
+                    available = { foregroundProcess() && goCallIceJson != null },
+                    ready = { value -> if (groupSessionCurrent()) groupCallReady.value = value },
+                    deliver = { signal -> if (groupSessionCurrent()) eventsBus.emit(PulseEvent.GroupCallSignal(signal)) })
+                synchronized(this@PulseRepositoryImpl) {
+                    if (groupSessionCurrent()) goGroupCallTransport = bridge
+                }
                 try { bridge.run() }
                 finally {
                     synchronized(this@PulseRepositoryImpl) {
@@ -716,6 +716,7 @@ class PulseRepositoryImpl constructor(
                         }
                     }
                 }
+                PulseResult.Success(Unit)
             }
         }
         var fingerprint:String?=null

@@ -2420,7 +2420,7 @@ class PulseApi(
         "/api/v2/native-group-calls/${anuxeveQuery(room)}/$action"
 
     internal suspend fun goGroupState(owner: String, room: String): PulseResult<GoGroupState> =
-        get(goGroupPath(room, "state")) { raw ->
+        get(goGroupPath(room, "state"), fresh = true) { raw ->
             val result = PulseJson.decodeFromString(GoGroupStateReceipt.serializer(), raw)
             if (result.ownerId != owner || result.version != 1) {
                 throw kotlinx.serialization.SerializationException("Group call state owner was not confirmed")
@@ -2429,12 +2429,12 @@ class PulseApi(
         }
 
     internal suspend fun goGroupRings(owner: String): PulseResult<GoGroupRings> =
-        get("/api/v2/native-group-calls/rings") {
+        get("/api/v2/native-group-calls/rings", fresh = true) {
             PulseJson.decodeFromString(GoGroupRings.serializer(), it).verify(owner)
         }
 
     internal suspend fun goGroupFeed(owner: String, room: String, call: String, attempt: String, after: Long): PulseResult<GoGroupFeed> =
-        get(goGroupPath(room, "feed") + "?callId=${anuxeveQuery(call)}&joinAttemptId=${anuxeveQuery(attempt)}&after=$after") {
+        get(goGroupPath(room, "feed") + "?callId=${anuxeveQuery(call)}&joinAttemptId=${anuxeveQuery(attempt)}&after=$after", fresh = true) {
             PulseJson.decodeFromString(GoGroupFeed.serializer(), it).verify(owner, room, call, attempt, after)
         }
 

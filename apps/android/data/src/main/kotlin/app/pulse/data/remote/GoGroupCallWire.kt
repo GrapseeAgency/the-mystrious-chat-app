@@ -107,7 +107,8 @@ internal data class GoGroupRing(
 }
 
 @Serializable
-internal data class GoGroupRings(val ownerId: String, val version: Int, val rings: List<GoGroupRing>) {
+internal data class GoGroupRings(val ownerId: String, val version: Int, val rings: List<GoGroupRing>, val complete: Boolean? = null) {
+    val confirmsAbsence: Boolean get() = complete ?: (rings.size < 20)
     fun verify(owner: String) = apply {
         if (ownerId != owner || version != 1 || rings.size > 20 ||
             rings.map { it.callId }.distinct().size != rings.size || rings.any {
