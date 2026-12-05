@@ -7785,6 +7785,16 @@ class PulseRepositoryImpl constructor(
                 signedGatewayResult(inSignedGateway(binding) { it.gameMove(matchId, owner, cell, expected) })
             override suspend fun joinReviewedGame(matchId: String, expected: Long?): Result<GameDetailDto> =
                 signedGatewayResult(inSignedGateway(binding) { it.joinGame(matchId, owner, expected) })
+            override suspend fun createTournament(conversationId: String, name: String): Result<TournamentCreateResultDto> =
+                createScopedTournament(binding, conversationId, name)
+            override suspend fun tournaments(conversationId: String): Result<TournamentsPageDto> =
+                privateGameRead(inSignedGateway(binding) { it.tournaments(conversationId, owner) })
+            override suspend fun tournament(tournamentId: String): Result<TournamentSummaryDto> =
+                privateGameRead(inSignedGateway(binding) { it.tournament(tournamentId, owner) })
+            override suspend fun closeReviewedTournament(tournamentId: String, expected: Long?): Result<TournamentSummaryDto> =
+                signedGatewayResult(inSignedGateway(binding) { it.finishTournament(tournamentId, owner, expected) })
+            override suspend fun joinReviewedTournament(tournamentId: String, expected: Long?): Result<TournamentJoinResultDto> =
+                signedGatewayResult(inSignedGateway(binding) { it.joinTournament(tournamentId, owner, expected) })
         }
     }
 
@@ -7865,24 +7875,31 @@ class PulseRepositoryImpl constructor(
     override suspend fun joinReviewedGame(matchId: String, expected: Long?): Result<GameDetailDto> =
         boundRoomGames()?.joinReviewedGame(matchId, expected) ?: gameScopeUnavailable()
 
-    override suspend fun createTournament(conversationId: String, name: String): Result<TournamentCreateResultDto> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No room owner"))
-        val normalizedName = name.trim()
-        val intent = kotlinx.serialization.json.JsonArray(listOf(owner, "tournament", conversationId, normalizedName).map { kotlinx.serialization.json.JsonPrimitive(it) }).toString()
-        return roomCreation(intent, send = { id -> api.createTournament(owner, conversationId, normalizedName, id) }, carrier = { it.message })
+    override suspend fun createTournament(conversationId: String, name: String): Result<TournamentCreateResultDto> =
+        boundRoomGames()?.createTournament(conversationId, name) ?: gameScopeUnavailable()
+
+    private suspend fun createScopedTournament(binding: SignedGatewayBinding, conversationId: String, name: String): Result<TournamentCreateResultDto> {
+        val owner = binding.account.owner
+        val normalized = name.trim()
+        val intent = kotlinx.serialization.json.JsonArray(listOf(owner, "tournament", conversationId, normalized).map { JsonPrimitive(it) }).toString()
+        return roomCreation(intent, send = { id -> inSignedGateway(binding) { it.createTournament(owner, conversationId, normalized, id) } },
+            carrier = { it.message }, scopeCurrent = { signedGatewayCurrent(binding) })
     }
 
     override suspend fun tournaments(conversationId: String): Result<TournamentsPageDto> =
-        ownedAccountRequest(denyGameRead = true) { api.tournaments(conversationId, it) }
+        boundRoomGames()?.tournaments(conversationId) ?: gameScopeUnavailable()
 
     override suspend fun tournament(tournamentId: String): Result<TournamentSummaryDto> =
-        ownedAccountRequest(denyGameRead = true) { api.tournament(tournamentId, it) }
+        boundRoomGames()?.tournament(tournamentId) ?: gameScopeUnavailable()
 
-    override suspend fun finishTournament(tournamentId: String): Result<TournamentSummaryDto> =
-        ownedAccountRequest { api.finishTournament(tournamentId, it) }
+    override suspend fun finishTournament(tournamentId: String): Result<TournamentSummaryDto> = closeReviewedTournament(tournamentId, null)
+    override suspend fun joinTournament(tournamentId: String): Result<TournamentJoinResultDto> = joinReviewedTournament(tournamentId, null)
 
-    override suspend fun joinTournament(tournamentId: String): Result<TournamentJoinResultDto> =
-        ownedAccountRequest { api.joinTournament(tournamentId, it) }
+    override suspend fun closeReviewedTournament(tournamentId: String, expected: Long?): Result<TournamentSummaryDto> =
+        boundRoomGames()?.closeReviewedTournament(tournamentId, expected) ?: gameScopeUnavailable()
+
+    override suspend fun joinReviewedTournament(tournamentId: String, expected: Long?): Result<TournamentJoinResultDto> =
+        boundRoomGames()?.joinReviewedTournament(tournamentId, expected) ?: gameScopeUnavailable()
 
     override suspend fun leaderboard(conversationId: String?): Result<LeaderboardPageDto> =
         when (val r = api.leaderboard(conversationId, viewerId)) {

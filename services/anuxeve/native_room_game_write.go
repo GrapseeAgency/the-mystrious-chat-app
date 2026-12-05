@@ -156,9 +156,11 @@ func(s *server) changeNativeRoomGame(w http.ResponseWriter,r *http.Request,join 
   if owner==g.X{side="X"}else if owner==*g.O{side="O"}else{return fail(403,"Only the players can move.")}
   position,err:=nativePlaceGamePiece(g.Position,side,*b.Cell)
   if err!=nil{return fail(409,err.Error())}
+  if err=admitNativeTournamentMatch(ctx,tx,g);err!=nil{return err}
   if _,err=tx.ExecContext(ctx,`UPDATE native_room_games SET board=$2,turn=$3,status=$4,
    move_count=$5,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1`,
    id,position.Board,position.Turn,position.Status,position.Moves);err!=nil{return err}
+  if err=scoreNativeTournamentMatch(ctx,tx,g,position);err!=nil{return err}
  }
  next,err:=readNativeRoomGame(tx.QueryRowContext(ctx,"SELECT "+nativeRoomGameColumns+nativeRoomGameSource+" WHERE g.id=$1",id))
  if err!=nil{return err}

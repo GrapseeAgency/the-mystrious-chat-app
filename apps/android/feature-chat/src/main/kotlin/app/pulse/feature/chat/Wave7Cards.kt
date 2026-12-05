@@ -456,8 +456,8 @@ fun TournamentCard(
     viewerId: String,
     isAdmin: Boolean,
     load: suspend () -> TournamentSummaryDto?,
-    onJoin: suspend () -> Boolean,
-    onFinish: suspend () -> Boolean,
+    onJoin: suspend (Long?) -> Boolean,
+    onFinish: suspend (Long?) -> Boolean,
 ) {
     if (tournamentId.isBlank()) { Text("Tournament link unavailable"); return }
     androidx.compose.runtime.key(tournamentId, viewerId) {
@@ -472,8 +472,8 @@ private fun TournamentContent(
     viewerId: String,
     isAdmin: Boolean,
     load: suspend () -> TournamentSummaryDto?,
-    onJoin: suspend () -> Boolean,
-    onFinish: suspend () -> Boolean,
+    onJoin: suspend (Long?) -> Boolean,
+    onFinish: suspend (Long?) -> Boolean,
 ) {
     var t by remember { mutableStateOf<TournamentSummaryDto?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -512,8 +512,22 @@ private fun TournamentContent(
         }
     }
 
-    val joined = t?.entries?.any { it.userId == viewerId } == true
-    val running = t?.status == "running"
+    val joined = t?.joined ?: (t?.entries?.any { it.userId == viewerId } == true)
+    val reviewedSeason = t
+    val running = reviewedSeason?.status == "running"
+    var finishReview by remember(tournamentId) { mutableStateOf<TournamentSummaryDto?>(null) }
+    finishReview?.let { reviewed ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { finishReview = null },
+            title = { Text("Finish this season?") },
+            text = { Text("Standings will stop changing. The final results stay in this room.") },
+            confirmButton = { androidx.compose.material3.TextButton(enabled = !pending && t == reviewed, onClick = {
+                finishReview = null
+                mutate { onFinish(reviewed.revision) }
+            }) { Text("Finish season") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { finishReview = null }) { Text("Cancel") } },
+        )
+    }
     Column(
         Modifier
             .fillMaxWidth()
@@ -593,11 +607,11 @@ private fun TournamentContent(
         Spacer(Modifier.height(8.dp))
         Row {
             if (running && !joined) {
-                Button(onClick = { mutate(onJoin) }, enabled = !pending && !failed, modifier = Modifier.weight(1f)) { Text("Join") }
+                Button(onClick = { if (t == reviewedSeason) mutate { onJoin(reviewedSeason?.revision) } }, enabled = !pending && !failed, modifier = Modifier.weight(1f)) { Text("Join") }
                 Spacer(Modifier.width(8.dp))
             }
-            if (running && isAdmin) {
-                OutlinedButton(onClick = { mutate(onFinish) }, enabled = !pending && !failed, modifier = Modifier.weight(1f)) { Text("Finish season") }
+            if (running && (reviewedSeason?.canFinish ?: isAdmin)) {
+                OutlinedButton(onClick = { if (t == reviewedSeason) finishReview = reviewedSeason }, enabled = !pending && !failed, modifier = Modifier.weight(1f)) { Text("Finish season") }
             }
         }
         if (pending) CircularProgressIndicator(Modifier.size(18.dp))

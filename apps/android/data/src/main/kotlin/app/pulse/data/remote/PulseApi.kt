@@ -4221,6 +4221,9 @@ class PulseApi(
     suspend fun createTournament(userId: String, conversationId: String, name: String, clientId: String? = null): PulseResult<TournamentCreateResultDto> =
         post(if (clientId == null) "/api/tournaments" else "/api/tournaments/create", jsonOf("clientId" to clientId, "userId" to userId, "conversationId" to conversationId, "name" to name, "game" to "tictactoe")) {
             val result = PulseJson.decodeFromString(TournamentCreateResultDto.serializer(), it)
+            if (result.tournament?.id?.startsWith("trn_") == true) {
+                require((result.tournament?.revision ?: 0L) > 0 && requireGameRead(it, userId, conversationId) == conversationId)
+            }
             if (result.tournament?.id.isNullOrBlank() || result.tournament?.name != name.trim() || result.message?.id.isNullOrBlank() ||
                 result.message?.kind != "tournament" || result.message?.conversationId != conversationId || result.message?.senderId != userId) {
                 throw kotlinx.serialization.SerializationException("Season was not confirmed; check the chat before retrying")
@@ -4240,7 +4243,7 @@ class PulseApi(
             "&userId=" + java.net.URLEncoder.encode(userId, "UTF-8")
         if (limit != null) path += "&limit=" + limit
         if (cursor != null) path += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(path) {
+        return get(path, fresh = true) {
             requireGameRead(it, userId, conversationId)
             if ((PulseJson.parseToJsonElement(it) as? JsonObject)?.get("tournaments") !is kotlinx.serialization.json.JsonArray) {
                 throw kotlinx.serialization.SerializationException("Tournament list was not returned")
@@ -4258,32 +4261,47 @@ class PulseApi(
 
     /** GET /api/tournaments/{id} → { tournament } standings (points → wins → joinedAt). */
     suspend fun tournament(tournamentId: String, userId: String): PulseResult<TournamentSummaryDto> =
-        get("/api/tournaments/" + java.net.URLEncoder.encode(tournamentId, "UTF-8") + "?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
+        get("/api/tournaments/" + java.net.URLEncoder.encode(tournamentId, "UTF-8") + "?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"), fresh = true) {
             val room = requireGameRead(it, userId)
             val season = PulseJson.parseToJsonElement(it).jsonObject["tournament"] as? JsonObject
             require(season?.get("entries") is JsonArray)
             tournamentOf(it).also { row ->
-                require(row.id == tournamentId && row.conversationId == room && row.status in listOf("running", "finished"))
+                require(row.id == tournamentId && row.conversationId == room && row.status in listOf("running", "finished") &&
+                    (!tournamentId.startsWith("trn_") || (row.revision ?: 0L) > 0))
             }
         }
 
     /** PATCH /api/tournaments/{id} { userId, status:'finished' } - creator/admin, idempotent. */
-    suspend fun finishTournament(tournamentId: String, userId: String): PulseResult<TournamentSummaryDto> =
-        patch("/api/tournaments/" + java.net.URLEncoder.encode(tournamentId, "UTF-8"), jsonOf("userId" to userId, "status" to "finished")) {
+    suspend fun finishTournament(tournamentId: String, userId: String, expected: Long? = null): PulseResult<TournamentSummaryDto> =
+        patch("/api/tournaments/" + java.net.URLEncoder.encode(tournamentId, "UTF-8"), buildJsonObject {
+            put("userId", userId); put("status", "finished"); expected?.let { put("expectedRevision", it) }
+        }) {
             val result = tournamentOf(it)
+            if (tournamentId.startsWith("trn_")) requireTournamentAction(it, userId, tournamentId, expected, result.conversationId)
             if (result.id != tournamentId || result.status != "finished") throw kotlinx.serialization.SerializationException("Season closure was not confirmed")
             result
         }
 
     /** POST /api/tournaments/{id}/join { userId } - idempotent upsert. */
-    suspend fun joinTournament(tournamentId: String, userId: String): PulseResult<TournamentJoinResultDto> =
-        post("/api/tournaments/" + java.net.URLEncoder.encode(tournamentId, "UTF-8") + "/join", jsonOf("userId" to userId)) {
+    suspend fun joinTournament(tournamentId: String, userId: String, expected: Long? = null): PulseResult<TournamentJoinResultDto> =
+        post("/api/tournaments/" + java.net.URLEncoder.encode(tournamentId, "UTF-8") + "/join", buildJsonObject {
+            put("userId", userId); expected?.let { put("expectedRevision", it) }
+        }) {
             val result = PulseJson.decodeFromString(TournamentJoinResultDto.serializer(), it)
+            if (tournamentId.startsWith("trn_")) requireTournamentAction(it, userId, tournamentId, expected, null)
             if (result.entry?.id.isNullOrBlank() || result.entry?.tournamentId != tournamentId || result.entry?.userId != userId) {
                 throw kotlinx.serialization.SerializationException("Season membership was not confirmed")
             }
             result
         }
+
+    private fun requireTournamentAction(raw: String, owner: String, id: String, expected: Long?, room: String?) {
+        val root = PulseJson.parseToJsonElement(raw).jsonObject
+        val revision = (root["revision"] as? JsonPrimitive)?.content?.toLongOrNull()
+        require(expected != null && expected > 0 && revision != null && revision >= expected && revision - expected <= 1 &&
+            root["previousRevision"] == JsonPrimitive(expected) && root["tournamentId"] == JsonPrimitive(id))
+        requireGameRead(raw, owner, room)
+    }
 
     /** GET /api/leaderboard?conversationId=&userId= (room) or bare (global top 50). */
     suspend fun leaderboard(conversationId: String?, userId: String?): PulseResult<LeaderboardPageDto> {

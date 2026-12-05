@@ -1712,3 +1712,48 @@ CREATE TABLE IF NOT EXISTS native_room_game_create_ops (
  PRIMARY KEY(owner_id,client_id)
 );
 COMMIT;
+-- Room-scoped casual tic-tac-toe seasons. No stakes, currency or global XP.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_room_tournaments (
+ id text PRIMARY KEY CHECK(id ~ '^trn_[0-9a-f]{32}$'),
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ message_id text NOT NULL UNIQUE REFERENCES messages(id) ON DELETE CASCADE,
+ creator_id text NOT NULL REFERENCES accounts(id),
+ name text NOT NULL CHECK(char_length(name) BETWEEN 1 AND 40),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ ends_at timestamptz,
+ CHECK(ends_at IS NULL OR ends_at>=created_at)
+);
+CREATE INDEX IF NOT EXISTS native_room_tournament_list
+ ON native_room_tournaments(room_id,created_at DESC,id COLLATE "C" DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS native_one_running_room_season
+ ON native_room_tournaments(room_id) WHERE ends_at IS NULL;
+CREATE TABLE IF NOT EXISTS native_tournament_entries (
+ tournament_id text NOT NULL REFERENCES native_room_tournaments(id) ON DELETE CASCADE,
+ user_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ joined_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ member_since timestamptz NOT NULL,
+ wins integer NOT NULL DEFAULT 0 CHECK(wins>=0),
+ losses integer NOT NULL DEFAULT 0 CHECK(losses>=0),
+ draws integer NOT NULL DEFAULT 0 CHECK(draws>=0),
+ PRIMARY KEY(tournament_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS native_tournament_match_admissions (
+ game_id text PRIMARY KEY REFERENCES native_room_games(id) ON DELETE CASCADE,
+ tournament_id text NOT NULL REFERENCES native_room_tournaments(id) ON DELETE CASCADE,
+ admitted_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE TABLE IF NOT EXISTS native_tournament_scored_matches (
+ game_id text PRIMARY KEY REFERENCES native_room_games(id) ON DELETE CASCADE,
+ tournament_id text NOT NULL REFERENCES native_room_tournaments(id) ON DELETE CASCADE,
+ scored_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE TABLE IF NOT EXISTS native_tournament_create_ops (
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ tournament_id text NOT NULL UNIQUE,
+ digest text NOT NULL,
+ PRIMARY KEY(owner_id,client_id)
+);
+COMMIT;

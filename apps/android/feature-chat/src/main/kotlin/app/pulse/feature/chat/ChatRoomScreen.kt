@@ -975,8 +975,8 @@ fun ChatRoomScreen(
                                 onRedPacketGrab = { id -> viewModel.grabRedPacket(id) },
                                 onRedPacketOpen = { id -> viewModel.openRedPacketDetail(id) },
                                 onTournamentLoad = { id -> viewModel.tournamentDetail(id) },
-                                onTournamentJoin = { id -> viewModel.joinTournament(id) },
-                                onTournamentFinish = { id -> viewModel.finishTournament(id) },
+                                onTournamentJoin = { id, revision -> viewModel.joinTournament(id, revision) },
+                                onTournamentFinish = { id, revision -> viewModel.finishTournament(id, revision) },
                                 onConsumeViewOnce = { target ->
                                     openViewOnce(target)
                                 },
@@ -3641,8 +3641,8 @@ private fun MessageRow(
     onRedPacketGrab: (String) -> Unit = {},
     onRedPacketOpen: (String) -> Unit = {},
     onTournamentLoad: suspend (String) -> app.pulse.protocol.TournamentSummaryDto? = { null },
-    onTournamentJoin: suspend (String) -> Boolean = { false },
-    onTournamentFinish: suspend (String) -> Boolean = { false },
+    onTournamentJoin: suspend (String, Long?) -> Boolean = { _, _ -> false },
+    onTournamentFinish: suspend (String, Long?) -> Boolean = { _, _ -> false },
     // D27 - long-press a reaction chip → who-reacted sheet (null = inert).
     onWhoReacted: ((String) -> Unit)? = null,
     // R6 - M6 - double-tap the bubble fires the heart quick reaction (null = inert).
@@ -3861,8 +3861,8 @@ private fun MessageRow(
                             viewerId = viewerId ?: "",
                             isAdmin = message.authorId == viewerId,
                             load = { onTournamentLoad(tp?.tournamentId ?: "") },
-                            onJoin = { onTournamentJoin(tp?.tournamentId ?: "") },
-                            onFinish = { onTournamentFinish(tp?.tournamentId ?: "") },
+                            onJoin = { revision -> onTournamentJoin(tp?.tournamentId ?: "", revision) },
+                            onFinish = { revision -> onTournamentFinish(tp?.tournamentId ?: "", revision) },
                         )
                     },
                 )

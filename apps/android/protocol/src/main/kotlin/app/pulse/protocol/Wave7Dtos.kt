@@ -447,6 +447,8 @@ data class TournamentSummaryDto(
     val createdAt: String? = null,
     val endsAt: String? = null,
     val entries: List<TournamentEntryDto> = emptyList(),
+    val revision: Long? = null,
+    val canFinish: Boolean? = null,
 )
 
 @Serializable

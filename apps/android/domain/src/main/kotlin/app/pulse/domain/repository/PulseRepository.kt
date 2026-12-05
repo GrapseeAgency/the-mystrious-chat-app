@@ -1543,6 +1543,10 @@ interface PulseRepository {
     suspend fun tournament(tournamentId: String): Result<TournamentSummaryDto>
 
     /** PATCH finish - creator/admin, idempotent. */
+    suspend fun closeReviewedTournament(tournamentId: String, expected: Long?): Result<TournamentSummaryDto> =
+        finishTournament(tournamentId)
+    suspend fun joinReviewedTournament(tournamentId: String, expected: Long?): Result<TournamentJoinResultDto> =
+        joinTournament(tournamentId)
     suspend fun finishTournament(tournamentId: String): Result<TournamentSummaryDto>
 
     /** POST join - idempotent upsert. */

@@ -338,6 +338,9 @@ public struct WireTournamentEntry: Codable, Hashable, Sendable {
 }
 
 public struct WireTournamentSummary: Codable, Hashable, Sendable {
+    public var revision: Int? = nil
+    public var canFinish: Bool? = nil
+    public var joined: Bool? = nil
     public let id: String
     public let conversationId: String?
     public let name: String?

@@ -84,6 +84,13 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
    }else if matchErr!=nil{return nil,matchErr
    }else{encoded,e:=json.Marshal(map[string]string{"matchId":matchID,"game":"tictactoe"});if e!=nil{return nil,e};payload=string(encoded)}
   }
+  if kind=="tournament"{
+   var seasonID,seasonName string
+   seasonErr:=tx.QueryRowContext(ctx,`SELECT id,name FROM native_room_tournaments WHERE message_id=$1 AND room_id=$2`,m.ID,room).Scan(&seasonID,&seasonName)
+   if errors.Is(seasonErr,sql.ErrNoRows){kind="text";body="Tournament unavailable."
+   }else if seasonErr!=nil{return nil,seasonErr
+   }else{encoded,e:=json.Marshal(map[string]string{"tournamentId":seasonID,"name":seasonName,"game":"tictactoe"});if e!=nil{return nil,e};payload=string(encoded)}
+  }
   if m.FileName!=nil&&m.MediaType!=nil{
    p:="/api/v2/rooms/"+room+"/attachments/"+m.ID
    if upload!=nil{p=*upload+"."+nativeMediaExt(*m.MediaType)}else if *m.MediaType=="image/gif"{p+="?media=gif"}

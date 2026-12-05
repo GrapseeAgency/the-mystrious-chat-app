@@ -1968,6 +1968,10 @@ private fun MirrorTournamentContent(
 ) {
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val epoch = repository.attachmentSessionKey()
+    val account = remember(repository, viewerId, epoch) { repository.boundRoomGames() }
+    fun current() = epoch != null && repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch &&
+        account?.attachmentSessionKey() == epoch
     val refreshGate = remember { app.pulse.domain.sync.RoomRefreshGate() }
     var seasons by remember { mutableStateOf<List<app.pulse.protocol.TournamentSummaryDto>?>(null) }
     var loadError by remember { mutableStateOf(false) }
@@ -1978,14 +1982,18 @@ private fun MirrorTournamentContent(
     var joiningId by remember { mutableStateOf<String?>(null) }
     var actionError by remember { mutableStateOf("") }
     var meName by remember { mutableStateOf("") }
+    var closeReview by remember(account) { mutableStateOf<app.pulse.protocol.TournamentSummaryDto?>(null) }
+    var standingsId by remember(account) { mutableStateOf<String?>(null) }
+    var standings by remember(account) { mutableStateOf<app.pulse.protocol.TournamentSummaryDto?>(null) }
+    var standingsError by remember(account) { mutableStateOf(false) }
 
     val trimmed = name.trim()
     val valid = trimmed.isNotEmpty() && trimmed.length <= 40
 
     suspend fun refresh() {
         val ticket = refreshGate.beginRead() ?: return
-        val outcome = roomRequest { repository.tournaments(conversationId) }
-        if (!refreshGate.accepts(ticket)) return
+        val outcome = roomRequest { requireNotNull(account).tournaments(conversationId) }
+        if (!current() || !refreshGate.accepts(ticket)) return
         outcome.onSuccess { seasons = it.tournaments; loadError = false }.onFailure {
             loadError = true
             if (it is app.pulse.domain.sync.PrivateGameUnavailableException) { seasons = emptyList(); confirmedJoins = emptySet() }
@@ -2000,31 +2008,93 @@ private fun MirrorTournamentContent(
         meName = roomRequest { Result.success(repository.me()?.name.orEmpty()) }.getOrNull().orEmpty()
     }
     fun submit() {
-        if (!valid || pending || joiningId != null) return
+        if (!valid || pending || joiningId != null || !current()) return
         val sentName = trimmed.take(40)
         pending = true; actionError = ""
         refreshGate.beginWrite()
         scope.launch {
             try {
-                roomRequest { repository.createTournament(conversationId, sentName) }
+                roomRequest { requireNotNull(account).createTournament(conversationId, sentName) }
                     .onSuccess { composing = false; name = "" }
                     .onFailure { actionError = (it.message ?: "Season was not confirmed.") + " Check the chat before retrying." }
             } finally { pending = false; refreshGate.endWrite() }
             refresh()
         }
     }
-    fun join(seasonId: String) {
-        if (joiningId != null || pending || seasonId in confirmedJoins) return
+    fun join(seasonId: String, expected: Long?) {
+        if (joiningId != null || pending || seasonId in confirmedJoins || !current()) return
         joiningId = seasonId; actionError = ""
         refreshGate.beginWrite()
         scope.launch {
             try {
-                roomRequest { repository.joinTournament(seasonId) }
+                roomRequest { requireNotNull(account).joinReviewedTournament(seasonId, expected) }
                     .onSuccess { confirmedJoins = confirmedJoins + seasonId }
                     .onFailure { actionError = it.message ?: "Could not join the tournament." }
             } finally { joiningId = null; refreshGate.endWrite() }
             refresh()
         }
+    }
+
+    fun closeSeason(reviewed: app.pulse.protocol.TournamentSummaryDto) {
+        if (!current() || pending || joiningId != null || seasons?.contains(reviewed) != true) return
+        pending = true; actionError = ""; refreshGate.beginWrite()
+        scope.launch {
+            try {
+                roomRequest { requireNotNull(account).closeReviewedTournament(reviewed.id, reviewed.revision) }
+                    .onFailure { actionError = it.message ?: "Could not finish the season." }
+            } finally { pending = false; refreshGate.endWrite() }
+            refresh()
+        }
+    }
+
+    LaunchedEffect(account, standingsId) {
+        val id = standingsId ?: return@LaunchedEffect
+        standings = null; standingsError = false
+        while (current() && standingsId == id) {
+            val result = roomRequest { requireNotNull(account).tournament(id) }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (!current() || standingsId != id) return@LaunchedEffect
+            result.onSuccess { season ->
+                standings = season.takeIf { it.conversationId == conversationId }
+                standingsError = standings == null
+            }.onFailure { standings = null; standingsError = true }
+            if (standings?.status == "finished") return@LaunchedEffect
+            delay(5_000L)
+        }
+    }
+    closeReview?.let { reviewed ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { closeReview = null },
+            title = { Text("Finish this season?") },
+            text = { Text("Standings will stop changing. The final results stay in this room.") },
+            confirmButton = { androidx.compose.material3.TextButton(
+                enabled = !pending && seasons?.contains(reviewed) == true,
+                onClick = { closeReview = null; closeSeason(reviewed) },
+            ) { Text("Finish season") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { closeReview = null }) { Text("Cancel") } },
+        )
+    }
+    if (standingsId != null) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { standingsId = null },
+            title = { Text(standings?.name ?: "Standings") },
+            text = {
+                val page = standings
+                when {
+                    standingsError -> Text("Could not load current standings.")
+                    page == null -> Text("Loading standings…")
+                    page.entries.isEmpty() -> Text("No confirmed entrants yet.")
+                    else -> androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 320.dp)) {
+                        items(page.entries.size) { index ->
+                            val row = page.entries[index]
+                            Text("${index + 1}. ${row.name} · ${row.points} points",
+                                modifier = Modifier.padding(vertical = 6.dp))
+                        }
+                    }
+                }
+            },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { standingsId = null }) { Text("Done") } },
+        )
     }
 
     MirrorSheet(title = if (composing) "Start tournament" else "Tournament", onDismiss = onDismiss) {
@@ -2064,7 +2134,7 @@ private fun MirrorTournamentContent(
                     }
                     Column(Modifier.weight(1f)) {
                         Text("Start tournament", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                        Text("Season ladder · +1 pt per win · +25 XP to winners", color = MirrorArt.Faint, fontSize = 11.sp)
+                        Text("Season standings · one point per confirmed win", color = MirrorArt.Faint, fontSize = 11.sp)
                     }
                 }
 
@@ -2345,6 +2415,14 @@ private fun MirrorTournamentContent(
                                             )
                                         }
                                     }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        androidx.compose.material3.TextButton(onClick = { if (current()) standingsId = season.id }) { Text("Standings") }
+                                        if (season.canFinish == true && running) {
+                                            androidx.compose.material3.TextButton(enabled = !pending, onClick = { if (current()) closeReview = season }) {
+                                                Text("Finish season")
+                                            }
+                                        }
+                                    }
                                     // the season card's real join action (running seasons only;
                                     // the list payload carries no membership, server join is idempotent)
                                     if (running) {
@@ -2358,7 +2436,7 @@ private fun MirrorTournamentContent(
                                                     BotanicalChrome.control(Color(0xFF98501F), 0xFF9F416E, 0xFF467468),
                                                     BotanicalChrome.control(Color(0xFF723A1B), 0xFF72365C, 0xFF35576A),
                                                 )))
-                                                .clickable(enabled = joiningId == null && !pending && !joined) { join(season.id) },
+                                                .clickable(enabled = joiningId == null && !pending && !joined) { join(season.id, season.revision) },
                                             contentAlignment = Alignment.Center,
                                         ) {
                                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

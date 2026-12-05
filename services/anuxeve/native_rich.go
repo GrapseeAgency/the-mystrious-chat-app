@@ -51,7 +51,7 @@ func normalizeNativeObject(kind, content string, payload map[string]any) (map[st
 
 func rejectNativeObjectTextEdit(ctx context.Context,tx *sql.Tx,id string)error{
  var structured bool
- if err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM messages WHERE id=$1 AND native_kind IN ('poll','sticker','location','game'))",id).Scan(&structured);err!=nil{return err}
+ if err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM messages WHERE id=$1 AND native_kind IN ('poll','sticker','location','game','tournament'))",id).Scan(&structured);err!=nil{return err}
  if structured{return fail(http.StatusBadRequest,"This message type cannot be edited.")}
  return nil
 }

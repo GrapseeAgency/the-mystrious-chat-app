@@ -1932,13 +1932,13 @@ class ChatRoomViewModel @Inject constructor(
     suspend fun tournamentDetail(tournamentId: String): TournamentSummaryDto? =
         repo.boundToCurrentAccount().tournament(tournamentId).getOrThrow()
 
-    suspend fun joinTournament(tournamentId: String): Boolean =
-        gameRequest { repo.joinTournament(tournamentId).getOrThrow() }
+    suspend fun joinTournament(tournamentId: String, expected: Long?): Boolean =
+        gameRequest { repo.joinReviewedTournament(tournamentId, expected).getOrThrow() }
             .onSuccess { notify("You are in - play tic-tac-toe matches to score points") }
             .onFailure { notify(it.message ?: "Could not join the tournament", isError = true) }.isSuccess
 
-    suspend fun finishTournament(tournamentId: String): Boolean =
-        gameRequest { repo.finishTournament(tournamentId).getOrThrow() }
+    suspend fun finishTournament(tournamentId: String, expected: Long?): Boolean =
+        gameRequest { repo.closeReviewedTournament(tournamentId, expected).getOrThrow() }
             .onSuccess { notify("Tournament finished") }
             .onFailure { notify(it.message ?: "Could not finish the tournament", isError = true) }.isSuccess
 

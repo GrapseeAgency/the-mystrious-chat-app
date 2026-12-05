@@ -3140,7 +3140,7 @@ internal fun MirrorRoom(
                             MirrorTrayTileSpec(
                                 "LTrophy",
                                 "Tournament",
-                                "Bracketed group competition",
+                                "Casual room season and standings",
                                 TrayToneRose,
                                 enabled = isGroup,
                             ) {

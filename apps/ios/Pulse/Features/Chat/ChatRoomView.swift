@@ -1488,8 +1488,14 @@ private struct RoomContent: View {
                 guard ownsGameCard() else { return false }
                 return await wave7.rematchGame(api: cardAPI, conversationId: conversation.id, opponentId: opponentId)
             }
-            wave7.cardJoinTournament = { tid in await wave7.joinTournament(api: cardAPI, tournamentId: tid) }
-            wave7.cardFinishTournament = { tid in await wave7.finishTournament(api: cardAPI, tournamentId: tid) }
+            wave7.cardJoinTournament = { tid, revision in
+                guard ownsGameCard() else { return false }
+                return await wave7.joinTournament(api: cardAPI, tournamentId: tid, expected: revision) && ownsGameCard()
+            }
+            wave7.cardFinishTournament = { tid, revision in
+                guard ownsGameCard() else { return false }
+                return await wave7.finishTournament(api: cardAPI, tournamentId: tid, expected: revision) && ownsGameCard()
+            }
             wave7.cardOpenDetail = { id in wave7.redPacketDetailId = id }
         }
     }
@@ -3665,8 +3671,8 @@ struct BubbleView: View {
                 viewerId: viewerId ?? "",
                 isAdmin: message.senderId == viewerId,
                 load: { id in try await wave7.cardTournamentLoad(id) },
-                onJoin: { await wave7.cardJoinTournament(tp.tournamentId) },
-                onFinish: { await wave7.cardFinishTournament(tp.tournamentId) },
+                onJoin: { revision in await wave7.cardJoinTournament(tp.tournamentId, revision) },
+                onFinish: { revision in await wave7.cardFinishTournament(tp.tournamentId, revision) },
             )
             .id("\(viewerId ?? ""):season:\(tp.tournamentId)")
         } else {

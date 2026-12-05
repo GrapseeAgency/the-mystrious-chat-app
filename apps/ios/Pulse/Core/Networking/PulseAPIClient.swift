@@ -4203,10 +4203,11 @@ public struct PulseAPIClient: Sendable {
 
     /// POST /api/tournaments { userId, conversationId, name } → { tournament, message }.
     public func createTournament(conversationId: String, name: String) async throws -> WireTournamentCreateResult {
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let intent = creationIntent("tournament", room: conversationId, argument: name)
         let id = try await creationOperations.begin(intent)
-        let data = try await postRoomCreation("/api/tournaments/create", body: ["userId": userId, "conversationId": conversationId, "name": name, "game": "tictactoe", "clientId": id], intent: intent, id: id)
+        let data = try await postRoomCreation("/api/tournaments/create", body: ["userId": userId, "conversationId": conversationId, "name": name, "game": "tictactoe", "clientId": id], intent: intent, id: id, rejectsRedirects: true)
         let result = try envelope(WireTournamentCreateResult.self, from: data)
         guard result.clientId == id, let season = result.tournament, !season.id.isEmpty, season.name == name,
               let message = result.message, !message.id.isEmpty, message.kind == "tournament",
@@ -4214,6 +4215,7 @@ public struct PulseAPIClient: Sendable {
               PulseWave7Logic.tournamentPayload(message.payload)?.tournamentId == season.id else {
             throw Failure(kind: .server, message: "Season receipt was not confirmed; retry the same instructions.")
         }
+        if season.id.hasPrefix("trn_") { try requireGameScope(data, room: conversationId) }
         try Task.checkCancellation()
         return result
     }
@@ -4229,6 +4231,7 @@ public struct PulseAPIClient: Sendable {
         let (data, room) = try await gameReadData("/api/tournaments/\(q(tournamentId))")
         guard let season = try envelope(WireTournamentEnvelope.self, from: data).tournament,
               season.id == tournamentId, season.conversationId == room,
+              (!tournamentId.hasPrefix("trn_") || (season.revision ?? 0) > 0),
               let status = season.status, ["running", "finished"].contains(status), season.entries != nil else {
             throw Failure(kind: .validation, message: "Invalid private tournament state.")
         }
@@ -4236,19 +4239,27 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// PATCH /api/tournaments/{id} { userId, status: 'finished' } - creator/admin, idempotent.
-    public func finishTournament(_ tournamentId: String) async throws -> WireTournamentSummary {
-        let data = try await patchRaw("/api/tournaments/\(q(tournamentId))", body: ["userId": userId, "status": "finished"])
+    public func finishTournament(_ tournamentId: String, expected: Int? = nil) async throws -> WireTournamentSummary {
+        var body: [String: Any] = ["userId": userId, "status": "finished"]
+        if let expected { body["expectedRevision"] = expected }
+        let data = try await patchRaw("/api/tournaments/\(q(tournamentId))", body: body, rejectsRedirects: true)
         let nested = (try? envelope(WireTournamentEnvelope.self, from: data))?.tournament
         let season = try nested ?? envelope(WireTournamentSummary.self, from: data)
         guard season.id == tournamentId, season.status == "finished" else {
             throw Failure(kind: .server, message: "Season closure was not confirmed.")
         }
+        if tournamentId.hasPrefix("trn_") {
+            try requireTournamentAction(data, id: tournamentId, room: season.conversationId, expected: expected)
+        }
         return season
     }
 
     /// POST /api/tournaments/{id}/join { userId } - idempotent upsert.
-    public func joinTournament(_ tournamentId: String) async throws -> WireTournamentJoinResult {
-        let data = try await postRaw("/api/tournaments/\(q(tournamentId))/join", body: ["userId": userId])
+    public func joinTournament(_ tournamentId: String, expected: Int? = nil) async throws -> WireTournamentJoinResult {
+        var body: [String: Any] = ["userId": userId]
+        if let expected { body["expectedRevision"] = expected }
+        let data = try await postRaw("/api/tournaments/\(q(tournamentId))/join", body: body, rejectsRedirects: true)
+        if tournamentId.hasPrefix("trn_") { try requireTournamentAction(data, id: tournamentId, room: nil, expected: expected) }
         let result = try envelope(WireTournamentJoinResult.self, from: data)
         guard let entry = result.entry, let id = entry.id, !id.isEmpty, entry.tournamentId == tournamentId, entry.userId == userId else {
             throw Failure(kind: .server, message: "Season membership was not confirmed.")
@@ -4264,11 +4275,29 @@ public struct PulseAPIClient: Sendable {
         var path = "/api/tournaments?conversationId=\(q(conversationId))&userId=\(q(userId))"
         if let limit { path += "&limit=\(limit)" }
         if let cursor { path += "&cursor=\(q(cursor))" }
-        let page: WireTournamentsPage = try await get(path)
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        try requireGameScope(data, room: conversationId)
+        let page = try envelope(WireTournamentsPage.self, from: data)
         if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
             throw Failure(kind: .server, message: "The gateway did not return a tournament history cursor.")
         }
         return page
+    }
+
+    private func requireTournamentAction(_ data: Data, id: String, room: String?, expected: Int?) throws {
+        struct Proof: Decodable {
+            let tournamentId: String
+            let previousRevision: Int
+            let revision: Int
+        }
+        let proof = try envelope(Proof.self, from: data)
+        let scope = try envelope(GameReadScope.self, from: data)
+        guard let expected, expected > 0, proof.tournamentId == id, proof.previousRevision == expected,
+              proof.revision >= expected, proof.revision - expected <= 1,
+              scope.gameReadVersion == 1, scope.userId == userId, !scope.conversationId.isEmpty,
+              room == nil || scope.conversationId == room else { throw CocoaError(.coderInvalidValue) }
+        try Task.checkCancellation()
     }
 
     // MARK: leaderboard

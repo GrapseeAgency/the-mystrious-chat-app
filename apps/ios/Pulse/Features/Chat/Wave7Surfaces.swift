@@ -40,8 +40,8 @@ final class Wave7RoomActions: ObservableObject {
     var cardGrab: (String) -> Void = { _ in }
     var cardMove: (String, Int, Int?) async -> WireGameDetail? = { _, _, _ in nil }
     var cardJoinGame: (String, Int?) async -> WireGameDetail? = { _, _ in nil }
-    var cardJoinTournament: (String) async -> Bool = { _ in false }
-    var cardFinishTournament: (String) async -> Bool = { _ in false }
+    var cardJoinTournament: (String, Int?) async -> Bool = { _, _ in false }
+    var cardFinishTournament: (String, Int?) async -> Bool = { _, _ in false }
     var cardOpenDetail: (String) -> Void = { _ in }
     // R7 - rematch (web game-tictactoe-card.tsx:213-236): the card hands the
     // opponent id; the room wires conversation.id + api. rematchInFlight
@@ -206,11 +206,11 @@ final class Wave7RoomActions: ObservableObject {
         }
     }
 
-    func joinTournament(api: PulseAPIClient, tournamentId: String) async -> Bool {
-        await roomMutation(success: "You are in - play tic-tac-toe matches to score points", operation: { _ = try await api.joinTournament(tournamentId) })
+    func joinTournament(api: PulseAPIClient, tournamentId: String, expected: Int?) async -> Bool {
+        await roomMutation(success: "You are in - play tic-tac-toe matches to score points", operation: { _ = try await api.joinTournament(tournamentId, expected: expected) })
     }
-    func finishTournament(api: PulseAPIClient, tournamentId: String) async -> Bool {
-        await roomMutation(success: "Tournament finished", operation: { _ = try await api.finishTournament(tournamentId) })
+    func finishTournament(api: PulseAPIClient, tournamentId: String, expected: Int?) async -> Bool {
+        await roomMutation(success: "Tournament finished", operation: { _ = try await api.finishTournament(tournamentId, expected: expected) })
     }
 
     // MARK: kanban
@@ -780,8 +780,8 @@ struct Wave7TournamentCard: View {
     let viewerId: String
     let isAdmin: Bool
     let load: (String) async throws -> WireTournamentSummary?
-    let onJoin: () async -> Bool
-    let onFinish: () async -> Bool
+    let onJoin: (Int?) async -> Bool
+    let onFinish: (Int?) async -> Bool
 
     @State private var tournament: WireTournamentSummary?
     @Environment(\.scenePhase) private var scenePhase
@@ -791,6 +791,9 @@ struct Wave7TournamentCard: View {
         botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
     }
     @State private var loadFailed = false
+    @State private var allStandings = false
+    @State private var finishReview: WireTournamentSummary?
+    @State private var confirmFinish = false
     @StateObject private var operations = PulseRoomOperations()
     private func refresh() async {
         guard scenePhase == .active, let ticket = operations.beginRead() else { return }
@@ -819,7 +822,8 @@ struct Wave7TournamentCard: View {
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
-            ForEach(Array((tournament?.entries ?? []).prefix(3).enumerated()), id: \.offset) { i, entry in
+            let entries = tournament?.entries ?? []
+            ForEach(Array(entries.prefix(allStandings ? entries.count : 3).enumerated()), id: \.offset) { i, entry in
                 HStack {
                     Text("\(i + 1).")
                         .font(.caption.weight(.bold))
@@ -833,14 +837,24 @@ struct Wave7TournamentCard: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            if entries.count > 3 {
+                Button(allStandings ? "Show top three" : "Show all standings") { allStandings.toggle() }.font(.caption)
+            }
             if loadFailed { Text("Could not refresh standings. Retrying…").font(.caption).foregroundStyle(.secondary) }
+            let reviewed = tournament
             HStack(spacing: 8) {
                 if running && !joined {
-                    Button("Join") { operations.run(key: "season", operation: onJoin) }
+                    Button("Join") {
+                        guard tournament == reviewed else { return }
+                        operations.run(key: "season", operation: { await onJoin(reviewed?.revision) })
+                    }
                         .buttonStyle(.borderedProminent)
                 }
-                if running && isAdmin {
-                    Button("Finish season") { operations.run(key: "season", operation: onFinish) }
+                if running && (reviewed?.canFinish ?? isAdmin) {
+                    Button("Finish season") {
+                        guard tournament == reviewed else { return }
+                        finishReview = reviewed; confirmFinish = true
+                    }
                         .buttonStyle(.bordered)
                 }
             }
@@ -850,7 +864,14 @@ struct Wave7TournamentCard: View {
         .background(PulseTheme.seasonalSurfaceMaterial(.thinMaterial), in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1).allowsHitTesting(false))
         .tint(tournamentAccent)
-        .onDisappear { operations.stop() }
+        .confirmationDialog("Finish this season?", isPresented: $confirmFinish, titleVisibility: .visible, presenting: finishReview) { reviewed in
+            Button("Finish season", role: .destructive) {
+                guard tournament == reviewed else { return }
+                operations.run(key: "season", operation: { await onFinish(reviewed.revision) })
+            }
+            Button("Cancel", role: .cancel) { finishReview = nil }
+        } message: { _ in Text("Standings will stop changing. The final results stay in this room.") }
+        .onDisappear { operations.stop(); confirmFinish = false; finishReview = nil }
         .task(id: operations.settledRevision) {
             if operations.settledRevision > 0 { await refresh() }
         }
@@ -866,7 +887,7 @@ struct Wave7TournamentCard: View {
 
     private var running: Bool { tournament?.status == "running" }
     private var joined: Bool {
-        (tournament?.entries ?? []).contains { $0.userId == viewerId }
+        tournament?.joined ?? (tournament?.entries ?? []).contains { $0.userId == viewerId }
     }
 }
 
@@ -883,7 +904,7 @@ struct Wave7TournamentCreateSheet: View {
                 Section {
                     TextField("Season name (1–40)", text: $name)
                 } footer: {
-                    Text("Season runs until someone finishes it. Match wins feed the standings (+25 XP).")
+                    Text("In this room, each confirmed win earns one standings point. A season ends when its creator or an admin closes it.")
                 }
                 if let error {
                     Text(error).font(.footnote).foregroundStyle(.red)
