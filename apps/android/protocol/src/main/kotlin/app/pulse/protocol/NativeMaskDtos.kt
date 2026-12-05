@@ -24,6 +24,8 @@ data class NativeMaskSessionsDto(
     val replayed: Boolean? = null,
     val nextBefore: String? = null,
     val startClientId: String? = null,
+    val transportAvailable: Boolean? = null,
+    val retiredStartClientId: String? = null,
 )
 
 @Serializable

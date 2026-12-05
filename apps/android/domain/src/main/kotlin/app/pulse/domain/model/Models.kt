@@ -565,7 +565,12 @@ data class MessageMask(val id: String, val alias: String, val avatar: String) {
 data class OwnedMaskSelection(val roomId: String, val ownerId: String, val presentation: MessageMask)
 
 data class OwnedMaskSession(val selection: OwnedMaskSelection, val ended: Boolean, val revealed: Boolean)
-data class OwnedMaskPage(val sessions: List<OwnedMaskSession>, val nextBefore: String?)
+data class OwnedMaskPage(
+    val sessions: List<OwnedMaskSession>,
+    val nextBefore: String?,
+    val transportAvailable: Boolean = true,
+    val retiredStartClientId: String? = null,
+)
 
 class MaskAudienceRefusal(message: String) : IllegalStateException(message)
 

@@ -2323,16 +2323,19 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun ownedMaskSessions(roomId: String, before: String?) =
+    override suspend fun ownedMaskSessions(roomId: String, before: String?, pendingStart: String?) =
         ownedMaskRequest(roomId) { bound, owner ->
-            val page = bound.maskSessions(roomId, owner, before).confirmedMaskResult()
+            val page = bound.maskSessions(roomId, owner, before, pendingStart).confirmedMaskResult()
             val sessions = checkNotNull(page.sessions)
             check(sessions.size <= 30 && sessions.count { it.endedAt == null } <= (if (before == null) 1 else 0) &&
                 sessions.distinctBy { it.id }.size == sessions.size && sessions.none { it.id == before } &&
                 (page.nextBefore == null || (sessions.size == 30 && page.nextBefore == sessions.last().id))) {
                 "Mask history could not be confirmed."
             }
-            app.pulse.domain.model.OwnedMaskPage(sessions.map { it.ownedMaskSession(roomId, owner) }, page.nextBefore)
+            app.pulse.domain.model.OwnedMaskPage(
+                sessions.map { it.ownedMaskSession(roomId, owner) }, page.nextBefore,
+                transportAvailable = page.transportAvailable != false, retiredStartClientId = page.retiredStartClientId,
+            )
         }
 
     private fun ownedMaskStartPrefix(owner: String) = maskStartJournalPrefix(owner)

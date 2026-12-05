@@ -676,18 +676,29 @@ class PulseApi(
             }
         }
 
-    suspend fun maskSessions(conversationId: String, owner: String, before: String?): PulseResult<app.pulse.protocol.NativeMaskSessionsDto> {
+    suspend fun maskSessions(conversationId: String, owner: String, before: String?, pendingStart: String?): PulseResult<app.pulse.protocol.NativeMaskSessionsDto> {
         require(before == null || before.matches(Regex("[0-9a-f]{32}")))
-        val suffix = before?.let { "?before=$it" }.orEmpty()
-        return get("/api/conversations/$conversationId/mask-sessions$suffix") { raw ->
+        require(pendingStart == null || before == null && pendingStart.matches(Regex("[a-f0-9-]{36}")))
+        val path = "/api/conversations/$conversationId/mask-sessions?maskVersion=2"
+        val parse: (String) -> app.pulse.protocol.NativeMaskSessionsDto = { raw ->
             PulseJson.decodeFromString(app.pulse.protocol.NativeMaskSessionsDto.serializer(), raw).also {
-                require(it.ownerId == owner && it.roomId == conversationId && it.sessions != null)
+                val sessions = requireNotNull(it.sessions)
+                require(it.ownerId == owner && it.roomId == conversationId)
+                if (it.transportAvailable == false) {
+                    require(it.nextBefore == null && before == null && sessions.size <= 1 &&
+                        sessions.all { row -> row.endedAt == null && row.revealedAt == null } &&
+                        it.retiredStartClientId == pendingStart)
+                } else require(it.retiredStartClientId == null)
             }
         }
+        // Operation IDs stay in the body, out of URL logs.
+        return if (pendingStart != null) {
+            post(path, buildJsonObject { put("action", "inspect"); put("clientId", pendingStart) }, parse = parse)
+        } else get(path + before?.let { "&before=$it" }.orEmpty(), parse)
     }
 
     suspend fun startMask(conversationId: String, owner: String, avatar: String, clientId: String): PulseResult<app.pulse.protocol.NativeMaskSessionDto> =
-        post("/api/conversations/$conversationId/mask-sessions", buildJsonObject {
+        post("/api/conversations/$conversationId/mask-sessions?maskVersion=2", buildJsonObject {
             put("action", "start")
             put("avatar", avatar)
             put("clientId", clientId)
@@ -699,7 +710,7 @@ class PulseApi(
         }
 
     suspend fun endMask(conversationId: String, owner: String, id: String, reveal: Boolean): PulseResult<app.pulse.protocol.NativeMaskSessionDto> =
-        post("/api/conversations/$conversationId/mask-sessions", buildJsonObject {
+        post("/api/conversations/$conversationId/mask-sessions?maskVersion=2", buildJsonObject {
             put("action", if (reveal) "reveal" else "end")
             put("id", id)
         }) { raw ->

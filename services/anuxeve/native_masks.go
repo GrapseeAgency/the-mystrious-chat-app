@@ -70,7 +70,9 @@ func requireMaskAudience(ctx context.Context, tx *sql.Tx, room, owner string) er
 // Call while holding the group room mutex. Mask start/end and all message
 // insertions use that same lock, so a named send cannot race mask activation.
 func activeNativeDeliveryMask(ctx context.Context, tx *sql.Tx, room, owner string) (bool, error) {
-	if !nativeMaskTransportReady || !nativeGroupID(room) {
+	// Transport can be turned off while an active mask still exists. Its
+	// privacy fence survives the switch until the owner explicitly ends it.
+	if !nativeGroupID(room) {
 		return false, nil
 	}
 	var active bool
@@ -139,12 +141,17 @@ func startNativeMask(ctx context.Context, tx *sql.Tx, room, owner, avatar, clien
 	return mask, false, err
 }
 
-// These are owner-only controls. Do not register this handler or attach mask
-// IDs to messages until all projection/notification paths preserve anonymity.
+// These are owner-only controls. When transport is disabled, the current
+// client can inspect and end an existing active mask, never start or reveal.
 func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request) error {
-	w.Header().Set("Cache-Control", "private, no-store")
-	if !nativeMaskTransportReady {
+	privateNativeMessageResponse(w)
+	q := r.URL.Query()
+	recoveryOnly := !nativeMaskTransportReady
+	if recoveryOnly && q.Get("maskVersion") != "2" {
 		return fail(404, "Mask session unavailable.")
+	}
+	if recoveryOnly && q.Has("before") {
+		return fail(404, "Mask history unavailable.")
 	}
 	owner, err := s.actor(r)
 	if err != nil {
@@ -160,15 +167,25 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 		Avatar   string `json:"avatar"`
 		ClientID string `json:"clientId"`
 	}
+	pending := ""
+	snapshot := r.Method == http.MethodGet
 	if r.Method == http.MethodPost {
 		if err = decode(w, r, &input); err != nil {
 			return err
 		}
-		if input.Action == "start" {
+		if input.Action == "inspect" {
+			if q.Get("maskVersion") != "2" || q.Has("before") || input.ID != "" || input.Avatar != "" ||
+				!clientIDRE.MatchString(input.ClientID) {
+				return fail(400, "Invalid pending Mask operation.")
+			}
+			pending, snapshot = input.ClientID, true
+		} else if recoveryOnly && input.Action != "end" {
+			return fail(409, "Mask Mode is unavailable. An existing mask can only be ended.")
+		} else if input.Action == "start" {
 			if input.ID != "" || !nativeMaskChoice(input.Avatar) || !clientIDRE.MatchString(input.ClientID) {
 				return fail(400, "Choose a mask and a valid request identity.")
 			}
-		} else if !oneOf(input.Action, "end", "reveal") || !nativeCursorID.MatchString(input.ID) || input.Avatar != "" || input.ClientID != "" {
+		} else if !oneOf(input.Action, "end", "reveal") || !nativeMaskRevealSessionID.MatchString(input.ID) || input.Avatar != "" || input.ClientID != "" {
 			return fail(400, "Choose a mask session and an explicit action.")
 		}
 	} else if r.Method != http.MethodGet {
@@ -182,8 +199,23 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 	if err = lockNativeGroup(ctx, tx, r, owner, room, false); err != nil {
 		return err
 	}
-	out := map[string]any{"roomId": room, "ownerId": owner}
-	if r.Method == http.MethodGet {
+	out := map[string]any{"roomId": room, "ownerId": owner, "transportAvailable": !recoveryOnly}
+	if snapshot && recoveryOnly {
+		entry, e := readNativeMask(tx.QueryRowContext(ctx, "SELECT "+nativeMaskColumns+
+			" FROM native_mask_sessions WHERE room_id=$1 AND owner_id=$2 AND ended_at IS NULL", room, owner))
+		switch {
+		case errors.Is(e, sql.ErrNoRows):
+			out["sessions"] = []nativeMaskSession{}
+		case e != nil:
+			return e
+		default:
+			out["sessions"] = []nativeMaskSession{entry}
+		}
+		// No queued start can execute through a disabled gateway. The exact
+		// request echo retires only that local intent, not any confirmed mask
+		// in the same locked snapshot or any queued message.
+		if pending != "" { out["retiredStartClientId"] = pending }
+	} else if snapshot {
 		const pageSize = 30
 		before := r.URL.Query().Get("before")
 		var started time.Time

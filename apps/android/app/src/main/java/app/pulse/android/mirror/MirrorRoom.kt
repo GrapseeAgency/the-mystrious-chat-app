@@ -945,6 +945,7 @@ internal fun MirrorRoom(
     // (web signalTyping), cancelled on send / blur / draft clear.
     val maskCandidate = isGroup && !isBroadcast && groupId.startsWith("g_") && mediaSession != null
     val maskRepository = remember(repository, groupId, viewerId, mediaSession) { repository.boundToCurrentAccount() }
+    var maskTransportAvailable by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
     var maskSessions by remember(repository, groupId, viewerId, mediaSession) {
         mutableStateOf<List<app.pulse.domain.model.OwnedMaskSession>?>(null)
     }
@@ -968,7 +969,7 @@ internal fun MirrorRoom(
     fun currentMask() = maskSessions?.firstOrNull { !it.ended }?.selection
     fun maskHoldsComposer(): Boolean = (maskCandidate && !maskJournalReady) || maskBusy || maskUnconfirmed || maskStart != null || currentMask() != null
     val maskAttribution = app.pulse.feature.chat.rememberRoomMaskAttribution(
-        room = groupId, binding = mediaSession, enabled = ownsMaskContext() && maskSessions != null && windowFocused,
+        room = groupId, binding = mediaSession, enabled = ownsMaskContext() && maskTransportAvailable && windowFocused,
         rows = messages, wake = maskProofWake,
         visibleIds = { listState.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet() },
     ) { refs -> maskRepository.readMaskRevealProofs(groupId, refs) }
@@ -1024,15 +1025,23 @@ internal fun MirrorRoom(
                 trayOpen = false
             }
             maskJournalReady = true
-            val result = maskRepository.ownedMaskSessions(groupId)
+            val pending = maskStart
+            val result = maskRepository.ownedMaskSessions(groupId, pendingStart = pending?.second)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!ownsMaskContext() || ticket != maskVersion || maskBusy) return@launch
             result.onSuccess {
+                if (!it.transportAvailable && pending != null && it.retiredStartClientId == pending.second) {
+                    val retired = maskRepository.finishOwnedMaskStart(groupId, pending.first, pending.second)
+                    if (!ownsMaskContext() || ticket != maskVersion || maskBusy) return@launch
+                    if (retired.isFailure) { maskUnconfirmed = true; return@launch }
+                    maskStart = null
+                }
+                maskTransportAvailable = it.transportAvailable
                 if (!background || maskSessions != it.sessions || maskRecentBefore != it.nextBefore) {
                     maskArchive = null
                     maskArchiveError = null
                 }
-                maskSessions = it.sessions
+                maskSessions = it.sessions.takeIf { rows -> it.transportAvailable || rows.isNotEmpty() || maskStart != null }
                 maskRecentBefore = it.nextBefore
                 maskUnconfirmed = maskStart != null
                 if (currentMask() != null) {
@@ -1180,6 +1189,10 @@ internal fun MirrorRoom(
             return
         }
         if (maskHoldsComposer()) {
+            if (!maskTransportAvailable) {
+                sendError = "Masked sending is unavailable. Your draft is kept."
+                return
+            }
             val selection = currentMask()
             if (!ownsMaskContext() || maskUnconfirmed || maskBusy || maskStart != null || selection == null ||
                 editing != null || replyTo != null || sendTopicId != null || captionFor != null ||
@@ -1509,10 +1522,11 @@ internal fun MirrorRoom(
             return
         }
         if (avatar != null) {
+            if (!maskTransportAvailable) return
             val pending = maskStart
             if ((pending != null && pending.first != avatar) || (pending == null && currentMask() != null)) return
             if (pending == null) maskStart = avatar to java.util.UUID.randomUUID().toString()
-        } else if (ending == null || ending.revealed || (ending !in maskSessions.orEmpty() && ending !in maskArchive?.sessions.orEmpty()) || maskStart != null) return
+        } else if ((reveal && !maskTransportAvailable) || ending == null || ending.revealed || (ending !in maskSessions.orEmpty() && ending !in maskArchive?.sessions.orEmpty()) || maskStart != null) return
         val attempt = maskStart
         val ticket = ++maskVersion
         maskBusy = true
@@ -1536,7 +1550,8 @@ internal fun MirrorRoom(
                     maskRepository.finishOwnedMaskStart(groupId, attempt.first, attempt.second).getOrThrow()
                     if (!ownsMaskContext() || ticket != maskVersion) return@launch
                 }
-                maskSessions = latest.sessions
+                maskTransportAvailable = latest.transportAvailable
+                maskSessions = latest.sessions.takeIf { latest.transportAvailable || it.isNotEmpty() }
                 maskRecentBefore = latest.nextBefore
                 maskArchive = null
                 maskArchiveError = null
@@ -1736,7 +1751,8 @@ internal fun MirrorRoom(
             title = { Text("Mask Mode") },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text("Use an alias for new plain group messages. Members may still guess who wrote them.")
+                    Text(if (maskTransportAvailable) "Use an alias for new plain group messages. Members may still guess who wrote them."
+                         else "New masked sends are unavailable. You can end your existing mask without revealing.")
                     if (maskUnconfirmed || maskStart != null) {
                         Text("Your last change isn't confirmed. Your draft won't send with your name.")
                         androidx.compose.material3.TextButton(enabled = !maskBusy, onClick = { refreshMasks() }) {
@@ -1744,7 +1760,7 @@ internal fun MirrorRoom(
                         }
                     }
                     val pending = maskStart
-                    if (currentMask() == null || pending != null) {
+                    if (maskTransportAvailable && (currentMask() == null || pending != null)) {
                         listOf("hare", "heron", "moth", "fox").forEach { avatar ->
                             val label = avatar.replaceFirstChar { it.uppercase() }
                             androidx.compose.material3.TextButton(
@@ -1764,7 +1780,7 @@ internal fun MirrorRoom(
                             enabled = !maskBusy && pending == null,
                             onClick = { changeMask(ending = mask) },
                         ) { Text("End without revealing") }
-                        androidx.compose.material3.TextButton(
+                        if (maskTransportAvailable) androidx.compose.material3.TextButton(
                             enabled = !maskBusy && pending == null,
                             onClick = { maskReveal = mask; maskOpen = false },
                         ) { Text("Reveal identity…") }
@@ -1786,7 +1802,7 @@ internal fun MirrorRoom(
             confirmButton = { androidx.compose.material3.TextButton(onClick = { maskOpen = false }) { Text("Done") } },
         )
     }
-    maskReveal?.takeIf { ownsMaskContext() }?.let { mask ->
+    maskReveal?.takeIf { ownsMaskContext() && maskTransportAvailable }?.let { mask ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { maskReveal = null },
             title = { Text("Reveal your identity?") },
@@ -2467,6 +2483,7 @@ internal fun MirrorRoom(
                             tint = MirrorArt.Accent2,
                             text = when {
                                 maskBusy || maskUnconfirmed || maskStart != null -> "Mask state needs confirmation"
+                                currentMask() != null && !maskTransportAvailable -> "End your mask to send under your name"
                                 currentMask() != null -> "Sending as ${currentMask()?.presentation?.alias}"
                                 else -> "Mask Mode"
                             },

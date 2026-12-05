@@ -281,9 +281,11 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/search",s.nativeSearch)
  route(m,"POST /api/conversations",s.nativeCreateRoom)
  route(m,"POST /api/conversations/create-v2",s.nativeCreateRoom)
+ // The owner recovery controls remain available to the current protocol
+ // so disabling transport cannot strand an already active mask.
+ route(m,"GET /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
+ route(m,"POST /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
  if nativeMaskTransportReady{
-  route(m,"GET /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
-  route(m,"POST /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
   route(m,"POST /api/v2/rooms/{room}/masked-messages",s.nativeMaskedSend)
   route(m,"POST /api/v2/rooms/{room}/mask-reveal-proofs",s.nativeMaskRevealProofs)
  }

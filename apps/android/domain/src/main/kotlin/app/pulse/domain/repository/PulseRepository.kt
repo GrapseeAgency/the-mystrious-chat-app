@@ -944,7 +944,7 @@ interface PulseRepository {
     ): Result<SendReceipt>
 
     /** Only the authenticated owner may list the room’s current and past masks. */
-    suspend fun ownedMaskSessions(roomId: String, before: String? = null): Result<app.pulse.domain.model.OwnedMaskPage> =
+    suspend fun ownedMaskSessions(roomId: String, before: String? = null, pendingStart: String? = null): Result<app.pulse.domain.model.OwnedMaskPage> =
         Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
 
     /** Durable owner-and-room start, never automatically resubmitted after a restart. */

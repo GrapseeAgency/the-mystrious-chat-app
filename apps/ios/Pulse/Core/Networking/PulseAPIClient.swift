@@ -589,17 +589,32 @@ public struct PulseAPIClient: Sendable {
         return receipt
     }
 
-    public func nativeMaskSessions(conversationId: String, before: String? = nil) async throws -> WireOwnedMaskPage {
+    public func nativeMaskSessions(conversationId: String, before: String? = nil, pendingStart: String? = nil) async throws -> WireOwnedMaskPage {
         let invalid = Failure(kind: .server, message: "Mask history could not be confirmed.")
         if let before, before.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) == nil { throw invalid }
-        let suffix = before.map { "?before=\($0)" } ?? ""
-        let result = try await get("/api/conversations/\(q(conversationId))/mask-sessions\(suffix)", as: WireNativeMaskSessions.self)
+        if let pendingStart, before != nil || pendingStart.range(of: #"^[A-Fa-f0-9-]{36}$"#, options: .regularExpression) == nil { throw invalid }
+        let path = "/api/conversations/\(q(conversationId))/mask-sessions?maskVersion=2"
+        let result: WireNativeMaskSessions
+        if let pendingStart {
+            let data = try await postRaw(path, body: ["action": "inspect", "clientId": pendingStart])
+            result = try JSONDecoder().decode(WireNativeMaskSessions.self, from: data)
+        } else {
+            let suffix = before.map { "&before=\($0)" } ?? ""
+            result = try await get(path + suffix, as: WireNativeMaskSessions.self)
+        }
         guard result.ownerId == userId, result.roomId == conversationId, let sessions = result.sessions,
               sessions.count <= 30, Set(sessions.map(\.id)).count == sessions.count,
               sessions.filter({ $0.endedAt == nil }).count <= (before == nil ? 1 : 0),
               sessions.allSatisfy({ Self.validOwnedMask($0) && $0.id != before }),
               result.nextBefore == nil || (sessions.count == 30 && result.nextBefore == sessions.last?.id) else { throw invalid }
-        return WireOwnedMaskPage(sessions: sessions, nextBefore: result.nextBefore)
+        let available = result.transportAvailable != false
+        if !available {
+            guard before == nil, result.nextBefore == nil, sessions.count <= 1,
+                  sessions.allSatisfy({ $0.endedAt == nil && $0.revealedAt == nil }),
+                  result.retiredStartClientId == pendingStart else { throw invalid }
+        } else if result.retiredStartClientId != nil { throw invalid }
+        return WireOwnedMaskPage(sessions: sessions, nextBefore: result.nextBefore,
+                                 transportAvailable: available, retiredStartClientId: result.retiredStartClientId)
     }
 
     private static func validOwnedMask(_ session: WireNativeMaskSession) -> Bool {
@@ -623,7 +638,7 @@ public struct PulseAPIClient: Sendable {
 
     private func mutateNativeMask(conversationId: String, body: [String: String], expectedId: String?,
                                   expectedAvatar: String?) async throws -> WireNativeMaskSession {
-        let data = try await postRaw("/api/conversations/\(q(conversationId))/mask-sessions",
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/mask-sessions?maskVersion=2",
                                      body: body.mapValues { $0 as Any })
         let result = try JSONDecoder().decode(WireNativeMaskSessions.self, from: data)
         guard result.ownerId == userId, result.roomId == conversationId, let session = result.session,

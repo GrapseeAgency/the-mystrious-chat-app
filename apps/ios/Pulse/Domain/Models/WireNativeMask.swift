@@ -23,11 +23,15 @@ public struct WireNativeMaskSessions: Decodable, Sendable {
     public let replayed: Bool?
     public let nextBefore: String?
     public let startClientId: String?
+    public let transportAvailable: Bool?
+    public let retiredStartClientId: String?
 }
 
 public struct WireOwnedMaskPage: Sendable {
     public let sessions: [WireNativeMaskSession]
     public let nextBefore: String?
+    public let transportAvailable: Bool
+    public let retiredStartClientId: String?
 }
 
 public struct WireMaskRevealReference: Codable, Hashable, Sendable {
