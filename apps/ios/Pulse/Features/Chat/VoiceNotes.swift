@@ -1,5 +1,6 @@
 import AVFoundation
 import SwiftUI
+import Combine
 
 /// Wave 2 voice notes (spec §1 rows 1/11/12/13/15) - everything behind the
 /// composer's mic surface and the interactive voice bubble (D31 hold-to-
@@ -252,14 +253,16 @@ final class VoicePlaybackManager: ObservableObject {
     /// Starts (or restarts from zero) playback of a downloaded local file.
     /// enableRate must be set BEFORE prepareToPlay for the rate chip to work.
     @discardableResult
-    func start(messageId: String, localURL: URL, rate: Float) -> Bool {
+    func start(messageId: String, localURL: URL, rate: Float, maximumDuration: TimeInterval? = nil) -> Bool {
         stop()
         let player: any VoiceNotePlaying
         do { player = try makePlayer(localURL) }
         catch { return false }
         player.enableRate = true
         player.rate = rate
-        guard player.prepareToPlay(), player.play() else { player.stop(); return false }
+        guard player.prepareToPlay(),
+              maximumDuration.map({ player.duration.isFinite && player.duration > 0 && player.duration <= $0 }) ?? true,
+              player.play() else { player.stop(); return false }
         self.player = player
         activeId = messageId
         state = PlaybackState(messageId: messageId, progress: 0, playing: true, rate: rate)
@@ -348,6 +351,177 @@ final class VoicePlaybackManager: ObservableObject {
     deinit {
         ticker?.invalidate()
         player?.stop()
+    }
+}
+
+
+@MainActor
+final class PrivateChatVoicePlayback: ObservableObject {
+    struct Source: Equatable {
+        let scope: PulseProfileSignedScope
+        let id: String
+        let path: String
+        let expiry: String?
+    }
+
+    @Published private(set) var state: VoicePlaybackManager.PlaybackState?
+    @Published private(set) var loadingId: String?
+    private let player = VoicePlaybackManager()
+    private var stateObservation: AnyCancellable?
+    private var task: Task<Void, Never>?
+    private var watchdog: Task<Void, Never>?
+    private var ticket = UUID()
+    private var active: Source?
+    private var copy: URL?
+    private var lease: PulseProfilePlaybackLease?
+
+    init() {
+        stateObservation = player.$state.sink { [weak self] value in
+            guard let self else { return }
+            state = value
+            if value?.playing == false, let held = lease {
+                lease = nil
+                held.finish()
+            }
+        }
+    }
+
+    static func source(_ message: WireChatMessage, _ session: PulseSession) -> Source? {
+        guard session.ready, session.isForeground, message.kind == "audio", message.deletedAt == nil,
+              message.viewOnce != true, !message.id.hasPrefix("local_"),
+              message.expiresAt.map({ PulseFormat.date($0).map { $0 > Date() } ?? false }) ?? true,
+              let audioPath = message.audioPath,
+              let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                                                   viewer: session.viewer?.id, subject: message.conversationId)
+        else { return nil }
+        return Source(scope: scope, id: message.id, path: audioPath, expiry: message.expiresAt)
+    }
+
+    private func stillOwns(_ value: Source, message: WireChatMessage, session: PulseSession, checkRow: Bool = true) -> Bool {
+        guard active == value, Self.source(message, session) == value else { return false }
+        if checkRow, let current = try? session.store?.message(id: value.id) {
+            guard Self.source(current, session) == value else { return false }
+        }
+        if let root = message.parentId, session.threadAccessDenied(rootId: root) { return false }
+        return true
+    }
+
+    func toggle(_ message: WireChatMessage, session: PulseSession, presented: Source, rate: Float) {
+        guard Self.source(message, session) == presented else { stop(); return }
+        if active == presented, stillOwns(presented, message: message, session: session) {
+            if loadingId == presented.id { stop(); return }
+            if let state, state.messageId == presented.id {
+                if state.playing { player.pause(); return }
+                guard claim() else { session.toasts.show("Audio is in use."); return }
+                let started = state.progress >= 0.999 ? player.replay() : player.resume()
+                if !started { fail(session) }
+                return
+            }
+        }
+
+        stop()
+        active = presented
+        let proof = ticket
+        let client = session.api
+        loadingId = presented.id
+        watchdog = Task { [weak self, weak session] in
+            var step = 0
+            while !Task.isCancelled, let session, self?.ticket == proof {
+                guard self?.stillOwns(presented, message: message, session: session, checkRow: step % 6 == 0) == true else {
+                    self?.stop(); return
+                }
+                step += 1
+                do { try await Task.sleep(for: .milliseconds(180)) } catch { return }
+            }
+        }
+        task = Task { [weak self, weak session] in
+            var pending: URL?
+            defer {
+                if let pending { try? FileManager.default.removeItem(at: pending.deletingLastPathComponent()) }
+                if let self, self.ticket == proof { self.task = nil; self.loadingId = nil }
+            }
+            do {
+                pending = try await PulseMediaOpener.scopedVoice(message, client: client)
+                guard let session, let self, let fetched = pending, ticket == proof, !Task.isCancelled,
+                      stillOwns(presented, message: message, session: session) else { return }
+                guard claim() else { stop(); session.toasts.show("Audio is in use."); return }
+                copy = fetched
+                pending = nil
+                if !player.start(messageId: message.id, localURL: fetched, rate: rate, maximumDuration: 600.25) { fail(session) }
+            } catch {
+                if let self, let session, self.ticket == proof, !Task.isCancelled { self.fail(session) }
+            }
+        }
+    }
+
+    private func claim() -> Bool {
+        if lease?.active == true { return true }
+        lease = PulseProfilePlaybackLease.begin { [weak self] in self?.stop() }
+        return lease != nil
+    }
+
+    func setRate(_ rate: Float) { player.setRate(rate) }
+
+    func revoke(messageId: String) {
+        if active?.id == messageId { stop() }
+    }
+
+    func stop() {
+        ticket = UUID()
+        task?.cancel(); task = nil
+        watchdog?.cancel(); watchdog = nil
+        player.stop()
+        let held = lease; lease = nil; held?.finish()
+        if let copy { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
+        copy = nil; active = nil; loadingId = nil
+    }
+
+    private func fail(_ session: PulseSession) {
+        stop()
+        session.toasts.show("Voice note couldn’t play. Try again.")
+    }
+
+    deinit {
+        task?.cancel(); watchdog?.cancel()
+        if let copy { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
+        if let lease { Task { @MainActor in lease.finish() } }
+    }
+}
+
+/// Threads and Mirror use the same private playback model as the main river.
+@MainActor
+struct SignedChatVoice: View {
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    let mine: Bool
+    @StateObject private var playback = PrivateChatVoicePlayback()
+    @State private var reviewed: PrivateChatVoicePlayback.Source?
+    @AppStorage(VoicePlaybackManager.rateKey) private var rate = VoicePlaybackManager.defaultRate
+    @Environment(\.scenePhase) private var phase
+
+    private var source: PrivateChatVoicePlayback.Source? {
+        phase == .active ? PrivateChatVoicePlayback.source(message, session) : nil
+    }
+
+    var body: some View {
+        let toggle: (() -> Void)? = source != nil && source == reviewed ? togglePlayback : nil
+        VoiceBubble(message: message, mine: mine, playback: playback.state, rate: rate, onPlayToggle: toggle,
+                    onRateCycle: {
+                        rate = VoicePlaybackManager.nextRate(after: rate)
+                        playback.setRate(rate)
+                    }, onTranscribe: nil)
+            .overlay(alignment: .bottomTrailing) {
+                if playback.loadingId != nil { ProgressView().controlSize(.mini).accessibilityLabel("Loading voice note") }
+            }
+            .modifier(PulseProfileOutputProtection(stop: playback.stop))
+            .onAppear { reviewed = source }
+            .onChange(of: source) { _, next in playback.stop(); reviewed = next }
+            .onDisappear { playback.stop(); reviewed = nil }
+    }
+
+    private func togglePlayback() {
+        guard let original = reviewed, original == source else { return }
+        playback.toggle(message, session: session, presented: original, rate: rate)
     }
 }
 

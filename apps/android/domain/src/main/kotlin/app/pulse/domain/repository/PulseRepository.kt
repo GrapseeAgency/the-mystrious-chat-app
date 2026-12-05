@@ -829,6 +829,11 @@ interface PulseRepository {
     suspend fun openChatDocument(message: app.pulse.domain.model.Message): Result<ChatDocumentCopy> =
         Result.failure(IllegalStateException("Document unavailable."))
 
+    /** Private playback copies never receive a FileProvider hand-off. */
+    fun boundChatAudio(): PulseRepository? = null
+    suspend fun openChatAudio(message: app.pulse.domain.model.Message): Result<ChatDocumentCopy> =
+        Result.failure(IllegalStateException("Voice note unavailable."))
+
     /** GET /api/uploads/{file} → bytes saved under cacheDir/downloads. */
     suspend fun downloadMedia(filePath: String): Result<String>
 
@@ -1537,6 +1542,6 @@ data class ChatDocumentCopy(val path: String, val mime: String) {
     fun discard() {
         val file = java.io.File(path)
         val parent = file.parentFile ?: return
-        if (parent.name.startsWith("chatdoc-")) { file.delete(); parent.delete() }
+        if (parent.name.startsWith("chatdoc-") || parent.name.startsWith("chataudio-")) { file.delete(); parent.delete() }
     }
 }

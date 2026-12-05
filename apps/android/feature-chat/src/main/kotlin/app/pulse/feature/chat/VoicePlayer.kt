@@ -5,6 +5,13 @@ import java.util.UUID
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import android.media.AudioAttributes
+import android.media.AudioManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import androidx.core.content.ContextCompat
+import app.pulse.domain.repository.ChatDocumentCopy
 import android.media.MediaPlayer
 import android.os.Build
 import app.pulse.domain.model.Message
@@ -36,7 +43,7 @@ import kotlinx.coroutines.withContext
  * the prefs store (spec §1 row 12 `voiceRate`).
  *
  * Download-first: `message.audioPath` is a wire path - the file is fetched to
- * the cache via [PulseRepository.downloadMedia] before `setDataSource`.
+ * a private copy through the original room before the player receives it.
  */
 @Singleton
 class VoicePlayer @Inject constructor(
@@ -59,6 +66,32 @@ class VoicePlayer @Inject constructor(
     private var ticker: Job? = null
     private var loading: Job? = null
     private var generation = 0L
+    class Source internal constructor(
+        internal val message: Message, internal val api: PulseRepository?, internal val epoch: String?,
+    ) {
+        fun available(): Boolean = epoch != null && api?.attachmentSessionKey() == epoch &&
+            !message.isDeleted && !message.viewOnce &&
+            (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+    }
+    private var source: Source? = null
+    private var foreground: (() -> Boolean)? = null
+    private var mediaCopy: ChatDocumentCopy? = null
+    private var watch: Job? = null
+    private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private var focusListener: AudioManager.OnAudioFocusChangeListener? = null
+    private var receiverActive = false
+    private val routeLoss = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) release()
+        }
+    }
+
+    fun bind(message: Message): Source {
+        val bound = repo.boundChatAudio()
+        return Source(message, bound, bound?.attachmentSessionKey())
+    }
+
+    private fun authorized() = source?.available() == true && foreground?.invoke() == true
     private val audioToken = UUID.randomUUID().toString()
     private val _notices = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val notices = _notices.asSharedFlow()
@@ -71,16 +104,18 @@ class VoicePlayer @Inject constructor(
         .stateIn(scope, SharingStarted.WhileSubscribed(5_000), 1f)
 
     /** Play/pause for a voice row - switching targets releases the previous player. */
-    fun toggle(message: Message) {
+    fun toggle(presentation: Source, visible: () -> Boolean) {
+        if (!presentation.available() || !visible()) { if (source === presentation) release(); return }
+        val message = presentation.message
         val current = _playback.value
-        if (current?.messageId == message.id && current.loading) { release(); return }
-        if (current?.messageId == message.id && player != null) {
+        if (source === presentation && current?.loading == true) { release(); return }
+        if (source === presentation && current != null && player != null) {
             val mp = player ?: return
             if (current.playing) {
                 if (runCatching { mp.pause() }.isFailure) { failPlayback(); return }
                 ticker?.cancel()
                 _playback.value = current.copy(playing = false)
-                AudioOwnership.shared.release(audioToken)
+                giveUpAudio()
             } else {
                 if (!claimAudio()) return
                 if (runCatching {
@@ -93,23 +128,69 @@ class VoicePlayer @Inject constructor(
             }
             return
         }
-        val path = message.audioPath?.takeIf { it.isNotBlank() } ?: return
+        val api = presentation.api ?: return
+        if (message.audioPath.isNullOrBlank()) return
         release()
+        source = presentation
+        foreground = visible
         val ticket = generation
-        val api = repo.boundToCurrentAccount()
         _playback.value = Playback(message.id, false, true, 0, message.durationMs ?: 0)
+        watch = scope.launch {
+            while (ticket == generation && isActive) {
+                delay(150)
+                if (!authorized()) { release(); break }
+            }
+        }
         loading = scope.launch {
-            val downloaded = runCatching { api.downloadMedia(path) }.getOrElse { Result.failure(it) }
-            if (!isActive || ticket != generation) return@launch
-            downloaded.onSuccess { prepareAndPlay(message.id, it, ticket) }
-                .onFailure { failPlayback() }
+            var copy: ChatDocumentCopy? = null
+            try {
+                val fetched = api.openChatAudio(message).getOrThrow()
+                copy = fetched
+                if (!isActive || ticket != generation || !authorized()) return@launch
+                mediaCopy = fetched
+                copy = null
+                prepareAndPlay(message.id, fetched.path, ticket)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { if (ticket == generation && authorized()) failPlayback() }
+            finally { copy?.discard() }
         }
     }
 
     private fun claimAudio(): Boolean {
-        if (AudioOwnership.shared.acquirePlayback(audioToken, ::release)) return true
-        _notices.tryEmit("Leave your live room/call or stop recording before playing a voice note.")
-        return false
+        if (!authorized()) return false
+        val ticket = generation
+        if (!AudioOwnership.shared.acquirePlayback(audioToken) { scope.launch { if (ticket == generation) release() } }) {
+            _notices.tryEmit("Leave your live room/call or stop recording before playing a voice note.")
+            return false
+        }
+        val listener = object : AudioManager.OnAudioFocusChangeListener {
+            override fun onAudioFocusChange(change: Int) {
+                val reported = this
+                if (change < 0) scope.launch { if (ticket == generation && focusListener === reported) release() }
+            }
+        }
+        focusListener = listener
+        @Suppress("DEPRECATION")
+        val granted = audioManager.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+        if (granted != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) { giveUpAudio(); return false }
+
+        if (!receiverActive) {
+            try {
+                ContextCompat.registerReceiver(context, routeLoss, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
+                receiverActive = true
+            } catch (_: Exception) { giveUpAudio(); return false }
+        }
+        return true
+    }
+
+    private fun giveUpAudio() {
+        val listener = focusListener
+        focusListener = null
+        if (listener != null) {
+            @Suppress("DEPRECATION")
+            runCatching { audioManager.abandonAudioFocus(listener) }
+        }
+        AudioOwnership.shared.release(audioToken)
     }
 
     /** MediaPlayer stays on its owning looper; preparation never blocks the UI. */
@@ -124,6 +205,12 @@ class VoicePlayer @Inject constructor(
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             mp.setOnPreparedListener {
                 if (current()) {
+                    if (!authorized()) { release(); return@setOnPreparedListener }
+                    val duration = runCatching { mp.duration }.getOrDefault(0)
+                    val audioOnly = runCatching {
+                        mp.trackInfo.none { it.trackType == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_VIDEO }
+                    }.getOrDefault(false)
+                    if (!audioOnly || duration !in 1..600_000) { failPlayback(); return@setOnPreparedListener }
                     if (runCatching { applyRate(rate.value); mp.start() }.isFailure) failPlayback()
                     else {
                         _playback.value = Playback(messageId, true, false, 0, mp.duration.toLong())
@@ -135,7 +222,7 @@ class VoicePlayer @Inject constructor(
                 if (current()) {
                     ticker?.cancel()
                     _playback.value = _playback.value?.copy(playing = false, positionMs = it.duration.toLong())
-                    AudioOwnership.shared.release(audioToken)
+                    giveUpAudio()
                 }
             }
             mp.setOnErrorListener { _, _, _ -> if (current()) failPlayback(); true }
@@ -188,8 +275,8 @@ class VoicePlayer @Inject constructor(
     }
 
     /** Row disposal hook - the bubble leaving composition stops its audio. */
-    fun releaseIfActive(messageId: String) {
-        if (_playback.value?.messageId == messageId) release()
+    fun releaseIfActive(presentation: Source) {
+        if (source === presentation) release()
     }
 
     /** Stop + release everything (VM clear, room close, target switch). */
@@ -204,7 +291,14 @@ class VoicePlayer @Inject constructor(
             runCatching { mp.release() }
         }
         player = null
-        AudioOwnership.shared.release(audioToken)
+        giveUpAudio()
+        watch?.cancel(); watch = null
+        if (receiverActive) {
+            receiverActive = false
+            runCatching { context.unregisterReceiver(routeLoss) }
+        }
+        mediaCopy?.discard(); mediaCopy = null
+        source = null; foreground = null
         _playback.value = null
     }
 }

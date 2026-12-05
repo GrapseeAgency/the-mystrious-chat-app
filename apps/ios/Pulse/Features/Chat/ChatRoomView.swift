@@ -212,7 +212,7 @@ private struct RoomMessageRow: View {
         onOpenImage: onOpenImage,
         onOpenThread: onOpenThread,
         viewerId: session.viewer?.id,
-        voicePlayback: viewModel.playback.state,
+        voicePlayback: viewModel.voicePlaybackDisplay,
         voiceRate: viewModel.voiceRate,
         onVoicePlayToggle: { viewModel.toggleVoicePlayback(message, session: session) },
         onVoiceRateCycle: { viewModel.cycleVoiceRate() },
@@ -1418,6 +1418,8 @@ private struct RoomContent: View {
             let current = try? session.store?.message(id: id, now: now)
             if current == nil || current?.deletedAt != nil { lightbox = nil; lightboxMessageId = nil }
         }
+        .modifier(PulseProfileOutputProtection(stop: viewModel.stopVoicePlayback))
+        .onChange(of: scenePhase) { _, phase in if phase != .active { viewModel.stopVoicePlayback() } }
         .onDisappear {
             // Wave 2 - honest teardown: a recording or playback must never
             // outlive the room (roomVisible off / conversation change).
@@ -3607,8 +3609,9 @@ struct BubbleView: View {
                 onRateCycle: onVoiceRateCycle,
                 onTranscribe: onTranscribe,
             )
+        } else if let gifSession {
+            SignedChatVoice(session: gifSession, message: message, mine: mine)
         } else {
-            // Threads / previews without playback wiring keep the decorative chip.
             voiceChip
         }
     }
@@ -4532,11 +4535,10 @@ final class RoomViewModel: ObservableObject {
     /// it when the finger is still down and cannot deliver it.
     private weak var voiceSession: PulseSession?
     private var topicTicker: AnyCancellable?
-    private var voiceLocalFiles: [String: URL] = [:]
-    private var voicePlaybackTask: Task<Void, Never>?
-    private var voicePlaybackGeneration = UUID()
-    /// One active voice-note player for the whole room (messageId-keyed).
-    private(set) var playback = VoicePlaybackManager()
+    private var voicePlaybackObservation: AnyCancellable?
+    private let playback = PrivateChatVoicePlayback()
+    @Published private(set) var voicePlaybackDisplay: VoicePlaybackManager.PlaybackState?
+    private let initialVoiceScope: PulseProfileSignedScope?
 
     var canSend: Bool {
         if staged != nil { return true }
@@ -4620,6 +4622,7 @@ final class RoomViewModel: ObservableObject {
         self.readVisitID = readVisitID
         self.conversationId = conversation.id
         self.readSessionGeneration = session.sessionGeneration
+        self.initialVoiceScope = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: conversation.id)
         self.draftJournal = session.store.map { PulseDraftJournal(store: $0, conversationId: conversation.id) }
         self.session = session
         self.isGroupRoom = conversation.isGroup
@@ -4641,6 +4644,7 @@ final class RoomViewModel: ObservableObject {
         }
         self.firstUnreadMessageId = conversation.firstUnreadMessageId
         self.roomScreenPrivacy = conversation.screenPrivacy
+        voicePlaybackObservation = playback.$state.sink { [weak self] state in self?.voicePlaybackDisplay = state }
         for member in conversation.members where member.id != viewerId {
             readerMemberships[member.id] = member.readMembershipId
             if let stamp = member.lastReadAt, let at = PulseFormat.date(stamp), at.timeIntervalSince1970 > 0 {
@@ -4697,7 +4701,6 @@ final class RoomViewModel: ObservableObject {
         cancelHistory()
         riverReloadTask?.cancel()
         cancelVoiceRecording()
-        cancelPendingVoicePlayback()
         playback.stop()
     }
 
@@ -4707,7 +4710,6 @@ final class RoomViewModel: ObservableObject {
         voiceRecorder?.cancel()
         voicePermissionTask?.cancel()
         photoImportTask?.cancel()
-        voicePlaybackTask?.cancel()
     }
 
     /// Wave 0 offline rehydration - runs BEFORE the network fetch:
@@ -4804,12 +4806,7 @@ final class RoomViewModel: ObservableObject {
                         let tombstone = message
                         pins.removeAll { $0.id == message.id }
                         searchResults.removeAll { $0.id == message.id }
-                        // Section-5 "Copies outside message storage": the
-                        // playback tmp copy of a tombstoned voice note goes
-                        // with the tombstone, not at tmp-dir garbage time.
-                        if let stale = voiceLocalFiles.removeValue(forKey: message.id) {
-                            try? FileManager.default.removeItem(at: stale)
-                        }
+                        playback.revoke(messageId: message.id)
                         upsert(tombstone)
                     }
                 case .messageReact(let convId, let raw):
@@ -6842,62 +6839,13 @@ final class RoomViewModel: ObservableObject {
 
     // ── Wave 2 voice playback (spec §1 rows 12/13) ───────
 
-    private func cancelPendingVoicePlayback() {
-        voicePlaybackGeneration = UUID()
-        voicePlaybackTask?.cancel()
-        voicePlaybackTask = nil
-    }
-
     func toggleVoicePlayback(_ message: WireChatMessage, session: PulseSession) {
-        cancelPendingVoicePlayback()
-        if let state = playback.state, state.messageId == message.id {
-            if state.playing {
-                playback.pause()
-            } else if state.progress < 0.999 {
-                if !playback.resume() { session.toasts.show("Voice note could not play") }
-            } else {
-                if !playback.replay() { session.toasts.show("Voice note could not play") }
-            }
-            return
-        }
-        // Single active player - starting one message stops the previous one.
-        playback.stop()
-        startVoicePlayback(message, session: session)
+        guard let scope = initialVoiceScope, let source = PrivateChatVoicePlayback.source(message, session),
+              source.scope == scope else { playback.stop(); return }
+        playback.toggle(message, session: session, presented: source, rate: voiceRate)
     }
 
-    private func startVoicePlayback(_ message: WireChatMessage, session: PulseSession) {
-        guard let path = message.audioPath, let remote = PulseEndpoints.mediaURL(path) else {
-            session.toasts.show("Voice note unavailable")
-            return
-        }
-        let ticket = voicePlaybackGeneration
-        let epoch = session.sessionGeneration
-        voicePlaybackTask = Task { [weak self] in
-            guard !Task.isCancelled, let self, voicePlaybackGeneration == ticket,
-                  session.sessionGeneration == epoch else { return }
-            let local: URL
-            if let cached = voiceLocalFiles[message.id] {
-                local = cached
-            } else {
-                do {
-                    local = try await PulseMediaOpener.downloadForPreview(url: remote, fileName: "voice-\(message.id).m4a")
-                    guard !Task.isCancelled, voicePlaybackGeneration == ticket,
-                          session.sessionGeneration == epoch else { return }
-                    voiceLocalFiles[message.id] = local
-                } catch {
-                    guard !Task.isCancelled, voicePlaybackGeneration == ticket,
-                          session.sessionGeneration == epoch else { return }
-                    session.toasts.show("Couldn't download the voice note")
-                    return
-                }
-            }
-            guard !Task.isCancelled, voicePlaybackGeneration == ticket,
-                  session.sessionGeneration == epoch else { return }
-            if !playback.start(messageId: message.id, localURL: local, rate: voiceRate) {
-                session.toasts.show("Voice note could not play")
-            }
-        }
-    }
+    func stopVoicePlayback() { playback.stop() }
 
     /// Speed chip 1x → 1.5x → 2x → 1x - global pref (UserDefaults
     /// "pulse.voiceRate"), applied live to the active player.

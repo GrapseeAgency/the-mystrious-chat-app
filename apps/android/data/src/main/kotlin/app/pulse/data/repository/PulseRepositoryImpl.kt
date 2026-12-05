@@ -3175,34 +3175,47 @@ class PulseRepositoryImpl constructor(
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
             override fun boundChatDocuments(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
             override suspend fun openChatDocument(message: app.pulse.domain.model.Message): Result<app.pulse.domain.repository.ChatDocumentCopy> =
-                fetchChatDocument(binding, message)
+                fetchChatAttachment(binding, message, audio = false)
         }
     }
 
-    private suspend fun fetchChatDocument(binding: SignedGatewayBinding, message: app.pulse.domain.model.Message):
+    override fun boundChatAudio(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundChatAudio(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun openChatAudio(message: app.pulse.domain.model.Message) =
+                fetchChatAttachment(binding, message, audio = true)
+        }
+    }
+
+    private suspend fun fetchChatAttachment(binding: SignedGatewayBinding, message: app.pulse.domain.model.Message, audio: Boolean):
             Result<app.pulse.domain.repository.ChatDocumentCopy> = withContext(Dispatchers.IO) {
         val room = message.conversationId
         val id = message.id
         val route = "/api/v2/rooms/$room/attachments/$id"
-        val citedPath = message.filePath
+        val citedPath = if (audio) message.audioPath else message.filePath
+        val expectedKind = if (audio) app.pulse.domain.model.Message.Kind.VOICE else app.pulse.domain.model.Message.Kind.FILE
+        val suffixes = if (audio) "m4a|aac|webm|mp3|ogg|wav" else "pdf|zip|txt|csv|bin"
+        val scratchPrefix = if (audio) "chataudio-" else "chatdoc-"
         fun live() = signedGatewayCurrent(binding) && !message.isDeleted && !message.viewOnce &&
             (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
         fun unavailable() = Result.failure<app.pulse.domain.repository.ChatDocumentCopy>(IllegalStateException("Document unavailable."))
-        if (!live() || message.kind != app.pulse.domain.model.Message.Kind.FILE ||
+        if (!live() || message.kind != expectedKind ||
             !room.matches(Regex("[A-Za-z0-9_-]{1,128}")) || !id.matches(Regex("[A-Za-z0-9_-]{1,128}")) ||
             id.startsWith("local_") || citedPath == null || (citedPath != route && !citedPath.removePrefix("/api/uploads/")
-                .matches(Regex("[a-f0-9]{32}[.](pdf|zip|txt|csv|bin)")))) return@withContext unavailable()
-        val root = java.io.File(context.cacheDir, "downloads")
+                .matches(Regex("[a-f0-9]{32}[.]($suffixes)")))) return@withContext unavailable()
+        val root = java.io.File(context.cacheDir, if (audio) "chat-audio" else "downloads")
         if (!root.isDirectory && !root.mkdirs() && !root.isDirectory) return@withContext unavailable()
         val before = System.currentTimeMillis() - 30 * 60_000L
-        root.listFiles()?.filter { it.isDirectory && it.name.startsWith("chatdoc-") && it.lastModified() in 1L until before }
+        root.listFiles()?.filter { it.isDirectory && it.name.startsWith(scratchPrefix) && it.lastModified() in 1L until before }
             ?.forEach { it.deleteRecursively() }
-        val temporary = java.io.File(root, "chatdoc-" + java.util.UUID.randomUUID())
+        val temporary = java.io.File(root, scratchPrefix + java.util.UUID.randomUUID())
         if (!temporary.mkdir()) return@withContext unavailable()
         var keep = false
         try {
             val response = inSignedGateway(binding) {
-                it.downloadChatDocument(route, temporary, message.fileName.orEmpty(), message.fileSize)
+                it.downloadChatAttachment(route, temporary, if (audio) "voice" else message.fileName.orEmpty(), message.fileSize, audio)
             }
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!live()) return@withContext unavailable()

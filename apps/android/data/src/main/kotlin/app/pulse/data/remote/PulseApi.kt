@@ -1401,7 +1401,7 @@ class PulseApi(
         }
     }
 
-    suspend fun downloadChatDocument(path: String, directory: java.io.File, name: String, expected: Long?): PulseResult<app.pulse.domain.repository.ChatDocumentCopy> =
+    suspend fun downloadChatAttachment(path: String, directory: java.io.File, name: String, expected: Long?, audio: Boolean): PulseResult<app.pulse.domain.repository.ChatDocumentCopy> =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Document unavailable.")
             val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return@withContext unavailable
@@ -1423,7 +1423,15 @@ class PulseApi(
                 val length = http.getHeaderField("Content-Length")?.toLongOrNull()
                 if (length != null && (length !in 1L..limit || expected != null && length != expected)) return@withContext unavailable
                 val mime = http.contentType?.substringBefore(';')?.trim()?.lowercase() ?: return@withContext unavailable
-                val extension = when (mime) {
+                val extension = if (audio) when (mime) {
+                    "audio/mp4", "audio/x-m4a" -> "m4a"
+                    "audio/aac" -> "aac"
+                    "audio/webm" -> "webm"
+                    "audio/mpeg" -> "mp3"
+                    "audio/ogg" -> "ogg"
+                    "audio/wav", "audio/x-wav" -> "wav"
+                    else -> return@withContext unavailable
+                } else when (mime) {
                     "application/pdf" -> "pdf"
                     "application/zip" -> "zip"
                     "text/plain" -> "txt"

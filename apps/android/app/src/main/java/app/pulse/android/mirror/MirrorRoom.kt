@@ -6120,12 +6120,16 @@ private fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
         else -> "Play voice note"
     }
     val lifecycle = LocalLifecycleOwner.current
-    DisposableEffect(message.id, lifecycle) {
+    val presentation = remember(vm.player, message.id, message.conversationId, message.audioPath, message.deletedAt, message.expiresAtEpochMs) {
+        vm.player.bind(message)
+    }
+    val foreground = { lifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) }
+    DisposableEffect(presentation, lifecycle) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) vm.player.releaseIfActive(message.id)
+            if (event == Lifecycle.Event.ON_PAUSE) vm.player.releaseIfActive(presentation)
         }
         lifecycle.lifecycle.addObserver(observer)
-        onDispose { lifecycle.lifecycle.removeObserver(observer); vm.player.releaseIfActive(message.id) }
+        onDispose { lifecycle.lifecycle.removeObserver(observer); vm.player.releaseIfActive(presentation) }
     }
     // deterministic bars (web voiceBars hash LCG)
     val bars = remember(message.id) {
@@ -6145,7 +6149,7 @@ private fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
                 .size(48.dp)
                 .clip(CircleShape)
                 .semantics { contentDescription = actionLabel }
-                .clickable(role = Role.Button, onClick = { vm.player.toggle(message) }),
+                .clickable(role = Role.Button, onClick = { vm.player.toggle(presentation, foreground) }),
             contentAlignment = Alignment.Center,
         ) {
             Box(

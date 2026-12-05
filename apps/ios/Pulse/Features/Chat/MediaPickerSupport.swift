@@ -301,48 +301,22 @@ struct QuickLookTarget: Identifiable {
 /// downloads the stored file to tmp (QuickLook previews local URLs) and the
 /// image path resolves through the gateway helper.
 enum PulseMediaOpener {
-    /// Downloads a message document to the tmp directory for QuickLook.
-    /// Throws on network/write failure - callers surface the error honestly.
-    static func downloadForPreview(url: URL, fileName: String?) async throws -> URL {
-        var request = URLRequest(url: url)
-        request.timeoutInterval = 30
-        // R44 section-5 media URL authorization: previews ride the
-        // authenticated fetch path so the server can revoke access per
-        // membership/lifetime (header-less requests keep the migration
-        // window, but an authenticated client must identify itself).
-        if let token = PulseKeychain.shared.loadSessionToken(), !token.isEmpty {
-            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        }
-        let (download, response) = try await URLSession.shared.download(for: request)
-        defer { try? FileManager.default.removeItem(at: download) }
-        try Task.checkCancellation()
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw PulseAPIClient.Failure(kind: .server, message: "The attachment could not be downloaded.", status: (response as? HTTPURLResponse)?.statusCode)
-        }
-        let size = try download.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-        guard size > 0, size <= PulseMediaSupport.maxDocumentBytes else {
-            throw PulseAPIClient.Failure(kind: .validation, message: "The attachment is empty or exceeds the download limit.")
-        }
-        // A remote name is display metadata, never a shared filesystem address.
-        // Unique folders prevent same-name downloads from replacing an open preview.
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("pulse-preview-" + UUID().uuidString, isDirectory: true)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let target = directory.appendingPathComponent(safePreviewName(fileName ?? url.lastPathComponent))
-        do {
-            try FileManager.default.copyItem(at: download, to: target)
-            try Task.checkCancellation()
-            return target
-        } catch {
-            try? FileManager.default.removeItem(at: directory)
-            throw error
-        }
-    }
-
     /// Read the exact message through the room endpoint even when cached wire
     /// data still carries a legacy upload filename. Never chase that filename.
     nonisolated static func scopedDocument(_ message: WireChatMessage, client: PulseAPIClient) async throws -> URL {
-        let unavailable = PulseAPIClient.Failure(kind: .validation, message: "Document unavailable.")
-        guard let path = message.filePath, message.kind == "file", message.deletedAt == nil, message.viewOnce != true,
+        try await scopedAttachment(message, client: client, audio: false)
+    }
+
+    nonisolated static func scopedVoice(_ message: WireChatMessage, client: PulseAPIClient) async throws -> URL {
+        try await scopedAttachment(message, client: client, audio: true)
+    }
+
+    private nonisolated static func scopedAttachment(_ message: WireChatMessage, client: PulseAPIClient, audio: Bool) async throws -> URL {
+        let unavailable = PulseAPIClient.Failure(kind: .validation, message: audio ? "Voice note unavailable." : "Document unavailable.")
+        let wirePath = audio ? message.audioPath : message.filePath
+        let legacyExtensions = audio ? "m4a|aac|webm|mp3|ogg|wav" : "pdf|zip|txt|csv|bin"
+        let scratchPrefix = audio ? "pulse-chataudio-" : "pulse-chatdoc-"
+        guard let path = wirePath, message.kind == (audio ? "audio" : "file"), message.deletedAt == nil, message.viewOnce != true,
               message.expiresAt.map({ PulseFormat.date($0).map { $0 > Date() } ?? false }) ?? true,
               message.conversationId.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
               !message.id.hasPrefix("local_"),
@@ -351,7 +325,7 @@ enum PulseMediaOpener {
         let route = "/api/v2/rooms/\(message.conversationId)/attachments/\(message.id)"
         let prefix = "/api/uploads/"
         let legacy = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
-        guard path == route || legacy.range(of: #"^[a-f0-9]{32}[.](pdf|zip|txt|csv|bin)$"#, options: .regularExpression) != nil,
+        guard path == route || legacy.range(of: "^[a-f0-9]{32}[.](\(legacyExtensions))$", options: .regularExpression) != nil,
               let url = URL(string: route, relativeTo: client.baseURL)?.absoluteURL,
               url.scheme == "https", url.host == client.baseURL.host, url.port == client.baseURL.port,
               url.user == nil, url.fragment == nil else { throw unavailable }
@@ -372,28 +346,41 @@ enum PulseMediaOpener {
               response.expectedContentLength <= limit else { throw unavailable }
         if let size = expectedBytes, response.expectedContentLength >= 0, response.expectedContentLength != size { throw unavailable }
         let ext: String
-        switch response.mimeType?.lowercased() {
-        case "application/pdf": ext = "pdf"
-        case "application/zip": ext = "zip"
-        case "text/plain": ext = "txt"
-        case "text/csv": ext = "csv"
-        case "application/octet-stream": ext = "bin"
-        default: throw unavailable
+        let mime = response.mimeType?.lowercased()
+        if audio {
+            switch mime {
+            case "audio/mp4", "audio/x-m4a": ext = "m4a"
+            case "audio/aac": ext = "aac"
+            case "audio/webm": ext = "webm"
+            case "audio/mpeg": ext = "mp3"
+            case "audio/ogg": ext = "ogg"
+            case "audio/wav", "audio/x-wav": ext = "wav"
+            default: throw unavailable
+            }
+        } else {
+            switch mime {
+            case "application/pdf": ext = "pdf"
+            case "application/zip": ext = "zip"
+            case "text/plain": ext = "txt"
+            case "text/csv": ext = "csv"
+            case "application/octet-stream": ext = "bin"
+            default: throw unavailable
+            }
         }
         let base = FileManager.default.temporaryDirectory
         let before = Date().addingTimeInterval(-1800)
         if let old = try? FileManager.default.contentsOfDirectory(at: base, includingPropertiesForKeys: [.contentModificationDateKey]) {
-            for entry in old where entry.lastPathComponent.hasPrefix("pulse-chatdoc-") {
+            for entry in old where entry.lastPathComponent.hasPrefix(scratchPrefix) {
                 if let timestamp = try? entry.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate, timestamp < before {
                     try? FileManager.default.removeItem(at: entry)
                 }
             }
         }
-        let directory = base.appendingPathComponent("pulse-chatdoc-" + UUID().uuidString, isDirectory: true)
+        let directory = base.appendingPathComponent(scratchPrefix + UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
         var success = false
         defer { if !success { try? FileManager.default.removeItem(at: directory) } }
-        let stem = ((message.fileName ?? "document") as NSString).deletingPathExtension
+        let stem = ((audio ? "voice" : message.fileName ?? "document") as NSString).deletingPathExtension
         let safe = safePreviewName(stem)
         let local = directory.appendingPathComponent(safe + "." + ext)
         guard FileManager.default.createFile(atPath: local.path, contents: nil, attributes: [.protectionKey: FileProtectionType.complete]) else { throw unavailable }

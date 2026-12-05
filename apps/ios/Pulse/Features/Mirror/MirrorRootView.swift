@@ -3699,77 +3699,6 @@ private struct MirrorReactionChip: Identifiable {
 /// authorization and drop an OS-managed copy outside app control). The tap
 /// downloads through the authenticated path and previews the local copy,
 /// which dies with the sheet.
-struct MirrorAttachmentPreviewButton: View {
-    let url: URL
-    let fileName: String?
-    let title: String
-    let systemImage: String
-    let outgoing: Bool
-
-    @Environment(\.pulseBotanicalTheme) private var theme
-    @State private var loading = false
-    @State private var target: QuickLookTarget?
-    @State private var failed = false
-
-    private var seasonal: Bool { theme.seasonalAppearance != nil }
-    private var ink: Color {
-        if outgoing { return MirrorArt.onBubbleOut }
-        return seasonal ? PulseTheme.emberGlowTop : MirrorArt.textSoft
-    }
-
-    var body: some View {
-        Button {
-            guard !loading else { return }
-            loading = true
-            Task {
-                defer { loading = false }
-                do {
-                    target = QuickLookTarget(url: try await PulseMediaOpener.downloadForPreview(url: url, fileName: fileName))
-                } catch {
-                    failed = true
-                }
-            }
-        } label: {
-            HStack(spacing: 8) {
-                if loading {
-                    ProgressView()
-                        .controlSize(.small)
-                        .tint(ink)
-                        .accessibilityHidden(true)
-                } else {
-                    Image(systemName: systemImage)
-                        .accessibilityHidden(true)
-                }
-                Text(title)
-                    .lineLimit(2)
-            }
-            .foregroundStyle(ink)
-            .padding(.horizontal, 8)
-            .frame(minHeight: 44, alignment: .leading)
-            .background {
-                if seasonal {
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(outgoing ? MirrorArt.onBubbleOut.opacity(0.08) : PulseTheme.emberGlowTop.opacity(0.09))
-                }
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(loading)
-        .accessibilityValue(loading ? "Downloading" : "")
-        .fullScreenCover(item: $target) { item in
-            QuickLookView(url: item.url)
-                .ignoresSafeArea()
-                .onDisappear {
-                    try? FileManager.default.removeItem(at: item.url.deletingLastPathComponent())
-                }
-        }
-        .alert("Couldn't download the file", isPresented: $failed) {
-            Button("OK", role: .cancel) {}
-        }
-    }
-}
-
 struct MirrorBubble: View {
     @Environment(\.pulseRaisedContrast) private var raisedContrast
     private var strongerBubbleInk: Color { mine ? MirrorArt.onBubbleOut : .white }
@@ -3962,10 +3891,9 @@ struct MirrorBubble: View {
                                   PulseRemediationLogic.effectOfPayload(message.payload) == "explosive" {
                             AnuxeveInteractiveMessage(content: message.content, magic: false, mine: mine)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
-                        } else if let path = message.audioPath {
-                            MirrorAttachmentPreviewButton(url: attachmentURL(path),
-                                fileName: String(path.split(separator: "/").last ?? "voice.m4a"),
-                                title: "Open voice note", systemImage: "waveform", outgoing: mine)
+                        } else if message.audioPath != nil {
+                            if let gifSession { SignedChatVoice(session: gifSession, message: message, mine: mine) }
+                            else { Label("Voice note unavailable", systemImage: "waveform") }
                             if !message.content.isEmpty { Text(message.content) }
                         } else {
                             Text(MirrorBubbleText.make(message.content, mine: mine, memberNames: memberNames))

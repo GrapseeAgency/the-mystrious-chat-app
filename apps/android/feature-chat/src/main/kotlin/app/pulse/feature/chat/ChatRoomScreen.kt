@@ -4478,8 +4478,17 @@ private fun VoiceBubble(
     val positionMs = active?.positionMs ?: 0L
     val fraction = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
 
-    DisposableEffect(message.id) {
-        onDispose { voicePlayer.releaseIfActive(message.id) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val presentation = remember(voicePlayer, message.id, message.conversationId, message.audioPath, message.deletedAt, message.expiresAtEpochMs) {
+        voicePlayer.bind(message)
+    }
+    val foreground = { lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) }
+    DisposableEffect(presentation, lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) voicePlayer.releaseIfActive(presentation)
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); voicePlayer.releaseIfActive(presentation) }
     }
 
     Column {
@@ -4490,7 +4499,7 @@ private fun VoiceBubble(
                     .size(34.dp)
                     .clip(CircleShape)
                     .background(contentColor.copy(alpha = 0.18f))
-                    .clickable { voicePlayer.toggle(message) },
+                    .clickable { voicePlayer.toggle(presentation, foreground) },
                 contentAlignment = Alignment.Center,
             ) {
                 if (loading) {
