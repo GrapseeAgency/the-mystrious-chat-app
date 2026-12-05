@@ -12,6 +12,7 @@ struct AnuxeveExplosiveReveal: View {
     @State private var opened = false
     @State private var reading: Bool
     @State private var pageIndex = 0
+    @State private var pass = 0
     @State private var gatheredByPage: [Int: Set<Int>] = [:]
     @State private var orderByPage: [[Int]] = []
     @State private var flightStart: Date?
@@ -39,6 +40,8 @@ struct AnuxeveExplosiveReveal: View {
                 action("Read without animation") { reading = true }
             } else {
                 let allPages = pages
+                let renderedPage = pageIndex
+                let renderedPass = pass
                 let page = allPages.indices.contains(pageIndex) ? allPages[pageIndex] : []
                 let gathered = gatheredByPage[pageIndex] ?? []
                 let order = orderByPage.indices.contains(pageIndex) ? orderByPage[pageIndex] : []
@@ -54,9 +57,10 @@ struct AnuxeveExplosiveReveal: View {
                             min(1, max(0, timeline.date.timeIntervalSince($0) / ExplosiveFlight.duration))
                         } ?? 1
                         ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction) { index in
-                            gatheredByPage[pageIndex, default: []].insert(index)
+                            guard pageIndex == renderedPage, pass == renderedPass, !reading else { return }
+                            gatheredByPage[renderedPage, default: []].insert(index)
                         }
-                        .id(pageIndex)
+                        .id("\(renderedPass):\(renderedPage)")
                     }
                     Text(page.enumerated().map { index, letter in
                         gathered.contains(index) || letter.isWhitespace ? String(letter) : "·"
@@ -81,6 +85,7 @@ struct AnuxeveExplosiveReveal: View {
     }
 
     private func open() {
+        pass &+= 1
         pageIndex = 0
         gatheredByPage.removeAll()
         orderByPage = pages.map { page in
@@ -136,7 +141,7 @@ private struct ExplosiveLetterField: View {
                     .position(x: tray.midX, y: tray.midY)
                     .allowsHitTesting(false)
                 ForEach(Array(order.enumerated()), id: \.element) { destination, index in
-                    if !gathered.contains(index), let source = ordered.firstIndex(of: index) {
+                    if page.indices.contains(index), !gathered.contains(index), let source = ordered.firstIndex(of: index) {
                         let x = CGFloat(destination % columns) * tileWidth
                         let y = CGFloat(destination / columns) * rowHeight
                         let pose = Self.pose(index: index, fraction: fraction)

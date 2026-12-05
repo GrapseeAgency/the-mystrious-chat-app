@@ -7458,6 +7458,7 @@ struct AnuxeveInteractiveMessage: View {
             .onDisappear { revealed = false }
         } else {
             AnuxeveExplosiveReveal(content: content, mine: mine)
+                .id(content) // An edit replaces the previous letter order and gesture state.
         }
     }
 }

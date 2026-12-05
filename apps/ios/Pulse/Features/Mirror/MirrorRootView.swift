@@ -2391,7 +2391,7 @@ struct MirrorRoomView: View {
                     if let effect = armedEffect {
                         armedPill(
                             icon: "sparkles",
-                            label: "\(effect) effect armed",
+                            label: effect == "explosive" ? "Explosive letters armed" : "\(effect) effect armed",
                             tint: Color(red: 0xC4/255.0, green: 0xB5/255.0, blue: 0xFD/255.0),
                             wash: Color(red: 0x8B/255.0, green: 0x5C/255.0, blue: 0xF6/255.0)
                         ) { armedEffect = nil }
@@ -2892,6 +2892,10 @@ struct MirrorRoomView: View {
             session.toasts.show("The account store is not ready. Your draft is kept.")
             return
         }
+        guard armedEffect != "explosive" || !anonNext else {
+            session.toasts.show("Turn off Incognito to send Explosive letters. Your draft is kept.")
+            return
+        }
         do {
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: row.id,
                 content: text, effect: armedEffect, anon: row.isGroup && anonNext, draftJournal: draftJournal)
@@ -3162,6 +3166,15 @@ struct MirrorRoomView: View {
             MirrorTrayTileSpec(icon: "face.smiling", label: "Sticker", help: "Send a stamp from the packs", tone: MirrorTrayTone.amber) {
                 closeTray()
                 activeSheet = .sticker
+            },
+            MirrorTrayTileSpec(icon: "textformat.abc", label: "Explosive letters", help: "Send letters they can gather and read", tone: MirrorTrayTone.violet) {
+                guard !anonNext, !recording, pendingAttachment == nil, localAttachment == nil, session.ready else {
+                    session.toasts.show("Finish the current action and turn off Incognito before using Explosive letters.")
+                    return
+                }
+                armedEffect = "explosive"
+                closeTray()
+                composerFocused = true
             },
             MirrorTrayTileSpec(icon: "sparkles", label: "Effects", help: "Confetti, lasers, echo, sparkles", tone: MirrorTrayTone.violet) {
                 trayEffectsOpen.toggle()
@@ -3885,6 +3898,10 @@ struct MirrorBubble: View {
                             if !message.content.isEmpty { Text(message.content) }
                         } else if message.magicGesturePreview != nil, message.viewOnce != true {
                             AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
+                                .id(message.id + ":" + (message.editedAt ?? ""))
+                        } else if message.kind == "text", message.viewOnce != true, (message.payload?.utf8.count ?? 0) <= 2048,
+                                  PulseRemediationLogic.effectOfPayload(message.payload) == "explosive" {
+                            AnuxeveInteractiveMessage(content: message.content, magic: false, mine: mine)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if let path = message.audioPath {
                             MirrorAttachmentPreviewButton(url: attachmentURL(path),

@@ -156,7 +156,13 @@ internal fun AnuxeveExplosiveReveal(id: String, content: String, mine: Boolean, 
                 if (assembled) {
                     Text(page.joinToString(""), color = color, fontSize = 15.sp)
                 } else {
-                    ExplosiveLetterField(page, active, gathered, if (motion) playback else 1f, ready, color, { gather(it) })
+                    val renderedPage = pageIndex
+                    val renderedPass = pass
+                    androidx.compose.runtime.key(id, content, renderedPage, renderedPass) {
+                        ExplosiveLetterField(page, active, gathered, if (motion) playback else 1f, ready, color) { index ->
+                            if (pageIndex == renderedPage && pass == renderedPass && !reading) gather(index)
+                        }
+                    }
                     Text(page.mapIndexed { index, letter ->
                         if (index in gathered || letter.all { it.isWhitespace() }) letter else "·"
                     }.joinToString(""), color = color, fontSize = 15.sp)
