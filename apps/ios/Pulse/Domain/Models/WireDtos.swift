@@ -838,6 +838,9 @@ public struct WireConversationSummary: Codable, Hashable, Sendable {
 }
 
 public struct WireConversationsPage: Codable, Sendable {
+    public var inboxVersion: Int? = nil
+    public var ownerId: String? = nil
+    public var complete: Bool? = nil
     public let conversations: [WireConversationSummary]
 }
 

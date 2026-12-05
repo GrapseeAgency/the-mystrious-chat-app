@@ -547,8 +547,26 @@ class PulseApi(
         post("/api/v2/rooms/"+anuxeveQuery(room)+"/typing",buildJsonObject{put("active",active)}){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["roomId"]==JsonPrimitive(room))}
     // conversations
     suspend fun conversations(userId: String): PulseResult<ConversationsPageDto> =
-        get("/api/conversations?userId=$userId") {
-            PulseJson.decodeFromString(ConversationsPageDto.serializer(), it)
+        get("/api/conversations?userId=" + anuxeveQuery(userId), fresh = true) { raw ->
+            val root = PulseJson.parseToJsonElement(raw).jsonObject
+            require(root["conversations"] is JsonArray) { "No inbox snapshot was returned." }
+            val page = PulseJson.decodeFromString(ConversationsPageDto.serializer(), raw)
+            require(page.conversations.all { it.id.isNotBlank() } &&
+                page.conversations.map { it.id }.distinct().size == page.conversations.size) {
+                "The inbox contains invalid or duplicate rooms."
+            }
+            if (page.inboxVersion != null) {
+                require(page.inboxVersion == 1 && page.ownerId == userId && page.complete == true &&
+                    page.conversations.all { room ->
+                        room.members.count { it.id == userId } == 1 &&
+                            room.members.all { it.id.isNotBlank() } &&
+                            room.members.map { it.id }.distinct().size == room.members.size &&
+                            (room.isSelf != true || !room.isGroup && room.members.size == 1)
+                    }) { "A complete inbox was not confirmed for this account." }
+            } else {
+                require(page.ownerId == null || page.ownerId == userId) { "Inbox account did not match." }
+            }
+            page
         }
 
     suspend fun exportPage(conversationId: String, cursor: String?): PulseResult<MessagesPageDto> =

@@ -299,35 +299,47 @@ final class MirrorViewModel: ObservableObject {
         let requestID = UUID(); inboxRequestID = requestID
         refreshRevision &+= 1
         let revision = refreshRevision, store = store
+        let sharedRequest = store?.beginConversationSnapshot()
         Task { @MainActor in
+            @MainActor func ownsScope() -> Bool {
+                !Task.isCancelled && self.client?.userId == client.userId &&
+                    self.client?.baseURL == client.baseURL && self.client?.authToken == client.authToken &&
+                    self.store === store
+            }
             // rows - real summaries, same mapping the web home uses;
             // R64 web parity: the main list EXCLUDES archived chats
             let page = try? await client.conversations()
-            guard inboxRequestID == requestID else { return }
+            guard inboxRequestID == requestID, ownsScope() else { return }
             inboxRequestID = nil
             let trailing = inboxRefreshQueued; inboxRefreshQueued = false
             if let page, revision == refreshRevision {
-                inbox = page
-                projectInbox()
-                try? store?.upsert(conversations: page.map { $0.toDomain() }, replacingSnapshot: true)
+                if let store, let sharedRequest {
+                    if let accepted = try? store.commitConversationSnapshot(page.map { $0.toDomain() }, request: sharedRequest) {
+                        inbox = page.filter { accepted.contains($0.id) }
+                        projectInbox()
+                    }
+                } else {
+                    inbox = page
+                    projectInbox()
+                }
             }
             if trailing { refresh(); return }
-            guard !Task.isCancelled, revision == refreshRevision else { return }
+            guard ownsScope(), revision == refreshRevision else { return }
             // profile row (tolerant subset), stats, coins
             // Keep the endpoint and credential in the SAME captured API client.
             // Never attach an old client's bearer to the global, mutable gateway.
             if let loaded = try? await MirrorProfileRow.fetch(using: client) {
-                guard !Task.isCancelled, revision == refreshRevision else { return }
+                guard ownsScope(), revision == refreshRevision else { return }
                 profile = loaded
             }
-            guard !Task.isCancelled, revision == refreshRevision else { return }
+            guard ownsScope(), revision == refreshRevision else { return }
             if let s = try? await client.userStats(client.userId) {
-                guard !Task.isCancelled, revision == refreshRevision else { return }
+                guard ownsScope(), revision == refreshRevision else { return }
                 stats = s
             }
-            guard !Task.isCancelled, revision == refreshRevision else { return }
+            guard ownsScope(), revision == refreshRevision else { return }
             if let w = try? await client.wallet() {
-                guard !Task.isCancelled, revision == refreshRevision else { return }
+                guard ownsScope(), revision == refreshRevision else { return }
                 coins = w.coins
             }
         }

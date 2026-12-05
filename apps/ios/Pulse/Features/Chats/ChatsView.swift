@@ -3394,37 +3394,55 @@ final class ChatsViewModel: ObservableObject {
 
     // ── refresh ──────────────────────────────────────────────
 
+    private func inboxScopeCurrent(_ client: PulseAPIClient, session: PulseSession, epoch: UUID, store: PulseStore?) -> Bool {
+        !Task.isCancelled && epoch == session.sessionGeneration && session.viewer?.id == client.userId &&
+            session.api.baseURL == client.baseURL && session.api.authToken == client.authToken && session.store === store
+    }
+
     func refresh(session: PulseSession, force: Bool = false) async {
         let request = inboxSnapshotFence.begin(), epoch = session.sessionGeneration
-        let store = session.store
+        let client = session.api, store = session.store
+        let sharedRequest = store?.beginConversationSnapshot()
         if force || summaries.isEmpty { phase = phase == .loaded ? phase : .loading }
         do {
-            let fresh = try await session.api.conversations()
-            guard epoch == session.sessionGeneration, inboxSnapshotFence.accept(request) else { return }
-            applyCanonicalInbox(fresh, session: session)
-            entranceOn = false
-            try? store?.upsert(conversations: fresh.map { $0.toDomain() }, replacingSnapshot: true)
-        } catch {
-            guard epoch == session.sessionGeneration, inboxSnapshotFence.isCurrent(request) else { return }
-            if summaries.isEmpty {
-                phase = .failed(Self.describe(error))
-            } else {
-                session.toasts.show(Self.describe(error))
+            let fresh = try await client.conversations()
+            guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
+                  inboxSnapshotFence.isCurrent(request) else { return }
+            var accepted = fresh
+            if let store, let sharedRequest {
+                guard let stored = try store.commitConversationSnapshot(fresh.map { $0.toDomain() }, request: sharedRequest) else { return }
+                accepted = fresh.filter { stored.contains($0.id) }
             }
+            guard inboxSnapshotFence.accept(request) else { return }
+            applyCanonicalInbox(accepted, session: session)
+            entranceOn = false
+        } catch {
+            guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
+                  inboxSnapshotFence.isCurrent(request) else { return }
+            if summaries.isEmpty { phase = .failed(Self.describe(error)) }
+            else { session.toasts.show(Self.describe(error)) }
         }
     }
 
     func refreshQuiet(session: PulseSession) async {
         let request = inboxSnapshotFence.begin(), epoch = session.sessionGeneration
-        let store = session.store
+        let client = session.api, store = session.store
+        let sharedRequest = store?.beginConversationSnapshot()
         do {
-            let fresh = try await session.api.conversations()
-            guard epoch == session.sessionGeneration, inboxSnapshotFence.accept(request) else { return }
-            applyCanonicalInbox(fresh, session: session)
-            try? store?.upsert(conversations: fresh.map { $0.toDomain() }, replacingSnapshot: true)
+            let fresh = try await client.conversations()
+            guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
+                  inboxSnapshotFence.isCurrent(request) else { return }
+            var accepted = fresh
+            if let store, let sharedRequest {
+                guard let stored = try store.commitConversationSnapshot(fresh.map { $0.toDomain() }, request: sharedRequest) else { return }
+                accepted = fresh.filter { stored.contains($0.id) }
+            }
+            guard inboxSnapshotFence.accept(request) else { return }
+            applyCanonicalInbox(accepted, session: session)
         } catch {
-            guard epoch == session.sessionGeneration, inboxSnapshotFence.isCurrent(request) else { return }
-            // Poll failures stay silent - the list keeps its cached rows.
+            guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
+                  inboxSnapshotFence.isCurrent(request) else { return }
+            // Poll failures stay silent and never replace an existing snapshot.
         }
         reloadDrafts(session: session)
     }

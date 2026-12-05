@@ -2023,21 +2023,22 @@ class PulseRepositoryImpl constructor(
     override suspend fun refreshConversations(): Result<Unit> {
         val version = inboxRefreshVersion.get()
         val request = inboxRequestSequence.incrementAndGet()
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        return when (val r = api.conversations(owner)) {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to refresh the inbox."))
+        val owner = binding.account.owner
+        val epoch = binding.account.epoch
+        return when (val r = inSignedGateway(binding) { it.conversations(owner) }) {
             is PulseResult.Success -> {
                 try {
                     inboxSnapshotMutex.withLock {
                         val accepted = database.withTransaction {
                             requireConversationOwner(owner, epoch)
-                            if (version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
+                            if (!signedGatewayCurrent(binding) || version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
                             if (request < inboxCommittedRequest) return@withTransaction false
                             val rows = r.value.conversations.filterNot{dmRetired(it.id)}.map { ConversationEntity.from(it.toDomain(owner)) }
                             conversationDao.clearAllConversations()
                             conversationDao.upsertAll(rows)
                             requireConversationOwner(owner, epoch)
-                            if (version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
+                            if (!signedGatewayCurrent(binding) || version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
                             true
                         }
                         // Record only a committed transaction. A failed write or
@@ -2050,9 +2051,11 @@ class PulseRepositoryImpl constructor(
                     // than reporting a converged inbox from a discarded reply.
                     return Result.failure(IllegalStateException("Inbox changed while refreshing. Retry to reconcile."))
                 }
-                Result.success(Unit)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (signedGatewayCurrent(binding)) Result.success(Unit)
+                else Result.failure(IllegalStateException("The original inbox gateway changed."))
             }
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+            is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
         }
     }
 

@@ -60,6 +60,7 @@ public final class PulseStore: Sendable {
     // (ATTACH/import/verdict stamp stay inside the account connection).
     let dbQueue: DatabaseQueue
     private let draftCheckpoints: PulseDraftCheckpointJournal
+    private let inboxSnapshotCommits: InboxSnapshotCommitOrder
     private let savedSnapshotVersions = MessageSnapshotVersions()
     private let messageSnapshotVersions = MessageSnapshotVersions()
 
@@ -74,7 +75,9 @@ public final class PulseStore: Sendable {
     public init(path: String, composerOwner: String? = nil) throws {
         self.composerOwner = composerOwner
         draftCheckpoints = PulseDraftCheckpointJournal(path: path)
-        storageIdentity = URL(fileURLWithPath: path).standardizedFileURL.path
+        let identity = URL(fileURLWithPath: path).standardizedFileURL.path
+        storageIdentity = identity
+        inboxSnapshotCommits = InboxSnapshotOrders.shared.forStorage(identity)
         dbQueue = try DatabaseQueue(path: path)
         try migrator.migrate(dbQueue)
     }
@@ -84,6 +87,7 @@ public final class PulseStore: Sendable {
         composerOwner = owner
         draftCheckpoints = PulseDraftCheckpointJournal(path: nil)
         storageIdentity = "memory:" + UUID().uuidString
+        inboxSnapshotCommits = InboxSnapshotCommitOrder()
         dbQueue = try DatabaseQueue()
         try migrator.migrate(dbQueue)
     }
@@ -733,9 +737,28 @@ public final class PulseStore: Sendable {
         }
     }
     // conversation cache
+    func beginConversationSnapshot() -> UInt64 { inboxSnapshotCommits.begin() }
+    func invalidateConversationSnapshots() { inboxSnapshotCommits.invalidate() }
+
+    /// A late but valid reply may not replace newer confirmed rows. Return
+    /// the actual stored IDs so the caller cannot display a retired room
+    /// that was deliberately excluded by the database transaction.
+    func commitConversationSnapshot(_ conversations: [PulseConversation], request: UInt64) throws -> Set<String>? {
+        try inboxSnapshotCommits.commit(request) {
+            try persistConversations(conversations, replacingSnapshot: true)
+        }
+    }
+
     public func upsert(conversations: [PulseConversation], replacingSnapshot: Bool = false) throws {
+        try inboxSnapshotCommits.mutate {
+            _ = try persistConversations(conversations, replacingSnapshot: replacingSnapshot)
+        }
+    }
+
+    private func persistConversations(_ conversations: [PulseConversation], replacingSnapshot: Bool) throws -> Set<String> {
         try dbQueue.write { db in
             if replacingSnapshot { try db.execute(sql: "DELETE FROM conversation") }
+            var accepted = Set<String>()
             for c in conversations {
                 if try Self.dmRetired(db,c.id){continue}
                 try db.execute(
@@ -754,7 +777,9 @@ public final class PulseStore: Sendable {
                         "archived": c.isArchived, "wire": c.wireJson,
                     ],
                 )
+                accepted.insert(c.id)
             }
+            return accepted
         }
     }
 
@@ -2603,6 +2628,63 @@ struct ThreadReplyCountSnapshot: Equatable {
 /// In-memory ordering evidence, scoped to this account's store lifetime. The
 /// database queue serializes writers; the lock also permits a pre-HTTP capture
 /// from another executor. This never supplies Seen proof or survives a restart.
+/// A background receiver can open the same account file independently of
+/// the mounted views. Share the in-process ordering fence by that file, not
+/// across different signed-in accounts or gateway-scoped account files.
+private final class InboxSnapshotOrders: @unchecked Sendable {
+    private final class Entry {
+        weak var order: InboxSnapshotCommitOrder?
+        init(_ order: InboxSnapshotCommitOrder) { self.order = order }
+    }
+
+    static let shared = InboxSnapshotOrders()
+    private let lock = NSLock()
+    private var byStorage: [String: Entry] = [:]
+
+    func forStorage(_ identity: String) -> InboxSnapshotCommitOrder {
+        lock.lock(); defer { lock.unlock() }
+        if let active = byStorage[identity]?.order { return active }
+        byStorage = byStorage.filter { $0.value.order != nil }
+        let created = InboxSnapshotCommitOrder()
+        byStorage[identity] = Entry(created)
+        return created
+    }
+}
+
+private final class InboxSnapshotCommitOrder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var issued: UInt64 = 0
+    private var barrier: UInt64 = 0
+    private var accepted: UInt64 = 0
+
+    func begin() -> UInt64 {
+        lock.lock(); defer { lock.unlock() }
+        issued &+= 1
+        return issued
+    }
+
+    func invalidate() {
+        lock.lock(); defer { lock.unlock() }
+        issued &+= 1
+        barrier = issued
+    }
+
+    func commit(_ request: UInt64, write: () throws -> Set<String>) rethrows -> Set<String>? {
+        lock.lock(); defer { lock.unlock() }
+        guard request > barrier && request > accepted && request <= issued else { return nil }
+        let roomIDs = try write()
+        accepted = request
+        return roomIDs
+    }
+
+    func mutate(_ write: () throws -> Void) rethrows {
+        lock.lock(); defer { lock.unlock() }
+        try write()
+        issued &+= 1
+        barrier = issued
+    }
+}
+
 private final class MessageSnapshotVersions: @unchecked Sendable {
     private let lock = NSLock()
     private var versions: [String: UInt64] = [:]

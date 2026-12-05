@@ -199,13 +199,13 @@ func nativeSummary(ctx context.Context,tx *sql.Tx,room,owner string)(map[string]
 }
 func (s *server) nativeInbox(w http.ResponseWriter,r *http.Request)error{
  privateNativeMessageResponse(w)
- owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
+ owner,err:=s.actor(r);if err!=nil{return err};if r.URL.Query().Get("userId")!=owner{return fail(403,"Inbox account mismatch.")};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  rows,err:=tx.QueryContext(ctx,"SELECT r.id FROM rooms r WHERE "+nativeRoomVisible("$1")+" ORDER BY (SELECT pinned_at FROM room_pins p WHERE p.room_id=r.id AND p.account_id=$1) DESC NULLS LAST,coalesce((SELECT max(created_at) FROM messages WHERE room_id=r.id),r.created_at) DESC,r.id",owner)
  if err!=nil{return err};ids:=[]string{};for rows.Next(){var id string;if err=rows.Scan(&id);err!=nil{rows.Close();return err};ids=append(ids,id)};err=rows.Err();rows.Close();if err!=nil{return err}
  items:=[]map[string]any{};for _,id:=range ids{v,e:=nativeSummary(ctx,tx,id,owner);if e!=nil{return e};items=append(items,v)}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversations":items});return nil
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"inboxVersion":1,"ownerId":owner,"complete":true,"conversations":items});return nil
 }
 func (s *server) nativeRoom(w http.ResponseWriter,r *http.Request)error{
  privateNativeMessageResponse(w)

@@ -69,14 +69,18 @@ public enum PulsePushNotifications {
         do {
             guard !Task.isCancelled, isCurrent() else { return incomplete }
             let ticket = snapshotFence.reserve()
+            let request = store.beginConversationSnapshot()
             let rooms = try await client.conversations()
-            guard !Task.isCancelled, isCurrent(), snapshotFence.owns(ticket) else { return incomplete }
-            try store.upsert(conversations: rooms.map { $0.toDomain() }, replacingSnapshot: true)
-            let count = rooms.filter { !$0.isArchived && $0.isSelf != true }
+            guard !Task.isCancelled, isCurrent(), snapshotFence.owns(ticket),
+                  let stored = try store.commitConversationSnapshot(rooms.map { $0.toDomain() }, request: request) else {
+                return incomplete
+            }
+            let visibleRooms = rooms.filter { stored.contains($0.id) }
+            let count = visibleRooms.filter { !$0.isArchived && $0.isSelf != true }
                 .reduce(0) { $0 + $1.removingExpiredSummary().badgeUnreadCount }
             setUnreadBadge(count)
             // Publish confirmed inbox truth even if later alert proofs fail.
-            onSnapshot(rooms)
+            onSnapshot(visibleRooms)
             await badgeTask?.value
             let alerts = await reconcileDeliveredMessages(using: client, isCurrent: isCurrent, failures: failures)
             // Badge permission is optional. Failed server/proof refreshes are not.

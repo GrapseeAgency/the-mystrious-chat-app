@@ -2485,6 +2485,7 @@ public final class PulseSession: ObservableObject {
 
     /// Surfaces call this after inbox mutations (DM create, archive, …).
     public func noteInboxChanged() {
+        store?.invalidateConversationSnapshots()
         inboxRefreshTick += 1
         reconcileMessageNotifications()
     }

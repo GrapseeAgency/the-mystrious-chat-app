@@ -422,6 +422,9 @@ data class ScheduledItemEnvelopeDto(
 @Serializable
 data class ConversationsPageDto(
     val conversations: List<ConversationSummaryDto>,
+    val inboxVersion: Int? = null,
+    val ownerId: String? = null,
+    val complete: Boolean? = null,
 )
 
 @Serializable
