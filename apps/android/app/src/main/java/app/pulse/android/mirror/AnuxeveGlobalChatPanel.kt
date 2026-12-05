@@ -100,7 +100,11 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     val r=bound.anuxeveGlobalAction(boundary,action)
     currentCoroutineContext().ensureActive()
     if(!current()||!foreground())return@launch
-    r.fold(onSuccess={
+    val recovered = r.isFailure && action.action in setOf("remove", "report") &&
+        bound.anuxeveGlobalModerationReceipt(boundary, action).getOrNull() == true
+    currentCoroutineContext().ensureActive()
+    if (!current() || !foreground()) return@launch
+    if (r.isSuccess || recovered) {
      when(action.action){
       "send"->{
        if(messageKey!=null){
@@ -121,7 +125,9 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       }
      }
      revision++
-    },onFailure={actionError=it.message?:"Action not confirmed."})
+    } else {
+      actionError = r.exceptionOrNull()?.message ?: "Action not confirmed."
+    }
    }finally{busy=false}
   }
  }

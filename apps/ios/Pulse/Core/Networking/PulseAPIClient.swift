@@ -1541,6 +1541,27 @@ public struct PulseAPIClient: Sendable {
         guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
         return r
     }
+    func anuxeveGlobalModerationReceipt(_ action: AnuxeveGlobalAction) async throws -> Bool {
+        struct Proof: Decodable {
+            let version: Int
+            let viewerId: String
+            let action: String
+            let messageId: String
+            let reason: String
+            let confirmed: Bool
+        }
+        guard authToken?.isEmpty == false, ["remove", "report"].contains(action.action),
+              let id = action.messageId, !id.isEmpty else { throw CocoaError(.coderInvalidValue) }
+        let reason = action.reason ?? ""
+        let data = try await postRaw("/api/anuxeve/global-chat/action-receipt",
+            body: ["action": action.action, "messageId": id, "reason": reason], rejectsRedirects: true)
+        let proof = try decoder.decode(Proof.self, from: data)
+        guard proof.version == 1, proof.viewerId == userId, proof.action == action.action,
+              proof.messageId == id, proof.reason == reason else { throw CocoaError(.coderInvalidValue) }
+        try Task.checkCancellation()
+        return proof.confirmed
+    }
+
     func anuxeveGlobalSendReceipt(clientId: String) async throws -> AnuxeveGlobalSendReceipt {
         let invalid = Failure(kind: .validation, message: "Global Chat receipt not confirmed.")
         guard AnuxeveGlobalSendReceipt.validId(clientId) else { throw invalid }

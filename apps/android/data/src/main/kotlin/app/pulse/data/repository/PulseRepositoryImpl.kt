@@ -8542,6 +8542,10 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Success -> Result.success(result.value)
             is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Action not confirmed"))
         }
+    override suspend fun anuxeveGlobalModerationReceipt(scope: PulseRepository.GlobalChatScope,
+        action: app.pulse.protocol.AnuxeveGlobalAction): Result<Boolean> =
+        signedGatewayResult(inGlobalChatScope(scope) { it.anuxeveGlobalModerationReceipt(scope.owner, action) })
+
     override suspend fun anuxeveGlobalSendReceipt(scope: PulseRepository.GlobalChatScope, clientId: String):
         Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
         when (val result = inGlobalChatScope(scope) { it.anuxeveGlobalSendReceipt(scope.owner, clientId) }) {

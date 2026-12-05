@@ -1238,6 +1238,8 @@ interface PulseRepository {
     fun globalChatScope(): GlobalChatScope? = null
     suspend fun anuxeveGlobalPage(scope: GlobalChatScope, before: String): Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
     suspend fun anuxeveGlobalAction(scope: GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction): Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
+    suspend fun anuxeveGlobalModerationReceipt(scope: GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction): Result<Boolean> =
+        Result.failure(UnsupportedOperationException("The moderation receipt is unavailable."))
     suspend fun anuxeveGlobalSendReceipt(scope: GlobalChatScope, clientId: String): Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
         Result.failure(UnsupportedOperationException("Global Chat recovery unavailable"))
     suspend fun pendingGlobalSend(scope: GlobalChatScope): String? = null

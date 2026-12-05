@@ -1058,7 +1058,12 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    }
    guard owns(api) else{return}
    do{
-    _=try await api.anuxeveGlobalAction(action)
+    do { _ = try await api.anuxeveGlobalAction(action) }
+    catch is CancellationError { throw CancellationError() }
+    catch {
+        guard owns(api), ["remove", "report"].contains(action.action),
+              (try? await api.anuxeveGlobalModerationReceipt(action)) == true, owns(api) else { throw error }
+    }
     guard owns(api) else{return}
     if action.action=="send",let key=action.clientId{
      do{try journal.remove(key);pendingSend=nil}

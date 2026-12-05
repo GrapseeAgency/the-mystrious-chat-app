@@ -2638,6 +2638,24 @@ class PulseApi(
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalReceipt.serializer(),it).confirmed(owner,action)}
+    suspend fun anuxeveGlobalModerationReceipt(owner: String, action: app.pulse.protocol.AnuxeveGlobalAction): PulseResult<Boolean> =
+        post("/api/anuxeve/global-chat/action-receipt", buildJsonObject {
+            put("action", action.action)
+            action.messageId?.let { put("messageId", it) }
+            action.reason?.let { put("reason", it) }
+        }) { raw ->
+            val root = PulseJson.parseToJsonElement(raw).jsonObject
+            require(action.action in setOf("remove", "report") && !action.messageId.isNullOrBlank() &&
+                root["version"] == JsonPrimitive(1) && root["viewerId"] == JsonPrimitive(owner) &&
+                root["action"] == JsonPrimitive(action.action) && root["messageId"] == JsonPrimitive(action.messageId) &&
+                root["reason"] == JsonPrimitive(action.reason.orEmpty())) { "The moderation receipt was not confirmed." }
+            when (root["confirmed"]) {
+                JsonPrimitive(true) -> true
+                JsonPrimitive(false) -> false
+                else -> throw kotlinx.serialization.SerializationException("The moderation receipt was incomplete.")
+            }
+        }
+
     suspend fun anuxeveGlobalSendReceipt(owner: String, clientId: String): PulseResult<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
         post("/api/anuxeve/global-chat/receipt", buildJsonObject { put("clientId", clientId) }) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalSendReceipt.serializer(), it).confirmed(owner, clientId)

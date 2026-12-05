@@ -20,7 +20,7 @@ func globalState(ctx context.Context,tx *sql.Tx,owner string)(bool,bool,error){
  return joined,suspended,err
 }
 func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
- w.Header().Set("Cache-Control","private, no-store")
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  var b struct{Action string `json:"action"`;RulesVersion string `json:"rulesVersion,omitempty"`;Content string `json:"content,omitempty"`;ClientID string `json:"clientId,omitempty"`;MessageID string `json:"messageId,omitempty"`;Reason string `json:"reason,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}
@@ -78,9 +78,13 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
    break
   }
   if !errors.Is(err,sql.ErrNoRows){return err}
-  var visible bool
-  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM global_messages m WHERE m.id=$2 AND m.author_id<>$1 AND "+globalVisible+")",owner,b.MessageID).Scan(&visible);err!=nil{return err}
-  if !visible{return fail(404,"Message unavailable.")}
+  // Establish that the message was visible while recording the report. A
+  // concurrent removal either happens afterward or gets rechecked here.
+  var visibleID string
+  err=tx.QueryRowContext(ctx,"SELECT m.id FROM global_messages m WHERE m.id=$2 AND m.author_id<>$1 AND "+
+   globalVisible+" FOR SHARE OF m",owner,b.MessageID).Scan(&visibleID)
+  if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")}
+  if err!=nil{return err}
   var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM global_reports WHERE reporter_id=$1 AND created_at>now()-interval '1 hour'",owner).Scan(&count);err!=nil{return err};if count>=20{return fail(429,"Report limit reached.")}
   if _,err=tx.ExecContext(ctx,"INSERT INTO global_reports(message_id,reporter_id,reason) VALUES($1,$2,$3)",b.MessageID,owner,b.Reason);err!=nil{return err}
   reply["reportedId"]=b.MessageID
@@ -95,12 +99,12 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
 // stays out of the URL and no message text is read or returned. Not observed
 // is deliberately not a guarantee that an earlier request cannot arrive.
 func (s *server) globalSendReceipt(w http.ResponseWriter, r *http.Request) error {
- w.Header().Set("Cache-Control", "private, no-store")
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  var input struct{ClientID string `json:"clientId"`}
  if err=decode(w,r,&input);err!=nil{return err}
- if !uuidRE.MatchString(input.ClientID){return fail(400,"Invalid Global Chat receipt query.")}
+ if !clientIDRE.MatchString(input.ClientID){return fail(400,"Invalid Global Chat receipt query.")}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead})
  if err!=nil{return err};defer tx.Rollback()
