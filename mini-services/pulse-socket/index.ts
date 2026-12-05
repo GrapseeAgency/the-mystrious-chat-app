@@ -1158,8 +1158,9 @@ async function handleTypingHttp(req: IncomingMessage, res: ServerResponse): Prom
     return
   }
 
-  // R47 — typing-indicator hiding (same gate as the ws relay path).
-  if (!(await typingAllowed(userId))) {
+  // Go-native groups reserve g_. Only their canonical route can check
+  // current membership and suppress named cues while a mask is active.
+  if (conversationId.startsWith('g_') || !(await typingAllowed(userId))) {
     sendJson(res, 200, { ok: true, delivered: 0, hidden: true })
     return
   }
@@ -1399,9 +1400,8 @@ io.on('connection', (socket: Socket) => {
     const userId = asTrimmedString(data.userId)
     if (!conversationId || !userId) return
 
-    // R47 — typing-indicator hiding: the sender's own privacy toggle ends the
-    // relay here (server-side, not a client courtesy).
-    if (!(await typingAllowed(userId))) return
+    // Match the HTTP relay: older clients must not bypass native room privacy.
+    if (conversationId.startsWith('g_') || !(await typingAllowed(userId))) return
 
     const payload = {
       conversationId,
