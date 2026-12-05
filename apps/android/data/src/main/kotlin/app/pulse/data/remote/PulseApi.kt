@@ -2822,7 +2822,7 @@ class PulseApi(
         get("/api/anuxeve/membership/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveMembership.serializer(),it).confirmed(owner,subject)}
     private fun expressionPath(owner:String,subject:String)="/api/anuxeve/profile-style/"+anuxeveQuery(subject)+"?ownerId="+anuxeveQuery(owner)
     suspend fun anuxeveExpression(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt> =
-        get(expressionPath(owner,subject)){
+        get(expressionPath(owner,subject), fresh = true){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveExpressionReceipt.serializer(),it).confirmed(owner,subject)
         }
     suspend fun anuxeveExpressionSave(owner:String,style:app.pulse.protocol.AnuxeveProfileExpression):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt> =

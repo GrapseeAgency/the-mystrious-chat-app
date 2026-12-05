@@ -1841,13 +1841,22 @@ public struct PulseAPIClient: Sendable {
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveExpression(subject:String) async throws -> AnuxeveExpressionReceipt? {
+        guard !userId.isEmpty, authToken?.isEmpty == false else {
+            throw Failure(kind: .validation, message: "Profile style needs the original signed-in account.")
+        }
         do {
-            let r:AnuxeveExpressionReceipt=try await get("/api/anuxeve/profile-style/\(q(subject))?ownerId=\(q(userId))")
+            var request = URLRequest(url: url("/api/anuxeve/profile-style/\(q(subject))?ownerId=\(q(userId))"))
+            request.cachePolicy = .reloadIgnoringLocalCacheData
+            let bytes = try await send(request, rejectsRedirects: true)
+            let r = try decoder.decode(AnuxeveExpressionReceipt.self, from: bytes)
             guard r.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Profile expression not confirmed.")}
             return r
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveExpressionSave(_ style:AnuxeveProfileExpression) async throws -> AnuxeveExpressionReceipt{
+        guard !userId.isEmpty, authToken?.isEmpty == false, (0..<Int.max).contains(style.revision) else {
+            throw Failure(kind: .validation, message: "Review the signed-in profile style before saving.")
+        }
         var body:[String:Any]=["mood":style.mood,"aura":style.aura,"bioStyle":style.bioStyle,"visibility":style.visibility,"revision":style.revision]
         if let layout=style.layout { body["layout"]=layout }
         if let motion=style.nameMotion{body["nameMotion"]=motion}
@@ -1855,7 +1864,7 @@ public struct PulseAPIClient: Sendable {
         if let font=style.bioFont { body["bioFont"]=font }
         if let gradient=style.bioGradient { body["bioGradient"]=gradient }
         if let animated=style.bioAnimated { body["bioAnimated"]=animated }
-        let data=try await postRaw("/api/anuxeve/profile-style/\(q(userId))?ownerId=\(q(userId))",body:body)
+        let data=try await postRaw("/api/anuxeve/profile-style/\(q(userId))?ownerId=\(q(userId))",body:body, rejectsRedirects: true)
         let r=try decoder.decode(AnuxeveExpressionReceipt.self,from:data)
         var expected=style;expected.revision+=1
         if expected.layout == nil { expected.layout=r.style.layout }

@@ -56,7 +56,7 @@ internal fun AnuxeveExpressionPanel(
 ){
     val own=viewer==subject
     val epoch=repository.attachmentSessionKey()
-    val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
+    val bound=remember(repository,viewer,epoch){repository.boundProfileExpression()} ?: return
     var receipt by remember(bound,subject,epoch){mutableStateOf<AnuxeveExpressionReceipt?>(null)}
     var draft by remember(bound,subject,epoch){mutableStateOf<AnuxeveProfileExpression?>(null)}
     var error by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
@@ -67,7 +67,7 @@ internal fun AnuxeveExpressionPanel(
     var visitorReceipt by remember(bound,subject,epoch){mutableStateOf(0L)}
     val scope=rememberCoroutineScope()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    fun current()=epoch!=null && repository.attachmentSessionKey()==epoch && bound.viewerId==viewer
+    fun current()=epoch!=null && repository.attachmentSessionKey()==epoch && bound.attachmentSessionKey()==epoch && bound.viewerId==viewer
     suspend fun refresh(){
         if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
         val phase=foregroundEpoch
@@ -549,27 +549,9 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     }
 }
 
-/** The only animation source is the current server-confirmed profile receipt. */
+/** Keep the Mirror treatment; Standard shares the same lifecycle and motion renderer. */
 @Composable
-internal fun PremiumProfileHandle(text:String,color:Color,size:androidx.compose.ui.unit.TextUnit,weight:FontWeight,enabled:Boolean){
-    val lifecycle=LocalLifecycleOwner.current.lifecycle
-    val state by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-    val reduced=app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
-    val gentle=app.pulse.ui.LocalPulseGentleMotion.current
-    val lighting=remember(text){Animatable(0f)}
-    var played by remember(text){mutableStateOf(false)}
-    LaunchedEffect(text,state,enabled,reduced){
-        if(!enabled)played=false
-        if(!enabled||reduced||!state.isAtLeast(Lifecycle.State.RESUMED)){
-            lighting.snapTo(0f);return@LaunchedEffect
-        }
-        if(played){lighting.snapTo(0f);return@LaunchedEffect}
-        played=true
-        lighting.snapTo(0f)
-        lighting.animateTo(0.52f,tween(300,easing=FastOutSlowInEasing))
-        lighting.animateTo(0f,tween(700,easing=FastOutSlowInEasing))
-    }
-    val base=if(enabled&&!reduced&&state.isAtLeast(Lifecycle.State.RESUMED))lighting.value*(if(gentle)0.45f else 1f) else 0f
-    Text(text,color=androidx.compose.ui.graphics.lerp(color,BotanicalChrome.text,base),
-        fontSize=size,fontWeight=weight,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+internal fun PremiumProfileHandle(text: String, color: Color, size: androidx.compose.ui.unit.TextUnit,
+    weight: FontWeight, enabled: Boolean) {
+    app.pulse.ui.ScopedPremiumHandle(text, color, BotanicalChrome.text, size, weight, enabled)
 }

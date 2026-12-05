@@ -1285,6 +1285,7 @@ interface PulseRepository {
     suspend fun anuxeveUploadQuota():Result<app.pulse.protocol.AnuxeveUploadQuota> = Result.failure(UnsupportedOperationException("Upload allowance unavailable"))
     suspend fun anuxeveSecurity(revoke:Boolean,review:String?=null):Result<app.pulse.protocol.AnuxeveSecurityReceipt> = Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?> = Result.success(null)
+    fun boundProfileExpression(): PulseRepository? = null
     suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?> = Result.success(null)
     suspend fun anuxeveExpressionSave(style:app.pulse.protocol.AnuxeveProfileExpression):Result<app.pulse.protocol.AnuxeveExpressionReceipt> = Result.failure(UnsupportedOperationException("Profile expression unavailable"))
     suspend fun starlinkGraph(storyId:String,candidateCursor:String?=null):Result<app.pulse.protocol.StarlinkGraph?> = Result.success(null)

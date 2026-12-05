@@ -8560,25 +8560,27 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveMembership(subject: String): Result<app.pulse.protocol.AnuxeveMembership?> =
         boundMembership()?.anuxeveMembership(subject) ?: membershipUnavailable()
 
-    override suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val r=api.anuxeveExpression(owner,subject)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
-        return anuxevePreview(r)
-    }
-    override suspend fun anuxeveExpressionSave(style:app.pulse.protocol.AnuxeveProfileExpression):Result<app.pulse.protocol.AnuxeveExpressionReceipt>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val r=api.anuxeveExpressionSave(owner,style)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
-        return when(r){
-            is PulseResult.Success->Result.success(r.value)
-            is PulseResult.Failure->Result.failure(IllegalStateException(r.message ?: "Expression not confirmed"))
+    override fun boundProfileExpression(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun anuxeveExpression(subject: String): Result<app.pulse.protocol.AnuxeveExpressionReceipt?> =
+                anuxevePreview(inSignedGateway(binding) { it.anuxeveExpression(owner, subject) })
+            override suspend fun anuxeveExpressionSave(style: app.pulse.protocol.AnuxeveProfileExpression):
+                Result<app.pulse.protocol.AnuxeveExpressionReceipt> =
+                signedGatewayResult(inSignedGateway(binding) { it.anuxeveExpressionSave(owner, style) })
         }
     }
+
+    override suspend fun anuxeveExpression(subject: String): Result<app.pulse.protocol.AnuxeveExpressionReceipt?> =
+        boundProfileExpression()?.anuxeveExpression(subject)
+            ?: Result.failure(IllegalStateException("Reopen the original signed-in profile."))
+
+    override suspend fun anuxeveExpressionSave(style: app.pulse.protocol.AnuxeveProfileExpression): Result<app.pulse.protocol.AnuxeveExpressionReceipt> =
+        boundProfileExpression()?.anuxeveExpressionSave(style)
+            ?: Result.failure(IllegalStateException("Reopen the original signed-in profile."))
+
     private fun <T> exploreScopeUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen Explore from your signed-in account."))
 

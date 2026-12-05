@@ -57,6 +57,7 @@ func styleReceipt(owner,subject,bio string,e expression,m membershipView,motionR
 func(s *server) nativeStyle(w http.ResponseWriter,r *http.Request)error{return s.nativeStyleAction(w,r,false)}
 func(s *server) nativeSaveStyle(w http.ResponseWriter,r *http.Request)error{return s.nativeStyleAction(w,r,true)}
 func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bool)error{
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Add("Vary","Authorization")
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.PathValue("subject");if named:=r.URL.Query().Get("ownerId");named!=""&&named!=owner{return fail(403,"Account mismatch.")};if write&&owner!=subject{return fail(403,"Only the owner can edit this profile.")}
  var opts *sql.TxOptions
  if !write{opts=&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead}}

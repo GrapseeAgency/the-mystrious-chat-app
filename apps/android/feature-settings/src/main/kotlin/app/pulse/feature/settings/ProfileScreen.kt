@@ -147,6 +147,7 @@ fun ProfileScreen(
     val viewer = state.users.firstOrNull { it.id == viewerId }
     val iAmOnline = viewerId != null && viewerId in onlineIds
     val handle = viewer?.handle?.takeIf { it.isNotBlank() }
+    val animateHandle = profileHandleEntitlement(viewModel.profileCoverRepository, viewerId) && !reduced
 
     Column(
         Modifier
@@ -320,14 +321,14 @@ fun ProfileScreen(
                     }
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
-                Text(
+                app.pulse.ui.ScopedPremiumHandle(
                     text = if (handle != null) "@$handle" else "Set your handle",
-                    fontFamily = PulseMonoFamily,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
                     color = Color.White.copy(alpha = 0.55f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    highlight = Color.White,
+                    size = 13.sp,
+                    weight = FontWeight.SemiBold,
+                    enabled = handle != null && animateHandle,
+                    fontFamily = PulseMonoFamily,
                 )
             }
         }
@@ -1014,6 +1015,35 @@ private fun FlowRowCompat(content: @Composable androidx.compose.foundation.layou
         modifier = Modifier.fillMaxWidth(),
         content = content,
     )
+}
+
+@Composable
+private fun profileHandleEntitlement(repository: PulseRepository, subject: String?): Boolean {
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+    val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository, epoch, resumed, subject) {
+        if (resumed && epoch != null && !subject.isNullOrBlank()) repository.boundProfileExpression() else null
+    }
+    var entitled by remember(bound, subject) { mutableStateOf(false) }
+    fun current(): Boolean = bound != null && subject != null && repository.attachmentSessionKey() == epoch &&
+        bound.attachmentSessionKey() == epoch && bound.viewerId == subject &&
+        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    LaunchedEffect(bound, subject) {
+        val signed = bound ?: return@LaunchedEffect
+        val profile = subject ?: return@LaunchedEffect
+        while (current()) {
+            val receipt = signed.anuxeveExpression(profile).getOrNull()
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (!current()) return@LaunchedEffect
+            entitled = receipt != null && receipt.viewerId == profile && receipt.subjectId == profile &&
+                receipt.options?.nameMotion == true && receipt.style.nameMotion == true
+            kotlinx.coroutines.delay(15_000)
+        }
+        entitled = false
+    }
+    return current() && entitled
 }
 
 @Composable
