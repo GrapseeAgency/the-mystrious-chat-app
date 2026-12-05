@@ -318,25 +318,32 @@ class HubViewModel @Inject constructor(
     private val _taskMutationBusy = MutableStateFlow(false)
     val taskMutationBusy = _taskMutationBusy.asStateFlow()
     private var taskReads = 0L
+    private var taskScope: PulseRepository? = null
+    private fun ownsTaskBoard(account: PulseRepository, epoch: String?): Boolean =
+        epoch != null && taskScope === account && repo.attachmentSessionKey() == epoch && account.attachmentSessionKey() == epoch
 
     fun loadTasks() {
         if (_taskMutationBusy.value) return
         val ticket = ++taskReads
         val epoch = repo.attachmentSessionKey()
-        val owned = repo.boundToCurrentAccount()
+        if (taskScope?.attachmentSessionKey() != epoch || taskScope == null) {
+            _tasks.value = null
+            taskScope = repo.boundPersonalTasks()
+        }
+        val owned = taskScope ?: run { notify("Sign in again to open Tasks.", isError = true); return }
         if (_tasks.value?.userId != owned.viewerId) _tasks.value = null
         viewModelScope.launch {
             try {
-                if (repo.attachmentSessionKey() != epoch) return@launch
+                if (!ownsTaskBoard(owned, epoch)) return@launch
                 val cached = if (_tasks.value == null) owned.cachedHubTasks() else null
-                if (taskReads != ticket || repo.attachmentSessionKey() != epoch) return@launch
+                if (taskReads != ticket || !ownsTaskBoard(owned, epoch)) return@launch
                 if (cached != null) _tasks.value = cached
                 val page = owned.hubTasks().getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (taskReads == ticket && repo.attachmentSessionKey() == epoch) _tasks.value = page
+                if (taskReads == ticket && ownsTaskBoard(owned, epoch)) _tasks.value = page
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
             } catch (error: Exception) {
-                if (taskReads == ticket && repo.attachmentSessionKey() == epoch) notify(error.message ?: "Could not load tasks", isError = true)
+                if (taskReads == ticket && ownsTaskBoard(owned, epoch)) notify(error.message ?: "Could not load tasks", isError = true)
             }
         }
     }
@@ -344,20 +351,20 @@ class HubViewModel @Inject constructor(
     private fun taskAction(operation: suspend (PulseRepository) -> Unit, completed: (Boolean) -> Unit = {}) {
         if (_taskMutationBusy.value) { completed(false); return }
         val epoch = repo.attachmentSessionKey() ?: run { completed(false); return }
-        val owned = repo.boundToCurrentAccount()
+        val owned = taskScope?.takeIf { ownsTaskBoard(it, epoch) } ?: run { completed(false); return }
         _taskMutationBusy.value = true; taskReads++
         viewModelScope.launch {
             var accepted = false
             try {
-                if (repo.attachmentSessionKey() != epoch) return@launch
+                if (!ownsTaskBoard(owned, epoch)) return@launch
                 operation(owned)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                accepted = repo.attachmentSessionKey() == epoch
+                accepted = ownsTaskBoard(owned, epoch)
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
             } catch (error: Exception) {
-                if (repo.attachmentSessionKey() == epoch) notify(error.message ?: "Could not update this task", isError = true)
+                if (ownsTaskBoard(owned, epoch)) notify(error.message ?: "Could not update this task", isError = true)
             } finally { _taskMutationBusy.value = false; taskReads++ }
-            if (repo.attachmentSessionKey() == epoch) { completed(accepted); loadTasks() }
+            if (ownsTaskBoard(owned, epoch)) { completed(accepted); loadTasks() }
         }
     }
 
@@ -366,10 +373,12 @@ class HubViewModel @Inject constructor(
     }, { accepted -> if (accepted) notify("Task added"); completed(accepted) })
 
     fun moveTask(task: HubTaskDto, status: String) = taskAction({ owned ->
-        owned.updateHubTask(task.id, null, status).getOrThrow()
+        owned.updateReviewedHubTask(task, null, status).getOrThrow()
     })
 
-    fun deleteTask(taskId: String) = taskAction({ owned -> owned.deleteHubTask(taskId).getOrThrow() })
+    fun renameTask(task: HubTaskDto, title: String, completed: (Boolean) -> Unit) =
+        taskAction({ owned -> owned.updateReviewedHubTask(task, title, null).getOrThrow() }, completed)
+    fun deleteTask(task: HubTaskDto) = taskAction({ owned -> owned.deleteReviewedHubTask(task).getOrThrow() })
 
     // ── F-HB-06 market ──
     private val _market = MutableStateFlow<List<MarketListingDto>>(emptyList())
@@ -971,6 +980,9 @@ private fun SwapSheet(vm: HubViewModel, onDismiss: () -> Unit) {
 @Composable
 private fun TasksSheet(vm: HubViewModel, onDismiss: () -> Unit) {
     var title by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf<HubTaskDto?>(null) }
+    var deleting by remember { mutableStateOf<HubTaskDto?>(null) }
+    var editTitle by remember { mutableStateOf("") }
     LaunchedEffect(Unit) { vm.loadTasks() }
     val tasks by vm.tasks.collectAsStateWithLifecycle()
     val pending by vm.taskMutationBusy.collectAsStateWithLifecycle()
@@ -1009,13 +1021,15 @@ private fun TasksSheet(vm: HubViewModel, onDismiss: () -> Unit) {
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(t.title, Modifier.weight(1f), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(t.title, Modifier.weight(1f).clickable(enabled = !pending, onClickLabel = "Rename task") {
+                            editing = t; editTitle = t.title
+                        }, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (col != "todo") Text("‹", Modifier.clickable(enabled = !pending) { vm.moveTask(t, prevStatus(col)) }.padding(6.dp))
                         if (col != "done") Text("›", Modifier.clickable(enabled = !pending) { vm.moveTask(t, nextStatus(col)) }.padding(6.dp))
                         // R35 Neo - icon affordance instead of the old glyph button.
                         IconButton(
                             enabled = !pending,
-                            onClick = { vm.deleteTask(t.id) },
+                            onClick = { deleting = t },
                             modifier = Modifier.size(28.dp),
                         ) {
                             Icon(
@@ -1032,6 +1046,32 @@ private fun TasksSheet(vm: HubViewModel, onDismiss: () -> Unit) {
             Spacer(Modifier.height(16.dp))
         }
     }
+
+    editing?.let { task ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { if (!pending) editing = null },
+            title = { Text("Rename task") },
+            text = { OutlinedTextField(value = editTitle, onValueChange = { editTitle = it.take(120) }, label = { Text("Task title") }) },
+            confirmButton = { androidx.compose.material3.TextButton(
+                enabled = !pending && editTitle.isNotBlank() && tasks?.tasks?.contains(task) == true,
+                onClick = { vm.renameTask(task, editTitle.trim()) { if (it) editing = null } },
+            ) { Text("Save") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { editing = null }) { Text("Cancel") } },
+        )
+    }
+    deleting?.let { task ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text("Delete this task?") },
+            text = { Text(task.title) },
+            confirmButton = { androidx.compose.material3.TextButton(
+                enabled = !pending && tasks?.tasks?.contains(task) == true,
+                onClick = { deleting = null; vm.deleteTask(task) },
+            ) { Text("Delete") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+        )
+    }
+
 }
 
 private fun prevStatus(s: String) = when (s) { "doing" -> "todo"; else -> "doing" }

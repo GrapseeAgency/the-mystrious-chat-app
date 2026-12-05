@@ -196,26 +196,47 @@ final class HubViewModel: ObservableObject {
 
     @Published private(set) var taskBusy = false
     private var taskRevision = 0
+    private var taskGateway: String?
+    private var taskOwner: String?
+    private var taskScopeEpoch: UUID?
+
+    private func taskCacheKey(_ client: PulseAPIClient) -> String {
+        "hub:tasks:v3:\(client.userId):\(PulseWalletOperations.gatewayKey(client.baseURL))"
+    }
+
+    private func ownsTaskScope(_ client: PulseAPIClient, epoch: UUID) -> Bool {
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == client.userId &&
+            session.api.baseURL == client.baseURL && session.api.authToken == client.authToken &&
+            client.authToken?.isEmpty == false
+    }
 
     func loadTasks() {
-        guard !taskBusy, let owner = session.viewer?.id, let client = api else {
-            if api == nil { tasksError = "No gateway configured - set your server in Profile → Connection." }
+        guard let owner = session.viewer?.id, let client = api,
+              ownsTaskScope(client, epoch: session.sessionGeneration) else {
+            tasks = []; taskBusy = false; tasksLoading = false; tasksLoaded = false; taskRevision += 1
+            tasksError = "Sign in again to open your tasks."
             return
         }
+        let epoch = session.sessionGeneration, store = session.store, gateway = client.baseURL.absoluteString
+        if taskGateway != gateway || taskOwner != owner || taskScopeEpoch != epoch {
+            tasks = []; tasksLoaded = false; taskBusy = false
+            taskGateway = gateway; taskOwner = owner; taskScopeEpoch = epoch
+        }
+        guard !taskBusy else { return }
         taskRevision += 1
-        let ticket = taskRevision, epoch = session.sessionGeneration, store = session.store
-        let key = "hub:tasks:v2:\(owner)"
+        let ticket = taskRevision
+        let key = taskCacheKey(client)
         tasksLoading = true
         if tasks.isEmpty { tasksError = nil }
         Task { @MainActor in
-            guard session.sessionGeneration == epoch, taskRevision == ticket, !taskBusy else { return }
+            guard ownsTaskScope(client, epoch: epoch), taskRevision == ticket, !taskBusy else { return }
             if tasks.isEmpty, let blob = try? store?.loadWave7Cache(key: key), let data = blob.json.data(using: .utf8),
                let cached = try? JSONDecoder().decode(WireHubTasksPage.self, from: data), cached.userId == owner,
                cached.tasks.allSatisfy({ $0.ownerId == owner }) { tasks = cached.tasks }
             do {
                 let page = try await client.hubTasks()
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch, taskRevision == ticket, !taskBusy else { return }
+                guard ownsTaskScope(client, epoch: epoch), taskRevision == ticket, !taskBusy else { return }
                 tasks = page.tasks
                 tasksLoaded = true
                 tasksError = nil
@@ -224,32 +245,37 @@ final class HubViewModel: ObservableObject {
                 }
             } catch is CancellationError { }
             catch {
-                if session.sessionGeneration == epoch, taskRevision == ticket {
+                if ownsTaskScope(client, epoch: epoch), taskRevision == ticket {
                     if tasks.isEmpty { tasksError = describe(error) }
                     toast(describe(error), isError: true)
                 }
             }
-            if session.sessionGeneration == epoch, taskRevision == ticket { tasksLoading = false }
+            if ownsTaskScope(client, epoch: epoch), taskRevision == ticket { tasksLoading = false }
         }
     }
 
     private func taskAction(_ operation: @escaping (PulseAPIClient) async throws -> Void, completed: @escaping (Bool) -> Void = { _ in }) {
-        guard !taskBusy, session.ready, let owner = session.viewer?.id, let store = session.store, let client = api else { completed(false); return }
+        guard !taskBusy, session.ready, let store = session.store, let client = api,
+              ownsTaskScope(client, epoch: session.sessionGeneration),
+              taskScopeEpoch == session.sessionGeneration, taskGateway == client.baseURL.absoluteString,
+              taskOwner == client.userId else { completed(false); loadTasks(); return }
         let epoch = session.sessionGeneration
         taskBusy = true; taskRevision += 1
+        let ticket = taskRevision
         Task { @MainActor in
+            defer { if taskRevision == ticket { taskBusy = false } }
             var accepted = false
             do {
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch else { return }
-                try store.deleteWave7Cache(key: "hub:tasks:v2:\(owner)")
+                guard ownsTaskScope(client, epoch: epoch) else { return }
+                try store.deleteWave7Cache(key: taskCacheKey(client))
                 try await operation(client)
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch else { return }
+                guard ownsTaskScope(client, epoch: epoch) else { return }
                 accepted = true
             } catch is CancellationError { }
-            catch { if session.sessionGeneration == epoch { toast(describe(error), isError: true) } }
-            guard session.sessionGeneration == epoch else { return }
+            catch { if ownsTaskScope(client, epoch: epoch) { toast(describe(error), isError: true) } }
+            guard ownsTaskScope(client, epoch: epoch) else { return }
             taskBusy = false; taskRevision += 1
             completed(accepted)
             loadTasks()
@@ -263,10 +289,18 @@ final class HubViewModel: ObservableObject {
         })
     }
     func moveTask(_ task: WireHubTask, to status: String) {
-        taskAction({ api in _ = try await api.updateHubTask(task.id, title: nil, status: status) })
+        guard tasks.contains(task) else { loadTasks(); return }
+        taskAction({ api in _ = try await api.updateHubTask(task.id, title: nil, status: status, expected: task.revision) })
     }
+
+    func renameTask(_ task: WireHubTask, title: String, completed: @escaping (Bool) -> Void) {
+        guard tasks.contains(task) else { completed(false); loadTasks(); return }
+        taskAction({ api in _ = try await api.updateHubTask(task.id, title: title, status: nil, expected: task.revision) }, completed: completed)
+    }
+
     func deleteTask(_ task: WireHubTask) {
-        taskAction({ api in try await api.deleteHubTask(task.id) })
+        guard tasks.contains(task) else { loadTasks(); return }
+        taskAction({ api in try await api.deleteHubTask(task.id, expected: task.revision) })
     }
 
     // MARK: market
@@ -984,6 +1018,11 @@ private struct HubTasksSheet: View {
     @ObservedObject var vm: HubViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
+    @State private var editing: WireHubTask?
+    @State private var deleting: WireHubTask?
+    @State private var editTitle = ""
+    @State private var renameOpen = false
+    @State private var deleteOpen = false
 
     var body: some View {
         List {
@@ -1018,9 +1057,13 @@ private struct HubTasksSheet: View {
                     }
                     ForEach(colTasks, id: \.id) { task in
                         HStack {
-                            Text(task.title ?? "")
-                                .font(.subheadline)
-                                .lineLimit(1)
+                            Button {
+                                editing = task; editTitle = task.title ?? ""; renameOpen = true
+                            } label: {
+                                Text(task.title ?? "").font(.subheadline).lineLimit(1)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Rename this task")
                             Spacer()
                             if col != "todo" {
                                 // Section 15 accessibility: the glyph-only move/delete controls
@@ -1034,7 +1077,7 @@ private struct HubTasksSheet: View {
                                     .buttonStyle(.borderless)
                                     .accessibilityLabel(col == "todo" ? "Move to doing" : "Mark done")
                             }
-                            Button { vm.deleteTask(task) } label: { Image(systemName: "xmark").foregroundStyle(.red) }
+                            Button { deleting = task; deleteOpen = true } label: { Image(systemName: "xmark").foregroundStyle(.red) }
                                 .buttonStyle(.borderless)
                                 .accessibilityLabel("Delete task")
                         }
@@ -1042,6 +1085,18 @@ private struct HubTasksSheet: View {
                 }
             }
         }
+        .alert("Rename task", isPresented: $renameOpen, presenting: editing) { task in
+            TextField("Task title", text: $editTitle)
+            Button("Cancel", role: .cancel) { editing = nil }
+            Button("Save") {
+                let draft = editTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+                vm.renameTask(task, title: draft) { accepted in if accepted { editing = nil; editTitle = "" } }
+            }.disabled(editTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || editTitle.utf16.count > 120)
+        } message: { _ in Text("Only you can see this task.") }
+        .confirmationDialog("Delete this task?", isPresented: $deleteOpen, titleVisibility: .visible, presenting: deleting) { task in
+            Button("Delete", role: .destructive) { vm.deleteTask(task); deleting = nil }
+            Button("Cancel", role: .cancel) { deleting = nil }
+        } message: { task in Text(task.title ?? "") }
         .disabled(vm.taskBusy)
         .refreshable { vm.loadTasks() }
         .navigationTitle("Tasks")

@@ -448,6 +448,7 @@ public struct WireSwapResult: Codable, Sendable {
 }
 
 public struct WireHubTask: Codable, Hashable, Sendable {
+    public var revision: Int? = nil
     public let ownerId: String?
     public let id: String
     public let title: String?
@@ -457,6 +458,7 @@ public struct WireHubTask: Codable, Hashable, Sendable {
 }
 
 public struct WireHubTasksPage: Codable, Sendable {
+    public var taskVersion: Int? = nil
     // Section 10 item 5: bounded task history continuation.
     public var hasMore: Bool? = nil
     public var nextCursor: String? = nil

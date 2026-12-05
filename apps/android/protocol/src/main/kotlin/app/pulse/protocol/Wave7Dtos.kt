@@ -595,6 +595,7 @@ data class HubTaskDto(
     val createdAt: String? = null,
     val updatedAt: String? = null,
     val ownerId: String? = null,
+    val revision: Long? = null,
 )
 
 @Serializable
@@ -604,6 +605,7 @@ data class HubTasksPageDto(
     // Section 10 item 5: bounded task history continuation.
     val hasMore: Boolean = false,
     val nextCursor: String? = null,
+    val taskVersion: Int? = null,
 )
 
 @Serializable

@@ -473,11 +473,22 @@ class PulseRepositoryImpl constructor(
                     result
                 }
                 "task-create" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    api.createHubTask(owner,
-                        (body["title"] as kotlinx.serialization.json.JsonPrimitive).content,
-                        (body["status"] as? kotlinx.serialization.json.JsonPrimitive)?.content,
-                        intent.clientId)
+                    val binding = captureSignedGateway() ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                    if (binding.account.owner != owner || binding.account.epoch != epoch ||
+                        (body["_gateway"] as? JsonPrimitive)?.content != binding.account.gateway) continue
+                    val title = (body["title"] as? JsonPrimitive)?.content ?: continue
+                    if (!signedGatewayCurrent(binding)) return
+                    wave7Dao.delete(personalTaskCacheKey(binding))
+                    val result = inSignedGateway(binding) { it.createHubTask(owner, title,
+                        (body["status"] as? JsonPrimitive)?.content, intent.clientId) }
+                    if (!signedGatewayCurrent(binding)) return
+                    if (result is PulseResult.Failure && result.status == 410 &&
+                        result.code == "task_creation_gone" && result.receiptClientId == intent.clientId) {
+                        section8Journal.confirm(owner, intent.clientId)
+                        continue
+                    }
+                    result
                 }
                 "kanban-create" -> {
                     val binding = captureSignedGateway() ?: continue
@@ -7913,48 +7924,115 @@ class PulseRepositoryImpl constructor(
         return walletMutation(intent) { id -> api.swap(owner, direction, amount, id) }
     }
 
-    override suspend fun hubTasks(): Result<HubTasksPageDto> {
-        val epoch = attachmentSession
-        return personalTaskRequests.withLock {
-            if (attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Tasks account changed")
-            ownedHubSnapshot("hub:tasks:v2", HubTasksPageDto.serializer()) { api.hubTasks(it) }
+    override fun boundPersonalTasks(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundPersonalTasks(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun hubTasks(): Result<HubTasksPageDto> = readPersonalTaskBoard(binding)
+            override suspend fun cachedHubTasks(): HubTasksPageDto? = readCachedPersonalTasks(binding)
+            override suspend fun createHubTask(title: String, status: String?): Result<HubTaskDto> =
+                createScopedPersonalTask(binding, title, status)
+            override suspend fun updateReviewedHubTask(task: HubTaskDto, title: String?, status: String?): Result<HubTaskDto> =
+                personalTaskMutation(binding) { it.updateHubTask(task.id, owner, title, status, task.revision) }
+            override suspend fun deleteReviewedHubTask(task: HubTaskDto): Result<Unit> =
+                personalTaskMutation(binding) { it.deleteHubTask(task.id, owner, task.revision) }.map { Unit }
+
+            override suspend fun updateHubTask(taskId: String, title: String?, status: String?): Result<HubTaskDto> =
+                personalTaskMutation(binding) { it.updateHubTask(taskId, owner, title, status) }
+            override suspend fun deleteHubTask(taskId: String): Result<Unit> =
+                personalTaskMutation(binding) { it.deleteHubTask(taskId, owner) }.map { Unit }
         }
     }
 
-    private suspend fun <T> personalTaskMutation(send: suspend (String) -> PulseResult<T>): Result<T> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        return personalTaskRequests.withLock {
+    private fun <T> personalTaskScopeUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen Tasks on the original signed-in gateway."))
+
+    private fun personalTaskCacheKey(binding: SignedGatewayBinding): String {
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(binding.account.gateway.toByteArray(Charsets.UTF_8))
+            .joinToString("") { value -> "%02x".format(value.toInt() and 255) }
+        return "hub:tasks:v3:${binding.account.owner}:$digest"
+    }
+
+    private suspend fun readPersonalTaskBoard(binding: SignedGatewayBinding): Result<HubTasksPageDto> =
+        personalTaskRequests.withLock {
+            if (!signedGatewayCurrent(binding)) return@withLock personalTaskScopeUnavailable()
+            val reply = inSignedGateway(binding) { it.hubTasks(binding.account.owner) }
+            if (!signedGatewayCurrent(binding)) return@withLock personalTaskScopeUnavailable()
+            if (reply is PulseResult.Success) {
+                try {
+                    database.withTransaction {
+                        if (!signedGatewayCurrent(binding)) throw kotlinx.coroutines.CancellationException("Tasks gateway changed")
+                        wave7Dao.upsert(Wave7CacheEntity(personalTaskCacheKey(binding),
+                            PulseJson.encodeToString(HubTasksPageDto.serializer(), reply.value), System.currentTimeMillis()))
+                    }
+                } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                catch (_: Exception) { /* A confirmed board can still be shown without an offline snapshot. */ }
+            }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (signedGatewayCurrent(binding)) signedGatewayResult(reply) else personalTaskScopeUnavailable()
+        }
+
+    private suspend fun readCachedPersonalTasks(binding: SignedGatewayBinding): HubTasksPageDto? =
+        personalTaskRequests.withLock {
+            if (!signedGatewayCurrent(binding)) return@withLock null
+            val page = wave7Dao.get(personalTaskCacheKey(binding))?.json?.let { raw ->
+                runCatching { PulseJson.decodeFromString(HubTasksPageDto.serializer(), raw) }.getOrNull()
+            }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            page?.takeIf { signedGatewayCurrent(binding) && it.userId == binding.account.owner &&
+                it.tasks.all { row -> row.ownerId == binding.account.owner } }
+        }
+
+    private suspend fun <T> personalTaskMutation(binding: SignedGatewayBinding, send: suspend (PulseApi) -> PulseResult<T>): Result<T> =
+        personalTaskRequests.withLock {
             try {
-                if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Tasks account changed")
-                // Retire the old snapshot BEFORE an uncertain network outcome;
-                // no stale completed/deleted task may reappear from it on restart.
-                wave7Dao.delete("hub:tasks:v2:$owner")
-                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Tasks account changed")
-                ownedAccountRequest { send(owner) }
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
-            } catch (error: Exception) { Result.failure(error) }
+                if (!signedGatewayCurrent(binding)) return@withLock personalTaskScopeUnavailable()
+                wave7Dao.delete(personalTaskCacheKey(binding))
+                signedGatewayResult(inSignedGateway(binding, send))
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) { Result.failure(error) }
+        }
+
+    private suspend fun createScopedPersonalTask(binding: SignedGatewayBinding, title: String, status: String?): Result<HubTaskDto> {
+        if (!signedGatewayCurrent(binding)) return personalTaskScopeUnavailable()
+        val owner = binding.account.owner
+        val normalized = title.trim()
+        val lane = status ?: "todo"
+        val payload = buildJsonObject { put("_gateway", binding.account.gateway); put("title", normalized); put("status", lane) }
+        val intent = try { section8Journal.enqueueOrReusePersonalTask(owner, payload) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (error: Exception) { return Result.failure(error) }
+        return personalTaskMutation(binding) { client ->
+            val reply = client.createHubTask(owner, normalized, lane, intent.clientId)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (signedGatewayCurrent(binding) && (reply is PulseResult.Success ||
+                reply is PulseResult.Failure && (reply.status in setOf(400,403,404) ||
+                    reply.status == 410 && reply.code == "task_creation_gone" && reply.receiptClientId == intent.clientId))) {
+                section8Journal.confirm(owner, intent.clientId)
+            }
+            reply
         }
     }
 
-    override suspend fun createHubTask(title: String, status: String?): Result<HubTaskDto> {
-        // Section 10 item 4: journaled personal-task identity.
-        val intent = runCatching {
-            section8Journal.enqueue(viewerId ?: "", "task-create", "",
-                kotlinx.serialization.json.buildJsonObject {
-                    put("title", kotlinx.serialization.json.JsonPrimitive(title))
-                    if (status != null) put("status", kotlinx.serialization.json.JsonPrimitive(status))
-                })
-        }.getOrNull()
-        val result = personalTaskMutation { api.createHubTask(it, title, status, intent?.clientId) }
-        result.onSuccess { intent?.let { i -> section8Journal.confirm(viewerId ?: "", i.clientId) } }
-        return result
-    }
+    override suspend fun hubTasks(): Result<HubTasksPageDto> =
+        boundPersonalTasks()?.hubTasks() ?: personalTaskScopeUnavailable()
+
+    override suspend fun createHubTask(title: String, status: String?): Result<HubTaskDto> =
+        boundPersonalTasks()?.createHubTask(title, status) ?: personalTaskScopeUnavailable()
+
+    override suspend fun updateReviewedHubTask(task: HubTaskDto, title: String?, status: String?): Result<HubTaskDto> =
+        boundPersonalTasks()?.updateReviewedHubTask(task, title, status) ?: personalTaskScopeUnavailable()
+
+    override suspend fun deleteReviewedHubTask(task: HubTaskDto): Result<Unit> =
+        boundPersonalTasks()?.deleteReviewedHubTask(task) ?: personalTaskScopeUnavailable()
+
     override suspend fun updateHubTask(taskId: String, title: String?, status: String?): Result<HubTaskDto> =
-        personalTaskMutation { api.updateHubTask(taskId, it, title, status) }
+        boundPersonalTasks()?.updateHubTask(taskId, title, status) ?: personalTaskScopeUnavailable()
+
     override suspend fun deleteHubTask(taskId: String): Result<Unit> =
-        personalTaskMutation { api.deleteHubTask(taskId, it) }.map { Unit }
+        boundPersonalTasks()?.deleteHubTask(taskId) ?: personalTaskScopeUnavailable()
 
     override suspend fun market(limit: Int?, cursor: String?): Result<MarketPageDto> = ownedAccountRequest { api.market(it, limit, cursor) }
 
@@ -8051,15 +8129,8 @@ class PulseRepositoryImpl constructor(
         return page?.takeIf { viewerId == owner && attachmentSession == epoch && it.wallet.userId == owner }
     }
 
-    override suspend fun cachedHubTasks(): HubTasksPageDto? {
-        val owner = viewerId ?: return null
-        val epoch = attachmentSession
-        return personalTaskRequests.withLock {
-            val page = cacheGet("hub:tasks:v2:$owner")?.let { runCatching { PulseJson.decodeFromString(HubTasksPageDto.serializer(), it) }.getOrNull() }
-            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            page?.takeIf { viewerId == owner && attachmentSession == epoch && it.userId == owner && it.tasks.all { row -> row.ownerId == owner } }
-        }
-    }
+    override suspend fun cachedHubTasks(): HubTasksPageDto? =
+        boundPersonalTasks()?.cachedHubTasks()
 
     /** Read cached reminders (due badge survives cold start). */
     override suspend fun cachedReminders(): RemindersPageDto? =

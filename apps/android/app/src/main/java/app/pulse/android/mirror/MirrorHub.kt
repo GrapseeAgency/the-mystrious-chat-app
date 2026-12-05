@@ -615,20 +615,26 @@ private fun hubTimestamp(iso: String?, withDate: Boolean): String {
 
 @Composable
 private fun HubTasksPanel(repository: PulseRepository, viewerId: String) {
-    var tasks by remember { mutableStateOf<List<HubTaskDto>>(emptyList()) }
-    var title by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(false) }
-    var notice by remember { mutableStateOf<String?>(null) }
+    val epoch = repository.attachmentSessionKey()
+    val owned = remember(repository, viewerId, epoch) { repository.boundPersonalTasks() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    var tasks by remember(owned) { mutableStateOf<List<HubTaskDto>>(emptyList()) }
+    var editing by remember(owned) { mutableStateOf<HubTaskDto?>(null) }
+    var deleting by remember(owned) { mutableStateOf<HubTaskDto?>(null) }
+    var editTitle by remember(owned) { mutableStateOf("") }
+    var title by remember(owned) { mutableStateOf("") }
+    var busy by remember(owned) { mutableStateOf(false) }
+    var notice by remember(owned) { mutableStateOf<String?>(null) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val owned = remember(repository, viewerId) { repository.boundToCurrentAccount() }
-    val epoch = remember(repository, viewerId) { repository.attachmentSessionKey() }
-    val gate = remember { app.pulse.domain.sync.RoomRefreshGate() }
-    fun current() = repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch
+    val gate = remember(owned) { app.pulse.domain.sync.RoomRefreshGate() }
+    fun current() = epoch != null && repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch &&
+        owned?.attachmentSessionKey() == epoch
+    fun active() = current() && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     suspend fun refresh() {
         val ticket = gate.beginRead() ?: return
         try {
-            if (!current()) return
-            val page = owned.hubTasks().getOrThrow()
+            if (!current()) { tasks = emptyList(); notice = "Sign in again to open your tasks."; return }
+            val page = requireNotNull(owned).hubTasks().getOrThrow()
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (current() && gate.accepts(ticket)) tasks = page.tasks
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
@@ -636,7 +642,7 @@ private fun HubTasksPanel(repository: PulseRepository, viewerId: String) {
     }
     LaunchedEffect(owned) { refresh() }
     fun <T> mutate(operation: suspend () -> Result<T>, accepted: (T) -> Unit) {
-        if (busy || !current()) return
+        if (busy || !active()) return
         busy = true; notice = null; gate.beginWrite()
         scope.launch {
             try {
@@ -651,10 +657,40 @@ private fun HubTasksPanel(repository: PulseRepository, viewerId: String) {
     }
     fun move(task: HubTaskDto) {
         val next = when (task.status) { "todo" -> "doing"; "doing" -> "done"; else -> "todo" }
-        mutate({ owned.updateHubTask(task.id, null, next) }) { fresh -> tasks = tasks.map { if (it.id == fresh.id) fresh else it } }
+        mutate({ requireNotNull(owned).updateReviewedHubTask(task, null, next) }) { fresh -> tasks = tasks.map { if (it.id == fresh.id) fresh else it } }
     }
     fun remove(task: HubTaskDto) {
-        mutate({ owned.deleteHubTask(task.id) }) { tasks = tasks.filterNot { it.id == task.id } }
+        if (!tasks.contains(task)) return
+        mutate({ requireNotNull(owned).deleteReviewedHubTask(task) }) { tasks = tasks.filterNot { it.id == task.id } }
+    }
+
+    editing?.let { reviewed ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { if (!busy) editing = null },
+            title = { Text("Rename task") },
+            text = { HubField(editTitle, { if (it.length <= 120) editTitle = it }, "Task title") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(enabled = !busy && editTitle.isNotBlank() && tasks.contains(reviewed), onClick = {
+                    val name = editTitle.trim()
+                    mutate({ requireNotNull(owned).updateReviewedHubTask(reviewed, name, null) }) { changed ->
+                        tasks = tasks.map { if (it.id == changed.id) changed else it }
+                        editing = null
+                    }
+                }) { Text("Save") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { editing = null }, enabled = !busy) { Text("Cancel") } },
+        )
+    }
+    deleting?.let { reviewed ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text("Delete this task?") },
+            text = { Text(reviewed.title) },
+            confirmButton = { androidx.compose.material3.TextButton(enabled = !busy && tasks.contains(reviewed), onClick = {
+                deleting = null; remove(reviewed)
+            }) { Text("Delete") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+        )
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -668,7 +704,7 @@ private fun HubTasksPanel(repository: PulseRepository, viewerId: String) {
                     .background(if (title.isNotBlank()) SubPageInk.Amber600 else Color(0x1AF59E0B))
                     .clickable(enabled = !busy && title.isNotBlank()) {
                         val submitted = title
-                        mutate({ owned.createHubTask(submitted.trim(), null) }) { fresh ->
+                        mutate({ requireNotNull(owned).createHubTask(submitted.trim(), null) }) { fresh ->
                             tasks = tasks + fresh
                             if (title == submitted) title = ""
                         }
@@ -707,6 +743,9 @@ private fun HubTasksPanel(repository: PulseRepository, viewerId: String) {
                         ) {
                             Text(
                                 task.title,
+                                modifier = Modifier.clickable(enabled = !busy, onClickLabel = "Rename task") {
+                                    editing = task; editTitle = task.title
+                                },
                                 color = if (task.status == "done") SubPageInk.Zinc400 else SubPageInk.Zinc50,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
@@ -730,7 +769,7 @@ private fun HubTasksPanel(repository: PulseRepository, viewerId: String) {
                                     tint = SubPageInk.Zinc400,
                                     modifier = Modifier
                                         .size(14.dp)
-                                        .clickable(enabled = !busy) { remove(task) },
+                                        .clickable(enabled = !busy, onClickLabel = "Delete task") { deleting = task },
                                 )
                             }
                         }

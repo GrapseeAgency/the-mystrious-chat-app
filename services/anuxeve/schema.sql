@@ -1661,3 +1661,24 @@ DROP TRIGGER IF EXISTS anuxeve_guard_native_notebook_member ON native_group_memb
 CREATE TRIGGER anuxeve_guard_native_notebook_member BEFORE INSERT OR UPDATE ON native_group_members
  FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_native_notebook_member();
 COMMIT;
+-- Personal Hub Tasks are not shared in a room or with household members.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_personal_tasks (
+ id text PRIMARY KEY,
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ title text NOT NULL CHECK(char_length(title) BETWEEN 1 AND 120),
+ status text NOT NULL CHECK(status IN ('todo','doing','done')),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS native_personal_task_history
+ ON native_personal_tasks(owner_id,created_at DESC,id COLLATE "C" DESC);
+CREATE TABLE IF NOT EXISTS native_personal_task_create_ops (
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ task_id text NOT NULL UNIQUE,
+ digest text NOT NULL,
+ PRIMARY KEY(owner_id,client_id)
+);
+COMMIT;

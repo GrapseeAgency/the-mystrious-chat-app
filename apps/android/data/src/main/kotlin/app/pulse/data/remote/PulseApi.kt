@@ -3147,11 +3147,12 @@ class PulseApi(
             (if (mineOnly) "&mine=1" else "") + feedCursorQuery(cursor), fresh = true) { raw ->
             val page = PulseJson.decodeFromString(ChannelsPageDto.serializer(), raw)
             if (page.channelVersion != null) {
+                val next = page.nextCursor
                 require(page.channelVersion == 1 && page.userId == userId && page.mineOnly == mineOnly &&
-                    page.hasMore != null && page.hasMore == (page.nextCursor != null) &&
-                    (page.nextCursor == null || page.nextCursor.isNotBlank() && page.nextCursor.length <= 2048 && page.nextCursor != cursor) &&
+                    page.hasMore != null && page.hasMore == (next != null) &&
+                    (next == null || next.isNotBlank() && next.length <= 2048 && next != cursor) &&
                     page.channels.size <= 40 && page.channels.all { row ->
-                        row.id.startsWith("g_") && row.revision != null && row.revision >= 0 && row.memberCount > 0 &&
+                        row.id.startsWith("g_") && (row.revision ?: -1L) >= 0 && row.memberCount > 0 &&
                             (!mineOnly || row.isSubscribed) && (row.isSubscribed || !row.unread && row.photo == null && row.preview == null)
                     }) { "Channel page was not confirmed." }
             } else require(cursor == null) { "Channel continuation was not confirmed." }
@@ -3184,7 +3185,7 @@ class PulseApi(
                     room.isGroup && room.isSelf != true && room.broadcastMode == true && room.members.any { it.id == userId } &&
                     channel.isSubscribed && channel.memberCount > 0) { "Channel creation returned an unrelated room" }
                 if (native) {
-                    require(channel.revision != null && channel.revision >= 0)
+                    require((channel.revision ?: -1L) >= 0)
                     if (root["replayed"] == JsonPrimitive(false)) {
                         require(channel.name == name.trim() && channel.description.orEmpty() == description.orEmpty().trim() &&
                             channel.photo.orEmpty() == photo.orEmpty().trim()) { "Channel creation did not confirm the submitted details." }
@@ -3396,7 +3397,8 @@ class PulseApi(
 
     private fun requireHubTask(task: HubTaskDto, userId: String) {
         require(task.ownerId == userId && task.id.isNotBlank() && task.title.isNotBlank() && task.title.length <= 120 &&
-            task.status in listOf("todo", "doing", "done")) { "Personal task was not confirmed." }
+            task.status in listOf("todo", "doing", "done") &&
+            (!task.id.startsWith("ptk_") || (task.revision ?: 0L) > 0)) { "Personal task was not confirmed." }
         java.time.Instant.parse(requireNotNull(task.createdAt)); java.time.Instant.parse(requireNotNull(task.updatedAt))
     }
 
@@ -4340,10 +4342,11 @@ class PulseApi(
 
     /** GET /api/hub/tasks?userId= → { tasks } ordered doing → todo → done. */
     suspend fun hubTasks(userId: String): PulseResult<HubTasksPageDto> =
-        get("/api/hub/tasks?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
+        get("/api/hub/tasks?userId=" + anuxeveQuery(userId), fresh = true) {
             PulseJson.decodeFromString(HubTasksPageDto.serializer(), it).also { page ->
                 require(page.userId == userId && page.tasks.map { task -> task.id }.distinct().size == page.tasks.size) { "Task history owner was not confirmed." }
                 page.tasks.forEach { task -> requireHubTask(task, userId) }
+                if (page.taskVersion != null) require(page.taskVersion == 1 && page.tasks.size <= 250 && !page.hasMore && page.nextCursor == null)
             }
         }
 
@@ -4356,17 +4359,34 @@ class PulseApi(
             // Section 10 item 4: durable creation identity (lost-ACK replay).
             if (clientId != null) put("clientId", clientId)
         }) {
-            taskOf(it, userId).also { task -> require(task.title == title.trim() && task.status == (status ?: "todo")) { "Task creation was not confirmed." } }
+            taskOf(it, userId).also { task ->
+                val root = PulseJson.parseToJsonElement(it).jsonObject
+                val native = task.id.startsWith("ptk_")
+                if (native) {
+                    require(clientId != null && root["taskVersion"] == JsonPrimitive(1) &&
+                        root["userId"] == JsonPrimitive(userId) && root["clientId"] == JsonPrimitive(clientId) &&
+                        root["replayed"] in listOf(JsonPrimitive(true), JsonPrimitive(false)) &&
+                        (task.revision ?: 0L) > 0)
+                }
+                if (!native || root["replayed"] != JsonPrimitive(true)) {
+                    require(task.title == title.trim() && task.status == (status ?: "todo")) { "Task creation was not confirmed." }
+                }
+            }
         }
 
     /** Section 10 item 5: bounded personal-task history page (limit 1..100). */
     suspend fun hubTasksPage(userId: String, limit: Int, cursor: String?): PulseResult<HubTasksPageDto> {
         var url = "/api/hub/tasks?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") + "&limit=" + limit
         if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(url) {
+        return get(url, fresh = true) {
             val page = PulseJson.decodeFromString(HubTasksPageDto.serializer(), it).also { p ->
                 require(p.userId == userId && p.tasks.map { task -> task.id }.distinct().size == p.tasks.size) { "Task history owner was not confirmed." }
                 p.tasks.forEach { task -> requireHubTask(task, userId) }
+            }
+            if (page.taskVersion != null) {
+                val next = page.nextCursor
+                require(page.taskVersion == 1 && page.tasks.size <= limit && page.hasMore == (next != null) &&
+                    (next == null || next.length in 1..2048 && next != cursor))
             }
             if (page.hasMore && page.nextCursor.isNullOrBlank())
                 throw kotlinx.serialization.SerializationException("Task history page missing its cursor")
@@ -4375,23 +4395,43 @@ class PulseApi(
     }
 
     /** PATCH /api/hub/tasks/{id} { userId, title?, status? } - owner-only. */
-    suspend fun updateHubTask(taskId: String, userId: String, title: String?, status: String?): PulseResult<HubTaskDto> =
+    suspend fun updateHubTask(taskId: String, userId: String, title: String?, status: String?, expected: Long? = null): PulseResult<HubTaskDto> =
         patch(
             "/api/hub/tasks/" + java.net.URLEncoder.encode(taskId, "UTF-8"),
             buildJsonObject {
                 put("userId", userId)
+                expected?.let { put("expectedRevision", it) }
                 if (title != null) put("title", title)
                 if (status != null) put("status", status)
             },
-        ) { taskOf(it, userId).also { task -> require(task.id == taskId && (title == null || task.title == title.trim()) && (status == null || task.status == status)) { "Task update was not confirmed." } } }
+        ) { raw ->
+            taskOf(raw, userId).also { task ->
+                require(task.id == taskId && (title == null || task.title == title.trim()) && (status == null || task.status == status)) {
+                    "Task update was not confirmed."
+                }
+                if (taskId.startsWith("ptk_")) {
+                    val root = PulseJson.parseToJsonElement(raw).jsonObject
+                    requirePersonalTaskReview(root, userId, taskId, expected)
+                    val received = task.revision
+                    require(expected != null && received != null && received >= expected && received - expected <= 1)
+                }
+            }
+        }
 
     /** DELETE /api/hub/tasks/{id}?userId= - owner-only. */
-    suspend fun deleteHubTask(taskId: String, userId: String): PulseResult<OkDto> =
-        deleteWithQuery("/api/hub/tasks/" + java.net.URLEncoder.encode(taskId, "UTF-8"), userId) {
+    suspend fun deleteHubTask(taskId: String, userId: String, expected: Long? = null): PulseResult<OkDto> =
+        deleteWithQuery("/api/hub/tasks/" + anuxeveQuery(taskId) + (expected?.let { "?expectedRevision=$it" } ?: ""), userId) {
             val row = PulseJson.parseToJsonElement(it).jsonObject
             require(row["ok"] == JsonPrimitive(true) && row["taskId"] == JsonPrimitive(taskId) && row["userId"] == JsonPrimitive(userId)) { "Task deletion was not confirmed." }
+            if (taskId.startsWith("ptk_")) requirePersonalTaskReview(row, userId, taskId, expected)
             OkDto(ok = true)
         }
+
+    private fun requirePersonalTaskReview(root: JsonObject, owner: String, id: String, expected: Long?) {
+        require(expected != null && expected > 0 && root["taskVersion"] == JsonPrimitive(1) &&
+            root["userId"] == JsonPrimitive(owner) && root["taskId"] == JsonPrimitive(id) &&
+            root["previousRevision"] == JsonPrimitive(expected)) { "The reviewed personal task was not confirmed." }
+    }
 
     /** GET /api/hub/market?userId= - open listings + viewer's own (any status), ≤60.
      *  Section 11 item 3: limit/cursor switch to the bounded board page

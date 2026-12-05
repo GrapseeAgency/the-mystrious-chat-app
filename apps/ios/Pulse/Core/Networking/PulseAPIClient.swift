@@ -4317,81 +4317,126 @@ public struct PulseAPIClient: Sendable {
 
     /// GET /api/hub/tasks?userId= → { tasks } ordered doing → todo → done.
     public func hubTasks() async throws -> WireHubTasksPage {
-        let page: WireHubTasksPage = try await get("/api/hub/tasks?userId=\(q(userId))")
-        guard page.userId == userId, Set(page.tasks.map(\.id)).count == page.tasks.count else { throw Failure(kind: .validation, message: "Task history owner was not confirmed.") }
-        for task in page.tasks { try requireHubTask(task) }
-        return page
+        try await personalTaskPage(limit: nil, cursor: nil)
     }
 
-    /// POST /api/hub/tasks { userId, title, status? } → { task }.
     public func createHubTask(title: String, status: String?) async throws -> WireHubTask {
-        // Section 10 item 4: journaled personal-task identity.
-        var taskPayload: [String: String] = ["title": title]
-        if let status { taskPayload["status"] = status }
-        let intent = await PulseSection8Journal.shared.enqueue(owner: userId, kind: "task-create", targetId: "", payload: taskPayload)
+        let normalized = title.trimmingCharacters(in: .whitespacesAndNewlines), lane = status ?? "todo"
+        let taskPayload = ["_gateway": baseURL.absoluteString, "title": normalized, "status": lane]
+        guard authToken?.isEmpty == false, let intent = await PulseSection8Journal.shared.enqueueOrReusePersonalTask(
+            owner: userId, payload: taskPayload) else {
+            throw Failure(kind: .validation, message: "Could not save this task request.")
+        }
         do {
-            let task = try await createHubTaskCore(title: title, status: status, clientId: intent.clientId)
+            try Task.checkCancellation()
+            let task = try await createHubTaskCore(title: normalized, status: lane, clientId: intent.clientId)
+            try Task.checkCancellation()
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             return task
-        } catch let failure as Failure where failure.kind == .notFound || failure.kind == .forbidden {
+        } catch let failure as Failure where [400,403,404].contains(failure.status ?? 0) ||
+            failure.status == 410 && failure.code == "task_creation_gone" && failure.receiptClientId == intent.clientId {
+            try Task.checkCancellation()
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             throw failure
         }
     }
 
-    /// Core send with an EXPLICIT identity (replay path passes the journaled id).
     func createHubTaskCore(title: String, status: String?, clientId: String?) async throws -> WireHubTask {
         var body: [String: Any] = ["userId": userId, "title": title, "status": status ?? "todo"]
         if let clientId { body["clientId"] = clientId }
-        let data = try await postRaw("/api/hub/tasks", body: body)
+        let data = try await postRaw("/api/hub/tasks", body: body, rejectsRedirects: true)
         let task = try acceptedHubTask(data)
+        if task.id.hasPrefix("ptk_") {
+            let proof = try decoder.decode(PersonalTaskProof.self, from: data)
+            guard proof.taskVersion == 1, proof.userId == userId, let clientId, proof.clientId == clientId,
+                  let replayed = proof.replayed, (task.revision ?? 0) > 0 else { throw CocoaError(.coderInvalidValue) }
+            if replayed { return task }
+        }
         guard task.title == title.trimmingCharacters(in: .whitespacesAndNewlines), task.status == (status ?? "todo") else {
             throw Failure(kind: .validation, message: "Task creation was not confirmed.")
         }
         return task
     }
 
-    /// Section 10 item 5: bounded personal-task history page (limit 1..100).
     public func hubTasksPage(limit: Int, cursor: String?) async throws -> WireHubTasksPage {
-        var path = "/api/hub/tasks?userId=\(q(userId))&limit=\(limit)"
+        try await personalTaskPage(limit: limit, cursor: cursor)
+    }
+
+    private func personalTaskPage(limit: Int?, cursor: String?) async throws -> WireHubTasksPage {
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
+        var path = "/api/hub/tasks?userId=\(q(userId))"
+        if let limit { path += "&limit=\(limit)" }
         if let cursor { path += "&cursor=\(q(cursor))" }
-        let page: WireHubTasksPage = try await get(path)
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WireHubTasksPage.self, from: data)
         guard page.userId == userId, Set(page.tasks.map(\.id)).count == page.tasks.count else {
             throw Failure(kind: .validation, message: "Task history owner was not confirmed.")
         }
         for task in page.tasks { try requireHubTask(task) }
-        if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
+        if let version = page.taskVersion {
+            guard page.tasks.count <= (limit ?? 250), limit != nil || page.hasMore == false else { throw CocoaError(.coderInvalidValue) }
+            try validateFeedPage(version: version, more: page.hasMore, next: page.nextCursor, cursor: cursor)
+        } else if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
             throw Failure(kind: .server, message: "The gateway did not return a task-history cursor.")
         }
+        try Task.checkCancellation()
         return page
     }
 
-    /// PATCH /api/hub/tasks/{id} { userId, title?, status? } - owner-only.
-    public func updateHubTask(_ taskId: String, title: String?, status: String?) async throws -> WireHubTask {
+    private struct PersonalTaskProof: Decodable {
+        let taskVersion: Int?
+        let userId: String?
+        let taskId: String?
+        let previousRevision: Int?
+        let clientId: String?
+        let replayed: Bool?
+        let ok: Bool?
+    }
+
+    public func updateHubTask(_ taskId: String, title: String?, status: String?, expected: Int? = nil) async throws -> WireHubTask {
         var body: [String: Any] = ["userId": userId]
         if let title { body["title"] = title }
         if let status { body["status"] = status }
-        let data = try await patchRaw("/api/hub/tasks/\(q(taskId))", body: body)
+        if let expected { body["expectedRevision"] = expected }
+        let data = try await patchRaw("/api/hub/tasks/\(q(taskId))", body: body, rejectsRedirects: true)
         let task = try acceptedHubTask(data)
-        guard task.id == taskId, title == nil || task.title == title?.trimmingCharacters(in: .whitespacesAndNewlines), status == nil || task.status == status else {
+        guard task.id == taskId, title == nil || task.title == title?.trimmingCharacters(in: .whitespacesAndNewlines),
+              status == nil || task.status == status else {
             throw Failure(kind: .validation, message: "Task update was not confirmed.")
         }
+        if taskId.hasPrefix("ptk_") {
+            try requirePersonalTaskReview(decoder.decode(PersonalTaskProof.self, from: data), id: taskId, expected: expected)
+            guard let expected, let revision = task.revision, revision >= expected, revision - expected <= 1 else {
+                throw CocoaError(.coderInvalidValue)
+            }
+        }
+        try Task.checkCancellation()
         return task
     }
 
-    /// DELETE /api/hub/tasks/{id}?userId= - owner-only.
-    public func deleteHubTask(_ taskId: String) async throws {
-        var request = URLRequest(url: url("/api/hub/tasks/\(q(taskId))?userId=\(q(userId))"))
+    public func deleteHubTask(_ taskId: String, expected: Int? = nil) async throws {
+        let path = "/api/hub/tasks/\(q(taskId))?userId=\(q(userId))" + (expected.map { "&expectedRevision=\($0)" } ?? "")
+        var request = URLRequest(url: url(path))
         request.httpMethod = "DELETE"
-        let data = try await send(request)
-        struct Receipt: Decodable { let ok: Bool; let userId: String; let taskId: String }
-        let receipt = try decoder.decode(Receipt.self, from: data)
-        guard receipt.ok, receipt.userId == userId, receipt.taskId == taskId else { throw Failure(kind: .validation, message: "Task deletion was not confirmed.") }
+        let data = try await send(request, rejectsRedirects: true)
+        let proof = try decoder.decode(PersonalTaskProof.self, from: data)
+        guard proof.ok == true, proof.userId == userId, proof.taskId == taskId else { throw CocoaError(.coderInvalidValue) }
+        if taskId.hasPrefix("ptk_") { try requirePersonalTaskReview(proof, id: taskId, expected: expected) }
+        try Task.checkCancellation()
+    }
+
+    private func requirePersonalTaskReview(_ proof: PersonalTaskProof, id: String, expected: Int?) throws {
+        guard let expected, expected > 0, proof.taskVersion == 1, proof.userId == userId, proof.taskId == id,
+              proof.previousRevision == expected else {
+            throw Failure(kind: .validation, message: "The reviewed personal task was not confirmed.")
+        }
     }
 
     private func requireHubTask(_ task: WireHubTask) throws {
         guard task.ownerId == userId, !task.id.isEmpty, let title = task.title, !title.isEmpty, title.utf16.count <= 120,
-              ["todo", "doing", "done"].contains(task.status ?? ""), task.createdAt.flatMap(PulseFormat.date) != nil,
+              ["todo", "doing", "done"].contains(task.status ?? ""),
+              (!task.id.hasPrefix("ptk_") || (task.revision ?? 0) > 0), task.createdAt.flatMap(PulseFormat.date) != nil,
               task.updatedAt.flatMap(PulseFormat.date) != nil else { throw Failure(kind: .validation, message: "Personal task was not confirmed.") }
     }
     private func acceptedHubTask(_ data: Data) throws -> WireHubTask {

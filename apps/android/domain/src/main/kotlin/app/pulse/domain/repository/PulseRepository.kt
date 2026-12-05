@@ -1564,6 +1564,10 @@ interface PulseRepository {
     suspend fun swap(direction: String, amount: Long): Result<SwapResultDto>
 
     /** GET personal tasks (doing → todo → done). */
+    fun boundPersonalTasks(): PulseRepository? = null
+    suspend fun updateReviewedHubTask(task: HubTaskDto, title: String?, status: String?): Result<HubTaskDto> =
+        updateHubTask(task.id, title, status)
+    suspend fun deleteReviewedHubTask(task: HubTaskDto): Result<Unit> = deleteHubTask(task.id)
     suspend fun hubTasks(): Result<HubTasksPageDto>
 
     /** POST task. */

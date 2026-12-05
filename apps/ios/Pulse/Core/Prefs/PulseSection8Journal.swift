@@ -102,6 +102,17 @@ final class PulseSection8Journal {
         return !lastWriteFailed && read(owner).contains(where: { $0.clientId == pending.clientId }) ? pending : nil
     }
 
+    func enqueueOrReusePersonalTask(owner: String, payload: [String: String]) -> Intent? {
+        guard !owner.isEmpty, payload["_gateway"]?.isEmpty == false else { return nil }
+        if let data = defaults.data(forKey: key(owner)),
+           (try? JSONDecoder().decode([Intent].self, from: data)) == nil { return nil }
+        if let pending = read(owner).first(where: { $0.kind == "task-create" && $0.targetId.isEmpty && $0.payload == payload }) {
+            return pending
+        }
+        let pending = enqueue(owner: owner, kind: "task-create", targetId: "", payload: payload)
+        return !lastWriteFailed && read(owner).contains(where: { $0.clientId == pending.clientId }) ? pending : nil
+    }
+
     func enqueueOrReuseFolder(owner: String, payload: [String: String]) -> Intent? {
         guard !owner.isEmpty, payload["_gateway"]?.isEmpty == false else { return nil }
         if let data = defaults.data(forKey: key(owner)),

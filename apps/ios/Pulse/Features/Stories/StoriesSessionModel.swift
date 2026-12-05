@@ -211,13 +211,19 @@ public final class StoriesSessionModel: ObservableObject {
                     journal.confirm(owner: owner, clientId: intent.clientId) // permanent refusal
                 } catch { break } // transport-class: keep for the next flush
             case "task-create":
+                guard intent.payload["_gateway"] == api.baseURL.absoluteString, api.authToken?.isEmpty == false,
+                      session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { continue }
                 do {
+                    try session.store?.deleteWave7Cache(key: "hub:tasks:v3:\(owner):\(PulseWalletOperations.gatewayKey(api.baseURL))")
                     _ = try await api.createHubTaskCore(title: intent.payload["title"] ?? "",
                         status: intent.payload["status"], clientId: intent.clientId)
-                    guard ownsSession, !Task.isCancelled else { return }
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL,
+                          session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
-                } catch let failure as PulseAPIClient.Failure where failure.kind == .validation {
-                    guard ownsSession, !Task.isCancelled else { return }
+                } catch let failure as PulseAPIClient.Failure where [400,403,404].contains(failure.status ?? 0) ||
+                    failure.status == 410 && failure.code == "task_creation_gone" && failure.receiptClientId == intent.clientId {
+                    guard ownsSession, !Task.isCancelled, session.api.baseURL == api.baseURL,
+                          session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch { break }
             case "kanban-create":
