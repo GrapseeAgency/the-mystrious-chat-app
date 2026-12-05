@@ -13,6 +13,7 @@ struct JoinInviteSheet: View {
     var onJoined: (WireConversationSummary) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @Environment(\.colorScheme) private var systemScheme
 
@@ -34,6 +35,12 @@ struct JoinInviteSheet: View {
     @State private var loadTask: Task<Void, Never>?
     @State private var actionTask: Task<Void, Never>?
     @State private var joinedRoom: String?
+    @State private var reviewedScope: PulseProfileSignedScope?
+
+    private var inviteScope: PulseProfileSignedScope? {
+        guard PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: code)
+    }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -103,6 +110,10 @@ struct JoinInviteSheet: View {
         }
         .onDisappear { retire() }
         .onChange(of: session.sessionGeneration) { _, _ in retire(); dismiss() }
+        .onChange(of: phase) { _, state in if state == .background { retire(); dismiss() } }
+        .onChange(of: inviteScope) { _, next in
+            if mounted, let reviewedScope, next != reviewedScope { retire(); dismiss() }
+        }
         .onChange(of: code) { _, _ in
             actionTicket = UUID(); actionTask?.cancel(); actionTask = nil
             joining = false; joinedRoom = nil
@@ -179,12 +190,14 @@ struct JoinInviteSheet: View {
         loadTicket = UUID(); actionTicket = UUID()
         loadTask?.cancel(); actionTask?.cancel()
         loadTask = nil; actionTask = nil
-        joining = false
+        joining = false; reviewedScope = nil
     }
 
     private func startPreview() {
         let epoch = session.sessionGeneration
         guard owns(epoch), !joining else { return }
+        guard let scope = inviteScope else { loading = false; loadError = "Sign in to open this group link."; return }
+        reviewedScope = nil
         let api = session.api, requestedCode = code, ticket = UUID()
         loadTask?.cancel(); loadTicket = ticket
         loading = true; invalid = false; loadError = nil; preview = nil
@@ -193,15 +206,17 @@ struct JoinInviteSheet: View {
             do {
                 guard owns(epoch), loadTicket == ticket else { return }
                 let result = try await api.invitePreview(code: requestedCode)
-                guard owns(epoch), loadTicket == ticket, code == requestedCode else { return }
+                guard owns(epoch), loadTicket == ticket, code == requestedCode, scope == inviteScope else { return }
                 guard let room = result.conversationId, !room.isEmpty else {
                     loadError = "The server didn't identify this invite's group. Retry loading it."
                     return
                 }
-                preview = result
+                preview = result; reviewedScope = scope
             } catch {
                 guard owns(epoch), loadTicket == ticket else { return }
                 if PulseInviteRules.isInvalidPreview(error) { invalid = true }
+                else if let failure = error as? PulseAPIClient.Failure, let message = failure.message,
+                        failure.status == 403 || failure.status == 409 || failure.status == 503 { loadError = message }
                 else { loadError = "Couldn't load this invite. Check your connection and retry; the link has not been confirmed invalid." }
             }
         }
@@ -209,7 +224,8 @@ struct JoinInviteSheet: View {
 
     private func startJoin() {
         let epoch = session.sessionGeneration
-        guard owns(epoch), !joining, let preview, let expectedRoom = preview.conversationId else { return }
+        guard owns(epoch), !joining, let preview, let expectedRoom = preview.conversationId,
+              let reviewedScope, reviewedScope == inviteScope else { return }
         let api = session.api, requestedCode = code, ticket = UUID()
         session.noteRoomNavigationIntent()
         let navigation = session.roomNavigationGeneration
@@ -218,11 +234,11 @@ struct JoinInviteSheet: View {
         actionTask = Task { @MainActor in
             defer { if actionTicket == ticket { joining = false; actionTask = nil } }
             do {
-                guard owns(epoch), actionTicket == ticket else { return }
+                guard owns(epoch), actionTicket == ticket, reviewedScope == inviteScope else { return }
                 var room = joinedRoom ?? expectedRoom
-                if preview.alreadyMember != true && joinedRoom == nil {
-                    let result = try await api.joinInvite(code: requestedCode)
-                    guard owns(epoch), actionTicket == ticket, code == requestedCode else { return }
+                if joinedRoom == nil {
+                    let result = try await api.joinInvite(code: requestedCode, expectedRoom: expectedRoom)
+                    guard owns(epoch), actionTicket == ticket, code == requestedCode, reviewedScope == inviteScope else { return }
                     guard result.conversationId == expectedRoom else {
                         session.noteInboxChanged()
                         session.toasts.show("The joined chat didn't match the preview. Check Chats before trying again.")
@@ -235,15 +251,21 @@ struct JoinInviteSheet: View {
                     session.noteInboxChanged()
                 }
                 let conv = try await PulseConversationNavigation.conversation(id: room, cached: []) {
-                    try await api.conversationDetail(id: room, userId: api.userId)
+                    try await api.conversationDetail(id: room, userId: api.userId, rejectsRedirects: true)
                 }
-                guard owns(epoch), actionTicket == ticket, session.roomNavigationGeneration == navigation else { return }
+                guard owns(epoch), actionTicket == ticket, session.roomNavigationGeneration == navigation, reviewedScope == inviteScope else { return }
                 onJoined(conv)
                 dismiss()
             } catch {
-                guard owns(epoch), actionTicket == ticket, session.roomNavigationGeneration == navigation else { return }
+                guard owns(epoch), actionTicket == ticket, session.roomNavigationGeneration == navigation,
+                      reviewedScope == inviteScope else { return }
                 session.toasts.show(joinedRoom != nil ? "Joined, but opening failed. Tap Open chat or find it in Chats."
                     : ChatsViewModel.describe(error))
+                if joinedRoom == nil, let failure = error as? PulseAPIClient.Failure,
+                   [403, 404, 409, 410].contains(failure.status ?? 0) {
+                    joining = false
+                    startPreview()
+                }
             }
         }
     }

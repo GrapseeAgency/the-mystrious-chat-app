@@ -617,6 +617,10 @@ public struct WireOk: Codable, Hashable, Sendable {
 /// POST /api/conversations/{id}/invite { requesterId, regenerate? }
 /// → 200 { inviteCode } (admin-only; lazy-create on first call).
 public struct WireInviteCode: Codable, Sendable {
+    public var inviteVersion: Int? = nil
+    public var ownerId: String? = nil
+    public var conversationId: String? = nil
+    public var inviteExpiresAt: String? = nil
     public let inviteCode: String?
 }
 

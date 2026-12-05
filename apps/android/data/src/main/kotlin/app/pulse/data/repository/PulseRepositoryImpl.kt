@@ -4801,9 +4801,38 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun createGroupInvite(conversationId: String, regenerate: Boolean): Result<String> = withRoomMutation(conversationId) { owner, _ ->
-        when (val r = api.createInvite(conversationId, owner, regenerate)) {
-            is PulseResult.Success -> Result.success(r.value.inviteCode)
+    override suspend fun createGroupInvite(conversationId: String, regenerate: Boolean): Result<String> =
+        createReviewedGroupInvite(conversationId, regenerate, null)
+
+    override suspend fun createReviewedGroupInvite(conversationId: String, regenerate: Boolean, reviewedCode: String?): Result<String> =
+        boundGroupInvites()?.createReviewedGroupInvite(conversationId, regenerate, reviewedCode)
+            ?: Result.failure(IllegalStateException("Reopen group info in the original account."))
+
+    private suspend fun createSignedGroupInvite(binding: SignedGatewayBinding, conversationId: String,
+        regenerate: Boolean, reviewedCode: String?): Result<String> {
+        if (conversationId.startsWith("g_") && regenerate && reviewedCode.isNullOrBlank())
+            return Result.failure(IllegalStateException("Review the current group link before replacing it."))
+        return when (val receipt = inSignedGateway(binding) {
+            it.createInvite(conversationId, binding.account.owner, regenerate, reviewedCode)
+        }) {
+            is PulseResult.Success -> Result.success(receipt.value.inviteCode)
+            is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
+        }
+    }
+
+    override suspend fun revokeReviewedGroupInvite(conversationId: String, reviewedCode: String): Result<Unit> =
+        boundGroupInvites()?.revokeReviewedGroupInvite(conversationId, reviewedCode)
+            ?: Result.failure(IllegalStateException("Sign in to manage this group link."))
+
+    private suspend fun revokeSignedGroupInvite(binding: SignedGatewayBinding, conversationId: String,
+        reviewedCode: String): Result<Unit> {
+        val exact = app.pulse.core.link.PulseDeepLink.inviteCode(reviewedCode)
+        if (!conversationId.matches(Regex("g_[A-Za-z0-9_-]{1,126}")) || exact == null || exact != reviewedCode)
+            return Result.failure(IllegalArgumentException("Review the current group link before disabling it."))
+        return when (val r = inSignedGateway(binding) {
+            it.revokeReviewedGroupInvite(conversationId, binding.account.owner, exact)
+        }) {
+            is PulseResult.Success -> Result.success(Unit)
             is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
         }
     }
@@ -8473,30 +8502,48 @@ class PulseRepositoryImpl constructor(
     override suspend fun myReportReasons(userId: String): Result<List<String>> =
         ownedPeerRequest { api.reportReasons(userId, it) }.map { page -> page.reasons.map { it.reason } }
 
-    override suspend fun invitePreview(code: String): Result<InvitePreview> =
-        when (val r = api.invitePreview(code, viewerId)) {
-            is PulseResult.Success -> Result.success(
-                InvitePreview(
-                    code = r.value.code,
-                    conversationId = r.value.conversationId,
-                    name = r.value.name,
-                    memberCount = r.value.memberCount,
-                    alreadyMember = r.value.alreadyMember,
-                ),
-            )
+    override fun boundGroupInvites(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun invitePreview(code: String): Result<InvitePreview> =
+                readSignedGroupInvite(binding, code)
+            override suspend fun joinReviewedGroupInvite(code: String, expectedRoom: String): Result<InviteJoinOutcome> =
+                joinSignedGroupInvite(binding, code, expectedRoom)
+            override suspend fun createReviewedGroupInvite(conversationId: String, regenerate: Boolean, reviewedCode: String?): Result<String> =
+                createSignedGroupInvite(binding, conversationId, regenerate, reviewedCode)
+            override suspend fun revokeReviewedGroupInvite(conversationId: String, reviewedCode: String): Result<Unit> =
+                revokeSignedGroupInvite(binding, conversationId, reviewedCode)
+        }
+    }
+
+    private suspend fun readSignedGroupInvite(binding: SignedGatewayBinding, code: String): Result<InvitePreview> {
+        val canonical = app.pulse.core.link.PulseDeepLink.inviteCode(code)
+            ?: return Result.failure(IllegalArgumentException("Invite code not valid."))
+        return when (val r = inSignedGateway(binding) { it.invitePreview(canonical, binding.account.owner) }) {
+            is PulseResult.Success -> Result.success(InvitePreview(r.value.code, r.value.conversationId, r.value.name,
+                r.value.memberCount, r.value.alreadyMember))
             is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
         }
-
-    override suspend fun joinInvite(code: String): Result<InviteJoinOutcome> =
-        when (val r = api.inviteJoin(code, viewerId ?: "")) {
+    }
+    private suspend fun joinSignedGroupInvite(binding: SignedGatewayBinding, code: String, expectedRoom: String): Result<InviteJoinOutcome> {
+        val canonical = app.pulse.core.link.PulseDeepLink.inviteCode(code)
+            ?: return Result.failure(IllegalArgumentException("Invite code not valid."))
+        if (expectedRoom.isBlank()) return Result.failure(IllegalArgumentException("Review the invite before joining."))
+        return when (val r = inSignedGateway(binding) { it.inviteJoin(canonical, binding.account.owner, expectedRoom) }) {
             is PulseResult.Success -> {
-                // Joining is acknowledged independently of a slower/failing inbox refresh.
                 scheduleConversationsRefresh()
-                if (r.value.conversationId.isBlank()) Result.failure(IllegalStateException("Couldn't identify the joined chat. Check Chats before retrying."))
-                else Result.success(InviteJoinOutcome(r.value.conversationId, r.value.alreadyMember))
+                Result.success(InviteJoinOutcome(r.value.conversationId, r.value.alreadyMember))
             }
             is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
         }
+    }
+
+    override suspend fun invitePreview(code: String): Result<InvitePreview> =
+        boundGroupInvites()?.invitePreview(code) ?: Result.failure(IllegalStateException("Sign in before opening the group link."))
+
+    override suspend fun joinInvite(code: String): Result<InviteJoinOutcome> =
+        Result.failure(IllegalStateException("Review the group link before joining."))
 
     override suspend fun channels(mineOnly: Boolean): Result<List<Channel>> =
         when (val r = api.channels(viewerId ?: "", mineOnly)) {

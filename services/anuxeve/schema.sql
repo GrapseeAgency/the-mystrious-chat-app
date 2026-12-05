@@ -679,6 +679,16 @@ CREATE TABLE IF NOT EXISTS native_group_members(
  PRIMARY KEY(room_id,account_id)
 );
 CREATE INDEX IF NOT EXISTS native_group_member_account ON native_group_members(account_id,room_id) WHERE left_at IS NULL;
+-- One expiring native link; only its HMAC-derived code's digest is stored.
+CREATE TABLE IF NOT EXISTS native_group_invites(
+ room_id text PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+ issued_by text NOT NULL REFERENCES accounts(id),
+ nonce text NOT NULL CHECK(nonce ~ '^[a-f0-9]{40}$'),
+ code_hash text NOT NULL UNIQUE CHECK(code_hash ~ '^[a-f0-9]{64}$'),
+ expires_at timestamptz NOT NULL,
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>=1)
+);
+
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_broadcast boolean NOT NULL DEFAULT false;
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS group_slow_mode_seconds integer NOT NULL DEFAULT 0
  CHECK(group_slow_mode_seconds IN (0,5,10,30,60,300));

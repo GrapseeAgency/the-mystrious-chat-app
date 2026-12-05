@@ -192,7 +192,13 @@ func (s *server) nativeRoom(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- v,err:=nativeSummary(ctx,tx,r.PathValue("room"),owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversation":v});return nil
+ room:=r.PathValue("room")
+ v,err:=nativeSummary(ctx,tx,room,owner);if err!=nil{return err}
+ if nativeGroupID(room){
+  link,expiry,e:=s.groupInviteCodeForAdmin(ctx,tx,owner,room);if e!=nil{return e}
+  if link!=""{v["inviteCode"]=link;v["inviteExpiresAt"]=expiry}
+ }
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversation":v});return nil
 }
 func (s *server) nativeCreateRoom(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()

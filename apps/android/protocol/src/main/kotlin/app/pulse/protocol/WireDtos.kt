@@ -375,6 +375,10 @@ data class GroupMutationAckDto(
 @Serializable
 data class InviteCodeDto(
     val inviteCode: String = "",
+    val inviteVersion: Int? = null,
+    val ownerId: String? = null,
+    val conversationId: String? = null,
+    val inviteExpiresAt: String? = null,
 )
 
 /** POST /api/conversations/{id}/members { requesterId, userIds[] } → { conversation, added[] }. */

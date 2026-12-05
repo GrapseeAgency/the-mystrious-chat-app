@@ -926,9 +926,10 @@ class JoinInviteViewModel @Inject constructor(private val repo: PulseRepository)
         loadJob?.cancel(); joinJob?.cancel()
         lease++
         boundCode = code
-        bound = repo.boundToCurrentAccount()
+        bound = repo.boundGroupInvites()
         owner = bound?.viewerId
-        load(code)
+        if (bound == null) _state.value = State(code = code, loading = false, error = "Sign in before opening the group link.")
+        else load(code)
         return lease
     }
 
@@ -941,7 +942,8 @@ class JoinInviteViewModel @Inject constructor(private val repo: PulseRepository)
     }
 
     private fun owns(ticket: Long, code: String, target: PulseRepository): Boolean =
-        ticket == lease && boundCode == code && bound === target && target.viewerId == owner
+        ticket == lease && boundCode == code && bound === target && target.viewerId == owner &&
+            target.attachmentSessionKey()?.let { it == repo.attachmentSessionKey() } == true
 
     fun load(code: String) {
         val target = bound ?: return
@@ -984,7 +986,7 @@ class JoinInviteViewModel @Inject constructor(private val repo: PulseRepository)
         joinJob = viewModelScope.launch {
             try {
                 if (!owns(ticket, code, target)) return@launch
-                val result = if (preview.alreadyMember) Result.success(InviteJoinOutcome(preview.conversationId, true)) else target.joinInvite(code)
+                val result = target.joinReviewedGroupInvite(code, preview.conversationId)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!owns(ticket, code, target)) return@launch
                 result.fold(
@@ -1099,7 +1101,10 @@ fun JoinInviteSheet(
                         }
                         Text(if (preview?.alreadyMember == true) "Open chat" else if (state.joining) "Joining…" else "Join group")
                     }
-                    state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 12.sp) }
+                    state.error?.let {
+                        Text(it, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+                        TextButton(enabled = !state.joining, onClick = { viewModel.load(code) }) { Text("Refresh invite") }
+                    }
                     TextButton(onClick = onDismiss) { Text("Not now") }
                 }
             }

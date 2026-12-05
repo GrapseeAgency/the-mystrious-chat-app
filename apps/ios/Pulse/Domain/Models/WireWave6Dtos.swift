@@ -138,6 +138,9 @@ public struct WireUnsubscribeResult: Codable, Sendable {
 /// GET /api/invite/{code}?userId= → { invite } - public preview leaking
 /// nothing beyond name/count/membership (404 = "no longer valid").
 public struct WireInvitePreview: Codable, Hashable, Sendable {
+    public var inviteVersion: Int? = nil
+    public var ownerId: String? = nil
+    public var expiresAt: String? = nil
     public let code: String?
     public let conversationId: String?
     public let isGroup: Bool?
@@ -152,6 +155,9 @@ public struct WireInvitePage: Codable, Sendable {
 
 /// POST /api/invite/{code}/join { userId } → { conversationId, alreadyMember }.
 public struct WireInviteJoinResult: Codable, Sendable {
+    public var inviteVersion: Int? = nil
+    public var ownerId: String? = nil
+    public var code: String? = nil
     public let conversationId: String
     public let alreadyMember: Bool?
 }

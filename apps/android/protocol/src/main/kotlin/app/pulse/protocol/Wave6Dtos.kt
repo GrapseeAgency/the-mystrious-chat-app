@@ -137,6 +137,9 @@ data class ReportReasonsPageDto(
 /** GET /api/invite/[code]?userId= → public preview (name + member count only). */
 @Serializable
 data class InvitePreviewDto(
+    val inviteVersion: Int? = null,
+    val ownerId: String? = null,
+    val expiresAt: String? = null,
     val code: String = "",
     val conversationId: String = "",
     val isGroup: Boolean = true,
@@ -153,6 +156,9 @@ data class InviteEnvelopeDto(
 /** POST /api/invite/[code]/join { userId } → idempotent join. */
 @Serializable
 data class InviteJoinResultDto(
+    val inviteVersion: Int? = null,
+    val ownerId: String? = null,
+    val code: String? = null,
     val conversationId: String = "",
     val alreadyMember: Boolean = false,
 )

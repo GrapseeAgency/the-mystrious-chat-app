@@ -45,6 +45,7 @@ struct GroupInfoView: View {
     @State private var slowModeOpen = false
     @State private var broadcastOpen = false
     @State private var inviteCode: String?
+    @State private var pendingInviteRevocation: String?
     @State private var inviteBusy = false
     @State private var surfaceEpoch: UUID?
     @State private var loadTicket = UUID()
@@ -374,7 +375,7 @@ struct GroupInfoView: View {
                     if let code = inviteCode {
                         LabeledContent("Code", value: code)
                         Button {
-                            PulseClipboard.copyText("pulse://invite/\(code)")
+                            PulseClipboard.copyGroupInvite(code)
                             session.toasts.show("Invite link copied")
                             PulseHaptics.tap()
                         } label: {
@@ -391,6 +392,10 @@ struct GroupInfoView: View {
                             }
                         }
                         .disabled(inviteBusy)
+                        if conversation.id.hasPrefix("g_") {
+                            Button("Disable link", role: .destructive) { pendingInviteRevocation = code }
+                                .disabled(inviteBusy)
+                        }
                     } else {
                         Button {
                             rotateInvite(regenerate: false)
@@ -403,6 +408,23 @@ struct GroupInfoView: View {
                         }
                         .disabled(inviteBusy)
                     }
+                    if conversation.id.hasPrefix("g_") {
+                        Text("New links last 30 days and work for accepted connections of a group admin.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                .confirmationDialog("Disable this group link?", isPresented: Binding(
+                    get: { pendingInviteRevocation != nil },
+                    set: { if !$0 { pendingInviteRevocation = nil } }
+                ), titleVisibility: .visible) {
+                    Button("Disable link", role: .destructive) {
+                        guard let code = pendingInviteRevocation else { return }
+                        pendingInviteRevocation = nil
+                        revokeInvite(code)
+                    }
+                    Button("Cancel", role: .cancel) { pendingInviteRevocation = nil }
+                } message: {
+                    Text("Anyone with this link will no longer be able to use it. Current members stay in the group.")
                 }
             }
 
@@ -853,11 +875,40 @@ struct GroupInfoView: View {
         inviteTask?.cancel(); inviteTask = nil; inviteBusy = false
         mutationGate.cancel(); mutationTask?.cancel(); mutationTask = nil; photoBusy = false
         photoReview = nil; photoItem = nil; showGroupPhotoPicker = false
+        pendingInviteRevocation = nil
+    }
+
+    private func revokeInvite(_ code: String) {
+        let room = conversation.id
+        guard isAdmin, inviteCode == code else { return }
+        let original = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room)
+        guard original != nil else { return }
+        mutate(request: { api, owner in
+            guard PulseProfileSignedScope(session.sessionGeneration, api, viewer: owner, subject: room) == original else {
+                throw CancellationError()
+            }
+            try await api.revokeReviewedGroupInvite(room, code: code)
+            return true
+        }, apply: { _ in
+            guard PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room) == original else {
+                throw CancellationError()
+            }
+            inviteCode = nil
+            session.toasts.show("Invite link disabled.")
+            reloadDetail()
+        })
     }
 
     private func rotateInvite(regenerate: Bool) {
         let epoch = session.sessionGeneration, api = session.api, owner = viewerId, ticket = UUID()
         guard surfaceEpoch == epoch, !inviteBusy, !busy, isAdmin else { return }
+        let reviewedCode = inviteCode
+        let scope = PulseProfileSignedScope(epoch, api, viewer: owner, subject: conversation.id)
+        guard scope != nil else { return }
+        func ownsLink() -> Bool {
+            PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: conversation.id) == scope &&
+                PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        }
         inviteTicket = ticket
         inviteBusy = true // claim before launching; two taps cannot enqueue two rotations
         loadTicket = UUID()
@@ -865,8 +916,9 @@ struct GroupInfoView: View {
             defer { if inviteTicket == ticket { inviteBusy = false; inviteTask = nil } }
             do {
                 guard surfaceEpoch == epoch, session.sessionGeneration == epoch, inviteTicket == ticket, !Task.isCancelled else { return }
-                let next = try await api.inviteCreate(conversation.id, requesterId: owner, regenerate: regenerate)
-                guard surfaceEpoch == epoch, session.sessionGeneration == epoch, inviteTicket == ticket, !Task.isCancelled else { return }
+                guard ownsLink() else { return }
+                let next = try await api.inviteCreate(conversation.id, requesterId: owner, regenerate: regenerate, reviewedCode: reviewedCode)
+                guard surfaceEpoch == epoch, session.sessionGeneration == epoch, inviteTicket == ticket, !Task.isCancelled, ownsLink() else { return }
                 loadTicket = UUID() // a pre-rotation detail load cannot restore the retired code
                 inviteCode = next
                 PulseHaptics.success()
@@ -1324,5 +1376,139 @@ struct MirrorNativeGroupPhotoEditor: View {
         request = nil
         task?.cancel(); task = nil
         review = nil; item = nil; showingPicker = false
+    }
+}
+
+
+/// The Mirror room sheet keeps join credentials in this admin-only
+/// presentation, never in its inbox model or cross-device clipboard.
+@MainActor
+struct MirrorNativeGroupInviteEditor: View {
+    @ObservedObject var session: PulseSession
+    let room: String
+
+    @Environment(\.scenePhase) private var phase
+    @State private var loaded = false
+    @State private var code: String?
+    @State private var note: String?
+    @State private var confirming: LinkAction?
+    @State private var token: UUID?
+    @State private var actionTask: Task<Void, Never>?
+    @State private var refresh = UUID()
+
+    private enum LinkAction {
+        case create, replace(String), revoke(String)
+    }
+    private struct ReadKey: Equatable {
+        let scope: PulseProfileSignedScope?
+        let active: Bool
+        let refresh: UUID
+    }
+    private var key: ReadKey {
+        let api = session.api
+        let signed = session.ready && PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+        return ReadKey(scope: signed ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: room) : nil,
+                       active: phase == .active && session.isForeground, refresh: refresh)
+    }
+
+    var body: some View {
+        let attempt = key
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Invite link").font(.subheadline.weight(.semibold))
+            if !loaded {
+                if let note {
+                    Text(note).font(.footnote).foregroundStyle(.secondary)
+                    Button("Reload link") { refresh = UUID() }
+                } else {
+                    ProgressView().controlSize(.small).accessibilityLabel("Checking the group link")
+                }
+            } else if let code {
+                Button("Copy link") {
+                    guard attempt == key, attempt.active, attempt.scope != nil else { return }
+                    PulseClipboard.copyGroupInvite(code)
+                    note = "Invite link copied."
+                }.disabled(token != nil)
+                HStack {
+                    Button("Replace link") { confirming = .replace(code) }
+                    Button("Disable link", role: .destructive) { confirming = .revoke(code) }
+                }.disabled(token != nil)
+                if let note { Text(note).font(.footnote).foregroundStyle(.secondary) }
+            } else {
+                Button("Create invite link") { perform(.create) }.disabled(token != nil)
+                Text("New links last 30 days and work for accepted connections of a group admin.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .task(id: attempt) {
+            code = nil; loaded = false; note = nil
+            guard attempt.active, attempt.scope != nil else { return }
+            let api = session.api
+            do {
+                let detail = try await api.conversationDetail(id: room, userId: api.userId, rejectsRedirects: true)
+                guard !Task.isCancelled, attempt == key else { return }
+                guard detail.members.contains(where: { $0.id == api.userId && $0.role == "admin" }) else {
+                    note = "Only current group admins can manage this link."
+                    return
+                }
+                code = detail.inviteCode
+                loaded = true
+            } catch {
+                if !Task.isCancelled, attempt == key { note = "Could not check the current group link." }
+            }
+        }
+        .onChange(of: attempt.scope) { _, _ in cancel() }
+        .onChange(of: attempt.active) { _, active in if !active { cancel() } }
+        .onDisappear { cancel() }
+        .confirmationDialog("Change the current link?", isPresented: Binding(
+            get: { confirming != nil }, set: { if !$0 { confirming = nil } }
+        ), titleVisibility: .visible) {
+            if let action = confirming {
+                switch action {
+                case .replace:
+                    Button("Replace link", role: .destructive) { confirming = nil; perform(action) }
+                case .revoke:
+                    Button("Disable link", role: .destructive) { confirming = nil; perform(action) }
+                case .create: EmptyView()
+                }
+            }
+            Button("Cancel", role: .cancel) { confirming = nil }
+        } message: {
+            Text("The old link will stop working. Current members stay in the group.")
+        }
+    }
+
+    private func perform(_ action: LinkAction) {
+        let original = key
+        guard loaded, original.active, original.scope != nil, token == nil else { return }
+        let api = session.api, request = UUID()
+        token = request
+        actionTask = Task { @MainActor in
+            defer { if token == request { token = nil; actionTask = nil } }
+            do {
+                let next: String?
+                switch action {
+                case .create:
+                    next = try await api.inviteCreate(room, requesterId: api.userId, regenerate: false)
+                case .replace(let previous):
+                    next = try await api.inviteCreate(room, requesterId: api.userId, regenerate: true, reviewedCode: previous)
+                case .revoke(let previous):
+                    try await api.revokeReviewedGroupInvite(room, code: previous)
+                    next = nil
+                }
+                guard !Task.isCancelled, token == request, original == key else { return }
+                code = next
+                note = next == nil ? "Invite link disabled." : "Invite link ready."
+            } catch {
+                guard !Task.isCancelled, token == request, original == key else { return }
+                code = nil; loaded = false
+                note = "The link change was not confirmed. Reload the current link before trying again."
+            }
+        }
+    }
+
+    private func cancel() {
+        token = nil
+        actionTask?.cancel(); actionTask = nil
+        confirming = nil; code = nil; loaded = false
     }
 }

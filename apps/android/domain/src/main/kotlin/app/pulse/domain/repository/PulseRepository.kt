@@ -953,6 +953,10 @@ interface PulseRepository {
 
     /** POST /api/conversations/{id}/invite - admin-only lazy create / regenerate → the code. */
     suspend fun createGroupInvite(conversationId: String, regenerate: Boolean): Result<String>
+    suspend fun createReviewedGroupInvite(conversationId: String, regenerate: Boolean, reviewedCode: String?): Result<String> =
+        createGroupInvite(conversationId, regenerate)
+    suspend fun revokeReviewedGroupInvite(conversationId: String, reviewedCode: String): Result<Unit> =
+        Result.failure(IllegalStateException("Invite revocation is unavailable."))
 
     /** PATCH /api/conversations/{id}/disappearing { ttlSeconds } - presets 0/86400/604800/2592000. */
     suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int): Result<Int>
@@ -1312,7 +1316,10 @@ interface PulseRepository {
     suspend fun myReportReasons(userId: String): Result<List<String>>
 
     /** GET /api/invite/{code}?userId= - public preview (name + member count only). */
+    fun boundGroupInvites(): PulseRepository? = null
     suspend fun invitePreview(code: String): Result<InvitePreview>
+    suspend fun joinReviewedGroupInvite(code: String, expectedRoom: String): Result<InviteJoinOutcome> =
+        Result.failure(IllegalStateException("Reopen the group link to review it."))
 
     /** POST /api/invite/{code}/join { userId } - idempotent join. */
     suspend fun joinInvite(code: String): Result<InviteJoinOutcome>

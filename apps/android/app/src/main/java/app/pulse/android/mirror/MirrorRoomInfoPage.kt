@@ -617,6 +617,7 @@ internal fun MirrorRoomInfoPage(
     var ttlPending by remember { mutableStateOf(false) }
     var slowPending by remember { mutableStateOf(false) }
     var invitePending by remember { mutableStateOf(false) }
+    var reviewedInviteRevocation by remember(conversationId, viewerId) { mutableStateOf<String?>(null) }
     var photoBusy by remember { mutableStateOf(false) }
     val photoGate = remember(repository, conversationId) { RoomControlGate { repository.attachmentSessionKey() } }
     var photoTicket by remember(photoGate) { mutableStateOf<RoomControlGate.Ticket?>(null) }
@@ -905,22 +906,44 @@ internal fun MirrorRoomInfoPage(
         showNote("Invite link copied", false)
     }
 
-    fun createInvite() {
+    fun changeInvite(reviewed: String? = null, revoke: Boolean = false) {
         if (invitePending) return
+        val signed = repository.boundGroupInvites() ?: return
+        val origin = signed.attachmentSessionKey() ?: return
+        fun owns() = signed.viewerId == viewerId && signed.attachmentSessionKey() == origin && repository.attachmentSessionKey() == origin
+        if (!owns()) return
         metaTicket++
         invitePending = true
         scope.launch {
-            val res = repositoryResult { repository.createGroupInvite(conversationId, false) }
-            metaTicket++
-            invitePending = false
-            res.onSuccess { code ->
-                copyInvite(code)
-            }.onFailure {
-                showNote(it.message ?: "Could not create the invite link", true)
+            try {
+                val note = if (revoke) {
+                    signed.revokeReviewedGroupInvite(conversationId, requireNotNull(reviewed)).getOrThrow()
+                    "Invite link disabled."
+                } else {
+                    val code = signed.createReviewedGroupInvite(conversationId, reviewed != null, reviewed).getOrThrow()
+                    if (owns()) copyInvite(code)
+                    if (reviewed != null) "New link copied. The old link no longer works." else "Invite link ready."
+                }
+                if (owns()) showNote(note, false)
+            } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
+                if (owns()) showNote(failure.message ?: "The link change couldn't be confirmed.", true)
+            } finally {
+                invitePending = false
+                if (owns()) { metaTicket++; refreshMeta(); onChanged() }
             }
-            refreshMeta()
-            onChanged()
         }
+    }
+    reviewedInviteRevocation?.let { reviewed ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { reviewedInviteRevocation = null },
+            title = { Text("Disable this group link?") },
+            text = { Text("Anyone with this link will no longer be able to use it. Current members stay in the group.") },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = {
+                reviewedInviteRevocation = null
+                changeInvite(reviewed, revoke = true)
+            }) { Text("Disable link") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { reviewedInviteRevocation = null }) { Text("Cancel") } },
+        )
     }
 
     fun setMemberRole(userId: String, promote: Boolean) {
@@ -1701,7 +1724,7 @@ internal fun MirrorRoomInfoPage(
                                                 role = Role.Button,
                                             ) {
                                                 val code = m.inviteCode
-                                                if (code != null) copyInvite(code) else createInvite()
+                                                if (code != null) copyInvite(code) else changeInvite()
                                             }
                                             .padding(horizontal = 10.dp, vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically,
@@ -1722,6 +1745,19 @@ internal fun MirrorRoomInfoPage(
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                         )
+                                    }
+                                }
+                            }
+
+                            if (m.isAdmin && conversationId.startsWith("g_")) {
+                                m.inviteCode?.let { reviewed ->
+                                    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.End) {
+                                        androidx.compose.material3.TextButton(enabled = !invitePending, onClick = { changeInvite(reviewed) }) {
+                                            Text("Replace link")
+                                        }
+                                        androidx.compose.material3.TextButton(enabled = !invitePending, onClick = { reviewedInviteRevocation = reviewed }) {
+                                            Text("Disable link")
+                                        }
                                     }
                                 }
                             }

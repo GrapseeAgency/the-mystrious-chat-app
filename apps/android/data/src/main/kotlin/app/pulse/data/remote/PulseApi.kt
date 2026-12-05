@@ -3052,16 +3052,37 @@ class PulseApi(
         get(
             "/api/invite/" + java.net.URLEncoder.encode(code, "UTF-8") +
                 (userId?.let { "?userId=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""),
+            fresh = true,
         ) {
-            PulseJson.decodeFromString(InviteEnvelopeDto.serializer(), it).invite ?: InvitePreviewDto()
+            val preview = PulseJson.decodeFromString(InviteEnvelopeDto.serializer(), it).invite
+                ?: throw kotlinx.serialization.SerializationException("The invite could not be confirmed.")
+            if (preview.conversationId.startsWith("g_")) {
+                check(preview.inviteVersion == 1 && preview.ownerId == userId && preview.code == code &&
+                    preview.isGroup && preview.memberCount in 1..250 &&
+                    preview.expiresAt?.let { date -> runCatching { java.time.Instant.parse(date) }.isSuccess } == true) {
+                    "The reviewed invite did not match this account."
+                }
+            }
+            preview
         }
 
-    /** POST /api/invite/[code]/join { userId } → { conversationId, alreadyMember }. */
-    suspend fun inviteJoin(code: String, userId: String): PulseResult<InviteJoinResultDto> =
+    /** POST /api/invite/[code]/join, with the exact group reviewed on this screen. */
+    suspend fun inviteJoin(code: String, userId: String, expectedRoom: String? = null): PulseResult<InviteJoinResultDto> =
         post(
             "/api/invite/" + java.net.URLEncoder.encode(code, "UTF-8") + "/join",
-            jsonOf("userId" to userId),
-        ) { PulseJson.decodeFromString(InviteJoinResultDto.serializer(), it) }
+            buildJsonObject {
+                put("userId", userId)
+                if (expectedRoom?.startsWith("g_") == true) put("expectedRoomId", expectedRoom)
+            },
+        ) {
+            val outcome = PulseJson.decodeFromString(InviteJoinResultDto.serializer(), it)
+            if (expectedRoom != null) check(outcome.conversationId == expectedRoom) { "The joined chat did not match the preview." }
+            if (outcome.conversationId.startsWith("g_"))
+                check(outcome.inviteVersion == 1 && outcome.ownerId == userId && outcome.code == code) {
+                    "The membership receipt did not match this invite and account."
+                }
+            outcome
+        }
 
     /** GET /api/channels?userId=[&mine=1] - directory with viewer-aware flags. */
     suspend fun channels(userId: String, mineOnly: Boolean): PulseResult<ChannelsPageDto> =
@@ -4257,16 +4278,34 @@ class PulseApi(
         }
 
     /** POST /api/conversations/{id}/invite { requesterId, regenerate? } - admin-only lazy create/regenerate. */
-    suspend fun createInvite(conversationId: String, requesterId: String, regenerate: Boolean): PulseResult<InviteCodeDto> =
+    suspend fun createInvite(conversationId: String, requesterId: String, regenerate: Boolean, reviewedCode: String? = null): PulseResult<InviteCodeDto> =
         post(
             "/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8") + "/invite",
-            jsonOf("requesterId" to requesterId, "regenerate" to regenerate),
+            buildJsonObject {
+                put("requesterId", requesterId); put("regenerate", regenerate)
+                if (conversationId.startsWith("g_") && reviewedCode != null) put("expectedCode", reviewedCode)
+            },
         ) {
             val result = PulseJson.decodeFromString(InviteCodeDto.serializer(), it)
             val code = app.pulse.core.link.PulseDeepLink.inviteCode(result.inviteCode)
                 ?.takeIf { normalized -> result.inviteCode.trim().equals(normalized, ignoreCase = true) }
                 ?: throw kotlinx.serialization.SerializationException("Invite link was not confirmed")
+            if (conversationId.startsWith("g_")) {
+                check(result.inviteVersion == 1 && result.ownerId == requesterId && result.conversationId == conversationId &&
+                    result.inviteExpiresAt?.let { date -> runCatching { java.time.Instant.parse(date) }.isSuccess } == true) {
+                    "The group invite receipt did not match this account and group."
+                }
+            }
             result.copy(inviteCode = code)
+        }
+
+    suspend fun revokeReviewedGroupInvite(room: String, owner: String, code: String): PulseResult<Unit> =
+        deleteWithJson("/api/conversations/$room/invite", jsonOf("requesterId" to owner, "expectedCode" to code)) { raw ->
+            val receipt = PulseJson.parseToJsonElement(raw) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Invite revocation could not be confirmed.")
+            check(receipt["inviteVersion"] == JsonPrimitive(1) && receipt["ownerId"] == JsonPrimitive(owner) &&
+                receipt["conversationId"] == JsonPrimitive(room) && receipt["ok"] == JsonPrimitive(true) &&
+                receipt["revoked"] == JsonPrimitive(true)) { "Invite revocation did not match this group." }
         }
 
     /** PATCH /api/conversations/{id}/disappearing { userId, ttlSeconds } - any participant; presets 0/1d/7d/30d. */

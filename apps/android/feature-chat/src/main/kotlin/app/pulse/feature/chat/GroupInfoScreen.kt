@@ -132,6 +132,7 @@ class GroupInfoViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private var metaReadTicket = 0L
+    private var metaReviewEpoch: String? = null
 
     fun load() {
         if (_state.value.ttlPending) return
@@ -142,6 +143,7 @@ class GroupInfoViewModel @Inject constructor(
         viewModelScope.launch {
             val meta = repo.groupMeta(conversationId).getOrNull()
             if (metaReadTicket == ticket && repo.viewerId == owner && repo.attachmentSessionKey() == epoch) {
+                metaReviewEpoch = epoch.takeIf { meta != null }
                 _state.value = _state.value.copy(loading = false, meta = meta)
             }
         }
@@ -255,14 +257,43 @@ class GroupInfoViewModel @Inject constructor(
         }
     }
 
+    private val _inviteBusy = MutableStateFlow(false)
+    val inviteBusy: StateFlow<Boolean> = _inviteBusy.asStateFlow()
+
     fun createInvite(regenerate: Boolean) {
+        val reviewed = _state.value.meta?.inviteCode
+        runInviteChange { signed ->
+            signed.createReviewedGroupInvite(conversationId, regenerate, reviewed).getOrThrow()
+            if (regenerate) "Invite link replaced. The old link no longer works." else "Invite link ready."
+        }
+    }
+
+    fun revokeInvite(reviewed: String) {
+        if (_state.value.meta?.inviteCode != reviewed) return
+        runInviteChange { signed ->
+            signed.revokeReviewedGroupInvite(conversationId, reviewed).getOrThrow()
+            "Invite link disabled."
+        }
+    }
+
+    private fun runInviteChange(action: suspend (PulseRepository) -> String) {
+        val signed = repo.boundGroupInvites() ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
+        if (_inviteBusy.value || _state.value.meta?.isAdmin != true || metaReviewEpoch != epoch) return
+        _inviteBusy.value = true
         viewModelScope.launch {
-            runCatching { repo.createGroupInvite(conversationId, regenerate) }
-                .onSuccess { code ->
-                    notify(if (regenerate) "Invite link regenerated - the old one is dead" else "Invite link ready")
+            try {
+                if (repo.attachmentSessionKey() != epoch) return@launch
+                val message = action(signed)
+                if (repo.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch) { notify(message); load() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                if (repo.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch) {
+                    notify(failure.message ?: "The link change was not confirmed.", isError = true)
                     load()
                 }
-                .onFailure { notify(it.message ?: "Couldn't create the invite link", isError = true) }
+            } finally { _inviteBusy.value = false }
         }
     }
 
@@ -615,6 +646,15 @@ fun GroupInfoScreen(
     val automations by viewModel.automations.collectAsStateWithLifecycle()
     val webhooks by viewModel.webhooks.collectAsStateWithLifecycle()
     val photoBusy by viewModel.photoBusy.collectAsStateWithLifecycle()
+    val inviteBusy by viewModel.inviteBusy.collectAsStateWithLifecycle()
+    var revokeInviteCode by remember(viewModel.conversationId) { mutableStateOf<String?>(null) }
+    revokeInviteCode?.let { reviewed ->
+        AlertDialog(onDismissRequest = { revokeInviteCode = null },
+            title = { Text("Disable this group link?") },
+            text = { Text("Anyone with this link will no longer be able to use it. Current members stay in the group.") },
+            confirmButton = { TextButton(onClick = { revokeInviteCode = null; viewModel.revokeInvite(reviewed) }) { Text("Disable link") } },
+            dismissButton = { TextButton(onClick = { revokeInviteCode = null }) { Text("Cancel") } })
+    }
     // R2-C item 1 - the DM room-info surface (conv theme + mute state).
     val convThemes by viewModel.convThemes.collectAsStateWithLifecycle()
     val globalWallpaper by viewModel.globalWallpaper.collectAsStateWithLifecycle()
@@ -909,13 +949,13 @@ fun GroupInfoScreen(
                                 Text("Invite link", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                                 Spacer(Modifier.weight(1f))
                                 if (meta?.inviteCode != null) {
-                                    TextButton(onClick = { viewModel.createInvite(regenerate = true) }) {
+                                    TextButton(enabled = !inviteBusy, onClick = { viewModel.createInvite(regenerate = true) }) {
                                         Icon(PulseIcons.Sparkle, contentDescription = null, modifier = Modifier.size(14.dp))
                                         Spacer(Modifier.width(4.dp))
                                         Text("Regenerate", fontSize = 12.sp)
                                     }
                                 } else {
-                                    Button(onClick = { viewModel.createInvite(regenerate = false) }) {
+                                    Button(enabled = !inviteBusy, onClick = { viewModel.createInvite(regenerate = false) }) {
                                         Text("Create", fontSize = 12.sp)
                                     }
                                 }
@@ -938,7 +978,7 @@ fun GroupInfoScreen(
                                             overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier.weight(1f),
                                         )
-                                        TextButton(onClick = {
+                                        TextButton(enabled = !inviteBusy, onClick = {
                                             app.pulse.ui.text.SensitiveClipboard.copy(copyContext, "invite-code", "pulse://invite/$code")
                                             scope.launch { snackbar.showSnackbar("Invite link copied", withDismissAction = false) }
                                         }) {
@@ -948,7 +988,16 @@ fun GroupInfoScreen(
                                         }
                                     }
                                 }
+                                if (viewModel.conversationId.startsWith("g_")) {
+                                    TextButton(enabled = !inviteBusy, onClick = { revokeInviteCode = code }) {
+                                        Text("Disable link")
+                                    }
+                                }
                             }
+                            if (viewModel.conversationId.startsWith("g_")) Text(
+                                "New links last 30 days and work for accepted connections of a group admin.",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                         }
                     }
                 }

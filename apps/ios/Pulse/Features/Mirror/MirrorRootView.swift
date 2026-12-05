@@ -4130,9 +4130,10 @@ struct MirrorRoomSheetView: View {
             MirrorPanel(title: row.isGroup ? "Group info" : "Chat info") {
                 MirrorPanelScroll {
                     if row.isGroup, row.id.hasPrefix("g_") {
+                        let admin = memberRows.contains { $0.id == session.viewer?.id && $0.role == "admin" }
                         MirrorNativeGroupPhotoEditor(session: session, room: row.id, title: row.title, currentPhoto: row.groupPhoto,
-                            canEdit: memberRows.contains { $0.id == session.viewer?.id && $0.role == "admin" },
-                            onChanged: onSent)
+                            canEdit: admin, onChanged: onSent)
+                        if admin { MirrorNativeGroupInviteEditor(session: session, room: row.id) }
                     }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     ForEach(memberRows, id: \.id) { member in

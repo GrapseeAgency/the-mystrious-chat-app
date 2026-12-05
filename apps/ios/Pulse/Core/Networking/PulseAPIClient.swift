@@ -1069,13 +1069,14 @@ public struct PulseAPIClient: Sendable {
     /// GET /api/conversations/{id}?userId= - one conversation. The detail is
     /// a superset of the summary shape; the tolerant envelope handles both
     /// the {conversation: …} wrapper and the bare object.
-    public func conversationDetail(id: String, userId: String) async throws -> WireConversationSummary {
+    public func conversationDetail(id: String, userId: String, rejectsRedirects: Bool = false) async throws -> WireConversationSummary {
         guard !id.isEmpty, !userId.isEmpty, userId == self.userId else {
             throw Failure(kind: .validation, message: "The room session changed. Reopen the chat before refreshing it.")
         }
-        var request = URLRequest(url: url("/api/conversations/\(q(id))?userId=\(q(userId))"))
+        var request = URLRequest(url: url("/api/conversations/\(q(id))?userId=\(q(userId))"),
+                                 cachePolicy: rejectsRedirects ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy)
         request.httpMethod = "GET"
-        let data = try await send(request)
+        let data = try await send(request, rejectsRedirects: rejectsRedirects)
         let detail = try WireConversationEnvelope.extract(from: data)
         guard detail.id == id, !userId.isEmpty, detail.members.contains(where: { $0.id == userId }) else {
             throw Failure(kind: .server, message: "The room response did not confirm your membership in this chat.")
@@ -2174,19 +2175,46 @@ public struct PulseAPIClient: Sendable {
         return result
     }
 
-    /// GET /api/invite/{code}?userId= → { invite } (404 = no longer valid).
-    public func invitePreview(code: String) async throws -> WireInvitePreview {
-        let encoded = code.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? code
-        let page: WireInvitePage = try await get("/api/invite/\(encoded)?userId=\(userId)")
-        return page.invite
+    private func checkedInviteCode(_ code: String) throws -> String {
+        let normalized = code.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        guard normalized.range(of: #"^[A-Z0-9]{4,16}$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .notFound, message: "This invite link is not valid.")
+        }
+        return normalized
     }
 
-    /// POST /api/invite/{code}/join { userId } → { conversationId,
-    /// alreadyMember } (idempotent - already a member joins nothing).
-    public func joinInvite(code: String) async throws -> WireInviteJoinResult {
-        let encoded = code.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? code
-        let data = try await postRaw("/api/invite/\(encoded)/join", body: ["userId": userId])
-        return try decoder.decode(WireInviteJoinResult.self, from: data)
+    /// Signed preview; the group is not accepted from another account or a redirect.
+    public func invitePreview(code: String) async throws -> WireInvitePreview {
+        let selected = try checkedInviteCode(code)
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in to open the link.") }
+        let request = URLRequest(url: url("/api/invite/\(selected)?userId=\(q(userId))"), cachePolicy: .reloadIgnoringLocalCacheData)
+        let data = try await send(request, rejectsRedirects: true)
+        let preview = try decoder.decode(WireInvitePage.self, from: data).invite
+        if preview.conversationId?.hasPrefix("g_") == true {
+            guard preview.inviteVersion == 1, preview.ownerId == userId, preview.code == selected, preview.isGroup == true,
+                  let count = preview.memberCount, (1...250).contains(count), PulseFormat.date(preview.expiresAt ?? "") != nil else {
+                throw Failure(kind: .server, message: "The invite did not match this account.")
+            }
+        }
+        return preview
+    }
+
+    /// Idempotent for an active member; joining never substitutes another group.
+    public func joinInvite(code: String, expectedRoom: String? = nil) async throws -> WireInviteJoinResult {
+        let selected = try checkedInviteCode(code)
+        guard authToken?.isEmpty == false, !userId.isEmpty, let expectedRoom, !expectedRoom.isEmpty else {
+            throw Failure(kind: .validation, message: "Review the group before joining.")
+        }
+        var payload = ["userId": userId]
+        if expectedRoom.hasPrefix("g_") { payload["expectedRoomId"] = expectedRoom }
+        let data = try await postRaw("/api/invite/\(selected)/join", body: payload, rejectsRedirects: true)
+        let receipt = try decoder.decode(WireInviteJoinResult.self, from: data)
+        guard receipt.conversationId == expectedRoom,
+              !expectedRoom.hasPrefix("g_") || (receipt.inviteVersion == 1 && receipt.ownerId == userId &&
+                receipt.code == selected && receipt.alreadyMember != nil) else {
+            throw Failure(kind: .server, message: "The membership receipt did not match the group you reviewed.")
+        }
+        return receipt
     }
 
     private struct FolderReceipt: Decodable {
@@ -4081,16 +4109,39 @@ public struct PulseAPIClient: Sendable {
     /// admin-only lazy-create/rotate → { inviteCode }. The shareable link is
     /// "pulse://invite/<code>" (deep-link F-DL) with the web's /join/<code>
     /// shape mirrored by JoinInviteSheet.
-    public func inviteCreate(_ conversationId: String, requesterId: String, regenerate: Bool) async throws -> String {
-        let data = try await postRaw(
-            "/api/conversations/\(q(conversationId))/invite",
-            body: ["requesterId": requesterId, "regenerate": regenerate],
-        )
+    public func inviteCreate(_ conversationId: String, requesterId: String, regenerate: Bool,
+                             reviewedCode: String? = nil) async throws -> String {
+        guard authToken?.isEmpty == false, !userId.isEmpty, requesterId == userId else {
+            throw Failure(kind: .auth, message: "Sign in again to manage this group link.")
+        }
+        let native = conversationId.hasPrefix("g_")
+        var body: [String: Any] = ["requesterId": requesterId, "regenerate": regenerate]
+        if native && regenerate {
+            guard let reviewedCode else { throw Failure(kind: .validation, message: "Review the current group link before replacing it.") }
+            body["expectedCode"] = reviewedCode
+        }
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/invite", body: body, rejectsRedirects: true)
         let decoded = try envelope(WireInviteCode.self, from: data)
-        guard let code = decoded.inviteCode, !code.isEmpty else {
-            throw Failure(kind: .validation, message: "Invite response missing the code")
+        guard let code = decoded.inviteCode, (try? checkedInviteCode(code)) == code,
+              !native || (decoded.inviteVersion == 1 && decoded.ownerId == userId && decoded.conversationId == conversationId &&
+                  PulseFormat.date(decoded.inviteExpiresAt ?? "") != nil) else {
+            throw Failure(kind: .server, message: "The group invite was not confirmed.")
         }
         return code
+    }
+
+    func revokeReviewedGroupInvite(_ room: String, code: String) async throws {
+        let exact = try checkedInviteCode(code)
+        guard room.hasPrefix("g_"), code == exact, !userId.isEmpty, authToken?.isEmpty == false else {
+            throw Failure(kind: .validation, message: "Review the current group link before disabling it.")
+        }
+        struct Receipt: Decodable { let inviteVersion: Int; let ownerId: String; let conversationId: String; let ok: Bool; let revoked: Bool }
+        let data = try await deleteRaw("/api/conversations/\(q(room))/invite",
+            body: ["requesterId": userId, "expectedCode": exact], rejectsRedirects: true)
+        let result = try decoder.decode(Receipt.self, from: data)
+        guard result.inviteVersion == 1, result.ownerId == userId, result.conversationId == room, result.ok, result.revoked else {
+            throw Failure(kind: .server, message: "Invite revocation could not be confirmed.")
+        }
     }
 
     /// PATCH /api/conversations/{id}/disappearing { userId, ttlSeconds } -
