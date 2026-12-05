@@ -2337,11 +2337,16 @@ private struct AnuxeveSupportPanel:View{
       Button("Older requests"){Task{await load(nil,cursor:next)}}.disabled(busy)
      }
     }
-    if data != nil{
+    // Draft and preview an issue locally, even if support hasn't loaded.
+    Group{
      if category != "issue"{
       Button("Report an issue"){category="issue"}.buttonStyle(.bordered).disabled(busy || unresolved != nil)
      }else{
       Text("Describe what happened, what you expected, and how to reproduce it. Only the text you enter is sent. Don’t include passwords or recovery codes.")
+       .font(.caption).foregroundStyle(.secondary)
+     }
+     if data == nil {
+      Text("You can write a draft now. Reconnect and load support before sending.")
        .font(.caption).foregroundStyle(.secondary)
      }
      Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy || unresolved != nil)
@@ -2355,7 +2360,10 @@ private struct AnuxeveSupportPanel:View{
                                message:requestMessage.trimmingCharacters(in:.whitespacesAndNewlines))
       }else{Task{await write("create")}}
      }.buttonStyle(.borderedProminent).tint(accent)
-      .disabled(busy || !canConfirmMessages || subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||requestMessage.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||subject.unicodeScalars.count>120||requestMessage.unicodeScalars.count>2000)
+      .disabled(busy || unresolved != nil || scenePhase != .active || (category != "issue" && !canConfirmMessages) ||
+               subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty ||
+               requestMessage.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty ||
+               subject.unicodeScalars.count>120 || requestMessage.unicodeScalars.count>2000)
     }
    }
    if busy{
@@ -2375,6 +2383,9 @@ private struct AnuxeveSupportPanel:View{
     ScrollView{
      VStack(alignment:.leading,spacing:12){
       Text("This goes to the Anuxeve support team. No logs or screenshots are attached.").font(.footnote)
+      if !canConfirmMessages {
+       Text("Reconnect and load support before sending.").font(.footnote).foregroundStyle(.secondary)
+      }
       Text(report.subject).font(.headline)
       Text(report.message).font(.body).textSelection(.enabled)
      }.frame(maxWidth:.infinity,alignment:.leading).padding()
@@ -2383,7 +2394,8 @@ private struct AnuxeveSupportPanel:View{
     .toolbar{
      ToolbarItem(placement:.cancellationAction){Button("Keep editing"){issueReview=nil}}
      ToolbarItem(placement:.confirmationAction){
-      Button("Send"){issueReview=nil;Task{await write("create",report:report)}}.accessibilityLabel("Send issue report")
+      Button("Send"){issueReview=nil;Task{await write("create",report:report)}}
+       .disabled(busy || !canConfirmMessages).accessibilityLabel("Send issue report")
      }
     }
    }

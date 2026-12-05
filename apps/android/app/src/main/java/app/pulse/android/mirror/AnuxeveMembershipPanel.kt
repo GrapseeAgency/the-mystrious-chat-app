@@ -392,6 +392,8 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   }
   LaunchedEffect(phase){if(!phase.isAtLeast(Lifecycle.State.RESUMED)){closeReview=null;confirmForget=false;issueReview=null}}
   LaunchedEffect(bound){reloadJournal();load(null)}
+  val supportsRecovery=data?.messageReceiptVersion==1&&data?.recoveryVersion==1
+  val canConfirmMessages=supportsRecovery&&journalReady&&unresolved==null&&phase.isAtLeast(Lifecycle.State.RESUMED)
   val shape = RoundedCornerShape(16.dp)
   if(current())Column(
    modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
@@ -419,8 +421,6 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    )
    val linkColors=ButtonDefaults.textButtonColors(contentColor=BotanicalChrome.accent,disabledContentColor=BotanicalChrome.muted)
    val ticket=data?.ticket
-   val supportsRecovery=data?.messageReceiptVersion==1&&data?.recoveryVersion==1
-   val canConfirmMessages=supportsRecovery&&journalReady&&unresolved==null&&phase.isAtLeast(Lifecycle.State.RESUMED)
    if(!journalReady&&!busy){
     Text("Support send recovery is unavailable on this device.",color=BotanicalChrome.muted)
     TextButton(onClick={scope.launch{reloadJournal()}}){Text("Retry opening recovery")}
@@ -446,7 +446,9 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null,next)}}){Text("Older requests")}
      }
     }
-    if(data!=null){
+    // Drafting and reviewing don't need a network response. Sending still
+    // requires the authenticated support capabilities and recovery journal.
+    run {
      Text(if (category == "issue") "Report an issue" else "Contact support", style = MaterialTheme.typography.titleSmall,
       color = BotanicalChrome.text)
      if(category!="issue"){
@@ -455,10 +457,15 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       Text("Describe what happened, what you expected, and how to reproduce it. Only the text you enter is sent. Don’t include passwords or recovery codes.",
        color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
      }
+     if(data==null){
+      Text("You can write a draft now. Reconnect and load support before sending.",
+       color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+     }
      listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy&&unresolved==null,colors=profileBotanicalChipColors())}}}
      OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy&&unresolved==null,colors=fieldColors,modifier=Modifier.fillMaxWidth())
      OutlinedTextField(value=requestBody,onValueChange={if(it.length<=2000)requestBody=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&canConfirmMessages&&subject.isNotBlank()&&requestBody.isNotBlank(),colors=actionColors,onClick={
+     Button(enabled=!busy&&unresolved==null&&(category=="issue"||canConfirmMessages)&&
+      phase.isAtLeast(Lifecycle.State.RESUMED)&&subject.isNotBlank()&&requestBody.isNotBlank(),colors=actionColors,onClick={
       if(category=="issue")issueReview=SupportIssueReview(subject.trim(),requestBody.trim()) else submit("create")
      }){Text(if(category=="issue") "Review issue report" else "Submit request")}
     }
@@ -510,11 +517,12 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     text={
      Column(Modifier.heightIn(max=280.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
       Text("This goes to the Anuxeve support team. No logs or screenshots are attached.")
+      if(!canConfirmMessages)Text("Reconnect and load support before sending.")
       Text(report.subject,style=MaterialTheme.typography.titleSmall)
       Text(report.body,style=MaterialTheme.typography.bodyMedium)
      }
     },
-    confirmButton={TextButton(enabled=!busy,onClick={issueReview=null;submit("create",report)}){Text("Send issue report")}},
+    confirmButton={TextButton(enabled=!busy&&canConfirmMessages,onClick={issueReview=null;submit("create",report)}){Text("Send issue report")}},
     dismissButton={TextButton(onClick={issueReview=null}){Text("Keep editing")}},
    )
   }
