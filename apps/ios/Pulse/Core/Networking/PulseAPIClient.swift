@@ -152,9 +152,9 @@ public struct PulseAPIClient: Sendable {
     // Service detection is intentionally unauthenticated. Credentials
     // are used only on the account-owned API once a Go origin is confirmed.
     func anuxeveGoBackend() async -> Bool? {
-        var request=URLRequest(url:url("/api/health"));request.timeoutInterval=5
+        var request=URLRequest(url:url("/api/health"), cachePolicy:.reloadIgnoringLocalCacheData);request.timeoutInterval=5
         do{
-            let (data,response)=try await session.data(for:request)
+            let (data,response)=try await session.data(for:request, delegate:SignedGatewayNoRedirect())
             guard let http=response as? HTTPURLResponse else{return nil}
             if http.statusCode==404{return false}
             guard (200..<300).contains(http.statusCode),let root=try JSONSerialization.jsonObject(with:data) as? [String:Any] else{return nil}
@@ -230,7 +230,7 @@ public struct PulseAPIClient: Sendable {
         let started = ProcessInfo.processInfo.systemUptime
         var confirmed = false
         do {
-            let (body, response) = try await session.bytes(for: Self.authorized(request, token: token))
+            let (body, response) = try await session.bytes(for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect())
             guard let http = response as? HTTPURLResponse, http.url == address,
                   http.statusCode == 200, http.mimeType == "text/event-stream" else { return false }
             var line = Data()
@@ -291,7 +291,9 @@ public struct PulseAPIClient: Sendable {
     }
 
     func anuxeveLive()async throws->AnuxeveLiveSnapshot{
-        let r:AnuxeveLiveSnapshot=try await get("/api/v2/native-live")
+        let request = URLRequest(url: url("/api/v2/native-live?userId=\(q(userId))"), cachePolicy: .reloadIgnoringLocalCacheData)
+        let raw = try await send(request, rejectsRedirects: true)
+        let r = try decoder.decode(AnuxeveLiveSnapshot.self, from: raw)
         guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Live session not confirmed.")}
         return r
     }
@@ -299,7 +301,7 @@ public struct PulseAPIClient: Sendable {
         struct Receipt:Decodable{let ownerId:String;let ok:Bool;let activityRevision:Int64?}
         var body:[String:Any]=["profileAudio":profileAudio]
         if activityRevision>0 { body["activityRevision"]=activityRevision }
-        let raw=try await postRaw("/api/v2/presence",body:body)
+        let raw=try await postRaw("/api/v2/presence",body:body, rejectsRedirects: true)
         let r=try decoder.decode(Receipt.self,from:raw)
         guard r.ownerId==userId,r.ok else{throw Failure(kind:.validation,message:"Presence not confirmed.")}
         return max(0,r.activityRevision ?? 0)
@@ -1559,7 +1561,10 @@ public struct PulseAPIClient: Sendable {
 
     public func anuxeveDmReceipts(after:String) async throws -> AnuxeveDmReceiptPage? {
         do{
-            let page:AnuxeveDmReceiptPage=try await get("/api/anuxeve/dm-deletion/receipts?after=\(q(after))")
+            let request = URLRequest(url: url("/api/anuxeve/dm-deletion/receipts?after=\(q(after))"),
+                                     cachePolicy: .reloadIgnoringLocalCacheData)
+            let raw = try await send(request, rejectsRedirects: true)
+            let page = try decoder.decode(AnuxeveDmReceiptPage.self, from: raw)
             guard page.confirmed(owner:userId,after:after) else{throw Failure(kind:.validation,message:"Retirement page not confirmed.")}
             return page
         }catch let failure as Failure where failure.kind == .notFound{return nil}

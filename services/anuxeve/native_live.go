@@ -11,7 +11,8 @@ type nativeTyper struct{RoomID string `json:"roomId"`;UserID string `json:"userI
 // REST snapshots remain the authority, and reconnect/periodic reconciliation
 // covers the bounded window and database maintenance.
 func(s *server) nativeLive(w http.ResponseWriter,r *http.Request)error{
- owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ privateNativeMessageResponse(w)
+ owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  rows,err:=tx.QueryContext(ctx,"SELECT seq FROM account_events WHERE account_id=$1 ORDER BY seq DESC LIMIT 256",owner);if err!=nil{return err}
@@ -33,6 +34,5 @@ func(s *server) nativeLive(w http.ResponseWriter,r *http.Request)error{
  ORDER BY t.room_id,t.account_id LIMIT 200`,owner);if err!=nil{return err}
  for rows.Next(){var t nativeTyper;if err=rows.Scan(&t.RoomID,&t.UserID,&t.Name);err!=nil{rows.Close();return err};typers=append(typers,t)};err=rows.Err();rows.Close();if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ownerId":owner,"version":1,"fingerprint":s.digest(parts...),"onlineIds":online,"typers":typers});return nil
 }

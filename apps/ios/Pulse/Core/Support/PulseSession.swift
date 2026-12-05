@@ -324,7 +324,8 @@ public final class PulseSession: ObservableObject {
     private var retirementSweepFlights = Set<String>()
 
     private func reconcileRetirementPage(owner: String, epoch: UUID, client: PulseAPIClient) async throws -> Bool {
-        guard generation == epoch, viewer?.id == owner, ready, isForeground, let store else {
+        guard ready, isForeground, let store, client.userId == owner,
+              ownsSignedRoomRead(client, generation: epoch, store: store) else {
             throw CancellationError()
         }
         let go = goLiveMode
@@ -337,8 +338,8 @@ public final class PulseSession: ObservableObject {
         defer { retirementSweepFlights.remove(flight) }
         func checkScope() throws {
             try Task.checkCancellation()
-            guard generation == epoch, viewer?.id == owner, ready, isForeground,
-                  api.baseURL.absoluteString == gateway, goLiveMode == go else { throw CancellationError() }
+            guard ready, isForeground, goLiveMode == go,
+                  ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         }
         let after = try store.loadWave7Cache(key: key)?.json ?? ""
         let page: AnuxeveDmReceiptPage?
@@ -1894,8 +1895,11 @@ public final class PulseSession: ObservableObject {
     }
 
     private func runNativeTransport(owner:String,epoch:UUID)async{
-        let client=api
-        func current()->Bool{!Task.isCancelled && generation==epoch && viewer?.id==owner}
+        let client = api, accountStore = store
+        func current() -> Bool {
+            !Task.isCancelled && owner == client.userId &&
+                ownsSignedRoomRead(client, generation: epoch, store: accountStore)
+        }
         while current(){
             let go=await client.anuxeveGoBackend()
             guard current() else{return}
@@ -1919,7 +1923,7 @@ public final class PulseSession: ObservableObject {
         var nextHintRepair: TimeInterval = 0
         var failures=0
         defer {
-            if generation == epoch { stopNativeRefreshStream() }
+            if ownsSignedRoomRead(client, generation: epoch, store: accountStore) { stopNativeRefreshStream() }
         }
         while current() && goLiveMode{
             if !isForeground{
@@ -1931,11 +1935,12 @@ public final class PulseSession: ObservableObject {
                 nativeRefreshStream = Task { [weak self] in
                     var retry: UInt64 = 1_000_000_000
                     while !Task.isCancelled {
-                        guard self?.generation == epoch, self?.isForeground == true else { return }
+                        guard self?.ownsSignedRoomRead(client, generation: epoch, store: accountStore) == true,
+                              self?.isForeground == true else { return }
                         let started = ProcessInfo.processInfo.systemUptime
                         let confirmed = await client.anuxeveRefreshStream { [weak self] in
-                            guard let self, !Task.isCancelled, generation == epoch,
-                                  viewer?.id == owner, isForeground else { return }
+                            guard let self, !Task.isCancelled, isForeground,
+                                  ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
                             nativeRefreshPending = true
                         }
                         let stable = confirmed && ProcessInfo.processInfo.systemUptime - started >= 12
@@ -1975,27 +1980,41 @@ public final class PulseSession: ObservableObject {
                 }
                 if reconnected || live.fingerprint != fingerprint || now >= nextFull ||
                     (nativeRefreshPending && now >= nextHintRepair) {
-                    // Consume before suspending so an invalidation received
-                    // during these reads stays pending for the next pass.
+                    let changed = reconnected || live.fingerprint != fingerprint || nativeRefreshPending
                     nativeRefreshPending = false
-                    let moreRetirements = try await reconcileRetirementPage(owner: owner, epoch: epoch, client: client)
-                    guard current(),isForeground else{continue}
-                    // Existing mounted surfaces consume the refresh tick. The
-                    // headless merge also repairs durable cached edits/deletions.
-                    let recovery: RoomRecovery
-                    if let room = activeRoomId { recovery = await revalidateRoomHeadless(room) }
-                    else { recovery = .complete }
-                    guard current(),isForeground else{continue}
-                    await prefs?.syncFromServer(api:client,isCurrent:{[weak self] in self?.generation==epoch})
-                    guard current(),isForeground else{continue}
-                    realtimeRefreshTick+=1;noteInboxChanged();refreshOwnProfile()
-                    signals.send(.privateFeedsChanged(userId:owner))
-                    let settledAt = ProcessInfo.processInfo.systemUptime
-                    fingerprint = live.fingerprint
-                    nextHintRepair = settledAt + 10
-                    if moreRetirements || recovery == .continuation { nextFull = settledAt + 2 }
-                    else if recovery == .deferred { nextFull = settledAt + 5 }
-                    else { nextFull = settledAt + 30 }
+                    if changed { accountStore?.invalidateConversationSnapshots() }
+                    do {
+                        let moreRetirements = try await reconcileRetirementPage(owner: owner, epoch: epoch, client: client)
+                        guard current(),isForeground else{continue}
+                        // Repair the durable cache before triggering mounted inbox feeds.
+                        let recovery: RoomRecovery
+                        if let room = activeRoomId { recovery = await revalidateRoomHeadless(room) }
+                        else { recovery = .complete }
+                        guard current(),isForeground else{continue}
+                        await prefs?.syncFromServer(api: client, isCurrent: { [weak self] in
+                            self?.ownsSignedRoomRead(client, generation: epoch, store: accountStore) == true
+                        })
+                        guard current(),isForeground else{continue}
+                        realtimeRefreshTick += 1
+                        noteInboxChanged(invalidateSnapshots: false)
+                        refreshOwnProfile()
+                        signals.send(.privateFeedsChanged(userId: owner))
+                        let settledAt = ProcessInfo.processInfo.systemUptime
+                        fingerprint = live.fingerprint
+                        nextHintRepair = settledAt + 10
+                        if moreRetirements || recovery == .continuation { nextFull = settledAt + 2 }
+                        else if recovery == .deferred { nextFull = settledAt + 5 }
+                        else { nextFull = settledAt + 30 }
+                    } catch {
+                        guard current(), isForeground else { continue }
+                        if (error as? PulseAPIClient.Failure)?.kind == .auth { throw error }
+                        // A confirmed live session is not disconnected just
+                        // because one repair failed. Do not mark it as repaired.
+                        fingerprint = live.fingerprint
+                        let settledAt = ProcessInfo.processInfo.systemUptime
+                        nextFull = settledAt + 5
+                        nextHintRepair = settledAt + 5
+                    }
                 }
                 // Bound burst-driven snapshot reads while preserving the
                 // existing foreground presence/typing and reconnect cadence.
@@ -2493,8 +2512,8 @@ public final class PulseSession: ObservableObject {
     }
 
     /// Surfaces call this after inbox mutations (DM create, archive, …).
-    public func noteInboxChanged() {
-        store?.invalidateConversationSnapshots()
+    public func noteInboxChanged(invalidateSnapshots: Bool = true) {
+        if invalidateSnapshots { store?.invalidateConversationSnapshots() }
         inboxRefreshTick += 1
         reconcileMessageNotifications()
     }

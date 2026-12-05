@@ -393,7 +393,7 @@ class PulseApi(
     suspend fun anuxeveGoBackend():Boolean? {
         if(gateway().isBlank())return null
         return try {
-            val response=http.get(url("/api/health"))
+            val response=http.get(url("/api/health")) { header(HttpHeaders.CacheControl, "no-cache, no-store") }
             if(response.status.value==404)return false
             if(!response.status.isSuccess())return null
             val root=PulseJson.parseToJsonElement(response.bodyAsText()) as? JsonObject ?: return null
@@ -532,7 +532,7 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveRoomPresence.serializer(),it).confirmed(owner,room)
         }
     suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =
-        get("/api/v2/native-live"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
+        get("/api/v2/native-live?userId=" + anuxeveQuery(owner), fresh = true){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
     suspend fun anuxevePresence(owner:String,profileAudio:Boolean,activityRevision:Long):PulseResult<Long> =
         post("/api/v2/presence", buildJsonObject {
             put("profileAudio", profileAudio)
@@ -2661,7 +2661,7 @@ class PulseApi(
         }
 
     suspend fun anuxeveDmReceipts(owner:String,after:String):PulseResult<app.pulse.protocol.AnuxeveDmReceiptPage> =
-        get("/api/anuxeve/dm-deletion/receipts?after="+anuxeveQuery(after)){
+        get("/api/anuxeve/dm-deletion/receipts?after="+anuxeveQuery(after), fresh = true){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmReceiptPage.serializer(),it).confirmed(owner,after)
         }
     private fun dmDeletionPath(room:String)="/api/anuxeve/dm-deletion/"+anuxeveQuery(room)

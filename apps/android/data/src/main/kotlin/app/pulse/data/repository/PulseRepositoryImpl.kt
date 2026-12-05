@@ -641,10 +641,14 @@ class PulseRepositoryImpl constructor(
         return info.importance==android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
     }
     private suspend fun runNativeTransport(owner:String,epoch:String){
-        fun current()=viewerId==owner&&attachmentSession==epoch&&!sessionTokenStore.invalidated.value
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
+        fun current() = signedGatewayCurrent(binding)
         var legacyStarted=false
         while(current()){
-            val go=api.anuxeveGoBackend()
+            val go = when (val probe = inSignedGateway(binding) { PulseResult.Success(it.anuxeveGoBackend()) }) {
+                is PulseResult.Success -> probe.value
+                is PulseResult.Failure -> null
+            }
             if(!current())return
             if(go==true){
                 synchronized(this@PulseRepositoryImpl){
@@ -696,6 +700,7 @@ class PulseRepositoryImpl constructor(
         val hints = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
         val worker = CoroutineScope(kotlinx.coroutines.currentCoroutineContext())
         var stream: Job? = null
+        var reconnectFlush: Job? = null
         try {
             while(current()){
                 if(!foregroundProcess()){
@@ -714,9 +719,12 @@ class PulseRepositoryImpl constructor(
                         var reconnectDelay = 1_000L
                         while (current() && foregroundProcess()) {
                             val started = android.os.SystemClock.elapsedRealtime()
-                            val confirmed = api.anuxeveRefreshStream(owner) {
-                                if (current() && foregroundProcess()) hints.trySend(Unit)
+                            val result = inSignedGateway(binding) { bound ->
+                                PulseResult.Success(bound.anuxeveRefreshStream(owner) {
+                                    if (current() && foregroundProcess()) hints.trySend(Unit)
+                                })
                             }
+                            val confirmed = result is PulseResult.Success && result.value
                             if (!current() || !foregroundProcess()) break
                             val held = android.os.SystemClock.elapsedRealtime() - started
                             val stable = confirmed && held >= 12_000L
@@ -726,7 +734,7 @@ class PulseRepositoryImpl constructor(
                         }
                     }
                 }
-                val result=api.anuxeveLive(owner)
+                val result = inSignedGateway(binding) { it.anuxeveLive(owner) }
                 if(!current())return
                 if(!foregroundProcess())continue
                 if(result is PulseResult.Failure){
@@ -748,7 +756,7 @@ class PulseRepositoryImpl constructor(
                     // recovery just because the untouched app is idle.
                     nextHeartbeat=0L;publishedProfileAudio=false;activityRevision=0L
                 }else if(now>=nextHeartbeat||profileAudio!=publishedProfileAudio){
-                    val heartbeat=api.anuxevePresence(owner,profileAudio,activityRevision)
+                    val heartbeat = inSignedGateway(binding) { it.anuxevePresence(owner, profileAudio, activityRevision) }
                     if(!current())return
                     if(!foregroundProcess())continue
                     if(heartbeat is PulseResult.Success){
@@ -762,39 +770,65 @@ class PulseRepositoryImpl constructor(
                 oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                 snapshot.typers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,true))}
                 oldTypers=snapshot.typers
-                if(reconnected){readStateRevisions.reconnected();scheduleSettingsRetry()}
+                if (reconnected) {
+                    readStateRevisions.reconnected()
+                    scheduleSettingsRetry()
+                    // A read outage must not strand sends after an authenticated
+                    // reconnect. The existing dispatch gate still serializes them.
+                    if (reconnectFlush?.isActive != true) reconnectFlush = worker.launch {
+                        try {
+                            if (current()) flushOutbox()
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (failure: Exception) {
+                            if (current()) scheduleSelfHeal()
+                            Log.w(TAG, "Reconnect outbox deferred", failure)
+                        }
+                    }
+                }
                 if(reconnected || snapshot.fingerprint!=fingerprint || now>=nextFull ||
                     (streamHint && now>=nextHintRepair)){
+                    // Drain the trigger, not hints arriving during suspended reads.
+                    val changed = reconnected || snapshot.fingerprint != fingerprint || streamHint
+                    streamHint = false
+                    if (changed) inboxRefreshVersion.incrementAndGet()
                     try{
                         // Retirement proof precedes inbox/history merging. Never
                         // infer deletion from a missing inbox item or failed GET.
-                        val moreRetirements = reconcileDmReceiptPage(owner, epoch)
-                        requireConversationOwner(owner,epoch)
-                        inboxRefreshVersion.incrementAndGet()
+                        val moreRetirements = reconcileDmReceiptPage(owner, epoch, binding)
+                        requireSignedRoomRead(binding)
                         val inbox=refreshConversations()
                         var roomsOK=true
                         var moreMessages=false
                         for(room in observedLiveRooms.keys.toList().sorted().take(12)){
-                            requireConversationOwner(owner,epoch)
+                            requireSignedRoomRead(binding)
                             if (!dmRetired(room)) {
                                 if (refreshMessagesWindow(room, limit = 200, pageBudget = 6,
                                         onContinuation = { moreMessages = true }).isFailure) roomsOK = false
-                                requireConversationOwner(owner, epoch)
+                                requireSignedRoomRead(binding)
                                 if (room.startsWith("g_") && !dmRetired(room) && refreshTopics(room).isFailure) roomsOK = false
                             }
                         }
-                        requireConversationOwner(owner,epoch)
+                        requireSignedRoomRead(binding)
                         fetchSettings()
                         eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                        if(inbox.isSuccess&&roomsOK){
-                            fingerprint=snapshot.fingerprint
-                            val settledAt = android.os.SystemClock.elapsedRealtime()
-                            nextFull = settledAt + (if (moreRetirements || moreMessages) 2_000L else 30_000L)
-                            nextHintRepair = settledAt + 10_000L
-                            streamHint = false
+                        val settledAt = android.os.SystemClock.elapsedRealtime()
+                        // Track the observed hint even if repair is partial; the
+                        // retry deadline then avoids hammering a failing room.
+                        fingerprint = snapshot.fingerprint
+                        nextFull = settledAt + when {
+                            !roomsOK || inbox.isFailure -> 5_000L
+                            moreRetirements || moreMessages -> 2_000L
+                            else -> 30_000L
                         }
-                        if(reconnected)flushOutbox()
-                    }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){Log.w(TAG,"Go reconciliation deferred",e)}
+                        nextHintRepair = settledAt + 10_000L
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        fingerprint = snapshot.fingerprint
+                        nextFull = android.os.SystemClock.elapsedRealtime() + 5_000L
+                        Log.w(TAG, "Go reconciliation deferred", e)
+                    }
                 }
                 // Preserve the periodic presence/typing read and cap wakeups
                 // from bursty invalidations. A lost hint only delays the next read.
@@ -803,7 +837,13 @@ class PulseRepositoryImpl constructor(
             }
         } finally {
             stream?.cancel()
+            reconnectFlush?.cancel()
             hints.cancel()
+            if (current() || (viewerId == owner && attachmentSession == epoch && sessionTokenStore.invalidated.value)) {
+                connectedFlow.value = false
+                onlineIds.value = emptySet()
+                oldTypers.forEach { eventsBus.tryEmit(PulseEvent.Typing(it.roomId, it.userId, it.name, false)) }
+            }
         }
     }
 
@@ -8407,38 +8447,49 @@ class PulseRepositoryImpl constructor(
     // Live and periodic recovery share one sweep and checkpoint. A page may
     // replay after a crash, but cannot be skipped before every purge commits.
     private val retirementSweepMutex = Mutex()
-    private suspend fun reconcileDmReceiptPage(owner: String, epoch: String): Boolean = retirementSweepMutex.withLock {
-        val gateway = api.recoveryGateway()
+    private suspend fun reconcileDmReceiptPage(
+        owner: String, epoch: String, binding: SignedGatewayBinding? = captureSignedGateway(),
+    ): Boolean = retirementSweepMutex.withLock {
+        if (binding == null || binding.account.owner != owner || binding.account.epoch != epoch) return@withLock false
+        val gateway = binding.account.gateway
         val go = goLiveMode
         val key = "retirement-receipts:v1|" + recoveryKey(owner, gateway, go, "")
         fun currentGateway(): Boolean {
-            requireConversationOwner(owner, epoch)
-            return api.recoveryGateway() == gateway && goLiveMode == go
+            requireSignedRoomRead(binding)
+            return goLiveMode == go
         }
         try {
             if (!currentGateway()) return@withLock false
             val after = wave7Dao.get(key)?.json.orEmpty()
-            val response = api.anuxeveDmReceipts(owner, after)
+            val response = inSignedGateway(binding) { it.anuxeveDmReceipts(owner, after) }
             if (!currentGateway()) return@withLock false
             when (response) {
                 is PulseResult.Success -> {
                     for (receipt in response.value.receipts) {
                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
                         if (!currentGateway()) return@withLock false
-                        retireDm(receipt, owner, epoch)
+                        retireDm(receipt, owner, epoch, binding)
                     }
                     if (!currentGateway()) return@withLock false
                     val next = response.value.nextCursor
                     // Receipts are ordered by room ID, not commit sequence.
                     // Revisit the start after each full pass for late retirements.
-                    if (next == null) wave7Dao.delete(key)
-                    else wave7Dao.upsert(Wave7CacheEntity(key, next, System.currentTimeMillis()))
+                    database.withTransaction {
+                        check(currentGateway())
+                        if (next == null) wave7Dao.delete(key)
+                        else wave7Dao.upsert(Wave7CacheEntity(key, next, System.currentTimeMillis()))
+                        check(currentGateway())
+                    }
                     if (!currentGateway()) return@withLock false
                     next != null
                 }
                 is PulseResult.Failure -> {
                     if (go && after.isNotEmpty() && response.status == 400 &&
-                        response.message == "Invalid retirement cursor.") wave7Dao.delete(key)
+                        response.message == "Invalid retirement cursor.") database.withTransaction {
+                            check(currentGateway())
+                            if (wave7Dao.get(key)?.json == after) wave7Dao.delete(key)
+                            check(currentGateway())
+                        }
                     false
                 }
             }
@@ -8471,8 +8522,14 @@ class PulseRepositoryImpl constructor(
             after = keys.last()
         }
     }
-    private suspend fun retireDm(receipt:app.pulse.protocol.AnuxeveDmDeletion,owner:String,epoch:String){
-        requireConversationOwner(owner,epoch)
+    private suspend fun retireDm(
+        receipt: app.pulse.protocol.AnuxeveDmDeletion, owner: String, epoch: String, binding: SignedGatewayBinding? = null,
+    ) {
+        fun requireScope() {
+            requireConversationOwner(owner, epoch)
+            if (binding != null) requireSignedRoomRead(binding)
+        }
+        requireScope()
         require(receipt.state=="deleted"&&receipt.viewerId==owner)
         val room=receipt.conversationId
         if(dmRetired(room))return
@@ -8480,7 +8537,7 @@ class PulseRepositoryImpl constructor(
         inboxRefreshVersion.incrementAndGet()
         val purged=messageCacheMutex.withLock{
             val committed=database.withTransaction{
-                requireConversationOwner(owner,epoch)
+                requireScope()
                 // A foreground confirmation and background sweep can deliver
                 // the same receipt; only the first local purge publishes it.
                 if(dmRetired(room))return@withTransaction false
@@ -8499,13 +8556,14 @@ class PulseRepositoryImpl constructor(
                 composerJournal.purgeRetiredRoom(owner,room)
                 scheduledJournal.purgeRetiredRoom(owner,room)
                 conversationDao.delete(room)
-                requireConversationOwner(owner,epoch)
+                requireScope()
                 true
             }
             if(committed)messageCacheChanges.value=messageEventClock.incrementAndGet()
             committed
         }
         if(!purged)return
+        requireScope()
         eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
         scheduleConversationsRefresh()
     }
