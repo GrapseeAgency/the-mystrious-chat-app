@@ -15,6 +15,20 @@ struct PulseProfileAudioScope: Equatable {
     }
 }
 
+struct PendingProfileAudioSave {
+    let path: String
+    let key: String
+    let revision: Int
+    let visibility: String
+
+    func confirmed(owner: String, route: String, actualPath: String?, actualRevision: Int?, actualVisibility: String?) -> Bool {
+        guard revision < Int.max, let filename = path.split(separator: "/").last, filename.hasSuffix(".wav") else { return false }
+        let asset = filename.dropLast(4)
+        return actualRevision == revision + 1 && actualVisibility == visibility &&
+            actualPath == "/api/uploads/\(route)/\(owner)/\(asset)"
+    }
+}
+
 /// User-controlled recording and playback. Voice intros are never autoplayed.
 @MainActor
 struct NativeVoiceBioPanel: View {
@@ -28,6 +42,7 @@ struct NativeVoiceBioPanel: View {
     @State private var recorder: VoiceRecorder?
     @State private var candidate: Data?
     @State private var uploadKey: String?
+    @State private var pendingSave: PendingProfileAudioSave?
     @State private var captureRevision: Int?
     @State private var candidateRevision: Int?
     @State private var visibility = "private"
@@ -62,7 +77,7 @@ struct NativeVoiceBioPanel: View {
                 .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
                 .onChange(of: scenePhase) { _, phase in
                     if phase != .active {
-                        cancelAction(); stopCapture(discard: true); stopPlayback()
+                        cancelAction(); stopCapture(discard: pendingSave == nil); stopPlayback()
                         receipt = nil; reviewedScope = nil; confirmRemoval = false
                     }
                 }
@@ -108,7 +123,7 @@ struct NativeVoiceBioPanel: View {
                             HStack {
                                 Button("Publish recording") { save(settings, remove: false, keep: false) }
                                     .buttonStyle(.borderedProminent).disabled(stale)
-                                Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil; candidateRevision = nil }
+                                Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
                             }
                             .disabled(action != nil)
                         } else if settings.hasRecording && settings.visibility != visibility {
@@ -152,6 +167,12 @@ struct NativeVoiceBioPanel: View {
             if (receipt == nil || receipt?.settings?.revision != next?.settings?.revision), candidate == nil,
                let serverVisibility = next?.settings?.visibility { visibility = serverVisibility }
             receipt = next
+            if let pendingSave, pendingSave.key == uploadKey,
+               pendingSave.confirmed(owner: api.userId, route: "voice-bio", actualPath: next?.clip?.path,
+                                     actualRevision: next?.settings?.revision, actualVisibility: next?.settings?.visibility) {
+                self.pendingSave = nil; candidate = nil; uploadKey = nil; visibility = pendingSave.visibility; error = nil
+                candidateRevision = nil
+            }
             reviewedScope = audioScope
         } catch {
             guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
@@ -206,14 +227,14 @@ struct NativeVoiceBioPanel: View {
             }
             candidate = try Data(contentsOf: url)
             candidateRevision = revision
-            uploadKey = UUID().uuidString.lowercased()
+            pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
         } catch { self.error = "The recording couldn’t be read." }
     }
 
     private func stopCapture(discard: Bool) {
         recordDeadline?.cancel(); recordDeadline = nil
         recorder?.cancel(); recorder = nil; captureRevision = nil
-        if discard { candidate = nil; uploadKey = nil; candidateRevision = nil }
+        if discard { candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
     }
 
     private func save(_ settings: NativeVoiceBioReceipt.Settings, remove: Bool, keep: Bool, makePrivate: Bool = false) {
@@ -223,6 +244,11 @@ struct NativeVoiceBioPanel: View {
         let recording = remove || keep ? nil : candidate
         let key = uploadKey
         let chosen = remove || makePrivate ? "private" : visibility
+        let pending = recording != nil && pendingSave?.key == key ? pendingSave : nil
+        if let pending, pending.revision != settings.revision || pending.visibility != chosen {
+            error = "Review the previous save or discard this draft before making a different change."
+            return
+        }
         error = nil
         let generation = UUID()
         actionGeneration = generation
@@ -230,15 +256,23 @@ struct NativeVoiceBioPanel: View {
             defer { if actionGeneration == generation { action = nil } }
             do {
                 guard owns(epoch, api), hasCurrentReview, scenePhase == .active, actionGeneration == generation else { return }
-                var path: String?
-                if let recording, let key {
+                if pending != nil {
+                    await refresh(epoch, api)
+                    guard owns(epoch, api), scenePhase == .active, actionGeneration == generation,
+                          pendingSave?.key == key, receipt?.settings?.revision == settings.revision else { return }
+                }
+                var path = pending?.path
+                if path == nil, let recording, let key {
                     path = try await api.stageProfileAudio(recording, clientKey: key)
                 }
                 guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
+                if let path, let key {
+                    pendingSave = PendingProfileAudioSave(path: path, key: key, revision: settings.revision, visibility: chosen)
+                }
                 let next = try await api.saveNativeVoiceBio(path: path, keep: keep, visibility: chosen, revision: settings.revision)
                 guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
                 receipt = next; visibility = next.settings?.visibility ?? "private"
-                candidate = nil; uploadKey = nil; candidateRevision = nil
+                candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil
             } catch {
                 guard owns(epoch, api) else { return }
                 self.error = "The change wasn’t confirmed. Refresh before retrying."

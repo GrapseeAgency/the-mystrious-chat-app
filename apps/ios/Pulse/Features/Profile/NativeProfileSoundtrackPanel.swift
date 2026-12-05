@@ -12,6 +12,7 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var receipt: ProfileSoundtrackReceipt?
     @State private var candidate: Data?
     @State private var uploadKey: String?
+    @State private var pendingSave: PendingProfileAudioSave?
     @State private var visibility = "private"
     @State private var pickerOpen = false
     @State private var pickerScope: PulseProfileAudioScope?
@@ -70,7 +71,7 @@ struct NativeProfileSoundtrackPanel: View {
                                 Button("Discard") {
                                     stopPlayback()
                                     candidate = nil
-                                    uploadKey = nil
+                                    uploadKey = nil; pendingSave = nil
                                     visibility = receipt.settings?.visibility ?? "private"
                                 }
                             }.disabled(action != nil)
@@ -128,16 +129,21 @@ struct NativeProfileSoundtrackPanel: View {
         .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
     }
 
-    private func refresh(_ epoch: UUID, api: PulseAPIClient) async {
+    private func refresh(_ epoch: UUID, api: PulseAPIClient, reconciling: Bool = false) async {
         let fence = receiptFence
         let next = try? await api.profileSoundtrack(subject: subject)
-        guard current(epoch, api), scenePhase == .active, action == nil, receiptFence == fence else { return }
+        guard current(epoch, api), scenePhase == .active, (action == nil || reconciling), receiptFence == fence else { return }
         if next?.settings?.revision != removalRevision { removalRevision = nil }
         if receipt?.clip != next?.clip { stopPlayback() }
         if candidate == nil && receipt?.settings?.revision != next?.settings?.revision {
             visibility = next?.settings?.visibility ?? "private"
         }
         receipt = next
+        if let pendingSave, pendingSave.key == uploadKey,
+           pendingSave.confirmed(owner: api.userId, route: "profile-soundtrack", actualPath: next?.clip?.path,
+                                 actualRevision: next?.settings?.revision, actualVisibility: next?.settings?.visibility) {
+            self.pendingSave = nil; candidate = nil; uploadKey = nil; visibility = pendingSave.visibility; error = nil
+        }
         reviewedScope = audioScope
     }
 
@@ -151,7 +157,7 @@ struct NativeProfileSoundtrackPanel: View {
                 let bytes = try await Task.detached(priority: .userInitiated) { try Self.readWav(url) }.value
                 guard current(epoch, api) else { return }
                 candidate = bytes
-                uploadKey = UUID().uuidString.lowercased()
+                pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
                 visibility = "private"
             } catch { if current(epoch, api) { self.error = "Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds." } }
         }
@@ -182,12 +188,22 @@ struct NativeProfileSoundtrackPanel: View {
         else if !remove && !settings.canUpload{return}
         let api=session.api,epoch=session.sessionGeneration
         let selected=candidate,key=uploadKey,previous=receipt?.clip
+        let pending = !remove && !sharingOnly && pendingSave?.key == key ? pendingSave : nil
+        if let pending, pending.revision != settings.revision || pending.visibility != desired {
+            error = "Review the previous save or discard this draft before making a different change."
+            return
+        }
         stopPlayback(); error = nil
         receiptFence = UUID()
         action = Task {
             defer { if current(epoch, api) { action = nil } }
             do {
                 guard current(epoch,api),scenePhase == .active else{return}
+                if pending != nil {
+                    await refresh(epoch, api: api, reconciling: true)
+                    guard current(epoch, api), scenePhase == .active, pendingSave?.key == key,
+                          receipt?.settings?.revision == settings.revision else { return }
+                }
                 let next:ProfileSoundtrackReceipt
                 if sharingOnly{
                     next=try await api.updateProfileSoundtrackVisibility(desired,revision:settings.revision)
@@ -197,18 +213,30 @@ struct NativeProfileSoundtrackPanel: View {
                 }else{
                     let path:String?
                     if remove{path=nil}
+                    else if let pending { path = pending.path }
                     else if let selected,let key{
                         path=try await api.stageProfileAudio(selected, clientKey: key)
                     }else{return}
                     guard current(epoch,api),scenePhase == .active else{return}
+                    if let path, let key {
+                        pendingSave = PendingProfileAudioSave(path: path, key: key, revision: settings.revision, visibility: desired)
+                    }
                     next=try await api.saveProfileSoundtrack(path:path,visibility:desired,revision:settings.revision)
                 }
                 guard current(epoch,api),scenePhase == .active else{return}
                 receipt=next;visibility=next.settings?.visibility ?? "private"
-                if !sharingOnly{candidate=nil;uploadKey=nil}
+                if !sharingOnly{candidate=nil;uploadKey=nil;pendingSave=nil}
             } catch let failure as PulseAPIClient.Failure {
-                if current(epoch, api) { self.error = failure.message ?? "The change wasn’t confirmed." }
-            } catch { if current(epoch, api) { self.error = "The change wasn’t confirmed. Try again." } }
+                if current(epoch, api) {
+                    self.error = failure.message ?? "The change wasn’t confirmed."
+                    if pendingSave != nil { await refresh(epoch, api: api, reconciling: true) }
+                }
+            } catch {
+                if current(epoch, api) {
+                    self.error = "The change wasn’t confirmed. Try again."
+                    if pendingSave != nil { await refresh(epoch, api: api, reconciling: true) }
+                }
+            }
         }
     }
 
@@ -278,7 +306,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func reset() {
         stopPlayback(); action?.cancel(); action = nil
-        receipt = nil; reviewedScope = nil; candidate = nil; uploadKey = nil; pickerScope = nil
+        receipt = nil; reviewedScope = nil; candidate = nil; uploadKey = nil; pendingSave = nil; pickerScope = nil
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
     }

@@ -61,6 +61,7 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
     var receipt by remember(bound, subject, epoch) { mutableStateOf<ProfileSoundtrack?>(null) }
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
     var uploadKey by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
+    var pendingSave by remember(bound, subject, epoch) { mutableStateOf<PendingProfileAudioSave?>(null) }
     var visibility by remember(bound, subject, epoch) { mutableStateOf("private") }
     var action by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var playback by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
@@ -93,17 +94,23 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
         }
     }
 
-    suspend fun refresh() {
+    suspend fun refresh(reconciling: Boolean = false) {
         val fence = receiptFence
         val fresh = bound.profileSoundtrack(subject).getOrNull()
         currentCoroutineContext().ensureActive()
-        if (!foreground() || action != null || receiptFence != fence) return
+        if (!foreground() || (action != null && !reconciling) || receiptFence != fence) return
         if (fresh?.settings?.revision != removalRevision) removalRevision = null
         if (receipt?.clip != fresh?.clip) stopPlayback()
         if (candidate == null && receipt?.settings?.revision != fresh?.settings?.revision) {
             visibility = fresh?.settings?.visibility ?: "private"
         }
         receipt = fresh
+        val pending = pendingSave
+        if (pending != null && pending.key == uploadKey &&
+            pending.confirmed(viewer, "profile-soundtrack", fresh?.clip?.path, fresh?.settings?.revision, fresh?.settings?.visibility)) {
+            pendingSave = null; candidate = null; uploadKey = null
+            visibility = pending.visibility; error = null
+        }
     }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -118,7 +125,7 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                     val bytes = readSoundtrack(context, uri)
                     if (current()) {
                         candidate = bytes
-                        uploadKey = UUID.randomUUID().toString()
+                        pendingSave = null; uploadKey = UUID.randomUUID().toString()
                         visibility = "private"
                         error = null
                     }
@@ -139,17 +146,26 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
         if (remove && reviewedRevision != settings.revision) return
         if(sharingOnly&&(!settings.hasRecording||(desiredVisibility=="connections"&&!settings.canUpload)))return
         if(!remove&&!sharingOnly&&(!settings.canUpload||bytes==null||key==null))return
+        val pending = pendingSave?.takeIf { !remove && !sharingOnly && it.key == key }
+        if (pending != null && (pending.revision != settings.revision || pending.visibility != desiredVisibility)) {
+            error = "Review the previous save or discard this draft before making a different change."
+            return
+        }
         stopPlayback()
         receiptFence = UUID.randomUUID()
         action = scope.launch {
             try {
                 if (!foreground()) return@launch
+                if (pending != null) {
+                    refresh(reconciling = true)
+                    if (!foreground() || pendingSave?.key != key || receipt?.settings?.revision != settings.revision) return@launch
+                }
                 val saved=if(sharingOnly){
                     bound.updateProfileSoundtrackVisibility(desiredVisibility,settings.revision).getOrThrow().also{
                         require(existing==null||it.clip?.path==existing.path||it.settings?.canUpload==false)
                     }
                 }else{
-                    val path=if(remove)null else {
+                    val path=if(remove)null else pending?.path ?: run {
                         val encoded=withContext(Dispatchers.Default){
                             "data:audio/wav;base64," + Base64.encodeToString(checkNotNull(bytes),Base64.NO_WRAP)
                         }
@@ -157,14 +173,20 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                         bound.stageNativeVoiceBio(encoded,checkNotNull(key)).getOrThrow()
                     }
                     if(!foreground())return@launch
+                    if (path != null) pendingSave = PendingProfileAudioSave(path, checkNotNull(key), settings.revision, desiredVisibility)
                     bound.saveProfileSoundtrack(path,desiredVisibility,settings.revision).getOrThrow()
                 }
                 if (!foreground()) return@launch
                 receipt=saved;visibility=saved.settings?.visibility?:"private"
-                if(!sharingOnly){candidate=null;uploadKey=null}
+                if(!sharingOnly){candidate=null;uploadKey=null;pendingSave=null}
                 error=null
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (e: Exception) { if (current()) error = e.message ?: "The change wasn’t confirmed. Try again." }
+            catch (e: Exception) {
+                if (current()) {
+                    error = e.message ?: "The change wasn’t confirmed. Try again."
+                    if (pendingSave != null) refresh(reconciling = true)
+                }
+            }
             finally { if (action === currentCoroutineContext()[Job]) action = null }
         }
     }
@@ -248,6 +270,7 @@ internal fun NativeProfileSoundtrackPanel(repository: PulseRepository, viewer: S
                                 stopPlayback()
                                 candidate = null
                                 uploadKey = null
+                                pendingSave = null
                                 visibility = receipt?.settings?.visibility ?: "private"
                             }) { Text("Discard") }
                         }

@@ -113,6 +113,15 @@ internal suspend fun playCanonicalProfileAudio(
     }
 }
 
+/** One already-staged draft; no recording or credential is stored in this receipt. */
+internal data class PendingProfileAudioSave(val path: String, val key: String, val revision: Long, val visibility: String) {
+    fun confirmed(owner: String, route: String, actualPath: String?, actualRevision: Long?, actualVisibility: String?): Boolean {
+        val asset = path.removePrefix("/api/uploads/").removeSuffix(".wav")
+        return revision < Long.MAX_VALUE && actualRevision == revision + 1 &&
+            actualVisibility == visibility && actualPath == "/api/uploads/$route/$owner/$asset"
+    }
+}
+
 @Composable
 internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, subject: String, modifier: Modifier = Modifier) {
     val epoch = repository.attachmentSessionKey()
@@ -126,6 +135,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     var receipt by remember(bound, subject, epoch) { mutableStateOf<NativeVoiceBio?>(null) }
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
     var uploadKey by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
+    var pendingSave by remember(bound, subject, epoch) { mutableStateOf<PendingProfileAudioSave?>(null) }
     var candidateRevision by remember(bound, subject, epoch) { mutableStateOf<Long?>(null) }
     var mutationVersion by remember(bound, subject, epoch) { mutableStateOf(0L) }
     var permissionRequested by remember(bound, subject, epoch) { mutableStateOf(false) }
@@ -148,6 +158,13 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             visibility = next?.settings?.visibility ?: "private"
         }
         receipt = next
+        val pending = pendingSave
+        if (pending != null && pending.key == uploadKey &&
+            pending.confirmed(viewer, "voice-bio", next?.clip?.path, next?.settings?.revision, next?.settings?.visibility)) {
+            pendingSave = null; candidate = null; uploadKey = null
+            visibility = pending.visibility; error = null
+            candidateRevision = null
+        }
     }
 
     fun startRecording() {
@@ -163,7 +180,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 if (owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     candidate = result
                     candidateRevision = settings.revision
-                    uploadKey = UUID.randomUUID().toString()
+                    pendingSave = null; uploadKey = UUID.randomUUID().toString()
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) { if (owns()) error = failure.message ?: "Recording failed." }
@@ -202,20 +219,32 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         val local = if (remove || keep) null else candidate ?: return
         val chosen = if (remove || makePrivate) "private" else visibility
         val key = uploadKey
+        val pending = pendingSave?.takeIf { local != null && it.key == key }
+        if (pending != null && (pending.revision != settings.revision || pending.visibility != chosen)) {
+            error = "Review the previous save or discard this draft before making a different change."
+            return
+        }
         playback?.cancel(); playback = null; error = null
         mutationVersion++
         mutation = scope.launch {
             try {
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
-                val path = local?.let { bytes ->
+                if (pending != null) {
+                    refresh()
+                    if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
+                        pendingSave?.key != key || receipt?.settings?.revision != settings.revision) return@launch
+                }
+                val path = pending?.path ?: local?.let { bytes ->
                     val dataUrl = withContext(Dispatchers.Default) { "data:audio/wav;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP) }
                     if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                     bound.stageNativeVoiceBio(dataUrl,checkNotNull(key)).getOrThrow()
                 }
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
+                if (path != null) pendingSave = PendingProfileAudioSave(path, checkNotNull(key), settings.revision, chosen)
                 val updated = bound.saveNativeVoiceBio(path, keep, chosen, settings.revision).getOrThrow()
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                 receipt = updated
+                pendingSave = null; error = null
                 candidate = null; uploadKey = null; candidateRevision = null
                 visibility = updated.settings?.visibility ?: "private"
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -242,7 +271,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 recording?.cancel(); playback?.cancel()
                 receipt = null; removal = false
             }
-            if (event == Lifecycle.Event.ON_STOP) {
+            if (event == Lifecycle.Event.ON_STOP && pendingSave == null) {
                 candidate = null; uploadKey = null; candidateRevision = null
             }
         }
@@ -279,7 +308,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                     color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { save(settings, false, false) }, enabled = mutation == null && !stale) { Text("Publish") }
-                    TextButton(onClick = { playback?.cancel(); candidate = null; uploadKey = null; candidateRevision = null },
+                    TextButton(onClick = { playback?.cancel(); candidate = null; uploadKey = null; candidateRevision = null; pendingSave = null },
                         enabled = mutation == null) { Text("Discard", color = MaterialTheme.colorScheme.error) }
                 }
             } else if (settings.hasRecording && settings.visibility != visibility) {
