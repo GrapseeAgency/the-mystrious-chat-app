@@ -1021,11 +1021,27 @@ class PulseApi(
 
     }
 
+    private fun messageInteractionPath(id: String, action: String, room: String?): String {
+        val scope = room?.let { "?conversationId=" + anuxeveQuery(it) }.orEmpty()
+        return "/api/messages/${roomReadPath(id)}/$action$scope"
+    }
+
+    private fun validateInteractionScope(receipt: JsonObject, owner: String, room: String?) {
+        if (receipt.containsKey("scopeVersion") || receipt.containsKey("ownerId") || receipt.containsKey("roomId")) {
+            val actualRoom = receipt["roomId"] as? JsonPrimitive
+            if (receipt["scopeVersion"] != JsonPrimitive(1) || receipt["ownerId"] != JsonPrimitive(owner) ||
+                actualRoom?.takeIf { it.isString }?.content.isNullOrBlank() ||
+                (room != null && actualRoom != JsonPrimitive(room))) {
+                throw kotlinx.serialization.SerializationException("Message action did not match the signed room.")
+            }
+        }
+    }
+
     // reactions
     /** Explicit state: no legacy toggle fallback after an uncertain reply. */
-    suspend fun react(messageId: String, userId: String, emoji: String, present: Boolean): PulseResult<ChatMessageDto> =
+    suspend fun react(messageId: String, userId: String, emoji: String, present: Boolean, expectedRoom: String? = null): PulseResult<ChatMessageDto> =
         post(
-            "/api/messages/$messageId/react-state",
+            messageInteractionPath(messageId, "react-state", expectedRoom),
             buildJsonObject {
                 put("userId", userId)
                 put("emoji", emoji)
@@ -1034,10 +1050,11 @@ class PulseApi(
         ) { raw ->
             val envelope = requireNotNull(PulseJson.parseToJsonElement(raw) as? JsonObject) { "Reaction response is missing" }
             val receipt = requireNotNull(envelope["reaction"] as? JsonObject) { "Reaction state was not confirmed" }
+            validateInteractionScope(receipt, userId, expectedRoom)
             require(receipt["messageId"] == JsonPrimitive(messageId) && receipt["emoji"] == JsonPrimitive(emoji) &&
                 receipt["present"] == JsonPrimitive(present)) { "Reaction state acknowledgement did not match" }
             messageOf(raw).also { row ->
-                require(row.id == messageId) { "Reaction returned another message" }
+                require(row.id == messageId && (expectedRoom == null || row.conversationId == expectedRoom)) { "Reaction returned another message" }
                 val confirmed = row.reactions.any { it.emoji == emoji && (it.userId == userId || it.userIds?.contains(userId) == true) }
                 require(confirmed == present) { "Returned message did not contain the confirmed reaction state" }
             }
@@ -1255,22 +1272,31 @@ class PulseApi(
         patch("/api/messages/$messageId", jsonOf("userId" to userId, "content" to content)) { messageOf(it) }
 
     /** Explicit addition; no legacy toggle fallback on an uncertain response. */
-    suspend fun pinMessage(messageId: String, userId: String): PulseResult<ChatMessageDto> =
-        post("/api/messages/$messageId/pin-state", jsonOf("userId" to userId, "pinned" to true)) { raw ->
+    suspend fun pinMessage(messageId: String, userId: String, expectedRoom: String? = null): PulseResult<ChatMessageDto> =
+        post(messageInteractionPath(messageId, "pin-state", expectedRoom), jsonOf("userId" to userId, "pinned" to true)) { raw ->
             val envelope = requireNotNull(PulseJson.parseToJsonElement(raw) as? JsonObject) { "Pin response is missing" }
             val receipt = requireNotNull(envelope["pin"] as? JsonObject) { "Pin state was not confirmed" }
+            validateInteractionScope(receipt, userId, expectedRoom)
             require(receipt["messageId"] == JsonPrimitive(messageId) && receipt["pinned"] == JsonPrimitive(true)) {
                 "Pin state acknowledgement did not match"
             }
             messageOf(raw).also { row ->
-                require(row.id == messageId && row.deletedAt == null && row.viewOnce != true && row.pinnedAt != null) { "The pin update was not confirmed" }
+                require(row.id == messageId && (expectedRoom == null || row.conversationId == expectedRoom) && row.deletedAt == null && row.viewOnce != true && row.pinnedAt != null) { "The pin update was not confirmed" }
             }
         }
 
-    suspend fun unpinMessage(messageId: String, userId: String): PulseResult<Unit> =
-        deleteWithBody("/api/messages/$messageId/pin", userId) {
-            val ack = PulseJson.decodeFromString(app.pulse.protocol.UnpinAckDto.serializer(), it)
+    suspend fun unpinMessage(messageId: String, userId: String, expectedRoom: String? = null): PulseResult<Unit> =
+        deleteWithBody(messageInteractionPath(messageId, "pin", expectedRoom), userId) { raw ->
+            val ack = PulseJson.decodeFromString(app.pulse.protocol.UnpinAckDto.serializer(), raw)
             if (!ack.unpinned) throw kotlinx.serialization.SerializationException("Unpin was not acknowledged")
+            val envelope = PulseJson.parseToJsonElement(raw) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("Pin response is missing")
+            if (envelope.containsKey("pin")) {
+                val receipt = envelope["pin"] as? JsonObject
+                    ?: throw kotlinx.serialization.SerializationException("Unpin receipt is missing")
+                validateInteractionScope(receipt, userId, expectedRoom)
+                require(receipt["messageId"] == JsonPrimitive(messageId) && receipt["pinned"] == JsonPrimitive(false))
+            }
             Unit
         }
 

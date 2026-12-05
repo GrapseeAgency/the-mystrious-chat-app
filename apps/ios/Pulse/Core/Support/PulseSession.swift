@@ -790,7 +790,7 @@ public final class PulseSession: ObservableObject {
             incoming = try store.message(id: requested.id)
         case .pin:
             guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
-            incoming = try await client.pinMessage(id: requested.id, userId: viewer.id)
+            incoming = try await client.pinMessage(id: requested.id, userId: viewer.id, expectedRoom: requested.conversationId)
         case .delete:
             guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
             let response = try await client.deleteOwnMessageWithReceipt(id: requested.id, expectedRoom: requested.conversationId)
@@ -801,7 +801,7 @@ public final class PulseSession: ObservableObject {
             deletionProof=response.receipt
         case .unpin:
             guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
-            try await client.unpinMessage(id: requested.id, userId: viewer.id)
+            try await client.unpinMessage(id: requested.id, userId: viewer.id, expectedRoom: requested.conversationId)
             incoming = nil
         }
         try Task.checkCancellation()
@@ -900,11 +900,12 @@ public final class PulseSession: ObservableObject {
             throw PulseAPIClient.Failure(kind: .validation, message: "A reaction is still updating.")
         }
         let ticket = UUID(), epoch = sessionGeneration, revision = messageRevision, client = api
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         reactionActions[requested.id] = ticket
         defer { if reactionActions[requested.id] == ticket { reactionActions.removeValue(forKey: requested.id) } }
-        let fresh = try await client.react(messageId: requested.id, emoji: emoji, present: present)
+        let fresh = try await client.react(messageId: requested.id, emoji: emoji, present: present, expectedRoom: requested.conversationId)
         try Task.checkCancellation()
-        guard sessionGeneration == epoch, self.viewer?.id == viewer.id else { throw CancellationError() }
+        guard ownsSignedRoomRead(client, generation: epoch, store: store), self.viewer?.id == viewer.id else { throw CancellationError() }
         guard fresh.id == requested.id, fresh.conversationId == requested.conversationId else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Reaction returned another message.")
         }

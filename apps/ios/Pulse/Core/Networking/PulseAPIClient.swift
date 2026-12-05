@@ -994,16 +994,35 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    private func interactionPath(messageID: String, action: String, room: String?) -> String {
+        let scope = room.map { "?conversationId=\(q($0))" } ?? ""
+        return "/api/messages/\(q(messageID))/\(action)\(scope)"
+    }
+
+    private func validateInteractionScope(version: Int?, owner: String?, room: String?, expectedRoom: String?) throws {
+        if version == nil && owner == nil && room == nil { return }
+        guard version == 1, owner == userId, let room, !room.isEmpty, expectedRoom == nil || room == expectedRoom else {
+            throw Failure(kind: .validation, message: "Message action did not match the signed room.")
+        }
+    }
+
     /// Explicit desired state. An older gateway must refuse, never fall back to a toggle.
-    public func react(messageId: String, emoji: String, present: Bool) async throws -> WireChatMessage {
-        struct Receipt: Decodable { let messageId: String; let emoji: String; let present: Bool }
+    public func react(messageId: String, emoji: String, present: Bool, expectedRoom: String? = nil) async throws -> WireChatMessage {
+        struct Receipt: Decodable {
+            let messageId: String; let emoji: String; let present: Bool
+            let scopeVersion: Int?; let ownerId: String?; let roomId: String?
+        }
         struct Envelope: Decodable { let message: WireChatMessage; let reaction: Receipt }
-        let data = try await postRaw("/api/messages/\(messageId)/react-state",
-            body: ["userId": userId, "emoji": emoji, "present": present])
-        let response = try JSONDecoder().decode(Envelope.self, from: data)
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw(interactionPath(messageID: messageId, action: "react-state", room: expectedRoom),
+            body: ["userId": userId, "emoji": emoji, "present": present], rejectsRedirects: true)
+        let response = try decoder.decode(Envelope.self, from: data)
+        let receipt = response.reaction
+        try validateInteractionScope(version: receipt.scopeVersion, owner: receipt.ownerId, room: receipt.roomId, expectedRoom: expectedRoom)
         let confirmed = (response.message.reactions ?? []).contains { $0.emoji == emoji && $0.userIds.contains(userId) }
-        guard response.message.id == messageId, response.reaction.messageId == messageId,
-              response.reaction.emoji == emoji, response.reaction.present == present, confirmed == present else {
+        guard response.message.id == messageId, receipt.messageId == messageId,
+              expectedRoom == nil || response.message.conversationId == expectedRoom,
+              receipt.emoji == emoji, receipt.present == present, confirmed == present else {
             throw Failure(kind: .validation, message: "Reaction state was not confirmed.")
         }
         return response.message
@@ -1023,26 +1042,40 @@ public struct PulseAPIClient: Sendable {
         return message
     }
 
+    private struct MessagePinReceipt: Decodable {
+        let messageId: String; let pinned: Bool
+        let scopeVersion: Int?; let ownerId: String?; let roomId: String?
+    }
+
     /// Explicit addition; an old gateway must refuse rather than toggle on retry.
-    public func pinMessage(id: String, userId: String) async throws -> WireChatMessage {
-        struct Receipt: Decodable { let messageId: String; let pinned: Bool }
-        struct Envelope: Decodable { let message: WireChatMessage; let pin: Receipt }
+    public func pinMessage(id: String, userId: String, expectedRoom: String? = nil) async throws -> WireChatMessage {
+        struct Envelope: Decodable { let message: WireChatMessage; let pin: MessagePinReceipt }
         guard userId == self.userId, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
-        let data = try await postRaw("/api/messages/\(q(id))/pin-state", body: ["userId": userId, "pinned": true], rejectsRedirects: true)
+        let data = try await postRaw(interactionPath(messageID: id, action: "pin-state", room: expectedRoom),
+                                     body: ["userId": userId, "pinned": true], rejectsRedirects: true)
         let response = try decoder.decode(Envelope.self, from: data)
+        try validateInteractionScope(version: response.pin.scopeVersion, owner: response.pin.ownerId,
+                                     room: response.pin.roomId, expectedRoom: expectedRoom)
         guard response.pin.messageId == id, response.pin.pinned, response.message.id == id,
+              expectedRoom == nil || response.message.conversationId == expectedRoom,
               response.message.deletedAt == nil, response.message.viewOnce != true, response.message.pinnedAt != nil else {
             throw Failure(kind: .validation, message: "The pin update was not confirmed.")
         }
         return response.message
     }
 
-    private struct UnpinAck: Decodable { let unpinned: Bool }
-    public func unpinMessage(id: String, userId: String) async throws {
+    private struct UnpinAck: Decodable { let unpinned: Bool; let pin: MessagePinReceipt? }
+    public func unpinMessage(id: String, userId: String, expectedRoom: String? = nil) async throws {
         guard userId == self.userId, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
-        let data = try await deleteRaw("/api/messages/\(q(id))/pin", body: ["userId": userId], rejectsRedirects: true)
-        guard try decoder.decode(UnpinAck.self, from: data).unpinned else {
-            throw Failure(kind: .server, message: "The pin was not removed. Try again.")
+        let data = try await deleteRaw(interactionPath(messageID: id, action: "pin", room: expectedRoom),
+                                       body: ["userId": userId], rejectsRedirects: true)
+        let receipt = try decoder.decode(UnpinAck.self, from: data)
+        guard receipt.unpinned else { throw Failure(kind: .validation, message: "The pin was not removed.") }
+        if let pin = receipt.pin {
+            try validateInteractionScope(version: pin.scopeVersion, owner: pin.ownerId, room: pin.roomId, expectedRoom: expectedRoom)
+            guard pin.messageId == id, !pin.pinned else {
+                throw Failure(kind: .validation, message: "The pin removal did not match this message.")
+            }
         }
     }
 

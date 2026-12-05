@@ -3908,7 +3908,7 @@ class PulseRepositoryImpl constructor(
             val watermark = messageEventClock.get()
             val response = when (kind) {
                 app.pulse.domain.sync.MessageMutationKind.EDIT -> error("Edits must use the durable composer journal")
-                app.pulse.domain.sync.MessageMutationKind.PIN -> inSignedGateway(binding) { it.pinMessage(messageId, owner) }
+                app.pulse.domain.sync.MessageMutationKind.PIN -> inSignedGateway(binding) { it.pinMessage(messageId, owner, requested.conversationId) }
                 app.pulse.domain.sync.MessageMutationKind.DELETE -> when (val result = inSignedGateway(binding) { it.deleteMessageWithReceipt(messageId, owner, requested.conversationId) }) {
                     is PulseResult.Success->{
                         deletionProof=result.value.receipt
@@ -4157,32 +4157,33 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun unpinMessage(messageId: String): Result<Unit> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
         if (!messageActions.add(messageId)) return Result.failure(IllegalStateException("This message is still updating."))
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
+            val original = messageDao.byId(messageId) ?: return Result.failure(IllegalStateException("Refresh this message before changing its pin."))
             val watermark = messageEventClock.get()
-            val response = api.unpinMessage(messageId, owner)
-            requireConversationOwner(owner, epoch)
+            val response = inSignedGateway(binding) { it.unpinMessage(messageId, binding.account.owner, original.conversationId) }
+            requireSignedRoomRead(binding)
             when (response) {
                 is PulseResult.Failure -> return Result.failure(apiExceptionOf(response))
                 is PulseResult.Success -> messageCacheMutex.withLock {
                     database.withTransaction {
-                        requireConversationOwner(owner, epoch)
+                        requireSignedRoomRead(binding)
                         kotlin.coroutines.coroutineContext.ensureActive()
                         // A later relayed re-pin wins over this operation's late ACK.
                         if ((messageEventRevisions[messageId] ?: 0L) <= watermark) {
-                            messageDao.byId(messageId)?.let { messageDao.upsertAll(listOf(it.copy(pinnedAt = null))) }
+                            messageDao.byId(messageId)?.takeIf { it.conversationId == original.conversationId }
+                                ?.let { messageDao.upsertAll(listOf(it.copy(pinnedAt = null))) }
                         }
-                        requireConversationOwner(owner, epoch)
+                        requireSignedRoomRead(binding)
                     }
                     messageEventRevisions[messageId] = messageEventClock.incrementAndGet()
                     messageCacheChanges.value = messageEventClock.get()
                 }
             }
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             return Result.success(Unit)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
             return Result.failure(error)
@@ -6016,26 +6017,25 @@ class PulseRepositoryImpl constructor(
     private val reactionActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     override suspend fun react(messageId: String, emoji: String, present: Boolean): Result<Unit> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
         if (!reactionActions.add(messageId)) return Result.failure(IllegalStateException("A reaction is still updating."))
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
             val current = messageDao.byId(messageId)?.toDomain()
                 ?: return Result.failure(IllegalStateException("Refresh this message before reacting."))
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             if (current.isDeleted || current.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) ||
                 current.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) {
                 return Result.failure(IllegalStateException("This message is no longer available."))
             }
             val watermark = messageEventClock.get()
-            return when (val result = api.react(messageId, owner, emoji, present)) {
+            return when (val result = inSignedGateway(binding) { it.react(messageId, binding.account.owner, emoji, present, current.conversationId) }) {
                 is PulseResult.Success -> {
                     val message = result.value.toDomain()
                     require(message.id == messageId && message.conversationId == current.conversationId) { "Reaction returned an unrelated message" }
                     messageCacheMutex.withLock {
                         database.withTransaction {
-                            requireConversationOwner(owner, epoch)
+                            requireSignedRoomRead(binding)
                             kotlin.coroutines.coroutineContext.ensureActive()
                             // A newer relayed mutation wins over this late full-row ACK.
                             if ((messageEventRevisions[messageId] ?: 0L) <= watermark) {
@@ -6043,14 +6043,14 @@ class PulseRepositoryImpl constructor(
                                 val retained = app.pulse.domain.sync.retainAcknowledgedReadState(messageDao.byId(messageId)?.toDomain(), message)
                                 messageDao.upsertAll(listOf(MessageEntity.from(retained, reactionsJsonOf(retained))))
                             }
-                            requireConversationOwner(owner, epoch)
+                            requireSignedRoomRead(binding)
                         }
                         messageCacheChanges.value = messageEventClock.get()
                     }
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     Result.success(Unit)
                 }
-                is PulseResult.Failure -> { requireConversationOwner(owner, epoch); Result.failure(apiExceptionOf(result)) }
+                is PulseResult.Failure -> { requireSignedRoomRead(binding); Result.failure(apiExceptionOf(result)) }
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled

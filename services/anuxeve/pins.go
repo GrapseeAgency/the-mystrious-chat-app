@@ -44,6 +44,7 @@ func(s *server) pinnedMessages(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"messages":out,"ownerId":owner,"roomId":room,"pinSnapshotVersion":1,"complete":complete});return nil
 }
 func(s *server) pinMessageState(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("message")
  var b struct{UserID string `json:"userId"`;Pinned *bool `json:"pinned,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")}
@@ -51,6 +52,7 @@ func(s *server) pinMessageState(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var room string
  err=tx.QueryRowContext(ctx,"SELECT room_id FROM messages WHERE id=$1",id).Scan(&room);if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ if expected,provided:=r.URL.Query()["conversationId"];provided&&(len(expected)!=1||expected[0]!=room){return fail(404,"Message unavailable.")}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  if err=requireUnmaskedGroupAction(ctx,tx,room,owner);err!=nil{return err}
  m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND NOT m.native_view_once AND "+liveMessage,id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
@@ -63,7 +65,7 @@ func(s *server) pinMessageState(w http.ResponseWriter,r *http.Request)error{
  }
  v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"message":v,"pin":map[string]any{"messageId":id,"pinned":*b.Pinned},"unpinned":!*b.Pinned});return nil
+ respond(w,200,map[string]any{"message":v,"pin":map[string]any{"scopeVersion":1,"ownerId":owner,"roomId":room,"messageId":id,"pinned":*b.Pinned},"unpinned":!*b.Pinned});return nil
 }
 func analyticsAt(ctx context.Context,tx *sql.Tx,owner string,days int)(map[string]any,error){
  // Only aggregate currently retained records. Read counts exclude inferred

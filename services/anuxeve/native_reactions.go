@@ -68,6 +68,7 @@ func (s *server) nativeReactState(w http.ResponseWriter, r *http.Request) error 
  err = tx.QueryRowContext(ctx,"SELECT r.id FROM messages m JOIN rooms r ON r.id=m.room_id WHERE m.id=$1 AND "+nativeRoomVisible("$2"),id,owner).Scan(&room)
  if errors.Is(err,sql.ErrNoRows) { return fail(http.StatusNotFound,"Message unavailable.") }
  if err != nil { return err }
+ if expected,provided:=r.URL.Query()["conversationId"];provided&&(len(expected)!=1||expected[0]!=room){return fail(http.StatusNotFound,"Message unavailable.")}
  if err := lockRoom(ctx,tx,r,owner,room,false); err != nil { return err }
  if err := requireUnmaskedGroupAction(ctx,tx,room,owner); err != nil { return err }
  // Also lock the individual message against the background expiry sweep.
@@ -96,7 +97,7 @@ func (s *server) nativeReactState(w http.ResponseWriter, r *http.Request) error 
  if msg.ExpiresAt!=nil && !msg.ExpiresAt.After(time.Now()) { return fail(http.StatusGone,"Message no longer available.") }
  if err := tx.Commit(); err != nil { return err }
  respond(w,http.StatusOK,map[string]any{"message":message,"reaction":map[string]any{
-  "messageId":id,"emoji":input.Emoji,"present":*input.Present,
+  "scopeVersion":1,"ownerId":owner,"roomId":room,"messageId":id,"emoji":input.Emoji,"present":*input.Present,
  }})
  return nil
 }
