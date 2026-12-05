@@ -54,3 +54,57 @@ struct PulseSupportOperationJournal {
         try FileManager.default.removeItem(at: location().file)
     }
 }
+
+
+/// A pending public send keeps only its operation ID, never the draft text.
+@MainActor
+struct PulseGlobalSendJournal {
+    let owner: String
+    let gateway: URL
+
+    private func location() throws -> (URL, URL) {
+        let root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                              appropriateFor: nil, create: true)
+        let dir = root.appendingPathComponent("global-send-recovery-v1", isDirectory: true)
+        let scope = "\(owner.utf8.count):\(owner)\(gateway.absoluteString)"
+        let name = SHA256.hash(data: Data(scope.utf8)).map { String(format: "%02x", $0) }.joined()
+        return (dir, dir.appendingPathComponent(name + ".id"))
+    }
+
+    func pending() throws -> String? {
+        let (_, file) = try location()
+        let handle: FileHandle
+        do { handle = try FileHandle(forReadingFrom: file) }
+        catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile { return nil }
+        defer { try? handle.close() }
+        guard let bytes = try handle.read(upToCount: 37), bytes.count == 36,
+              let value = String(data: bytes, encoding: .utf8), AnuxeveGlobalSendReceipt.validId(value) else {
+            throw CocoaError(.coderReadCorrupt)
+        }
+        return value
+    }
+
+    func record(_ id: String) throws {
+        guard AnuxeveGlobalSendReceipt.validId(id) else { throw CocoaError(.coderInvalidValue) }
+        let existing = try pending()
+        if existing == id { return }
+        guard existing == nil else { throw CocoaError(.fileWriteFileExists) }
+        var (dir, file) = try location()
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try dir.setResourceValues(values)
+        try Data(id.utf8).write(to: file, options: [.atomic, .completeFileProtection])
+        let handle = try FileHandle(forWritingTo: file)
+        defer { try? handle.close() }
+        try handle.synchronize()
+        guard try pending() == id else { throw CocoaError(.fileWriteUnknown) }
+    }
+
+    func remove(_ id: String) throws {
+        guard let existing = try pending() else { return }
+        guard existing == id else { throw CocoaError(.fileWriteUnknown) }
+        try FileManager.default.removeItem(at: location().1)
+    }
+}

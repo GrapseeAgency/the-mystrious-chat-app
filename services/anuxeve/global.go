@@ -87,3 +87,32 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
  }
  if err=tx.Commit();err!=nil{return err};respond(w,status,reply);return nil
 }
+
+
+// globalSendReceipt only observes this account's public send. The opaque key
+// stays out of the URL and no message text is read or returned. Not observed
+// is deliberately not a guarantee that an earlier request cannot arrive.
+func (s *server) globalSendReceipt(w http.ResponseWriter, r *http.Request) error {
+ w.Header().Set("Cache-Control", "private, no-store")
+ owner,err:=s.actor(r)
+ if err!=nil{return err}
+ var input struct{ClientID string `json:"clientId"`}
+ if err=decode(w,r,&input);err!=nil{return err}
+ if !uuidRE.MatchString(input.ClientID){return fail(400,"Invalid Global Chat receipt query.")}
+ ctx:=r.Context()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead})
+ if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ out:=map[string]any{"version":1,"viewerId":owner,"clientId":input.ClientID,"state":"notObserved"}
+ var message string
+ var removed bool
+ err=tx.QueryRowContext(ctx,`SELECT id,hidden_at IS NOT NULL FROM global_messages
+   WHERE author_id=$1 AND client_id=$2`, owner,input.ClientID).Scan(&message,&removed)
+ if err==nil{
+  out["messageId"]=message
+  if removed{out["state"]="removed"}else{out["state"]="published"}
+ }else if !errors.Is(err,sql.ErrNoRows){return err}
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,200,out)
+ return nil
+}

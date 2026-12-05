@@ -1502,6 +1502,15 @@ public struct PulseAPIClient: Sendable {
         guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
         return r
     }
+    func anuxeveGlobalSendReceipt(clientId: String) async throws -> AnuxeveGlobalSendReceipt {
+        let invalid = Failure(kind: .validation, message: "Global Chat receipt not confirmed.")
+        guard AnuxeveGlobalSendReceipt.validId(clientId) else { throw invalid }
+        let data = try await postRaw("/api/anuxeve/global-chat/receipt", body: ["clientId": clientId], rejectsRedirects: true)
+        let receipt = try decoder.decode(AnuxeveGlobalSendReceipt.self, from: data)
+        guard receipt.confirmed(owner: userId, clientId: clientId) else { throw invalid }
+        return receipt
+    }
+
     func trophyShelf(subject: String) async throws -> TrophyShelfState? {
         do {
             let shelf: TrophyShelfState = try await get("/api/anuxeve/profile-trophies/\(q(subject))")
@@ -4816,6 +4825,23 @@ public struct AnuxeveGlobalAction:Equatable,Sendable{
  let action:String
  var content:String?=nil,clientId:String?=nil,messageId:String?=nil,reason:String?=nil,rulesVersion:String?=nil
 }
+struct AnuxeveGlobalSendReceipt: Decodable, Sendable {
+ let version: Int
+ let viewerId: String, clientId: String, state: String
+ let messageId: String?
+ static func validId(_ value: String) -> Bool {
+  value.range(of: #"^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$"#, options: .regularExpression) != nil
+ }
+ func confirmed(owner: String, clientId: String) -> Bool {
+  guard version == 1, !owner.isEmpty, viewerId == owner, self.clientId == clientId, Self.validId(clientId) else { return false }
+  switch state {
+  case "published", "removed": return messageId.map(Self.validId) == true
+  case "notObserved": return messageId == nil
+  default: return false
+  }
+ }
+}
+
 public struct AnuxeveGlobalReceipt:Decodable,Sendable{
  let viewerId:String,joined:Bool?,suspended:Bool?,rulesVersion:String?,message:AnuxeveGlobalMessage?,clientId:String?,reportedId:String?,removedId:String?
  func confirmed(owner:String,request:AnuxeveGlobalAction)->Bool{

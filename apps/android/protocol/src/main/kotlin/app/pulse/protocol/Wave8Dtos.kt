@@ -479,6 +479,25 @@ data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspende
 }
 @Serializable
 data class AnuxeveGlobalAction(val action:String,val content:String?=null,val clientId:String?=null,val messageId:String?=null,val reason:String?=null,val rulesVersion:String?=null)
+private val globalSendId = Regex("[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
+
+fun isGlobalSendId(value: String): Boolean = globalSendId.matches(value)
+
+@Serializable
+data class AnuxeveGlobalSendReceipt(
+    val version: Int, val viewerId: String, val clientId: String, val state: String, val messageId: String? = null,
+) {
+    fun confirmed(owner: String, requested: String): AnuxeveGlobalSendReceipt {
+        require(version == 1 && owner.isNotBlank() && viewerId == owner && clientId == requested && isGlobalSendId(clientId))
+        require(when (state) {
+            "published", "removed" -> messageId?.let(::isGlobalSendId) == true
+            "notObserved" -> messageId == null
+            else -> false
+        })
+        return this
+    }
+}
+
 @Serializable
 data class AnuxeveGlobalReceipt(val viewerId:String,val joined:Boolean?=null,val suspended:Boolean?=null,val rulesVersion:String?=null,val message:AnuxeveGlobalMessage?=null,val clientId:String?=null,val reportedId:String?=null,val removedId:String?=null){
  fun confirmed(owner:String,request:AnuxeveGlobalAction):AnuxeveGlobalReceipt{

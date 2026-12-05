@@ -26,6 +26,11 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var busy by remember(bound,boundary){mutableStateOf(false)}
  var draft by remember(bound,boundary){mutableStateOf("")}
  var sendKey by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var pendingSend by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var trackingReady by remember(bound,boundary){mutableStateOf(false)}
+ var trackingError by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var trackingRevision by remember(bound,boundary){mutableIntStateOf(0)}
+ var stopTracking by remember(bound,boundary){mutableStateOf<String?>(null)}
  var report by remember(bound,boundary){mutableStateOf<String?>(null)}
  var remove by remember(bound,boundary){mutableStateOf<String?>(null)}
  var revision by remember(bound,boundary){mutableStateOf(0)}
@@ -34,6 +39,17 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
  fun current()=repository.globalChatScope()==boundary&&bound.globalChatScope()==boundary
  fun foreground()=lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED
+ LaunchedEffect(bound,boundary,open,trackingRevision){
+  if(!open||!current())return@LaunchedEffect
+  trackingReady=false;trackingError=null
+  try{
+   val previous=bound.pendingGlobalSend(boundary)
+   currentCoroutineContext().ensureActive()
+   if(!current())return@LaunchedEffect
+   pendingSend=previous;trackingReady=true
+  }catch(cancelled:CancellationException){throw cancelled}
+  catch(_:Exception){if(current())trackingError="Couldn’t read public-send recovery. No new message was sent."}
+ }
  LaunchedEffect(bound,boundary,open,before,revision,busy,lifecycle){
   if(!open||busy||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
   val cursor=before
@@ -62,16 +78,37 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  }
  fun act(action:AnuxeveGlobalAction){
   if(busy||!open||!foreground()||!current())return
+  val messageKey=action.clientId
+  if(action.action=="send"&&(!trackingReady||messageKey==null||
+     (pendingSend!=null&&pendingSend!=messageKey)))return
   busy=true;notice=null;actionError=null
   scope.launch{
    try{
     if(!open||!foreground()||!current())return@launch
+    if(action.action=="send"&&messageKey!=null){
+     try{bound.recordGlobalSend(boundary,messageKey)}
+     catch(cancelled:CancellationException){throw cancelled}
+     catch(_:Exception){
+      if(current()){trackingReady=false;trackingError="Couldn’t save public-send recovery. Nothing was sent."}
+      return@launch
+     }
+     if(!current())return@launch
+     pendingSend=messageKey
+     if(!foreground())return@launch
+    }
     val r=bound.anuxeveGlobalAction(boundary,action)
     currentCoroutineContext().ensureActive()
     if(!current()||!foreground())return@launch
     r.fold(onSuccess={
      when(action.action){
-      "send"->{draft="";sendKey=null;latest();notice="Message sent."}
+      "send"->{
+       if(messageKey!=null){
+        try{bound.forgetGlobalSend(boundary,messageKey);pendingSend=null}
+        catch(cancelled:CancellationException){throw cancelled}
+        catch(_:Exception){trackingError="Message sent. Check the saved receipt to clear recovery."}
+       }
+       draft="";sendKey=null;latest();notice="Message sent."
+      }
       "leave"->{draft="";sendKey=null;latest()}
       "join"->{latest()}
       "report"->{notice="Report received.";report=null}
@@ -87,12 +124,56 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    }finally{busy=false}
   }
  }
+ fun checkPending(key:String){
+  if(busy||!open||pendingSend!=key||!foreground()||!current())return
+  busy=true;trackingError=null;notice=null
+  scope.launch{
+   try{
+    if(!current()||!foreground()||pendingSend!=key)return@launch
+    val proof=bound.anuxeveGlobalSendReceipt(boundary,key).getOrThrow()
+    currentCoroutineContext().ensureActive()
+    if(!current()||!foreground()||pendingSend!=key)return@launch
+    if(proof.state=="notObserved"){
+     notice="No receipt yet. The earlier send may still complete."
+    }else{
+     bound.forgetGlobalSend(boundary,key)
+     if(!current())return@launch
+     pendingSend=null
+     if(sendKey==key){draft="";sendKey=null}
+     notice=if(proof.state=="removed")"The previous message was sent and later removed." else "The previous message was sent."
+     revision++
+    }
+   }catch(cancelled:CancellationException){throw cancelled}
+   catch(_:Exception){if(current())trackingError="Couldn’t confirm the previous send. It’s still tracked."}
+   finally{busy=false}
+  }
+ }
+ fun discardTracking(key:String){
+  if(busy||pendingSend!=key||!foreground()||!current())return
+  stopTracking=null;busy=true;trackingError=null
+  scope.launch{
+   try{
+    if(!current()||!foreground())return@launch
+    bound.forgetGlobalSend(boundary,key)
+    if(current()){pendingSend=null;sendKey=null;notice="Tracking stopped. This did not cancel the previous send."}
+   }catch(cancelled:CancellationException){throw cancelled}
+   catch(_:Exception){if(current())trackingError="Couldn’t stop tracking. The previous send is still tracked."}
+   finally{busy=false}
+  }
+ }
  Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   OutlinedButton(onClick={open=!open;if(!open){latest();actionError=null;notice=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
   if(open){
    pageError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    notice?.let{Text(it)}
+   trackingError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+   if(!trackingReady&&trackingError!=null)TextButton(onClick={trackingRevision++},enabled=!busy){Text("Reload recovery")}
+   pendingSend?.let{key->
+    Text("A previous public send is being tracked.",style=MaterialTheme.typography.bodySmall)
+    TextButton(onClick={checkPending(key)},enabled=!busy){Text("Check previous send")}
+    TextButton(onClick={stopTracking=key},enabled=!busy){Text("Stop tracking")}
+   }
    if(before.isNotEmpty())Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
     TextButton(onClick={latest()},enabled=!busy){Text("Latest")}
     if(newerCursors.isNotEmpty())TextButton(onClick={newer()},enabled=!busy){Text("Newer messages")}
@@ -126,12 +207,21 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       val clipped=AnuxeveGlobalText.clip(it)
       if(AnuxeveGlobalText.trimmed(clipped)!=content){sendKey=null;actionError=null}
       draft=clipped
-     },enabled=!busy,label={Text("Public message")},modifier=Modifier.fillMaxWidth(),
+     },enabled=!busy&&trackingReady&&pendingSend==null,label={Text("Public message")},modifier=Modifier.fillMaxWidth(),
        supportingText={Text("${AnuxeveGlobalText.count(draft)} / ${AnuxeveGlobalText.MAX_LENGTH}")})
-     Button(onClick={val key=sendKey?:UUID.randomUUID().toString().also{sendKey=it};act(AnuxeveGlobalAction("send",content=content,clientId=key))},enabled=!busy&&content.isNotEmpty(),modifier=Modifier.fillMaxWidth()){Text(if(busy)"Confirming…" else "Send")}
+     Button(onClick={val key=sendKey?:UUID.randomUUID().toString().also{sendKey=it};act(AnuxeveGlobalAction("send",content=content,clientId=key))},
+      enabled=!busy&&trackingReady&&content.isNotEmpty()&&(pendingSend==null||pendingSend==sendKey),modifier=Modifier.fillMaxWidth()){
+      Text(if(busy)"Confirming…" else if(pendingSend!=null)"Retry same message" else "Send")
+     }
     }
    }
   }
+ }
+ stopTracking?.let{key->
+  AlertDialog(onDismissRequest={stopTracking=null},title={Text("Stop tracking this send?")},
+   text={Text("This won’t cancel the earlier request or remove anything already published.")},
+   confirmButton={TextButton(onClick={discardTracking(key)},enabled=!busy){Text("Stop tracking")}},
+   dismissButton={TextButton(onClick={stopTracking=null}){Text("Keep tracking")}})
  }
  remove?.let{id->
   AlertDialog(onDismissRequest={if(!busy)remove=null},title={Text("Remove your public message?")},

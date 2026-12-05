@@ -2358,6 +2358,10 @@ class PulseApi(
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalReceipt.serializer(),it).confirmed(owner,action)}
+    suspend fun anuxeveGlobalSendReceipt(owner: String, clientId: String): PulseResult<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
+        post("/api/anuxeve/global-chat/receipt", buildJsonObject { put("clientId", clientId) }) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalSendReceipt.serializer(), it).confirmed(owner, clientId)
+        }
     suspend fun trophyShelf(owner: String, subject: String): PulseResult<app.pulse.protocol.TrophyShelfState> =
         get("/api/anuxeve/profile-trophies/" + anuxeveQuery(subject)) {
             PulseJson.decodeFromString(app.pulse.protocol.TrophyShelfState.serializer(), it).confirmed(owner, subject)

@@ -7669,6 +7669,33 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Success -> Result.success(result.value)
             is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Action not confirmed"))
         }
+    override suspend fun anuxeveGlobalSendReceipt(scope: PulseRepository.GlobalChatScope, clientId: String):
+        Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
+        when (val result = inGlobalChatScope(scope) { it.anuxeveGlobalSendReceipt(scope.owner, clientId) }) {
+            is PulseResult.Success -> Result.success(result.value)
+            is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Global Chat receipt not confirmed"))
+        }
+
+    private suspend fun <T> withGlobalSendJournal(scope: PulseRepository.GlobalChatScope, action: (GlobalSendJournal) -> T): T =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            check(globalChatScope() == scope) { "Global Chat account changed." }
+            val key = "${scope.owner.length}:${scope.owner}${scope.gateway}"
+            val digest = java.security.MessageDigest.getInstance("SHA-256").digest(key.encodeToByteArray())
+                .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+            val result = action(GlobalSendJournal(java.io.File(context.noBackupFilesDir, "global-sends/$digest.id")))
+            check(globalChatScope() == scope) { "Global Chat account changed." }
+            result
+        }
+
+    override suspend fun pendingGlobalSend(scope: PulseRepository.GlobalChatScope): String? =
+        withGlobalSendJournal(scope) { it.pending() }
+
+    override suspend fun recordGlobalSend(scope: PulseRepository.GlobalChatScope, clientId: String) =
+        withGlobalSendJournal(scope) { it.record(clientId) }
+
+    override suspend fun forgetGlobalSend(scope: PulseRepository.GlobalChatScope, clientId: String) =
+        withGlobalSendJournal(scope) { it.remove(clientId) }
+
     override suspend fun trophyShelf(subject: String): Result<app.pulse.protocol.TrophyShelfState?> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first."))
         val epoch = attachmentSession

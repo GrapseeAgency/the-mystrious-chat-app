@@ -253,6 +253,7 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/anuxeve/discovery/boost",s.nativeDiscoveryBoost)
  route(m,"GET /api/anuxeve/global-chat",s.globalRead)
  route(m,"POST /api/anuxeve/global-chat",s.globalAction)
+ route(m,"POST /api/anuxeve/global-chat/receipt",s.globalSendReceipt)
  route(m,"GET /api/anuxeve/connections",s.connections)
  route(m,"GET /api/anuxeve/connections/incoming-count",s.incomingConnectionCount)
  route(m,"GET /api/anuxeve/connection-preferences",s.getConnectionPreferences)

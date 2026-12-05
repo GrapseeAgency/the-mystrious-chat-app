@@ -884,20 +884,44 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var sendKey:String?
  @State private var intent:AnuxeveGlobalAction?
  @State private var removeId:String?
+ @State private var pendingSend:String?
+ @State private var trackingReady=false
+ @State private var trackingError:String?
+ @State private var trackingRevision=0
+ @State private var recoveryCheck:String?
+ @State private var stopTracking:String?
+ private var busy:Bool{intent != nil || recoveryCheck != nil}
+ private var journal:PulseGlobalSendJournal{.init(owner:scope.owner,gateway:scope.gateway)}
+
  var body:some View{
   VStack(alignment:.leading,spacing:12){
    Button(opened ? "Close Global Chat":"Global Chat"){
     opened.toggle()
     if !opened{latest();actionError=nil;notice=nil}
-   }.disabled(intent != nil)
+   }.disabled(busy)
    if opened{
     if let pageError{Text(pageError).font(.caption).foregroundStyle(.red)}
     if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
     if let notice{Text(notice).font(.caption).foregroundStyle(.secondary)}
+    if let trackingError{Text(trackingError).font(.caption).foregroundStyle(.red)}
+    if !trackingReady,trackingError != nil{
+     Button("Reload recovery"){trackingRevision+=1}.disabled(busy)
+    }
+    if let pendingSend{
+     Text("A previous public send is being tracked.").font(.caption)
+     Button("Check previous send"){recoveryCheck=pendingSend}.disabled(busy)
+     Button("Stop tracking"){stopTracking=pendingSend}.disabled(busy)
+      .confirmationDialog("Stop tracking this send?",isPresented:Binding(
+       get:{stopTracking != nil},set:{if !$0{stopTracking=nil}}
+      ),titleVisibility:.visible){
+       if let key=stopTracking{Button("Stop tracking",role:.destructive){forgetTracking(key)}}
+       Button("Keep tracking",role:.cancel){}
+      }message:{Text("This won’t cancel the earlier request or remove anything already published.")}
+    }
     if !before.isEmpty {
      HStack {
-      Button("Latest"){latest()}.disabled(intent != nil)
-      if !newerCursors.isEmpty{Button("Newer messages"){newer()}.disabled(intent != nil)}
+      Button("Latest"){latest()}.disabled(busy)
+      if !newerCursors.isEmpty{Button("Newer messages"){newer()}.disabled(busy)}
      }
      .buttonStyle(.borderless)
     }
@@ -905,10 +929,10 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
      if !p.joined{
       Text("Global Chat").font(.headline)
       Text("Your display name, username and messages are visible to joined members. Do not share private information, harass others or post spam. Leaving does not erase published messages.").font(.caption)
-      Button("Accept rules and join"){intent=AnuxeveGlobalAction(action:"join",rulesVersion:p.rulesVersion)}.buttonStyle(.borderedProminent).disabled(p.suspended || intent != nil)
+      Button("Accept rules and join"){intent=AnuxeveGlobalAction(action:"join",rulesVersion:p.rulesVersion)}.buttonStyle(.borderedProminent).disabled(p.suspended || busy)
       if p.suspended{Text("Your access is suspended.")}
      }else{
-      HStack{Text("Global Chat").font(.headline);Spacer();Button("Leave",role:.destructive){intent=AnuxeveGlobalAction(action:"leave")}.disabled(intent != nil)}
+      HStack{Text("Global Chat").font(.headline);Spacer();Button("Leave",role:.destructive){intent=AnuxeveGlobalAction(action:"leave")}.disabled(busy)}
       ScrollView{
        LazyVStack(alignment:.leading,spacing:10){
         if p.messages.isEmpty{Text("No visible messages yet.").font(.caption)}
@@ -917,16 +941,16 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
           Text(m.name+(m.username.map{" · @"+$0} ?? "")).font(.caption.weight(.semibold))
           Text(m.content).font(.subheadline)
           if m.authorId != session.viewer?.id{
-           Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(intent != nil)
+           Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(busy)
           }else if p.canRemoveOwnMessages == true{
-           Button("Remove",role:.destructive){removeId=m.id;actionError=nil}.font(.caption).disabled(intent != nil)
+           Button("Remove",role:.destructive){removeId=m.id;actionError=nil}.font(.caption).disabled(busy)
           }
           Divider()
          }.frame(maxWidth:.infinity,alignment:.leading)
         }
        }
       }.frame(maxHeight:360)
-      if let cursor=p.nextCursor{Button("Older messages"){older(cursor)}.disabled(intent != nil)}
+      if let cursor=p.nextCursor{Button("Older messages"){older(cursor)}.disabled(busy)}
       if p.suspended{Text("Sending is suspended.")}
       else{
        let content=AnuxeveGlobalText.trimmed(draft)
@@ -934,12 +958,13 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
         let clipped=AnuxeveGlobalText.clip($0)
         if AnuxeveGlobalText.trimmed(clipped) != content {sendKey=nil;actionError=nil}
         draft=clipped
-       }),axis:.vertical).textFieldStyle(.roundedBorder).disabled(intent != nil)
+       }),axis:.vertical).textFieldStyle(.roundedBorder).disabled(busy || !trackingReady || pendingSend != nil)
        Text("\(AnuxeveGlobalText.count(draft)) / \(AnuxeveGlobalText.limit)").font(.caption)
-       Button(intent==nil ? "Send":"Confirming…"){
+       Button(busy ? "Confirming…" : pendingSend == nil ? "Send" : "Retry same message"){
         let key=sendKey ?? UUID().uuidString.lowercased();sendKey=key
         intent=AnuxeveGlobalAction(action:"send",content:content,clientId:key)
-       }.buttonStyle(.borderedProminent).disabled(intent != nil || content.isEmpty)
+       }.buttonStyle(.borderedProminent)
+        .disabled(busy || !trackingReady || content.isEmpty || (pendingSend != nil && pendingSend != sendKey))
       }
      }
     }else if pageError==nil{ProgressView()}else{Button("Retry feed"){revision+=1}}
@@ -960,17 +985,24 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    Text("It will no longer be visible in Global Chat. Existing reports are retained.")
   }
   .onChange(of:scenePhase){_,phase in
-   if phase != .active { intent=nil; removeId=nil }
+   if phase != .active { intent=nil; recoveryCheck=nil; removeId=nil; stopTracking=nil }
   }
-  .task(id:"\(opened):\(before):\(revision):\(intent != nil):\(scenePhase)"){
+  .task(id:"\(opened):\(trackingRevision):\(scenePhase)"){
+   let api=session.api
+   guard opened,owns(api) else{return}
+   trackingReady=false;trackingError=nil
+   do{pendingSend=try journal.pending();trackingReady=true}
+   catch{trackingError="Couldn’t read public-send recovery. No new message was sent."}
+  }
+  .task(id:"\(opened):\(before):\(revision):\(busy):\(scenePhase)"){
    let api=session.api,cursor=before
-   guard opened,intent==nil,owns(api) else{return}
+   guard opened,!busy,owns(api) else{return}
    while owns(api){
     do{
      let r=try await api.anuxeveGlobalPage(before:cursor)
-     guard owns(api),intent==nil,before==cursor else{return}
+     guard owns(api),!busy,before==cursor else{return}
      page=r;pageError=r==nil ? "Global Chat is not available.":nil
-    }catch{guard owns(api),intent==nil,before==cursor else{return};page=nil;pageError="Global Chat unavailable."}
+    }catch{guard owns(api),!busy,before==cursor else{return};page=nil;pageError="Global Chat unavailable."}
     do{try await Task.sleep(nanoseconds:5_000_000_000)}catch{return}
    }
   }
@@ -979,12 +1011,25 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    guard let action=intent,opened,owns(api) else{return}
    defer{if sameScope(api),intent==action{intent=nil}}
    actionError=nil;notice=nil
+   if action.action=="send"{
+    guard trackingReady,let key=action.clientId,pendingSend==nil||pendingSend==key else{return}
+    do{try journal.record(key);pendingSend=key}
+    catch{
+     trackingReady=false;trackingError="Couldn’t save public-send recovery. Nothing was sent."
+     return
+    }
+   }
+   guard owns(api) else{return}
    do{
     _=try await api.anuxeveGlobalAction(action)
     guard owns(api) else{return}
-    if action.action=="send"||action.action=="leave"{draft="";sendKey=nil;latest()}
+    if action.action=="send",let key=action.clientId{
+     do{try journal.remove(key);pendingSend=nil}
+     catch{trackingError="Message sent. Check the saved receipt to clear recovery."}
+     draft="";sendKey=nil;latest();notice="Message sent."
+    }
+    if action.action=="leave"{draft="";sendKey=nil;latest()}
     if action.action=="join"{latest()}
-    if action.action=="send"{notice="Message sent."}
     if action.action=="report"{notice="Report received."}
     if action.action=="remove",let id=action.messageId{
      page=page?.removingMessage(id)
@@ -998,6 +1043,32 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     }
    }
   }
+  .task(id:recoveryCheck){
+   let api=session.api
+   guard let key=recoveryCheck,key==pendingSend,opened,owns(api) else{return}
+   defer{if sameScope(api),recoveryCheck==key{recoveryCheck=nil}}
+   trackingError=nil;notice=nil
+   do{
+    let proof=try await api.anuxeveGlobalSendReceipt(clientId:key)
+    guard owns(api),pendingSend==key else{return}
+    if proof.state=="notObserved"{
+     notice="No receipt yet. The earlier send may still complete."
+    }else{
+     try journal.remove(key);pendingSend=nil
+     if sendKey==key{draft="";sendKey=nil}
+     notice=proof.state=="removed" ? "The previous message was sent and later removed." : "The previous message was sent."
+     revision+=1
+    }
+   }catch{if owns(api){trackingError="Couldn’t confirm the previous send. It’s still tracked."}}
+  }
+ }
+ private func forgetTracking(_ key:String){
+  guard !busy,owns(session.api),pendingSend==key else{return}
+  stopTracking=nil;trackingError=nil
+  do{
+   try journal.remove(key);pendingSend=nil;sendKey=nil
+   notice="Tracking stopped. This did not cancel the previous send."
+  }catch{trackingError="Couldn’t stop tracking. The previous send is still tracked."}
  }
  private func navigate(_ cursor:String){before=cursor;page=nil;pageError=nil;removeId=nil}
  private func latest(){newerCursors=[];navigate("")}
