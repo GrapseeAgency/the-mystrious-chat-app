@@ -1072,7 +1072,7 @@ internal fun MirrorRoom(
         }
     }
 
-    DisposableEffect(readerLifecycle, maskRepository, groupId, viewerId, mediaSession, maskCandidate) {
+    DisposableEffect(readerLifecycle, maskRepository, groupId, viewerId, mediaSession, maskCandidate, isBroadcast) {
         if (readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) refreshMasks()
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) refreshMasks()
@@ -1081,13 +1081,15 @@ internal fun MirrorRoom(
         onDispose { readerLifecycle.lifecycle.removeObserver(observer) }
     }
 
-    // Membership or a selection can change on a different signed-in device.
-    // Disabled gateways never enter this bounded foreground reconciliation.
-    LaunchedEffect(maskRepository, groupId, viewerId, mediaSession, maskProofReady) {
-        if (!maskProofReady) return@LaunchedEffect
-        while (ownsMaskContext()) {
-            delay(60_000)
-            if (ownsMaskContext()) refreshMasks(background = true)
+    val shouldReconcileMask = maskCandidate && windowFocused &&
+        (maskTransportAvailable || currentMask() != null || maskStart != null || maskUnconfirmed)
+    LaunchedEffect(maskRepository, groupId, viewerId, mediaSession, readerLifecycle, shouldReconcileMask, isBroadcast) {
+        if (!shouldReconcileMask) return@LaunchedEffect
+        readerLifecycle.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (ownsMaskContext()) {
+                delay(60_000)
+                if (ownsMaskContext()) refreshMasks(background = true)
+            }
         }
     }
 

@@ -1068,7 +1068,7 @@ private struct RoomContent: View {
             defer { viewModel.closeMaskProofScope(proofScope) }
             await viewModel.refreshOwnedMasks(session: session)
             var proofIntervals = 0
-            while !Task.isCancelled && viewModel.maskControlReady {
+            while !Task.isCancelled && (viewModel.maskControlReady || viewModel.maskNeedsRefresh) {
                 if proofIntervals == 3 {
                     await viewModel.refreshOwnedMasks(session: session, background: true)
                     proofIntervals = 0
