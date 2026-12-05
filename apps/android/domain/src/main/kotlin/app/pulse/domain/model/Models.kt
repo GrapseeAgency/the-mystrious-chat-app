@@ -299,6 +299,9 @@ data class FolderSummary(
     val name: String,
     val emoji: String = "",
     val conversationIds: List<String> = emptyList(),
+    val revision: Int? = null,
+    val listRevision: Int? = null,
+    val position: Int? = null,
 )
 
 /** One @mention row (GET /api/mentions) - the list pill only consumes the count. */

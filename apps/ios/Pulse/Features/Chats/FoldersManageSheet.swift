@@ -47,6 +47,10 @@ struct FoldersManageSheet: View {
 
     // two-tap delete (2600 ms window, PulseTwoTap)
     @State private var deleteArmedId: String?
+    @State private var deleteReview: WireFolder?
+    @State private var renameReview: WireFolder?
+    @State private var reviewedAPI: PulseAPIClient?
+    @State private var reviewedEpoch: UUID?
     @State private var deleteArmedAt: Date?
 
     // membership editor
@@ -106,8 +110,10 @@ struct FoldersManageSheet: View {
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .task(id: session.sessionGeneration) {
+        .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString)") {
             folders = []; membershipFolder = nil; editingId = nil; busyFolderId = nil
+            reviewedEpoch = nil; reviewedAPI = nil; renameReview = nil
+            deleteArmedId = nil; deleteArmedAt = nil; deleteReview = nil
             newName = ""; newIcon = PulseFolderIconId.fallback.rawValue; checked = []
             await reload()
         }
@@ -235,6 +241,7 @@ struct FoldersManageSheet: View {
                     if editing {
                         Task { await commitEdit(folder) }
                     } else {
+                        renameReview = folder
                         editingId = folder.id
                         editName = folder.name
                         editIcon = nil
@@ -476,16 +483,31 @@ struct FoldersManageSheet: View {
 
     // actions
 
+    private func current(_ epoch: UUID, _ api: PulseAPIClient) -> Bool {
+        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken && api.authToken?.isEmpty == false
+    }
+    private func signedReview() -> (UUID, PulseAPIClient)? {
+        guard let epoch = reviewedEpoch, let api = reviewedAPI, current(epoch, api) else {
+            session.toasts.show("Refresh the original signed-in folder list before changing it.")
+            return nil
+        }
+        return (epoch, api)
+    }
+
     private func reload() async {
         let epoch = session.sessionGeneration, api = session.api, ticket = UUID()
         readTicket = ticket; loading = true
         do {
             let page = try await api.folderSnapshot()
-            guard !Task.isCancelled, session.sessionGeneration == epoch, readTicket == ticket else { return }
+            guard !Task.isCancelled, current(epoch, api), readTicket == ticket else { return }
+            reviewedAPI = api; reviewedEpoch = epoch
             folders = page; loadError = nil; loading = false
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, readTicket == ticket else { return }
-            if let failure = error as? PulseAPIClient.Failure, [.auth, .forbidden].contains(failure.kind) { folders = [] }
+            guard !Task.isCancelled, current(epoch, api), readTicket == ticket else { return }
+            if let failure = error as? PulseAPIClient.Failure, [.auth, .forbidden].contains(failure.kind) {
+                folders = []; reviewedAPI = nil; reviewedEpoch = nil
+            }
             loading = false; loadError = "Could not refresh folders."
         }
     }
@@ -493,12 +515,12 @@ struct FoldersManageSheet: View {
     private func create() async {
         let name = newName.trimmingCharacters(in: .whitespaces)
         guard PulseFolderDraft.isValidName(name), busyFolderId == nil else { return }
-        let epoch = session.sessionGeneration, api = session.api
+        guard let (epoch, api) = signedReview() else { return }
         readTicket = UUID(); busyFolderId = "creating"
         defer { if session.sessionGeneration == epoch { busyFolderId = nil } }
         do {
             let folder = try await api.createFolder(name: name, emoji: newIcon)
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             PulseHaptics.success()
             folders.append(folder)
             session.toasts.show("Folder \(folder.name) created")
@@ -506,10 +528,10 @@ struct FoldersManageSheet: View {
             newIcon = PulseFolderIconId.fallback.rawValue
             withAnimation(.pulse(.pulseSoft, reduceMotion: PulseMotion.reduceMotion)) { mode = .list }
             await reload()
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             onChanged()
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             session.toasts.show(ChatsViewModel.describe(error))
         }
     }
@@ -524,27 +546,28 @@ struct FoldersManageSheet: View {
             editIcon = nil
             return
         }
-        let epoch = session.sessionGeneration, api = session.api
+        guard let (epoch, api) = signedReview() else { return }
         readTicket = UUID(); busyFolderId = folder.id
         defer { if session.sessionGeneration == epoch { busyFolderId = nil } }
         do {
+            let review = renameReview?.id == folder.id ? renameReview : folder
             let fresh = try await api.updateFolder(
                 id: folder.id,
                 name: nameChanged ? name : nil,
                 emoji: emojiChanged ? editIcon : nil,
-                position: nil,
+                position: nil, review: review
             )
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             if let index = folders.firstIndex(where: { $0.id == fresh.id }) { folders[index] = fresh }
             if nameChanged { session.toasts.show("Renamed to “\(fresh.name)”") }
             PulseHaptics.success()
-            editingId = nil
+            editingId = nil; renameReview = nil
             editIcon = nil
             await reload()
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             onChanged()
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             session.toasts.show(ChatsViewModel.describe(error))
         }
     }
@@ -556,32 +579,32 @@ struct FoldersManageSheet: View {
                nowMs: Int(now.timeIntervalSince1970 * 1000),
                armedAtMs: deleteArmedAt.map { Int($0.timeIntervalSince1970 * 1000) },
            ) {
-            deleteArmedId = nil
-            deleteArmedAt = nil
-            Task { await delete(folder) }
+            let review = deleteReview
+            deleteArmedId = nil; deleteArmedAt = nil; deleteReview = nil
+            if let review { Task { await delete(review) } }
         } else {
             deleteArmedId = folder.id
-            deleteArmedAt = now
+            deleteArmedAt = now; deleteReview = folder
             session.toasts.show("Tap delete again to remove “\(folder.name)”")
         }
     }
 
     private func delete(_ folder: WireFolder) async {
         guard busyFolderId == nil else { return }
-        let epoch = session.sessionGeneration, api = session.api
+        guard let (epoch, api) = signedReview() else { return }
         readTicket = UUID(); busyFolderId = folder.id
         defer { if session.sessionGeneration == epoch { busyFolderId = nil } }
         do {
-            try await api.deleteFolder(id: folder.id)
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            try await api.deleteFolder(id: folder.id, review: folder)
+            guard current(epoch, api) else { return }
             PulseHaptics.success()
             folders.removeAll { $0.id == folder.id }
             session.toasts.show("Folder deleted - chats stay in your list")
             await reload()
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             onChanged()
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             session.toasts.show(ChatsViewModel.describe(error))
         }
     }
@@ -591,19 +614,19 @@ struct FoldersManageSheet: View {
               let index = folders.firstIndex(where: { $0.id == folder.id }) else { return }
         let target = index + delta
         guard folders.indices.contains(target) else { return }
-        let epoch = session.sessionGeneration, api = session.api
+        guard let (epoch, api) = signedReview() else { return }
         readTicket = UUID(); busyFolderId = folder.id
         Task {
             defer { if session.sessionGeneration == epoch { busyFolderId = nil } }
             do {
-                _ = try await api.updateFolder(id: folder.id, name: nil, emoji: nil, position: target)
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                _ = try await api.updateFolder(id: folder.id, name: nil, emoji: nil, position: target, review: folder)
+                guard current(epoch, api) else { return }
                 folders.swapAt(index, target)
                 await reload()
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard current(epoch, api) else { return }
                 onChanged()
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard current(epoch, api) else { return }
                 session.toasts.show(ChatsViewModel.describe(error))
             }
         }
@@ -616,26 +639,27 @@ struct FoldersManageSheet: View {
 
     private func saveMembership(_ folder: WireFolder) async {
         guard busyFolderId == nil else { return }
-        let epoch = session.sessionGeneration, api = session.api
+        guard let (epoch, api) = signedReview() else { return }
         readTicket = UUID(); busyFolderId = folder.id
         defer { if session.sessionGeneration == epoch { busyFolderId = nil } }
-        let payload = FolderMembership.orderedSelection(
-            checked: checked,
-            listOrder: conversations.map(\.id),
-        )
+        let original = folder.conversationIds ?? []
+        let retained = original.filter { checked.contains($0) }
+        let prior = Set(original)
+        let added = conversations.map(\.id).filter { checked.contains($0) && !prior.contains($0) }
+        let payload = retained + added
         do {
-            let fresh = try await api.saveFolderMembership(folderId: folder.id, conversationIds: payload)
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            let fresh = try await api.saveFolderMembership(folderId: folder.id, conversationIds: payload, review: folder)
+            guard current(epoch, api) else { return }
             PulseHaptics.success()
             if let index = folders.firstIndex(where: { $0.id == fresh.id }) { folders[index] = fresh }
             let saved = fresh.conversationIds?.count ?? payload.count
             session.toasts.show(saved == 1 ? "1 chat saved to the folder" : "\(saved) chats saved to the folder")
             membershipFolder = nil
             await reload()
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             onChanged()
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+            guard current(epoch, api) else { return }
             session.toasts.show(ChatsViewModel.describe(error))
         }
     }

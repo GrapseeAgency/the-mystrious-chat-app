@@ -2237,6 +2237,13 @@ public struct PulseAPIClient: Sendable {
         /// Section 8 items 8/9: replay flag + rail/folder revisions.
         let replayed: Bool?
         let rev: Int?
+        let nativeFolders: Bool?
+        let clientId: String?
+        let previousRevision: Int?
+        let previousListRevision: Int?
+    }
+    private func nativeFolder(_ id: String) -> Bool {
+        id.range(of: #"^fd_[0-9a-f]{32}$"#, options: .regularExpression) != nil
     }
     private func folderReceipt(_ data: Data) throws -> FolderReceipt {
         let value = try decoder.decode(FolderReceipt.self, from: data)
@@ -2248,43 +2255,88 @@ public struct PulseAPIClient: Sendable {
     private func validateFolder(_ folder: WireFolder) throws {
         guard !folder.id.isEmpty, !folder.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               let icon = folder.emoji, !icon.isEmpty, let position = folder.position, position >= 0,
-              let ids = folder.conversationIds, ids.allSatisfy({ !$0.isEmpty }), Set(ids).count == ids.count else {
+              let ids = folder.conversationIds, ids.allSatisfy({ !$0.isEmpty }), Set(ids).count == ids.count,
+              !nativeFolder(folder.id) || (folder.rev ?? 0)>0 && ids.count <= 200 else {
             throw Failure(kind: .server, message: "Invalid folder snapshot.")
         }
     }
     private func confirmedFolder(_ data: Data, id: String? = nil) throws -> WireFolder {
-        guard let folder = try folderReceipt(data).folder, id == nil || folder.id == id else {
+        let proof = try folderReceipt(data)
+        guard var folder = proof.folder, id == nil || folder.id == id else {
             throw Failure(kind: .server, message: "Folder was not confirmed.")
         }
         try validateFolder(folder)
+        folder.listRevision = proof.rev
         return folder
     }
     /// Section 8 item 8: with a durable clientId a lost-ACK retry replays the
     /// SAME folder (replayed=true) instead of duplicating the rail.
     public func createFolder(name: String, emoji: String?, clientId: String? = nil) async throws -> WireFolder {
+        if let clientId { return try await createFolderCore(name: name, emoji: emoji, clientId: clientId) }
+        guard authToken?.isEmpty == false, let intent = await PulseSection8Journal.shared.enqueueOrReuseFolder(
+            owner: userId, payload: ["name": name.trimmingCharacters(in: .whitespacesAndNewlines),
+                "emoji": PulseFolderIconId.normalize(emoji).rawValue, "_gateway": baseURL.absoluteString]) else {
+            throw Failure(kind: .validation, message: "Could not save this folder request.")
+        }
+        do {
+            try Task.checkCancellation()
+            let folder = try await createFolderCore(name: name, emoji: emoji, clientId: intent.clientId)
+            try Task.checkCancellation()
+            await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
+            return folder
+        } catch let failure as Failure where [400,403,404].contains(failure.status ?? 0) ||
+            failure.status == 410 && failure.code == "folder_creation_gone" && failure.receiptClientId == intent.clientId {
+            try Task.checkCancellation()
+            await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
+            throw failure
+        }
+    }
+
+    private func createFolderCore(name: String, emoji: String?, clientId: String) async throws -> WireFolder {
         var body: [String: Any] = ["userId": userId, "name": name]
         if let emoji, !emoji.isEmpty { body["emoji"] = emoji }
-        if let clientId { body["clientId"] = clientId }
-        let data = try await postRaw("/api/folders", body: body)
-        if let clientId {
-            let receipt = try folderReceipt(data)
-            guard receipt.replayed != nil, (receipt.rev ?? -1) >= 0 else {
-                throw Failure(kind: .server, message: "Folder creation receipt was not confirmed; keep the same retry identity.")
-            }
+        body["clientId"] = clientId
+        let data = try await postRaw("/api/folders", body: body, rejectsRedirects: true)
+        let receipt = try folderReceipt(data)
+        guard receipt.replayed != nil, (receipt.rev ?? -1) >= 0 else {
+            throw Failure(kind: .server, message: "Folder creation receipt was not confirmed; keep the same retry identity.")
         }
         let folder = try confirmedFolder(data)
+        if nativeFolder(folder.id) {
+            guard receipt.nativeFolders == true, receipt.clientId == clientId else {
+                throw Failure(kind: .validation, message: "Folder creation did not confirm this request.")
+            }
+            if receipt.replayed == true { return folder }
+        }
         guard folder.name == name.trimmingCharacters(in: .whitespacesAndNewlines),
               folder.emoji == PulseFolderIconId.normalize(emoji).rawValue else {
             throw Failure(kind: .server, message: "Folder creation was not confirmed.")
         }
         return folder
     }
-    public func updateFolder(id: String, name: String?, emoji: String?, position: Int?) async throws -> WireFolder {
+    public func updateFolder(id: String, name: String?, emoji: String?, position: Int?,
+        review: WireFolder? = nil) async throws -> WireFolder {
         var body: [String: Any] = [:]
+        let native = nativeFolder(id)
+        if native {
+            guard let review, review.id == id, let revision = review.rev, position == nil || review.listRevision != nil else {
+                throw Failure(kind: .validation, message: "Review the current folder before changing it.")
+            }
+            body["userId"] = userId; body["expectedRevision"] = revision
+            if position != nil { body["expectedListRevision"] = review.listRevision }
+        }
         if let name { body["name"] = name }
         if let emoji { body["emoji"] = emoji }
         if let position { body["position"] = position }
-        let folder = try confirmedFolder(try await patchRaw("/api/folders/\(id)", body: body), id: id)
+        let data = try await patchRaw("/api/folders/\(q(id))", body: body, rejectsRedirects: true)
+        let folder = try confirmedFolder(data, id: id)
+        if native {
+            let receipt = try folderReceipt(data)
+            guard receipt.previousRevision == review?.rev,
+                  position == nil || receipt.previousListRevision == review?.listRevision else {
+                throw Failure(kind: .validation, message: "The reviewed folder changes were not confirmed.")
+            }
+        }
         guard (name == nil || folder.name == name?.trimmingCharacters(in: .whitespacesAndNewlines)),
               (emoji == nil || folder.emoji == PulseFolderIconId.normalize(emoji).rawValue),
               (position == nil || folder.position == position) else {
@@ -2292,17 +2344,49 @@ public struct PulseAPIClient: Sendable {
         }
         return folder
     }
-    public func deleteFolder(id: String) async throws {
-        let receipt = try folderReceipt(try await deleteRaw("/api/folders/\(id)", body: ["userId": userId]))
-        guard receipt.folderId == id, receipt.deleted == true, receipt.ok == true else {
+    public func deleteFolder(id: String, review: WireFolder? = nil) async throws {
+        let native = nativeFolder(id)
+        var path = "/api/folders/\(q(id))?userId=\(q(userId))"
+        if native {
+            guard let review, review.id == id, let revision = review.rev else {
+                throw Failure(kind: .validation, message: "Review the current folder before deleting it.")
+            }
+            path += "&expectedRevision=\(revision)"
+        }
+        var request = URLRequest(url: url(path))
+        request.httpMethod = "DELETE"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["userId": userId])
+        let bytes = try await send(request, rejectsRedirects: true)
+        let receipt = try folderReceipt(bytes)
+        guard receipt.folderId == id, receipt.deleted == true, receipt.ok == true,
+              !native || receipt.previousRevision == review?.rev else {
             throw Failure(kind: .server, message: "Folder deletion was not confirmed.")
         }
     }
-    public func saveFolderMembership(folderId: String, conversationIds: [String]) async throws -> WireFolder {
-        let folder = try confirmedFolder(try await putRaw("/api/folders/\(folderId)/conversations", body: ["conversationIds": conversationIds]), id: folderId)
+
+    public func saveFolderMembership(folderId: String, conversationIds: [String], review: WireFolder? = nil) async throws -> WireFolder {
+        let native = nativeFolder(folderId)
         var seen = Set<String>()
         let ids = conversationIds.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { seen.insert($0).inserted }
-        guard !ids.contains(""), folder.conversationIds == ids else {
+        guard !ids.contains("") else {
+            throw Failure(kind: .validation, message: "A selected chat was invalid.")
+        }
+        var body: [String: Any] = ["conversationIds": ids]
+        if native {
+            guard let review, review.id == folderId, let revision = review.rev, let original = review.conversationIds else {
+                throw Failure(kind: .validation, message: "Review the current folder chats before replacing them.")
+            }
+            body["userId"] = userId; body["expectedRevision"] = revision; body["expectedConversationIds"] = original
+        }
+        var request = URLRequest(url: url("/api/folders/\(q(folderId))/conversations"))
+        request.httpMethod = "PUT"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let data = try await send(request, rejectsRedirects: true)
+        let folder = try confirmedFolder(data, id: folderId)
+        let receipt = try folderReceipt(data)
+        guard folder.conversationIds == ids, !native || receipt.previousRevision == review?.rev else {
             throw Failure(kind: .server, message: "Folder chats were not confirmed.")
         }
         return folder
@@ -2714,13 +2798,22 @@ public struct PulseAPIClient: Sendable {
     }
 
     public func folderSnapshot() async throws -> [WireFolder] {
-        let receipt: FolderReceipt = try await get("/api/folders?userId=\(Self.queryEncoded(userId))")
+        var request = URLRequest(url: url("/api/folders?userId=\(Self.queryEncoded(userId))"))
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        let bytes = try await send(request, rejectsRedirects: true)
+        let receipt = try folderReceipt(bytes)
         guard receipt.folderVersion == 1, receipt.userId == userId, !userId.isEmpty,
               let folders = receipt.folders, Set(folders.map(\.id)).count == folders.count else {
             throw Failure(kind: .server, message: "Folder list was not confirmed.")
         }
-        try folders.forEach { try validateFolder($0) }
-        return folders
+        if receipt.nativeFolders == true && (folders.count > 24 || (receipt.rev ?? -1) < 0 ||
+            !folders.allSatisfy({ nativeFolder($0.id) })) {
+            throw Failure(kind: .validation, message: "Invalid signed folder list.")
+        }
+        return try folders.map {
+            try validateFolder($0)
+            var row = $0; row.listRevision = receipt.rev; return row
+        }
     }
     public func folders() async -> [WireFolder]? { try? await folderSnapshot() }
 

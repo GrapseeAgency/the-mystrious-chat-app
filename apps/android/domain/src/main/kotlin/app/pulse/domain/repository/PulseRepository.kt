@@ -572,6 +572,13 @@ interface PulseRepository {
     suspend fun deleteStory(storyId: String): Result<Unit>
 
     /** GET /api/folders?userId= - failure degrades to All-only rail. */
+    fun boundFolders(): PulseRepository? = null
+    suspend fun updateReviewedFolder(folder: FolderSummary, name: String?, emoji: String?, position: Int?): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed folder editing is unavailable."))
+    suspend fun deleteReviewedFolder(folder: FolderSummary): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed folder deletion is unavailable."))
+    suspend fun saveReviewedFolderMembership(folder: FolderSummary, conversationIds: List<String>): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed folder membership is unavailable."))
     suspend fun folders(): Result<List<FolderSummary>>
 
     /** GET /api/mentions?userId= - failure yields an honest 0 count. */

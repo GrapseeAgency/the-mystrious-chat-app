@@ -1681,35 +1681,41 @@ private fun MirrorOwnedFoldersSheet(
     var createBusy by remember { mutableStateOf(false) }
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     val owner = repository.viewerId
+    val epoch = repository.attachmentSessionKey()
+    val binding = remember(repository, owner, epoch) { repository.boundFolders() }
+    fun current() = owner != null && epoch != null && repository.viewerId == owner &&
+        repository.attachmentSessionKey() == epoch && binding?.attachmentSessionKey() == epoch
     var readRevision by remember { mutableStateOf(0) }
     fun mutate(action: suspend () -> Unit, confirmed: () -> Unit) {
-        if (createBusy || owner.isNullOrBlank() || repository.viewerId != owner) return
+        if (createBusy || !current()) return
         createBusy = true; readRevision++
         actionScope.launch {
             try {
-                if (repository.viewerId != owner) return@launch
+                if (!current()) return@launch
                 action()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repository.viewerId != owner) return@launch
+                if (!current()) return@launch
                 confirmed(); reloadKey++; onChanged()
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { if (repository.viewerId == owner) notice = error.message ?: "Could not save the folder" }
-            finally { if (repository.viewerId == owner) createBusy = false }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { if (current()) notice = error.message ?: "Could not save the folder" }
+            finally { if (current()) createBusy = false }
         }
     }
+    var renameReview by remember { mutableStateOf<FolderSummary?>(null) }
+    var deleteReview by remember { mutableStateOf<FolderSummary?>(null) }
     var renamingId by remember { mutableStateOf<String?>(null) }
     var renameDraft by remember { mutableStateOf("") }
     var confirmDeleteId by remember { mutableStateOf<String?>(null) }
     var editingFolder by remember { mutableStateOf<FolderSummary?>(null) }
 
-    LaunchedEffect(repository, owner, reloadKey) {
+    LaunchedEffect(binding, owner, epoch, reloadKey) {
         val ticket = readRevision
         loadFailed = false
         try {
-            val page = repository.folders().getOrThrow()
+            val page = requireNotNull(binding).folders().getOrThrow()
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (repository.viewerId == owner && ticket == readRevision) folders = page
+            if (current() && ticket == readRevision) folders = page
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-            if (repository.viewerId == owner && ticket == readRevision) {
+            if (current() && ticket == readRevision) {
                 loadFailed = true
                 notice = "Could not refresh folders - tap to retry"
             }
@@ -1731,6 +1737,23 @@ private fun MirrorOwnedFoldersSheet(
                     color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                 )
+                val position = folder.position
+                val folderCount = folders?.size ?: 0
+                if (position != null && folderCount > 1) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for ((label, target) in listOf("Move up" to position - 1, "Move down" to position + 1)) {
+                            Text(
+                                label, color = secondary, fontSize = 12.sp,
+                                modifier = Modifier.heightIn(min = 48.dp)
+                                    .clickable(enabled = !createBusy && target in 0 until folderCount, role = Role.Button) {
+                                        mutate({ requireNotNull(binding).updateReviewedFolder(folder, null, null, target).getOrThrow() }) {
+                                            editingFolder = null; notice = "Folder moved"
+                                        }
+                                    }.padding(horizontal = 8.dp, vertical = 12.dp),
+                            )
+                        }
+                    }
+                }
                 for (convo in conversations.filter { !it.isSelf }) {
                     val checked = convo.id in selected
                     Row(
@@ -1768,8 +1791,10 @@ private fun MirrorOwnedFoldersSheet(
                             .clip(RoundedCornerShape(10.dp))
                             .background(accent)
                             .clickable(enabled = !createBusy) {
-                                val payload = selected.toList()
-                                mutate({ repository.setFolderConversations(folder.id, payload).getOrThrow() }) {
+                                val retained = folder.conversationIds.filter { it in selected }
+                                val added = conversations.map { it.id }.filter { it in selected && it !in retained }
+                                val payload = (retained + added).distinct()
+                                mutate({ requireNotNull(binding).saveReviewedFolderMembership(folder, payload).getOrThrow() }) {
                                     folders = folders?.map { if (it.id == folder.id) it.copy(conversationIds = payload) else it }
                                     editingFolder = null; notice = "Folder chats saved"
                                 }
@@ -1824,7 +1849,7 @@ private fun MirrorOwnedFoldersSheet(
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable(enabled = renameDraft.isNotBlank() && !createBusy) {
                                     val name = renameDraft.trim()
-                                    mutate({ repository.updateFolder(folder.id, name, null, null).getOrThrow() }) {
+                                    mutate({ requireNotNull(binding).updateReviewedFolder(renameReview ?: folder, name, null, null).getOrThrow() }) {
                                         folders = folders?.map { if (it.id == folder.id) it.copy(name = name) else it }
                                         renamingId = null; notice = "Folder renamed"
                                     }
@@ -1852,7 +1877,7 @@ private fun MirrorOwnedFoldersSheet(
                             Modifier
                                 .size(48.dp)
                                 .clip(CircleShape)
-                                .clickable(enabled = !createBusy, role = Role.Button, onClickLabel = "Rename folder") { renamingId = folder.id; renameDraft = folder.name },
+                                .clickable(enabled = !createBusy, role = Role.Button, onClickLabel = "Rename folder") { renameReview = folder; renamingId = folder.id; renameDraft = folder.name },
                             contentAlignment = Alignment.Center,
                         ) {
                             MirrorLucideIcon("LPenLine", tint = secondary, modifier = Modifier.size(14.dp))
@@ -1874,12 +1899,12 @@ private fun MirrorOwnedFoldersSheet(
                                 .clickable(enabled = !createBusy, role = Role.Button, onClickLabel = if (confirmDeleteId == folder.id) "Confirm folder deletion" else "Delete folder") {
                                     if (confirmDeleteId == folder.id) {
                                         confirmDeleteId = null
-                                        mutate({ repository.deleteFolder(folder.id).getOrThrow() }) {
+                                        mutate({ requireNotNull(binding).deleteReviewedFolder(deleteReview ?: folder).getOrThrow() }) {
                                             folders = folders?.filterNot { it.id == folder.id }
                                             notice = "Folder deleted - chats stay in your list"
                                         }
                                     } else {
-                                        confirmDeleteId = folder.id
+                                        confirmDeleteId = folder.id; deleteReview = folder
                                     }
                                 },
                             contentAlignment = Alignment.Center,
@@ -1971,7 +1996,7 @@ private fun MirrorOwnedFoldersSheet(
                                 .clickable(enabled = newName.isNotBlank() && !createBusy) {
                                     val name = newName.trim(); val icon = newIcon
                                     var created: FolderSummary? = null
-                                    mutate({ created = repository.createFolder(name, icon).getOrThrow() }) {
+                                    mutate({ created = requireNotNull(binding).createFolder(name, icon).getOrThrow() }) {
                                         folders = (folders ?: emptyList()) + requireNotNull(created)
                                         notice = "Folder created"; newName = ""; newIcon = "folder"; createOpen = false
                                     }

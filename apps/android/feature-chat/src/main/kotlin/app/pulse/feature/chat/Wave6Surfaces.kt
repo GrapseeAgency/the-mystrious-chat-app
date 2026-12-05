@@ -572,58 +572,68 @@ class FoldersManageViewModel @Inject constructor(
     val state: StateFlow<State> = _state.asStateFlow()
 
     private var readVersion = 0L
+    private var binding: PulseRepository? = null
     init { refresh() }
 
     fun refresh() {
         if (_state.value.busy) return
         val owner = repo.viewerId ?: return
+        val epoch = repo.attachmentSessionKey() ?: return
+        val selected = repo.boundFolders() ?: return
+        binding = selected
         val ticket = ++readVersion
         viewModelScope.launch {
             try {
-                val folders = repo.folders().getOrThrow()
+                val folders = selected.folders().getOrThrow()
                 val conversations = repo.observeConversations().first()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repo.viewerId == owner && ticket == readVersion) {
+                if (repo.viewerId == owner && repo.attachmentSessionKey() == epoch && selected.attachmentSessionKey() == epoch && ticket == readVersion) {
                     _state.value = _state.value.copy(folders = folders, conversations = conversations)
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (repo.viewerId == owner && ticket == readVersion) _state.value = _state.value.copy(notice = "Could not refresh folders - try again")
+                if (repo.viewerId == owner && repo.attachmentSessionKey() == epoch && selected.attachmentSessionKey() == epoch && ticket == readVersion) _state.value = _state.value.copy(notice = "Could not refresh folders - try again")
             }
         }
     }
 
-    private fun mutate(notice: String, confirmed: () -> Unit = {}, action: suspend () -> Result<*>) {
+    private fun mutate(notice: String, confirmed: () -> Unit = {}, action: suspend (PulseRepository) -> Result<*>) {
         if (_state.value.busy) return
         val owner = repo.viewerId ?: return
-        ++readVersion
+        val selected = binding ?: return
+        val epoch = selected.attachmentSessionKey() ?: return
+        if (repo.attachmentSessionKey() != epoch) return
+        val ticket = ++readVersion
         _state.value = _state.value.copy(busy = true)
         viewModelScope.launch {
             try {
-                action().getOrThrow()
+                action(selected).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repo.viewerId != owner) return@launch
+                if (repo.viewerId != owner || selected.attachmentSessionKey() != epoch || repo.attachmentSessionKey() != epoch) return@launch
                 confirmed()
                 _state.value = _state.value.copy(notice = notice)
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (repo.viewerId == owner) _state.value = _state.value.copy(notice = error.message ?: "Could not save the folder - try again")
+                if (repo.viewerId == owner && selected.attachmentSessionKey() == epoch) _state.value = _state.value.copy(notice = error.message ?: "Could not save the folder - try again")
             } finally {
-                if (repo.viewerId == owner) { _state.value = _state.value.copy(busy = false); refresh() }
+                if (ticket == readVersion) {
+                    _state.value = if (selected.attachmentSessionKey() == epoch) _state.value.copy(busy = false) else State()
+                    refresh()
+                }
             }
         }
     }
     fun create(name: String, emoji: String, confirmed: () -> Unit = {}) =
-        mutate("Folder \"$name\" created", confirmed) { repo.createFolder(name, emoji) }
+        mutate("Folder \"$name\" created", confirmed) { it.createFolder(name, emoji) }
 
-    fun rename(folderId: String, name: String, emoji: String, position: Int?, confirmed: () -> Unit = {}) =
-        mutate("Folder updated", confirmed) { repo.updateFolder(folderId, name.ifBlank { null }, emoji.ifBlank { null }, position) }
+    fun rename(folder: FolderSummary, name: String, emoji: String, position: Int?, confirmed: () -> Unit = {}) =
+        mutate("Folder updated", confirmed) { it.updateReviewedFolder(folder, name.ifBlank { null }, emoji.ifBlank { null }, position) }
 
-    fun move(folderId: String, position: Int) =
-        mutate("Folder moved") { repo.updateFolder(folderId, null, null, position) }
+    fun move(folder: FolderSummary, position: Int) =
+        mutate("Folder moved") { it.updateReviewedFolder(folder, null, null, position) }
 
-    fun delete(folderId: String) = mutate("Folder deleted - chats stay in your list") { repo.deleteFolder(folderId) }
+    fun delete(folder: FolderSummary) = mutate("Folder deleted - chats stay in your list") { it.deleteReviewedFolder(folder) }
 
-    fun saveMembership(folderId: String, conversationIds: List<String>, confirmed: () -> Unit = {}) =
-        mutate("${conversationIds.size} chats saved to the folder", confirmed) { repo.setFolderConversations(folderId, conversationIds) }
+    fun saveMembership(folder: FolderSummary, conversationIds: List<String>, confirmed: () -> Unit = {}) =
+        mutate("${conversationIds.size} chats saved to the folder", confirmed) { it.saveReviewedFolderMembership(folder, conversationIds) }
 
     fun consumeNotice() {
         _state.value = _state.value.copy(notice = null)
@@ -648,7 +658,7 @@ fun FoldersManageSheet(
     var editing by remember { mutableStateOf<FolderSummary?>(null) }
     var createName by remember { mutableStateOf("") }
     var createEmoji by remember { mutableStateOf(FOLDER_ICON_DEFAULT) }
-    var confirmingDelete by remember { mutableStateOf<String?>(null) }
+    var confirmingDelete by remember { mutableStateOf<FolderSummary?>(null) }
 
     LaunchedEffect(state.notice) {
         if (state.notice != null) {
@@ -717,12 +727,13 @@ fun FoldersManageSheet(
                     folder = folder,
                     busy = state.busy,
                     onEdit = { editing = folder },
-                    onMoveUp = { viewModel.move(folder.id, 0) },
-                    onDeleteAsk = { confirmingDelete = folder.id },
-                    deleteArmed = confirmingDelete == folder.id,
+                    onMoveUp = { viewModel.move(folder, 0) },
+                    onDeleteAsk = { confirmingDelete = folder },
+                    deleteArmed = confirmingDelete?.id == folder.id,
                     onDelete = {
+                        val reviewed = confirmingDelete?.takeIf { it.id == folder.id }
                         confirmingDelete = null
-                        viewModel.delete(folder.id)
+                        if (reviewed != null) viewModel.delete(reviewed)
                     },
                     onDeleteDisarm = { confirmingDelete = null },
                 )
@@ -739,10 +750,10 @@ fun FoldersManageSheet(
             busy = state.busy,
             onDismiss = { editing = null },
             onSave = { ids ->
-                viewModel.saveMembership(folder.id, ids) { if (editing?.id == folder.id) editing = null }
+                viewModel.saveMembership(folder, ids) { if (editing?.id == folder.id) editing = null }
             },
             onRename = { name, emoji ->
-                viewModel.rename(folder.id, name, emoji, null) { if (editing?.id == folder.id) editing = null }
+                viewModel.rename(folder, name, emoji, null) { if (editing?.id == folder.id) editing = null }
             },
         )
     }
@@ -851,7 +862,11 @@ private fun FolderMembershipSheet(
             }
             Spacer(Modifier.height(10.dp))
             Button(
-                onClick = { onSave((conversations.map { it.id }.filter { it in selected } + selected.filter { id -> conversations.none { it.id == id } }.sorted()).distinct()) },
+                onClick = {
+                    val retained = folder.conversationIds.filter { it in selected }
+                    val added = conversations.map { it.id }.filter { it in selected && it !in retained }
+                    onSave((retained + added).distinct())
+                },
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
             ) { Text("Save") }

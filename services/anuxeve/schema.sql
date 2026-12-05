@@ -1557,3 +1557,35 @@ CREATE TABLE IF NOT EXISTS native_phrase_operations (
 );
 CREATE INDEX IF NOT EXISTS native_phrase_operations_item_idx ON native_phrase_operations(account_id,phrase_id);
 COMMIT;
+-- Personal chat folders; membership links never change the underlying chats.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_folder_lists (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ revision bigint NOT NULL DEFAULT 0 CHECK(revision>=0)
+);
+CREATE TABLE IF NOT EXISTS native_folders (
+ id text PRIMARY KEY,
+ account_id text NOT NULL REFERENCES native_folder_lists(account_id) ON DELETE CASCADE,
+ name text NOT NULL CHECK(char_length(name) BETWEEN 1 AND 24),
+ icon text NOT NULL CHECK(icon IN ('folder','briefcase','game','heart','flame','target','music','brain')),
+ position integer NOT NULL CHECK(position>=0),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ UNIQUE(account_id,position) DEFERRABLE INITIALLY DEFERRED
+);
+CREATE INDEX IF NOT EXISTS native_folders_owner_order ON native_folders(account_id,position,id);
+CREATE TABLE IF NOT EXISTS native_folder_rooms (
+ folder_id text NOT NULL REFERENCES native_folders(id) ON DELETE CASCADE,
+ room_id text NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+ position integer NOT NULL CHECK(position BETWEEN 0 AND 199),
+ PRIMARY KEY(folder_id,room_id),
+ UNIQUE(folder_id,position)
+);
+CREATE INDEX IF NOT EXISTS native_folder_rooms_by_room ON native_folder_rooms(room_id);
+CREATE TABLE IF NOT EXISTS native_folder_create_ops (
+ account_id text NOT NULL REFERENCES native_folder_lists(account_id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ folder_id text NOT NULL UNIQUE,
+ digest text NOT NULL,
+ PRIMARY KEY(account_id,client_id)
+);
+COMMIT;

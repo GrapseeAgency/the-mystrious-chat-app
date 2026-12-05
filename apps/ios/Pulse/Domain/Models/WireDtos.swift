@@ -967,6 +967,7 @@ public struct WireFolder: Codable, Hashable, Sendable {
     /// Section 8 item 9: per-folder revision; every accepted edit increments it.
     public let rev: Int?
     public let conversationIds: [String]?
+    public var listRevision: Int? = nil
 }
 
 public struct WireFoldersPage: Codable, Sendable {

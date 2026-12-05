@@ -98,6 +98,14 @@ internal class Section8IntentJournal(
             } ?: enqueue(owner, "kanban-create", room, payload)
         }
 
+    suspend fun enqueueOrReuseFolder(owner: String, payload: JsonObject): Section8Intent =
+        calendarWrites.withLock {
+            pending(owner).firstOrNull {
+                it.kind == "folder-create" && it.targetId.isEmpty() &&
+                    runCatching { Json.parseToJsonElement(it.payload) == payload }.getOrDefault(false)
+            } ?: enqueue(owner, "folder-create", "", payload)
+        }
+
     suspend fun enqueueOrReuseReminder(owner: String, room: String, payload: JsonObject): Section8Intent =
         calendarWrites.withLock {
             pending(owner).firstOrNull {

@@ -1858,13 +1858,17 @@ class PulseApi(
 
     /** GET /api/folders?userId= - Signal-style folder rail. */
     suspend fun folders(userId: String): PulseResult<FoldersPageDto> =
-        get("/api/folders?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
+        get("/api/folders?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"), fresh = true) {
             val root = requireFolderScope(it, userId)
             require(root["folders"] is kotlinx.serialization.json.JsonArray) { "Folder list was not confirmed." }
             (root["folders"] as kotlinx.serialization.json.JsonArray).forEach { row ->
                 require(row is kotlinx.serialization.json.JsonObject && row["conversationIds"] is kotlinx.serialization.json.JsonArray) { "Folder membership is missing." }
             }
             val page = PulseJson.decodeFromString(FoldersPageDto.serializer(), it)
+            if (root["nativeFolders"] == JsonPrimitive(true)) {
+                require(page.rev >= 0 && page.folders.size <= 24 &&
+                    page.folders.all { folder -> nativeFolderId.matches(folder.id) && folder.rev > 0 && folder.conversationIds.size <= 200 })
+            }
             page.folders.forEach { folder -> requireFolderRow(folder) }
             require(page.folders.map { folder -> folder.id }.distinct().size == page.folders.size) { "Duplicate folders." }
             page
@@ -3184,6 +3188,8 @@ class PulseApi(
             result
         }
 
+    private val nativeFolderId = Regex("fd_[0-9a-f]{32}")
+
     /** POST /api/folders { userId, name, emoji?, clientId? } → 201 { folder }.
      * Section 8 item 8: with a durable clientId a lost-ACK retry replays the
      * SAME folder (replayed=true, 200) instead of duplicating the rail. */
@@ -3199,7 +3205,11 @@ class PulseApi(
         ) {
             val root = PulseJson.parseToJsonElement(it) as? JsonObject
             val folder = folderOf(it, userId).also { row ->
-                require(row.name == name.trim() && row.emoji == app.pulse.protocol.folderIconId(emoji)) { "Folder creation was not confirmed." }
+                val native = nativeFolderId.matches(row.id)
+                if (native) require(clientId != null && root?.get("clientId") == JsonPrimitive(clientId))
+                if (!native || root?.get("replayed") != JsonPrimitive(true)) {
+                    require(row.name == name.trim() && row.emoji == app.pulse.protocol.folderIconId(emoji)) { "Folder creation was not confirmed." }
+                }
             }
             if (clientId != null) {
                 require(root?.get("replayed") in listOf(JsonPrimitive(true), JsonPrimitive(false))) { "Folder creation receipt was not confirmed; keep the same retry identity." }
@@ -3210,16 +3220,25 @@ class PulseApi(
         }
 
     /** PATCH /api/folders/[id] { name?, emoji?, position? } → { folder }. */
-    suspend fun patchFolder(folderId: String, name: String?, emoji: String?, position: Int?, userId: String): PulseResult<FolderDto> =
+    suspend fun patchFolder(folderId: String, name: String?, emoji: String?, position: Int?, userId: String,
+        expected: Int? = null, listRevision: Int? = null): PulseResult<FolderDto> =
         patch(
             "/api/folders/" + java.net.URLEncoder.encode(folderId, "UTF-8"),
             buildJsonObject {
+                expected?.let { put("expectedRevision", it); put("userId", userId) }
+                if (position != null && listRevision != null) put("expectedListRevision", listRevision)
                 if (name != null) put("name", name)
                 if (emoji != null) put("emoji", emoji)
                 if (position != null) put("position", position)
             },
         ) {
             folderOf(it, userId, folderId).also { folder ->
+                if (nativeFolderId.matches(folderId)) {
+                    val proof = requireFolderScope(it, userId)
+                    require(expected != null && proof["previousRevision"] == JsonPrimitive(expected) &&
+                        folder.rev in expected..(expected + 1) &&
+                        (position == null || listRevision != null && proof["previousListRevision"] == JsonPrimitive(listRevision)))
+                }
                 require((name == null || folder.name == name.trim()) &&
                     (emoji == null || folder.emoji == app.pulse.protocol.folderIconId(emoji)) &&
                     (position == null || folder.position == position)) { "Folder changes were not confirmed." }
@@ -3227,19 +3246,29 @@ class PulseApi(
         }
 
     /** DELETE /api/folders/[id] → { ok } - membership rows cascade, chats stay. */
-    suspend fun deleteFolder(folderId: String, userId: String): PulseResult<OkDto> =
-        deleteWithQuery("/api/folders/" + java.net.URLEncoder.encode(folderId, "UTF-8"), "") {
+    suspend fun deleteFolder(folderId: String, userId: String, expected: Int? = null): PulseResult<OkDto> =
+        deleteWithQuery("/api/folders/" + anuxeveQuery(folderId) +
+            (expected?.let { "?expectedRevision=$it" } ?: ""), userId) {
             val root = requireFolderScope(it, userId)
             require((root["folderId"] as? kotlinx.serialization.json.JsonPrimitive)?.content == folderId &&
-                root["deleted"]?.toString() == "true" && root["ok"]?.toString() == "true") { "Folder deletion was not confirmed." }
+                root["deleted"]?.toString() == "true" && root["ok"]?.toString() == "true" &&
+                (!nativeFolderId.matches(folderId) || expected != null && root["previousRevision"] == JsonPrimitive(expected))) {
+                "Folder deletion was not confirmed."
+            }
             OkDto(ok = true)
         }
 
     /** PUT /api/folders/[id]/conversations { conversationIds[] } - FULL ordered replace. */
-    suspend fun setFolderConversations(folderId: String, conversationIds: List<String>, userId: String): PulseResult<OkDto> =
+    suspend fun setFolderConversations(folderId: String, conversationIds: List<String>, userId: String,
+        expected: Int? = null, previous: List<String>? = null): PulseResult<OkDto> =
         put(
             "/api/folders/" + java.net.URLEncoder.encode(folderId, "UTF-8") + "/conversations",
             buildJsonObject {
+                if (expected != null && previous != null) {
+                    put("expectedRevision", expected)
+                    put("expectedConversationIds", JsonArray(previous.map { JsonPrimitive(it) }))
+                    put("userId", userId)
+                }
                 put(
                     "conversationIds",
                     kotlinx.serialization.json.JsonArray(conversationIds.map { kotlinx.serialization.json.JsonPrimitive(it) }),
@@ -3247,6 +3276,10 @@ class PulseApi(
             },
         ) {
             val folder = folderOf(it, userId, folderId)
+            if (nativeFolderId.matches(folderId)) {
+                require(expected != null && requireFolderScope(it, userId)["previousRevision"] == JsonPrimitive(expected) &&
+                    folder.rev in expected..(expected + 1))
+            }
             require(conversationIds.all { id -> id.isNotBlank() } &&
                 folder.conversationIds == conversationIds.map { id -> id.trim() }.distinct()) { "Folder chats were not confirmed." }
             OkDto(ok = true)

@@ -370,11 +370,21 @@ class PulseRepositoryImpl constructor(
                     api.reportUser(intent.targetId, owner, reason, details, intent.clientId)
                 }
                 "folder-create" -> {
-                    val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).let { it as kotlinx.serialization.json.JsonObject }
-                    api.createFolder(owner,
-                        (body["name"] as kotlinx.serialization.json.JsonPrimitive).content,
-                        (body["emoji"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "",
-                        intent.clientId)
+                    val binding = captureSignedGateway() ?: continue
+                    val body = runCatching { PulseJson.parseToJsonElement(intent.payload).jsonObject }.getOrNull() ?: continue
+                    if (binding.account.owner != owner || binding.account.epoch != epoch ||
+                        (body["_gateway"] as? JsonPrimitive)?.content != binding.account.gateway) continue
+                    val name = (body["name"] as? JsonPrimitive)?.content ?: continue
+                    val result = inSignedGateway(binding) {
+                        it.createFolder(owner, name, (body["emoji"] as? JsonPrimitive)?.content.orEmpty(), intent.clientId)
+                    }
+                    if (!signedGatewayCurrent(binding)) return
+                    if (result is PulseResult.Failure && result.status == 410 &&
+                        result.code == "folder_creation_gone" && result.receiptClientId == intent.clientId) {
+                        section8Journal.confirm(owner, intent.clientId)
+                        continue
+                    }
+                    result
                 }
                 "phrase-create", "phrase-edit", "phrase-delete" -> {
                     val binding = captureSignedGateway() ?: continue
@@ -6366,8 +6376,39 @@ class PulseRepositoryImpl constructor(
         )
     }
 
+    override fun boundFolders(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+
+            override suspend fun folders(): Result<List<FolderSummary>> =
+                signedGatewayResult(inSignedGateway(binding) { it.folders(owner) }).map { page ->
+                    page.folders.map { it.toFolderSummary(page.rev) }
+                }
+
+            override suspend fun createFolder(name: String, emoji: String): Result<FolderSummary> =
+                createScopedFolder(binding, name, emoji)
+
+            override suspend fun updateReviewedFolder(folder: FolderSummary, name: String?, emoji: String?, position: Int?): Result<Unit> =
+                signedGatewayResult(inSignedGateway(binding) {
+                    it.patchFolder(folder.id, name, emoji, position, owner, folder.revision, folder.listRevision)
+                }).map { Unit }
+
+            override suspend fun deleteReviewedFolder(folder: FolderSummary): Result<Unit> =
+                signedGatewayResult(inSignedGateway(binding) {
+                    it.deleteFolder(folder.id, owner, folder.revision)
+                }).map { Unit }
+
+            override suspend fun saveReviewedFolderMembership(folder: FolderSummary, conversationIds: List<String>): Result<Unit> =
+                signedGatewayResult(inSignedGateway(binding) {
+                    it.setFolderConversations(folder.id, conversationIds, owner, folder.revision, folder.conversationIds)
+                }).map { Unit }
+        }
+    }
+
     override suspend fun folders(): Result<List<FolderSummary>> =
-        ownedAccountRequest { api.folders(it) }.map { page -> page.folders.map { it.toFolderSummary() } }
+        boundFolders()?.folders() ?: Result.failure(IllegalStateException("Reopen folders."))
 
     override suspend fun mentions(): Result<List<MentionItem>> =
         ownedPeerRequest { owner -> api.mentions(owner) }.map { page ->
@@ -8845,13 +8886,34 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun createFolder(name: String, emoji: String): Result<FolderSummary> = section8Intent("folder-create", "",
-        payload = kotlinx.serialization.json.buildJsonObject {
-            put("name", name)
-            put("emoji", emoji)
-        }) { owner, receipt ->
-        api.createFolder(owner, name, emoji, receipt.clientId)
-    }.map { r -> r.toFolderSummary() }
+    private suspend fun createScopedFolder(binding: SignedGatewayBinding, name: String, emoji: String): Result<FolderSummary> {
+        val owner = binding.account.owner
+        if (!signedGatewayCurrent(binding)) return Result.failure(IllegalStateException("Open the original signed-in folder list."))
+        val payload = buildJsonObject {
+            put("_gateway", binding.account.gateway)
+            put("name", name.trim())
+            put("emoji", folderIconId(emoji))
+        }
+        val intent = try { section8Journal.enqueueOrReuseFolder(owner, payload) }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (e: Exception) { return Result.failure(e) }
+        val reply = inSignedGateway(binding) { it.createFolder(owner, name, emoji, intent.clientId) }
+        if (signedGatewayCurrent(binding) && (reply is PulseResult.Success ||
+            reply is PulseResult.Failure && (reply.status in setOf(400,403,404) ||
+                reply.status == 410 && reply.code == "folder_creation_gone" && reply.receiptClientId == intent.clientId))) {
+            section8Journal.confirm(owner, intent.clientId)
+        }
+        return signedGatewayResult(reply).map { it.toFolderSummary() }
+    }
+
+    override suspend fun createFolder(name: String, emoji: String): Result<FolderSummary> =
+        boundFolders()?.createFolder(name, emoji) ?: Result.failure(IllegalStateException("Open the original signed-in folder list."))
+    override suspend fun updateReviewedFolder(folder: FolderSummary, name: String?, emoji: String?, position: Int?): Result<Unit> =
+        boundFolders()?.updateReviewedFolder(folder, name, emoji, position) ?: Result.failure(IllegalStateException("Reopen folders."))
+    override suspend fun deleteReviewedFolder(folder: FolderSummary): Result<Unit> =
+        boundFolders()?.deleteReviewedFolder(folder) ?: Result.failure(IllegalStateException("Reopen folders."))
+    override suspend fun saveReviewedFolderMembership(folder: FolderSummary, conversationIds: List<String>): Result<Unit> =
+        boundFolders()?.saveReviewedFolderMembership(folder, conversationIds) ?: Result.failure(IllegalStateException("Reopen folders."))
 
     override suspend fun updateFolder(folderId: String, name: String?, emoji: String?, position: Int?): Result<Unit> =
         ownedAccountRequest { api.patchFolder(folderId, name, emoji, position, it) }.map { Unit }
@@ -9073,12 +9135,15 @@ fun ChannelDto.toChannel(): Channel = Channel(
 )
 
 /** Wire folder row → the rail model (POST/PATCH /api/folders bodies). */
-fun FolderDto.toFolderSummary(): FolderSummary = FolderSummary(
+fun FolderDto.toFolderSummary(listRev: Int? = null): FolderSummary = FolderSummary(
     id = id,
     name = name,
     // R18 icon-id contract - normalize on read (stale emoji to the default).
     emoji = folderIconId(emoji),
     conversationIds = conversationIds,
+    revision = rev.takeIf { id.startsWith("fd_") },
+    listRevision = listRev.takeIf { id.startsWith("fd_") },
+    position = position,
 )
 
 private const val MaskedTextKind = "masked_text"
