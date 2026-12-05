@@ -54,6 +54,10 @@ func (s *server) claimNativeRingPush(ctx context.Context, direct bool) (nativeGr
 }
 
 func (s *server) deliverGroupRingPush(ctx context.Context, job nativeGroupRingPushJob) error {
+	return s.sendNativeRingIfCurrent(ctx, job, false, s.authorizedGroupRingPush)
+}
+
+func (s *server) authorizedGroupRingPush(ctx context.Context, job nativeGroupRingPushJob) (nativePushMessage, int64, bool, error) {
 	var n nativePushMessage
 	n.kind = "gcall"
 	var digest string
@@ -64,7 +68,7 @@ func (s *server) deliverGroupRingPush(ctx context.Context, job nativeGroupRingPu
 	// The pending row is only a wakeup. Immediately before sending, check both
 	// admissions, the original ring, room access and the current device lease.
 	err := s.db.QueryRowContext(ctx, `SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
- d.revision,d.updated_at,c.room_id,c.id,c.kind,a.id,least(q.expires_at,c.ring_until,c.expires_at),
+ d.revision,d.updated_at,c.room_id,c.id,c.kind,c.ring_by,c.ring_version,a.id,least(q.expires_at,c.ring_until,c.expires_at),
  coalesce((p.extras->>'notifSound')::boolean,true),d.quiet_start,d.quiet_end,d.quiet_timezone
  FROM native_group_ring_push_outbox q JOIN native_group_calls c ON c.id=q.call_id
  JOIN rooms r ON r.id=c.room_id
@@ -81,32 +85,55 @@ func (s *server) deliverGroupRingPush(ctx context.Context, job nativeGroupRingPu
  AND NOT EXISTS(SELECT 1 FROM native_group_call_members x JOIN sessions xs ON xs.token_hash=x.session_hash
    AND xs.account_id=x.account_id AND xs.revoked_at IS NULL AND xs.expires_at>now()
    WHERE x.call_id=c.id AND x.account_id=a.id AND x.seen_at>now()-interval '45 seconds')`, job.call, job.device, job.attempt).
-		Scan(&n.platform, &n.environment, &digest, &ciphertext, &revision, &n.registrationUpdatedAt, &n.room, &n.callID, &n.callMode,
+		Scan(&n.platform, &n.environment, &digest, &ciphertext, &revision, &n.registrationUpdatedAt, &n.room, &n.callID, &n.callMode, &n.ringBy, &n.ringAttempt,
 			&n.recipient, &n.expiresAt, &n.sound, &start, &end, &zone)
 	if errors.Is(err, sql.ErrNoRows) {
-		return s.finishNativeRingPush(ctx, job, false, false)
+		return n, 0, false, nil
 	}
 	if err != nil {
-		return err
+		return n, 0, false, err
 	}
 	if start != nil && end != nil && zone != nil {
 		hours := nativeDeviceQuietHours{StartMinute: *start, EndMinute: *end, TimeZone: *zone}
 		if hours.active(time.Now()) {
-			return s.finishNativeRingPush(ctx, job, false, false)
+			return n, 0, false, nil
 		}
 	}
 	token, ok := s.openNativePushToken(ciphertext, digest)
 	if !ok {
-		return s.finishNativeRingPush(ctx, job, false, false)
+		return n, 0, false, nil
 	}
 	n.token = token
+	return n, revision, true, nil
+}
+
+// A provider credential refresh can outlast the ring or overlap a quiet-hours,
+// mute or access change. Read the exact claimed attempt again before dispatch.
+func (s *server) sendNativeRingIfCurrent(ctx context.Context, job nativeGroupRingPushJob, direct bool,
+	authorize func(context.Context, nativeGroupRingPushJob) (nativePushMessage, int64, bool, error)) error {
+	n, revision, ready, err := authorize(ctx, job)
+	if err != nil {
+		return err
+	}
+	if !ready {
+		return s.finishNativeRingPush(ctx, job, false, direct)
+	}
+	bound := n
+	n.refreshDeliveryPolicy = func(ctx context.Context) (nativePushMessage, bool, error) {
+		latest, rev, eligible, err := authorize(ctx, job)
+		return latest, eligible && rev == revision && latest.platform == bound.platform &&
+			latest.environment == bound.environment && latest.recipient == bound.recipient &&
+			latest.room == bound.room && latest.callID == bound.callID &&
+			latest.kind == bound.kind && latest.callMode == bound.callMode &&
+			latest.ringBy == bound.ringBy && latest.ringAttempt == bound.ringAttempt, err
+	}
 	result := s.push.sendMessage(ctx, n)
 	if result.unregistered {
-		if err = s.pruneNativePushToken(ctx, job.device, revision, n.registrationUpdatedAt, result.invalidatedAt); err != nil {
+		if err := s.pruneNativePushToken(ctx, job.device, revision, n.registrationUpdatedAt, result.invalidatedAt); err != nil {
 			return err
 		}
 	}
-	return s.finishNativeRingPush(ctx, job, result.retry, false)
+	return s.finishNativeRingPush(ctx, job, result.retry, direct)
 }
 
 func (s *server) finishNativeRingPush(ctx context.Context, job nativeGroupRingPushJob, retry, direct bool) error {

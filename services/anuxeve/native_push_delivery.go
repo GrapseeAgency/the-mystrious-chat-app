@@ -111,7 +111,7 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  // Provider token acquisition can wait on a network call or a shared cache
  // lock. Recheck every ordinary and priority message after that wait, with
  // the same claimed attempt, device binding and provider environment.
- notice.refreshMessagePolicy=func(ctx context.Context)(nativePushMessage,bool,error){
+ notice.refreshDeliveryPolicy=func(ctx context.Context)(nativePushMessage,bool,error){
   latest,rev,ok,err:=s.authorizedNativeMessagePush(ctx,job)
   return latest,ok&&rev==revision&&latest.platform==platform&&latest.environment==environment,err
  }

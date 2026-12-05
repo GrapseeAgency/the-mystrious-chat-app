@@ -162,10 +162,10 @@ func (f *nativeFirebasePush) bearer(ctx context.Context,client *http.Client)(str
 
 type nativePushMessage struct {
  platform,environment,token,room,message,recipient,kind string
- callID,callMode,soundPack string
+ callID,callMode,soundPack,ringBy,ringAttempt string
  expiresAt,registrationUpdatedAt time.Time
  sound,vibrate,quiet,priority bool
- refreshMessagePolicy func(context.Context)(nativePushMessage,bool,error)
+ refreshDeliveryPolicy func(context.Context)(nativePushMessage,bool,error)
 }
 
 type nativePushResult struct {
@@ -187,8 +187,8 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
  default:return nativePushResult{}
  }
  if err!=nil{return nativePushResult{retry:true}}
- if n.refreshMessagePolicy!=nil{
-  latest,eligible,refreshErr:=n.refreshMessagePolicy(ctx)
+ if n.refreshDeliveryPolicy!=nil{
+  latest,eligible,refreshErr:=n.refreshDeliveryPolicy(ctx)
   if refreshErr!=nil{return nativePushResult{retry:true}}
   if !eligible{return nativePushResult{}}
   // Rechecking can withdraw a priority lease, never promote an alert
@@ -196,8 +196,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   latest.priority=latest.priority&&n.priority
   n=latest
  }else{
-  // Call and read-state jobs do not enter the message policy pipeline.
-  // Never elevate an alert directly from a snapshot taken before dispatch.
+  // Jobs without a fresh dispatch policy cannot carry a Priority lease.
   n.priority=false
  }
  now:=time.Now()

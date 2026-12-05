@@ -23,6 +23,10 @@ func (s *server) queueNativeDirectRingPush(ctx context.Context, tx *sql.Tx, call
 }
 
 func (s *server) deliverDirectRingPush(ctx context.Context, job nativeGroupRingPushJob) error {
+	return s.sendNativeRingIfCurrent(ctx, job, true, s.authorizedDirectRingPush)
+}
+
+func (s *server) authorizedDirectRingPush(ctx context.Context, job nativeGroupRingPushJob) (nativePushMessage, int64, bool, error) {
 	var n nativePushMessage
 	n.kind = "call"
 	var digest string
@@ -49,27 +53,21 @@ func (s *server) deliverDirectRingPush(ctx context.Context, job nativeGroupRingP
 		job.call, job.device, job.attempt).Scan(&n.platform, &n.environment, &digest, &ciphertext, &revision, &n.registrationUpdatedAt,
 		&n.room, &n.callID, &n.callMode, &n.recipient, &n.expiresAt, &n.sound, &start, &end, &zone)
 	if errors.Is(err, sql.ErrNoRows) {
-		return s.finishNativeRingPush(ctx, job, false, true)
+		return n, 0, false, nil
 	}
 	if err != nil {
-		return err
+		return n, 0, false, err
 	}
 	if start != nil && end != nil && zone != nil {
 		hours := nativeDeviceQuietHours{StartMinute: *start, EndMinute: *end, TimeZone: *zone}
 		if hours.active(time.Now()) {
-			return s.finishNativeRingPush(ctx, job, false, true)
+			return n, 0, false, nil
 		}
 	}
 	token, ok := s.openNativePushToken(ciphertext, digest)
 	if !ok {
-		return s.finishNativeRingPush(ctx, job, false, true)
+		return n, 0, false, nil
 	}
 	n.token = token
-	result := s.push.sendMessage(ctx, n)
-	if result.unregistered {
-		if err = s.pruneNativePushToken(ctx, job.device, revision, n.registrationUpdatedAt, result.invalidatedAt); err != nil {
-			return err
-		}
-	}
-	return s.finishNativeRingPush(ctx, job, result.retry, true)
+	return n, revision, true, nil
 }
