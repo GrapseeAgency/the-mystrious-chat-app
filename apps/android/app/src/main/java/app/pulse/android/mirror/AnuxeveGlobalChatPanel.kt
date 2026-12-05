@@ -15,29 +15,30 @@ import java.util.UUID
 
 @Composable
 internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
- val epoch=repository.attachmentSessionKey()
- val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
- var open by remember(bound,epoch){mutableStateOf(false)}
- var page by remember(bound,epoch){mutableStateOf<AnuxeveGlobalPage?>(null)}
- var before by remember(bound,epoch){mutableStateOf("")}
- var newerCursors by remember(bound,epoch){mutableStateOf(emptyList<String>())}
- var pageError by remember(bound,epoch){mutableStateOf<String?>(null)}
- var actionError by remember(bound,epoch){mutableStateOf<String?>(null)}
- var busy by remember(bound,epoch){mutableStateOf(false)}
- var draft by remember(bound,epoch){mutableStateOf("")}
- var sendKey by remember(bound,epoch){mutableStateOf<String?>(null)}
- var report by remember(bound,epoch){mutableStateOf<String?>(null)}
- var remove by remember(bound,epoch){mutableStateOf<String?>(null)}
- var revision by remember(bound,epoch){mutableStateOf(0)}
- var notice by remember(bound,epoch){mutableStateOf<String?>(null)}
+ val boundary=repository.globalChatScope()?.takeIf{it.owner==owner} ?: return
+ val bound=remember(repository,boundary){repository.boundToCurrentAccount()}
+ var open by remember(bound,boundary){mutableStateOf(false)}
+ var page by remember(bound,boundary){mutableStateOf<AnuxeveGlobalPage?>(null)}
+ var before by remember(bound,boundary){mutableStateOf("")}
+ var newerCursors by remember(bound,boundary){mutableStateOf(emptyList<String>())}
+ var pageError by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var actionError by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var busy by remember(bound,boundary){mutableStateOf(false)}
+ var draft by remember(bound,boundary){mutableStateOf("")}
+ var sendKey by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var report by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var remove by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var revision by remember(bound,boundary){mutableStateOf(0)}
+ var notice by remember(bound,boundary){mutableStateOf<String?>(null)}
  val scope=rememberCoroutineScope()
  val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
- fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
- LaunchedEffect(bound,epoch,open,before,revision,busy,lifecycle){
+ fun current()=repository.globalChatScope()==boundary&&bound.globalChatScope()==boundary
+ fun foreground()=lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED
+ LaunchedEffect(bound,boundary,open,before,revision,busy,lifecycle){
   if(!open||busy||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
   val cursor=before
   while(current()){
-   val r=bound.anuxeveGlobalPage(cursor)
+   val r=bound.anuxeveGlobalPage(boundary,cursor)
    currentCoroutineContext().ensureActive()
    if(!current()||busy||before!=cursor)return@LaunchedEffect
    page=r.getOrNull()
@@ -60,13 +61,14 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   navigate(previous)
  }
  fun act(action:AnuxeveGlobalAction){
-  if(busy||!current())return
+  if(busy||!open||!foreground()||!current())return
   busy=true;notice=null;actionError=null
   scope.launch{
    try{
-    val r=bound.anuxeveGlobalAction(action)
+    if(!open||!foreground()||!current())return@launch
+    val r=bound.anuxeveGlobalAction(boundary,action)
     currentCoroutineContext().ensureActive()
-    if(!current())return@launch
+    if(!current()||!foreground())return@launch
     r.fold(onSuccess={
      when(action.action){
       "send"->{draft="";sendKey=null;latest();notice="Message sent."}

@@ -1147,8 +1147,10 @@ interface PulseRepository {
     suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> = Result.success(null)
     suspend fun anuxeveDmDeletion(room:String):Result<app.pulse.protocol.AnuxeveDmDeletion?> = Result.success(null)
     suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion> = Result.failure(UnsupportedOperationException("Bilateral deletion unavailable"))
-    suspend fun anuxeveGlobalPage(before:String):Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
-    suspend fun anuxeveGlobalAction(action:app.pulse.protocol.AnuxeveGlobalAction):Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
+    data class GlobalChatScope(val owner: String, val session: String, val gateway: String)
+    fun globalChatScope(): GlobalChatScope? = null
+    suspend fun anuxeveGlobalPage(scope: GlobalChatScope, before: String): Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
+    suspend fun anuxeveGlobalAction(scope: GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction): Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
     suspend fun trophyShelf(subject: String): Result<app.pulse.protocol.TrophyShelfState?> = Result.success(null)
     suspend fun makeTrophyShelfPrivate(subject:String,revision:Long):Result<app.pulse.protocol.TrophyShelfState> =
         Result.failure(UnsupportedOperationException("Trophy shelf privacy unavailable"))

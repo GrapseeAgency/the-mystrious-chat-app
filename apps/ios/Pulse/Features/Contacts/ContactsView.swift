@@ -850,9 +850,27 @@ struct AnuxeveExplorePanel: View {
 }
 
 
+private struct GlobalChatPresentationScope: Hashable {
+ let epoch: UUID
+ let owner: String
+ let gateway: URL
+}
+
 @MainActor
 struct AnuxeveGlobalChatPanel:View{
  @ObservedObject var session:PulseSession
+ var body: some View {
+  if let owner=session.viewer?.id,session.api.userId==owner,session.api.authToken != nil {
+   let scope=GlobalChatPresentationScope(epoch:session.sessionGeneration,owner:owner,gateway:session.api.baseURL)
+   ScopedAnuxeveGlobalChatPanel(session:session,scope:scope).id(scope)
+  }
+ }
+}
+
+@MainActor
+private struct ScopedAnuxeveGlobalChatPanel:View {
+ @ObservedObject var session:PulseSession
+ let scope:GlobalChatPresentationScope
  @Environment(\.scenePhase) private var scenePhase
  @State private var opened=false
  @State private var page:AnuxeveGlobalPage?
@@ -941,26 +959,29 @@ struct AnuxeveGlobalChatPanel:View{
   } message:{
    Text("It will no longer be visible in Global Chat. Existing reports are retained.")
   }
-  .task(id:"\(session.sessionGeneration):\(opened):\(before):\(revision):\(intent != nil):\(scenePhase)"){
-   guard opened,intent==nil,scenePhase == .active else{return}
-   let epoch=session.sessionGeneration,api=session.api,cursor=before
-   while owns(epoch,api){
+  .onChange(of:scenePhase){_,phase in
+   if phase != .active { intent=nil; removeId=nil }
+  }
+  .task(id:"\(opened):\(before):\(revision):\(intent != nil):\(scenePhase)"){
+   let api=session.api,cursor=before
+   guard opened,intent==nil,owns(api) else{return}
+   while owns(api){
     do{
      let r=try await api.anuxeveGlobalPage(before:cursor)
-     guard owns(epoch,api),intent==nil,before==cursor else{return}
+     guard owns(api),intent==nil,before==cursor else{return}
      page=r;pageError=r==nil ? "Global Chat is not available.":nil
-    }catch{guard owns(epoch,api),intent==nil,before==cursor else{return};page=nil;pageError="Global Chat unavailable."}
+    }catch{guard owns(api),intent==nil,before==cursor else{return};page=nil;pageError="Global Chat unavailable."}
     do{try await Task.sleep(nanoseconds:5_000_000_000)}catch{return}
    }
   }
   .task(id:intent){
-   guard let action=intent else{return}
-   let epoch=session.sessionGeneration,api=session.api
-   defer{if owns(epoch,api){intent=nil}}
+   let api=session.api
+   guard let action=intent,opened,owns(api) else{return}
+   defer{if sameScope(api),intent==action{intent=nil}}
    actionError=nil;notice=nil
    do{
     _=try await api.anuxeveGlobalAction(action)
-    guard owns(epoch,api) else{return}
+    guard owns(api) else{return}
     if action.action=="send"||action.action=="leave"{draft="";sendKey=nil;latest()}
     if action.action=="join"{latest()}
     if action.action=="send"{notice="Message sent."}
@@ -972,7 +993,7 @@ struct AnuxeveGlobalChatPanel:View{
     }
     revision+=1
    }catch{
-    if owns(epoch,api) {
+    if owns(api) {
      actionError=(error as? PulseAPIClient.Failure)?.message ?? "Action not confirmed. Retry the same request."
     }
    }
@@ -989,8 +1010,13 @@ struct AnuxeveGlobalChatPanel:View{
   guard let previous=newerCursors.popLast() else {latest();return}
   navigate(previous)
  }
- private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
-  !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
+ private func sameScope(_ api:PulseAPIClient)->Bool{
+  session.sessionGeneration==scope.epoch && session.viewer?.id==scope.owner &&
+   api.userId==scope.owner && api.baseURL==scope.gateway && session.api.baseURL==scope.gateway &&
+   api.authToken != nil && session.api.authToken==api.authToken
+ }
+ private func owns(_ api:PulseAPIClient)->Bool{
+  !Task.isCancelled && scenePhase == .active && session.isForeground && sameScope(api)
  }
 }
 

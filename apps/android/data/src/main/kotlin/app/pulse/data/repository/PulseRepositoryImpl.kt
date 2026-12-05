@@ -7640,20 +7640,35 @@ class PulseRepositoryImpl constructor(
             }
         }
     }
-    override suspend fun anuxeveGlobalPage(before:String):Result<app.pulse.protocol.AnuxeveGlobalPage?>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveGlobalPage(owner,before)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return anuxevePreview(result)
+    override fun globalChatScope(): PulseRepository.GlobalChatScope? = pushRegistrationScope()?.let {
+        PulseRepository.GlobalChatScope(it.owner, it.epoch, it.gateway)
     }
-    override suspend fun anuxeveGlobalAction(action:app.pulse.protocol.AnuxeveGlobalAction):Result<app.pulse.protocol.AnuxeveGlobalReceipt>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveGlobalAction(owner,action)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Action not confirmed"))}
+
+    private suspend fun <T> inGlobalChatScope(
+        scope: PulseRepository.GlobalChatScope,
+        request: suspend (PulseApi) -> PulseResult<T>,
+    ): PulseResult<T> {
+        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Reopen Global Chat on the original account.")
+        if (globalChatScope() != scope) return unavailable
+        val credential = sessionTokenStore.load()?.takeIf { it.isNotBlank() } ?: return unavailable
+        fun current() = globalChatScope() == scope && sessionTokenStore.cached == credential
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!current()) return unavailable
+        val outcome = api.withGlobalChatGateway(scope.gateway, credential, ::current, request)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        return if (current()) outcome else unavailable
     }
+
+    override suspend fun anuxeveGlobalPage(scope: PulseRepository.GlobalChatScope, before: String):
+        Result<app.pulse.protocol.AnuxeveGlobalPage?> =
+        anuxevePreview(inGlobalChatScope(scope) { it.anuxeveGlobalPage(scope.owner, before) })
+
+    override suspend fun anuxeveGlobalAction(scope: PulseRepository.GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction):
+        Result<app.pulse.protocol.AnuxeveGlobalReceipt> =
+        when (val result = inGlobalChatScope(scope) { it.anuxeveGlobalAction(scope.owner, action) }) {
+            is PulseResult.Success -> Result.success(result.value)
+            is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Action not confirmed"))
+        }
     override suspend fun trophyShelf(subject: String): Result<app.pulse.protocol.TrophyShelfState?> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first."))
         val epoch = attachmentSession

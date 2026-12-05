@@ -1488,7 +1488,7 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveGlobalPage(before:String) async throws -> AnuxeveGlobalPage? {
         do{
-            let page:AnuxeveGlobalPage=try await get("/api/anuxeve/global-chat?before=\(q(before))")
+            let page:AnuxeveGlobalPage=try await get("/api/anuxeve/global-chat?before=\(q(before))", rejectsRedirects: true)
             guard page.confirmed(owner:userId,before:before) else{throw Failure(kind:.validation,message:"Global Chat not confirmed.")}
             return page
         }catch let failure as Failure where failure.kind == .notFound{return nil}
@@ -1497,7 +1497,7 @@ public struct PulseAPIClient: Sendable {
         var body:[String:Any]=["action":action.action]
         if let v=action.content{body["content"]=v};if let v=action.clientId{body["clientId"]=v}
         if let v=action.messageId{body["messageId"]=v};if let v=action.reason{body["reason"]=v};if let v=action.rulesVersion{body["rulesVersion"]=v}
-        let data=try await postRaw("/api/anuxeve/global-chat",body:body)
+        let data=try await postRaw("/api/anuxeve/global-chat",body:body,rejectsRedirects:true)
         let r=try decoder.decode(AnuxeveGlobalReceipt.self,from:data)
         guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
         return r
@@ -4307,18 +4307,20 @@ public struct PulseAPIClient: Sendable {
         return result
     }
 
-    private func get<T: Decodable>(_ path: String, as type: T.Type = T.self) async throws -> T {
+    private func get<T: Decodable>(_ path: String, as type: T.Type = T.self, rejectsRedirects: Bool = false) async throws -> T {
         var request = URLRequest(url: url(path))
         request.httpMethod = "GET"
-        return try await run(request)
+        let data = try await send(request, rejectsRedirects: rejectsRedirects)
+        return try decoder.decode(T.self, from: data)
     }
 
-    private func postRaw(_ path: String, body: [String: Any], timeoutCap: TimeInterval = 6) async throws -> Data {
+    private func postRaw(_ path: String, body: [String: Any], timeoutCap: TimeInterval = 6,
+                         rejectsRedirects: Bool = false) async throws -> Data {
         var request = URLRequest(url: url(path))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
-        return try await send(request, timeoutCap: timeoutCap)
+        return try await send(request, timeoutCap: timeoutCap, rejectsRedirects: rejectsRedirects)
     }
 
     private func patchRaw(_ path: String, body: [String: Any]) async throws -> Data {
@@ -4379,13 +4381,13 @@ public struct PulseAPIClient: Sendable {
     /// Shared transport: status check + tolerant error-body enrichment.
     /// `timeoutCap` caps the request timeout (default 6 s - the house
     /// fail-fast rule); ONLY the voice-transcribe call raises it to 60 s.
-    private func send(_ request: URLRequest, timeoutCap: TimeInterval = 6) async throws -> Data {
+    private func send(_ request: URLRequest, timeoutCap: TimeInterval = 6, rejectsRedirects: Bool = false) async throws -> Data {
         // Wave 8 - Bearer attach lives on the request-building seam
         // (unit-tested): every outbound call, no exceptions.
         var request = Self.authorized(request, token: authToken)
         // Fail fast - an unreachable gateway must never spin for a minute.
         request.timeoutInterval = min(request.timeoutInterval, timeoutCap)
-        let (data, response) = try await session.data(for: request)
+        let (data, response) = try await session.data(for: request, delegate: rejectsRedirects ? GlobalChatNoRedirect() : nil)
         guard let http = response as? HTTPURLResponse else { throw Failure(kind: .network, message: nil) }
         guard (200..<300).contains(http.statusCode) else {
             var kind = Self.kind(for: http.statusCode)
@@ -4456,6 +4458,13 @@ public struct PulseAPIClient: Sendable {
     }
 }
 
+
+private final class GlobalChatNoRedirect: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
 
 private func validConnectionSignal(_ value: String?) -> Bool {
     value == nil || value == "spark" || value == "flare"

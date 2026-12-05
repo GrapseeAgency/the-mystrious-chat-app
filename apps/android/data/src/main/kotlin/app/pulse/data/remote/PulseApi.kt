@@ -2333,6 +2333,25 @@ class PulseApi(
         post(dmDeletionPath(snapshot.conversationId),buildJsonObject{
             put("confirm","delete-for-both");put("updatedAt",requireNotNull(snapshot.updatedAt));put("metadataRev",requireNotNull(snapshot.metadataRev))
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmDeletion.serializer(),it).confirmed(owner,snapshot.conversationId).also{r->require(r.state=="deleted")}}
+    /** Use the reviewed gateway and credential, never the mutable client defaults. */
+    internal suspend fun <T> withGlobalChatGateway(
+        origin: String,
+        credential: String,
+        current: () -> Boolean,
+        run: suspend (PulseApi) -> PulseResult<T>,
+    ): PulseResult<T> {
+        val retired = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Reopen Global Chat on the original account.")
+        if (!current()) return retired
+        val transport = http.config { followRedirects = false }
+        return try {
+            val scoped = PulseApi(transport, bearerToken = { credential },
+                onAuthInvalid = { token -> if (current()) onAuthInvalid(token) }, gateway = { origin })
+            if (!current()) retired else run(scoped)
+        } finally {
+            transport.close()
+        }
+    }
+
     suspend fun anuxeveGlobalPage(owner:String,before:String):PulseResult<app.pulse.protocol.AnuxeveGlobalPage> =
         get("/api/anuxeve/global-chat?before="+anuxeveQuery(before)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalPage.serializer(),it).confirmed(owner,before)}
     suspend fun anuxeveGlobalAction(owner:String,action:app.pulse.protocol.AnuxeveGlobalAction):PulseResult<app.pulse.protocol.AnuxeveGlobalReceipt> =
