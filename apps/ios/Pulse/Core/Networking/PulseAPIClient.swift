@@ -681,16 +681,15 @@ public struct PulseAPIClient: Sendable {
         if let payload { body["payload"] = payload }
         if anon == true { body["anon"] = true }
         let requestedEffect = WireChatMessage.receiptBoundEffect(in: payload)
-        let data = try await postRaw("/api/conversations/\(conversationId)/messages", body: body,
-                                     rejectsRedirects: requestedEffect != nil)
+        let data = try await postRaw("/api/conversations/\(q(conversationId))/messages", body: body,
+                                     rejectsRedirects: true)
         let receipt = try WireMessageEnvelope.extractSendResult(from: data)
         let returnedEffect = WireChatMessage.receiptBoundEffect(receipt.message.payload)
-        if receipt.message.sendClientId != nil || requestedEffect != nil || returnedEffect != nil {
-            guard receipt.message.sendClientId == clientId, receipt.message.senderId == userId,
-                  receipt.message.conversationId == conversationId,
-                  !receipt.message.id.isEmpty, !receipt.message.id.hasPrefix("local_") else {
-                throw Failure(kind: .server, message: "Send receipt was not confirmed. Retry with the same identity.")
-            }
+        guard receipt.message.senderId == userId, receipt.message.conversationId == conversationId,
+              !receipt.message.id.isEmpty, !receipt.message.id.hasPrefix("local_"),
+              receipt.message.sendClientId == clientId ||
+                (receipt.message.sendClientId == nil && requestedEffect == nil && returnedEffect == nil) else {
+            throw Failure(kind: .server, message: "Send receipt was not confirmed. Retry with the same identity.")
         }
         if requestedEffect != returnedEffect ||
             requestedEffect.map({ !receipt.message.confirmsInteraction($0) }) == true ||
@@ -1173,8 +1172,18 @@ public struct PulseAPIClient: Sendable {
     public func uploadMedia(dataUrl: String, clientKey: String? = nil) async throws -> String {
         var body: [String: Any] = ["dataUrl": dataUrl]
         if let clientKey, !clientKey.isEmpty { body["clientKey"] = clientKey }
-        let data = try await postRaw("/api/uploads", body: body)
+        let data = try await postRaw("/api/uploads", body: body, rejectsRedirects: true)
         let result = try decoder.decode(WireUploadResult.self, from: data)
+        if let proof = result.receipt, let clientKey, !clientKey.isEmpty {
+            let segments = dataUrl.split(separator: ",", maxSplits: 1)
+            guard segments.count == 2, segments[0].hasPrefix("data:"), segments[0].hasSuffix(";base64"),
+                  proof.version == 1, proof.ownerId == userId, proof.clientKey == clientKey,
+                  proof.mediaType == String(segments[0].dropFirst(5).dropLast(7)),
+                  let bytes = Data(base64Encoded: String(segments[1])),
+                  SHA256.hash(data: bytes).map({ String(format: "%02x", $0) }).joined() == proof.digest else {
+                throw Failure(kind: .server, message: "Upload receipt was not confirmed. The original attachment is kept.")
+            }
+        }
         guard let filePath = result.filePath, !filePath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw Failure(kind: .validation, message: "Upload response missing filePath")
         }

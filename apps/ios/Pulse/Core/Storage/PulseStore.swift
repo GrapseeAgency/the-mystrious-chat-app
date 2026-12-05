@@ -65,7 +65,8 @@ public final class PulseStore: Sendable {
     private let messageSnapshotVersions = MessageSnapshotVersions()
 
     func messageSnapshotVersion(_ id: String) -> UInt64 { messageSnapshotVersions.version(id) }
-    /// Capture before a read-only HTTP request; never use this lane for mutation ACKs.
+    /// Capture before fetching a full projection. For send ACKs this fences the
+    /// projected message fields, not acknowledgement of the original operation.
     func beginMessageSnapshot() -> UInt64 { messageSnapshotVersions.begin() }
     struct SupersededMessageReadState: Error {}
 
@@ -1171,12 +1172,26 @@ public final class PulseStore: Sendable {
     /// The acknowledgement is one SQLite transaction, never three independent writes.
     /// Return the committed row: a faster read receipt must survive UI delivery too.
     @discardableResult
-    public func resolveDelivery(clientId: String, message: WireChatMessage) throws -> WireChatMessage {
+    public func resolveDelivery(clientId: String, message: WireChatMessage, projection: UInt64? = nil) throws -> WireChatMessage {
         try dbQueue.write { db in
             let queued = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ?", arguments: [clientId])
             let local = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: ["local_" + clientId])
                 .flatMap(Self.messageRow(from:))
-            let retained = try Self.writeAcknowledgedMessage(message, db: db)
+            guard queued.map({ $0.conversationId == message.conversationId }) ?? true,
+                  composerOwner.map({ $0 == message.senderId }) ?? true,
+                  message.sendClientId.map({ $0 == clientId }) ?? true else {
+                throw PulseAPIClient.Failure(kind: .server, message: "Delivery was not confirmed for this room and send.")
+            }
+            let prior = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [message.id])
+                .flatMap(Self.messageRow(from:))
+            let retained: WireChatMessage
+            if let projection, let prior, prior.conversationId == message.conversationId,
+               prior.senderId == message.senderId, prior.mask == nil, message.mask == nil, message.deletedAt == nil,
+               !messageSnapshotVersions.accepts(message.id, request: projection) {
+                retained = prior  // a delayed send ACK can settle, but not revert a newer projection
+            } else {
+                retained = try Self.writeAcknowledgedMessage(message, db: db)
+            }
             if queued != nil || local != nil {
                 guard Self.matchesInteractiveDelivery(intent: PulseOutboxForward.decode(queued?.payloadJson),
                                                            local: local, received: message, canonical: retained) else {

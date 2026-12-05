@@ -2541,6 +2541,8 @@ class PulseRepositoryImpl constructor(
         // then either reconciles with the real row, rides the outbox, or is
         // retracted on a definitive failure.
         val owner = notificationOwner?.userId ?: viewerId ?: return Result.failure(IllegalStateException("Sign in before sending"))
+        val epoch = attachmentSession
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
         if (draftToken != null && !draftToken.owns(conversationId, owner, parentId)) {
             return Result.failure(IllegalStateException("The composer account changed; nothing was queued"))
         }
@@ -2560,6 +2562,7 @@ class PulseRepositoryImpl constructor(
             topicId = if (parentId == null) topicId else null,
         )
         persistComposerSend(draftToken) {
+            requireConversationOwner(owner, epoch)
             requireResolvedMaskStart(owner, conversationId)
             check(notificationOwner == null || notificationOwner.matches(viewerId, attachmentSessionKey())) {
                 "The notification account changed; nothing was queued"
@@ -2571,8 +2574,8 @@ class PulseRepositoryImpl constructor(
                 conversationId = conversationId, clientId = clientId, content = body, createdAt = nowIso,
             ))
         }
-        return sendPersistedNowOrQueue(temp, clientId) {
-            api.sendMessage(
+        return sendPersistedNowOrQueue(temp, clientId, epoch, binding) { bound ->
+            bound.sendMessage(
                 conversationId = conversationId,
                 senderId = owner,
                 content = body,
@@ -2614,6 +2617,8 @@ class PulseRepositoryImpl constructor(
                 ?: return Result.failure(IllegalArgumentException("Message payload must be a JSON object"))
         }
         val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in before sending"))
+        val epoch = attachmentSession
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
         if (draftToken != null && !draftToken.owns(conversationId, owner, parentId)) {
             return Result.failure(IllegalStateException("The composer account changed; nothing was queued"))
         }
@@ -2637,6 +2642,7 @@ class PulseRepositoryImpl constructor(
             anonAlias = anonAliasPreview.takeIf { anon },
         )
         persistComposerSend(draftToken) {
+            requireConversationOwner(owner, epoch)
             check(parentId == null || !threadIsDenied(parentId)) { "This thread is unavailable. Your draft is still saved." }
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
             requireResolvedMaskStart(owner, conversationId)
@@ -2646,8 +2652,8 @@ class PulseRepositoryImpl constructor(
                 kind = kind, wirePayload = payload,
             ))
         }
-        return sendPersistedNowOrQueue(temp.copy(payload = payload, kind = kindOf(kind)), clientId) {
-            api.sendMessage(
+        return sendPersistedNowOrQueue(temp.copy(payload = payload, kind = kindOf(kind)), clientId, epoch, binding) { bound ->
+            bound.sendMessage(
                 conversationId = conversationId,
                 senderId = owner,
                 content = body,
@@ -2943,40 +2949,47 @@ class PulseRepositoryImpl constructor(
     private suspend fun sendPersistedNowOrQueue(
         temp: Message,
         clientId: String,
-        send: suspend () -> PulseResult<app.pulse.protocol.MessageSendEnvelopeDto>,
+        deliveryEpoch: String,
+        binding: SignedGatewayBinding?,
+        send: suspend (PulseApi) -> PulseResult<app.pulse.protocol.MessageSendEnvelopeDto>,
     ): Result<SendReceipt> {
-        val deliveryEpoch = attachmentSession
+        requireConversationOwner(temp.authorId, deliveryEpoch)
         if(dmRetired(temp.conversationId))return Result.failure(IllegalStateException("Conversation retired"))
         val immediate = try {
             outboxRetryJournal.restore(temp.authorId)
             dispatchGate.tryImmediate(
                 isHead = {
-                    viewerId == temp.authorId &&
+                    binding != null && signedGatewayCurrent(binding) &&
                         outboxDao.allForOwner(temp.authorId, dispatchGate.blockedConversations().toList()).firstOrNull()?.clientId == clientId
                 },
                 conversationId = temp.conversationId,
             ) {
                 if (temp.threadRootId?.let { threadIsDenied(it) } == true) {
                     val reason = "Thread access was refused. Reopen the thread before retrying this saved reply."
-                    dropOutboxEntry(clientId, reason)
+                    dropOutboxEntry(clientId, reason, binding)
                     return@tryImmediate Result.failure<SendReceipt>(IllegalStateException(reason))
                 }
                 if (hasPendingMaskStart(temp.authorId, temp.conversationId)) {
                     eventsBus.tryEmit(PulseEvent.OutboxQueued(clientId, temp.conversationId))
                     return@tryImmediate Result.success(SendReceipt(message = temp, streak = null))
                 }
-                when (val response = send()) {
+                val original = checkNotNull(binding)
+                requireSignedRoomRead(original)
+                val watermark = messageEventClock.get()
+                val response = inSignedGateway(original, send)
+                requireSignedRoomRead(original)
+                when (response) {
                     is PulseResult.Success -> {
                         val receipt = response.value.toReceipt()
                         val retained = commitSendAcknowledgement(clientId, receipt.message, temp.conversationId,
-                            temp.authorId, deliveryEpoch)
+                            temp.authorId, deliveryEpoch, original, watermark)
                         scheduleConversationsRefresh()
                         Result.success(receipt.copy(message = retained))
                     }
                     is PulseResult.Failure -> {
                         holdMessageRetries(response, temp.conversationId)
                         if (response.outboxFailureClass() == OutboxFailureClass.DROP) {
-                            dropOutboxEntry(clientId, response.message ?: "Message rejected")
+                            dropOutboxEntry(clientId, response.message ?: "Message rejected", original)
                             Result.failure(apiExceptionOf(response))
                         } else {
                             scheduleSelfHeal()
@@ -2999,6 +3012,7 @@ class PulseRepositoryImpl constructor(
         } finally {
             if (viewerId == temp.authorId) scheduleSelfHeal()
         }
+        requireConversationOwner(temp.authorId, deliveryEpoch)
         if (immediate != null) return immediate
         eventsBus.tryEmit(PulseEvent.OutboxQueued(clientId, temp.conversationId))
         // Bytes/metadata are already durable. Never wait for a large upload to
@@ -5331,14 +5345,20 @@ class PulseRepositoryImpl constructor(
 
     /** ONE POST attempt - classification rides on OutboxDeliveryException. */
     override suspend fun attemptOutboxSend(entry: OutboxEntry): Result<Message> {
+        val binding = captureSignedGateway() ?: return Result.failure(
+            OutboxDeliveryException(OutboxFailureClass.RETRY, "Sign in to the original message account."))
+        return attemptOutboxSend(entry, binding)
+    }
+
+    private suspend fun attemptOutboxSend(entry: OutboxEntry, binding: SignedGatewayBinding): Result<Message> {
+        requireSignedRoomRead(binding)
         if(dmRetired(entry.conversationId))return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,"Conversation retired"))
         val current = outboxDao.pendingByClientId(entry.clientId)
             ?: return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Operation is no longer pending"))
-        val owner = viewerId
+        val owner = binding.account.owner
         val stored = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + entry.clientId)
-        if (owner.isNullOrBlank() || sessionTokenStore.cached.isNullOrBlank() ||
-            stored == null || stored.authorId != owner || stored.conversationId != entry.conversationId
-        ) return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "Sign in to the message's original account to send it"))
+        requireSignedRoomRead(binding)
+        if (stored == null || stored.authorId != owner || stored.conversationId != entry.conversationId) return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "Sign in to the message's original account to send it"))
         if (current.conversationId != entry.conversationId || current.clientId != entry.clientId) {
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Saved operation scope changed."))
         }
@@ -5347,7 +5367,7 @@ class PulseRepositoryImpl constructor(
         if (current.kind == MaskedTextKind || entry.kind == MaskedTextKind || temp.toDomain().hasUnrevealedMask) {
             if (current.kind != MaskedTextKind || entry.kind != MaskedTextKind) return Result.failure(
                 OutboxDeliveryException(OutboxFailureClass.DROP, "Saved mask intent changed. Nothing was sent."))
-            return attemptMaskedOutbox(current, temp, owner, attachmentSession)
+            return attemptMaskedOutbox(current, temp, owner, binding.account.epoch)
         }
         if (temp.threadRootId?.let { threadIsDenied(it) } == true) {
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,
@@ -5356,9 +5376,18 @@ class PulseRepositoryImpl constructor(
         if (current.uploadKey != null) {
             if (current.kind !in setOf("image", "audio", "file")) return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Saved upload kind is invalid"))
             val bytes = try { withContext(Dispatchers.IO) { attachmentFiles().read(current.uploadKey) } } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, error.message ?: "Saved attachment is unavailable")) }
-            val path = when (val upload = api.uploadMedia(bytes, entry.clientId)) {
-                is PulseResult.Success -> upload.value.filePath?.takeIf { it.isNotBlank() }
-                    ?: return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Upload receipt was not confirmed; original attachment is kept"))
+            val upload = inSignedGateway(binding) { it.uploadMedia(bytes, entry.clientId) }
+            requireSignedRoomRead(binding)
+            val path = when (upload) {
+                is PulseResult.Success -> {
+                    val confirmed = upload.value.filePath?.takeIf { it.isNotBlank() }
+                    val proof = upload.value.receipt
+                    if (confirmed == null || proof != null && !confirmedOutboxUpload(proof, bytes, owner, entry.clientId)) {
+                        return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY,
+                            "Upload receipt was not confirmed; original attachment is kept"))
+                    }
+                    confirmed
+                }
                 is PulseResult.Failure -> {
                     holdMessageRetries(upload)
                     val classification = upload.outboxFailureClass()
@@ -5366,9 +5395,11 @@ class PulseRepositoryImpl constructor(
                 }
             }
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (viewerId != owner) throw kotlinx.coroutines.CancellationException("Attachment account ended")
+            requireSignedRoomRead(binding)
             val uploaded = database.withTransaction {
-                if (outboxDao.pendingByClientId(entry.clientId) == null) return@withTransaction null
+                if (outboxDao.pendingByClientId(entry.clientId) != current) return@withTransaction null
+                requireSignedRoomRead(binding)
+                if (dmRetired(entry.conversationId)) return@withTransaction null
                 val original = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + entry.clientId)
                     ?: return@withTransaction null
                 if (original.authorId != owner || original.conversationId != entry.conversationId) return@withTransaction null
@@ -5381,6 +5412,7 @@ class PulseRepositoryImpl constructor(
                 // file alive through any pre-upload process death) retires
                 // with the uploadKey in the same transaction.
                 attachmentConsumptionDao.deleteOutcome(entry.clientId, "queued")
+                requireSignedRoomRead(binding)
                 updated
             } ?: return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Attachment was discarded during upload"))
             temp = uploaded
@@ -5408,7 +5440,9 @@ class PulseRepositoryImpl constructor(
                 "Thread access was refused. The uploaded receipt and saved reply are kept for explicit retry."))
         }
         if (hasPendingMaskStart(owner, entry.conversationId)) return maskStartHeld()
-        return when (val r = api.sendMessage(
+        if (dmRetired(entry.conversationId)) return Result.failure(
+            OutboxDeliveryException(OutboxFailureClass.DROP, "Conversation retired"))
+        val r = inSignedGateway(binding) { bound -> bound.sendMessage(
             entry.conversationId, owner, entry.content, clientId = entry.clientId,
             replyToId = temp.replyToId, parentId = temp.threadRootId,
             topicId = temp.topicId, kind = entry.kind,
@@ -5416,7 +5450,9 @@ class PulseRepositoryImpl constructor(
             imagePath = queued.imagePath, audioPath = queued.audioPath, durationMs = queued.durationMs,
             filePath = queued.filePath, fileName = queued.fileName, fileSize = queued.fileSize,
             viewOnce = queued.viewOnce.takeIf { it },
-        )) {
+        ) }
+        requireSignedRoomRead(binding)
+        return when (r) {
             is PulseResult.Success -> Result.success(r.value.messageOrThrow())
             is PulseResult.Failure -> {
                 holdMessageRetries(r, entry.conversationId)
@@ -5424,6 +5460,17 @@ class PulseRepositoryImpl constructor(
                 Result.failure(OutboxDeliveryException(classification, r.message ?: r.kind.name))
             }
         }
+    }
+
+    private fun confirmedOutboxUpload(receipt: app.pulse.protocol.UploadMediaReceipt, dataUrl: String,
+        owner: String, clientId: String): Boolean {
+        val header = dataUrl.substringBefore(',')
+        if (!header.startsWith("data:") || !header.endsWith(";base64")) return false
+        val mime = header.removePrefix("data:").removeSuffix(";base64")
+        return runCatching {
+            val bytes = java.util.Base64.getDecoder().decode(dataUrl.substringAfter(',', ""))
+            receipt.matches(owner, clientId, mime, bytes)
+        }.getOrDefault(false)
     }
 
     private fun maskStartHeld(): Result<Message> = Result.failure(OutboxDeliveryException(
@@ -5447,14 +5494,18 @@ class PulseRepositoryImpl constructor(
     }
 
     private suspend fun commitSendAcknowledgement(clientId: String, real: Message, room: String,
-        owner: String, epoch: String): Message {
+        owner: String, epoch: String, binding: SignedGatewayBinding? = null, startedAt: Long? = null): Message {
+        fun requireScope() {
+            requireConversationOwner(owner, epoch)
+            if (binding != null) requireSignedRoomRead(binding)
+        }
         check(real.conversationId == room && real.authorId == owner && !real.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
             "The send acknowledgement returned another message owner or conversation."
         }
         val retained = messageCacheMutex.withLock {
             val committed = database.withTransaction {
                 kotlin.coroutines.coroutineContext.ensureActive()
-                requireConversationOwner(owner, epoch)
+                requireScope()
                 if(dmRetired(room))throw kotlinx.coroutines.CancellationException("Conversation retired before acknowledgement")
                 val local=messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX+clientId)?.toDomain()
                 if (local != null && (local.mask != null || real.mask != null)) {
@@ -5463,7 +5514,13 @@ class PulseRepositoryImpl constructor(
                         "The saved Mask does not match the delivery acknowledgement."
                     }
                 }
-                val accepted = app.pulse.domain.sync.retainAcknowledgedReadState(messageDao.byId(real.id)?.toDomain(), real)
+                val prior = messageDao.byId(real.id)?.toDomain()
+                check(prior == null || prior.conversationId == room) { "Delivery conflicts with an existing room identity." }
+                val retainedProjection = if (startedAt != null && prior != null && prior.authorId == owner &&
+                    prior.mask == null && real.mask == null && (messageEventRevisions[real.id] ?: 0L) > startedAt &&
+                    !real.isDeleted) prior else real
+                val accepted = app.pulse.domain.sync.retainAcknowledgedReadState(prior,
+                    app.pulse.domain.sync.mergeMessageState(prior, retainedProjection))
                 val queued = outboxDao.byClientId(clientId)
                 if (queued != null || local != null) {
                     check(matchesInteractiveDelivery(queued?.wirePayload, local, real, accepted)) {
@@ -5474,14 +5531,14 @@ class PulseRepositoryImpl constructor(
                 messageDao.deleteById(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
                 outboxDao.deleteByClientId(clientId)
                 val current = checkNotNull(messageDao.byId(real.id)).toDomain()
-                requireConversationOwner(owner, epoch)
+                requireScope()
                 current to local
             }
             messageEventRevisions[real.id] = messageEventClock.incrementAndGet()
             messageCacheChanges.value = messageEventClock.get()
             committed
         }
-        requireConversationOwner(owner, epoch)
+        requireScope()
         markRoomDelivery(retained.second, retained.first)
         return retained.first
     }
@@ -5493,11 +5550,19 @@ class PulseRepositoryImpl constructor(
         eventsBus.tryEmit(PulseEvent.OutboxFlushed(entry.clientId, retained))
     }
 
-    override suspend fun dropOutboxEntry(clientId: String, reason: String) {
-        // Retain the echo as the full retry/recovery envelope, hidden by the DAO
-        // timeline query. A later canonical delivery can still resolve this row.
-        val message = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
-        if (outboxDao.markFailed(clientId, reason) > 0) {
+    override suspend fun dropOutboxEntry(clientId: String, reason: String) = dropOutboxEntry(clientId, reason, null)
+
+    private suspend fun dropOutboxEntry(clientId: String, reason: String, binding: SignedGatewayBinding?) {
+        // Keep the durable echo for recovery. An invalidated transport is not a rejection.
+        val (message, changed) = database.withTransaction {
+            if (binding != null) requireSignedRoomRead(binding)
+            val current = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
+            val marked = outboxDao.markFailed(clientId, reason) > 0
+            if (binding != null) requireSignedRoomRead(binding)
+            current to marked
+        }
+        if (binding != null) requireSignedRoomRead(binding)
+        if (changed) {
             eventsBus.tryEmit(PulseEvent.OutboxDropped(clientId, "Saved in Drafts & outbox: $reason", message?.conversationId, message?.threadRootId))
         }
     }
@@ -5526,8 +5591,35 @@ class PulseRepositoryImpl constructor(
                 scheduleSelfHeal()
                 return@serialized FlushReport(pending = pendingOutboxCount())
             }
-            val report = FlushOutboxUseCase(this).invoke()
-            if (report.pending > 0) scheduleSelfHeal()
+            val binding = captureSignedGateway() ?: return@serialized FlushReport(pending = pendingOutboxCount())
+            val owner = binding.account.owner
+            val epoch = binding.account.epoch
+            val original = this@PulseRepositoryImpl
+            val scoped = object : PulseRepository by original {
+                var watermark = 0L
+                override suspend fun attemptOutboxSend(entry: OutboxEntry): Result<Message> {
+                    watermark = messageEventClock.get()
+                    return original.attemptOutboxSend(entry, binding)
+                }
+                override suspend fun resolveOutboxDelivery(entry: OutboxEntry, real: Message) {
+                    val retained = commitSendAcknowledgement(entry.clientId, real, entry.conversationId, owner, epoch, binding, watermark)
+                    requireSignedRoomRead(binding)
+                    scheduleConversationsRefresh()
+                    eventsBus.tryEmit(PulseEvent.OutboxFlushed(entry.clientId, retained))
+                }
+                override suspend fun dropOutboxEntry(clientId: String, reason: String) {
+                    original.dropOutboxEntry(clientId, reason, binding)
+                }
+                override suspend fun bumpOutboxAttempts(clientId: String) {
+                    database.withTransaction {
+                        requireSignedRoomRead(binding)
+                        original.bumpOutboxAttempts(clientId)
+                        requireSignedRoomRead(binding)
+                    }
+                }
+            }
+            val report = FlushOutboxUseCase(scoped).invoke()
+            if (report.pending > 0 && signedGatewayCurrent(binding)) scheduleSelfHeal()
             report
         }
     }

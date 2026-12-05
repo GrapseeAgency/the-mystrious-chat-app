@@ -717,7 +717,7 @@ class PulseApi(
         payload: JsonObject? = null,
     ): PulseResult<app.pulse.protocol.MessageSendEnvelopeDto> =
         post(
-            "/api/conversations/$conversationId/messages",
+            "/api/conversations/${roomReadPath(conversationId)}/messages",
             buildJsonObject {
                 put("senderId", senderId)
                 put("clientId", clientId)
@@ -741,12 +741,11 @@ class PulseApi(
                 val message = requireNotNull(receipt.message)
                 val requestedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(payload?.toString())
                 val confirmedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload.objectPayloadText())
-                if (message.sendClientId != null || requestedEffect != null || confirmedEffect != null) {
-                    require(message.sendClientId == clientId && message.senderId == senderId &&
-                        message.conversationId == conversationId && message.id.isNotBlank() &&
-                        !message.id.startsWith("local_")) {
-                        "Send receipt was not confirmed; retry with the same identity"
-                    }
+                require(message.senderId == senderId && message.conversationId == conversationId &&
+                    message.id.isNotBlank() && !message.id.startsWith("local_") &&
+                    (message.sendClientId == clientId ||
+                        message.sendClientId == null && requestedEffect == null && confirmedEffect == null)) {
+                    "Send receipt was not confirmed; retry with the same identity"
                 }
                 require(requestedEffect == confirmedEffect &&
                     (requestedEffect == null || message.kind == "text" && message.deletedAt == null &&

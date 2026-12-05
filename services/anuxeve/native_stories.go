@@ -177,6 +177,7 @@ func nativeCurrentProfileAudioUpload(ctx context.Context, tx *sql.Tx, owner, ass
 func (s *server) nativeStoryUpload(w http.ResponseWriter,r *http.Request)error{return s.nativeUploadMedia(w,r,false)}
 func (s *server) nativeStoryVideoUpload(w http.ResponseWriter,r *http.Request)error{return s.nativeUploadMedia(w,r,true)}
 func (s *server) nativeUploadMedia(w http.ResponseWriter,r *http.Request,storyVideo bool)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  if err=s.throttle(ctx,"native-story-upload",owner,20,time.Minute);err!=nil{return err}
  select{case s.uploads<-struct{}{}:defer func(){<-s.uploads}();default:return fail(429,"Upload capacity busy.")}

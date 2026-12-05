@@ -2325,8 +2325,11 @@ public final class PulseSession: ObservableObject {
 
     private func startOutbox() {
         guard let store, let viewer else { return }
-        let client = api
-        let engine = PulseOutboxEngine(store: store) { client }
+        let client = api, epoch = generation
+        let engine = PulseOutboxEngine(store: store, isCurrent: { [weak self, weak store] in
+            guard let self, let store else { return false }
+            return self.ownsSignedRoomRead(client, generation: epoch, store: store)
+        }) { client }
         engine.additionalThreadAccessDenied = { [weak self] rootId in
             self?.threadAccessDenied(rootId: rootId) ?? true
         }

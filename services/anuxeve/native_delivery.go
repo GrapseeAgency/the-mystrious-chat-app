@@ -63,6 +63,7 @@ type nativeSendInput struct{
  SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Content string `json:"content"`;Kind string `json:"kind,omitempty"`;Payload map[string]any `json:"payload,omitempty"`;ReplyToID *string `json:"replyToId,omitempty"`;ParentID *string `json:"parentId,omitempty"`;TopicID *string `json:"topicId,omitempty"`;ImagePath *string `json:"imagePath,omitempty"`;AudioPath *string `json:"audioPath,omitempty"`;DurationMS *float64 `json:"durationMs,omitempty"`;FilePath *string `json:"filePath,omitempty"`;FileName *string `json:"fileName,omitempty"`;FileSize *int64 `json:"fileSize,omitempty"`;ViewOnce bool `json:"viewOnce,omitempty"`;Anon bool `json:"anon,omitempty"`;MaskSessionID *string `json:"maskSessionId,omitempty"`
 }
 func(s *server) nativeSend(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  var b nativeSendInput;if err=decode(w,r,&b);err!=nil{return err}
  if b.MaskSessionID!=nil{return fail(400,"Use the dedicated mask transport; nothing was sent.")}

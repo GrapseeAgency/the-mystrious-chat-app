@@ -479,6 +479,8 @@ public final class PulseOutboxEngine: ObservableObject {
                     heldMaskRooms.insert(entry.conversationId)
                     continue
                 }
+                guard canWork, !Task.isCancelled else { return false }
+                let projection = store.beginMessageSnapshot()
                 postingMessage = true
                 let receipt = try await sender.sendMessageWithStreak(
                     conversationId: entry.conversationId,
@@ -505,7 +507,7 @@ public final class PulseOutboxEngine: ObservableObject {
                     anon: forward?.anon
                 )
                 guard canWork, !Task.isCancelled else { return false }
-                let real = try store.resolveDelivery(clientId: entry.clientId, message: receipt.message)
+                let real = try store.resolveDelivery(clientId: entry.clientId, message: receipt.message, projection: projection)
                 _ = refreshPendingCount()
                 onEvent?(.delivered(message: real, conversationId: entry.conversationId, clientId: entry.clientId))
                 onAcknowledgement?(receipt)
