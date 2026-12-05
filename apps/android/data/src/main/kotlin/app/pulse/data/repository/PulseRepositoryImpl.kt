@@ -7900,7 +7900,7 @@ class PulseRepositoryImpl constructor(
     private fun <T> profileAudioUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))
 
-    private fun <T> profileAudioResult(response: PulseResult<T>): Result<T> = when (response) {
+    private fun <T> signedGatewayResult(response: PulseResult<T>): Result<T> = when (response) {
         is PulseResult.Success -> Result.success(response.value)
         is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
     }
@@ -7934,7 +7934,7 @@ class PulseRepositoryImpl constructor(
                 if (bytes.size !in 16_044..480_044) {
                     return Result.failure(IllegalArgumentException("Choose a valid, short profile recording."))
                 }
-                return profileAudioResult(inSignedGateway(scope) { it.uploadMedia(dataUrl, clientKey) }).mapCatching { result ->
+                return signedGatewayResult(inSignedGateway(scope) { it.uploadMedia(dataUrl, clientKey) }).mapCatching { result ->
                     check(result.receipt?.matches(owner, clientKey, "audio/wav", bytes) == true) {
                         "The profile audio upload was not confirmed."
                     }
@@ -7945,19 +7945,19 @@ class PulseRepositoryImpl constructor(
             }
 
             override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
-                profileAudioResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner, path, keep, visibility, revision) })
+                signedGatewayResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner, path, keep, visibility, revision) })
 
             override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
-                profileAudioResult(inSignedGateway(scope) { it.nativeVoiceBioBytes(subject, clip) })
+                signedGatewayResult(inSignedGateway(scope) { it.nativeVoiceBioBytes(subject, clip) })
 
             override suspend fun updateProfileSoundtrackVisibility(visibility: String, revision: Long) =
-                profileAudioResult(inSignedGateway(scope) { it.updateProfileSoundtrackVisibility(owner, visibility, revision) })
+                signedGatewayResult(inSignedGateway(scope) { it.updateProfileSoundtrackVisibility(owner, visibility, revision) })
 
             override suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long) =
-                profileAudioResult(inSignedGateway(scope) { it.saveProfileSoundtrack(owner, path, visibility, revision) })
+                signedGatewayResult(inSignedGateway(scope) { it.saveProfileSoundtrack(owner, path, visibility, revision) })
 
             override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
-                profileAudioResult(inSignedGateway(scope) { it.profileSoundtrackBytes(subject, clip) })
+                signedGatewayResult(inSignedGateway(scope) { it.profileSoundtrackBytes(subject, clip) })
         }
     }
 
@@ -8102,21 +8102,41 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure->Result.failure(IllegalStateException(r.message ?: "Expression not confirmed"))
         }
     }
-    override suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> {
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        return anuxevePreview(api.anuxeveDiscoverySettings(owner))
-    }
-    override suspend fun anuxeveDiscoverySave(pref:app.pulse.protocol.AnuxeveDiscoveryPreference):Result<app.pulse.protocol.AnuxeveDiscoverySettings> {
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveDiscoverySave(owner,pref)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
-        return when(result){
-            is PulseResult.Success->Result.success(result.value)
-            is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Settings not confirmed"))
+    private fun <T> exploreScopeUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen Explore from your signed-in account."))
+
+    override fun boundExplore(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? =
+                binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+
+            override fun boundExplore(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+
+            override suspend fun anuxeveDiscoverySettings(): Result<app.pulse.protocol.AnuxeveDiscoverySettings?> =
+                anuxevePreview(inSignedGateway(binding) { it.anuxeveDiscoverySettings(owner) })
+
+            override suspend fun anuxeveDiscoverySave(pref: app.pulse.protocol.AnuxeveDiscoveryPreference) =
+                signedGatewayResult(inSignedGateway(binding) { it.anuxeveDiscoverySave(owner, pref) })
+
+            override suspend fun discoveryBoost(): Result<app.pulse.protocol.DiscoveryBoostReceipt?> =
+                anuxevePreview(inSignedGateway(binding) { it.discoveryBoost(owner) })
+
+            override suspend fun setDiscoveryBoost(active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String) =
+                signedGatewayResult(inSignedGateway(binding) { it.setDiscoveryBoost(owner, active, revision, discoveryRevision, clientId) })
+
+            override suspend fun anuxeveDiscover(scope: String, query: String, after: String, inRegion: String?, proofRevision: Long?) =
+                signedGatewayResult(inSignedGateway(binding) { it.anuxeveDiscover(owner, scope, query, after, inRegion, proofRevision) })
         }
     }
+
+    override suspend fun anuxeveDiscoverySettings(): Result<app.pulse.protocol.AnuxeveDiscoverySettings?> =
+        boundExplore()?.anuxeveDiscoverySettings() ?: exploreScopeUnavailable()
+
+    override suspend fun anuxeveDiscoverySave(pref: app.pulse.protocol.AnuxeveDiscoveryPreference) =
+        boundExplore()?.anuxeveDiscoverySave(pref) ?: exploreScopeUnavailable()
+
     override suspend fun nativeActivity(subject:String) =
         ownedAccountRequest(typedFailure=true){owner->api.nativeActivity(owner,subject)}
     override suspend fun setNativeActivitySharing(sharing:Boolean,revision:Long,id:String) =
@@ -8124,27 +8144,14 @@ class PulseRepositoryImpl constructor(
     override suspend fun setNativeManualActivity(kind:String,revision:Long,id:String) =
         ownedAccountRequest(typedFailure=true){owner->api.setNativeManualActivity(owner,kind,revision,id)}
 
-    override suspend fun discoveryBoost():Result<app.pulse.protocol.DiscoveryBoostReceipt?> {
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.discoveryBoost(owner)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner,epoch)
-        return anuxevePreview(result)
-    }
-    override suspend fun setDiscoveryBoost(active:Boolean,revision:Long,discoveryRevision:Long?,clientId:String) =
-        ownedAccountRequest(typedFailure=true){owner->api.setDiscoveryBoost(owner,active,revision,discoveryRevision,clientId)}
-    override suspend fun anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):Result<app.pulse.protocol.AnuxeveDiscoveryPage> {
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveDiscover(owner,scope,query,after,inRegion,proofRevision)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(viewerId!=owner||attachmentSession!=epoch)throw kotlinx.coroutines.CancellationException("Account changed")
-        return when(result){
-            is PulseResult.Success->Result.success(result.value)
-            is PulseResult.Failure->Result.failure(IllegalStateException(result.message ?: "Discovery unavailable"))
-        }
-    }
+    override suspend fun discoveryBoost(): Result<app.pulse.protocol.DiscoveryBoostReceipt?> =
+        boundExplore()?.discoveryBoost() ?: exploreScopeUnavailable()
+
+    override suspend fun setDiscoveryBoost(active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String) =
+        boundExplore()?.setDiscoveryBoost(active, revision, discoveryRevision, clientId) ?: exploreScopeUnavailable()
+
+    override suspend fun anuxeveDiscover(scope: String, query: String, after: String, inRegion: String?, proofRevision: Long?) =
+        boundExplore()?.anuxeveDiscover(scope, query, after, inRegion, proofRevision) ?: exploreScopeUnavailable()
 
     override suspend fun userStats(userId: String): Result<UserStats> =
         when (val r = api.userStats(userId)) {

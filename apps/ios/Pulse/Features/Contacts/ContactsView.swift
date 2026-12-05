@@ -616,9 +616,20 @@ struct AnuxeveExplorePanel: View {
     @State private var error:String?
     @State private var saveError:String?
     @State private var unsupported=false
-    @State private var settingsEpoch:UUID?
-    @State private var settingsGateway:URL?
-    private var currentSettings:Bool{settingsEpoch==session.sessionGeneration&&settingsGateway==session.api.baseURL}
+    private struct ExploreScope: Equatable {
+        let epoch: UUID
+        let owner: String
+        let gateway: URL
+        let credential: String
+    }
+    @State private var reviewedScope: ExploreScope?
+    @State private var scopeGeneration = UUID()
+    private var exploreScope: ExploreScope? {
+        let api = session.api
+        guard session.viewer?.id == api.userId, let token = api.authToken, !token.isEmpty else { return nil }
+        return ExploreScope(epoch: session.sessionGeneration, owner: api.userId, gateway: api.baseURL, credential: token)
+    }
+    private var currentSettings: Bool { reviewedScope != nil && reviewedScope == exploreScope }
     @State private var pageError:String?
     @State private var page:AnuxeveDiscoveryPage?
     @State private var input=""
@@ -643,8 +654,12 @@ struct AnuxeveExplorePanel: View {
             : AnyLayout(HStackLayout(spacing:8))
         VStack(alignment:.leading,spacing:12){
             if session.viewer != nil{
-                Button(opened ? "Close Explore":"Explore · discover people"){opened.toggle()}
-                    .buttonStyle(.borderless)
+                Button(opened ? "Close Explore":"Explore · discover people") {
+                    if opened { resetExplore(); opened = false }
+                    else if exploreScope != nil { opened = true }
+                }
+                .buttonStyle(.borderless)
+                .disabled(exploreScope == nil)
                 if opened{
                     if currentSettings,let error{Text(error).font(.caption);Button("Retry settings"){retry+=1}}
                     if currentSettings,unsupported{Text("Explore is not available on this server.").font(.caption)}
@@ -693,7 +708,7 @@ struct AnuxeveExplorePanel: View {
                                     .disabled(saveIntent != nil)
                             }
                             controls{
-                                Button("Save privacy"){saveIntent=pref}.buttonStyle(.borderedProminent)
+                                Button("Save privacy"){if currentSettings && scenePhase == .active { saveIntent=pref }}.buttonStyle(.borderedProminent)
                                     .disabled(reviewNeeded || !regionValid || !worldwideValid || pref==saved || scenePhase != .active)
                                 Button("Discard"){draft=nil;saveError=nil}.buttonStyle(.borderless)
                             }.disabled(saveIntent != nil)
@@ -701,8 +716,10 @@ struct AnuxeveExplorePanel: View {
                         if confirmed?.visibility=="off"{Text("You are hidden from Explore.").font(.caption)}
                         else if confirmed != nil{
                             if confirmed?.visibility=="global" {
-                                DiscoveryBoostControl(session:session) { after="";browseRetry+=1 }
-                                    .id("\(session.sessionGeneration):\(session.api.baseURL)")
+                                DiscoveryBoostControl(session:session, gatewayAPI:session.api, ownerEpoch:session.sessionGeneration) {
+                                    if currentSettings { after="";browseRetry+=1 }
+                                }
+                                .id(scopeGeneration)
                             }
                             TextField("Name or username",text:$input).textFieldStyle(.roundedBorder)
                             if confirmed?.visibility=="global" && supportsRegionFilter {
@@ -731,7 +748,7 @@ struct AnuxeveExplorePanel: View {
                                     Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
                                     ForEach(featured){p in
                                         Button(p.name+(p.username.map{" · @"+$0} ?? "")){
-                                            if let request, browseKey==request,pageIdentity==request,
+                                            if let request, currentSettings, browseKey==request,pageIdentity==request,
                                                let latest=self.page?.spotlights?.first(where:{$0.id==p.id}) {onProfile(latest)}
                                         }
                                             .buttonStyle(.borderless)
@@ -746,7 +763,7 @@ struct AnuxeveExplorePanel: View {
                                 }
                                 ForEach(page.people.filter{!featuredIDs.contains($0.id)}){p in
                                     Button{
-                                        if let request,browseKey==request,pageIdentity==request,
+                                        if let request,currentSettings,browseKey==request,pageIdentity==request,
                                            let latest=self.page?.people.first(where:{$0.id==p.id}) {onProfile(latest)}
                                     }label:{
                                         HStack{
@@ -768,35 +785,44 @@ struct AnuxeveExplorePanel: View {
                 }
             }
         }
-        .task(id:"\(session.sessionGeneration):\(session.api.baseURL):\(opened):\(retry)"){
+        .task(id:"\(scopeGeneration):\(opened):\(retry)"){
             if opened && (!currentSettings || confirmed==nil || retry>0){await load()}
         }
         .task(id:request){await browse(request)}
         .task(id:saveIntent){await save()}
+        .onChange(of: exploreScope) { _, _ in
+            scopeGeneration = UUID()
+            resetExplore()
+            opened = false
+        }
     }
     @ViewBuilder private var visibilityOptions:some View{
         Text("Hidden").tag("off");Text("Region").tag("region");Text("Worldwide").tag("global")
     }
-    private func current(_ gen:UUID,_ client:PulseAPIClient)->Bool{
-        !Task.isCancelled && gen==session.sessionGeneration && client.userId==session.viewer?.id && client.baseURL==session.api.baseURL
+    private func current(_ gen: UUID, _ client: PulseAPIClient) -> Bool {
+        !Task.isCancelled && gen == session.sessionGeneration && client.userId == session.viewer?.id &&
+            client.baseURL == session.api.baseURL && client.authToken?.isEmpty == false && client.authToken == session.api.authToken
+    }
+    private func resetExplore() {
+        reviewedScope=nil;confirmed=nil;draft=nil;page=nil;pageIdentity=nil;pageError=nil
+        error=nil;saveError=nil;unsupported=false;saveIntent=nil;supportsRegionFilter=false
+        query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
     }
     private func load() async{
         let gen=session.sessionGeneration,client=session.api
-        guard client.userId==session.viewer?.id else{return}
-        if !currentSettings{
-            confirmed=nil;draft=nil;page=nil;error=nil;saveError=nil;unsupported=false;saveIntent=nil
-            query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
-        }else if confirmed==nil{error=nil;unsupported=false}
+        guard current(gen,client), let scope = exploreScope else { return }
+        if !currentSettings { resetExplore() }
+        else if confirmed==nil { error=nil;unsupported=false }
         do{
             let r=try await client.anuxeveDiscoverySettings()
             guard current(gen,client) else{return}
             confirmed=r?.preference;supportsRegionFilter=r?.canShareWorldwideRegion==true
-            error=nil;unsupported=r==nil;settingsEpoch=gen;settingsGateway=client.baseURL
+            error=nil;unsupported=r==nil;reviewedScope=scope
             requiresProof=requiresProof || r?.resultProofVersion==1
         }catch{
             if current(gen,client){
                 confirmed=nil;page=nil;unsupported=false;self.error="Couldn’t load discovery settings."
-                settingsEpoch=gen;settingsGateway=client.baseURL
+                reviewedScope=scope
             }
         }
     }
@@ -1105,6 +1131,8 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
 @MainActor
 private struct DiscoveryBoostControl:View {
     @ObservedObject var session:PulseSession
+    let gatewayAPI: PulseAPIClient
+    let ownerEpoch: UUID
     var onChanged:()->Void
     @Environment(\.scenePhase) private var scenePhase
     @State private var state:DiscoveryBoostReceipt?
@@ -1125,7 +1153,7 @@ private struct DiscoveryBoostControl:View {
 
     var body:some View {
         VStack(alignment:.leading,spacing:5){
-            if let state,state.eligible {
+            if current(ownerEpoch, gatewayAPI), let state,state.eligible {
                 Text("Worldwide boost").font(.subheadline.weight(.semibold))
                 if state.active {
                     Text("Your free spotlight is active.").font(.caption)
@@ -1155,7 +1183,7 @@ private struct DiscoveryBoostControl:View {
         }
         .task(id:"\(session.sessionGeneration):\(scenePhase):\(work != nil)"){
             guard scenePhase == .active,work==nil else{return}
-            let epoch=session.sessionGeneration,api=session.api,stamp=foreground
+            let epoch=ownerEpoch,api=gatewayAPI,stamp=foreground
             while current(epoch,api),foreground==stamp {
                 do {
                     let fresh=try await api.discoveryBoost()
@@ -1168,7 +1196,7 @@ private struct DiscoveryBoostControl:View {
         }
         .task(id:work){
             guard let attempt=work else{return}
-            let epoch=attempt.epoch,api=session.api
+            let epoch=attempt.epoch,api=gatewayAPI
             defer{if work==attempt{work=nil}}
             guard scenePhase == .active,foreground==attempt.foreground,api.userId==attempt.owner,api.baseURL==attempt.gateway,current(epoch,api) else{return}
             do {
@@ -1184,17 +1212,18 @@ private struct DiscoveryBoostControl:View {
         }
     }
     private func update(_ active:Bool,reviewed:Review){
-        guard work==nil,scenePhase == .active,let owner=session.viewer?.id else{return}
+        guard work==nil,scenePhase == .active,current(ownerEpoch,gatewayAPI),let owner=session.viewer?.id else{return}
         guard let state,Review(state)==reviewed,(active ? state.canStart:state.active) else{
             error="Boost changed. Review the latest state before trying again.";return
         }
-        let epoch=session.sessionGeneration,gateway=session.api.baseURL
+        let epoch=ownerEpoch,gateway=gatewayAPI.baseURL
         let attempt=pending.flatMap{
             $0.active==active && $0.review==reviewed && $0.owner==owner && $0.epoch==epoch && $0.gateway==gateway && $0.foreground==foreground ? $0:nil
         } ?? Attempt(active:active,review:reviewed,id:UUID().uuidString.lowercased(),owner:owner,epoch:epoch,gateway:gateway,foreground:foreground)
         pending=attempt;work=attempt;error=nil
     }
     private func current(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
-        !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId && session.api.baseURL==api.baseURL
+        !Task.isCancelled && epoch == ownerEpoch && session.sessionGeneration == epoch && session.viewer?.id == api.userId &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken && api.authToken?.isEmpty == false
     }
 }

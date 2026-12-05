@@ -1830,15 +1830,18 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveDiscoverySettings() async throws -> AnuxeveDiscoverySettings? {
         do{
-            let result:AnuxeveDiscoverySettings=try await get("/api/anuxeve/discovery")
+            let result:AnuxeveDiscoverySettings=try await get("/api/anuxeve/discovery", rejectsRedirects: true)
             guard result.ownerId==userId,result.preference.valid else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveDiscoverySave(_ pref:AnuxeveDiscoveryPreference) async throws -> AnuxeveDiscoverySettings{
+        guard (0..<Int.max).contains(pref.revision) else {
+            throw Failure(kind: .validation, message: "Review discovery settings before saving.")
+        }
         var body: [String: Any] = ["visibility":pref.visibility,"region":pref.region ?? "","revision":pref.revision]
         if let region=pref.worldwideRegion { body["worldwideRegion"]=region }
-        let data=try await postRaw("/api/anuxeve/discovery",body:body)
+        let data=try await postRaw("/api/anuxeve/discovery",body:body,rejectsRedirects:true)
         let result=try decoder.decode(AnuxeveDiscoverySettings.self,from:data)
         guard result.ownerId==userId,result.preference.valid,result.preference.revision==pref.revision+1,result.preference.visibility==pref.visibility,
               pref.worldwideRegion==nil || result.worldwideRegionInput==pref.worldwideRegion,
@@ -1869,7 +1872,7 @@ public struct PulseAPIClient: Sendable {
     }
     func discoveryBoost() async throws -> DiscoveryBoostReceipt? {
         do {
-            let status:DiscoveryBoostReceipt=try await get("/api/anuxeve/discovery/boost")
+            let status:DiscoveryBoostReceipt=try await get("/api/anuxeve/discovery/boost", rejectsRedirects: true)
             guard status.confirmed(owner:userId) else{throw CocoaError(.coderInvalidValue)}
             return status
         } catch let error as Failure where error.status == 404 { return nil }
@@ -1877,7 +1880,7 @@ public struct PulseAPIClient: Sendable {
     func setDiscoveryBoost(active:Bool,revision:Int,discoveryRevision:Int?,clientId:String) async throws -> DiscoveryBoostReceipt {
         var body:[String:Any]=["userId":userId,"active":active,"expectedRevision":revision,"clientId":clientId]
         if let discoveryRevision { body["expectedDiscoveryRevision"]=discoveryRevision }
-        let raw=try await patchRaw("/api/anuxeve/discovery/boost",body:body)
+        let raw=try await patchRaw("/api/anuxeve/discovery/boost",body:body,rejectsRedirects:true)
         let receipt=try decoder.decode(DiscoveryBoostReceipt.self,from:raw)
         guard receipt.confirmed(owner:userId,operation:clientId),receipt.revision>revision,
               discoveryRevision == nil || receipt.discoveryRevision == discoveryRevision,
@@ -1887,7 +1890,7 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?=nil,proofRevision:Int?=nil) async throws -> AnuxeveDiscoveryPage{
         let region = inRegion.map { "&inRegion=" + q($0) } ?? ""
         let revision = proofRevision.map { "&expectedDiscoveryRevision=\($0)" } ?? ""
-        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)\(revision)")
+        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)\(revision)", rejectsRedirects: true)
         if let proof=page.proof {
             guard proof.version==1,proof.query.utf8.elementsEqual(query.utf8),proof.after.utf8.elementsEqual(after.utf8),
                   proof.revision>=0,proofRevision==nil || proof.revision==proofRevision

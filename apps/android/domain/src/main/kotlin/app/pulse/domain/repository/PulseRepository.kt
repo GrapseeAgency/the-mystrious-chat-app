@@ -320,6 +320,9 @@ interface PulseRepository {
     /** Bind private audio review, capture/import, upload and playback to one signed-in gateway. */
     fun boundProfileAudio(): PulseRepository? = null
 
+    /** Pin discovery settings, browse results and boost consent to one signed-in server. */
+    fun boundExplore(): PulseRepository? = null
+
     /** Observed rows must retain the account that produced them, including across router switches. */
     fun observeAccountRepository(): Flow<PulseRepository> = kotlinx.coroutines.flow.flowOf(boundToCurrentAccount())
 
