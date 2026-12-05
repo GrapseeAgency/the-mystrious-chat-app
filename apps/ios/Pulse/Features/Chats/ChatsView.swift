@@ -2667,12 +2667,16 @@ private struct ChatActionSheet: View {
     /// Skip only exact server policy refusals. An ambiguous result or a
     /// scope change is never permission to proceed to another message.
     @MainActor private func clearChat() async {
-        guard session.ready, let owner = session.viewer?.id, session.store != nil else { return }
+        guard session.ready, let owner = session.viewer?.id, let store = session.store else { return }
         let epoch=session.sessionGeneration,client=session.api,room=conversation.id
+        let go = session.usesGoRealtime
         var confirmed=0,alreadyDeleted=0,outsideWindow=0,expired=0
+        func current() -> Bool {
+            session.ownsSignedRoomRead(client, generation: epoch, store: store) && session.usesGoRealtime == go
+        }
         func requireScope() throws {
             try Task.checkCancellation()
-            guard session.sessionGeneration==epoch,session.viewer?.id==owner,session.api.baseURL==client.baseURL else{
+            guard current() else{
                 throw CancellationError()
             }
         }
@@ -2686,7 +2690,7 @@ private struct ChatActionSheet: View {
         }
         do {
             try requireScope()
-            let history=try await client.fullHistory(conversationId:room)
+            let history=try await client.fullHistory(conversationId: room, isCurrent: current)
             try requireScope()
             guard history.allSatisfy({$0.conversationId==room && !$0.id.isEmpty && !$0.id.hasPrefix("local_")}) else{
                 throw PulseAPIClient.Failure(kind:.validation,message:"Chat history didn’t match this conversation.")
@@ -2694,11 +2698,11 @@ private struct ChatActionSheet: View {
             for message in history where message.senderId==owner && message.deletedAt==nil {
                 try requireScope()
                 do{
-                    let response=try await client.deleteOwnMessageWithReceipt(id:message.id)
+                    let response=try await client.deleteOwnMessageWithReceipt(id: message.id, expectedRoom: room)
                     try requireScope()
                     let tombstone=response.message
-                    guard tombstone.conversationId==room else{
-                        throw PulseAPIClient.Failure(kind:.validation,message:"Deletion returned another conversation.")
+                    guard tombstone.conversationId == room, (!go || response.receipt != nil) else{
+                        throw PulseAPIClient.Failure(kind:.validation,message:"Deletion was not confirmed for this chat.")
                     }
                     try session.recordMessageMutation(tombstone)
                     if let receipt=response.receipt,!receipt.applied,receipt.matches(owner:owner,message:tombstone){

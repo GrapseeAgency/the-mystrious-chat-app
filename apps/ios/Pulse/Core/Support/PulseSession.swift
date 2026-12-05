@@ -789,17 +789,24 @@ public final class PulseSession: ObservableObject {
                 throw PulseAPIClient.Failure(kind: .network,message: "Your edit is saved on this device but is not confirmed. Reopen it to recover the text.")
             }
             incoming = try store.message(id: requested.id)
-        case .pin: incoming = try await client.pinMessage(id: requested.id, userId: viewer.id)
+        case .pin:
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
+            incoming = try await client.pinMessage(id: requested.id, userId: viewer.id)
         case .delete:
-            let response=try await client.deleteOwnMessageWithReceipt(id:requested.id)
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
+            let response = try await client.deleteOwnMessageWithReceipt(id: requested.id, expectedRoom: requested.conversationId)
+            if goLiveMode && response.receipt == nil {
+                throw PulseAPIClient.Failure(kind: .validation, message: "Message deletion receipt is missing.")
+            }
             incoming=response.message
             deletionProof=response.receipt
         case .unpin:
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
             try await client.unpinMessage(id: requested.id, userId: viewer.id)
             incoming = nil
         }
         try Task.checkCancellation()
-        guard sessionGeneration == epoch, self.viewer?.id == viewer.id, api.baseURL == client.baseURL else { throw CancellationError() }
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         if let incoming {
             guard incoming.id == requested.id, incoming.conversationId == requested.conversationId else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "The action returned an unrelated message.")

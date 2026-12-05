@@ -2036,19 +2036,32 @@ class PulseApi(
             is PulseResult.Failure -> result
         }
 
-    internal suspend fun deleteMessageWithReceipt(messageId: String, requesterId: String): PulseResult<DeleteResponse> {
+    internal suspend fun deleteMessageWithReceipt(messageId: String, requesterId: String, expectedRoom: String? = null): PulseResult<DeleteResponse> {
         if (gateway().isBlank()) return offlineFailure
         return try {
-            val res = http.delete(url("/api/messages/$messageId")) {
+            val suffix = expectedRoom?.let { "?conversationId=" + anuxeveQuery(it) }.orEmpty()
+            val res = http.delete(url("/api/messages/${roomReadPath(messageId)}$suffix")) {
                 authHeader()
                 contentType(ContentType.Application.Json)
                 setBody(jsonOf("requesterId" to requesterId).toString())
             }
             val text = res.bodyAsText()
             if (res.status.isSuccess()) {
-                val proof=runCatching{PulseJson.decodeFromString(DeletionEnvelope.serializer(),text).deletionReceipt}.getOrNull()
-                PulseResult.Success(DeleteResponse(messageOf(text),proof))
+                val raw = PulseJson.parseToJsonElement(text) as? JsonObject
+                    ?: throw kotlinx.serialization.SerializationException("Missing deletion acknowledgement")
+                val proof = if (raw.containsKey("deletionReceipt"))
+                    PulseJson.decodeFromJsonElement(DeletionEnvelope.serializer(), raw).deletionReceipt
+                        ?: throw kotlinx.serialization.SerializationException("Missing deletion receipt")
+                else null
+                val message = messageOf(text)
+                if (message.id != messageId || message.senderId != requesterId || message.deletedAt == null ||
+                    (expectedRoom != null && message.conversationId != expectedRoom)) {
+                    throw kotlinx.serialization.SerializationException("Deletion was not confirmed for this message and room")
+                }
+                PulseResult.Success(DeleteResponse(message, proof))
             } else failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
+        } catch (e: kotlinx.serialization.SerializationException) {
+            PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, e.message)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, e.message)

@@ -32,6 +32,7 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
  b.Content=strings.TrimSpace(b.Content);if !remove&&(b.Content==""||utf8.RuneCountInString(b.Content)>8000){return fail(400,"Invalid message.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var room string;err=tx.QueryRowContext(ctx,"SELECT room_id FROM messages WHERE id=$1 AND sender_id=$2",id,owner).Scan(&room);if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ if expected,provided:=r.URL.Query()["conversationId"];provided&&(len(expected)!=1||expected[0]!=room){return fail(404,"Message unavailable.")}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE id=$1 AND sender_id=$2",id,owner));if err!=nil{return err}
  deletedNow:=false

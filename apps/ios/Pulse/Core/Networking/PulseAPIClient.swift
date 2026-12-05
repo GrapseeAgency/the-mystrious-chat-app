@@ -1027,7 +1027,8 @@ public struct PulseAPIClient: Sendable {
     public func pinMessage(id: String, userId: String) async throws -> WireChatMessage {
         struct Receipt: Decodable { let messageId: String; let pinned: Bool }
         struct Envelope: Decodable { let message: WireChatMessage; let pin: Receipt }
-        let data = try await postRaw("/api/messages/\(id)/pin-state", body: ["userId": userId, "pinned": true])
+        guard userId == self.userId, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw("/api/messages/\(q(id))/pin-state", body: ["userId": userId, "pinned": true], rejectsRedirects: true)
         let response = try decoder.decode(Envelope.self, from: data)
         guard response.pin.messageId == id, response.pin.pinned, response.message.id == id,
               response.message.deletedAt == nil, response.message.viewOnce != true, response.message.pinnedAt != nil else {
@@ -1038,7 +1039,8 @@ public struct PulseAPIClient: Sendable {
 
     private struct UnpinAck: Decodable { let unpinned: Bool }
     public func unpinMessage(id: String, userId: String) async throws {
-        let data = try await deleteRaw("/api/messages/\(id)/pin", body: ["userId": userId])
+        guard userId == self.userId, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await deleteRaw("/api/messages/\(q(id))/pin", body: ["userId": userId], rejectsRedirects: true)
         guard try decoder.decode(UnpinAck.self, from: data).unpinned else {
             throw Failure(kind: .server, message: "The pin was not removed. Try again.")
         }
@@ -3107,7 +3109,6 @@ public struct PulseAPIClient: Sendable {
 
     /// DELETE /api/messages/{id} { requesterId } - soft-delete MY OWN message
     /// (clear-chat; the route is sender-gated server-side).
-    @discardableResult
     struct OwnDeletionReceipt: Decodable {
         let version:Int
         let ownerId:String, roomId:String, messageId:String, topicId:String?, deletedAt:String
@@ -3120,17 +3121,24 @@ public struct PulseAPIClient: Sendable {
     }
     private struct OwnDeletionEnvelope: Decodable { let deletionReceipt:OwnDeletionReceipt? }
 
+    @discardableResult
     public func deleteOwnMessage(id: String) async throws -> WireChatMessage {
         (try await deleteOwnMessageWithReceipt(id:id)).message
     }
 
-    func deleteOwnMessageWithReceipt(id:String) async throws -> (message:WireChatMessage, receipt:OwnDeletionReceipt?) {
-        let data = try await deleteRaw("/api/messages/\(id)", body: ["requesterId": userId])
+    func deleteOwnMessageWithReceipt(id: String, expectedRoom: String? = nil) async throws -> (message: WireChatMessage, receipt: OwnDeletionReceipt?) {
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let scope = expectedRoom.map { "?conversationId=\(q($0))" } ?? ""
+        let data = try await deleteRaw("/api/messages/\(q(id))\(scope)", body: ["requesterId": userId], rejectsRedirects: true)
         let message = try WireMessageEnvelope.extract(from: data)
-        guard message.id == id, message.senderId == userId, message.deletedAt != nil else {
+        let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let receipt = try decoder.decode(OwnDeletionEnvelope.self, from: data).deletionReceipt
+        guard message.id == id, message.senderId == userId, message.deletedAt != nil,
+              expectedRoom == nil || message.conversationId == expectedRoom,
+              raw?.keys.contains("deletionReceipt") != true || receipt?.matches(owner: userId, message: message) == true else {
             throw Failure(kind: .validation, message: "Message deletion was not confirmed.")
         }
-        return (message, (try? decoder.decode(OwnDeletionEnvelope.self, from:data))?.deletionReceipt)
+        return (message, receipt)
     }
 
     /// Complete, server-bounded history including replies. Empty is success;
@@ -3150,10 +3158,15 @@ public struct PulseAPIClient: Sendable {
         }, consume: consume)
     }
 
-    public func fullHistory(conversationId: String) async throws -> [WireChatMessage] {
+    public func fullHistory(conversationId: String, isCurrent: () -> Bool = { true }) async throws -> [WireChatMessage] {
         try await PulseCompleteHistory.load(room: conversationId) { cursor in
-            try await messages(conversationId: conversationId, limit: 200,
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            let page = try await messages(conversationId: conversationId, limit: 200,
                 syncFrom: cursor == nil ? PulseCompleteHistory.start : nil, syncCursor: cursor)
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            return page
         }
     }
 

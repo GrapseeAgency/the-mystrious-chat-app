@@ -3860,15 +3860,14 @@ class PulseRepositoryImpl constructor(
     private suspend fun mutateOwnedMessage(messageId: String, kind: app.pulse.domain.sync.MessageMutationKind,
         content: String? = null, presentationScope: Pair<String,String?>? = null,
         onFreshDeletion: (() -> Unit)? = null): Result<Message> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        val gateway = api.recoveryGateway()
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        val owner = binding.account.owner
         if (!messageActions.add(messageId)) return Result.failure(IllegalStateException("This message is still updating."))
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
             val requested = messageDao.byId(messageId)?.toDomain()
                 ?: return Result.failure(IllegalStateException("Refresh this message before changing it."))
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             check(!messageId.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) { "Wait for this message to finish sending." }
             if (kind != app.pulse.domain.sync.MessageMutationKind.PIN) {
                 check(requested.authorId == owner) { "Only the sender can change this message." }
@@ -3880,8 +3879,8 @@ class PulseRepositoryImpl constructor(
             val watermark = messageEventClock.get()
             val response = when (kind) {
                 app.pulse.domain.sync.MessageMutationKind.EDIT -> error("Edits must use the durable composer journal")
-                app.pulse.domain.sync.MessageMutationKind.PIN -> api.pinMessage(messageId, owner)
-                app.pulse.domain.sync.MessageMutationKind.DELETE -> when(val result=api.deleteMessageWithReceipt(messageId,owner)){
+                app.pulse.domain.sync.MessageMutationKind.PIN -> inSignedGateway(binding) { it.pinMessage(messageId, owner) }
+                app.pulse.domain.sync.MessageMutationKind.DELETE -> when (val result = inSignedGateway(binding) { it.deleteMessageWithReceipt(messageId, owner, requested.conversationId) }) {
                     is PulseResult.Success->{
                         deletionProof=result.value.receipt
                         PulseResult.Success(result.value.message)
@@ -3889,30 +3888,34 @@ class PulseRepositoryImpl constructor(
                     is PulseResult.Failure->result
                 }
             }
-            requireConversationOwner(owner, epoch)
-            if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Message gateway changed")
+            requireSignedRoomRead(binding)
             val incoming = when (response) {
                 is PulseResult.Failure -> return Result.failure(apiExceptionOf(response))
                 is PulseResult.Success -> response.value.toDomain()
             }
             app.pulse.domain.sync.validateMessageMutationReceipt(requested, incoming, owner, kind, content)
+            if (kind == app.pulse.domain.sync.MessageMutationKind.DELETE && (goLiveMode || deletionProof != null)) {
+                check(deletionProof?.matches(owner, incoming.conversationId, messageId, incoming.topicId, incoming.deletedAt) == true) {
+                    "Message deletion receipt did not match."
+                }
+            }
             val retained = messageCacheMutex.withLock {
                 database.withTransaction {
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     kotlin.coroutines.coroutineContext.ensureActive()
                     val current = messageDao.byId(messageId)?.toDomain()
                     check(current == null || current.conversationId == requested.conversationId) { "The message changed conversations." }
                     val accepted = app.pulse.domain.sync.mergeMessageMutationReceipt(current, incoming, kind,
                         (messageEventRevisions[messageId] ?: 0L) > watermark)
                     messageDao.upsertAll(listOf(MessageEntity.from(accepted, reactionsJsonOf(accepted))))
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     checkNotNull(messageDao.byId(messageId)).toDomain()
                 }.also {
                     messageEventRevisions[messageId] = messageEventClock.incrementAndGet()
                     messageCacheChanges.value = messageEventClock.get()
                 }
             }
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             if(onFreshDeletion!=null && presentationScope!=null && !requested.isDeleted && retained.isDeleted &&
                 retained.topicId==presentationScope.second &&
                 deletionProof?.proves(owner,presentationScope.first,messageId,presentationScope.second,retained.deletedAt)==true)
@@ -6781,26 +6784,31 @@ class PulseRepositoryImpl constructor(
 
     private val historyActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
-    override suspend fun fullHistory(conversationId: String): Result<List<Message>> = withContext(Dispatchers.IO) {
-        val binding = captureSignedGateway() ?: return@withContext Result.failure(IllegalStateException("No signed-in room session"))
-        try {
-            val rows = app.pulse.data.remote.CompleteHistory.load(conversationId) { cursor ->
-                requireSignedRoomRead(binding)
-                val response = inSignedGateway(binding) { bound ->
-                    bound.messages(conversationId, limit = 200,
-                        syncFrom = if (cursor == null) app.pulse.data.remote.CompleteHistory.START else null,
-                        syncCursor = cursor, expectedOwner = binding.account.owner)
-                }
-                requireSignedRoomRead(binding)
-                when (response) {
-                    is PulseResult.Success -> response.value
-                    is PulseResult.Failure -> throw apiExceptionOf(response)
-                }
-            }
-            requireSignedRoomRead(binding)
-            Result.success(rows.map { it.toDomain() })
-        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
+    override suspend fun fullHistory(conversationId: String): Result<List<Message>> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        return fullBoundHistory(conversationId, binding)
     }
+
+    private suspend fun fullBoundHistory(conversationId: String, binding: SignedGatewayBinding): Result<List<Message>> =
+        withContext(Dispatchers.IO) {
+            try {
+                val rows = app.pulse.data.remote.CompleteHistory.load(conversationId) { cursor ->
+                    requireSignedRoomRead(binding)
+                    val response = inSignedGateway(binding) { bound ->
+                        bound.messages(conversationId, limit = 200,
+                            syncFrom = if (cursor == null) app.pulse.data.remote.CompleteHistory.START else null,
+                            syncCursor = cursor, expectedOwner = binding.account.owner)
+                    }
+                    requireSignedRoomRead(binding)
+                    when (response) {
+                        is PulseResult.Success -> response.value
+                        is PulseResult.Failure -> throw apiExceptionOf(response)
+                    }
+                }
+                requireSignedRoomRead(binding)
+                Result.success(rows.map { it.toDomain() })
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
+        }
 
     override suspend fun deleteMessage(messageId: String): Result<Unit> =
         mutateOwnedMessage(messageId, app.pulse.domain.sync.MessageMutationKind.DELETE).map { Unit }
@@ -6878,18 +6886,18 @@ class PulseRepositoryImpl constructor(
         clearMyMessagesWithOutcome(conversationId).map{it.confirmed}
 
     override suspend fun clearMyMessagesWithOutcome(conversationId: String): Result<ClearOwnMessagesOutcome> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        val owner = binding.account.owner
+        val go = goLiveMode
         if (!historyActions.add(conversationId)) return Result.failure(IllegalStateException("An export or clear is already running for this chat."))
-        val gateway=api.recoveryGateway()
         var counts=ClearOwnMessagesOutcome()
         suspend fun requireClearScope(){
-            requireConversationOwner(owner,epoch)
-            if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Message gateway changed")
+            requireSignedRoomRead(binding)
+            if (goLiveMode != go) throw kotlinx.coroutines.CancellationException("Message gateway changed")
         }
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
-            val history = fullHistory(conversationId).getOrThrow()
+            val history = fullBoundHistory(conversationId, binding).getOrThrow()
             requireClearScope()
             check(history.all{it.conversationId==conversationId && it.id.isNotBlank() &&
                 !it.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)}){"Chat history didn’t match this conversation."}
@@ -6897,13 +6905,16 @@ class PulseRepositoryImpl constructor(
             for (message in mine) {
                 kotlin.coroutines.coroutineContext.ensureActive()
                 requireClearScope()
-                val response = api.deleteMessageWithReceipt(message.id, owner)
+                val response = inSignedGateway(binding) { it.deleteMessageWithReceipt(message.id, owner, conversationId) }
                 requireClearScope()
                 when (response) {
                     is PulseResult.Success -> {
                         val tombstone = response.value.message.toDomain()
                         check(tombstone.id == message.id && tombstone.conversationId == conversationId &&
                             tombstone.authorId == owner && tombstone.isDeleted) { "Message deletion was not confirmed." }
+                        val proof = response.value.receipt
+                        if (go || proof != null) check(proof?.matches(owner, conversationId, message.id,
+                            tombstone.topicId, tombstone.deletedAt) == true) { "Message deletion receipt did not match." }
                         messageCacheMutex.withLock {
                             database.withTransaction {
                                 requireClearScope()
@@ -6913,9 +6924,7 @@ class PulseRepositoryImpl constructor(
                             }
                             messageCacheChanges.value = messageEventClock.get()
                         }
-                        val receipt=response.value.receipt
-                        counts=if(receipt!=null && !receipt.applied && receipt.matches(owner,conversationId,
-                            message.id,message.topicId,tombstone.deletedAt))counts.copy(alreadyDeleted=counts.alreadyDeleted+1)
+                        counts=if(proof?.applied == false) counts.copy(alreadyDeleted=counts.alreadyDeleted+1)
                         else counts.copy(confirmed=counts.confirmed+1)
                     }
                     is PulseResult.Failure -> when(response.confirmedDeleteItemRefusal(owner,conversationId,message.id)){
@@ -6925,13 +6934,14 @@ class PulseRepositoryImpl constructor(
                     }
                 }
             }
+            requireClearScope()
             return Result.success(counts)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
             val partial=if(counts==ClearOwnMessagesOutcome())"" else counts.summary()+" "
             return Result.failure(IllegalStateException(partial+(error.message ?: "Remaining deletions were not confirmed."),error))
         } finally {
             historyActions.remove(conversationId)
-            if (viewerId == owner && attachmentSession == epoch) scheduleConversationsRefresh()
+            if (signedGatewayCurrent(binding)) scheduleConversationsRefresh()
         }
     }
 
