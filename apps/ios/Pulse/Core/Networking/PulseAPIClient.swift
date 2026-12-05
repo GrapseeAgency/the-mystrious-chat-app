@@ -524,10 +524,39 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// N3-b - every identity on this Pulse (contacts + onboarding picker).
+    private struct DirectoryReadProof: Decodable {
+        let version, limit: Int
+        let viewerId, query, after: String
+    }
+
+    private struct ConfirmedDirectoryResponse: Decodable {
+        let users: [WireUser]
+        let nextCursor: String?
+        let hasMore: Bool?
+        let directoryScope: DirectoryReadProof?
+    }
+
+    private func directoryRead(_ path: String, query: String, after: String, limit: Int) async throws -> ConfirmedDirectoryResponse {
+        let page: ConfirmedDirectoryResponse
+        if authToken?.isEmpty == false { page = try await signedFreshRead(path) }
+        else { page = try await get(path, rejectsRedirects: true) } // older public identity picker only
+        guard page.users.allSatisfy({ !$0.id.isEmpty }), Set(page.users.map(\.id)).count == page.users.count else {
+            throw Failure(kind: .server, message: "The contact directory response was not confirmed.")
+        }
+        if let scope = page.directoryScope {
+            guard authToken?.isEmpty == false, scope.version == 1, scope.viewerId == userId, scope.query == query,
+                  scope.after == after, scope.limit == limit, page.users.count <= limit,
+                  let more = page.hasMore, more == (page.nextCursor != nil),
+                  page.nextCursor.map({ !$0.isEmpty && $0 != after }) ?? true else {
+                throw Failure(kind: .server, message: "The contact directory did not match this request.")
+            }
+        }
+        return page
+    }
+
     public func users(query: String = "") async throws -> [WireUser] {
         let path = query.isEmpty ? "/api/users" : "/api/users?q=" + Self.queryEncoded(query)
-        let page: WireUsersPage = try await get(path)
-        return page.users
+        return try await directoryRead(path, query: query, after: "", limit: 100).users
     }
 
     /// Onboarding - live @handle availability (web check-username).
@@ -1499,26 +1528,44 @@ public struct PulseAPIClient: Sendable {
 
     /// GET /api/users/{id} → { user } (AppUser mirror; 404 = gone).
     public func user(_ id: String) async throws -> WireUser {
-        let envelope: WireUserEnvelope = try await get("/api/users/\(id)")
-        return envelope.user
+        try await confirmedProfile(id).user
     }
 
-    /// GET /api/users?limit=&after= - Section 8 item 5: the contact directory
-    /// pages by keyset cursor (name,id); hasMore + nextCursor drive the loop.
-    public func directoryPage(limit: Int = 200, after: String? = nil) async throws -> WireDirectoryPage {
-        var path = "/api/users?limit=\(min(max(limit, 1), 500))"
-        if let after { path += "&after=\(q(after))" }
-        struct Page: Decodable {
-            let users: [WireUser]?
-            let nextCursor: String?
-            let hasMore: Bool
+    func confirmedProfile(_ subject: String) async throws -> WireProfileReceipt {
+        struct Scope: Decodable {
+            let version: Int
+            let viewerId, subjectId: String
+            let revision: Int64
         }
-        let page = try await get(path, as: Page.self)
-        guard let users = page.users, users.allSatisfy({ !$0.id.isEmpty }),
-              page.hasMore == (page.nextCursor != nil) else {
+        struct Envelope: Decodable {
+            let user: WireUser
+            let revision: Int64?
+            let profileScope: Scope?
+        }
+        let path = "/api/users/\(q(subject))"
+        let result: Envelope
+        if authToken?.isEmpty == false { result = try await signedFreshRead(path) }
+        else { result = try await get(path, rejectsRedirects: true) }
+        let failure = Failure(kind: .server, message: "The profile did not match this request.")
+        guard !subject.isEmpty, result.user.id == subject, !result.user.name.isEmpty,
+              result.revision.map({ $0 >= 0 }) ?? true else { throw failure }
+        if let scope = result.profileScope {
+            guard authToken?.isEmpty == false, scope.version == 1, scope.viewerId == userId, scope.subjectId == subject,
+                  scope.revision == result.revision else { throw failure }
+        }
+        return WireProfileReceipt(user: result.user, revision: result.revision, replayed: nil)
+    }
+
+    /// GET /api/users?limit=&after= - bounded contact directory.
+    public func directoryPage(limit: Int = 200, after: String? = nil) async throws -> WireDirectoryPage {
+        let cap = min(max(limit, 1), 500)
+        var path = "/api/users?limit=\(cap)"
+        if let after { path += "&after=\(q(after))" }
+        let page = try await directoryRead(path, query: "", after: after ?? "", limit: cap)
+        guard let more = page.hasMore, more == (page.nextCursor != nil), page.users.count <= cap else {
             throw Failure(kind: .server, message: "Contact directory paging was not confirmed.")
         }
-        return WireDirectoryPage(users: users, nextCursor: page.nextCursor, hasMore: page.hasMore)
+        return WireDirectoryPage(users: page.users, nextCursor: page.nextCursor, hasMore: more)
     }
 
     /// GET /api/users/{id}/stats → { stats } (real activity stamps;

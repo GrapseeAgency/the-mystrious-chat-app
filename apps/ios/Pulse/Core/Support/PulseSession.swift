@@ -1642,17 +1642,20 @@ public final class PulseSession: ObservableObject {
     /// coalesces through the single task slot.
     private func refreshOwnProfile() {
         guard let owner = viewer?.id, ready, profileRefreshTask == nil else { return }
-        let client = api, epoch = generation
+        let client = api, epoch = generation, accountStore = store
+        guard ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
         profileRefreshTask = Task { [weak self] in
             guard let self else { return }
             defer { if self.generation == epoch { self.profileRefreshTask = nil } }
             do {
-                let user = try await client.user(owner)
-                guard !Task.isCancelled, self.generation == epoch, self.viewer?.id == owner else { return }
-                guard user.id == owner else { return }
-                guard let prefs = self.prefs, prefs.viewer?.id == owner else { return }
+                let receipt = try await client.confirmedProfile(owner)
+                guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
+                      let prefs = self.prefs, prefs.viewer?.id == owner else { return }
+                if let current = prefs.profileRevision, let revision = receipt.revision, revision < current { return }
+                let user = receipt.user
                 prefs.setViewer(PulseViewer(from: user))
                 prefs.setViewerProfile(about: user.about ?? "", statusEmoji: user.statusEmoji ?? "", statusText: user.statusText ?? "")
+                prefs.noteProfileRevision(receipt.revision)
             } catch {
                 // Honest silence: the next push, reconnect or session start
                 // re-fetches; a failed refresh never rolls the mirror back.

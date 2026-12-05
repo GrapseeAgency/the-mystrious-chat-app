@@ -142,18 +142,19 @@ struct AddContactView: View {
     }
 
     private func load() async {
-        let api = session.api, epoch = session.sessionGeneration, ticket = UUID()
+        let api = session.api, epoch = session.sessionGeneration, ticket = UUID(), store = session.store
         directoryTicket = ticket
         if directoryOwner != epoch { directoryOwner = epoch; users = []; errorText = nil }
+        guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
         loading = users.isEmpty
         defer { if directoryTicket == ticket { loading = false } }
         do {
             let fresh = try await api.users()
-            guard !Task.isCancelled, session.sessionGeneration == epoch, directoryTicket == ticket else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store), directoryTicket == ticket else { return }
             users = fresh
             errorText = nil
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, directoryTicket == ticket else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store), directoryTicket == ticket else { return }
             if users.isEmpty { errorText = ChatsViewModel.describe(error) }
         }
     }

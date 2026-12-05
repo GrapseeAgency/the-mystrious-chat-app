@@ -2357,19 +2357,24 @@ class PulseRepositoryImpl constructor(
     }
 
     // users / identity
-    override suspend fun users(query: String): Result<List<User>> = when (val r = api.users(query.trim())) {
-        is PulseResult.Success -> Result.success(
-            r.value.users.map { it.toDomain() }
-                .filter {
-                    val term = query.trim()
-                    when {
-                        term.isBlank() -> true
-                        term.startsWith("@") -> it.handle.startsWith(term.drop(1), ignoreCase = true)
-                        else -> it.name.contains(term, ignoreCase = true) || it.handle.contains(term, ignoreCase = true)
-                    }
-                },
-        )
-        is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+    override suspend fun users(query: String): Result<List<User>> {
+        val term = query.trim()
+        val binding = captureSignedGateway()
+        val reply = if (binding != null) {
+            inSignedGateway(binding) { it.users(term, binding.account.owner) }.also { requireSignedRoomRead(binding) }
+        } else {
+            if (viewerId != null) return Result.failure(IllegalStateException("Sign in to browse the contact directory."))
+            api.users(term) // unsigned legacy identity picker, not a native signed directory
+        }
+        return signedGatewayResult(reply).map { page ->
+            page.users.map { it.toDomain() }.filter {
+                when {
+                    term.isBlank() -> true
+                    term.startsWith("@") -> it.handle.startsWith(term.drop(1), ignoreCase = true)
+                    else -> it.name.contains(term, ignoreCase = true) || it.handle.contains(term, ignoreCase = true)
+                }
+            }
+        }
     }
 
     override suspend fun createIdentity(name: String, color: String?, username: String?): Result<User> =
@@ -8850,11 +8855,12 @@ class PulseRepositoryImpl constructor(
 
     // Wave 6 - social graph & discovery
 
-    override suspend fun userProfile(userId: String): Result<UserProfile> =
-        when (val r = api.fullUser(userId)) {
-            is PulseResult.Success -> Result.success(r.value.toUserProfile())
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+    override suspend fun userProfile(userId: String): Result<UserProfile> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to view this profile."))
+        val reply = inSignedGateway(binding) { it.fullUser(userId, binding.account.owner) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(reply).map { it.toUserProfile() }
+    }
 
     override suspend fun patchProfile(patch: ProfilePatch): Result<UserProfile> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))

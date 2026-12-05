@@ -953,14 +953,15 @@ struct MirrorHomeSheetView: View {
         .onDisappear { creationTask?.cancel() }
         .onChange(of: session.sessionGeneration) { _, _ in creationTask?.cancel(); dismiss() }
         .task(id: directoryRevision) {
-            let epoch = session.sessionGeneration
+            let epoch = session.sessionGeneration, api = session.api, store = session.store
+            guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             do {
-                let loaded = try await session.api.users()
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
-                users = loaded.filter { $0.id != session.viewer?.id }
+                let loaded = try await api.users()
+                guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+                users = loaded.filter { $0.id != api.userId }
                 directoryError = nil
             } catch is CancellationError {} catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
                 directoryError = "People could not be loaded."
             }
         }

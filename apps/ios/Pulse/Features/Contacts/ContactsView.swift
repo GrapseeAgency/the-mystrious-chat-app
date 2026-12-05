@@ -492,13 +492,14 @@ final class ContactsViewModel: ObservableObject {
     private var openingTask: Task<Void, Never>?
 
     func load(session: PulseSession) async {
-        let api = session.api, epoch = session.sessionGeneration
+        let api = session.api, epoch = session.sessionGeneration, store = session.store
         if directoryOwner != epoch {
             directoryOwner = epoch
             users = []
             errorText = nil
             query = ""
         }
+        guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
         let requested = String(query.trimmingCharacters(in: .whitespacesAndNewlines).prefix(64))
         if loadedDirectoryQuery != requested { users = []; errorText = nil }
         directoryRevision &+= 1
@@ -507,13 +508,13 @@ final class ContactsViewModel: ObservableObject {
         defer { if directoryRevision == revision { loading = false } }
         do {
             let fresh = try await api.users(query: requested)
-            guard !Task.isCancelled, directoryRevision == revision, session.sessionGeneration == epoch,
+            guard !Task.isCancelled, directoryRevision == revision, session.ownsSignedRoomRead(api, generation: epoch, store: store),
                   String(query.trimmingCharacters(in: .whitespacesAndNewlines).prefix(64)) == requested else { return }
             users = fresh
             loadedDirectoryQuery = requested
             errorText = nil
         } catch {
-            guard !Task.isCancelled, directoryRevision == revision, session.sessionGeneration == epoch else { return }
+            guard !Task.isCancelled, directoryRevision == revision, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             if users.isEmpty { errorText = ChatsViewModel.describe(error) }
             else { session.toasts.show(ChatsViewModel.describe(error)) }
         }

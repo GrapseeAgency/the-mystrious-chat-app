@@ -1061,8 +1061,28 @@ class PulseApi(
 
     // users / identity
     /** GET /api/users → { users: [...] } (identity picker + contacts). */
-    suspend fun users(query: String = ""): PulseResult<UsersPageDto> =
-        get(if (query.isBlank()) "/api/users" else "/api/users?q=" + java.net.URLEncoder.encode(query, "UTF-8")) { PulseJson.decodeFromString(UsersPageDto.serializer(), it) }
+    suspend fun users(query: String = "", viewer: String? = null): PulseResult<UsersPageDto> =
+        get(if (query.isBlank()) "/api/users" else "/api/users?q=" + java.net.URLEncoder.encode(query, "UTF-8"),
+            fresh = viewer != null) { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Contact directory is missing.")
+            require(root["users"] is JsonArray) { "Contact directory is missing." }
+            validateDirectoryScope(root, viewer, query, "", 100)
+            val page = PulseJson.decodeFromString(UsersPageDto.serializer(), raw)
+            require(page.users.all { it.id.isNotBlank() } && page.users.map { it.id }.distinct().size == page.users.size)
+            if (root.containsKey("directoryScope")) {
+                require(page.users.size <= 100 && root["hasMore"]?.toString() in setOf("true", "false") &&
+                    (page.nextCursor != null) == page.hasMore && page.nextCursor?.isNotBlank() != false)
+            }
+            page
+        }
+
+    private fun validateDirectoryScope(root: JsonObject, viewer: String?, query: String, after: String, limit: Int) {
+        if (!root.containsKey("directoryScope")) return // Legacy response, checked by the original transport and shape.
+        val scope = root["directoryScope"] as? JsonObject ?: error("Contact directory scope is missing.")
+        require(!viewer.isNullOrBlank() && scope["version"] == JsonPrimitive(1) && scope["viewerId"] == JsonPrimitive(viewer) &&
+            scope["query"] == JsonPrimitive(query) && scope["after"] == JsonPrimitive(after) &&
+            scope["limit"] == JsonPrimitive(limit)) { "Contact directory scope did not match." }
+    }
 
     /** GET /api/users/check-username?username=x → { available, suggestion } (400 on invalid). */
     suspend fun checkUsername(username: String): PulseResult<UsernameCheckDto> =
@@ -2691,9 +2711,19 @@ class PulseApi(
     }
 
     /** GET /api/users/{id} → { user: AppUser } (the full profile page payload). */
-    suspend fun fullUser(userId: String): PulseResult<FullUserDto> =
-        get("/api/users/" + java.net.URLEncoder.encode(userId, "UTF-8")) {
-            PulseJson.decodeFromString(UserEnvelopeDto.serializer(), it).user ?: FullUserDto()
+    suspend fun fullUser(userId: String, viewer: String? = null): PulseResult<FullUserDto> =
+        get("/api/users/" + roomReadPath(userId), fresh = viewer != null) { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Profile is missing.")
+            val profile = requireNotNull(PulseJson.decodeFromString(UserEnvelopeDto.serializer(), raw).user)
+            require(profile.id == userId && profile.name.isNotBlank()) { "Profile did not match the reviewed account." }
+            if (root.containsKey("profileScope")) {
+                val proof = root["profileScope"] as? JsonObject ?: error("Profile scope is missing.")
+                val revision = (root["revision"] as? JsonPrimitive)?.content?.toLongOrNull()
+                require(!viewer.isNullOrBlank() && revision != null && revision >= 0 && proof["version"] == JsonPrimitive(1) &&
+                    proof["viewerId"] == JsonPrimitive(viewer) && proof["subjectId"] == JsonPrimitive(userId) &&
+                    proof["revision"] == JsonPrimitive(revision)) { "Profile scope did not match." }
+            }
+            profile
         }
 
     /** Section 13 item 9 - PATCH /api/users/{id} receipt: the updated profile
@@ -3299,10 +3329,12 @@ class PulseApi(
 
     /** GET /api/users?limit=&after= - Section 8 item 5: the contact directory
      * pages by keyset cursor (name,id); hasMore + nextCursor drive the loop. */
-    suspend fun directoryPage(limit: Int = 200, after: String? = null): PulseResult<UsersPageDto> =
-        get("/api/users?limit=" + limit.coerceIn(1, 500) + (after?.let { "&after=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "")) {
-            val root = PulseJson.parseToJsonElement(it) as? JsonObject
-            require(root?.get("users") is JsonArray) { "Contact directory page is missing." }
+    suspend fun directoryPage(limit: Int = 200, after: String? = null, viewer: String? = null): PulseResult<UsersPageDto> =
+        get("/api/users?limit=" + limit.coerceIn(1, 500) + (after?.let { "&after=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""),
+            fresh = viewer != null) {
+            val root = PulseJson.parseToJsonElement(it) as? JsonObject ?: error("Contact directory page is missing.")
+            require(root["users"] is JsonArray) { "Contact directory page is missing." }
+            validateDirectoryScope(root, viewer, "", after.orEmpty(), limit.coerceIn(1, 500))
             require(root["hasMore"]?.toString() in listOf("true", "false")) { "Contact directory paging was not confirmed." }
             PulseJson.decodeFromString(UsersPageDto.serializer(), it).also { page ->
                 require(page.users.all { row -> row.id.isNotBlank() }) { "Invalid directory page." }

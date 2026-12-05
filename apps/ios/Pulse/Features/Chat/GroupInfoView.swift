@@ -1301,18 +1301,18 @@ struct GroupMemberAddSheet: View {
     }
 
     private func load() async {
-        let epoch = session.sessionGeneration, api = session.api, owner = session.viewer?.id ?? ""
-        guard surfaceEpoch == epoch, !adding, !Task.isCancelled else { return }
+        let epoch = session.sessionGeneration, api = session.api, owner = session.viewer?.id ?? "", store = session.store
+        guard session.ownsSignedRoomRead(api, generation: epoch, store: store), surfaceEpoch == epoch, !adding, !Task.isCancelled else { return }
         let ticket = UUID(); loadTicket = ticket
         phase = .loading
         do {
             let all = try await api.users()
-            guard !Task.isCancelled, surfaceEpoch == epoch, session.sessionGeneration == epoch, loadTicket == ticket else { return }
+            guard !Task.isCancelled, surfaceEpoch == epoch, session.ownsSignedRoomRead(api, generation: epoch, store: store), loadTicket == ticket else { return }
             users = all.filter { $0.id != owner && !existing.contains($0.id) }
             picked.formIntersection(Set(users.map(\.id)))
             phase = .ready
         } catch {
-            guard !Task.isCancelled, surfaceEpoch == epoch, session.sessionGeneration == epoch, loadTicket == ticket else { return }
+            guard !Task.isCancelled, surfaceEpoch == epoch, session.ownsSignedRoomRead(api, generation: epoch, store: store), loadTicket == ticket else { return }
             phase = .failed(RoomViewModel.describe(error))
         }
     }

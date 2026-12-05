@@ -503,6 +503,8 @@ final class UserPageModel: ObservableObject {
     private var configuredEpoch: UUID?
     private var blockRevision: UInt = 0
     private var profileRevision = UUID()
+    private var profileRequest = UUID()
+    private var serverProfileRevision: Int64?
 
     func isConfigured(epoch: UUID, target: String) -> Bool {
         configuredEpoch == epoch && userId == target
@@ -512,6 +514,7 @@ final class UserPageModel: ObservableObject {
         guard configuredEpoch != session.sessionGeneration || self.userId != userId else { return }
         configuredEpoch = session.sessionGeneration
         profileRevision = UUID()
+        profileRequest = UUID(); serverProfileRevision = nil
         blockRevision &+= 1
         self.session = session
         self.userId = userId
@@ -524,7 +527,8 @@ final class UserPageModel: ObservableObject {
         let api = session.api, epoch = session.sessionGeneration, target = userId, blockTicket = blockRevision, accountStore = session.store
         let profileTicket = profileRevision
         func isCurrent() -> Bool {
-            !Task.isCancelled && session.sessionGeneration == epoch && userId == target && profileRevision == profileTicket
+            !Task.isCancelled && session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) &&
+                userId == target && profileRevision == profileTicket
         }
         await refreshProfile()
         guard isCurrent() else { return }
@@ -554,20 +558,26 @@ final class UserPageModel: ObservableObject {
     func refreshProfile(allowDuringConfirmedChange: Bool = false) async {
         guard let session, configuredEpoch == session.sessionGeneration, !blockBusy || allowDuringConfirmedChange else { return }
         let api = session.api, epoch = session.sessionGeneration, target = userId, ticket = profileRevision
+        let store = session.store, read = UUID()
+        profileRequest = read
+        guard session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
         if blocked {
             let state = try? await api.blockState(target: target)
             guard !Task.isCancelled, isConfigured(epoch: epoch, target: target),
-                  session.sessionGeneration == epoch, profileRevision == ticket, !blockBusy, state == false else { return }
+                  session.ownsSignedRoomRead(api, generation: epoch, store: store),
+                  profileRevision == ticket, profileRequest == read, !blockBusy, state == false else { return }
             blocked = false
         }
         func isCurrent() -> Bool {
-            !Task.isCancelled && configuredEpoch == epoch && session.sessionGeneration == epoch &&
-            userId == target && profileRevision == ticket && !blocked
+            !Task.isCancelled && configuredEpoch == epoch && session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
+            userId == target && profileRevision == ticket && profileRequest == read && !blocked
         }
         do {
-            let fresh = try await api.user(target)
+            let fresh = try await api.confirmedProfile(target)
             guard isCurrent() else { return }
-            user = fresh
+            if let current = serverProfileRevision, let revision = fresh.revision, revision < current { return }
+            if let revision = fresh.revision { serverProfileRevision = revision }
+            user = fresh.user
             errorText = nil
         } catch {
             guard isCurrent() else { return }

@@ -43,11 +43,17 @@ func nativeProfileView(ctx context.Context,tx *sql.Tx,viewer,subject string)(map
  return map[string]any{"id":id,"name":name,"username":username,"color":color,"avatar":avatar,"coverImage":cover,"about":about,"bio":about,"createdAt":created,"lastSeenAt":active,"lastSeen":active,"availability":availability,"statusEmoji":icon,"statusText":status,"verified":m.Badge!="none","badge":m.Badge,"online":online},rev,nil
 }
 func (s *server) nativeProfileRead(w http.ResponseWriter,r *http.Request)error{
- viewer,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
+ privateNativeMessageResponse(w)
+ viewer,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();peer:=r.PathValue("peer")
+ if !nativeHistoryID(peer){return fail(404,"Profile unavailable.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,viewer);err!=nil{return err}
- u,rev,err:=nativeProfileView(ctx,tx,viewer,r.PathValue("peer"));if err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,map[string]any{"user":u,"revision":rev});return nil
+ u,rev,err:=nativeProfileView(ctx,tx,viewer,peer);if err!=nil{return err}
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"user":u,"revision":rev,"profileScope":map[string]any{
+  "version":1,"viewerId":viewer,"subjectId":peer,"revision":rev,
+ }})
+ return nil
 }
 func profileColor(v string)string{
  colors:=map[string]string{"emerald":"#2f9c78","rose":"#d46c85","amber":"#c88f43","violet":"#9277c9","teal":"#408e8c","orange":"#d37b4b","pink":"#d581b3","cyan":"#4e9da9"}
@@ -171,7 +177,9 @@ func (s *server) nativeDirectory(w http.ResponseWriter,r *http.Request)error{
  }
  limit:=100;if raw:=q.Get("limit");raw!=""{n,e:=strconv.Atoi(raw);if e!=nil||n<1||n>500{return fail(400,"Invalid directory limit.")};limit=n}
  after:=q.Get("after");if len(after)>128{return fail(400,"Invalid cursor.")}
- rawQuery:=strings.TrimSpace(q.Get("q"))
+ rawQuery:=q.Get("q")
+ if len(rawQuery)>256{return fail(400,"Use a shorter name or username.")}
+ rawQuery=strings.TrimSpace(rawQuery)
  handlesOnly:=strings.HasPrefix(rawQuery,"@")
  term:=strings.ToLower(strings.TrimSpace(strings.TrimPrefix(rawQuery,"@")))
  if len(term)>256{return fail(400,"Use a shorter name or username.")}
@@ -182,7 +190,11 @@ func (s *server) nativeDirectory(w http.ResponseWriter,r *http.Request)error{
  ids:=[]string{};for rows.Next(){var id string;if err=rows.Scan(&id);err!=nil{rows.Close();return err};ids=append(ids,id)};err=rows.Err();rows.Close();if err!=nil{return err}
  var next any;if len(ids)>limit{ids=ids[:limit];next=ids[len(ids)-1]}
  users:=[]map[string]any{};for _,id:=range ids{u,_,e:=nativeProfileView(ctx,tx,owner,id);if e!=nil{return e};users=append(users,u)}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"users":users,"nextCursor":next,"hasMore":next!=nil});return nil
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,200,map[string]any{"users":users,"nextCursor":next,"hasMore":next!=nil,"directoryScope":map[string]any{
+  "version":1,"viewerId":owner,"query":q.Get("q"),"after":after,"limit":limit,
+ }})
+ return nil
 }
 func (s *server) presenceHeartbeat(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()

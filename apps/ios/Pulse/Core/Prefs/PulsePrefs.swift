@@ -626,7 +626,7 @@ public final class PulsePrefs: ObservableObject {
     /// Section 13 item 9 - record the profile revision returned by a
     /// CONFIRMED patch (or a tolerant read); nil never rolls it back.
     public func noteProfileRevision(_ revision: Int64?) {
-        guard let revision else { return }
+        guard let revision, revision >= 0, profileRevision.map({ revision >= $0 }) ?? true else { return }
         profileRevision = revision
     }
 
