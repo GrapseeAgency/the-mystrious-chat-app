@@ -28,11 +28,10 @@ type nativeMaskRevealProof struct {
 // history cursors. Pass only requested message/session pairs. A missing proof
 // never distinguishes a still-masked row from a missing or inaccessible one.
 func (s *server) nativeMaskRevealProofs(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	if !nativeMaskTransportReady {
 		return fail(404, "Mask reconciliation unavailable.")
 	}
-	w.Header().Set("Cache-Control", "private, no-store")
-	w.Header().Add("Vary", "Authorization")
 	viewer, err := s.actor(r)
 	if err != nil {
 		return err

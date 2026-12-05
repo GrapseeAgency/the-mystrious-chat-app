@@ -18,9 +18,13 @@ type nativePublicMask struct {
 // the audience of the original message, not for members joining or rejoining
 // later. A recipient must still be an accepted friend and unblocked. Ordinary
 // history visibility is separate: newer members may see the public alias.
+// Retirement ends the grant. A tombstone must not carry a previously
+// revealed author profile or a named reaction/receipt derived from that grant.
 func nativeMaskIdentityHidden(session, viewer, message string) string {
 	owner := session + ".owner_id"
-	return "(" + session + ".revealed_at IS NULL OR (" + viewer + "<>" + owner + " AND (" +
+	return "(" + session + ".revealed_at IS NULL OR " + message + ".deleted_at IS NOT NULL OR (" +
+		message + ".expires_at IS NOT NULL AND " + message + ".expires_at<=clock_timestamp()) OR (" +
+		viewer + "<>" + owner + " AND (" +
 		"NOT EXISTS(SELECT 1 FROM native_group_members audience WHERE audience.room_id=" + session + ".room_id" +
 		" AND audience.account_id=" + viewer + " AND audience.left_at IS NULL AND audience.joined_at<=" + message + ".created_at)" +
 		" OR NOT EXISTS(SELECT 1 FROM connections friend WHERE friend.state='accepted' AND " +
