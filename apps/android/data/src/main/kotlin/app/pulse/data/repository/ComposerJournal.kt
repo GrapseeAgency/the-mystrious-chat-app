@@ -102,6 +102,7 @@ internal class ComposerJournal(private val db: PulseDatabase) {
         val state = if (replace) unwrap(api.composerState(intent)).also { it.validateComposer(intent) } else null
         check(current()) { "Account changed" }
         db.withTransaction {
+            if (!current()) throw CancellationException("Composer session changed")
             check(dao.get(row.key)?.json == row.json) { "Recovery changed. Refresh before acting." }
             val active = key(intent.owner,intent.kind,intent.targetId,intent.rootId)
             if (state != null) {
@@ -110,6 +111,7 @@ internal class ComposerJournal(private val db: PulseDatabase) {
                     baseRevision=state.revision,blocked=null))
             } else put(active,intent.copy(blocked=null))
             dao.acknowledgeReadIntent(row.key,row.json)
+            if (!current()) throw CancellationException("Composer session changed")
         }
     }
     private fun dateEqual(a: String?, b: String?) = if (a == null || b == null) a == b else
@@ -150,6 +152,7 @@ internal class ComposerJournal(private val db: PulseDatabase) {
                         }
                         val flight = ComposerFlight(pending.desiredId,pending.text,state.revision,pending.localEditRevision)
                         val frozen = db.withTransaction {
+                            if (!current()) throw CancellationException("Composer session changed")
                             val latest = dao.get(row.key)?.let(::decode)
                             if (latest?.desiredId != pending.desiredId || latest.flight != null) null
                             else latest.copy(flight=flight).also { put(row.key,it) }
@@ -163,6 +166,7 @@ internal class ComposerJournal(private val db: PulseDatabase) {
                     // Cache acceptance must finish before retiring its replay identity.
                     if (receipt.outcome == "applied") accepted(pending,receipt)
                     db.withTransaction {
+                        if (!current()) throw CancellationException("Composer session changed")
                         val latest = dao.get(row.key)?.let(::decode) ?: return@withTransaction
                         if (latest.flight?.clientId != flight.clientId) return@withTransaction
                         if (receipt.outcome == "applied") {
@@ -180,6 +184,7 @@ internal class ComposerJournal(private val db: PulseDatabase) {
                         } else if (latest.desiredId == flight.clientId) dao.delete(row.key)
                         else if (latest.kind == "draft") put(row.key,latest.copy(flight=null,baseText=receipt.text,baseEditedAt=receipt.editedAt,baseRevision=receipt.revision))
                         else put(row.key,latest.copy(flight=null)) // another editor must retain its own observed base
+                        if (!current()) throw CancellationException("Composer session changed")
                     }
                 } catch (cancelled: CancellationException) { throw cancelled }
                 catch (error: Exception) {

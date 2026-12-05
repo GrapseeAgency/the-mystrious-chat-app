@@ -32,6 +32,7 @@ func scanNativeSchedule(row scanner)(nativeScheduledRow,error){
 }
 
 func(s *server) nativeScheduleList(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  if r.URL.Query().Get("userId")!=owner{return fail(403,"Account mismatch.")}
@@ -68,6 +69,7 @@ func(s *server) nativeScheduleList(w http.ResponseWriter,r *http.Request)error{
 }
 
 func(s *server) nativeScheduleCreate(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  var b struct{Sender string `json:"senderId"`;Content string `json:"content"`;When string `json:"scheduledAt"`;Client string `json:"clientId"`}
@@ -127,6 +129,7 @@ func(s *server) nativeScheduleCreate(w http.ResponseWriter,r *http.Request)error
 }
 
 func(s *server) nativeScheduleCancel(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  var b struct{Requester string `json:"requesterId"`}

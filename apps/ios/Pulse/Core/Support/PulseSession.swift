@@ -680,11 +680,15 @@ public final class PulseSession: ObservableObject {
         let formatter = ISO8601DateFormatter(); formatter.formatOptions = [.withInternetDateTime,.withFractionalSeconds]
         let at = formatter.string(from: date)
         let id = try await client.prepareScheduledCreation(conversationId: conversationId,content: text,scheduledAtIso: at)
-        guard generation == epoch else { throw CancellationError() }
+        guard generation == epoch, self.store === store else { throw CancellationError() }
         let command = PulseScheduledCommand(owner: owner,clientId: id,kind: "create",conversationId: conversationId,text: text,scheduledAt: at)
         try store.stageScheduledCommand(command)
-        _ = try await PulseScheduledReplay.flush(store: store,client: client,current: { self.generation == epoch && self.viewer?.id == owner })
-        guard generation == epoch else { throw CancellationError() }
+        if ownsSignedRoomRead(client, generation: epoch, store: store) {
+            _ = try await PulseScheduledReplay.flush(store: store,client: client,current: { self.ownsSignedRoomRead(client, generation: epoch, store: store) })
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
+        } else if client.authToken?.isEmpty == false {
+            throw CancellationError()
+        }
         scheduledRecoveryRevision &+= 1
         guard let result = try store.scheduledCommandResult(command) else {
             throw PulseAPIClient.Failure(kind: .network,message: "Your scheduling request is saved on this device but is not confirmed. Its original time and text will be retried; review it in Drafts & outbox.")
@@ -696,9 +700,9 @@ public final class PulseSession: ObservableObject {
         guard ready, let store, let owner = viewer?.id else { throw CancellationError() }
         let epoch = generation, client = api
         try await PulseDraftJournal.flushPending(store: store,conversationId: item.conversationId)
-        guard generation == epoch else { throw CancellationError() }
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         try await client.acknowledgeScheduledCreation(item)
-        guard generation == epoch else { throw CancellationError() }
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         try store.acknowledgeScheduledCommand(item,owner: owner)
     }
     func cancelScheduled(_ id: String) async throws {
@@ -706,8 +710,12 @@ public final class PulseSession: ObservableObject {
         let epoch = generation, client = api
         let command = PulseScheduledCommand(owner: owner,clientId: id,kind: "cancel")
         try store.stageScheduledCommand(command)
-        _ = try await PulseScheduledReplay.flush(store: store,client: client,current: { self.generation == epoch && self.viewer?.id == owner })
-        guard generation == epoch else { throw CancellationError() }
+        if ownsSignedRoomRead(client, generation: epoch, store: store) {
+            _ = try await PulseScheduledReplay.flush(store: store,client: client,current: { self.ownsSignedRoomRead(client, generation: epoch, store: store) })
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
+        } else if client.authToken?.isEmpty == false {
+            throw CancellationError()
+        }
         scheduledRecoveryRevision &+= 1
         guard try store.scheduledCommandResult(command) == "cancelled" else {
             throw PulseAPIClient.Failure(kind: .network,message: "Cancellation is saved for retry but is NOT confirmed. The server may still send this message before cancellation reaches it.")
@@ -718,8 +726,13 @@ public final class PulseSession: ObservableObject {
         guard ready, let store, let owner = viewer?.id else { throw CancellationError() }
         let epoch = generation, client = api
         var state: PulseComposerReceipt?
-        if action == "replace" { state = try await client.composerState(store.recoveryIntent(row,owner: owner)) }
-        guard generation == epoch else { throw CancellationError() }
+        if action == "replace" {
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
+            state = try await client.composerState(store.recoveryIntent(row,owner: owner))
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
+        } else {
+            guard generation == epoch, self.store === store else { throw CancellationError() }
+        }
         try store.recoverComposer(row,owner: owner,action: action,state: state)
         if action != "remove" { requestComposerSync() }
     }
@@ -733,9 +746,10 @@ public final class PulseSession: ObservableObject {
               try !store.hasComposerDraft(owner: owner,room: room,root: root) else { return nil }
         let intent = PulseComposerIntent(owner: owner,kind: "draft",targetId: room,conversationId: room,rootId: root,
             desiredId: UUID().uuidString.lowercased(),text: "",baseText: previous ?? "",baseEditedAt: nil,flight: nil,blocked: nil)
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         let state = try await client.composerState(intent)
         try state.validate(intent)
-        guard generation == epoch, viewer?.id == owner else { throw CancellationError() }
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
         guard !PulseDraftJournal.hasPending(store: store,conversationId: room,parentId: root) else { return nil }
         return try store.importComposerDraft(state,token: token,previous: previous) ? state.text : nil
     }
@@ -753,17 +767,20 @@ public final class PulseSession: ObservableObject {
         }
     }
     func flushComposerIntentsNow() async -> Bool {
-        guard ready, let store, let owner = viewer?.id else { return false }
+        guard ready, let store else { return false }
         let epoch = generation, client = api
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { return false }
         do {
-            async let schedules = PulseScheduledReplay.flush(store: store,client: client,current: { self.generation == epoch && self.viewer?.id == owner })
+            async let schedules = PulseScheduledReplay.flush(store: store,client: client,current: { self.ownsSignedRoomRead(client, generation: epoch, store: store) })
             let remaining = try await PulseComposerReplay.flush(store: store,client: client,
-                current: { self.generation == epoch && self.viewer?.id == owner }) { intent, _ in
+                current: { self.ownsSignedRoomRead(client, generation: epoch, store: store) }) { intent, _ in
+                    guard self.ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
                     if intent.kind == "edit", let current = try store.message(id: intent.targetId) { try self.recordMessageMutation(current) }
                 }
             let scheduled = try await schedules
-            if generation == epoch { scheduledRecoveryRevision &+= 1 }
-            return remaining == 0 && scheduled == 0 && generation == epoch
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { return false }
+            scheduledRecoveryRevision &+= 1
+            return remaining == 0 && scheduled == 0
         } catch { return false }
     }
 
@@ -788,7 +805,7 @@ public final class PulseSession: ObservableObject {
         case .edit(let content):
             try store.enqueueComposerEdit(requested,text: content,owner: viewer.id)
             _ = await flushComposerIntentsNow()
-            guard generation == epoch else { throw CancellationError() }
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
             guard try !store.composerEditPending(owner: viewer.id,id: requested.id) else {
                 throw PulseAPIClient.Failure(kind: .network,message: "Your edit is saved on this device but is not confirmed. Reopen it to recover the text.")
             }

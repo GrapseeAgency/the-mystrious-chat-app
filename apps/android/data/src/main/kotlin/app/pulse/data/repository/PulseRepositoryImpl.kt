@@ -3667,6 +3667,7 @@ class PulseRepositoryImpl constructor(
     override suspend fun editMessage(messageId: String, content: String): Result<Message> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
+        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
         val key = localEditKey(owner,messageId)
         val requestedVersion = draftWrites.editVersions[key]?.get()
         return try {
@@ -3701,47 +3702,60 @@ class PulseRepositoryImpl constructor(
                     draftWrites.editBuffers.remove(key,buffered)
                 }
             }
-            flushComposerIntents().getOrThrow()
+            flushComposerIntents(binding).getOrThrow()
             requireConversationOwner(owner,epoch)
             check(composerJournal.editText(owner,messageId) == null) { "Your edit is saved on this device but is not confirmed. Reopen it to recover the text." }
-            Result.success(checkNotNull(messageDao.byId(messageId)).toDomain())
+            val edited = checkNotNull(messageDao.byId(messageId)).toDomain()
+            requireConversationOwner(owner, epoch)
+            if (binding != null) requireSignedRoomRead(binding)
+            Result.success(edited)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (error: Exception) { Result.failure(error) }
     }
-    override suspend fun flushComposerIntents(): Result<Int> = try {
+    override suspend fun flushComposerIntents(): Result<Int> = flushComposerIntents(captureSignedGateway())
+
+    private suspend fun flushComposerIntents(binding: SignedGatewayBinding?): Result<Int> = try {
         try { pruneConsumedDraftCheckpoints() }
         catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (error: Exception) { Log.w(TAG,"Deferred checkpoint cleanup",error) }
-        val owner = viewerId
-        val epoch = attachmentSession
-        if (owner == null || sessionTokenStore.cached.isNullOrBlank()) Result.success(0)
-        else kotlinx.coroutines.coroutineScope {
-          val schedules = async { scheduledJournal.flush(owner,api) { viewerId == owner && attachmentSession == epoch } }
-          Result.success(composerJournal.flush(owner,api,{ viewerId == owner && attachmentSession == epoch }) { intent, receipt ->
-            if (intent.kind == "edit") messageCacheMutex.withLock {
-                database.withTransaction {
-                    requireConversationOwner(owner,epoch)
-                    val current = messageDao.byId(intent.targetId)?.toDomain()
-                    if (current != null && current.conversationId == intent.conversationId && current.authorId == owner && current.deletedAt == null) {
-                        val oldAt = current.editedAt?.let(::messageExpiryEpochMs) ?: Long.MIN_VALUE
-                        val newAt = receipt.editedAt?.let(::messageExpiryEpochMs) ?: error("Edit receipt has no timestamp")
-                        if (newAt >= oldAt) {
-                            val updated = current.copy(body=receipt.text,editedAt=receipt.editedAt)
-                            messageDao.upsertAll(listOf(MessageEntity.from(updated,reactionsJsonOf(updated))))
-                            messageEventRevisions[current.id] = messageEventClock.incrementAndGet()
-                            messageCacheChanges.value = messageEventClock.get()
-                        }
+        if (binding == null) Result.success(0)
+        else {
+            val owner = binding.account.owner
+            val result = inSignedGateway(binding) { bound ->
+                PulseResult.Success(kotlinx.coroutines.coroutineScope {
+                    val schedules = async {
+                        scheduledJournal.flush(owner, bound) { signedGatewayCurrent(binding) }
                     }
-                }
+                    composerJournal.flush(owner, bound, { signedGatewayCurrent(binding) }) { intent, receipt ->
+                        if (intent.kind == "edit") messageCacheMutex.withLock {
+                            database.withTransaction {
+                                requireSignedRoomRead(binding)
+                                val current = messageDao.byId(intent.targetId)?.toDomain()
+                                if (current != null && current.conversationId == intent.conversationId && current.authorId == owner && current.deletedAt == null) {
+                                    val oldAt = current.editedAt?.let(::messageExpiryEpochMs) ?: Long.MIN_VALUE
+                                    val newAt = receipt.editedAt?.let(::messageExpiryEpochMs) ?: error("Edit receipt has no timestamp")
+                                    if (newAt >= oldAt) {
+                                        val updated = current.copy(body = receipt.text, editedAt = receipt.editedAt)
+                                        messageDao.upsertAll(listOf(MessageEntity.from(updated, reactionsJsonOf(updated))))
+                                        requireSignedRoomRead(binding)
+                                        messageEventRevisions[current.id] = messageEventClock.incrementAndGet()
+                                        messageCacheChanges.value = messageEventClock.get()
+                                    }
+                                }
+                            }
+                        }
+                    } + schedules.await()
+                })
             }
-          } + schedules.await())
+            requireSignedRoomRead(binding)
+            signedGatewayResult(result)
         }
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
     catch (error: Exception) { Result.failure(error) }
 
     override suspend fun refreshComposerDraft(conversationId: String, rootId: String?): Result<String?> {
-        val owner = viewerId ?: return Result.success(null)
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return Result.success(null)
+        val owner = binding.account.owner
         val key = if (rootId == null) conversationId else threadDraftKey(conversationId,rootId)
         val revision = draftVersions.getOrPut(key) { java.util.concurrent.atomic.AtomicLong() }.get()
         return try {
@@ -3753,23 +3767,26 @@ class PulseRepositoryImpl constructor(
             if (composerJournal.hasIntent(owner,conversationId,rootId)) return Result.success(null)
             val intent = app.pulse.protocol.ComposerIntentDto(owner,"draft",conversationId,conversationId,rootId,
                 java.util.UUID.randomUUID().toString(),"",before?.text ?: "")
-            val state = when(val response = api.composerState(intent)) {
+            val state = when(val response = inSignedGateway(binding) { it.composerState(intent) }) {
                 is PulseResult.Success -> response.value
                 is PulseResult.Failure -> throw IllegalStateException(response.message ?: "Draft could not be refreshed")
             }
             app.pulse.protocol.validateComposerReceipt(state,intent)
             val imported = draftMutex.withLock {
-                requireConversationOwner(owner,epoch)
+                requireSignedRoomRead(binding)
                 if (draftVersions[key]?.get() != revision || threadDraftBuffers[key]?.first == revision) return@withLock false
                 database.withTransaction {
                     if (draftDao.get(key) != before || composerJournal.hasIntent(owner,conversationId,rootId)) false
                     else {
+                        requireSignedRoomRead(binding)
                         draftDao.upsert(DraftEntity(key,state.text,java.time.OffsetDateTime.now().toString()))
                         composerJournal.recordBaseline(state)
+                        requireSignedRoomRead(binding)
                         true
                     }
                 }.also { if (it) nextDraftVersion(key) }
             }
+            requireSignedRoomRead(binding)
             Result.success(state.text.takeIf { imported })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (error: Exception) { Result.failure(error) }
@@ -3856,7 +3873,15 @@ class PulseRepositoryImpl constructor(
             check(command.owner == owner); scheduledJournal.stage(command.copy(notice=null))
         } else {
             check(action == "retry" || action == "replace")
-            composerJournal.recover(row,action == "replace",api) { viewerId == owner && attachmentSession == epoch }
+            if (action == "replace") {
+                val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
+                    ?: error("Sign in to the original gateway before replacing this draft or edit.")
+                signedGatewayResult(inSignedGateway(binding) { bound ->
+                    composerJournal.recover(row, true, bound) { signedGatewayCurrent(binding) }
+                    PulseResult.Success(Unit)
+                }).getOrThrow()
+                requireSignedRoomRead(binding)
+            } else composerJournal.recover(row, false, api) { viewerId == owner && attachmentSession == epoch }
         }
         if (action != "remove") scope.launch { flushComposerIntents() }
         Result.success(Unit)
@@ -5163,12 +5188,34 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun scheduledMessages(conversationId: String): Result<List<ScheduledItem>> =
-        ownedAccountRequest(denyScheduledRead = true) { api.scheduledMessages(conversationId, it) }.map { page -> page.items.map { it.toDomainScheduled() } }
+    override suspend fun scheduledMessages(conversationId: String): Result<List<ScheduledItem>> {
+        val binding = captureSignedGateway() ?: return Result.failure(
+            app.pulse.domain.sync.PrivateScheduleUnavailableException("Sign in to the original schedule gateway."))
+        return ownedAccountRequest(denyScheduledRead = true) { owner ->
+            requireSignedRoomRead(binding)
+            check(owner == binding.account.owner)
+            val result = inSignedGateway(binding) { bound ->
+                bound.scheduledMessages(conversationId, owner) { signedGatewayCurrent(binding) }
+            }
+            requireSignedRoomRead(binding)
+            result
+        }.map { page -> page.items.map { it.toDomainScheduled() } }
+    }
+
+    private suspend fun flushScheduledIntent(binding: SignedGatewayBinding?, owner: String, epoch: String) {
+        // Offline staging does not require a token. Never adopt a replacement
+        // credential during this action; the original durable command can replay later.
+        if (binding == null || binding.account.owner != owner || binding.account.epoch != epoch) return
+        signedGatewayResult(inSignedGateway(binding) { bound ->
+            PulseResult.Success(scheduledJournal.flush(owner, bound) { signedGatewayCurrent(binding) })
+        }).getOrThrow()
+        requireSignedRoomRead(binding)
+    }
 
     override suspend fun scheduleMessage(conversationId: String, content: String, scheduledAtIso: String): Result<ScheduledItem> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
+        val binding = captureSignedGateway()
         return try {
             requireConversationOwner(owner, epoch)
             requireResolvedMaskStart(owner, conversationId)
@@ -5176,10 +5223,14 @@ class PulseRepositoryImpl constructor(
             val id = prefsLocalStore.beginRoomCreation(intent)
             requireConversationOwner(owner, epoch)
             val command = app.pulse.protocol.ScheduledCommandDto(owner,id,"create",conversationId,content.trim(),java.time.Instant.parse(scheduledAtIso).toString())
-            scheduledJournal.stage(command)
-            scheduledJournal.flush(owner,api) { viewerId == owner && attachmentSession == epoch }
+            database.withTransaction {
+                requireConversationOwner(owner, epoch)
+                scheduledJournal.stage(command)
+            }
+            flushScheduledIntent(binding, owner, epoch)
             requireConversationOwner(owner,epoch)
             val item = scheduledJournal.result(command) ?: error("Your scheduling request is saved on this device but is not confirmed. Its original time and text will be retried; review it in Drafts & outbox.")
+            if (binding != null) requireSignedRoomRead(binding)
             Result.success(item.toDomainScheduled().copy(creationClientId=id))
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
         } catch (error: Exception) { Result.failure(error) }
@@ -5208,12 +5259,17 @@ class PulseRepositoryImpl constructor(
     override suspend fun cancelScheduled(scheduledId: String): Result<Unit> {
         val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
         val epoch = attachmentSession
+        val binding = captureSignedGateway()
         return try {
             val command = app.pulse.protocol.ScheduledCommandDto(owner,scheduledId,"cancel")
-            scheduledJournal.stage(command)
-            scheduledJournal.flush(owner,api) { viewerId == owner && attachmentSession == epoch }
+            database.withTransaction {
+                requireConversationOwner(owner, epoch)
+                scheduledJournal.stage(command)
+            }
+            flushScheduledIntent(binding, owner, epoch)
             requireConversationOwner(owner,epoch)
             check(scheduledJournal.cancelled(command)) { "Cancellation is saved for retry but is NOT confirmed. The server may still send this message before cancellation reaches it." }
+            if (binding != null) requireSignedRoomRead(binding)
             Result.success(Unit)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (error: Exception) { Result.failure(error) }

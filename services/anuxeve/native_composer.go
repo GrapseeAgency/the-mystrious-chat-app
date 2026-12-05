@@ -82,6 +82,7 @@ func(s *server) composerEdit(ctx context.Context,tx *sql.Tx,room,owner,id string
 }
 
 func(s *server) nativeComposerState(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  q:=r.URL.Query()

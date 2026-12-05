@@ -237,14 +237,16 @@ struct ScheduledManagerSheet: View {
 
     private func load() async {
         guard !busy else { return }
-        let epoch = session.sessionGeneration, api = session.api, ticket = UUID()
+        let epoch = session.sessionGeneration, api = session.api, store = session.store, ticket = UUID()
         request = ticket; loading = true
         do {
-            let rows = try await api.scheduledMessages(conversationId: conversationId)
-            guard !Task.isCancelled, session.sessionGeneration == epoch, request == ticket else { return }
+            let rows = try await api.scheduledMessages(conversationId: conversationId) {
+                session.ownsSignedRoomRead(api, generation: epoch, store: store) && request == ticket
+            }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store), request == ticket else { return }
             items = rows; loading = false; loadError = nil
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, request == ticket else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store), request == ticket else { return }
             if let failure = error as? PulseAPIClient.Failure, [.auth, .forbidden, .notFound].contains(failure.kind) { items = [] }
             loading = false; loadError = RoomViewModel.describe(error)
         }

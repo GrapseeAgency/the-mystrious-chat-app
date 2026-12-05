@@ -147,6 +147,7 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
                     currentCoroutineContext().ensureActive(); if (!current()) break
                     db.withTransaction {
                         if (retired(command.conversationId) || dao.get(row.key)?.json != row.json) return@withTransaction
+                        if (!current()) throw CancellationException("Schedule session changed")
                         val item = if (command.kind == "create") PulseJson.decodeFromString(ScheduledItemDto.serializer(),result).copy(content="") else null
                         val receipt = ScheduledCommandAckDto(owner=owner,clientId=command.clientId,kind=command.kind,requestHash=requestHash(command),item=item)
                         dao.upsert(Wave7CacheEntity(ack(row.key),PulseJson.encodeToString(ScheduledCommandAckDto.serializer(),receipt),System.currentTimeMillis()))
@@ -154,6 +155,7 @@ internal class ScheduledJournal(private val db: PulseDatabase) {
                             dao.upsert(Wave7CacheEntity(referenceKey(owner,item.id),encode(command.copy(text="",scheduledAt="",notice=null)),0))
                         } else if (command.kind == "cancel") releaseHead(owner,command.clientId,cancelled=true)
                         dao.acknowledgeReadIntent(row.key,row.json)
+                        if (!current()) throw CancellationException("Schedule session changed")
                     }
                 } catch (cancelled: CancellationException) { throw cancelled }
                 catch (error: Exception) {

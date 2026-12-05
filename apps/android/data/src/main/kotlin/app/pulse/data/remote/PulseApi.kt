@@ -1738,7 +1738,7 @@ class PulseApi(
     suspend fun composerState(intent: app.pulse.protocol.ComposerIntentDto): PulseResult<app.pulse.protocol.ComposerReceiptDto> {
         fun encoded(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
         return get("/api/composer-state?userId=${encoded(intent.owner)}&kind=${encoded(intent.kind)}&targetId=${encoded(intent.targetId)}" +
-            (intent.rootId?.let { "&rootId=${encoded(it)}" } ?: "")) { raw ->
+            (intent.rootId?.let { "&rootId=${encoded(it)}" } ?: ""), fresh = true) { raw ->
             PulseJson.decodeFromString(app.pulse.protocol.ComposerReceiptDto.serializer(), raw)
         }
     }
@@ -5162,16 +5162,17 @@ class PulseApi(
             (row.cancelledAt == null || runCatching { java.time.Instant.parse(row.cancelledAt) }.isSuccess)) { "Invalid scheduled message." }
     }
     /** Complete-or-error scan; never publish the old endpoint's silently truncated first 50 rows. */
-    suspend fun scheduledMessages(conversationId: String, userId: String): PulseResult<ScheduledPageDto> {
+    suspend fun scheduledMessages(conversationId: String, userId: String, current: () -> Boolean = { true }): PulseResult<ScheduledPageDto> {
         val rows = mutableListOf<ScheduledItemDto>()
         val ids = mutableSetOf<String>(); val cursors = mutableSetOf<String>()
         var cursor: String? = null
         var characters = 0
         repeat(100) {
+            if (!current()) throw kotlinx.coroutines.CancellationException("Schedule session changed")
             val path = "/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8") +
                 "/scheduled?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
                 (cursor?.let { "&cursor=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "")
-            when (val result = get(path) { text ->
+            when (val result = get(path, fresh = true) { text ->
                 characters += text.length
                 require(characters <= 4 * 1024 * 1024) { "Scheduled list is too large to confirm safely." }
                 val root = scheduledScope(text, userId, conversationId)
@@ -5188,6 +5189,7 @@ class PulseApi(
             }) {
                 is PulseResult.Failure -> return result
                 is PulseResult.Success -> {
+                    if (!current()) throw kotlinx.coroutines.CancellationException("Schedule session changed")
                     val (page, next) = result.value
                     if (page.any { !ids.add(it.id) } || (next != null && !cursors.add(next))) {
                         return PulseResult.Failure(PulseResult.Failure.Kind.SERVER, "Scheduled list changed while loading. Retry.")

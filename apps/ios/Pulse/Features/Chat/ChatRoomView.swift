@@ -4660,16 +4660,18 @@ final class RoomViewModel: ObservableObject {
     /// F-MS-18 - scheduled-row refresh (open + after arming/cancelling).
     func loadScheduled(session: PulseSession) {
         guard !scheduling else { return }
-        let epoch = session.sessionGeneration, client = session.api, ticket = UUID()
+        let epoch = session.sessionGeneration, client = session.api, store = session.store, ticket = UUID()
         scheduledRevision = ticket
         Task { [weak self] in
             guard let self else { return }
             do {
-                let rows = try await client.scheduledMessages(conversationId: conversationId)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, self.scheduledRevision == ticket else { return }
+                let rows = try await client.scheduledMessages(conversationId: conversationId) {
+                    session.ownsSignedRoomRead(client, generation: epoch, store: store) && self.scheduledRevision == ticket
+                }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), self.scheduledRevision == ticket else { return }
                 self.scheduledItems = rows
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch, self.scheduledRevision == ticket else { return }
+                guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), self.scheduledRevision == ticket else { return }
                 if let failure = error as? PulseAPIClient.Failure, [.auth, .forbidden, .notFound].contains(failure.kind) { self.scheduledItems = [] }
                 // A failed refresh is not an empty queue; the manager provides retry.
             }

@@ -1186,15 +1186,16 @@ public struct PulseAPIClient: Sendable {
 
     func composerState(_ intent: PulseComposerIntent) async throws -> PulseComposerReceipt {
         guard intent.owner == userId else { throw Failure(kind: .validation, message: "Composer belongs to another account.") }
-        return try await get("/api/composer-state?userId=\(q(userId))&kind=\(q(intent.kind))&targetId=\(q(intent.targetId))" +
+        return try await signedFreshRead("/api/composer-state?userId=\(q(userId))&kind=\(q(intent.kind))&targetId=\(q(intent.targetId))" +
             (intent.rootId.map { "&rootId=\(q($0))" } ?? ""))
     }
     func writeComposer(_ intent: PulseComposerIntent, flight: PulseComposerFlight) async throws -> PulseComposerReceipt {
         guard intent.owner == userId else { throw Failure(kind: .validation, message: "Composer belongs to another account.") }
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         var body: [String: Any] = ["userId": userId, "kind": intent.kind, "targetId": intent.targetId,
             "text": flight.text, "clientId": flight.clientId, "expectedRevision": flight.expectedRevision]
         if let root = intent.rootId { body["rootId"] = root }
-        return try decoder.decode(PulseComposerReceipt.self, from: await patchRaw("/api/composer-state", body: body))
+        return try decoder.decode(PulseComposerReceipt.self, from: await patchRaw("/api/composer-state", body: body, rejectsRedirects: true))
     }
 
     /// PATCH /api/conversations/{id}/draft {userId, draft} - server-side draft
@@ -5364,12 +5365,15 @@ public struct PulseAPIClient: Sendable {
             throw Failure(kind: .server, message: "Invalid scheduled message.")
         }
     }
-    public func scheduledMessages(conversationId: String) async throws -> [WireScheduledItem] {
+    public func scheduledMessages(conversationId: String, current: @MainActor () -> Bool = { true }) async throws -> [WireScheduledItem] {
         var rows: [WireScheduledItem] = [], ids = Set<String>(), cursors = Set<String>()
         var cursor: String?, bytes = 0
         for _ in 0..<100 {
             try Task.checkCancellation()
-            let page: ScheduledReceipt = try await get("/api/conversations/\(q(conversationId))/scheduled?userId=\(q(userId))" + (cursor.map { "&cursor=\(q($0))" } ?? ""))
+            guard await current() else { throw CancellationError() }
+            let page: ScheduledReceipt = try await signedFreshRead("/api/conversations/\(q(conversationId))/scheduled?userId=\(q(userId))" + (cursor.map { "&cursor=\(q($0))" } ?? ""))
+            try Task.checkCancellation()
+            guard await current() else { throw CancellationError() }
             try validateScheduledScope(page, room: conversationId)
             guard let items = page.items, items.count <= 50, let more = page.hasMore,
                   more ? (page.nextCursor?.isEmpty == false && !items.isEmpty) : page.nextCursor == nil else {
@@ -5402,12 +5406,13 @@ public struct PulseAPIClient: Sendable {
         try await creationOperations.begin(try scheduledCreationIntent(conversationId: conversationId,content: content,when: scheduledAtIso))
     }
     public func scheduleMessage(conversationId: String, content: String, scheduledAtIso: String, clientId: String? = nil) async throws -> WireScheduledItem {
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         let id: String
         if let clientId { id = clientId }
         else { id = try await prepareScheduledCreation(conversationId: conversationId,content: content,scheduledAtIso: scheduledAtIso) }
         // Do not retire on terminal refusal: retry must never resurrect a cancelled/delivered schedule.
         let data = try await postRaw("/api/conversations/\(q(conversationId))/scheduled/create-v2",
-            body: ["senderId": userId, "content": content, "scheduledAt": scheduledAtIso, "clientId": id])
+            body: ["senderId": userId, "content": content, "scheduledAt": scheduledAtIso, "clientId": id], rejectsRedirects: true)
         let receipt = try decoder.decode(ScheduledReceipt.self, from: data)
         try validateScheduledScope(receipt, room: conversationId)
         guard receipt.clientId == id, receipt.replayed != nil,
@@ -5429,7 +5434,8 @@ public struct PulseAPIClient: Sendable {
             content: item.content, when: item.scheduledAt), id: id)
     }
     public func cancelScheduled(_ id: String) async throws {
-        let data = try await deleteRaw("/api/scheduled/\(q(id))", body: ["requesterId": userId])
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await deleteRaw("/api/scheduled/\(q(id))", body: ["requesterId": userId], rejectsRedirects: true)
         let receipt = try decoder.decode(ScheduledReceipt.self, from: data)
         try validateScheduledScope(receipt)
         guard receipt.scheduledId == id, receipt.ok == true, receipt.cancelled == true else {
