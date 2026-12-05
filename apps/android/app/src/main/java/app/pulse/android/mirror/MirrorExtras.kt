@@ -885,6 +885,8 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
         if (ownsDraft()) account.storyPublicationAudience()
         else Result.failure(IllegalStateException("The story session changed."))
     }
+    val musicChoices = app.pulse.feature.stories.storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)
+    val soundtrackAvailable = storyMusic in musicChoices
     LaunchedEffect(owner) {
         if (ownsDraft()) {
             val supported = account.supportsVideoStories()
@@ -1057,14 +1059,15 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                     .background(Brush.verticalGradient(MirrorArt.avatarGradient(key)))
                     .clickable(enabled = !cs.posting) { cs = cs.withBackground(key) })
             }
+            if (!soundtrackAvailable) Text("Refresh the Story audience or choose another track.", color = MirrorArt.TextSoft)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("none", "dawn", "tide", "starlight").forEach { track ->
+                musicChoices.forEach { track ->
                     androidx.compose.material3.FilterChip(selected = storyMusic == track, enabled = mayPreviewMusic(),
                         onClick = { if (storyMusic != track) { previewAudio.stopPreview(); storyMusic = track } },
                         label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
                 }
-                if (mayPreviewMusic()) androidx.compose.runtime.key(storyMusic, cs.mode, draftPhoto, draftVideo) {
+                if (mayPreviewMusic() && soundtrackAvailable) androidx.compose.runtime.key(storyMusic, cs.mode, draftPhoto, draftVideo) {
                     app.pulse.feature.stories.StoryMusicPreview(storyMusic, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
                 }
             }
@@ -1122,9 +1125,10 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
             cs.error?.let { Text(it, color = SubPageInk.Rose400, fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp)) }
             Spacer(Modifier.height(14.dp))
             Box(Modifier.fillMaxWidth().height(50.dp).clip(RoundedCornerShape(14.dp))
-                .background(if (canPostDraft && audience.canPost) BotanicalChrome.accent else BotanicalChrome.field)
-                .clickable(enabled = canPostDraft && audience.canPost && ownsDraft()) {
-                    if(!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@clickable
+                .background(if (canPostDraft && audience.canPost && soundtrackAvailable) BotanicalChrome.accent else BotanicalChrome.field)
+                .clickable(enabled = canPostDraft && audience.canPost && soundtrackAvailable && ownsDraft()) {
+                    if(!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
+                        storyMusic !in app.pulse.feature.stories.storySoundtrackChoices(audience.reviewed?.musicCatalogVersion))return@clickable
                     val reviewed = audience.reviewed
                     val submitted = cs
                     val selectedPhoto=draftPhoto.takeIf{submitted.mode==ComposerState.Mode.PHOTO}
@@ -1174,7 +1178,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, onDismiss: () 
                         } finally { if (ownsDraft()) cs = cs.withPosting(false) }
                     }
                 }, contentAlignment = Alignment.Center) {
-                Text(if (cs.posting) "Sharing…" else "Share status", color = if (canPostDraft && audience.canPost) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.muted,
+                Text(if (cs.posting) "Sharing…" else "Share status", color = if (canPostDraft && audience.canPost && soundtrackAvailable) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.muted,
                     fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }

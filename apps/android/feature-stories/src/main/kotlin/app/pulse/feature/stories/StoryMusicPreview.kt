@@ -18,6 +18,10 @@ import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.sin
 
+fun storySoundtrackChoices(catalogVersion: Int?): List<String> =
+    if (catalogVersion == 2) listOf("none", "dawn", "tide", "starlight", "rainlight", "emberwood")
+    else listOf("none", "dawn", "tide", "starlight")
+
 /** Explicit original ambient audio. Video playback can loop the motif without taking a second audio focus lease. */
 @Composable
 fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivacy:StoryAudioPrivacy?=null,
@@ -27,6 +31,8 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
         "dawn" -> doubleArrayOf(130.8128,164.8138,195.9977,261.6256)
         "tide" -> doubleArrayOf(110.0,146.8324,164.8138,220.0)
         "starlight" -> doubleArrayOf(146.8324,185.0,220.0,293.6648)
+        "rainlight" -> doubleArrayOf(174.6141,261.6256,293.6648,349.2282)
+        "emberwood" -> doubleArrayOf(98.0,146.8324,196.0,246.9417)
         else -> return
     }
     val context = LocalContext.current
@@ -73,7 +79,12 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
                     ShortArray(rate * 5) { i ->
                         val t = i.toDouble() / rate
                         val envelope = minOf(1.0,t/0.6,(5.0-t)/0.8)
-                        val signal = frequencies.mapIndexed { n,f -> sin(2*PI*f*t)*(0.5+0.5*sin(2*PI*(0.18+n*0.07)*t)) }.sum()/frequencies.size
+                        val pace = when(track) { "rainlight" -> 1.30; "emberwood" -> 0.65; else -> 1.0 }
+                        val signal = frequencies.mapIndexed { n,f ->
+                            val phase = 2*PI*f*t
+                            val voice = if (track == "emberwood") (sin(phase)+0.10*sin(2*phase))/1.10 else sin(phase)
+                            voice*(0.5+0.5*sin(2*PI*(0.18+n*0.07)*t*pace))
+                        }.sum()/frequencies.size
                         (signal*envelope*0.16*Short.MAX_VALUE).toInt().toShort()
                     }
                 }

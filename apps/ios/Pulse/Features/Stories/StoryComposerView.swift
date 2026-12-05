@@ -212,6 +212,13 @@ struct StoryComposerView: View {
         .onChange(of:session.api.baseURL){_,_ in closeRetiredDraft()}
     }
 
+    private var soundtrackChoices:[String]{
+        if audienceGateway==session.api.baseURL, storyAudience?.musicCatalogVersion==2 {
+            return ["none", "dawn", "tide", "starlight", "rainlight", "emberwood"]
+        }
+        return ["none", "dawn", "tide", "starlight"]
+    }
+
     private var soundtrackEditor: some View {
         let generation = session.sessionGeneration
         let gateway = session.api.baseURL
@@ -223,16 +230,18 @@ struct StoryComposerView: View {
             Picker("Soundtrack", selection: Binding(get: { music }, set: { track in
                 if music != track { soundtrackPreviewAudio.silence(); music = track }
             })) {
-                ForEach(["none", "dawn", "tide", "starlight"], id: \.self) { track in
+                if !soundtrackChoices.contains(music) { Text("Unavailable track").tag(music) }
+                ForEach(soundtrackChoices, id: \.self) { track in
                     Text(track == "none" ? "No music" : track.capitalized).tag(track)
                 }
             }.tint(editorAccent)
             Spacer()
-            if mayPreview() {
+            if mayPreview() && soundtrackChoices.contains(music) {
                 StoryMusicPreview(track: music, audioPrivacy: soundtrackPreviewAudio, draftPlaybackAllowed: mayPreview)
                     .id("\(generation)|\(music)|\(draftPhoto?.uploadKey ?? "")|\(draftVideo?.uploadKey ?? "")")
             }
         }.disabled(!mayPreview())
+         .accessibilityHint(soundtrackChoices.contains(music) ? "" : "Refresh the Story audience or choose another track.")
     }
 
     private func closeRetiredDraft(){
@@ -301,7 +310,7 @@ struct StoryComposerView: View {
                 .background(Capsule().fill(canPostDraft ? editorAccent : editorPill))
                 .foregroundStyle(canPostDraft ? editorAccentInk : .white)
             }
-            .disabled(!canPostDraft || !audienceReady || scenePhase != .active)
+            .disabled(!canPostDraft || !audienceReady || !soundtrackChoices.contains(music) || scenePhase != .active)
             .accessibilityLabel("Post status")
         }
     }
@@ -542,7 +551,7 @@ struct StoryComposerView: View {
     }
 
     private func post() {
-        guard canPostDraft,audienceReady,scenePhase == .active else{return}
+        guard canPostDraft,audienceReady,soundtrackChoices.contains(music),scenePhase == .active else{return}
         let reviewed=storyAudience
         let submitted=cs
         let selectedPhoto=submitted.mode == .photo ? draftPhoto : nil

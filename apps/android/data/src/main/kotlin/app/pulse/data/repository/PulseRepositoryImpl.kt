@@ -5720,7 +5720,7 @@ class PulseRepositoryImpl constructor(
                 if (videoFilter != "original") put("videoFilter", kotlinx.serialization.json.JsonPrimitive(videoFilter))
                 if (music != "none") put("music", kotlinx.serialization.json.JsonPrimitive(music))
                 if (audience != null) put("audience",
-                    app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), audience))
+                    app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), audience.copy(musicCatalogVersion=null)))
             })
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled

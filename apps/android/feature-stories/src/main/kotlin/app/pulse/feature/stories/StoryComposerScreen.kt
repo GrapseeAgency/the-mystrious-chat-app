@@ -187,6 +187,8 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     val audience = rememberStoryAudiencePrompt(session?.owner) {
         session?.let { storiesVm.storyAudience(it) } ?: Result.failure(IllegalStateException("Sign in first."))
     }
+    val musicChoices = storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)
+    val soundtrackAvailable = music in musicChoices
     var canPickVideo by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(session) {
         if (session != null) canPickVideo = storiesVm.supportsVideoStories(session)
@@ -264,7 +266,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     fun post() {
-        if(!canPostDraft||session==null||!audience.canPost||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
+        if(!canPostDraft||session==null||!audience.canPost||music !in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
         val reviewed = audience.reviewed
         val submitted = cs
         val selectedPhoto=draftPhoto.takeIf{submitted.mode==ComposerState.Mode.PHOTO}
@@ -335,7 +337,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 )
                 Button(
                     onClick = { post() },
-                    enabled = canPostDraft && session != null && audience.canPost,
+                    enabled = canPostDraft && session != null && audience.canPost && soundtrackAvailable,
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Emerald600, contentColor = Color.White),
                 ) {
@@ -518,13 +520,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 }
             }
 
+            if (!soundtrackAvailable) Text("Refresh the Story audience or choose another track.", style = MaterialTheme.typography.bodySmall)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
-                listOf("none", "dawn", "tide", "starlight").forEach { track ->
+                musicChoices.forEach { track ->
                     FilterChip(selected = music == track, onClick = {
                         if (music != track) { previewAudio.stopPreview(); music = track }
                     }, enabled = mayPreviewMusic(), label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
                 }
-                if (mayPreviewMusic()) androidx.compose.runtime.key(music, cs.mode, draftPhoto, draftVideo) {
+                if (mayPreviewMusic() && soundtrackAvailable) androidx.compose.runtime.key(music, cs.mode, draftPhoto, draftVideo) {
                     StoryMusicPreview(music, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
                 }
             }

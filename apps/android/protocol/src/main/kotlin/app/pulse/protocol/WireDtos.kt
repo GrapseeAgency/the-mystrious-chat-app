@@ -594,7 +594,8 @@ data class StoriesPageDto(
  * duplicate, so the caller treats it as a confirmed publication.
  */
 @Serializable
-data class StoryAudienceReview(val reviewVersion: Int, val ownerId: String, val mode: String, val revision: Long) {
+data class StoryAudienceReview(val reviewVersion: Int, val ownerId: String, val mode: String, val revision: Long,
+    val musicCatalogVersion: Int? = null) {
     fun confirmed(owner: String) = reviewVersion == 1 && ownerId == owner && revision >= 0 &&
         mode in setOf("connections", "close", "private")
 

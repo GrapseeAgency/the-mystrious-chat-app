@@ -1295,3 +1295,13 @@ ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS bio_gradient boolean,
  ADD COLUMN IF NOT EXISTS bio_animated boolean;
 
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS adaptive_music boolean NOT NULL DEFAULT false;
+
+DO $story_catalog$
+BEGIN
+ IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='stories'::regclass
+  AND conname='stories_music_catalog_v2') THEN
+  ALTER TABLE stories DROP CONSTRAINT IF EXISTS stories_music_check;
+  ALTER TABLE stories ADD CONSTRAINT stories_music_catalog_v2
+   CHECK(music IN ('none','dawn','tide','starlight','rainlight','emberwood'));
+ END IF;
+END $story_catalog$;

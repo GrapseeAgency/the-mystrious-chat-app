@@ -878,6 +878,7 @@ public struct StoryAudienceReview: Codable, Equatable, Sendable {
     public let ownerId: String
     public let mode: String
     public let revision: Int
+    public var musicCatalogVersion: Int? = nil
 
     func confirmed(_ owner: String) -> Bool {
         reviewVersion == 1 && ownerId == owner && revision >= 0 && ["connections", "close", "private"].contains(mode)

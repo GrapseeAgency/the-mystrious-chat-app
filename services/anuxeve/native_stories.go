@@ -177,6 +177,15 @@ func (s *server) nativeStoryUploadRead(w http.ResponseWriter,r *http.Request)err
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");if raw!=id+"."+nativeMediaExt(kind){return fail(404,"Attachment unavailable.")};w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox");if strings.HasPrefix(kind,"application/")||strings.HasPrefix(kind,"text/"){w.Header().Set("Content-Disposition","attachment")};w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
 }
+func expandedNativeStoryMusic(track string)bool{return oneOf(track,"rainlight","emberwood")}
+
+func nativeStoryMusicCatalogReady(ctx context.Context,tx *sql.Tx)(bool,error){
+ var ready bool
+ err:=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid=to_regclass('stories')
+  AND conname='stories_music_catalog_v2' AND convalidated)`).Scan(&ready)
+ return ready,err
+}
+
 type nativeStoryAudience struct {
  Mode string `json:"mode"`
  Revision int64 `json:"revision"`
@@ -195,9 +204,11 @@ func(s *server) nativeStoryPublicationAudience(w http.ResponseWriter,r *http.Req
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  state,err:=readNativeStoryAudience(ctx,tx,owner);if err!=nil{return err}
+ expanded,err:=nativeStoryMusicCatalogReady(ctx,tx);if err!=nil{return err}
+ catalog:=1;if expanded{catalog=2}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
- respond(w,200,map[string]any{"reviewVersion":1,"ownerId":owner,"mode":state.Mode,"revision":state.Revision})
+ respond(w,200,map[string]any{"reviewVersion":1,"ownerId":owner,"mode":state.Mode,"revision":state.Revision,"musicCatalogVersion":catalog})
  return nil
 }
 
@@ -212,7 +223,7 @@ func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
  if err=decode(w,r,&b);err!=nil{return err};if err=nativeIdentity(r,owner,b.RequesterID);err!=nil{return err}
  if b.Audience!=nil&&(b.Audience.Revision<0||!oneOf(b.Audience.Mode,"connections","close","private")){return fail(400,"Invalid story audience review.")}
  b.Caption=strings.TrimSpace(b.Caption);if b.Music==""{b.Music="none"};if b.Background==""{b.Background="emerald"}
- if utf8.RuneCountInString(b.Caption)>280||!oneOf(b.Music,"none","dawn","tide","starlight")||!oneOf(b.Background,"emerald","rose","amber","violet","teal","orange","pink","cyan"){return fail(400,"Invalid story.")}
+ if utf8.RuneCountInString(b.Caption)>280||(!oneOf(b.Music,"none","dawn","tide","starlight")&&!expandedNativeStoryMusic(b.Music))||!oneOf(b.Background,"emerald","rose","amber","violet","teal","orange","pink","cyan"){return fail(400,"Invalid story.")}
  if b.ImagePath!=""&&b.VideoPath!=""{return fail(400,"Choose either a photo or a video.")}
  uploadID,mediaPath:="",""
  video:=b.VideoPath!=""
@@ -251,6 +262,10 @@ func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
  if !errors.Is(err,sql.ErrNoRows){return err}
  audience,err:=readNativeStoryAudience(ctx,tx,owner);if err!=nil{return err}
  if b.Audience!=nil&&*b.Audience!=audience{return fail(409,"Your story audience changed. Review it before publishing.")}
+ if expandedNativeStoryMusic(b.Music){
+  ready,err:=nativeStoryMusicCatalogReady(ctx,tx);if err!=nil{return err}
+  if !ready||b.Audience==nil{return fail(409,"This soundtrack is unavailable. Refresh and review your Story before publishing.")}
+ }
  visibility:=audience.Mode
  var kind *string;var bytes []byte;var digest string;var size *int64
  if uploadID!=""{

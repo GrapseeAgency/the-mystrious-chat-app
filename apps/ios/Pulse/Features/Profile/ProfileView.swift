@@ -1888,7 +1888,16 @@ enum AnuxeveAmbient{
   default: colour=(1.0,0.0,0.16)
   }
   let (pace,overtones,depth)=colour
-  let notes:[Double]=track=="dawn" ? [130.8128,164.8138,195.9977,261.6256] : track=="tide" ? [110,146.8324,164.8138,220] : [146.8324,185,220,293.6648]
+  let notes:[Double]
+  switch track{
+  case "dawn":notes=[130.8128,164.8138,195.9977,261.6256]
+  case "tide":notes=[110,146.8324,164.8138,220]
+  case "rainlight":notes=[174.6141,261.6256,293.6648,349.2282]
+  case "emberwood":notes=[98,146.8324,196,246.9417]
+  default:notes=[146.8324,185,220,293.6648]
+  }
+  let storyPace = track=="rainlight" ? 1.30 : 0.65
+  let originalStoryTrack = track=="rainlight" || track=="emberwood"
   let rate=24000,count=rate*duration
   var bytes=Data()
   func ascii(_ s:String){bytes.append(contentsOf:s.utf8)}
@@ -1901,9 +1910,16 @@ enum AnuxeveAmbient{
    for (n,f) in notes.enumerated(){
     let phase=2*Double.pi*f*t+depth*sin(2*Double.pi*(0.12+Double(n)*0.04)*t*pace)
     let voice=(sin(phase)+overtones*sin(2*phase))/(1+overtones)
-    signal+=voice*(0.65+0.35*sin(2*Double.pi*(0.10+Double(n)*0.035)*t*pace+Double(n)))
+    if originalStoryTrack{
+     let base=2*Double.pi*f*t
+     let tone=track=="emberwood" ? (sin(base)+0.10*sin(2*base))/1.10 : sin(base)
+     signal+=tone*(0.5+0.5*sin(2*Double.pi*(0.18+Double(n)*0.07)*t*storyPace))
+    }else{
+     signal+=voice*(0.65+0.35*sin(2*Double.pi*(0.10+Double(n)*0.035)*t*pace+Double(n)))
+    }
    }
-   let value=Int16(clamping:Int((signal/Double(notes.count)*envelope*32767*0.22).rounded()))
+   let gain=originalStoryTrack ? min(1,t/0.6,(Double(duration)-t)/0.8)*0.16 : envelope*0.22
+   let value=Int16(clamping:Int((signal/Double(notes.count)*gain*32767).rounded()))
    u16(UInt16(bitPattern:value))
   }
   return bytes

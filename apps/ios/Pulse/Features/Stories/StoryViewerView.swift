@@ -1108,7 +1108,7 @@ struct StoryMusicPreview: View {
     }
 
     var body: some View {
-        if let track, ["dawn", "tide", "starlight"].contains(track) {
+        if let track, ["dawn", "tide", "starlight", "rainlight", "emberwood"].contains(track) {
             Button {
                 if playing { stop(); return }
                 guard mayPlay else { return }
