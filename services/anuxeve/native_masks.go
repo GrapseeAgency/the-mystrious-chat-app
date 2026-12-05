@@ -65,17 +65,21 @@ func requireMaskAudience(ctx context.Context, tx *sql.Tx, room, owner string) er
 	// are held; a newly added non-friend or an ended connection stops masked
 	// writes without turning an existing masked outbox item into named text.
 	var others, nonFriends int
+	var broadcast bool
 	err := tx.QueryRowContext(ctx, `
 		SELECT count(*), count(*) FILTER (WHERE EXISTS (
 			SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=g.account_id) OR (b.blocked=$2 AND b.blocker=g.account_id)
 		) OR NOT EXISTS (
 			SELECT 1 FROM connections c WHERE c.state='accepted'
 			  AND ((c.low_id=$2 AND c.high_id=g.account_id) OR (c.high_id=$2 AND c.low_id=g.account_id))
-		))
+		)),(SELECT group_broadcast FROM rooms WHERE id=$1)
 		FROM native_group_members g
-		WHERE g.room_id=$1 AND g.left_at IS NULL AND g.account_id<>$2`, room, owner).Scan(&others, &nonFriends)
+		WHERE g.room_id=$1 AND g.left_at IS NULL AND g.account_id<>$2`, room, owner).Scan(&others, &nonFriends, &broadcast)
 	if err != nil {
 		return err
+	}
+	if broadcast {
+		return nativeMaskAudienceError{409, "Mask Mode is unavailable in broadcast groups."}
 	}
 	if others < 2 {
 		return nativeMaskAudienceError{409, "Mask Mode requires a group with at least three current members."}
@@ -218,6 +222,19 @@ func (s *server) nativeMaskSessionControl(w http.ResponseWriter, r *http.Request
 	allowBlocked := !snapshot && input.Action == "end"
 	if err = lockNativeGroup(ctx, tx, r, owner, room, allowBlocked); err != nil {
 		return err
+	}
+	var broadcast bool
+	if err = tx.QueryRowContext(ctx, "SELECT group_broadcast FROM rooms WHERE id=$1", room).Scan(&broadcast); err != nil {
+		return err
+	}
+	if broadcast {
+		recoveryOnly = true
+		if !snapshot && input.Action != "end" {
+			return fail(409, "Mask Mode is unavailable in broadcast groups.")
+		}
+		if q.Has("before") {
+			return fail(404, "Mask history unavailable.")
+		}
 	}
 	out := map[string]any{"roomId": room, "ownerId": owner, "transportAvailable": !recoveryOnly}
 	if snapshot && recoveryOnly {

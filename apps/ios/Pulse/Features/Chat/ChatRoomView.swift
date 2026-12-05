@@ -2146,6 +2146,15 @@ private struct RoomContent: View {
                 topicFilingPill(name: filingName)
             }
             if broadcastLocked {
+                if viewModel.maskNeedsRefresh {
+                    Button("Refresh mask state") {
+                        Task { await viewModel.refreshOwnedMasks(session: session) }
+                    }.buttonStyle(.borderless).disabled(viewModel.maskBusy)
+                } else if let active = viewModel.activeOwnedMask {
+                    Button("End mask without revealing") {
+                        viewModel.changeOwnedMask(session: session, ending: active)
+                    }.buttonStyle(.borderless).disabled(viewModel.maskBusy || viewModel.pendingMaskStart != nil)
+                }
                 // F-CH-04 - the broadcast lock replaces the composer row for
                 // non-admins (verbatim web copy; input is gone, not disabled).
                 HStack(spacing: 8) {
@@ -2335,7 +2344,8 @@ private struct RoomContent: View {
     private var composerTopBars: some View {
         if viewModel.maskTransmissionHeld {
             Text(viewModel.activeOwnedMask.map {
-                viewModel.maskTransportAvailable ? "Sending as \($0.alias) · Plain text only" :
+                viewModel.maskTransportAvailable && conversation.broadcastMode != true ?
+                    "Sending as \($0.alias) · Plain text only" :
                     "Masked sending is unavailable. End your mask to send under your name."
             } ?? "Resolving your mask · Nothing will send under your name")
                 .font(.caption.weight(.semibold))
@@ -2546,7 +2556,7 @@ private struct RoomContent: View {
     private func sendSlotTap() {
         if holdStarted { return }
         if viewModel.maskTransmissionHeld {
-            viewModel.send(session: session)
+            viewModel.send(session: session, maskPermitted: conversation.broadcastMode != true)
             return
         }
         if viewModel.isRecording {
@@ -2565,7 +2575,7 @@ private struct RoomContent: View {
             // command is consumed by the outcome machine; plain text falls
             // through to the ordinary send.
             if viewModel.interpretSlashDraft(session: session) { return }
-            viewModel.send(session: session)
+            viewModel.send(session: session, maskPermitted: conversation.broadcastMode != true)
         }
     }
 
@@ -2673,7 +2683,7 @@ private struct RoomContent: View {
         }
         if viewModel.maskControlReady {
             var choices: [UIMenuElement] = []
-            if viewModel.maskTransportAvailable, let pending = viewModel.pendingMaskStart {
+            if viewModel.maskTransportAvailable, conversation.broadcastMode != true, let pending = viewModel.pendingMaskStart {
                 choices.append(item("Retry \(pending.avatar.capitalized)", "arrow.clockwise") {
                     viewModel.changeOwnedMask(session: session, starting: pending.avatar)
                 })
@@ -2681,7 +2691,7 @@ private struct RoomContent: View {
                 choices.append(item("End without revealing", "pause.circle") {
                     viewModel.changeOwnedMask(session: session, ending: active)
                 })
-            } else if viewModel.maskTransportAvailable {
+            } else if viewModel.maskTransportAvailable, conversation.broadcastMode != true {
                 choices += ["hare", "heron", "moth", "fox"].map { avatar in
                     item("Wear \(avatar.capitalized)", "theatermasks") {
                         viewModel.changeOwnedMask(session: session, starting: avatar)
@@ -2689,7 +2699,7 @@ private struct RoomContent: View {
                 }
             }
             let shownMasks = viewModel.maskArchive?.sessions ?? viewModel.ownedMasks
-            for mask in shownMasks where viewModel.maskTransportAvailable && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
+            for mask in shownMasks where viewModel.maskTransportAvailable && conversation.broadcastMode != true && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
                 choices.append(item("Reveal \(mask.alias)", "person.crop.circle") { maskRevealTarget = mask })
             }
             if viewModel.canLoadOlderMasks && viewModel.pendingMaskStart == nil {
@@ -4170,8 +4180,9 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var ownedMasks: [WireNativeMaskSession] = []
     @Published private(set) var maskControlReady = false
     @Published private(set) var maskTransportAvailable = false
-    @Published private var maskBusy = false
+    @Published private(set) var maskBusy = false
     @Published private var maskUnconfirmed = false
+    var maskNeedsRefresh: Bool { maskUnconfirmed || pendingMaskStart != nil }
     @Published private(set) var pendingMaskStart: PulsePendingMaskStart?
     @Published private(set) var maskArchive: WireOwnedMaskPage?
     @Published private var maskRecentBefore: String?
@@ -5692,9 +5703,9 @@ final class RoomViewModel: ObservableObject {
         }
     }
 
-    func send(session: PulseSession) {
+    func send(session: PulseSession, maskPermitted: Bool) {
         if maskTransmissionHeld {
-            guard maskTransportAvailable else { errorText = "Masked sending is unavailable. Your draft is kept."; return }
+            guard maskTransportAvailable, maskPermitted else { errorText = "Masked sending is unavailable. Your draft is kept."; return }
             guard !magicGestureArmed, !maskBusy, !maskUnconfirmed, let active = activeOwnedMask,
                   let viewer = session.viewer, maskContextCurrent(session, owner: viewer.id), let store = session.store,
                   replyTarget == nil, activeTopicId == nil, staged == nil, editingTarget == nil, !isRecording else {
