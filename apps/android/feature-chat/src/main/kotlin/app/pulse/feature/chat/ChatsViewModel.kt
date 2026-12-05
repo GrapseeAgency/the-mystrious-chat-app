@@ -33,7 +33,8 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
 /** One-shot user-facing notice - the snackbar/toast copy channel (web toast parity). */
-data class HomeNotice(val text: String, val isError: Boolean = false)
+data class HomeNotice(val text: String, val isError: Boolean = false, val export: ChatExportShare? = null)
+data class ChatExportShare(val fileName: String, val isCurrent: () -> Boolean)
 
 /**
  * Chats tab state holder - live inbox from Room + relay events, plus the
@@ -438,10 +439,24 @@ class ChatsViewModel @Inject constructor(
     // export / clear (long-press sheet)
 
     fun exportChat(conversationId: String) {
+        val api = repo.boundToCurrentAccount().boundChatExports()
+        val owner = api?.viewerId
+        val epoch = api?.attachmentSessionKey()
+        if (api == null || owner == null || epoch == null) {
+            notify("Sign in to export this chat.", isError = true)
+            return
+        }
+        fun current() = repo.viewerId == owner && repo.attachmentSessionKey() == epoch &&
+            api.attachmentSessionKey() == epoch
         viewModelScope.launch {
-            repo.exportChat(conversationId)
-                .onSuccess { notify("Chat exported - Saved $it") }
-                .onFailure { notify(it.message ?: "Could not export this chat", isError = true) }
+            if (!current()) return@launch
+            api.exportChat(conversationId)
+                .onSuccess { fileName ->
+                    // Deliver the capability rather than inferring a file from
+                    // translated text. The UI checks it again just before share.
+                    _notice.value = HomeNotice("Chat export ready", export = ChatExportShare(fileName, ::current))
+                }
+                .onFailure { if (current()) notify(it.message ?: "Could not export this chat", isError = true) }
         }
     }
 

@@ -3135,10 +3135,18 @@ public struct PulseAPIClient: Sendable {
 
     /// Complete, server-bounded history including replies. Empty is success;
     /// interrupted, unsupported, stalled or oversized scans throw, never return a prefix.
-    public func streamHistory(conversationId: String, consume: ([WireChatMessage]) throws -> Void) async throws {
+    public func streamHistory(conversationId: String, isCurrent: () -> Bool = { true },
+                              consume: ([WireChatMessage]) throws -> Void) async throws {
         try await PulseCompleteHistory.stream(room: conversationId, fetch: { cursor in
-            let suffix = cursor.map { "?cursor=" + self.q($0) } ?? ""
-            return try await self.get("/api/conversations/\(conversationId)/export-page\(suffix)")
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            let suffix = cursor.map { "&cursor=" + self.q($0) } ?? ""
+            let data = try await self.signedRoomRead(
+                "/api/conversations/\(self.q(conversationId))/export-page?userId=\(self.q(self.userId))\(suffix)",
+                conversationId: conversationId)
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            return try decoder.decode(WireMessagesPage.self, from: data)
         }, consume: consume)
     }
 

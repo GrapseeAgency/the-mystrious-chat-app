@@ -571,10 +571,14 @@ class PulseApi(
             page
         }
 
-    suspend fun exportPage(conversationId: String, cursor: String?): PulseResult<MessagesPageDto> =
-        get("/api/conversations/$conversationId/export-page" + (cursor?.let { "?cursor=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "")) {
-            PulseJson.decodeFromString(MessagesPageDto.serializer(), it)
+    suspend fun exportPage(conversationId: String, cursor: String?, expectedOwner: String? = null): PulseResult<MessagesPageDto> {
+        val query = listOfNotNull(expectedOwner?.let { "userId=" + anuxeveQuery(it) },
+            cursor?.let { "cursor=" + anuxeveQuery(it) }).joinToString("&")
+        val suffix = if (query.isEmpty()) "" else "?$query"
+        return get("/api/conversations/${roomReadPath(conversationId)}/export-page$suffix", fresh = true) {
+            scopedHistoryPage(it, conversationId, expectedOwner)
         }
+    }
 
     private fun scopedRoomRead(body: String, room: String, owner: String?): JsonObject {
         val raw = PulseJson.parseToJsonElement(body) as? JsonObject

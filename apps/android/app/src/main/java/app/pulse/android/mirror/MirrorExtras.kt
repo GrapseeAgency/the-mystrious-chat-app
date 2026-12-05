@@ -2175,13 +2175,17 @@ internal fun MirrorRowOptionsSheet(
                     // Export runs WITHOUT closing the sheet - the saved file
                     // name lands in the note row (web downloadTranscript feel).
                     MirrorOptionRow("LDownload", "Export chat (.txt)") {
-                        val owner = actionRepository.viewerId
-                        val epoch = actionRepository.attachmentSessionKey()
                         act(close = false) {
-                            val fileName = actionRepository.exportChat(conversationId).getOrThrow()
-                            if (!kotlin.coroutines.coroutineContext.isActive || actionRepository.viewerId != owner ||
-                                actionRepository.attachmentSessionKey() != epoch) throw kotlinx.coroutines.CancellationException("Export owner changed")
+                            val api = actionRepository.boundChatExports() ?: error("Sign in to export this chat.")
+                            val owner = api.viewerId ?: error("Sign in to export this chat.")
+                            val epoch = api.attachmentSessionKey() ?: error("Sign in to export this chat.")
+                            val fileName = api.exportChat(conversationId).getOrThrow()
                             val file = java.io.File(java.io.File(exportContext.cacheDir, "exports"), fileName)
+                            if (!kotlin.coroutines.coroutineContext.isActive || actionRepository.viewerId != owner ||
+                                actionRepository.attachmentSessionKey() != epoch || api.attachmentSessionKey() != epoch) {
+                                file.delete()
+                                throw kotlinx.coroutines.CancellationException("Export owner changed")
+                            }
                             exportContext.startActivity(app.pulse.feature.chat.MediaSupport.buildShareIntent(exportContext, file.absolutePath, "text/plain", null))
                             Result.success(fileName)
                         }

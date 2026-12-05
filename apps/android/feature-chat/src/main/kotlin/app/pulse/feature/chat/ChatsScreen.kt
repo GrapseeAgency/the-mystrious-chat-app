@@ -167,16 +167,6 @@ private fun streakHeat(count: Int): Int = when {
 private fun countLabel(count: Int): String = if (count > 99) "99+" else "$count"
 
 /**
- * R1-W2H D24 - ChatsViewModel's export-success notice is the only surface the
- * VM (owned upstream this round) exposes the exported file name on:
- * `notify("Chat exported - Saved $it")` where `it` is the file written under
- * cacheDir/exports (PulseRepositoryImpl.exportChat). The screens parse THAT
- * contract, rebuild the absolute path and fire MediaSupport's FileProvider
- * ACTION_SEND chooser - D24's share sheet with zero VM edits.
- */
-private const val EXPORT_NOTICE_PREFIX = "Chat exported - Saved "
-
-/**
  * The Chats tab - the native home page. Design + logic parity with the web
  * `chats-tab.tsx` per apps/HOMEPAGE-SPEC.md (binding spec).
  */
@@ -242,7 +232,7 @@ fun ChatsScreen(
     var activeFolderId by remember { mutableStateOf<String?>(null) }
     var foldersSheet by remember { mutableStateOf(false) }
     // R1-W2H D24 - the exported file path awaiting the share-sheet launch.
-    var pendingShareFile by remember { mutableStateOf<String?>(null) }
+    var pendingShareFile by remember { mutableStateOf<ChatExportShare?>(null) }
     val snackbar = remember { SnackbarHostState() }
     val haptics = app.pulse.ui.rememberGatedHaptics()
     val scope = rememberCoroutineScope()
@@ -275,11 +265,7 @@ fun ChatsScreen(
     }
     LaunchedEffect(notice) {
         val n = notice ?: return@LaunchedEffect
-        // R1-W2H D24 - intercept the export-success notice (VM contract, see
-        // EXPORT_NOTICE_PREFIX) and arm the ACTION_SEND share sheet launch.
-        n.text.removePrefix(EXPORT_NOTICE_PREFIX).takeIf { it != n.text }?.let { fileName ->
-            pendingShareFile = File(context.cacheDir, "exports/$fileName").absolutePath
-        }
+        n.export?.let { pendingShareFile = it }
         snackbar.showSnackbar(n.text, withDismissAction = false)
         viewModel.consumeNotice()
     }
@@ -287,12 +273,17 @@ fun ChatsScreen(
     // MediaSupport's FileProvider intent (state cleared first so a rejected
     // launch can't loop; the toast still told the user where it saved).
     LaunchedEffect(pendingShareFile) {
-        val path = pendingShareFile ?: return@LaunchedEffect
+        val export = pendingShareFile ?: return@LaunchedEffect
         pendingShareFile = null
-        val file = File(path)
-        if (!file.exists()) return@LaunchedEffect
+        val file = File(context.cacheDir, "exports/${export.fileName}")
+        if (!export.isCurrent()) {
+            file.delete()
+            return@LaunchedEffect
+        }
+        if (!file.isFile) return@LaunchedEffect
         runCatching {
-            context.startActivity(MediaSupport.buildShareIntent(context, path, "text/plain", null))
+            if (export.isCurrent()) context.startActivity(MediaSupport.buildShareIntent(context, file.absolutePath, "text/plain", null))
+            else file.delete()
         }
     }
     LaunchedEffect(searchRequest) {
@@ -716,7 +707,7 @@ fun ArchivedScreen(
     val notice by viewModel.notice.collectAsStateWithLifecycle()
     var actionTarget by remember { mutableStateOf<Conversation?>(null) }
     // R1-W2H D24 - same export share hand-off as the main tab.
-    var pendingShareFile by remember { mutableStateOf<String?>(null) }
+    var pendingShareFile by remember { mutableStateOf<ChatExportShare?>(null) }
     val snackbar = remember { SnackbarHostState() }
     val haptics = app.pulse.ui.rememberGatedHaptics()
     val context = LocalContext.current
@@ -743,21 +734,23 @@ fun ArchivedScreen(
     }
     LaunchedEffect(notice) {
         val n = notice ?: return@LaunchedEffect
-        // R1-W2H D24 - intercept the export-success notice (see ChatsScreen).
-        n.text.removePrefix(EXPORT_NOTICE_PREFIX).takeIf { it != n.text }?.let { fileName ->
-            pendingShareFile = File(context.cacheDir, "exports/$fileName").absolutePath
-        }
+        n.export?.let { pendingShareFile = it }
         snackbar.showSnackbar(n.text, withDismissAction = false)
         viewModel.consumeNotice()
     }
     // R1-W2H D24 - same ACTION_SEND chooser launch as the main tab.
     LaunchedEffect(pendingShareFile) {
-        val path = pendingShareFile ?: return@LaunchedEffect
+        val export = pendingShareFile ?: return@LaunchedEffect
         pendingShareFile = null
-        val file = File(path)
-        if (!file.exists()) return@LaunchedEffect
+        val file = File(context.cacheDir, "exports/${export.fileName}")
+        if (!export.isCurrent()) {
+            file.delete()
+            return@LaunchedEffect
+        }
+        if (!file.isFile) return@LaunchedEffect
         runCatching {
-            context.startActivity(MediaSupport.buildShareIntent(context, path, "text/plain", null))
+            if (export.isCurrent()) context.startActivity(MediaSupport.buildShareIntent(context, file.absolutePath, "text/plain", null))
+            else file.delete()
         }
     }
 

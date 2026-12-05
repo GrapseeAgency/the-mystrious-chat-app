@@ -6811,9 +6811,23 @@ class PulseRepositoryImpl constructor(
             presentationScope=roomId to topicId,onFreshDeletion={newlyConfirmed=true}).map{newlyConfirmed}
     }
 
-    override suspend fun exportChat(conversationId: String): Result<String> = withContext(Dispatchers.IO) {
-        val owner = viewerId ?: return@withContext Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+    override fun boundChatExports(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override val viewerId: String get() = binding.account.owner
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundChatExports(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun exportChat(conversationId: String): Result<String> = exportBoundChat(conversationId, binding)
+        }
+    }
+
+    override suspend fun exportChat(conversationId: String): Result<String> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in export session"))
+        return exportBoundChat(conversationId, binding)
+    }
+
+    private suspend fun exportBoundChat(conversationId: String, binding: SignedGatewayBinding): Result<String> = withContext(Dispatchers.IO) {
+        requireSignedRoomRead(binding)
         if (!historyActions.add(conversationId)) return@withContext Result.failure(IllegalStateException("An export or clear is already running for this chat."))
         var output: File? = null
         try {
@@ -6829,9 +6843,9 @@ class PulseRepositoryImpl constructor(
                 writer.appendLine()
                 var exported = 0L
                 app.pulse.data.remote.CompleteHistory.stream(conversationId, fetch = { cursor ->
-                    requireConversationOwner(owner, epoch)
-                    val response = api.exportPage(conversationId, cursor)
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
+                    val response = inSignedGateway(binding) { it.exportPage(conversationId, cursor, binding.account.owner) }
+                    requireSignedRoomRead(binding)
                     when (response) {
                         is PulseResult.Success -> response.value
                         is PulseResult.Failure -> throw apiExceptionOf(response)
@@ -6839,7 +6853,7 @@ class PulseRepositoryImpl constructor(
                 }) { rows ->
                     for (row in rows) {
                         kotlin.coroutines.coroutineContext.ensureActive()
-                        requireConversationOwner(owner, epoch)
+                        requireSignedRoomRead(binding)
                         val m = row.toDomain()
                         if (m.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) continue
                         val body = when { m.isDeleted -> "(message deleted)"; m.viewOnce -> "(view-once message)"; else -> m.body }
@@ -6852,7 +6866,7 @@ class PulseRepositoryImpl constructor(
                 writer.appendLine()
                 writer.appendLine("Messages exported: $exported")
             }
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             kotlin.coroutines.coroutineContext.ensureActive()
             Result.success(fileName)
         } catch (cancelled: kotlinx.coroutines.CancellationException) {

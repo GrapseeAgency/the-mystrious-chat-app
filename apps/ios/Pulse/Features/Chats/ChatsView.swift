@@ -2275,7 +2275,13 @@ private struct ChatActionSheet: View {
     @State private var confirmClear = false
     @State private var exportPending = false
     @State private var clearPending = false
+    private struct ExportScope {
+        let client: PulseAPIClient
+        let store: PulseStore?
+        let generation: UUID
+    }
     @State private var shareURL: URL?
+    @State private var exportScope: ExportScope?
     @State private var bulkTask: Task<Void, Never>?
     @State private var bulkError: String?
 
@@ -2337,13 +2343,17 @@ private struct ChatActionSheet: View {
         } message: {
             Text("This deletes your eligible messages for everyone. Older messages and other people’s messages stay. This can’t be undone. Closing stops further requests, but confirmed deletions remain.")
         }
-        .sheet(isPresented: Binding(get: { shareURL != nil }, set: { if !$0 { shareURL = nil } })) {
-            if let shareURL {
+        .sheet(isPresented: Binding(get: { shareURL != nil }, set: { if !$0 { shareURL = nil; exportScope = nil } })) {
+            if let shareURL, let exportScope,
+               session.ownsSignedRoomRead(exportScope.client, generation: exportScope.generation, store: exportScope.store) {
                 ActivityShareSheet(items: [shareURL])
+            } else {
+                Text("This chat export is no longer available.")
+                    .onAppear { discardQueuedExport() }
             }
         }
         .onAppear { view = .actions }
-        .onChange(of: session.sessionGeneration) { _ in bulkTask?.cancel(); shareURL = nil; dismiss() }
+        .onChange(of: session.sessionGeneration) { _ in bulkTask?.cancel(); discardQueuedExport(); dismiss() }
         .onDisappear { bulkTask?.cancel() }
     }
 
@@ -2591,7 +2601,9 @@ private struct ChatActionSheet: View {
     @MainActor private func exportChat() async {
         guard session.ready, session.viewer != nil else { return }
         Self.sweepStaleExports()
-        let epoch = session.sessionGeneration, client = session.api
+        let epoch = session.sessionGeneration, client = session.api, store = session.store
+        func current() -> Bool { session.ownsSignedRoomRead(client, generation: epoch, store: store) }
+        guard current() else { return }
         var output: URL?
         var accepted = false
         defer { if !accepted, let output { try? FileManager.default.removeItem(at: output.deletingLastPathComponent()) } }
@@ -2611,9 +2623,9 @@ private struct ChatActionSheet: View {
             let formatter = DateFormatter()
             formatter.dateFormat = "yyyy-MM-dd HH:mm"
             var count = 0
-            try await client.streamHistory(conversationId: conversation.id) { rows in
+            try await client.streamHistory(conversationId: conversation.id, isCurrent: current) { rows in
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch else { throw CancellationError() }
+                guard current() else { throw CancellationError() }
                 for message in rows where PulseRemediationLogic.isAlive(message.expiresAt) {
                     let who = message.anon == true ? (message.anonAlias ?? "Anonymous") : (message.sender?.name ?? "Unknown")
                     try write("[\(formatter.string(from: PulseFormat.date(message.createdAt) ?? Date()))] \(who): \(Self.transcriptBody(message))\n")
@@ -2624,19 +2636,24 @@ private struct ChatActionSheet: View {
             try handle.synchronize()
             try handle.close()
             try Task.checkCancellation()
-            guard session.sessionGeneration == epoch else { return }
+            guard current() else { return }
             accepted = true
+            exportScope = ExportScope(client: client, store: store, generation: epoch)
             shareURL = fileURL
             session.toasts.show("Chat exported - Saved \(fileURL.lastPathComponent)")
         } catch is CancellationError { return } catch {
-            guard session.sessionGeneration == epoch else { return }
+            guard current() else { return }
             bulkError = RoomViewModel.describe(error)
         }
     }
 
-    /// Section-5 "Copies outside message storage": a SHARED export used to
-    /// survive in tmp forever. Every export run first sweeps prior export
-    /// copies (24h TTL) so the newest share cannot become a shadow archive.
+    @MainActor private func discardQueuedExport() {
+        if let shareURL { try? FileManager.default.removeItem(at: shareURL.deletingLastPathComponent()) }
+        shareURL = nil
+        exportScope = nil
+    }
+
+    /// Sweep older temporary copies before creating a fresh export.
     private static func sweepStaleExports() {
         let files = (try? FileManager.default.contentsOfDirectory(
             at: FileManager.default.temporaryDirectory, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []

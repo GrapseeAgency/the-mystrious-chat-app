@@ -103,7 +103,7 @@ func(s *server) nativeExportPage(w http.ResponseWriter,r *http.Request)error{
  if !allowed{return fail(http.StatusNotFound,"Conversation unavailable.")}
 
  out:=[]map[string]any{}
- result:=map[string]any{"exportVersion":1,"syncVersion":1,"messages":out,"hasMore":false,"total":0,"nextSyncCursor":nil,"exportPosition":nil}
+ result:=map[string]any{"exportVersion":1,"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"syncVersion":1,"messages":out,"hasMore":false,"total":0,"nextSyncCursor":nil,"exportPosition":nil}
  var cursor nativeExportCursor
  if q.Has("cursor"){
   cursor,err=s.readNativeExportCursor(q.Get("cursor"),owner,room)

@@ -615,6 +615,7 @@ interface PulseRepository {
         deleteMessage(messageId).map { false }
 
     /** Export the room transcript to a .txt file in app cache - returns the file name. */
+    fun boundChatExports(): PulseRepository? = this
     suspend fun exportChat(conversationId: String): Result<String>
 
     /** Soft-delete MY OWN non-deleted messages sequentially - returns the cleared count. */
