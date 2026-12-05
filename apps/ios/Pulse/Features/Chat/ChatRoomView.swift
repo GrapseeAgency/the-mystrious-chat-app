@@ -1280,7 +1280,7 @@ private struct RoomContent: View {
 
     private var chatBodyStyled9: some View {
         chatBodyStyled8
-        .sheet(isPresented: $wave7.kanbanOpen) {
+        .sheet(isPresented: $wave7.kanbanOpen, onDismiss: { wave7.kanbanSourceMessage = nil }) {
             let roomAPI = session.api
             let epoch = session.sessionGeneration
             let room = conversation.id

@@ -2198,7 +2198,7 @@ fun ChatRoomScreen(
                     binding?.editReviewedKanban(card, title = title, assigneeId = assignee, clearAssignee = clear, column = lane)?.isSuccess == true
                 },
                 onDeleteCard = { card -> binding?.deleteReviewedKanban(card)?.isSuccess == true },
-                onDismiss = { viewModel.kanbanOpen = false },
+                onDismiss = { viewModel.closeKanban() },
             )
         }
     }

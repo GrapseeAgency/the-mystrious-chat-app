@@ -1042,6 +1042,32 @@ struct AnuxeveProfileScene: View {
     @GestureState private var drag: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @State private var sceneDate = Date()
+    @State private var clockRevision = 0
+
+    private enum DayPhase: Equatable {
+        case morning, daylight, dusk, night
+
+        static func at(_ date: Date) -> Self {
+            switch Calendar.autoupdatingCurrent.component(.hour, from: date) {
+            case 7..<10: return .morning
+            case .daylight: return .daylight
+            case 17..<20: return .dusk
+            default: return .night
+            }
+        }
+
+        static func nextBoundary(after date: Date) -> Date? {
+            let calendar = Calendar.autoupdatingCurrent
+            return [7, 10, 17, 20].compactMap { hour in
+                calendar.nextDate(after: date, matching: DateComponents(hour: hour, minute: 0, second: 0),
+                    matchingPolicy: .nextTime, repeatedTimePolicy: .first, direction: .forward)
+            }.min()
+        }
+    }
+
+    private struct SceneClockKey: Hashable { let active: Bool; let revision: Int }
+
 
     private var panning: Bool {
         interactive && theme != "classic" && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
@@ -1054,17 +1080,18 @@ struct AnuxeveProfileScene: View {
         let canPan = panning
         let settled = pan
         let moving = drag
-        TimelineView(.periodic(from: .now, by: 30)) { timeline in
-            let hour = Calendar.autoupdatingCurrent.component(.hour, from: timeline.date)
+        let dayPart = DayPhase.at(sceneDate)
+        let clockKey = SceneClockKey(active: scenePhase == .active, revision: clockRevision)
+        Group {
             let palette: [UInt32] = {
-                switch hour {
-                case 5..<10: return [0x688A9E, 0xF5C58A, 0x577868, 0x294C49, 0xFFF1BA]
-                case 10..<17: return [0x5593BF, 0xC6E2DC, 0x729C89, 0x416C60, 0xFFF8D4]
-                case 17..<21: return [0x594E79, 0xED9D68, 0x825965, 0x393D52, 0xFFDDAA]
-                default: return [0x101B36, 0x344765, 0x34465A, 0x192C3E, 0xE8ECDC]
+                switch dayPart {
+                case .morning: return [0x688A9E, 0xF5C58A, 0x577868, 0x294C49, 0xFFF1BA]
+                case .daylight: return [0x5593BF, 0xC6E2DC, 0x729C89, 0x416C60, 0xFFF8D4]
+                case .dusk: return [0x594E79, 0xED9D68, 0x825965, 0x393D52, 0xFFDDAA]
+                case .night: return [0x101B36, 0x344765, 0x34465A, 0x192C3E, 0xE8ECDC]
                 }
             }()
-            let night = !(5..<21).contains(hour)
+            let night = dayPart == .night
             let animated = allowsMotion && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
             ZStack {
                 LinearGradient(colors: [color(palette[0]), color(palette[1])], startPoint: .top, endPoint: .bottom)
@@ -1080,11 +1107,11 @@ struct AnuxeveProfileScene: View {
                     let w = size.width, h = size.height, scale = min(w/360, h/132)
                     func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
                     let center: CGPoint = {
-                        switch hour {
-                        case 5..<10: return pt(0.306,0.447)
-                        case 10..<17: return pt(0.5,0.182)
-                        case 17..<21: return pt(0.667,0.568)
-                        default:
+                        switch dayPart {
+                        case .morning: return pt(0.306,0.447)
+                        case .daylight: return pt(0.5,0.182)
+                        case .dusk: return pt(0.667,0.568)
+                        case .night:
                             let moon = pt(0.675,0.235)
                             return CGPoint(x:moon.x + CGFloat(sin(phase * 0.38)) * 3 * scale,
                                            y:moon.y + CGFloat(sin(phase * 0.59)) * 2 * scale)
@@ -1150,6 +1177,22 @@ struct AnuxeveProfileScene: View {
             }
             .clipped()
         }
+        .task(id: clockKey) {
+            guard clockKey.active else { return }
+            while !Task.isCancelled {
+                let now = Date()
+                sceneDate = now
+                let seconds = DayPhase.nextBoundary(after: now)?.timeIntervalSince(now) ?? 60
+                do { try await Task.sleep(nanoseconds: UInt64(max(0.001, min(seconds, 86_400)) * 1_000_000_000)) }
+                catch { return }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            sceneDate = Date(); clockRevision += 1
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            sceneDate = Date(); clockRevision += 1
+        }
         .contentShape(Rectangle())
         .simultaneousGesture(DragGesture(minimumDistance: 12)
             .updating($drag) { value, state, _ in
@@ -1162,7 +1205,8 @@ struct AnuxeveProfileScene: View {
                     pan = min(0.04, max(-0.04, pan + value.translation.width / 1600))
                 }
             })
-        .accessibilityLabel("Interactive profile scene")
+        .accessibilityLabel(interactive ? "Interactive profile scene" : "Profile scene")
+        .accessibilityValue(dayPart == .night ? "Night" : "Daylight")
         .accessibilityActions {
             if panning {
                 Button("Look left") { pan = min(0.04, pan + 0.02) }

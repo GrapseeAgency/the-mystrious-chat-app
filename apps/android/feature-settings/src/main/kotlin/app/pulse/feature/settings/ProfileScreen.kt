@@ -230,7 +230,7 @@ fun ProfileScreen(
         // A legacy device-global file has no trustworthy owner. Only show
         // the signed profile's current server-authorized cover here.
         val coverPath = viewer?.coverImage
-        if (viewer != null && viewer.id == viewerId && !coverPath.isNullOrBlank()) {
+        if (viewer != null && viewer.id == viewerId) {
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -238,7 +238,8 @@ fun ProfileScreen(
                     .clip(RoundedCornerShape(24.dp))
                     .border(1.dp, EmberPalette.Hairline, RoundedCornerShape(24.dp)),
             ) {
-                ProtectedProfileCover(viewModel.profileCoverRepository, viewer.id, coverPath, "Your cover picture")
+                if (coverPath.isNullOrBlank()) app.pulse.ui.TimeAwareProfileScene()
+                else ProtectedProfileCover(viewModel.profileCoverRepository, viewer.id, coverPath, "Your cover picture")
                 Box(
                     Modifier
                         .fillMaxSize()

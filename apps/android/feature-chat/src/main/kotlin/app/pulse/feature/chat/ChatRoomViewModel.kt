@@ -1787,6 +1787,12 @@ class ChatRoomViewModel @Inject constructor(
     fun openGame() { gameOpen = true }
     fun openTournament() { tournamentOpen = true }
     fun openKanban() { kanbanOpen = true }
+    fun closeKanban() {
+        kanbanOpen = false
+        kanbanSourceMessage = null
+        kanbanSourceTitle = null
+    }
+
     fun openWhiteboard() { whiteboardOpen = true }
     fun whiteboardSession(scope: kotlinx.coroutines.CoroutineScope, viewer: String) =
         app.pulse.domain.model.WhiteboardSession.signed(scope, repo, conversationId, viewer)
