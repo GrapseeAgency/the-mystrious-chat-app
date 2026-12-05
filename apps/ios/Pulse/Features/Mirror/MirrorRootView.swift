@@ -4137,14 +4137,21 @@ struct MirrorRoomSheetView: View {
                     }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     ForEach(memberRows, id: \.id) { member in
-                        MirrorPanelUserRow(
-                            name: member.name,
-                            color: member.color,
-                            isGroup: false,
-                            id: member.id,
-                            subtitle: member.id == session.api.userId ? "you" : "",
-                            onTap: {}
-                        )
+                        HStack {
+                            MirrorPanelUserRow(
+                                name: member.name,
+                                color: member.color,
+                                isGroup: false,
+                                id: member.id,
+                                subtitle: member.id == session.api.userId ? "you" : (member.role == "admin" ? "Admin" : ""),
+                                onTap: {}
+                            )
+                            if row.isGroup, row.id.hasPrefix("g_"), member.id != session.viewer?.id,
+                               ["admin", "member"].contains(member.role ?? ""),
+                               memberRows.contains(where: { $0.id == session.viewer?.id && $0.role == "admin" }) {
+                                MirrorNativeMemberActions(session: session, room: row.id, member: member, onChanged: onSent)
+                            }
+                        }
                     }
                 }
             }

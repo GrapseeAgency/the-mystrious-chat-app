@@ -235,25 +235,42 @@ class GroupInfoViewModel @Inject constructor(
         }
     }
 
-    fun setRole(userId: String, promote: Boolean) {
-        viewModelScope.launch {
-            runCatching { repo.setMemberRole(conversationId, userId, promote) }
-                .onSuccess {
-                    notify(if (promote) "Promoted to admin" else "Demoted to member")
-                    load()
-                }
-                .onFailure { notify(it.message ?: "Couldn't update the role", isError = true) }
-        }
-    }
+    private val _memberChangeBusy = MutableStateFlow(false)
+    val memberChangeBusy: StateFlow<Boolean> = _memberChangeBusy.asStateFlow()
 
-    fun kick(userId: String) {
+    fun setRole(member: ConversationMember, promote: Boolean) =
+        changeMember(member, if (promote) "admin" else "member")
+
+    fun kick(member: ConversationMember) = changeMember(member, null)
+
+    private fun changeMember(member: ConversationMember, next: String?) {
+        val native = conversationId.startsWith("g_")
+        val previous = member.role
+        val signed = (if (native) repo.boundReviewedGroupMembers() else repo.boundToCurrentAccount()) ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
+        fun owns() = repo.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch
+        if (_memberChangeBusy.value || _state.value.meta?.isAdmin != true || metaReviewEpoch != epoch || !owns()) return
+        _memberChangeBusy.value = true
         viewModelScope.launch {
-            runCatching { repo.kickMember(conversationId, userId) }
-                .onSuccess {
-                    notify("Removed from the group")
+            try {
+                if (!owns()) return@launch
+                if (native) {
+                    signed.reviewedGroupMemberChange(conversationId, member.id,
+                        requireNotNull(previous) { "Review this member's current role." }, next).getOrThrow()
+                } else if (next == null) signed.kickMember(conversationId, member.id).getOrThrow()
+                else signed.setMemberRole(conversationId, member.id, next == "admin").getOrThrow()
+                if (owns()) {
+                    notify(when (next) { "admin" -> "Promoted to admin"; "member" -> "Demoted to member"; else -> "Removed from the group" })
                     load()
                 }
-                .onFailure { notify(it.message ?: "Couldn't remove the member", isError = true) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                if (owns()) {
+                    notify(failure.message ?: "The member change wasn't confirmed. Review the current roster.", isError = true)
+                    load()
+                }
+            } finally { _memberChangeBusy.value = false }
         }
     }
 
@@ -263,8 +280,8 @@ class GroupInfoViewModel @Inject constructor(
     fun createInvite(regenerate: Boolean) {
         val reviewed = _state.value.meta?.inviteCode
         runInviteChange { signed ->
-            signed.createReviewedGroupInvite(conversationId, regenerate, reviewed).getOrThrow()
-            if (regenerate) "Invite link replaced. The old link no longer works." else "Invite link ready."
+            val next = signed.createReviewedGroupInvite(conversationId, regenerate, reviewed).getOrThrow()
+            next to (if (regenerate) "Invite link replaced. The old link no longer works." else "Invite link ready.")
         }
     }
 
@@ -272,11 +289,11 @@ class GroupInfoViewModel @Inject constructor(
         if (_state.value.meta?.inviteCode != reviewed) return
         runInviteChange { signed ->
             signed.revokeReviewedGroupInvite(conversationId, reviewed).getOrThrow()
-            "Invite link disabled."
+            null to "Invite link disabled."
         }
     }
 
-    private fun runInviteChange(action: suspend (PulseRepository) -> String) {
+    private fun runInviteChange(action: suspend (PulseRepository) -> Pair<String?, String>) {
         val signed = repo.boundGroupInvites() ?: return
         val epoch = signed.attachmentSessionKey() ?: return
         if (_inviteBusy.value || _state.value.meta?.isAdmin != true || metaReviewEpoch != epoch) return
@@ -284,12 +301,16 @@ class GroupInfoViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 if (repo.attachmentSessionKey() != epoch) return@launch
-                val message = action(signed)
-                if (repo.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch) { notify(message); load() }
+                val (next, message) = action(signed)
+                if (repo.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch) {
+                    _state.value = _state.value.copy(meta = _state.value.meta?.copy(inviteCode = next))
+                    notify(message); load()
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
                 if (repo.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch) {
+                    _state.value = _state.value.copy(meta = _state.value.meta?.copy(inviteCode = null))
                     notify(failure.message ?: "The link change was not confirmed.", isError = true)
                     load()
                 }
@@ -647,6 +668,7 @@ fun GroupInfoScreen(
     val webhooks by viewModel.webhooks.collectAsStateWithLifecycle()
     val photoBusy by viewModel.photoBusy.collectAsStateWithLifecycle()
     val inviteBusy by viewModel.inviteBusy.collectAsStateWithLifecycle()
+    val memberChangeBusy by viewModel.memberChangeBusy.collectAsStateWithLifecycle()
     var revokeInviteCode by remember(viewModel.conversationId) { mutableStateOf<String?>(null) }
     revokeInviteCode?.let { reviewed ->
         AlertDialog(onDismissRequest = { revokeInviteCode = null },
@@ -1179,16 +1201,16 @@ fun GroupInfoScreen(
                             }
                         }
                         // Admin-only governance on OTHERS - hidden by role (web parity).
-                        if (isAdmin && !isMe) {
+                        if (isAdmin && !isMe && (!viewModel.conversationId.startsWith("g_") || member.role in setOf("admin", "member"))) {
                             if (member.role == "admin") {
-                                TextButton(onClick = { viewModel.setRole(member.id, promote = false) }) {
+                                TextButton(enabled = !memberChangeBusy, onClick = { viewModel.setRole(member, promote = false) }) {
                                     Text("Demote", fontSize = 12.sp)
                                 }
                             } else {
-                                TextButton(onClick = { viewModel.setRole(member.id, promote = true) }) {
+                                TextButton(enabled = !memberChangeBusy, onClick = { viewModel.setRole(member, promote = true) }) {
                                     Text("Promote", fontSize = 12.sp)
                                 }
-                                IconButton(onClick = { kickTarget = member }) {
+                                IconButton(enabled = !memberChangeBusy, onClick = { kickTarget = member }) {
                                     Icon(
                                         PulseIcons.PersonRemove,
                                         contentDescription = "Remove ${member.name}",
@@ -1331,11 +1353,13 @@ fun GroupInfoScreen(
         AlertDialog(
             onDismissRequest = { kickTarget = null },
             title = { Text("Remove ${member.name}?") },
-            text = { Text("They can rejoin later with an invite link.") },
+            text = { Text(if (viewModel.conversationId.startsWith("g_"))
+                "They will lose access to this group and cannot rejoin with a link."
+                else "They will lose access to this group.") },
             confirmButton = {
                 TextButton(onClick = {
                     kickTarget = null
-                    viewModel.kick(member.id)
+                    viewModel.kick(member)
                 }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = { TextButton(onClick = { kickTarget = null }) { Text("Cancel") } },

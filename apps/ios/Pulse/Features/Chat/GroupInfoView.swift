@@ -69,6 +69,8 @@ struct GroupInfoView: View {
         var id: String { memberId }
         let memberId: String
         let memberName: String
+        let previousRole: String?
+        let scope: PulseProfileSignedScope?
         let kind: Kind
         enum Kind { case promote, demote, kick }
     }
@@ -663,7 +665,9 @@ struct GroupInfoView: View {
             }
             Button("Cancel", role: .cancel) { confirmAction = nil }
         } message: {
-            Text(confirmAction?.kind.dialogMessage ?? "")
+            Text(conversation.id.hasPrefix("g_") && confirmAction?.kind == .kick
+                ? "They will lose access to this group and cannot rejoin with a link."
+                : (confirmAction?.kind.dialogMessage ?? ""))
         }
         .alert("Leave \"\(detail.name ?? "group")\"?", isPresented: $leaveOpen) {
             Button("Leave group", role: .destructive) { leave() }
@@ -698,9 +702,9 @@ struct GroupInfoView: View {
             guard isAdmin, member.id != viewerId else { return }
             PulseHaptics.tap()
             if member.role == "admin" {
-                confirmAction = .init(memberId: member.id, memberName: member.name, kind: .demote)
+                reviewMember(member, kind: .demote)
             } else {
-                confirmAction = .init(memberId: member.id, memberName: member.name, kind: .promote)
+                reviewMember(member, kind: .promote)
             }
         } label: {
             HStack(spacing: 12) {
@@ -736,7 +740,7 @@ struct GroupInfoView: View {
                 // (kicking admins is rejected server-side; web hides it too)
                 if isAdmin, member.role != "admin", member.id != viewerId {
                     Button {
-                        confirmAction = .init(memberId: member.id, memberName: member.name, kind: .kick)
+                        reviewMember(member, kind: .kick)
                     } label: {
                         Image(systemName: "minus.circle.fill")
                             .font(.system(size: 20))
@@ -846,9 +850,41 @@ struct GroupInfoView: View {
         })
     }
 
+    private func reviewMember(_ member: WireConversationMember, kind: MemberAction.Kind) {
+        let room = conversation.id
+        if room.hasPrefix("g_"), !["admin", "member"].contains(member.role ?? "") { return }
+        let original = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room)
+        if room.hasPrefix("g_") && original == nil { return }
+        confirmAction = .init(memberId: member.id, memberName: member.name, previousRole: member.role, scope: original, kind: kind)
+    }
+
     private func runMemberAction() {
         guard let action = confirmAction else { return }
         confirmAction = nil
+        if conversation.id.hasPrefix("g_") {
+            let room = conversation.id
+            guard let role = action.previousRole, let scope = action.scope else { return }
+            func ownsReview() -> Bool {
+                PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room) == scope &&
+                    PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
+            }
+            guard ownsReview() else { return }
+            let next: String? = action.kind == .kick ? nil : (action.kind == .promote ? "admin" : "member")
+            mutate(request: { api, _ in
+                guard ownsReview() else { throw CancellationError() }
+                return try await api.reviewedGroupMemberChange(room: room, member: action.memberId, previous: role, next: next)
+            }, apply: { result in
+                guard ownsReview() else { throw CancellationError() }
+                if let next, let result {
+                    try acceptDetail(result, notice: "\(action.memberName) is now \(next == "admin" ? "an admin" : "a member")")
+                } else {
+                    session.toasts.show("\(action.memberName) removed from the group")
+                    detail = nil; phase = .loading
+                    reloadDetail()
+                }
+            })
+            return
+        }
         switch action.kind {
         case .promote, .demote:
             let role = action.kind == .promote ? "admin" : "member"
@@ -1511,4 +1547,103 @@ struct MirrorNativeGroupInviteEditor: View {
         actionTask?.cancel(); actionTask = nil
         confirming = nil; code = nil; loaded = false
     }
+}
+
+
+/// Role changes from the Mirror roster use the same exact review as full
+/// group settings. One roster row cannot dispatch another member's action.
+@MainActor
+struct MirrorNativeMemberActions: View {
+    @ObservedObject var session: PulseSession
+    let room: String
+    let member: WireConversationMember
+    let onChanged: () -> Void
+
+    @Environment(\.scenePhase) private var phase
+    @State private var review: Review?
+    @State private var task: Task<Void, Never>?
+    @State private var ticket: UUID?
+    @State private var unavailable = false
+
+    private struct Review {
+        let scope: PulseProfileSignedScope
+        let memberId: String
+        let role: String
+        let next: String?
+    }
+    private var scope: PulseProfileSignedScope? {
+        guard session.ready,
+              PulseWalletOperations.gatewayKey(session.api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room)
+    }
+
+    var body: some View {
+        Menu {
+            if member.role == "member" {
+                Button("Promote to admin") { prepare("admin") }
+                Button("Remove member", role: .destructive) { prepare(nil) }
+            } else if member.role == "admin" {
+                Button("Demote to member") { prepare("member") }
+            }
+        } label: {
+            if ticket != nil { ProgressView().controlSize(.small) }
+            else { Image(systemName: "ellipsis.circle").accessibilityLabel("Manage \(member.name)") }
+        }
+        .disabled(ticket != nil || scope == nil || unavailable)
+        .confirmationDialog("Change \(member.name)’s membership?", isPresented: Binding(
+            get: { review != nil }, set: { if !$0 { review = nil } }
+        ), titleVisibility: .visible) {
+            if let review {
+                let label = review.next == nil ? "Remove member" : (review.next == "admin" ? "Promote to admin" : "Demote to member")
+                Button(label, role: review.next == "admin" ? nil : .destructive) { run(review) }
+            }
+            Button("Cancel", role: .cancel) { review = nil }
+        } message: {
+            if review?.next == nil { Text("They will lose access and cannot rejoin with a link.") }
+            else if review?.next == "admin" { Text("They will be able to manage this group.") }
+            else { Text("They will stay in the group but no longer be an admin.") }
+        }
+        .onChange(of: scope) { _, _ in retire(); unavailable = false }
+        .onChange(of: phase) { _, next in if next == .background { retire() } }
+        .onChange(of: member.role) { _, _ in review = nil; unavailable = false }
+        .onDisappear { retire() }
+    }
+
+    private func prepare(_ next: String?) {
+        guard let scope, let role = member.role, phase == .active, session.isForeground,
+              session.viewer?.id != member.id, ["admin", "member"].contains(role), ticket == nil else { return }
+        review = Review(scope: scope, memberId: member.id, role: role, next: next)
+    }
+
+    private func run(_ reviewed: Review) {
+        review = nil
+        guard scope == reviewed.scope, reviewed.memberId == member.id, reviewed.role == member.role,
+              phase == .active, session.isForeground, ticket == nil else { return }
+        let original = UUID(), client = session.api
+        ticket = original
+        task = Task { @MainActor in
+            defer { if ticket == original { task = nil; ticket = nil } }
+            func owns() -> Bool {
+                !Task.isCancelled && ticket == original && scope == reviewed.scope &&
+                    reviewed.memberId == member.id && phase != .background
+            }
+            do {
+                guard owns() else { return }
+                _ = try await client.reviewedGroupMemberChange(room: room, member: reviewed.memberId,
+                    previous: reviewed.role, next: reviewed.next)
+                guard owns() else { return }
+                unavailable = true // wait for a fresh roster, never reuse the old reviewed role
+                session.toasts.show(reviewed.next == nil ? "Removed from the group." : "Group role updated.")
+                session.noteInboxChanged()
+                onChanged()
+            } catch {
+                guard owns() else { return }
+                session.toasts.show(RoomViewModel.describe(error))
+                session.noteInboxChanged()
+                onChanged()
+            }
+        }
+    }
+
+    private func retire() { ticket = nil; review = nil; task?.cancel(); task = nil }
 }

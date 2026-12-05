@@ -4094,6 +4094,51 @@ public struct PulseAPIClient: Sendable {
         )
     }
 
+    func reviewedGroupMemberChange(room: String, member: String, previous: String, next: String?) async throws -> WireConversationSummary? {
+        guard authToken?.isEmpty == false, !userId.isEmpty, member != userId,
+              room.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil,
+              member.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil,
+              ["admin", "member"].contains(previous), next != previous,
+              next.map({ ["admin", "member"].contains($0) }) ?? (previous == "member") else {
+            throw Failure(kind: .validation, message: "Review this member's current role.")
+        }
+        var body: [String: Any] = ["requesterId": userId, "expectedRole": previous]
+        if let next { body["role"] = next }
+        let route = "/api/conversations/\(q(room))/members/\(q(member))"
+        let bytes: Data
+        if next == nil { bytes = try await deleteRaw(route, body: body, rejectsRedirects: true) }
+        else { bytes = try await patchRaw(route, body: body, rejectsRedirects: true) }
+        struct Proof: Decodable {
+            let version: Int
+            let ownerId: String
+            let roomId: String
+            let memberId: String
+            let previousRole: String
+            let role: String
+            let active: Bool
+        }
+        struct Verdict: Decodable {
+            let ok: Bool
+            let memberChange: Proof
+            let conversation: WireConversationSummary?
+        }
+        let result = try decoder.decode(Verdict.self, from: bytes)
+        let proof = result.memberChange
+        guard result.ok, proof.version == 1, proof.ownerId == userId, proof.roomId == room,
+              proof.memberId == member, proof.previousRole == previous, proof.role == (next ?? ""),
+              proof.active == (next != nil) else {
+            throw Failure(kind: .server, message: "The response did not match the reviewed member change.")
+        }
+        if let next {
+            guard let group = result.conversation, group.id == room, group.isGroup,
+                  group.members.contains(where: { $0.id == userId && $0.role == "admin" }),
+                  group.members.contains(where: { $0.id == member && $0.role == next }) else {
+                throw Failure(kind: .server, message: "The new group role could not be confirmed.")
+            }
+        }
+        return result.conversation
+    }
+
     /// DELETE /api/conversations/{id}/members { requesterId } - leave the
     /// group (last-admin succession server-side) → { ok, remainingMembers,
     /// promotedUserId? }.

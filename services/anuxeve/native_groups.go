@@ -72,9 +72,13 @@ func(s *server) nativeCreateGroup(w http.ResponseWriter,r *http.Request,owner st
 func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room");peer:=r.PathValue("peer")
  if !nativeGroupID(room){return fail(404,"Group unavailable.")}
- var b struct{RequesterID string `json:"requesterId"`;UserIDs []string `json:"userIds,omitempty"`;UserID string `json:"userId,omitempty"`;Role string `json:"role,omitempty"`;Action string `json:"action,omitempty"`}
+ var b struct{RequesterID string `json:"requesterId"`;UserIDs []string `json:"userIds,omitempty"`;UserID string `json:"userId,omitempty"`;Role string `json:"role,omitempty"`;Action string `json:"action,omitempty"`;ExpectedRole *string `json:"expectedRole,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.RequesterID!=owner{return fail(403,"Account mismatch.")}
  if peer==""{peer=b.UserID}
+ if b.ExpectedRole!=nil&&(!oneOf(*b.ExpectedRole,"admin","member")||
+  !oneOf(r.Method,"PATCH","DELETE")||peer==""||peer==owner){
+  return fail(400,"Review the target member and their current role.")
+ }
  lockIDs:=[]string{owner};if r.Method=="POST"{lockIDs,err=groupIDs(owner,b.UserIDs)}else if peer!=""&&peer!=owner{lockIDs,err=groupIDs(owner,[]string{peer})}
  if err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
@@ -84,6 +88,12 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
  var role string;if err=tx.QueryRowContext(ctx,"SELECT role FROM native_group_members WHERE room_id=$1 AND account_id=$2",room,owner).Scan(&role);err!=nil{return err}
  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_group_members WHERE room_id=$1 AND left_at IS NULL",room).Scan(&count);err!=nil{return err}
  added:=[]string{};var promoted *string
+ var reviewedChange map[string]any
+ confirmMember:=func(previous,current string,active bool){
+  if b.ExpectedRole==nil{return}
+  reviewedChange=map[string]any{"version":1,"ownerId":owner,"roomId":room,"memberId":peer,
+   "previousRole":previous,"role":current,"active":active}
+ }
  switch r.Method{
  case "POST":
   if role!="admin"{return fail(403,"Group admin required.")}
@@ -102,17 +112,21 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
   next:=b.Role;if b.Action=="promote"{next="admin"}else if b.Action=="demote"{next="member"}
   if !oneOf(next,"admin","member"){return fail(400,"Invalid role.")}
   var old string;if err=tx.QueryRowContext(ctx,"SELECT role FROM native_group_members WHERE room_id=$1 AND account_id=$2 AND left_at IS NULL",room,peer).Scan(&old);errors.Is(err,sql.ErrNoRows){return fail(404,"Member unavailable.")};if err!=nil{return err}
+  if b.ExpectedRole!=nil&&(old!=*b.ExpectedRole||old==next){return fail(409,"The member's role changed. Review the current group roster.")}
   if old=="admin"&&next=="member"{var admins int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM native_group_members WHERE room_id=$1 AND role='admin' AND left_at IS NULL",room).Scan(&admins);err!=nil{return err};if admins<=1{return fail(409,"Keep at least one admin.")}}
   if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET role=$3 WHERE room_id=$1 AND account_id=$2",room,peer,next);err!=nil{return err}
+  confirmMember(old,next,true)
  case "DELETE":
   leave:=peer==""
   if leave{peer=owner}else if peer==owner||role!="admin"{return fail(403,"Use Leave group or request an admin.")}
   var targetRole string;var gone bool
   err=tx.QueryRowContext(ctx,"SELECT role,left_at IS NOT NULL FROM native_group_members WHERE room_id=$1 AND account_id=$2",room,peer).Scan(&targetRole,&gone)
   if errors.Is(err,sql.ErrNoRows){return fail(404,"Member unavailable.")};if err!=nil{return err}
+  if b.ExpectedRole!=nil&&(gone||targetRole!=*b.ExpectedRole){return fail(409,"This membership changed. Review the current group roster.")}
   if !gone{
    if !leave&&targetRole=="admin"{return fail(403,"Demote the member first.")}
    if _,err=tx.ExecContext(ctx,"UPDATE native_group_members SET left_at=now() WHERE room_id=$1 AND account_id=$2",room,peer);err!=nil{return err};count--
+   confirmMember(targetRole,"",false)
    for _,q:=range []string{"DELETE FROM room_reads WHERE room_id=$1 AND account_id=$2","DELETE FROM room_typing WHERE room_id=$1 AND account_id=$2","DELETE FROM room_attention WHERE room_id=$1 AND account_id=$2","DELETE FROM room_pins WHERE room_id=$1 AND account_id=$2","DELETE FROM native_room_screen_privacy WHERE room_id=$1 AND account_id=$2"}{if _,err=tx.ExecContext(ctx,q,room,peer);err!=nil{return err}}
    if count==0{
     if _,err=tx.ExecContext(ctx,"DELETE FROM native_group_photos WHERE room_id=$1",room);err!=nil{return err}
@@ -126,6 +140,7 @@ func(s *server) nativeGroupMembers(w http.ResponseWriter,r *http.Request)error{
  }
  if _,err=tx.ExecContext(ctx,"UPDATE rooms SET changed_at=now(),retirement_revision=retirement_revision+1 WHERE id=$1",room);err!=nil{return err}
  result:=map[string]any{"ok":true,"added":added,"remainingMembers":count,"promotedUserId":promoted}
+ if reviewedChange!=nil{result["memberChange"]=reviewedChange}
  if r.Method!="DELETE"{v,e:=nativeSummary(ctx,tx,room,owner);if e!=nil{return e};result["conversation"]=v}
  if err=tx.Commit();err!=nil{return err};respond(w,200,result);return nil
 }

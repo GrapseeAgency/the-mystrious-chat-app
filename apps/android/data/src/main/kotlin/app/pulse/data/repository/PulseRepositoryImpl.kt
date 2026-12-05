@@ -4801,6 +4801,29 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    override fun boundReviewedGroupMembers(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun reviewedGroupMemberChange(room: String, memberId: String, priorRole: String, role: String?): Result<Unit> {
+                val owner = binding.account.owner
+                if (!room.matches(Regex("g_[A-Za-z0-9_-]{1,126}")) || memberId == owner ||
+                    !memberId.matches(Regex("[A-Za-z0-9_-]{1,128}")) || priorRole !in setOf("admin", "member") ||
+                    (role == null && priorRole != "member") || (role != null && (role == priorRole || role !in setOf("admin", "member"))))
+                    return Result.failure(IllegalArgumentException("Review this member's current role."))
+                return when (val response = inSignedGateway(binding) {
+                    it.reviewedGroupMemberChange(room, owner, memberId, priorRole, role)
+                }) {
+                    is PulseResult.Success -> {
+                        scheduleConversationsRefresh()
+                        Result.success(Unit)
+                    }
+                    is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
+                }
+            }
+        }
+    }
+
     override suspend fun createGroupInvite(conversationId: String, regenerate: Boolean): Result<String> =
         createReviewedGroupInvite(conversationId, regenerate, null)
 

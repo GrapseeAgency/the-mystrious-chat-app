@@ -918,15 +918,19 @@ internal fun MirrorRoomInfoPage(
             try {
                 val note = if (revoke) {
                     signed.revokeReviewedGroupInvite(conversationId, requireNotNull(reviewed)).getOrThrow()
+                    if (owns()) meta = meta?.copy(inviteCode = null)
                     "Invite link disabled."
                 } else {
                     val code = signed.createReviewedGroupInvite(conversationId, reviewed != null, reviewed).getOrThrow()
-                    if (owns()) copyInvite(code)
+                    if (owns()) { meta = meta?.copy(inviteCode = code); copyInvite(code) }
                     if (reviewed != null) "New link copied. The old link no longer works." else "Invite link ready."
                 }
                 if (owns()) showNote(note, false)
             } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
-                if (owns()) showNote(failure.message ?: "The link change couldn't be confirmed.", true)
+                if (owns()) {
+                    meta = meta?.copy(inviteCode = null)
+                    showNote(failure.message ?: "The link change couldn't be confirmed.", true)
+                }
             } finally {
                 invitePending = false
                 if (owns()) { metaTicket++; refreshMeta(); onChanged() }
@@ -946,39 +950,30 @@ internal fun MirrorRoomInfoPage(
         )
     }
 
-    fun setMemberRole(userId: String, promote: Boolean) {
-        if (rolePendingId != null) return
+    fun changeReviewedMember(userId: String, previous: String?, next: String?) {
+        if (rolePendingId != null || meta?.isAdmin != true) return
+        val native = conversationId.startsWith("g_")
+        val signed = (if (native) repository.boundReviewedGroupMembers() else repository.boundToCurrentAccount()) ?: return
+        val original = signed.attachmentSessionKey() ?: return
+        fun owns() = signed.viewerId == viewerId && signed.attachmentSessionKey() == original && repository.attachmentSessionKey() == original
+        if (!owns()) return
         metaTicket++
         rolePendingId = userId
         scope.launch {
-            val res = repositoryResult { repository.setMemberRole(conversationId, userId, promote) }
-            metaTicket++
-            rolePendingId = null
-            res.onSuccess {
-                showNote(if (promote) "Promoted to admin" else "Role set to member", false)
-            }.onFailure {
-                showNote(it.message ?: "Could not update the role", true)
+            try {
+                if (native) signed.reviewedGroupMemberChange(conversationId, userId,
+                    requireNotNull(previous) { "Review this member's current role." }, next).getOrThrow()
+                else if (next == null) signed.kickMember(conversationId, userId).getOrThrow()
+                else signed.setMemberRole(conversationId, userId, next == "admin").getOrThrow()
+                if (owns()) showNote(when (next) {
+                    "admin" -> "Promoted to admin"; "member" -> "Role set to member"; else -> "Removed from the group"
+                }, false)
+            } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
+                if (owns()) showNote(failure.message ?: "The member change wasn't confirmed. Review the current roster.", true)
+            } finally {
+                rolePendingId = null
+                if (owns()) { metaTicket++; refreshMeta(); onChanged() }
             }
-            refreshMeta()
-            onChanged()
-        }
-    }
-
-    fun kickMember(userId: String) {
-        if (rolePendingId != null) return
-        metaTicket++
-        rolePendingId = userId
-        scope.launch {
-            val res = repositoryResult { repository.kickMember(conversationId, userId) }
-            metaTicket++
-            rolePendingId = null
-            res.onSuccess {
-                showNote("Removed from the group", false)
-            }.onFailure {
-                showNote(it.message ?: "Could not remove the member", true)
-            }
-            refreshMeta()
-            onChanged()
         }
     }
 
@@ -1964,7 +1959,8 @@ internal fun MirrorRoomInfoPage(
                                     member = member,
                                     isMe = isMe,
                                     online = presence.contains(member.id),
-                                    isAdminViewer = meta?.isAdmin == true && isGroup,
+                                    isAdminViewer = meta?.isAdmin == true && isGroup &&
+                                        (!conversationId.startsWith("g_") || member.role in setOf("admin", "member")),
                                     adminCount = adminCount,
                                     dirUser = directoryById[member.id],
                                     rolePending = rolePendingId != null,
@@ -1972,9 +1968,9 @@ internal fun MirrorRoomInfoPage(
                                     demoteArmed = demoteArmed,
                                     removeArmed = removeArmed,
                                     onOpenUser = { onOpenUser(member.id) },
-                                    onPromote = { setMemberRole(member.id, true) },
-                                    onDemote = { tapConfirm("demote", member.id) { setMemberRole(member.id, false) } },
-                                    onRemove = { tapConfirm("remove", member.id) { kickMember(member.id) } },
+                                    onPromote = { changeReviewedMember(member.id, member.role, "admin") },
+                                    onDemote = { tapConfirm("demote", member.id) { changeReviewedMember(member.id, member.role, "member") } },
+                                    onRemove = { tapConfirm("remove", member.id) { changeReviewedMember(member.id, member.role, null) } },
                                 )
                             }
                             if (visibleMembers.isEmpty() && members.isNotEmpty()) {

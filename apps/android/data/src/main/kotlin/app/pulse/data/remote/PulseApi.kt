@@ -4250,6 +4250,29 @@ class PulseApi(
             }
         }
 
+    suspend fun reviewedGroupMemberChange(room: String, owner: String, member: String, previous: String, next: String?): PulseResult<Unit> {
+        val base = "/api/conversations/" + java.net.URLEncoder.encode(room, "UTF-8") + "/members/" +
+            java.net.URLEncoder.encode(member, "UTF-8")
+        val body = buildJsonObject {
+            put("requesterId", owner)
+            put("expectedRole", previous)
+            if (next != null) put("role", next)
+        }
+        val verify: (String) -> Unit = { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("The membership change could not be confirmed.")
+            val receipt = root["memberChange"] as? JsonObject
+                ?: throw kotlinx.serialization.SerializationException("The membership receipt is missing.")
+            check(root["ok"] == JsonPrimitive(true) && receipt["version"] == JsonPrimitive(1) &&
+                receipt["ownerId"] == JsonPrimitive(owner) && receipt["roomId"] == JsonPrimitive(room) &&
+                receipt["memberId"] == JsonPrimitive(member) && receipt["previousRole"] == JsonPrimitive(previous) &&
+                receipt["active"] == JsonPrimitive(next != null) && receipt["role"] == JsonPrimitive(next.orEmpty())) {
+                "The response did not match the reviewed member change."
+            }
+        }
+        return if (next == null) deleteWithJson(base, body, verify) else patch(base, body, verify)
+    }
+
     /** DELETE /api/conversations/{id}/members/{userId} { requesterId } - kick a NON-admin member. */
     suspend fun kickMember(conversationId: String, requesterId: String, userId: String): PulseResult<GroupMutationAckDto> =
         deleteWithJson(
