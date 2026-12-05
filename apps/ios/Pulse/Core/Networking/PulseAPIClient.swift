@@ -341,17 +341,55 @@ public struct PulseAPIClient: Sendable {
     /// D47 delta-sync refreshes via `since` (only rows strictly newer).
     /// Pure query building lives in messagesPath so unit tests can pin the
     /// wire shape without network.
+    private struct RoomReadScope: Decodable {
+        let carriesScope: Bool
+        let version: Int?
+        let ownerId: String?
+        let conversationId: String?
+
+        enum CodingKeys: String, CodingKey { case historyScopeVersion, ownerId, conversationId }
+
+        init(from decoder: Decoder) throws {
+            let fields = try decoder.container(keyedBy: CodingKeys.self)
+            carriesScope = fields.contains(.historyScopeVersion) || fields.contains(.ownerId)
+            version = try fields.decodeIfPresent(Int.self, forKey: .historyScopeVersion)
+            ownerId = try fields.decodeIfPresent(String.self, forKey: .ownerId)
+            conversationId = try fields.decodeIfPresent(String.self, forKey: .conversationId)
+        }
+    }
+
+    private func signedRoomRead(_ path: String, conversationId: String, rejectsRedirects: Bool = true) async throws -> Data {
+        guard !conversationId.isEmpty, !userId.isEmpty, let authToken, !authToken.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in to refresh this chat.")
+        }
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.httpMethod = "GET"
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: rejectsRedirects)
+        // Older deployments do not echo the scope. Their replies still must
+        // come from this signed transport and pass endpoint-specific validation.
+        let scope = try decoder.decode(RoomReadScope.self, from: data)
+        guard !scope.carriesScope || (scope.version == 1 && scope.ownerId == userId && scope.conversationId == conversationId) else {
+            throw Failure(kind: .validation, message: "The response belongs to a different account or conversation.")
+        }
+        return data
+    }
+
     public func messageWindow(conversationId: String, anchorId: String? = nil, threadId: String? = nil,
                               before: WireMessageWindowPosition? = nil, after: WireMessageWindowPosition? = nil,
-                              center: WireMessageWindowPosition? = nil, rejectsRedirects: Bool = false) async throws -> WireMessageWindow {
+                              center: WireMessageWindowPosition? = nil, rejectsRedirects: Bool = true) async throws -> WireMessageWindow {
         var query = URLComponents()
         query.queryItems = [("messageId", anchorId), ("threadId", threadId),
             ("before", before?.createdAt), ("beforeId", before?.id),
-            ("after", after?.createdAt), ("afterId", after?.id), ("center", center?.createdAt), ("centerId", center?.id)].compactMap { key, value in
+            ("after", after?.createdAt), ("afterId", after?.id), ("center", center?.createdAt), ("centerId", center?.id), ("userId", userId)].compactMap { key, value in
                 value.map { URLQueryItem(name: key, value: $0) }
             }
         let page: WireMessageWindow
-        do { page = try await get("/api/conversations/\(conversationId)/message-window?\(query.percentEncodedQuery ?? "")", rejectsRedirects: rejectsRedirects) }
+        do {
+            let data = try await signedRoomRead("/api/conversations/\(q(conversationId))/message-window?\(query.percentEncodedQuery ?? "")",
+                                                conversationId: conversationId, rejectsRedirects: rejectsRedirects)
+            page = try decoder.decode(WireMessageWindow.self, from: data)
+        }
         catch let failure as Failure {
             if threadId != nil, [403, 404, 410].contains(failure.status ?? 0) {
                 let expected = failure.status == 403 ? "thread_access" : failure.status == 404 ? "thread_missing" : "thread_gone"
@@ -384,9 +422,13 @@ public struct PulseAPIClient: Sendable {
             throw Failure(kind: .validation, message: "Unexpected message window.")
         }
         if let root = page.threadId {
-            guard page.parent?.id == root, page.parent?.conversationId == conversationId, page.parent?.parentId == nil else {
+            guard let parent = page.parent, parent.id == root, !root.isEmpty, !root.hasPrefix("local_"),
+                  parent.conversationId == conversationId, parent.parentId == nil,
+                  !page.messages.contains(where: { $0.id == root }) else {
                 throw Failure(kind: .validation, message: "Unexpected thread parent.")
             }
+        } else if page.parent != nil {
+            throw Failure(kind: .validation, message: "Unexpected thread parent.")
         }
         return page
     }
@@ -402,14 +444,21 @@ public struct PulseAPIClient: Sendable {
         syncCursor: String? = nil,
         beforeId: String? = nil
     ) async throws -> WireMessagesPage {
-        try await get(Self.messagesPath(
-            conversationId: conversationId,
-            limit: limit,
-            before: before,
-            query: query,
-            topicId: topicId,
+        let path = Self.messagesPath(
+            conversationId: q(conversationId), limit: limit, before: before, query: query, topicId: topicId,
             since: since, syncFrom: syncFrom, syncCursor: syncCursor, beforeId: beforeId
-        ))
+        ) + "&userId=\(q(userId))"
+        let data = try await signedRoomRead(path, conversationId: conversationId)
+        let page = try decoder.decode(WireMessagesPage.self, from: data)
+        let topic = topicId?.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !page.hasMore || !page.messages.isEmpty,
+              Set(page.messages.map(\.id)).count == page.messages.count, page.messages.allSatisfy({
+            !$0.id.isEmpty && !$0.id.hasPrefix("local_") && $0.conversationId == conversationId &&
+                (topic == nil || topic == "" || $0.topicId == topic)
+        }) else {
+            throw Failure(kind: .validation, message: "The message page contains invalid or duplicate rows.")
+        }
+        return page
     }
 
     /// GET /api/conversations/{id}/messages?limit=&before=&q=&topicId=&since=
@@ -1087,14 +1136,12 @@ public struct PulseAPIClient: Sendable {
     /// GET /api/conversations/{id}?userId= - one conversation. The detail is
     /// a superset of the summary shape; the tolerant envelope handles both
     /// the {conversation: …} wrapper and the bare object.
-    public func conversationDetail(id: String, userId: String, rejectsRedirects: Bool = false) async throws -> WireConversationSummary {
+    public func conversationDetail(id: String, userId: String, rejectsRedirects: Bool = true) async throws -> WireConversationSummary {
         guard !id.isEmpty, !userId.isEmpty, userId == self.userId else {
             throw Failure(kind: .validation, message: "The room session changed. Reopen the chat before refreshing it.")
         }
-        var request = URLRequest(url: url("/api/conversations/\(q(id))?userId=\(q(userId))"),
-                                 cachePolicy: rejectsRedirects ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy)
-        request.httpMethod = "GET"
-        let data = try await send(request, rejectsRedirects: rejectsRedirects)
+        let data = try await signedRoomRead("/api/conversations/\(q(id))?userId=\(q(userId))",
+                                            conversationId: id, rejectsRedirects: rejectsRedirects)
         let detail = try WireConversationEnvelope.extract(from: data)
         guard detail.id == id, !userId.isEmpty, detail.members.contains(where: { $0.id == userId }) else {
             throw Failure(kind: .server, message: "The room response did not confirm your membership in this chat.")

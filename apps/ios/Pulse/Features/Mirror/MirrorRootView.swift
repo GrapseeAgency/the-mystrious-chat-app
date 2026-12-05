@@ -2879,18 +2879,18 @@ struct MirrorRoomView: View {
         guard session.ready, session.isForeground,
               session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID),
               let viewer = session.viewer?.id, session.api.userId == viewer else { return }
-        let api = session.api, epoch = session.sessionGeneration
+        let api = session.api, epoch = session.sessionGeneration, store = session.store
         receiptMembersRefresh.request {
-            guard !Task.isCancelled, session.isForeground, session.sessionGeneration == epoch,
+            guard !Task.isCancelled, session.isForeground, session.ownsSignedRoomRead(api, generation: epoch, store: store),
                   session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
             do {
                 let summary = try await api.conversationDetail(id: row.id, userId: viewer)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, summary.id == row.id,
+                guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store), summary.id == row.id,
                       session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
                 memberNames = summary.members.map { $0.name }
                 memberRows = summary.members
             } catch let failure as PulseAPIClient.Failure {
-                guard !Task.isCancelled, session.sessionGeneration == epoch,
+                guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store),
                       session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID),
                       [403, 404, 410].contains(failure.status ?? 0) else { return }
                 memberNames = []
@@ -2904,27 +2904,27 @@ struct MirrorRoomView: View {
         guard scenePhase == .active else { return false }
         scheduleReadMembersRefresh()
         guard let ticket = roomOperations.beginRead() else { return false }
-        let api = session.api
+        let api = session.api, store = session.store
         let generation = session.sessionGeneration
         let watermark = session.messageRevision
-        let snapshotRequest = session.store?.beginMessageSnapshot()
+        let snapshotRequest = store?.beginMessageSnapshot()
         do {
             let page = try await api.messages(conversationId: row.id)
-            guard roomOperations.accepts(ticket), generation == session.sessionGeneration else { return false }
-            let pending = try session.store.map { try PulseTextDelivery.pendingMessages(store: $0, conversationId: row.id) } ?? []
+            guard roomOperations.accepts(ticket), session.ownsSignedRoomRead(api, generation: generation, store: store) else { return false }
+            let pending = try store.map { try PulseTextDelivery.pendingMessages(store: $0, conversationId: row.id) } ?? []
             let eligible = page.messages.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
-            _ = try session.store?.mergeMessages(eligible, snapshotRequest: snapshotRequest)
-            let committed = try session.store?.currentMessageSnapshot(page.messages) ?? eligible
+            _ = try store?.mergeMessages(eligible, snapshotRequest: snapshotRequest)
+            let committed = try store?.currentMessageSnapshot(messages + page.messages) ?? eligible
             let next = PulseTextDelivery.timeline(committed, pending: pending)
-            messages = try session.store?.projectCachedQuotes(next) ?? next
+            messages = try store?.projectCachedQuotes(next) ?? next
             loadError = nil
         } catch {
-            if roomOperations.accepts(ticket), generation == session.sessionGeneration {
+            if roomOperations.accepts(ticket), session.ownsSignedRoomRead(api, generation: generation, store: store) {
                 loadError = "Could not refresh messages. Previous messages are kept."
             }
             return false
         }
-        return roomOperations.accepts(ticket) && generation == session.sessionGeneration
+        return roomOperations.accepts(ticket) && session.ownsSignedRoomRead(api, generation: generation, store: store)
     }
 
     // Keep the send affordance while an effect is armed, but require text:

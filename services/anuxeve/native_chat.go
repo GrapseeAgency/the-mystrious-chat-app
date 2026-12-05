@@ -218,7 +218,7 @@ func (s *server) nativeRoom(w http.ResponseWriter,r *http.Request)error{
   link,expiry,e:=s.groupInviteCodeForAdmin(ctx,tx,owner,room);if e!=nil{return e}
   if link!=""{v["inviteCode"]=link;v["inviteExpiresAt"]=expiry}
  }
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"conversation":v});return nil
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"conversation":v});return nil
 }
 func (s *server) nativeCreateRoom(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
@@ -267,7 +267,7 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
    if topic!=""{if err=requireNativeTopic(ctx,tx,room,topic);err!=nil{return err}}
    cursor.Room=room;cursor.Owner=owner;cursor.Topic=topic;cursor.From,err=time.Parse(time.RFC3339Nano,q.Get("syncFrom"));if err!=nil{return fail(400,"Invalid sync start.")}
    err=tx.QueryRowContext(ctx,"SELECT created_at,id FROM messages WHERE room_id=$1 AND created_at>=$2 AND ($3='' OR native_topic_id=$3) ORDER BY created_at DESC,id DESC LIMIT 1",room,cursor.From,topic).Scan(&cursor.UpperAt,&cursor.UpperID)
-   if errors.Is(err,sql.ErrNoRows){if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"messages":[]any{},"hasMore":false,"total":0,"syncVersion":1,"nextSyncCursor":nil});return nil};if err!=nil{return err}
+   if errors.Is(err,sql.ErrNoRows){if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"messages":[]any{},"hasMore":false,"total":0,"syncVersion":1,"nextSyncCursor":nil});return nil};if err!=nil{return err}
   }
   rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND created_at>=$2 AND (created_at,id)<=($3,$4) AND ($5='' OR (created_at,id)>($6,$5)) AND ($8='' OR native_topic_id=$8) ORDER BY created_at,id LIMIT $7",room,cursor.From,cursor.UpperAt,cursor.UpperID,cursor.AfterID,cursor.AfterAt,limit+1,topic)
  }else{
@@ -281,7 +281,7 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
  }
  if err!=nil{return err};items:=[]message{};for rows.Next(){v,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,v)};err=rows.Err();rows.Close();if err!=nil{return err}
  more:=len(items)>limit;if more{items=items[:limit]}
- result:=map[string]any{"hasMore":more};var total int64
+ result:=map[string]any{"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"hasMore":more};var total int64
  if syncMode{result["syncVersion"]=1;result["nextSyncCursor"]=nil;if more{last:=items[len(items)-1];cursor.AfterAt=last.CreatedAt;cursor.AfterID=last.ID;result["nextSyncCursor"]=s.encodeNativeSync(cursor)};total=int64(len(items))}else{
   for i,j:=0,len(items)-1;i<j;i,j=i+1,j-1{items[i],items[j]=items[j],items[i]}
   err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND ($2='' OR (NOT m.native_view_once AND "+liveMessage+" AND (strpos(lower(body),lower($2))>0 OR strpos(lower(coalesce(file_name,'')),lower($2))>0))) AND ($3='' OR native_topic_id=$3)",room,search,topic).Scan(&total);if err!=nil{return err}

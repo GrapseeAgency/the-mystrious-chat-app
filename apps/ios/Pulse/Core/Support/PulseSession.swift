@@ -400,6 +400,14 @@ public final class PulseSession: ObservableObject {
         (messageRevisions[id] ?? 0) <= revision
     }
 
+    /// A response belongs only to the original signed client and its cache,
+    /// including credential refreshes that do not replace the account.
+    func ownsSignedRoomRead(_ client: PulseAPIClient, generation: UUID, store: PulseStore?) -> Bool {
+        generation == sessionGeneration && viewer?.id == client.userId &&
+            client.authToken?.isEmpty == false && api.authToken == client.authToken &&
+            api.baseURL == client.baseURL && self.store === store
+    }
+
     private var threadValidationFence = PulseThreadValidationFence()
     private(set) var deniedThreadRoots: Set<String> = []
 
@@ -448,7 +456,7 @@ public final class PulseSession: ObservableObject {
 
     public func validatedThreadWindow(rootId: String, roomId: String, anchorId: String? = nil,
         before: WireMessageWindowPosition? = nil, after: WireMessageWindowPosition? = nil, center: WireMessageWindowPosition? = nil) async throws -> WireMessageWindow {
-        guard let store, let viewer, ready else { throw CancellationError() }
+        guard let store, ready else { throw CancellationError() }
         let ticket = threadValidationFence.begin(rootId), epoch = sessionGeneration, client = api, revision = messageRevision
         let snapshotRequest = store.beginMessageSnapshot()
         defer { threadValidationFence.finish(rootId, ticket) }
@@ -456,7 +464,7 @@ public final class PulseSession: ObservableObject {
             let page = try await client.messageWindow(conversationId: roomId, anchorId: anchorId, threadId: rootId, before: before, after: after, center: center)
             guard let parent = page.parent else { throw PulseAPIClient.Failure(kind: .validation, message: "Missing thread parent.") }
             try Task.checkCancellation()
-            guard epoch == sessionGeneration else { throw CancellationError() }
+            guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
             guard threadValidationFence.isCurrent(rootId, ticket) else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "A newer thread check superseded this one. Try again.", status: 409)
             }
@@ -477,7 +485,7 @@ public final class PulseSession: ObservableObject {
                 hasOlder: page.hasOlder, hasNewer: page.hasNewer, olderCursor: page.olderCursor, newerCursor: page.newerCursor)
         } catch {
             let unavailable = error is PulseStore.ThreadAccessError
-            if epoch == sessionGeneration, threadValidationFence.isCurrent(rootId, ticket),
+            if ownsSignedRoomRead(client, generation: epoch, store: store), threadValidationFence.isCurrent(rootId, ticket),
                unavailable || [403, 404, 410].contains((error as? PulseAPIClient.Failure)?.status ?? 0) {
                 deniedThreadRoots.insert(rootId)
                 try? store.denyThread(rootId: rootId) // memory still blocks this session if disk is unwritable
@@ -1345,22 +1353,23 @@ public final class PulseSession: ObservableObject {
 
     private func revalidateRoomHeadless(_ conversationId: String) async -> RoomRecovery {
         guard let store, let owner = viewer?.id else { return .deferred }
-        let epoch = sessionGeneration, client = api
+        let epoch = sessionGeneration, client = api, mode = goLiveMode
+        guard ownsSignedRoomRead(client, generation: epoch, store: store) else { return .deferred }
         let flight = epoch.uuidString + "|" + conversationId
         guard headlessRecoveryFlights.insert(flight).inserted else { return .deferred }
         defer { headlessRecoveryFlights.remove(flight) }
         do {
             guard try !store.isDmRetired(conversationId) else { return .complete }
             let key = try store.recoveryCheckpointKey(owner: owner,
-                gateway: client.baseURL.absoluteString + (goLiveMode ? "|go" : "|legacy"), conversationId: conversationId)
-            let from = try store.recoveryStart(conversationId: conversationId, go: goLiveMode)
-                ?? (goLiveMode ? PulseCompleteHistory.start : nil)
+                gateway: client.baseURL.absoluteString + (mode ? "|go" : "|legacy"), conversationId: conversationId)
+            let from = try store.recoveryStart(conversationId: conversationId, go: mode)
+                ?? (mode ? PulseCompleteHistory.start : nil)
             var cursor = try store.loadWave7Cache(key: key)?.json
             var seenCursors = Set<String>()
             if let cursor { seenCursors.insert(cursor) }
             for _ in 0..<6 {
                 try Task.checkCancellation()
-                guard sessionGeneration == epoch, viewer?.id == owner, isForeground else { return .deferred }
+                guard ownsSignedRoomRead(client, generation: epoch, store: store), goLiveMode == mode, isForeground else { return .deferred }
                 let watermark = messageRevision
                 let snapshotRequest = store.beginMessageSnapshot()
                 let page: WireMessagesPage
@@ -1370,15 +1379,15 @@ public final class PulseSession: ObservableObject {
                 } catch let failure as PulseAPIClient.Failure {
                     // A rotated signing key may invalidate an old Go cursor.
                     // Only an explicit cursor rejection permits restarting.
-                    if cursor != nil, goLiveMode, failure.status == 400,
+                    if cursor != nil, mode, failure.status == 400,
                        failure.message == "Invalid sync cursor.",
-                       sessionGeneration == epoch, viewer?.id == owner {
+                       ownsSignedRoomRead(client, generation: epoch, store: store), goLiveMode == mode {
                         try store.deleteWave7Cache(key: key)
                     }
                     throw failure
                 }
                 try Task.checkCancellation()
-                guard sessionGeneration == epoch, viewer?.id == owner, isForeground,
+                guard ownsSignedRoomRead(client, generation: epoch, store: store), goLiveMode == mode, isForeground,
                       try !store.isDmRetired(conversationId) else { return .deferred }
                 let syncing = from != nil || cursor != nil
                 guard !syncing || page.syncVersion == 1 else { return .deferred }
@@ -1394,7 +1403,7 @@ public final class PulseSession: ObservableObject {
                 let eligible = page.messages.filter { acceptsSyncMessage($0.id, startedAt: watermark) }
                 _ = try store.mergeRecoveryPage(eligible, snapshotRequest: snapshotRequest,
                     checkpointKey: key, expectedCursor: cursor, nextCursor: next,
-                    confirmingSendsFor: goLiveMode ? owner : nil
+                    confirmingSendsFor: mode ? owner : nil
                 ) { clientId, message in
                     self.outboxEvents.send(.delivered(message: message, conversationId: conversationId, clientId: clientId))
                 }

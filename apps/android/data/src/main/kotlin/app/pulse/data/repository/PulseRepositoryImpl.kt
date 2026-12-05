@@ -1808,24 +1808,35 @@ class PulseRepositoryImpl constructor(
 
     /** Request-start order is separate from mutation order: a page cannot
      * retire an edit/send ACK, but an older overlapping page cannot undo it. */
-    private suspend fun cacheFetchedMessages(rows: List<Message>, watermark: MessageFetchFence): List<Message> {
-        val stored = messageCacheMutex.withLock { cacheFetchedMessagesLocked(rows, watermark) }
+    private suspend fun cacheFetchedMessages(
+        rows: List<Message>, watermark: MessageFetchFence, binding: SignedGatewayBinding? = null,
+    ): List<Message> {
+        val stored = messageCacheMutex.withLock { cacheFetchedMessagesLocked(rows, watermark, binding) }
+        if (binding != null) requireSignedRoomRead(binding)
         requireConversationOwner(watermark.owner, watermark.epoch)
         return stored
     }
 
     /** Caller holds messageCacheMutex; nested Room transactions remain atomic. */
-    private suspend fun cacheFetchedMessagesLocked(rows: List<Message>, watermark: MessageFetchFence): List<Message> =
+    private suspend fun cacheFetchedMessagesLocked(
+        rows: List<Message>, watermark: MessageFetchFence, binding: SignedGatewayBinding? = null,
+    ): List<Message> =
         database.withTransaction {
             kotlin.coroutines.coroutineContext.ensureActive()
+            if (binding != null) requireSignedRoomRead(binding)
             requireConversationOwner(watermark.owner, watermark.epoch)
             val blockedRooms=rows.map{it.conversationId}.distinct().filter{dmRetired(it)}.toSet()
             val fresh = rows.filter { it.conversationId !in blockedRooms && acceptsMessageSnapshot(it.id, watermark) }
             messageDao.upsertAll(fresh.map { MessageEntity.from(it, reactionsJsonOf(it)) })
             val stored = rows.map { it.id }.distinct().chunked(400).flatMap { messageDao.byIds(it) }.associateBy { it.id }
+            if (binding != null) requireSignedRoomRead(binding)
             requireConversationOwner(watermark.owner, watermark.epoch)
             noteMessageSnapshots(fresh, watermark)
-            rows.mapNotNull { stored[it.id]?.toDomain() }
+            rows.mapNotNull { incoming ->
+                stored[incoming.id]?.takeIf {
+                    incoming.conversationId !in blockedRooms && it.conversationId == incoming.conversationId
+                }?.toDomain()
+            }
         }
 
     private val refreshScheduled = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -1941,8 +1952,10 @@ class PulseRepositoryImpl constructor(
     private suspend fun cacheConversation(
         dto: ConversationSummaryDto, owner: String, epoch: String,
         read: ConversationSnapshotFence.Read? = null,
+        binding: SignedGatewayBinding? = null,
     ): Conversation {
         fun requireSnapshot() {
+            if (binding != null) requireSignedRoomRead(binding)
             requireConversationOwner(owner, epoch)
             if (read != null && !conversationSnapshots.isCurrent(read)) throw SupersededConversationSnapshot()
         }
@@ -1969,13 +1982,14 @@ class PulseRepositoryImpl constructor(
     private suspend fun <T> readConversationSnapshot(
         room: String, project: (ConversationSummaryDto, String) -> Result<T>,
     ): Result<Pair<T, Conversation>> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        val owner = binding.account.owner
+        val epoch = binding.account.epoch
         repeat(2) {
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             val read = conversationSnapshots.beginRead(room)
-            val response = api.conversationDetail(room, owner)
-            requireConversationOwner(owner, epoch)
+            val response = inSignedGateway(binding) { it.conversationDetail(room, owner) }
+            requireSignedRoomRead(binding)
             if (!conversationSnapshots.isCurrent(read)) return@repeat
             when (response) {
                 is PulseResult.Failure -> return Result.failure(apiExceptionOf(response))
@@ -1986,7 +2000,7 @@ class PulseRepositoryImpl constructor(
                     }
                     val value = project(dto, owner).getOrElse { return Result.failure(it) }
                     try {
-                        val cached = cacheConversation(dto, owner, epoch, read)
+                        val cached = cacheConversation(dto, owner, epoch, read, binding)
                         return Result.success(value to cached)
                     } catch (_: SupersededConversationSnapshot) {
                         // Rollback happened inside Room; retry with the current generation.
@@ -2084,13 +2098,13 @@ class PulseRepositoryImpl constructor(
         pageBudget: Int = Int.MAX_VALUE,
         onContinuation: () -> Unit = {},
     ): Result<Unit> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        val gateway = api.recoveryGateway()
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        val owner = binding.account.owner
+        val gateway = binding.account.gateway
         val go = goLiveMode
         fun requireScope() {
-            requireConversationOwner(owner, epoch)
-            if (api.recoveryGateway() != gateway || goLiveMode != go) {
+            requireSignedRoomRead(binding)
+            if (goLiveMode != go) {
                 throw kotlinx.coroutines.CancellationException("Recovery gateway changed")
             }
         }
@@ -2111,9 +2125,10 @@ class PulseRepositoryImpl constructor(
                 requireScope()
                 val watermark = messageFetchFence()
                 val syncing = from != null || cursor != null
-                val result = api.messages(conversationId, limit = limit,
-                    topicId = if (!syncing) topicId else null,
-                    syncFrom = if (cursor == null) from else null, syncCursor = cursor)
+                val result = inSignedGateway(binding) { bound ->
+                    bound.messages(conversationId, limit = limit, topicId = if (!syncing) topicId else null,
+                        syncFrom = if (cursor == null) from else null, syncCursor = cursor, expectedOwner = owner)
+                }
                 requireScope()
                 val page = when (result) {
                     is PulseResult.Success -> result.value
@@ -2121,7 +2136,11 @@ class PulseRepositoryImpl constructor(
                         if (go && cursor != null && result.status == 400 && result.message == "Invalid sync cursor.") {
                             // A signing-key rotation is an explicit reset, not
                             // permission to discard progress on ordinary I/O failure.
-                            wave7Dao.delete(key)
+                            database.withTransaction {
+                                requireScope()
+                                if (wave7Dao.get(key)?.json == cursor) wave7Dao.delete(key)
+                                requireScope()
+                            }
                         }
                         return@withLock Result.failure(apiExceptionOf(result))
                     }
@@ -2142,7 +2161,7 @@ class PulseRepositoryImpl constructor(
                         requireScope()
                         if (dmRetired(conversationId)) return@withTransaction emptyList<Triple<String,Message,Message>>()
                         check(wave7Dao.get(key)?.json == cursor) { "Recovery checkpoint changed" }
-                        val stored = cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark)
+                        val stored = cacheFetchedMessagesLocked(page.messages.map { it.toDomain() }, watermark, binding)
                             .associateBy { it.id }
                         val settled = mutableListOf<Triple<String,Message,Message>>()
                         if (go) for (wire in page.messages) {
@@ -2176,6 +2195,7 @@ class PulseRepositoryImpl constructor(
                         requireScope()
                         if (next == null) wave7Dao.delete(key)
                         else wave7Dao.upsert(Wave7CacheEntity(key, next, System.currentTimeMillis()))
+                        requireScope()
                         settled
                     }
                 }
@@ -4210,20 +4230,20 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun threadWindow(conversationId: String, rootId: String, anchorId: String?,
         before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?, center: app.pulse.domain.sync.MessageHistoryCursor?): app.pulse.domain.sync.MessageWindow {
-        val owner = viewerId ?: throw kotlinx.coroutines.CancellationException("No active account")
-        val epoch = attachmentSession
-        val ticket = messageCacheMutex.withLock { requireConversationOwner(owner, epoch); threadValidationFence.begin(rootId) }
+        val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
+        val owner = binding.account.owner
+        val ticket = messageCacheMutex.withLock { requireSignedRoomRead(binding); threadValidationFence.begin(rootId) }
         val watermark = messageFetchFence()
         try {
-            requireConversationOwner(owner, epoch)
-            val page = when (val r = api.messageWindow(conversationId, anchorId, rootId, before, after, center)) {
+            requireSignedRoomRead(binding)
+            val page = when (val r = inSignedGateway(binding) { it.messageWindow(conversationId, anchorId, rootId, before, after, center, owner) }) {
                 is PulseResult.Success -> r.value
                 is PulseResult.Failure -> throw apiExceptionOf(r)
             }
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             return messageCacheMutex.withLock {
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
                 if (!threadValidationFence.isCurrent(rootId, ticket)) throw PulseApiException("CONFLICT", "A newer thread check superseded this one. Try again.", 409)
                 check(page.messageWindowVersion == 1 && page.conversationId == conversationId && page.threadId == rootId &&
                     page.anchorId == anchorId && page.messages.size <= 200 &&
@@ -4234,19 +4254,20 @@ class PulseRepositoryImpl constructor(
                 val known = messageDao.byId(rootId)
                 check(known == null || known.conversationId == parent.conversationId) { "Unexpected thread room" }
                 val accepted = database.withTransaction {
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     val raw = listOf(parent) + page.messages.map { it.toDomain() }.filter {
                         it.threadRootId == rootId && it.conversationId == parent.conversationId
                     }
-                    val merged = cacheFetchedMessagesLocked(raw, watermark)
+                    val merged = cacheFetchedMessagesLocked(raw, watermark, binding)
                     val currentParent = merged.firstOrNull { it.id == rootId }
                     if (!app.pulse.domain.sync.threadRootAvailable(currentParent, parent.conversationId, rootId)) {
                         throw PulseApiException("NOT_FOUND", "This thread is no longer available", 410)
                     }
                     wave7Dao.delete(app.pulse.domain.sync.threadDenialKey(rootId))
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     checkNotNull(currentParent) to merged.filter { it.threadRootId == rootId }
                 }
+                requireSignedRoomRead(binding)
                 deniedThreads.value = deniedThreads.value - rootId
                 app.pulse.domain.sync.MessageWindow(accepted.second, accepted.first, rootId,
                     page.olderCursor?.let { app.pulse.domain.sync.MessageHistoryCursor(it.id, it.createdAt) },
@@ -4255,19 +4276,21 @@ class PulseRepositoryImpl constructor(
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (error: Exception) {
+            requireSignedRoomRead(binding)
             if (app.pulse.domain.sync.mayUseOfflineThread(error)) {
                 val cached = messageCacheMutex.withLock {
-                    requireConversationOwner(owner, epoch)
+                    requireSignedRoomRead(binding)
                     if (!threadValidationFence.isCurrent(rootId, ticket)) throw error
                     database.withTransaction { cachedThreadWindow(conversationId, rootId, anchorId, before, after, center) }
                 }
+                requireSignedRoomRead(binding)
                 if (cached != null) return cached
             }
             if (app.pulse.domain.sync.threadAccessDenied((error as? PulseApiException)?.status)) {
                 // Navigation cancellation must not forget an explicit refusal already received.
                 kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
                     messageCacheMutex.withLock {
-                        if (viewerId == owner && attachmentSession == epoch && threadValidationFence.isCurrent(rootId, ticket)) {
+                        if (signedGatewayCurrent(binding) && threadValidationFence.isCurrent(rootId, ticket)) {
                             deniedThreads.value = deniedThreads.value + rootId
                             try {
                                 wave7Dao.upsert(Wave7CacheEntity(app.pulse.domain.sync.threadDenialKey(rootId), "denied", System.currentTimeMillis()))
@@ -4302,30 +4325,34 @@ class PulseRepositoryImpl constructor(
     }
 
     private suspend fun fetchHistoryPage(conversationId: String, before: String?, beforeId: String?, limit: Int): app.pulse.domain.sync.MessageHistoryPage {
+        val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
         val watermark = messageFetchFence()
-        val page = when (val r = api.messages(conversationId, limit, before, beforeId = beforeId)) {
+        val page = when (val r = inSignedGateway(binding) { it.messages(conversationId, limit, before, beforeId = beforeId, expectedOwner = binding.account.owner) }) {
             is PulseResult.Success -> r.value
             is PulseResult.Failure -> throw apiExceptionOf(r)
         }
+        requireSignedRoomRead(binding)
         val raw = page.messages.map { it.toDomain() }
-        return app.pulse.domain.sync.MessageHistoryPage.fromResponse(raw, cacheFetchedMessages(raw, watermark), page.hasMore)
+        return app.pulse.domain.sync.MessageHistoryPage.fromResponse(raw, cacheFetchedMessages(raw, watermark, binding), page.hasMore)
     }
 
     override suspend fun messageWindow(conversationId: String, anchorId: String?, threadId: String?,
         before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?
     ): app.pulse.domain.sync.MessageWindow {
+        val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
         val watermark = messageFetchFence()
-        val page = when (val response = api.messageWindow(conversationId, anchorId, threadId, before, after)) {
+        val page = when (val response = inSignedGateway(binding) { it.messageWindow(conversationId, anchorId, threadId, before, after, expectedOwner = binding.account.owner) }) {
             is PulseResult.Success -> response.value
             is PulseResult.Failure -> throw apiExceptionOf(response)
         }
+        requireSignedRoomRead(binding)
         check(page.messageWindowVersion == 1 && page.conversationId == conversationId && page.anchorId == anchorId &&
             (threadId == null || page.threadId == threadId) && page.messages.size <= 200 &&
             page.messages.all { it.conversationId == conversationId && it.parentId == page.threadId } &&
             (anchorId == null || page.messages.any { it.id == anchorId })) { "Unexpected message window" }
         if (page.threadId != null) check(page.parent?.id == page.threadId && page.parent?.conversationId == conversationId && page.parent?.parentId == null) { "Unexpected thread parent" }
         val incoming = (listOfNotNull(page.parent) + page.messages).map { it.toDomain() }
-        val current = cacheFetchedMessages(incoming, watermark)
+        val current = cacheFetchedMessages(incoming, watermark, binding)
         return app.pulse.domain.sync.MessageWindow(
             current.filter { it.threadRootId == page.threadId }, current.firstOrNull { it.id == page.threadId }, page.threadId,
             page.olderCursor?.let { app.pulse.domain.sync.MessageHistoryCursor(it.id, it.createdAt) },
@@ -4333,14 +4360,16 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun searchInConversation(conversationId: String, query: String): List<Message> {
-        val watermark = messageFetchFence()
         if (query.isBlank()) return emptyList()
-        val page = when (val r = api.searchInConversation(conversationId, query)) {
+        val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
+        val watermark = messageFetchFence()
+        val page = when (val r = inSignedGateway(binding) { it.searchInConversation(conversationId, query, expectedOwner = binding.account.owner) }) {
             is PulseResult.Success -> r.value
             is PulseResult.Failure -> throw IllegalStateException("${r.kind}: ${r.message}")
         }
+        requireSignedRoomRead(binding)
         val rows = page.messages.map { it.toDomain() }
-        return cacheFetchedMessages(rows, watermark)
+        return cacheFetchedMessages(rows, watermark, binding)
     }
 
     override suspend fun uploadMedia(dataUrl: String): Result<String> =
@@ -4438,12 +4467,9 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun myRole(conversationId: String): Result<String?> =
-        when (val r = api.conversationDetail(conversationId, viewerId ?: "")) {
-            is PulseResult.Success -> Result.success(
-                r.value.members.firstOrNull { it.id == viewerId }?.role,
-            )
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
-        }
+        readConversationSnapshot(conversationId) { dto, owner ->
+            Result.success(dto.members.firstOrNull { it.id == owner }?.role)
+        }.map { it.first }
 
     override suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):Result<Long?>{
         val gateway=api.recoveryGateway()
@@ -6039,6 +6065,12 @@ class PulseRepositoryImpl constructor(
     private fun signedGatewayCurrent(scope: SignedGatewayBinding): Boolean =
         pushRegistrationScope() == scope.account && sessionTokenStore.cached == scope.credential
 
+    private fun requireSignedRoomRead(binding: SignedGatewayBinding) {
+        if (!signedGatewayCurrent(binding)) {
+            throw kotlinx.coroutines.CancellationException("Room response belongs to a retired gateway session")
+        }
+    }
+
     private fun <T> storyScopeUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen the composer on the original signed-in story gateway."))
 
@@ -6446,7 +6478,7 @@ class PulseRepositoryImpl constructor(
                 when (nativeFeed.get()) {
                     true -> signedGatewayResult(inSignedGateway(binding) { it.verifyMention(owner, room, message) })
                     false -> signedGatewayResult(inSignedGateway(binding) {
-                        it.messageWindow(room, message, null, null, null)
+                        it.messageWindow(room, message, null, null, null, expectedOwner = owner)
                     }).map { page -> page.messages.any { row ->
                         row.id == message && row.conversationId == room && row.deletedAt == null &&
                             row.viewOnce != true &&
@@ -6554,20 +6586,22 @@ class PulseRepositoryImpl constructor(
     private val historyActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     override suspend fun fullHistory(conversationId: String): Result<List<Message>> = withContext(Dispatchers.IO) {
-        val owner = viewerId ?: return@withContext Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+        val binding = captureSignedGateway() ?: return@withContext Result.failure(IllegalStateException("No signed-in room session"))
         try {
             val rows = app.pulse.data.remote.CompleteHistory.load(conversationId) { cursor ->
-                requireConversationOwner(owner, epoch)
-                val response = api.messages(conversationId, limit = 200,
-                    syncFrom = if (cursor == null) app.pulse.data.remote.CompleteHistory.START else null, syncCursor = cursor)
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
+                val response = inSignedGateway(binding) { bound ->
+                    bound.messages(conversationId, limit = 200,
+                        syncFrom = if (cursor == null) app.pulse.data.remote.CompleteHistory.START else null,
+                        syncCursor = cursor, expectedOwner = binding.account.owner)
+                }
+                requireSignedRoomRead(binding)
                 when (response) {
                     is PulseResult.Success -> response.value
                     is PulseResult.Failure -> throw apiExceptionOf(response)
                 }
             }
-            requireConversationOwner(owner, epoch)
+            requireSignedRoomRead(binding)
             Result.success(rows.map { it.toDomain() })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
     }

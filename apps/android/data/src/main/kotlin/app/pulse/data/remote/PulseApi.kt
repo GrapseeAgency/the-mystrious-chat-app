@@ -574,18 +574,45 @@ class PulseApi(
             PulseJson.decodeFromString(MessagesPageDto.serializer(), it)
         }
 
+    private fun scopedRoomRead(body: String, room: String, owner: String?): JsonObject {
+        val raw = PulseJson.parseToJsonElement(body) as? JsonObject
+            ?: throw kotlinx.serialization.SerializationException("Missing room response")
+        val marked = raw.containsKey("historyScopeVersion") || raw.containsKey("ownerId")
+        if (marked && (raw["historyScopeVersion"] != JsonPrimitive(1) ||
+                owner.isNullOrBlank() || raw["ownerId"] != JsonPrimitive(owner) || raw["conversationId"] != JsonPrimitive(room))) {
+            throw kotlinx.serialization.SerializationException("The room response belongs to a different account or conversation")
+        }
+        return raw
+    }
+
+    private fun scopedHistoryPage(body: String, room: String, owner: String?, topic: String? = null): MessagesPageDto {
+        val raw = scopedRoomRead(body, room, owner)
+        if (raw["messages"] !is kotlinx.serialization.json.JsonArray) {
+            throw kotlinx.serialization.SerializationException("Missing message page")
+        }
+        val page = PulseJson.decodeFromJsonElement(MessagesPageDto.serializer(), raw)
+        if ((page.hasMore && page.messages.isEmpty()) ||
+            page.messages.any { it.id.isBlank() || it.id.startsWith("local_") || it.conversationId != room ||
+                (topic != null && it.topicId != topic) } ||
+            page.messages.map { it.id }.toSet().size != page.messages.size) {
+            throw kotlinx.serialization.SerializationException("Message page has invalid or duplicate rows")
+        }
+        return page
+    }
+
     suspend fun messageWindow(conversationId: String, anchorId: String?, threadId: String?,
         before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?,
-        center: app.pulse.domain.sync.MessageHistoryCursor? = null
+        center: app.pulse.domain.sync.MessageHistoryCursor? = null, expectedOwner: String? = null,
     ): PulseResult<app.pulse.protocol.MessageWindowDto> {
         val query = listOf("messageId" to anchorId, "threadId" to threadId,
             "before" to before?.createdAt, "beforeId" to before?.id,
-            "after" to after?.createdAt, "afterId" to after?.id, "center" to center?.createdAt, "centerId" to center?.id)
+            "after" to after?.createdAt, "afterId" to after?.id, "center" to center?.createdAt, "centerId" to center?.id, "userId" to expectedOwner)
             .filter { it.second != null }.joinToString("&") { (key, value) ->
                 "$key=" + java.net.URLEncoder.encode(value, "UTF-8")
             }
-        val result = get("/api/conversations/$conversationId/message-window?$query") {
-            PulseJson.decodeFromString(app.pulse.protocol.MessageWindowDto.serializer(), it).also { page ->
+        val result = get("/api/conversations/${roomReadPath(conversationId)}/message-window?$query", fresh = true) {
+            val raw = scopedRoomRead(it, conversationId, expectedOwner)
+            PulseJson.decodeFromJsonElement(app.pulse.protocol.MessageWindowDto.serializer(), raw).also { page ->
                 fun position(id: String, at: String): app.pulse.domain.sync.MessageHistoryCursor {
                     require(id.isNotBlank() && !id.startsWith("local_")) { "Invalid window identity" }
                     java.time.Instant.parse(at)
@@ -604,8 +631,14 @@ class PulseApi(
                     (newer == null || rows.none { row -> newer.precedes(row) }) &&
                     (before == null || rows.all { row -> row.precedes(before) }) &&
                     (after == null || rows.all { row -> after.precedes(row) })) { "Unexpected message window" }
-                if (page.threadId != null) require(page.parent?.id == page.threadId &&
-                    page.parent?.conversationId == conversationId && page.parent?.parentId == null) { "Unexpected thread parent" }
+                val root = page.threadId
+                val parent = page.parent
+                if (root == null && parent != null || root != null &&
+                    (parent == null || parent.id != root || parent.id in rows.map { row -> row.id } ||
+                        parent.conversationId != conversationId || parent.parentId != null ||
+                        parent.id.isBlank() || parent.id.startsWith("local_"))) {
+                    throw kotlinx.serialization.SerializationException("Unexpected thread parent")
+                }
             }
         }
         if (threadId != null && result is PulseResult.Failure && result.status in setOf(403, 404, 410)) {
@@ -632,16 +665,17 @@ class PulseApi(
         syncFrom: String? = null,
         syncCursor: String? = null,
         beforeId: String? = null,
+        expectedOwner: String? = null,
     ): PulseResult<MessagesPageDto> {
         val cursor = before?.let { "&before=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""
         val topic = topicId?.let { "&topicId=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""
         val delta = since?.let { "&since=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""
-        val sync = listOf("syncFrom" to syncFrom, "syncCursor" to syncCursor, "beforeId" to beforeId)
+        val sync = listOf("syncFrom" to syncFrom, "syncCursor" to syncCursor, "beforeId" to beforeId, "userId" to expectedOwner)
             .filter { it.second != null }.joinToString("") { (key, value) ->
                 "&$key=" + java.net.URLEncoder.encode(value, "UTF-8")
             }
-        return get("/api/conversations/$conversationId/messages?limit=$limit$cursor$topic$delta$sync") {
-            PulseJson.decodeFromString(MessagesPageDto.serializer(), it)
+        return get("/api/conversations/${roomReadPath(conversationId)}/messages?limit=$limit$cursor$topic$delta$sync", fresh = true) {
+            scopedHistoryPage(it, conversationId, expectedOwner, topicId)
         }
     }
 
@@ -1272,12 +1306,18 @@ class PulseApi(
 
     /** GET /api/conversations/{id}/messages?limit=100&q= - in-conversation search
      *  (case-insensitive substring on content + fileName, asc, hasMore:false). */
-    suspend fun searchInConversation(conversationId: String, query: String, limit: Int = 100): PulseResult<MessagesPageDto> =
+    private fun roomReadPath(room: String): String =
+        java.net.URLEncoder.encode(room, "UTF-8").replace("+", "%20")
+
+    suspend fun searchInConversation(conversationId: String, query: String, limit: Int = 100,
+                                     expectedOwner: String? = null): PulseResult<MessagesPageDto> =
         get(
-            "/api/conversations/$conversationId/messages?limit=$limit&q=" +
-                java.net.URLEncoder.encode(query, "UTF-8"),
+            "/api/conversations/${roomReadPath(conversationId)}/messages?limit=$limit&q=" +
+                java.net.URLEncoder.encode(query, "UTF-8") +
+                (expectedOwner?.let { "&userId=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""),
+            fresh = true,
         ) {
-            PulseJson.decodeFromString(MessagesPageDto.serializer(), it)
+            scopedHistoryPage(it, conversationId, expectedOwner)
         }
 
     /** POST /api/uploads { dataUrl, clientKey? } → 201 { filePath, imagePath } - base64
@@ -1652,10 +1692,10 @@ class PulseApi(
 
     /** GET /api/conversations/{id}?userId= → { conversation } (detail incl. members with lastReadAt). */
     suspend fun conversationDetail(conversationId: String, userId: String): PulseResult<ConversationSummaryDto> =
-        get("/api/conversations/" + java.net.URLEncoder.encode(conversationId, "UTF-8").replace("+", "%20") + "?userId=" + java.net.URLEncoder.encode(userId, "UTF-8")) {
-            PulseJson.decodeFromString(
+        get("/api/conversations/" + roomReadPath(conversationId) + "?userId=" + java.net.URLEncoder.encode(userId, "UTF-8"), fresh = true) {
+            PulseJson.decodeFromJsonElement(
                 ConversationSummaryDto.serializer(),
-                PulseJson.parseToJsonElement(it).unwrapOrRoot("conversation").toString(),
+                scopedRoomRead(it, conversationId, userId).unwrapOrRoot("conversation"),
             ).also { detail ->
                 if (detail.id != conversationId || userId.isBlank() || detail.members.none { member -> member.id == userId })
                     throw kotlinx.serialization.SerializationException("Room detail did not confirm your membership")

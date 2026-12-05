@@ -5068,18 +5068,27 @@ final class RoomViewModel: ObservableObject {
         do {
             repeat {
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch, refreshGeneration == ticket,
+                guard session.ownsSignedRoomRead(client, generation: epoch, store: store), refreshGeneration == ticket,
                       session.isForeground else { return }
                 // Revisit the cached range to heal edits/deletions as well as
                 // drain arbitrarily many new pages after a disconnection.
                 let watermark = session.messageRevision
-                let snapshotRequest = session.store?.beginMessageSnapshot()
+                let snapshotRequest = store?.beginMessageSnapshot()
                 let page = try await client.messages(conversationId: conversationId,
                     syncFrom: cursor == nil ? from : nil, syncCursor: cursor)
                 try Task.checkCancellation()
-                guard session.sessionGeneration == epoch, refreshGeneration == ticket else { return }
+                guard session.ownsSignedRoomRead(client, generation: epoch, store: store), refreshGeneration == ticket, session.isForeground else { return }
                 if from != nil && page.syncVersion != 1 {
                     throw PulseAPIClient.Failure(kind: .server, message: "Gateway needs the paged message-sync update")
+                }
+                let next: String?
+                if from != nil && page.hasMore {
+                    guard let value = page.nextSyncCursor, !value.isEmpty, seenCursors.insert(value).inserted else {
+                        throw PulseAPIClient.Failure(kind: .validation, message: "Message sync returned a missing or repeated cursor")
+                    }
+                    next = value
+                } else {
+                    next = nil
                 }
                 let eligible = page.messages.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
                 let fresh = try store?.mergeMessages(eligible, snapshotRequest: snapshotRequest) ?? eligible
@@ -5098,10 +5107,7 @@ final class RoomViewModel: ObservableObject {
                     }
                     break
                 }
-                if !page.hasMore { break }
-                guard let next = page.nextSyncCursor, seenCursors.insert(next).inserted else {
-                    throw PulseAPIClient.Failure(kind: .server, message: "Message sync returned a missing or repeated cursor")
-                }
+                guard let next else { break }
                 cursor = next
             } while true
             phase = .loaded
@@ -5111,7 +5117,7 @@ final class RoomViewModel: ObservableObject {
         } catch is CancellationError {
             // Navigation/background cancellation is not a failed room.
         } catch {
-            guard session.sessionGeneration == epoch, refreshGeneration == ticket else { return }
+            guard session.ownsSignedRoomRead(client, generation: epoch, store: store), refreshGeneration == ticket, session.isForeground else { return }
             phase = .failed(RoomViewModel.describe(error))
             errorText = RoomViewModel.describe(error)
         }
@@ -5185,14 +5191,18 @@ final class RoomViewModel: ObservableObject {
                 // remains available if a long sparse range needs another batch.
                 for _ in 0..<5 {
                     try Task.checkCancellation()
+                    guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                     let watermark = session.messageRevision
-                    let snapshotRequest = session.store?.beginMessageSnapshot()
+                    let snapshotRequest = store?.beginMessageSnapshot()
                     let page = try await client.messages(conversationId: self.conversationId,
                         limit: 40, before: cursor.createdAt, query: nil, topicId: topic, beforeId: cursor.id)
                     try Task.checkCancellation()
-                    guard session.sessionGeneration == epoch, self.historyGeneration == ticket,
+                    guard session.ownsSignedRoomRead(client, generation: epoch, store: store), self.historyGeneration == ticket,
                           self.activeTopicId == topic else { return }
                     guard let next = PulseHistoryCursor.oldest(page.messages) else {
+                        guard !page.hasMore else {
+                            throw PulseAPIClient.Failure(kind: .validation, message: "Earlier messages did not confirm a continuation.")
+                        }
                         self.historyWindow.record(cursor: self.historyCursor, hasMore: false)
                         return
                     }
@@ -5211,7 +5221,7 @@ final class RoomViewModel: ObservableObject {
             } catch is CancellationError {
                 // Cancellation is not a history error.
             } catch {
-                guard self.historyGeneration == ticket, session.sessionGeneration == epoch else { return }
+                guard self.historyGeneration == ticket, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
                 self.errorText = "Couldn't load earlier messages. Your current history is kept."
             }
         }
@@ -5308,7 +5318,7 @@ final class RoomViewModel: ObservableObject {
         do {
             let page = try await client.messageWindow(conversationId: conversationId, anchorId: messageId)
             try Task.checkCancellation()
-            guard session.sessionGeneration == epoch, historyGeneration == ticket else { return }
+            guard session.ownsSignedRoomRead(client, generation: epoch, store: store), historyGeneration == ticket else { return }
             let rows = (page.parent.map { [$0] } ?? []) + page.messages
             let eligible = rows.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
             let fresh = try store?.mergeMessages(eligible, snapshotRequest: snapshotRequest) ?? eligible
@@ -5318,7 +5328,7 @@ final class RoomViewModel: ObservableObject {
                 await resolveJump(target, session: session)
             } else { session.toasts.show("This message is no longer available") }
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, historyGeneration == ticket else { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), historyGeneration == ticket else { return }
             session.toasts.show("Couldn't open that message. Try again.")
         }
     }
@@ -5500,16 +5510,16 @@ final class RoomViewModel: ObservableObject {
         let epoch = session.sessionGeneration
         guard !viewerId.isEmpty, epoch == readSessionGeneration, let ticket = beginPrivacyRead() else { return }
         let privacyRead = session.prefs?.screenPrivacyRead(conversationId: conversationId)
-        let client = session.api
+        let client = session.api, store = session.store
         do {
             let detail = try await client.conversationDetail(id: conversationId, userId: viewerId)
-            guard !Task.isCancelled, session.sessionGeneration == epoch,
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store),
                   applyPrivacyRead(ticket, detail: detail) else { return }
             if let mine = detail.myScreenPrivacy, let privacyRead {
                 session.prefs?.adoptServerScreenPrivacy(privacyRead, on: mine)
             }
         } catch let failure as PulseAPIClient.Failure {
-            guard !Task.isCancelled, session.sessionGeneration == epoch,
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store),
                   [403, 404, 410].contains(failure.status ?? 0) else { return }
             _ = applyReadMembersRefusal(ticket)
         } catch { /* Offline is not evidence that cached readers were revoked. */ }
@@ -5534,7 +5544,7 @@ final class RoomViewModel: ObservableObject {
         searchTask?.cancel()
         let trimmed = query.trimmingCharacters(in: .whitespaces)
         activeSearchQuery = trimmed
-        let epoch = session.sessionGeneration
+        let epoch = session.sessionGeneration, client = session.api, store = session.store
         guard trimmed.count >= 2 else {
             searchResults = []
             searching = false
@@ -5545,18 +5555,18 @@ final class RoomViewModel: ObservableObject {
             // 220 ms debounce - the room-search rhythm (web room-search-page;
             // the GLOBAL chats search keeps its own 250 ms).
             try? await Task.sleep(nanoseconds: 220_000_000)
-            guard let self, !Task.isCancelled else { return }
+            guard let self, !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             let watermark = session.messageRevision
-            let snapshotRequest = session.store?.beginMessageSnapshot()
+            let snapshotRequest = store?.beginMessageSnapshot()
             var hits: [WireChatMessage] = []
-            if let page = try? await session.api.messages(conversationId: self.conversationId, limit: 100, before: nil, query: trimmed) {
+            if let page = try? await client.messages(conversationId: self.conversationId, limit: 100, before: nil, query: trimmed) {
                 hits = page.messages
             }
-            if Task.isCancelled || epoch != session.sessionGeneration { return }
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), self.activeSearchQuery == trimmed else { return }
             // Refresh existing window rows before it is used to reconcile
             // detached search selections on the visibility clock.
             let eligible = hits.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
-            let accepted = (try? session.store?.mergeMessages(eligible, snapshotRequest: snapshotRequest)) ?? []
+            let accepted = (try? store?.mergeMessages(eligible, snapshotRequest: snapshotRequest)) ?? []
             let byId = Dictionary(accepted.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
             self.messages = self.messages.map { byId[$0.id] ?? $0 }
             // Merge the live loaded window (covers rows newer than the
@@ -5564,7 +5574,7 @@ final class RoomViewModel: ObservableObject {
             let local = self.messages.filter { $0.content.lowercased().contains(trimmed.lowercased()) }
             var seenIds = Set<String>()
             var merged: [WireChatMessage] = []
-            let current = (try? session.store?.currentMessageSnapshot(hits + local)) ?? local
+            let current = (try? store?.currentMessageSnapshot(hits + local)) ?? local
             for row in current {
                 guard row.deletedAt == nil, PulseRemediationLogic.isAlive(row.expiresAt),
                       row.content.localizedCaseInsensitiveContains(trimmed) else { continue }
@@ -7092,7 +7102,7 @@ final class RoomViewModel: ObservableObject {
         do {
             let page = try await client.messages(conversationId: conversationId, topicId: topic)
             try Task.checkCancellation()
-            guard session.sessionGeneration == epoch, activeTopicId == topic else { return }
+            guard session.ownsSignedRoomRead(client, generation: epoch, store: store), activeTopicId == topic else { return }
             let eligible = page.messages.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
             let fresh = try store?.mergeMessages(eligible, snapshotRequest: snapshotRequest) ?? eligible
             let cached = (try? store?.messages(conversationId: conversationId)) ?? messages
@@ -7102,7 +7112,7 @@ final class RoomViewModel: ObservableObject {
                 hasMore: page.hasMore, ifUnchanged: boundaryTicket)
             phase = .loaded
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch,
+            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store),
                   activeTopicId == topic else { return }
             // Offline - retain cached/pending rows in the captured topic.
             let cached = (try? store?.messages(conversationId: conversationId)) ?? messages

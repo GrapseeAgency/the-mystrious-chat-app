@@ -211,7 +211,7 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
  if thread != "" && !nativeThreadRootAlive(parent,time.Now()) { return threadGone() }
  if err = tx.Commit(); err != nil { return err }
  respond(w, http.StatusOK, map[string]any{
-  "messageWindowVersion":1,"conversationId":room,"anchorId":wireAnchor,"threadId":wireThread,"parent":rootWire,
+  "messageWindowVersion":1,"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"anchorId":wireAnchor,"threadId":wireThread,"parent":rootWire,
   "messages":out,"hasOlder":hasOlder,"hasNewer":hasNewer,"olderCursor":olderCursor,"newerCursor":newerCursor,
  })
  return nil
