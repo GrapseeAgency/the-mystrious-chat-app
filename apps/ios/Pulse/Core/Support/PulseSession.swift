@@ -2573,7 +2573,8 @@ public final class PulseSession: ObservableObject {
 
     func reconcileCallAlerts(){
         guard ready,isForeground,let owner=viewer?.id else{return}
-        let client=api,epoch=generation
+        let client = api, epoch = generation, accountStore = store
+        guard owner == client.userId, ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
         callAlertRevision=UUID()
         guard callAlertRefreshTask==nil else{return}
         // Identity of this task is separate from the incoming invalidation
@@ -2583,8 +2584,8 @@ public final class PulseSession: ObservableObject {
         callAlertRefreshTask=Task{ [weak self] in
             guard let self else{return}
             func current()->Bool{
-                !Task.isCancelled && self.ready && self.isForeground && self.generation==epoch &&
-                    self.viewer?.id==owner && self.api.baseURL==client.baseURL &&
+                !Task.isCancelled && self.ready && self.isForeground &&
+                    self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) &&
                     self.callAlertRefreshTicket==ticket
             }
             defer{
@@ -2605,8 +2606,8 @@ public final class PulseSession: ObservableObject {
                     self.callAlertExpiryTask=Task{[weak self] in
                         let delay=max(0.2,min(120,nearest.timeIntervalSinceNow))
                         do{try await Task.sleep(nanoseconds:UInt64(delay*1_000_000_000))}catch{return}
-                        guard let self,self.generation==epoch,self.viewer?.id==owner,self.api.baseURL==client.baseURL,
-                              self.isForeground else{return}
+                        guard let self, self.isForeground,
+                              self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
                         self.reconcileCallAlerts()
                     }
                 }

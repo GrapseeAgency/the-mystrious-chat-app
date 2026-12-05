@@ -529,7 +529,9 @@ internal fun MirrorRoot(
             api.attachmentSessionKey() == request.ownerEpoch && repository.attachmentSessionKey() == request.ownerEpoch
         if (!ownsOwner()) { roomOpenRequest = null; return@LaunchedEffect }
         val alert=request.callAlert
-        fun currentAlert()=alert==null || (allowNativeAlertNavigation &&
+        val alertApi = alert?.let { api.boundNativeCallAlerts() }
+        fun currentAlert()=alert==null || (alertApi != null && alertApi.attachmentSessionKey() == request.ownerEpoch &&
+            allowNativeAlertNavigation &&
             callAlertLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
             alert.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl))
         fun currentMessage() = !request.messageNotification || (allowNativeAlertNavigation &&
@@ -555,7 +557,7 @@ internal fun MirrorRoot(
                 app.pulse.domain.sync.resolvePersonalConversation(requireNotNull(owner), request.id, cached, api::createSelfChat, api::createDm)
             } else app.pulse.domain.sync.resolveConversationForOpen(request.id, cached, api::conversationDetail)
             if(!ownsOwner()||!currentAlert())return@LaunchedEffect
-            val admittedUntil=alert?.let{api.confirmNativeCallAlert(it).getOrThrow()}
+            val admittedUntil = alert?.let { requireNotNull(alertApi).confirmNativeCallAlert(it).getOrThrow() }
             currentCoroutineContext().ensureActive()
             if (currentAlert() && currentMessage() && (admittedUntil==null||admittedUntil>System.currentTimeMillis()) &&
                 request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) {
@@ -570,7 +572,7 @@ internal fun MirrorRoot(
                 android.widget.Toast.makeText(navigationContext,
                     when {
                         request.messageNotification -> "Couldn't confirm this notification. Reconnect and tap it again."
-                        alert != null -> "This call is no longer available."
+                        alert != null -> "Couldn't confirm this call alert."
                         else -> "Couldn't open this chat. Reconnect and try again."
                     },
                     android.widget.Toast.LENGTH_LONG).show()

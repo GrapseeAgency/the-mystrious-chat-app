@@ -86,7 +86,7 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
     fun requestNativeCallAlertRefresh(){callAlertRefresh.trySend(Unit)}
 
     private suspend fun sweepNativeCallAlerts(){
-        val repo=repository.boundToCurrentAccount()
+        val repo=repository.boundToCurrentAccount().boundNativeCallAlerts() ?: return
         val owner=repo.viewerId ?: return
         val epoch=repo.attachmentSessionKey() ?: return
         val gateway=PulseEndpoints.gatewayHttpUrl

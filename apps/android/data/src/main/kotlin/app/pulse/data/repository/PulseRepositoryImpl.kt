@@ -4553,14 +4553,36 @@ class PulseRepositoryImpl constructor(
             Result.success(dto.members.firstOrNull { it.id == owner }?.role)
         }.map { it.first }
 
-    override suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):Result<Long?>{
-        val gateway=api.recoveryGateway()
-        val result=ownedAccountRequest(typedFailure=true){owner->
-            if(!alert.validFor(owner,gateway))PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Call alert unavailable.")
-            else api.nativeCallAlertState(alert)
+    override fun boundNativeCallAlerts(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override val viewerId: String get() = binding.account.owner
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundNativeCallAlerts(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+
+            override suspend fun confirmNativeCallAlert(alert: app.pulse.domain.model.NativeCallAlert): Result<Long> =
+                nativeCallAlertState(alert).mapCatching { checkNotNull(it) { "Call alert unavailable." } }
+
+            override suspend fun nativeCallAlertState(alert: app.pulse.domain.model.NativeCallAlert): Result<Long?> =
+                signedCallAlertState(binding, alert)
         }
-        if(api.recoveryGateway()!=gateway)throw kotlinx.coroutines.CancellationException("Call gateway changed")
-        return result
+    }
+
+    override suspend fun nativeCallAlertState(alert: app.pulse.domain.model.NativeCallAlert): Result<Long?> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Call alert unavailable."))
+        return signedCallAlertState(binding, alert)
+    }
+
+    private suspend fun signedCallAlertState(
+        binding: SignedGatewayBinding, alert: app.pulse.domain.model.NativeCallAlert,
+    ): Result<Long?> {
+        requireSignedRoomRead(binding)
+        if (!alert.validFor(binding.account.owner, binding.account.gateway)) {
+            return Result.failure(IllegalStateException("Call alert unavailable."))
+        }
+        val response = inSignedGateway(binding) { it.nativeCallAlertState(alert) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(response)
     }
 
     override suspend fun conversationDetail(conversationId: String): Result<Conversation> =

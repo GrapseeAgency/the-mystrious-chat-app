@@ -11,7 +11,7 @@ import (
 // confirms only an exact current ring belonging to the signed-in recipient.
 // It never accepts the ring or returns media credentials, SDP, or caller data.
 func (s *server) nativeCallAlert(w http.ResponseWriter, r *http.Request) error {
-	w.Header().Set("Cache-Control", "private, no-store")
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err

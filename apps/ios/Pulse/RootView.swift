@@ -972,7 +972,7 @@ struct RootView: View {
         // A call alert does not dismiss a sheet until the exact ring has
         // been authorized; generic room links retain their existing behavior.
         if callAlert==nil && messageTap==nil{dismissSheetsForLinkedRoom()}
-        let api = session.api, epoch = session.sessionGeneration, ticket = UUID()
+        let api = session.api, epoch = session.sessionGeneration, ticket = UUID(), accountStore = session.store
         let originTab = tab, navigation = session.roomNavigationGeneration
         let cached = ((try? session.store?.cachedConversations()) ?? []).map { WireConversationSummary(cached: $0) }
         linkedRoomTicket = ticket
@@ -987,7 +987,15 @@ struct RootView: View {
                     session.viewer?.id == messageTap.owner && session.api.baseURL == api.baseURL &&
                     scenePhase == .active && !appLock.needsLock && messageTap.expires > Date()
             }
+            func callCurrent(_ alert: PulseNativeCallAlert) -> Bool {
+                !Task.isCancelled && linkedRoomTicket == ticket && !appLock.needsLock &&
+                    session.isForeground && scenePhase == .active &&
+                    session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) &&
+                    session.roomNavigationGeneration == navigation && tab == originTab &&
+                    alert.validFor(owner: session.viewer?.id, gateway: session.api.baseURL.absoluteString)
+            }
             do {
+                if let callAlert, !callCurrent(callAlert) { return }
                 if let messageTap {
                     guard messageCurrent() else { return }
                     let unread = try await api.notificationMessageUnread(conversationId: conversationId, messageId: messageTap.message)
@@ -1001,12 +1009,9 @@ struct RootView: View {
                     try await api.conversationDetail(id: conversationId, userId: api.userId)
                 }
                 if let callAlert{
-                    guard !Task.isCancelled,linkedRoomTicket==ticket,!appLock.needsLock,session.isForeground,scenePhase == .active,
-                          session.sessionGeneration==epoch,session.roomNavigationGeneration==navigation,
-                          callAlert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString) else{return}
-                    let until=try await api.confirmNativeCallAlert(callAlert)
-                    guard until>Date(),!appLock.needsLock,session.isForeground,scenePhase == .active,
-                          callAlert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString) else{return}
+                    guard callCurrent(callAlert) else { return }
+                    let until = try await api.confirmNativeCallAlert(callAlert)
+                    guard until > Date(), callCurrent(callAlert) else { return }
                 }
                 guard !Task.isCancelled, linkedRoomTicket == ticket, session.sessionGeneration == epoch,
                       tab == originTab, session.roomNavigationGeneration == navigation, messageCurrent() else { return }
@@ -1022,8 +1027,8 @@ struct RootView: View {
                     if messageCurrent() { session.toasts.show("Couldn’t confirm this notification. Reconnect and tap it again.") }
                 } else if callAlert==nil{
                     session.toasts.show("That chat isn't available right now. Reconnect and try the link again.")
-                }else if !appLock.needsLock,scenePhase == .active{
-                    session.toasts.show("This call is no longer available.")
+                } else if let callAlert, callCurrent(callAlert) {
+                    session.toasts.show("Couldn’t confirm this call alert.")
                 }
             }
         }

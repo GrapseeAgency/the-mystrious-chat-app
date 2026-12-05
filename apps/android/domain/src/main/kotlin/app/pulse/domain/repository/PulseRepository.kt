@@ -821,6 +821,9 @@ interface PulseRepository {
     /** GET /api/conversations/{id}?userId= - detail incl. members (read watermarks); upserts Room. */
     suspend fun conversationDetail(conversationId: String): Result<Conversation>
 
+    /** Keep the proof and all consumer-side navigation/retraction in the same signed session. */
+    fun boundNativeCallAlerts(): PulseRepository? = null
+
     /** Read-only authorization of an exact ringing notification; never joins. */
     suspend fun confirmNativeCallAlert(alert:app.pulse.domain.model.NativeCallAlert):Result<Long> =
         nativeCallAlertState(alert).mapCatching{checkNotNull(it){"Call alert unavailable."}}
