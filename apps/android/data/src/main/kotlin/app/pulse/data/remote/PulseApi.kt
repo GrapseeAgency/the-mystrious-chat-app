@@ -772,7 +772,9 @@ class PulseApi(
         ) { raw ->
             app.pulse.protocol.decodeMessageSend(raw).also { receipt ->
                 val message = requireNotNull(receipt.message)
+                val mask = requireNotNull(message.mask)
                 require(message.sendClientId == clientId && message.sendMaskSessionId == maskSessionId &&
+                    mask.id == maskSessionId && message.anon == true && message.anonAlias == mask.alias &&
                     message.senderId == senderId && message.conversationId == conversationId &&
                     message.id.isNotBlank() && !message.id.startsWith("local_")) { "Masked send receipt was not confirmed." }
             }

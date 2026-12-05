@@ -692,6 +692,8 @@ public struct PulseAPIClient: Sendable {
         ])
         let message = try WireMessageEnvelope.extractSendResult(from: data).message
         guard message.sendClientId == clientId, message.sendMaskSessionId == maskSessionId,
+              let mask = message.mask, mask.id == maskSessionId,
+              message.anon == true, message.anonAlias == mask.alias,
               message.senderId == userId, message.conversationId == conversationId,
               !message.id.isEmpty, !message.id.hasPrefix("local_") else {
             throw Failure(kind: .server, message: "Masked send receipt was not confirmed.")

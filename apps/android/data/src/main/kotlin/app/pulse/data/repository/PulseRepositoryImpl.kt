@@ -1957,6 +1957,18 @@ class PulseRepositoryImpl constructor(
                             val localId = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId
                             val local = messageDao.byId(localId) ?: continue
                             if (local.authorId != owner || local.conversationId != conversationId) continue
+                            // A reused operation ID alone never proves masked delivery.
+                            val saved = local.toDomain()
+                            val mask = saved.mask
+                            val received = wire.mask
+                            if (queued.kind == MaskedTextKind || mask != null) {
+                                if (queued.kind != MaskedTextKind || mask == null || !mask.isValid() ||
+                                    received?.id != mask.id || received?.alias != mask.alias ||
+                                    received?.avatar != mask.avatar || wire.anon != true ||
+                                    wire.anonAlias != mask.alias || canonical.mask != mask) continue
+                            } else if (received != null || canonical.mask != null) {
+                                continue
+                            }
                             outboxDao.deleteByClientId(clientId)
                             messageDao.deleteById(localId)
                             attachmentConsumptionDao.deleteOutcome(clientId, "queued")
@@ -2556,10 +2568,8 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Success -> {
                 requireConversationOwner(owner, epoch)
                 val message = response.value.messageOrThrow()
-                // An ACK with no mask may be a post-reveal replay. Keep the saved
-                // presentation until the separately authenticated reveal arrives.
-                val received = message.mask
-                if (received != null && received != mask) return Result.failure(
+                // Even after reveal, the durable acknowledgement uses the original alias.
+                if (message.mask != mask) return Result.failure(
                     OutboxDeliveryException(OutboxFailureClass.RETRY, "The mask receipt is unconfirmed."))
                 Result.success(message.copy(mask = mask, anon = true, anonAlias = mask.alias,
                     authorName = mask.alias, senderColor = null, readByMembershipIds = emptyList()))

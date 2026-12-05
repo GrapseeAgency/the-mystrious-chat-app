@@ -816,18 +816,28 @@ public final class PulseStore: Sendable {
             let projected = try Self.projectCachedQuotes(committed, db: db)
             var confirmed: [(String, WireChatMessage)] = []
             if let owner, owner == composerOwner {
-                let identities = Dictionary(messages.compactMap { message -> (String, String)? in
-                    guard message.senderId == owner, let clientId = message.sendClientId,
+                let identities = Dictionary(messages.compactMap { message -> (String, WireChatMessage)? in
+                    guard message.senderId == owner, message.sendClientId != nil,
                           !message.id.isEmpty, !message.id.hasPrefix("local_") else { return nil }
-                    return (message.id, clientId)
+                    return (message.id, message)
                 }, uniquingKeysWith: { first, _ in first })
                 for message in projected where message.senderId == owner {
-                    guard let clientId = identities[message.id],
-                          try Bool.fetchOne(db, sql: """
-                            SELECT EXISTS(SELECT 1 FROM outbox o JOIN message m ON m.id = 'local_' || o.clientId
-                              WHERE o.clientId = ? AND o.conversationId = ? AND m.conversationId = o.conversationId
-                                AND m.authorId = ?)
-                            """, arguments: [clientId, message.conversationId, owner]) == true else { continue }
+                    guard let received = identities[message.id], let clientId = received.sendClientId,
+                          let outbox = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ?", arguments: [clientId]),
+                          outbox.conversationId == message.conversationId,
+                          let localRow = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: ["local_" + clientId]),
+                          let local = Self.messageRow(from: localRow), local.conversationId == outbox.conversationId,
+                          local.senderId == owner else { continue }
+                    let intent = PulseOutboxForward.decode(outbox.payloadJson)
+                    if outbox.kind == PulseOutboxForward.maskedTextKind ||
+                        intent?.kind == PulseOutboxForward.maskedTextKind || intent?.maskSessionId != nil || local.mask != nil {
+                        // A reused operation ID alone never proves masked delivery.
+                        guard let mask = local.mask, intent?.kind == PulseOutboxForward.maskedTextKind,
+                              intent?.maskSessionId == mask.id, received.mask == mask, message.mask == mask,
+                              received.anon == true, received.anonAlias == mask.alias else { continue }
+                    } else if received.mask != nil || message.mask != nil {
+                        continue
+                    }
                     try Self.retireDeliveredOutbox(clientId: clientId, db: db)
                     confirmed.append((clientId, message))
                 }
