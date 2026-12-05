@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import ImageIO
 import AVFoundation
 import Combine
 
@@ -77,6 +78,24 @@ struct StoryViewerView: View {
             relative=prefix+file
         }
         return URL(string:base+relative)
+    }
+
+    private func loadStoryPhoto(_ key: PhotoKey, at address: URL) async -> UIImage? {
+        guard !Task.isCancelled, ownsPresentation, currentPhoto == key, !playbackBlocked,
+              let data = try? await ownerAPI.downloadStoryPhoto(id: key.story, address: address),
+              !Task.isCancelled, ownsPresentation, currentPhoto == key, !playbackBlocked else { return nil }
+        guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? NSNumber,
+              let height = properties[kCGImagePropertyPixelHeight] as? NSNumber,
+              (1...16_384).contains(width.intValue), (1...16_384).contains(height.intValue),
+              width.intValue * height.intValue <= 80_000_000,
+              let bitmap = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: 3072
+              ] as CFDictionary) else { return nil }
+        return UIImage(cgImage: bitmap)
     }
 
     private var photoReady:Bool{currentPhoto.map{$0==displayedPhoto} ?? false}
@@ -268,7 +287,7 @@ struct StoryViewerView: View {
                                 if currentPhoto==key && !playbackBlocked && session.sessionGeneration==key.account{
                                     failedPhoto=key;displayedPhoto=nil
                                 }
-                            }){image in
+                            }, loadAuthorized: { address in await loadStoryPhoto(key, at: address) }){image in
                                 Image(uiImage:image).resizable().scaledToFit()
                                     .task(id:key){
                                         await Task.yield()

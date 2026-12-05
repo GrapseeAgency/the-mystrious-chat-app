@@ -510,6 +510,9 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Video stories are unavailable."))
     suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
         Result.failure(UnsupportedOperationException("Video stories are unavailable."))
+    suspend fun downloadStoryPhoto(storyId: String, imagePath: String): Result<ByteArray> =
+        Result.failure(UnsupportedOperationException("Story photo unavailable"))
+
     suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> =
         Result.failure(UnsupportedOperationException("Video stories are unavailable."))
     suspend fun createStoryWithMusic(caption: String, background: String?, imagePath: String?, music: String): Result<StoryItem> =

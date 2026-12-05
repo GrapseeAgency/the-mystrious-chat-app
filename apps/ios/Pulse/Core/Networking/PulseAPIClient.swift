@@ -2364,6 +2364,49 @@ public struct PulseAPIClient: Sendable {
         return path
     }
 
+    private static let protectedStoryPhotoSession: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.httpCookieStorage = nil
+        configuration.urlCredentialStorage = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        return URLSession(configuration: configuration)
+    }()
+
+    func downloadStoryPhoto(id: String, address: URL) async throws -> Data {
+        let anchor = "/api/v2/stories/\(id)/media"
+        let legacyPrefix = "/api/uploads/"
+        let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
+        let absolute = address.absoluteString
+        let relative = absolute.hasPrefix(base + "/") ? String(absolute.dropFirst(base.count)) : ""
+        let file = relative.hasPrefix(legacyPrefix) ? String(relative.dropFirst(legacyPrefix.count)) : ""
+        guard let token = authToken, !token.isEmpty,
+              id.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil,
+              relative == anchor || file.range(of: #"^[A-Za-z0-9][A-Za-z0-9._-]{0,180}$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Photo address could not be verified.")
+        }
+        let limit = 10 * 1024 * 1024
+        var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let mediaTypes: Set<String> = ["image/jpeg", "image/png", "image/webp"]
+        let (bytes, response) = try await Self.protectedStoryPhotoSession.bytes(
+            for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect()
+        )
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
+              let type = http.mimeType, mediaTypes.contains(type), http.expectedContentLength <= Int64(limit) else {
+            throw Failure(kind: .server, message: "Photo is unavailable.")
+        }
+        var data = Data()
+        for try await byte in bytes {
+            guard data.count < limit else { throw Failure(kind: .validation, message: "Photo exceeded the download limit.") }
+            data.append(byte)
+            if (data.count & 0x3fff) == 0 { try Task.checkCancellation() }
+        }
+        try Task.checkCancellation()
+        guard !data.isEmpty else { throw Failure(kind: .server, message: "Photo is unavailable.") }
+        return data
+    }
+
     func downloadStoryVideo(id: String, path: String) async throws -> URL {
         guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil,
               path == "/api/v2/stories/\(id)/media", let token = authToken, !token.isEmpty else {

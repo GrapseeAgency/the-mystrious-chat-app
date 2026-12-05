@@ -588,12 +588,12 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             val latest=machine.state.value.current?.story
             if(owner==null||repository.attachmentSessionKey()!=owner||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 (selected.expiresAtEpochMs>0&&selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
-            val markAccount = if (video) {
+            val markAccount = if (video || needsPhoto) {
                 videoAccount?.takeIf { ownsVideo() } ?: return@repeatOnLifecycle
             } else account
             val result = markAccount.markStoryViewed(mark.storyId)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (repository.attachmentSessionKey() != owner || (video && !ownsVideo())) return@repeatOnLifecycle
+            if (repository.attachmentSessionKey() != owner || ((video || needsPhoto) && !ownsVideo())) return@repeatOnLifecycle
             result.fold(
                 onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },
                 onFailure = { machine.on(StoryViewerInput.ViewMarkFailed(mark.storyId)) },
@@ -659,10 +659,14 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         }else if(story!=null&&photoVisible){
             androidx.compose.runtime.key(story.id,story.imagePath,photoAttempt) {
                 app.pulse.feature.stories.StoryPhotoStage(story.id,story.imagePath,story.caption,
+                    owns = { ownsVideo() },
+                    load = { path ->
+                        val bound = videoAccount?.takeIf { ownsVideo() } ?: throw IllegalStateException("Story playback session changed")
+                        bound.downloadStoryPhoto(story.id, path).getOrThrow()
+                    },
                     onDisplayed={
                         val latest=machine.state.value.current?.story
-                        if(latest?.id==story.id&&latest?.imagePath==story.imagePath&&owner!=null&&
-                            repository.attachmentSessionKey()==owner&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+                        if(latest?.id==story.id&&latest?.imagePath==story.imagePath&&ownsVideo()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
                             viewersFor==null&&constellationFor==null&&confirmDelete==null&&!deleting&&actionError==null)photoReady=true
                     },
                     onRetry={photoAttempt++},

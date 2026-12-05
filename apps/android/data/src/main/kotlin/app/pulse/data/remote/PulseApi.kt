@@ -1274,23 +1274,40 @@ class PulseApi(
         }
     }
 
+    internal suspend fun downloadStoryPhoto(storyId: String, path: String): PulseResult<ByteArray> {
+        val native = Regex("/api/v2/stories/[A-Za-z0-9_-]{1,128}/media")
+        val file = path.removePrefix("/api/uploads/").removePrefix("/")
+        val relative = when {
+            !Regex("[A-Za-z0-9_-]{1,128}").matches(storyId) -> null
+            native.matches(path) -> path.takeIf { it == "/api/v2/stories/$storyId/media" }
+            file.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9._-]{0,180}")) -> "/api/uploads/$file"
+            else -> null
+        } ?: return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Photo address could not be verified.")
+        return downloadStoryBytes(relative, setOf("image/jpeg", "image/png", "image/webp"))
+    }
+
     internal suspend fun downloadStoryVideo(storyId: String, path: String): PulseResult<ByteArray> {
-        val limit = 10 * 1024 * 1024
-        if (!Regex("^[A-Za-z0-9_-]{1,128}$").matches(storyId) || path != "/api/v2/stories/$storyId/media") {
+        if (!Regex("[A-Za-z0-9_-]{1,128}").matches(storyId) || path != "/api/v2/stories/$storyId/media") {
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Video address could not be verified.")
         }
+        return downloadStoryBytes(path, setOf("video/mp4"))
+    }
+
+    private suspend fun downloadStoryBytes(path: String, expectedTypes: Set<String>): PulseResult<ByteArray> {
+        val limit = 10 * 1024 * 1024
         if (gateway().isBlank()) return offlineFailure
         return try {
             http.prepareGet(url(path)) {
                 authHeader()
+                header(HttpHeaders.CacheControl, "no-cache, no-store")
                 timeout { requestTimeoutMillis = 30_000 }
             }.execute { res ->
                 if (!res.status.isSuccess()) {
-                    return@execute failureOf(res.status.value, res.bodyAsText(), res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
+                    return@execute failureOf(res.status.value, "", res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
                 }
-                if (res.status.value != 200 || res.headers[HttpHeaders.ContentType]?.substringBefore(';') != "video/mp4" ||
+                if (res.status.value != 200 || res.headers[HttpHeaders.ContentType]?.substringBefore(';') !in expectedTypes ||
                     (res.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > limit) {
-                    return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid story video.")
+                    return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid story media.")
                 }
                 val channel = res.bodyAsChannel()
                 val output = java.io.ByteArrayOutputStream()
@@ -1300,11 +1317,11 @@ class PulseApi(
                     val count = channel.readAvailable(buffer, 0, buffer.size)
                     if (count < 0) break
                     if (output.size() + count > limit) {
-                        return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Video exceeded the download limit.")
+                        return@execute PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story media exceeded the download limit.")
                     }
                     output.write(buffer, 0, count)
                 }
-                if (output.size() == 0) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "The video was empty.")
+                if (output.size() == 0) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "The story media was empty.")
                 else PulseResult.Success(output.toByteArray())
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {

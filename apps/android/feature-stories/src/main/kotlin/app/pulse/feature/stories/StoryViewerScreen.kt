@@ -191,7 +191,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         if(selected.id!=mark.storyId)return@LaunchedEffect
         val video = selected.isVideo || selected.kind == "video"
         if (video && videoReadyId != mark.storyId) return@LaunchedEffect
-        val targetSession = (if (video) playbackSession else session) ?: return@LaunchedEffect
+        val targetSession = (if (video || requiresStoryPhoto(selected)) playbackSession else session) ?: return@LaunchedEffect
         if(requiresStoryPhoto(selected)&&(!photoVisible||!photoReady))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val latest=machine.state.value.current?.story
@@ -306,15 +306,17 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
             }
 
             requiresStoryPhoto(current.story) -> {
-                if(photoVisible) androidx.compose.runtime.key(current.story.id,current.story.imagePath,photoAttempt) {
+                if(photoVisible && playbackSession != null) androidx.compose.runtime.key(current.story.id,current.story.imagePath,photoAttempt) {
                     StoryPhotoStage(
                         storyId=current.story.id,
                         imagePath=current.story.imagePath,
+                        owns = { storiesVm.acceptsComposer(playbackSession) },
+                        load = { path -> storiesVm.downloadStoryPhoto(current.story.id, path, playbackSession).getOrThrow() },
                         caption=current.story.caption,
                         onDisplayed={
                             val latest=machine.state.value.current?.story
-                            if(latest?.id==current.story.id&&latest?.imagePath==current.story.imagePath&&session!=null&&
-                                storiesVm.acceptsComposer(session)&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+                            if(latest?.id==current.story.id&&latest?.imagePath==current.story.imagePath&&
+                                storiesVm.acceptsComposer(playbackSession)&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
                                 !viewersOpen&&constellationTarget==null&&!confirmDelete&&!deleting&&deleteError==null){
                                 photoReady=true
                             }
@@ -549,34 +551,64 @@ fun requiresStoryPhoto(story:app.pulse.domain.model.StoryItem):Boolean=
 
 /** Photo receipts follow a successful authorized image frame, not a black placeholder. */
 @Composable
-fun StoryPhotoStage(storyId:String,imagePath:String?,caption:String,onDisplayed:()->Unit,onRetry:()->Unit,onSkip:()->Unit,showCaption:Boolean=true) {
-    val context=androidx.compose.ui.platform.LocalContext.current
-    val request=remember(context,storyId,imagePath){
-        imagePath?.let{storyImageUrl(it,storyId)}?.let{url->
-            coil.request.ImageRequest.Builder(context).data(url)
+fun StoryPhotoStage(storyId: String, imagePath: String?, caption: String, owns: () -> Boolean,
+    load: suspend (String) -> ByteArray, onDisplayed: () -> Unit, onRetry: () -> Unit, onSkip: () -> Unit,
+    showCaption: Boolean = true) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
+    val display by androidx.compose.runtime.rememberUpdatedState(onDisplayed)
+    var bytes by remember(storyId, imagePath) { mutableStateOf<ByteArray?>(null) }
+    var loaded by remember(storyId, imagePath) { mutableStateOf(false) }
+    var failed by remember(storyId, imagePath) { mutableStateOf(imagePath == null) }
+    LaunchedEffect(storyId, imagePath) {
+        if (imagePath == null) return@LaunchedEffect
+        try {
+            if (!ownsCurrent()) { failed = true; return@LaunchedEffect }
+            val fetched = load(imagePath)
+            val validBounds = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                val limits = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                android.graphics.BitmapFactory.decodeByteArray(fetched, 0, fetched.size, limits)
+                limits.outWidth in 1..16_384 && limits.outHeight in 1..16_384 &&
+                    limits.outWidth.toLong() * limits.outHeight <= 80_000_000L
+            }
+            check(validBounds) { "Photo dimensions are unavailable." }
+            currentCoroutineContext().ensureActive()
+            if (!ownsCurrent()) { failed = true; return@LaunchedEffect }
+            bytes = fetched
+            while (ownsCurrent()) delay(150)
+            bytes = null; loaded = false; failed = true
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            bytes = null; failed = true
+        }
+    }
+    val request = remember(context, bytes) {
+        bytes?.let {
+            coil.request.ImageRequest.Builder(context).data(it)
                 .memoryCachePolicy(coil.request.CachePolicy.DISABLED)
                 .diskCachePolicy(coil.request.CachePolicy.DISABLED)
                 .crossfade(false).build()
         }
     }
-    var loaded by remember(request){mutableStateOf(false)}
-    var failed by remember(request){mutableStateOf(request==null)}
-    val displayed by androidx.compose.runtime.rememberUpdatedState(onDisplayed)
-    LaunchedEffect(loaded){
-        if(loaded){withFrameNanos{};currentCoroutineContext().ensureActive();displayed()}
+    LaunchedEffect(loaded) {
+        if (loaded) {
+            withFrameNanos {}; currentCoroutineContext().ensureActive()
+            if (ownsCurrent()) display()
+        }
     }
     Box(Modifier.fillMaxSize().background(StageBlack)) {
         if(request!=null&&!failed){
             coil.compose.AsyncImage(
                 model=request,contentDescription=caption.ifBlank{"Story photo"},contentScale=ContentScale.Fit,
-                modifier=Modifier.fillMaxSize(),onSuccess={loaded=true},onError={failed=true},
+                modifier=Modifier.fillMaxSize(),onSuccess={if (ownsCurrent()) loaded=true},onError={failed=true},
             )
         }
         if(failed){
             Column(Modifier.align(Alignment.Center).padding(24.dp),
                 horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
                 Text("Photo unavailable",color=Color.White)
-                if(request!=null)TextButton(onClick=onRetry){Text("Try again")}
+                if(imagePath!=null && ownsCurrent())TextButton(onClick=onRetry){Text("Try again")}
                 TextButton(onClick=onSkip){Text("Next story")}
             }
         }else if(!loaded){

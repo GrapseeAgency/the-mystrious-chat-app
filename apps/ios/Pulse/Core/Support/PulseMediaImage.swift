@@ -21,18 +21,21 @@ public struct PulseMediaImage<Placeholder: View, Content: View>: View {
     private let requireFreshAuthorization: Bool
     private let requireUnmetered:Bool
     private let onFailure: (() -> Void)?
+    private let loadAuthorized: ((URL) async -> UIImage?)?
     private let content: (UIImage) -> Content
     private let placeholder: () -> Placeholder
     @State private var image: UIImage?
     @State private var loadedURL: URL?
 
     public init(url: URL?, requireUnmetered:Bool=false, requireFreshAuthorization: Bool = false, onFailure: (() -> Void)? = nil,
+                loadAuthorized: ((URL) async -> UIImage?)? = nil,
                 @ViewBuilder content: @escaping (UIImage) -> Content,
                 @ViewBuilder placeholder: @escaping () -> Placeholder) {
         self.url = url
         self.requireFreshAuthorization = requireFreshAuthorization
         self.requireUnmetered=requireUnmetered
         self.onFailure=onFailure
+        self.loadAuthorized = loadAuthorized
         self.content = content
         self.placeholder = placeholder
     }
@@ -48,7 +51,12 @@ public struct PulseMediaImage<Placeholder: View, Content: View>: View {
         .task(id:(url?.absoluteString ?? "")+"|"+String(requireUnmetered)+"|"+String(requireFreshAuthorization)) {
             guard let url else { image=nil;onFailure?();return }
             image=nil
-            let fetched = await PulseMediaFetch.fetch(url, requireUnmetered: requireUnmetered, requireFreshAuthorization: requireFreshAuthorization)
+            let fetched: UIImage?
+            if let loadAuthorized {
+                fetched = await loadAuthorized(url)
+            } else {
+                fetched = await PulseMediaFetch.fetch(url, requireUnmetered: requireUnmetered, requireFreshAuthorization: requireFreshAuthorization)
+            }
             if !Task.isCancelled {
                 loadedURL=url;image=fetched
                 if fetched == nil { onFailure?() }

@@ -5728,6 +5728,12 @@ class PulseRepositoryImpl constructor(
                     )
                 }
 
+            override suspend fun downloadStoryPhoto(storyId: String, imagePath: String): Result<ByteArray> =
+                when (val response = inSignedGateway(binding) { it.downloadStoryPhoto(storyId, imagePath) }) {
+                    is PulseResult.Success -> Result.success(response.value)
+                    is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
+                }
+
             override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> =
                 downloadBoundStoryVideo(binding, storyId, videoPath)
 
@@ -5770,6 +5776,9 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun uploadStoryVideo(bytes: ByteArray, clientId: String): Result<String> =
         boundStoryComposer()?.uploadStoryVideo(bytes, clientId) ?: storyScopeUnavailable()
+
+    override suspend fun downloadStoryPhoto(storyId: String, imagePath: String): Result<ByteArray> =
+        boundStoryComposer()?.downloadStoryPhoto(storyId, imagePath) ?: storyScopeUnavailable()
 
     override suspend fun downloadStoryVideo(storyId: String, videoPath: String): Result<String> =
         boundStoryComposer()?.downloadStoryVideo(storyId, videoPath) ?: storyScopeUnavailable()
