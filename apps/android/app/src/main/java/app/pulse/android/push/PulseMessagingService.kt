@@ -271,6 +271,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                 setPackage(packageName)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 putExtra("recipientUserId", recipientUserId)
+                putExtra("pulse.messageNotification", true)
                 putExtra("origin", app.pulse.core.PulseEndpoints.gatewayHttpUrl)
             }
         } ?: packageManager.getLaunchIntentForPackage(packageName)

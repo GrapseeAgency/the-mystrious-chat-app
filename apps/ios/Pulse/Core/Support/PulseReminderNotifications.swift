@@ -139,6 +139,13 @@ public enum PulseReminderNotifications {
 // PulseApp.init; the last tapped room survives the cold-start window before
 // RootView.onAppear attaches (consumeLastTappedLink replays it).
 
+struct PulseMessageNotificationTap: Equatable {
+    let id = UUID()
+    let owner, room, message: String
+    let origin: String?
+    let expires = Date().addingTimeInterval(120)
+}
+
 public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     public static let shared = PulseReminderNotificationDelegate()
 
@@ -149,6 +156,8 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     @MainActor var foregroundCanonicalMessage: ((String, String?, Bool) -> UNNotificationPresentationOptions)?
 
     @MainActor public var onDeepLink: ((PulseDeepLink) -> Void)?
+    @MainActor var onMessageNotificationTap: ((PulseMessageNotificationTap) -> Void)?
+    @MainActor private var pendingMessageNotificationTap: PulseMessageNotificationTap?
     @MainActor var onNativeCallAlert:((PulseNativeCallAlert)->Void)?
     @MainActor private var pendingNativeCallAlert:PulseNativeCallAlert?
 
@@ -283,11 +292,26 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                       !PulsePushProvenance.isForeign(stamped: userInfo["origin"] as? String, configured: PulseEndpoints.gatewayBase) else { return }
                 if let recipient = userInfo["recipientUserId"] as? String, recipient != viewer.id { return }
                 if let owner = userInfo["ownerId"] as? String, owner != viewer.id { return }
-                self?.route(link, owner: viewer.id)
+                if userInfo["kind"] as? String == "message",
+                   case .room(let room, let message?) = link {
+                    let tap = PulseMessageNotificationTap(owner: viewer.id, room: room, message: message,
+                        origin: (userInfo["origin"] as? String) ?? PulseEndpoints.gatewayBase)
+                    if let handler = self?.onMessageNotificationTap { handler(tap) }
+                    else { self?.pendingMessageNotificationTap = tap }
+                } else {
+                    self?.route(link, owner: viewer.id)
+                }
             }
             return
         }
         completionHandler()
+    }
+
+    @MainActor func consumeMessageNotificationTap() -> PulseMessageNotificationTap? {
+        defer { pendingMessageNotificationTap = nil }
+        guard let tap = pendingMessageNotificationTap, tap.expires > Date(),
+              tap.owner == PulseKeychain.shared.loadViewer()?.id else { return nil }
+        return tap
     }
 
     @MainActor private func recordNativeCallTap(_ alert:PulseNativeCallAlert){

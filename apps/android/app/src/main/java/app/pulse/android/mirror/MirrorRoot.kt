@@ -120,6 +120,7 @@ internal fun MirrorRoot(
     allowNativeAlertNavigation:Boolean=true,
     onConsumeNativeAlert:()->Unit={},
     onConsumePendingRoom: () -> Unit = {},
+    pendingMessageNotification: Boolean = false,
     /** R76 - the jump half of pulse://room/<id>?jump=<mid> reminder links. */
     pendingJumpMessageId: String? = null,
     onConsumePendingJumpMessage: () -> Unit = {},
@@ -440,7 +441,8 @@ internal fun MirrorRoot(
     val activeConversations = conversations.filter { !it.isArchived && !it.isSelf }
     val archivedConversations = conversations.filter { it.isArchived }
 
-    fun openById(conversationId: String, jumpId: String? = null, callAlert:app.pulse.domain.model.NativeCallAlert?=null) {
+    fun openById(conversationId: String, jumpId: String? = null, callAlert:app.pulse.domain.model.NativeCallAlert?=null,
+        messageNotification:Boolean=false) {
         if (conversationId.isBlank()) return
         roomOpenRequest = null
         pendingJump = null
@@ -448,7 +450,7 @@ internal fun MirrorRoot(
         // list emission that may belong to the preceding account activation.
         roomOpenSequence++
         roomOpenRequest = MirrorRoomOpenRequest(conversationId, roomOpenSequence, jumpId, tab, openRoom?.id,
-            viewerId, repository.boundToCurrentAccount(), callAlert=callAlert)
+            viewerId, repository.boundToCurrentAccount(), callAlert=callAlert, messageNotification=messageNotification)
     }
 
     fun openPersonalChat(peerId: String) {
@@ -471,10 +473,11 @@ internal fun MirrorRoot(
         openById(alert.roomId,callAlert=alert)
         onConsumeNativeAlert()
     }
-    LaunchedEffect(pendingRoomId, pendingJumpMessageId, viewerId) {
+    LaunchedEffect(pendingRoomId, pendingJumpMessageId, viewerId, pendingMessageNotification, callAlertForeground) {
         val id = pendingRoomId ?: return@LaunchedEffect
         if (viewerId.isNullOrBlank()) return@LaunchedEffect
-        openById(id, pendingJumpMessageId)
+        if (pendingMessageNotification && !callAlertForeground) return@LaunchedEffect
+        openById(id, pendingJumpMessageId, messageNotification = pendingMessageNotification)
         onConsumePendingRoom()
         onConsumePendingJumpMessage()
     }
@@ -529,8 +532,21 @@ internal fun MirrorRoot(
         fun currentAlert()=alert==null || (allowNativeAlertNavigation &&
             callAlertLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
             alert.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl))
-        if(!currentAlert()){roomOpenRequest=null;return@LaunchedEffect}
+        fun currentMessage() = !request.messageNotification || (allowNativeAlertNavigation &&
+            callAlertLifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+        if(!currentAlert() || !currentMessage()){roomOpenRequest=null;return@LaunchedEffect}
         try {
+            if (request.messageNotification) {
+                val messageId = requireNotNull(request.jumpId)
+                val unread = api.notificationMessageUnread(request.id, messageId).getOrThrow()
+                currentCoroutineContext().ensureActive()
+                if (!currentMessage() || !request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) return@LaunchedEffect
+                if (!unread) {
+                    android.widget.Toast.makeText(navigationContext,
+                        "This notification is no longer current.", android.widget.Toast.LENGTH_SHORT).show()
+                    return@LaunchedEffect
+                }
+            }
             // Read the repository snapshot, not the possibly older Compose list.
             val cached = api.observeConversations().first()
             currentCoroutineContext().ensureActive()
@@ -541,7 +557,7 @@ internal fun MirrorRoot(
             if(!ownsOwner()||!currentAlert())return@LaunchedEffect
             val admittedUntil=alert?.let{api.confirmNativeCallAlert(it).getOrThrow()}
             currentCoroutineContext().ensureActive()
-            if (currentAlert() && (admittedUntil==null||admittedUntil>System.currentTimeMillis()) &&
+            if (currentAlert() && currentMessage() && (admittedUntil==null||admittedUntil>System.currentTimeMillis()) &&
                 request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) {
                 pendingJump = request.jumpId?.let { MirrorRoomJump(conversation.id, it) }
                 if (request.previousRoomId != conversation.id) roomVisitSequence = request.ticket
@@ -550,9 +566,13 @@ internal fun MirrorRoot(
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (failure: Exception) {
-            if (roomOpenRequest == request && ownsOwner() && currentAlert()) {
+            if (roomOpenRequest == request && ownsOwner() && currentAlert() && currentMessage()) {
                 android.widget.Toast.makeText(navigationContext,
-                    if(alert==null)"Couldn't open this chat. Reconnect and try again." else "This call is no longer available.",
+                    when {
+                        request.messageNotification -> "Couldn't confirm this notification. Reconnect and tap it again."
+                        alert != null -> "This call is no longer available."
+                        else -> "Couldn't open this chat. Reconnect and try again."
+                    },
                     android.widget.Toast.LENGTH_LONG).show()
             }
         } finally { if (roomOpenRequest == request) roomOpenRequest = null }

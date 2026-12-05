@@ -225,6 +225,7 @@ data class ExternalLinkRequest(
     val origin: String?,
     val nativeAlert:app.pulse.domain.model.NativeCallAlert?=null,
     val ticket: String = java.util.UUID.randomUUID().toString(),
+    val messageNotification: Boolean = false,
 )
 
 /** R10-a - extras + actions shared with res/xml/shortcuts.xml. */
@@ -497,6 +498,8 @@ class MainActivity : FragmentActivity() {
             }.getOrNull()
         if (link != null) deepLinks.value = ExternalLinkRequest(
             link, intent?.getStringExtra("recipientUserId"), intent?.getStringExtra("origin"),
+            messageNotification = link is app.pulse.core.link.PulseDeepLink.Room && link.jumpMessageId != null &&
+                (intent?.getBooleanExtra("pulse.messageNotification", false) == true || intent?.getStringExtra("kind") == "message"),
         )
         when (intent?.action) {
             ShareInActivity.ACTION_SHARE_IN -> {
@@ -613,6 +616,7 @@ fun PulseRoot(
     var pendingRoomId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingNativeAlert by remember(viewerId,storedBase,accountEpoch){mutableStateOf<app.pulse.domain.model.NativeCallAlert?>(null)}
     var pendingJumpMessageId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
+    var pendingMessageNotification by remember(viewerId, storedBase, accountEpoch) { mutableStateOf(false) }
     var pendingUserId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingInvite by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingTab by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<app.pulse.android.mirror.MirrorTab?>(null) }
@@ -641,6 +645,7 @@ fun PulseRoot(
             is app.pulse.core.link.PulseDeepLink.Room -> {
                 pendingRoomId = link.conversationId
                 pendingJumpMessageId = link.jumpMessageId
+                pendingMessageNotification = request.messageNotification
             }
             is app.pulse.core.link.PulseDeepLink.User -> pendingUserId = link.userId
             is app.pulse.core.link.PulseDeepLink.Invite -> pendingInvite = link.code
@@ -858,7 +863,8 @@ fun PulseRoot(
                     pendingNativeAlert = pendingNativeAlert,
                     allowNativeAlertNavigation = !appLocked,
                     onConsumeNativeAlert = { pendingNativeAlert=null },
-                    onConsumePendingRoom = { pendingRoomId = null },
+                    onConsumePendingRoom = { pendingRoomId = null; pendingMessageNotification = false },
+                    pendingMessageNotification = pendingMessageNotification,
                     pendingJumpMessageId = pendingJumpMessageId,
                     onConsumePendingJumpMessage = { pendingJumpMessageId = null },
                     pendingUserId = pendingUserId,

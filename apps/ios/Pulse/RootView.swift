@@ -61,6 +61,7 @@ struct RootView: View {
     // link's display-name prefill + auto-lookup target for OnboardingView.
     @State private var pendingLoginName: String?
     @State private var linkedRoomTask: Task<Void, Never>?
+    @State private var messageNotificationTap: PulseMessageNotificationTap?
     @State private var linkedRoomTicket: UUID?
     @State private var pendingNativeCallAlert:PulseNativeCallAlert?
     @State private var nativeAlertNavGeneration:UUID?
@@ -240,6 +241,10 @@ struct RootView: View {
                     openLinkedRoom(conversationId, jumpMessageId: messageId)
                 }
             }
+            PulseReminderNotificationDelegate.shared.onMessageNotificationTap = { messageNotificationTap = $0 }
+            if let tap = PulseReminderNotificationDelegate.shared.consumeMessageNotificationTap() {
+                messageNotificationTap = tap
+            }
             PulseReminderNotificationDelegate.shared.onNativeCallAlert = receiveNativeCallAlert
             if let alert=PulseReminderNotificationDelegate.shared.consumeNativeCallAlert(){receiveNativeCallAlert(alert)}
             if let tapped = PulseReminderNotificationDelegate.shared.consumeLastTappedLink(),
@@ -248,6 +253,15 @@ struct RootView: View {
             }
         }
         .task(id:nativeCallAlertTaskKey){tryOpenNativeCallAlert()}
+        .task(id: "\(messageNotificationTap?.id.uuidString ?? "")|\(session.sessionGeneration)|\(session.ready)|\(scenePhase)|\(appLock.needsLock)") {
+            guard let tap = messageNotificationTap else { return }
+            guard tap.expires > Date() else { messageNotificationTap = nil; return }
+            guard session.ready, scenePhase == .active, !appLock.needsLock else { return }
+            messageNotificationTap = nil
+            guard session.viewer?.id == tap.owner,
+                  !PulsePushProvenance.isForeign(stamped: tap.origin, configured: session.api.baseURL.absoluteString) else { return }
+            openLinkedRoom(tap.room, jumpMessageId: tap.message, messageTap: tap)
+        }
         .onChange(of: session.ready) { _, ready in
             guard ready else { return }
             rescanShareInInbox()
@@ -945,13 +959,14 @@ struct RootView: View {
         callsOpen=false;savedLibraryOpen=false;pendingInvite=nil
     }
 
-    private func openLinkedRoom(_ conversationId: String, jumpMessageId: String? = nil,callAlert:PulseNativeCallAlert?=nil) {
+    private func openLinkedRoom(_ conversationId: String, jumpMessageId: String? = nil,
+                                callAlert:PulseNativeCallAlert?=nil,messageTap:PulseMessageNotificationTap?=nil) {
         guard session.viewer != nil, !conversationId.isEmpty else { return }
         cancelLinkedRoom()
         session.noteRoomNavigationIntent()
         // A call alert does not dismiss a sheet until the exact ring has
         // been authorized; generic room links retain their existing behavior.
-        if callAlert==nil{dismissSheetsForLinkedRoom()}
+        if callAlert==nil && messageTap==nil{dismissSheetsForLinkedRoom()}
         let api = session.api, epoch = session.sessionGeneration, ticket = UUID()
         let originTab = tab, navigation = session.roomNavigationGeneration
         let cached = ((try? session.store?.cachedConversations()) ?? []).map { WireConversationSummary(cached: $0) }
@@ -960,7 +975,23 @@ struct RootView: View {
             defer {
                 if linkedRoomTicket == ticket { linkedRoomTicket = nil; linkedRoomTask = nil }
             }
+            func messageCurrent() -> Bool {
+                guard let messageTap else { return true }
+                return !Task.isCancelled && linkedRoomTicket == ticket && session.sessionGeneration == epoch &&
+                    session.roomNavigationGeneration == navigation && tab == originTab && session.ready &&
+                    session.viewer?.id == messageTap.owner && session.api.baseURL == api.baseURL &&
+                    scenePhase == .active && !appLock.needsLock && messageTap.expires > Date()
+            }
             do {
+                if let messageTap {
+                    guard messageCurrent() else { return }
+                    let unread = try await api.notificationMessageUnread(conversationId: conversationId, messageId: messageTap.message)
+                    guard messageCurrent() else { return }
+                    guard unread else {
+                        session.toasts.show("This notification is no longer current.")
+                        return
+                    }
+                }
                 let conversation = try await PulseConversationNavigation.conversation(id: conversationId, cached: cached) {
                     try await api.conversationDetail(id: conversationId, userId: api.userId)
                 }
@@ -973,16 +1004,18 @@ struct RootView: View {
                           callAlert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString) else{return}
                 }
                 guard !Task.isCancelled, linkedRoomTicket == ticket, session.sessionGeneration == epoch,
-                      tab == originTab, session.roomNavigationGeneration == navigation else { return }
+                      tab == originTab, session.roomNavigationGeneration == navigation, messageCurrent() else { return }
                 linkedRoomTicket = nil
                 linkedRoomTask = nil
-                if callAlert != nil{dismissSheetsForLinkedRoom()}
+                if callAlert != nil || messageTap != nil{dismissSheetsForLinkedRoom()}
                 switchTab(.chats)
                 session.requestOpenRoom(conversation, jumpMessageId: jumpMessageId)
             } catch {
                 guard !Task.isCancelled, linkedRoomTicket == ticket, session.sessionGeneration == epoch,
                       tab == originTab, session.roomNavigationGeneration == navigation else { return }
-                if callAlert==nil{
+                if messageTap != nil {
+                    if messageCurrent() { session.toasts.show("Couldn’t confirm this notification. Reconnect and tap it again.") }
+                } else if callAlert==nil{
                     session.toasts.show("That chat isn't available right now. Reconnect and try the link again.")
                 }else if !appLock.needsLock,scenePhase == .active{
                     session.toasts.show("This call is no longer available.")
