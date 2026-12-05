@@ -98,5 +98,6 @@ func(s *server) analytics(w http.ResponseWriter,r *http.Request)error{
  m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err}
  if !oneOf(m.Tier,"elite","legacy"){return fail(403,"Elite or Legacy membership required.")}
  result,err:=analyticsAt(ctx,tx,owner,days);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  respond(w,200,map[string]any{"ownerId":owner,"days":days,"tier":m.Tier,"metrics":result,"asOf":time.Now().UTC()});return nil
 }

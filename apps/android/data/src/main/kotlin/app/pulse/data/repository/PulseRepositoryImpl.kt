@@ -7866,18 +7866,9 @@ class PulseRepositoryImpl constructor(
         featured: String): Result<app.pulse.protocol.TrophyShelfState> =
         ownedAccountRequest(typedFailure = true) { owner -> api.saveTrophyShelf(owner, subject, revision, visibility, featured) }
 
-    override suspend fun profileVerification(subject: String): Result<app.pulse.domain.model.VerificationBadge?> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("Sign in first."))
-        val epoch = attachmentSession
-        val result = api.profileVerification(owner, subject)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner, epoch)
-        return anuxevePreview(result).map { proof ->
-            proof?.assertion?.let {
-                app.pulse.domain.model.VerificationBadge(it.kind, java.time.Instant.parse(it.validUntil).toEpochMilli())
-            }
-        }
-    }
+    override suspend fun profileVerification(subject: String): Result<app.pulse.domain.model.VerificationBadge?> =
+        boundMembership()?.profileVerification(subject) ?: membershipUnavailable()
+
     override suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession;val result=api.anuxeveCircles(owner,search,after)
@@ -8069,20 +8060,36 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException("Support send not confirmed"))}
     }
-    override suspend fun anuxeveAnalytics(days:Int):Result<app.pulse.protocol.AnuxeveAnalyticsReceipt>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveAnalytics(owner,days)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Analytics unavailable"))}
+    private fun <T> membershipUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen membership on the original signed-in gateway."))
+
+    override fun boundMembership(): PulseRepository? {
+        val scope = captureSignedGateway() ?: return null
+        val owner = scope.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = scope.account.epoch.takeIf { signedGatewayCurrent(scope) }
+            override fun boundMembership(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
+            override suspend fun anuxeveMembership(subject: String): Result<app.pulse.protocol.AnuxeveMembership?> =
+                anuxevePreview(inSignedGateway(scope) { it.anuxeveMembership(owner, subject) })
+            override suspend fun anuxeveAnalytics(days: Int) =
+                signedGatewayResult(inSignedGateway(scope) { it.anuxeveAnalytics(owner, days) })
+            override suspend fun anuxeveUploadQuota() =
+                signedGatewayResult(inSignedGateway(scope) { it.anuxeveUploadQuota(owner) })
+            override suspend fun profileVerification(subject: String): Result<app.pulse.domain.model.VerificationBadge?> =
+                anuxevePreview(inSignedGateway(scope) { it.profileVerification(owner, subject) }).map { proof ->
+                    proof?.assertion?.let {
+                        app.pulse.domain.model.VerificationBadge(it.kind, java.time.Instant.parse(it.validUntil).toEpochMilli())
+                    }
+                }
+        }
     }
-    override suspend fun anuxeveUploadQuota():Result<app.pulse.protocol.AnuxeveUploadQuota>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveUploadQuota(owner)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Upload allowance unavailable"))}
-    }
+
+    override suspend fun anuxeveAnalytics(days: Int): Result<app.pulse.protocol.AnuxeveAnalyticsReceipt> =
+        boundMembership()?.anuxeveAnalytics(days) ?: membershipUnavailable()
+
+    override suspend fun anuxeveUploadQuota(): Result<app.pulse.protocol.AnuxeveUploadQuota> =
+        boundMembership()?.anuxeveUploadQuota() ?: membershipUnavailable()
+
     override suspend fun anuxeveSecurity(revoke:Boolean,review:String?):Result<app.pulse.protocol.AnuxeveSecurityReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession
@@ -8091,14 +8098,9 @@ class PulseRepositoryImpl constructor(
         requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Account security not confirmed"))}
     }
-    override suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveMembership(owner,subject)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner,epoch)
-        return anuxevePreview(result)
-    }
+    override suspend fun anuxeveMembership(subject: String): Result<app.pulse.protocol.AnuxeveMembership?> =
+        boundMembership()?.anuxeveMembership(subject) ?: membershipUnavailable()
+
     override suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
         val epoch=attachmentSession

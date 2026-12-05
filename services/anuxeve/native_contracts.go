@@ -85,6 +85,7 @@ func(s *server) nativeProfileVerification(w http.ResponseWriter,r *http.Request)
  return nil
 }
 func (s *server) nativeMembership(w http.ResponseWriter,r *http.Request)error{
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.PathValue("subject")
  var options *sql.TxOptions
  if owner!=subject{options=&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead}}

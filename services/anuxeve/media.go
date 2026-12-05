@@ -38,6 +38,7 @@ func quotaAt(ctx context.Context,tx *sql.Tx,owner string,now time.Time)(quota,er
  return q,nil
 }
 func (s *server) uploadQuota(w http.ResponseWriter,r *http.Request)error{
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}

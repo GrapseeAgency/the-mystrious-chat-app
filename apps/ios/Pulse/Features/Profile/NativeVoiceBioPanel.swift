@@ -1,8 +1,8 @@
 import AVFoundation
 import SwiftUI
 
-/// In-memory boundary for reviewed settings and private profile media.
-struct PulseProfileAudioScope: Equatable {
+/// In-memory identity of a profile presentation and its original signed-in gateway.
+struct PulseProfileSignedScope: Equatable {
     let epoch: UUID
     let owner: String
     let gateway: URL
@@ -37,7 +37,7 @@ struct NativeVoiceBioPanel: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var loadGeneration = UUID()
-    @State private var reviewedScope: PulseProfileAudioScope?
+    @State private var reviewedScope: PulseProfileSignedScope?
     @State private var receipt: NativeVoiceBioReceipt?
     @State private var recorder: VoiceRecorder?
     @State private var candidate: Data?
@@ -55,8 +55,8 @@ struct NativeVoiceBioPanel: View {
     @State private var playing = false
     @State private var error: String?
 
-    private var audioScope: PulseProfileAudioScope? {
-        PulseProfileAudioScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
+    private var audioScope: PulseProfileSignedScope? {
+        PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
     }
 
     private var hasCurrentReview: Bool { reviewedScope != nil && reviewedScope == audioScope }
@@ -153,7 +153,7 @@ struct NativeVoiceBioPanel: View {
     }
 
     private func owns(_ epoch: UUID, _ api: PulseAPIClient) -> Bool {
-        guard !Task.isCancelled, let scope = PulseProfileAudioScope(epoch, api, viewer: session.viewer?.id, subject: subject) else { return false }
+        guard !Task.isCancelled, let scope = PulseProfileSignedScope(epoch, api, viewer: session.viewer?.id, subject: subject) else { return false }
         return audioScope == scope
     }
 

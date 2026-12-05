@@ -28,7 +28,7 @@ import kotlinx.coroutines.ensureActive
 @Composable
 internal fun currentProfileVerification(repository: PulseRepository, subject: String): VerificationBadge? {
     val epoch = repository.attachmentSessionKey()
-    val account = remember(repository, epoch, subject) { repository.boundToCurrentAccount() }
+    val account = remember(repository, epoch, subject) { repository.boundMembership() } ?: return null
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var badge by remember(account, epoch, subject) { mutableStateOf<VerificationBadge?>(null) }
     LaunchedEffect(account, epoch, subject, lifecycle) {
@@ -45,7 +45,7 @@ internal fun currentProfileVerification(repository: PulseRepository, subject: St
             } finally { badge = null }
         }
     }
-    return badge
+    return badge.takeIf { account.attachmentSessionKey() == epoch }
 }
 
 /** Community gets a gold rim; Premium a violet rim with a finite reflection. */

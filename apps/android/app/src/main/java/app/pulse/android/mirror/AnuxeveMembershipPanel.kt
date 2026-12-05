@@ -34,14 +34,14 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
  val epoch=repository.attachmentSessionKey()
  val lifecycle=LocalLifecycleOwner.current.lifecycle
  val phase by lifecycle.currentStateFlow.collectAsState()
- val bound=remember(repository,viewer,epoch){repository.boundToCurrentAccount()}
+ val bound=remember(repository,viewer,subject,epoch){repository.boundMembership()} ?: return
  var info by remember(bound,subject,epoch){mutableStateOf<AnuxeveMembership?>(null)}
  var quota by remember(bound,subject,epoch){mutableStateOf<app.pulse.protocol.AnuxeveUploadQuota?>(null)}
  var error by remember(bound,subject,epoch){mutableStateOf(false)}
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
  var loaded by remember(bound,subject,epoch){mutableStateOf(false)}
  val own=viewer==subject
- fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==viewer
+ fun current()=epoch!=null&&bound.attachmentSessionKey()==epoch&&bound.viewerId==viewer
  LaunchedEffect(bound,subject,epoch,retry,lifecycle){
   if(!own)return@LaunchedEffect
   lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
@@ -87,7 +87,7 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
     if(q.limitBytes!=null)LinearProgressIndicator(progress={(q.usedBytes/100000000f).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
     Text("Resets at midnight UTC. Per-file size limits still apply.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    }?:TextButton(onClick={retry++}){Text("Upload allowance unavailable · Refresh",color=BotanicalChrome.accent)}
-   if(value.tier=="elite"||value.tier=="legacy")key(viewer,epoch){AnuxeveAnalyticsPanel(bound,viewer)}
+   if(value.tier=="elite"||value.tier=="legacy")key(viewer,epoch,value.tier){AnuxeveAnalyticsPanel(bound,viewer,epoch,value.tier)}
    Text("Verification status",style=MaterialTheme.typography.titleSmall,color=BotanicalChrome.text)
    listOf("Premium subscription or Legacy invitation" to value.verification.premium,"Community recognition" to value.verification.community,"Identity confirmation" to value.verification.standard).forEach{(label,active)->
     Text(label+" · "+if(active)"Confirmed" else "Not verified",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
@@ -124,18 +124,19 @@ private fun MembershipGlyph(kind:String){
 }
 
 @Composable
-private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String){
+private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String,epoch:String?,tier:String){
+ fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&repository.viewerId==owner
  var days by remember{mutableStateOf(7)}
  var retry by remember{mutableStateOf(0)}
  var data by remember{mutableStateOf<app.pulse.protocol.AnuxeveAnalyticsReceipt?>(null)}
  var failed by remember{mutableStateOf(false)}
  LaunchedEffect(repository,owner,days,retry){
   data=null;failed=false
-  while(repository.viewerId==owner){
+  while(current()){
    val result=repository.anuxeveAnalytics(days)
    currentCoroutineContext().ensureActive()
-   if(repository.viewerId!=owner)return@LaunchedEffect
-   data=result.getOrNull();failed=result.isFailure
+   if(!current())return@LaunchedEffect
+   data=result.getOrNull()?.takeIf{it.tier==tier};failed=data==null
    if(failed)return@LaunchedEffect
    delay(30000)
   }
@@ -145,7 +146,7 @@ private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String){
   listOf(7,30).forEach{period->FilterChip(selected=days==period,onClick={data=null;days=period},label={Text("$period days")},colors=profileBotanicalChipColors())}
  }
  val receipt=data
- if(receipt!=null&&receipt.days==days&&receipt.ownerId==owner){
+ if(current()&&receipt!=null&&receipt.days==days&&receipt.ownerId==owner){
   val m=receipt.metrics
   listOf("Messages sent" to m.sent,"Messages received" to m.received,"Messages with confirmed reads" to m.confirmedReads,"Active stories" to m.activeStories,"Visible story receipts" to m.visibleStoryReceipts,"Current connections" to m.connections).forEach{(label,count)->
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label,color=BotanicalChrome.muted,modifier=Modifier.weight(1f));Text(count.toString(),color=BotanicalChrome.text)}

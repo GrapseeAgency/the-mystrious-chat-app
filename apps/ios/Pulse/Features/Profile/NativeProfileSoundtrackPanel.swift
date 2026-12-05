@@ -8,14 +8,14 @@ struct NativeProfileSoundtrackPanel: View {
     let subject: String
     @Environment(\.scenePhase) private var scenePhase
     @State private var loadGeneration = UUID()
-    @State private var reviewedScope: PulseProfileAudioScope?
+    @State private var reviewedScope: PulseProfileSignedScope?
     @State private var receipt: ProfileSoundtrackReceipt?
     @State private var candidate: Data?
     @State private var uploadKey: String?
     @State private var pendingSave: PendingProfileAudioSave?
     @State private var visibility = "private"
     @State private var pickerOpen = false
-    @State private var pickerScope: PulseProfileAudioScope?
+    @State private var pickerScope: PulseProfileSignedScope?
     @State private var removalRevision: Int?
     @State private var receiptFence = UUID()
     @State private var error: String?
@@ -26,15 +26,15 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var playing = false
     @State private var previewing = false
 
-    private var audioScope: PulseProfileAudioScope? {
-        PulseProfileAudioScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
+    private var audioScope: PulseProfileSignedScope? {
+        PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
     }
 
     private var hasCurrentReview: Bool { reviewedScope != nil && reviewedScope == audioScope }
 
     private var own: Bool { session.viewer?.id == subject }
     private func current(_ epoch: UUID, api: PulseAPIClient) -> Bool {
-        guard !Task.isCancelled, let scope = PulseProfileAudioScope(epoch, api, viewer: session.viewer?.id, subject: subject) else { return false }
+        guard !Task.isCancelled, let scope = PulseProfileSignedScope(epoch, api, viewer: session.viewer?.id, subject: subject) else { return false }
         return audioScope == scope
     }
 

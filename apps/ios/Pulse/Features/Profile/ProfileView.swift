@@ -1787,6 +1787,16 @@ private struct AnuxeveExpressionArt:View{
 
 @MainActor
 struct AnuxeveMembershipPanel:View{
+ private struct ReadKey: Equatable {
+  let scope: PulseProfileSignedScope?
+  let retry: Int
+  let phase: ScenePhase
+ }
+ private var scope: PulseProfileSignedScope? {
+  guard session.viewer?.id==subject else{return nil}
+  return PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:subject)
+ }
+ @State private var reviewedScope:PulseProfileSignedScope?
  @ObservedObject var session:PulseSession
  let subject:String
  @Environment(\.scenePhase) private var phase
@@ -1796,7 +1806,7 @@ struct AnuxeveMembershipPanel:View{
  @State private var retry=0
  var body:some View{
   VStack(alignment:.leading,spacing:10){
-   if phase == .active,let value=info,value.viewerId==session.viewer?.id,value.viewerId==subject{
+   if phase == .active,let reviewedScope,reviewedScope==scope,let value=info,value.viewerId==session.viewer?.id,value.viewerId==subject{
     let own=value.viewerId==subject
     if own{Text("Membership · "+value.tier.capitalized).font(.headline)}
     if value.badge != "none"{
@@ -1811,7 +1821,7 @@ struct AnuxeveMembershipPanel:View{
       if let limit=q.limitBytes{ProgressView(value:min(1,Double(q.usedBytes)/Double(limit)))}
       Text("Resets at midnight UTC. Per-file size limits still apply.").font(.caption).foregroundStyle(.secondary)
      }else{Button("Upload allowance unavailable · Refresh"){retry+=1}}
-     if ["elite","legacy"].contains(value.tier){AnuxeveAnalyticsPanel(session:session).id(session.sessionGeneration)}
+     if ["elite","legacy"].contains(value.tier){AnuxeveAnalyticsPanel(session:session,scope:reviewedScope,tier:value.tier).id(value.tier)}
      Text("Verification status").font(.subheadline.weight(.semibold))
      status("Premium subscription or Legacy invitation",value.verification.premium)
      status("Community recognition",value.verification.community)
@@ -1832,35 +1842,34 @@ struct AnuxeveMembershipPanel:View{
   }
   .frame(maxWidth:.infinity,alignment:.leading)
   .modifier(PulseBotanicalPanelChrome(showsContent:phase == .active && session.viewer?.id==subject))
-  .task(id:"\(session.sessionGeneration):\(subject):\(retry):\(phase)"){
+  .task(id:ReadKey(scope:scope,retry:retry,phase:phase)){
    guard !Task.isCancelled else{return}
-   info=nil;quota=nil;error=false
-   let epoch=session.sessionGeneration,api=session.api
-   guard owns(api,epoch) else{return}
-   while owns(api,epoch){
+   reviewedScope=nil;info=nil;quota=nil;error=false
+   guard let activeScope=scope,phase == .active else{return}
+   let api=session.api
+   while owns(activeScope){
     do{
      let value=try await api.anuxeveMembership(subject:subject)
-     guard owns(api,epoch) else{return}
+     guard owns(activeScope) else{return}
      let allowance:AnuxeveUploadQuota?
      if value != nil{allowance=try? await api.anuxeveUploadQuota()}else{allowance=nil}
-     guard owns(api,epoch) else{return}
-     info=value
+     guard owns(activeScope) else{return}
+     reviewedScope=activeScope;info=value
      if let allowance,allowance.ownerId==subject,allowance.tier==value?.tier,
         let resets=PulseFormat.date(allowance.resetsAt),resets>Date(){
       quota=allowance
      }else{quota=nil}
      error=value==nil
     }catch{
-     guard owns(api,epoch) else{return}
+     guard owns(activeScope) else{return}
      info=nil;quota=nil;self.error=true
     }
     do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
    }
   }
  }
- private func owns(_ api:PulseAPIClient,_ epoch:UUID)->Bool{
-  !Task.isCancelled && phase == .active && session.sessionGeneration==epoch &&
-    session.viewer?.id==subject && api.userId==subject && session.api.baseURL==api.baseURL
+ private func owns(_ activeScope:PulseProfileSignedScope)->Bool{
+  !Task.isCancelled && phase == .active && scope==activeScope
  }
  private func status(_ title:String,_ active:Bool)->some View{
   HStack{Text(title);Spacer();Text(active ? "Confirmed":"Not verified").foregroundStyle(.secondary)}.font(.caption)
@@ -1930,11 +1939,11 @@ enum AnuxeveAmbient{
 struct AnuxeveWorldPanel:View{
  private struct SaveIntent: Equatable {
   let id = UUID()
-  let scope: PulseProfileAudioScope
+  let scope: PulseProfileSignedScope
   let settings: AnuxeveWorldSettings
  }
  private struct ReadKey: Equatable {
-  let scope: PulseProfileAudioScope?
+  let scope: PulseProfileSignedScope?
   let retry: Int
   let saving: Bool
   let phase: ScenePhase
@@ -1947,7 +1956,7 @@ struct AnuxeveWorldPanel:View{
  @State private var receipt:AnuxeveWorldReceipt?
  @State private var draft:AnuxeveWorldSettings?
  @State private var intent:SaveIntent?
- @State private var reviewedScope:PulseProfileAudioScope?
+ @State private var reviewedScope:PulseProfileSignedScope?
  @State private var playing:String?
  @State private var player:AVAudioPlayer?
  @State private var audioLease:PulseProfilePlaybackLease?
@@ -1959,8 +1968,8 @@ struct AnuxeveWorldPanel:View{
  @State private var error:String?
  @State private var retry=0
  private var own:Bool{session.viewer?.id==subject}
- private var presentationScope:PulseProfileAudioScope?{
-  PulseProfileAudioScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:subject)
+ private var presentationScope:PulseProfileSignedScope?{
+  PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:subject)
  }
  private var hasCurrentReview:Bool{
   reviewedScope != nil && reviewedScope == presentationScope && scenePhase == .active
@@ -2177,7 +2186,7 @@ struct AnuxeveWorldPanel:View{
   audioLease=nil
  }
  private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
-  guard !Task.isCancelled, let scoped=PulseProfileAudioScope(epoch,api,viewer:session.viewer?.id,subject:subject) else{return false}
+  guard !Task.isCancelled, let scoped=PulseProfileSignedScope(epoch,api,viewer:session.viewer?.id,subject:subject) else{return false}
   return scoped==presentationScope
  }
 }
@@ -2437,6 +2446,12 @@ struct AnuxeveCirclesPanel: View {
 @MainActor
 private struct AnuxeveAnalyticsPanel:View{
  @ObservedObject var session:PulseSession
+ let scope:PulseProfileSignedScope
+ let tier:String
+ @Environment(\.scenePhase) private var phase
+ private var scopeCurrent:Bool{
+  phase == .active && PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:scope.subject)==scope
+ }
  @State private var days=7
  @State private var retry=0
  @State private var data:AnuxeveAnalyticsReceipt?
@@ -2445,7 +2460,7 @@ private struct AnuxeveAnalyticsPanel:View{
   VStack(alignment:.leading,spacing:8){
    Text("Personal analytics").font(.subheadline.weight(.semibold))
    Picker("Period",selection:$days){Text("7 days").tag(7);Text("30 days").tag(30)}.pickerStyle(.segmented)
-   if let r=data,r.days==days,r.ownerId==session.viewer?.id{
+   if scopeCurrent,let r=data,r.days==days,r.ownerId==scope.owner,r.tier==tier{
     let m=r.metrics
     ForEach(Array([("Messages sent",m.sent),("Messages received",m.received),("Messages with confirmed reads",m.confirmedReads),("Active stories",m.activeStories),("Visible story receipts",m.visibleStoryReceipts),("Current connections",m.connections)].enumerated()),id:\.offset){entry in
      HStack{Text(entry.element.0);Spacer();Text(String(entry.element.1)).monospacedDigit()}.font(.caption)
@@ -2453,14 +2468,15 @@ private struct AnuxeveAnalyticsPanel:View{
     Text("Only messages you can currently access are counted. View-once and masked messages are excluded.").font(.caption).foregroundStyle(.secondary)
    }else if failed{Button("Analytics unavailable · Retry"){retry+=1}}else{ProgressView()}
   }.task(id:"\(session.sessionGeneration):\(days):\(retry)"){
-   let epoch=session.sessionGeneration,api=session.api,period=days
+   let api=session.api,period=days
    data=nil;failed=false
-   while !Task.isCancelled && epoch==session.sessionGeneration{
+   while !Task.isCancelled && scopeCurrent{
     do{
      let r=try await api.anuxeveAnalytics(days:period)
-     guard !Task.isCancelled,epoch==session.sessionGeneration,period==days,session.viewer?.id==api.userId else{return}
+     guard !Task.isCancelled,scopeCurrent,period==days else{return}
+     guard r.tier==tier else{data=nil;failed=true;return}
      data=r
-    }catch{guard !Task.isCancelled,epoch==session.sessionGeneration,period==days else{return};data=nil;failed=true;return}
+    }catch{guard !Task.isCancelled,scopeCurrent,period==days else{return};data=nil;failed=true;return}
     do{try await Task.sleep(nanoseconds:30_000_000_000)}catch{return}
    }
   }

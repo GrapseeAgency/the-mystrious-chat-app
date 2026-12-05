@@ -1569,7 +1569,7 @@ public struct PulseAPIClient: Sendable {
             let subjectId: String
             let assertion: WireVerificationBadge?
         }
-        let receipt: Receipt = try await get("/api/anuxeve/profile-verification/\(q(subject))")
+        let receipt: Receipt = try await get("/api/anuxeve/profile-verification/\(q(subject))", rejectsRedirects: true)
         guard receipt.viewerId == userId, receipt.subjectId == subject else {
             throw Failure(kind: .validation, message: "Profile verification was not confirmed.")
         }
@@ -1791,12 +1791,12 @@ public struct PulseAPIClient: Sendable {
         return receipt
     }
     public func anuxeveAnalytics(days:Int) async throws -> AnuxeveAnalyticsReceipt{
-        let r:AnuxeveAnalyticsReceipt=try await get("/api/anuxeve/membership/analytics?days=\(days)")
+        let r:AnuxeveAnalyticsReceipt=try await get("/api/anuxeve/membership/analytics?days=\(days)", rejectsRedirects: true)
         guard r.ownerId==userId,r.days==days,[7,30].contains(days),["elite","legacy"].contains(r.tier),r.metrics.valid,PulseFormat.date(r.asOf) != nil else{throw Failure(kind:.validation,message:"Analytics not confirmed.")}
         return r
     }
     public func anuxeveUploadQuota() async throws -> AnuxeveUploadQuota{
-        let q:AnuxeveUploadQuota=try await get("/api/anuxeve/membership/upload-quota")
+        let q:AnuxeveUploadQuota=try await get("/api/anuxeve/membership/upload-quota", rejectsRedirects: true)
         guard q.ownerId==userId,q.usedBytes>=0,["basic","pro","elite","legacy"].contains(q.tier),PulseFormat.date(q.resetsAt) != nil,(q.tier=="basic" ? q.limitBytes==100000000 && q.remainingBytes==max(0,100000000-q.usedBytes) : q.limitBytes==nil && q.remainingBytes==nil) else{throw Failure(kind:.validation,message:"Upload allowance not confirmed.")}
         return q
     }
@@ -1819,7 +1819,7 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveMembership(subject:String) async throws -> AnuxeveMembership? {
         do{
-            let value:AnuxeveMembership=try await get("/api/anuxeve/membership/\(q(subject))")
+            let value:AnuxeveMembership=try await get("/api/anuxeve/membership/\(q(subject))", rejectsRedirects: true)
             guard value.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Membership not confirmed.")}
             return value
         }catch let failure as Failure where failure.kind == .notFound{return nil}

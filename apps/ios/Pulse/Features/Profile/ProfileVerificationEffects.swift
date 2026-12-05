@@ -7,21 +7,32 @@ struct ProfileVerificationFeed: ViewModifier {
     let update: (WireVerificationBadge?) -> Void
     @Environment(\.scenePhase) private var phase
 
+    private struct FeedKey: Equatable {
+        let scope: PulseProfileSignedScope?
+        let phase: ScenePhase
+        let ready: Bool
+    }
+
+    private var scope: PulseProfileSignedScope? {
+        guard let subject, !subject.isEmpty else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
+    }
+
     func body(content: Content) -> some View {
         content
-            .task(id: "\(session.sessionGeneration):\(subject ?? ""):\(phase)") {
+            .task(id: FeedKey(scope: scope, phase: phase, ready: session.ready)) {
+                guard !Task.isCancelled else { return }
                 update(nil)
-                guard let subject, !subject.isEmpty, phase == .active, session.ready else { return }
-                let generation = session.sessionGeneration
+                guard let activeScope = scope, phase == .active, session.ready else { return }
                 let client = session.api
-                while !Task.isCancelled && session.sessionGeneration == generation {
-                    let mark = try? await client.profileVerification(subject: subject)
-                    guard !Task.isCancelled, session.sessionGeneration == generation,
-                          session.api.baseURL == client.baseURL, session.viewer?.id == client.userId else { return }
+                while !Task.isCancelled && scope == activeScope && phase == .active {
+                    let mark = try? await client.profileVerification(subject: activeScope.subject)
+                    guard !Task.isCancelled, scope == activeScope, phase == .active, session.ready else { return }
                     update(mark)
                     do { try await Task.sleep(for: .seconds(30)) } catch { return }
                 }
             }
+            .onChange(of: scope) { _, _ in update(nil) }
             .onDisappear { update(nil) }
     }
 }
