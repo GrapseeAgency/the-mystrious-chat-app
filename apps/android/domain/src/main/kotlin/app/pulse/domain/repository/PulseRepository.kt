@@ -1255,6 +1255,7 @@ interface PulseRepository {
         Result.success(null)
     suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?> = Result.success(null)
     suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
+    fun boundPriorityContacts(): PulseRepository? = null
     suspend fun nativePriorityContacts(after:String?=null,available:Boolean=false):Result<app.pulse.protocol.NativePriorityList> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
 

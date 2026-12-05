@@ -46,6 +46,11 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
   if b.Connection!=nil&&(!eligible||*b.Connection<=0||*b.Connection!=relation.Revision){
    return fail(409,"The connection changed. Refresh and review before updating priority.")
   }
+  // A response for the current state or the immediately preceding reviewed
+  // revision is safe for a lost acknowledgement. An older draft is not.
+  if *b.Expected!=revision && (*b.Enabled!=enabled || revision<=0 || *b.Expected!=revision-1) {
+   return fail(409,"The priority setting changed. Refresh and retry.")
+  }
   var stamped bool
   if *b.Enabled||enabled{
    if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute

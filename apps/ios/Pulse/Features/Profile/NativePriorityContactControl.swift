@@ -6,13 +6,16 @@ struct NativePriorityContactControl: View {
     let peer: String
     @Environment(\.scenePhase) private var scenePhase
     @State private var receipt: NativePriorityContactReceipt?
+    @State private var reviewedAPI: PulseAPIClient?
+    @State private var reviewedEpoch: UUID?
     @State private var request: Task<Void, Never>?
     @State private var message: String?
     @State private var generation = UUID()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if let state = receipt, state.eligible, state.userId == session.viewer?.id, state.peerId == peer {
+            if let state = receipt, let api = reviewedAPI, let epoch = reviewedEpoch, owns(api, epoch),
+                state.eligible, state.userId == session.viewer?.id, state.peerId == peer {
                 Toggle("Priority contact", isOn: Binding(get: { state.enabled }, set: { apply($0, state: state) }))
                     .disabled(request != nil || state.connectionRevision == nil || scenePhase != .active)
                 Text("Direct alerts can come through Quiet Hours. Chat mute and Do Not Disturb still apply.")
@@ -26,14 +29,16 @@ struct NativePriorityContactControl: View {
                 }
             }
         }
-        .task(id: "\(session.sessionGeneration):\(peer):\(scenePhase)") {
+        .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(peer):\(scenePhase)") {
             guard scenePhase == .active else { return }
             let api = session.api, epoch = session.sessionGeneration
             while !Task.isCancelled && owns(api, epoch) {
                 if request == nil {
                     let ticket = generation
                     let next = try? await api.nativePriorityContact(peer: peer)
-                    if owns(api, epoch) && ticket == generation && request == nil { receipt = next }
+                    if owns(api, epoch) && ticket == generation && request == nil {
+                        receipt = next; reviewedAPI = api; reviewedEpoch = epoch
+                    }
                 }
                 do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
             }
@@ -41,17 +46,20 @@ struct NativePriorityContactControl: View {
         .onDisappear { reset() }
         .onChange(of: session.sessionGeneration) { _, _ in reset() }
         .onChange(of: peer) { _, _ in reset() }
+        .onChange(of: scenePhase) { _, state in if state != .active { reset() } }
+        .onChange(of: session.api.baseURL) { _, _ in reset() }
     }
 
     private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
-        !Task.isCancelled && session.sessionGeneration == epoch && api.userId == session.viewer?.id && session.api.baseURL == api.baseURL
+        !Task.isCancelled && scenePhase == .active && session.sessionGeneration == epoch && api.userId == session.viewer?.id &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken && api.authToken?.isEmpty == false
     }
 
     private func apply(_ enabled: Bool, state: NativePriorityContactReceipt) {
         guard request == nil, scenePhase == .active, state.eligible, enabled != state.enabled,
               let connectionRevision=state.connectionRevision, receipt?.connectionRevision==connectionRevision,
-              receipt?.revision==state.revision, receipt?.peerId==state.peerId else { return }
-        let api = session.api, epoch = session.sessionGeneration
+              receipt?.revision==state.revision, receipt?.peerId==state.peerId,
+              let api = reviewedAPI, let epoch = reviewedEpoch, owns(api, epoch) else { return }
         let ticket = UUID()
         generation = ticket
         message = nil
@@ -74,7 +82,7 @@ struct NativePriorityContactControl: View {
         generation = UUID()
         request?.cancel()
         request = nil
-        receipt = nil
+        receipt = nil; reviewedAPI = nil; reviewedEpoch = nil
         message = nil
     }
 }
@@ -87,6 +95,8 @@ struct NativePriorityContactsPanel:View{
     @State private var adding=false
     @State private var busy=false
     @State private var page:NativePriorityListReceipt?
+    @State private var pageAPI:PulseAPIClient?
+    @State private var pageEpoch:UUID?
     @State private var error:String?
     @State private var reviewed:NativePriorityListEntry?
     @State private var confirming=false
@@ -113,7 +123,7 @@ struct NativePriorityContactsPanel:View{
                 }.disabled(busy)
                 if busy{ProgressView("Updating priority contacts…")}
                 if let error{Text(error).font(.caption).foregroundStyle(.secondary)}
-                if let page,page.userId==session.viewer?.id{
+                if let page,let api=pageAPI,let epoch=pageEpoch,current(api,epoch,visibility){
                     if page.entries.isEmpty{
                         Text(!page.after.isEmpty ? "No more contacts." :
                             (adding ? "No other eligible contacts." : "No priority contacts.")).font(.caption)
@@ -140,6 +150,11 @@ struct NativePriorityContactsPanel:View{
             page=nil;reviewed=nil;confirming=false;error=nil
             if phase == .active && expanded{Task{await load(nil)}}
         }
+        .onChange(of:session.api.baseURL){_,_ in
+            visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
+            page=nil;pageAPI=nil;pageEpoch=nil;reviewed=nil;confirming=false;error=nil
+            if expanded && scenePhase == .active{Task{await load(nil)}}
+        }
         .onChange(of:session.inboxRefreshTick){_,_ in refreshVisiblePage()}
         .onDisappear{
             visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
@@ -154,11 +169,12 @@ struct NativePriorityContactsPanel:View{
     private func current(_ api:PulseAPIClient,_ epoch:UUID,_ ticket:UUID)->Bool{
         !Task.isCancelled && expanded && scenePhase == .active && session.sessionGeneration==epoch
             && visibility==ticket && session.viewer?.id==api.userId && session.api.baseURL==api.baseURL
+            && session.api.authToken==api.authToken && api.authToken?.isEmpty==false
     }
     private func fetch(_ after:String?,api:PulseAPIClient,epoch:UUID,ticket:UUID) async throws{
         let available=adding
         let receipt=try await api.nativePriorityContacts(after:after,available:available)
-        if current(api,epoch,ticket) && adding==available{page=receipt}
+        if current(api,epoch,ticket) && adding==available{page=receipt;pageAPI=api;pageEpoch=epoch}
     }
     private func refreshVisiblePage(){
         let api=session.api, epoch=session.sessionGeneration, ticket=visibility
@@ -171,7 +187,7 @@ struct NativePriorityContactsPanel:View{
             let cursor=snapshot.after.isEmpty ? nil : snapshot.after
             guard let received=try? await api.nativePriorityContacts(after:cursor,available:available),
                   !busy,current(api,epoch,ticket),pageRequest==request,adding==available else{return}
-            page=received
+            page=received;pageAPI=api;pageEpoch=epoch
             if let reviewed,!received.entries.contains(where: {
                 $0.peerId==reviewed.peerId && $0.revision==reviewed.revision &&
                     $0.connectionRevision==reviewed.connectionRevision && $0.label==reviewed.label
@@ -192,8 +208,8 @@ struct NativePriorityContactsPanel:View{
     }
     private func apply(_ entry:NativePriorityListEntry)async{
         let enabled=adding
-        let api=session.api,epoch=session.sessionGeneration,ticket=visibility
-        guard !busy,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
+        let ticket=visibility
+        guard let api=pageAPI,let epoch=pageEpoch,!busy,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
               page?.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&$0.connectionRevision==connectionRevision})==true else{return}
         pageRequest=UUID();page=nil;reviewed=nil;error=nil;busy=true
         defer{busy=false}

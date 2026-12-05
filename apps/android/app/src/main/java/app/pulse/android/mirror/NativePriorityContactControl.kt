@@ -32,18 +32,19 @@ import kotlinx.coroutines.flow.filter
 @Composable
 internal fun NativePriorityContactControl(repository: PulseRepository, owner: String, peer: String) {
     val epoch = repository.attachmentSessionKey()
-    val bound = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
+    val bound = remember(repository, owner, epoch) { repository.boundPriorityContacts() } ?: return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     var receipt by remember(bound, peer, epoch) { mutableStateOf<NativePriorityContact?>(null) }
     var error by remember(bound, peer, epoch) { mutableStateOf(false) }
     var job by remember(bound, peer, epoch) { mutableStateOf<Job?>(null) }
     var generation by remember(bound, peer, epoch) { mutableLongStateOf(0L) }
-    fun owns() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
+    var foreground by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
+    fun owns() = epoch != null && repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey() == epoch && bound.viewerId == owner
 
-    LaunchedEffect(bound, peer, epoch) {
-        while (owns()) {
-            if (job == null && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+    LaunchedEffect(bound, peer, epoch, foreground) {
+        while (owns() && foreground) {
+            if (job == null && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 val ticket = generation
                 val next = bound.nativePriorityContact(peer).getOrNull()
                 currentCoroutineContext().ensureActive()
@@ -52,7 +53,22 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
             delay(15_000)
         }
     }
-    DisposableEffect(bound, peer, epoch) { onDispose { job?.cancel() } }
+    DisposableEffect(bound, peer, epoch, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+                foreground = false
+                generation++
+                job?.cancel()
+                job = null
+                receipt = null
+                error = false
+            } else if (event == Lifecycle.Event.ON_RESUME) {
+                foreground = true
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); job?.cancel() }
+    }
     val state = receipt?.takeIf { owns() && it.eligible && it.userId == owner && it.peerId == peer } ?: return
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically) {
@@ -101,7 +117,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
 @Composable
 internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String,modifier:Modifier=Modifier){
     val epoch=repository.attachmentSessionKey()
-    val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
+    val bound=remember(repository,owner,epoch){repository.boundPriorityContacts()} ?: return
     val lifecycle=LocalLifecycleOwner.current.lifecycle
     key(bound,owner,epoch){
         val scope=rememberCoroutineScope()
@@ -123,7 +139,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             lifecycle.addObserver(observer)
             onDispose{lifecycle.removeObserver(observer)}
         }
-        fun owns()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
+        fun owns()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.attachmentSessionKey()==epoch&&bound.viewerId==owner
         fun active()=owns()&&expanded&&foreground&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
         suspend fun fetch(after:String?,ticket:Long){
             val available=adding

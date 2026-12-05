@@ -8433,14 +8433,35 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Circle save not confirmed"))}
     }
-    override suspend fun nativePriorityContacts(after:String?,available:Boolean) =
-        ownedAccountRequest(typedFailure=true) { owner -> api.nativePriorityContacts(owner,after,available) }
+    override fun boundPriorityContacts(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundPriorityContacts(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
 
-    override suspend fun nativePriorityContact(peer: String) =
-        ownedAccountRequest(typedFailure = true) { owner -> api.nativePriorityContact(owner, peer) }
+            override suspend fun nativePriorityContacts(after: String?, available: Boolean) =
+                signedGatewayResult(inSignedGateway(binding) { it.nativePriorityContacts(owner, after, available) })
 
-    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long) =
-        ownedAccountRequest(typedFailure = true) { owner -> api.setNativePriorityContact(owner, peer, enabled, revision, connectionRevision) }
+            override suspend fun nativePriorityContact(peer: String) =
+                signedGatewayResult(inSignedGateway(binding) { it.nativePriorityContact(owner, peer) })
+
+            override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long) =
+                signedGatewayResult(inSignedGateway(binding) { it.setNativePriorityContact(owner, peer, enabled, revision, connectionRevision) })
+        }
+    }
+
+    override suspend fun nativePriorityContacts(after: String?, available: Boolean): Result<app.pulse.protocol.NativePriorityList> =
+        boundPriorityContacts()?.nativePriorityContacts(after, available) ?: priorityScopeUnavailable()
+
+    override suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
+        boundPriorityContacts()?.nativePriorityContact(peer) ?: priorityScopeUnavailable()
+
+    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long): Result<app.pulse.protocol.NativePriorityContact> =
+        boundPriorityContacts()?.setNativePriorityContact(peer, enabled, revision, connectionRevision) ?: priorityScopeUnavailable()
+
+    private fun <T> priorityScopeUnavailable(): Result<T> =
+        Result.failure(IllegalStateException("Reopen Priority Contacts on the original signed-in gateway."))
 
     private fun <T> profileAudioUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))

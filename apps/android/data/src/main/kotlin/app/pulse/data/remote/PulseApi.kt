@@ -2662,12 +2662,12 @@ class PulseApi(
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet())}}
     suspend fun nativePriorityContacts(owner:String,after:String?,available:Boolean=false):PulseResult<app.pulse.protocol.NativePriorityList> =
         get("/api/anuxeve/priority-contacts?after="+anuxeveQuery(after.orEmpty())+
-            (if (available) "&view=available" else "")) {
+            (if (available) "&view=available" else ""), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityList.serializer(),it).confirmed(owner,after,available)
         }
 
     suspend fun nativePriorityContact(owner: String, peer: String): PulseResult<app.pulse.protocol.NativePriorityContact> =
-        get("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer)) {
+        get("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it).confirmed(owner, peer)
         }
     suspend fun setNativePriorityContact(owner: String, peer: String, enabled: Boolean, revision: Long, connectionRevision: Long): PulseResult<app.pulse.protocol.NativePriorityContact> =
@@ -2675,7 +2675,8 @@ class PulseApi(
             jsonOf("userId" to owner, "enabled" to enabled, "expectedRevision" to revision, "expectedConnectionRevision" to connectionRevision)) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it)
                 .confirmed(owner, peer).also { state ->
-                    require(state.enabled == enabled && state.connectionRevision == connectionRevision)
+                    require(state.enabled == enabled && state.eligible && state.connectionRevision == connectionRevision &&
+                        state.revision >= revision && state.revision - revision <= 1)
                 }
         }
     suspend fun nativeVoiceBio(owner: String, subject: String): PulseResult<app.pulse.protocol.NativeVoiceBio> =

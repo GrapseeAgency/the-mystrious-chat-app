@@ -1677,15 +1677,23 @@ public struct PulseAPIClient: Sendable {
         return audio
     }
 
+    private func priorityRead<T: Decodable>(_ path: String, as type: T.Type) async throws -> T {
+        guard authToken?.isEmpty == false else { throw CocoaError(.coderInvalidValue) }
+        let request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        let data = try await send(request, rejectsRedirects: true)
+        try Task.checkCancellation()
+        return try decoder.decode(type, from: data)
+    }
+
     func nativePriorityContacts(after:String?=nil, available:Bool=false) async throws -> NativePriorityListReceipt {
         let path="/api/anuxeve/priority-contacts?after="+q(after ?? "")+(available ? "&view=available" : "")
-        let value:NativePriorityListReceipt=try await get(path)
+        let value = try await priorityRead(path, as: NativePriorityListReceipt.self)
         guard value.confirmed(owner:userId,cursor:after,expectedAvailable:available) else{throw CocoaError(.coderInvalidValue)}
         return value
     }
 
     func nativePriorityContact(peer: String) async throws -> NativePriorityContactReceipt {
-        let value: NativePriorityContactReceipt = try await get("/api/anuxeve/priority-contacts/\(q(peer))")
+        let value = try await priorityRead("/api/anuxeve/priority-contacts/\(q(peer))", as: NativePriorityContactReceipt.self)
         guard value.confirmed(owner: userId, peer: peer) else { throw CocoaError(.coderInvalidValue) }
         return value
     }
@@ -1694,9 +1702,10 @@ public struct PulseAPIClient: Sendable {
         let raw = try await patchRaw("/api/anuxeve/priority-contacts/\(q(peer))", body: [
             "userId": userId, "enabled": enabled, "expectedRevision": revision,
             "expectedConnectionRevision": connectionRevision
-        ])
+        ], rejectsRedirects: true)
         let value = try decoder.decode(NativePriorityContactReceipt.self, from: raw)
-        guard value.confirmed(owner: userId, peer: peer), value.enabled == enabled,
+        guard value.confirmed(owner: userId, peer: peer), value.enabled == enabled, value.eligible,
+              value.revision >= revision, value.revision - revision <= 1,
               value.connectionRevision == connectionRevision else {
             throw CocoaError(.coderInvalidValue)
         }
