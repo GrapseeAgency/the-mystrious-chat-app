@@ -59,6 +59,8 @@ type nativeMaskAudienceError struct {
 
 func (e nativeMaskAudienceError) Error() string { return e.message }
 
+var errNativeMaskStartConflict = errors.New("A mask is already active. Refresh before changing it.")
+
 func requireMaskAudience(ctx context.Context, tx *sql.Tx, room, owner string) error {
 	// Do not treat an admin-created group as a list of the sender's friends.
 	// Match the current roster and connections while the sender and room locks
@@ -130,6 +132,13 @@ func startNativeMask(ctx context.Context, tx *sql.Tx, room, owner, avatar, clien
 	if !errors.Is(err, sql.ErrNoRows) {
 		return prior, false, err
 	}
+	active, err := activeNativeDeliveryMask(ctx, tx, room, owner)
+	if err != nil {
+		return prior, false, err
+	}
+	if active {
+		return prior, false, errNativeMaskStartConflict
+	}
 	if err = requireMaskAudience(ctx, tx, room, owner); err != nil {
 		return prior, false, err
 	}
@@ -152,10 +161,6 @@ func startNativeMask(ctx context.Context, tx *sql.Tx, room, owner, avatar, clien
 	}
 	// Do not leave a named typing indicator visible when the mask starts.
 	if _, err = tx.ExecContext(ctx, "DELETE FROM room_typing WHERE room_id=$1 AND account_id=$2", room, owner); err != nil {
-		return prior, false, err
-	}
-	if _, err = tx.ExecContext(ctx, `UPDATE native_mask_sessions SET ended_at=greatest(started_at,clock_timestamp())
-		WHERE room_id=$1 AND owner_id=$2 AND ended_at IS NULL`, room, owner); err != nil {
 		return prior, false, err
 	}
 	mask, err := readNativeMask(tx.QueryRowContext(ctx, `

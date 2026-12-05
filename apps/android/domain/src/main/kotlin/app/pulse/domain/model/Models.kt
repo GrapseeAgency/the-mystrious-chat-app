@@ -572,7 +572,7 @@ data class OwnedMaskPage(
     val retiredStartClientId: String? = null,
 )
 
-class MaskAudienceRefusal(message: String) : IllegalStateException(message)
+class MaskStartRefusal(message: String) : IllegalStateException(message)
 
 /** A message - mirrors web `MessageDTO`. */
 @Serializable

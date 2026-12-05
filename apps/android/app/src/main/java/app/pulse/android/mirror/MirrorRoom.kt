@@ -1526,7 +1526,7 @@ internal fun MirrorRoom(
         if (avatar != null) {
             if (!maskTransportAvailable || isBroadcast) return
             val pending = maskStart
-            if ((pending != null && pending.first != avatar) || (pending == null && currentMask() != null)) return
+            if ((pending != null && pending.first != avatar) || (pending == null && (currentMask() != null || maskUnconfirmed))) return
             if (pending == null) maskStart = avatar to java.util.UUID.randomUUID().toString()
         } else if ((reveal && (!maskTransportAvailable || isBroadcast)) || ending == null || ending.revealed || (ending !in maskSessions.orEmpty() && ending !in maskArchive?.sessions.orEmpty()) || maskStart != null) return
         val attempt = maskStart
@@ -1566,7 +1566,7 @@ internal fun MirrorRoom(
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (failure: Exception) {
                 if (ownsMaskContext() && ticket == maskVersion) {
-                    if (attempt != null && failure is app.pulse.domain.model.MaskAudienceRefusal) {
+                    if (attempt != null && failure is app.pulse.domain.model.MaskStartRefusal) {
                         val cleared = maskRepository.finishOwnedMaskStart(groupId, attempt.first, attempt.second)
                         if (!ownsMaskContext() || ticket != maskVersion) return@launch
                         if (cleared.isSuccess) {
@@ -1762,7 +1762,7 @@ internal fun MirrorRoom(
                         }
                     }
                     val pending = maskStart
-                    if (maskTransportAvailable && !isBroadcast && (currentMask() == null || pending != null)) {
+                    if (maskTransportAvailable && !isBroadcast && (pending != null || (currentMask() == null && !maskUnconfirmed))) {
                         listOf("hare", "heron", "moth", "fox").forEach { avatar ->
                             val label = avatar.replaceFirstChar { it.uppercase() }
                             androidx.compose.material3.TextButton(

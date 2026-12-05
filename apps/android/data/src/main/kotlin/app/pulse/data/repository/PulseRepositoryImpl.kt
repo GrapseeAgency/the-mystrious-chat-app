@@ -2399,9 +2399,11 @@ class PulseRepositoryImpl constructor(
             requireConversationOwner(owner, epoch)
             check(api.authenticatedBindingMatches(bound)) { "Your signed-in session changed." }
             val result = bound.startMask(roomId, owner, avatar, clientId)
-            if (result is PulseResult.Failure && result.code == "mask_audience" && result.status in setOf(403, 409)) {
-                throw app.pulse.domain.model.MaskAudienceRefusal(
-                    result.message ?: "Mask Mode is only available in a group of accepted friends.",
+            if (result is PulseResult.Failure &&
+                ((result.code == "mask_audience" && result.status in setOf(403, 409)) ||
+                    (result.code == "mask_start_conflict" && result.status == 409))) {
+                throw app.pulse.domain.model.MaskStartRefusal(
+                    result.message ?: "Mask selection refused. Refresh before choosing a mask.",
                 )
             }
             val session = result.confirmedMaskResult()

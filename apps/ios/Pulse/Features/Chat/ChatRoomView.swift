@@ -2687,7 +2687,7 @@ private struct RoomContent: View {
                 choices.append(item("End without revealing", "pause.circle") {
                     viewModel.changeOwnedMask(session: session, ending: active)
                 })
-            } else if viewModel.maskTransportAvailable, conversation.broadcastMode != true {
+            } else if viewModel.maskTransportAvailable, conversation.broadcastMode != true, !viewModel.maskNeedsRefresh {
                 choices += ["hare", "heron", "moth", "fox"].map { avatar in
                     item("Wear \(avatar.capitalized)", "theatermasks") {
                         viewModel.changeOwnedMask(session: session, starting: avatar)
@@ -5635,7 +5635,7 @@ final class RoomViewModel: ObservableObject {
         guard maskControlReady, !maskBusy, let owner = session.viewer?.id, let store = session.store,
               maskContextCurrent(session, owner: owner) else { return }
         if let avatar {
-            guard maskTransportAvailable, mask == nil, (activeOwnedMask == nil || pendingMaskStart != nil),
+            guard maskTransportAvailable, mask == nil, (pendingMaskStart != nil || (activeOwnedMask == nil && !maskUnconfirmed)),
                   ["hare", "heron", "moth", "fox"].contains(avatar) else { return }
             if let pendingMaskStart, pendingMaskStart.avatar != avatar {
                 errorText = "Refresh masks before changing an unconfirmed selection."
@@ -5697,8 +5697,9 @@ final class RoomViewModel: ObservableObject {
                 guard !Task.isCancelled, session.sessionGeneration == epoch,
                       self.maskContextCurrent(session, owner: owner) else { return }
                 self.maskUnconfirmed = true
-                if let attempt, let failure = error as? PulseAPIClient.Failure, failure.code == "mask_audience",
-                   failure.status == 403 || failure.status == 409 {
+                if let attempt, let failure = error as? PulseAPIClient.Failure,
+                   (failure.code == "mask_audience" && (failure.status == 403 || failure.status == 409)) ||
+                    (failure.code == "mask_start_conflict" && failure.status == 409) {
                     do {
                         try store.finishPendingMaskStart(attempt, owner: owner, room: self.conversationId)
                         self.pendingMaskStart = nil
@@ -5706,7 +5707,7 @@ final class RoomViewModel: ObservableObject {
                         self.errorText = "The saved mask change could not be cleared. Refresh before sending."
                         return
                     }
-                    self.errorText = failure.message ?? "Choose a group of accepted friends for Mask Mode."
+                    self.errorText = failure.message ?? "Mask selection refused. Refresh before choosing a mask."
                 } else {
                     self.errorText = "Mask change unconfirmed. Refresh masks or retry the same choice. Your draft is kept."
                 }

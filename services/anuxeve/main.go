@@ -170,6 +170,7 @@ func errorResponse(w http.ResponseWriter,err error){
   respond(w,schedule.status,map[string]string{"error":schedule.message,"code":schedule.code,"clientId":schedule.client})
   return
  }
+ if errors.Is(err,errNativeMaskStartConflict){respond(w,http.StatusConflict,map[string]string{"error":errNativeMaskStartConflict.Error(),"code":"mask_start_conflict"});return}
  var maskAudience nativeMaskAudienceError
  if errors.As(err,&maskAudience){respond(w,maskAudience.status,map[string]string{"error":maskAudience.message,"code":"mask_audience"});return}
  var thread nativeThreadError
