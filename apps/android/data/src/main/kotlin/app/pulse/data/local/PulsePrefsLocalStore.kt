@@ -448,6 +448,12 @@ class PulsePrefsLocalStore internal constructor(
         // Corruption is not permission to report all settings synchronized.
         runCatching { pendingFields(p).isNotEmpty() }.getOrDefault(true)
     }
+    // The generic pending notice covers read failures; this narrower one
+    // indicates an exact Whisperline journal entry, never an unrelated setting.
+    val hasPendingWhisperlineSetting: Flow<Boolean> =
+        storage.observeResilient(initial = false, unavailable = { false }) { p ->
+            runCatching { "allowWhisperline" in pendingFields(p) }.getOrDefault(false)
+        }
     suspend fun pendingSettingsPatch(): WirePulsePrefs = pendingSettingsTicket().patch
     internal suspend fun pendingSettingsTicket(): SettingsTicket {
         val p = storage.data.first()

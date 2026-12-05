@@ -11,14 +11,17 @@ const whisperlineEffect = "whisperline"
 // A new Whisperline send is permitted only between the two people in an
 // active direct room. The caller already holds the room and account-pair locks
 // via lockRoom, so an incoming preference change cannot race this decision.
-// Do not reapply a later preference to an acknowledged idempotent retry.
+// The default applies only when no preference was set, not for malformed
+// stored values. Do not reapply a later preference to an acknowledged retry.
 func allowWhisperlineSend(ctx context.Context, tx *sql.Tx, room, owner string) error {
 	var allowed bool
 	err := tx.QueryRowContext(ctx, `
 		SELECT coalesce(
-			(SELECT CASE jsonb_typeof(extras->'allowWhisperline')
-			  WHEN 'boolean' THEN (extras->>'allowWhisperline')::boolean
-			  ELSE true END
+			(SELECT CASE
+			  WHEN NOT (extras ? 'allowWhisperline') THEN true
+			  WHEN jsonb_typeof(extras->'allowWhisperline') = 'boolean'
+			    THEN (extras->>'allowWhisperline')::boolean
+			  ELSE false END
 			 FROM native_settings WHERE account_id=CASE
 			   WHEN r.low_id=$2 THEN r.high_id ELSE r.low_id END), true)
 		FROM rooms r

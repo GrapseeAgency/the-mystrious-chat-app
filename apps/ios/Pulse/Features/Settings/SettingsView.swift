@@ -611,8 +611,13 @@ struct SettingsView: View {
             .buttonStyle(.plain)
             .disabled(session.viewer == nil)
             toggleRow(icon: "bubble.left", title: "Allow incoming Whisperline",
-                description: "Let people you chat with privately send Whisperline notes.",
+                description: "Allow new Whisperline notes in direct chats after the server confirms your setting. This does not change notes already sent.",
                 isOn: prefs.allowWhisperline) { prefs.setAllowWhisperline($0) }
+                .disabled(session.viewer == nil)
+            if prefs.pendingWhisperlineSetting {
+                Text("Your Whisperline setting is waiting for server confirmation.")
+                    .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+            }
             toggleRow(icon: "hand.draw", title: "Swipe to reveal",
                 description: "Swipe across covered Magic messages.", isOn: swipeReveal) { swipeReveal = $0 }
             toggleRow(icon: "iphone.radiowaves.left.and.right", title: "Shake to reveal",

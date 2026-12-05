@@ -355,6 +355,7 @@ interface PulseRepository {
      */
     suspend fun updatePulsePrefs(patch: app.pulse.protocol.WirePulsePrefs): Result<Unit>
     fun observePendingSettings(): Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
+    fun observePendingWhisperlineSetting(): Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
     suspend fun retryPendingSettings(): Result<Unit> = Result.failure(IllegalStateException("Settings retry is unavailable"))
 
     /**

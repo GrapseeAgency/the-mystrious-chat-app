@@ -1267,7 +1267,9 @@ internal fun MirrorRoom(
         // cases + bot pass-through): /me /shrug /tableflip /unflip /roll send
         // transformed bodies, /remind creates a real reminder, unknown words
         // surface the /help affordance (web L530-540).
-        val text: String = when (val slash = if (pendingEffect == MirrorMessageEffect.MAGIC) null else mirrorSlashSendBody(rawText)) {
+        // Do not interpret the body of an explicitly armed private note as a command.
+        val isLiteralNote = pendingEffect == MirrorMessageEffect.MAGIC || pendingEffect == MirrorMessageEffect.WHISPERLINE
+        val text: String = when (val slash = if (isLiteralNote) null else mirrorSlashSendBody(rawText)) {
             is MirrorSlashBody.Error -> {
                 sendError = slash.message
                 return
@@ -1371,6 +1373,8 @@ internal fun MirrorRoom(
                         slowModeUntil = System.currentTimeMillis() + api.retryAfter!! * 1000L
                     } else {
                         sendError = when {
+                            effectTarget == MirrorMessageEffect.WHISPERLINE && api?.kind in setOf("VALIDATION", "FORBIDDEN", "NOT_FOUND") ->
+                                "Whisperline was not sent. Review the saved note in Settings → Chat → Drafts & outbox."
                             api?.kind in setOf("VALIDATION", "FORBIDDEN", "NOT_FOUND") ->
                                 "Not sent. Original message kept in Settings → Chat → Outbox."
                             else -> "Message failed to send"

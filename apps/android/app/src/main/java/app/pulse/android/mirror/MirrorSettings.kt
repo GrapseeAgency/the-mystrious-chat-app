@@ -1548,11 +1548,15 @@ private fun ChatSection(
 
     val gestureContext = androidx.compose.ui.platform.LocalContext.current
     val magicGestures by MagicGestureDeviceSettings.observe()
+    val pendingWhisperline by repository.observePendingWhisperlineSetting().collectAsState(initial = false)
     SettingsGroup("Whisperline") {
         SettingsToggleRow(glyph = "LMessageCircle", title = "Allow incoming Whisperline",
-            description = "Let people you chat with privately send Whisperline notes.",
+            description = "Allow new Whisperline notes in direct chats after the server confirms your setting. This does not change notes already sent.",
             checked = prefs.allowWhisperline,
             onCheckedChange = { onPrefs(WirePulsePrefs(allowWhisperline = it)) })
+        if (pendingWhisperline) {
+            SettingsFooterNote("Your Whisperline setting is waiting for server confirmation.")
+        }
     }
     SettingsGroup("Magic Gesture") {
         SettingsToggleRow(glyph = "LAccessibility", title = "Swipe to reveal",

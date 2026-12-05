@@ -5778,9 +5778,10 @@ final class RoomViewModel: ObservableObject {
     private func sendWithEffect(effect: String, content: String, session: PulseSession) {
         guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return }
         guard effect != "whisperline" || (!isGroupRoom && !dmBlocked) else { return }
-        if effect == "magic" {
+        if effect == "magic" || effect == "whisperline" {
             guard !dmBlocked, session.sessionGeneration == readSessionGeneration,
-                  session.activeRoomId == conversationId else {
+                  session.activeRoomId == conversationId,
+                  effect != "whisperline" || session.isForeground else {
                 errorText = "This conversation is unavailable. Your draft is kept."
                 return
             }

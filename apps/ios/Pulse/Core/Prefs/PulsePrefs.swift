@@ -1142,6 +1142,12 @@ public final class PulsePrefs: ObservableObject {
         guard let owner = settingsOwnerKey else { return false }
         return (try? settingsJournal.hasPending(owner: owner)) ?? false
     }
+    var pendingWhisperlineSetting: Bool {
+        guard let owner = settingsOwnerKey,
+              let ticket = try? settingsJournal.pendingTicket(owner: owner) else { return false }
+        return ticket.fields["allowWhisperline"] != nil
+    }
+
     public func retryPendingSettings() {
         refreshSettingsOwner()
         guard let owner = settingsOwnerKey else { return }

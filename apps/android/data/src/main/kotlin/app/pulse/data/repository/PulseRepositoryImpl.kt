@@ -966,6 +966,7 @@ class PulseRepositoryImpl constructor(
 
     private val settingsWrites = SettingsWriteQueue(scope)
     override fun observePendingSettings(): Flow<Boolean> = prefsLocalStore.hasPendingSettings
+    override fun observePendingWhisperlineSetting(): Flow<Boolean> = prefsLocalStore.hasPendingWhisperlineSetting
     override suspend fun retryPendingSettings(): Result<Unit> = submitSettings(null)
     override suspend fun updatePulsePrefs(patch: WirePulsePrefs): Result<Unit> = submitSettings(patch)
 
