@@ -1760,6 +1760,16 @@ private struct AnuxeveSecurityPanel: View {
     @State private var busy = false
     @State private var revoking = false
     @State private var action: Task<Void, Never>?
+    @State private var actionId: UUID?
+    @State private var reviewedScope: PulseProfileSignedScope?
+
+    private var securityScope: PulseProfileSignedScope? {
+        guard session.ready, let owner = session.viewer?.id else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: owner, subject: owner)
+    }
+    private var currentData: AnuxeveSecurityReceipt? {
+        phase == .active && securityScope != nil && reviewedScope == securityScope ? data : nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -1767,18 +1777,18 @@ private struct AnuxeveSecurityPanel: View {
             if busy {
                 ProgressView(revoking ? "Revoking other sessions…" : "Loading session count…")
             } else {
-                Text(data.map { "\($0.otherSessions) other sign-in credentials" } ?? "Session count unavailable")
+                Text(currentData.map { "\($0.otherSessions) other sign-in credentials" } ?? "Session count unavailable")
                     .font(.subheadline)
             }
             Text("Counts sign-in credentials, not unique devices. This device stays signed in.")
                 .font(.caption).foregroundStyle(.secondary)
             Button("Refresh") { request() }.disabled(busy)
-            if let data, data.otherSessions > 0, data.reviewVersion == 1, data.review != nil {
+            if let data = currentData, data.otherSessions > 0, data.reviewVersion == 1, data.review != nil {
                 Button("Revoke other sessions", role: .destructive) {
                     confirmation = data
                     showConfirmation = true
                 }.disabled(busy)
-            } else if let data, data.otherSessions > 0 {
+            } else if let data = currentData, data.otherSessions > 0 {
                 Text("Reviewed revocation is unavailable on this server.").font(.caption).foregroundStyle(.secondary)
             }
             if let notice { Text(notice).font(.caption) }
@@ -1797,47 +1807,54 @@ private struct AnuxeveSecurityPanel: View {
                 Text("Revoke the \(confirmation.otherSessions) reviewed sign-ins. If the list changes, nothing will be revoked.")
             }
         }
-        .onAppear { if data == nil { request() } }
+        .onAppear { if currentData == nil { request() } }
         .onChange(of: phase) { _, next in
-            if next != .active { confirmation = nil; showConfirmation = false }
+            if next != .active { retireReview() }
+            else if currentData == nil { request() }
         }
-        .onDisappear {
-            confirmation = nil
-            showConfirmation = false
-            action?.cancel()
-            action = nil
-            busy = false
+        .onChange(of: securityScope) { _, _ in
+            retireReview()
+            request()
         }
+        .onDisappear { retireReview() }
+    }
+
+    private func retireReview() {
+        confirmation = nil; showConfirmation = false
+        action?.cancel(); action = nil; actionId = nil
+        data = nil; reviewedScope = nil; notice = nil; busy = false
     }
 
     private func request(_ reviewed: AnuxeveSecurityReceipt? = nil) {
-        guard session.ready, !busy else { return }
+        guard let scoped = securityScope, phase == .active, !busy else { return }
         if let reviewed {
             guard phase == .active, reviewed.reviewVersion == 1, reviewed.review != nil, reviewed.otherSessions > 0,
-                  reviewed.review == data?.review, reviewed.otherSessions == data?.otherSessions else { return }
+                  reviewed.review == currentData?.review, reviewed.otherSessions == currentData?.otherSessions else { return }
         }
-        let epoch = session.sessionGeneration
         let api = session.api
+        let identifier = UUID()
+        actionId = identifier
         let undoOthers = reviewed != nil
         busy = true
         revoking = undoOthers
         notice = nil
         action = Task {
             defer {
-                if !Task.isCancelled && session.sessionGeneration == epoch { busy = false; action = nil }
+                if actionId == identifier { busy = false; action = nil; actionId = nil }
             }
+            guard !Task.isCancelled, securityScope == scoped, phase == .active, actionId == identifier else { return }
             do {
                 let value = try await api.anuxeveSecurity(revoke: undoOthers, review: reviewed?.review)
-                guard !Task.isCancelled, session.sessionGeneration == epoch, session.viewer?.id == api.userId else { return }
+                guard !Task.isCancelled, securityScope == scoped, phase == .active, actionId == identifier else { return }
                 if let reviewed, value.revoked != reviewed.otherSessions {
                     data = nil
                     notice = "Session state not confirmed. Refresh to retry."
                     return
                 }
-                data = value
+                reviewedScope = scoped; data = value
                 if undoOthers { notice = "Other credentials revoked." }
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch else { return }
+                guard !Task.isCancelled, securityScope == scoped, phase == .active, actionId == identifier else { return }
                 data = nil
                 let message = (error as? PulseAPIClient.Failure)?.message ?? ""
                 notice = message.localizedCaseInsensitiveContains("sessions changed")

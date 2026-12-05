@@ -8090,14 +8090,21 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveUploadQuota(): Result<app.pulse.protocol.AnuxeveUploadQuota> =
         boundMembership()?.anuxeveUploadQuota() ?: membershipUnavailable()
 
-    override suspend fun anuxeveSecurity(revoke:Boolean,review:String?):Result<app.pulse.protocol.AnuxeveSecurityReceipt>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=api.anuxeveSecurity(owner,revoke,review)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner,epoch)
-        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Account security not confirmed"))}
+    override fun boundAccountSecurity(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundAccountSecurity(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun anuxeveSecurity(revoke: Boolean, review: String?) =
+                signedGatewayResult(inSignedGateway(binding) { it.anuxeveSecurity(owner, revoke, review) })
+        }
     }
+
+    override suspend fun anuxeveSecurity(revoke: Boolean, review: String?): Result<app.pulse.protocol.AnuxeveSecurityReceipt> =
+        boundAccountSecurity()?.anuxeveSecurity(revoke, review)
+            ?: Result.failure(IllegalStateException("Reopen Account Security on the original signed-in gateway."))
+
     override suspend fun anuxeveMembership(subject: String): Result<app.pulse.protocol.AnuxeveMembership?> =
         boundMembership()?.anuxeveMembership(subject) ?: membershipUnavailable()
 

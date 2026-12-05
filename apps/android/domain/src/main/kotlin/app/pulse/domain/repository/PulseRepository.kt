@@ -323,6 +323,9 @@ interface PulseRepository {
     /** Use one account, gateway and credential for profile world review and changes. */
     fun boundProfileWorld(): PulseRepository? = null
 
+    /** Bind reviewed account-security operations to the session whose credentials were reviewed. */
+    fun boundAccountSecurity(): PulseRepository? = null
+
     /** Pin owner membership, quota, analytics and profile verification to the same signed-in server. */
     fun boundMembership(): PulseRepository? = null
 

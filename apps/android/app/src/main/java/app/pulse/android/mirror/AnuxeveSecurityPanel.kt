@@ -22,39 +22,46 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveSecurityReceipt
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 
 @Composable
 internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, modifier: Modifier = Modifier) {
     val epoch = repository.attachmentSessionKey()
-    val bound = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
+    val bound = remember(repository, owner, epoch) { repository.boundAccountSecurity() } ?: return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
+    val phase by lifecycle.currentStateFlow.collectAsState()
     var data by remember(bound, epoch) { mutableStateOf<AnuxeveSecurityReceipt?>(null) }
     var busy by remember(bound, epoch) { mutableStateOf(false) }
     var confirming by remember(bound, epoch) { mutableStateOf<AnuxeveSecurityReceipt?>(null) }
     var notice by remember(bound, epoch) { mutableStateOf<String?>(null) }
-    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
+    var foregroundStamp by remember(bound, epoch) { mutableStateOf(0L) }
+    fun current() = epoch != null && bound.attachmentSessionKey() == epoch && bound.viewerId == owner
+    fun active() = current() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
     suspend fun request(reviewed: AnuxeveSecurityReceipt? = null) {
-        if (!current() || busy || (reviewed != null &&
-                (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) || reviewed != data ||
-                 reviewed.reviewVersion != 1 || reviewed.review == null || reviewed.otherSessions <= 0))) return
+        if (!active() || busy || (reviewed != null &&
+                (reviewed != data || reviewed.reviewVersion != 1 || reviewed.review == null || reviewed.otherSessions <= 0))) return
+        val stamp = foregroundStamp
         busy = true
         notice = null
         try {
             val result = bound.anuxeveSecurity(revoke = reviewed != null, review = reviewed?.review)
             currentCoroutineContext().ensureActive()
-            if (!current()) return
+            if (!active() || foregroundStamp != stamp) return
             val receipt = result.getOrNull()?.takeIf { reviewed == null || it.revoked == reviewed.otherSessions }
             data = receipt
             notice = if (receipt == null) {
@@ -68,15 +75,22 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
         }
     }
 
-    LaunchedEffect(bound, epoch) { request() }
-    DisposableEffect(lifecycle, epoch) {
+    LaunchedEffect(bound, epoch, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            snapshotFlow { busy }.first { !it }
+            if (data == null) request()
+        }
+    }
+    DisposableEffect(lifecycle, bound, epoch) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) confirming = null
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                foregroundStamp++; confirming = null; data = null; notice = null
+            }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer); confirming = null }
     }
-    if (!current()) return
+    if (!current() || !phase.isAtLeast(Lifecycle.State.RESUMED)) return
     val shape = RoundedCornerShape(16.dp)
     Column(modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape)
         .padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

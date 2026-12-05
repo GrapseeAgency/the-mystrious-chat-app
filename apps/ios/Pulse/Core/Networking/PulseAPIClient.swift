@@ -1806,9 +1806,9 @@ public struct PulseAPIClient: Sendable {
             guard let review, review.range(of:"^[0-9a-f]{64}$",options:.regularExpression) != nil else {
                 throw Failure(kind:.validation,message:"Refresh the session review first.")
             }
-            let raw = try await postRaw("/api/anuxeve/auth/security", body: ["action":"revoke-others","review":review])
+            let raw = try await postRaw("/api/anuxeve/auth/security", body: ["action":"revoke-others","review":review], rejectsRedirects: true)
             receipt = try decoder.decode(AnuxeveSecurityReceipt.self, from: raw)
-        } else { receipt = try await get("/api/anuxeve/auth/security") }
+        } else { receipt = try await get("/api/anuxeve/auth/security", rejectsRedirects: true) }
         guard receipt.ownerId==userId,receipt.currentSession,receipt.otherSessions>=0,receipt.revoked>=0,
               (receipt.review.map { $0.range(of:"^[0-9a-f]{64}$",options:.regularExpression) != nil } ?? true),
               revoke ? (receipt.otherSessions==0 && receipt.reviewVersion==1 && receipt.revokedFromReview==review) :
