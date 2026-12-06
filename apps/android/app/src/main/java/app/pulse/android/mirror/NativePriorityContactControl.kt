@@ -28,6 +28,12 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
+
+private const val PRIORITY_REVIEW_MS = 22_000L
+private fun priorityElapsed() = android.os.SystemClock.elapsedRealtime()
 
 @Composable
 internal fun NativePriorityContactControl(repository: PulseRepository, owner: String, peer: String) {
@@ -36,19 +42,32 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     var receipt by remember(bound, peer, epoch) { mutableStateOf<NativePriorityContact?>(null) }
+    var receiptDeadline by remember(bound, peer, epoch) { mutableLongStateOf(0L) }
     var error by remember(bound, peer, epoch) { mutableStateOf(false) }
     var job by remember(bound, peer, epoch) { mutableStateOf<Job?>(null) }
     var generation by remember(bound, peer, epoch) { mutableLongStateOf(0L) }
     var foreground by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     fun owns() = epoch != null && repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey() == epoch && bound.viewerId == owner
 
+    fun adopt(next: NativePriorityContact?, started: Long) {
+        val deadline = started + PRIORITY_REVIEW_MS
+        receipt = next?.takeIf { deadline > priorityElapsed() }
+        receiptDeadline = if (receipt == null) 0L else deadline
+    }
+    LaunchedEffect(bound, peer, epoch, receiptDeadline) {
+        val deadline = receiptDeadline
+        if (deadline == 0L) return@LaunchedEffect
+        delay((deadline - priorityElapsed()).coerceAtLeast(0L))
+        if (receiptDeadline == deadline) { receipt = null; receiptDeadline = 0L }
+    }
     LaunchedEffect(bound, peer, epoch, foreground) {
         while (owns() && foreground) {
             if (job == null && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 val ticket = generation
+                val started = priorityElapsed()
                 val next = bound.nativePriorityContact(peer).getOrNull()
                 currentCoroutineContext().ensureActive()
-                if (owns() && ticket == generation && job == null) receipt = next
+                if (owns() && foreground && ticket == generation && job == null) adopt(next, started)
             }
             delay(15_000)
         }
@@ -60,7 +79,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                 generation++
                 job?.cancel()
                 job = null
-                receipt = null
+                receipt = null; receiptDeadline = 0L
                 error = false
             } else if (event == Lifecycle.Event.ON_RESUME) {
                 foreground = true
@@ -69,7 +88,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer); job?.cancel() }
     }
-    val state = receipt?.takeIf { owns() && it.eligible && it.userId == owner && it.peerId == peer } ?: return
+    val state = receipt?.takeIf { owns() && foreground && receiptDeadline > priorityElapsed() && it.eligible && it.userId == owner && it.peerId == peer } ?: return
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
@@ -86,7 +105,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
             modifier = Modifier.semantics { contentDescription = "Priority contact" },
             onCheckedChange = { enabled ->
                 val connectionRevision = state.connectionRevision ?: return@Switch
-                if (owns() && receipt == state && enabled != state.enabled && job == null &&
+                if (owns() && receiptDeadline > priorityElapsed() && receipt == state && enabled != state.enabled && job == null &&
                     lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     generation++
                     val ticket = generation
@@ -94,15 +113,17 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                     job = scope.launch {
                         try {
                             if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
+                            val started = priorityElapsed()
                             val accepted = bound.setNativePriorityContact(peer, enabled, state.revision, connectionRevision).getOrThrow()
-                            if (owns() && ticket == generation) receipt = accepted
+                            if (owns() && ticket == generation) adopt(accepted, started)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
                             if (owns() && ticket == generation) {
                                 error = true
+                                val started = priorityElapsed()
                                 val fresh = bound.nativePriorityContact(peer).getOrNull()
-                                if (owns() && ticket == generation) receipt = fresh
+                                if (owns() && ticket == generation) adopt(fresh, started)
                             }
                         } finally {
                             if (owns() && ticket == generation) job = null
@@ -124,6 +145,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         var expanded by remember{mutableStateOf(false)}
         var adding by remember{mutableStateOf(false)}
         var page by remember{mutableStateOf<NativePriorityList?>(null)}
+        var pageDeadline by remember{mutableLongStateOf(0L)}
         var busy by remember{mutableStateOf(false)}
         var error by remember{mutableStateOf<String?>(null)}
         var reviewed by remember{mutableStateOf<NativePriorityListEntry?>(null)}
@@ -133,7 +155,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         DisposableEffect(lifecycle){
             val observer=LifecycleEventObserver{_,event->
                 if(event==Lifecycle.Event.ON_PAUSE||event==Lifecycle.Event.ON_STOP){
-                    foreground=false;visibility++;page=null;reviewed=null;error=null
+                    foreground=false;visibility++;page=null;pageDeadline=0L;reviewed=null;error=null
                 }else if(event==Lifecycle.Event.ON_RESUME){foreground=true}
             }
             lifecycle.addObserver(observer)
@@ -141,25 +163,41 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         }
         fun owns()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.attachmentSessionKey()==epoch&&bound.viewerId==owner
         fun active()=owns()&&expanded&&foreground&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        fun freshPage()=page.takeIf{active()&&pageDeadline>priorityElapsed()}
+        fun adoptPage(next:NativePriorityList,started:Long){
+            val deadline=started+PRIORITY_REVIEW_MS
+            if(deadline>priorityElapsed()){page=next;pageDeadline=deadline;error=null}
+            else {page=null;pageDeadline=0L;reviewed=null;error="Refresh priority contacts before continuing."}
+        }
+        LaunchedEffect(pageDeadline){
+            val deadline=pageDeadline
+            if(deadline==0L)return@LaunchedEffect
+            delay((deadline-priorityElapsed()).coerceAtLeast(0L))
+            if(pageDeadline==deadline&&active()){
+                page=null;pageDeadline=0L;reviewed=null
+                error="Refresh priority contacts before continuing."
+            }
+        }
         suspend fun fetch(after:String?,ticket:Long){
             val available=adding
+            val started=priorityElapsed()
             val result=bound.nativePriorityContacts(after,available)
             currentCoroutineContext().ensureActive()
             if(active()&&visibility==ticket&&adding==available){
-                result.onSuccess{page=it}.onFailure{page=null;error="Couldn’t load priority contacts."}
+                result.onSuccess{adoptPage(it,started)}.onFailure{page=null;pageDeadline=0L;error="Couldn’t load priority contacts."}
             }
         }
         fun load(after:String?){
             if(!active()||busy)return
-            pageRequest++;busy=true;error=null;page=null;reviewed=null
+            pageRequest++;busy=true;error=null;page=null;pageDeadline=0L;reviewed=null
             val ticket=visibility
             scope.launch{try{fetch(after,ticket)}finally{busy=false}}
         }
         fun apply(entry:NativePriorityListEntry){
             val enabled=adding
             val connectionRevision=entry.connectionRevision ?: return
-            if(!active()||busy||page?.entries?.contains(entry)!=true)return
-            pageRequest++;busy=true;error=null;reviewed=null;page=null
+            if(!active()||busy||freshPage()?.entries?.contains(entry)!=true)return
+            pageRequest++;busy=true;error=null;reviewed=null;page=null;pageDeadline=0L
             val ticket=visibility
             scope.launch{
                 try{
@@ -180,18 +218,20 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             if (!active()) return@LaunchedEffect
             // Re-use account invalidation, without moving the selection or
             // clearing a visible page for unrelated events.
-            bound.events().filter { it == PulseEvent.PrivateFeedsChanged }.conflate().collect {
+            val heartbeat=flow { while(true){ delay(15_000);emit(Unit) } }
+            merge(heartbeat,bound.events().filter { it == PulseEvent.PrivateFeedsChanged }.map { Unit }).conflate().collect {
                 delay(2_000)
                 if (!active() || busy) return@collect
-                val shown = page ?: return@collect
+                val shown = freshPage() ?: return@collect
                 val ticket = visibility
                 val request = pageRequest
                 val available = adding
+                val started=priorityElapsed()
                 val refreshed = bound.nativePriorityContacts(shown.after.ifEmpty { null }, available).getOrNull()
                 currentCoroutineContext().ensureActive()
                 if (refreshed == null || !active() || busy || visibility != ticket ||
-                    request != pageRequest || adding != available || page !== shown) return@collect
-                page = refreshed
+                    request != pageRequest || adding != available || (page != null && page !== shown)) return@collect
+                adoptPage(refreshed,started)
                 if (reviewed?.let { it !in refreshed.entries } == true) {
                     reviewed = null
                     error = "This contact changed. Review the updated list."
@@ -203,29 +243,29 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                 color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
             TextButton(enabled=!busy,onClick={
                 expanded=!expanded
-                if(!expanded){adding=false;page=null;error=null;reviewed=null}
+                if(!expanded){adding=false;page=null;pageDeadline=0L;error=null;reviewed=null}
             }){Text(if(expanded)"Hide priority contacts" else "Manage priority contacts")}
             if(expanded&&foreground){
                 TextButton(enabled=!busy,onClick={
-                    adding=!adding;visibility++;page=null;reviewed=null;error=null
+                    adding=!adding;visibility++;page=null;pageDeadline=0L;reviewed=null;error=null
                 }){Text(if(adding)"Back to priority contacts" else "Add a priority contact")}
                 if(busy)Text("Updating priority contacts…",color=MirrorArt.TextSoft)
                 error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
-                page?.let{snapshot->
+                freshPage()?.let{snapshot->
                     if(snapshot.entries.isEmpty())Text(
                         if(snapshot.after.isNotEmpty())"No more contacts."
                         else if(adding)"No other eligible contacts." else "No priority contacts.",
                         color=MirrorArt.TextSoft)
                     snapshot.entries.forEach{entry->
                         val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
-                        TextButton(enabled=!busy&&entry.connectionRevision!=null,onClick={if(active())reviewed=entry}){Text(if(adding)"Add $label" else "Remove $label")}
+                        TextButton(enabled=!busy&&entry.connectionRevision!=null,onClick={if(freshPage()?.entries?.contains(entry)==true)reviewed=entry}){Text(if(adding)"Add $label" else "Remove $label")}
                     }
-                    snapshot.next?.let{next->TextButton(enabled=!busy,onClick={load(next)}){Text("Next contacts")}}
+                    snapshot.next?.let{next->TextButton(enabled=!busy,onClick={if(freshPage()?.next==next)load(next)}){Text("Next contacts")}}
                 }
                 if(!busy)TextButton(onClick={load(null)}){Text("Refresh from start")}
             }
         }
-        reviewed?.takeIf{active()}?.let{entry->
+        reviewed?.takeIf{freshPage()?.entries?.contains(it)==true}?.let{entry->
             val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
             AlertDialog(onDismissRequest={reviewed=null},title={Text(if(adding)"Add priority contact?" else "Remove priority contact?")},
                 text={Text(if(adding)"Direct alerts from $label can come through Quiet Hours."
