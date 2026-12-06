@@ -147,22 +147,40 @@ enum PulseMediaSupport {
     static let documentReadDeadline: TimeInterval = 120
 
     static func readDocument(url: URL) async throws -> Data {
-        guard url.isFileURL else { throw CocoaError(.fileReadUnsupportedScheme) }
-        guard let stream = InputStream(url: url) else { throw CocoaError(.fileReadUnknown) }
-        return try await readDocument(stream: stream)
+        try await readSelectedFile(url: url, maximumBytes: maxDocumentBytes)
     }
 
-    static func readDocument(stream: InputStream, deadline: TimeInterval = documentReadDeadline) async throws -> Data {
+    static func readSelectedFile(url: URL, maximumBytes: Int) async throws -> Data {
+        guard url.isFileURL else { throw CocoaError(.fileReadUnsupportedScheme) }
+        guard let stream = InputStream(url: url) else { throw CocoaError(.fileReadUnknown) }
+        return try await readDocument(stream: stream, maximumBytes: maximumBytes)
+    }
+
+    static func readDocument(stream: InputStream, deadline: TimeInterval = documentReadDeadline,
+                             maximumBytes: Int = maxDocumentBytes) async throws -> Data {
         // An already-cancelled caller fails here and now (the bridge below
         // only propagates cancellation that lands mid-read).
         try Task.checkCancellation()
         let lock = NSLock()
         var closed = false
-        func closeOnce() {
-            lock.lock(); defer { lock.unlock() }
-            if !closed { closed = true; stream.close() }
+        var finished = false
+        var timedOut = false
+        func closeOnce(deadline: Bool = false) {
+            lock.lock()
+            let shouldClose = !closed && !(deadline && finished)
+            if shouldClose { closed = true; timedOut = deadline }
+            lock.unlock()
+            if shouldClose { stream.close() }
         }
-        let watchdog = DispatchWorkItem { closeOnce() }
+        func verifyComplete() throws {
+            lock.lock()
+            finished = true
+            let exceeded = timedOut
+            lock.unlock()
+            if exceeded { throw PulseAPIClient.Failure(kind: .validation,
+                message: "The file provider timed out before delivering the complete selection.") }
+        }
+        let watchdog = DispatchWorkItem { closeOnce(deadline: true) }
         DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + deadline, execute: watchdog)
         defer { watchdog.cancel(); closeOnce() }
         let read: () throws -> Data = {
@@ -175,13 +193,16 @@ enum PulseMediaSupport {
                 let count = stream.read(&buffer, maxLength: buffer.count)
                 if count < 0 { throw stream.streamError ?? CocoaError(.fileReadUnknown) }
                 if count == 0 { break }
-                guard result.count + count <= maxDocumentBytes else {
-                    throw PulseAPIClient.Failure(kind: .validation, message: "Documents are limited to 10 MB.")
+                guard count <= maximumBytes, result.count <= maximumBytes - count else {
+                    if maximumBytes == maxDocumentBytes {
+                        throw PulseAPIClient.Failure(kind: .validation, message: "Documents are limited to 10 MB.")
+                    }
+                    throw CocoaError(.fileReadTooLarge)
                 }
                 result.append(contentsOf: buffer.prefix(count))
             }
-            try Task.checkCancellation()
-            guard !result.isEmpty else { throw PulseAPIClient.Failure(kind: .validation, message: "The selected document is empty.") }
+            try verifyComplete()
+            guard !result.isEmpty else { throw PulseAPIClient.Failure(kind: .validation, message: "The selected file is empty.") }
             return result
         }
         // The blocking loop runs on a GLOBAL GCD thread, never on the
@@ -202,11 +223,13 @@ enum PulseMediaSupport {
                 closeOnce()
             }
         }
-        return try await withTaskCancellationHandler {
+        let result = try await withTaskCancellationHandler {
             try await inner.value
         } onCancel: {
             inner.cancel()
         }
+        try Task.checkCancellation()
+        return result
     }
 
     /// Extension → mime, the exact map the gateway's /api/uploads accepts

@@ -10,14 +10,7 @@ enum AnuxeveAudioAttachment {
     static func prepare(_ url:URL) async throws -> Result {
         let scoped=url.startAccessingSecurityScopedResource()
         defer {if scoped{url.stopAccessingSecurityScopedResource()}}
-        let source=try FileHandle(forReadingFrom:url)
-        defer {try? source.close()}
-        var bytes=Data()
-        while let chunk=try source.read(upToCount:min(32768,maxBytes-bytes.count+1)),!chunk.isEmpty {
-            try Task.checkCancellation()
-            guard bytes.count+chunk.count<=maxBytes else{throw CocoaError(.fileReadTooLarge)}
-            bytes.append(chunk)
-        }
+        let bytes = try await PulseMediaSupport.readSelectedFile(url: url, maximumBytes: maxBytes)
         guard let (mime,ext)=format(bytes) else{throw CocoaError(.fileReadCorruptFile)}
         // Metadata and outgoing bytes refer to one immutable, private copy.
         let files=FileManager.default

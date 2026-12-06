@@ -3528,7 +3528,7 @@ class PulseRepositoryImpl constructor(
         val owner = requireAttachmentSession(sessionKey)
         val thread = draft.threadRootId
         val delivery = thread?.let {
-            require(draft.kind in setOf("image", "file") && draft.topicId == null &&
+            require(draft.kind in setOf("image", "file", "audio") && draft.topicId == null &&
                 draft.replyToId == null && !draft.anon && !draft.viewOnce) { "Choose an ordinary thread attachment." }
             checkNotNull(reviewed?.takeIf { gateway ->
                 gateway.account.owner == owner && gateway.account.epoch == sessionKey && signedGatewayCurrent(gateway)
@@ -5592,9 +5592,8 @@ class PulseRepositoryImpl constructor(
                 is PulseResult.Success -> {
                     val confirmed = upload.value.filePath?.takeIf { it.isNotBlank() }
                     val proof = upload.value.receipt
-                    val reviewedThread = temp.threadRootId != null && current.kind in setOf("image", "file")
-                    val exactThreadAsset = !reviewedThread || confirmed?.removePrefix("/api/uploads/")
-                        ?.matches(Regex("[a-f0-9]{32}[.](jpg|png|webp|pdf|zip|txt|csv)")) == true
+                    val reviewedThread = temp.threadRootId != null && current.kind in setOf("image", "file", "audio")
+                    val exactThreadAsset = !reviewedThread || matchesThreadUploadAsset(confirmed, proof?.mediaType)
                     if (confirmed == null || (reviewedThread && (proof == null || !exactThreadAsset)) ||
                         (proof != null && !confirmedOutboxUpload(proof, bytes, owner, entry.clientId))) {
                         return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY,
@@ -5669,7 +5668,7 @@ class PulseRepositoryImpl constructor(
         return when (r) {
             is PulseResult.Success -> {
                 val returned = r.value.message
-                if (queued.threadRootId != null && entry.kind in setOf("image", "file") &&
+                if (queued.threadRootId != null && entry.kind in setOf("image", "file", "audio") &&
                     returned?.sendClientId != entry.clientId) {
                     Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "The thread attachment receipt wasn't confirmed."))
                 } else Result.success(r.value.messageOrThrow())
@@ -5680,6 +5679,16 @@ class PulseRepositoryImpl constructor(
                 Result.failure(OutboxDeliveryException(classification, r.message ?: r.kind.name))
             }
         }
+    }
+
+    private fun matchesThreadUploadAsset(path: String?, mime: String?): Boolean {
+        val suffix = when (mime) {
+            "image/jpeg" -> "jpg"; "image/png" -> "png"; "image/webp" -> "webp"
+            "application/pdf" -> "pdf"; "application/zip" -> "zip"; "text/plain" -> "txt"; "text/csv" -> "csv"
+            "audio/mpeg" -> "mp3"; "audio/mp4" -> "m4a"; "audio/wav" -> "wav"
+            else -> return false
+        }
+        return path?.removePrefix("/api/uploads/")?.matches(Regex("[a-f0-9]{32}[.]$suffix")) == true
     }
 
     private fun confirmedOutboxUpload(receipt: app.pulse.protocol.UploadMediaReceipt, dataUrl: String,
@@ -5714,15 +5723,25 @@ class PulseRepositoryImpl constructor(
             }
         }
         val threadRoot = local?.threadRootId
-        if (local != null && threadRoot != null && (queuedKind in setOf("image", "file") ||
-                local.kind in setOf(Message.Kind.IMAGE, Message.Kind.FILE))) {
+        if (local != null && threadRoot != null && (queuedKind in setOf("image", "file", "audio") ||
+                local.kind in setOf(Message.Kind.IMAGE, Message.Kind.FILE, Message.Kind.VOICE))) {
             val source = local
-            val expectedKind = if (queuedKind == "image") Message.Kind.IMAGE else if (queuedKind == "file") Message.Kind.FILE else return false
-            fun media(m: Message): String? = (if (expectedKind == Message.Kind.IMAGE) m.imagePath else m.filePath)?.removePrefix("/api/uploads/")
+            val expectedKind = when (queuedKind) {
+                "image" -> Message.Kind.IMAGE
+                "file" -> Message.Kind.FILE
+                "audio" -> Message.Kind.VOICE
+                else -> return false
+            }
+            fun media(m: Message): String? = when (expectedKind) {
+                Message.Kind.IMAGE -> m.imagePath
+                Message.Kind.VOICE -> m.audioPath
+                else -> m.filePath
+            }?.removePrefix("/api/uploads/")
             fun sameRoute(m: Message) = m.id.isNotBlank() && !m.id.startsWith("local_") &&
                 m.conversationId == source.conversationId && m.authorId == source.authorId && m.threadRootId == threadRoot
             fun sameMedia(m: Message) = m.kind == expectedKind && !m.viewOnce && m.mask == null && !m.anon &&
-                media(m) == media(source) && m.fileName == source.fileName && m.fileSize == source.fileSize
+                media(m) == media(source) && m.fileName == source.fileName && m.fileSize == source.fileSize &&
+                m.durationMs == source.durationMs
             return source.kind == expectedKind && media(source) != null && received.id == canonical.id &&
                 sameRoute(received) && sameRoute(canonical) && !received.isDeleted && sameMedia(received) &&
                 received.body == source.body.trim() && (canonical.isDeleted || sameMedia(canonical))

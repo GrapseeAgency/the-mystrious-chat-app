@@ -97,7 +97,15 @@ extension PulseAPIClient: PulseOutboxSending {
     public func uploadThreadAttachment(dataUrl: String, clientKey: String) async throws -> String {
         let path = try await uploadMedia(dataUrl: dataUrl, clientKey: clientKey, requireReceipt: true)
         let asset = path.hasPrefix("/api/uploads/") ? String(path.dropFirst("/api/uploads/".count)) : path
-        guard asset.range(of: "^[a-f0-9]{32}[.](jpg|png|webp|pdf|zip|txt|csv)$", options: .regularExpression) != nil else {
+        let media = dataUrl.split(separator: ",", maxSplits: 1).first.map { String($0) }
+        let suffix = [
+            "data:image/jpeg;base64": "jpg", "data:image/png;base64": "png", "data:image/webp;base64": "webp",
+            "data:application/pdf;base64": "pdf", "data:application/zip;base64": "zip",
+            "data:text/plain;base64": "txt", "data:text/csv;base64": "csv",
+            "data:audio/mp4;base64": "m4a", "data:audio/mpeg;base64": "mp3", "data:audio/wav;base64": "wav"
+        ]
+        guard let media, let ext = suffix[media],
+              asset.range(of: "^[a-f0-9]{32}[.]\(ext)$", options: .regularExpression) != nil else {
             throw Failure(kind: .server, message: "Thread upload location wasn’t confirmed.")
         }
         return path
@@ -479,7 +487,7 @@ public final class PulseOutboxEngine: ObservableObject {
                     // key: a lost upload ack replays the SAME stored file
                     // instead of minting a second orphan copy server-side.
                     let path: String
-                    if uploaded.parentId != nil && (uploaded.kind == "image" || uploaded.kind == "file") {
+                    if uploaded.parentId != nil && ["image", "file", "audio"].contains(uploaded.kind ?? "") {
                         path = try await sender.uploadThreadAttachment(dataUrl: dataUrl, clientKey: entry.clientId)
                     } else {
                         path = try await sender.uploadMedia(dataUrl: dataUrl, clientKey: entry.clientId)

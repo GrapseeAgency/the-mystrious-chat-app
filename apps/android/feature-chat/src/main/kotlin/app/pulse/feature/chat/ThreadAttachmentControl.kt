@@ -37,6 +37,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import app.pulse.core.media.AnuxeveAudioAttachment
 import app.pulse.domain.model.AttachmentDraft
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.ui.PulseIcons
@@ -94,6 +95,10 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
                             BitmapFactory.Options().apply { inSampleSize = 2 })
                     } ?: throw IllegalArgumentException("Could not preview the selected photo.")
                     ThreadAttachment(pick.copy(draft = pick.draft.copy(dataUrl = data)), bitmap)
+                } else if (kind == "audio") {
+                    val audio = AnuxeveAudioAttachment.read(context, uri)
+                    ThreadAttachment(pick.copy(draft = pick.draft.copy(dataUrl = audio.dataURL,
+                        durationMs = audio.durationMs, fileSize = audio.size)), null)
                 } else {
                     val file = MediaSupport.documentToDataUrl(context, uri).getOrThrow()
                     require(file.fileName != "." && file.fileName != ".." && '/' !in file.fileName && '\\' !in file.fileName &&
@@ -110,6 +115,7 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     }
     val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { prepare(it, "image") }
     val document = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { prepare(it, "file") }
+    val audio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { prepare(it, "audio") }
 
     fun choose(kind: String) {
         menu = false
@@ -120,6 +126,7 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
         picker = ThreadPick(signed, epoch, AttachmentDraft(UUID.randomUUID().toString(), roomId, kind, "", threadRootId = rootId))
         try {
             if (kind == "image") photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            else if (kind == "audio") audio.launch(AnuxeveAudioAttachment.pickerTypes)
             else document.launch(arrayOf("application/pdf", "application/zip", "text/plain", "text/csv"))
         } catch (_: Exception) { picker = null; error = "The system picker is unavailable." }
     }
@@ -131,6 +138,7 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
         DropdownMenu(expanded = menu && valid && active, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text("Photo") }, onClick = { choose("image") })
             DropdownMenuItem(text = { Text("Document") }, onClick = { choose("file") })
+            DropdownMenuItem(text = { Text("Audio file") }, onClick = { choose("audio") })
         }
     }
     val selected = review
@@ -143,7 +151,11 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
             text = {
                 Column {
                     selected.preview?.let { Image(it.asImageBitmap(), "Selected photo", Modifier.heightIn(max = 160.dp)) }
-                        ?: Text(pick.draft.fileName ?: "Selected document")
+                        ?: Text(pick.draft.fileName ?: if (pick.draft.kind == "audio") "Selected audio file" else "Selected document")
+                    pick.draft.durationMs?.let { duration ->
+                        val seconds = (duration + 999L) / 1000L
+                        Text(java.lang.String.format(java.util.Locale.getDefault(), "%d:%02d", seconds / 60L, seconds % 60L))
+                    }
                     OutlinedTextField(value = caption, onValueChange = { if (it.length <= 2000) caption = it },
                         enabled = !committing, label = { Text("Caption (optional)") }, maxLines = 3)
                     error?.let { Text(it) }

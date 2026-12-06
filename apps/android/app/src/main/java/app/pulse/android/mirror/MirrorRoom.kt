@@ -6143,7 +6143,7 @@ private fun MirrorMaskGlyph(avatar: String, sizeDp: Int = 24) {
 }
 
 @Composable
-private fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
+internal fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
     val vm: app.pulse.feature.chat.VoicePlaybackViewModel = androidx.hilt.navigation.compose.hiltViewModel()
     val state by vm.player.playback.collectAsStateWithLifecycle()
     val active = state?.takeIf { it.messageId == message.id }

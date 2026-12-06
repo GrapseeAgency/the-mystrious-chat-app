@@ -1176,21 +1176,22 @@ public final class PulseStore: Sendable {
                     $0.confirmsPoll(definition, parent: local.parentId, topic: local.topicId)
             }
         }
-        if let file = intent, let parent = file.parentId, file.kind == "image" || file.kind == "file" {
-            func media(_ path: String?) -> String? {
-                path.map { $0.hasPrefix("/api/uploads/") ? String($0.dropFirst("/api/uploads/".count)) : $0 }
+        if let file = intent, let parent = file.parentId, let kind = file.kind, ["image", "file", "audio"].contains(kind) {
+            func media(_ image: String?, _ document: String?, _ audio: String?) -> String? {
+                let path = kind == "image" ? image : (kind == "audio" ? audio : document)
+                return path.map { $0.hasPrefix("/api/uploads/") ? String($0.dropFirst("/api/uploads/".count)) : $0 }
             }
             guard let local, local.parentId == parent, local.kind == file.kind,
                   received.id == canonical.id, received.sendClientId.map({ "local_" + $0 }) == local.id,
-                  let path = media(file.kind == "image" ? file.imagePath : file.filePath) else { return false }
+                  let path = media(file.imagePath, file.filePath, file.audioPath) else { return false }
             func matchesRoute(_ row: WireChatMessage) -> Bool {
                 !row.id.isEmpty && !row.id.hasPrefix("local_") && row.parentId == parent &&
                     row.conversationId == local.conversationId && row.senderId == local.senderId
             }
             func matchesMedia(_ row: WireChatMessage) -> Bool {
                 row.kind == file.kind && row.viewOnce != true && row.mask == nil && row.anon != true &&
-                    media(file.kind == "image" ? row.imagePath : row.filePath) == path &&
-                    row.fileName == file.fileName && row.fileSize == file.fileSize
+                    media(row.imagePath, row.filePath, row.audioPath) == path &&
+                    row.fileName == file.fileName && row.fileSize == file.fileSize && row.durationMs == file.durationMs
             }
             return matchesRoute(received) && matchesRoute(canonical) &&
                 received.deletedAt == nil && matchesMedia(received) &&

@@ -680,7 +680,8 @@ internal fun MirrorThreadSheet(
     val documentEpoch = documentAccount?.attachmentSessionKey()
     fun mediaVisible(target: Message): Boolean = mediaRows.value.any { row ->
         row.id == target.id && row.conversationId == root.conversationId && row.threadRootId == target.threadRootId &&
-            (row.id == root.id || row.threadRootId == root.id) && row.imagePath == target.imagePath && row.filePath == target.filePath &&
+            (row.id == root.id || row.threadRootId == root.id) && row.imagePath == target.imagePath &&
+            row.filePath == target.filePath && row.audioPath == target.audioPath &&
             !row.isDeleted && !row.viewOnce && (row.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
     }
     fun openThreadDocument(message: Message) {
@@ -1001,6 +1002,10 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
                         label = "Shared photo", contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                         modifier = Modifier.padding(top = 5.dp).size(172.dp, 122.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onPhoto))
                 }
+                if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
+            } else if (mayOpen && message.kind == Message.Kind.VOICE && message.audioPath != null &&
+                !message.id.startsWith("local_")) {
+                MirrorVoiceNoteBubble(message, mine)
                 if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
             } else if (mayOpen && message.kind == Message.Kind.FILE && message.filePath != null &&
                 !message.id.startsWith("local_")) {

@@ -78,13 +78,15 @@ struct ThreadView: View {
     @State private var documentPicker = false
     @State private var pickedPhoto: PhotosPickerItem?
 
+    private enum AttachmentKind: String { case photo = "image", document = "file", audio }
+
     private struct AttachmentIntent {
         let id = UUID()
         let signed: PulseProfileSignedScope
         let store: ObjectIdentifier
         let roomId: String
         let rootId: String
-        let photo: Bool
+        let kind: AttachmentKind
     }
 
     private struct AttachmentReview: Identifiable {
@@ -92,6 +94,7 @@ struct ThreadView: View {
         let intent: AttachmentIntent
         let dataUrl: String
         let byteCount: Int
+        let durationMs: Double?
         let preview: UIImage?
         let name: String?
     }
@@ -143,7 +146,7 @@ struct ThreadView: View {
         }
         .photosPicker(isPresented: $photoPicker, selection: $pickedPhoto, matching: .images)
         .onChange(of: pickedPhoto) { _, item in
-            guard let item, let intent = attachmentIntent, intent.photo else { return }
+            guard let item, let intent = attachmentIntent, intent.kind == .photo else { return }
             pickedPhoto = nil
             let quality = ChatPhotoQuality.selected
             prepareAttachment(intent) {
@@ -151,13 +154,19 @@ struct ThreadView: View {
                 return try await makeAttachmentReview(intent, data: jpeg, mime: "image/jpeg", name: nil)
             }
         }
-        .fileImporter(isPresented: $documentPicker, allowedContentTypes: PulseMediaSupport.documentTypes,
-                      allowsMultipleSelection: false) { result in
-            guard let intent = attachmentIntent, !intent.photo else { return }
+        .fileImporter(isPresented: $documentPicker, allowedContentTypes: attachmentIntent?.kind == .audio
+                      ? AnuxeveAudioAttachment.fileTypes : PulseMediaSupport.documentTypes, allowsMultipleSelection: false) { result in
+            guard let intent = attachmentIntent, intent.kind != .photo else { return }
             switch result {
             case .success(let urls):
                 guard let url = urls.first else { clearAttachment(); return }
                 prepareAttachment(intent) {
+                    if intent.kind == .audio {
+                        let work = Task.detached(priority: .userInitiated) { try await AnuxeveAudioAttachment.prepare(url) }
+                        let audio = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+                        return AttachmentReview(intent: intent, dataUrl: audio.dataURL, byteCount: audio.size,
+                            durationMs: audio.durationMS.rounded(), preview: nil, name: nil)
+                    }
                     let scoped = url.startAccessingSecurityScopedResource()
                     defer { if scoped { url.stopAccessingSecurityScopedResource() } }
                     let name = url.lastPathComponent
@@ -170,7 +179,7 @@ struct ThreadView: View {
                     return try await makeAttachmentReview(intent, data: data, mime: mime, name: name)
                 }
             case .failure:
-                errorText = "Couldn't open that document. Your reply draft is kept."
+                errorText = "Couldn't open that file. Your reply draft is kept."
                 clearAttachment()
             }
         }
@@ -909,7 +918,7 @@ struct ThreadView: View {
         }
     }
 
-    private func beginAttachment(photo: Bool) {
+    private func beginAttachment(_ kind: AttachmentKind) {
         guard confirmationScope != nil, scopeVisible, attachmentReview == nil, attachmentTask == nil,
               !photoPicker, !documentPicker, !showPollComposer, let store = session.store,
               let parent, PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id),
@@ -917,8 +926,8 @@ struct ThreadView: View {
                   subject: conversation.id) else { return }
         composerFocused = false
         attachmentIntent = AttachmentIntent(signed: signed, store: ObjectIdentifier(store),
-            roomId: conversation.id, rootId: root.id, photo: photo)
-        if photo { photoPicker = true } else { documentPicker = true }
+            roomId: conversation.id, rootId: root.id, kind: kind)
+        if kind == .photo { photoPicker = true } else { documentPicker = true }
     }
 
     private func ownsAttachment(_ intent: AttachmentIntent) -> Bool {
@@ -938,9 +947,9 @@ struct ThreadView: View {
             "data:" + mime + ";base64," + data.base64EncodedString()
         }.value
         try Task.checkCancellation()
-        let image = intent.photo ? UIImage(data: data) : nil
-        guard !intent.photo || image != nil else { throw CocoaError(.fileReadCorruptFile) }
-        return AttachmentReview(intent: intent, dataUrl: encoded, byteCount: data.count, preview: image, name: name)
+        let image = intent.kind == .photo ? UIImage(data: data) : nil
+        guard intent.kind != .photo || image != nil else { throw CocoaError(.fileReadCorruptFile) }
+        return AttachmentReview(intent: intent, dataUrl: encoded, byteCount: data.count, durationMs: nil, preview: image, name: name)
     }
 
     private func prepareAttachment(_ intent: AttachmentIntent, importSelection: @escaping () async throws -> AttachmentReview) {
@@ -982,7 +991,11 @@ struct ThreadView: View {
                         if let image = reviewed.preview {
                             Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 230).accessibilityLabel("Selected photo")
                         } else {
-                            Label(reviewed.name ?? "Selected document", systemImage: "doc")
+                            Label(reviewed.name ?? "Selected audio file", systemImage: reviewed.intent.kind == .audio ? "waveform" : "doc")
+                            if let duration = reviewed.durationMs {
+                                let seconds = Int((duration / 1000).rounded(.up))
+                                Text(String(format: "%d:%02d", seconds / 60, seconds % 60)).font(.caption).foregroundStyle(.secondary)
+                            }
                             Text(ByteCountFormatter.string(fromByteCount: Int64(reviewed.byteCount), countStyle: .file))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
@@ -1014,8 +1027,9 @@ struct ThreadView: View {
         guard session.isForeground, readScenePhase == .active, ownsAttachment(intent),
               attachmentReview?.id == intent.id, lightbox == nil, discardReply == nil,
               let store = session.store, let viewer = session.viewer else { return }
-        let kind = intent.photo ? "image" : "file"
-        let envelope = PulseOutboxForward(kind: kind, fileName: reviewed.name, fileSize: intent.photo ? nil : reviewed.byteCount,
+        let document = intent.kind == .document
+        let envelope = PulseOutboxForward(kind: intent.kind.rawValue, durationMs: reviewed.durationMs,
+            fileName: document ? reviewed.name : nil, fileSize: document ? reviewed.byteCount : nil,
             parentId: intent.rootId, uploadDataUrl: reviewed.dataUrl)
         do {
             let caption = try PulseTextDelivery.validatedContent(attachmentCaption, allowEmpty: true)
@@ -1046,8 +1060,9 @@ struct ThreadView: View {
     private var composer: some View {
         HStack(alignment: .bottom, spacing: 6) {
             Menu {
-                Button { beginAttachment(photo: true) } label: { Label("Photo", systemImage: "photo") }
-                Button { beginAttachment(photo: false) } label: { Label("Document", systemImage: "doc") }
+                Button { beginAttachment(.photo) } label: { Label("Photo", systemImage: "photo") }
+                Button { beginAttachment(.document) } label: { Label("Document", systemImage: "doc") }
+                Button { beginAttachment(.audio) } label: { Label("Audio file", systemImage: "waveform") }
             } label: {
                 if attachmentTask != nil {
                     ProgressView().frame(minWidth: 44, minHeight: 44)

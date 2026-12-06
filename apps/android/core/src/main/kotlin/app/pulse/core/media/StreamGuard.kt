@@ -1,5 +1,6 @@
 package app.pulse.core.media
 
+import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
@@ -55,16 +56,19 @@ object StreamGuard {
         val stream = open()
         val lock = Any()
         var closed = false
-        fun closeOnce() {
+        var finished = false
+        var timedOut = false
+        fun closeOnce(deadline: Boolean = false) {
             synchronized(lock) {
-                if (closed) return
+                if (closed || (deadline && finished)) return
                 closed = true
+                timedOut = deadline
             }
             runCatching { stream.close() }
         }
         var deadline: ScheduledFuture<*>? = null
         if (deadlineMillis > 0) {
-            deadline = watchdog.schedule({ closeOnce() }, deadlineMillis, TimeUnit.MILLISECONDS)
+            deadline = watchdog.schedule({ closeOnce(deadline = true) }, deadlineMillis, TimeUnit.MILLISECONDS)
         }
         try {
             return coroutineScope {
@@ -75,7 +79,17 @@ object StreamGuard {
                 // racing out of a cancelled scope.
                 var outcome: Result<R>? = null
                 val reader = async(Dispatchers.IO, start = CoroutineStart.ATOMIC) {
-                    outcome = runCatching { block(stream) }
+                    outcome = runCatching {
+                        val result = block(stream)
+                        val exceeded = synchronized(lock) {
+                            finished = true
+                            timedOut
+                        }
+                        // Some providers return EOF, not an error, when closed.
+                        // Never interpret a timed-out prefix as the entire file.
+                        if (exceeded) throw IOException("The file provider timed out before delivering the complete selection.")
+                        result
+                    }
                 }
                 suspendCancellableCoroutine { cont ->
                     cont.invokeOnCancellation { closeOnce() }

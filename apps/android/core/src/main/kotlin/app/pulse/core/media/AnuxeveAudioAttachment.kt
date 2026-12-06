@@ -18,19 +18,21 @@ object AnuxeveAudioAttachment {
 
     suspend fun read(context: Context, uri: Uri): Prepared = withContext(Dispatchers.IO) {
         require(uri.scheme=="content") { "Choose a file using the system picker." }
-        val bytes=checkNotNull(context.contentResolver.openInputStream(uri)) { "Couldn't open that audio file." }
-            .use { input ->
-                val output=java.io.ByteArrayOutputStream()
-                val buffer=ByteArray(32768)
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val n=input.read(buffer)
-                    if (n<0) break
-                    require(n>0 && output.size()<=maxBytes-n) { "Audio attachments can be up to 3.3 MB." }
-                    output.write(buffer,0,n)
-                }
-                output.toByteArray()
+        val job = currentCoroutineContext()
+        val bytes = StreamGuard.read(open = {
+            checkNotNull(context.contentResolver.openInputStream(uri)) { "Couldn't open that audio file." }
+        }) { input ->
+            val output = java.io.ByteArrayOutputStream()
+            val buffer = ByteArray(32 * 1024)
+            while (true) {
+                job.ensureActive()
+                val n = input.read(buffer)
+                if (n < 0) break
+                require(n > 0 && output.size() <= maxBytes - n) { "Audio attachments can be up to 3.3 MB." }
+                output.write(buffer, 0, n)
             }
+            output.toByteArray()
+        }
         val (mime, extension)=format(bytes) ?: error("Choose audio in MP3, M4A or WAV format.")
         // Read container metadata from precisely the bytes that will be sent,
         // not from a second read of an external provider's same URI.
