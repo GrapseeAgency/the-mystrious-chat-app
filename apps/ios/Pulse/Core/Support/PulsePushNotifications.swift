@@ -104,15 +104,16 @@ public enum PulsePushNotifications {
     /// APNs collapse IDs are not guaranteed to be the delivered request IDs.
     /// Match the actual notification payload before removing an exact alert.
     @MainActor
-    static func retractMessage(owner: String, room: String, message: String) async {
+    static func retractMessage(owner: String, room: String, message: String, origin: String?) async {
         let gateway = PulseEndpoints.gatewayBase
-        guard PulseKeychain.shared.loadViewer()?.id == owner else { return }
+        guard PulseKeychain.shared.loadViewer()?.id == owner,
+              PulsePushProvenance.matches(stamped: origin, configured: gateway) else { return }
         let center = UNUserNotificationCenter.current()
         let delivered = await center.deliveredNotifications()
         guard PulseKeychain.shared.loadViewer()?.id == owner, PulseEndpoints.gatewayBase == gateway else { return }
         let identifiers = delivered.compactMap { notification -> String? in
             let info = notification.request.content.userInfo
-            guard !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: gateway),
+            guard PulsePushProvenance.matches(stamped: info["origin"] as? String, configured: gateway),
                   let alert = PulseDeliveredMessageAlert(identifier: notification.request.identifier, userInfo: info, owner: owner),
                   alert.room == room, alert.message == message else { return nil }
             return alert.identifier
@@ -169,7 +170,7 @@ public enum PulsePushNotifications {
         let origin = client.baseURL.absoluteString
         let observed = await center.deliveredNotifications().compactMap { notification -> (PulseDeliveredMessageAlert, Date)? in
             let info = notification.request.content.userInfo
-            guard !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: origin),
+            guard PulsePushProvenance.matches(stamped: info["origin"] as? String, configured: origin),
                   let alert = PulseDeliveredMessageAlert(identifier: notification.request.identifier,
                     userInfo: info, owner: client.userId) else { return nil }
             return (alert, notification.date)
@@ -186,7 +187,7 @@ public enum PulsePushNotifications {
                 guard !Task.isCancelled, isCurrent() else { return false }
                 guard let now = latest.first(where: { $0.request.identifier == id }) else { return false }
                 let info = now.request.content.userInfo
-                guard now.date == delivery, !PulsePushProvenance.isForeign(stamped: info["origin"] as? String, configured: origin),
+                guard now.date == delivery, PulsePushProvenance.matches(stamped: info["origin"] as? String, configured: origin),
                       let alert = PulseDeliveredMessageAlert(identifier: id, userInfo: info, owner: client.userId),
                       alert.room == expected.room, alert.message == expected.message else { return false }
                 return true
@@ -301,7 +302,8 @@ public final class PulseAppDelegate: NSObject, UIApplicationDelegate {
                   PulsePushProvenance.messageAlertIdentifier(
                       recipient: recipient, conversationId: conversationId, messageId: messageId) != nil
             else { return .noData }
-            await PulsePushNotifications.retractMessage(owner: recipient, room: conversationId, message: messageId)
+            await PulsePushNotifications.retractMessage(owner: recipient, room: conversationId, message: messageId,
+                                                        origin: userInfo["origin"] as? String)
             return .newData
         }
         guard kind == "read-state" || kind == "message",

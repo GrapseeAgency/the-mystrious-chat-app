@@ -2130,6 +2130,11 @@ public final class PulseStore: Sendable {
             guard let retained = try OutboxRow.fetchOne(db,
                 sql: "SELECT * FROM outbox WHERE clientId = ? AND conversationId = ? AND failureReason IS NOT NULL",
                 arguments: [clientId, message.conversationId]) else { return false }
+            if retained.content.utf16.count > 2000,
+               retained.failureReason?.hasPrefix("Reply exceeds 2000 characters.") == true ||
+               retained.failureReason == "Unlock Pulse before retrying this reply." {
+                return false
+            }
             let intent = PulseOutboxForward.decode(retained.payloadJson)
             if retained.kind == PulseOutboxForward.maskedTextKind || intent?.kind == PulseOutboxForward.maskedTextKind ||
                 intent?.maskSessionId != nil || message.mask != nil {

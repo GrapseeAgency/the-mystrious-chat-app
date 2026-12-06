@@ -6,26 +6,40 @@ import CryptoKit
 /// Mirrors Android's `PushOriginGate` and the server transport's tag format:
 ///  · a push payload stamped with a FOREIGN gateway's origin must not render
 ///    or act on this device, even when conversation/user ids collide across
-///    deployments; an unstamped (legacy) payload is accepted;
+///    deployments; unstamped legacy payloads do not grant action authority;
 ///  · the per-message APNs collapse id (`pulse-msg-v1/<rec>/<conv>/<msg>`,
 ///    percent-encoded exactly like JavaScript's encodeURIComponent) is the
 ///    identity a retraction removes from the delivered tray.
 public enum PulsePushProvenance {
 
     static func normalize(_ origin: String?) -> String? {
-        guard let raw = origin?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
-        var value = Substring(raw)
-        while value.hasSuffix("/") { value = value.dropLast() }
-        let cleaned = String(value).lowercased()
-        return cleaned.isEmpty ? nil : cleaned
+        guard let raw = origin?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty, raw.utf8.count <= 1024,
+              let parts = URLComponents(string: raw), let scheme = parts.scheme?.lowercased(),
+              let host = parts.host?.lowercased(), !host.isEmpty, ["http", "https"].contains(scheme),
+              parts.user == nil, parts.password == nil, parts.percentEncodedQuery == nil, parts.fragment == nil,
+              parts.port.map({ (0...65535).contains($0) }) ?? true else { return nil }
+        let authority = host.contains(":") && !host.hasPrefix("[") ? "[" + host + "]" : host
+        let port = parts.port.flatMap { value -> String? in
+            if (scheme == "https" && value == 443) || (scheme == "http" && value == 80) { return nil }
+            return ":\(value)"
+        } ?? ""
+        var path = parts.percentEncodedPath
+        while path.hasSuffix("/") { path.removeLast() }
+        // Deployment paths may be case-sensitive even though DNS is not.
+        return "\(scheme)://\(authority)\(port)\(path)"
     }
 
     /// True when the stamped origin is present and does not match the
     /// configured gateway (including the unconfigured case).
     public static func isForeign(stamped: String?, configured: String?) -> Bool {
-        guard let stamped = normalize(stamped) else { return false }
-        guard let configured = normalize(configured) else { return true }
-        return stamped != configured
+        guard stamped != nil else { return false }
+        return !matches(stamped: stamped, configured: configured)
+    }
+
+    /// Mutating a tray item or replying requires an actual origin stamp.
+    static func matches(stamped: String?, configured: String?) -> Bool {
+        guard let stamped = normalize(stamped), let configured = normalize(configured) else { return false }
+        return stamped == configured
     }
 
     /// The exact character set JavaScript's encodeURIComponent leaves
@@ -39,8 +53,8 @@ public enum PulsePushProvenance {
     }
 
     /// `pulse-msg-v1/<recipient>/<conversation>/<message>` - the same string
-    /// the server stamps as the APNs collapse id and Android's notification
-    /// tag. Nil when any component is blank.
+    /// the server stamps as the APNs collapse id. Android scopes its tray tag
+    /// separately. Nil when any component is blank.
     public static func messageAlertIdentifier(recipient: String, conversationId: String, messageId: String) -> String? {
         let parts = [recipient, conversationId, messageId]
         guard parts.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { return nil }

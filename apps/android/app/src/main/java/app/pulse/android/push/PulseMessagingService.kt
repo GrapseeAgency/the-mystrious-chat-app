@@ -128,12 +128,13 @@ class PulseMessagingService : FirebaseMessagingService() {
         // tag identity (same math the message notification posted under).
         if (kind == "retract") {
             val messageId = data["messageId"]
-            if (!conversationId.isNullOrBlank() && !messageId.isNullOrBlank() && !recipient.isNullOrBlank()) {
-                val identity = app.pulse.domain.sync.MessageNotificationIdentity(recipient, conversationId, messageId)
+            val gateway = app.pulse.domain.sync.NotificationGateway.key(data["origin"])
+            if (gateway != null && !conversationId.isNullOrBlank() && !messageId.isNullOrBlank() && !recipient.isNullOrBlank()) {
+                val identity = app.pulse.domain.sync.MessageNotificationIdentity(recipient, conversationId, messageId, gateway)
                 runCatching {
                     val nm = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
                     nm.cancel(identity.tag, 0)
-                    PulseMessageNotifications.clearEmptySummary(nm, recipient, conversationId)
+                    PulseMessageNotifications.clearEmptySummary(nm, recipient, conversationId, gateway)
                 }
             }
             return
@@ -239,7 +240,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     title, body, conversationId, data["messageId"], recipient ?: owner, priorityUntil,
                     if (canonical) data["messageSound"] == "true" else null,
                     canonical && data["messageVibration"] == "true",
-                    origin = if (canonical) data["origin"] else null,
+                    origin = data["origin"],
                     expiresAt = if (canonical) data["expiresAt"]?.let { app.pulse.domain.sync.messageExpiryEpochMs(it) } else null,
                 )
             }
@@ -303,32 +304,34 @@ class PulseMessagingService : FirebaseMessagingService() {
         val attention = if (accountSound == null) PulsePush.MessageAttentionChannel(PulsePush.MESSAGES_CHANNEL_ID)
             else PulsePush.messageAttentionChannel(this, sound, allowVibration, style) ?: return
         val channel = attention.id
-        val deepLink = conversationId?.takeIf { it.isNotBlank() }?.let { conv ->
-            PulseDeepLink.roomUri(conv, messageId)
-        }
-        val launch = deepLink?.let { uri ->
-            Intent(Intent.ACTION_VIEW, Uri.parse(uri)).apply {
+        val gateway = app.pulse.domain.sync.NotificationGateway.key(origin)
+        val identity = if (!conversationId.isNullOrBlank() && !messageId.isNullOrBlank() && !recipientUserId.isNullOrBlank())
+            app.pulse.domain.sync.MessageNotificationIdentity(recipientUserId, conversationId, messageId, gateway) else null
+        val launch = identity?.takeIf { it.gatewayKey != null }?.let { scoped ->
+            val uri = Uri.parse(PulseDeepLink.roomUri(scoped.conversationId, scoped.messageId)).buildUpon()
+                .appendQueryParameter("notificationGateway", scoped.gatewayKey)
+                .appendQueryParameter("notificationOwner", scoped.ownerId)
+                .build()
+            Intent(Intent.ACTION_VIEW, uri).apply {
                 setPackage(packageName)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                putExtra("recipientUserId", recipientUserId)
+                putExtra("recipientUserId", scoped.ownerId)
                 putExtra("pulse.messageNotification", true)
-                putExtra("origin", origin ?: app.pulse.core.PulseEndpoints.gatewayHttpUrl)
+                putExtra("origin", origin)
             }
         } ?: packageManager.getLaunchIntentForPackage(packageName)
         val contentPi = PendingIntent.getActivity(
             this,
-            listOf(recipientUserId, conversationId, messageId).hashCode().and(0x3FFFFFFF),
+            listOf(gateway, recipientUserId, conversationId, messageId).hashCode().and(0x3FFFFFFF),
             launch,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val identity = if (!conversationId.isNullOrBlank() && !messageId.isNullOrBlank() && !recipientUserId.isNullOrBlank())
-            app.pulse.domain.sync.MessageNotificationIdentity(recipientUserId, conversationId, messageId) else null
         // R77 - per-conversation tray coalescing (web sw-push.js:69-70
         // tag+renotify parity): each message keeps its own identity tag (retract
         // + read-reconcile still address the exact row) but joins a
         // pulse-<conversationId> group with a per-conversation summary, so a
         // busy room stacks under ONE tray entry instead of N.
-        val groupKey = if (identity != null) PulseMessageNotifications.summaryTag(identity.ownerId, identity.conversationId) else null
+        val groupKey = identity?.let { PulseMessageNotifications.summaryTag(it.ownerId, it.conversationId, it.gatewayKey) }
         val notification = NotificationCompat.Builder(this, channel)
             .setSmallIcon(app.pulse.android.R.drawable.ic_stat_pulse_message)
             .setContentTitle(title)
@@ -353,7 +356,7 @@ class PulseMessagingService : FirebaseMessagingService() {
         // R10-a - quick reply (RemoteInput): the action routes through
         // PulseReplyReceiver → SendMessageUseCase - the SAME send path the
         // room composer uses, so offline replies queue in the outbox.
-        if (!conversationId.isNullOrBlank() && !recipientUserId.isNullOrBlank()) {
+        if (!conversationId.isNullOrBlank() && !recipientUserId.isNullOrBlank() && identity?.gatewayKey != null) {
             val remoteInput = androidx.core.app.RemoteInput.Builder(PulseReplyPayload.KEY_REPLY_TEXT)
                 .setLabel(getString(app.pulse.android.R.string.reply_action))
                 .build()
@@ -409,7 +412,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     nm.notify(groupKey, 0, summary)
                 }
             }
-            if (identity != null) app.pulse.android.OutboxWorker.enqueue(this, identity.ownerId, identity.conversationId)
+            if (identity?.gatewayKey != null) app.pulse.android.OutboxWorker.enqueue(this, identity.ownerId, identity.conversationId)
         }.onFailure { Log.w(TAG, "message notification failed", it) }
     }
 

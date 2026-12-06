@@ -498,6 +498,10 @@ interface PulseRepository {
     suspend fun sendNotificationReply(conversationId: String, body: String,
         owner: app.pulse.domain.sync.NotificationReplyOwner): Result<SendReceipt> =
         Result.failure(IllegalStateException("Open the original account to reply"))
+    /** Retain a scoped reply for explicit review, never as a pending send. */
+    suspend fun holdNotificationReply(conversationId: String, body: String,
+        owner: app.pulse.domain.sync.NotificationReplyOwner, reason: String): Result<Unit> =
+        Result.failure(IllegalStateException("Open the original account to reply"))
     suspend fun markRead(conversationId: String): Result<Unit>
     /** Bind a notification proof to the account that may open or retract the alert. */
     fun boundMessageNotificationProofs(): PulseRepository? = this

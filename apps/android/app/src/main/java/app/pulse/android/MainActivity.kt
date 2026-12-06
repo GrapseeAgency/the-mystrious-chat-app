@@ -502,7 +502,7 @@ class MainActivity : FragmentActivity() {
             }.getOrNull()
         if (link != null) deepLinks.value = ExternalLinkRequest(
             link, intent?.getStringExtra("recipientUserId"), intent?.getStringExtra("origin"),
-            messageNotification = link is app.pulse.core.link.PulseDeepLink.Room && link.jumpMessageId != null &&
+            messageNotification = link is app.pulse.core.link.PulseDeepLink.Room &&
                 (intent?.getBooleanExtra("pulse.messageNotification", false) == true || intent?.getStringExtra("kind") == "message"),
         )
         when (intent?.action) {
@@ -628,9 +628,12 @@ fun PulseRoot(
     LaunchedEffect(deepLink, hydrated, accountReady, viewerId, accountEpoch, storedBase) {
         val request = deepLink ?: return@LaunchedEffect
         if (!hydrated) return@LaunchedEffect
-        if(request.nativeAlert!=null && !app.pulse.core.PulseEndpoints.isConfigured && !storedBase.isNullOrBlank())
+        if ((request.nativeAlert != null || request.messageNotification) && !app.pulse.core.PulseEndpoints.isConfigured && !storedBase.isNullOrBlank())
             app.pulse.core.PulseEndpoints.applyBase(storedBase)
+        if (request.messageNotification && !accountReady) return@LaunchedEffect
         if ((request.recipient != null && request.recipient != viewerId) ||
+            (request.messageNotification && (request.recipient.isNullOrBlank() ||
+                app.pulse.android.push.PushOriginGate.normalize(request.origin) == null)) ||
             (request.nativeAlert?.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl)==false) ||
             app.pulse.android.push.PushOriginGate.isForeign(request.origin, app.pulse.core.PulseEndpoints.gatewayHttpUrl)) {
             onConsumeDeepLink()

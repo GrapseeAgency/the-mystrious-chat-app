@@ -1790,6 +1790,10 @@ class PulseRepositoryImpl constructor(
                         "This saved send changed. Review its current state before retrying."
                     }
                 }
+                val saved = outboxDao.byClientId(clientId)
+                if (saved?.failureReason?.startsWith("Notification reply exceeds") == true) {
+                    return@withTransaction 0
+                }
                 val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
                 if (echo != null && echo.authorId == owner) requireResolvedMaskStart(owner, echo.conversationId)
                 echo?.threadRootId?.let { rootId ->
@@ -2893,6 +2897,33 @@ class PulseRepositoryImpl constructor(
         draftToken: app.pulse.domain.model.ComposerDraftToken?,
     ): Result<SendReceipt> = sendTextMessage(conversationId, body, replyToId, parentId, topicId, draftToken)
 
+    private fun notificationReplyBinding(owner: app.pulse.domain.sync.NotificationReplyOwner): SignedGatewayBinding? {
+        val scope = captureSignedGateway() ?: return null
+        val key = app.pulse.domain.sync.NotificationGateway.key(scope.account.gateway) ?: return null
+        return scope.takeIf { owner.gatewayKey != null && owner.matches(scope.account.owner, scope.account.epoch, key) }
+    }
+
+    override suspend fun holdNotificationReply(conversationId: String, body: String,
+        owner: app.pulse.domain.sync.NotificationReplyOwner, reason: String): Result<Unit> {
+        val binding = notificationReplyBinding(owner)
+            ?: return Result.failure(IllegalStateException("Open the original account to reply."))
+        if (body.isBlank() || body.length > 16_000) return Result.failure(IllegalArgumentException("Reply is too long."))
+        val client = java.util.UUID.randomUUID().toString()
+        val at = java.time.Instant.now().toString()
+        val echo = Message(id = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + client, conversationId = conversationId,
+            authorId = owner.userId, authorName = owner.userId, kind = Message.Kind.TEXT, body = body, createdAt = at)
+        return runCatching {
+            database.withTransaction {
+                requireSignedRoomRead(binding)
+                check(!dmRetired(conversationId)) { "Conversation retired." }
+                messageDao.upsertAll(listOf(MessageEntity.from(echo)))
+                outboxDao.insert(OutboxEntity(conversationId = conversationId, clientId = client,
+                    content = body, createdAt = at, failureReason = reason.take(180)))
+                requireSignedRoomRead(binding)
+            }
+        }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+    }
+
     override suspend fun sendNotificationReply(conversationId: String, body: String,
         owner: app.pulse.domain.sync.NotificationReplyOwner): Result<SendReceipt> {
         val text = body.trim()
@@ -2912,7 +2943,8 @@ class PulseRepositoryImpl constructor(
         parentId: String?, topicId: String?, draftToken: app.pulse.domain.model.ComposerDraftToken?,
         notificationOwner: app.pulse.domain.sync.NotificationReplyOwner? = null,
     ): Result<SendReceipt> {
-        if (notificationOwner != null && !notificationOwner.matches(viewerId, attachmentSessionKey())) {
+        val originalNotificationBinding = notificationOwner?.let(::notificationReplyBinding)
+        if (notificationOwner != null && originalNotificationBinding == null) {
             return Result.failure(IllegalStateException("The notification account changed; nothing was queued"))
         }
 
@@ -2924,8 +2956,9 @@ class PulseRepositoryImpl constructor(
         // then either reconciles with the real row, rides the outbox, or is
         // retracted on a definitive failure.
         val owner = notificationOwner?.userId ?: viewerId ?: return Result.failure(IllegalStateException("Sign in before sending"))
-        val epoch = attachmentSession
-        val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
+        val epoch = originalNotificationBinding?.account?.epoch ?: attachmentSession
+        val binding = originalNotificationBinding
+            ?: captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
         if (draftToken != null && !draftToken.owns(conversationId, owner, parentId)) {
             return Result.failure(IllegalStateException("The composer account changed; nothing was queued"))
         }
@@ -2947,15 +2980,14 @@ class PulseRepositoryImpl constructor(
         persistComposerSend(draftToken) {
             requireConversationOwner(owner, epoch)
             requireResolvedMaskStart(owner, conversationId)
-            check(notificationOwner == null || notificationOwner.matches(viewerId, attachmentSessionKey())) {
-                "The notification account changed; nothing was queued"
-            }
+            if (originalNotificationBinding != null) requireSignedRoomRead(originalNotificationBinding)
             check(parentId == null || !threadIsDenied(parentId)) { "This thread is unavailable. Your draft is still saved." }
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
             messageDao.upsertAll(listOf(MessageEntity.from(temp)))
             outboxDao.insert(OutboxEntity(
                 conversationId = conversationId, clientId = clientId, content = body, createdAt = nowIso,
             ))
+            if (originalNotificationBinding != null) requireSignedRoomRead(originalNotificationBinding)
         }
         return sendPersistedNowOrQueue(temp, clientId, epoch, binding) { bound ->
             bound.sendMessage(

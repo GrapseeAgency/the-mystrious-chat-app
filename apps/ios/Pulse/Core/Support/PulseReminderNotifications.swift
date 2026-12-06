@@ -198,7 +198,8 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                PulsePushProvenance.messageAlertIdentifier(
                    recipient: recipient, conversationId: conversationId, messageId: messageId) != nil {
                 Task { @MainActor in
-                    await PulsePushNotifications.retractMessage(owner: recipient, room: conversationId, message: messageId)
+                    await PulsePushNotifications.retractMessage(owner: recipient, room: conversationId, message: messageId,
+                                                                origin: info["origin"] as? String)
                     completionHandler([])
                 }
                 return
@@ -308,10 +309,12 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                       !PulsePushProvenance.isForeign(stamped: userInfo["origin"] as? String, configured: PulseEndpoints.gatewayBase) else { return }
                 if let recipient = userInfo["recipientUserId"] as? String, recipient != viewer.id { return }
                 if let owner = userInfo["ownerId"] as? String, owner != viewer.id { return }
-                if userInfo["kind"] as? String == "message",
-                   case .room(let room, let message?) = link {
-                    let tap = PulseMessageNotificationTap(owner: viewer.id, room: room, message: message,
-                        origin: (userInfo["origin"] as? String) ?? PulseEndpoints.gatewayBase)
+                if userInfo["kind"] as? String == "message" {
+                    guard userInfo["recipientUserId"] as? String == viewer.id,
+                          case .room(let room, let message?) = link,
+                          let origin = userInfo["origin"] as? String,
+                          PulsePushProvenance.matches(stamped: origin, configured: PulseEndpoints.gatewayBase) else { return }
+                    let tap = PulseMessageNotificationTap(owner: viewer.id, room: room, message: message, origin: origin)
                     if let handler = self?.onMessageNotificationTap { handler(tap) }
                     else { self?.pendingMessageNotificationTap = tap }
                 } else {

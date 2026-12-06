@@ -62,9 +62,9 @@ public enum PulseQuickReply {
                         locked: Bool, store: PulseStore) throws -> Persistence {
         let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let room = conversationId.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !body.isEmpty, !room.isEmpty else { return .ignored }
-        let reason: String? = locked ? "Unlock Pulse before retrying this reply." :
-            body.utf16.count > 2000 ? "Reply exceeds 2000 characters. Copy and shorten it before sending." : nil
+        guard !body.isEmpty, !room.isEmpty, body.utf16.count <= 16_000 else { return .ignored }
+        let reason: String? = body.utf16.count > 2000 ? "Reply exceeds 2000 characters. Copy and shorten it before sending." :
+            locked ? "Unlock Pulse before retrying this reply." : nil
         let pending = try store.persistNotificationReply(conversationId: room, clientId: clientId, content: body, reason: reason)
         return pending ? .queued : .held(reason ?? "This reply is saved for review.")
     }
@@ -107,23 +107,21 @@ public final class PulseQuickReplyCoordinator {
     /// Entry - PulseReminderNotificationDelegate.didReceive funnels every
     /// PULSE_REPLY_ACTION text-input response here.
     public func handle(text: String, conversationId: String, userInfo: [AnyHashable: Any]) {
-        // Cross-gateway provenance (Section 6): a quick reply typed on a
-        // banner stamped with a foreign deployment's origin must never be
-        // sent from this device - the room belongs to another gateway.
-        if PulsePushProvenance.isForeign(stamped: userInfo["origin"] as? String, configured: PulseEndpoints.gatewayBase) {
-            return
-        }
         let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !body.isEmpty else { return }
+        guard !body.isEmpty, body.utf16.count <= 16_000 else { return }
         guard let session = sessionProvider?(), session.viewer != nil, let store = session.store else {
             NSLog("Pulse quick reply: no account store - reply was not saved")
             sessionProvider?()?.toasts.show("Reply was not saved. Open Pulse and retry after your chats load.")
-            openRoom(conversationId)
             return
         }
-        guard session.viewer?.id == session.api.userId,
-              PulseQuickReply.ownsNotification(userInfo, userId: session.api.userId,
-            ownerKey: PulseReminderDelivery.ownerKey(session.api)) else {
+        let client = session.api
+        let remote = userInfo["reminderId"] == nil
+        let checkedOrigin = userInfo["origin"] as? String
+        guard session.ownsSignedRoomRead(client, generation: session.sessionGeneration, store: store),
+              (!remote || (userInfo["conversationId"] as? String == conversationId &&
+                   PulsePushProvenance.matches(stamped: checkedOrigin, configured: client.baseURL.absoluteString))),
+              PulseQuickReply.ownsNotification(userInfo, userId: client.userId,
+            ownerKey: PulseReminderDelivery.ownerKey(client)) else {
             session.toasts.show("Reply not sent: this notification belongs to another or unknown account.")
             return // never copy unowned text into the current account's store
         }
