@@ -3469,12 +3469,17 @@ final class ChatsViewModel: ObservableObject {
         guard !Task.isCancelled, epoch == session.sessionGeneration else { return }
         let api = session.api, ticket = UUID()
         sideQueryGeneration = ticket
+        func storyScopeCurrent() -> Bool {
+            !Task.isCancelled && sideQueryGeneration == ticket && epoch == session.sessionGeneration &&
+                api.userId == session.viewer?.id && api.baseURL == session.api.baseURL &&
+                api.authToken?.isEmpty == false && api.authToken == session.api.authToken
+        }
         do {
-            let page = try await api.storySnapshot()
-            guard !Task.isCancelled, sideQueryGeneration == ticket, epoch == session.sessionGeneration else { return }
+            let page = try await api.storySnapshot(isCurrent: storyScopeCurrent)
+            guard storyScopeCurrent() else { return }
             storyGroups = StoriesSessionModel.liveGroups(page.groups ?? [], nowMs: Int64(Date().timeIntervalSince1970 * 1000))
         } catch {
-            guard !Task.isCancelled, sideQueryGeneration == ticket, epoch == session.sessionGeneration else { return }
+            guard storyScopeCurrent() else { return }
             if StoriesSessionModel.discardsViewers(after: error) { storyGroups = [] }
         }
         guard !Task.isCancelled, epoch == session.sessionGeneration else { return }

@@ -1,4 +1,5 @@
 import Combine
+import CryptoKit
 import Foundation
 
 /// Activity-scoped owner of the stories feed (Wave 4) - the Chats tray, the
@@ -41,7 +42,11 @@ public final class StoriesSessionModel: ObservableObject {
         session.sessionGeneration == ownerEpoch && session.viewer?.id == ownerId &&
             session.api.baseURL == ownerGateway && session.api.userId == ownerId
     }
-    private var cacheKey: String { "stories:\(ownerId)" }
+    private var cacheKey: String {
+        let scope = "\(ownerId.utf8.count):\(ownerId)\(ownerGateway.absoluteString)"
+        let digest = SHA256.hash(data: Data(scope.utf8)).map { String(format: "%02x", $0) }.joined()
+        return "stories:v2:\(digest)"
+    }
 
     public init(session: PulseSession) {
         self.session = session
@@ -384,40 +389,26 @@ public final class StoriesSessionModel: ObservableObject {
 
     /// Pull the feed. quiet=false flips the loading flag (first load).
     public func refresh(quiet: Bool = false) async {
-        guard !Task.isCancelled, session.viewer != nil, session.sessionGeneration == ownerEpoch else { return }
+        guard !Task.isCancelled, ownsSession, let store = session.store else { return }
         groups = Self.liveGroups(groups, nowMs: nowMs())
         let ticket = UUID()
         refreshGeneration = ticket
-        let epoch = session.sessionGeneration
         let api = session.api
+        func current() -> Bool {
+            !Task.isCancelled && ownsSession && refreshGeneration == ticket &&
+                session.store === store && api.authToken?.isEmpty == false &&
+                session.api.authToken == api.authToken
+        }
         if !quiet { flags.loading = true; flags.lastError = nil }
+        defer { if ownsSession && refreshGeneration == ticket { flags.loading = false } }
         do {
-            // Section 9 item 2: bounded keyset pages walked to completion (the
-            // 24h TTL caps the feed); every request stays <= 60 story rows.
-            var collected: [WireStoryGroup] = []
-            var cursor: String? = nil
-            var pages = 0
-            while pages < 5 {
-                guard ownsSession, !Task.isCancelled, refreshGeneration == ticket else { return }
-                let page = try await api.storiesPage(limit: 60, cursor: cursor)
-                collected += page.groups ?? []
-                pages += 1
-                guard page.hasMore == true, let next = page.nextCursor, !next.isEmpty else { break }
-                cursor = next
-            }
-            // The same identity guards the legacy snapshot enforced.
-            let rows = collected.flatMap { $0.stories ?? [] }
-            guard collected.allSatisfy({ !($0.user?.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.stories != nil }),
-                  rows.allSatisfy({ !($0.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
-                  Set(rows.compactMap(\.id)).count == rows.count else {
-                throw PulseAPIClient.Failure(kind: .server, message: "The gateway did not return a valid story feed.")
-            }
-            guard !Task.isCancelled, refreshGeneration == ticket, session.sessionGeneration == epoch else { return }
-            groups = Self.liveGroups(PulseStoryPages.merged(groups: collected), nowMs: nowMs())
+            let page = try await api.storySnapshot(isCurrent: current)
+            guard current() else { return }
+            groups = Self.liveGroups(page.groups ?? [], nowMs: nowMs())
             flags.loadedOnce = true; flags.lastError = nil
             _ = persistCache(WireStoriesPage(groups: groups))
         } catch {
-            guard !Task.isCancelled, refreshGeneration == ticket, session.sessionGeneration == epoch else { return }
+            guard current() else { return }
             if Self.discardsViewers(after: error) {
                 groups = []; resetViewers()
                 persistCache(WireStoriesPage(groups: []))
@@ -425,7 +416,6 @@ public final class StoriesSessionModel: ObservableObject {
             flags.loadedOnce = true
             flags.lastError = ChatsViewModel.describe(error)
         }
-        flags.loading = false
     }
 
     /// 60s poll while a surface is active (web refetchInterval parity).

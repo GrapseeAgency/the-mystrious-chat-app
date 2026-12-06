@@ -892,6 +892,14 @@ public struct WireStoryItem: Codable, Hashable, Sendable {
     public var videoFilter: String? = nil
 }
 
+public struct WireStoryFeedScope: Codable, Sendable {
+    public let version: Int
+    public let ownerId: String
+    public let requestCursor: String
+    public let limit: Int
+    public let includeVideo: Bool
+}
+
 public struct WireStoriesPage: Codable, Sendable {
     public let groups: [WireStoryGroup]?
     // Section 9 item 2: (createdAt,id) keyset continuation. Legacy full feeds
@@ -899,6 +907,7 @@ public struct WireStoriesPage: Codable, Sendable {
     // var + nil defaults keep the memberwise `WireStoriesPage(groups:)` form.
     public var nextCursor: String? = nil
     public var hasMore: Bool? = nil
+    public var scope: WireStoryFeedScope? = nil
 }
 
 /// 201 POST /api/stories response - { story, replayed } (Section 9 item 1:

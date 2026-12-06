@@ -2029,13 +2029,31 @@ class PulseApi(
      * hasMore (null/false on the final page).
      */
     suspend fun storiesPage(requesterId: String, limit: Int, cursor: String?): PulseResult<StoriesPageDto> {
-        var url = "/api/stories?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8") +
-            "&limit=" + limit + "&includeVideo=1"
-        if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(url) {
-            val page = PulseJson.decodeFromString(StoriesPageDto.serializer(), it)
-            if (page.hasMore && page.nextCursor.isNullOrBlank())
-                throw kotlinx.serialization.SerializationException("Story feed page missing its cursor")
+        var path = "/api/stories?requesterId=" + anuxeveQuery(requesterId) +
+            "&limit=" + limit + "&includeVideo=1&feedProtocol=1"
+        if (cursor != null) path += "&cursor=" + anuxeveQuery(cursor)
+        return get(path, fresh = true) {
+            val root = PulseJson.parseToJsonElement(it).jsonObject
+            val scope = root["scope"] as? JsonObject
+            val groups = root["groups"] as? JsonArray
+            val hasMore = root["hasMore"]
+            require(scope != null && groups != null && scope["version"] == JsonPrimitive(1) &&
+                scope["ownerId"] == JsonPrimitive(requesterId) && scope["requestCursor"] == JsonPrimitive(cursor.orEmpty()) &&
+                scope["limit"] == JsonPrimitive(limit) && scope["includeVideo"] == JsonPrimitive(true) &&
+                (hasMore == JsonPrimitive(true) || hasMore == JsonPrimitive(false)) &&
+                groups.all { group -> (group as? JsonObject)?.get("stories") is JsonArray }) {
+                "Story feed page did not match its signed request."
+            }
+            val page = PulseJson.decodeFromJsonElement(StoriesPageDto.serializer(), root)
+            val rows = page.groups.flatMap { it.stories }
+            require(rows.size <= limit && page.groups.all { !it.user?.id.isNullOrBlank() &&
+                it.mine == (it.user?.id == requesterId) && it.stories.isNotEmpty() } &&
+                page.groups.map { it.user?.id }.distinct().size == page.groups.size &&
+                rows.all { it.id.isNotBlank() } && rows.map { it.id }.distinct().size == rows.size &&
+                (if (page.hasMore) rows.size == limit && !page.nextCursor.isNullOrBlank() &&
+                    page.nextCursor != cursor && (page.nextCursor?.length ?: 0) <= 2048 else page.nextCursor == null)) {
+                "Story feed page did not confirm a bounded continuation."
+            }
             page
         }
     }

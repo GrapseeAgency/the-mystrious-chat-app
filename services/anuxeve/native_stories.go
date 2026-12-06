@@ -2,6 +2,7 @@ package main
 
 import(
  "context"
+ "crypto/hmac"
  "crypto/sha256"
  "database/sql"
  "encoding/base64"
@@ -55,32 +56,128 @@ func nativeCount(ctx context.Context,tx *sql.Tx,storyID,viewer string)(int64,boo
  return count,mine,err
 }
 func (s *server) nativeStories(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeIdentity(r,owner,"");err!=nil{return err}
- ctx:=r.Context();limit,at,key,err:=nativePage(r,60);if err!=nil{return err}
+ ctx:=r.Context()
+ q:=r.URL.Query()
+ if q.Has("feedProtocol")&&q.Get("feedProtocol")!="1"{return fail(400,"Unsupported Story feed protocol.")}
+ signed:=q.Get("feedProtocol")=="1"
+ input:=q.Get("cursor")
+ includeVideo:=q.Get("includeVideo")=="1"
+ var scope nativeStoryFeedScope
+ if signed{
+  if len(q["cursor"])>1||len(q["limit"])>1||len(q["feedProtocol"])!=1||len(q["includeVideo"])>1{
+   return fail(400,"Invalid Story feed scope.")
+  }
+  scope=nativeStoryFeedScope{Version:1,Owner:owner,Video:includeVideo,Expires:time.Now().UTC().Add(2*time.Minute)}
+  if input!=""{
+   scope,err=s.readStoryFeedCursor(input,owner,includeVideo)
+   if err!=nil{return err}
+  }
+  r=r.Clone(ctx)
+  q.Set("cursor",scope.After)
+  r.URL.RawQuery=q.Encode()
+ }
+ limit,at,key,err:=nativePage(r,60);if err!=nil{return err}
+ if signed{
+  if input!=""&&scope.Limit!=limit{return fail(400,"Story feed scope changed.")}
+  scope.Limit=limit
+ }
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  // Older viewers opt out automatically and will never render video as text.
- includeVideo:=r.URL.Query().Get("includeVideo")=="1"
  rows,err:=tx.QueryContext(ctx,"SELECT "+storyColumns+" FROM stories s JOIN accounts a ON a.id=s.author_id WHERE "+storyAllowed+" AND (s.media_type IS NULL OR s.media_type LIKE 'image/%' OR ($5 AND s.media_type='video/mp4')) AND ($2='' OR (date_trunc('milliseconds',s.created_at),s.id)<($3,$2)) ORDER BY date_trunc('milliseconds',s.created_at) DESC,s.id DESC LIMIT $4",owner,key,at,limit+1,includeVideo)
  if err!=nil{return err};items:=[]story{}
  for rows.Next(){v,e:=scanStory(rows);if e!=nil{rows.Close();return e};items=append(items,v)}
  err=rows.Err();rows.Close();if err!=nil{return err}
  hasMore:=len(items)>limit;var next any
- if hasMore{items=items[:limit];last:=items[len(items)-1];next=nativeCursor(last.CreatedAt,last.ID)}
- type group struct{User user `json:"user"`;Mine bool `json:"mine"`;AllSeen bool `json:"allSeen"`;Stories []map[string]any `json:"stories"`}
- by:=map[string]*group{};order:=[]string{}
- for _,v:=range items{
-  g:=by[v.AuthorID]
-  if g==nil{
-   u,e:=scanUser(tx.QueryRowContext(ctx,"SELECT "+userColumns+" FROM accounts WHERE id=$1",v.AuthorID));if e!=nil{return e};u.About="";u.Bio=""
-   g=&group{User:u,Mine:v.AuthorID==owner,AllSeen:true,Stories:[]map[string]any{}};by[v.AuthorID]=g;order=append(order,v.AuthorID)
-  }
-  count,seen,e:=nativeCount(ctx,tx,v.ID,owner);if e!=nil{return e}
-  g.Stories=append(g.Stories,nativeStoryItem(v,count,seen));g.AllSeen=g.AllSeen&&seen
+ if hasMore{
+  items=items[:limit];last:=items[len(items)-1]
+  after:=nativeCursor(last.CreatedAt,last.ID)
+  if signed{
+   scope.After=after
+   raw,e:=json.Marshal(scope);if e!=nil{return e}
+   body:=base64.RawURLEncoding.EncodeToString(raw)
+   next=body+"."+s.digest("native-story-feed-v1",body)
+  }else{next=after}
  }
+ type group struct{User user `json:"user"`;Mine bool `json:"mine"`;AllSeen bool `json:"allSeen"`;Stories []map[string]any `json:"stories"`}
  groups:=[]*group{}
- for _,id:=range order{g:=by[id];sort.SliceStable(g.Stories,func(i,j int)bool{a,b:=g.Stories[i]["createdAt"].(time.Time),g.Stories[j]["createdAt"].(time.Time);if a.Equal(b){return g.Stories[i]["id"].(string)<g.Stories[j]["id"].(string)};return a.Before(b)});if g.Mine{groups=append([]*group{g},groups...)}else{groups=append(groups,g)}}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"groups":groups,"nextCursor":next,"hasMore":hasMore});return nil
+ if len(items)>0{
+  authors:=[]string{};ids:=make([]string,0,len(items));seenAuthors:=map[string]bool{}
+  for _,item:=range items{
+   ids=append(ids,item.ID)
+   if !seenAuthors[item.AuthorID]{seenAuthors[item.AuthorID]=true;authors=append(authors,item.AuthorID)}
+  }
+  people,views,e:=nativeStoryPageProjection(ctx,tx,owner,authors,ids)
+  if e!=nil{return e}
+  by:=map[string]*group{};order:=[]string{}
+  for _,v:=range items{
+   g:=by[v.AuthorID]
+   if g==nil{
+    u,ok:=people[v.AuthorID];if !ok{return sql.ErrNoRows}
+    g=&group{User:u,Mine:v.AuthorID==owner,AllSeen:true,Stories:[]map[string]any{}}
+    by[v.AuthorID]=g;order=append(order,v.AuthorID)
+   }
+   mark:=views[v.ID]
+   g.Stories=append(g.Stories,nativeStoryItem(v,mark.count,mark.seen));g.AllSeen=g.AllSeen&&mark.seen
+  }
+  for _,id:=range order{g:=by[id];sort.SliceStable(g.Stories,func(i,j int)bool{a,b:=g.Stories[i]["createdAt"].(time.Time),g.Stories[j]["createdAt"].(time.Time);if a.Equal(b){return g.Stories[i]["id"].(string)<g.Stories[j]["id"].(string)};return a.Before(b)});if g.Mine{groups=append([]*group{g},groups...)}else{groups=append(groups,g)}}
+ }
+ if err=tx.Commit();err!=nil{return err}
+ response:=map[string]any{"groups":groups,"nextCursor":next,"hasMore":hasMore}
+ if signed{response["scope"]=map[string]any{"version":1,"ownerId":owner,"requestCursor":input,"limit":limit,"includeVideo":includeVideo}}
+ respond(w,200,response);return nil
+}
+
+type nativeStoryPageView struct{count int64;seen bool}
+
+// Both lookups consume only IDs already scoped by the repeatable-read feed
+// page, and reuse the exact visibility rules used by a single Story receipt.
+func nativeStoryPageProjection(ctx context.Context,tx *sql.Tx,viewer string,authors,ids []string)(map[string]user,map[string]nativeStoryPageView,error){
+ people:=make(map[string]user,len(authors))
+ views:=make(map[string]nativeStoryPageView,len(ids))
+ rows,err:=tx.QueryContext(ctx,"SELECT "+userColumns+" FROM accounts WHERE id=ANY($1::text[])",authors)
+ if err!=nil{return nil,nil,err}
+ for rows.Next(){
+  u,e:=scanUser(rows);if e!=nil{rows.Close();return nil,nil,e}
+  u.About="";u.Bio="";people[u.ID]=u
+ }
+ if err=rows.Err();err!=nil{rows.Close();return nil,nil,err}
+ if err=rows.Close();err!=nil{return nil,nil,err}
+ rows,err=tx.QueryContext(ctx,"SELECT v.story_id,count(*) FILTER(WHERE "+receiptAudience+
+  "),coalesce(bool_or(v.viewer_id=$2),false) FROM story_views v JOIN stories s ON s.id=v.story_id JOIN accounts u ON u.id=v.viewer_id WHERE v.story_id=ANY($1::text[]) GROUP BY v.story_id",ids,viewer)
+ if err!=nil{return nil,nil,err}
+ for rows.Next(){
+  var id string;var view nativeStoryPageView
+  if err=rows.Scan(&id,&view.count,&view.seen);err!=nil{rows.Close();return nil,nil,err}
+  views[id]=view
+ }
+ if err=rows.Err();err!=nil{rows.Close();return nil,nil,err}
+ if err=rows.Close();err!=nil{return nil,nil,err}
+ return people,views,nil
+}
+
+type nativeStoryFeedScope struct{
+ Version int `json:"v"`
+ Owner string `json:"owner"`
+ Video bool `json:"video"`
+ Limit int `json:"limit"`
+ After string `json:"after"`
+ Expires time.Time `json:"expires"`
+}
+
+func(s *server) readStoryFeedCursor(raw,owner string,video bool)(nativeStoryFeedScope,error){
+ var scope nativeStoryFeedScope
+ invalid:=fail(400,"Invalid Story feed cursor.")
+ if len(raw)>2048{return scope,invalid}
+ body,signature,ok:=strings.Cut(raw,".")
+ if !ok||!hmac.Equal([]byte(signature),[]byte(s.digest("native-story-feed-v1",body))){return scope,invalid}
+ data,err:=base64.RawURLEncoding.DecodeString(body)
+ if err!=nil||json.Unmarshal(data,&scope)!=nil||scope.Version!=1||scope.Owner!=owner||scope.Video!=video||
+  scope.After==""||scope.Limit<1||scope.Limit>60{return scope,invalid}
+ if !scope.Expires.After(time.Now()){return scope,fail(410,"Story feed cursor expired. Refresh Stories.")}
+ return scope,nil
 }
 // A constellation can include a link beyond the viewer's loaded feed page.
 // Resolve exactly that link in a fresh authorization snapshot. This is a

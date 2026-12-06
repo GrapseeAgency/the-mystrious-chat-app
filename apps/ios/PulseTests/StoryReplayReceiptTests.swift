@@ -36,10 +36,10 @@ final class StoryReplayReceiptTests: XCTestCase {
         override func stopLoading() {}
     }
 
-    private func api() -> PulseAPIClient {
+    private func api(authToken: String? = nil) -> PulseAPIClient {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [Stub.self]
-        return PulseAPIClient(baseURL: URL(string: "https://s9.test")!, userId: "me",
+        return PulseAPIClient(baseURL: URL(string: "https://s9.test")!, userId: "me", authToken: authToken,
                               session: URLSession(configuration: config))
     }
 
@@ -79,19 +79,29 @@ final class StoryReplayReceiptTests: XCTestCase {
     // Section 9 item 2 - bounded pages.
 
     func testFeedPageRequestsKeysetWindowAndDecodesContinuation() async throws {
-        Stub.responses["/api/stories"] = (200, ["groups": [["user": ["id": "u2", "name": "Bob"], "stories": [Self.story("b", caption: "x", created: "2026-11-01T09:00:00.000Z")]]],
-            "nextCursor": "1771606800000.b", "hasMore": true])
-        let page = try await api().storiesPage(limit: 60, cursor: "1771606800000.a")
+        Stub.responses["/api/stories"] = (200, [
+            "scope": ["version": 1, "ownerId": "me", "requestCursor": "signed-input-1", "limit": 1, "includeVideo": true],
+            "groups": [["user": ["id": "u2", "name": "Bob"], "mine": false,
+                        "stories": [Self.story("b", caption: "x", created: "2026-11-01T09:00:00.000Z")]]],
+            "nextCursor": "signed-continuation-2", "hasMore": true,
+        ])
+        let page = try await api(authToken: "fixture-session").storiesPage(limit: 1, cursor: "signed-input-1")
         XCTAssertEqual(page.hasMore, true)
-        XCTAssertEqual(page.nextCursor, "1771606800000.b")
-        XCTAssertTrue(Stub.paths.last?.contains("limit=60") == true)
-        XCTAssertTrue(Stub.paths.last?.contains("cursor=1771606800000.a") == true)
+        XCTAssertEqual(page.nextCursor, "signed-continuation-2")
+        XCTAssertTrue(Stub.paths.last?.contains("limit=1") == true)
+        XCTAssertTrue(Stub.paths.last?.contains("feedProtocol=1") == true)
+        XCTAssertTrue(Stub.paths.last?.contains("cursor=signed-input-1") == true)
     }
 
     func testContinuedFeedPageWithoutCursorIsAProtocolFailure() async throws {
-        Stub.responses["/api/stories"] = (200, ["groups": [[:]], "hasMore": true])
+        Stub.responses["/api/stories"] = (200, [
+            "scope": ["version": 1, "ownerId": "me", "requestCursor": "signed-input-1", "limit": 1, "includeVideo": true],
+            "groups": [["user": ["id": "u2", "name": "Bob"], "mine": false,
+                        "stories": [Self.story("b", caption: "x", created: "2026-11-01T09:00:00.000Z")]]],
+            "hasMore": true,
+        ])
         do {
-            _ = try await api().storiesPage(limit: 60, cursor: "1771606800000.a")
+            _ = try await api(authToken: "fixture-session").storiesPage(limit: 1, cursor: "signed-input-1")
             XCTFail("a continued page without its cursor must fail")
         } catch { /* expected */ }
     }

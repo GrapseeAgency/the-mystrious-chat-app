@@ -3048,20 +3048,32 @@ public struct PulseAPIClient: Sendable {
         try? await storySnapshot()
     }
 
-    /// Preserve access failures for callers deciding whether a private cache may remain visible.
-    public func storySnapshot() async throws -> WireStoriesPage {
-        let page: WireStoriesPage = try await get("/api/stories?requesterId=\(Self.queryEncoded(userId))&includeVideo=1", as: WireStoriesPage.self)
-        guard let groups = page.groups,
-              groups.allSatisfy({ !($0.user?.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.stories != nil }),
-              Set(groups.compactMap { $0.user?.id }).count == groups.count else {
-            throw Failure(kind: .server, message: "The gateway did not return a valid story feed.")
+    /// Return a complete signed feed or a failure, never a partial prefix.
+    public func storySnapshot(isCurrent: () -> Bool = { true }) async throws -> WireStoriesPage {
+        var collected: [WireStoryGroup] = []
+        var cursor: String?
+        var visitedCursors = Set<String>()
+        var visitedStories = Set<String>()
+        for _ in 0..<12 {
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            let page = try await storiesPage(limit: 60, cursor: cursor)
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            let groups = page.groups ?? []
+            for story in groups.flatMap({ $0.stories ?? [] }) {
+                guard let id = story.id, visitedStories.insert(id).inserted else {
+                    throw Failure(kind: .validation, message: "Story feed repeated a story.")
+                }
+            }
+            collected += groups
+            if page.hasMore == false { return WireStoriesPage(groups: PulseStoryPages.merged(groups: collected)) }
+            guard let next = page.nextCursor, visitedCursors.insert(next).inserted else {
+                throw Failure(kind: .validation, message: "Story feed did not advance.")
+            }
+            cursor = next
         }
-        let rows = groups.flatMap { $0.stories ?? [] }
-        guard rows.allSatisfy({ !($0.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
-              Set(rows.compactMap(\.id)).count == rows.count else {
-            throw Failure(kind: .server, message: "The gateway returned invalid story identities.")
-        }
-        return page
+        throw Failure(kind: .server, message: "Story feed exceeded the safe refresh limit.")
     }
 
     // Wave 4 - stories write/owner paths (REST only; zero socket)
@@ -3385,12 +3397,33 @@ public struct PulseAPIClient: Sendable {
     /// One feed page: `limit` (1..60) story rows newest-first; `nil` cursor
     /// opens the walk. Continuation contract: hasMore ⇒ nextCursor non-empty.
     public func storiesPage(limit: Int, cursor: String?) async throws -> WireStoriesPage {
-        var path = "/api/stories?requesterId=\(Self.queryEncoded(userId))&limit=\(limit)&includeVideo=1"
-        if let cursor { path += "&cursor=\(Self.queryEncoded(cursor))" }
-        let page: WireStoriesPage = try await get(path, as: WireStoriesPage.self)
-        if page.hasMore == true && (page.nextCursor ?? "").isEmpty {
-            throw Failure(kind: .server, message: "The gateway did not return a story feed cursor.")
+        let invalid = Failure(kind: .validation, message: "Story feed page did not match its signed request.")
+        guard !userId.isEmpty, authToken?.isEmpty == false else {
+            throw Failure(kind: .auth, message: "Sign in to read Stories.")
         }
+        guard (1...60).contains(limit) else { throw invalid }
+        var path = "/api/stories?requesterId=\(q(userId))&limit=\(limit)&includeVideo=1&feedProtocol=1"
+        if let cursor { path += "&cursor=\(q(cursor))" }
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.httpMethod = "GET"
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WireStoriesPage.self, from: data)
+        guard let scope = page.scope, scope.version == 1, scope.ownerId == userId,
+              scope.requestCursor == (cursor ?? ""), scope.limit == limit, scope.includeVideo,
+              let groups = page.groups, let more = page.hasMore,
+              groups.allSatisfy({ group in
+                  guard let id = group.user?.id, !id.isEmpty else { return false }
+                  return group.mine == (id == userId) && group.stories?.isEmpty == false
+              }),
+              Set(groups.compactMap { $0.user?.id }).count == groups.count else { throw invalid }
+        let rows = groups.flatMap { $0.stories ?? [] }
+        guard rows.count <= limit, rows.allSatisfy({ $0.id?.isEmpty == false }),
+              Set(rows.compactMap(\.id)).count == rows.count else { throw invalid }
+        if more {
+            guard rows.count == limit, let next = page.nextCursor,
+                  !next.isEmpty, next.count <= 2048, next != cursor else { throw invalid }
+        } else if page.nextCursor != nil { throw invalid }
         return page
     }
 

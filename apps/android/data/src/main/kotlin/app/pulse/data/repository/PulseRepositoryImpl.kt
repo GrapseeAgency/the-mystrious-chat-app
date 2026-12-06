@@ -235,7 +235,7 @@ private const val STORY_TTL_MS: Long = 24L * 60 * 60 * 1000
  * the walk caps keep a pathological feed honest instead of unbounded.
  */
 private const val STORY_FEED_PAGE_LIMIT = 60
-private const val STORY_FEED_PAGE_WALK_MAX = 5
+private const val STORY_FEED_PAGE_WALK_MAX = 12
 private const val STORY_VIEWERS_PAGE_LIMIT = 100
 private const val STORY_VIEWERS_WALK_MAX = 20
 
@@ -601,12 +601,15 @@ class PulseRepositoryImpl constructor(
             when (receipt) {
                 is PulseResult.Success -> {
                     // A replayed delete is complete only after local purge.
-                    if (intent.kind == "story-delete" && !purgeStorySnapshot(owner, intent.targetId)) continue
+                    if (intent.kind == "story-delete") {
+                        val gateway = publicationScope?.gateway ?: continue
+                        if (!purgeStorySnapshot(owner, gateway, intent.targetId)) continue
+                    }
                     if (intent.kind.startsWith("story-") && pushRegistrationScope() != publicationScope) return
                     section8Journal.confirm(owner, intent.clientId)
                 }
                 is PulseResult.Failure -> if (intent.kind == "story-delete" && receipt.status == 404) {
-                    if (purgeStorySnapshot(owner, intent.targetId) && pushRegistrationScope() == publicationScope) {
+                    if (publicationScope != null && purgeStorySnapshot(owner, publicationScope.gateway, intent.targetId) && pushRegistrationScope() == publicationScope) {
                         section8Journal.confirm(owner, intent.clientId)
                     }
                 } else if (intent.kind == "story-publish" && receipt.code == "story_upload_expired") {
@@ -7266,48 +7269,81 @@ class PulseRepositoryImpl constructor(
         erase = { key -> storyDao.delete(key) },
     )
 
+    private fun storySnapshotKey(owner: String, gateway: String): String {
+        val scope = "${owner.length}:$owner$gateway"
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(scope.encodeToByteArray())
+            .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        return "stories:v2:$digest"
+    }
+
     override suspend fun stories(): Result<List<StoryGroup>> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
-        val ticket = storySnapshots.begin("stories:$owner")
-        if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Story account changed")
-        // Section 9 item 2: the feed walks BOUNDED keyset pages to completion
-        // (the 24h TTL caps total size); every single request stays <=
-        // STORY_FEED_PAGE_LIMIT rows no matter how large the audience grows.
-        val result = run {
+        val binding = captureSignedGateway() ?: return storyScopeUnavailable()
+        val owner = binding.account.owner
+        val ticket = storySnapshots.begin(storySnapshotKey(owner, binding.account.gateway))
+        fun current() = signedGatewayCurrent(binding)
+        if (!current()) throw kotlinx.coroutines.CancellationException("Story account changed")
+        val result: Result<StoriesPageDto> = run {
             var cursor: String? = null
-            val groups = mutableListOf<app.pulse.protocol.StoryGroupDto>()
-            var pages = 0
-            while (pages < STORY_FEED_PAGE_WALK_MAX) {
-                val pageResult = ownedAccountRequest(typedFailure = true) { api.storiesPage(it, STORY_FEED_PAGE_LIMIT, cursor) }
-                val dto = pageResult.getOrNull()
-                if (dto == null) return@run pageResult
-                groups += dto.groups
-                pages++
-                if (!dto.hasMore) break
-                cursor = dto.nextCursor ?: break
+            val groups = LinkedHashMap<String, app.pulse.protocol.StoryGroupDto>()
+            val seen = HashSet<String>()
+            val cursors = HashSet<String>()
+            repeat(STORY_FEED_PAGE_WALK_MAX) {
+                if (!current()) throw kotlinx.coroutines.CancellationException("Story account changed")
+                val page = when (val response = inSignedGateway(binding) { it.storiesPage(owner, STORY_FEED_PAGE_LIMIT, cursor) }) {
+                    is PulseResult.Success -> response.value
+                    is PulseResult.Failure -> return@run Result.failure(apiExceptionOf(response))
+                }
+                if (page.groups.any { group -> group.stories.any { !seen.add(it.id) } })
+                    return@run Result.failure(IllegalStateException("Story feed repeated a story."))
+                for (group in page.groups) {
+                    val author = requireNotNull(group.user).id
+                    val prior = groups[author]
+                    groups[author] = if (prior == null) group else prior.copy(
+                        stories = prior.stories + group.stories, allSeen = prior.allSeen && group.allSeen,
+                    )
+                }
+                if (!page.hasMore) {
+                    val merged = groups.values.sortedBy { if (it.mine) 0 else 1 }.map { group ->
+                        group.copy(stories = group.stories.sortedWith(compareBy<app.pulse.protocol.StoryItemDto>(
+                            { item -> item.createdAt?.let { runCatching { java.time.Instant.parse(it) }.getOrNull() } ?: java.time.Instant.EPOCH },
+                            { item -> item.id },
+                        )))
+                    }
+                    return@run Result.success(StoriesPageDto(groups = merged))
+                }
+                val next = page.nextCursor
+                if (next.isNullOrEmpty() || !cursors.add(next))
+                    return@run Result.failure(IllegalStateException("Story feed did not advance."))
+                cursor = next
             }
-            Result.success(StoriesPageDto(groups = groups, nextCursor = null, hasMore = false))
+            Result.failure(IllegalStateException("Story feed exceeded the safe refresh limit."))
         }
-        if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Story account changed")
+        if (!current()) throw kotlinx.coroutines.CancellationException("Story account changed")
         return try {
             val failure = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
             val page = when {
                 result.isSuccess -> storySnapshots.accept(ticket, result.getOrThrow())
                 failure?.kind in setOf("AUTH", "FORBIDDEN", "NOT_FOUND") -> {
                     try { storySnapshots.deny(ticket) }
-                    catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
-                    } catch (_: Exception) { /* In-memory denial still prevents cache reuse. */ }
+                    catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                    catch (_: Exception) { /* In-memory denial still prevents cache reuse. */ }
                     return Result.failure(failure!!)
                 }
-                else -> storySnapshots.cached(ticket)
+                else -> {
+                    // A retained rail can help while offline, but an incomplete
+                    // walk is not a fresh snapshot and must not overwrite it.
+                    storySnapshots.cached(ticket)
+                }
             }
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (viewerId != owner || attachmentSession != epoch) throw kotlinx.coroutines.CancellationException("Story account changed")
+            if (!current()) throw kotlinx.coroutines.CancellationException("Story account changed")
             page?.let { Result.success(it.toDomainGroups(System.currentTimeMillis())) }
                 ?: Result.failure(result.exceptionOrNull() ?: IllegalStateException("A newer story snapshot replaced this response"))
-        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
-        } catch (failure: Exception) { Result.failure(failure) }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            Result.failure(failure)
+        }
     }
 
     override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> = createStoryWithMusic(caption, background, imagePath, "none")
@@ -7571,7 +7607,7 @@ class PulseRepositoryImpl constructor(
         }
         if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         result.getOrNull()?.let { count ->
-            try { storySnapshots.viewed("stories:$owner", storyId, count) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Exception) {
+            try { storySnapshots.viewed(storySnapshotKey(owner, scope.account.gateway), storyId, count) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Exception) {
                 android.util.Log.w("PulseStories", "Confirmed view could not be persisted in the story cache")
             }
         }
@@ -7605,8 +7641,8 @@ class PulseRepositoryImpl constructor(
         return Result.success(viewers)
     }
 
-    private suspend fun purgeStorySnapshot(owner: String, storyId: String): Boolean = try {
-        storySnapshots.remove("stories:$owner", storyId)
+    private suspend fun purgeStorySnapshot(owner: String, gateway: String, storyId: String): Boolean = try {
+        storySnapshots.remove(storySnapshotKey(owner, gateway), storyId)
         true
     } catch (cancelled: kotlinx.coroutines.CancellationException) {
         throw cancelled
@@ -7632,7 +7668,7 @@ class PulseRepositoryImpl constructor(
         }
         if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
         if (receipt is PulseResult.Success || (receipt is PulseResult.Failure && receipt.status == 404)) {
-            if (purgeStorySnapshot(owner, storyId) && pushRegistrationScope() == scope) {
+            if (purgeStorySnapshot(owner, scope.gateway, storyId) && pushRegistrationScope() == scope) {
                 section8Journal.confirm(owner, intent.clientId)
             }
             if (receipt is PulseResult.Success) return Result.success(Unit)
