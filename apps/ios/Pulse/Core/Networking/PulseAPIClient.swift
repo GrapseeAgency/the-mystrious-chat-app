@@ -2696,6 +2696,7 @@ public struct PulseAPIClient: Sendable {
     struct NativeStoreCatalog: Decodable, Sendable {
         let catalogVersion: Int
         let ownerId, provider, applicationId, accountBinding: String
+        let environment: String?
         let available: Bool
         let offers: [NativeStoreOffer]
     }
@@ -2703,6 +2704,7 @@ public struct PulseAPIClient: Sendable {
     struct NativeStoreClaim: Decodable, Sendable {
         let claimVersion: Int
         let ownerId, provider, nonce, tier: String
+        let environment: String?
         let eligible: Bool
     }
 
@@ -2710,6 +2712,7 @@ public struct PulseAPIClient: Sendable {
         let result: NativeStoreCatalog = try await signedFreshRead("/api/anuxeve/billing/catalog?provider=apple")
         let product = #"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$"#
         guard result.catalogVersion == 1, result.ownerId == userId, result.provider == "apple",
+              ["production","review"].contains(result.environment ?? "production"),
               result.offers.count <= 16, Set(result.offers.map(\.productId)).count == result.offers.count,
               result.offers.allSatisfy({ ["pro", "elite"].contains($0.tier) &&
                   $0.productId.range(of: product, options: .regularExpression) != nil }),
@@ -2721,17 +2724,19 @@ public struct PulseAPIClient: Sendable {
         return result
     }
 
-    func claimNativeAppleSubscription(originalID: UInt64, nonce: UUID) async throws -> NativeStoreClaim {
-        guard originalID > 0, authToken?.isEmpty == false, !userId.isEmpty else {
+    func claimNativeAppleSubscription(originalID: UInt64, nonce: UUID, storefront: String) async throws -> NativeStoreClaim {
+        guard originalID > 0, authToken?.isEmpty == false, !userId.isEmpty,
+              ["production","review"].contains(storefront) else {
             throw Failure(kind: .auth, message: "Sign in to restore this membership.")
         }
         let operation = nonce.uuidString.lowercased()
         let raw = try await postRaw("/api/anuxeve/billing/claim", body: [
-            "provider": "apple", "reference": String(originalID), "nonce": operation,
+            "provider": "apple", "reference": String(originalID), "nonce": operation, "environment": storefront,
         ], timeoutCap: 24, rejectsRedirects: true)
         let result = try decoder.decode(NativeStoreClaim.self, from: raw)
         guard result.claimVersion == 1, result.ownerId == userId, result.provider == "apple",
-              result.nonce == operation, result.eligible ? ["pro", "elite"].contains(result.tier) : result.tier.isEmpty else {
+              result.nonce == operation, (result.environment ?? "production") == storefront,
+              result.eligible ? ["pro", "elite"].contains(result.tier) : result.tier.isEmpty else {
             throw Failure(kind: .validation, message: "The membership result did not match this store claim.")
         }
         return result

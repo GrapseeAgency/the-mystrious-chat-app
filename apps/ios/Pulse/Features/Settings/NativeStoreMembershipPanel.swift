@@ -19,6 +19,8 @@ struct NativeStoreMembershipPanel: View {
         let epoch: UUID
         let client: PulseAPIClient
         let token: UUID
+        let storefront: String
+        var storeEnvironment: AppStore.Environment { storefront == "review" ? .sandbox : .production }
         let products: [Product]
         let tiers: [String: String]
     }
@@ -34,6 +36,9 @@ struct NativeStoreMembershipPanel: View {
             Label("App Store membership", systemImage: "creditcard")
                 .font(.subheadline.weight(.semibold))
             if let reviewed, reviewed.scope == scope {
+                if reviewed.storefront == "review" {
+                    Text("App Store sandbox · review membership only").font(.caption).foregroundStyle(.secondary)
+                }
                 ForEach(reviewed.products, id: \.id) { product in
                     Button {
                         purchase(product, using: reviewed)
@@ -60,7 +65,9 @@ struct NativeStoreMembershipPanel: View {
                 HStack {
                     Button("Restore membership") { restore(using: reviewed) }
                     Spacer()
-                    Button("Manage on App Store") { managing = true }
+                    if reviewed.storefront == "production" {
+                        Button("Manage on App Store") { managing = true }
+                    }
                 }
                 .font(.footnote)
                 .disabled(ticket != nil || scene != .active)
@@ -125,17 +132,20 @@ struct NativeStoreMembershipPanel: View {
             }
             let groups = Set(products.compactMap { $0.subscription?.subscriptionGroupID })
             guard groups.count <= 1 else { loadError = true; return }
+            let storefront = result.environment ?? "production"
+            let environment: AppStore.Environment = storefront == "review" ? .sandbox : .production
             var foreign = false
             for await value in StoreKit.Transaction.currentEntitlements {
                 guard !Task.isCancelled, scope == original else { return }
-                if case .verified(let purchase) = value, tiers[purchase.productID] != nil,
-                   purchase.revocationDate == nil, !purchase.isUpgraded, purchase.appAccountToken != token {
+                if case .verified(let purchase) = value, purchase.environment == environment,
+                   tiers[purchase.productID] != nil, purchase.revocationDate == nil, !purchase.isUpgraded, purchase.appAccountToken != token {
                     foreign = true
                 }
             }
             guard !Task.isCancelled, scope == original, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
             foreignMembership = foreign
-            reviewed = Review(scope: original, epoch: epoch, client: client, token: token, products: products, tiers: tiers)
+            reviewed = Review(scope: original, epoch: epoch, client: client, token: token,
+                              storefront: storefront, products: products, tiers: tiers)
         } catch {
             if !Task.isCancelled, scope == original { loadError = true }
         }
@@ -143,7 +153,7 @@ struct NativeStoreMembershipPanel: View {
 
     private func owns(_ transaction: StoreKit.Transaction, _ reviewed: Review) -> Bool {
         reviewed.scope == scope && transaction.appAccountToken == reviewed.token &&
-            transaction.productType == .autoRenewable && transaction.ownershipType == .purchased &&
+            transaction.environment == reviewed.storeEnvironment && transaction.productType == .autoRenewable && transaction.ownershipType == .purchased &&
             transaction.revocationDate == nil && !transaction.isUpgraded && reviewed.tiers[transaction.productID] != nil
     }
 
@@ -152,12 +162,16 @@ struct NativeStoreMembershipPanel: View {
         guard owns(transaction, reviewed), session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Restore this purchase from the account that made it.")
         }
-        let receipt = try await reviewed.client.claimNativeAppleSubscription(originalID: transaction.originalID, nonce: UUID())
+        let receipt = try await reviewed.client.claimNativeAppleSubscription(originalID: transaction.originalID,
+            nonce: UUID(), storefront: reviewed.storefront)
         try Task.checkCancellation()
         guard owns(transaction, reviewed), session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else { return }
         if receipt.eligible {
             await transaction.finish()
-            if reviewed.scope == scope { status = "Membership confirmed: \(receipt.tier.capitalized)." }
+            if reviewed.scope == scope {
+                status = reviewed.storefront == "review" ? "Sandbox review membership confirmed." :
+                    "Membership confirmed: \(receipt.tier.capitalized)."
+            }
         } else {
             status = "The App Store hasn’t confirmed active membership. No benefits were unlocked for this purchase."
         }
@@ -168,6 +182,13 @@ struct NativeStoreMembershipPanel: View {
         guard match, !foreignMembership, scene == .active, reviewed.scope == scope,
               session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else { return }
         run {
+            let appReceipt = try await AppTransaction.shared
+            guard case .verified(let app) = appReceipt, app.environment == reviewed.storeEnvironment,
+                  reviewed.scope == scope, scene == .active,
+                  session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else {
+                status = "This app’s storefront doesn’t match the reviewed membership options."
+                return
+            }
             switch try await product.purchase(options: [.appAccountToken(reviewed.token)]) {
             case .success(.verified(let transaction)):
                 guard transaction.productID == product.id else { return }
@@ -186,6 +207,13 @@ struct NativeStoreMembershipPanel: View {
         guard scene == .active, reviewed.scope == scope,
               session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else { return }
         run {
+            let appReceipt = try await AppTransaction.shared
+            guard case .verified(let app) = appReceipt, app.environment == reviewed.storeEnvironment,
+                  reviewed.scope == scope, scene == .active,
+                  session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else {
+                status = "This app’s storefront doesn’t match the reviewed membership options."
+                return
+            }
             try await AppStore.sync()
             var originalIDs = Set<UInt64>()
             for await value in StoreKit.Transaction.currentEntitlements {

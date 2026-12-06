@@ -19,6 +19,7 @@ type nativeStoreBilling struct {
 	apple *appleBillingVerifier
 	appleEvents bool
 	playEvents  *playEventIdentity
+	review      bool
 }
 
 type nativeStoreBillingConfig struct {
@@ -46,11 +47,25 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 	if os.Getenv("ANUXEVE_NATIVE_BILLING_ENABLED") != "1" {
 		return nil, nil
 	}
+	mode := os.Getenv("ANUXEVE_NATIVE_BILLING_MODE")
+	if mode == "" {
+		mode = "production"
+	}
+	if !oneOf(mode, "production", "review") {
+		return nil, errStoreObservation
+	}
 	var ready bool
 	if err := db.QueryRowContext(ctx, `SELECT to_regclass('native_store_memberships') IS NOT NULL
 		AND to_regclass('native_store_billing_events') IS NOT NULL
+		AND to_regclass('native_store_installation') IS NOT NULL
+		AND to_regclass('native_store_review_memberships') IS NOT NULL
 		AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_store_memberships')
 		AND attname='eligible_once' AND NOT attisdropped)`).Scan(&ready); err != nil || !ready {
+		return nil, errStoreObservation
+	}
+	var declared string
+	if err := db.QueryRowContext(ctx, `SELECT COALESCE((SELECT mode FROM native_store_installation WHERE singleton),'production')`).Scan(&declared); err != nil ||
+		mode != declared {
 		return nil, errStoreObservation
 	}
 	configFile := os.Getenv("ANUXEVE_NATIVE_BILLING_CONFIG_FILE")
@@ -60,7 +75,8 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 	}
 	defer config.Close()
 	var kind nativeStoreBillingConfig
-	if !playDecode(config, 64<<10, &kind) || (kind.Play == nil && kind.Apple == nil) {
+	if !playDecode(config, 64<<10, &kind) || (kind.Play == nil && kind.Apple == nil) ||
+		(mode == "review" && (kind.Play != nil || kind.Apple == nil || kind.Apple.Notifications)) {
 		return nil, errStoreObservation
 	}
 	encodedKey, err := storeBillingFile(os.Getenv("ANUXEVE_NATIVE_BILLING_KEY_FILE"), 1024)
@@ -75,7 +91,7 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 	if err != nil {
 		return nil, errStoreObservation
 	}
-	billing := &nativeStoreBilling{seal: seal}
+	billing := &nativeStoreBilling{seal: seal, review: mode == "review"}
 	if p := kind.Play; p != nil {
 		keys, err := storeBillingFile(p.ServiceAccountFile, 128<<10)
 		if err != nil {
@@ -101,6 +117,7 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 			return nil, errStoreObservation
 		}
 		billing.appleEvents = a.Notifications
+		billing.apple.review = billing.review
 	}
 	return billing, nil
 }
@@ -134,7 +151,11 @@ func (b *nativeStoreBilling) catalog(provider, owner string) ([]nativeStoreOffer
 		}
 	}
 	if b != nil && provider == "apple" && b.apple != nil {
-		binding = b.seal.appleAccountBinding(b.apple.bundle, owner)
+		if b.review {
+			binding = b.seal.appleReviewBinding(b.apple.bundle, owner)
+		} else {
+			binding = b.seal.appleAccountBinding(b.apple.bundle, owner)
+		}
 		for product, tier := range b.apple.products {
 			offers = append(offers, nativeStoreOffer{Product: product, Tier: tier})
 		}
@@ -177,13 +198,17 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 	if membership.Tier == "legacy" {
 		offers, binding = []nativeStoreOffer{}, ""
 	}
-	application := ""
+	application, environment := "", "production"
+	if s.billing != nil && s.billing.review {
+		environment = "review"
+	}
 	if len(offers) != 0 {
 		if provider == "play" { application = s.billing.play.packageName } else { application = s.billing.apple.bundle }
 	}
 	respond(w, http.StatusOK, map[string]any{
 		"catalogVersion": 1, "ownerId": owner, "provider": provider,
-		"available": len(offers) != 0, "applicationId": application, "accountBinding": binding, "offers": offers, "membership": membership,
+		"available": len(offers) != 0, "applicationId": application, "environment": environment, "accountBinding": binding,
+		"offers": offers, "membership": membership,
 	})
 	return nil
 }
@@ -192,6 +217,7 @@ type nativeStoreClaimRequest struct {
 	Provider string `json:"provider"`
 	Reference string `json:"reference"`
 	Nonce string `json:"nonce"`
+	Environment string `json:"environment,omitempty"`
 }
 
 func (s *server) nativeStoreClaim(w http.ResponseWriter, r *http.Request) error {
@@ -217,7 +243,19 @@ func (s *server) nativeStoreClaim(w http.ResponseWriter, r *http.Request) error 
 	if err := s.throttle(ctx, "store-membership", owner, 10, 10*time.Minute); err != nil {
 		return err
 	}
-	paidTier, eligible, err := s.reconcileStoreMembership(ctx, input.Provider, owner, input.Reference, r)
+	var paidTier string
+	var eligible bool
+	if s.billing.review {
+		if input.Provider != "apple" || input.Environment != "review" {
+			return fail(http.StatusConflict, "This purchase is not from the review storefront.")
+		}
+		paidTier, eligible, err = s.claimAppleReviewMembership(ctx, r, owner, input.Reference)
+	} else {
+		if input.Environment != "" && input.Environment != "production" {
+			return fail(http.StatusConflict, "This purchase is not from the production storefront.")
+		}
+		paidTier, eligible, err = s.reconcileStoreMembership(ctx, input.Provider, owner, input.Reference, r)
+	}
 	if err != nil {
 		if errors.Is(err, errPlayUnverified) || errors.Is(err, errAppleUnverified) {
 			return fail(http.StatusConflict, "This store purchase could not be confirmed for this account.")
@@ -230,9 +268,16 @@ func (s *server) nativeStoreClaim(w http.ResponseWriter, r *http.Request) error 
 	}
 	respond(w, http.StatusOK, map[string]any{
 		"claimVersion": 1, "ownerId": owner, "provider": input.Provider, "nonce": input.Nonce,
-		"eligible": eligible, "tier": paidTier,
+		"eligible": eligible, "tier": paidTier, "environment": s.billing.environment(),
 	})
 	return nil
+}
+
+func (b *nativeStoreBilling) environment() string {
+	if b != nil && b.review {
+		return "review"
+	}
+	return "production"
 }
 
 // request is absent only for the server's private reconciliation worker. A
@@ -240,7 +285,7 @@ func (s *server) nativeStoreClaim(w http.ResponseWriter, r *http.Request) error 
 func (s *server) reconcileStoreMembership(ctx context.Context, provider, owner, reference string,
 	request *http.Request) (string, bool, error) {
 	b := s.billing
-	if b == nil || (provider == "play" && b.play == nil) || (provider == "apple" && b.apple == nil) ||
+	if b == nil || b.review || inStoreReviewContext(ctx) || (provider == "play" && b.play == nil) || (provider == "apple" && b.apple == nil) ||
 		!oneOf(provider, "play", "apple") {
 		return "", false, errStoreObservation
 	}
@@ -332,7 +377,7 @@ func (s *server) reconcileStoreMembership(ctx context.Context, provider, owner, 
 }
 
 func (s *server) runStoreMembershipVerifier(ctx context.Context) {
-	if s.billing == nil {
+	if s.billing == nil || s.billing.review {
 		return
 	}
 	ticker := time.NewTicker(15 * time.Second)

@@ -565,6 +565,7 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/v2/expression",s.saveExpression)
  route(m,"GET /api/v2/stories/{story}/links",s.storyLinks)
  route(m,"POST /api/v2/stories/{story}/links",s.changeStoryLink)
+ if s.billing!=nil&&s.billing.review{return storeReviewRouter(m)}
  return m
 }
 func (s *server) health(w http.ResponseWriter,r *http.Request)error{

@@ -145,7 +145,7 @@ func (s *server) nativeMembership(w http.ResponseWriter,r *http.Request)error{
  if owner==subject{
   conversations,messages:=pinLimits(m)
   var paidSince *time.Time
-  if m.Tier=="pro"||m.Tier=="elite"{
+  if !inStoreReviewContext(ctx)&&(m.Tier=="pro"||m.Tier=="elite"){
    if err=tx.QueryRowContext(ctx,`SELECT min(issued_at) FROM membership_grants
     WHERE account_id=$1 AND source='billing' AND kind IN('pro','elite') AND issued_at<=now()
     AND expires_at>now() AND (revoked_at IS NULL OR revoked_at>now())`,owner).Scan(&paidSince);err!=nil{return err}

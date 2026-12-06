@@ -19,6 +19,7 @@ import (
 )
 
 const appleSubscriptionAPI = "https://api.storekit.apple.com/inApps/v1/subscriptions/"
+const appleSandboxSubscriptionAPI = "https://api.storekit-sandbox.apple.com/inApps/v1/subscriptions/"
 
 var (
 	appleBillingUUID = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)
@@ -33,6 +34,7 @@ var (
 
 type appleBillingVerifier struct {
 	bundle, issuer, keyID string
+	review                bool
 	appID int64
 	products map[string]string
 	signing *ecdsa.PrivateKey
@@ -138,7 +140,8 @@ type verifiedAppleSubscription struct {
 	Eligible bool
 }
 
-// Obtain current status from the exact authenticated production API. The
+// Obtain current status from the exact configured App Store API. Production
+// never falls back to sandbox on a provider error. The
 // entitlement path never trusts signed values supplied by a client or webhook:
 // it requires the authenticated, live Apple subscription-status reply.
 func (v *appleBillingVerifier) subscription(ctx context.Context, binding, original string) (verifiedAppleSubscription, error) {
@@ -150,7 +153,11 @@ func (v *appleBillingVerifier) subscription(ctx context.Context, binding, origin
 	if err != nil {
 		return zero, err
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, appleSubscriptionAPI+original, nil)
+	endpoint := appleSubscriptionAPI
+	if v.review {
+		endpoint = appleSandboxSubscriptionAPI
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint+original, nil)
 	if err != nil {
 		return zero, errAppleUnavailable
 	}
@@ -174,8 +181,13 @@ func (v *appleBillingVerifier) subscription(ctx context.Context, binding, origin
 
 func (v *appleBillingVerifier) reviewSubscription(status appleStatusEnvelope, binding, original string, now time.Time) (verifiedAppleSubscription, error) {
 	var result verifiedAppleSubscription
-	if !appleBillingUUID.MatchString(binding) || status.Environment != "Production" ||
-		status.Bundle != v.bundle || status.AppID != v.appID || len(status.Groups) > 32 {
+	environment := "Production"
+	if v.review {
+		environment = "Sandbox"
+	}
+	if !appleBillingUUID.MatchString(binding) || status.Environment != environment ||
+		status.Bundle != v.bundle || (status.AppID != v.appID && (!v.review || status.AppID != 0)) ||
+		len(status.Groups) > 32 {
 		return result, errAppleUnverified
 	}
 	for _, group := range status.Groups {
@@ -192,7 +204,7 @@ func (v *appleBillingVerifier) reviewSubscription(status appleStatusEnvelope, bi
 			}
 			var record appleSignedTransaction
 			if !v.verifyAppleSignedJWS(entry.Transaction, now, &record) ||
-				record.Environment != "Production" || record.Bundle != v.bundle ||
+				record.Environment != environment || record.Bundle != v.bundle ||
 				record.Original != original || !appleBillingNumber.MatchString(record.ID) ||
 				record.Group != group.ID || record.Kind != "Auto-Renewable Subscription" ||
 				record.Ownership != "PURCHASED" || !appleBillingUUID.MatchString(record.Account) ||
@@ -214,7 +226,7 @@ func (v *appleBillingVerifier) reviewSubscription(status appleStatusEnvelope, bi
 			}
 			if entry.Status == 4 {
 				var renewal appleSignedRenewal
-				if !v.verifyAppleSignedJWS(entry.Renewal, now, &renewal) || renewal.Environment != "Production" ||
+				if !v.verifyAppleSignedJWS(entry.Renewal, now, &renewal) || renewal.Environment != environment ||
 					renewal.Original != original || renewal.Product != record.Product ||
 					(renewal.Account != "" && !strings.EqualFold(renewal.Account, binding)) ||
 					renewal.GraceEnds <= record.Expires {

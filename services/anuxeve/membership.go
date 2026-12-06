@@ -9,10 +9,23 @@ import(
 type membershipView struct{Tier string `json:"tier"`;Premium bool `json:"premium"`;Community bool `json:"community"`;Standard bool `json:"standard"`;Badge string `json:"badge"`}
 func membershipAt(ctx context.Context,tx *sql.Tx,owner string)(membershipView,error){
  m:=membershipView{Tier:"basic",Badge:"none"}
- rows,err:=tx.QueryContext(ctx,"SELECT kind FROM membership_grants WHERE account_id=$1 AND issued_at<=now() AND (expires_at IS NULL OR expires_at>now()) AND (revoked_at IS NULL OR revoked_at>now())",owner)
+ paidFilter:=""
+ review:=inStoreReviewContext(ctx)
+ if review{
+  if err:=requireStoreReviewDatabase(ctx,tx);err!=nil{return m,err}
+  paidFilter=" AND kind NOT IN ('pro','elite')"
+ }
+ rows,err:=tx.QueryContext(ctx,"SELECT kind FROM membership_grants WHERE account_id=$1 AND issued_at<=now() AND (expires_at IS NULL OR expires_at>now()) AND (revoked_at IS NULL OR revoked_at>now())"+paidFilter,owner)
  if err!=nil{return m,err};defer rows.Close();kinds:=map[string]bool{}
  for rows.Next(){var kind string;if err=rows.Scan(&kind);err!=nil{return m,err};kinds[kind]=true}
  if err=rows.Err();err!=nil{return m,err}
+ if err=rows.Close();err!=nil{return m,err}
+ if review{
+  rows,err=tx.QueryContext(ctx,"SELECT DISTINCT tier FROM native_store_review_memberships WHERE account_id=$1 AND expires_at>clock_timestamp() AND tier IS NOT NULL",owner)
+  if err!=nil{return m,err};defer rows.Close()
+  for rows.Next(){var kind string;if err=rows.Scan(&kind);err!=nil{return m,err};kinds[kind]=true}
+  if err=rows.Err();err!=nil{return m,err}
+ }
  switch{case kinds["legacy"]:m.Tier="legacy";case kinds["elite"]:m.Tier="elite";case kinds["pro"]:m.Tier="pro"}
  m.Premium=m.Tier!="basic";m.Community=kinds["community"];m.Standard=kinds["identity"]
  switch{case m.Premium:m.Badge="premium";case m.Community:m.Badge="community";case m.Standard:m.Badge="standard"}

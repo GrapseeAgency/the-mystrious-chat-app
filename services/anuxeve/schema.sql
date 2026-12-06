@@ -270,6 +270,23 @@ CREATE TABLE IF NOT EXISTS native_store_billing_events(
  FOREIGN KEY(provider,evidence_key) REFERENCES native_store_memberships(provider,evidence_key) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS native_store_billing_events_age_idx ON native_store_billing_events(received_at);
+-- Operators may mark a physically separate review database. An empty table
+-- is production-compatible and never enables review. This schema does not
+-- insert an installation role or enable a store.
+CREATE TABLE IF NOT EXISTS native_store_installation(
+ singleton boolean PRIMARY KEY CHECK(singleton),
+ mode text NOT NULL CHECK(mode IN ('production','review'))
+);
+CREATE TABLE IF NOT EXISTS native_store_review_memberships(
+ evidence_key text PRIMARY KEY CHECK(evidence_key ~ '^[a-f0-9]{64}$'),
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ tier text CHECK(tier IN ('pro','elite')),
+ expires_at timestamptz,
+ verification_began_at timestamptz NOT NULL,
+ CHECK((tier IS NULL)=(expires_at IS NULL))
+);
+CREATE INDEX IF NOT EXISTS native_store_review_memberships_owner_idx ON native_store_review_memberships(account_id,tier);
+
 
 
 CREATE TABLE IF NOT EXISTS profile_expression(
