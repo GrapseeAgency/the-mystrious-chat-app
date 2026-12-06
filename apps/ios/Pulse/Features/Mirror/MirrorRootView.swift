@@ -2210,6 +2210,12 @@ struct MirrorRoomView: View {
     @State private var refreshRevision = 0
     @State private var loadError: String?
     @State private var messages: [WireChatMessage] = []
+    @State private var historyWindow = PulseHistoryWindow()
+    @State private var historySeeded = false
+    @State private var historyTask: Task<Void, Never>?
+    @State private var historyGeneration = UUID()
+    @State private var olderHistoryError: String?
+    @State private var historyScrollAnchor: MirrorQuoteJump?
     @State private var mirrorTopics: [WireTopic] = []
     @State private var selectedTopicId: String?
     @State private var topicSigner: ReviewedRoomMediaScope?
@@ -2219,7 +2225,9 @@ struct MirrorRoomView: View {
     @State private var topicCreateInFlight = false
 
     private var topicMessages: [WireChatMessage] {
-        selectedTopicId.map { topic in messages.filter { $0.topicId == topic } } ?? messages
+        messages.filter { message in
+            message.parentId == nil && (selectedTopicId == nil || message.topicId == selectedTopicId)
+        }
     }
     @State private var memberNames: [String] = []
     @State private var memberRows: [WireConversationMember] = []
@@ -2401,7 +2409,8 @@ struct MirrorRoomView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        if selectedTopicId != nil && topicMessages.isEmpty && loadError == nil {
+                        olderHistoryControl
+                        if historySeeded && selectedTopicId != nil && topicMessages.isEmpty && loadError == nil {
                             Text("No messages in this topic yet.").font(.caption).foregroundStyle(MirrorArt.textSoft)
                                 .frame(maxWidth: .infinity).padding(.vertical, 22)
                         }
@@ -2491,6 +2500,10 @@ struct MirrorRoomView: View {
                         if !topicMessages.isEmpty { proxy.scrollTo("read-tail", anchor: .bottom); didInitialScroll = true }
                     }
                     updateReadBoundary()
+                }
+                .onChange(of: historyScrollAnchor) { _, anchor in
+                    guard let anchor, topicMessages.contains(where: { $0.id == anchor.messageId }) else { return }
+                    proxy.scrollTo(anchor.messageId, anchor: .top)
                 }
                 .onChange(of: quoteJump) { _, jump in
                     guard let jump, topicMessages.contains(where: { $0.id == jump.messageId }) else { return }
@@ -2863,6 +2876,7 @@ struct MirrorRoomView: View {
             roomOperations.stop()
             threadReplyObserver?.cancel(); threadReplyObserver = nil; threadCountScope = nil
             topicOperations.stop(); topicReadTicket = UUID()
+            cancelMirrorOlderHistory()
             receiptMembersRefresh.cancel()
             session.hideRoomReadVisit(conversationId: row.id, entryID: readVisitID)
         }
@@ -2889,6 +2903,7 @@ struct MirrorRoomView: View {
             guard scenePhase == .active else {
                 cancelVoiceRecording()
                 roomOperations.stop()
+                cancelMirrorOlderHistory()
                 return
             }
             if messages.isEmpty, let store = session.store {
@@ -3165,6 +3180,7 @@ struct MirrorRoomView: View {
     private func resetMirrorTopics() {
         topicOperations.stop(); topicReadTicket = UUID()
         topicSigner = nil; mirrorTopics = []; selectedTopicId = nil; topicRailRevision += 1
+        resetMirrorHistory()
     }
 
     private func refreshMirrorTopics() async {
@@ -3198,6 +3214,7 @@ struct MirrorRoomView: View {
                   mirrorTopics.contains(where: { $0.id == id }) else { return }
         }
         selectedTopicId = id
+        resetMirrorHistory()
         didInitialScroll = false
         visibleReadIDs = []
         quoteJump = nil
@@ -3261,6 +3278,104 @@ struct MirrorRoomView: View {
         }) == nil { session.toasts.show("Wait for the current topic change to finish.") }
     }
 
+    @ViewBuilder private var olderHistoryControl: some View {
+        if historyWindow.hasMore {
+            VStack(spacing: 5) {
+                if historyTask != nil {
+                    ProgressView("Loading earlier messages…").font(.caption)
+                } else {
+                    Button(olderHistoryError == nil ? "Load earlier messages" : "Retry earlier messages") {
+                        loadOlderMirrorMessages()
+                    }.buttonStyle(.bordered)
+                    if let olderHistoryError {
+                        Text(olderHistoryError).font(.caption).foregroundStyle(MirrorArt.textSoft)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+        }
+    }
+
+    private func cancelMirrorOlderHistory() {
+        historyGeneration = UUID()
+        historyTask?.cancel()
+        historyTask = nil
+        historyScrollAnchor = nil
+    }
+
+    private func resetMirrorHistory() {
+        cancelMirrorOlderHistory()
+        historyWindow.record(cursor: nil, hasMore: false)
+        historySeeded = false
+        olderHistoryError = nil
+    }
+
+    private func loadOlderMirrorMessages() {
+        guard scenePhase == .active, historyTask == nil, historyWindow.hasMore, roomOperations.pending.isEmpty,
+              let start = historyWindow.cursor,
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID, topic: selectedTopicId),
+              let store = scope.currentStore(session, requireVisible: true) else { return }
+        let client = session.api, generation = historyGeneration
+        let mutationRevision = roomOperations.settledRevision
+        historyWindow.invalidateSeed()
+        olderHistoryError = nil
+        historyTask = Task { @MainActor in
+            defer { if historyGeneration == generation { historyTask = nil } }
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && historyGeneration == generation && scenePhase == .active &&
+                    roomOperations.pending.isEmpty && roomOperations.settledRevision == mutationRevision &&
+                    selectedTopicId == scope.topic && scope.currentStore(session, requireVisible: true) === store &&
+                    (try? store.isDmRetired(scope.room)) == false
+            }
+            var cursor = start
+            do {
+                // Advance over hidden replies without mistaking a sparse raw page for the end.
+                for _ in 0..<5 {
+                    guard current() else { return }
+                    let watermark = session.messageRevision
+                    let snapshotRequest = store.beginMessageSnapshot()
+                    let page = try await client.messages(conversationId: scope.room, limit: 40,
+                        before: cursor.createdAt, topicId: scope.topic, beforeId: cursor.id)
+                    guard current() else { return }
+                    guard let next = PulseHistoryCursor.oldest(page.messages) else {
+                        if page.hasMore { throw PulseAPIClient.Failure(kind: .validation, message: "Earlier messages did not confirm a continuation.") }
+                        historyWindow.record(cursor: cursor, hasMore: false)
+                        return
+                    }
+                    guard page.messages.allSatisfy({
+                        PulseFormat.date($0.createdAt) != nil &&
+                            PulseHistoryCursor(createdAt: $0.createdAt, id: $0.id).precedes(cursor)
+                    }),
+                          next.precedes(cursor) else {
+                        olderHistoryError = "The server repeated a history page. Your current messages are kept."
+                        return
+                    }
+                    let eligible = page.messages.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
+                    _ = try store.mergeMessages(eligible, snapshotRequest: snapshotRequest)
+                    guard current() else { return }
+                    let before = topicMessages
+                    let visibleBefore = before.first { visibleReadIDs.contains($0.id) }?.id ?? before.first?.id
+                    let committed = try store.currentMessageSnapshot(messages + eligible)
+                    let pending = try PulseTextDelivery.pendingMessages(store: store, conversationId: scope.room)
+                    messages = try store.projectCachedQuotes(PulseTextDelivery.timeline(committed, pending: pending))
+                    historyWindow.record(cursor: next, hasMore: page.hasMore)
+                    cursor = next
+                    let beforeIDs = Set(before.map(\.id))
+                    if topicMessages.contains(where: { !beforeIDs.contains($0.id) }) {
+                        if let visibleBefore { historyScrollAnchor = MirrorQuoteJump(messageId: visibleBefore) }
+                        return
+                    }
+                    if !page.hasMore { return }
+                }
+            } catch is CancellationError {
+                // Navigating away is not a history error.
+            } catch {
+                if current() { olderHistoryError = "Couldn’t load earlier messages. Your current messages are kept." }
+            }
+        }
+    }
+
     @discardableResult
     private func load() async -> Bool {
         guard scenePhase == .active else { return false }
@@ -3271,6 +3386,7 @@ struct MirrorRoomView: View {
         let watermark = session.messageRevision
         let snapshotRequest = store?.beginMessageSnapshot()
         let requestedTopic = selectedTopicId
+        let historyTicket = historyWindow.revision
         do {
             let page = try await api.messages(conversationId: row.id, topicId: requestedTopic)
             guard roomOperations.accepts(ticket), selectedTopicId == requestedTopic,
@@ -3281,6 +3397,10 @@ struct MirrorRoomView: View {
             let committed = try store?.currentMessageSnapshot(messages + page.messages) ?? eligible
             let next = PulseTextDelivery.timeline(committed, pending: pending)
             messages = try store?.projectCachedQuotes(next) ?? next
+            if (!historySeeded || (historyWindow.cursor == nil && !page.messages.isEmpty)),
+               page.messages.allSatisfy({ PulseFormat.date($0.createdAt) != nil }),
+               historyWindow.seed(cursor: PulseHistoryCursor.oldest(page.messages),
+                    hasMore: page.hasMore, ifUnchanged: historyTicket) { historySeeded = true }
             loadError = nil
         } catch {
             if roomOperations.accepts(ticket), selectedTopicId == requestedTopic,
