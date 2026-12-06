@@ -583,7 +583,7 @@ internal fun MirrorRoom(
     var quoteFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
-    var pendingSearchFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var pendingRoomFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
     var quoteThreadScope by remember(repository, groupId, viewerId) {
@@ -831,10 +831,12 @@ internal fun MirrorRoom(
                     readWindow.isWindowFocused && readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
                     review.isCurrent()
             suspend fun carrierCurrent(): Boolean {
-                val id = review.carrierId ?: return current()
-                val stored = bound.observeMessage(groupId, id).first()
+                val id = review.carrierId
+                if (id == null && review.reviewedPinAt == null) return current()
+                val stored = bound.observeMessage(groupId, id ?: review.targetId).first()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                return current() && review.acceptsCarrier(stored)
+                return current() && if (id == null) review.acceptsTarget(stored, review.expectedRoot)
+                    else review.acceptsCarrier(stored)
             }
             try {
                 if (!carrierCurrent()) return@launch
@@ -893,8 +895,7 @@ internal fun MirrorRoom(
                 throw cancelled
             } catch (error: Exception) {
                 if (current()) sendError = if ((error as? app.pulse.domain.model.PulseApiException)?.status in setOf(403, 404, 410))
-                    "This message is no longer available." else if (review.isQuote) "Couldn’t open the quoted message. Tap it to retry."
-                    else "Couldn’t open this result. Go back to search to retry."
+                    "This message is no longer available." else "Couldn’t open this message. Open it again to retry."
             } finally {
                 if (quoteLoadRequest === request) { quoteLoadRequest = null; quoteOpenJob = null }
             }
@@ -908,10 +909,10 @@ internal fun MirrorRoom(
         val review = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId, carrier.id, carrier.topicId, targetId, proof.sourceRootId)
         if (review.acceptsCarrier(carrier)) openMirrorFocus(review)
     }
-    LaunchedEffect(roomSearchOpen, pendingSearchFocus) {
-        val review = pendingSearchFocus ?: return@LaunchedEffect
-        if (!roomSearchOpen) {
-            pendingSearchFocus = null
+    LaunchedEffect(roomSearchOpen, pinnedOpen, pendingRoomFocus) {
+        val review = pendingRoomFocus ?: return@LaunchedEffect
+        if (!roomSearchOpen && !pinnedOpen) {
+            pendingRoomFocus = null
             openMirrorFocus(review)
         }
     }
@@ -3671,7 +3672,7 @@ internal fun MirrorRoom(
                 val epoch = bound?.attachmentSessionKey()
                 if (bound != null && epoch != null && hit.conversationId == groupId &&
                     (activeTopicId == null || hit.topicId == activeTopicId) && hit.isLiveRoomSearchHit()) {
-                    pendingSearchFocus = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId,
+                    pendingRoomFocus = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId,
                         null, hit.topicId, hit.id, hit.threadRootId)
                     roomSearchOpen = false
                 }
@@ -3681,9 +3682,23 @@ internal fun MirrorRoom(
     }
     // R64 - pinned messages: live server list with unpin.
     if (pinnedOpen) {
+        val pinnedBinding = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+            repository.boundRoomQuotes(groupId)
+        }
         MirrorPinnedSheet(
             messages = messages,
             fetchPinned = fetchPinned,
+            onOpen = { message ->
+                val signed = pinnedBinding
+                val epoch = signed?.attachmentSessionKey()
+                val stamp = message.pinnedAt
+                if (signed != null && epoch != null && stamp != null &&
+                    message.conversationId == groupId && !message.viewOnce && !message.isDeleted) {
+                    pendingRoomFocus = MirrorRoomQuoteReview(signed, epoch, groupId, viewerId, activeTopicId,
+                        null, message.topicId, message.id, message.threadRootId, reviewedPinAt = stamp)
+                    pinnedOpen = false
+                }
+            },
             onUnpin = { id ->
                 if (maskHoldsComposer()) Result.failure(IllegalStateException("End your mask before changing pins."))
                 else onUnpinMessage(id)
@@ -4357,6 +4372,7 @@ private fun MirrorPinnedSheet(
     messages: List<Message>,
     fetchPinned: suspend () -> List<Message>,
     onUnpin: suspend (Message) -> Result<Unit>,
+    onOpen: (Message) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var pinned by remember { mutableStateOf<List<Message>?>(null) }
@@ -4419,9 +4435,11 @@ private fun MirrorPinnedSheet(
                             Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Column(Modifier.weight(1f)) {
+                            Column(Modifier.weight(1f).heightIn(min = 44.dp)
+                                .clickable(enabled = busy.isEmpty() && !message.anon && !message.hasUnrevealedMask,
+                                    role = Role.Button, onClickLabel = "Open pinned message") { onOpen(message) }) {
                                 Text(
-                                    message.interactionPreview ?: message.body.ifBlank { "Photo" },
+                                    message.interactionPreview ?: message.body.ifBlank { "Attachment" },
                                     color = BotanicalChrome.glyph(MirrorArt.TextSoft),
                                     fontSize = 13.sp,
                                     maxLines = 2,
@@ -4431,9 +4449,9 @@ private fun MirrorPinnedSheet(
                             }
                             Box(
                                 Modifier
-                                    .size(32.dp)
+                                    .size(44.dp)
                                     .clip(CircleShape)
-                                    .clickable(enabled = busy.isEmpty()) {
+                                    .clickable(enabled = busy.isEmpty(), role = Role.Button, onClickLabel = "Remove reviewed pin") {
                                         busy = busy + message.id
                                         scope.launch {
                                             try {
@@ -5339,8 +5357,10 @@ private fun Message.canOpenMirrorQuote(now: Long = System.currentTimeMillis()): 
 private data class MirrorRoomQuoteReview(
     val repository: PulseRepository, val session: String, val room: String, val viewer: String,
     val selectedTopic: String?, val carrierId: String?, val carrierTopic: String?, val targetId: String, val expectedRoot: String?,
+    val reviewedPinAt: String? = null,
 ) {
     val isQuote: Boolean get() = carrierId != null
+    val title: String get() = if (isQuote) "Quoted message" else if (reviewedPinAt != null) "Pinned message" else "Search result"
     fun acceptsRoot(root: String?): Boolean = (isQuote && expectedRoot == null) || expectedRoot == root
     fun isCurrent(): Boolean = repository.attachmentSessionKey() == session && repository.viewerId == viewer
     fun acceptsCarrier(message: Message?): Boolean = message != null && message.id == carrierId &&
@@ -5352,6 +5372,7 @@ private data class MirrorRoomQuoteReview(
     fun acceptsTarget(message: Message?, parent: String?): Boolean = message != null && message.id == targetId &&
         message.conversationId == room && message.topicId == carrierTopic && message.threadRootId == parent &&
         !message.isDeleted && !message.anon && !message.hasUnrevealedMask &&
+        (reviewedPinAt == null || (message.pinnedAt == reviewedPinAt && !message.viewOnce)) &&
         message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } != true
 }
 
@@ -5377,7 +5398,7 @@ private fun MirrorFocusedQuoteDialog(review: MirrorRoomQuoteReview, active: Bool
     androidx.compose.material3.AlertDialog(
         onDismissRequest = close,
         properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
-        title = { Text(if (review.isQuote) "Quoted message" else "Search result") },
+        title = { Text(review.title) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (current == null) Text("This message is unavailable.")

@@ -2273,7 +2273,8 @@ struct MirrorRoomView: View {
     @State private var threadPresentation: MirrorThreadDestination?
     @State private var quoteDestination: MirrorQuoteReview?
     @State private var searchRoomScope: ReviewedRoomMediaScope?
-    @State private var pendingSearchFocus: MirrorQuoteReview?
+    @State private var pinnedRoomScope: ReviewedRoomMediaScope?
+    @State private var pendingRoomFocus: MirrorQuoteReview?
     @State private var quoteOpenRequest: UUID?
     @State private var quoteOpenTask: Task<Void, Never>?
     @State private var quoteJump: MirrorQuoteJump?
@@ -2302,8 +2303,10 @@ struct MirrorRoomView: View {
         let carrierTopic: String?
         let targetID: String
         let expectedRootID: String?
+        var reviewedPinAt: String? = nil
 
         var isQuote: Bool { carrierID != nil }
+        var title: String { isQuote ? "Quoted message" : reviewedPinAt == nil ? "Search result" : "Pinned message" }
 
         func acceptsRoot(_ root: String?) -> Bool {
             isQuote && expectedRootID == nil || expectedRootID == root
@@ -2673,7 +2676,7 @@ struct MirrorRoomView: View {
                     onDismiss: { menuOpen = false },
                     onRoomInfo: { menuOpen = false; activeSheet = .info },
                     onSearch: beginMirrorRoomSearch,
-                    onPinned: { menuOpen = false; activeSheet = .pinned },
+                    onPinned: beginMirrorPins,
                     onMute: { preset in
                         menuOpen = false
                         setRoomMuted(until: preset)
@@ -2713,6 +2716,8 @@ struct MirrorRoomView: View {
                 locationReview: locationReview,
                 searchScope: searchRoomScope,
                 onSearchResult: selectMirrorSearchResult,
+                pinnedScope: pinnedRoomScope,
+                onOpenPin: selectMirrorPinnedMessage,
                 canShareLocation: { activeSheet == .location && !anonNext && ChatLocationPrivacy.allowed },
                 onInsertDraft: { text in
                     draft = text
@@ -2834,7 +2839,7 @@ struct MirrorRoomView: View {
         .onChange(of: session.isForeground) { _, active in
             if !active {
                 clearOneTimePresentation(); cancelMirrorQuoteOpen()
-                if activeSheet == .search { activeSheet = nil }
+                if activeSheet == .search || activeSheet == .pinned { activeSheet = nil }
             }
         }
         .onChange(of: session.activeRoomId) { _, room in
@@ -3182,7 +3187,7 @@ struct MirrorRoomView: View {
         quoteOpenRequest = nil
         quoteOpenTask?.cancel()
         quoteOpenTask = nil
-        if closePreview { quoteDestination = nil; pendingSearchFocus = nil }
+        if closePreview { quoteDestination = nil; pendingRoomFocus = nil }
     }
 
     private func beginMirrorRoomSearch() {
@@ -3199,14 +3204,34 @@ struct MirrorRoomView: View {
               let scope = searchRoomScope, selectedTopicId == scope.topic, scope.currentStore(session) != nil,
               hit.conversationId == scope.room, scope.topic == nil || hit.topicId == scope.topic,
               !hit.id.isEmpty, !hit.id.hasPrefix("local_"), hit.isVisibleSearchHit() else { return }
-        pendingSearchFocus = MirrorQuoteReview(roomView: scope, carrierID: nil, carrierTopic: hit.topicId,
+        pendingRoomFocus = MirrorQuoteReview(roomView: scope, carrierID: nil, carrierTopic: hit.topicId,
                                                targetID: hit.id, expectedRootID: hit.parentId)
         activeSheet = nil
     }
 
+    private func beginMirrorPins() {
+        menuOpen = false
+        guard quoteDestination == nil, threadPresentation == nil, !recording,
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID, topic: selectedTopicId) else { return }
+        cancelMirrorQuoteOpen()
+        pinnedRoomScope = scope
+        activeSheet = .pinned
+    }
+
+    private func selectMirrorPinnedMessage(_ message: WireChatMessage) {
+        guard activeSheet == .pinned, scenePhase == .active, session.isForeground,
+              let scope = pinnedRoomScope, selectedTopicId == scope.topic, let store = scope.currentStore(session),
+              message.conversationId == scope.room, !message.id.hasPrefix("local_"), let pin = message.pinnedAt,
+              PulseRemediationLogic.isVisiblePreview(message),
+              let current = try? store.message(id: message.id), current.pinnedAt == pin else { return }
+        pendingRoomFocus = MirrorQuoteReview(roomView: scope, carrierID: nil, carrierTopic: message.topicId,
+            targetID: message.id, expectedRootID: message.parentId, reviewedPinAt: pin)
+        activeSheet = nil
+    }
+
     private func finishMirrorRoomSheet() {
-        let next = pendingSearchFocus
-        pendingSearchFocus = nil; searchRoomScope = nil
+        let next = pendingRoomFocus
+        pendingRoomFocus = nil; searchRoomScope = nil; pinnedRoomScope = nil
         if let next { openMirrorFocusedMessage(next) }
     }
 
@@ -3214,6 +3239,11 @@ struct MirrorRoomView: View {
         guard scenePhase == .active, session.isForeground, selectedTopicId == review.roomView.topic,
               let store = review.roomView.currentStore(session, requireVisible: visible),
               (try? store.isDmRetired(review.roomView.room)) == false else { return nil }
+        if let pin = review.reviewedPinAt {
+            guard let target = try? store.message(id: review.targetID), target.conversationId == review.roomView.room,
+                  target.pinnedAt == pin, target.topicId == review.carrierTopic, target.parentId == review.expectedRootID,
+                  PulseRemediationLogic.isVisiblePreview(target) else { return nil }
+        }
         guard let carrierID = review.carrierID else { return store }
         guard let carrier = try? store.message(id: carrierID), mirrorRootIsLive(carrier), carrier.topicId == review.carrierTopic,
               let quote = carrier.replyTo, quote.id == review.targetID, quote.quoteVersion == 1,
@@ -3225,7 +3255,8 @@ struct MirrorRoomView: View {
     private func mirrorQuotedTarget(_ review: MirrorQuoteReview, in store: PulseStore, parent: String?) -> WireChatMessage? {
         guard let row = try? store.message(id: review.targetID), row.conversationId == review.roomView.room,
               row.topicId == review.carrierTopic, row.parentId == parent, row.deletedAt == nil,
-              row.mask == nil, row.anon != true, PulseRemediationLogic.isAlive(row.expiresAt) else { return nil }
+              row.mask == nil, row.anon != true, PulseRemediationLogic.isAlive(row.expiresAt),
+              review.reviewedPinAt == nil || (row.pinnedAt == review.reviewedPinAt && row.viewOnce != true) else { return nil }
         return row
     }
 
@@ -3251,7 +3282,7 @@ struct MirrorRoomView: View {
                         .foregroundStyle(.secondary).padding()
                 }
             }
-            .navigationTitle(review.isQuote ? "Quoted message" : "Search result")
+            .navigationTitle(review.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -3302,7 +3333,8 @@ struct MirrorRoomView: View {
                 guard let found = page.messages.first(where: { $0.id == review.targetID }),
                       found.topicId == review.carrierTopic, found.deletedAt == nil,
                       found.mask == nil, found.anon != true, PulseRemediationLogic.isAlive(found.expiresAt),
-                      review.acceptsRoot(page.threadId) else {
+                      review.acceptsRoot(page.threadId),
+                      review.reviewedPinAt == nil || (found.pinnedAt == review.reviewedPinAt && found.viewOnce != true) else {
                     session.toasts.show("This message is no longer available.")
                     return
                 }
@@ -3343,8 +3375,7 @@ struct MirrorRoomView: View {
                 guard current() else { return }
                 let status = (error as? PulseAPIClient.Failure)?.status
                 session.toasts.show([403, 404, 410].contains(status ?? 0) ?
-                    "This message is no longer available." : (review.isQuote ? "Couldn’t open the quoted message. Tap it to retry." :
-                    "Couldn’t open this result. Go back to search to retry."))
+                    "This message is no longer available." : "Couldn’t open this message. Open it again to retry.")
             }
         }
     }
@@ -4913,6 +4944,8 @@ struct MirrorRoomSheetView: View {
     var locationReview: ReviewedRoomMediaScope?
     var searchScope: ReviewedRoomMediaScope?
     var onSearchResult: (WireSearchMessage) -> Void = { _ in }
+    var pinnedScope: ReviewedRoomMediaScope?
+    var onOpenPin: (WireChatMessage) -> Void = { _ in }
     var canShareLocation: () -> Bool = { false }
     var onInsertDraft: (String) -> Void = { _ in }
     var onSent: () -> Void = {}
@@ -4992,22 +5025,26 @@ struct MirrorRoomSheetView: View {
                         }
                         ForEach(pins, id: \.id) { message in
                             HStack(alignment: .top, spacing: 8) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(message.content ?? "Photo")
-                                        .font(.system(size: 13)).foregroundColor(MirrorArt.textSoft).lineLimit(2)
-                                    Text(MirrorRowTime.short(message.createdAt))
-                                        .font(.system(size: 10)).foregroundColor(MirrorArt.faint)
-                                }
-                                Spacer(minLength: 0)
-                                Button {
-                                    Task {
-                                        await unpin(message)
-                                    }
-                                } label: {
-                                    Image(systemName: "pin.slash").font(.system(size: 13)).foregroundColor(MirrorArt.dim)
-                                        .frame(width: 32, height: 32)
+                                Button { onOpenPin(message) } label: {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(WireConversationSummary.preview(of: message))
+                                            .font(.system(size: 13)).foregroundColor(MirrorArt.textSoft).lineLimit(2)
+                                        Text(MirrorRowTime.short(message.createdAt))
+                                            .font(.system(size: 10)).foregroundColor(MirrorArt.faint)
+                                    }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                        .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityHint("Opens the currently pinned message")
+                                .disabled(pinBusy || message.mask != nil || message.anon == true)
+                                Button {
+                                    Task { await unpin(message) }
+                                } label: {
+                                    Image(systemName: "pin.slash").font(.system(size: 13)).foregroundColor(MirrorArt.dim)
+                                        .frame(width: 44, height: 44)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Remove reviewed pin")
                                 .disabled(pinBusy)
                             }
                             .padding(.horizontal, 8).padding(.vertical, 6)
@@ -5095,23 +5132,19 @@ struct MirrorRoomSheetView: View {
     }
 
     private func loadPins() async {
-        guard !pinBusy else { return }
-        let ticket = UUID(), epoch = session.sessionGeneration, watermark = session.messageRevision
-        let client = session.api, store = session.store
-        let snapshotRequest = store?.beginMessageSnapshot()
+        guard session.ready, !pinBusy, let scope = pinnedScope, let store = scope.currentStore(session) else { return }
+        let epoch = session.sessionGeneration, ticket = UUID(), watermark = session.messageRevision
+        let client = session.api
+        let snapshotRequest = store.beginMessageSnapshot()
         pinRequest = ticket
         pinEpoch = epoch
         pinError = nil
         do {
             let fresh = try await client.pinnedMessages(conversationId: row.id, userId: client.userId)
-            guard !Task.isCancelled, pinRequest == ticket, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            guard !Task.isCancelled, pinRequest == ticket, scope.currentStore(session) === store else { return }
             let changed = session.changedMessageIDs(since: watermark)
-            if let store, let snapshotRequest {
-                pinned = try store.applyPinSnapshot(conversationId: row.id, messages: fresh,
-                    excluding: changed, snapshotRequest: snapshotRequest).pins
-            } else {
-                pinned = fresh.filter { !changed.contains($0.id) }
-            }
+            pinned = try store.applyPinSnapshot(conversationId: row.id, messages: fresh,
+                excluding: changed, snapshotRequest: snapshotRequest).pins
             reconcilePins()
         } catch {
             guard !Task.isCancelled, pinRequest == ticket, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
@@ -5120,7 +5153,7 @@ struct MirrorRoomSheetView: View {
     }
 
     private func unpin(_ message: WireChatMessage) async {
-        guard !pinBusy else { return }
+        guard !pinBusy, let scope = pinnedScope, scope.currentStore(session) != nil else { return }
         pinBusy = true
         pinRequest = UUID() // A pending GET must not restore this selection.
         let epoch = session.sessionGeneration
