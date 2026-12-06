@@ -2217,6 +2217,8 @@ public final class PulseSession: ObservableObject {
            roomUnavailable: { [weak self] room in self?.voiceRooms?.nativeRoomUnavailable(room) },
            moderationUnconfirmed: { [weak self] room, event in
                self?.voiceRooms?.stageChangeUnconfirmed(room: room, ending: event == "stage:end", claiming: event == "stage:claim")
+           }, stageAttendanceUnavailable: { [weak self] room in
+               self?.voiceRooms?.nativeStageAttendanceUnavailable(room)
            })
         nativeRoomRelay = rooms
         defer {

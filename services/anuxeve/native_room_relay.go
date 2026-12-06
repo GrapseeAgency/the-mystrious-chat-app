@@ -5,6 +5,7 @@ import (
  "database/sql"
  "encoding/base64"
  "encoding/json"
+ "errors"
  "math"
  "net/http"
  "sort"
@@ -17,6 +18,8 @@ import (
 
 // The native deployment owns one ephemeral relay process. Neither positions,
 // captions nor PCM are persisted. A restart invalidates admission and PTT.
+var nativeStageAttendanceRetired = errors.New("only this stage attendance ended")
+
 const (
  relaySeatTTL = 24*time.Second
  relayRetiredTTL = 2*time.Minute
@@ -170,13 +173,25 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
   return "",false,fail(400,"Invalid live audio plane.")
  }
  p:=h.seats[owner]
- if c.Restore&&(p==nil||!p.stage||p.stageEnded){
-  return "",false,fail(410,"Stage attendance ended. Join it again explicitly.")
- }
  if p!=nil&&(p.room!=room||p.attempt!=c.Attempt||p.session!=session){
   // No ambiguous retry can silently replace a current seat. Clients leave
   // before switching; an uncertain or disconnected old seat expires.
   return "",false,fail(409,"Leave the current live room before joining another.")
+ }
+ if c.Restore&&p==nil{
+  return "",false,fail(410,"Stage attendance ended. Join it again explicitly.")
+ }
+ if c.Restore&&(!p.stage||p.stageEnded){
+  if c.Order==0||c.Order<p.control{return "",false,fail(409,"Stage recovery was superseded.")}
+  if p.stageEnded{
+   p.stage,p.stageEnded,p.voice,p.talking,p.speaker,p.gate=false,false,false,false,false,0
+   p.hand,p.talkAt=time.Time{},time.Time{}
+   p.voiceGeneration++;p.stageRevision++
+   h.rooms[p.room].signal()
+  }
+  keepsOtherMode:=p.voice||p.space
+  if !keepsOtherMode{h.retireLocked(p,now)}
+  return h.instance,keepsOtherMode,nativeStageAttendanceRetired
  }
  if p==nil{
   if c.Event=="voice:join"&&c.Plane=="stage"{return "",false,fail(409,"Join the stage before opening its audio.")}
@@ -344,8 +359,10 @@ func (s *server) nativeRoomRelayIntent(w http.ResponseWriter,r *http.Request)err
   c.Instance==""&&!nativeRelayJoin(c.Event)||c.Order>1<<53{
   return fail(400,"Invalid live room operation.")
  }
- instance,active,err:=s.roomRelay.apply(room,owner,session,lease,c,time.Now());if err!=nil{return err}
- respond(w,200,map[string]any{"version":1,"ownerId":owner,"conversationId":room,"attempt":c.Attempt,"instance":instance,"event":c.Event,"order":c.Order,"active":active,"voicePlaneVersion":1,"stageHostReviewVersion":1})
+ instance,active,err:=s.roomRelay.apply(room,owner,session,lease,c,time.Now())
+ stageRetired:=errors.Is(err,nativeStageAttendanceRetired)
+ if err!=nil&&!stageRetired{return err}
+ respond(w,200,map[string]any{"version":1,"ownerId":owner,"conversationId":room,"attempt":c.Attempt,"instance":instance,"event":c.Event,"order":c.Order,"active":active,"voicePlaneVersion":1,"stageHostReviewVersion":1,"stageRetired":stageRetired})
  return nil
 }
 

@@ -741,6 +741,18 @@ public final class VoiceRoomSessionModel: ObservableObject {
         }
     }
 
+    func nativeStageAttendanceUnavailable(_ room: String) {
+        guard ownsSession, stage.joined, stage.conversationId == room else { return }
+        clearStageEnd()
+        revokeStageMicrophone()
+        stage.leave()
+        if voice.conversationId == room {
+            if voice.userJoinedVoice { emitVoiceJoin(conversationId: room) }
+            else { releaseVoiceSeat(sendRemote: false) }
+        }
+        liveRoomIssue = "Your Stage connection ended. Join it again to listen."
+    }
+
     private func finishStageTeardown(toast: String) {
         clearStageEnd()
         let seatConversationId = stage.conversationId
@@ -970,9 +982,9 @@ public final class VoiceRoomSessionModel: ObservableObject {
 
     /// The seat existed only for a stage/space context - release without
     /// touching the user's voice-room intent.
-    private func releaseVoiceSeat() {
+    private func releaseVoiceSeat(sendRemote: Bool = true) {
         invalidateAudioAttempt()
-        if let conversation = voice.conversationId {
+        if sendRemote, let conversation = voice.conversationId {
             emitRoom(.voiceLeave, VoiceRoomWire.voiceLeave(conversationId: conversation))
         }
         voice.leave()

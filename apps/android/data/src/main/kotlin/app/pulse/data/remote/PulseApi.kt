@@ -2842,7 +2842,8 @@ class PulseApi(
             put("event", event); put("attempt", attempt); put("order", order)
             if (instance != null) put("instance", instance)
         }) {
-            PulseJson.decodeFromString(GoRoomAck.serializer(), it).confirmed(owner, room, attempt, instance, event, order)
+            PulseJson.decodeFromString(GoRoomAck.serializer(), it).confirmed(owner, room, attempt, instance, event, order,
+                restoringStage = fields["restore"] == JsonPrimitive(true))
         }
 
     internal suspend fun goRoomFeed(room: String, owner: String, attempt: String, instance: String, after: Long, revision: Long, skipBacklog: Boolean): PulseResult<GoRoomPage> =

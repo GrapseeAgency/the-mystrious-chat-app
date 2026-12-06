@@ -4396,7 +4396,10 @@ public struct PulseAPIClient: Sendable {
         let data = try await postRaw("/api/v2/native-rooms/\(q(room))/intent", body: body, rejectsRedirects: true)
         guard let ack = try? decoder.decode(GoRoomAck.self, from: data), ack.version == 1,
               ack.voicePlaneVersion == nil || ack.voicePlaneVersion == 1,
-              ack.stageHostReviewVersion == nil || ack.stageHostReviewVersion == 1, ack.ownerId == userId,
+              ack.stageHostReviewVersion == nil || ack.stageHostReviewVersion == 1,
+              ack.stageRetired != true || (name == "stage:join" && instance != nil &&
+                  fields["restore"] as? Bool == true && ack.stageHostReviewVersion == 1),
+              ack.ownerId == userId,
               ack.conversationId == room, ack.attempt == attempt, ack.event == name, ack.order == order,
               ack.instance.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil,
               instance == nil || instance == ack.instance else {

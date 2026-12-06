@@ -6,6 +6,7 @@ struct GoRoomAck: Decodable, Sendable {
     let active: Bool
     let voicePlaneVersion: Int?
     let stageHostReviewVersion: Int?
+    let stageRetired: Bool?
 }
 
 struct GoRoomPage: Sendable, Decodable {
@@ -150,6 +151,7 @@ final class PulseGoRoomRelay {
     private let transmitDenied: (String) -> Void
     private let moderationUnconfirmed: (String, String) -> Void
     private let roomUnavailable: (String) -> Void
+    private let stageAttendanceUnavailable: (String) -> Void
     private var active: Seat?
     private var controls: [Intent] = []
     private var audio: [Audio] = []
@@ -162,7 +164,8 @@ final class PulseGoRoomRelay {
     init(client: PulseAPIClient, current: @escaping () -> Bool, foreground: @escaping () -> Bool,
          connection: @escaping (Bool) -> Void, emit: @escaping (PulseSocketClient.Signal) -> Void,
          transmitDenied: @escaping (String) -> Void, roomUnavailable: @escaping (String) -> Void,
-         moderationUnconfirmed: @escaping (String, String) -> Void) {
+         moderationUnconfirmed: @escaping (String, String) -> Void,
+         stageAttendanceUnavailable: @escaping (String) -> Void) {
         self.client = client
         self.current = current
         self.foreground = foreground
@@ -171,6 +174,7 @@ final class PulseGoRoomRelay {
         self.transmitDenied = transmitDenied
         self.roomUnavailable = roomUnavailable
         self.moderationUnconfirmed = moderationUnconfirmed
+        self.stageAttendanceUnavailable = stageAttendanceUnavailable
     }
 
     private var canUse: Bool { !stopped && current() && foreground() }
@@ -331,6 +335,17 @@ final class PulseGoRoomRelay {
         }
     }
 
+    private func retireStage(_ seat: Seat) {
+        let requested = seat.wanted.removeValue(forKey: "stage") != nil
+        if seat.wanted["voice"]?["plane"] as? String == "stage" { seat.wanted["voice"] = nil }
+        seat.confirmedStagePlane = false
+        seat.gate = 0
+        audio.removeAll()
+        controls.removeAll { $0.room == seat.room && ($0.event.hasPrefix("stage:") ||
+            ($0.event == "voice:join" && $0.fields["plane"] as? String == "stage")) }
+        if requested { stageAttendanceUnavailable(seat.room) }
+    }
+
     private func process(_ work: Intent) async {
         let kind = String(work.event.prefix(while: { $0 != ":" }))
         let joins = work.event.hasSuffix(":join")
@@ -350,8 +365,12 @@ final class PulseGoRoomRelay {
         }
         let restoringStage = work.event == "stage:join" && work.fields["restore"] as? Bool == true
         if restoringStage && (seat.instance == nil || !seat.confirmedStagePlane) {
-            readiness(false)
-            roomUnavailable(work.room)
+            retireStage(seat)
+            if seat.wanted.isEmpty {
+                active = nil
+                reader?.cancel(); reader = nil
+                readiness(canUse && chatReachable)
+            }
             return
         }
         if work.event == "voice:ptt", work.fields["on"] as? Bool == true, work.press != lastPress { return }
@@ -369,7 +388,8 @@ final class PulseGoRoomRelay {
             seat.instance = reply.instance
             seat.voicePlaneVersion = seat.voicePlaneVersion || reply.voicePlaneVersion == 1
             seat.reviewedStageHost = seat.reviewedStageHost || reply.stageHostReviewVersion == 1
-            if work.event == "stage:join" { seat.confirmedStagePlane = true }
+            if work.event == "stage:join" { seat.confirmedStagePlane = reply.stageRetired != true }
+            if reply.stageRetired == true { retireStage(seat) }
             if work.event == "stage:leave" { seat.confirmedStagePlane = false }
             if work.event == "voice:ptt", work.press == lastPress, work.fields["on"] as? Bool == true, canUse {
                 seat.gate = order
@@ -413,6 +433,13 @@ final class PulseGoRoomRelay {
         original.rejoins += 1
         let seat: Seat
         if status == 410 {
+            retireStage(original)
+            if original.wanted.isEmpty {
+                active = nil
+                reader?.cancel(); reader = nil
+                readiness(canUse && chatReachable)
+                return
+            }
             seat = Seat(original.room)
             seat.wanted = original.wanted; seat.rejoins = original.rejoins
             active = seat

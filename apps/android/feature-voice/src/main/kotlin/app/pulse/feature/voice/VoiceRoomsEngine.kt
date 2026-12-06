@@ -163,6 +163,7 @@ class VoiceRoomsEngine @Inject constructor(
                             else -> "Stage change not confirmed. Review the current roster before trying again."
                         }
                     }
+                    is PulseEvent.StageAttendanceUnavailable -> onStageAttendanceUnavailable(event.conversationId)
                     is PulseEvent.LiveRoomUnavailable -> {
                         val cid = event.conversationId
                         val current = _surface.value
@@ -397,9 +398,9 @@ class VoiceRoomsEngine @Inject constructor(
         if (hasAudioRoom) startRoomService()
     }
 
-    private fun releaseAudioSeat(cid: String) {
+    private fun releaseAudioSeat(cid: String, sendRemote: Boolean = true) {
         val api = sessionRepo
-        scope.launch { runCatching { api.emitVoiceLeave(cid) } }
+        if (sendRemote) scope.launch { runCatching { api.emitVoiceLeave(cid) } }
         audioGeneration++
         serviceToken = null
         audio.teardown()
@@ -635,7 +636,7 @@ class VoiceRoomsEngine @Inject constructor(
 
     fun leaveStage(conversationId: String) = exitStage(conversationId, ended = false)
 
-    private fun exitStage(conversationId: String, ended: Boolean, resumeVoice: Boolean = true) {
+    private fun exitStage(conversationId: String, ended: Boolean, resumeVoice: Boolean = true, localOnly: Boolean = false) {
         if (!seats.stageJoined || seats.roomId != conversationId) return
         clearStageEnd()
         cancelPtt()
@@ -648,13 +649,13 @@ class VoiceRoomsEngine @Inject constructor(
         scope.launch {
             if (!ownsAccount(api, epoch)) return@launch
             // Native transport already queues stage:leave on a confirmed remote ending.
-            if (!ended) runCatching { api.emitStageLeave(conversationId) }
+            if (!ended && !localOnly) runCatching { api.emitStageLeave(conversationId) }
             if (!lastSeat && resumeVoice && ownsAccount(api, epoch) &&
                 seats.roomId == conversationId && seats.voiceJoined && !seats.stageJoined) {
                 runCatching { api.emitScopedRoomVoiceJoin(conversationId, me, stage = false) }
             }
         }
-        if (lastSeat) releaseAudioSeat(conversationId)
+        if (lastSeat) releaseAudioSeat(conversationId, sendRemote = !localOnly)
         _microphoneEnabled.value = false
         captionGeneration++; captions.clear()
         if (hasAudioRoom) startRoomService()
@@ -769,6 +770,13 @@ class VoiceRoomsEngine @Inject constructor(
                 is StageRoomStateMachine.Effect.EmitHand -> Unit // not produced by dispatchState
             }
         }
+    }
+
+    private fun onStageAttendanceUnavailable(room: String) {
+        if (!seats.stageJoined || seats.roomId != room) return
+        // The host may still be live for other attendees. End only this admission.
+        exitStage(room, ended = false, localOnly = true)
+        _audioIssue.value = "Your Stage connection ended. Join it again to listen."
     }
 
     private fun onStageEnded(payload: app.pulse.protocol.StageEndedPayload) {

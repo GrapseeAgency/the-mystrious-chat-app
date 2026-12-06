@@ -100,6 +100,15 @@ internal class GoRoomRelay(
         var reader: Job? = null
         var backInForeground = available()
         fun update(value: Boolean?) { if (current()) readiness(value) }
+        suspend fun retireStage(seat: Seat) {
+            val requestedStage = seat.wanted.remove("stage") != null
+            val recoveringStageAudio = seat.wanted["voice"]?.get("plane")?.jsonPrimitive?.content == "stage"
+            if (recoveringStageAudio) seat.wanted.remove("voice")
+            seat.confirmedStagePlane = false
+            seat.gate = 0
+            audioLane.incrementAndGet()
+            if (requestedStage) deliver(PulseEvent.StageAttendanceUnavailable(seat.room))
+        }
         fun startReader(seat: Seat) {
             reader?.cancel()
             reader = launch { read(seat) }
@@ -127,7 +136,7 @@ internal class GoRoomRelay(
                 seat.instance = result.value.instance
                 seat.voicePlaneVersion = seat.voicePlaneVersion || result.value.voicePlaneVersion == 1
                 seat.reviewedStageHost = seat.reviewedStageHost || result.value.stageHostReviewVersion == 1
-                if (event == "stage:join") seat.confirmedStagePlane = true
+                if (event == "stage:join") seat.confirmedStagePlane = !result.value.stageRetired
                 if (event == "stage:leave") seat.confirmedStagePlane = false
                 if (isPtt && available() && press == latestPress.get() && fields["on"]?.jsonPrimitive?.content == "true") seat.gate = order
             }
@@ -199,6 +208,7 @@ internal class GoRoomRelay(
                         if (active !== seat || !current()) continue
                         when (response) {
                             is PulseResult.Success -> {
+                                if (response.value.stageRetired) retireStage(seat)
                                 if (!response.value.active) {
                                     seat.gate = 0
                                     active = null
@@ -230,8 +240,14 @@ internal class GoRoomRelay(
                             deliver(PulseEvent.LiveRoomUnavailable(old.room))
                             continue
                         }
-                        val seat = if (work.status == 410) Seat(old.room).also {
-                            it.wanted.putAll(old.wanted); it.rejoin = old.rejoin; active = it
+                        val seat = if (work.status == 410) {
+                            retireStage(old)
+                            if (old.wanted.isEmpty()) {
+                                active = null; reader?.cancel(); update(null); continue
+                            }
+                            Seat(old.room).also {
+                                it.wanted.putAll(old.wanted); it.rejoin = old.rejoin; active = it
+                            }
                         } else old
                         seat.rejoin++
                         // Stage membership is confirmed before opening its audio
@@ -241,11 +257,18 @@ internal class GoRoomRelay(
                             val wanted = seat.wanted[kind] ?: continue
                             val fields = if (kind == "stage") JsonObject(wanted + ("restore" to kotlinx.serialization.json.JsonPrimitive(true))) else wanted
                             when (val response = send(seat, "$kind:join", fields)) {
-                                is PulseResult.Success -> Unit
+                                is PulseResult.Success -> {
+                                    if (response.value.stageRetired) {
+                                        retireStage(seat)
+                                        if (!response.value.active) {
+                                            active = null; reader?.cancel(); update(null); break
+                                        }
+                                    }
+                                }
                                 is PulseResult.Failure -> { failure = response; break }
                             }
                         }
-                        if (failure == null && seat.instance != null) startReader(seat)
+                        if (failure == null && seat.instance != null && active === seat) startReader(seat)
                         else if (failure != null) {
                             val status = failure.status
                             launch { delay(500L * seat.rejoin); controls.trySend(Work.Recover(seat, status)) }

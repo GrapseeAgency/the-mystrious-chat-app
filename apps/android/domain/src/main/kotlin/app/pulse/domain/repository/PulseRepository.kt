@@ -154,6 +154,7 @@ sealed interface PulseEvent {
     /** A signed room transport did not accept this device's PTT admission. */
     data class VoiceTransmitDenied(val conversationId: String) : PulseEvent
     data class LiveRoomUnavailable(val conversationId: String) : PulseEvent
+    data class StageAttendanceUnavailable(val conversationId: String) : PulseEvent
     data class StageModerationUnconfirmed(val conversationId: String, val ending: Boolean = false, val claiming: Boolean = false) : PulseEvent
     /** S→C voice:chunk - one 250ms PCM frame from a peer (never from self). */
     data class VoiceChunk(val payload: VoiceChunkPayload) : PulseEvent

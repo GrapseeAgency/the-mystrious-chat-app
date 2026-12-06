@@ -15,7 +15,11 @@ audio frames are scoped to the exact participant incarnation. Expiry,
 authorization failure, network loss and process restart do not re-arm a mic.
 Rejoining fetches a fresh roster rather than playing missed audio. Restoring a native Stage retains only an already
 owned seat. Claim host is an explicit action bound to the vacancy and the
-requester's current Stage admission; a reconnect does not fill a vacancy. Ordinary
+requester's current Stage admission; a reconnect does not fill a vacancy.
+A signed restore receipt can retire only Stage attendance on a seat that
+still owns a different room mode. Loss of the shared admission does not
+recreate Stage or replay stage audio; independently requested modes can
+recover through their own joins. Ordinary
 voice and stage audio are different planes: crossing the stage boundary first
 retires the current audio generation, and a separate join must name the new
 plane once the signed relay acknowledges support. Leaving a stage cannot

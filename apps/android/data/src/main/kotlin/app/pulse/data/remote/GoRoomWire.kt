@@ -17,10 +17,12 @@ internal data class GoRoomAck(
     val attempt: String, val instance: String, val event: String, val order: Long, val active: Boolean,
     val voicePlaneVersion: Int? = null,
     val stageHostReviewVersion: Int? = null,
+    val stageRetired: Boolean = false,
 ) {
-    fun confirmed(owner: String, room: String, join: String, gateway: String?, name: String, number: Long) = apply {
+    fun confirmed(owner: String, room: String, join: String, gateway: String?, name: String, number: Long, restoringStage: Boolean = false) = apply {
         require(version == 1 && (voicePlaneVersion == null || voicePlaneVersion == 1) &&
-            (stageHostReviewVersion == null || stageHostReviewVersion == 1) && ownerId == owner && conversationId == room && attempt == join &&
+            (stageHostReviewVersion == null || stageHostReviewVersion == 1) &&
+            (!stageRetired || restoringStage && gateway != null && name == "stage:join" && stageHostReviewVersion == 1) && ownerId == owner && conversationId == room && attempt == join &&
             goRoomAttempt.matches(instance) && (gateway == null || instance == gateway) && event == name && order == number)
     }
 }
