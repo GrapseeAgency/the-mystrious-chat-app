@@ -6996,12 +6996,35 @@ class PulseRepositoryImpl constructor(
             override fun boundMessageNotificationProofs(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
             override suspend fun notificationMessageUnread(conversationId: String, messageId: String): Result<Boolean> =
                 signedMessageNotificationProof(binding, conversationId, messageId)
+            override suspend fun notificationMessagesUnread(
+                targets: List<app.pulse.domain.sync.MessageNotificationTarget>,
+            ): Result<List<Boolean>> = signedNotificationProofBatch(binding, targets)
         }
     }
 
     override suspend fun notificationMessageUnread(conversationId: String, messageId: String): Result<Boolean> {
         val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in notification session"))
         return signedMessageNotificationProof(binding, conversationId, messageId)
+    }
+
+    private suspend fun signedNotificationProofBatch(
+        binding: SignedGatewayBinding, targets: List<app.pulse.domain.sync.MessageNotificationTarget>,
+    ): Result<List<Boolean>> {
+        if (targets.size !in 1..32 || targets.distinct().size != targets.size) {
+            return Result.failure(IllegalArgumentException("Invalid notification proof batch."))
+        }
+        requireSignedRoomRead(binding)
+        val response = inSignedGateway(binding) { it.notificationMessagesUnread(binding.account.owner, targets) }
+        requireSignedRoomRead(binding)
+        if (response !is PulseResult.Failure || response.status != 404) return signedGatewayResult(response)
+
+        // Only a missing route permits fallback, never an invalid or partial receipt.
+        val legacy = ArrayList<Boolean>(targets.size)
+        for (target in targets) {
+            val proof = signedMessageNotificationProof(binding, target.conversationId, target.messageId)
+            legacy.add(proof.getOrElse { return Result.failure(it) })
+        }
+        return Result.success(legacy)
     }
 
     private suspend fun signedMessageNotificationProof(

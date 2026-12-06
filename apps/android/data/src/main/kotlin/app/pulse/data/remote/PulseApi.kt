@@ -1152,6 +1152,29 @@ class PulseApi(
         }
     }
 
+    suspend fun notificationMessagesUnread(
+        userId: String, targets: List<app.pulse.domain.sync.MessageNotificationTarget>,
+    ): PulseResult<List<Boolean>> {
+        val inputs = kotlinx.serialization.json.JsonArray(targets.map {
+            jsonOf("conversationId" to it.conversationId, "messageId" to it.messageId)
+        })
+        val body = JsonObject(mapOf("userId" to JsonPrimitive(userId), "targets" to inputs))
+        return post("/api/v2/notifications/message-state", body, timeoutMillis = 6_000) { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject
+            val proofs = root?.get("proofs") as? kotlinx.serialization.json.JsonArray
+            requireReadContract(root?.get("notificationBatchVersion") == JsonPrimitive(1) &&
+                root?.get("userId") == JsonPrimitive(userId) && proofs?.size == targets.size)
+            checkNotNull(proofs).zip(targets).map { (proof, target) ->
+                val fields = proof as? JsonObject
+                val unread = fields?.get("messageUnread")
+                requireReadContract(fields?.get("conversationId") == JsonPrimitive(target.conversationId) &&
+                    fields?.get("messageId") == JsonPrimitive(target.messageId) &&
+                    (unread == JsonPrimitive(true) || unread == JsonPrimitive(false)))
+                unread == JsonPrimitive(true)
+            }
+        }
+    }
+
     suspend fun captureReadIntent(conversationId: String, userId: String): PulseResult<String> =
         get("/api/conversations/${java.net.URLEncoder.encode(conversationId, "UTF-8")}/read-intent?userId=${java.net.URLEncoder.encode(userId, "UTF-8")}", fresh = true) { raw ->
             val strict = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }

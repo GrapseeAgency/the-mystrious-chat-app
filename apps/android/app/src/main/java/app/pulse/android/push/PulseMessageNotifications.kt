@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.Build
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.domain.sync.MessageNotificationIdentity
+import app.pulse.domain.sync.MessageNotificationTarget
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -52,29 +53,42 @@ object PulseMessageNotifications {
         val alerts = runCatching { manager.activeNotifications.toList() }.getOrElse { return false }
         var complete = true
         val clearedConversations = mutableSetOf<String>()
-        for (alert in alerts) {
+        val scoped = alerts.mapNotNull { alert ->
+            val identity = MessageNotificationIdentity.parse(alert.tag) ?: return@mapNotNull null
+            if (identity.ownerId != owner || identity.gatewayKey != gateway) return@mapNotNull null
+            MessageNotificationTarget(identity.conversationId, identity.messageId) to alert
+        }.groupBy({ it.first }, { it.second })
+        for (targets in scoped.keys.chunked(32)) {
             currentCoroutineContext().ensureActive()
             if (!isCurrent() || !proofIsCurrent()) return false
-            val identity = MessageNotificationIdentity.parse(alert.tag) ?: continue
-            if (identity.ownerId != owner || identity.gatewayKey != gateway) continue
-            val unread = proofApi.notificationMessageUnread(identity.conversationId, identity.messageId).getOrNull()
-            if (unread == null) complete = false
-            if (unread == false) {
-                currentCoroutineContext().ensureActive()
-                if (!isCurrent() || !proofIsCurrent()) return false
-                // A same-tag replacement is a new delivery, even if it is
-                // for the same message. Check and cancel under our posting lock.
-                val cleared = synchronized(this) {
-                    if (!proofIsCurrent()) return@synchronized false
-                    val latest = runCatching { manager.activeNotifications.toList() }.getOrNull()
-                        ?: return@synchronized false
-                    val candidate = latest.firstOrNull { it.tag == alert.tag && it.id == alert.id }
-                    if (candidate != null && candidate.postTime != alert.postTime) return@synchronized false
-                    if (candidate != null) manager.cancel(alert.tag, alert.id)
-                    true
-                }
-                if (cleared) clearedConversations.add(identity.conversationId) else complete = false
+            val proofs = proofApi.notificationMessagesUnread(targets).getOrNull()
+            if (proofs == null || proofs.size != targets.size) {
+                complete = false
+                continue
             }
+            currentCoroutineContext().ensureActive()
+            if (!isCurrent() || !proofIsCurrent()) return false
+            val read = targets.zip(proofs).filterNot { it.second }.map { it.first }
+            if (read.isEmpty()) continue
+            val cleared = synchronized(this) {
+                if (!proofIsCurrent()) return@synchronized false
+                val latest = runCatching { manager.activeNotifications.associateBy { it.tag to it.id } }
+                    .getOrNull() ?: return@synchronized false
+                var unchanged = true
+                for (target in read) {
+                    for (alert in scoped.getValue(target)) {
+                        val candidate = latest[alert.tag to alert.id]
+                        if (candidate != null && candidate.postTime != alert.postTime) {
+                            unchanged = false
+                            continue
+                        }
+                        if (candidate != null) manager.cancel(alert.tag, alert.id)
+                        clearedConversations.add(target.conversationId)
+                    }
+                }
+                unchanged
+            }
+            if (!cleared) complete = false
         }
         // R77 - the per-conversation group summaries die once their LAST unread
         // member is cancelled - never before (an orphan summary that still hides

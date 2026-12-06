@@ -465,6 +465,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/polls/{poll}/close",s.nativeClosePoll)
  route(m,"GET /api/conversations/{room}/read-intent",s.nativeReadIntent)
  route(m,"GET /api/conversations/{room}/read-state",s.nativeReadState)
+ route(m,"POST /api/v2/notifications/message-state",s.nativeNotificationMessageState)
  route(m,"GET /api/messages/{message}/read-state",s.nativeMessageReadState)
  route(m,"POST /api/conversations/{room}/read-state",s.nativeMarkRead)
  route(m,"POST /api/conversations/{room}/read-state/private",s.nativeMarkReadPrivately)

@@ -506,6 +506,15 @@ interface PulseRepository {
     /** Bind a notification proof to the account that may open or retract the alert. */
     fun boundMessageNotificationProofs(): PulseRepository? = this
 
+    suspend fun notificationMessagesUnread(targets: List<app.pulse.domain.sync.MessageNotificationTarget>): Result<List<Boolean>> {
+        val proofs = ArrayList<Boolean>(targets.size)
+        for (target in targets) {
+            val proof = notificationMessageUnread(target.conversationId, target.messageId)
+            proofs.add(proof.getOrElse { return Result.failure(it) })
+        }
+        return Result.success(proofs)
+    }
+
     /** Displayed server message boundary; never acknowledge unseen arrivals. */
     suspend fun notificationMessageUnread(conversationId: String, messageId: String): Result<Boolean> =
         Result.failure(UnsupportedOperationException("Notification state is unavailable"))

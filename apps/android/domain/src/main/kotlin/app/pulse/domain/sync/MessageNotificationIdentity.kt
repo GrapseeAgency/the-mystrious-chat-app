@@ -56,3 +56,6 @@ data class MessageNotificationIdentity(
         }
     }
 }
+
+/** An exact signed notification proof target; no unread counts or message content. */
+data class MessageNotificationTarget(val conversationId: String, val messageId: String)

@@ -178,20 +178,56 @@ public enum PulsePushNotifications {
         let originals = Dictionary(observed.map { ($0.0.identifier, $0) }, uniquingKeysWith: {
             $0.1 < $1.1 ? $1 : $0
         })
-        return await reconcileDeliveredMessageAlerts(originals.values.map { $0.0 }, isCurrent: isCurrent, failures: failures,
-            unread: { room, message in
-                try await client.notificationMessageUnread(conversationId: room, messageId: message)
-            }, confirmDelivery: { id in
-                guard let (expected, delivery) = originals[id], isCurrent() else { return false }
-                let latest = await center.deliveredNotifications()
-                guard !Task.isCancelled, isCurrent() else { return false }
-                guard let now = latest.first(where: { $0.request.identifier == id }) else { return false }
-                let info = now.request.content.userInfo
-                guard now.date == delivery, PulsePushProvenance.matches(stamped: info["origin"] as? String, configured: origin),
-                      let alert = PulseDeliveredMessageAlert(identifier: id, userInfo: info, owner: client.userId),
-                      alert.room == expected.room, alert.message == expected.message else { return false }
-                return true
-            }, remove: { center.removeDeliveredNotifications(withIdentifiers: [$0]) })
+        typealias Target = PulseAPIClient.NotificationStateTarget
+        let grouped = Dictionary(grouping: originals.values) { value in
+            Target(conversationId: value.0.room, messageId: value.0.message)
+        }
+        let targets = Array(grouped.keys)
+        var result = PulseMessageAlertReconciliation(complete: true, retryDelay: nil)
+        let interrupted = PulseMessageAlertReconciliation(complete: false, retryDelay: nil)
+        for start in stride(from: 0, to: targets.count, by: 32) {
+            guard !Task.isCancelled, isCurrent() else { return interrupted }
+            let batch = Array(targets[start..<min(start + 32, targets.count)])
+            let proofs: [Bool]
+            do {
+                proofs = try await client.notificationMessagesUnread(batch)
+            } catch {
+                guard !Task.isCancelled, isCurrent() else { return interrupted }
+                result.complete = false
+                if let delay = PulseVisibleReadRetry.delay(after: error, failures: failures) {
+                    result.retryDelay = max(result.retryDelay ?? 0, delay)
+                }
+                continue
+            }
+            guard !Task.isCancelled, isCurrent() else { return interrupted }
+            let read = zip(batch, proofs).filter { !$0.1 }.map { $0.0 }
+            if read.isEmpty { continue }
+            let latest = await center.deliveredNotifications()
+            guard !Task.isCancelled, isCurrent() else { return interrupted }
+            let currentByID = Dictionary(latest.map { ($0.request.identifier, $0) }, uniquingKeysWith: {
+                $0.date < $1.date ? $1 : $0
+            })
+            var remove: [String] = []
+            for target in read {
+                for (expected, delivery) in grouped[target] ?? [] {
+                    guard let now = currentByID[expected.identifier] else { continue }
+                    let info = now.request.content.userInfo
+                    guard now.date == delivery,
+                          PulsePushProvenance.matches(stamped: info["origin"] as? String, configured: origin),
+                          let alert = PulseDeliveredMessageAlert(identifier: expected.identifier, userInfo: info,
+                                                                owner: client.userId),
+                          alert.room == expected.room, alert.message == expected.message else {
+                        result.complete = false
+                        result.retryDelay = max(result.retryDelay ?? 0, 1)
+                        continue
+                    }
+                    remove.append(expected.identifier)
+                }
+            }
+            guard !Task.isCancelled, isCurrent() else { return interrupted }
+            if !remove.isEmpty { center.removeDeliveredNotifications(withIdentifiers: remove) }
+        }
+        return result
     }
 
     @MainActor

@@ -1028,6 +1028,52 @@ public struct PulseAPIClient: Sendable {
         return proof.messageUnread
     }
 
+    struct NotificationStateTarget: Hashable, Sendable {
+        let conversationId: String
+        let messageId: String
+    }
+
+    func notificationMessagesUnread(_ targets: [NotificationStateTarget]) async throws -> [Bool] {
+        struct Row: Decodable {
+            let conversationId: String
+            let messageId: String
+            let messageUnread: Bool
+        }
+        struct Batch: Decodable {
+            let notificationBatchVersion: Int
+            let userId: String
+            let proofs: [Row]
+        }
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in again.")
+        }
+        guard (1...32).contains(targets.count), Set(targets).count == targets.count else {
+            throw Failure(kind: .validation, message: "Invalid notification proof batch.")
+        }
+        let inputs = targets.map { ["conversationId": $0.conversationId, "messageId": $0.messageId] }
+        let data: Data
+        do {
+            data = try await postRaw("/api/v2/notifications/message-state",
+                body: ["userId": userId, "targets": inputs], rejectsRedirects: true)
+        } catch let unavailable as Failure where unavailable.status == 404 {
+            // Only a missing route allows fallback. A malformed receipt has no authority.
+            var legacy: [Bool] = []
+            for target in targets {
+                try Task.checkCancellation()
+                legacy.append(try await notificationMessageUnread(conversationId: target.conversationId,
+                                                                  messageId: target.messageId))
+            }
+            return legacy
+        }
+        try Task.checkCancellation()
+        let batch = try decoder.decode(Batch.self, from: data)
+        guard batch.notificationBatchVersion == 1, batch.userId == userId, batch.proofs.count == targets.count,
+              zip(batch.proofs, targets).allSatisfy({ proof, target in
+                  proof.conversationId == target.conversationId && proof.messageId == target.messageId
+              }) else { throw Failure(kind: .validation, message: "Notification states were not confirmed.") }
+        return batch.proofs.map(\.messageUnread)
+    }
+
     public func captureReadIntent(conversationId: String) async throws -> String {
         struct Receipt: Decodable { let readIntentVersion: Int; let conversationId: String; let userId: String; let readIntent: String }
         let receipt: Receipt = try await signedFreshRead("/api/conversations/\(q(conversationId))/read-intent?userId=\(q(userId))")
