@@ -2208,6 +2208,17 @@ struct MirrorRoomView: View {
     @State private var refreshRevision = 0
     @State private var loadError: String?
     @State private var messages: [WireChatMessage] = []
+    @State private var mirrorTopics: [WireTopic] = []
+    @State private var selectedTopicId: String?
+    @State private var topicSigner: ReviewedRoomMediaScope?
+    @State private var topicReadTicket = UUID()
+    @State private var topicRailRevision = 0
+    @StateObject private var topicOperations = PulseRoomOperations()
+    @State private var topicCreateInFlight = false
+
+    private var topicMessages: [WireChatMessage] {
+        selectedTopicId.map { topic in messages.filter { $0.topicId == topic } } ?? messages
+    }
     @State private var memberNames: [String] = []
     @State private var memberRows: [WireConversationMember] = []
     @StateObject private var deliveryMotion=RoomDeliveryMotionState()
@@ -2245,7 +2256,8 @@ struct MirrorRoomView: View {
     // R64 - room kebab + sheets + the composer focus ring
     @State private var menuOpen = false
     @State private var activeSheet: MirrorRoomSheet?
-    @State private var reactionGalleryScope: (generation: UUID, owner: String, gateway: URL)?
+    @State private var reactionGalleryScope: ReviewedRoomMediaScope?
+    @State private var richReview: ReviewedRoomMediaScope?
     @State private var locationReview: ReviewedRoomMediaScope?
     @State private var replyReview: ReviewedRoomMediaScope?
     @State private var threadPresentation: MirrorThreadDestination?
@@ -2372,6 +2384,11 @@ struct MirrorRoomView: View {
             }
             .background(MirrorArt.bg.opacity(0.7))
 
+            if row.isGroup {
+                TopicBar(topics: mirrorTopics, activeTopicId: selectedTopicId,
+                    onSelect: selectMirrorTopic, onCreate: { _, _ in }, onRetire: retireMirrorTopic,
+                    onReviewedCreate: createMirrorTopic)
+            }
             if let loadError {
                 roomReloadNotice(loadError)
             }
@@ -2382,7 +2399,11 @@ struct MirrorRoomView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(MirrorCluster.entries(messages), id: \.id) { entry in
+                        if selectedTopicId != nil && topicMessages.isEmpty && loadError == nil {
+                            Text("No messages in this topic yet.").font(.caption).foregroundStyle(MirrorArt.textSoft)
+                                .frame(maxWidth: .infinity).padding(.vertical, 22)
+                        }
+                        ForEach(MirrorCluster.entries(topicMessages), id: \.id) { entry in
                             switch entry {
                             case .day(_, let label):
                                 Text(label)
@@ -2463,14 +2484,14 @@ struct MirrorRoomView: View {
                     updateReadBoundary()
                 }
                 .onDisappear { visibleReadIDs = []; updateReadBoundary() }
-                .onChange(of: messages.last?.id) { _ in
-                    if !didInitialScroll || isReadingTail || messages.last?.senderId == session.viewer?.id {
-                        if !messages.isEmpty { proxy.scrollTo("read-tail", anchor: .bottom); didInitialScroll = true }
+                .onChange(of: topicMessages.last?.id) { _ in
+                    if !didInitialScroll || isReadingTail || topicMessages.last?.senderId == session.viewer?.id {
+                        if !topicMessages.isEmpty { proxy.scrollTo("read-tail", anchor: .bottom); didInitialScroll = true }
                     }
                     updateReadBoundary()
                 }
                 .onChange(of: quoteJump) { _, jump in
-                    guard let jump, messages.contains(where: { $0.id == jump.messageId }) else { return }
+                    guard let jump, topicMessages.contains(where: { $0.id == jump.messageId }) else { return }
                     withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) { proxy.scrollTo(jump.messageId, anchor: .center) }
                 }
                 .task(id: quoteJump?.id) {
@@ -2637,7 +2658,9 @@ struct MirrorRoomView: View {
                 messages: messages,
                 memberRows: memberRows,
                 draftText: draft,
-                schedulingSupported: !anonNext && armedEffect == nil,
+                schedulingSupported: !anonNext && armedEffect == nil && selectedTopicId == nil,
+                namedObjectsSupported: !anonNext && armedEffect == nil,
+                richReview: richReview,
                 locationReview: locationReview,
                 canShareLocation: { activeSheet == .location && !anonNext && ChatLocationPrivacy.allowed },
                 onInsertDraft: { text in
@@ -2739,19 +2762,21 @@ struct MirrorRoomView: View {
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             replyReview = nil; threadPresentation = nil; quoteJump = nil
+            resetMirrorTopics()
             observeMirrorThreadCounts()
             if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
             cameraReview = nil; fileReview = nil; photoReview = nil; cameraBytes = nil
-            reactionGalleryScope = nil
-            if activeSheet == .reactionObjects { activeSheet = nil }
+            reactionGalleryScope = nil; richReview = nil
+            if activeSheet == .reactionObjects || activeSheet == .poll || activeSheet == .sticker { activeSheet = nil }
         }
         .onChange(of: session.api.baseURL) { _, _ in
             replyReview = nil; threadPresentation = nil; quoteJump = nil
+            resetMirrorTopics()
             observeMirrorThreadCounts()
             if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
             restoreMirrorAttachment()
-            reactionGalleryScope = nil
-            if activeSheet == .reactionObjects { activeSheet = nil }
+            reactionGalleryScope = nil; richReview = nil
+            if activeSheet == .reactionObjects || activeSheet == .poll || activeSheet == .sticker { activeSheet = nil }
         }
         .onChange(of: session.isForeground) { _, active in
             if !active { clearOneTimePresentation() }
@@ -2835,12 +2860,20 @@ struct MirrorRoomView: View {
             cancelVoiceRecording()
             roomOperations.stop()
             threadReplyObserver?.cancel(); threadReplyObserver = nil; threadCountScope = nil
+            topicOperations.stop(); topicReadTicket = UUID()
             receiptMembersRefresh.cancel()
             session.hideRoomReadVisit(conversationId: row.id, entryID: readVisitID)
         }
         .task(id: "members:\(session.readStateRevision(row.id)):\(scenePhase):\(session.isForeground):\(session.ready)") {
             if scenePhase == .active && session.isForeground { scheduleReadMembersRefresh() }
             else { receiptMembersRefresh.cancel() }
+        }
+        .task(id: "topics|\(topicRailRevision)|\(topicOperations.settledRevision)|\(session.sessionGeneration)|\(scenePhase)|\(session.connected)") {
+            guard row.isGroup, scenePhase == .active else { return }
+            while !Task.isCancelled {
+                await refreshMirrorTopics()
+                do { try await Task.sleep(nanoseconds: 20_000_000_000) } catch { return }
+            }
         }
         .task(id: readRevision) {
             if readRevision > 0 && !Task.isCancelled && scenePhase == .active {
@@ -2890,7 +2923,8 @@ struct MirrorRoomView: View {
 
     private func updateReadBoundary() {
         guard session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
-        let ids = !trayOpen && activeSheet == nil && !menuOpen && !trayEffectsOpen && !docPickerOpen && !photoPickerOpen ? messages.filter {
+        let ids = !trayOpen && activeSheet == nil && !menuOpen && !trayEffectsOpen && !docPickerOpen && !photoPickerOpen &&
+            threadPresentation == nil ? topicMessages.filter {
             visibleReadIDs.contains($0.id) && !$0.id.hasPrefix("local_") && $0.deletedAt == nil &&
                 PulseRemediationLogic.isAlive($0.expiresAt)
         }.map(\.id) : []
@@ -3091,7 +3125,7 @@ struct MirrorRoomView: View {
               let carrier = try? store.message(id: requested.id), carrier.conversationId == scope.room, carrier.deletedAt == nil,
               let current = carrier.replyTo, current.id == snippet.id, current.quoteVersion == 1,
               current.deleted != true, PulseRemediationLogic.isAlive(current.expiresAt) else { return }
-        if messages.contains(where: { $0.id == snippet.id && mirrorRootIsLive($0) }) {
+        if topicMessages.contains(where: { $0.id == snippet.id && mirrorRootIsLive($0) }) {
             quoteJump = MirrorQuoteJump(messageId: snippet.id)
         } else if let summary = mirrorSummary(scope) {
             // Reuse the native room renderer's signed exact anchor and
@@ -3126,6 +3160,105 @@ struct MirrorRoomView: View {
         }
     }
 
+    private func resetMirrorTopics() {
+        topicOperations.stop(); topicReadTicket = UUID()
+        topicSigner = nil; mirrorTopics = []; selectedTopicId = nil; topicRailRevision += 1
+    }
+
+    private func refreshMirrorTopics() async {
+        guard row.isGroup, !topicCreateInFlight, !topicOperations.pending.contains("topic-write"),
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID),
+              let store = scope.currentStore(session, requireVisible: true) else { return }
+        if topicSigner?.currentStore(session) == nil {
+            topicSigner = scope
+            mirrorTopics = (try? store.topics(conversationId: row.id)) ?? []
+        }
+        let ticket = UUID()
+        topicReadTicket = ticket
+        let api = session.api
+        do {
+            let topics = try await api.topics(conversationId: scope.room, userId: api.userId)
+            guard !Task.isCancelled, topicReadTicket == ticket, scope.currentStore(session, requireVisible: true) === store,
+                  !topicCreateInFlight, !topicOperations.pending.contains("topic-write"), try !store.isDmRetired(scope.room) else { return }
+            try store.upsert(topics: topics, conversationId: scope.room)
+            topicSigner = scope; mirrorTopics = topics
+            if let selectedTopicId, !topics.contains(where: { $0.id == selectedTopicId }) {
+                selectMirrorTopic(nil)
+                if replyReview == nil { session.toasts.show("That topic is no longer available. Your draft is kept.") }
+            }
+        } catch { /* Keep the last complete signed rail if refresh is unavailable. */ }
+    }
+
+    private func selectMirrorTopic(_ id: String?) {
+        guard selectedTopicId != id else { return }
+        if let id {
+            guard topicSigner?.currentStore(session, requireVisible: true) != nil,
+                  mirrorTopics.contains(where: { $0.id == id }) else { return }
+        }
+        selectedTopicId = id
+        didInitialScroll = false
+        visibleReadIDs = []
+        quoteJump = nil
+        updateReadBoundary()
+        refreshRevision &+= 1
+    }
+
+    private func createMirrorTopic(_ name: String, _ icon: String) async -> Bool {
+        let reviewed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !topicCreateInFlight, !topicOperations.pending.contains("topic-write"),
+              !reviewed.isEmpty, reviewed.utf16.count <= TopicBar.nameLimit,
+              !reviewed.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),
+              let scope = topicSigner, let store = scope.currentStore(session, requireVisible: true) else {
+            session.toasts.show("Refresh this group and review a shorter topic name."); return false
+        }
+        let api = session.api
+        topicReadTicket = UUID()
+        topicCreateInFlight = true
+        defer {
+            topicCreateInFlight = false
+            if scope.currentStore(session) === store { topicRailRevision &+= 1 }
+        }
+        do {
+            let created = try await api.createTopic(conversationId: scope.room, userId: api.userId, name: reviewed, emoji: icon)
+            guard !Task.isCancelled, scope.currentStore(session, requireVisible: true) === store,
+                  created.name.caseInsensitiveCompare(reviewed) == .orderedSame else { return false }
+            session.toasts.show("Topic is ready.")
+            return true
+        } catch {
+            if !Task.isCancelled, scope.currentStore(session) === store {
+                session.toasts.show("Topic creation wasn’t confirmed. Retry the same name.")
+            }
+            return false
+        }
+    }
+
+    private func retireMirrorTopic(_ topic: WireTopic) {
+        guard !topicCreateInFlight, let scope = topicSigner, let store = scope.currentStore(session, requireVisible: true),
+              let current = mirrorTopics.first(where: { $0.id == topic.id }), current.name == topic.name, current.canRetire == true else {
+            session.toasts.show("Refresh the topic list before removing it."); return
+        }
+        let api = session.api
+        topicReadTicket = UUID()
+        if topicOperations.run(key: "topic-write", operation: {
+            defer { if scope.currentStore(session) === store { topicRailRevision &+= 1 } }
+            do {
+                guard scope.currentStore(session, requireVisible: true) === store else { return false }
+                try await api.retireTopic(conversationId: scope.room, topicId: topic.id, userId: api.userId)
+                guard !Task.isCancelled, scope.currentStore(session, requireVisible: true) === store else { return false }
+                try store.removeTopicFromRail(topic.id, conversationId: scope.room)
+                mirrorTopics.removeAll { $0.id == topic.id }
+                if selectedTopicId == topic.id { selectMirrorTopic(nil) }
+                session.toasts.show("Topic removed. Its messages are kept in General.")
+                return true
+            } catch {
+                if !Task.isCancelled, scope.currentStore(session) === store {
+                    session.toasts.show("Topic removal wasn’t confirmed. Refresh before trying again.")
+                }
+                return false
+            }
+        }) == nil { session.toasts.show("Wait for the current topic change to finish.") }
+    }
+
     @discardableResult
     private func load() async -> Bool {
         guard scenePhase == .active else { return false }
@@ -3135,9 +3268,11 @@ struct MirrorRoomView: View {
         let generation = session.sessionGeneration
         let watermark = session.messageRevision
         let snapshotRequest = store?.beginMessageSnapshot()
+        let requestedTopic = selectedTopicId
         do {
-            let page = try await api.messages(conversationId: row.id)
-            guard roomOperations.accepts(ticket), session.ownsSignedRoomRead(api, generation: generation, store: store) else { return false }
+            let page = try await api.messages(conversationId: row.id, topicId: requestedTopic)
+            guard roomOperations.accepts(ticket), selectedTopicId == requestedTopic,
+                  session.ownsSignedRoomRead(api, generation: generation, store: store) else { return false }
             let pending = try store.map { try PulseTextDelivery.pendingMessages(store: $0, conversationId: row.id) } ?? []
             let eligible = page.messages.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
             _ = try store?.mergeMessages(eligible, snapshotRequest: snapshotRequest)
@@ -3146,7 +3281,8 @@ struct MirrorRoomView: View {
             messages = try store?.projectCachedQuotes(next) ?? next
             loadError = nil
         } catch {
-            if roomOperations.accepts(ticket), session.ownsSignedRoomRead(api, generation: generation, store: store) {
+            if roomOperations.accepts(ticket), selectedTopicId == requestedTopic,
+               session.ownsSignedRoomRead(api, generation: generation, store: store) {
                 loadError = "Could not refresh messages. Previous messages are kept."
             }
             return false
@@ -3187,7 +3323,7 @@ struct MirrorRoomView: View {
                 source = quoted
             } else { source = nil }
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: row.id,
-                content: text, effect: armedEffect, replyTo: source, topicId: review?.topic,
+                content: text, effect: armedEffect, replyTo: source, topicId: review == nil ? selectedTopicId : review?.topic,
                 anon: row.isGroup && anonNext, draftJournal: draftJournal, exactReply: review != nil)
             acceptCarrier(message)
             if replyReview?.id == review?.id { replyReview = nil }
@@ -3227,17 +3363,15 @@ struct MirrorRoomView: View {
     }
 
     private func sendMirrorReactionObject(_ reaction: PulseReactionObject) {
-        guard activeSheet == .reactionObjects, let scope = reactionGalleryScope,
-              scenePhase == .active, session.isForeground, session.ready,
-              let viewer = session.viewer, viewer.id == scope.owner, let store = session.store,
-              session.sessionGeneration == scope.generation, session.api.baseURL == scope.gateway,
+        guard activeSheet == .reactionObjects, let scope = reactionGalleryScope, scenePhase == .active,
+              let viewer = session.viewer, let store = scope.currentStore(session, requireVisible: true),
               !anonNext, !recording, localAttachment == nil else {
             session.toasts.show("Reaction unavailable in this chat state. Your draft is unchanged.")
             return
         }
         do {
-            let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: row.id,
-                content: reaction.rawValue, effect: PulseEmojiBurstStyle.wire)
+            let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: scope.room,
+                content: reaction.rawValue, effect: PulseEmojiBurstStyle.wire, topicId: scope.topic)
             reactionGalleryScope = nil
             activeSheet = nil
             acceptCarrier(message)
@@ -3395,7 +3529,7 @@ struct MirrorRoomView: View {
             },
             MirrorTrayTileSpec(icon: "chart.bar", label: "Poll", help: "Live votes in this chat", tone: MirrorTrayTone.violet) {
                 closeTray()
-                activeSheet = .poll
+                beginMirrorRich(.poll)
             },
             MirrorTrayTileSpec(icon: "calendar.badge.clock", label: "Schedule", help: "Send this message later", tone: MirrorTrayTone.orange) {
                 closeTray()
@@ -3474,15 +3608,15 @@ struct MirrorRoomView: View {
             },
             MirrorTrayTileSpec(icon: "face.smiling", label: "Sticker", help: "Send a stamp from the packs", tone: MirrorTrayTone.amber) {
                 closeTray()
-                activeSheet = .sticker
+                beginMirrorRich(.sticker)
             },
             MirrorTrayTileSpec(icon: "cube", label: "Reaction objects", help: "Send Prism, Ember, or Drift", tone: MirrorTrayTone.violet) {
-                guard scenePhase == .active, session.ready, let owner = session.viewer?.id,
-                      !anonNext, !recording, localAttachment == nil else {
+                guard scenePhase == .active, let scope = ReviewedRoomMediaScope(session: session, room: row.id,
+                    visit: readVisitID, topic: selectedTopicId), !anonNext, !recording, localAttachment == nil else {
                     session.toasts.show("Finish the current action before choosing a reaction object.")
                     return
                 }
-                reactionGalleryScope = (session.sessionGeneration, owner, session.api.baseURL)
+                reactionGalleryScope = scope
                 closeTray()
                 activeSheet = .reactionObjects
             },
@@ -3507,7 +3641,7 @@ struct MirrorRoomView: View {
                 closeTray()
                 guard !anonNext, ChatLocationPrivacy.allowed,
                       let review = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID,
-                                                         topic: replyReview?.topic, reply: replyReview?.reply) else {
+                                                         topic: replyReview == nil ? selectedTopicId : replyReview?.topic, reply: replyReview?.reply) else {
                     session.toasts.show("Open the original named chat and enable location sharing first."); return
                 }
                 if let id = review.reply, mirrorSource(id, scope: review) == nil {
@@ -3618,12 +3752,26 @@ struct MirrorRoomView: View {
         .padding(.vertical, 4)
     }
 
+    private func beginMirrorRich(_ kind: MirrorRoomSheet) {
+        guard !anonNext, armedEffect == nil, !recording, localAttachment == nil,
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID,
+                                                 topic: replyReview == nil ? selectedTopicId : replyReview?.topic,
+                                                 reply: replyReview?.reply) else {
+            session.toasts.show("Finish the current action in the original named chat first."); return
+        }
+        if let reply = scope.reply, mirrorSource(reply, scope: scope) == nil {
+            session.toasts.show("The quoted message is unavailable. Remove the reply first."); return
+        }
+        richReview = scope
+        activeSheet = kind
+    }
+
     private func beginMirrorMedia() -> ReviewedRoomMediaScope? {
         restoreMirrorAttachment()
         guard !anonNext, !recording, localAttachment == nil,
               !roomOperations.pending.contains("attachment-import"), !docPickerOpen, !photoPickerOpen, !cameraOpen,
               let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID,
-                                                  topic: replyReview?.topic, reply: replyReview?.reply) else {
+                                                  topic: replyReview == nil ? selectedTopicId : replyReview?.topic, reply: replyReview?.reply) else {
             session.toasts.show(anonNext ? "Turn off Incognito before choosing an attachment." : "Finish the current action before choosing an attachment.")
             return nil
         }
@@ -3688,6 +3836,12 @@ struct MirrorRoomView: View {
                 if let size = saved.fileSize { Text(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)).font(.caption2) }
             } else {
                 MirrorStagedPhoto(dataURL:saved.dataUrl).id(saved.selectionId)
+            }
+            if let topic = saved.topicId {
+                Text(mirrorTopics.first(where: { $0.id == topic })?.name ?? "Original topic")
+                    .font(.caption2).foregroundStyle(MirrorArt.textSoft)
+            } else if selectedTopicId != nil {
+                Text("General").font(.caption2).foregroundStyle(MirrorArt.textSoft)
             }
             TextField("Caption (optional)",text:$localAttachmentCaption).font(.caption)
             if saved.kind == "image" && !gif {
@@ -4302,6 +4456,8 @@ struct MirrorRoomSheetView: View {
     // inserts/sends back into the room (topic/commands/phrases, reload).
     var draftText: String = ""
     var schedulingSupported = true
+    var namedObjectsSupported: Bool = false
+    var richReview: ReviewedRoomMediaScope?
     var locationReview: ReviewedRoomMediaScope?
     var canShareLocation: () -> Bool = { false }
     var onInsertDraft: (String) -> Void = { _ in }
@@ -4424,8 +4580,8 @@ struct MirrorRoomSheetView: View {
             }
         // R102 - the tray surfaces (self-chromed builders)
         case .poll:
-            if schedulingSupported {
-                MirrorPollBuilder(session: session, row: row, onSent: onSent)
+            if namedObjectsSupported, let richReview {
+                MirrorPollBuilder(session: session, scope: richReview, onSent: onSent)
             } else {
                 MirrorPanel(title: "New poll") {
                     MirrorPanelHint("This poll composer sends a named poll. Turn off anonymous mode and effects first; your draft is unchanged.")
@@ -4437,13 +4593,15 @@ struct MirrorRoomSheetView: View {
                     captureDraft: captureScheduledDraft, onScheduled: onScheduled)
             } else {
                 MirrorPanel(title: "Schedule a message") {
-                    MirrorPanelHint("Scheduling supports plain named messages only. Turn off anonymous mode and effects first; your draft is unchanged.")
+                    MirrorPanelHint("Scheduling supports plain named messages in General. Your draft is unchanged.")
                 }
             }
         case .phrases:
             MirrorPhrasesBuilder(session: session, onInsert: onInsertDraft)
         case .sticker:
-            MirrorStickerBuilder(session: session, row: row, onCreated: onCreated)
+            if namedObjectsSupported, let richReview {
+                MirrorStickerBuilder(session: session, scope: richReview, onCreated: onCreated)
+            }
         case .reactionObjects:
             MirrorPanel(title: "Reaction objects") {
                 MirrorPanelScroll {
@@ -4700,7 +4858,7 @@ private struct MirrorTrayAction: View {
 /// Poll surface - POST /api/conversations/{id}/poll (question + 2-4 options).
 private struct MirrorPollBuilder: View {
     @ObservedObject var session: PulseSession
-    let row: MirrorViewModel.MirrorRow
+    let scope: ReviewedRoomMediaScope
     let onSent: () -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var question = ""
@@ -4728,7 +4886,7 @@ private struct MirrorPollBuilder: View {
 
     private func send() {
         guard !busy else { return }
-        guard let viewer = session.viewer, let store = session.store, session.ready else {
+        guard let viewer = session.viewer, let store = scope.currentStore(session, requireVisible: true) else {
             session.toasts.show("Local storage is not ready. Nothing was queued.")
             return
         }
@@ -4736,8 +4894,14 @@ private struct MirrorPollBuilder: View {
         let q = question.trimmingCharacters(in: .whitespacesAndNewlines)
         let opts = options.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         do {
-            _ = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: row.id,
-                kind: "poll", content: q, payload: ["question": q, "options": opts])
+            let source = try scope.reply.map { id -> WireChatMessage in
+                guard let message = try store.message(id: id), message.conversationId == scope.room, message.topicId == scope.topic,
+                      message.deletedAt == nil, message.mask == nil else { throw CocoaError(.userCancelled) }
+                return message
+            }
+            _ = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: scope.room,
+                kind: "poll", content: q, payload: ["question": q, "options": opts], replyTo: source,
+                topicId: scope.topic, exactReply: source != nil)
             session.outbox?.reloadPending()
             session.flushOutbox()
             dismiss()
@@ -4953,7 +5117,7 @@ private struct MirrorPhrasesBuilder: View {
 /// payload the web sticker picker rides (chat-room.tsx 3237).
 private struct MirrorStickerBuilder: View {
     @ObservedObject var session: PulseSession
-    let row: MirrorViewModel.MirrorRow
+    let scope: ReviewedRoomMediaScope
     let onCreated: (WireChatMessage) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var didQueue = false
@@ -4989,13 +5153,19 @@ private struct MirrorStickerBuilder: View {
 
     private func send(_ emoji: String, _ pack: String) {
         guard !didQueue else { return }
-        guard let viewer = session.viewer, let store = session.store, session.ready else {
+        guard let viewer = session.viewer, let store = scope.currentStore(session, requireVisible: true) else {
             session.toasts.show("Local storage is not ready. Nothing was queued.")
             return
         }
         do {
-            let message = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: row.id,
-                kind: "sticker", content: emoji, payload: ["emoji": emoji, "pack": pack])
+            let source = try scope.reply.map { id -> WireChatMessage in
+                guard let message = try store.message(id: id), message.conversationId == scope.room, message.topicId == scope.topic,
+                      message.deletedAt == nil, message.mask == nil else { throw CocoaError(.userCancelled) }
+                return message
+            }
+            let message = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: scope.room,
+                kind: "sticker", content: emoji, payload: ["emoji": emoji, "pack": pack], replyTo: source,
+                topicId: scope.topic, exactReply: source != nil)
             didQueue = true
             onCreated(message)
             session.outbox?.reloadPending()

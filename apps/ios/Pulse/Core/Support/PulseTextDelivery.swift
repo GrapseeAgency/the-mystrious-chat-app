@@ -60,7 +60,7 @@ enum PulseTextDelivery {
     static func enqueueRich(store: PulseStore, viewer: PulseViewer, conversationId: String,
                             kind: String, content: String = "", payload: [String: Any],
                             replyTo: WireChatMessage? = nil, topicId: String? = nil, anon: Bool = false,
-                            reviewedThreadRoot: WireChatMessage? = nil) throws -> WireChatMessage {
+                            reviewedThreadRoot: WireChatMessage? = nil, exactReply: Bool = false) throws -> WireChatMessage {
         guard !conversationId.isEmpty, ["sticker", "location", "poll"].contains(kind) else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Unsupported message type.")
         }
@@ -102,7 +102,7 @@ enum PulseTextDelivery {
             anonAlias: anon ? PulseRemediationLogic.anonAlias(viewerId: viewer.id, conversationId: conversationId) : nil,
             topicId: topicId, attachment: envelope)
         message.payload = raw
-        try store.enqueueMessage(message, clientId: id, envelope: envelope)
+        try store.enqueueMessage(message, clientId: id, envelope: envelope, validatingReply: exactReply ? replyTo : nil)
         return message
     }
 

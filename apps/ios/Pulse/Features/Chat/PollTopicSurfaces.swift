@@ -335,8 +335,10 @@ struct TopicBar: View {
     let onSelect: (String?) -> Void
     let onCreate: (String, String) -> Void
     let onRetire: (WireTopic) -> Void
+    var onReviewedCreate: ((String, String) async -> Bool)? = nil
 
     @State private var creating = false
+    @State private var createPending = false
     @State private var topicToRetire: WireTopic?
     @State private var draftName = ""
     @State private var draftIcon = PulseTopicIconId.fallback.rawValue
@@ -434,23 +436,33 @@ struct TopicBar: View {
                     .textFieldStyle(.roundedBorder)
                     .font(.subheadline)
                     .onChange(of: draftName) { _, value in
-                        if value.count > Self.nameLimit {
-                            draftName = String(value.prefix(Self.nameLimit))
+                        if value.utf16.count > Self.nameLimit {
+                            var remaining = Self.nameLimit
+                            draftName = String(value.prefix { character in remaining -= character.utf16.count; return remaining >= 0 })
                         }
                     }
                 Button {
                     let name = draftName.trimmingCharacters(in: .whitespaces)
-                    guard !name.isEmpty else { return }
-                    onCreate(name, draftIcon)
-                    draftName = ""
-                    creating = false
+                    guard !name.isEmpty, !createPending else { return }
+                    if let onReviewedCreate {
+                        let icon = draftIcon
+                        createPending = true
+                        Task {
+                            defer { createPending = false }
+                            if await onReviewedCreate(name, icon) { draftName = ""; creating = false }
+                        }
+                    } else {
+                        onCreate(name, draftIcon)
+                        draftName = ""
+                        creating = false
+                    }
                 } label: {
                     Text("Create")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(PulseTheme.emerald)
                 }
                 .buttonStyle(PulseButtonStyle())
-                .disabled(draftName.trimmingCharacters(in: .whitespaces).isEmpty)
+                .disabled(createPending || draftName.trimmingCharacters(in: .whitespaces).isEmpty)
                 Button {
                     withAnimation(.pulse(.pulseSnappy, reduceMotion: PulseMotion.reduceMotion)) { creating = false }
                     draftName = ""
