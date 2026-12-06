@@ -67,6 +67,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -331,6 +333,21 @@ internal fun MirrorSettingsScreen(
     val presence by repository.observePresence().collectAsState(initial = emptySet())
 
     var section by remember { mutableStateOf<SettingsSection?>(null) }
+    val sectionPhase by recoveryLifecycle.currentStateFlow.collectAsState()
+    val sectionMotion = sectionPhase == androidx.lifecycle.Lifecycle.State.RESUMED &&
+        !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
+    val sectionGentle = app.pulse.ui.LocalPulseGentleMotion.current
+    val sectionCue = remember(section) { androidx.compose.animation.core.Animatable(1f) }
+    var sectionEntered by remember(section) { mutableStateOf(false) }
+    LaunchedEffect(section, sectionMotion, sectionGentle) {
+        val fresh = section != null && !sectionEntered
+        sectionEntered = true
+        if (fresh && sectionMotion) {
+            sectionCue.snapTo(0f)
+            sectionCue.animateTo(1f, androidx.compose.animation.core.tween(if (sectionGentle) 420 else 630,
+                easing = androidx.compose.animation.core.LinearEasing))
+        } else sectionCue.snapTo(1f)
+    }
     var pickerMenu by remember { mutableStateOf<String?>(null) }
 
     fun savePrefs(patch: WirePulsePrefs) {
@@ -476,23 +493,17 @@ internal fun MirrorSettingsScreen(
                     ) {
                         MirrorLucideIcon("LChevronLeft", tint = SubPageInk.Zinc300, modifier = Modifier.size(18.dp))
                     }
-                    Box(
-                        Modifier
-                            .size(36.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(BotanicalChrome.control(Color(0x14E5A33C), 0x26F2AAC8, 0x26B7D6C6)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorPhosphorIcon(def.glyph, tint = SubPageInk.Amber400, modifier = Modifier.size(18.dp))
-                    }
+                    SettingsIconTile(def.glyph, phosphor = true)
                     Text(
                         def.label,
+                        modifier = Modifier.weight(1f).semantics { heading() },
                         color = SubPageInk.Zinc50,
                         fontSize = 15.5.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    SettingsSectionTrace(sectionCue, sectionMotion, BotanicalChrome.accent)
                 }
                 Column(
                     Modifier
@@ -611,6 +622,34 @@ internal fun MirrorSettingsScreen(
                 },
                 onDismiss = { pickerMenu = null },
             )
+        }
+    }
+}
+
+@Composable
+private fun SettingsSectionTrace(cue: androidx.compose.animation.core.Animatable<Float, *>, enabled: Boolean, ink: Color) {
+    androidx.compose.foundation.Canvas(Modifier.size(33.dp, 12.dp)) {
+        val y = size.height * .5f
+        val x = size.width * .67f
+        val points = listOf(
+            androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(x - 5.dp.toPx(), y),
+            androidx.compose.ui.geometry.Offset(x - 1.dp.toPx(), y - 4.dp.toPx()),
+            androidx.compose.ui.geometry.Offset(x + 3.dp.toPx(), y),
+            androidx.compose.ui.geometry.Offset(x - 1.dp.toPx(), y + 4.dp.toPx()),
+            androidx.compose.ui.geometry.Offset(x - 5.dp.toPx(), y), androidx.compose.ui.geometry.Offset(size.width, y),
+        )
+        val trace = androidx.compose.ui.graphics.Path().apply {
+            moveTo(points.first().x, points.first().y)
+            points.drop(1).forEach { lineTo(it.x, it.y) }
+        }
+        drawPath(trace, ink.copy(alpha = .30f), style = androidx.compose.ui.graphics.drawscope.Stroke(.8.dp.toPx()))
+        val t = if (enabled) cue.value else 1f
+        if (t > 0f && t < 1f) {
+            val length = androidx.compose.ui.graphics.PathMeasure().apply { setPath(trace, false) }
+            val streak = androidx.compose.ui.graphics.Path()
+            length.getSegment(length.length * (t - .40f).coerceAtLeast(0f), length.length * t, streak, true)
+            drawPath(streak, ink.copy(alpha = (1f - kotlin.math.abs(t * 2f - 1f)) * .85f),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(1.3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
         }
     }
 }

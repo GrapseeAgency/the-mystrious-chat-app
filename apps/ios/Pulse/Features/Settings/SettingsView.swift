@@ -107,6 +107,24 @@ struct SettingsView: View {
     }
 
     @State private var appLockConfirmation = UUID()
+    @Environment(\.scenePhase) private var settingsPhase
+    @Environment(\.pulseAnimationIntensity) private var settingsIntensity
+    @State private var settingsJump: SectionJump?
+    private struct SectionJump: Equatable {
+        let destination: String
+        let trigger = UUID()
+    }
+    private static let sectionIndex: [(title: String, icon: String)] = [
+        ("Account", "person.crop.circle.fill"), ("Appearance", "paintpalette.fill"),
+        ("Chat", "bubble.left.and.bubble.right.fill"), ("Connections", "person.2.fill"),
+        ("Notifications", "bell.fill"), ("Privacy & Security", "shield.checkerboard"),
+        ("Real-time & Voice", "dot.radiowaves.left.and.right"), ("Accessibility", "accessibility"),
+        ("Data & Storage", "externaldrive.fill"), ("Support", "questionmark.circle"),
+        ("About", "app.badge.fill")
+    ]
+    private var mayAnimateSection: Bool {
+        !systemReduceMotion && !prefs.reducedMotion && settingsIntensity != .still && settingsPhase == .active
+    }
 
     var body: some View {
         NavigationStack {
@@ -117,30 +135,60 @@ struct SettingsView: View {
                 PulseSeasonalBackdrop()
                     .ignoresSafeArea()
 
-                ScrollView {
-                    VStack(spacing: 14) {
-                        settingsSyncNotice
-                        accountCard
-                        appearanceCard
-                        chatCard
-                        connectionsCard
-                        notificationsCard
-                        privacyCard
-                        realtimeCard
-                        accessibilityCard
-                        dataCard
-                        supportCard
-                        aboutCard
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(spacing: 14) {
+                            settingsSyncNotice
+                            accountCard
+                            appearanceCard
+                            chatCard
+                            connectionsCard
+                            notificationsCard
+                            privacyCard
+                            realtimeCard
+                            accessibilityCard
+                            dataCard
+                            supportCard
+                            aboutCard
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .padding(.bottom, 28)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 8)
-                    .padding(.bottom, 28)
+                    .onChange(of: settingsJump) { _, jump in
+                        guard let jump, settingsPhase == .active else { return }
+                        if mayAnimateSection {
+                            withAnimation(.easeOut(duration: settingsIntensity == .gentle ? 0.20 : 0.32)) {
+                                proxy.scrollTo(jump.destination, anchor: .top)
+                            }
+                        } else {
+                            var transaction = Transaction()
+                            transaction.disablesAnimations = true
+                            withTransaction(transaction) { proxy.scrollTo(jump.destination, anchor: .top) }
+                        }
+                    }
                 }
                 .environment(\.colorScheme, .dark)
             }
             .tint(settingsAccent)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        ForEach(Self.sectionIndex.indices, id: \.self) { index in
+                            let entry = Self.sectionIndex[index]
+                            Button {
+                                settingsJump = SectionJump(destination: entry.title)
+                            } label: {
+                                Label(entry.title, systemImage: entry.icon)
+                            }
+                        }
+                    } label: {
+                        Label("Sections", systemImage: "list.bullet.rectangle")
+                            .labelStyle(.iconOnly)
+                    }
+                    .accessibilityLabel("Jump to settings section")
+                }
                 ToolbarItem(placement: .principal) {
                     Text("Settings").font(.headline)
                 }
@@ -1541,6 +1589,13 @@ struct SettingsView: View {
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .textCase(.uppercase)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 6)
+                SettingsSectionTrace(trigger: settingsJump?.destination == title ? settingsJump?.trigger : nil,
+                                     allowed: mayAnimateSection,
+                                     gentle: settingsIntensity == .gentle, ink: settingsAccent)
+                    .frame(width: 33, height: 12)
+                    .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 4) {
                 content()
@@ -1550,6 +1605,7 @@ struct SettingsView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(cardPanel)
         .accessibilityElement(children: .contain)
+        .id(title)
     }
 
     @ViewBuilder
@@ -3631,6 +3687,58 @@ private struct NativeLegacyInvitationPanel: View {
 
 // One semantic system toggle over an authored jewel face. A failed or pending
 // write never advances the art unless its existing bound value changes.
+private struct SettingsSectionTrace: View {
+    let trigger: UUID?
+    let allowed: Bool
+    let gentle: Bool
+    let ink: Color
+    @State private var start: ContinuousClock.Instant?
+    @State private var began: UUID?
+
+    private struct Key: Equatable {
+        let trigger: UUID?
+        let allowed: Bool
+        let gentle: Bool
+    }
+
+    var body: some View {
+        let live = allowed && start != nil && trigger == began
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !live)) { _ in
+            let duration = Duration.milliseconds(gentle ? 420 : 630)
+            let t = live ? start.map { min(1, max(0, $0.duration(to: ContinuousClock().now) / duration)) } ?? 1 : 1
+            Canvas { context, size in
+                let y = size.height * 0.5, x = size.width * 0.67
+                let points = [CGPoint(x: 0, y: y), CGPoint(x: x - 5, y: y),
+                              CGPoint(x: x - 1, y: y - 4), CGPoint(x: x + 3, y: y),
+                              CGPoint(x: x - 1, y: y + 4), CGPoint(x: x - 5, y: y),
+                              CGPoint(x: size.width, y: y)]
+                var trace = Path()
+                trace.move(to: points[0])
+                for point in points.dropFirst() { trace.addLine(to: point) }
+                context.stroke(trace, with: .color(ink.opacity(0.30)), style: StrokeStyle(lineWidth: 0.8, lineJoin: .round))
+                if live {
+                    let progress = CGFloat(t)
+                    context.stroke(trace.trimmedPath(from: max(0, progress - 0.40), to: progress),
+                                   with: .color(ink.opacity((1 - abs(t * 2 - 1)) * 0.85)),
+                                   style: StrokeStyle(lineWidth: 1.3, lineCap: .round, lineJoin: .round))
+                }
+            }
+        }
+        .task(id: Key(trigger: trigger, allowed: allowed, gentle: gentle)) {
+            guard !Task.isCancelled else { return }
+            start = nil
+            let fresh = trigger != nil && trigger != began
+            began = trigger
+            guard fresh, allowed else { return }
+            let time = ContinuousClock().now
+            start = time
+            do { try await Task.sleep(for: .milliseconds(gentle ? 420 : 630)) } catch { return }
+            if !Task.isCancelled, start == time { start = nil }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
 private struct SettingsJewelToggleStyle: ToggleStyle {
     let accent: Color
     func makeBody(configuration: Configuration) -> some View {
