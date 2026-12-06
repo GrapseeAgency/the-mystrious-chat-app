@@ -65,7 +65,7 @@ func (s *server) changeMessage(w http.ResponseWriter,r *http.Request,remove bool
  if old.DeletedAt!=nil{if remove{if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"roomId":room,"message":old});return nil};return fail(410,"Message deleted.")}
  if old.ExpiresAt!=nil&&!old.ExpiresAt.After(time.Now()){return fail(410,"Message expired.")}
  if old.Revision!=b.Revision{return fail(409,"Message changed. Refresh and retry.")}
- m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};window:=15*time.Minute;if m.Premium{window=24*time.Hour}
+ m,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};window:=membershipEditWindow(m)
  if time.Since(old.CreatedAt)>window{return fail(403,"The edit/delete window has ended.")}
  var next message
  if remove{

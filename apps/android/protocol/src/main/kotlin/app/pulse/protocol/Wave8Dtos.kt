@@ -572,13 +572,26 @@ data class TrophyShelfState(val version: Int, val viewerId: String, val subjectI
 }
 
 @Serializable
+data class AnuxeveMembershipBenefits(val version:Int,val paidSince:String?=null,val editDeleteSeconds:Int,
+ val pinnedChats:Int,val pinnedMessages:Int){
+ fun valid(tier:String):Boolean{
+  val elevated=tier in setOf("elite","legacy")
+  return version==1 && editDeleteSeconds==(if(tier=="basic")900 else 86400) &&
+   pinnedChats==(if(elevated)30 else 5) && pinnedMessages==(if(elevated)20 else 3) &&
+   (paidSince==null || (tier in setOf("pro","elite") && runCatching{java.time.Instant.parse(paidSince)}.isSuccess))
+ }
+}
+
+@Serializable
 data class AnuxeveMembership(val viewerId:String,val subjectId:String,val tier:String,val verification:AnuxeveVerification,val badge:String,
- val collectibles:List<AnuxeveCollectible>,val ownProgress:AnuxeveMembershipProgress?=null){
+ val collectibles:List<AnuxeveCollectible>,val ownProgress:AnuxeveMembershipProgress?=null,
+ val ownBenefits:AnuxeveMembershipBenefits?=null){
  fun confirmed(viewer:String,subject:String):AnuxeveMembership{
   require(viewerId==viewer&&subjectId==subject&&tier in setOf("basic","pro","elite","legacy"))
   require(verification.premium==(tier!="basic")&&badge==verification.badge())
   require(collectibles.size<=2&&collectibles.map{it.kind}.distinct().size==collectibles.size&&collectibles.all{it.kind in setOf("connections-100","loyalty-6-months")})
-  require(if(viewer==subject)ownProgress!=null&&ownProgress.connections in 0..100 else ownProgress==null&&collectibles.isEmpty())
+  require(if(viewer==subject)ownProgress!=null&&ownProgress.connections in 0..100 &&
+   (ownBenefits==null || ownBenefits.valid(tier)) else ownProgress==null&&ownBenefits==null&&collectibles.isEmpty())
   return this
  }
 }

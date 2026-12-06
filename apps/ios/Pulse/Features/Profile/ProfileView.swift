@@ -1926,6 +1926,15 @@ struct AnuxeveMembershipPanel:View{
        .foregroundStyle(value.badge=="premium" ? Color.purple:value.badge=="community" ? Color.yellow:Color.blue)
     }
     if own{
+     if let benefits=value.ownBenefits{
+      if let since=benefits.paidSince.flatMap(PulseFormat.date){
+       Text("Premium since " + since.formatted(date:.abbreviated,time:.omitted)).font(.footnote)
+      }
+      Text("Edit or delete eligible messages within " + (benefits.editDeleteSeconds==86400 ? "24 hours." : "15 minutes."))
+       .font(.caption).foregroundStyle(.secondary)
+      Text("Pin up to \(benefits.pinnedChats) chats and \(benefits.pinnedMessages) messages per chat.")
+       .font(.caption).foregroundStyle(.secondary)
+     }
      Text("Daily upload allowance").font(.subheadline.weight(.semibold))
      if let q=quota{
       Text(String(format:"%.1f MB uploaded today",Double(q.usedBytes)/1000000)+(q.limitBytes==nil ? " · Basic cap does not apply":" of 100 MB")).font(.caption)

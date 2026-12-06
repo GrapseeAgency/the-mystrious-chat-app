@@ -42,7 +42,7 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
    return fail(410,"Message expired.")
   }
   if remove||m.Body!=b.Content{
-   tier,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};window:=15*time.Minute;if tier.Premium{window=24*time.Hour}
+   tier,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};window:=membershipEditWindow(tier)
    if time.Since(m.CreatedAt)>window{
     if remove{return nativeDeleteItemRefusal{owner:owner,room:room,id:id,reason:"window_closed"}}
     return fail(403,"The edit/delete window has ended.")

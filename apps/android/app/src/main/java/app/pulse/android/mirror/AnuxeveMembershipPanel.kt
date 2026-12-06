@@ -81,6 +81,17 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
    Text(when(value.badge){"premium"->"Premium Verified";"community"->"Community Verified";else->"Standard Verified"},color=BotanicalChrome.text)
   }
   if(own){
+   value.ownBenefits?.let{benefits->
+    benefits.paidSince?.let{stamp->
+     val since=java.time.Instant.parse(stamp).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+      .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM))
+     Text("Premium since " + since,color=BotanicalChrome.text,style=MaterialTheme.typography.bodySmall)
+    }
+    val window=if(benefits.editDeleteSeconds==86400)"24 hours" else "15 minutes"
+    Text("Edit or delete eligible messages within " + window + ".",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    Text("Pin up to " + benefits.pinnedChats + " chats and " + benefits.pinnedMessages + " messages per chat.",
+      color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+   }
    Text("Daily upload allowance",color=BotanicalChrome.text,style=MaterialTheme.typography.titleSmall)
    quota?.let{q->
     Text(String.format(java.util.Locale.US,"%.1f MB uploaded today",q.usedBytes/1000000.0)+if(q.limitBytes!=null)" of 100 MB" else " · Basic cap does not apply",color=BotanicalChrome.muted)

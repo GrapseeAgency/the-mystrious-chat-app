@@ -4,6 +4,7 @@ import(
  "database/sql"
  "errors"
  "net/http"
+ "time"
 )
 type membershipView struct{Tier string `json:"tier"`;Premium bool `json:"premium"`;Community bool `json:"community"`;Standard bool `json:"standard"`;Badge string `json:"badge"`}
 func membershipAt(ctx context.Context,tx *sql.Tx,owner string)(membershipView,error){
@@ -16,6 +17,9 @@ func membershipAt(ctx context.Context,tx *sql.Tx,owner string)(membershipView,er
  m.Premium=m.Tier!="basic";m.Community=kinds["community"];m.Standard=kinds["identity"]
  switch{case m.Premium:m.Badge="premium";case m.Community:m.Badge="community";case m.Standard:m.Badge="standard"}
  return m,nil
+}
+func membershipEditWindow(m membershipView) time.Duration {
+ if m.Premium{return 24*time.Hour};return 15*time.Minute
 }
 func (s *server) membership(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()

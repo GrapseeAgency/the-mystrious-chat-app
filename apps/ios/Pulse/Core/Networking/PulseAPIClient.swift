@@ -7879,15 +7879,27 @@ struct TrophyShelfState: Decodable, Sendable {
     }
 }
 
+struct AnuxeveMembershipBenefits: Decodable, Sendable {
+ let version:Int, paidSince:String?, editDeleteSeconds:Int, pinnedChats:Int, pinnedMessages:Int
+ func valid(tier:String)->Bool{
+  let elevated = ["elite","legacy"].contains(tier)
+  return version==1 && editDeleteSeconds==(tier=="basic" ? 900 : 86400) &&
+    pinnedChats==(elevated ? 30 : 5) && pinnedMessages==(elevated ? 20 : 3) &&
+    (paidSince==nil || (["pro","elite"].contains(tier) && paidSince.flatMap(PulseFormat.date) != nil))
+ }
+}
+
 public struct AnuxeveMembership:Decodable,Sendable{
  let viewerId:String,subjectId:String,tier:String,verification:AnuxeveVerification,badge:String,collectibles:[AnuxeveCollectible],ownProgress:AnuxeveMembershipProgress?
+ let ownBenefits:AnuxeveMembershipBenefits?
  func confirmed(viewer:String,subject:String)->Bool{
   guard viewerId==viewer,subjectId==subject,["basic","pro","elite","legacy"].contains(tier),
         verification.premium==(tier != "basic"),badge==verification.badge,collectibles.count<=2,
         Set(collectibles.map(\.kind)).count==collectibles.count,
         collectibles.allSatisfy({["connections-100","loyalty-6-months"].contains($0.kind)}) else{return false}
-  if viewer==subject{return ownProgress.map{(0...100).contains($0.connections)} ?? false}
-  return ownProgress==nil && collectibles.isEmpty
+  if viewer==subject{return (ownProgress.map{(0...100).contains($0.connections)} ?? false) &&
+   (ownBenefits?.valid(tier:tier) ?? true)}
+  return ownProgress==nil && ownBenefits==nil && collectibles.isEmpty
  }
 }
 

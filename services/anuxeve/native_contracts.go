@@ -141,8 +141,17 @@ func (s *server) nativeMembership(w http.ResponseWriter,r *http.Request)error{
   if b||c.State!="accepted"{return fail(404,"Membership unavailable.")}
  }
  m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
- list:=[]map[string]any{};var progress any
+ list:=[]map[string]any{};var progress,benefits any
  if owner==subject{
+  conversations,messages:=pinLimits(m)
+  var paidSince *time.Time
+  if m.Tier=="pro"||m.Tier=="elite"{
+   if err=tx.QueryRowContext(ctx,`SELECT min(issued_at) FROM membership_grants
+    WHERE account_id=$1 AND source='billing' AND kind IN('pro','elite') AND issued_at<=now()
+    AND expires_at>now() AND (revoked_at IS NULL OR revoked_at>now())`,owner).Scan(&paidSince);err!=nil{return err}
+  }
+  benefits=map[string]any{"version":1,"paidSince":paidSince,"editDeleteSeconds":int(membershipEditWindow(m)/time.Second),
+   "pinnedChats":conversations,"pinnedMessages":messages}
   var friends int
   if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM connections c WHERE c.state='accepted' AND (c.low_id=$1 OR c.high_id=$1) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocked=c.low_id AND b.blocker=c.high_id))",owner).Scan(&friends);err!=nil{return err}
   target:=loyaltyTarget(joined)
@@ -155,7 +164,7 @@ func (s *server) nativeMembership(w http.ResponseWriter,r *http.Request)error{
   progress=map[string]any{"connections":min(100,friends),"loyaltyTarget":target,"communityAccountAge30Days":time.Since(joined)>=30*24*time.Hour}
  }
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"tier":m.Tier,"verification":map[string]bool{"premium":m.Premium,"community":m.Community,"standard":m.Standard},"badge":m.Badge,"collectibles":list,"ownProgress":progress});return nil
+ respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"tier":m.Tier,"verification":map[string]bool{"premium":m.Premium,"community":m.Community,"standard":m.Standard},"badge":m.Badge,"collectibles":list,"ownProgress":progress,"ownBenefits":benefits});return nil
 }
 func loyaltyTarget(joined time.Time)time.Time{
  j:=joined.UTC();start:=time.Date(j.Year(),j.Month(),1,j.Hour(),j.Minute(),j.Second(),j.Nanosecond(),time.UTC).AddDate(0,6,0)
