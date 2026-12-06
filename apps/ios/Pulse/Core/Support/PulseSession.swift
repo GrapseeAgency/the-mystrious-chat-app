@@ -171,6 +171,7 @@ public final class PulseSession: ObservableObject {
     /// `noteAuthFailure`; the tick lets deep surfaces react if they must.
     @Published public private(set) var authRejectedTick = 0
     private var rejectedAuthGeneration: UUID?
+    var hasRejectedCurrentSignIn: Bool { rejectedAuthGeneration == generation }
     @Published public private(set) var localSignOutNotice: String?
     private var signingOutCurrent = false
     /// Wave 8 - the conversation currently owning the screen (ChatRoomView
@@ -502,7 +503,7 @@ public final class PulseSession: ObservableObject {
     /// A response belongs only to the original signed client and its cache,
     /// including credential refreshes that do not replace the account.
     func ownsSignedRoomRead(_ client: PulseAPIClient, generation: UUID, store: PulseStore?) -> Bool {
-        generation == sessionGeneration && viewer?.id == client.userId &&
+        generation == sessionGeneration && !hasRejectedCurrentSignIn && viewer?.id == client.userId &&
             client.authToken?.isEmpty == false && api.authToken == client.authToken &&
             api.baseURL == client.baseURL && self.store === store
     }

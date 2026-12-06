@@ -1100,7 +1100,8 @@ struct ProtectedProfileCover: View {
     private var key: Key {
         let api = session.api
         let sameGateway = PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
-        return Key(scope: sameGateway ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: subject) : nil,
+        return Key(scope: sameGateway && !session.hasRejectedCurrentSignIn
+                   ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: subject) : nil,
                    path: path, group: group, connected: group && session.connected,
                    foreground: phase == .active && session.isForeground, authRejection: group ? session.authRejectedTick : nil)
     }
@@ -1119,20 +1120,20 @@ struct ProtectedProfileCover: View {
             guard attempt == key, attempt.foreground, attempt.scope != nil else { return }
             let api = session.api
             let epoch = session.sessionGeneration
+            guard session.ownsForegroundSignIn(api, epoch: epoch) else { return }
             var reviewedAt = ProcessInfo.processInfo.systemUptime
             let response: Data?
             if group {
-                guard session.ownsForegroundSignIn(api, epoch: epoch) else { return }
                 response = try? await api.downloadGroupPhoto(room: subject, path: path)
             }
             else { response = try? await api.downloadProfileCover(subject: subject, path: path) }
             guard let bytes = response, !Task.isCancelled, attempt == key else { return }
             let decode = Task.detached(priority: .userInitiated) { Self.decode(bytes) }
             let img = await withTaskCancellationHandler { await decode.value } onCancel: { decode.cancel() }
-            guard !Task.isCancelled, attempt == key, let img else { return }
+            guard !Task.isCancelled, attempt == key, session.ownsForegroundSignIn(api, epoch: epoch),
+                  let img else { return }
             if group {
-                guard session.ownsForegroundSignIn(api, epoch: epoch),
-                      ProcessInfo.processInfo.systemUptime < reviewedAt + 30 else { return }
+                guard ProcessInfo.processInfo.systemUptime < reviewedAt + 30 else { return }
                 groupDisplayUntil = reviewedAt + 30
             }
             rendered = (attempt, UIImage(cgImage: img))

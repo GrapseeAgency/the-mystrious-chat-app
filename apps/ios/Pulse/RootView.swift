@@ -145,10 +145,10 @@ struct RootView: View {
         .environment(\.pulseAnimationIntensity,prefs.animationIntensity)
         .environment(\.dynamicTypeSize,prefs.textSizeFloor.applying(systemDynamicType))
         .environment(\.pulseRaisedContrast,prefs.raisedContrast || systemContrast == .increased)
-        .environment(\.signedGroupPhotoSession, session.ready && !appLock.needsLock ? session : nil)
-        .environment(\.signedProfileAvatarSession, session.ready && !appLock.needsLock ? session : nil)
+        .environment(\.signedGroupPhotoSession, signedMediaAvailable ? session : nil)
+        .environment(\.signedProfileAvatarSession, signedMediaAvailable ? session : nil)
         .environment(\.chatPhotoEnvironment,ChatPhotoEnvironment(policy:prefs.chatPhotoPolicy,path:chatPhotoNetwork.path,
-            session: session.ready && !appLock.needsLock ? session.sessionGeneration : nil))
+            session: signedMediaAvailable ? session.sessionGeneration : nil))
         .onChange(of:prefs.chatPhotoPolicy,initial:true){_,policy in chatPhotoNetwork.watch(policy == .unmetered)}
         .tint(PulseTheme.accent(for: prefs.uiTheme))
         // R17 Neo - rounded system type everywhere the theme does not set an
@@ -943,6 +943,10 @@ struct RootView: View {
     private var nativeCallAlertTaskKey:String{
         "\(pendingNativeCallAlert?.identity ?? "")|\(session.ready)|\(session.sessionGeneration)|\(appLock.needsLock)|\(scenePhase)|\(session.api.baseURL.absoluteString)"
     }
+    private var signedMediaAvailable: Bool {
+        session.ready && !session.hasRejectedCurrentSignIn && !appLock.needsLock
+    }
+
     @MainActor
     private static func mutedForForegroundAlert(_ room: String, in session: PulseSession) -> Bool {
         guard let cached = try? session.store?.cachedConversation(id: room) else { return false }

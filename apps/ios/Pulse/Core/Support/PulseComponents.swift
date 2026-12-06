@@ -32,7 +32,7 @@ struct SignedProfileAvatar: View {
     }
 
     private var visit: Visit {
-        Visit(scope: PulseProfileSignedScope(session.sessionGeneration, session.api,
+        Visit(scope: session.hasRejectedCurrentSignIn ? nil : PulseProfileSignedScope(session.sessionGeneration, session.api,
                   viewer: session.viewer?.id, subject: subject ?? asset),
               storeID: session.store.map(ObjectIdentifier.init), subject: subject, asset: asset,
               foreground: scenePhase == .active && session.isForeground)
@@ -47,12 +47,14 @@ struct SignedProfileAvatar: View {
         }
         .task(id: owned) {
             guard !Task.isCancelled, owned == visit, owned.foreground, owned.scope != nil, owned.storeID != nil else { return }
-            let api = session.api
-            guard let data = try? await api.downloadReviewedProfileAvatar(subject: subject, rawAsset: asset),
-                  !Task.isCancelled, owned == visit else { return }
+            let api = session.api, epoch = session.sessionGeneration
+            guard session.ownsForegroundSignIn(api, epoch: epoch),
+                  let data = try? await api.downloadReviewedProfileAvatar(subject: subject, rawAsset: asset),
+                  !Task.isCancelled, owned == visit, session.ownsForegroundSignIn(api, epoch: epoch) else { return }
             let decoder = Task.detached(priority: .utility) { Self.decode(data) }
             let image = await withTaskCancellationHandler { await decoder.value } onCancel: { decoder.cancel() }
-            guard !Task.isCancelled, owned == visit, let image else { return }
+            guard !Task.isCancelled, owned == visit, session.ownsForegroundSignIn(api, epoch: epoch),
+                  let image else { return }
             rendered = (owned, UIImage(cgImage: image))
         }
         .onChange(of: owned) { _, next in if rendered?.key != next { rendered = nil } }
