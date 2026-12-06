@@ -4504,19 +4504,48 @@ class PulseRepositoryImpl constructor(
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
             override fun boundChatGif(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
-            override suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> {
-                if (!roomId.matches(Regex("[A-Za-z0-9_-]{1,128}")) ||
-                    !(path.startsWith("/api/uploads/") || path.startsWith("/api/v2/rooms/$roomId/attachments/"))) {
-                    return Result.failure(IllegalArgumentException("GIF unavailable."))
+            private fun reviewedPath(message: app.pulse.domain.model.Message): String? {
+                val room = message.conversationId
+                if (!room.matches(Regex("[A-Za-z0-9_-]{1,128}")) ||
+                    !message.id.matches(Regex("[a-f0-9]{32}")) || message.isDeleted || message.viewOnce ||
+                    message.kind != app.pulse.domain.model.Message.Kind.IMAGE ||
+                    (message.expiresAtRaw != null && message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != true)) return null
+                val route = "/api/v2/rooms/$room/attachments/${message.id}?media=gif"
+                val asset = app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath) ?: return null
+                return route.takeIf { asset == route || asset.startsWith("/api/uploads/") }
+            }
+            private fun current() = signedGatewayCurrent(binding) && foregroundProcess()
+
+            override suspend fun downloadReviewedChatGif(message: app.pulse.domain.model.Message): Result<ByteArray> {
+                val path = reviewedPath(message)
+                if (path == null || !current()) return Result.failure(IllegalStateException("GIF unavailable."))
+                val result = inSignedGateway(binding) { it.downloadChatGif(path) }
+                return if (current() && reviewedPath(message) == path) signedGatewayResult(result)
+                    else Result.failure(IllegalStateException("GIF unavailable."))
+            }
+
+            override suspend fun confirmReviewedChatGif(message: app.pulse.domain.model.Message, length: Int, digest: String): Result<Long> {
+                fun unavailable() = Result.failure<Long>(IllegalStateException("GIF access could not be confirmed."))
+                if (!current() || reviewedPath(message) == null || length !in 1..8_388_608) return unavailable()
+                val began = android.os.SystemClock.elapsedRealtime()
+                val proof = kotlinx.coroutines.withTimeoutOrNull(3_500L) {
+                    inSignedGateway(binding) {
+                        it.confirmDownloadedRoomAttachment(binding.account.owner, message.conversationId,
+                            message.id, "image/gif", length.toLong(), digest)
+                    }
                 }
-                return signedGatewayResult(inSignedGateway(binding) { it.downloadChatGif(path) })
+                if (!current() || reviewedPath(message) == null || proof == null) return unavailable()
+                return signedGatewayResult(proof).mapCatching { expires ->
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    val wall = listOfNotNull(expires, message.expiresAtEpochMs).minOrNull()
+                    val end = minOf(began + 12_000L,
+                        wall?.let { now + (it - System.currentTimeMillis()).coerceIn(0L, 12_000L) } ?: Long.MAX_VALUE)
+                    check(end > now) { "GIF access expired." }
+                    end
+                }
             }
         }
     }
-
-    override suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> =
-        boundChatGif()?.downloadChatGif(path, roomId) ?: Result.failure(IllegalStateException("Reopen this chat to play its GIF."))
-
 
     override fun boundChatDocuments(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null

@@ -5251,17 +5251,7 @@ private fun MirrorBubbleRow(
                             isImage -> {
                                 val gifPath = app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath)
                                 if (gifPath != null && !message.viewOnce && repository != null) {
-                                    val epoch = repository.attachmentSessionKey()
-                                    val account = remember(repository, epoch, message.conversationId) { repository.boundChatGif() }
-                                    if (account != null && epoch != null) {
-                                        app.pulse.ui.media.GifPreview(key = "${message.id}:$gifPath:$epoch", remote = true, loadBytes = {
-                                            require(account.attachmentSessionKey() == epoch)
-                                            account.downloadChatGif(gifPath, message.conversationId).getOrThrow().also {
-                                                require(account.attachmentSessionKey() == epoch)
-                                            }
-                                        })
-                                    }
-
+                                    app.pulse.feature.chat.ReviewedChatGif(message, repository)
                                 } else if (gifPath == null && message.viewOnce) {
                                     Text("View-once photo")
                                 } else if (gifPath == null && message.id.startsWith("local_")) {

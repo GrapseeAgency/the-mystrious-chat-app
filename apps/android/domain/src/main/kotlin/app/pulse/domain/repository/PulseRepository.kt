@@ -1009,7 +1009,9 @@ interface PulseRepository {
     suspend fun downloadChatPhoto(message: app.pulse.domain.model.Message, requireUnmetered: Boolean): Result<ByteArray> =
         Result.failure(IllegalStateException("Photo unavailable"))
     fun boundChatGif(): PulseRepository? = null
-    suspend fun downloadChatGif(path: String, roomId: String): Result<ByteArray> =
+    suspend fun downloadReviewedChatGif(message: app.pulse.domain.model.Message): Result<ByteArray> =
+        Result.failure(IllegalStateException("GIF unavailable"))
+    suspend fun confirmReviewedChatGif(message: app.pulse.domain.model.Message, length: Int, digest: String): Result<Long> =
         Result.failure(IllegalStateException("GIF unavailable"))
     /** Scope a private document hand-off to the original signed-in room. */
     fun boundChatDocuments(): PulseRepository? = null

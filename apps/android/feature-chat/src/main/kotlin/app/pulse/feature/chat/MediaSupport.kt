@@ -473,6 +473,54 @@ fun ReviewedChatPhoto(
     } else Box(modifier)
 }
 
+/** Private GIF presentation shares the same signed-account binding as chat photos. */
+@Composable
+fun ReviewedChatGif(message: Message, repository: app.pulse.domain.repository.PulseRepository? = LocalChatPhotoRepository.current) {
+    val epoch = app.pulse.ui.media.LocalChatPhotoSession.current
+    val bound = remember(repository, epoch, message.conversationId) {
+        repository?.takeIf { epoch != null && it.attachmentSessionKey() == epoch }?.boundChatGif()
+    }
+    val rowFlow = remember(bound, message.conversationId, message.id) {
+        bound?.observeMessage(message.conversationId, message.id) ?: kotlinx.coroutines.flow.flowOf(null)
+    }
+    val latest by rowFlow.collectAsState(initial = null)
+    val root = message.threadRootId
+    val threadFlow = remember(bound, message.conversationId, root) {
+        if (bound == null) kotlinx.coroutines.flow.flowOf(false)
+        else if (root == null) kotlinx.coroutines.flow.flowOf(true)
+        else kotlinx.coroutines.flow.combine(bound.observeMessage(message.conversationId, root),
+            bound.observeThreadAccessDenied(root)) { parent, denied ->
+            !denied && app.pulse.domain.sync.threadRootAvailable(parent, message.conversationId, root)
+        }
+    }
+    val threadAvailable by threadFlow.collectAsState(initial = root == null)
+    fun current(): Boolean {
+        val row = latest ?: return false
+        return bound != null && epoch != null && bound.attachmentSessionKey() == epoch && threadAvailable &&
+            row.id == message.id && row.conversationId == message.conversationId &&
+            row.imagePath == message.imagePath && row.threadRootId == message.threadRootId &&
+            row.expiresAtRaw == message.expiresAtRaw && !row.isDeleted && !row.viewOnce && !row.id.startsWith("local_")
+    }
+    if (bound == null || !current()) {
+        Text("GIF unavailable")
+        return
+    }
+    androidx.compose.runtime.key(bound, epoch, message.conversationId, message.id, message.threadRootId, message.imagePath,
+        message.expiresAtRaw) {
+        app.pulse.ui.media.GifPreview(
+            key = message.id, remote = true,
+            loadBytes = {
+                check(current())
+                bound.downloadReviewedChatGif(requireNotNull(latest)).getOrThrow().also { check(current()) }
+            },
+            confirmDisplay = { size, digest ->
+                check(current())
+                bound.confirmReviewedChatGif(requireNotNull(latest), size, digest).getOrThrow().also { check(current()) }
+            },
+        )
+    }
+}
+
 /** Coil image bubble - fixed max size, tap opens the signed lightbox. */
 @Composable
 internal fun ImageBubble(
@@ -480,7 +528,6 @@ internal fun ImageBubble(
     mine: Boolean,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
-    downloadGif: (suspend (String)->ByteArray)? = null,
 ) {
     val url = MediaSupport.mediaUrl(message.imagePath)
     val gif = app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath)
@@ -492,10 +539,7 @@ internal fun ImageBubble(
     ) {
         Column(Modifier.padding(5.dp)) {
             if (gif != null) {
-                if (!message.viewOnce && downloadGif != null &&
-                    (gif.startsWith("/api/uploads/") || gif.startsWith("/api/v2/rooms/${message.conversationId}/attachments/"))) {
-                    app.pulse.ui.media.GifPreview(key=message.id+"|"+gif, remote=true, loadBytes={downloadGif(gif)})
-                } else Text("GIF unavailable")
+                ReviewedChatGif(message)
             } else if (message.viewOnce) {
                 // Keep the existing sender-side view-once path separate from ordinary images.
                 app.pulse.ui.media.ChatPhotoDownload(message.id+"|"+url) { restricted, failed ->

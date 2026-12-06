@@ -72,7 +72,8 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 		LEFT JOIN messages p ON p.id=m.native_parent_id AND p.room_id=r.id
 		WHERE r.id=$1 AND m.id=$3
 			AND m.media_type IN ('application/pdf','application/zip','application/octet-stream','text/plain','text/csv',
-                'audio/mp4','audio/x-m4a','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','audio/x-wav')
+                'audio/mp4','audio/x-m4a','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','audio/x-wav','image/gif')
+			AND (m.media_type<>'image/gif' OR (coalesce(m.native_kind,'image')='image' AND octet_length(a.payload)<=8388608))
 			AND `+nativeRoomVisible("$2")+`
 			AND (r.id !~ '^s_[0-9a-f]{32}$' OR EXISTS(
 				SELECT 1 FROM native_notebooks n WHERE n.room_id=r.id AND n.owner_id=$2

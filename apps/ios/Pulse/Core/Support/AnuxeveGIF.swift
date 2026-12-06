@@ -103,7 +103,7 @@ extension AnuxeveGIF {
     static func download(_ path: String, client: PulseAPIClient, room: String) async -> Data? {
         guard uploadPath(path) == path,
               room.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
-              path.hasPrefix("/api/uploads/") || path.hasPrefix("/api/v2/rooms/\(room)/attachments/"),
+              path.hasPrefix("/api/v2/rooms/\(room)/attachments/"),
               let token = client.authToken, !token.isEmpty,
               let url = URL(string: path, relativeTo: client.baseURL)?.absoluteURL,
               url.scheme == "https", url.host == client.baseURL.host, url.port == client.baseURL.port,

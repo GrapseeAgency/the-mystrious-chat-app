@@ -1033,7 +1033,7 @@ fun ChatRoomScreen(
                                 flashing = state.flashMessageId == message.id,
                                 replyCount = signedThreadCounts[message.id] ?: if ((cachedThreadCounts[message.id] ?: 0) > 0) -1 else 0,
                                 downloading = state.downloadingFileId == message.id,
-                                downloadGif = viewModel::downloadGif,
+
                                 voicePlayer = viewModel.voicePlayer,
                                 transcribing = message.id in transcribingIds,
                                 // R1-W2F F-MD-06 - per-message LLM translation state.
@@ -3803,7 +3803,6 @@ private fun MessageRow(
     flashing: Boolean,
     replyCount: Int,
     downloading: Boolean,
-    downloadGif: suspend (String)->ByteArray,
     voicePlayer: VoicePlayer,
     transcribing: Boolean,
     // R1-W2F F-MD-06 - inline LLM translation for the text bubble.
@@ -4108,7 +4107,7 @@ private fun MessageRow(
                     quoteAuthor = maskQuoteAuthorName ?: message.visibleQuote()?.senderName,
                     mine = mine,
                     onQuoteClick = onQuoteClick,
-                    content = { ImageBubble(message = message, mine = mine, onOpen = onOpenImage, downloadGif=downloadGif) },
+                    content = { ImageBubble(message = message, mine = mine, onOpen = onOpenImage) },
                 )
                 // R1-W2F F-MD-07 - tappable pin row (payload {lat,lng,label});
                 // tap fires ACTION_VIEW geo:lat,lng. Before the imagePath/file

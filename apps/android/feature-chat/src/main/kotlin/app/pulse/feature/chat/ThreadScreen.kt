@@ -116,7 +116,6 @@ class ThreadViewModel @Inject constructor(
     val voicePlayer: VoicePlayer,
 ) : ViewModel() {
     private val repo = repository.boundToCurrentAccount()
-    private val gifPlaybackRepository = repository.boundChatGif()
     private val documentRepository = repository.boundChatDocuments()
     private var documentJob: kotlinx.coroutines.Job? = null
     private val pollRepository = repository.boundPolls()
@@ -458,13 +457,6 @@ class ThreadViewModel @Inject constructor(
 
     // file download + open/share (same hand-off as the room)
 
-    suspend fun downloadGif(path:String):ByteArray {
-        val original = gifPlaybackRepository ?: error("Reopen this chat to play its GIF.")
-        val epoch = original.attachmentSessionKey() ?: error("Reopen this chat to play its GIF.")
-        return original.downloadChatGif(path, conversationId).getOrThrow().also {
-            require(original.attachmentSessionKey() == epoch)
-        }
-    }
 
     private fun documentVisible(message: Message): Boolean {
         val current = if (message.id == rootId) parent.value else replies.value.firstOrNull { it.id == message.id }
@@ -869,7 +861,7 @@ fun ThreadScreen(
                                 confirmationScope = confirmationScope,
                                 viewerId = viewerId,
                                 downloading = false,
-                                downloadGif = viewModel::downloadGif,
+
                                 voicePlayer = viewModel.voicePlayer,
                                 memberNames = memberNames,
                                 onConsumeViewOnce = { target ->
@@ -899,7 +891,7 @@ fun ThreadScreen(
                             confirmationScope = confirmationScope,
                             viewerId = viewerId,
                             downloading = state.downloadingFileId == reply.id,
-                            downloadGif = viewModel::downloadGif,
+
                             voicePlayer = viewModel.voicePlayer,
                             memberNames = memberNames,
                             onConsumeViewOnce = { target ->
@@ -1047,7 +1039,6 @@ private fun ThreadContentBubble(
     confirmationScope: String?,
     viewerId: String?,
     downloading: Boolean,
-    downloadGif: suspend (String)->ByteArray,
     voicePlayer: VoicePlayer,
     memberNames: List<String> = emptyList(),
     onConsumeViewOnce: (Message) -> Unit,
@@ -1083,7 +1074,7 @@ private fun ThreadContentBubble(
             mine = mine,
             onOpen = { onConsumeViewOnce(message) },
         )
-        message.imagePath != null -> ImageBubble(message = message, mine = mine, onOpen = onOpenImage, downloadGif=downloadGif)
+        message.imagePath != null -> ImageBubble(message = message, mine = mine, onOpen = onOpenImage)
         // R1-W2F F-MD-07 - pins render the same tappable row in threads
         // (threads reply on any row kind; the room render lives in the river).
         message.kind == Message.Kind.LOCATION -> LocationPinBubble(message = message, mine = mine)

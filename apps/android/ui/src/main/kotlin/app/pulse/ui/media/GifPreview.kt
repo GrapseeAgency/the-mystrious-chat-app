@@ -32,10 +32,15 @@ private val gifPlayback = Mutex()
 /** No autoplay, external viewer, persistent cache, or advance after leaving this view. */
 @Suppress("DEPRECATION")
 @Composable
-fun GifPreview(key: String, loadBytes: suspend () -> ByteArray, remote: Boolean = false) {
+fun GifPreview(key: String, loadBytes: suspend () -> ByteArray, remote: Boolean = false,
+               confirmDisplay: (suspend (Int, String) -> Long)? = null) {
     val reduced = LocalPulseReducedMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val loader by rememberUpdatedState(loadBytes)
+    val confirm by rememberUpdatedState(confirmDisplay)
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val foreground = phase.isAtLeast(Lifecycle.State.RESUMED)
+    var displayUntil by remember(key) { mutableLongStateOf(0L) }
     var request by remember(key) { mutableIntStateOf(0) }
     var wantsPlay by remember(key) { mutableStateOf(false) }
     var movie by remember(key) { mutableStateOf<Movie?>(null) }
@@ -47,10 +52,16 @@ fun GifPreview(key: String, loadBytes: suspend () -> ByteArray, remote: Boolean 
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             try { kotlinx.coroutines.awaitCancellation() }
             finally {
-                if (remote) poster = null
+                if (remote) { poster = null; displayUntil = 0L }
                 request = 0; wantsPlay = false; movie = null
             }
         }
+    }
+    LaunchedEffect(key, displayUntil) {
+        val end = displayUntil
+        if (end <= 0L) return@LaunchedEffect
+        delay((end - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (displayUntil == end) { poster = null; movie = null; displayUntil = 0L }
     }
     LaunchedEffect(key, request, reduced) {
         if (remote && request == 0) return@LaunchedEffect
@@ -64,31 +75,42 @@ fun GifPreview(key: String, loadBytes: suspend () -> ByteArray, remote: Boolean 
                 val bytes = loader()
                 val bitmap = checkNotNull(AnuxeveGif.poster(bytes)) { "GIF unavailable." }
                 val decoded = if (animate) Movie.decodeByteArray(bytes, 0, bytes.size) else null
-                bitmap to decoded
+                val receipt = if (remote) bytes.size to java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+                    .joinToString("") { "%02x".format(it) } else null
+                Triple(bitmap, decoded, receipt)
             }
-            if (remote && !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
+            if (remote) {
+                if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
+                val (length, digest) = checkNotNull(media.third)
+                val end = checkNotNull(confirm).invoke(length, digest)
+                if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
+                check(end > SystemClock.elapsedRealtime())
+                displayUntil = end
+            }
             poster = media.first
             if (animate && media.second != null && media.second!!.duration() > 0) {
                 busy = false
                 movie = media.second
-                delay(media.second!!.duration().coerceAtMost(12_000).toLong())
+                val duration = media.second!!.duration().coerceAtMost(12_000).toLong()
+                delay(if (remote) minOf(duration, (displayUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0L)) else duration)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            poster = null; failed = true
+            poster = null; displayUntil = 0L; failed = true
         } finally {
             if (lease) gifPlayback.unlock()
             movie = null; busy = false
         }
     }
     Column {
-        val playing = movie
-        val still = poster
+        val visible = !remote || (foreground && SystemClock.elapsedRealtime() < displayUntil)
+        val playing = movie.takeIf { visible }
+        val still = poster.takeIf { visible }
         if (playing != null && !reduced) {
             AndroidView(
                 factory = { context -> BoundedGifView(context) },
-                update = { it.setMovie(playing) },
+                update = { it.setMovie(playing, if (remote) displayUntil else Long.MAX_VALUE) },
                 modifier = Modifier.width(240.dp).height(160.dp),
             )
         } else if (still != null) {
@@ -111,13 +133,16 @@ fun GifPreview(key: String, loadBytes: suspend () -> ByteArray, remote: Boolean 
 private class BoundedGifView(context: Context) : View(context) {
     private var movie: Movie? = null
     private var start = 0L
+    private var until = Long.MAX_VALUE
     init { setLayerType(LAYER_TYPE_SOFTWARE, null); contentDescription = "GIF playing" }
 
-    fun setMovie(value: Movie) {
+    fun setMovie(value: Movie, deadline: Long) {
+        until = deadline
         if (movie !== value) { movie = value; start = SystemClock.uptimeMillis(); invalidate() }
     }
 
     override fun onDraw(canvas: Canvas) {
+        if (SystemClock.elapsedRealtime() >= until) return
         val current = movie ?: return
         if (current.width() <= 0 || current.height() <= 0) return
         val end = current.duration().coerceIn(1, 12_000) - 1

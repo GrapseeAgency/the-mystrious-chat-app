@@ -136,7 +136,6 @@ class ChatRoomViewModel @Inject constructor(
         )
 
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
-    private val gifPlaybackRepository = repo.boundChatGif()
     private val documentRepository = repo.boundChatDocuments()
     private val pollsRepository = repo.boundPolls()
     private var documentJob: kotlinx.coroutines.Job? = null
@@ -1594,13 +1593,6 @@ class ChatRoomViewModel @Inject constructor(
     fun onDocumentPicked(uri: Uri, review: RoomAttachmentSelection) = selectAttachment(uri, StagedMedia.Kind.FILE, review)
     fun onGifPicked(uri: Uri, review: RoomAttachmentSelection) = selectAttachment(uri, StagedMedia.Kind.IMAGE, review, gif = true)
     fun onAudioPicked(uri: Uri, review: RoomAttachmentSelection) = selectAttachment(uri, StagedMedia.Kind.AUDIO, review, importAudio = true)
-    suspend fun downloadGif(path:String):ByteArray {
-        val original = gifPlaybackRepository ?: error("Reopen this chat to play its GIF.")
-        val epoch = original.attachmentSessionKey() ?: error("Reopen this chat to play its GIF.")
-        return original.downloadChatGif(path, conversationId).getOrThrow().also {
-            require(original.attachmentSessionKey() == epoch)
-        }
-    }
 
     private fun selectAttachment(uri: Uri, kind: StagedMedia.Kind, review: RoomAttachmentSelection,
                                  gif: Boolean = false, importAudio: Boolean = false, fromCamera: Boolean = false) {
