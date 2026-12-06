@@ -103,6 +103,7 @@ internal fun MirrorUserPage(
     fun foregroundProfile()=ownsProfile()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     var blockKnown by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
     var profile by remember(repository, userId, ownerEpoch) { mutableStateOf<UserProfile?>(null) }
+    var profileUntil by remember(repository,userId,ownerEpoch){mutableStateOf(0L)}
     var worldScene by remember(repository, userId, ownerEpoch) { mutableStateOf("classic") }
     var worldAtmosphere by remember(repository, userId, ownerEpoch) { mutableStateOf("natural") }
     var coverStyle by remember(repository, userId, ownerEpoch) {
@@ -132,6 +133,22 @@ internal fun MirrorUserPage(
             delay(30_000)
         }
     }
+    fun retireProfile(){
+        profile=null;profileUntil=0L;presenceFresh=false
+    }
+    fun adoptProfile(fresh:UserProfile?,began:Long){
+        val deadline=began+30_000L
+        profile=fresh?.takeIf{it.id==userId&&!blocked&&foregroundProfile()&&deadline>android.os.SystemClock.elapsedRealtime()}
+        profileUntil=if(profile==null)0L else deadline
+        presenceFresh=profile!=null
+        loadFailed=profile==null
+    }
+    LaunchedEffect(profileUntil){
+        val deadline=profileUntil
+        if(deadline==0L)return@LaunchedEffect
+        delay((deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if(profileUntil==deadline){retireProfile();loadFailed=true}
+    }
     LaunchedEffect(reviewedProfile, userId, ownerEpoch, loadRetry,lifecycle) {
         val owned = reviewedProfile ?: return@LaunchedEffect
         if(!ownsProfile())return@LaunchedEffect
@@ -139,10 +156,11 @@ internal fun MirrorUserPage(
             presenceFresh=false
             try{
                 loadFailed = false
+                val began=android.os.SystemClock.elapsedRealtime()
                 val user = owned.userProfile(userId).getOrNull()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!foregroundProfile()) return@repeatOnLifecycle
-                profile = user?.takeIf { it.id==userId && !blocked }; loadFailed = profile == null
+                adoptProfile(user,began)
                 blockBusy = true
                 try {
                     val result = owned.blockSnapshot(userId)
@@ -153,12 +171,9 @@ internal fun MirrorUserPage(
                         reviewedBlockedAt = it.second
                         blockKnown = true
                         if (blocked) {
-                            profile = null
-                            loadFailed = true
-                        } else {
-                            profile = user?.takeIf { it.id==userId }
-                            loadFailed = profile == null
-                        }
+                            retireProfile()
+                            loadFailed=true
+                        }else{adoptProfile(user,began)}
                     }
                 } finally {
                     if (ownsProfile()) blockBusy = false
@@ -174,15 +189,14 @@ internal fun MirrorUserPage(
                         if(blockBusy)continue
                         if(state==null){blockKnown=false;reviewedBlockedAt=null;continue}
                         blockKnown=true;reviewedBlockedAt=state.second;blocked=state.first
-                        if(blocked){profile=null;loadFailed=true;presenceFresh=false;continue}
+                        if(blocked){retireProfile();loadFailed=true;continue}
                     }
+                    val began=android.os.SystemClock.elapsedRealtime()
                     val fresh=owned.userProfile(userId).getOrNull()
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if(!foregroundProfile())return@repeatOnLifecycle
                     if(blockBusy)continue
-                    profile = fresh?.takeIf { it.id==userId && !blocked }
-                    loadFailed = profile == null
-                    presenceFresh=profile!=null
+                    adoptProfile(fresh,began)
                 }
             }finally{presenceFresh=false}
         }
@@ -214,15 +228,12 @@ internal fun MirrorUserPage(
                 if (!foregroundProfile()) return@launch
                 blocked = confirmed; blockKnown = true
                 if (confirmed) {
-                    profile = null
-                    loadFailed = true
-                } else if (desired == false) {
-                    val fresh = owned.userProfile(userId).getOrNull()
-                    if (foregroundProfile() && !blocked) {
-                        profile = fresh?.takeIf{it.id==userId}
-                        loadFailed = profile == null
-                        presenceFresh=profile!=null
-                    }
+                    retireProfile()
+                    loadFailed=true
+                } else if (desired==false) {
+                    val began=android.os.SystemClock.elapsedRealtime()
+                    val fresh=owned.userProfile(userId).getOrNull()
+                    if(foregroundProfile())adoptProfile(fresh,began)
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
@@ -240,13 +251,16 @@ internal fun MirrorUserPage(
         while(ownsProfile())delay(250L)
         if(presentedUser==userId)dismissProfile()
     }
-    LaunchedEffect(phase){if(phase != Lifecycle.State.RESUMED)blockArmed=false}
-    val user = profile.takeIf{ownsProfile()}
+    LaunchedEffect(phase){
+        if(phase!=Lifecycle.State.RESUMED){blockArmed=false;retireProfile()}
+    }
+    val user=profile.takeIf{foregroundProfile()&&profileUntil>android.os.SystemClock.elapsedRealtime()}
     val roomBinder=reviewedProfile
     var profileRooms by remember(roomBinder,userId){mutableStateOf<List<Conversation>?>(null)}
     var roomDeadline by remember(roomBinder,userId){mutableStateOf(0L)}
     var roomError by remember(roomBinder,userId){mutableStateOf<String?>(null)}
-    fun canUseRooms()=foregroundProfile()&&viewerId!=userId&&profile?.id==userId&&blockKnown&&!blocked&&!blockBusy
+    fun canUseRooms()=foregroundProfile()&&viewerId!=userId&&profile?.id==userId&&
+        profileUntil>android.os.SystemClock.elapsedRealtime()&&blockKnown&&!blocked&&!blockBusy
     LaunchedEffect(roomBinder,user?.id,blockKnown,blocked,blockBusy,phase){
         val owned=roomBinder ?: return@LaunchedEffect
         if(!canUseRooms()){profileRooms=null;roomDeadline=0L;roomError=null;return@LaunchedEffect}

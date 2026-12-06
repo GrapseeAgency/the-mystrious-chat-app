@@ -73,7 +73,7 @@ struct UserPageView: View {
     }
     private var sharedRoomScope: PulseProfileSignedScope? {
         guard scenePhase == .active, model.isConfigured(epoch: session.sessionGeneration,target:userId),
-              model.user?.id == userId, model.blockKnown, !model.blocked, session.viewer?.id != userId else { return nil }
+              model.user?.id==userId,model.profileIsCurrent,model.blockKnown,!model.blocked,session.viewer?.id != userId else{return nil}
         return profileScope
     }
 
@@ -81,7 +81,7 @@ struct UserPageView: View {
         Group {
             if !model.isConfigured(epoch: session.sessionGeneration, target: userId) {
                 ProgressView("Loading profile…")
-            } else if let user = model.user, !model.blocked {
+            } else if let user = model.user,model.profileIsCurrent,scenePhase == .active,!model.blocked {
                 content(user)
             } else if model.blockKnown && model.blocked {
                 VStack(spacing: 16) {
@@ -108,7 +108,8 @@ struct UserPageView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .seasonalSubpage()
         .tint(profileAccent)
-        .navigationTitle(model.user?.name ?? "Profile")
+        .navigationTitle(scenePhase == .active && model.profileIsCurrent &&
+            model.isConfigured(epoch:session.sessionGeneration,target:userId) ? (model.user?.name ?? "Profile") : "Profile")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: ProfileReadKey(scope:profileScope,phase:scenePhase,retry:profileRetry)) {
             presenceFresh=false
@@ -135,6 +136,11 @@ struct UserPageView: View {
                 do { try await Task.sleep(for: .seconds(15)) } catch { return }
             }
         }
+        .task(id:model.profileUntil){
+            guard let deadline=model.profileUntil else{return}
+            do{try await ContinuousClock().sleep(until:deadline,tolerance:.zero)}catch{return}
+            if !Task.isCancelled { model.expireProfile(at:deadline) }
+        }
         .task(id: model.sharedRoomsUntil) {
             guard let deadline = model.sharedRoomsUntil else { return }
             do { try await ContinuousClock().sleep(until:deadline,tolerance:.zero) } catch { return }
@@ -143,10 +149,12 @@ struct UserPageView: View {
         .onChange(of: sharedRoomScope) { _, _ in
             roomTask?.cancel();roomTask=nil;openingSharedRoom=nil;sharedRoomError=nil
         }
-        .onChange(of:scenePhase){_,phase in if phase != .active{presenceFresh=false}}
+        .onChange(of:scenePhase){_,phase in
+            if phase != .active{presenceFresh=false;model.retireProfile()}
+        }
         .onDisappear {
             presenceFresh=false
-            messageTask?.cancel();blockTask?.cancel();roomTask?.cancel();model.retireSharedRooms()
+            messageTask?.cancel();blockTask?.cancel();roomTask?.cancel();model.retireProfile()
         }
         .onChange(of: profileScope) { _, _ in messageTask?.cancel(); blockTask?.cancel() }
     }
@@ -540,6 +548,8 @@ struct UserPageView: View {
 @MainActor
 final class UserPageModel: ObservableObject {
     @Published private(set) var user: WireUser?
+    @Published private(set) var profileUntil: ContinuousClock.Instant?
+    var profileIsCurrent:Bool { profileUntil.map{$0>ContinuousClock().now}==true }
     @Published private(set) var stats: WireUserStats?
     @Published private(set) var statsFailed = false
     @Published private(set) var blocked = false
@@ -578,7 +588,7 @@ final class UserPageModel: ObservableObject {
         blockRevision &+= 1
         self.session = session
         self.userId = userId
-        user = nil; stats = nil; statsFailed = false; retireSharedRooms(); errorText = nil
+        retireProfile();statsFailed=false;errorText=nil
         blocked = false; blockKnown = false; blockBusy = false; reviewedBlockedAt = nil
     }
 
@@ -610,6 +620,17 @@ final class UserPageModel: ObservableObject {
         }
     }
 
+    func retireProfile(){
+        user=nil;profileUntil=nil;stats=nil;retireSharedRooms()
+    }
+
+    func expireProfile(at deadline:ContinuousClock.Instant){
+        if profileUntil==deadline{
+            retireProfile()
+            errorText="Profile access couldn’t be confirmed."
+        }
+    }
+
     func retireSharedRooms() {
         sharedRoomsRequest=UUID();openingRoom=nil;sharedRoomsUntil=nil;sharedRooms=[]
     }
@@ -638,7 +659,7 @@ final class UserPageModel: ObservableObject {
         func owns() -> Bool {
             !Task.isCancelled && sharedRoomsRequest==ticket && isConfigured(epoch:epoch,target:target) &&
                 profileRevision==profileTicket && blockKnown && !blocked && !blockBusy &&
-                user?.id==target && target != api.userId &&
+                user?.id==target && profileIsCurrent && target != api.userId &&
                 session.ownsSignedRoomRead(api,generation:epoch,store:store)
         }
         guard owns() else{return nil}
@@ -676,19 +697,20 @@ final class UserPageModel: ObservableObject {
             !Task.isCancelled && configuredEpoch == epoch && session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
             userId == target && profileRevision == ticket && profileRequest == read && !blocked
         }
+        let clock=ContinuousClock(),deadline=ContinuousClock().now.advanced(by:.seconds(30))
         do {
-            let fresh = try await api.confirmedProfile(target)
-            guard isCurrent() else { return }
+            let fresh=try await api.confirmedProfile(target)
+            guard isCurrent(),session.isForeground else{return}
+            guard deadline>clock.now else{
+                retireProfile();errorText="Profile access couldn’t be confirmed.";return
+            }
             if let current = serverProfileRevision, let revision = fresh.revision, revision < current { return }
             if let revision = fresh.revision { serverProfileRevision = revision }
-            user = fresh.user
-            errorText = nil
-        } catch {
-            guard isCurrent() else { return }
-            user = nil
-            stats = nil
-            retireSharedRooms()
-            errorText = "Profile access could not be confirmed."
+            profileUntil=deadline;user=fresh.user;errorText=nil
+        }catch{
+            guard isCurrent(),session.isForeground else{return}
+            retireProfile()
+            errorText="Profile access could not be confirmed."
         }
     }
 
@@ -699,7 +721,7 @@ final class UserPageModel: ObservableObject {
         let api=session.api,epoch=session.sessionGeneration,target=userId,revision=profileRevision
         func owns()->Bool{
             !Task.isCancelled && session.isForeground && isConfigured(epoch:epoch,target:target) && profileRevision==revision &&
-                user?.id==target && blockKnown && !blocked && !blockBusy &&
+                user?.id==target && profileIsCurrent && blockKnown && !blocked && !blockBusy &&
                 session.ownsSignedRoomRead(api,generation:epoch,store:store)
         }
         guard owns() else{return nil}
@@ -773,9 +795,7 @@ final class UserPageModel: ObservableObject {
             reviewedBlockedAt = nil
             profileRevision = UUID()
             if blocked {
-                user = nil
-                stats = nil
-                retireSharedRooms()
+                retireProfile()
             } else {
                 await refreshProfile(allowDuringConfirmedChange: true)
             }
