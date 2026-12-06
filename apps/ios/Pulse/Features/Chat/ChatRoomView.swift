@@ -8057,13 +8057,17 @@ private struct RetainedReplyPhotoView: View {
     let message: WireChatMessage
     let visit: UUID
     @Environment(\.scenePhase) private var scenePhase
-    @State private var image: UIImage?
+    @State private var image: (String, UIImage)?
+    @State private var displayUntil: TimeInterval = 0
     @State private var unavailable = false
 
     var body: some View {
+        let key = "\(scenePhase)|\(session.sessionGeneration)|\(visit)|\(message.conversationId)|\(message.id)|\(message.parentId ?? "")"
         Group {
-            if let image {
-                Image(uiImage: image).resizable().scaledToFit()
+            if let image, image.0 == key, scenePhase == .active, session.isForeground,
+               session.ownsRoomReadVisit(conversationId: message.conversationId, entryID: visit),
+               ProcessInfo.processInfo.systemUptime < displayUntil {
+                Image(uiImage: image.1).resizable().scaledToFit()
                     .accessibilityLabel("Photo from a previous reply")
             } else if unavailable {
                 Text("Photo unavailable. Check your connection and room access.")
@@ -8072,8 +8076,8 @@ private struct RetainedReplyPhotoView: View {
             }
         }
         .privacySensitive()
-        .task(id: "\(scenePhase)|\(session.sessionGeneration)") {
-            image = nil; unavailable = false
+        .task(id: key) {
+            image = nil; displayUntil = 0; unavailable = false
             guard let store = session.store, message.parentId != nil else { return }
             let epoch = session.sessionGeneration, client = session.api
             @MainActor func current() -> Bool {
@@ -8083,7 +8087,7 @@ private struct RetainedReplyPhotoView: View {
                     (try? store.isDmRetired(message.conversationId)) == false
             }
             guard current() else { return }
-            defer { image = nil }
+            defer { if image?.0 == key { image = nil; displayUntil = 0 } }
             do {
                 let bytes = try await client.downloadReviewedRoomPhoto(message, unmetered: true, retained: true)
                 guard current(), let source = CGImageSourceCreateWithData(bytes as CFData, nil),
@@ -8098,19 +8102,23 @@ private struct RetainedReplyPhotoView: View {
                 let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
                 let decoded = UIImage(cgImage: thumb)
                 while current() {
+                    let requestedAt = ProcessInfo.processInfo.systemUptime
                     let deadline = try await client.confirmReviewedRoomPhoto(message, length: bytes.count, digest: digest, retained: true)
                     guard current() else { return }
-                    let ttl = min(5, deadline?.timeIntervalSinceNow ?? 5)
-                    guard ttl > 0 else { unavailable = true; return }
-                    image = decoded
-                    try await Task.sleep(nanoseconds: UInt64(ttl * 1_000_000_000))
+                    let now = ProcessInfo.processInfo.systemUptime
+                    let expiry = [deadline, message.expiresAt.flatMap(PulseFormat.date)].compactMap { $0 }.min()
+                    let until = min(requestedAt + 5, now + min(5, expiry?.timeIntervalSinceNow ?? 5))
+                    guard until > now else { unavailable = true; return }
+                    displayUntil = until
+                    image = (key, decoded)
+                    try await Task.sleep(nanoseconds: UInt64((until - now) * 1_000_000_000))
                     image = nil
                 }
             } catch {
                 if current() { unavailable = true }
             }
         }
-        .onDisappear { image = nil }
+        .onDisappear { image = nil; displayUntil = 0 }
     }
 }
 

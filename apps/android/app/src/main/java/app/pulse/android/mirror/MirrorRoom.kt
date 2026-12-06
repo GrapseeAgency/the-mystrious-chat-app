@@ -91,6 +91,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -6597,19 +6599,25 @@ private fun MirrorRetainedReplies(
     var unavailable by remember { mutableStateOf(false) }
     var attempt by remember { mutableStateOf(0) }
     var tick by remember { mutableStateOf(System.currentTimeMillis()) }
-    var selected by remember { mutableStateOf<PulseRepository.RetainedReply?>(null) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+    val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    val epoch = repository.attachmentSessionKey()
+    var selected by remember(repository, roomId, rootId, epoch) { mutableStateOf<PulseRepository.RetainedReply?>(null) }
     var selectedAttachment by remember { mutableStateOf<PulseRepository.RetainedReply?>(null) }
-    var picture by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
-    var pictureUntil by remember { mutableStateOf<Long?>(null) }
-    var photoUnavailable by remember { mutableStateOf(false) }
-    LaunchedEffect(selected) {
-        picture = null
-        pictureUntil = null
-        photoUnavailable = false
+    var picture by remember(repository, roomId, rootId, epoch, selected, resumed) {
+        mutableStateOf<android.graphics.Bitmap?>(null)
+    }
+    var pictureUntil by remember(repository, roomId, rootId, epoch, selected, resumed) { mutableLongStateOf(0L) }
+    var photoUnavailable by remember(repository, roomId, rootId, epoch, selected, resumed) { mutableStateOf(false) }
+    LaunchedEffect(repository, roomId, rootId, epoch, selected, resumed) {
         val reply = selected ?: return@LaunchedEffect
-        val epoch = repository.attachmentSessionKey()
+        fun current() = epoch != null && repository.attachmentSessionKey() == epoch && selected == reply &&
+            resumed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+        if (!current()) return@LaunchedEffect
         try {
             val photo = kotlinx.coroutines.withTimeout(10_000L) { repository.readRetainedPhoto(roomId, rootId, reply) }
+            var reviewedAt = android.os.SystemClock.elapsedRealtime()
             val bitmap = kotlinx.coroutines.withContext(Dispatchers.Default) {
                 val options = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 android.graphics.BitmapFactory.decodeByteArray(photo.bytes, 0, photo.bytes.size, options)
@@ -6623,16 +6631,21 @@ private fun MirrorRetainedReplies(
                 checkNotNull(android.graphics.BitmapFactory.decodeByteArray(photo.bytes, 0, photo.bytes.size, options))
             }
             var expiry = photo.expiresAtMs
-            while (epoch != null && repository.attachmentSessionKey() == epoch && selected == reply) {
-                val now = System.currentTimeMillis()
-                if (expiry != null && expiry <= now) break
-                pictureUntil = expiry
+            while (current()) {
+                val now = android.os.SystemClock.elapsedRealtime()
+                val wall = listOfNotNull(expiry, reply.expiresAtMs).minOrNull()
+                val explicitEnd = wall?.let { now + (it - System.currentTimeMillis()).coerceIn(0L, 5_000L) }
+                val end = minOf(reviewedAt + 5_000L, explicitEnd ?: Long.MAX_VALUE)
+                if (end <= now) break
+                pictureUntil = end
                 picture = bitmap
-                delay(if (expiry == null) 5_000L else (expiry - now).coerceIn(1L, 5_000L))
+                delay(end - now)
                 picture = null
+                if (!current()) break
+                reviewedAt = android.os.SystemClock.elapsedRealtime()
                 expiry = kotlinx.coroutines.withTimeout(6_000L) { repository.confirmRetainedPhoto(roomId, rootId, reply, photo) }
             }
-            photoUnavailable = true
+            if (current()) photoUnavailable = true
         } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
             photoUnavailable = true
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -6642,7 +6655,7 @@ private fun MirrorRetainedReplies(
         } finally {
             if (selected == reply) {
                 picture = null
-                pictureUntil = null
+                pictureUntil = 0L
             }
         }
     }
@@ -6685,7 +6698,8 @@ private fun MirrorRetainedReplies(
                         val image = picture
                         when {
                             photoUnavailable -> Text("Photo unavailable. Check your connection and room access.")
-                            image != null && pictureUntil?.let { it > tick } != false -> {
+                            resumed && epoch != null && repository.attachmentSessionKey() == epoch &&
+                                image != null && android.os.SystemClock.elapsedRealtime() < pictureUntil -> {
                                 androidx.compose.foundation.Image(
                                     bitmap = image.asImageBitmap(),
                                     contentDescription = "Photo from a previous reply",
