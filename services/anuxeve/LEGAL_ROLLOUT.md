@@ -204,3 +204,21 @@ A moderation hold still withdraws discovery and activity, but preserves
 profile content and its receipts, including the older avatar-only path.
 PostgreSQL rejects profile media and discovery changes that could republish
 an isolated account. Nothing activates this phase from intake or a worker.
+
+### Resumable coordination (not enabled)
+
+The private coordinator advances one bounded step for one reviewed request
+at a time. After isolation it rotates eligible chat, public-content, and
+profile batches, respecting the separate publication and profile reviews.
+It records whether each phase drained, made progress, or left data that
+needs review. One database lease binds the checkpoint to the exact
+operation and phase. If a worker disappears before recording a result, a
+future authorized call can reassess the same idempotent phase after expiry.
+A stale or mismatched lease cannot report progress.
+
+A blocked phase does not stop other independently reviewed work, but
+revisiting it requires an explicit call after the blocker changes.
+Reaching the local phase boundary means **retention review needed**, not
+deletion complete. This coordinator does not remove the account identity,
+dispose of retained evidence or backups, or issue a completion receipt.
+There is no public route, operator command, or scheduled job invoking it.

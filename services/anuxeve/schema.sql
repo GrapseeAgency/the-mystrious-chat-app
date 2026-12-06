@@ -2311,3 +2311,35 @@ CREATE TRIGGER anuxeve_fence_erasing_profile_fields
  BEFORE UPDATE OF discovery,region,worldwide_region,private_account,presence,last_active_at,about,avatar_path,cover_path
  ON accounts FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_profile_fields();
 COMMIT;
+
+BEGIN;
+CREATE UNIQUE INDEX IF NOT EXISTS native_account_erasure_request_scope_idx
+ ON native_account_deletion_requests(owner_id,operation_id);
+
+-- Internal checkpoint only. Deliberately no completed_at or identity
+-- purge state: draining these bounded phases is not account deletion.
+CREATE TABLE IF NOT EXISTS native_account_erasure_progress (
+ owner_id text PRIMARY KEY,
+ operation_id text NOT NULL,
+ isolated_at timestamptz,
+ chat_drained_at timestamptz,
+ public_drained_at timestamptz,
+ profile_drained_at timestamptz,
+ chat_deferred boolean NOT NULL DEFAULT false,
+ public_deferred boolean NOT NULL DEFAULT false,
+ profile_deferred boolean NOT NULL DEFAULT false,
+ claim_nonce text CHECK(claim_nonce ~ '^[a-f0-9]{32}$'),
+ claim_phase text CHECK(claim_phase IN ('isolate','chat','public','profile')),
+ claim_expires_at timestamptz,
+ last_phase text CHECK(last_phase IN ('isolate','chat','public','profile')),
+ last_state text CHECK(last_state IN ('phase_drained','phase_progress','phase_deferred','phase_retry')),
+ last_attempt_at timestamptz,
+ FOREIGN KEY(owner_id,operation_id) REFERENCES native_account_deletion_requests(owner_id,operation_id) ON DELETE RESTRICT,
+ CHECK((claim_nonce IS NULL)=(claim_phase IS NULL) AND (claim_nonce IS NULL)=(claim_expires_at IS NULL)),
+ CHECK((last_phase IS NULL)=(last_state IS NULL) AND (last_phase IS NULL)=(last_attempt_at IS NULL)),
+ CHECK(isolated_at IS NOT NULL OR (chat_drained_at IS NULL AND public_drained_at IS NULL AND profile_drained_at IS NULL)),
+ CHECK(chat_drained_at IS NULL OR NOT chat_deferred),
+ CHECK(public_drained_at IS NULL OR NOT public_deferred),
+ CHECK(profile_drained_at IS NULL OR NOT profile_deferred)
+);
+COMMIT;
