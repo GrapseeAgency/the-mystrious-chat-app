@@ -1948,6 +1948,12 @@ struct AnuxeveMembershipPanel:View{
        .font(.caption).foregroundStyle(.secondary)
       Text("Pin up to \(benefits.pinnedChats) chats and \(benefits.pinnedMessages) messages per chat.")
        .font(.caption).foregroundStyle(.secondary)
+      if let allowance=benefits.premiumCommunityAllowance{
+       Text("Premium communities: \(allowance.owned) of \(allowance.limit) active.").font(.footnote)
+       Text(value.tier=="basic" ? "An active premium membership is required to create another." :
+        (allowance.canCreate ? "\(allowance.limit - allowance.owned) creation slots left." : "All creation slots are in use."))
+        .font(.caption).foregroundStyle(.secondary)
+      }
       if let points=benefits.communityParticipation{
        Text("Community points: \(points.total) · \(points.today) earned today").font(.footnote)
        Text("\(points.multiplier)× participation credit. Once daily per community; not wallet coins.")

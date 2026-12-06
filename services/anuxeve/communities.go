@@ -12,6 +12,20 @@ import (
 
 const premiumCommunityLimit=5
 
+type premiumCommunityAllowance struct {
+	Owned int `json:"owned"`
+	Limit int `json:"limit"`
+	CanCreate bool `json:"canCreate"`
+}
+
+func readPremiumCommunityAllowance(ctx context.Context, tx *sql.Tx, owner string, tier membershipView) (premiumCommunityAllowance,error){
+	out:=premiumCommunityAllowance{Limit:premiumCommunityLimit}
+	err:=tx.QueryRowContext(ctx,"SELECT count(*) FROM communities WHERE creator_id=$1 AND premium AND closed_at IS NULL",owner).Scan(&out.Owned)
+	out.CanCreate=err==nil&&tier.Premium&&out.Owned<out.Limit
+	return out,err
+}
+
+
 type community struct{
  ID string `json:"id"`
  Name string `json:"name"`
@@ -35,8 +49,7 @@ func (s *server) communities(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  tier,err:=membershipAt(ctx,tx,owner);if err!=nil{return err}
- var owned int
- if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM communities WHERE creator_id=$1 AND premium AND closed_at IS NULL",owner).Scan(&owned);err!=nil{return err}
+ allowance,err:=readPremiumCommunityAllowance(ctx,tx,owner,tier);if err!=nil{return err}
  after:=r.URL.Query().Get("after");if after!=""&&!validCommunityID(after){return fail(400,"Invalid cursor.")}
  rows,err:=tx.QueryContext(ctx,"SELECT "+communityProjection+" FROM communities c JOIN community_members m ON m.community_id=c.id WHERE m.account_id=$1 AND m.state IN ('joined','invited') AND c.closed_at IS NULL AND NOT "+legacyCommunitySQL+" AND c.id COLLATE \"C\">$2 AND (NOT c.premium OR $3 OR c.creator_id=$1) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=c.creator_id) OR (b.blocked=$1 AND b.blocker=c.creator_id)) ORDER BY c.id COLLATE \"C\" LIMIT 51",owner,after,tier.Premium)
  if err!=nil{return err};items:=[]community{}
@@ -46,7 +59,7 @@ func (s *server) communities(w http.ResponseWriter,r *http.Request)error{
  var lounge *nativeLegacyLounge
  if after=="" {lounge,err=legacyLoungeOffer(ctx,tx,owner,tier);if err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ownerId":owner,"communities":items,"nextCursor":next,"canCreatePremium":tier.Premium&&owned<premiumCommunityLimit,"premiumOwned":owned,"premiumLimit":premiumCommunityLimit,"legacyLounge":lounge});return nil
+ respond(w,200,map[string]any{"ownerId":owner,"communities":items,"nextCursor":next,"canCreatePremium":allowance.CanCreate,"premiumOwned":allowance.Owned,"premiumLimit":allowance.Limit,"legacyLounge":lounge});return nil
 }
 func (s *server) createCommunity(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
@@ -66,7 +79,7 @@ func (s *server) createCommunity(w http.ResponseWriter,r *http.Request)error{
  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM communities WHERE creator_id=$1 AND client_id=$2)",owner,b.ClientID).Scan(&exists);err!=nil{return err};if exists{return fail(410,"Community is closed.")}
  if b.Premium{
   m,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};if !m.Premium{return fail(403,"Premium membership required.")}
-  var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM communities WHERE creator_id=$1 AND premium AND closed_at IS NULL",owner).Scan(&n);err!=nil{return err};if n>=premiumCommunityLimit{return fail(409,"Five premium communities already created.")}
+  allowance,e:=readPremiumCommunityAllowance(ctx,tx,owner,m);if e!=nil{return e};if !allowance.CanCreate{return fail(409,"Active premium community limit reached.")}
  }
  id,err:=randomHex(16);if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO communities(id,creator_id,client_id,name,premium) VALUES($1,$2,$3,$4,$5)",id,owner,b.ClientID,b.Name,b.Premium);err!=nil{return err}

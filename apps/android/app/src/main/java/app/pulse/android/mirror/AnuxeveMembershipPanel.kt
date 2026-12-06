@@ -91,6 +91,15 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
     Text("Edit or delete eligible messages within " + window + ".",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
     Text("Pin up to " + benefits.pinnedChats + " chats and " + benefits.pinnedMessages + " messages per chat.",
       color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    benefits.premiumCommunityAllowance?.let{allowance->
+     Text("Premium communities: ${allowance.owned} of ${allowance.limit} active.",
+      color=BotanicalChrome.text,style=MaterialTheme.typography.bodySmall)
+     Text(when {
+       value.tier=="basic" -> "An active premium membership is required to create another."
+       allowance.canCreate -> "${allowance.limit - allowance.owned} creation slots left."
+       else -> "All creation slots are in use."
+      },color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    }
     benefits.communityParticipation?.let{points->
      Text("Community points: " + points.total + " · " + points.today + " earned today",color=BotanicalChrome.text,
       style=MaterialTheme.typography.bodySmall)

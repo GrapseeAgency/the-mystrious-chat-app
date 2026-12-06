@@ -8294,14 +8294,23 @@ struct AnuxeveCommunityParticipation: Decodable, Sendable {
  }
 }
 
+struct AnuxevePremiumCommunityAllowance: Decodable, Sendable {
+ let owned:Int, limit:Int, canCreate:Bool
+ func valid(tier:String)->Bool{
+  owned>=0 && (1...1000).contains(limit) && canCreate==(tier != "basic" && owned<limit)
+ }
+}
+
 struct AnuxeveMembershipBenefits: Decodable, Sendable {
  let version:Int, paidSince:String?, editDeleteSeconds:Int, pinnedChats:Int, pinnedMessages:Int
  let communityParticipation:AnuxeveCommunityParticipation?
+ let premiumCommunityAllowance:AnuxevePremiumCommunityAllowance?
  func valid(tier:String)->Bool{
   let elevated = ["elite","legacy"].contains(tier)
   return version==1 && editDeleteSeconds==(tier=="basic" ? 900 : 86400) &&
     pinnedChats==(elevated ? 30 : 5) && pinnedMessages==(elevated ? 20 : 3) &&
     (communityParticipation?.valid(tier:tier) ?? true) &&
+    (premiumCommunityAllowance?.valid(tier:tier) ?? true) &&
     (paidSince==nil || (["pro","elite"].contains(tier) && paidSince.flatMap(PulseFormat.date) != nil))
  }
 }

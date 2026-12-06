@@ -151,8 +151,9 @@ func (s *server) nativeMembership(w http.ResponseWriter,r *http.Request)error{
     AND expires_at>now() AND (revoked_at IS NULL OR revoked_at>now())`,owner).Scan(&paidSince);err!=nil{return err}
   }
   participation,e:=ownCommunityParticipation(ctx,tx,owner,m);if e!=nil{return e}
+  allowance,e:=readPremiumCommunityAllowance(ctx,tx,owner,m);if e!=nil{return e}
   benefits=map[string]any{"version":1,"paidSince":paidSince,"editDeleteSeconds":int(membershipEditWindow(m)/time.Second),
-   "pinnedChats":conversations,"pinnedMessages":messages,"communityParticipation":participation}
+   "pinnedChats":conversations,"pinnedMessages":messages,"communityParticipation":participation,"premiumCommunityAllowance":allowance}
   var friends int
   if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM connections c WHERE c.state='accepted' AND (c.low_id=$1 OR c.high_id=$1) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=c.low_id AND b.blocked=c.high_id) OR (b.blocked=c.low_id AND b.blocker=c.high_id))",owner).Scan(&friends);err!=nil{return err}
   target:=loyaltyTarget(joined)

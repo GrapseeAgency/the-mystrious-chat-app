@@ -606,13 +606,20 @@ data class AnuxeveCommunityParticipation(val total:Long,val today:Long,val multi
 }
 
 @Serializable
+data class AnuxevePremiumCommunityAllowance(val owned: Int, val limit: Int, val canCreate: Boolean) {
+ fun valid(tier:String):Boolean = owned>=0 && limit in 1..1000 && canCreate==(tier!="basic" && owned<limit)
+}
+
+@Serializable
 data class AnuxeveMembershipBenefits(val version:Int,val paidSince:String?=null,val editDeleteSeconds:Int,
- val pinnedChats:Int,val pinnedMessages:Int,val communityParticipation:AnuxeveCommunityParticipation?=null){
+ val pinnedChats:Int,val pinnedMessages:Int,val communityParticipation:AnuxeveCommunityParticipation?=null,
+ val premiumCommunityAllowance:AnuxevePremiumCommunityAllowance?=null){
  fun valid(tier:String):Boolean{
   val elevated=tier in setOf("elite","legacy")
   return version==1 && editDeleteSeconds==(if(tier=="basic")900 else 86400) &&
    pinnedChats==(if(elevated)30 else 5) && pinnedMessages==(if(elevated)20 else 3) &&
    (communityParticipation?.valid(tier) ?: true) &&
+   (premiumCommunityAllowance?.valid(tier) ?: true) &&
    (paidSince==null || (tier in setOf("pro","elite") && runCatching{java.time.Instant.parse(paidSince)}.isSuccess))
  }
 }
