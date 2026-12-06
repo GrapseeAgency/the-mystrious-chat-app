@@ -127,7 +127,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 page = latest
                 pageError = null
                 pageIdentity = q
-                val candidates = if (tap.spotlight) latest.spotlights else latest.people
+                val candidates = if (tap.spotlight) latest.currentSpotlights(android.os.SystemClock.elapsedRealtime()) else latest.people
                 if (candidates.any { it.id == tap.peer }) profileAction(tap.peer)
                 else profileError = q to "This profile is no longer in these results."
             } else {
@@ -152,6 +152,14 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         profileTap = ExploreTap(query, peer, spotlight)
     }
     val visiblePage=page.takeIf{browse!=null&&pageIdentity==browse}
+    var spotlightNow by remember(bound, epoch) { mutableStateOf(0L) }
+    val spotlightDeadlines = visiblePage?.spotlightDeadlinesElapsedMs.orEmpty()
+    LaunchedEffect(bound, epoch, spotlightDeadlines) {
+        for (deadline in spotlightDeadlines.values.distinct().sorted()) {
+            delay((deadline - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+            spotlightNow = android.os.SystemClock.elapsedRealtime()
+        }
+    }
     val visibleError=pageError.takeIf{browse!=null&&pageIdentity==browse}
     if(!current())return
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -246,11 +254,15 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             }
             else if(visiblePage==null&&browse!=null)Text("Finding people…")
             else visiblePage?.let { result ->
-                val featured=result.spotlights.map{it.id}.toSet()
+                val currentSpotlights = result.currentSpotlights(maxOf(spotlightNow, android.os.SystemClock.elapsedRealtime()))
+                val featured=currentSpotlights.map{it.id}.toSet()
                 if(featured.isNotEmpty()){
                     Text("Worldwide spotlights",style=MaterialTheme.typography.titleSmall)
-                    result.spotlights.forEach{p->
-                        TextButton(onClick={ if (page === result) reviewProfile(p.id, spotlight = true) },
+                    currentSpotlights.forEach{p->
+                        TextButton(onClick={
+                            if (page === result && result.currentSpotlights(android.os.SystemClock.elapsedRealtime()).any { it.id == p.id })
+                                reviewProfile(p.id, spotlight = true)
+                        },
                             enabled = profileTap == null, modifier=Modifier.fillMaxWidth()){
                             Text(p.name+(p.username?.let{" · @$it"}?:""))
                         }

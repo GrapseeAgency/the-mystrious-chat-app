@@ -146,21 +146,30 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
   }
   next=&key;people=people[:30]
  }
- spotlights:=[]user{}
+ var liveSpotlights []discoverySpotlight
  if scope=="global"&&after==""&&q==""&&!handlesOnly&&filterRegion==""{
-  spotlights,err=discoverSpotlights(ctx,tx,id);if err!=nil{return err}
+  liveSpotlights,err=discoverSpotlights(ctx,tx,id);if err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err}
+ spotlights:=make([]user,0,len(liveSpotlights))
+ displayFor:=make(map[string]int64,len(liveSpotlights))
+ for _,row:=range liveSpotlights{
+  if row.remainingMs<=0{continue}
+  spotlights=append(spotlights,row.person)
+  // A client refreshes before this cap. A suspended or stalled refresh
+  // may not keep advertising a profile even if the boost lasts longer.
+  displayFor[row.person.ID]=min(row.remainingMs,int64(20_000))
+ }
  w.Header().Set("Cache-Control","private, no-store")
  var appliedRegion any;if filterRegion!=""{appliedRegion=rawRegion}
  proof:=map[string]any{"version":1,"query":requestedQuery,"after":after,"revision":revision}
  if version=="2"{
   proof["cursorVersion"]=2
   respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":discoveryCards(people),"nextCursor":next,
-   "regionQuery":appliedRegion,"spotlights":discoveryCards(spotlights),"proof":proof})
+   "regionQuery":appliedRegion,"spotlights":discoveryCards(spotlights),"spotlightDisplayForMs":displayFor,"proof":proof})
  }else{
   respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":people,"nextCursor":next,
-   "regionQuery":appliedRegion,"spotlights":spotlights,"proof":proof})
+   "regionQuery":appliedRegion,"spotlights":spotlights,"spotlightDisplayForMs":displayFor,"proof":proof})
  }
  return nil
 }

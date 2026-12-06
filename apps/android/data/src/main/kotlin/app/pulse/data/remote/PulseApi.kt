@@ -3811,11 +3811,12 @@ class PulseApi(
                 .also{r->require(r.revision > revision && (active || !r.active) &&
                     (discoveryRevision == null || r.discoveryRevision == discoveryRevision))}
         }
-    suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> =
-        get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+
+    suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> {
+        val started = android.os.SystemClock.elapsedRealtime()
+        return get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+
             (inRegion?.let { "&inRegion="+anuxeveQuery(it) } ?: "")+
             (proofRevision?.let { "&expectedDiscoveryRevision=$it&cursorVersion=2" } ?: ""), fresh = true) {
-            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).also { r->
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).let { r->
                 val proof=r.proof
                 require(proofRevision==null||proof!=null)
                 if(proof!=null)require(proof.version==1&&proof.query==query&&proof.after==after&&
@@ -3837,8 +3838,14 @@ class PulseApi(
                     (featured.isEmpty() || (scope=="global" && after.isEmpty() && query.isBlank() && inRegion==null)))
                 require(r.ownerId==owner && r.scope==scope && r.regionQuery==inRegion && ids.size<=30 && ids.distinct().size==ids.size &&
                     ids.all{ id->id.isNotBlank() && id!=owner} && ids==ids.sorted() && validContinuation)
+                val durations = r.spotlightDisplayForMs
+                if (durations != null) {
+                    require(durations.keys == featured.toSet() && durations.values.all { n -> n in 1L..20_000L })
+                }
+                r.copy(spotlightDeadlinesElapsedMs = durations.orEmpty().mapValues { (_, ms) -> started + ms })
             }
         }
+    }
 
     private fun safetyReceipt(text: String, owner: String, peer: String, desired: Boolean? = null): SafetyStateDto {
         val raw = PulseJson.parseToJsonElement(text) as? JsonObject

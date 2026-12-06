@@ -103,23 +103,29 @@ func (s *server) nativeDiscoveryBoost(w http.ResponseWriter, r *http.Request) er
 
 // Keep this list separate from directory keysets. Expiry never moves a
 // normal page cursor and no account is retained after leaving Worldwide.
-func discoverSpotlights(ctx context.Context, tx *sql.Tx, owner string) ([]user, error) {
-	out := []user{}
+type discoverySpotlight struct {
+	person      user
+	remainingMs int64
+}
+
+func discoverSpotlights(ctx context.Context, tx *sql.Tx, owner string) ([]discoverySpotlight, error) {
+	out := []discoverySpotlight{}
 	var available bool
 	if err := tx.QueryRowContext(ctx, "SELECT to_regclass('native_discovery_boosts') IS NOT NULL").Scan(&available); err != nil {
 		return nil, err
 	}
 	if !available { return out, nil }
-	rows, err := tx.QueryContext(ctx, "SELECT "+userColumns+`
+	rows, err := tx.QueryContext(ctx, "SELECT "+userColumns+`, floor(EXTRACT(EPOCH FROM (d.active_until-clock_timestamp()))*1000)::bigint
 	 FROM native_discovery_boosts d JOIN accounts a ON a.id=d.account_id
-	 WHERE a.discovery='global' AND NOT a.private_account AND a.id<>$1 AND d.active_until>now()
+	 WHERE a.discovery='global' AND NOT a.private_account AND a.id<>$1 AND d.active_until>clock_timestamp()
 	   AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))
 	 ORDER BY d.active_until DESC,a.id COLLATE "C" LIMIT 6`, owner)
 	if err != nil { return nil, err }
 	defer rows.Close()
 	for rows.Next() {
-		item, e := scanUser(rows)
-		if e != nil { return nil, e }
+		var item discoverySpotlight
+		if e := rows.Scan(append(userScanDest(&item.person), &item.remainingMs)...); e != nil { return nil, e }
+		item.person.Bio = item.person.About
 		out = append(out, item)
 	}
 	return out, rows.Err()

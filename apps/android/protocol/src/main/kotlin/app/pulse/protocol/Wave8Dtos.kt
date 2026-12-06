@@ -350,7 +350,12 @@ data class AnuxeveDiscoverySettings(val ownerId:String,val preference:AnuxeveDis
 data class AnuxeveDiscoveryPerson(val id:String,val name:String,val username:String?,val color:String,val avatar:String?,val about:String)
 @Serializable
 data class AnuxeveDiscoveryPage(val ownerId:String,val scope:String,val people:List<AnuxeveDiscoveryPerson>,val nextCursor:String?,
-    val regionQuery:String?=null,val spotlights:List<AnuxeveDiscoveryPerson> = emptyList(),val proof:AnuxeveDiscoveryPageProof?=null)
+    val regionQuery:String?=null,val spotlights:List<AnuxeveDiscoveryPerson> = emptyList(),val proof:AnuxeveDiscoveryPageProof?=null,
+    val spotlightDisplayForMs:Map<String,Long>?=null,
+    @kotlinx.serialization.Transient val spotlightDeadlinesElapsedMs:Map<String,Long> = emptyMap()) {
+    fun currentSpotlights(elapsedMs: Long): List<AnuxeveDiscoveryPerson> =
+        spotlights.filter { (spotlightDeadlinesElapsedMs[it.id] ?: 0L) > elapsedMs }
+}
 @Serializable
 data class AnuxeveDiscoveryPageProof(val version:Int,val query:String,val after:String,val revision:Long,val cursorVersion:Int?=null)
 

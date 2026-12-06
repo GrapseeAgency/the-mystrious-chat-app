@@ -651,6 +651,7 @@ struct AnuxeveExplorePanel: View {
     private var currentSettings: Bool { reviewedScope != nil && reviewedScope == exploreScope }
     @State private var pageError:String?
     @State private var page:AnuxeveDiscoveryPage?
+    @State private var spotlightRetirementTick = ContinuousClock().now
     @State private var input=""
     @State private var query=""
     @State private var regionInput=""
@@ -669,6 +670,7 @@ struct AnuxeveExplorePanel: View {
     }
     var body:some View {
         let request=browseKey
+        let spotlightDeadlines = request != nil && pageIdentity == request ? (page?.spotlightDeadlines ?? [:]) : [:]
         let controls=textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment:.leading,spacing:8))
             : AnyLayout(HStackLayout(spacing:8))
         VStack(alignment:.leading,spacing:12){
@@ -763,13 +765,15 @@ struct AnuxeveExplorePanel: View {
                                 }
                             }
                             else if browseKey != nil,pageIdentity==browseKey,let page{
-                                let featured=page.spotlights ?? []
+                                let featured=page.currentSpotlights(at: max(spotlightRetirementTick, ContinuousClock().now))
                                 let featuredIDs=Set(featured.map(\.id))
                                 if !featured.isEmpty {
                                     Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
                                     ForEach(featured){p in
                                         Button(p.name+(p.username.map{" · @"+$0} ?? "")){
-                                            if let request { reviewProfile(p.id, in: request, spotlight: true) }
+                                            if let request, self.page?.currentSpotlights(at: ContinuousClock().now).contains(where: { $0.id == p.id }) == true {
+                                                reviewProfile(p.id, in: request, spotlight: true)
+                                            }
                                         }.buttonStyle(.borderless).disabled(profileTap != nil)
                                     }
                                 }
@@ -808,6 +812,14 @@ struct AnuxeveExplorePanel: View {
         }
         .task(id:request){await browse(request)}
         .task(id:profileTap){await confirmProfileTap(profileTap)}
+        .task(id: spotlightDeadlines) {
+            let clock = ContinuousClock()
+            for deadline in spotlightDeadlines.values.sorted() {
+                do { try await clock.sleep(until: deadline, tolerance: .zero) } catch { return }
+                guard !Task.isCancelled else { return }
+                spotlightRetirementTick = clock.now
+            }
+        }
         .onChange(of: request) { _, latest in
             if let profileTap, profileTap.query != latest { self.profileTap = nil }
         }
@@ -898,7 +910,7 @@ struct AnuxeveExplorePanel: View {
                                                           inRegion: query.region, proofRevision: query.proofRevision)
             guard eligible() else { return }
             page = result; pageIdentity = query; pageError = nil
-            let candidates = tap.spotlight ? (result.spotlights ?? []) : result.people
+            let candidates = tap.spotlight ? result.currentSpotlights(at: ContinuousClock().now) : result.people
             if let latest = candidates.first(where: { $0.id == tap.peer }) { onProfile(latest) }
             else { profileErrorQuery = query; profileError = "This profile is no longer in these results." }
         } catch {
