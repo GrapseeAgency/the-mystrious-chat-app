@@ -133,7 +133,7 @@ private fun MirrorDockItem(
             .semantics {
                 selected = active
                 role = Role.Tab
-                if (badge > 0) stateDescription = if (tab == MirrorTab.Hub) "$badge pending Spark requests" else "$badge unread chats"
+                if (badge > 0) stateDescription = if (tab == MirrorTab.Hub) (if (badge == 1) "1 pending connection request" else "$badge pending connection requests") else "$badge unread chats"
             }
             .mirrorPressClick(onClick = { onTab(tab) }),
         contentAlignment = Alignment.Center,

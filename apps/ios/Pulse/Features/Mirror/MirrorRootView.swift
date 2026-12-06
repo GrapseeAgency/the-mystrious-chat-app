@@ -2041,7 +2041,7 @@ struct MirrorDockItem: View {
         .buttonStyle(.plain)
         .accessibilityLabel(Text(label))
         .accessibilityAddTraits(active ? .isSelected : [])
-        .accessibilityValue(badge == 0 ? "" : label == "Alerts" ? "\(badge) pending Spark requests" : "\(badge) unread chats")
+        .accessibilityValue(badge == 0 ? "" : label == "Alerts" ? (badge == 1 ? "1 pending connection request" : "\(badge) pending connection requests") : "\(badge) unread chats")
     }
 }
 

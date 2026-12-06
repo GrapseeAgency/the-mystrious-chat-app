@@ -1380,7 +1380,7 @@ struct AnuxeveNotificationsView:View{
             VStack(alignment:.leading,spacing:16){
                 Text("Notifications").font(.largeTitle.bold())
                 Text("Unread conversations and pending requests").font(.subheadline).foregroundStyle(.secondary)
-                Text("Spark requests").font(.headline).accessibilityAddTraits(.isHeader)
+                Text("Spark and Flare requests").font(.headline).accessibilityAddTraits(.isHeader)
                 Picker("Request direction", selection: Binding(
                     get: { outgoing },
                     set: { value in
@@ -1402,14 +1402,14 @@ struct AnuxeveNotificationsView:View{
                 if sparksScope==scope,let sparkError {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(sparkError).font(.caption).foregroundStyle(PulseTheme.textSecondary)
-                        Button("Retry Spark requests") { retry += 1 }
+                        Button("Retry connection requests") { retry += 1 }
                     }
                     .modifier(PulseBotanicalPanelChrome())
                 }
                 else if loading || sparksScope != scope{
-                    ProgressView("Loading Spark requests…").tint(notificationAccent)
+                    ProgressView("Loading connection requests…").tint(notificationAccent)
                 }else if visibleSparks?.connections.isEmpty != false{
-                    Text(visibleSparks==nil ? "Spark requests are unavailable on this server." :
+                    Text(visibleSparks==nil ? "Connection requests are unavailable on this server." :
                         outgoing ? "No sent requests awaiting a response on this page." : "No received requests on this page.").foregroundStyle(.secondary)
                 }
                 ForEach(visibleSparks?.connections ?? []){entry in
@@ -1532,7 +1532,7 @@ struct AnuxeveNotificationsView:View{
                     sparks=result;sparksScope=scope;sparkError=nil
                 }catch{
                     guard current(),cursor==after,sent==outgoing,intent==nil else{return}
-                    sparks=nil;sparksScope=scope;sparkError="Could not refresh Spark requests."
+                    sparks=nil;sparksScope=scope;sparkError="Could not refresh connection requests."
                 }
                 loading=false
                 do{try await session.waitForConnectionRefresh(since:tick)}catch{return}

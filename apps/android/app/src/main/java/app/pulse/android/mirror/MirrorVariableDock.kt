@@ -226,7 +226,7 @@ private fun DockTarget(
         .semantics {
             role = Role.Tab
             selected = active
-            if (badge > 0) stateDescription = if (destination.tab == MirrorTab.Hub) "$badge pending Spark requests" else "$badge unread chats"
+            if (badge > 0) stateDescription = if (destination.tab == MirrorTab.Hub) (if (badge == 1) "1 pending connection request" else "$badge pending connection requests") else "$badge unread chats"
         }
         .mirrorPressClick(onClick = action).padding(vertical = 3.dp),
         verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {

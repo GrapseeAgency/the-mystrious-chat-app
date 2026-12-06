@@ -151,7 +151,7 @@ struct PulseNavBadge: View {
                     .background(Capsule().fill(PulseTheme.emberRed))
                     .overlay(Capsule().strokeBorder(PulseTheme.emberDotRing, lineWidth: 2))
                     .scaleEffect(popScale)
-                    .accessibilityLabel(pendingSparks ? "\(count) pending Spark requests" : "\(count) unread chats")
+                    .accessibilityLabel(pendingSparks ? (count == 1 ? "1 pending connection request" : "\(count) pending connection requests") : "\(count) unread chats")
             }
         }
         .onAppear {

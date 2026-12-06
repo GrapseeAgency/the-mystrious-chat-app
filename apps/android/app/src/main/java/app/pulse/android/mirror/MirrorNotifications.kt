@@ -54,7 +54,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
             currentCoroutineContext().ensureActive()
             if (!current() || cursor != after || sent != outgoing || busy ||
                 !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@collect
-            result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh Spark requests."})
+            result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh connection requests."})
             loading=false
             delay(1500)
         }
@@ -75,7 +75,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
             Text("Unread conversations and pending requests", color = supporting)
         }
         item {
-            Text("Spark requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+            Text("Spark and Flare requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(false to "Received", true to "Sent").forEach { (sent, title) ->
                     FilterChip(
@@ -105,19 +105,19 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
             NotificationCard {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), color = accent, strokeWidth = 2.dp)
-                    Text("Loading Spark requests…", color = supporting)
+                    Text("Loading connection requests…", color = supporting)
                 }
             }
         }
         if (error != null) item {
             NotificationCard {
                 Text(error.orEmpty(), color = supporting)
-                TextButton(onClick = { retry++ }) { Text("Retry Spark requests", color = accent) }
+                TextButton(onClick = { retry++ }) { Text("Retry connection requests", color = accent) }
             }
         }
         if (!loading && error == null && page?.connections.isNullOrEmpty()) item {
             NotificationCard {
-                Text(if (page == null) "Spark requests are unavailable on this server." else if (outgoing) "No sent requests awaiting a response on this page." else "No received requests on this page.", color = supporting)
+                Text(if (page == null) "Connection requests are unavailable on this server." else if (outgoing) "No sent requests awaiting a response on this page." else "No received requests on this page.", color = supporting)
             }
         }
         items(page?.connections.orEmpty(), key = { "spark:" + it.peerId }) { entry ->

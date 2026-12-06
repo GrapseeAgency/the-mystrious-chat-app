@@ -1979,7 +1979,7 @@ public struct PulseAPIClient: Sendable {
                   ids.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
                   page.connections.allSatisfy({ $0.state == direction && $0.revision > 0 && validConnectionSignal($0.signalKind) }),
                   page.nextCursor == nil || (ids.count == 50 && page.nextCursor == ids.last) else {
-                throw Failure(kind: .validation, message: "Spark requests not confirmed.")
+                throw Failure(kind: .validation, message: "Connection requests could not be confirmed.")
             }
             return page
         } catch let failure as Failure where failure.kind == .notFound { return nil }
