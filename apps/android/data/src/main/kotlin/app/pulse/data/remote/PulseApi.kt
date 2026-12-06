@@ -2245,7 +2245,13 @@ class PulseApi(
                     val message = path.substringAfterLast('/')
                     val proof = get("$path/proof", fresh = true) { raw ->
                         val json = PulseJson.parseToJsonElement(raw) as? JsonObject
-                        requireReadContract(json?.get("attachmentProofVersion") == JsonPrimitive(1) &&
+                        val expiry = json?.get("expiresAt")
+                        val active = expiry == JsonNull || (expiry as? JsonPrimitive)?.takeIf { it.isString }
+                            ?.content?.let { app.pulse.domain.sync.messageExpiryEpochMs(it) }
+                            ?.let { it > System.currentTimeMillis() } == true
+                        requireReadContract(active &&
+                            (json?.get("retainedRootId") ?: JsonPrimitive("")) == JsonPrimitive("") &&
+                            json?.get("attachmentProofVersion") == JsonPrimitive(1) &&
                             json?.get("userId") == JsonPrimitive(owner) &&
                             json?.get("conversationId") == JsonPrimitive(room) &&
                             json?.get("messageId") == JsonPrimitive(message) &&

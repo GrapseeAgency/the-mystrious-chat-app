@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 	"net/http"
@@ -20,6 +21,17 @@ const nativeRetainedDocumentVoice = `octet_length(a.payload) BETWEEN 1 AND 10485
 )`
 
 var nativeAttachmentDigest = regexp.MustCompile(`^[a-f0-9]{64}$`)
+
+func nativeAttachmentSessionExpiry(ctx context.Context, tx *sql.Tx, r *http.Request, owner string) (time.Time, error) {
+	var expiry time.Time
+	err := tx.QueryRowContext(ctx, `SELECT expires_at FROM sessions
+		WHERE token_hash=$1 AND account_id=$2 AND revoked_at IS NULL AND expires_at>now()`,
+		hashToken(bearer(r)), owner).Scan(&expiry)
+	if errors.Is(err, sql.ErrNoRows) {
+		return time.Time{}, fail(http.StatusUnauthorized, "Sign in again.")
+	}
+	return expiry, err
+}
 
 // Downloaded bytes are not a renewed permission to open or play a file. Use
 // the stored digest and the live room/thread/expiry predicates, without reading
@@ -41,23 +53,23 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 		return err
 	}
 	defer tx.Rollback()
-	if err := validSession(ctx, tx, r, owner); err != nil {
+	sessionExpiry, err := nativeAttachmentSessionExpiry(ctx, tx, r, owner)
+	if err != nil {
 		return err
 	}
 	predicate := nativeLiveOrdinaryAttachment
 	args := []any{room, owner, message}
-	expiryProjection := "m.expires_at"
 	if root != "" {
 		predicate = nativeRetainedReplyAttachment + " AND m.native_parent_id=$4 AND " + nativeRetainedDocumentVoice
 		args = append(args, root)
-		expiryProjection = "least(m.expires_at,(SELECT p.expires_at FROM messages p WHERE p.id=m.native_parent_id AND p.room_id=m.room_id))"
 	}
 	var media, digest string
 	var size int64
 	var expiresAt *time.Time
 	err = tx.QueryRowContext(ctx, `
-		SELECT m.media_type,a.digest,octet_length(a.payload),`+expiryProjection+`
+		SELECT m.media_type,a.digest,octet_length(a.payload),least(m.expires_at,p.expires_at)
 		FROM messages m JOIN rooms r ON r.id=m.room_id JOIN message_media a ON a.message_id=m.id
+		LEFT JOIN messages p ON p.id=m.native_parent_id AND p.room_id=r.id
 		WHERE r.id=$1 AND m.id=$3
 			AND m.media_type IN ('application/pdf','application/zip','application/octet-stream','text/plain','text/csv',
                 'audio/mp4','audio/x-m4a','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','audio/x-wav')
@@ -77,6 +89,12 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 	}
 	if err := tx.Commit(); err != nil {
 		return err
+	}
+	if expiresAt == nil || sessionExpiry.Before(*expiresAt) {
+		expiresAt = &sessionExpiry
+	}
+	if !expiresAt.After(time.Now()) {
+		return fail(http.StatusNotFound, "Attachment unavailable.")
 	}
 	respond(w, http.StatusOK, map[string]any{"attachmentProofVersion": 1, "userId": owner,
 		"conversationId": room, "messageId": message, "mediaType": media, "byteLength": size, "sha256": digest,
@@ -109,13 +127,7 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 		return err
 	}
 	defer tx.Rollback()
-	var sessionExpiry time.Time
-	err = tx.QueryRowContext(ctx, `SELECT expires_at FROM sessions
-		WHERE token_hash=$1 AND account_id=$2 AND revoked_at IS NULL AND expires_at>now()`,
-		hashToken(bearer(r)), viewer).Scan(&sessionExpiry)
-	if errors.Is(err, sql.ErrNoRows) {
-		return fail(http.StatusUnauthorized, "Sign in again.")
-	}
+	sessionExpiry, err := nativeAttachmentSessionExpiry(ctx, tx, r, viewer)
 	if err != nil {
 		return err
 	}
