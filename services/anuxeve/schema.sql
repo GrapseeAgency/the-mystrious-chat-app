@@ -2389,3 +2389,106 @@ BEGIN
  END LOOP;
 END $workspace$;
 COMMIT;
+
+-- Dormant migration metadata only. This does not enroll existing messages,
+-- create grants, or expose a route. Archived history needs a separate store.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_group_archive_scope (
+ room_id text PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE CHECK(room_id ~ '^g_[0-9a-f]{32}$'),
+ roster_digest text NOT NULL CHECK(roster_digest ~ '^[0-9a-f]{64}$'),
+ sealed_at timestamptz
+);
+CREATE TABLE IF NOT EXISTS native_group_archive_audience (
+ room_id text NOT NULL REFERENCES native_group_archive_scope(room_id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ admission_joined_at timestamptz NOT NULL,
+ PRIMARY KEY(room_id,account_id)
+);
+
+CREATE OR REPLACE FUNCTION anuxeve_guard_group_archive_audience() RETURNS trigger LANGUAGE plpgsql AS $archive_audience$
+DECLARE
+ target text;
+ sealed timestamptz;
+BEGIN
+ IF TG_OP='DELETE' THEN
+  -- Revocation may always shrink access, including during account/room deletion.
+  RETURN OLD;
+ END IF;
+ IF TG_OP='UPDATE' THEN
+  RAISE EXCEPTION 'archive audience entries may not be altered';
+ END IF;
+ target:=NEW.room_id;
+ SELECT sealed_at INTO sealed FROM native_group_archive_scope WHERE room_id=target FOR UPDATE;
+ IF NOT FOUND OR sealed IS NOT NULL THEN
+  RAISE EXCEPTION 'archive audience is not open';
+ END IF;
+ RETURN NEW;
+END $archive_audience$;
+
+CREATE OR REPLACE FUNCTION anuxeve_seal_group_archive_audience() RETURNS trigger LANGUAGE plpgsql AS $archive_scope$
+DECLARE roster_size integer;
+BEGIN
+ IF TG_OP='INSERT' THEN
+  IF NEW.sealed_at IS NOT NULL THEN
+   RAISE EXCEPTION 'archive scope must begin unsealed';
+  END IF;
+  RETURN NEW;
+ END IF;
+ IF OLD.sealed_at IS NOT NULL OR NEW.room_id<>OLD.room_id OR NEW.roster_digest<>OLD.roster_digest THEN
+  RAISE EXCEPTION 'archive scope cannot be rewritten';
+ END IF;
+ IF NEW.sealed_at IS NULL THEN
+  RETURN NEW;
+ END IF;
+ -- Serialize the seal with group admission and retirement.
+ PERFORM 1 FROM rooms r WHERE r.id=NEW.room_id AND r.retired_at IS NULL AND r.group_name IS NOT NULL
+  AND NOT EXISTS(SELECT 1 FROM native_notebooks n WHERE n.room_id=r.id)
+  AND NOT EXISTS(SELECT 1 FROM native_channel_rooms c WHERE c.room_id=r.id) FOR UPDATE;
+ IF NOT FOUND THEN
+  RAISE EXCEPTION 'archive room unavailable';
+ END IF;
+ SELECT count(*) INTO roster_size FROM native_group_archive_audience a WHERE a.room_id=NEW.room_id;
+ IF roster_size NOT BETWEEN 1 AND 250 OR EXISTS (
+  SELECT 1 FROM native_group_archive_audience a
+  LEFT JOIN native_group_members g ON g.room_id=a.room_id AND g.account_id=a.account_id
+  WHERE a.room_id=NEW.room_id AND (g.account_id IS NULL OR g.left_at IS NOT NULL OR g.joined_at<>a.admission_joined_at)
+ ) OR EXISTS (
+  SELECT 1 FROM native_group_members g WHERE g.room_id=NEW.room_id AND g.left_at IS NULL
+  AND NOT EXISTS(SELECT 1 FROM native_group_archive_audience a WHERE a.room_id=g.room_id AND a.account_id=g.account_id)
+ ) OR EXISTS (
+  SELECT 1 FROM native_group_archive_audience a JOIN blocks b ON b.blocker=a.account_id
+  JOIN native_group_archive_audience peer ON peer.room_id=a.room_id AND peer.account_id=b.blocked
+  WHERE a.room_id=NEW.room_id
+ ) THEN
+  RAISE EXCEPTION 'archive audience does not match active unblocked admissions';
+ END IF;
+ NEW.sealed_at:=clock_timestamp();
+ RETURN NEW;
+END $archive_scope$;
+
+DROP TRIGGER IF EXISTS anuxeve_guard_group_archive_audience ON native_group_archive_audience;
+CREATE TRIGGER anuxeve_guard_group_archive_audience BEFORE INSERT OR UPDATE ON native_group_archive_audience
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_group_archive_audience();
+DROP TRIGGER IF EXISTS anuxeve_seal_group_archive_audience ON native_group_archive_scope;
+CREATE TRIGGER anuxeve_seal_group_archive_audience BEFORE INSERT OR UPDATE ON native_group_archive_scope
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_seal_group_archive_audience();
+
+-- This is an additional archive admission predicate, not authentication.
+-- Future readers must validate the caller's session and scope the payload query.
+CREATE OR REPLACE FUNCTION anuxeve_group_archive_admission_visible(target_room text,viewer text)
+ RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER AS $archive_visibility$
+ SELECT EXISTS (
+  SELECT 1 FROM native_group_archive_audience a
+  JOIN native_group_archive_scope s ON s.room_id=a.room_id AND s.sealed_at IS NOT NULL
+  JOIN rooms r ON r.id=s.room_id AND r.retired_at IS NULL AND r.group_name IS NOT NULL
+  JOIN native_group_members g ON g.room_id=a.room_id AND g.account_id=a.account_id
+   AND g.left_at IS NULL AND g.joined_at=a.admission_joined_at
+  WHERE a.room_id=target_room AND a.account_id=viewer
+   AND NOT EXISTS(SELECT 1 FROM native_notebooks n WHERE n.room_id=r.id)
+   AND NOT EXISTS(SELECT 1 FROM native_channel_rooms c WHERE c.room_id=r.id)
+   AND NOT EXISTS(SELECT 1 FROM native_group_members peer JOIN blocks b
+    ON (b.blocker=viewer AND b.blocked=peer.account_id) OR (b.blocked=viewer AND b.blocker=peer.account_id)
+    WHERE peer.room_id=r.id)
+ );
+$archive_visibility$;
+COMMIT;

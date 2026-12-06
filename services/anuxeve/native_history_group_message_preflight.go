@@ -28,6 +28,7 @@ type historyGroupMessageReport struct {
 	Problem             string `json:"problem,omitempty"`
 	ScopesMatched       bool   `json:"reviewedScopesMatched"`
 	TargetChecked       bool   `json:"targetChecked"`
+	AudienceGuardSeen   bool   `json:"audienceGuardSchemaSeen"`
 	Groups              int64  `json:"groups"`
 	GroupsWithBlockers  int64  `json:"groupsWithBlockers"`
 	UnavailableGroups   int64  `json:"groupsWithUnavailableAccounts"`
@@ -150,6 +151,18 @@ func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name str
 		return report
 	}
 
+	var guardReady bool
+	err = tx.QueryRowContext(ctx, `SELECT
+ to_regprocedure('anuxeve_group_archive_admission_visible(text,text)') IS NOT NULL
+ AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_group_archive_scope')
+  AND tgname='anuxeve_seal_group_archive_audience' AND tgenabled IN ('O','A') AND NOT tgisinternal)
+ AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_group_archive_audience')
+  AND tgname='anuxeve_guard_group_archive_audience' AND tgenabled IN ('O','A') AND NOT tgisinternal)`).Scan(&guardReady)
+	if err != nil {
+		report.Problem = "target_archive_guard_unconfirmed"
+		return report
+	}
+
 	var groupTotals [6]int64
 	for start := 0; start < len(roster); start += 24 {
 		end := min(start+24, len(roster))
@@ -193,6 +206,7 @@ func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name str
 		return report
 	}
 	report.TargetChecked = true
+	report.AudienceGuardSeen = guardReady
 	report.GroupsWithBlockers = groupTotals[0] - groupTotals[1]
 	report.UnavailableGroups, report.BlockedGroups = groupTotals[2], groupTotals[3]
 	report.ExistingRooms, report.RetiredRooms = groupTotals[4], groupTotals[5]
@@ -200,6 +214,8 @@ func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name str
 	report.Status = "target_group_message_keys_clear_in_snapshot"
 	if report.GroupsWithBlockers > 0 || report.MessagesConflicting > 0 {
 		report.Status = "target_group_message_blockers"
+	} else if !guardReady {
+		report.Status = "target_group_archive_guard_missing"
 	}
 	return report
 }

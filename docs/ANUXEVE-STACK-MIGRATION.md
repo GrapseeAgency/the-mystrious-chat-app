@@ -291,3 +291,12 @@ checks represented rosters and candidate message keys in one read-only
 database snapshot. Existing keys are conflicts, not successful replays.
 No destination rows are written, and this does not establish an access
 policy for future group members.
+
+The destination schema includes an unpopulated archive audience guard.
+Sealing requires the reviewed group's full current, unblocked roster and
+the exact join admission for each member. A sealed audience cannot expand.
+Leaving, removal, replacement of a join admission, a current room block,
+or room retirement denies access. The destination checker reports if
+these schema guards are missing. There is no archive payload store,
+serving route, or importer behind this guard yet; ordinary messaging is
+unaffected.
