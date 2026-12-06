@@ -537,6 +537,8 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/membership",s.membership)
  route(m,"GET /api/anuxeve/billing/catalog",s.nativeStoreCatalog)
  route(m,"POST /api/anuxeve/billing/claim",s.nativeStoreClaim)
+ route(m,"POST /api/anuxeve/billing/notifications/apple",s.nativeAppleBillingNotice)
+ route(m,"POST /api/anuxeve/billing/notifications/play",s.nativePlayBillingNotice)
  route(m,"GET /api/anuxeve/membership/{subject}",s.nativeMembership)
  route(m,"GET /api/anuxeve/profile-verification/{subject}",s.nativeProfileVerification)
  route(m,"GET /api/anuxeve/profile-trophies/{subject}",s.nativeTrophyShelf)
@@ -659,6 +661,9 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"DELETE FROM native_group_calls WHERE expires_at<=now()")
    _ = s.pruneNativeGroupCallHistory(c)
    _,_ = s.db.ExecContext(c,"DELETE FROM account_events WHERE created_at<now()-interval '1 day'")
+   if s.billing!=nil{
+    _,_ = s.db.ExecContext(c,"DELETE FROM native_store_billing_events WHERE received_at<now()-interval '14 days'")
+   }
    _,_ = s.db.ExecContext(c,"DELETE FROM room_typing WHERE expires_at<now()-interval '1 minute'")
    cancel()
   }

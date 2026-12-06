@@ -138,9 +138,9 @@ type verifiedAppleSubscription struct {
 	Eligible bool
 }
 
-// Obtain current status from the exact authenticated production API. Do
-// not call the signed-data helper with a JWS supplied by a client or webhook:
-// this flow depends on the authenticated, live Apple subscription-status reply.
+// Obtain current status from the exact authenticated production API. The
+// entitlement path never trusts signed values supplied by a client or webhook:
+// it requires the authenticated, live Apple subscription-status reply.
 func (v *appleBillingVerifier) subscription(ctx context.Context, binding, original string) (verifiedAppleSubscription, error) {
 	var zero verifiedAppleSubscription
 	if !appleBillingUUID.MatchString(binding) || !appleBillingNumber.MatchString(original) {
@@ -191,7 +191,7 @@ func (v *appleBillingVerifier) reviewSubscription(status appleStatusEnvelope, bi
 				return verifiedAppleSubscription{}, errAppleUnverified
 			}
 			var record appleSignedTransaction
-			if !v.verifiedServerJWS(entry.Transaction, now, &record) ||
+			if !v.verifyAppleSignedJWS(entry.Transaction, now, &record) ||
 				record.Environment != "Production" || record.Bundle != v.bundle ||
 				record.Original != original || !appleBillingNumber.MatchString(record.ID) ||
 				record.Group != group.ID || record.Kind != "Auto-Renewable Subscription" ||
@@ -214,7 +214,7 @@ func (v *appleBillingVerifier) reviewSubscription(status appleStatusEnvelope, bi
 			}
 			if entry.Status == 4 {
 				var renewal appleSignedRenewal
-				if !v.verifiedServerJWS(entry.Renewal, now, &renewal) || renewal.Environment != "Production" ||
+				if !v.verifyAppleSignedJWS(entry.Renewal, now, &renewal) || renewal.Environment != "Production" ||
 					renewal.Original != original || renewal.Product != record.Product ||
 					(renewal.Account != "" && !strings.EqualFold(renewal.Account, binding)) ||
 					renewal.GraceEnds <= record.Expires {
@@ -231,10 +231,10 @@ func (v *appleBillingVerifier) reviewSubscription(status appleStatusEnvelope, bi
 	return result, nil
 }
 
-// Local chain verification is limited to JWS values just returned over the
-// direct App Store Server API. It does not enable offline client receipt intake
-// or inbound webhooks which require their own freshness and revocation policy.
-func (v *appleBillingVerifier) verifiedServerJWS(encoded string, now time.Time, target any) bool {
+// Accept JWS only from the authenticated live API for grant decisions. The
+// webhook uses the same certificate and signature checks solely to queue a
+// new live API read, never as evidence of paid access.
+func (v *appleBillingVerifier) verifyAppleSignedJWS(encoded string, now time.Time, target any) bool {
 	if len(encoded) < 80 || len(encoded) > 64<<10 {
 		return false
 	}

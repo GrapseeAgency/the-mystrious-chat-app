@@ -17,6 +17,8 @@ type nativeStoreBilling struct {
 	seal  *storeMembershipSealer
 	play  *playBillingVerifier
 	apple *appleBillingVerifier
+	appleEvents bool
+	playEvents  *playEventIdentity
 }
 
 type nativeStoreBillingConfig struct {
@@ -24,6 +26,7 @@ type nativeStoreBillingConfig struct {
 		PackageName string `json:"packageName"`
 		ServiceAccountFile string `json:"serviceAccountFile"`
 		Plans []playProductPlan `json:"plans"`
+		EventIdentity *playEventConfig `json:"eventIdentity,omitempty"`
 	} `json:"play"`
 	Apple *struct {
 		Bundle string `json:"bundle"`
@@ -33,6 +36,7 @@ type nativeStoreBillingConfig struct {
 		KeyFile string `json:"keyFile"`
 		RootFile string `json:"rootFile"`
 		Products map[string]string `json:"products"`
+		Notifications bool `json:"notifications"`
 	} `json:"apple"`
 }
 
@@ -44,6 +48,7 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 	}
 	var ready bool
 	if err := db.QueryRowContext(ctx, `SELECT to_regclass('native_store_memberships') IS NOT NULL
+		AND to_regclass('native_store_billing_events') IS NOT NULL
 		AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_store_memberships')
 		AND attname='eligible_once' AND NOT attisdropped)`).Scan(&ready); err != nil || !ready {
 		return nil, errStoreObservation
@@ -80,6 +85,10 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 		if err != nil {
 			return nil, errStoreObservation
 		}
+		if p.EventIdentity != nil {
+			billing.playEvents, err = newPlayEventIdentity(*p.EventIdentity)
+			if err != nil { return nil, errStoreObservation }
+		}
 	}
 	if a := kind.Apple; a != nil {
 		key, keyErr := storeBillingFile(a.KeyFile, 8<<10)
@@ -91,6 +100,7 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 		if err != nil {
 			return nil, errStoreObservation
 		}
+		billing.appleEvents = a.Notifications
 	}
 	return billing, nil
 }
@@ -331,19 +341,28 @@ func (s *server) runStoreMembershipVerifier(ctx context.Context) {
 		work, cancel := context.WithTimeout(ctx, 35*time.Second)
 		var provider, evidence, owner string
 		var packed []byte
+		var lease time.Time
 		err := s.db.QueryRowContext(work, `
 			WITH next AS (
-				SELECT provider,evidence_key FROM native_store_memberships WHERE verify_after<=clock_timestamp()
+				SELECT provider,evidence_key FROM native_store_memberships
+				WHERE (verify_after<=clock_timestamp() OR provider_notice_at IS NOT NULL)
+				AND (verify_claimed_until IS NULL OR verify_claimed_until<=clock_timestamp())
 				AND ((provider='apple' AND $1) OR (provider='play' AND $2))
-				ORDER BY verify_after,provider,evidence_key LIMIT 1 FOR UPDATE SKIP LOCKED
+				ORDER BY LEAST(verify_after,provider_notice_at),provider,evidence_key
+				LIMIT 1 FOR UPDATE SKIP LOCKED
 			)
-			UPDATE native_store_memberships m SET verify_after=clock_timestamp()+interval '3 minutes'
+			UPDATE native_store_memberships m SET verify_claimed_until=clock_timestamp()+interval '3 minutes'
 			FROM next n WHERE m.provider=n.provider AND m.evidence_key=n.evidence_key
-			RETURNING m.provider,m.evidence_key,m.account_id,m.sealed_reference`,
-			s.billing.apple != nil, s.billing.play != nil).Scan(&provider, &evidence, &owner, &packed)
+			RETURNING m.provider,m.evidence_key,m.account_id,m.sealed_reference,m.verify_claimed_until`,
+			s.billing.apple != nil, s.billing.play != nil).Scan(&provider, &evidence, &owner, &packed, &lease)
 		if err == nil {
-			if reference, err := s.billing.seal.openReference(provider, owner, evidence, packed); err == nil {
-				_, _, _ = s.reconcileStoreMembership(work, provider, owner, reference, nil)
+			if reference, openErr := s.billing.seal.openReference(provider, owner, evidence, packed); openErr == nil {
+				if _, _, readErr := s.reconcileStoreMembership(work, provider, owner, reference, nil); readErr == nil {
+					completed, finish := context.WithTimeout(ctx, 2*time.Second)
+					_, _ = s.db.ExecContext(completed, `UPDATE native_store_memberships SET verify_claimed_until=NULL
+						WHERE provider=$1 AND evidence_key=$2 AND verify_claimed_until=$3`, provider, evidence, lease)
+					finish()
+				}
 			}
 		}
 		cancel()

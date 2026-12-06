@@ -256,6 +256,21 @@ CREATE INDEX IF NOT EXISTS native_store_memberships_verify_idx ON native_store_m
 CREATE INDEX IF NOT EXISTS native_store_memberships_owner_idx ON native_store_memberships(account_id,provider);
 CREATE INDEX IF NOT EXISTS native_store_memberships_predecessor_idx ON native_store_memberships(provider,predecessor_key)
  WHERE predecessor_key IS NOT NULL;
+-- Notices only wake an already-owned subscription. The provider API, not
+-- a delivery envelope, remains the authoritative source of entitlement.
+ALTER TABLE native_store_memberships ADD COLUMN IF NOT EXISTS provider_notice_at timestamptz;
+ALTER TABLE native_store_memberships ADD COLUMN IF NOT EXISTS verify_claimed_until timestamptz;
+CREATE INDEX IF NOT EXISTS native_store_memberships_notice_idx ON native_store_memberships(provider_notice_at,provider,evidence_key)
+ WHERE provider_notice_at IS NOT NULL;
+CREATE TABLE IF NOT EXISTS native_store_billing_events(
+ provider text NOT NULL,evidence_key text NOT NULL,
+ event_key text NOT NULL CHECK(event_key ~ '^[a-f0-9]{64}$'),
+ received_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(provider,evidence_key,event_key),
+ FOREIGN KEY(provider,evidence_key) REFERENCES native_store_memberships(provider,evidence_key) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS native_store_billing_events_age_idx ON native_store_billing_events(received_at);
+
 
 CREATE TABLE IF NOT EXISTS profile_expression(
  account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,

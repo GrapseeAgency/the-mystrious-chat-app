@@ -221,7 +221,9 @@ func applyStoreMembershipObservation(ctx context.Context, tx *sql.Tx, o storeMem
 			sealed_reference=excluded.sealed_reference,tier=excluded.tier,
 			eligible_once=native_store_memberships.eligible_once OR excluded.eligible_once,
 			provider_status=excluded.provider_status,provider_expires_at=excluded.provider_expires_at,
-			verification_began_at=excluded.verification_began_at,verified_at=excluded.verified_at,verify_after=excluded.verify_after
+			verification_began_at=excluded.verification_began_at,verified_at=excluded.verified_at,verify_after=excluded.verify_after,
+			provider_notice_at=CASE WHEN native_store_memberships.provider_notice_at<=excluded.verification_began_at
+				THEN NULL ELSE native_store_memberships.provider_notice_at END
 		WHERE native_store_memberships.account_id=excluded.account_id
 			AND native_store_memberships.verification_began_at<excluded.verification_began_at
 			AND (excluded.predecessor_key IS NULL OR native_store_memberships.predecessor_key IS NULL
