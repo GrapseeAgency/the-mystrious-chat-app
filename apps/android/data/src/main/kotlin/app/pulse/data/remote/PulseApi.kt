@@ -3321,16 +3321,26 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAutoAcceptPageDto.serializer(), it).confirmed(owner, after)
         }
 
-    suspend fun setAnuxeveAutoAcceptRule(owner: String, peer: String, signal: String, revision: Long): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptRuleDto> =
-        post("/api/anuxeve/connections/" + anuxeveQuery(peer) + "/auto-accept?ownerId=" + anuxeveQuery(owner), buildJsonObject {
-            put("signal", signal)
-            put("revision", revision)
+    suspend fun setAnuxeveAutoAcceptRule(owner:String,peer:String,signal:String,revision:Long,modern:Boolean,
+        mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.AnuxeveAutoAcceptRuleDto> {
+        val operation=if(modern)java.util.UUID.randomUUID().toString() else null
+        val response=post("/api/anuxeve/connections/" + anuxeveQuery(peer) + "/auto-accept?ownerId=" + anuxeveQuery(owner), buildJsonObject {
+            put("signal",signal);put("revision",revision);operation?.let{put("operationId",it)}
         }) {
-            val result = PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAutoAcceptRuleReceiptDto.serializer(), it)
-            require(owner.isNotBlank() && peer.isNotBlank() && owner != peer && result.ownerId == owner && result.peerId == peer &&
-                result.rule.valid() && result.rule.signal == signal && result.rule.revision >= revision)
+            val result=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAutoAcceptRuleReceiptDto.serializer(),it)
+            require(owner!=peer&&result.ownerId==owner&&result.peerId==peer&&result.rule.valid()&&
+                result.rule.signal==signal&&result.rule.revision>=revision&&
+                (operation==null||result.rule.confirms(operation,revision,signal)))
             result.rule
         }
+        if(operation==null||response is PulseResult.Success)return response
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(!mayReadReceipt())return response
+        val pair=anuxevePair(owner,peer)
+        val rule=if(pair is PulseResult.Success)pair.value.autoAcceptRule else null
+        if(rule!=null&&rule.confirms(operation,revision,signal))return PulseResult.Success(rule)
+        return response
+    }
     suspend fun anuxeveConnections(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveConnectionsDto> =
         get("/api/anuxeve/connections?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after), fresh = true) {
             app.pulse.protocol.AnuxeveSocialWire.page(PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionsDto.serializer(),it),owner,after)

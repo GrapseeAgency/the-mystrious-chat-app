@@ -279,7 +279,8 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  preferences,err:=readConnectionPreferences(ctx,tx,owner);if err!=nil{return err}
  result["preferredSignal"]=preferences.Preferred
  ownRule,err:=readConnectionRule(ctx,tx,owner,peer);if err!=nil{return err}
- result["autoAcceptRule"]=ownRule
+ ruleOp,err:=readConnectionRuleOperation(ctx,tx,owner,peer,ownRule);if err!=nil{return err}
+ result["autoAcceptRule"]=connectionRulePayload(ownRule,ruleOp)
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");respond(w,200,result);return nil
 }

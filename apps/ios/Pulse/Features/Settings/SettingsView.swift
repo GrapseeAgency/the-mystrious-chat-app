@@ -2354,8 +2354,11 @@ private struct ConnectionAutoAcceptSettingsView: View {
             defer { if session.sessionGeneration == epoch && foregroundStamp == stamp { revoking = nil } }
             guard owns(api, epoch), visible,
                   page?.rules.contains(where: { $0.peerId == row.peerId && $0.revision == row.revision && $0.signal == row.signal }) == true else { return }
-            page = nil
-            let receipt = try? await api.setAnuxeveAutoAcceptRule(peer: row.peerId, signal: "off", revision: row.revision)
+            let modern=page?.operationVersion==1
+            page=nil
+            let receipt=try? await api.setAnuxeveAutoAcceptRule(peer:row.peerId,signal:"off",revision:row.revision,modern:modern){
+                owns(api,epoch)&&visible&&foregroundStamp==stamp
+            }
             guard owns(api, epoch), visible, foregroundStamp == stamp else { return }
             changeNotice = receipt == nil ? "Revocation was not confirmed. Check the rule before retrying." : "Rule turned off."
         }

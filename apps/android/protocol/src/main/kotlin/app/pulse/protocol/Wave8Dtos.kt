@@ -229,18 +229,27 @@ data class ConnectionRecoveryIntent(val peer:String,val action:String,val revisi
 enum class ConnectionRecoveryOutcome { APPLIED,CANCELLED,SUPERSEDED,PENDING }
 
 @Serializable
-data class AnuxeveAutoAcceptRuleDto(val signal: String, val revision: Long) {
-    fun valid() = revision >= 0 && signal in setOf("off", "spark", "flare") && (signal == "off" || revision > 0)
+data class AnuxeveAutoAcceptRuleOperation(val operationId:String,val reviewedRevision:Long,val revision:Long,val signal:String)
+@Serializable
+data class AnuxeveAutoAcceptRuleDto(val signal:String,val revision:Long,val operationVersion:Int?=null,
+    val operation:AnuxeveAutoAcceptRuleOperation?=null) {
+    fun valid()=revision>=0&&signal in setOf("off","spark","flare")&&(signal=="off"||revision>0)&&
+        (operationVersion==null||operationVersion==1)&&
+        (operation?.let{operationVersion==1&&isGlobalSendId(it.operationId)&&it.reviewedRevision>=0&&it.revision>=it.reviewedRevision&&
+            it.revision-it.reviewedRevision<=1&&it.revision==revision&&it.signal==signal}!=false)
+    fun confirms(id:String,prior:Long,desired:String)=operationVersion==1&&
+        operation?.let{it.operationId==id&&it.reviewedRevision==prior&&it.signal==desired}==true
 }
 @Serializable
 data class AnuxeveAutoAcceptRuleReceiptDto(val ownerId: String, val peerId: String, val rule: AnuxeveAutoAcceptRuleDto)
 @Serializable
 data class AnuxeveAutoAcceptEntryDto(val peerId: String, val name: String, val username: String, val signal: String, val revision: Long)
 @Serializable
-data class AnuxeveAutoAcceptPageDto(val ownerId: String, val rules: List<AnuxeveAutoAcceptEntryDto>, val nextCursor: String?) {
+data class AnuxeveAutoAcceptPageDto(val ownerId:String,val rules:List<AnuxeveAutoAcceptEntryDto>,val nextCursor:String?,
+    val operationVersion:Int?=null) {
     fun confirmed(owner: String, after: String): AnuxeveAutoAcceptPageDto {
         val peers = rules.map { it.peerId }
-        require(owner.isNotBlank() && ownerId == owner && rules.size <= 50 &&
+        require(owner.isNotBlank() && ownerId == owner && rules.size <= 50 && (operationVersion==null||operationVersion==1) &&
             peers.all { it.isNotBlank() && it != owner && it > after } &&
             peers.zipWithNext().all { (first, second) -> first < second } &&
             rules.all { it.signal in setOf("spark", "flare") && it.revision > 0 } &&

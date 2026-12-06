@@ -2285,11 +2285,14 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
                                         page?.rules?.none { it.peerId == rule.peerId && it.revision == rule.revision && it.signal == rule.signal } != false
                                     ) return@TextButton
                                     val stamp = foregroundStamp
+                                    val modern=page?.operationVersion==1
                                     saving = true; changeNotice = null; page = null
                                     scope.launch {
                                         try {
                                             if (!owns() || !expanded || !foreground() || stamp != foregroundStamp) return@launch
-                                            val result = bound.setAnuxeveAutoAcceptRule(rule.peerId, "off", rule.revision)
+                                            val result=bound.setAnuxeveAutoAcceptRule(rule.peerId,"off",rule.revision,modern){
+                                                owns()&&expanded&&foreground()&&stamp==foregroundStamp
+                                            }
                                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                             if (!owns() || !foreground() || stamp != foregroundStamp) return@launch
                                             changeNotice = if (result.getOrNull() != null) "Rule turned off."

@@ -974,7 +974,9 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
         scope.launch {
             try {
                 if (!current() || !resumed() || stamp != ruleForegroundStamp || !reviewIsCurrent()) return@launch
-                val changed = bound.setAnuxeveAutoAcceptRule(peer, signal, revision).getOrNull()
+                val changed=bound.setAnuxeveAutoAcceptRule(peer,signal,revision,reviewedRule.operationVersion==1){
+                    current()&&resumed()&&stamp==ruleForegroundStamp
+                }.getOrNull()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!current() || !resumed() || stamp != ruleForegroundStamp) return@launch
                 if (changed != null) {
@@ -985,10 +987,8 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (!current() || !resumed() || stamp != ruleForegroundStamp) return@launch
                     if (observed != null) pair = observed
-                    val currentRule = observed?.autoAcceptRule
-                    if (currentRule != null && currentRule.signal == signal &&
-                        currentRule.revision >= revision) reviewedRulePair = null
-                    else actionError = "Auto-accept wasn’t confirmed. Check the current rule before retrying."
+                    reviewedRulePair=null
+                    actionError="Auto-accept wasn’t confirmed. Review the current rule before retrying."
                 }
             } finally { if (current()) pending = null }
         }

@@ -10459,9 +10459,14 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveAutoAcceptRules(after: String): Result<app.pulse.protocol.AnuxeveAutoAcceptPageDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxeveAutoAcceptRules(owner, after) }
 
-    override suspend fun setAnuxeveAutoAcceptRule(peerId: String, signal: String, revision: Long): Result<app.pulse.protocol.AnuxeveAutoAcceptRuleDto?> =
-        signedConnectionPreview { bound, owner -> bound.setAnuxeveAutoAcceptRule(owner, peerId, signal, revision) }
-            .onSuccess { if (it != null) eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
+    override suspend fun setAnuxeveAutoAcceptRule(peerId:String,signal:String,revision:Long,modern:Boolean,owns:()->Boolean):
+        Result<app.pulse.protocol.AnuxeveAutoAcceptRuleDto?> {
+        val binding=captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
+        if(!owns())return Result.failure(IllegalStateException("Auto-accept review changed"))
+        return anuxevePreview(inSignedGateway(binding) { api ->
+            api.setAnuxeveAutoAcceptRule(binding.account.owner,peerId,signal,revision,modern){owns()&&signedGatewayCurrent(binding)}
+        }).onSuccess { if(it!=null)eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
+    }
 
     override suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxeveConnections(owner, after) }

@@ -1357,7 +1357,7 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Connection recovery unavailable"))
     suspend fun anuxeveChange(peerId: String, action: String, revision: Long, modern:Boolean=false,owns:()->Boolean={true}): Result<app.pulse.protocol.AnuxevePairDto> = Result.failure(UnsupportedOperationException("Connections unavailable"))
     suspend fun anuxeveAutoAcceptRules(after: String): Result<app.pulse.protocol.AnuxeveAutoAcceptPageDto?> = Result.success(null)
-    suspend fun setAnuxeveAutoAcceptRule(peerId: String, signal: String, revision: Long): Result<app.pulse.protocol.AnuxeveAutoAcceptRuleDto?> =
+    suspend fun setAnuxeveAutoAcceptRule(peerId:String,signal:String,revision:Long,modern:Boolean=false,owns:()->Boolean={true}): Result<app.pulse.protocol.AnuxeveAutoAcceptRuleDto?> =
         Result.success(null)
     suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
     suspend fun anuxeveConnectionPreferences(): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> = Result.success(null)

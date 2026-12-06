@@ -1422,7 +1422,8 @@ struct AnuxevePeerPanel: View {
                     let signal = String(intent.action.dropFirst(5))
                     guard pair?.revision == intent.pairRevision, pair?.autoAcceptRule?.revision == intent.revision,
                           signal == "off" || pair?.state == "none" else { return }
-                    let rule = try await client.setAnuxeveAutoAcceptRule(peer: peer, signal: signal, revision: intent.revision)
+                    let rule=try await client.setAnuxeveAutoAcceptRule(peer:peer,signal:signal,revision:intent.revision,
+                        modern:pair?.autoAcceptRule?.operationVersion==1){owns(client,generation,stamp)}
                     guard owns(client, generation, stamp) else { return }
                     pair?.autoAcceptRule = rule
                     return
@@ -1438,11 +1439,7 @@ struct AnuxevePeerPanel: View {
                 guard owns(client, generation, stamp) else { return }
                 if intent.action.hasPrefix("auto:") {
                     if let observed { pair = observed }
-                    guard let current = observed?.autoAcceptRule, current.signal == String(intent.action.dropFirst(5)),
-                          current.revision >= intent.revision else {
-                        actionError = "Auto-accept wasn’t confirmed. Check the current rule before retrying."
-                        return
-                    }
+                    actionError="Auto-accept wasn’t confirmed. Review the current rule before retrying."
                     return
                 }
                 if let observed{pair=observed}else{readError="Checking connection…"}

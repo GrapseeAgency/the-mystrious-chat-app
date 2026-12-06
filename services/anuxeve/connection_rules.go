@@ -58,11 +58,12 @@ func (s *server) setConnectionRule(w http.ResponseWriter, r *http.Request) error
 	var input struct {
 		Signal   string `json:"signal"`
 		Revision *int64 `json:"revision"`
+		Operation string `json:"operationId,omitempty"`
 	}
 	if err = decode(w, r, &input); err != nil {
 		return err
 	}
-	if input.Revision == nil {
+	if input.Revision == nil || (input.Operation!="" && !connectionOperationID.MatchString(input.Operation)) {
 		return fail(400, "Choose a valid auto-accept rule.")
 	}
 	ctx := r.Context()
@@ -92,9 +93,15 @@ func (s *server) setConnectionRule(w http.ResponseWriter, r *http.Request) error
 	if err != nil {
 		return err
 	}
-	next, changed, err := updateConnectionRule(current, input.Signal, *input.Revision, relation.State)
-	if err != nil {
-		return err
+	op,err:=readConnectionRuleOperation(ctx,tx,owner,peer,current);if err!=nil{return err}
+	replay:=input.Operation!=""&&op!=nil&&op.Operation==input.Operation
+	next,changed:=current,false
+	if replay{
+		if op.Reviewed!=*input.Revision||op.Signal!=input.Signal{return fail(409,"This auto-accept operation has different instructions.")}
+	}else{
+		if input.Operation!=""&&*input.Revision!=current.Revision{return fail(409,"Auto-accept changed. Review the current rule.")}
+		next,changed,err=updateConnectionRule(current,input.Signal,*input.Revision,relation.State)
+		if err!=nil{return err}
 	}
 	if changed {
 		if _, err = tx.ExecContext(ctx, `INSERT INTO connection_accept_rules(owner_id,peer_id,signal,revision)
@@ -106,11 +113,16 @@ func (s *server) setConnectionRule(w http.ResponseWriter, r *http.Request) error
 			return err
 		}
 	}
+	if changed{op=nil}
+	if input.Operation!=""&&!replay{
+		op=&connectionRuleOperation{Operation:input.Operation,Reviewed:*input.Revision,Revision:next.Revision,Signal:next.Signal}
+		if err=writeConnectionRuleOperation(ctx,tx,owner,peer,*op);err!=nil{return err}
+	}
 	if err = tx.Commit(); err != nil {
 		return err
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
-	respond(w, http.StatusOK, map[string]any{"ownerId": owner, "peerId": peer, "rule": next})
+	respond(w, http.StatusOK, map[string]any{"ownerId": owner, "peerId": peer, "rule": connectionRulePayload(next,op)})
 	return nil
 }
 
@@ -207,6 +219,6 @@ func (s *server) connectionRules(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
-	respond(w, http.StatusOK, map[string]any{"ownerId": owner, "rules": items, "nextCursor": next})
+	respond(w, http.StatusOK, map[string]any{"ownerId": owner, "rules": items, "nextCursor": next,"operationVersion":1})
 	return nil
 }

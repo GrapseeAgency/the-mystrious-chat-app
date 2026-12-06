@@ -1920,7 +1920,8 @@ public struct PulseAPIClient: Sendable {
         do {
             let page: AnuxeveAutoAcceptPage = try await signedFreshRead("/api/anuxeve/connection-auto-accept?ownerId=\(q(userId))&after=\(q(after))")
             let peers = page.rules.map(\.peerId)
-            guard !userId.isEmpty, page.ownerId == userId, peers.count <= 50,
+            guard !userId.isEmpty,page.ownerId==userId,peers.count<=50,
+                  page.operationVersion==nil||page.operationVersion==1,
                   peers.allSatisfy({ !$0.isEmpty && $0 != userId && $0 > after }),
                   Set(peers).count == peers.count, peers == peers.sorted(),
                   page.rules.allSatisfy({ ["spark", "flare"].contains($0.signal) && $0.revision > 0 }),
@@ -1930,16 +1931,29 @@ public struct PulseAPIClient: Sendable {
             return page
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
-    public func setAnuxeveAutoAcceptRule(peer: String, signal: String, revision: Int) async throws -> AnuxeveAutoAcceptRule {
-        struct Receipt: Decodable { let ownerId: String; let peerId: String; let rule: AnuxeveAutoAcceptRule }
-        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
-        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))/auto-accept?ownerId=\(q(userId))", body: ["signal": signal, "revision": revision], rejectsRedirects: true)
-        let result = try decoder.decode(Receipt.self, from: data)
-        guard !userId.isEmpty, !peer.isEmpty, userId != peer, result.ownerId == userId, result.peerId == peer,
-              result.rule.isValid, result.rule.signal == signal, result.rule.revision >= revision else {
-            throw Failure(kind: .validation, message: "Auto-accept was not confirmed.")
+    @MainActor
+    func setAnuxeveAutoAcceptRule(peer:String,signal:String,revision:Int,modern:Bool,owns:()->Bool) async throws -> AnuxeveAutoAcceptRule {
+        struct Receipt:Decodable {let ownerId:String;let peerId:String;let rule:AnuxeveAutoAcceptRule}
+        guard authToken?.isEmpty==false,!userId.isEmpty,owns() else{throw CancellationError()}
+        let operation=modern ? UUID().uuidString.lowercased() : nil
+        var body:[String:Any]=["signal":signal,"revision":revision]
+        if let operation{body["operationId"]=operation}
+        do{
+            let data=try await postRaw("/api/anuxeve/connections/\(q(peer))/auto-accept?ownerId=\(q(userId))",body:body,rejectsRedirects:true)
+            let result=try decoder.decode(Receipt.self,from:data)
+            guard !peer.isEmpty,userId != peer,result.ownerId==userId,result.peerId==peer,result.rule.isValid,
+                result.rule.signal==signal,result.rule.revision>=revision,
+                operation.map({result.rule.confirms($0,reviewed:revision,desired:signal)}) ?? true else{
+                throw Failure(kind:.validation,message:"Auto-accept was not confirmed.")
+            }
+            return result.rule
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,owns() else{throw error}
+            let fresh=try? await anuxevePair(peer)
+            if owns(),let rule=fresh?.autoAcceptRule,rule.confirms(operation,reviewed:revision,desired:signal){return rule}
+            throw error
         }
-        return result.rule
     }
     public func anuxeveConnections(after: String) async throws -> AnuxeveConnections? {
         do {
@@ -7071,6 +7085,7 @@ public struct AnuxeveConnectionPreferences: Decodable, Sendable {
 public struct AnuxeveAutoAcceptPage: Decodable, Sendable {
     let ownerId: String
     let rules: [AnuxeveAutoAcceptEntry]
+    var operationVersion:Int?=nil
     let nextCursor: String?
 }
 public struct AnuxeveAutoAcceptEntry: Decodable, Identifiable, Sendable {
@@ -7081,10 +7096,26 @@ public struct AnuxeveAutoAcceptEntry: Decodable, Identifiable, Sendable {
     let revision: Int
     public var id: String { peerId }
 }
-public struct AnuxeveAutoAcceptRule: Decodable, Sendable {
-    let signal: String
-    let revision: Int
-    var isValid: Bool { revision >= 0 && ["off", "spark", "flare"].contains(signal) && (signal == "off" || revision > 0) }
+struct AnuxeveAutoAcceptOperation:Decodable,Sendable {
+    let operationId:String,signal:String
+    let reviewedRevision:Int,revision:Int
+}
+public struct AnuxeveAutoAcceptRule:Decodable,Sendable {
+    let signal:String
+    let revision:Int
+    var operationVersion:Int?=nil
+    var operation:AnuxeveAutoAcceptOperation?=nil
+    var isValid:Bool {
+        revision>=0&&["off","spark","flare"].contains(signal)&&(signal=="off"||revision>0)&&
+        (operationVersion==nil||operationVersion==1)&&
+        (operation.map{operationVersion==1&&AnuxeveGlobalSendReceipt.validId($0.operationId)&&
+            $0.reviewedRevision>=0&&$0.revision >= $0.reviewedRevision&&$0.revision-$0.reviewedRevision<=1&&
+            $0.revision==revision&&$0.signal==signal} ?? true)
+    }
+    func confirms(_ id:String,reviewed:Int,desired:String)->Bool {
+        guard let operation else{return false}
+        return isValid&&operation.operationId==id&&operation.reviewedRevision==reviewed&&operation.signal==desired
+    }
 }
 private func validConnectionFence(_ value:String)->Bool {
     value.range(of:"^(0|[a-f0-9]{32})$",options:.regularExpression) != nil
