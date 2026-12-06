@@ -2407,18 +2407,30 @@ class ChatRoomViewModel @Inject constructor(
 
     // ── R1-W2F - F-MD-07 location share ──────────────────────────────
 
-    /**
-     * Confirm-sheet → REAL kind:"location" message, payload {lat,lng,label}
-     * (web sendLocation parity: content rides EMPTY - the label lives in the
-     * payload blob; wire kind whitelist text|image|audio|sticker|location|file).
-     */
-    fun sendLocation(lat: Double, lng: Double, label: String) {
-        val resolved = label.trim().take(80).ifBlank { "Current location" }
-        val payload = app.pulse.protocol.PulseJson.encodeToString(
-            app.pulse.domain.model.LocationPayload.serializer(),
-            app.pulse.domain.model.LocationPayload(lat = lat, lng = lng, label = resolved),
-        )
-        sendRich(body = "", kind = "location", payload = payload)
+    fun captureRoomPin(): RoomPinReview? {
+        if (_anonNext.value || _state.value.editing != null) {
+            notify("Finish the current action and return to named mode before sharing a pin.", isError = true)
+            return null
+        }
+        return RoomPinReview.begin(repo, conversationId, _activeTopicId.value, _state.value.replyTo?.id).also {
+            if (it == null) notify("Reopen the original chat before sharing a pin.", isError = true)
+        }
+    }
+
+    fun ownsRoomPin(review: RoomPinReview): Boolean = review.roomId == conversationId && review.current(repo) &&
+        !_anonNext.value && _state.value.editing == null
+
+    suspend fun sendRoomPin(review: RoomPinReview, pin: app.pulse.ui.media.ReviewedLocationPin,
+                            label: String, stillPresented: () -> Boolean): Boolean {
+        if (!ownsRoomPin(review)) return false
+        return try {
+            val queued = review.enqueue(repo, pin, label) { ownsRoomPin(review) && stillPresented() }.getOrThrow()
+            ownsRoomPin(review) && queued.conversationId == review.roomId
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) {
+            if (ownsRoomPin(review)) notify("Location was not queued. Your pin is kept for review.", isError = true)
+            false
+        }
     }
 
     // ── R1-W2F - F-FX-05 per-conversation themes ─────────────────────

@@ -512,6 +512,8 @@ internal fun MirrorRoom(
     var stickerOpen by remember { mutableStateOf(false) }
     var smallRichBusy by remember(groupId, viewerId) { mutableStateOf(false) }
     var locationOpen by remember { mutableStateOf(false) }
+    var locationReview by remember(repository, groupId) { mutableStateOf<app.pulse.feature.chat.RoomPinReview?>(null) }
+    LaunchedEffect(locationOpen) { if (!locationOpen) locationReview = null }
     val mediaSession = repository.attachmentSessionKey()
     var captionFor by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
     var pendingPhoto by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
@@ -1479,6 +1481,15 @@ internal fun MirrorRoom(
             sendError = "Scheduling supports plain named messages only. Clear anonymous mode, reply, edit or topic first."
         } else { scheduleOpen = true }
     }
+    fun beginLocationReview() {
+        if (anonNext || maskHoldsComposer() || broadcastLocked || editing != null) {
+            sendError = "Return to named chat mode before sharing a pin."
+            return
+        }
+        locationReview = app.pulse.feature.chat.RoomPinReview.begin(repository, groupId, activeTopicId, replyTo?.id)
+        locationOpen = locationReview != null
+        if (!locationOpen) sendError = "Reopen this chat and wait for any unsent reply target before sharing a pin."
+    }
     fun runSlashCommand(rawCmd: String) {
         val cmd = rawCmd.trim()
         // text-transform commands stage the arg into the draft (web L3356)
@@ -1490,7 +1501,7 @@ internal fun MirrorRoom(
             cmd == "/poll" -> { openPoll() }
             cmd == "/schedule" -> { openSchedule() }
             cmd == "/sticker" -> { draftValue = TextFieldValue(""); stickerOpen = true }
-            cmd == "/location" -> { draftValue = TextFieldValue(""); locationOpen = true }
+            cmd == "/location" -> { beginLocationReview(); if (locationOpen) draftValue = TextFieldValue("") }
             cmd == "/whiteboard" -> { draftValue = TextFieldValue(""); whiteboardOpen = true }
             cmd == "/redpacket" -> { draftValue = TextFieldValue(""); redPacketOpen = true }
             cmd == "/kanban" -> { draftValue = TextFieldValue(""); kanbanOpen = true }
@@ -3248,7 +3259,7 @@ internal fun MirrorRoom(
                             add(
                                 MirrorTrayTileSpec("LLocation", "Location", "Drop a live map pin", TrayToneOrange) {
                                     trayOpen = false
-                                    locationOpen = true
+                                    beginLocationReview()
                                 },
                             )
                             // web groupOnly filter: Incognito hides in DMs; armed
@@ -3700,23 +3711,24 @@ internal fun MirrorRoom(
             },
         )
     }
-    if (locationOpen) {
+    locationReview?.takeIf { locationOpen }?.let { review ->
+        fun ownsPin() = locationOpen && locationReview === review && roomActionsLive.get() &&
+            review.roomId == groupId && review.current(repository) && !anonNext && !maskHoldsComposer() && !broadcastLocked
         MirrorLocationSheet(
-            onDismiss = { locationOpen = false },
-            onSend = send@{ lat, lng, label ->
-                if (smallRichBusy) return@send
-                val owned = repository.boundToCurrentAccount()
-                val epoch = owned.attachmentSessionKey()
-                smallRichBusy = true
-                historyScope.launch {
-                    try {
-                        val payload = Json.encodeToString(LocationPayload.serializer(), LocationPayload(lat = lat, lng = lng, label = label))
-                        owned.sendRichMessage(conversationId = groupId, body = label, kind = "location", payload = payload).getOrThrow()
-                        if (roomActionsLive.get() && repository.attachmentSessionKey() == epoch) locationOpen = false
-                    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-                    catch (error: Exception) {
-                        if (roomActionsLive.get() && repository.attachmentSessionKey() == epoch) sendError = error.message ?: "Location was not queued. Your selection is kept."
-                    } finally { if (repository.attachmentSessionKey() == epoch) smallRichBusy = false }
+            onDismiss = { locationOpen = false; locationReview = null },
+            canReview = ::ownsPin,
+            destination = review.topicId?.let { id -> topics.firstOrNull { it.id == id }?.name ?: "Original topic" } ?: "Main chat",
+            onSend = { pin, label, stillReviewing ->
+                try {
+                    review.enqueue(repository, pin, label) {
+                        ownsPin() && stillReviewing() && readingEnabled &&
+                            readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                    }.getOrThrow()
+                    ownsPin()
+                } catch (cancelled: CancellationException) { throw cancelled }
+                catch (_: Exception) {
+                    if (ownsPin()) sendError = "Location was not queued. Your pin is kept for review."
+                    false
                 }
             },
         )

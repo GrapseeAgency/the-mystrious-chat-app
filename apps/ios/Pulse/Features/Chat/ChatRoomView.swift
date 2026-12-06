@@ -457,6 +457,7 @@ private struct RoomContent: View {
 
     // ── R1-W2B - location share / conv themes / quick phrases ──
     @State private var locationOpen = false
+    @State private var locationReview: ReviewedRoomMediaScope?
     @State private var themeOpen = false
     @State private var phrasesOpen = false
     // R5-A Item 1 - composer emoji picker (draft-only; stickers send instantly).
@@ -1209,9 +1210,16 @@ private struct RoomContent: View {
             }
         }
         // ── R1-W2B sheet hosts ──
-        .sheet(isPresented: $locationOpen) {
-            LocationShareSheet { lat, lng, label in
-                viewModel.sendLocation(lat: lat, lng: lng, label: label, session: session)
+        .sheet(isPresented: $locationOpen, onDismiss: { locationReview = nil }) {
+            if let review = locationReview {
+                let title = review.topic.flatMap { id in viewModel.topics.first(where: { $0.id == id })?.name } ??
+                    (review.topic == nil ? "the main chat" : "the original topic")
+                LocationShareSheet(destination: title, canReview: {
+                    locationReview?.id == review.id && viewModel.ownsRoomPin(review, session: session)
+                }, onConfirm: { lat, lng, label in
+                    locationReview?.id == review.id &&
+                        viewModel.sendRoomPin(review, lat: lat, lng: lng, label: label, session: session)
+                })
             }
         }
     }
@@ -1247,7 +1255,7 @@ private struct RoomContent: View {
             case "stage", "space":
                 wave7.toast("Open the stage / space from the mic menu")
             case "location":
-                locationOpen = true
+                beginLocationReview()
             default: break
             }
         }
@@ -2708,6 +2716,11 @@ private struct RoomContent: View {
         .background(PulseTheme.seasonalSurfaceMaterial())
     }
 
+    private func beginLocationReview() {
+        locationReview = viewModel.captureRoomPin(session: session)
+        locationOpen = locationReview != nil
+    }
+
     private func openRoomFile(_ kind: ReviewedRoomMediaKind) {
         guard let scope = viewModel.captureRoomAttachment(session), !showCamera, !showPhotoPicker, !showFileImporter else { return }
         filePickerReview = (kind, scope)
@@ -2858,7 +2871,7 @@ private struct RoomContent: View {
             item("Camera", "camera") { requestCamera() },
             item("Document", "folder") { openRoomFile(.document) },
             item("Audio file", "waveform") { openRoomFile(.audio) },
-            item("Location", "location.fill") { locationOpen = true },
+            item("Location", "location.fill") { beginLocationReview() },
             item("Schedule send", "calendar.badge.clock") { scheduleOpen = true },
             item("Scheduled sends", "clock.arrow.circlepath") { scheduledManagerOpen = true },
             item("New Poll", "chart.bar") { pollBuilderOpen = true },
@@ -6199,11 +6212,37 @@ final class RoomViewModel: ObservableObject {
 
     // ── R1-W2B F-MD-07 - location send ───────────────────
 
-    /// kind "location" + payload { lat, lng, label } (web sendLocation parity,
-    /// chat-room.tsx:3120-3138; content rides empty like the web). Persisted
-    /// before delivery, with the same ordering/recovery as text.
-    func sendLocation(lat: Double, lng: Double, label: String, session: PulseSession) {
-        enqueueRich(kind: "location", content: "", payload: ["lat": lat, "lng": lng, "label": label], session: session)
+    func captureRoomPin(session: PulseSession) -> ReviewedRoomMediaScope? {
+        guard ChatLocationPrivacy.allowed else {
+            errorText = "Enable location sharing in Privacy before sharing a pin."; return nil
+        }
+        guard editingTarget == nil, !anonOn, !maskTransmissionHeld, !dmBlocked,
+              let scope = ReviewedRoomMediaScope(session: session, room: conversationId, visit: readVisitID,
+                                                topic: activeTopicId, reply: replyTarget?.id) else {
+            errorText = "Reopen the original named chat and wait for any unsent reply target."; return nil
+        }
+        return scope
+    }
+
+    func ownsRoomPin(_ review: ReviewedRoomMediaScope, session: PulseSession) -> Bool {
+        review.room == conversationId && review.currentStore(session, requireVisible: true) != nil &&
+            ChatLocationPrivacy.allowed && editingTarget == nil && !anonOn && !maskTransmissionHeld && !dmBlocked
+    }
+
+    func sendRoomPin(_ review: ReviewedRoomMediaScope, lat: Double, lng: Double, label: String, session: PulseSession) -> Bool {
+        guard ownsRoomPin(review, session: session), let viewer = session.viewer,
+              let store = review.currentStore(session, requireVisible: true) else { return false }
+        do {
+            let message = try PulseTextDelivery.enqueueReviewedRoomPin(store: store, viewer: viewer, review: review,
+                latitude: lat, longitude: lng, label: label)
+            upsert(message)
+            session.outbox?.reloadPending()
+            session.flushOutbox()
+            return true
+        } catch {
+            session.toasts.show((error as? PulseAPIClient.Failure)?.message ?? "Location was not queued. Your pin is kept for review.")
+            return false
+        }
     }
 
     // ── R1-W2B F-MS-29 - quick phrases ───────────────────

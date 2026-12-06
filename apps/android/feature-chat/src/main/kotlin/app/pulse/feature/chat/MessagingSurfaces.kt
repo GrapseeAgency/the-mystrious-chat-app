@@ -1,5 +1,6 @@
 package app.pulse.feature.chat
 
+import kotlinx.coroutines.launch
 import app.pulse.ui.media.ChatLocationPrivacy
 import app.pulse.ui.media.ChatLocationRequest
 import app.pulse.ui.media.rememberChatLocationRequest
@@ -48,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -1200,7 +1202,9 @@ internal fun LocationPinBubble(
 @Composable
 internal fun LocationShareSheet(
     onOpenSettings: () -> Unit,
-    onConfirm: (lat: Double, lng: Double, label: String) -> Unit,
+    canReview: () -> Boolean,
+    destination: String,
+    onConfirm: suspend (pin: app.pulse.ui.media.ReviewedLocationPin, label: String, stillPresented: () -> Boolean) -> Boolean,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -1208,6 +1212,12 @@ internal fun LocationShareSheet(
     val allowed by remember(context) { ChatLocationPrivacy.state(context) }.collectAsState()
     var label by remember { mutableStateOf("") }
     val pin = location.pin
+    val launch = androidx.compose.runtime.rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    val latestReview by androidx.compose.runtime.rememberUpdatedState(canReview)
+    val current = canReview()
+    LaunchedEffect(current, allowed) { if (!current || !allowed) location.clear() }
+    fun requestPin() { if (latestReview() && !busy) location.request() }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(),
@@ -1227,12 +1237,14 @@ internal fun LocationShareSheet(
             }
             Spacer(Modifier.height(12.dp))
             when {
+                !current -> Text("The original chat changed. Close this sheet and review a new pin.",
+                    style = MaterialTheme.typography.bodySmall)
                 !allowed -> Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.",
                     style = MaterialTheme.typography.bodySmall)
                 location.status == ChatLocationRequest.Status.IDLE -> {
                     Text("Find an approximate position. Nothing is shared until you confirm.",
                         style = MaterialTheme.typography.bodySmall)
-                    TextButton(onClick = location::request) { Text("Find approximate location") }
+                    TextButton(enabled = !busy, onClick = ::requestPin) { Text("Find approximate location") }
                 }
                 location.status == ChatLocationRequest.Status.DENIED -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Icon(
@@ -1251,7 +1263,7 @@ internal fun LocationShareSheet(
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         TextButton(onClick = onOpenSettings) { Text("Open Settings") }
-                        TextButton(onClick = location::request) {
+                        TextButton(enabled = !busy, onClick = ::requestPin) {
                             Text("Retry", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         }
                     }
@@ -1272,12 +1284,12 @@ internal fun LocationShareSheet(
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(10.dp))
-                    TextButton(onClick = location::request) {
+                    TextButton(enabled = !busy, onClick = ::requestPin) {
                         Text("Retry", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 pin != null -> {
-                    TextButton(onClick = location::request) { Text("Refresh location") }
+                    TextButton(enabled = !busy, onClick = ::requestPin) { Text("Refresh location") }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             PulseIcons.MapPin,
@@ -1308,19 +1320,23 @@ internal fun LocationShareSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .clickable {
+                            .clickable(enabled = !busy && current) {
                                 val confirmed = location.confirmedPin(context)
-                                if (confirmed == null) {
-                                    location.clear()
-                                    return@clickable
+                                if (confirmed == null || !latestReview()) { location.clear(); return@clickable }
+                                val reviewedLabel = label.trim().take(80).ifBlank { LOCATION_DEFAULT_LABEL }
+                                busy = true
+                                launch.launch {
+                                    try {
+                                        val saved = onConfirm(confirmed, reviewedLabel) {
+                                            latestReview() && location.confirmedPin(context) === confirmed
+                                        }
+                                        if (saved) { location.clear(); onDismiss() }
+                                    } finally { busy = false }
                                 }
-                                location.clear()
-                                onConfirm(confirmed.lat, confirmed.lng,
-                                    label.trim().take(80).ifBlank { LOCATION_DEFAULT_LABEL })
                             },
                     ) {
                         Text(
-                            "Send location",
+                            if (busy) "Saving pin…" else "Send location",
                             color = MaterialTheme.colorScheme.onPrimary,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
@@ -1330,7 +1346,7 @@ internal fun LocationShareSheet(
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Sends a map pin to this chat - your coordinates ride the message.",
+                        "Sends this approximate pin to $destination only.",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

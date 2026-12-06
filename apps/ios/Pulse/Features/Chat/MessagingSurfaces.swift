@@ -761,9 +761,9 @@ final class LocationFixModel: NSObject, ObservableObject, CLLocationManagerDeleg
 /// locate → coords + label → REAL kind:'location' message with payload
 /// { lat, lng, label } - chat-room.tsx sendLocation L3120-3138).
 struct LocationShareSheet: View {
-    /// Called with the confirmed pin once the sheet dismisses (the room then
-    /// POSTs the message - the sheet owns NO transport).
-    var onConfirm: (Double, Double, String) -> Void = { _, _, _ in }
+    let destination: String
+    let canReview: () -> Bool
+    let onConfirm: (Double, Double, String) -> Bool
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
@@ -783,7 +783,10 @@ struct LocationShareSheet: View {
         NavigationStack {
             Form {
                 Section("Pin") {
-                    if !locationAllowed {
+                    if !canReview() {
+                        Text("The original chat changed. Close this sheet and review a new pin.")
+                            .foregroundStyle(.secondary)
+                    } else if !locationAllowed {
                         Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.")
                             .foregroundStyle(.secondary)
                             .listRowBackground(rowFill)
@@ -791,7 +794,7 @@ struct LocationShareSheet: View {
                         switch fix.status {
                         case .idle:
                             Button {
-                                fix.requestFix()
+                                requestReviewedFix()
                             } label: {
                                 Label("Find approximate location", systemImage: "location.fill")
                             }
@@ -808,7 +811,7 @@ struct LocationShareSheet: View {
                                     Label(String(format: "%.2f, %.2f", lat, lng), systemImage: "location.fill")
                                         .font(.subheadline.weight(.semibold))
                                         .foregroundStyle(seasonal ? accent : PulseTheme.emerald)
-                                    Button("Refresh fix") { fix.requestFix() }
+                                    Button("Refresh fix") { requestReviewedFix() }
                                         .font(.caption)
                                 }
                                 .listRowBackground(rowFill)
@@ -823,27 +826,27 @@ struct LocationShareSheet: View {
                                 Label("Couldn't get a fix - try again", systemImage: "location.slash")
                                     .font(.footnote)
                                     .foregroundStyle(.secondary)
-                                Button("Retry") { fix.requestFix() }
+                                Button("Retry") { requestReviewedFix() }
                                     .font(.caption.weight(.semibold))
                             }
                             .listRowBackground(rowFill)
                         }
                     }
                 }
-                if locationAllowed, fix.status == .ready {
+                if canReview(), locationAllowed, fix.status == .ready {
                     Section("Label") {
-                        TextField("Label", text: $label, prompt: Text(Self.defaultLabel))
+                        TextField("Label", text: Binding(get: { label }, set: { value in
+                            if value.utf16.count <= 80 { label = value }
+                        }), prompt: Text(Self.defaultLabel))
                             .textInputAutocapitalization(.sentences)
                             .listRowBackground(rowFill)
                     }
                     Section {
                         Button {
-                            guard locationScene == .active, let (lat, lng) = fix.reviewedPin() else {
+                            guard locationScene == .active, canReview(), let (lat, lng) = fix.reviewedPin() else {
                                 fix.reset(); return
                             }
-                            fix.reset()
-                            dismiss()
-                            onConfirm(lat, lng, resolvedLabel)
+                            if onConfirm(lat, lng, resolvedLabel) { fix.reset(); dismiss() }
                         } label: {
                             Text("Send location")
                                 .frame(maxWidth: .infinity)
@@ -852,7 +855,7 @@ struct LocationShareSheet: View {
                         .disabled(fix.status != .ready)
                         .listRowBackground(rowFill)
                     } footer: {
-                        Text("Sends only this approximate pin to this chat. Nothing is shared until you send.")
+                        Text("Sends this approximate pin to \(destination) only. Nothing is shared until you send.")
                     }
                 }
             }
@@ -868,6 +871,7 @@ struct LocationShareSheet: View {
                 }
             }
             .onDisappear { fix.reset() }
+            .onChange(of: canReview()) { _, valid in if !valid { fix.reset() } }
             .onChange(of: locationScene) { _, next in
                 if next == .background { fix.reset() }
             }
@@ -882,8 +886,14 @@ struct LocationShareSheet: View {
         .presentationDragIndicator(.visible)
     }
 
+    private func requestReviewedFix() {
+        guard canReview(), locationScene == .active, ChatLocationPrivacy.allowed else { fix.reset(); return }
+        fix.requestFix()
+    }
+
     private var resolvedLabel: String {
-        label.trimmingCharacters(in: .whitespaces).isEmpty ? Self.defaultLabel : label
+        let clean = label.trimmingCharacters(in: .whitespacesAndNewlines)
+        return clean.isEmpty ? Self.defaultLabel : clean
     }
 }
 

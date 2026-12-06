@@ -76,7 +76,21 @@ func nativeMessage(ctx context.Context,tx *sql.Tx,room,owner string,m message)(m
   if err=tx.QueryRowContext(ctx,"SELECT native_kind,duration_ms,reply_to_id,(SELECT id FROM native_story_uploads WHERE message_id=$1),native_rich_payload::text,(SELECT t.id FROM native_group_topics t WHERE t.id=messages.native_topic_id AND t.room_id=messages.room_id AND t.retired_at IS NULL),native_parent_id,native_view_once,native_viewed_at,native_viewed_by FROM messages WHERE id=$1",m.ID).Scan(&nativeKind,&ms,&replyID,&upload,&rich,&topicID,&parentID,&viewOnce,&viewedAt,&viewedBy);err!=nil{return nil,err}
   if replyID!=nil{reply,err=nativeReply(ctx,tx,room,*replyID,owner);if err!=nil{return nil,err}}
   if nativeKind!=nil{kind=*nativeKind};duration=ms
-  if rich!=nil&&oneOf(kind,"sticker","location"){payload=*rich}
+  if rich!=nil&&kind=="sticker"{payload=*rich}
+  if kind=="location"{
+   // Older persisted rows can contain finer precision. They must not regain
+   // access to those coordinates through history, threads or reconnect.
+   body="Location"
+   if rich!=nil{
+    var input map[string]any
+    if json.Unmarshal([]byte(*rich),&input)==nil{
+     if rounded,label,e:=normalizeNativeObject("location","",input);e==nil{
+      encoded,e:=json.Marshal(rounded);if e!=nil{return nil,e}
+      payload,body=string(encoded),label
+     }
+    }
+   }
+  }
   if kind=="game"{
    var matchID string
    matchErr:=tx.QueryRowContext(ctx,`SELECT id FROM native_room_games WHERE message_id=$1 AND room_id=$2`,m.ID,room).Scan(&matchID)

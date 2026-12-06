@@ -1080,6 +1080,7 @@ public final class PulseStore: Sendable {
         let commit: (Bool) throws -> Void = { consume in
             try self.dbQueue.write { db in
                 try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
+                if envelope.kind == "location", try Self.dmRetired(db, message.conversationId) { throw CocoaError(.userCancelled) }
                 var stagedSlot = message.conversationId
                 if let revision = reviewedThreadAttachmentRevision {
                     guard let root = envelope.parentId, root == message.parentId, let stagedSelectionId, stagedSelectionId == clientId,

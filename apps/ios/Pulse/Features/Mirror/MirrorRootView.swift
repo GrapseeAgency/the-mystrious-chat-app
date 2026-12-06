@@ -2246,6 +2246,7 @@ struct MirrorRoomView: View {
     @State private var menuOpen = false
     @State private var activeSheet: MirrorRoomSheet?
     @State private var reactionGalleryScope: (generation: UUID, owner: String, gateway: URL)?
+    @State private var locationReview: ReviewedRoomMediaScope?
     @State private var composerFocused = false
     // R102 - the attachments tray (web chat-room.tsx 5113-5256 + trayGroups
     // 2581-2830): panel state, armed effect/incognito, the voice recorder,
@@ -2590,6 +2591,8 @@ struct MirrorRoomView: View {
                 memberRows: memberRows,
                 draftText: draft,
                 schedulingSupported: !anonNext && armedEffect == nil,
+                locationReview: locationReview,
+                canShareLocation: { activeSheet == .location && !anonNext && ChatLocationPrivacy.allowed },
                 onInsertDraft: { text in
                     draft = text
                     composerFocused = true
@@ -3306,6 +3309,11 @@ struct MirrorRoomView: View {
             },
             MirrorTrayTileSpec(icon: "location", label: "Location", help: "Drop a live map pin", tone: MirrorTrayTone.orange) {
                 closeTray()
+                guard !anonNext, ChatLocationPrivacy.allowed,
+                      let review = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID) else {
+                    session.toasts.show("Open the original named chat and enable location sharing first."); return
+                }
+                locationReview = review
                 activeSheet = .location
             },
         ]
@@ -4063,6 +4071,8 @@ struct MirrorRoomSheetView: View {
     // inserts/sends back into the room (topic/commands/phrases, reload).
     var draftText: String = ""
     var schedulingSupported = true
+    var locationReview: ReviewedRoomMediaScope?
+    var canShareLocation: () -> Bool = { false }
     var onInsertDraft: (String) -> Void = { _ in }
     var onSent: () -> Void = {}
     var onLeftGroup: () -> Void = {}
@@ -4231,7 +4241,9 @@ struct MirrorRoomSheetView: View {
         case .tournament:
             MirrorTournamentBuilder(session: session, row: row, onSent: onSent, onCreated: onCreated)
         case .location:
-            MirrorLocationBuilder(session: session, row: row, onCreated: onCreated)
+            if let review = locationReview {
+                MirrorLocationBuilder(session: session, review: review, canShare: canShareLocation, onCreated: onCreated)
+            }
         case .whiteboard:
             MirrorWhiteboardBoardView(session: session, row: row)
         case .redpacket:
@@ -4982,7 +4994,8 @@ private struct MirrorTournamentBuilder: View {
 /// send with the {lat, lng, label} payload (chat-room.tsx 3257).
 private struct MirrorLocationBuilder: View {
     @ObservedObject var session: PulseSession
-    let row: MirrorViewModel.MirrorRow
+    let review: ReviewedRoomMediaScope
+    let canShare: () -> Bool
     let onCreated: (WireChatMessage) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scene
@@ -4990,16 +5003,25 @@ private struct MirrorLocationBuilder: View {
     @State private var allowed = ChatLocationPrivacy.allowed
     @State private var busy = false
 
+    private var reviewing: Bool { canShare() && review.currentStore(session, requireVisible: true) != nil }
+
+    private func findPin() {
+        guard reviewing, scene == .active, ChatLocationPrivacy.allowed else { locator.reset(); return }
+        locator.requestFix()
+    }
+
     var body: some View {
         MirrorPanel(title: "Share location") {
             VStack(alignment: .leading, spacing: 10) {
-                if !allowed {
+                if !reviewing {
+                    MirrorPanelHint("The original chat changed. Close this sheet to review another pin.")
+                } else if !allowed {
                     MirrorPanelHint("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.")
                 } else {
                     switch locator.status {
                     case .idle:
                         MirrorPanelHint("Find an approximate position. Nothing is shared until you confirm.")
-                        MirrorTrayAction(label: "Find approximate location") { locator.requestFix() }
+                        MirrorTrayAction(label: "Find approximate location") { findPin() }
                     case .locating:
                         ProgressView("Finding an approximate position…")
                     case .ready:
@@ -5008,20 +5030,21 @@ private struct MirrorLocationBuilder: View {
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundColor(MirrorArt.textSoft)
                         }
-                        MirrorPanelHint("This approximate pin goes only to the current chat.")
-                        Button("Refresh location") { locator.requestFix() }
+                        MirrorPanelHint("This approximate pin goes only to the originally selected chat.")
+                        Button("Refresh location") { findPin() }
                         MirrorTrayAction(label: "Send map pin", disabled: busy) { send() }
                     case .denied:
                         MirrorPanelHint("iPhone location permission is off. Check Anuxeve’s permissions in iPhone Settings.")
-                        MirrorTrayAction(label: "Try again") { locator.requestFix() }
+                        MirrorTrayAction(label: "Try again") { findPin() }
                     case .failed:
                         MirrorPanelHint("Couldn’t find a recent position. Make sure iPhone Location Services are on.")
-                        MirrorTrayAction(label: "Try again") { locator.requestFix() }
+                        MirrorTrayAction(label: "Try again") { findPin() }
                     }
                 }
             }
         }
         .onDisappear { locator.reset() }
+        .onChange(of: reviewing) { _, current in if !current { locator.reset() } }
         .onChange(of: scene) { _, next in if next == .background { locator.reset() } }
         .onReceive(NotificationCenter.default.publisher(for: ChatLocationPrivacy.changed)) { _ in
             allowed = ChatLocationPrivacy.allowed
@@ -5030,17 +5053,17 @@ private struct MirrorLocationBuilder: View {
     }
 
     private func send() {
-        guard !busy, scene == .active else { return }
+        guard !busy, scene == .active, reviewing else { return }
         guard let (lat, lng) = locator.reviewedPin() else { locator.reset(); return }
         busy = true
-        guard let viewer = session.viewer, let store = session.store, session.ready else {
+        guard let viewer = session.viewer, let store = review.currentStore(session, requireVisible: true) else {
             busy = false
             session.toasts.show("Local storage is not ready. Nothing was queued.")
             return
         }
         do {
-            let message = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: row.id,
-                kind: "location", payload: ["lat": lat, "lng": lng, "label": "Approximate location"])
+            let message = try PulseTextDelivery.enqueueReviewedRoomPin(store: store, viewer: viewer, review: review,
+                latitude: lat, longitude: lng, label: "Approximate location")
             locator.reset()
             onCreated(message)
             session.outbox?.reloadPending()

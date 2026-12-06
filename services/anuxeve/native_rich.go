@@ -42,11 +42,20 @@ func normalizeNativeObject(kind, content string, payload map[string]any) (map[st
    return nil,"",fail(http.StatusBadRequest,"Invalid location.")
   }
   if content!=""&&content!=label{return nil,"",fail(http.StatusBadRequest,"Location caption did not match its label.")}
+  // Core clients disclose only an approximate pin. Preserve that precision
+  // at the persistence boundary even for older clients or forged payloads.
+  lat,lng=approximateNativeCoordinate(lat),approximateNativeCoordinate(lng)
   preview:=label
   if preview==""{preview="Location"}
   return map[string]any{"lat":lat,"lng":lng,"label":label},preview,nil
  }
  return nil,"",fail(http.StatusBadRequest,"Unsupported message content.")
+}
+
+func approximateNativeCoordinate(v float64) float64 {
+ rounded:=math.Round(v*100)/100
+ if rounded==0{return 0}
+ return rounded
 }
 
 func rejectNativeObjectTextEdit(ctx context.Context,tx *sql.Tx,id string)error{

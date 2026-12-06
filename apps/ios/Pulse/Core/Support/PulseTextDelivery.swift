@@ -104,6 +104,37 @@ enum PulseTextDelivery {
         return message
     }
 
+    /// Coordinates and routing are reviewed together. No text draft is
+    /// consumed; a location never falls through the mutable rich composer.
+    static func enqueueReviewedRoomPin(store: PulseStore, viewer: PulseViewer, review: ReviewedRoomMediaScope,
+                                       latitude: Double, longitude: Double, label: String) throws -> WireChatMessage {
+        guard ChatLocationPrivacy.allowed, latitude.isFinite, longitude.isFinite,
+              (-90...90).contains(latitude), (-180...180).contains(longitude),
+              review.reply?.hasPrefix("local_") != true else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Review a valid approximate pin before sending.")
+        }
+        let rawLabel = label.trimmingCharacters(in: .whitespacesAndNewlines)
+        let title = rawLabel.isEmpty ? "Approximate location" : rawLabel
+        guard title.utf16.count <= 80, !title.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Choose a shorter location label.")
+        }
+        func approximate(_ coordinate: Double) -> Double {
+            let value = (coordinate * 100).rounded() / 100
+            return value == 0 ? 0 : value
+        }
+        let data = try JSONSerialization.data(withJSONObject: [
+            "lat": approximate(latitude), "lng": approximate(longitude), "label": title
+        ])
+        let payload = String(decoding: data, as: UTF8.self)
+        let envelope = PulseOutboxForward(kind: "location", replyToId: review.reply, topicId: review.topic, payload: payload)
+        let id = review.id.uuidString
+        var message = TempMessages.make(conversationId: review.room, viewer: viewer, clientId: id,
+            content: title, parentId: nil, topicId: review.topic, attachment: envelope)
+        message.payload = payload
+        try store.enqueueMessage(message, clientId: id, envelope: envelope)
+        return message
+    }
+
     nonisolated static func validatedContent(_ content: String, allowEmpty: Bool) throws -> String {
         let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
         guard allowEmpty || !text.isEmpty else {

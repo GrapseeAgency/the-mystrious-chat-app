@@ -635,6 +635,12 @@ interface PulseRepository {
 
     /** Original named room, gateway and credential for picker, journal and Send. */
     fun boundRoomAttachments(conversationId: String): PulseRepository? = null
+
+    /** Pin confirmation binds the original signed room and explicit device consent. */
+    fun boundRoomPin(conversationId: String): PulseRepository? = null
+    suspend fun queueReviewedRoomPin(conversationId: String, operationId: String, latitude: Double, longitude: Double,
+        label: String, topicId: String?, replyToId: String?, isPresented: () -> Boolean): Result<Message> =
+        Result.failure(UnsupportedOperationException("Location sharing is unavailable."))
     fun observeRoomAttachmentSelection(conversationId: String): Flow<String?> = kotlinx.coroutines.flow.flowOf(null)
 
     /** Ephemeral session fence, not a credential; preparation must capture it before suspending. */

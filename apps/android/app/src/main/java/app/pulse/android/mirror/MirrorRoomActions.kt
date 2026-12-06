@@ -1197,17 +1197,27 @@ internal fun MirrorStickerSheet(
 @Composable
 internal fun MirrorLocationSheet(
     onDismiss: () -> Unit,
-    onSend: (lat: Double, lng: Double, label: String) -> Unit,
+    canReview: () -> Boolean,
+    destination: String,
+    onSend: suspend (pin: app.pulse.ui.media.ReviewedLocationPin, label: String, stillPresented: () -> Boolean) -> Boolean,
 ) {
     var label by remember { mutableStateOf("") }
     val context = LocalContext.current
     val location = rememberChatLocationRequest()
     val allowed by remember(context) { ChatLocationPrivacy.state(context) }.collectAsState()
     val pin = location.pin
+    val launch = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    val latestReview by androidx.compose.runtime.rememberUpdatedState(canReview)
+    val current = canReview()
+    LaunchedEffect(current, allowed) { if (!current || !allowed) location.clear() }
+    fun requestPin() { if (latestReview() && !busy) location.request() }
     MirrorSheet(title = "Share location", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when {
+                !current -> Text("The original chat changed. Close this sheet and review a new pin.",
+                    color = BotanicalChrome.text, fontSize = 13.sp)
                 !allowed -> Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.",
                     color = BotanicalChrome.text, fontSize = 13.sp)
                 location.status == ChatLocationRequest.Status.LOCATING ->
@@ -1215,16 +1225,24 @@ internal fun MirrorLocationSheet(
                 pin != null -> {
                     Text(String.format(java.util.Locale.US, "%.2f, %.2f", pin.lat, pin.lng),
                         color = BotanicalChrome.text, fontSize = 13.sp)
-                    Text("This approximate pin will go to the current chat only after you send it.",
+                    Text("This approximate pin goes to $destination only after you send it.",
                         color = BotanicalChrome.muted, fontSize = 12.sp)
                     MirrorSheetInput(value = label, placeholder = "Label this place (optional)", max = 80, onValue = { label = it })
-                    TextButton(onClick = location::request) { Text("Refresh location") }
-                    Box(Modifier.clip(CircleShape).background(accent).mirrorPressClick(onClick = {
+                    TextButton(enabled = !busy, onClick = ::requestPin) { Text("Refresh location") }
+                    Box(Modifier.clip(CircleShape).background(accent).mirrorPressClick(enabled = !busy && current, onClick = {
                         val confirmed = location.confirmedPin(context)
-                        location.clear()
-                        if (confirmed != null) onSend(confirmed.lat, confirmed.lng, label.trim())
+                        if (confirmed == null || !latestReview()) { location.clear(); return@mirrorPressClick }
+                        val reviewedLabel = label.trim().ifEmpty { "Approximate location" }
+                        busy = true
+                        launch.launch {
+                            try {
+                                if (onSend(confirmed, reviewedLabel) { latestReview() && location.confirmedPin(context) === confirmed }) {
+                                    location.clear(); onDismiss()
+                                }
+                            } finally { busy = false }
+                        }
                     }).padding(horizontal = 18.dp, vertical = 9.dp)) {
-                        Text("Send map pin", color = app.pulse.ui.pulseInkOnAccent(accent), fontWeight = FontWeight.Bold)
+                        Text(if (busy) "Saving pin…" else "Send map pin", color = app.pulse.ui.pulseInkOnAccent(accent), fontWeight = FontWeight.Bold)
                     }
                 }
                 else -> {
@@ -1234,7 +1252,7 @@ internal fun MirrorLocationSheet(
                         else -> "Find an approximate position. Nothing is shared until you confirm."
                     }
                     Text(note, color = BotanicalChrome.text, fontSize = 13.sp)
-                    TextButton(onClick = location::request) { Text("Find approximate location") }
+                    TextButton(enabled = !busy, onClick = ::requestPin) { Text("Find approximate location") }
                 }
             }
         }

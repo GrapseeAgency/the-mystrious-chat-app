@@ -314,6 +314,11 @@ fun ChatRoomScreen(
     // R5-B ITEM 1 - composer emoji picker (draft-EDIT engine, distinct from stickers).
     // R1-W2F - location share sheet (F-MD-07) + theme picker (F-FX-05).
     var locationOpen by remember { mutableStateOf(false) }
+    var locationReview by remember(viewModel, conversationId) { mutableStateOf<RoomPinReview?>(null) }
+    fun openLocationReview() {
+        locationReview = viewModel.captureRoomPin()
+        locationOpen = locationReview != null
+    }
     var themeOpen by remember { mutableStateOf(false) }
     // R2-A item 5 - the composer draft staged for the /schedule armer.
     var scheduleDraft by remember(conversationId, viewerId) { mutableStateOf<String?>(null) }
@@ -745,9 +750,7 @@ fun ChatRoomScreen(
                     schedulePresentation = java.util.UUID.randomUUID(); scheduleOpen = true
                 }
                 "sticker" -> stickerOpen = true
-                "location" -> {
-                    locationOpen = true
-                }
+                "location" -> openLocationReview()
                 "whiteboard" -> viewModel.openWhiteboard()
                 "redpacket" -> viewModel.openRedPacket()
                 "kanban" -> viewModel.openKanban()
@@ -2024,7 +2027,7 @@ fun ChatRoomScreen(
             // R1-W2F F-MD-07 - one-shot fix → confirm sheet → kind:"location" row.
             onLocation = {
                 attachOpen = false
-                locationOpen = true
+                openLocationReview()
             },
             onPoll = {
                 attachOpen = false
@@ -2188,14 +2191,18 @@ fun ChatRoomScreen(
 
     // R1-W2F F-MD-07 - location confirm sheet (fix lives in the VM; dismissal
     // detaches any still-running one-shot listener).
-    if (locationOpen) {
+    locationReview?.takeIf { locationOpen }?.let { review ->
         LocationShareSheet(
             onOpenSettings = { openAppSettings(context) },
-            onConfirm = { lat, lng, label ->
-                locationOpen = false
-                viewModel.sendLocation(lat, lng, label)
+            canReview = { locationOpen && locationReview === review && viewModel.ownsRoomPin(review) },
+            destination = review.topicId?.let { id -> topics.firstOrNull { it.id == id }?.name ?: "Original topic" } ?: "Main chat",
+            onConfirm = { pin, label, stillPresented ->
+                viewModel.sendRoomPin(review, pin, label) {
+                    stillPresented() && !privacyHidden && !pipOverlayOpen &&
+                        lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                }
             },
-            onDismiss = { locationOpen = false },
+            onDismiss = { locationOpen = false; locationReview = null },
         )
     }
 

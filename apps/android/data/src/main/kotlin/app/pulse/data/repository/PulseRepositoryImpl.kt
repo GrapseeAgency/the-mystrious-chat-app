@@ -3234,6 +3234,68 @@ class PulseRepositoryImpl constructor(
         return owner
     }
 
+    override fun boundRoomPin(conversationId: String): PulseRepository? {
+        if (!conversationId.matches(Regex("[A-Za-z0-9_-]{1,128}"))) return null
+        val review = captureSignedGateway() ?: return null
+        val room = conversationId
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = review.account.epoch.takeIf { signedGatewayCurrent(review) }
+
+            override suspend fun queueReviewedRoomPin(conversationId: String, operationId: String, latitude: Double,
+                longitude: Double, label: String, topicId: String?, replyToId: String?, isPresented: () -> Boolean): Result<Message> =
+                reviewedThreadDraftResult {
+                    val id = Regex("[A-Za-z0-9_-]{1,128}")
+                    check(conversationId == room && operationId.matches(Regex("[A-Za-z0-9_-]{16,128}")) &&
+                        (topicId == null || id.matches(topicId)) &&
+                        (replyToId == null || (id.matches(replyToId) && !replyToId.startsWith("local_")))) {
+                        "Reopen the original chat to review a new pin."
+                    }
+                    require(latitude.isFinite() && longitude.isFinite() && latitude in -90.0..90.0 && longitude in -180.0..180.0)
+                    fun rounded(v: Double): Double = (kotlin.math.round(v * 100) / 100).let { if (it == 0.0) 0.0 else it }
+                    val text = label.trim().ifEmpty { "Approximate location" }
+                    require(text.length <= 80 && text.none { Character.isISOControl(it) }) { "Choose a shorter location label." }
+                    fun requireReview() {
+                        requireSignedRoomRead(review)
+                        if (!isPresented()) throw kotlinx.coroutines.CancellationException("Location review ended")
+                    }
+                    val owner = review.account.owner
+                    val payload = PulseJson.encodeToString(app.pulse.domain.model.LocationPayload.serializer(),
+                        app.pulse.domain.model.LocationPayload(rounded(latitude), rounded(longitude), text))
+                    val localId = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + operationId
+                    val queued = database.withTransaction {
+                        requireReview()
+                        check(!dmRetired(room)) { "This chat is no longer available." }
+                        requireResolvedMaskStart(owner, room)
+                        val existing = outboxDao.byClientId(operationId)
+                        if (existing != null) {
+                            val local = messageDao.byId(localId)?.toDomain()
+                            check(existing.conversationId == room && existing.kind == "location" && existing.wirePayload == payload &&
+                                local?.authorId == owner && local.topicId == topicId && local.replyToId == replyToId &&
+                                existing.failureReason == null) { "Check the previous pin in Outbox before sending again." }
+                            requireReview()
+                            return@withTransaction checkNotNull(local)
+                        }
+                        val message = Message(id = localId, conversationId = room, authorId = owner, authorName = owner,
+                            kind = Message.Kind.LOCATION, body = text, payload = payload, topicId = topicId, replyToId = replyToId,
+                            createdAt = java.time.Instant.now().toString())
+                        messageDao.upsertAll(listOf(MessageEntity.from(message)))
+                        outboxDao.insert(OutboxEntity(conversationId = room, clientId = operationId, content = text,
+                            kind = "location", wirePayload = payload, createdAt = message.createdAt))
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        requireReview()
+                        message
+                    }
+                    eventsBus.tryEmit(PulseEvent.OutboxQueued(operationId, room))
+                    scope.launch {
+                        try { flushOutbox() }
+                        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                        catch (_: Exception) { scheduleSelfHeal() }
+                    }
+                    queued
+                }
+        }
+    }
+
     override fun observeRoomAttachmentSelection(conversationId: String): Flow<String?> =
         database.attachmentDraftDao().observeSelection(conversationId).distinctUntilChanged()
 
