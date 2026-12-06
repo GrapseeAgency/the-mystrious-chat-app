@@ -23,7 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,7 +59,7 @@ enum class ReactionObject(val title: String, val stem: String) {
 }
 
 @Composable
-fun ReactionObjectPoster(reaction: ReactionObject, modifier: Modifier) {
+fun ReactionObjectPoster(reaction: ReactionObject, modifier: Modifier) = key(reaction) {
     val context = LocalContext.current
     val image by produceState<Bitmap?>(null, context, reaction) {
         value = withContext(Dispatchers.IO) {
@@ -79,43 +79,52 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
         return
     }
     val context = LocalContext.current
-    val reduced = LocalPulseReducedMotion.current
+    val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
-    var playing by remember(id, reaction, reduced) { mutableStateOf(false) }
-    var started by remember(id, reaction, reduced) { mutableStateOf(false) }
-    DisposableEffect(lifecycle, id, reaction, reduced) {
+    var request by remember(id, reaction, reduced, gentle) { mutableStateOf<Long?>(null) }
+    var started by remember(id, reaction, reduced, gentle) { mutableStateOf<Long?>(null) }
+    var sequence by remember { mutableStateOf(0L) }
+    DisposableEffect(lifecycle, id, reaction, reduced, gentle) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) { playing = false; started = false }
+            if (!active) { request = null; started = null }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    val atlas by produceState<Bitmap?>(null, reaction, playing, reduced, active) {
+    val atlas by produceState<Pair<Long, Bitmap>?>(null, id, reaction, request, reduced, active, gentle) {
         value = null
-        if (playing && !reduced && active) {
-            value = withContext(Dispatchers.IO) { loadReactionBitmap(context, reaction, true) }
-            if (value == null) playing = false
+        val wanted = request
+        if (wanted != null && !reduced && active) {
+            val image = withContext(Dispatchers.IO) { loadReactionBitmap(context, reaction, true) }
+            if (wanted == request) {
+                if (image == null) request = null else value = wanted to image
+            }
         }
     }
+    val mayPlay = !reduced && active
+    val ready = atlas?.takeIf { mayPlay && it.first == request }
+    val label = if (request == null) "Play ${reaction.title} reaction" else "Stop ${reaction.title} reaction"
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    Box(Modifier.size(120.dp).clickable(
-        enabled = !reduced && active, role = Role.Button, onClickLabel = "Play ${reaction.title} reaction"
-    ) { if (!playing) playing = true }.semantics { contentDescription = reaction.title + " reaction" },
-        contentAlignment = Alignment.Center) {
-        if (!started || !playing || reduced || !active) ReactionObjectPoster(reaction, Modifier.matchParentSize())
-        if (playing && !reduced && active) atlas?.let {
-            val begin by rememberUpdatedState { started = true }
-            val finish by rememberUpdatedState { started = false; playing = false }
-            AndroidView(
-                factory = { host -> ReactionAtlasView(host, it, { begin() }, { finish() }) },
-                modifier = Modifier.matchParentSize(),
-                onRelease = { view -> view.release() },
-                update = {},
-            )
+        Box(Modifier.size(120.dp).then(if (mayPlay) Modifier.clickable(role = Role.Button, onClickLabel = label) {
+            started = null
+            request = if (request == null) { sequence += 1; sequence } else null
+        } else Modifier).semantics { contentDescription = if (mayPlay) label else reaction.title + " reaction" },
+            contentAlignment = Alignment.Center) {
+            if (ready == null || started != ready.first) ReactionObjectPoster(reaction, Modifier.matchParentSize())
+            if (ready != null) key(id, reaction, ready.first) {
+                AndroidView(
+                    factory = { host -> ReactionAtlasView(host, ready.second,
+                        { if (request == ready.first) started = ready.first },
+                        { if (request == ready.first) { started = null; request = null } }) },
+                    modifier = Modifier.matchParentSize(),
+                    onRelease = { view -> view.release() },
+                    update = {},
+                )
+            }
         }
-    }
         Text(reaction.title.uppercase(java.util.Locale.ROOT), color = ink, fontSize = 10.sp,
             letterSpacing = 1.6.sp, fontWeight = FontWeight.SemiBold)
     }

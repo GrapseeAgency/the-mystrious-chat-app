@@ -65,7 +65,7 @@ private const val WhisperHeight = 36
 private const val WhisperColumns = 8
 private const val WhisperRows = 4
 private const val WhisperFrames = WhisperColumns * WhisperRows
-private const val WhisperDurationMs = 1_240L
+private const val WhisperDurationMs = 1_040L
 
 private fun whisperBitmap(context: android.content.Context, atlas: Boolean): Bitmap? {
     val file = if (atlas) "whisperline-nacre.webp" else "whisperline-nacre-still.webp"
@@ -80,24 +80,28 @@ private fun whisperBitmap(context: android.content.Context, atlas: Boolean): Bit
 internal fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val reduced = LocalPulseReducedMotion.current
+    val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
-    var playing by remember(id, content, reduced, gentle) { mutableStateOf(false) }
+    var cue by remember(id, content, reduced, gentle) { mutableStateOf<Long?>(null) }
+    var sequence by remember { mutableStateOf(0L) }
     val poster by produceState<Bitmap?>(null, context) {
         value = withContext(Dispatchers.IO) { whisperBitmap(context, false) }
     }
-    val atlas by produceState<Bitmap?>(null, context, id, playing, active, reduced) {
+    val atlas by produceState<Pair<Long, Bitmap>?>(null, context, id, content, cue, active, reduced, gentle) {
         value = null
-        if (playing && active && !reduced) {
-            value = withContext(Dispatchers.IO) { whisperBitmap(context, true) }
-            if (value == null) playing = false
+        val requested = cue
+        if (requested != null && active && !reduced) {
+            val bitmap = withContext(Dispatchers.IO) { whisperBitmap(context, true) }
+            if (cue == requested) {
+                if (bitmap == null) cue = null else value = requested to bitmap
+            }
         }
     }
     DisposableEffect(lifecycle, id, content) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) playing = false
+            if (!active) cue = null
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
@@ -111,19 +115,23 @@ internal fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
         if (poster != null) {
             val mayPlay = !reduced && active
             val strip = Modifier.width(112.dp).heightIn(min = if (mayPlay) 48.dp else 20.dp)
-            Box(strip.then(if (mayPlay) Modifier.clickable(role = Role.Button, onClickLabel = "Play Whisperline artwork") {
-                if (!playing) playing = true
-            }.semantics { contentDescription = "Whisperline artwork" } else Modifier),
+            Box(strip.then(if (mayPlay) Modifier.clickable(role = Role.Button,
+                onClickLabel = if (cue == null) "Play Whisperline artwork" else "Stop Whisperline artwork") {
+                cue = if (cue == null) { sequence += 1; sequence } else null
+            }.semantics { contentDescription = if (cue == null) "Whisperline artwork" else "Stop Whisperline artwork" } else Modifier),
                 contentAlignment = Alignment.CenterStart) {
                 val ready = atlas
-                if (playing && mayPlay && ready != null) {
-                    val finish by rememberUpdatedState { playing = false }
-                    AndroidView(
-                        factory = { host -> WhisperAtlasView(host, ready, gentle) { finish() } },
-                        modifier = Modifier.width(112.dp).height(23.dp),
-                        onRelease = { it.release() },
-                        update = {},
-                    )
+                if (mayPlay && ready != null && ready.first == cue) {
+                    key(ready.first, id, content) {
+                        AndroidView(
+                            factory = { host -> WhisperAtlasView(host, ready.second, gentle) {
+                                if (cue == ready.first) cue = null
+                            } },
+                            modifier = Modifier.width(112.dp).height(23.dp),
+                            onRelease = { it.release() },
+                            update = {},
+                        )
+                    }
                 } else {
                     Image(requireNotNull(poster).asImageBitmap(), null, Modifier.width(112.dp).height(23.dp))
                 }
@@ -148,7 +156,7 @@ private class WhisperAtlasView(
         if (!isShown || windowVisibility != VISIBLE || width <= 0 || height <= 0 || finished) return
         val now = SystemClock.uptimeMillis()
         if (start == 0L) start = now
-        val duration = if (gentle) 1_020L else WhisperDurationMs
+        val duration = if (gentle) 820L else WhisperDurationMs
         val elapsed = now - start
         val frame = (elapsed * WhisperFrames / duration).coerceIn(0L, WhisperFrames - 1L).toInt()
         val left = frame % WhisperColumns * WhisperWidth

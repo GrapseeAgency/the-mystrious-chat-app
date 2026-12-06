@@ -11,14 +11,15 @@ struct AnuxeveWhisperlineView: View {
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @State private var poster: CGImage?
     @State private var frames: [CGImage] = []
-    @State private var playing = false
+    @State private var playID: UUID?
+    @State private var playSource: String?
     @State private var start: TimeInterval?
 
     private static let width = 180
     private static let height = 36
     private static let columns = 8
     private static let rows = 4
-    private var duration: TimeInterval { intensity == .gentle ? 1.02 : 1.24 }
+    private var duration: TimeInterval { intensity == .gentle ? 0.82 : 1.04 }
     private var enabled: Bool { phase == .active && !systemReduced && !appReduced && intensity != .still }
 
     var body: some View {
@@ -28,13 +29,16 @@ struct AnuxeveWhisperlineView: View {
             if let poster {
                 if enabled {
                     Button {
-                        if !playing { playing = true }
+                        if playID == nil {
+                            playSource = content
+                            playID = UUID()
+                        } else { reset() }
                     } label: {
                         artwork(poster).frame(width: 112, height: 44, alignment: .leading)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Play Whisperline artwork")
+                    .accessibilityLabel(playID == nil ? "Play Whisperline artwork" : "Stop Whisperline artwork")
                 } else {
                     Image(decorative: poster, scale: 1).resizable().scaledToFit()
                         .frame(width: 112, height: 23)
@@ -51,24 +55,25 @@ struct AnuxeveWhisperlineView: View {
             let image = await withTaskCancellationHandler(operation: { await work.value }, onCancel: { work.cancel() })
             if !Task.isCancelled { poster = image }
         }
-        .task(id: playing) {
-            guard playing, enabled else { return }
+        .task(id: playID) {
+            guard let request = playID, playSource == content, enabled else { return }
             let work = Task.detached(priority: .userInitiated) { Self.loadFrames() }
             let decoded = await withTaskCancellationHandler(operation: { await work.value }, onCancel: { work.cancel() })
-            guard !Task.isCancelled, enabled, playing else { return }
+            guard !Task.isCancelled, enabled, playID == request, playSource == content else { return }
             guard !decoded.isEmpty else { reset(); return }
             frames = decoded
             start = ProcessInfo.processInfo.systemUptime
             do { try await Task.sleep(for: .seconds(duration)) } catch { return }
-            if !Task.isCancelled { reset() }
+            if !Task.isCancelled, playID == request { reset() }
         }
         .onChange(of: enabled) { _, active in if !active { reset() } }
         .onChange(of: intensity) { _, _ in reset() }
+        .onChange(of: content) { _, _ in reset() }
         .onDisappear { reset() }
     }
 
     @ViewBuilder private func artwork(_ poster: CGImage) -> some View {
-        if let start, enabled, !frames.isEmpty {
+        if let start, enabled, playID != nil, playSource == content, !frames.isEmpty {
             TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
                 let elapsed = max(0, ProcessInfo.processInfo.systemUptime - start)
                 let index = min(frames.count - 1, Int(elapsed / duration * Double(frames.count)))
@@ -80,7 +85,7 @@ struct AnuxeveWhisperlineView: View {
         }
     }
 
-    private func reset() { playing = false; start = nil; frames = [] }
+    private func reset() { playID = nil; playSource = nil; start = nil; frames = [] }
 
     private nonisolated static func load(atlas: Bool) -> CGImage? {
         let name = atlas ? "whisperline-nacre" : "whisperline-nacre-still"

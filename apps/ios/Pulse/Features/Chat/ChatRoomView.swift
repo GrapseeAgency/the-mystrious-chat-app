@@ -7885,7 +7885,8 @@ struct PulseEmojiBurstBubble: View {
     @Environment(\.pulseAnimationIntensity) private var reactionIntensity
     @Environment(\.scenePhase) private var reactionPhase
     @AppStorage(PulsePrefs.reducedMotionKey) private var appMotionReduced = false
-    @State private var playing = false
+    @State private var playID: UUID?
+    @State private var playSource: String?
     @State private var started = false
 
     private var reduced: Bool { systemMotionReduced || appMotionReduced || reactionIntensity == .still }
@@ -7899,20 +7900,25 @@ struct PulseEmojiBurstBubble: View {
                         .accessibilityLabel(reaction.rawValue + " reaction")
                 } else {
                     Button {
-                        if !playing { playing = true }
+                        if playID == nil {
+                            playSource = content
+                            playID = UUID()
+                        } else { resetPlayback() }
                     } label: {
                         ZStack {
-                            if !started || !playing { poster(reaction) }
-                            if playing {
-                                PulseBurstArtwork(reaction: reaction, onStarted: { started = true }, onFinished: {
-                                    started = false; playing = false
-                                }).allowsHitTesting(false).accessibilityHidden(true)
+                            if !started || playID == nil || playSource != content { poster(reaction) }
+                            if let request = playID, playSource == content {
+                                PulseBurstArtwork(reaction: reaction, onStarted: {
+                                    if playID == request { started = true }
+                                }, onFinished: {
+                                    if playID == request { resetPlayback() }
+                                })
+                                .id(request).allowsHitTesting(false).accessibilityHidden(true)
                             }
                         }.frame(width: 120, height: 120)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(reaction.rawValue + " reaction")
-                    .accessibilityHint("Plays the reaction")
+                    .accessibilityLabel((playID == nil ? "Play " : "Stop ") + reaction.rawValue + " reaction")
                 }
                 Text(reaction.rawValue.uppercased())
                     .font(.caption2.weight(.semibold)).tracking(1.6)
@@ -7923,11 +7929,13 @@ struct PulseEmojiBurstBubble: View {
             }
         }
         .onChange(of: reduced) { _, _ in resetPlayback() }
+        .onChange(of: content) { _, _ in resetPlayback() }
+        .onChange(of: reactionIntensity) { _, _ in resetPlayback() }
         .onChange(of: reactionPhase) { _, phase in if phase != .active { resetPlayback() } }
         .onDisappear { resetPlayback() }
     }
 
-    private func resetPlayback() { playing = false; started = false }
+    private func resetPlayback() { playID = nil; playSource = nil; started = false }
 
     @ViewBuilder private func poster(_ reaction: PulseReactionObject) -> some View {
         if let image = reaction.poster { Image(uiImage: image).resizable().scaledToFit() }
