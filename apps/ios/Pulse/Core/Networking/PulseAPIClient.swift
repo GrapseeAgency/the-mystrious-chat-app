@@ -2435,6 +2435,24 @@ public struct PulseAPIClient: Sendable {
         return AuthorizedProfileAudio(bytes:audio,subject:subject,kind:kind,path:path,digest:digest,deadline:deadline)
     }
 
+    func observeProfileAudioExpiry(_ choice:PendingProfileAudioSave) async throws -> Bool {
+        guard let digest=choice.digest else{return false}
+        let raw=try await postRaw("/api/anuxeve/profile-audio/observe-expiry",
+            body:["path":choice.path,"uploadKey":choice.key,"sha256":digest],rejectsRedirects:true)
+        struct Observation:Decodable {
+            let version:Int
+            let ownerId:String,state:String
+            let path:String?,uploadKey:String?,sha256:String?
+        }
+        let result=try decoder.decode(Observation.self,from:raw)
+        guard result.version==1,result.ownerId==userId else{throw CocoaError(.coderInvalidValue)}
+        if result.state=="notObserved",result.path==nil,result.uploadKey==nil,result.sha256==nil{return false}
+        guard result.state=="expiredUnused",result.path==choice.path,result.uploadKey==choice.key,result.sha256==digest else{
+            throw CocoaError(.coderInvalidValue)
+        }
+        return true
+    }
+
     func renewProfileAudio(_ audio:AuthorizedProfileAudio) async throws -> ContinuousClock.Instant {
         let asset=audio.path.split(separator:"/").last.map(String.init) ?? ""
         let safeID="^[A-Za-z0-9_-]{1,128}$"

@@ -11010,6 +11010,8 @@ class PulseRepositoryImpl constructor(
 
             override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
                 signedGatewayResult(inSignedGateway(scope) { it.profileSoundtrackBytes(scope.account.owner,subject,clip){signedGatewayCurrent(scope)} })
+            override suspend fun observeProfileAudioExpiry(choice:app.pulse.protocol.ProfileAudioPublication):Result<Boolean> =
+                signedGatewayResult(inSignedGateway(scope){it.observeProfileAudioExpiry(scope.account.owner,choice)})
             override suspend fun pendingProfileAudioPublication(lane:String) =
                 withProfileAudioPublication(scope,lane){it.pending()}
             override suspend fun recordProfileAudioPublication(lane:String,choice:app.pulse.protocol.ProfileAudioPublication) =

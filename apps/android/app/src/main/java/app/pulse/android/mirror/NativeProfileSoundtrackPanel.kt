@@ -189,7 +189,9 @@ internal fun NativeProfileSoundtrackPanel(
                     }
                     if(!foreground())return@launch
                     if(path!=null){
-                        val publication=PendingProfileAudioSave(path,checkNotNull(key),settings.revision,desiredVisibility)
+                        val publication=pending?:PendingProfileAudioSave(path,checkNotNull(key),settings.revision,desiredVisibility,
+                            profileAudioPublicationDigest(bytes))
+                        if(!foreground())return@launch
                         bound.recordProfileAudioPublication("profile-soundtrack",publication).getOrThrow()
                         pendingSave=publication
                     }

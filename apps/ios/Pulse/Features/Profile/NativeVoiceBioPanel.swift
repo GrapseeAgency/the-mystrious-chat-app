@@ -1,4 +1,5 @@
 import AVFoundation
+import CryptoKit
 import SwiftUI
 
 /// In-memory identity of a profile presentation and its original signed-in gateway.
@@ -19,11 +20,16 @@ struct PendingProfileAudioSave:Codable,Equatable {
     let path: String
     let key: String
     let revision: Int
-    let visibility: String
+    let visibility:String
+    var digest:String?=nil
 
+    static func digestOf(_ data:Data?)->String?{
+        data.map{SHA256.hash(data:$0).map{String(format:"%02x",$0)}.joined()}
+    }
     var valid:Bool {
         path.range(of:"^(/api/uploads/)?[a-f0-9]{32}[.]wav$",options:.regularExpression) != nil &&
-            AnuxeveGlobalSendReceipt.validId(key)&&revision>=0&&revision<Int.max&&["private","connections"].contains(visibility)
+            AnuxeveGlobalSendReceipt.validId(key)&&revision>=0&&revision<Int.max&&["private","connections"].contains(visibility)&&
+            (digest.map{$0.range(of:"^[a-f0-9]{64}$",options:.regularExpression) != nil} ?? true)
     }
 
     func confirmed(owner: String, route: String, actualPath: String?, actualRevision: Int?, actualVisibility: String?) -> Bool {
@@ -40,7 +46,9 @@ struct ProfileAudioPublicationObservation {
 }
 
 @MainActor
-func observeProfileAudioPublication(api:PulseAPIClient,lane:String,path:String?,revision:Int?,visibility:String?) -> ProfileAudioPublicationObservation? {
+func observeProfileAudioPublication(api:PulseAPIClient,lane:String,path:String?,revision:Int?,visibility:String?,
+    owns:()->Bool) async -> ProfileAudioPublicationObservation? {
+    guard owns() else{return nil}
     let journal=PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:lane)
     do{
         guard let pending=try journal.pending() else{return nil}
@@ -51,6 +59,14 @@ func observeProfileAudioPublication(api:PulseAPIClient,lane:String,path:String?,
         if let revision,revision>pending.revision {
             try journal.remove(pending)
             return .init(message:"The current audio changed after your earlier save. Review what’s saved now.")
+        }
+        if revision==pending.revision,pending.digest != nil{
+            let expired=(try? await api.observeProfileAudioExpiry(pending))==true
+            guard owns() else{return nil}
+            if expired{
+                try journal.remove(pending)
+                return .init(message:"The earlier upload expired without publishing.")
+            }
         }
         return .init(pending:pending,message:"The earlier audio save isn’t confirmed.")
     }catch{return .init(message:"Couldn’t read the earlier audio save.")}
@@ -256,8 +272,11 @@ struct NativeVoiceBioPanel: View {
                let serverVisibility = next?.settings?.visibility { visibility = serverVisibility }
             receipt=next
             if own{
-                let observed=observeProfileAudioPublication(api:api,lane:"voice-bio",path:next?.clip?.path,
-                    revision:next?.settings?.revision,visibility:next?.settings?.visibility)
+                let observed=await observeProfileAudioPublication(api:api,lane:"voice-bio",path:next?.clip?.path,
+                    revision:next?.settings?.revision,visibility:next?.settings?.visibility){
+                    owns(epoch,api)&&scenePhase == .active&&actionGeneration==generation
+                }
+                guard owns(epoch,api),actionGeneration==generation else{return}
                 if observed != nil||recovery?.pending != nil{recovery=observed}
             }
             if let pendingSave, pendingSave.key == uploadKey,
@@ -360,7 +379,8 @@ struct NativeVoiceBioPanel: View {
                 guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
                 let journal=PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"voice-bio")
                 if let path,let key{
-                    let publication=PendingProfileAudioSave(path:path,key:key,revision:settings.revision,visibility:chosen)
+                    let publication=pending ?? PendingProfileAudioSave(path:path,key:key,revision:settings.revision,visibility:chosen,
+                        digest:PendingProfileAudioSave.digestOf(recording))
                     try journal.record(publication);pendingSave=publication
                 }
                 let next = try await api.saveNativeVoiceBio(path: path, keep: keep, visibility: chosen, revision: settings.revision)

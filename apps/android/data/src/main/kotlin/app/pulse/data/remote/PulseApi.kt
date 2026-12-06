@@ -3747,6 +3747,15 @@ class PulseApi(
         }
     }
 
+    suspend fun observeProfileAudioExpiry(owner:String,choice:app.pulse.protocol.ProfileAudioPublication):PulseResult<Boolean> {
+        val digest=choice.digest ?:return PulseResult.Success(false)
+        return post("/api/anuxeve/profile-audio/observe-expiry",buildJsonObject{
+            put("path",choice.path);put("uploadKey",choice.key);put("sha256",digest)
+        }){
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileAudioExpiryObservation.serializer(),it).confirmed(owner,choice)
+        }
+    }
+
     suspend fun renewProfileAudio(viewer:String,audio:app.pulse.protocol.AuthorizedProfileAudio,
         mayRead:()->Boolean):PulseResult<Long> {
         val unavailable=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Profile audio access couldn’t be confirmed.")

@@ -169,7 +169,23 @@ internal suspend fun observeProfileAudioPublication(
         account.clearProfileAudioPublication(lane,choice)
         return if(owns())ProfileAudioPublicationObservation(message="The current audio changed after your earlier save. Review what’s saved now.") else null
     }
+    if(revision==choice.revision&&choice.digest!=null){
+        val expired=account.observeProfileAudioExpiry(choice).getOrNull()==true
+        currentCoroutineContext().ensureActive()
+        if(!owns())return null
+        if(expired){
+            account.clearProfileAudioPublication(lane,choice)
+            return if(owns())ProfileAudioPublicationObservation(message="The earlier upload expired without publishing.") else null
+        }
+    }
     return ProfileAudioPublicationObservation(choice,"The earlier audio save isn’t confirmed.")
+}
+
+internal suspend fun profileAudioPublicationDigest(bytes:ByteArray?):String?=bytes?.let{
+    withContext(Dispatchers.Default){
+        java.security.MessageDigest.getInstance("SHA-256").digest(it)
+            .joinToString(""){"%02x".format(it.toInt() and 0xff)}
+    }
 }
 
 @Composable
@@ -325,7 +341,10 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                     bound.stageNativeVoiceBio(dataUrl,checkNotNull(key)).getOrThrow()
                 }
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
-                val publication=path?.let{PendingProfileAudioSave(it,checkNotNull(key),settings.revision,chosen)}
+                val publication=pending ?: path?.let{
+                    PendingProfileAudioSave(it,checkNotNull(key),settings.revision,chosen,profileAudioPublicationDigest(local))
+                }
+                if(!owns()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
                 if(publication!=null){
                     bound.recordProfileAudioPublication("voice-bio",publication).getOrThrow()
                     pendingSave=publication

@@ -192,8 +192,11 @@ struct NativeProfileSoundtrackPanel: View {
         }
         receipt=next
         if own {
-            let observed=observeProfileAudioPublication(api:api,lane:"profile-soundtrack",path:next?.clip?.path,
-                revision:next?.settings?.revision,visibility:next?.settings?.visibility)
+            let observed=await observeProfileAudioPublication(api:api,lane:"profile-soundtrack",path:next?.clip?.path,
+                revision:next?.settings?.revision,visibility:next?.settings?.visibility){
+                current(epoch,api)&&scenePhase == .active&&receiptFence==fence
+            }
+            guard current(epoch,api),receiptFence==fence else{return}
             if observed != nil||recovery?.pending != nil{recovery=observed}
         }
         if let pendingSave, pendingSave.key == uploadKey,
@@ -276,7 +279,8 @@ struct NativeProfileSoundtrackPanel: View {
                     }else{return}
                     guard current(epoch,api),scenePhase == .active else{return}
                     if let path,let key{
-                        let publication=PendingProfileAudioSave(path:path,key:key,revision:settings.revision,visibility:desired)
+                        let publication=pending ?? PendingProfileAudioSave(path:path,key:key,revision:settings.revision,visibility:desired,
+                            digest:PendingProfileAudioSave.digestOf(selected))
                         try PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").record(publication)
                         pendingSave=publication
                     }

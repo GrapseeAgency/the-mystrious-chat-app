@@ -1075,14 +1075,27 @@ data class ProfileAudioUseProof(val version:Int,val viewerId:String,val subjectI
 }
 
 @Serializable
-data class ProfileAudioPublication(val path:String,val key:String,val revision:Long,val visibility:String) {
+data class ProfileAudioPublication(val path:String,val key:String,val revision:Long,val visibility:String,val digest:String?=null) {
     fun valid()=path.matches(Regex("(/api/uploads/)?[a-f0-9]{32}[.]wav"))&&isGlobalSendId(key)&&
-        revision in 0L until Long.MAX_VALUE&&visibility in setOf("private","connections")
+        revision in 0L until Long.MAX_VALUE&&visibility in setOf("private","connections")&&
+        (digest==null||digest.matches(Regex("[a-f0-9]{64}")))
     fun confirmed(owner:String,route:String,actualPath:String?,actualRevision:Long?,actualVisibility:String?):Boolean =
         valid()&&actualRevision==revision+1&&actualVisibility==visibility&&
             actualPath=="/api/uploads/$route/$owner/${path.substringAfterLast('/').removeSuffix(".wav")}"
 }
 
+@Serializable
+data class ProfileAudioExpiryObservation(val version:Int,val ownerId:String,val state:String,
+    val path:String?=null,val uploadKey:String?=null,val sha256:String?=null) {
+    fun confirmed(viewer:String,choice:ProfileAudioPublication):Boolean {
+        require(version==1&&ownerId==viewer)
+        return when(state){
+            "notObserved"->{require(path==null&&uploadKey==null&&sha256==null);false}
+            "expiredUnused"->{require(choice.digest!=null&&path==choice.path&&uploadKey==choice.key&&sha256==choice.digest);true}
+            else->error("Invalid audio expiry observation.")
+        }
+    }
+}
 data class AuthorizedProfileAudio(val bytes:ByteArray,val subject:String,val kind:String,val path:String,
     val digest:String,val deadlineElapsedMs:Long) {
     fun validPath()=kind in setOf("voice-bio","profile-soundtrack")&&subject.matches(Regex("[A-Za-z0-9_-]{1,128}"))&&
