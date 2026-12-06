@@ -494,6 +494,8 @@ data class SearchHitDto(
     val anon: Boolean = false,
     val anonAlias: String? = null,
     val payload: String? = null,
+    val topicId: String? = null,
+    val parentId: String? = null,
 )
 
 @Serializable

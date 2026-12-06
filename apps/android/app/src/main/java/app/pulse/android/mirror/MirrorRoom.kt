@@ -583,6 +583,9 @@ internal fun MirrorRoom(
     var quoteFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
+    var pendingSearchFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        mutableStateOf<MirrorRoomQuoteReview?>(null)
+    }
     var quoteThreadScope by remember(repository, groupId, viewerId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
@@ -812,14 +815,11 @@ internal fun MirrorRoom(
     val historyScope = rememberCoroutineScope()
     val quoteRoomIsReadable = androidx.compose.runtime.rememberUpdatedState(readingEnabled && !roomPanelOpen && threadFor == null)
     val quoteSelectedTopic = androidx.compose.runtime.rememberUpdatedState(activeTopicId)
-    fun openReviewedRoomQuote(carrier: Message) {
-        val targetId = carrier.replyToId ?: return
-        val proof = carrier.quoteBounds ?: return
-        val bound = repository.boundRoomQuotes(groupId) ?: return
-        val epoch = bound.attachmentSessionKey() ?: return
-        val review = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId, carrier.id, carrier.topicId, targetId, proof.sourceRootId)
-        if (!review.acceptsCarrier(carrier) || !quoteRoomIsReadable.value || !readWindow.isWindowFocused ||
+    fun openMirrorFocus(review: MirrorRoomQuoteReview) {
+        if (!review.isCurrent() || !quoteRoomIsReadable.value || !readWindow.isWindowFocused ||
             !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        val bound = review.repository
+        val targetId = review.targetId
         quoteOpenJob?.cancel()
         quoteFlashId = null
         val request = Any()
@@ -831,7 +831,8 @@ internal fun MirrorRoom(
                     readWindow.isWindowFocused && readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
                     review.isCurrent()
             suspend fun carrierCurrent(): Boolean {
-                val stored = bound.observeMessage(groupId, review.carrierId).first()
+                val id = review.carrierId ?: return current()
+                val stored = bound.observeMessage(groupId, id).first()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 return current() && review.acceptsCarrier(stored)
             }
@@ -842,7 +843,8 @@ internal fun MirrorRoom(
                 val index = latestEntries.value.indexOfFirst {
                     it is RoomEntry.Msg && review.acceptsTarget(it.message, parent = null)
                 }
-                if (index >= 0 && review.expectedRoot == null && review.acceptsTarget(cached, parent = null) && carrierCurrent()) {
+                if (review.isQuote && index >= 0 && review.expectedRoot == null &&
+                    review.acceptsTarget(cached, parent = null) && carrierCurrent()) {
                     val latestIndex = latestEntries.value.indexOfFirst {
                         it is RoomEntry.Msg && review.acceptsTarget(it.message, parent = null)
                     }
@@ -859,8 +861,7 @@ internal fun MirrorRoom(
                 val focused = bound.focusedRoomQuote(groupId, targetId)
                 if (!carrierCurrent()) return@launch
                 val rootId = focused.threadId
-                if ((review.expectedRoot != null && rootId != review.expectedRoot) ||
-                    !review.acceptsTarget(focused.messages.singleOrNull { it.id == targetId }, parent = rootId)) {
+                if (!review.acceptsRoot(rootId) || !review.acceptsTarget(focused.messages.singleOrNull { it.id == targetId }, parent = rootId)) {
                     sendError = "This quoted message is no longer available."
                     return@launch
                 }
@@ -892,10 +893,26 @@ internal fun MirrorRoom(
                 throw cancelled
             } catch (error: Exception) {
                 if (current()) sendError = if ((error as? app.pulse.domain.model.PulseApiException)?.status in setOf(403, 404, 410))
-                    "This quoted message is no longer available." else "Couldn’t open the quoted message. Tap it to retry."
+                    "This message is no longer available." else if (review.isQuote) "Couldn’t open the quoted message. Tap it to retry."
+                    else "Couldn’t open this result. Go back to search to retry."
             } finally {
                 if (quoteLoadRequest === request) { quoteLoadRequest = null; quoteOpenJob = null }
             }
+        }
+    }
+    fun openReviewedRoomQuote(carrier: Message) {
+        val targetId = carrier.replyToId ?: return
+        val proof = carrier.quoteBounds ?: return
+        val bound = repository.boundRoomQuotes(groupId) ?: return
+        val epoch = bound.attachmentSessionKey() ?: return
+        val review = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId, carrier.id, carrier.topicId, targetId, proof.sourceRootId)
+        if (review.acceptsCarrier(carrier)) openMirrorFocus(review)
+    }
+    LaunchedEffect(roomSearchOpen, pendingSearchFocus) {
+        val review = pendingSearchFocus ?: return@LaunchedEffect
+        if (!roomSearchOpen) {
+            pendingSearchFocus = null
+            openMirrorFocus(review)
         }
     }
     val oncePresentation = app.pulse.feature.chat.rememberViewOncePresentation(groupId to viewerId, readingEnabled)
@@ -3643,13 +3660,21 @@ internal fun MirrorRoom(
     }
 
     if (roomSearchOpen) {
+        val bound = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+            repository.boundRoomQuotes(groupId)
+        }
         MirrorRoomSearchSheet(
-            messages = messages,
             groupId = groupId,
-            repository = repository,
-            onJump = { hitId ->
-                roomSearchOpen = false
-                onJumpToMessage(hitId)
+            topicId = activeTopicId,
+            repository = bound,
+            onOpen = { hit ->
+                val epoch = bound?.attachmentSessionKey()
+                if (bound != null && epoch != null && hit.conversationId == groupId &&
+                    (activeTopicId == null || hit.topicId == activeTopicId) && hit.isLiveRoomSearchHit()) {
+                    pendingSearchFocus = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId,
+                        null, hit.topicId, hit.id, hit.threadRootId)
+                    roomSearchOpen = false
+                }
             },
             onDismiss = { roomSearchOpen = false },
         )
@@ -4192,152 +4217,129 @@ private fun MirrorMenuStrip(label: String, choices: List<String>, onPick: (Strin
  * (the R76 jump machinery). Sender, snippet and stamp per row; honest
  * loading and error rows for the server leg.
  */
+private fun app.pulse.domain.model.MessageHit.isLiveRoomSearchHit(now: Long = System.currentTimeMillis()): Boolean =
+    id.isNotBlank() && !id.startsWith("local_") && !deleted && !viewOnce && expiresAtEpochMs?.let { it <= now } != true
+
 @Composable
 private fun MirrorRoomSearchSheet(
-    messages: List<Message>,
     groupId: String,
-    repository: PulseRepository,
-    onJump: (String) -> Unit,
+    topicId: String?,
+    repository: PulseRepository?,
+    onOpen: (app.pulse.domain.model.MessageHit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
-    var now by remember { mutableStateOf(System.currentTimeMillis()) }
-    // Server leg: hits + the query they answered (stale answers never render).
-    var serverHits by remember { mutableStateOf<List<Message>?>(null) }
-    var servedQuery by remember { mutableStateOf<String?>(null) }
-    var serverBusy by remember { mutableStateOf(false) }
-    var serverError by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(1_000) } }
-    val trimmed = query.trim()
-    val localHits = remember(query, messages, now) {
-        if (trimmed.isBlank()) emptyList()
-        else reconcileMessageSelection(messages, messages, now) {
-            !it.viewOnce && it.body.contains(trimmed, ignoreCase = true)
-        }.take(40)
+    val submitted = query.trim()
+    val requests = remember(repository, groupId, topicId, submitted) { androidx.compose.runtime.mutableStateListOf("") }
+    val pages = remember(repository, groupId, topicId, submitted) {
+        androidx.compose.runtime.mutableStateMapOf<String, app.pulse.domain.model.FeedPage<app.pulse.domain.model.MessageHit>>()
     }
-    LaunchedEffect(trimmed, groupId) {
-        if (trimmed.length < 2) {
-            serverHits = null; servedQuery = null; serverError = null; serverBusy = false
-            return@LaunchedEffect
+    val failures = remember(repository, groupId, topicId, submitted) { androidx.compose.runtime.mutableStateMapOf<String, String>() }
+    val retries = remember(repository, groupId, topicId, submitted) { androidx.compose.runtime.mutableStateMapOf<String, Int>() }
+    val canRead = repository?.attachmentSessionKey() != null
+    val inputValid = submitted.isNotEmpty() && submitted.length <= 64
+    if (repository != null && canRead && inputValid) {
+        for (pageKey in requests) {
+            androidx.compose.runtime.key(pageKey) {
+                LaunchedEffect(repository, submitted, pageKey, retries[pageKey] ?: 0) {
+                    if (pageKey.isEmpty()) delay(320)
+                    repository.observeRoomSearchPage(groupId, topicId, submitted, pageKey.ifEmpty { null }).collect { result ->
+                        if (!isActive) return@collect
+                        val page = result.getOrNull()
+                        if (page == null || repository.attachmentSessionKey() == null) {
+                            failures[pageKey] = "Couldn’t confirm this search. Please try again."
+                            if (repository.attachmentSessionKey() == null) pages.clear()
+                            return@collect
+                        }
+                        val index = requests.indexOf(pageKey)
+                        if (index < 0) return@collect
+                        val prior = requests.take(index).flatMap { pages[it]?.items.orEmpty() }
+                        val previousTail = prior.lastOrNull()?.let { MessageHistoryCursor(it.id, it.createdAt) }
+                        val newest = page.items.firstOrNull()?.let { MessageHistoryCursor(it.id, it.createdAt) }
+                        val known = prior.mapTo(HashSet()) { it.id }
+                        val used = requests.take(index + 1)
+                        if ((page.nextCursor != null && page.nextCursor in used) ||
+                            page.items.any { it.id in known } ||
+                            (previousTail != null && newest != null && !newest.precedes(previousTail))) {
+                            failures[pageKey] = "Search returned a repeated page. Your earlier results are kept."
+                            return@collect
+                        }
+                        failures.remove(pageKey)
+                        pages[pageKey] = page
+                    }
+                }
+            }
         }
-        delay(300) // web room-search-page debounce
-        serverBusy = true
-        try {
-            val hits = repository.searchInConversation(groupId, trimmed)
-            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            serverHits = hits
-            servedQuery = trimmed
-            serverError = null
-        } catch (cancelled: kotlinx.coroutines.CancellationException) {
-            throw cancelled
-        } catch (failure: Exception) {
-            serverError = failure.message ?: "Couldn't search the full history."
-        }
-        serverBusy = false
     }
-    val serverRows = if (servedQuery == trimmed) serverHits.orEmpty() else emptyList()
-    val seen = HashSet<String>()
-    val hits = (serverRows.asSequence() + localHits.asSequence())
-        .filter { seen.add(it.id) }
-        .take(60)
-        .toList()
+    val last = requests.last()
+    val busy = canRead && inputValid && pages[last] == null && failures[last] == null
+    val next = pages[last]?.nextCursor?.takeIf { it !in requests }
+    val currentRows = if (canRead && inputValid) requests.flatMap { pages[it]?.items.orEmpty() }
+        .filter { it.isLiveRoomSearchHit() }.distinctBy { it.id } else emptyList()
     Box(
-        Modifier
-            .fillMaxSize()
-            .background(Color(0x8C000000))
-            .clickable(onClick = onDismiss),
+        Modifier.fillMaxSize().background(Color(0x8C000000)).clickable(onClick = onDismiss),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
-            Modifier
-                .padding(16.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(BotanicalChrome.sheet)
+            Modifier.padding(16.dp).clip(RoundedCornerShape(16.dp)).background(BotanicalChrome.sheet)
                 .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
-                .padding(10.dp)
-                .clickable(enabled = false) {},
+                .padding(10.dp).clickable(enabled = false) {},
         ) {
             Row(
-                Modifier
-                    .fillMaxWidth()
-                    .height(40.dp)
-                    .clip(CircleShape)
-                    .background(BotanicalChrome.composerField)
-                    .border(1.dp, BotanicalChrome.composerRim, CircleShape)
-                    .padding(horizontal = 16.dp),
+                Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(BotanicalChrome.composerField)
+                    .border(1.dp, BotanicalChrome.composerRim, CircleShape).padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isBlank()) {
-                        Text("Search this conversation…", color = BotanicalChrome.faint, fontSize = 14.sp)
+                        Text(if (topicId == null) "Search this conversation…" else "Search this topic…",
+                            color = BotanicalChrome.faint, fontSize = 14.sp)
                     }
                     BasicTextField(
-                        value = query,
-                        onValueChange = { query = it },
-                        singleLine = true,
+                        value = query, onValueChange = { query = it }, singleLine = true,
                         textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
                         cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Search this conversation" },
                     )
                 }
-                if (serverBusy) {
-                    // server leg in flight (web debounced spinner parity)
-                    MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
-                }
+                if (busy) androidx.compose.material3.CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
             }
-            Column(
-                Modifier
-                    .heightIn(max = 320.dp)
-                    .padding(top = 8.dp)
-                    .verticalScroll(rememberScrollState()),
-            ) {
-                if (trimmed.length >= 2 && serverError != null) {
-                    Text(
-                        serverError.orEmpty() + " Showing matches from the loaded window only.",
-                        color = BotanicalChrome.muted,
-                        fontSize = 11.sp,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    )
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp).padding(top = 8.dp)) {
+                val hint = when {
+                    !canRead -> "Reopen search from this chat."
+                    submitted.isEmpty() -> "Enter words or a filename."
+                    !inputValid -> "Use 64 characters or fewer."
+                    busy && currentRows.isEmpty() -> "Searching the conversation…"
+                    !busy && failures[last] == null && next == null && currentRows.isEmpty() -> "No matches found."
+                    else -> null
                 }
-                if (trimmed.isNotBlank() && hits.isEmpty()) {
-                    Text(
-                        if (serverBusy) "Searching the full conversation…"
-                        else "No matches in this conversation",
-                        color = BotanicalChrome.faint,
-                        fontSize = 13.sp,
-                        modifier = Modifier.padding(8.dp),
-                    )
-                }
-                for (hit in hits) {
+                if (hint != null) item { Text(hint, color = BotanicalChrome.muted, modifier = Modifier.padding(8.dp)) }
+                itemsIndexed(currentRows, key = { _, hit -> hit.id }) { _, hit ->
                     Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { onJump(hit.id) }
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                            .clickable(onClickLabel = "Open search result") {
+                                if (repository?.attachmentSessionKey() != null && hit.isLiveRoomSearchHit() &&
+                                    requests.any { pages[it]?.items?.contains(hit) == true }) onOpen(hit)
+                            }
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
                     ) {
-                        Text(
-                            hit.displayAuthorName,
-                            color = BotanicalChrome.muted,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            hit.interactionPreview ?: hit.body,
-                            color = BotanicalChrome.glyph(MirrorArt.TextSoft),
-                            fontSize = 13.sp,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            MirrorRoomStamp(hit.createdAt),
-                            color = BotanicalChrome.faint,
-                            fontSize = 10.sp,
-                        )
+                        Text(hit.senderName, color = BotanicalChrome.muted, fontWeight = FontWeight.SemiBold, fontSize = 11.sp,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(hit.content.ifBlank { hit.fileName ?: "Attachment" }, color = BotanicalChrome.glyph(MirrorArt.TextSoft),
+                            fontSize = 13.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(MirrorRoomStamp(hit.createdAt), color = BotanicalChrome.faint, fontSize = 10.sp)
+                    }
+                }
+                if (failures[last] != null) item {
+                    Text(failures[last].orEmpty(), color = BotanicalChrome.muted, modifier = Modifier.padding(8.dp))
+                    androidx.compose.material3.TextButton(onClick = {
+                        failures.remove(last); retries[last] = (retries[last] ?: 0) + 1
+                    }) { Text("Retry") }
+                } else if (next != null && canRead) item {
+                    androidx.compose.material3.TextButton(onClick = { if (next !in requests) requests.add(next) }) {
+                        Text("More results")
                     }
                 }
             }
@@ -5331,8 +5333,10 @@ private fun Message.canOpenMirrorQuote(now: Long = System.currentTimeMillis()): 
 
 private data class MirrorRoomQuoteReview(
     val repository: PulseRepository, val session: String, val room: String, val viewer: String,
-    val selectedTopic: String?, val carrierId: String, val carrierTopic: String?, val targetId: String, val expectedRoot: String?,
+    val selectedTopic: String?, val carrierId: String?, val carrierTopic: String?, val targetId: String, val expectedRoot: String?,
 ) {
+    val isQuote: Boolean get() = carrierId != null
+    fun acceptsRoot(root: String?): Boolean = (isQuote && expectedRoot == null) || expectedRoot == root
     fun isCurrent(): Boolean = repository.attachmentSessionKey() == session && repository.viewerId == viewer
     fun acceptsCarrier(message: Message?): Boolean = message != null && message.id == carrierId &&
         message.conversationId == room && message.threadRootId == null && message.topicId == carrierTopic &&
@@ -5348,8 +5352,9 @@ private data class MirrorRoomQuoteReview(
 
 @Composable
 private fun MirrorFocusedQuoteDialog(review: MirrorRoomQuoteReview, active: Boolean, close: () -> Unit) {
-    val carrier by remember(review) { review.repository.observeMessage(review.room, review.carrierId) }
-        .collectAsStateWithLifecycle(initialValue = null)
+    val carrier by remember(review) {
+        review.carrierId?.let { review.repository.observeMessage(review.room, it) } ?: kotlinx.coroutines.flow.flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = null)
     val target by remember(review) { review.repository.observeMessage(review.room, review.targetId) }
         .collectAsStateWithLifecycle(initialValue = null)
     var scopeLive by remember(review) { mutableStateOf(review.isCurrent()) }
@@ -5361,15 +5366,16 @@ private fun MirrorFocusedQuoteDialog(review: MirrorRoomQuoteReview, active: Bool
         }
     }
     val current = target?.takeIf {
-        active && scopeLive && review.isCurrent() && review.acceptsCarrier(carrier) && review.acceptsTarget(it, parent = null)
+        active && scopeLive && review.isCurrent() && (!review.isQuote || review.acceptsCarrier(carrier)) &&
+            review.acceptsTarget(it, parent = null)
     }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = close,
         properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
-        title = { Text("Quoted message") },
+        title = { Text(if (review.isQuote) "Quoted message" else "Search result") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (current == null) Text("This quoted message is unavailable.")
+                if (current == null) Text("This message is unavailable.")
                 else {
                     Text(current.displayAuthorName, fontWeight = FontWeight.SemiBold)
                     Text(when {

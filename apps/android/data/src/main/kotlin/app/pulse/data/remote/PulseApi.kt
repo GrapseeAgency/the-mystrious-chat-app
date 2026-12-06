@@ -1896,21 +1896,33 @@ class PulseApi(
     /** GET /api/search?userId=&q= - server message search (≥2 chars upstream). */
     private fun feedCursorQuery(cursor: String?): String = cursor?.let { "&cursor=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""
 
-    suspend fun search(userId: String, query: String, cursor: String? = null): PulseResult<SearchPageDto> {
+    suspend fun search(userId: String, query: String, cursor: String? = null, room: String? = null,
+        topic: String? = null): PulseResult<SearchPageDto> {
+        if (topic != null && room == null) return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Topic search needs its original room.")
         if (query.trim().length > 64) return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Search text must be 64 UTF-16 units or fewer.")
         return get(
             "/api/search?userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
-                "&q=" + java.net.URLEncoder.encode(query, "UTF-8") + feedCursorQuery(cursor),
+                "&q=" + java.net.URLEncoder.encode(query, "UTF-8") + feedCursorQuery(cursor) +
+                (room?.let { "&roomId=" + anuxeveQuery(it) } ?: "") +
+                (topic?.let { "&topicId=" + anuxeveQuery(it) } ?: ""),
             fresh = true,
         ) {
             val root = PulseJson.parseToJsonElement(it) as? JsonObject
                 ?: throw kotlinx.serialization.SerializationException("Search results are missing")
             if (root["messages"] !is kotlinx.serialization.json.JsonArray)
                 throw kotlinx.serialization.SerializationException("Search results are missing")
-            if ((root.containsKey("searchScopeVersion") || root.containsKey("ownerId")) &&
+            if ((room != null || root.containsKey("searchScopeVersion") || root.containsKey("ownerId")) &&
                 (root["searchScopeVersion"] != JsonPrimitive(1) || root["ownerId"] != JsonPrimitive(userId) ||
-                    root["searchQuery"] != JsonPrimitive(query) || root["requestCursor"] != JsonPrimitive(cursor.orEmpty()))) {
+                    root["searchQuery"] != JsonPrimitive(query) || root["requestCursor"] != JsonPrimitive(cursor.orEmpty()) ||
+                    (room != null && (root["searchRoomId"] != JsonPrimitive(room) ||
+                        root["searchTopicId"] != JsonPrimitive(topic.orEmpty()))))) {
                 throw kotlinx.serialization.SerializationException("Search response did not confirm this request.")
+            }
+            if (room != null && (root["messages"] as JsonArray).any { value ->
+                    val hit = value as? JsonObject
+                    hit == null || hit["viewOnce"] != JsonPrimitive(false)
+                }) {
+                throw kotlinx.serialization.SerializationException("Room search did not confirm a visible result.")
             }
             PulseJson.decodeFromString(SearchPageDto.serializer(), it)
         }

@@ -138,6 +138,8 @@ data class MessageHit(
     val fileName: String? = null,
     val expiresAtEpochMs: Long? = null,
     val viewOnce: Boolean = false,
+    val topicId: String? = null,
+    val threadRootId: String? = null,
 )
 
 // Wave 2 messaging depth - polls / link previews / saved / topics / ASR

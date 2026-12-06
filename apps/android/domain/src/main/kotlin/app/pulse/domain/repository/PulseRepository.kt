@@ -640,6 +640,9 @@ interface PulseRepository {
     fun boundRoomQuotes(conversationId: String): PulseRepository? = null
     suspend fun focusedRoomQuote(conversationId: String, messageId: String): app.pulse.domain.sync.MessageWindow =
         throw UnsupportedOperationException("Quote navigation is unavailable.")
+    fun observeRoomSearchPage(conversationId: String, topicId: String?, query: String, cursor: String?):
+        Flow<Result<app.pulse.domain.model.FeedPage<MessageHit>>> =
+        kotlinx.coroutines.flow.flowOf(Result.failure(UnsupportedOperationException("Room search is unavailable.")))
 
     /** Pin confirmation binds the original signed room and explicit device consent. */
     fun boundRoomPin(conversationId: String): PulseRepository? = null

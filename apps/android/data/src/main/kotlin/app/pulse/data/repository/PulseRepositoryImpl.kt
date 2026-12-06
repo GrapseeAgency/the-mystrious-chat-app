@@ -3249,6 +3249,13 @@ class PulseRepositoryImpl constructor(
                     .map { if (signedGatewayCurrent(binding) && !dmRetired(room)) it else null }
             }
 
+            override fun observeRoomSearchPage(conversationId: String, topicId: String?, query: String, cursor: String?):
+                Flow<Result<app.pulse.domain.model.FeedPage<MessageHit>>> {
+                if (conversationId != room || (topicId != null && !validId.matches(topicId)))
+                    return kotlinx.coroutines.flow.flowOf(Result.failure(IllegalStateException("The original search room changed.")))
+                return observeBoundSearchPage(query, cursor, binding, room, topicId)
+            }
+
             override suspend fun focusedRoomQuote(conversationId: String, messageId: String): app.pulse.domain.sync.MessageWindow {
                 check(conversationId == room && validId.matches(messageId) && !messageId.startsWith("local_"))
                 requireSignedRoomRead(binding)
@@ -7651,14 +7658,24 @@ class PulseRepositoryImpl constructor(
         return searchBoundMessages(query, cursor, binding)
     }
 
-    private suspend fun searchBoundMessages(query: String, cursor: String?, binding: SignedGatewayBinding):
-        Result<app.pulse.domain.model.FeedPage<MessageHit>> {
+    private suspend fun searchBoundMessages(query: String, cursor: String?, binding: SignedGatewayBinding,
+        room: String? = null, topic: String? = null): Result<app.pulse.domain.model.FeedPage<MessageHit>> {
         if (query.trim().length > 64) return Result.failure(IllegalArgumentException("Search text must be 64 UTF-16 units or fewer."))
-        val response = inSignedGateway(binding) { it.search(binding.account.owner, query, cursor) }
+        val response = inSignedGateway(binding) { it.search(binding.account.owner, query, cursor, room, topic) }
         requireSignedRoomRead(binding)
         return signedGatewayResult(response).mapCatching { page ->
             val hasMore = validateFeedPage(page.feedPageVersion, page.hasMore, page.nextCursor, cursor)
             require(page.messages.size <= 30 && page.messages.map { it.id }.toSet().size == page.messages.size && page.messages.all { it.id.isNotBlank() && it.conversationId.isNotBlank() }) { "Invalid search page size or duplicate identities" }
+            if (room != null) {
+                require(page.messages.all { hit ->
+                    hit.conversationId == room && (topic == null || hit.topicId == topic) &&
+                        !hit.id.startsWith("local_") && !hit.viewOnce && hit.deletedAt == null &&
+                        hit.imagePath == null && hit.audioPath == null && hit.filePath == null && hit.payload == null &&
+                        runCatching { java.time.Instant.parse(hit.createdAt) }.isSuccess
+                }) { "Search returned an unrelated or invalid room result." }
+                val positions = page.messages.map { app.pulse.domain.sync.MessageHistoryCursor(it.id, it.createdAt) }
+                require(positions.zipWithNext().all { (earlier, later) -> later.precedes(earlier) }) { "Invalid room search order." }
+            }
             val items = page.messages.map { hit ->
                 MessageHit(
                     id = hit.id,
@@ -7675,6 +7692,8 @@ class PulseRepositoryImpl constructor(
                     fileName = hit.fileName,
                     expiresAtEpochMs = messageExpiryEpochMs(hit.expiresAt),
                     viewOnce = hit.viewOnce,
+                    topicId = hit.topicId,
+                    threadRootId = hit.parentId,
                 )
             }
             app.pulse.domain.model.FeedPage(items, page.nextCursor, hasMore)
@@ -7699,16 +7718,31 @@ class PulseRepositoryImpl constructor(
     override fun observeSearchPage(query: String, cursor: String?): Flow<Result<app.pulse.domain.model.FeedPage<MessageHit>>> = kotlinx.coroutines.flow.flow {
         val binding = captureSignedGateway()
         if (binding == null) { emit(Result.failure(IllegalStateException("Sign in to search messages"))); return@flow }
+        emitAll(observeBoundSearchPage(query, cursor, binding))
+    }
+
+    private fun observeBoundSearchPage(query: String, cursor: String?, binding: SignedGatewayBinding,
+        room: String? = null, topic: String? = null): Flow<Result<app.pulse.domain.model.FeedPage<MessageHit>>> = kotlinx.coroutines.flow.flow {
+        if (!signedGatewayCurrent(binding) || (room != null && dmRetired(room))) {
+            emit(Result.failure(IllegalStateException("Reopen search from the original signed-in room.")))
+            return@flow
+        }
         val watermark = messageEventClock.get()
-        val result = searchBoundMessages(query, cursor, binding)
+        val result = searchBoundMessages(query, cursor, binding, room, topic)
         val page = result.getOrElse { emit(Result.failure(it)); return@flow }
         emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated) { _, _ ->
             messageCacheMutex.withLock {
                 // A selected result is a snapshot, not authorization to retain
                 // a body after a known edit/delete. Re-query to discover new matches.
-                if (!signedGatewayCurrent(binding)) emptyList() else page.items.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
+                if (!signedGatewayCurrent(binding) || (room != null && dmRetired(room))) emptyList()
+                else page.items.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
             }
-        }.withSearchHitExpiry().map { Result.success(if (signedGatewayCurrent(binding)) page.copy(items = it) else page.copy(items = emptyList(), nextCursor = null, hasMore = false)) })
+        }.withSearchHitExpiry().map {
+            if (room != null && (!signedGatewayCurrent(binding) || dmRetired(room)))
+                Result.failure(IllegalStateException("This room search no longer has access."))
+            else Result.success(if (signedGatewayCurrent(binding)) page.copy(items = it)
+                else page.copy(items = emptyList(), nextCursor = null, hasMore = false))
+        })
     }
 
     private val historyActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
