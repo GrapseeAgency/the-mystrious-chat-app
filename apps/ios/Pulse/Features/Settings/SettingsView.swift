@@ -60,6 +60,7 @@ struct SettingsView: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.pulseRaisedContrast) private var settingsRaisedContrast
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.chatPhotoEnvironment) private var effectivePhotoSettings
@@ -1282,6 +1283,7 @@ struct SettingsView: View {
 
     private var accessibilityCard: some View {
         settingsCard(title: "Accessibility", icon: "accessibility") {
+            settingsReadingPreview
             SettingsVoiceControlGuide(accent: settingsAccent)
             settingsChoices("Minimum text size",selection:Binding(
                 get:{prefs.textSizeFloor.rawValue},
@@ -1318,6 +1320,26 @@ struct SettingsView: View {
                 prefs.setHapticsOn($0)
             }
         }
+    }
+
+    private var settingsReadingPreview: some View {
+        let contrast = systemContrast == .increased ? "iOS increased contrast" :
+            settingsRaisedContrast ? "Anuxeve increased contrast" : "Standard contrast"
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("Reading preview")
+                .font(.caption.weight(.semibold)).foregroundStyle(settingsCaptionInk)
+                .accessibilityAddTraits(.isHeader)
+            Text("A moment to read").font(.headline).foregroundStyle(.white)
+            Text("This sample uses your current text size and contrast. It isn’t a message.")
+                .font(.body).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+            Text(dynamicTypeSize.isAccessibilitySize ? "Accessibility text size" : "Current app text size")
+                .font(.footnote).foregroundStyle(settingsCaptionInk)
+            Text(contrast).font(.footnote).foregroundStyle(settingsCaptionInk)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(cardPanel)
+        .accessibilityElement(children: .contain)
     }
 
     // ── Data & Storage ───────────────────────────────────────
@@ -1689,16 +1711,19 @@ struct SettingsView: View {
             HStack(spacing: 8) {
                 emberTileIcon(icon)
                 Text(title)
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(settingsCaptionInk)
                     .textCase(.uppercase)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 6)
-                SettingsSectionTrace(trigger: settingsJump?.destination == title ? settingsJump?.trigger : nil,
-                                     allowed: mayAnimateSection,
-                                     gentle: settingsIntensity == .gentle, ink: settingsAccent)
-                    .frame(width: 33, height: 12)
-                    .accessibilityHidden(true)
+                if !settingsStackValues {
+                    SettingsSectionTrace(trigger: settingsJump?.destination == title ? settingsJump?.trigger : nil,
+                                         allowed: mayAnimateSection,
+                                         gentle: settingsIntensity == .gentle, ink: settingsAccent)
+                        .frame(width: 33, height: 12)
+                        .accessibilityHidden(true)
+                }
             }
             VStack(alignment: .leading, spacing: 4) {
                 content()
@@ -1754,11 +1779,18 @@ struct SettingsView: View {
             .accessibilityHidden(true)
     }
 
+    private var settingsCaptionInk: Color {
+        settingsRaisedContrast ? Color.white.opacity(0.90) : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55))
+    }
+
     private var cardPanel: some View {
         let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-        return shape
-            .fill(seasonal ? PulseTheme.emberChrome.opacity(0.88) : Color.white.opacity(0.05))
-            .overlay(shape.strokeBorder(seasonal ? PulseTheme.hairlinePanel : .clear, lineWidth: 1))
+        let fill = settingsRaisedContrast
+            ? (seasonal ? PulseContrast.material(PulseTheme.emberChrome) : Color(red: 0.12, green: 0.12, blue: 0.14))
+            : (seasonal ? PulseTheme.emberChrome.opacity(0.88) : Color.white.opacity(0.05))
+        let border = settingsRaisedContrast ? Color.white.opacity(0.58) : (seasonal ? PulseTheme.hairlinePanel : .clear)
+        return shape.fill(fill)
+            .overlay(shape.strokeBorder(border, lineWidth: settingsRaisedContrast ? 1.5 : 1).allowsHitTesting(false))
     }
 
     private func settingsChoices<Value: Hashable>(
@@ -1801,7 +1833,10 @@ struct SettingsView: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .padding(.horizontal, 6)
                         .background(shape.fill(active ? settingsAccent.opacity(0.16) : Color.clear))
-                        .overlay(shape.strokeBorder(active ? settingsAccent.opacity(0.56) : Color.clear))
+                        .overlay(shape.strokeBorder(
+                            active ? (settingsRaisedContrast ? Color.white : settingsAccent.opacity(0.56)) : .clear,
+                            lineWidth: settingsRaisedContrast ? 1.5 : 1
+                        ).allowsHitTesting(false))
                         .contentShape(shape)
                     }
                     .buttonStyle(.plain)
@@ -1814,15 +1849,17 @@ struct SettingsView: View {
         .padding(.vertical, 4)
     }
 
+    private var settingsStackValues: Bool { dynamicTypeSize >= .xxxLarge }
+
     private var settingsValueLayout: AnyLayout {
-        if dynamicTypeSize.isAccessibilitySize {
+        if settingsStackValues {
             return AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
         }
         return AnyLayout(HStackLayout(spacing: 8))
     }
 
     private func settingsRow(icon: String, label: String, value: String) -> some View {
-        HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
+        HStack(alignment: settingsStackValues ? .top : .center, spacing: 10) {
             emberTileIcon(icon)
             settingsValueLayout {
                 Text(label)
@@ -1831,8 +1868,8 @@ struct SettingsView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text(value)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .foregroundStyle(settingsCaptionInk)
+                    .lineLimit(settingsStackValues ? nil : 2)
                     .truncationMode(.middle)
             }
         }
@@ -1846,7 +1883,7 @@ struct SettingsView: View {
     /// Row with caption under the label; a large-text stack keeps the
     /// current value readable without reducing the whole-row tap target.
     private func settingsLinkRow(icon: String, label: String, caption: String, value: String) -> some View {
-        HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
+        HStack(alignment: settingsStackValues ? .top : .center, spacing: 10) {
             emberTileIcon(icon)
             settingsValueLayout {
                 VStack(alignment: .leading, spacing: 2) {
@@ -1855,7 +1892,7 @@ struct SettingsView: View {
                         .foregroundStyle(.white)
                     Text(caption)
                         .font(.caption)
-                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
+                        .foregroundStyle(settingsCaptionInk)
                         .multilineTextAlignment(.leading)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1883,56 +1920,52 @@ struct SettingsView: View {
         isOn: Bool,
         onChange: @escaping (Bool) -> Void,
     ) -> some View {
-        HStack(spacing: 10) {
+        HStack(alignment: settingsStackValues ? .top : .center, spacing: 10) {
             emberTileIcon(icon)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(.white)
-                Text(description)
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .multilineTextAlignment(.leading)
+            settingsValueLayout {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(.medium)).foregroundStyle(.white)
+                    Text(description).font(.caption).foregroundStyle(settingsCaptionInk)
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityHidden(true)
+                Toggle(title, isOn: Binding(get: { isOn }, set: { newValue in
+                    PulseHaptics.tap()
+                    onChange(newValue)
+                }))
+                .labelsHidden()
+                .toggleStyle(SettingsJewelToggleStyle(accent: settingsAccent))
+                .fixedSize()
+                .accessibilityHint(description)
             }
-            Spacer()
-            Toggle("", isOn: Binding(get: { isOn }, set: { newValue in
-                PulseHaptics.tap()
-                onChange(newValue)
-            }))
-            .labelsHidden()
-            .toggleStyle(SettingsJewelToggleStyle(accent: settingsAccent))
-            .fixedSize()
         }
         .frame(minHeight: 44)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title). \(description).")
-        .accessibilityValue(isOn ? "On" : "Off")
     }
 
     private func actionRow(icon: String, title: String, caption: String, actionLabel: String, disabled: Bool) -> some View {
-        HStack(spacing: 10) {
+        HStack(alignment: settingsStackValues ? .top : .center, spacing: 10) {
             emberTileIcon(icon)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(.white)
-                Text(caption)
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .multilineTextAlignment(.leading)
+            settingsValueLayout {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(.medium)).foregroundStyle(.white)
+                    Text(caption).font(.caption).foregroundStyle(settingsCaptionInk)
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(actionLabel)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(disabled ? settingsCaptionInk : (settingsRaisedContrast ? Color.white : PulseTheme.emberGlowTop))
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 32)
+                    .background(Capsule().fill(PulseTheme.emberGlowTop.opacity(disabled ? 0.04 : 0.10)))
             }
-            Spacer()
-            Text(actionLabel)
-                .font(.system(size: 12.5, weight: .semibold))
-                .foregroundStyle(disabled ? Color.secondary : PulseTheme.emberGlowTop)
-                .padding(.horizontal, 12)
-                .frame(minHeight: 32)
-                .background(Capsule().fill(PulseTheme.emberGlowTop.opacity(disabled ? 0.04 : 0.10)))
         }
         .frame(minHeight: 44)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title) - \(actionLabel)")
+        .accessibilityLabel("\(title), \(actionLabel)")
+        .accessibilityHint(caption)
     }
 
     // ── actions ──────────────────────────────────────────────
