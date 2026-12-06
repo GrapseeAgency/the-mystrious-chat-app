@@ -952,7 +952,8 @@ public struct PulseAPIClient: Sendable {
               expectedId == nil || session.id == expectedId,
               expectedAvatar == nil || session.avatar == expectedAvatar,
               body["action"] == "start" || session.endedAt != nil,
-              body["action"] != "reveal" || session.revealedAt != nil else {
+              body["action"] != "reveal" || session.revealedAt != nil,
+              body["action"] != "end" || session.revealedAt == nil else {
             throw Failure(kind: .server, message: "Mask change could not be confirmed.")
         }
         return session

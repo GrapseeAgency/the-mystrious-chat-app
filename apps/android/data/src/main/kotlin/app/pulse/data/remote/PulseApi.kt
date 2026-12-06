@@ -1029,7 +1029,8 @@ class PulseApi(
             require(reply.ownerId == owner && reply.roomId == conversationId && session.id == id)
             require(reply.transportAvailable != null &&
                 (reply.maskVersion == "2" || (!reveal && reply.maskVersion == null && reply.transportAvailable == false)))
-            require(session.endedAt != null && (!reveal || (reply.transportAvailable == true && session.revealedAt != null)))
+            require(session.endedAt != null &&
+                if (reveal) reply.transportAvailable == true && session.revealedAt != null else session.revealedAt == null)
             session
         }
 

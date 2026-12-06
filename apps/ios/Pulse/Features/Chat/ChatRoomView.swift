@@ -435,6 +435,7 @@ private struct RoomContent: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var composerFocused = false
     @State private var maskRevealTarget: WireNativeMaskSession?
+    @State private var maskEndTarget: WireNativeMaskSession?
     @StateObject private var deliveryMotion=RoomDeliveryMotionState()
     @StateObject private var ownDeletion=RoomOwnDeletePresentation()
     private var deletePresentationScope:String{
@@ -1202,11 +1203,25 @@ private struct RoomContent: View {
         ), titleVisibility: .visible, presenting: maskRevealTarget) { mask in
             Button("Reveal identity", role: .destructive) {
                 maskRevealTarget = nil
+                guard scenePhase == .active, session.isForeground, conversation.broadcastMode != true else { return }
                 viewModel.changeOwnedMask(session: session, ending: mask, reveal: true)
             }
             Button("Cancel", role: .cancel) { maskRevealTarget = nil }
         } message: { mask in
             Text("Friends still in the group who were there when \(mask.alias) sent each message can see your name. You can’t undo this.")
+        }
+        .confirmationDialog("End this mask?", isPresented: Binding(
+            get: { maskEndTarget != nil },
+            set: { if !$0 { maskEndTarget = nil } }
+        ), titleVisibility: .visible, presenting: maskEndTarget) { mask in
+            Button("End without revealing") {
+                maskEndTarget = nil
+                guard scenePhase == .active, session.isForeground else { return }
+                viewModel.changeOwnedMask(session: session, ending: mask)
+            }
+            Button("Keep mask", role: .cancel) { maskEndTarget = nil }
+        } message: { _ in
+            Text("Earlier masked messages keep their alias. After the change is confirmed, new messages use your name.")
         }
         .onChange(of: viewModel.jumpThreadRoot) { _, root in
             if let root {
@@ -1643,8 +1658,20 @@ private struct RoomContent: View {
             if current == nil || current?.deletedAt != nil { lightbox = nil; lightboxMessageId = nil }
         }
         .modifier(PulseProfileOutputProtection(stop: viewModel.stopVoicePlayback))
-        .onChange(of: scenePhase) { _, phase in if phase != .active { viewModel.stopVoicePlayback() } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                maskEndTarget = nil; maskRevealTarget = nil
+                viewModel.retireMaskPresentation()
+                viewModel.stopVoicePlayback()
+            }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in
+            maskEndTarget = nil; maskRevealTarget = nil
+            viewModel.retireMaskPresentation()
+        }
         .onDisappear {
+            maskEndTarget = nil; maskRevealTarget = nil
+            viewModel.retireMaskPresentation()
             // Wave 2 - honest teardown: a recording or playback must never
             // outlive the room (roomVisible off / conversation change).
             viewOnceTask?.cancel()
@@ -2400,7 +2427,7 @@ private struct RoomContent: View {
                     }.buttonStyle(.borderless).disabled(viewModel.maskBusy)
                 } else if let active = viewModel.activeOwnedMask {
                     Button("End mask without revealing") {
-                        viewModel.changeOwnedMask(session: session, ending: active)
+                        maskEndTarget = active
                     }.buttonStyle(.borderless).disabled(viewModel.maskBusy || viewModel.pendingMaskStart != nil)
                 }
                 // F-CH-04 - the broadcast lock replaces the composer row for
@@ -2597,16 +2624,27 @@ private struct RoomContent: View {
             scenePhase == .active && session.isForeground && !resolving &&
                 ($0.sealed ? allowed && mask != nil : mask == nil) && $0.expiresAt > ContinuousClock().now ? $0 : nil
         }
-        if held || cue != nil {
-            let status = resolving ? "Resolving your mask · Nothing will send under your name" :
-                mask.map { allowed ? "Sending as \($0.alias) · Plain text only"
+        let notice = scenePhase == .active && session.isForeground && !resolving ? viewModel.maskActionNotice?.message : nil
+        if held || cue != nil || notice != nil {
+            let status = viewModel.maskBusy ? "Confirming your mask. Your draft is kept." :
+                resolving ? "Mask state needs confirmation. Nothing will send under your name." :
+                notice ?? mask.map { allowed ? "Sending as \($0.alias) · Plain text only"
                     : "Masked sending is unavailable. End your mask to send under your name." }
-                ?? "Mask ended without revealing"
+                ?? "Mask ended without revealing."
             HStack(spacing: 8) {
                 RoomMaskSealArtwork(sealed: mask != nil, cue: cue)
                     .frame(width: 22, height: 20)
                     .accessibilityHidden(true)
                 Text(status).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.updatesFrequently)
+                if viewModel.maskNeedsRefresh && !viewModel.maskBusy {
+                    Button("Refresh") { Task { await viewModel.refreshOwnedMasks(session: session) } }
+                        .font(.caption).frame(minHeight: 44)
+                } else if let mask, !viewModel.maskBusy {
+                    Button("End mask…") { maskEndTarget = mask }
+                        .font(.caption).frame(minHeight: 44)
+                        .accessibilityHint("End without revealing your identity.")
+                }
             }
             .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -2974,8 +3012,8 @@ private struct RoomContent: View {
                     viewModel.changeOwnedMask(session: session, starting: pending.avatar)
                 })
             } else if let active = viewModel.activeOwnedMask {
-                choices.append(item("End without revealing", "pause.circle") {
-                    viewModel.changeOwnedMask(session: session, ending: active)
+                choices.append(item("End without revealing…", "pause.circle") {
+                    maskEndTarget = active
                 })
             } else if viewModel.maskTransportAvailable, viewModel.maskAudienceEligible,
                       conversation.broadcastMode != true, !viewModel.maskNeedsRefresh {
@@ -2989,7 +3027,7 @@ private struct RoomContent: View {
                                         image: UIImage(systemName: "person.2"), attributes: [.disabled]) { _ in })
             }
             let shownMasks = viewModel.maskArchive?.sessions ?? viewModel.ownedMasks
-            for mask in shownMasks where viewModel.maskTransportAvailable && conversation.broadcastMode != true && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
+            for mask in shownMasks where viewModel.maskTransportAvailable && !viewModel.maskNeedsRefresh && !viewModel.maskBusy && conversation.broadcastMode != true && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
                 choices.append(item("Reveal \(mask.alias)", "person.crop.circle") { maskRevealTarget = mask })
             }
             if viewModel.canLoadOlderMasks && viewModel.pendingMaskStart == nil {
@@ -4496,6 +4534,31 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var maskBusy = false
     @Published fileprivate(set) var maskSealCue: RoomMaskSealCue?
     private var maskSealExpiry: Task<Void, Never>?
+    fileprivate struct MaskActionNotice {
+        let message: String
+        let namedSending: Bool
+    }
+    @Published fileprivate(set) var maskActionNotice: MaskActionNotice?
+    private var maskNoticeExpiry: Task<Void, Never>?
+    private var maskForegroundEpoch = UUID()
+
+    private func publishMaskNotice(_ message: String, namedSending: Bool = false) {
+        maskNoticeExpiry?.cancel()
+        maskActionNotice = MaskActionNotice(message: message, namedSending: namedSending)
+        maskNoticeExpiry = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            if !Task.isCancelled { self?.maskActionNotice = nil }
+        }
+    }
+
+    func retireMaskPresentation() {
+        maskForegroundEpoch = UUID()
+        maskReadTicket = UUID()
+        maskSealExpiry?.cancel(); maskSealCue = nil
+        maskNoticeExpiry?.cancel(); maskActionNotice = nil
+        showRecentMasks()
+        if maskBusy || maskControlReady || pendingMaskStart != nil { maskUnconfirmed = true }
+    }
 
     private func publishMaskSeal(sealed: Bool) {
         let clock = ContinuousClock()
@@ -6100,7 +6163,7 @@ final class RoomViewModel: ObservableObject {
     }
 
     func refreshOwnedMasks(session: PulseSession, background: Bool = false) async {
-        guard isGroupRoom, conversationId.hasPrefix("g_"), !maskBusy, (!background || !maskArchiveBusy),
+        guard isGroupRoom, conversationId.hasPrefix("g_"), session.isForeground, !maskBusy, (!background || !maskArchiveBusy),
               let owner = session.viewer?.id,
               maskContextCurrent(session, owner: owner) else { return }
         let ticket = UUID()
@@ -6129,6 +6192,9 @@ final class RoomViewModel: ObservableObject {
                 showRecentMasks()
             }
             ownedMasks = result.sessions
+            if activeOwnedMask != nil && maskActionNotice?.namedSending == true {
+                maskNoticeExpiry?.cancel(); maskActionNotice = nil
+            }
             maskRecentBefore = result.nextBefore
             maskTransportAvailable = result.transportAvailable
             maskAudienceEligible = result.audienceEligible
@@ -6222,7 +6288,7 @@ final class RoomViewModel: ObservableObject {
 
     func changeOwnedMask(session: PulseSession, starting avatar: String? = nil,
                          ending mask: WireNativeMaskSession? = nil, reveal: Bool = false) {
-        guard maskControlReady, !maskBusy, let owner = session.viewer?.id, let store = session.store,
+        guard maskControlReady, !maskBusy, session.isForeground, let owner = session.viewer?.id, let store = session.store,
               maskContextCurrent(session, owner: owner) else { return }
         if let avatar {
             guard maskTransportAvailable, mask == nil,
@@ -6242,22 +6308,37 @@ final class RoomViewModel: ObservableObject {
                 return
             }
         } else {
-            guard !reveal || maskTransportAvailable, let mask, mask.revealedAt == nil,
+            guard !reveal || (maskTransportAvailable && !maskUnconfirmed), let mask, mask.revealedAt == nil,
+                  reveal || mask.endedAt == nil,
                   ownedMasks.contains(mask) || maskArchive?.sessions.contains(mask) == true,
                   pendingMaskStart == nil else { return }
         }
         let api = session.api, epoch = session.sessionGeneration
         let attempt = pendingMaskStart
         let activeBefore = activeOwnedMask?.id
+        let foregroundEpoch = maskForegroundEpoch
         maskSealExpiry?.cancel()
         maskSealCue = nil
+        maskNoticeExpiry?.cancel()
+        maskActionNotice = nil
         maskReadTicket = UUID()
         maskBusy = true
         typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
         session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
         Task { [weak self, weak session] in
             guard let self, let session else { return }
-            defer { self.maskBusy = false }
+            func ownsReview() -> Bool {
+                !Task.isCancelled && session.isForeground && self.maskForegroundEpoch == foregroundEpoch &&
+                    session.sessionGeneration == epoch && self.maskContextCurrent(session, owner: owner)
+            }
+            defer {
+                self.maskBusy = false
+                if self.maskForegroundEpoch != foregroundEpoch && session.isForeground &&
+                    session.sessionGeneration == epoch && self.maskContextCurrent(session, owner: owner) {
+                    Task { await self.refreshOwnedMasks(session: session) }
+                }
+            }
+            guard ownsReview() else { return }
             do {
                 let receipt: WireNativeMaskSession
                 if let attempt {
@@ -6265,13 +6346,11 @@ final class RoomViewModel: ObservableObject {
                 } else if let mask {
                     receipt = try await api.endNativeMask(conversationId: self.conversationId, id: mask.id, reveal: reveal)
                 } else { return }
-                guard !Task.isCancelled, session.sessionGeneration == epoch,
-                      self.maskContextCurrent(session, owner: owner) else { return }
+                guard ownsReview() else { return }
                 // Fetch full authoritative list; a replay may carry an ended
                 // mask, or another device may already have changed selection.
                 let list = try await api.nativeMaskSessions(conversationId: self.conversationId)
-                guard !Task.isCancelled, session.sessionGeneration == epoch,
-                      self.maskContextCurrent(session, owner: owner) else { return }
+                guard ownsReview() else { return }
                 // The exact mutation receipt already proved the session changed.
                 // Older sessions do not have to appear in the fresh current snapshot.
                 if let attempt {
@@ -6293,11 +6372,16 @@ final class RoomViewModel: ObservableObject {
                     list.transportAvailable && list.audienceEligible && activeAfter == receipt.id && activeBefore != activeAfter
                 let retired = !reveal && mask != nil && activeBefore == receipt.id && activeAfter == nil &&
                     receipt.endedAt != nil && receipt.revealedAt == nil
-                if session.isForeground && (sealed || retired) { self.publishMaskSeal(sealed: sealed) }
-                if reveal { await self.refreshMaskRevealProofs(session: session) }
+                if sealed || retired { self.publishMaskSeal(sealed: sealed) }
+                if sealed { self.publishMaskNotice("Mask on. Use plain group text.") }
+                if retired { self.publishMaskNotice("Mask ended without revealing. New messages use your name.", namedSending: true) }
+                else if !reveal, mask != nil { self.publishMaskNotice("That mask ended without revealing.") }
+                if reveal {
+                    self.publishMaskNotice(activeAfter == nil ? "Reveal confirmed." : "Reveal confirmed for that mask.")
+                    await self.refreshMaskRevealProofs(session: session)
+                }
             } catch {
-                guard !Task.isCancelled, session.sessionGeneration == epoch,
-                      self.maskContextCurrent(session, owner: owner) else { return }
+                guard ownsReview() else { return }
                 self.maskUnconfirmed = true
                 if let attempt, let failure = error as? PulseAPIClient.Failure,
                    (failure.code == "mask_audience" && (failure.status == 403 || failure.status == 409)) ||
