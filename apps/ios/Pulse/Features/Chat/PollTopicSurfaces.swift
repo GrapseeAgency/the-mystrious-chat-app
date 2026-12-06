@@ -219,8 +219,7 @@ struct MirrorReviewedPoll: View {
 /// add/remove; Post enabled once the question is non-empty AND 2 options are
 /// non-blank (server-gated contract, spec §0).
 struct PollBuilderSheet: View {
-    @ObservedObject var viewModel: RoomViewModel
-    @ObservedObject var session: PulseSession
+    let onCreate: (String, [String]) -> Bool
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
@@ -230,6 +229,7 @@ struct PollBuilderSheet: View {
     private var rowFill: Color? { seasonal ? PulseTheme.emberChrome : nil }
     @State private var question = ""
     @State private var options: [String] = ["", ""]
+    @State private var submissionFailed = false
 
     static let questionLimit = 140
     static let minOptions = 2
@@ -296,6 +296,7 @@ struct PollBuilderSheet: View {
                 } footer: {
                     Text("Single choice - voting closes when you end the poll.")
                 }
+                if submissionFailed { Text("The poll could not be queued. Your choices are still here.").font(.footnote) }
             }
             .scrollContentBackground(seasonal ? .hidden : .automatic)
             .background {
@@ -309,11 +310,8 @@ struct PollBuilderSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Post") {
-                        if viewModel.createPoll(
-                            question: question,
-                            options: trimmedOptions.filter { !$0.isEmpty },
-                            session: session,
-                        ) { dismiss() }
+                        if onCreate(question, trimmedOptions.filter { !$0.isEmpty }) { dismiss() }
+                        else { submissionFailed = true }
                     }
                     .disabled(!canPost)
                 }

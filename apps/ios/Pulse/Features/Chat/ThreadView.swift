@@ -65,6 +65,8 @@ struct ThreadView: View {
     @State private var pollTask: Task<Void, Never>?
     @State private var pollTicket: UUID?
     @State private var closePollCandidate: WireChatMessage?
+    @State private var pollComposerScope: PulseProfileSignedScope?
+    @State private var showPollComposer = false
     @State private var composerFocused = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -178,6 +180,9 @@ struct ThreadView: View {
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .sheet(isPresented: $showPollComposer, onDismiss: { pollComposerScope = nil }) {
+            PollBuilderSheet(onCreate: createThreadPoll)
+        }
         .fullScreenCover(item: $lightbox) { target in
             MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
                 reviewedPhoto: target.reviewedPhoto, session: session)
@@ -799,8 +804,40 @@ struct ThreadView: View {
 
     // composer
 
+    private func createThreadPoll(_ question: String, _ options: [String]) -> Bool {
+        let api = session.api
+        guard confirmationScope != nil, let viewer = session.viewer, let store = session.store, let parent,
+              let pollComposerScope, pollComposerScope == PulseProfileSignedScope(session.sessionGeneration, api,
+                  viewer: viewer.id, subject: conversation.id),
+              PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id) else { return false }
+        let q = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        do {
+            let queued = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: conversation.id,
+                kind: "poll", content: q, payload: ["question": q, "options": options], reviewedThreadRoot: parent)
+            appendReply(queued)
+            session.outbox?.reloadPending()
+            session.flushOutbox()
+            return true
+        } catch {
+            errorText = ChatsViewModel.describe(error)
+            return false
+        }
+    }
+
     private var composer: some View {
         HStack(alignment: .bottom, spacing: 10) {
+            Button {
+                guard confirmationScope != nil,
+                      let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                          viewer: session.viewer?.id, subject: conversation.id) else { return }
+                composerFocused = false
+                pollComposerScope = scope
+                showPollComposer = true
+            } label: {
+                Image(systemName: "chart.bar.xaxis").frame(minWidth: 44, minHeight: 44)
+            }
+            .accessibilityLabel("New poll in this thread")
+            .disabled(confirmationScope == nil)
             PulseComposerInput(text: Binding(get: { draft }, set: editDraft),
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: "Reply in thread", session: session, accessibilityInputName: "Reply")

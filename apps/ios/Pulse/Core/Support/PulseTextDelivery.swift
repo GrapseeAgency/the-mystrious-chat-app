@@ -57,11 +57,20 @@ enum PulseTextDelivery {
     /// Structured small sends use the same journal and dispatcher as text/media.
     static func enqueueRich(store: PulseStore, viewer: PulseViewer, conversationId: String,
                             kind: String, content: String = "", payload: [String: Any],
-                            replyTo: WireChatMessage? = nil, topicId: String? = nil, anon: Bool = false) throws -> WireChatMessage {
+                            replyTo: WireChatMessage? = nil, topicId: String? = nil, anon: Bool = false,
+                            reviewedThreadRoot: WireChatMessage? = nil) throws -> WireChatMessage {
         guard !conversationId.isEmpty, ["sticker", "location", "poll"].contains(kind) else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Unsupported message type.")
         }
         let text = try validatedContent(content, allowEmpty: true)
+        if let root = reviewedThreadRoot {
+            guard kind == "poll", replyTo == nil, topicId == nil, !anon,
+                  PulseRemediationLogic.threadRootAvailable(root, roomId: conversationId, rootId: root.id),
+                  let current = try store.message(id: root.id),
+                  PulseRemediationLogic.threadRootAvailable(current, roomId: conversationId, rootId: root.id) else {
+                throw PulseAPIClient.Failure(kind: .validation, message: "This thread is no longer available.")
+            }
+        }
         if kind == "poll" {
             guard let question = payload["question"] as? String, question == text,
                   !question.isEmpty, question.utf16.count <= 140,
@@ -83,10 +92,11 @@ enum PulseTextDelivery {
             throw PulseAPIClient.Failure(kind: .validation, message: "Message metadata is invalid.")
         }
         let raw = String(decoding: try JSONSerialization.data(withJSONObject: payload), as: UTF8.self)
-        let envelope = PulseOutboxForward(kind: kind, replyToId: replyTo?.id, topicId: topicId, payload: raw, anon: anon)
+        let rootId = reviewedThreadRoot?.id
+        let envelope = PulseOutboxForward(kind: kind, replyToId: replyTo?.id, parentId: rootId, topicId: topicId, payload: raw, anon: anon)
         let id = UUID().uuidString
         var message = TempMessages.make(conversationId: conversationId, viewer: viewer, clientId: id,
-            content: text, parentId: nil, replyTo: replyTo, anon: anon,
+            content: text, parentId: rootId, replyTo: replyTo, anon: anon,
             anonAlias: anon ? PulseRemediationLogic.anonAlias(viewerId: viewer.id, conversationId: conversationId) : nil,
             topicId: topicId, attachment: envelope)
         message.payload = raw

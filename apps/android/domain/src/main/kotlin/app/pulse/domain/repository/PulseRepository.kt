@@ -1087,6 +1087,9 @@ interface PulseRepository {
     /** POST /api/conversations/{id}/poll {senderId, question, options[]} → fresh poll row (upserted). */
     suspend fun createPoll(conversationId: String, question: String, options: List<String>): Result<Message>
 
+    suspend fun createThreadPoll(conversationId: String, rootId: String, question: String, options: List<String>): Result<Message> =
+        Result.failure(IllegalStateException("Reopen the thread before posting a poll."))
+
     /** POST /api/polls/{id}/vote {userId, optionId} → fresh tally row (upserted). */
     fun boundPolls(): PulseRepository? = null
     suspend fun mutateReviewedPoll(reviewed: Message, optionId: String?): Result<Message> =

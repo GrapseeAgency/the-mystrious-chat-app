@@ -1126,7 +1126,9 @@ private struct RoomContent: View {
     private var chatBodyStyled4: some View {
         chatBodyStyled3
         .sheet(isPresented: $pollBuilderOpen) {
-            PollBuilderSheet(viewModel: viewModel, session: session)
+            PollBuilderSheet { question, options in
+                viewModel.createPoll(question: question, options: options, session: session)
+            }
         }
         // ── REM-B sheet hosts ──
         .sheet(isPresented: $groupInfoOpen, onDismiss: {

@@ -129,6 +129,27 @@ object PulseWave7Logic {
 
     fun isReactionObjectPayload(payload: String?): Boolean = receiptBoundEffect(payload) == "emoji_burst"
 
+    data class PollSendDefinition(val question: String, val options: List<String>) {
+        fun matches(messageId: String, pollId: String, question: String, options: List<Triple<String, String, Int>>): Boolean =
+            pollId == messageId && this.question == question && options.size == this.options.size &&
+                options.withIndex().all { (index, option) ->
+                    option.first == messageId + "_" + index && option.second == this.options[index] && option.third == index
+                }
+    }
+
+    fun receiptBoundPoll(payload: String?): PollSendDefinition? {
+        if (payload.isNullOrEmpty() || payload.length > 4096) return null
+        val root = runCatching { PulseJson.parseToJsonElement(payload) as? kotlinx.serialization.json.JsonObject }.getOrNull() ?: return null
+        if (root.keys != setOf("question", "options")) return null
+        fun literal(value: kotlinx.serialization.json.JsonElement?): String? =
+            (value as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content?.trim()
+        val question = literal(root["question"])?.takeIf { it.isNotEmpty() && it.length <= 140 } ?: return null
+        val raw = root["options"] as? kotlinx.serialization.json.JsonArray ?: return null
+        if (raw.size !in 2..6) return null
+        val choices = raw.map { literal(it)?.takeIf { option -> option.isNotEmpty() && option.length <= 80 } ?: return null }
+        return PollSendDefinition(question, choices)
+    }
+
     fun receiptBoundEffect(payload: String?): String? {
         if (payload.isNullOrEmpty() || payload.length > 2048) return null
         val objectValue = runCatching { json.parseToJsonElement(payload) as? JsonObject }.getOrNull() ?: return null

@@ -416,6 +416,22 @@ class ThreadViewModel @Inject constructor(
 
     fun cancelPollUpdate() { pollJob?.cancel() }
 
+    suspend fun submitThreadPoll(question: String, options: List<String>): Boolean {
+        val bound = pollRepository ?: return false
+        val epoch = bound.attachmentSessionKey() ?: return false
+        if (_state.value.unavailable || !threadRootAvailable(parent.value, conversationId, rootId)) return false
+        return try {
+            val queued = bound.createThreadPoll(conversationId, rootId, question, options).getOrThrow()
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            check(queued.threadRootId == rootId && queued.conversationId == conversationId)
+            bound.attachmentSessionKey() == epoch
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (failure: Exception) {
+            if (bound.attachmentSessionKey() == epoch) notify(failure.message ?: "Could not queue the poll.", isError = true)
+            false
+        }
+    }
+
     // file download + open/share (same hand-off as the room)
 
     suspend fun downloadGif(path:String):ByteArray {
@@ -561,6 +577,12 @@ fun ThreadScreen(
     val pollAllowed = readingEnabled && !state.unavailable && lightboxTarget == null && discardConfirm == null &&
         motionPhase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && viewerId != null && parent != null
     var closePollCandidate by remember(viewModel.rootId) { mutableStateOf<Message?>(null) }
+    var threadPollComposer by remember(viewModel.rootId) { mutableStateOf(false) }
+    if (threadPollComposer) {
+        PollBuilderSheet(onDismiss = { threadPollComposer = false }, onCreate = { question, options ->
+            pollAllowed && viewModel.submitThreadPoll(question, options)
+        })
+    }
     LaunchedEffect(pollAllowed) {
         if (!pollAllowed) {
             closePollCandidate = null
@@ -768,6 +790,9 @@ fun ThreadScreen(
                                 )
                             }
                             Spacer(Modifier.width(4.dp))
+                }
+                if (pollAllowed) item(key = "new-thread-poll") {
+                    TextButton(onClick = { threadPollComposer = true }) { Text("New poll in this thread") }
                 }
                 item(key = "thread-parent") {
                     parent?.let { root ->

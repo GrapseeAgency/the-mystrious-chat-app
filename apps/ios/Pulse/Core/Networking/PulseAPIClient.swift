@@ -714,6 +714,13 @@ public struct PulseAPIClient: Sendable {
                                      rejectsRedirects: true)
         let receipt = try WireMessageEnvelope.extractSendResult(from: data)
         let returnedEffect = WireChatMessage.receiptBoundEffect(receipt.message.payload)
+        if kind == "poll" || receipt.message.kind == "poll" || receipt.message.poll != nil {
+            guard kind == "poll", let definition = WireChatMessage.receiptBoundPoll(in: payload),
+                  receipt.message.sendClientId == clientId,
+                  receipt.message.confirmsPoll(definition, parent: parentId, topic: topicId) else {
+                throw Failure(kind: .server, message: "Poll delivery was not confirmed. Retry with the same identity.")
+            }
+        }
         guard receipt.message.senderId == userId, receipt.message.conversationId == conversationId,
               !receipt.message.id.isEmpty, !receipt.message.id.hasPrefix("local_"),
               receipt.message.sendClientId == clientId ||

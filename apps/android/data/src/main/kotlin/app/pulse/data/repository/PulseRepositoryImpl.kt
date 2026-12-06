@@ -2424,7 +2424,7 @@ class PulseRepositoryImpl constructor(
                             } else if (received != null || canonical.mask != null) {
                                 continue
                             }
-                            if (!matchesInteractiveDelivery(queued.wirePayload, saved, wire.toDomain(), canonical)) continue
+                            if (!matchesStructuredDelivery(queued.kind, queued.wirePayload, saved, wire.toDomain(), canonical)) continue
                             outboxDao.deleteByClientId(clientId)
                             messageDao.deleteById(localId)
                             attachmentConsumptionDao.deleteOutcome(clientId, "queued")
@@ -2779,7 +2779,12 @@ class PulseRepositoryImpl constructor(
         )
         persistComposerSend(draftToken) {
             requireConversationOwner(owner, epoch)
-            check(parentId == null || !threadIsDenied(parentId)) { "This thread is unavailable. Your draft is still saved." }
+            if (parentId != null) {
+                check(!threadIsDenied(parentId) && app.pulse.domain.sync.threadRootAvailable(
+                    messageDao.byId(parentId)?.toDomain(), conversationId, parentId)) {
+                    "This thread is unavailable. Your draft is still saved."
+                }
+            }
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
             requireResolvedMaskStart(owner, conversationId)
             messageDao.upsertAll(listOf(MessageEntity.from(temp.copy(payload = payload)).copy(kind = if (kind == "audio") "VOICE" else kind.uppercase(java.util.Locale.ROOT))))
@@ -5626,9 +5631,23 @@ class PulseRepositoryImpl constructor(
     private fun maskStartHeld(): Result<Message> = Result.failure(OutboxDeliveryException(
         OutboxFailureClass.ROOM_RETRY, "Confirm the pending mask change in this chat before sending."))
 
-    private fun matchesInteractiveDelivery(
-        queuedPayload: String?, local: Message?, received: Message, canonical: Message = received,
+    private fun matchesStructuredDelivery(
+        queuedKind: String?, queuedPayload: String?, local: Message?, received: Message, canonical: Message = received,
     ): Boolean {
+        if (queuedKind == "poll" || local?.kind == Message.Kind.POLL || received.kind == Message.Kind.POLL ||
+            canonical.kind == Message.Kind.POLL || received.poll != null || canonical.poll != null) {
+            if (queuedKind != "poll" || local == null || local.kind != Message.Kind.POLL || received.id != canonical.id) return false
+            val definition = app.pulse.protocol.PulseWave7Logic.receiptBoundPoll(queuedPayload) ?: return false
+            if (app.pulse.protocol.PulseWave7Logic.receiptBoundPoll(local.payload) != definition || local.body.trim() != definition.question) return false
+            return listOf(received, canonical).all { row ->
+                val poll = row.poll ?: return@all false
+                row.kind == Message.Kind.POLL && row.id.isNotBlank() && !row.id.startsWith("local_") &&
+                    row.conversationId == local.conversationId && row.authorId == local.authorId && !row.isDeleted &&
+                    row.mask == null && !row.viewOnce && row.body == definition.question && row.threadRootId == local.threadRootId &&
+                    (local.threadRootId != null || row.topicId == local.topicId) &&
+                    definition.matches(row.id, poll.id, poll.question, poll.options.map { Triple(it.id, it.text, it.position) })
+            }
+        }
         fun effect(message: Message?) = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message?.payload)
         val queued = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(queuedPayload ?: local?.payload)
         if (queued == null && effect(local) == null && effect(received) == null && effect(canonical) == null) return true
@@ -5673,8 +5692,8 @@ class PulseRepositoryImpl constructor(
                     app.pulse.domain.sync.mergeMessageState(prior, retainedProjection))
                 val queued = outboxDao.byClientId(clientId)
                 if (queued != null || local != null) {
-                    check(matchesInteractiveDelivery(queued?.wirePayload, local, real, accepted)) {
-                        "The saved interactive effect does not match the delivery acknowledgement."
+                    check(matchesStructuredDelivery(queued?.kind, queued?.wirePayload, local, real, accepted)) {
+                        "The saved message does not match the delivery acknowledgement."
                     }
                 }
                 messageDao.upsertAll(listOf(MessageEntity.from(accepted, reactionsJsonOf(accepted))))
@@ -7433,7 +7452,14 @@ class PulseRepositoryImpl constructor(
         } finally { viewOnceActions.remove(messageId) }
     }
 
-    override suspend fun createPoll(conversationId: String, question: String, options: List<String>): Result<Message> {
+    override suspend fun createPoll(conversationId: String, question: String, options: List<String>): Result<Message> =
+        queuePoll(conversationId, null, question, options)
+
+    override suspend fun createThreadPoll(conversationId: String, rootId: String, question: String, options: List<String>): Result<Message> =
+        boundPolls()?.createThreadPoll(conversationId, rootId, question, options)
+            ?: Result.failure(IllegalStateException("Reopen the thread before posting a poll."))
+
+    private suspend fun queuePoll(conversationId: String, rootId: String?, question: String, options: List<String>): Result<Message> {
         val q = question.trim()
         val choices = options.map { it.trim() }
         if (q.isEmpty() || q.length > 140 || choices.size !in 2..6 || choices.any { it.isEmpty() || it.length > 80 }) {
@@ -7443,7 +7469,7 @@ class PulseRepositoryImpl constructor(
             put("question", kotlinx.serialization.json.JsonPrimitive(q))
             put("options", kotlinx.serialization.json.JsonArray(choices.map { kotlinx.serialization.json.JsonPrimitive(it) }))
         }.toString()
-        return sendRichMessage(conversationId, q, "poll", payload, false, null, null, null, null, null)
+        return sendRichMessage(conversationId = conversationId, body = q, kind = "poll", payload = payload, parentId = rootId)
             .map { it.message }
     }
 
@@ -7454,6 +7480,16 @@ class PulseRepositoryImpl constructor(
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = scope.account.epoch.takeIf { signedGatewayCurrent(scope) }
             override fun boundPolls(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
+            override suspend fun createThreadPoll(conversationId: String, rootId: String, question: String, options: List<String>): Result<Message> {
+                requireSignedRoomRead(scope)
+                val row = messageDao.byId(rootId)?.toDomain()
+                val denied = threadIsDenied(rootId)
+                requireSignedRoomRead(scope)
+                if (denied || !app.pulse.domain.sync.threadRootAvailable(row, conversationId, rootId)) {
+                    return Result.failure(IllegalStateException("The thread is no longer available. Your poll was not queued."))
+                }
+                return queuePoll(conversationId, rootId, question, options)
+            }
             override suspend fun mutateReviewedPoll(reviewed: Message, optionId: String?): Result<Message> =
                 applyReviewedPoll(scope, reviewed, optionId)
         }

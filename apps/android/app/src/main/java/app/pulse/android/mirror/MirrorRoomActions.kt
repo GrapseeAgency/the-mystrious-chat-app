@@ -718,6 +718,16 @@ internal fun MirrorThreadSheet(
     val stillVisible = androidx.compose.runtime.rememberUpdatedState(pollingAllowed)
     var pollJob by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var closingPoll by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<Message?>(null) }
+    var threadPollComposer by remember(threadRepository, root.id, pollEpoch) { mutableStateOf(false) }
+    if (threadPollComposer) {
+        MirrorPollBuilderSheet(repository = threadRepository, conversationId = root.conversationId,
+            onDismiss = { threadPollComposer = false }, onPosted = { threadPollComposer = false },
+            postInThread = { question, options ->
+                val bound = boundPolls ?: error("Reopen the thread before posting a poll.")
+                check(stillVisible.value && bound.attachmentSessionKey() == pollEpoch) { "The thread is no longer available." }
+                bound.createThreadPoll(root.conversationId, root.id, question, options).getOrThrow()
+            })
+    }
     LaunchedEffect(pollingAllowed, pollEpoch) {
         if (!pollingAllowed) { pollJob?.cancel(); closingPoll = null }
     }
@@ -786,6 +796,9 @@ internal fun MirrorThreadSheet(
                 Text(if (loading) "Loading thread…" else "This thread is unavailable. Your draft is saved on this device.",
                     color = MirrorArt.Faint, fontSize = 12.sp, modifier = Modifier.padding(vertical = 10.dp))
             } else {
+                if (pollingAllowed) TextButton(onClick = { threadPollComposer = true }) {
+                    Text("New poll in this thread")
+                }
                 threadWindow?.let { window ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         androidx.compose.material3.TextButton(enabled = !loading && window.hasOlder,
@@ -934,6 +947,7 @@ internal fun MirrorPollBuilderSheet(
     conversationId: String,
     onDismiss: () -> Unit,
     onPosted: (String) -> Unit,
+    postInThread: (suspend (String, List<String>) -> Message)? = null,
 ) {
     val scope = rememberCoroutineScope()
     var question by remember { mutableStateOf("") }
@@ -997,7 +1011,7 @@ internal fun MirrorPollBuilderSheet(
                                 val owned = repository.boundToCurrentAccount()
                                 scope.launch {
                                     try {
-                                        val message = owned.createPoll(conversationId, q, clean).getOrThrow()
+                                        val message = postInThread?.invoke(q, clean) ?: owned.createPoll(conversationId, q, clean).getOrThrow()
                                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                         if (repository.attachmentSessionKey() == epoch) onPosted(if (message.id.startsWith("local_")) "Poll queued" else "Poll posted")
                                     } catch (cancelled: CancellationException) { throw cancelled }

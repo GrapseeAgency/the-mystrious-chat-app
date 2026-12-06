@@ -742,6 +742,17 @@ class PulseApi(
                 val message = requireNotNull(receipt.message)
                 val requestedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(payload?.toString())
                 val confirmedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload.objectPayloadText())
+                if (kind == "poll" || message.kind == "poll" || message.poll != null) {
+                    val expected = app.pulse.protocol.PulseWave7Logic.receiptBoundPoll(payload?.toString())
+                    val actual = message.poll
+                    require(kind == "poll" && message.kind == "poll" && expected != null && actual != null &&
+                        message.sendClientId == clientId && message.deletedAt == null && message.mask == null &&
+                        message.viewOnce != true && message.content == expected.question && message.parentId == parentId &&
+                        (parentId != null || message.topicId == topicId) &&
+                        expected.matches(message.id, actual.id, actual.question, actual.options.map { Triple(it.id, it.text, it.position) })) {
+                        "Poll delivery was not confirmed; retry with the same identity"
+                    }
+                }
                 require(message.senderId == senderId && message.conversationId == conversationId &&
                     message.id.isNotBlank() && !message.id.startsWith("local_") &&
                     (message.sendClientId == clientId ||

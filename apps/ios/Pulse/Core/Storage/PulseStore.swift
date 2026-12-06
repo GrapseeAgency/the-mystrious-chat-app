@@ -864,7 +864,7 @@ public final class PulseStore: Sendable {
                     } else if received.mask != nil || message.mask != nil {
                         continue
                     }
-                    guard Self.matchesInteractiveDelivery(intent: intent, local: local,
+                    guard Self.matchesStructuredDelivery(intent: intent, local: local,
                                                                received: received, canonical: message) else { continue }
                     try Self.retireDeliveredOutbox(clientId: clientId, db: db)
                     confirmed.append((clientId, message))
@@ -1151,8 +1151,21 @@ public final class PulseStore: Sendable {
         }
     }
 
-    private static func matchesInteractiveDelivery(intent: PulseOutboxForward?, local: WireChatMessage?,
-                                                         received: WireChatMessage, canonical: WireChatMessage) -> Bool {
+    private static func matchesStructuredDelivery(intent: PulseOutboxForward?, local: WireChatMessage?,
+                                                  received: WireChatMessage, canonical: WireChatMessage) -> Bool {
+        if intent?.kind == "poll" || local?.kind == "poll" || received.kind == "poll" ||
+            canonical.kind == "poll" || received.poll != nil || canonical.poll != nil {
+            guard intent?.kind == "poll", let local, local.kind == "poll",
+                  intent?.parentId == local.parentId, intent?.topicId == local.topicId,
+                  let definition = WireChatMessage.receiptBoundPoll(intent?.payload),
+                  WireChatMessage.receiptBoundPoll(local.payload) == definition,
+                  local.content.trimmingCharacters(in: .whitespacesAndNewlines) == definition.question,
+                  received.id == canonical.id, received.sendClientId.map({ "local_" + $0 }) == local.id else { return false }
+            return [received, canonical].allSatisfy {
+                $0.senderId == local.senderId && $0.conversationId == local.conversationId &&
+                    $0.confirmsPoll(definition, parent: local.parentId, topic: local.topicId)
+            }
+        }
         let queued = WireChatMessage.receiptBoundEffect(intent?.payload ?? local?.payload)
         let localEffect = WireChatMessage.receiptBoundEffect(local?.payload)
         if queued == nil && localEffect == nil && WireChatMessage.receiptBoundEffect(received.payload) == nil &&
@@ -1193,9 +1206,9 @@ public final class PulseStore: Sendable {
                 retained = try Self.writeAcknowledgedMessage(message, db: db)
             }
             if queued != nil || local != nil {
-                guard Self.matchesInteractiveDelivery(intent: PulseOutboxForward.decode(queued?.payloadJson),
-                                                           local: local, received: message, canonical: retained) else {
-                    throw PulseAPIClient.Failure(kind: .server, message: "The saved interactive effect does not match the delivery receipt.")
+                guard Self.matchesStructuredDelivery(intent: PulseOutboxForward.decode(queued?.payloadJson),
+                                                      local: local, received: message, canonical: retained) else {
+                    throw PulseAPIClient.Failure(kind: .server, message: "The saved message does not match the delivery receipt.")
                 }
             }
             try Self.retireDeliveredOutbox(clientId: clientId, db: db)

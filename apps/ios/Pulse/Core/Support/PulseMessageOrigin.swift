@@ -52,6 +52,38 @@ extension WireChatMessage {
         return (displayAuthorName, viewOnce == true ? "View-once message" : expiresAt != nil ? "Disappearing message" : interactionPreview ?? (content.isEmpty ? "Sent an attachment" : content))
     }
 
+    struct PollSendDefinition: Equatable {
+        let question: String
+        let options: [String]
+    }
+
+    static func receiptBoundPoll(_ payload: String?) -> PollSendDefinition? {
+        guard let payload, payload.utf8.count <= 4096,
+              let object = try? JSONSerialization.jsonObject(with: Data(payload.utf8)) as? [String: Any]
+        else { return nil }
+        return receiptBoundPoll(in: object)
+    }
+
+    static func receiptBoundPoll(in object: [String: Any]?) -> PollSendDefinition? {
+        guard let object, Set(object.keys) == ["question", "options"],
+              let question = object["question"] as? String, let options = object["options"] as? [String] else { return nil }
+        let trimmed = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        let choices = options.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        guard !trimmed.isEmpty, trimmed.unicodeScalars.count <= 140, (2...6).contains(choices.count),
+              choices.allSatisfy({ !$0.isEmpty && $0.unicodeScalars.count <= 80 }) else { return nil }
+        return PollSendDefinition(question: trimmed, options: choices)
+    }
+
+    func confirmsPoll(_ definition: PollSendDefinition, parent: String?, topic: String?) -> Bool {
+        guard kind == "poll", deletedAt == nil, mask == nil, viewOnce != true,
+              !id.isEmpty, !id.hasPrefix("local_"), parentId == parent, parent != nil || topicId == topic,
+              content == definition.question, let poll, poll.id == id, poll.question == definition.question,
+              poll.closed != nil, let choices = poll.options, choices.count == definition.options.count else { return false }
+        return choices.enumerated().allSatisfy { index, choice in
+            choice.id == id + "_" + String(index) && choice.position == index && choice.text == definition.options[index]
+        }
+    }
+
     static func receiptBoundEffect(_ payload: String?) -> String? {
         guard let payload, payload.utf8.count <= 2048,
               let value = try? JSONSerialization.jsonObject(with: Data(payload.utf8)) as? [String: Any] else { return nil }
