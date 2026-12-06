@@ -66,6 +66,7 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var player: AVAudioPlayer?
     @State private var playing = false
     @State private var previewing = false
+    @State private var previewAudible=false
 
     private var audioScope: PulseProfileSignedScope? {
         PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
@@ -101,7 +102,7 @@ struct NativeProfileSoundtrackPanel: View {
                             Text("Connections").tag("connections")
                         }.disabled(action != nil)
                         if candidate != nil {
-                            Button(previewing ? "Stop private preview" : "Preview on this device") {
+                            Button(previewing ? (previewAudible ? "Stop private preview":"Cancel preview") : "Preview on this device") {
                                 if previewing { stopPlayback() }
                                 else if let candidate { audition(candidate) }
                             }.disabled(action != nil || (playback != nil && !previewing))
@@ -158,7 +159,7 @@ struct NativeProfileSoundtrackPanel: View {
             let epoch = session.sessionGeneration, api = session.api
             guard scenePhase == .active else { return }
             while current(epoch, api) {
-                if action == nil { await refresh(epoch, api: api) }
+                if action==nil && !previewing{await refresh(epoch,api:api)}
                 do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
             }
         }
@@ -175,7 +176,7 @@ struct NativeProfileSoundtrackPanel: View {
         let next = try? await api.profileSoundtrack(subject: subject)
         guard current(epoch, api), scenePhase == .active, (action == nil || reconciling), receiptFence == fence else { return }
         if next?.settings?.revision != removalRevision { removalRevision = nil }
-        if receipt?.clip != next?.clip { stopPlayback() }
+        if !previewing && receipt?.clip != next?.clip{stopPlayback()}
         if candidate == nil && receipt?.settings?.revision != next?.settings?.revision {
             visibility = next?.settings?.visibility ?? "private"
         }
@@ -292,8 +293,8 @@ struct NativeProfileSoundtrackPanel: View {
         guard hasCurrentReview, own, scenePhase == .active, playback == nil, action == nil else { return }
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
         playbackLease=lease
-        previewing = true
-        error = nil
+        previewing=true;previewAudible=false;receiptFence=UUID()
+        error=nil
         playback = Task {
             defer {
                 if playbackLease === lease{stopPlayback()}
@@ -306,7 +307,7 @@ struct NativeProfileSoundtrackPanel: View {
                 guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play() else {
                     throw CocoaError(.fileReadUnknown)
                 }
-                player = audio
+                player=audio;previewAudible=true
                 // A draft audition is local. It never marks profile audio playing.
                 try await Task.sleep(nanoseconds: UInt64((audio.duration + 0.15) * 1_000_000_000))
             } catch is CancellationError {} catch {
@@ -368,7 +369,7 @@ struct NativeProfileSoundtrackPanel: View {
             session.endProfileActivityAudio(playbackLease.id);playbackLease.finish()
         }
         playbackLease=nil
-        playing=false;previewing=false
+        playing=false;previewing=false;previewAudible=false
     }
 
     private func reset() {

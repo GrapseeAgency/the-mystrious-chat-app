@@ -69,28 +69,33 @@ internal fun NativeProfileSoundtrackPanel(
     var playback by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var playing by remember(bound, subject, epoch) { mutableStateOf(false) }
     var previewing by remember(bound, subject, epoch) { mutableStateOf(false) }
+    var previewAudible by remember(bound,subject,epoch){mutableStateOf(false)}
     var pickerEpoch by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var error by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var removalRevision by remember(bound, subject, epoch) { mutableStateOf<Long?>(null) }
     var receiptFence by remember(bound, subject, epoch) { mutableStateOf(UUID.randomUUID()) }
 
     fun stopPlayback() {
-        playback?.cancel(); playback = null; playing = false; previewing = false
+        playback?.cancel(); playback = null; playing=false;previewing=false;previewAudible=false
     }
 
     fun audition() {
         if (previewing) { stopPlayback(); return }
         val bytes = candidate ?: return
         if (!foreground() || !own || action != null || playback != null) return
-        previewing = true
-        error = null
+        previewing=true;previewAudible=false;receiptFence=UUID.randomUUID()
+        error=null
         playback = scope.launch {
-            try { withProfileAudioOutput(context){output->playCanonicalProfileAudio(output, bytes, owns = ::current)} }
+            try{withProfileAudioOutput(context){output->
+                playCanonicalProfileAudio(output,bytes,owns={foreground()&&previewing&&candidate===bytes}){
+                    if(it>0f)previewAudible=true
+                }
+            }}
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (current()) error = "The local preview couldn’t play." }
             finally {
                 if (playback === currentCoroutineContext()[Job]) {
-                    playback = null; previewing = false
+                    playback=null;previewing=false;previewAudible=false
                 }
             }
         }
@@ -102,7 +107,7 @@ internal fun NativeProfileSoundtrackPanel(
         currentCoroutineContext().ensureActive()
         if (!foreground() || (action != null && !reconciling) || receiptFence != fence) return
         if (fresh?.settings?.revision != removalRevision) removalRevision = null
-        if (receipt?.clip != fresh?.clip) stopPlayback()
+        if(!previewing&&receipt?.clip!=fresh?.clip)stopPlayback()
         if (candidate == null && receipt?.settings?.revision != fresh?.settings?.revision) {
             visibility = fresh?.settings?.visibility ?: "private"
         }
@@ -203,7 +208,7 @@ internal fun NativeProfileSoundtrackPanel(
     LaunchedEffect(bound, subject, epoch, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (current()) {
-                if (action == null) refresh()
+                if(action==null&&!previewing)refresh()
                 delay(15_000)
             }
         }
@@ -240,7 +245,7 @@ internal fun NativeProfileSoundtrackPanel(
                                 try {
                                     playRenewableProfileAudio(output,downloaded,bound,activitySession=epoch,owns=::authorized,
                                         onProgress={progress->
-                                            playing=true
+                                            if(progress>0f)playing=true
                                             headerAudio?.publish(output,"Custom profile audio",progress,::authorized)
                                         },onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
                                 } finally { headerAudio?.clear(output) }
@@ -275,7 +280,7 @@ internal fun NativeProfileSoundtrackPanel(
                 if (candidate != null) {
                     Column {
                         TextButton(enabled = action == null && (playback == null || previewing), onClick = ::audition) {
-                            Text(if (previewing) "Stop private preview" else "Preview on this device")
+                            Text(if(!previewing)"Preview on this device" else if(previewAudible)"Stop private preview" else "Cancel preview")
                         }
                         Row {
                             Button(enabled = action == null, onClick = { save() }) {
