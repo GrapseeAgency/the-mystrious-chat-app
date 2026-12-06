@@ -1,5 +1,7 @@
 package app.pulse.feature.chat
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -22,6 +24,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.core.media.AnuxeveAudioAttachment
@@ -51,7 +55,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private data class ThreadPick(val repository: PulseRepository, val epoch: String, val draft: AttachmentDraft)
+private data class ThreadPick(val repository: PulseRepository, val epoch: String, val draft: AttachmentDraft, val camera: Boolean)
 private data class ThreadAttachment(val selection: ThreadPick, val preview: Bitmap?)
 
 @Composable
@@ -64,6 +68,7 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     val canSend by rememberUpdatedState(active)
     var menu by remember(repository, roomId, rootId) { mutableStateOf(false) }
     var picker by remember(repository, roomId, rootId) { mutableStateOf<ThreadPick?>(null) }
+    var cameraUri by remember(repository, roomId, rootId) { mutableStateOf<Uri?>(null) }
     var review by remember(repository, roomId, rootId) { mutableStateOf<ThreadAttachment?>(null) }
     var caption by remember(repository, roomId, rootId) { mutableStateOf("") }
     var job by remember(repository, roomId, rootId) { mutableStateOf<Job?>(null) }
@@ -74,16 +79,24 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     fun owns(pick: ThreadPick) = canReview && pick.repository.attachmentSessionKey() == pick.epoch &&
         pick.draft.conversationId == roomId && pick.draft.threadRootId == rootId
 
+    fun removeCapture(uri: Uri?) {
+        if (uri != null) runCatching { context.contentResolver.delete(uri, null, null) }
+    }
+    DisposableEffect(repository, roomId, rootId) {
+        onDispose { removeCapture(cameraUri) }
+    }
     LaunchedEffect(valid) {
         if (!valid) {
             menu = false; picker = null; review = null; caption = ""; error = null
+            removeCapture(cameraUri); cameraUri = null
             job?.cancel()
         }
     }
-    fun prepare(uri: Uri?, kind: String) {
-        val pick = picker?.takeIf { it.draft.kind == kind } ?: return
+    fun prepare(uri: Uri?, kind: String, camera: Boolean = false) {
+        val pick = picker?.takeIf { it.draft.kind == kind && it.camera == camera }
+        if (pick == null) { if (camera) removeCapture(uri); return }
         picker = null
-        if (uri == null || !owns(pick)) return
+        if (uri == null || !owns(pick)) { if (camera) removeCapture(uri); return }
         if (uri.scheme != "content") { error = "Choose an attachment through the system picker."; return }
         job = scope.launch {
             try {
@@ -111,21 +124,53 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (owns(pick)) error = "Couldn't prepare that attachment. Your reply draft is kept." }
             finally { job = null }
-        }
+        }.also { if (camera) it.invokeOnCompletion { removeCapture(uri) } }
     }
     val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { prepare(it, "image") }
     val document = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { prepare(it, "file") }
     val audio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { prepare(it, "audio") }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { created ->
+        val scratch = cameraUri
+        cameraUri = null
+        if (created) prepare(scratch, "image", camera = true)
+        else {
+            removeCapture(scratch)
+            if (picker?.camera == true) picker = null
+        }
+    }
+    fun openCamera(pick: ThreadPick) {
+        if (!owns(pick) || picker !== pick || !pick.camera) {
+            if (picker === pick) picker = null
+            return
+        }
+        try {
+            val scratch = MediaSupport.newCameraCaptureUri(context)
+            cameraUri = scratch
+            camera.launch(scratch)
+        } catch (_: Exception) {
+            removeCapture(cameraUri); cameraUri = null; picker = null
+            error = "No camera is available. You can choose a photo instead."
+        }
+    }
+    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val pending = picker?.takeIf { it.camera } ?: return@rememberLauncherForActivityResult
+        if (granted) openCamera(pending)
+        else { picker = null; error = "Camera access is off. Enable it in Settings or choose a photo instead." }
+    }
 
-    fun choose(kind: String) {
+    fun choose(kind: String, capture: Boolean = false) {
         menu = false
         if (!canReview || !foreground() || picker != null || review != null || job != null) return
         val signed = repository.boundThreadAttachments() ?: return
         val epoch = signed.attachmentSessionKey() ?: return
         error = null
-        picker = ThreadPick(signed, epoch, AttachmentDraft(UUID.randomUUID().toString(), roomId, kind, "", threadRootId = rootId))
+        val pick = ThreadPick(signed, epoch, AttachmentDraft(UUID.randomUUID().toString(), roomId, kind, "", threadRootId = rootId), capture)
+        picker = pick
         try {
-            if (kind == "image") photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            if (capture) {
+                if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCamera(pick)
+                else cameraPermission.launch(Manifest.permission.CAMERA)
+            } else if (kind == "image") photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             else if (kind == "audio") audio.launch(AnuxeveAudioAttachment.pickerTypes)
             else document.launch(arrayOf("application/pdf", "application/zip", "text/plain", "text/csv"))
         } catch (_: Exception) { picker = null; error = "The system picker is unavailable." }
@@ -137,6 +182,7 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
         }
         DropdownMenu(expanded = menu && valid && active, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text("Photo") }, onClick = { choose("image") })
+            DropdownMenuItem(text = { Text("Camera") }, onClick = { choose("image", capture = true) })
             DropdownMenuItem(text = { Text("Document") }, onClick = { choose("file") })
             DropdownMenuItem(text = { Text("Audio file") }, onClick = { choose("audio") })
         }

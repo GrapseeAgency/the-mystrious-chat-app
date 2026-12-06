@@ -75,10 +75,18 @@ struct ThreadView: View {
     @State private var attachmentTask: Task<Void, Never>?
     @State private var attachmentCaption = ""
     @State private var photoPicker = false
+    @State private var cameraPicker = false
+    @State private var cameraRequestPending = false
+    @State private var capturedPhoto: Data?
+    @State private var systemPickerVisit: UUID?
     @State private var documentPicker = false
     @State private var pickedPhoto: PhotosPickerItem?
 
-    private enum AttachmentKind: String { case photo = "image", document = "file", audio }
+    private enum AttachmentKind: String {
+        case photo, camera, document = "file", audio
+        var photoMedia: Bool { self == .photo || self == .camera }
+        var wire: String { photoMedia ? "image" : rawValue }
+    }
 
     private struct AttachmentIntent {
         let id = UUID()
@@ -144,6 +152,17 @@ struct ThreadView: View {
         .sheet(item: $attachmentReview, onDismiss: clearAttachment) { reviewed in
             attachmentConfirmation(reviewed)
         }
+        .fullScreenCover(isPresented: $cameraPicker, onDismiss: finishCameraPicker) {
+            CameraPicker(onCapture: { image in
+                guard let intent = attachmentIntent, intent.kind == .camera, ownsAttachment(intent, allowingPickerReturn: true) else { return }
+                if let jpeg = PulseMediaSupport.downscaledJPEGData(from: image, chat: ChatPhotoQuality.selected) {
+                    capturedPhoto = jpeg
+                } else {
+                    errorText = "Couldn't prepare that photo. Your reply draft is kept."
+                }
+            }, onCancel: { capturedPhoto = nil })
+            .ignoresSafeArea()
+        }
         .photosPicker(isPresented: $photoPicker, selection: $pickedPhoto, matching: .images)
         .onChange(of: pickedPhoto) { _, item in
             guard let item, let intent = attachmentIntent, intent.kind == .photo else { return }
@@ -156,7 +175,7 @@ struct ThreadView: View {
         }
         .fileImporter(isPresented: $documentPicker, allowedContentTypes: attachmentIntent?.kind == .audio
                       ? AnuxeveAudioAttachment.fileTypes : PulseMediaSupport.documentTypes, allowsMultipleSelection: false) { result in
-            guard let intent = attachmentIntent, intent.kind != .photo else { return }
+            guard let intent = attachmentIntent, intent.kind == .document || intent.kind == .audio else { return }
             switch result {
             case .success(let urls):
                 guard let url = urls.first else { clearAttachment(); return }
@@ -269,6 +288,7 @@ struct ThreadView: View {
         }
         .onAppear {
             scopeVisible = true
+            if !cameraPicker && capturedPhoto != nil { finishCameraPicker() }
             requestScopeRefresh()
             readOwner = session.beginReadSurface(conversationId: conversation.id, rootId: root.id, authority: readAuthority)
             updateReadBoundary()
@@ -353,7 +373,7 @@ struct ThreadView: View {
             }
         } message: { Text("No one will be able to vote after it closes.") }
         .onDisappear {
-            clearAttachment()
+            if !cameraPicker && !photoPicker && !documentPicker { clearAttachment() }
             scopeVisible = false
             pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
             scopeRefresh.cancel()
@@ -920,18 +940,68 @@ struct ThreadView: View {
 
     private func beginAttachment(_ kind: AttachmentKind) {
         guard confirmationScope != nil, scopeVisible, attachmentReview == nil, attachmentTask == nil,
-              !photoPicker, !documentPicker, !showPollComposer, let store = session.store,
+              !photoPicker, !documentPicker, !cameraPicker, !cameraRequestPending, !showPollComposer, let store = session.store,
               let parent, PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id),
               let signed = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
                   subject: conversation.id) else { return }
         composerFocused = false
-        attachmentIntent = AttachmentIntent(signed: signed, store: ObjectIdentifier(store),
+        let intent = AttachmentIntent(signed: signed, store: ObjectIdentifier(store),
             roomId: conversation.id, rootId: root.id, kind: kind)
-        if kind == .photo { photoPicker = true } else { documentPicker = true }
+        attachmentIntent = intent
+        switch kind {
+        case .photo: systemPickerVisit = intent.id; photoPicker = true
+        case .document, .audio: systemPickerVisit = intent.id; documentPicker = true
+        case .camera:
+            guard CameraPicker.isAvailable else {
+                clearAttachment()
+                errorText = "No camera is available. You can choose a photo instead."
+                return
+            }
+            cameraRequestPending = true
+            CameraPicker.requestAccess { granted in
+                Task { @MainActor in
+                    guard ownsAttachment(intent) else { return }
+                    if !granted {
+                        clearAttachment()
+                        errorText = "Camera access is off. Enable it in Settings or choose a photo instead."
+                        return
+                    }
+                    // Give the system permission sheet time to hand foreground
+                    // back to the original thread; never open on app background.
+                    for _ in 0..<12 {
+                        guard ownsAttachment(intent), UIApplication.shared.applicationState != .background else { break }
+                        if UIApplication.shared.applicationState == .active && session.isForeground {
+                            cameraRequestPending = false
+                            capturedPhoto = nil
+                            systemPickerVisit = intent.id
+                            cameraPicker = true
+                            return
+                        }
+                        try? await Task.sleep(nanoseconds: 60_000_000)
+                    }
+                    if attachmentIntent?.id == intent.id { clearAttachment() }
+                }
+            }
+        }
     }
 
-    private func ownsAttachment(_ intent: AttachmentIntent) -> Bool {
-        guard attachmentIntent?.id == intent.id, scopeVisible, session.ready, !rootUnavailable,
+    private func finishCameraPicker() {
+        guard let intent = attachmentIntent, intent.kind == .camera,
+              attachmentTask == nil, attachmentReview == nil,
+              ownsAttachment(intent, allowingPickerReturn: true) else { return }
+        guard let jpeg = capturedPhoto else { clearAttachment(); return }
+        // A full-screen camera can temporarily hide the thread. Process only
+        // once that exact originating thread has returned to presentation.
+        guard scopeVisible else { return }
+        capturedPhoto = nil
+        prepareAttachment(intent) {
+            try await makeAttachmentReview(intent, data: jpeg, mime: "image/jpeg", name: nil)
+        }
+    }
+
+    private func ownsAttachment(_ intent: AttachmentIntent, allowingPickerReturn: Bool = false) -> Bool {
+        guard attachmentIntent?.id == intent.id, scopeVisible || (allowingPickerReturn && systemPickerVisit == intent.id),
+              session.ready, !rootUnavailable,
               intent.roomId == conversation.id, intent.rootId == root.id,
               let parent, PulseRemediationLogic.threadRootAvailable(parent, roomId: intent.roomId, rootId: intent.rootId),
               let store = session.store, ObjectIdentifier(store) == intent.store,
@@ -947,26 +1017,28 @@ struct ThreadView: View {
             "data:" + mime + ";base64," + data.base64EncodedString()
         }.value
         try Task.checkCancellation()
-        let image = intent.kind == .photo ? UIImage(data: data) : nil
-        guard intent.kind != .photo || image != nil else { throw CocoaError(.fileReadCorruptFile) }
+        let image = intent.kind.photoMedia ? UIImage(data: data) : nil
+        guard !intent.kind.photoMedia || image != nil else { throw CocoaError(.fileReadCorruptFile) }
         return AttachmentReview(intent: intent, dataUrl: encoded, byteCount: data.count, durationMs: nil, preview: image, name: name)
     }
 
     private func prepareAttachment(_ intent: AttachmentIntent, importSelection: @escaping () async throws -> AttachmentReview) {
-        guard ownsAttachment(intent), attachmentTask == nil else { return }
+        guard ownsAttachment(intent, allowingPickerReturn: true), attachmentTask == nil else { return }
         attachmentTask = Task { @MainActor in
             defer { if attachmentIntent?.id == intent.id { attachmentTask = nil } }
             do {
                 let reviewed = try await importSelection()
                 try Task.checkCancellation()
-                guard ownsAttachment(intent) else { return }
+                guard ownsAttachment(intent, allowingPickerReturn: true) else { return }
                 attachmentCaption = ""
                 attachmentReview = reviewed
+                systemPickerVisit = nil
                 errorText = nil
             } catch {
-                guard !Task.isCancelled, ownsAttachment(intent) else { return }
+                guard !Task.isCancelled, ownsAttachment(intent, allowingPickerReturn: true) else { return }
                 errorText = (error as? PulseAPIClient.Failure)?.message ?? "Couldn't prepare that attachment. Your reply draft is kept."
                 attachmentIntent = nil
+                systemPickerVisit = nil
                 attachmentTask = nil
             }
         }
@@ -979,6 +1051,10 @@ struct ThreadView: View {
         attachmentReview = nil
         attachmentCaption = ""
         photoPicker = false
+        cameraPicker = false
+        cameraRequestPending = false
+        capturedPhoto = nil
+        systemPickerVisit = nil
         documentPicker = false
         pickedPhoto = nil
     }
@@ -1028,7 +1104,7 @@ struct ThreadView: View {
               attachmentReview?.id == intent.id, lightbox == nil, discardReply == nil,
               let store = session.store, let viewer = session.viewer else { return }
         let document = intent.kind == .document
-        let envelope = PulseOutboxForward(kind: intent.kind.rawValue, durationMs: reviewed.durationMs,
+        let envelope = PulseOutboxForward(kind: intent.kind.wire, durationMs: reviewed.durationMs,
             fileName: document ? reviewed.name : nil, fileSize: document ? reviewed.byteCount : nil,
             parentId: intent.rootId, uploadDataUrl: reviewed.dataUrl)
         do {
@@ -1061,6 +1137,7 @@ struct ThreadView: View {
         HStack(alignment: .bottom, spacing: 6) {
             Menu {
                 Button { beginAttachment(.photo) } label: { Label("Photo", systemImage: "photo") }
+                Button { beginAttachment(.camera) } label: { Label("Camera", systemImage: "camera") }
                 Button { beginAttachment(.document) } label: { Label("Document", systemImage: "doc") }
                 Button { beginAttachment(.audio) } label: { Label("Audio file", systemImage: "waveform") }
             } label: {
@@ -1071,7 +1148,7 @@ struct ThreadView: View {
                 }
             }
             .accessibilityLabel("Attach to thread")
-            .disabled(confirmationScope == nil || attachmentTask != nil || attachmentReview != nil)
+            .disabled(confirmationScope == nil || attachmentTask != nil || attachmentReview != nil || cameraRequestPending)
             Button {
                 guard confirmationScope != nil,
                       let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
